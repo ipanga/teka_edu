@@ -1,0 +1,26 @@
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.pyc
+
+# Local official source-PDF cache (pinned hashes: tools/pedagogy/fixtures/official_sources.json)
+tools/pedagogy/source-cache/
+*.part
+
+# Local scratch output (regeneration folders belong outside docs/, preferably outside the repo)
+/out/
+/scratch/
+
+# Secrets and local environment: never commit
+.env
+.env.*
+*.pem
+*.key
+*.p12
+
+# Dependencies (future phases)
+node_modules/

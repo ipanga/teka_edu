@@ -1,0 +1,261 @@
+{
+  "reviewer": "Codex independent supervisor",
+  "date": "2026-10-25",
+  "method": "Independent Python standard-library recomputation from delivered JSON/CSV and Codex source-row/page extraction; no Claude generator or validation modules imported. Check counts denote named verification categories, not per-row tests.",
+  "checks": [
+    {
+      "check": "calendar.complete_contiguous_bounds",
+      "pass": true,
+      "detail": "305 consecutive dates, 2026-09-01 to 2027-07-02 inclusive"
+    },
+    {
+      "check": "calendar.independent_eligible_rule",
+      "pass": true,
+      "detail": {
+        "weekdays": 219,
+        "eligible": 213
+      }
+    },
+    {
+      "check": "calendar.monthly_counts",
+      "pass": true,
+      "detail": {
+        "2026-09": 22,
+        "2026-10": 22,
+        "2026-11": 21,
+        "2026-12": 22,
+        "2027-01": 19,
+        "2027-02": 20,
+        "2027-03": 23,
+        "2027-04": 21,
+        "2027-05": 20,
+        "2027-06": 21,
+        "2027-07": 2
+      }
+    },
+    {
+      "check": "calendar.weekday_holiday_exclusions",
+      "pass": true,
+      "detail": [
+        "2026-12-25",
+        "2027-01-01",
+        "2027-01-04",
+        "2027-04-06",
+        "2027-05-17",
+        "2027-06-30"
+      ]
+    },
+    {
+      "check": "calendar.sunday_previous_saturday",
+      "pass": true,
+      "detail": "January 17 Sunday holiday does not exclude Monday January 18"
+    },
+    {
+      "check": "calendar.metadata_and_exclusion_reasons",
+      "pass": true,
+      "detail": "All dates checked"
+    },
+    {
+      "check": "calendar.ordinary_breaks_continue",
+      "pass": true,
+      "detail": "24 eligible dates during the four ordinary school breaks"
+    },
+    {
+      "check": "calendar.late_start_example",
+      "pass": true,
+      "detail": "39 elapsed dates is an example, not an assigned child entry date"
+    },
+    {
+      "check": "matrix.unique_complete_slots",
+      "pass": true,
+      "detail": "426 slots, 213 exactly for each level"
+    },
+    {
+      "check": "inventory.unique_ids_and_roles",
+      "pass": true,
+      "detail": "123 PS targets + 173 GS targets + 150 GS readiness bridges"
+    },
+    {
+      "check": "inventory.curriculum_independent_source_counts",
+      "pass": true,
+      "detail": {
+        "A4-": 116,
+        "A4+": 139,
+        "A5+": 162
+      }
+    },
+    {
+      "check": "inventory.evar_source_counts",
+      "pass": true,
+      "detail": {
+        "A4-": 7,
+        "A5+": 9,
+        "A4+": 13
+      }
+    },
+    {
+      "check": "inventory.age_level_rules",
+      "pass": true,
+      "detail": "Two terminal from-4 diversity rows are GS targets; no MS programme"
+    },
+    {
+      "check": "inventory.domains_and_required_fields",
+      "pass": true,
+      "detail": "All 446 records, six domains plus EVAR; required learning fields populated"
+    },
+    {
+      "check": "references.independent_curriculum_pages",
+      "pass": true,
+      "detail": {
+        "mapped": 415,
+        "terminal_diversity": 2,
+        "mismatches": []
+      }
+    },
+    {
+      "check": "references.evar_pages",
+      "pass": true,
+      "detail": "All 29 EVAR notions, PDF page convention"
+    },
+    {
+      "check": "references.spans_and_folios",
+      "pass": true,
+      "detail": "Both multi-page objective spans preserved"
+    },
+    {
+      "check": "references.pinned_official_pdf_hashes",
+      "pass": true,
+      "detail": {
+        "fr-curriculum-2026.pdf": "15f244ef5937eaead0a4eb85cb11fceb34cb8a0ac0453ec0a6df5b12006bee8a",
+        "evar.pdf": "7090b6e2cba1009b063a8bac2ab390f63cfc55aa38256b21e3024e897dba9a97",
+        "drc-calendar-2026-2027.pdf": "5c4572fa4f204f3fee336bafdc98a7c701d11a9f887effe8670f3662e7367ccd"
+      }
+    },
+    {
+      "check": "graph.valid_project_references",
+      "pass": true,
+      "detail": "All prerequisite references valid; project identifiers explicit"
+    },
+    {
+      "check": "graph.acyclic",
+      "pass": true,
+      "detail": "Entire 446-record prerequisite graph independently traversed"
+    },
+    {
+      "check": "matrix.valid_level_references",
+      "pass": true,
+      "detail": "Every cell reference and level/date metadata checked"
+    },
+    {
+      "check": "matrix.daily_caps",
+      "pass": true,
+      "detail": {
+        "PS": 6,
+        "GS": 8
+      }
+    },
+    {
+      "check": "coverage.all_targets_focus_revisit_observe",
+      "pass": true,
+      "detail": "All 296 targets have introduction, revisit and at least two observations"
+    },
+    {
+      "check": "coverage.sequence_and_spacing",
+      "pass": true,
+      "detail": "Introduction before revisit before observations; consecutive formal checkpoints at least seven calendar days apart"
+    },
+    {
+      "check": "coverage.three_months",
+      "pass": true,
+      "detail": "Every target spans at least three distinct months"
+    },
+    {
+      "check": "coverage.schedule_json_csv_agreement",
+      "pass": true,
+      "detail": "All dated target arrays agree between JSON and CSV"
+    },
+    {
+      "check": "coverage.prerequisite_order",
+      "pass": true,
+      "detail": "Same-level target prerequisites introduced earlier without stage inversions"
+    },
+    {
+      "check": "coverage.gs_readiness_before_dependents",
+      "pass": true,
+      "detail": "All 150 bridges referenced, scheduled as checks, and checked before first dependent GS focus"
+    },
+    {
+      "check": "coverage.daily_french_and_weekly_maths",
+      "pass": true,
+      "detail": "French routine every date; maths on at least three dates in full weeks and all dates in shorter weeks up to three"
+    },
+    {
+      "check": "coverage.evar_specific_sessions_axes_and_all_notions",
+      "pass": true,
+      "detail": {
+        "PS": [
+          "2026-11-12",
+          "2027-01-28",
+          "2027-05-05"
+        ],
+        "GS": [
+          "2026-11-26",
+          "2027-02-18",
+          "2027-05-14"
+        ]
+      }
+    },
+    {
+      "check": "evidence.context_limits_preserved",
+      "pass": true,
+      "detail": "Aquatic and real-artist objectives require authentic-setting evidence; planned coverage is not child attainment"
+    },
+    {
+      "check": "deliverables.required_files",
+      "pass": true,
+      "detail": "All Phase 1 deliverables exist"
+    },
+    {
+      "check": "scope.no_app_git_or_dependencies",
+      "pass": true,
+      "detail": "Canonical workspace contains documentation only, no Git initialization or app scaffold"
+    },
+    {
+      "check": "scope.kickoff_unchanged",
+      "pass": true,
+      "detail": "Mandatory kickoff file byte-identical"
+    },
+    {
+      "check": "implementer.self_validation_attribution",
+      "pass": true,
+      "detail": "Claude-authored 57/57 self-checks inspected separately from this independent review"
+    }
+  ],
+  "summary": {
+    "checks_total": 35,
+    "checks_passed": 35,
+    "checks_failed": []
+  },
+  "manual_review": {
+    "completed": [
+      "Official objective-column inventory and age-band placement; EVAR notions and objective groups; paraphrase fidelity; all 33 corrected page starts and two multi-page objective spans",
+      "French transition, PS/GS duration arithmetic, safety, context-limited evidence, monthly natural-language acceptance and late-start semantics",
+      "User Phase 1 attachment reread fully by Codex; all binding decisions accounted for; child French baseline and actual start dates remain unknown"
+    ],
+    "correction_history": [
+      "Direct EVAR URL verified by Codex and supplied to Claude; plosive exception and spontaneous-observation language corrected by Claude and textually checked by Codex",
+      "The first independent EVAR session check tested three axes only. Codex corrected that insufficient acceptance criterion after locating the explicit all-notions requirement on EVAR PDF pages 10, 12 and 14. The final independent check requires every age-band notion within the three marked sessions. No owner ruling is required on this explicit source instruction."
+    ],
+    "final_editorial_actions": []
+  },
+  "limitations": [
+    "Planning and source coverage are verified; no child learning outcomes measured and no monthly lesson package authored",
+    "No fresh production audit, application tests, Git operations or deployment in Phase 1",
+    "Two targets have documented 88/89-day touchpoint spans against a soft 90-day preference; both cover at least three months; GS reaches eight integrated tags on fourteen dates within 3/3/2 caps"
+  ],
+  "audited_data_hashes": {
+    "competencies.json": "4d6d52c4dc3a1832103abb8ac86856f6b3269d3954b5c5acad43c0e090c557ac",
+    "COVERAGE_MATRIX_2026_2027.csv": "471dc6be4fdcb0f19bf46bbbc8fe2d56389cb0fcf8fac3951a0f17b8086bf058",
+    "calendar_2026_2027.csv": "832fab4802f16005c83c5910544ab0d84c964643ef53a51eacd3c55e3a3b6651"
+  }
+}

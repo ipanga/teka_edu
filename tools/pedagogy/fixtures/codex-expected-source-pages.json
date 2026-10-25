@@ -1,0 +1,2907 @@
+[
+  {
+    "id": "TK-PS-LNG-VOC-01",
+    "expected_pdf_page": 8,
+    "current_default_pdf_page": 8,
+    "source_leading_text": "Comprendre, mémoriser,",
+    "project_objective_fr": "Comprendre, mémoriser et réemployer les mots des corpus enseignés (deux corpus par période)."
+  },
+  {
+    "id": "TK-PS-LNG-VOC-02",
+    "expected_pdf_page": 8,
+    "current_default_pdf_page": 8,
+    "source_leading_text": "Organiser les mots en",
+    "project_objective_fr": "Organiser les mots en catégories et en réseaux."
+  },
+  {
+    "id": "TK-PS-LNG-SYN-01",
+    "expected_pdf_page": 10,
+    "current_default_pdf_page": 10,
+    "source_leading_text": "Diversifier les pronoms",
+    "project_objective_fr": "Diversifier les pronoms employés."
+  },
+  {
+    "id": "TK-PS-LNG-SYN-02",
+    "expected_pdf_page": 10,
+    "current_default_pdf_page": 10,
+    "source_leading_text": "Construire à l’oral un",
+    "project_objective_fr": "Construire à l'oral un système de temps de plus en plus efficace."
+  },
+  {
+    "id": "TK-PS-LNG-SYN-03",
+    "expected_pdf_page": 10,
+    "current_default_pdf_page": 10,
+    "source_leading_text": "Formuler des énoncés de",
+    "project_objective_fr": "Formuler des énoncés de plus en plus complexes."
+  },
+  {
+    "id": "TK-PS-LNG-PRN-01",
+    "expected_pdf_page": 11,
+    "current_default_pdf_page": 11,
+    "source_leading_text": "Articuler distinctement les couples de",
+    "project_objective_fr": "Articuler distinctement les couples de consonnes proches suivants : t/k, f/s, m/n."
+  },
+  {
+    "id": "TK-PS-LNG-DIS-01",
+    "expected_pdf_page": 12,
+    "current_default_pdf_page": 12,
+    "source_leading_text": "Entrer en communication verbale avec un",
+    "project_objective_fr": "Entrer en communication verbale avec un adulte ou un autre enfant."
+  },
+  {
+    "id": "TK-PS-LNG-DIS-02",
+    "expected_pdf_page": 12,
+    "current_default_pdf_page": 12,
+    "source_leading_text": "Dire ce qu’on fait.",
+    "project_objective_fr": "Dire ce qu'on fait."
+  },
+  {
+    "id": "TK-PS-LNG-DIS-03",
+    "expected_pdf_page": 12,
+    "current_default_pdf_page": 12,
+    "source_leading_text": "Dire ce qu’on a fait et, peu à peu, ce qu’on",
+    "project_objective_fr": "Dire ce qu'on a fait et, peu à peu, ce qu'on va faire."
+  },
+  {
+    "id": "TK-PS-LNG-DIS-04",
+    "expected_pdf_page": 12,
+    "current_default_pdf_page": 12,
+    "source_leading_text": "Prendre part à l’oralisation d’un court texte",
+    "project_objective_fr": "Prendre part à l'oralisation d'un court texte mémorisé."
+  },
+  {
+    "id": "TK-PS-LNG-PHE-01",
+    "expected_pdf_page": 13,
+    "current_default_pdf_page": 13,
+    "source_leading_text": "Identifier les sons de la langue, lors de situations",
+    "project_objective_fr": "Identifier les sons de la langue lors de situations d'écoute proposées par l'adulte."
+  },
+  {
+    "id": "TK-PS-LNG-PHE-02",
+    "expected_pdf_page": 13,
+    "current_default_pdf_page": 13,
+    "source_leading_text": "Identifier un mot donné à l’oral dans une phrase, dans",
+    "project_objective_fr": "Identifier un mot donné à l'oral dans une phrase, dans un texte."
+  },
+  {
+    "id": "TK-PS-LNG-PHM-01",
+    "expected_pdf_page": 13,
+    "current_default_pdf_page": 13,
+    "source_leading_text": "Scander les syllabes d’un mot.",
+    "project_objective_fr": "Scander les syllabes d'un mot."
+  },
+  {
+    "id": "TK-PS-LNG-PHM-02",
+    "expected_pdf_page": 13,
+    "current_default_pdf_page": 13,
+    "source_leading_text": "Dire des comptines courtes comprenant des phonèmes",
+    "project_objective_fr": "Dire des comptines courtes comprenant des phonèmes proches."
+  },
+  {
+    "id": "TK-PS-LNG-LNM-01",
+    "expected_pdf_page": 14,
+    "current_default_pdf_page": 14,
+    "source_leading_text": "Reconnaitre et nommer certaines lettres de son prénom",
+    "project_objective_fr": "Reconnaître et nommer certaines lettres de son prénom écrit en capitales."
+  },
+  {
+    "id": "TK-PS-LNG-DIV-01",
+    "expected_pdf_page": 16,
+    "current_default_pdf_page": 16,
+    "source_leading_text": "Écouter des chants, des comptines, des histoires",
+    "project_objective_fr": "Écouter des chants, des comptines, des histoires connues en version française et en langue étrangère."
+  },
+  {
+    "id": "TK-PS-LNG-SUP-01",
+    "expected_pdf_page": 17,
+    "current_default_pdf_page": 17,
+    "source_leading_text": "Repérer les outils fonctionnels utilisés quotidiennement",
+    "project_objective_fr": "Repérer les outils fonctionnels utilisés quotidiennement (étiquette du prénom, emploi du temps, affiches, etc.)."
+  },
+  {
+    "id": "TK-PS-LNG-SUP-02",
+    "expected_pdf_page": 17,
+    "current_default_pdf_page": 17,
+    "source_leading_text": "Reconnaitre quelques écrits utilisés et produits en classe",
+    "project_objective_fr": "Reconnaître quelques écrits utilisés et produits (comptines, recettes, carnet de lecteur)."
+  },
+  {
+    "id": "TK-PS-LNG-CMP-01",
+    "expected_pdf_page": 17,
+    "current_default_pdf_page": 17,
+    "source_leading_text": "Reconnaitre un personnage, le nommer et le situer dans",
+    "project_objective_fr": "Reconnaître un personnage, le nommer et le situer dans les illustrations."
+  },
+  {
+    "id": "TK-PS-LNG-CMP-02",
+    "expected_pdf_page": 17,
+    "current_default_pdf_page": 17,
+    "source_leading_text": "Comprendre des histoires où l’enchainement des",
+    "project_objective_fr": "Comprendre des histoires dont l'enchaînement des actions se rattache à des expériences connues de la vie quotidienne (le bain, le coucher, etc.)."
+  },
+  {
+    "id": "TK-PS-LNG-GES-01",
+    "expected_pdf_page": 18,
+    "current_default_pdf_page": 18,
+    "source_leading_text": "Participer aux activités de motricité générale, de",
+    "project_objective_fr": "Participer aux activités de motricité générale, de motricité fine et aux exercices de graphisme."
+  },
+  {
+    "id": "TK-PS-LNG-GES-02",
+    "expected_pdf_page": 18,
+    "current_default_pdf_page": 18,
+    "source_leading_text": "Guider son geste par le regard lorsqu’il trace ou écrit ;",
+    "project_objective_fr": "Guider son geste par le regard lorsqu'on trace ou écrit."
+  },
+  {
+    "id": "TK-PS-LNG-GES-03",
+    "expected_pdf_page": 18,
+    "current_default_pdf_page": 18,
+    "source_leading_text": "Prendre des repères spatiaux sur le support utilisé pour",
+    "project_objective_fr": "Prendre des repères spatiaux sur le support utilisé pour tracer."
+  },
+  {
+    "id": "TK-PS-LNG-ORE-01",
+    "expected_pdf_page": 20,
+    "current_default_pdf_page": 20,
+    "source_leading_text": "Percevoir que l’écrit encode l’oral.",
+    "project_objective_fr": "Percevoir que l'écrit encode l'oral."
+  },
+  {
+    "id": "TK-PS-LNG-ORE-02",
+    "expected_pdf_page": 20,
+    "current_default_pdf_page": 20,
+    "source_leading_text": "Utiliser un support écrit connu.",
+    "project_objective_fr": "Utiliser un support écrit connu."
+  },
+  {
+    "id": "TK-PS-LNG-PRE-01",
+    "expected_pdf_page": 20,
+    "current_default_pdf_page": 20,
+    "source_leading_text": "Mimer la posture et les gestes d’écriture de l’adulte lors",
+    "project_objective_fr": "Mimer la posture et les gestes d'écriture de l'adulte lors de la production de traces qui s'apparentent à de l'écriture."
+  },
+  {
+    "id": "TK-PS-LNG-PRE-02",
+    "expected_pdf_page": 20,
+    "current_default_pdf_page": 20,
+    "source_leading_text": "Tracer volontairement des signes abstraits dont on",
+    "project_objective_fr": "Tracer volontairement des signes abstraits dont on comprend qu'il ne s'agit pas de dessins mais de lettres."
+  },
+  {
+    "id": "TK-PS-PHY-DEP-01",
+    "expected_pdf_page": 23,
+    "current_default_pdf_page": 23,
+    "source_leading_text": "Manipuler et lancer des objets avec des intentions",
+    "project_objective_fr": "Manipuler et lancer des objets avec des intentions motrices différentes."
+  },
+  {
+    "id": "TK-PS-PHY-DEP-02",
+    "expected_pdf_page": 23,
+    "current_default_pdf_page": 23,
+    "source_leading_text": "Courir de manière variée et coordonnée.",
+    "project_objective_fr": "Courir de manière variée et coordonnée."
+  },
+  {
+    "id": "TK-PS-PHY-DEP-03",
+    "expected_pdf_page": 23,
+    "current_default_pdf_page": 23,
+    "source_leading_text": "Sauter sans élan un obstacle.",
+    "project_objective_fr": "Sauter sans élan un obstacle."
+  },
+  {
+    "id": "TK-PS-PHY-DEP-04",
+    "expected_pdf_page": 23,
+    "current_default_pdf_page": 23,
+    "source_leading_text": "Se situer dans un espace proche et connu en utilisant",
+    "project_objective_fr": "Se situer dans un espace proche et connu en utilisant des indices présents dans l'environnement."
+  },
+  {
+    "id": "TK-PS-PHY-EQU-01",
+    "expected_pdf_page": 24,
+    "current_default_pdf_page": 24,
+    "source_leading_text": "Développer de nouveaux équilibres par des modes",
+    "project_objective_fr": "Développer de nouveaux équilibres par des modes de déplacement variés."
+  },
+  {
+    "id": "TK-PS-PHY-EQU-02",
+    "expected_pdf_page": 24,
+    "current_default_pdf_page": 24,
+    "source_leading_text": "Développer de nouveaux équilibres dans des",
+    "project_objective_fr": "Développer de nouveaux équilibres dans des environnements de pratique inhabituels et sécurisés."
+  },
+  {
+    "id": "TK-PS-PHY-EXP-01",
+    "expected_pdf_page": 25,
+    "current_default_pdf_page": 25,
+    "source_leading_text": "Découvrir et explorer le mouvement comme vecteur",
+    "project_objective_fr": "Découvrir et explorer le mouvement comme vecteur d'expression."
+  },
+  {
+    "id": "TK-PS-PHY-EXP-02",
+    "expected_pdf_page": 25,
+    "current_default_pdf_page": 25,
+    "source_leading_text": "Oser s’exprimer avec son corps seul et avec les autres",
+    "project_objective_fr": "Oser s'exprimer avec son corps seul et avec les autres en répondant à une consigne simple."
+  },
+  {
+    "id": "TK-PS-PHY-EXP-03",
+    "expected_pdf_page": 25,
+    "current_default_pdf_page": 25,
+    "source_leading_text": "Observer pour produire et reproduire un ou plusieurs",
+    "project_objective_fr": "Observer pour produire et reproduire un ou plusieurs mouvements avec une intention d'expression."
+  },
+  {
+    "id": "TK-PS-PHY-COO-01",
+    "expected_pdf_page": 26,
+    "current_default_pdf_page": 26,
+    "source_leading_text": "Comprendre et s’approprier un rôle dans les formes",
+    "project_objective_fr": "Comprendre et s'approprier un rôle dans les formes de jeu les plus simples."
+  },
+  {
+    "id": "TK-PS-PHY-COO-02",
+    "expected_pdf_page": 26,
+    "current_default_pdf_page": 26,
+    "source_leading_text": "Explorer différents jeux moteurs vécus en",
+    "project_objective_fr": "Explorer différents jeux moteurs vécus en interindividuel ou en collectif."
+  },
+  {
+    "id": "TK-PS-PHY-COO-03",
+    "expected_pdf_page": 26,
+    "current_default_pdf_page": 26,
+    "source_leading_text": "Éprouver le plaisir de jouer dans le respect des autres",
+    "project_objective_fr": "Éprouver le plaisir de jouer dans le respect des autres et des règles communes."
+  },
+  {
+    "id": "TK-PS-ART-DES-01",
+    "expected_pdf_page": 28,
+    "current_default_pdf_page": 28,
+    "source_leading_text": "S’exercer au dessin pour développer son habileté",
+    "project_objective_fr": "S'exercer au dessin pour développer son habileté motrice."
+  },
+  {
+    "id": "TK-PS-ART-DES-02",
+    "expected_pdf_page": 28,
+    "current_default_pdf_page": 28,
+    "source_leading_text": "S’exercer progressivement au dessin avec une",
+    "project_objective_fr": "S'exercer progressivement au dessin avec une intention de représentation."
+  },
+  {
+    "id": "TK-PS-ART-GRA-01",
+    "expected_pdf_page": 29,
+    "current_default_pdf_page": 29,
+    "source_leading_text": "Explorer des gestes et commencer à les associer à",
+    "project_objective_fr": "Explorer des gestes et commencer à les associer à des types de tracés précis."
+  },
+  {
+    "id": "TK-PS-ART-GRA-02",
+    "expected_pdf_page": 29,
+    "current_default_pdf_page": 29,
+    "source_leading_text": "Repérer des motifs graphiques issus de son",
+    "project_objective_fr": "Repérer des motifs graphiques issus de son environnement proche."
+  },
+  {
+    "id": "TK-PS-ART-GRA-03",
+    "expected_pdf_page": 29,
+    "current_default_pdf_page": 29,
+    "source_leading_text": "Découvrir des expressions graphiques dans des",
+    "project_objective_fr": "Découvrir des expressions graphiques dans des œuvres d'art."
+  },
+  {
+    "id": "TK-PS-ART-VOL-01",
+    "expected_pdf_page": 30,
+    "current_default_pdf_page": 30,
+    "source_leading_text": "Explorer l’usage des outils et observer leurs effets sur",
+    "project_objective_fr": "Explorer l'usage des outils et observer leurs effets sur le geste."
+  },
+  {
+    "id": "TK-PS-ART-VOL-02",
+    "expected_pdf_page": 30,
+    "current_default_pdf_page": 30,
+    "source_leading_text": "Utiliser différents médiums et observer leurs effets",
+    "project_objective_fr": "Utiliser différents médiums et observer leurs effets sur les couleurs, les formes et les volumes."
+  },
+  {
+    "id": "TK-PS-ART-VOL-03",
+    "expected_pdf_page": 30,
+    "current_default_pdf_page": 30,
+    "source_leading_text": "Expérimenter la résistance de certains matériaux.",
+    "project_objective_fr": "Expérimenter la résistance de certains matériaux."
+  },
+  {
+    "id": "TK-PS-ART-VOL-04",
+    "expected_pdf_page": 30,
+    "current_default_pdf_page": 30,
+    "source_leading_text": "Réaliser individuellement ou collectivement une",
+    "project_objective_fr": "Réaliser individuellement ou collectivement une production plastique en volume."
+  },
+  {
+    "id": "TK-PS-ART-IMG-01",
+    "expected_pdf_page": 31,
+    "current_default_pdf_page": 31,
+    "source_leading_text": "Apprendre à regarder avec attention et à identifier",
+    "project_objective_fr": "Apprendre à regarder avec attention et à identifier des éléments visuels."
+  },
+  {
+    "id": "TK-PS-ART-IMG-02",
+    "expected_pdf_page": 31,
+    "current_default_pdf_page": 31,
+    "source_leading_text": "Découvrir quelques éléments constitutifs d’une",
+    "project_objective_fr": "Découvrir quelques éléments constitutifs d'une illustration."
+  },
+  {
+    "id": "TK-PS-ART-VOX-01",
+    "expected_pdf_page": 32,
+    "current_default_pdf_page": 32,
+    "source_leading_text": "Dépasser les usages courants de la voix.",
+    "project_objective_fr": "Dépasser les usages courants de la voix."
+  },
+  {
+    "id": "TK-PS-ART-VOX-02",
+    "expected_pdf_page": 32,
+    "current_default_pdf_page": 32,
+    "source_leading_text": "Chanter en se faisant comprendre des autres.",
+    "project_objective_fr": "Chanter en se faisant comprendre des autres."
+  },
+  {
+    "id": "TK-PS-ART-VOX-03",
+    "expected_pdf_page": 32,
+    "current_default_pdf_page": 32,
+    "source_leading_text": "Dire ou chanter au moins cinq comptines.",
+    "project_objective_fr": "Dire ou chanter au moins cinq comptines."
+  },
+  {
+    "id": "TK-PS-ART-INS-01",
+    "expected_pdf_page": 32,
+    "current_default_pdf_page": 32,
+    "source_leading_text": "Explorer les possibilités sonores de son corps,",
+    "project_objective_fr": "Explorer les possibilités sonores de son corps, d'objets et d'instruments."
+  },
+  {
+    "id": "TK-PS-ART-INS-02",
+    "expected_pdf_page": 32,
+    "current_default_pdf_page": 32,
+    "source_leading_text": "Découvrir les possibilités expressives de son corps,",
+    "project_objective_fr": "Découvrir les possibilités expressives de son corps, d'objets et d'instruments."
+  },
+  {
+    "id": "TK-PS-ART-INS-03",
+    "expected_pdf_page": 33,
+    "current_default_pdf_page": 32,
+    "source_leading_text": "Observer et commenter ce que font les camarades",
+    "project_objective_fr": "Observer et commenter ce que font les autres pour produire des sons avec leur corps, des objets et des instruments."
+  },
+  {
+    "id": "TK-PS-ART-ECO-01",
+    "expected_pdf_page": 33,
+    "current_default_pdf_page": 33,
+    "source_leading_text": "Traduire la musique entendue en mouvements.",
+    "project_objective_fr": "Traduire la musique entendue en mouvements."
+  },
+  {
+    "id": "TK-PS-ART-ECO-02",
+    "expected_pdf_page": 33,
+    "current_default_pdf_page": 33,
+    "source_leading_text": "Développer une posture d’écoute.",
+    "project_objective_fr": "Développer une posture d'écoute."
+  },
+  {
+    "id": "TK-PS-ART-PRA-01",
+    "expected_pdf_page": 34,
+    "current_default_pdf_page": 34,
+    "source_leading_text": "Découvrir différentes façons d’exprimer ses",
+    "project_objective_fr": "Découvrir différentes façons d'exprimer ses émotions par le corps."
+  },
+  {
+    "id": "TK-PS-ART-PRA-02",
+    "expected_pdf_page": 34,
+    "current_default_pdf_page": 34,
+    "source_leading_text": "Découvrir des rôles simples.",
+    "project_objective_fr": "Découvrir des rôles simples."
+  },
+  {
+    "id": "TK-PS-ART-PRA-03",
+    "expected_pdf_page": 34,
+    "current_default_pdf_page": 34,
+    "source_leading_text": "Découvrir le jeu dans une mise en scène collective.",
+    "project_objective_fr": "Découvrir le jeu dans une mise en scène collective."
+  },
+  {
+    "id": "TK-PS-ART-SPE-01",
+    "expected_pdf_page": 35,
+    "current_default_pdf_page": 35,
+    "source_leading_text": "Découvrir des œuvres adaptées.",
+    "project_objective_fr": "Découvrir des œuvres adaptées."
+  },
+  {
+    "id": "TK-PS-ART-SPE-02",
+    "expected_pdf_page": 35,
+    "current_default_pdf_page": 35,
+    "source_leading_text": "Découvrir l’espace scénique.",
+    "project_objective_fr": "Découvrir l'espace scénique."
+  },
+  {
+    "id": "TK-PS-MTH-QTY-01",
+    "expected_pdf_page": 38,
+    "current_default_pdf_page": 38,
+    "source_leading_text": "Comprendre qu’une quantité",
+    "project_objective_fr": "Comprendre qu'une quantité d'objets ne dépend ni de la nature de ces objets ni de leur organisation spatiale."
+  },
+  {
+    "id": "TK-PS-MTH-QTY-02",
+    "expected_pdf_page": 38,
+    "current_default_pdf_page": 38,
+    "source_leading_text": "Comprendre que :",
+    "project_objective_fr": "Comprendre que si l'on ajoute un objet à une collection, le nombre qui désigne sa quantité est le suivant dans la suite orale, et que chaque nombre s'obtient en ajoutant un au précédent."
+  },
+  {
+    "id": "TK-PS-MTH-QTY-03",
+    "expected_pdf_page": 38,
+    "current_default_pdf_page": 38,
+    "source_leading_text": "Dénombrer une collection",
+    "project_objective_fr": "Dénombrer une collection d'objets (jusqu'à trois, voire quatre)."
+  },
+  {
+    "id": "TK-PS-MTH-QTY-04",
+    "expected_pdf_page": 38,
+    "current_default_pdf_page": 38,
+    "source_leading_text": "Constituer une collection (jusqu’à",
+    "project_objective_fr": "Constituer une collection d'un cardinal donné (jusqu'à trois, voire quatre objets)."
+  },
+  {
+    "id": "TK-PS-MTH-QTY-05",
+    "expected_pdf_page": 39,
+    "current_default_pdf_page": 38,
+    "source_leading_text": "Comparer des quantités.",
+    "project_objective_fr": "Comparer des quantités."
+  },
+  {
+    "id": "TK-PS-MTH-QTY-06",
+    "expected_pdf_page": 39,
+    "current_default_pdf_page": 38,
+    "source_leading_text": "Composer et décomposer des",
+    "project_objective_fr": "Composer et décomposer des nombres (deux, trois, voire quatre)."
+  },
+  {
+    "id": "TK-PS-MTH-QTY-07",
+    "expected_pdf_page": 39,
+    "current_default_pdf_page": 38,
+    "source_leading_text": "Manipuler et verbaliser des",
+    "project_objective_fr": "Manipuler et verbaliser des compositions et des décompositions de nombres (dans une composition l'ordre ne compte pas ; elles permettent de dénombrer plus efficacement que le comptage un à un)."
+  },
+  {
+    "id": "TK-PS-MTH-QTY-08",
+    "expected_pdf_page": 39,
+    "current_default_pdf_page": 38,
+    "source_leading_text": "Associer une quantité, le nom d’un",
+    "project_objective_fr": "Associer une quantité, le nom d'un nombre et une écriture chiffrée."
+  },
+  {
+    "id": "TK-PS-MTH-QTY-09",
+    "expected_pdf_page": 39,
+    "current_default_pdf_page": 38,
+    "source_leading_text": "Connaitre la comptine numérique de",
+    "project_objective_fr": "Connaître la comptine numérique de un à six."
+  },
+  {
+    "id": "TK-PS-MTH-PRB-01",
+    "expected_pdf_page": 45,
+    "current_default_pdf_page": 45,
+    "source_leading_text": "Recherche du tout ou d’une partie",
+    "project_objective_fr": "Rechercher le tout ou une partie dans un problème de parties-tout."
+  },
+  {
+    "id": "TK-PS-MTH-FRM-01",
+    "expected_pdf_page": 47,
+    "current_default_pdf_page": 47,
+    "source_leading_text": "Reconnaitre, trier et classer des",
+    "project_objective_fr": "Reconnaître, trier et classer des objets selon leur forme."
+  },
+  {
+    "id": "TK-PS-MTH-FRM-02",
+    "expected_pdf_page": 48,
+    "current_default_pdf_page": 47,
+    "source_leading_text": "Percevoir l’invariance de la forme",
+    "project_objective_fr": "Percevoir l'invariance de la forme d'un objet par rapport aux déplacements qu'il subit."
+  },
+  {
+    "id": "TK-PS-MTH-FRM-03",
+    "expected_pdf_page": 48,
+    "current_default_pdf_page": 47,
+    "source_leading_text": "Reproduire des assemblages de",
+    "project_objective_fr": "Reproduire des assemblages de solides ou de formes planes."
+  },
+  {
+    "id": "TK-PS-MTH-GRD-01",
+    "expected_pdf_page": 49,
+    "current_default_pdf_page": 49,
+    "source_leading_text": "Reconnaitre un objet de même",
+    "project_objective_fr": "Reconnaître un objet de même longueur qu'un objet donné."
+  },
+  {
+    "id": "TK-PS-MTH-GRD-02",
+    "expected_pdf_page": 49,
+    "current_default_pdf_page": 49,
+    "source_leading_text": "Comparer des objets selon leur",
+    "project_objective_fr": "Comparer des objets selon leur longueur."
+  },
+  {
+    "id": "TK-PS-MTH-MOT-01",
+    "expected_pdf_page": 50,
+    "current_default_pdf_page": 50,
+    "source_leading_text": "Mémoriser un motif répétitif très",
+    "project_objective_fr": "Mémoriser un motif répétitif très simple."
+  },
+  {
+    "id": "TK-PS-MTH-MOT-02",
+    "expected_pdf_page": 50,
+    "current_default_pdf_page": 50,
+    "source_leading_text": "Reproduire un motif répétitif à",
+    "project_objective_fr": "Reproduire un motif répétitif à l'identique."
+  },
+  {
+    "id": "TK-PS-TSP-TRP-01",
+    "expected_pdf_page": 53,
+    "current_default_pdf_page": 53,
+    "source_leading_text": "Acquérir les premiers repères temporels.",
+    "project_objective_fr": "Acquérir les premiers repères temporels."
+  },
+  {
+    "id": "TK-PS-TSP-TRP-02",
+    "expected_pdf_page": 53,
+    "current_default_pdf_page": 53,
+    "source_leading_text": "Identifier les principaux moments d’une journée.",
+    "project_objective_fr": "Identifier les principaux moments d'une journée."
+  },
+  {
+    "id": "TK-PS-TSP-TRP-03",
+    "expected_pdf_page": 53,
+    "current_default_pdf_page": 53,
+    "source_leading_text": "Connaitre quelques marqueurs temporels.",
+    "project_objective_fr": "Connaître quelques marqueurs temporels."
+  },
+  {
+    "id": "TK-PS-TSP-TRP-04",
+    "expected_pdf_page": 53,
+    "current_default_pdf_page": 53,
+    "source_leading_text": "Aborder la notion de saison à partir de quelques faits",
+    "project_objective_fr": "Aborder la notion de saison à partir de quelques faits observables."
+  },
+  {
+    "id": "TK-PS-TSP-CHR-01",
+    "expected_pdf_page": 54,
+    "current_default_pdf_page": 54,
+    "source_leading_text": "Situer des moments de la journée les uns par",
+    "project_objective_fr": "Situer des moments de la journée les uns par rapport aux autres et commencer à utiliser le présent, le passé composé et le présent à valeur de futur proche."
+  },
+  {
+    "id": "TK-PS-TSP-CHR-02",
+    "expected_pdf_page": 54,
+    "current_default_pdf_page": 54,
+    "source_leading_text": "Ordonner entre eux des moments rituels vécus.",
+    "project_objective_fr": "Ordonner entre eux des moments rituels vécus."
+  },
+  {
+    "id": "TK-PS-TSP-CHR-03",
+    "expected_pdf_page": 54,
+    "current_default_pdf_page": 54,
+    "source_leading_text": "Comprendre et restituer le déroulement",
+    "project_objective_fr": "Comprendre et restituer le déroulement d'évènements quotidiens au sein d'une histoire simple."
+  },
+  {
+    "id": "TK-PS-TSP-CHR-04",
+    "expected_pdf_page": 54,
+    "current_default_pdf_page": 54,
+    "source_leading_text": "Se projeter dans l’action que l’on choisit",
+    "project_objective_fr": "Se projeter dans l'action que l'on choisit d'effectuer."
+  },
+  {
+    "id": "TK-PS-TSP-CHR-05",
+    "expected_pdf_page": 54,
+    "current_default_pdf_page": 54,
+    "source_leading_text": "Commencer à planifier deux activités.",
+    "project_objective_fr": "Commencer à planifier deux activités."
+  },
+  {
+    "id": "TK-PS-TSP-DUR-01",
+    "expected_pdf_page": 55,
+    "current_default_pdf_page": 55,
+    "source_leading_text": "Attendre avant d’obtenir ce que l’on souhaite.",
+    "project_objective_fr": "Attendre avant d'obtenir ce que l'on souhaite."
+  },
+  {
+    "id": "TK-PS-TSP-DUR-02",
+    "expected_pdf_page": 55,
+    "current_default_pdf_page": 55,
+    "source_leading_text": "Repérer le début et la fin d’une activité.",
+    "project_objective_fr": "Repérer le début et la fin d'une activité."
+  },
+  {
+    "id": "TK-PS-TSP-DUR-03",
+    "expected_pdf_page": 55,
+    "current_default_pdf_page": 55,
+    "source_leading_text": "Connaitre quelques mots qui font référence à la",
+    "project_objective_fr": "Connaître quelques mots qui font référence à la durée."
+  },
+  {
+    "id": "TK-PS-TSP-EXS-01",
+    "expected_pdf_page": 56,
+    "current_default_pdf_page": 56,
+    "source_leading_text": "Réaliser des constructions simples à partir de pièces",
+    "project_objective_fr": "Réaliser des constructions simples à partir de pièces solides ou de formes planes."
+  },
+  {
+    "id": "TK-PS-TSP-EXS-02",
+    "expected_pdf_page": 56,
+    "current_default_pdf_page": 56,
+    "source_leading_text": "Orienter un objet ou une forme.",
+    "project_objective_fr": "Orienter un objet ou une forme."
+  },
+  {
+    "id": "TK-PS-TSP-EXS-03",
+    "expected_pdf_page": 56,
+    "current_default_pdf_page": 56,
+    "source_leading_text": "Manipuler des objets volumineux.",
+    "project_objective_fr": "Manipuler des objets volumineux."
+  },
+  {
+    "id": "TK-PS-TSP-EXS-04",
+    "expected_pdf_page": 56,
+    "current_default_pdf_page": 56,
+    "source_leading_text": "Orienter un livre ou un autre support d’écrit.",
+    "project_objective_fr": "Orienter un livre ou un autre support d'écrit."
+  },
+  {
+    "id": "TK-PS-TSP-EXS-05",
+    "expected_pdf_page": 56,
+    "current_default_pdf_page": 56,
+    "source_leading_text": "Réaliser un trajet, un parcours simple dans l’école.",
+    "project_objective_fr": "Réaliser un trajet, un parcours simple dans l'école."
+  },
+  {
+    "id": "TK-PS-TSP-EXS-06",
+    "expected_pdf_page": 56,
+    "current_default_pdf_page": 56,
+    "source_leading_text": "Expérimenter les effets sensoriels de la proximité et",
+    "project_objective_fr": "Expérimenter les effets sensoriels de la proximité et de l'éloignement."
+  },
+  {
+    "id": "TK-PS-TSP-EXS-07",
+    "expected_pdf_page": 56,
+    "current_default_pdf_page": 56,
+    "source_leading_text": "Acquérir les premiers marqueurs qui permettent de",
+    "project_objective_fr": "Acquérir les premiers marqueurs qui permettent de se repérer dans l'espace."
+  },
+  {
+    "id": "TK-PS-TSP-REP-01",
+    "expected_pdf_page": 57,
+    "current_default_pdf_page": 57,
+    "source_leading_text": "Reproduire un parcours simple.",
+    "project_objective_fr": "Reproduire un parcours simple."
+  },
+  {
+    "id": "TK-PS-TSP-REP-02",
+    "expected_pdf_page": 57,
+    "current_default_pdf_page": 57,
+    "source_leading_text": "Restituer un déplacement à l’aide de représentations",
+    "project_objective_fr": "Restituer un déplacement à l'aide de représentations diverses."
+  },
+  {
+    "id": "TK-PS-TSP-ENV-01",
+    "expected_pdf_page": 58,
+    "current_default_pdf_page": 58,
+    "source_leading_text": "Explorer les différents lieux de l’école et leur associer",
+    "project_objective_fr": "Explorer les différents lieux de l'école et leur associer des éléments caractéristiques observés."
+  },
+  {
+    "id": "TK-PS-VIV-ANI-01",
+    "expected_pdf_page": 60,
+    "current_default_pdf_page": 60,
+    "source_leading_text": "Repérer et nommer les caractéristiques",
+    "project_objective_fr": "Repérer et nommer les caractéristiques morphologiques générales des plantes et des animaux observés."
+  },
+  {
+    "id": "TK-PS-VIV-ANI-02",
+    "expected_pdf_page": 60,
+    "current_default_pdf_page": 60,
+    "source_leading_text": "Reconnaitre et nommer le mâle et la femelle, le jeune",
+    "project_objective_fr": "Reconnaître et nommer le mâle et la femelle, le jeune et l'adulte pour plusieurs espèces animales."
+  },
+  {
+    "id": "TK-PS-VIV-ANI-03",
+    "expected_pdf_page": 60,
+    "current_default_pdf_page": 60,
+    "source_leading_text": "Prodiguer des soins nécessaires aux élevages et aux",
+    "project_objective_fr": "Prodiguer des soins nécessaires aux élevages et aux cultures."
+  },
+  {
+    "id": "TK-PS-VIV-COR-01",
+    "expected_pdf_page": 60,
+    "current_default_pdf_page": 60,
+    "source_leading_text": "Nommer et représenter quelques parties du corps",
+    "project_objective_fr": "Nommer et représenter quelques parties du corps humain."
+  },
+  {
+    "id": "TK-PS-VIV-COR-02",
+    "expected_pdf_page": 61,
+    "current_default_pdf_page": 60,
+    "source_leading_text": "Découvrir les sens utilisés lors d’expériences",
+    "project_objective_fr": "Découvrir les sens utilisés lors d'expériences sensorielles variées."
+  },
+  {
+    "id": "TK-PS-VIV-COR-03",
+    "expected_pdf_page": 61,
+    "current_default_pdf_page": 60,
+    "source_leading_text": "Respecter quelques règles d’hygiène de vie, à",
+    "project_objective_fr": "Respecter quelques règles d'hygiène de vie, à l'invitation de l'adulte."
+  },
+  {
+    "id": "TK-PS-VIV-OBJ-01",
+    "expected_pdf_page": 62,
+    "current_default_pdf_page": 62,
+    "source_leading_text": "Reconnaitre et comparer des matériaux usuels à",
+    "project_objective_fr": "Reconnaître et comparer des matériaux usuels à partir de perceptions sensorielles."
+  },
+  {
+    "id": "TK-PS-VIV-OBJ-02",
+    "expected_pdf_page": 62,
+    "current_default_pdf_page": 62,
+    "source_leading_text": "Repérer des transformations de matériaux sous",
+    "project_objective_fr": "Repérer des transformations de matériaux sous l'effet d'actions mécaniques avec les mains ou avec des outils."
+  },
+  {
+    "id": "TK-PS-VIV-OBJ-03",
+    "expected_pdf_page": 62,
+    "current_default_pdf_page": 62,
+    "source_leading_text": "Utiliser des objets, connaitre leur nom et leur",
+    "project_objective_fr": "Utiliser des objets, connaître leur nom et leur fonction."
+  },
+  {
+    "id": "TK-PS-VIV-OBJ-04",
+    "expected_pdf_page": 62,
+    "current_default_pdf_page": 62,
+    "source_leading_text": "Réaliser une construction, fabriquer un objet",
+    "project_objective_fr": "Réaliser une construction, fabriquer un objet librement ou par un guidage pas à pas."
+  },
+  {
+    "id": "TK-PS-VIV-MAT-01",
+    "expected_pdf_page": 63,
+    "current_default_pdf_page": 63,
+    "source_leading_text": "Explorer quelques caractéristiques des solides et",
+    "project_objective_fr": "Explorer quelques caractéristiques des solides et des liquides."
+  },
+  {
+    "id": "TK-PS-VIV-MAT-02",
+    "expected_pdf_page": 63,
+    "current_default_pdf_page": 63,
+    "source_leading_text": "Constater les effets d’un déplacement d’air sur des",
+    "project_objective_fr": "Constater les effets d'un déplacement d'air sur des objets ou sur soi-même."
+  },
+  {
+    "id": "TK-PS-VIV-MAT-03",
+    "expected_pdf_page": 63,
+    "current_default_pdf_page": 63,
+    "source_leading_text": "Réaliser et observer des mélanges.",
+    "project_objective_fr": "Réaliser et observer des mélanges."
+  },
+  {
+    "id": "TK-PS-VIV-MAT-04",
+    "expected_pdf_page": 63,
+    "current_default_pdf_page": 63,
+    "source_leading_text": "Découvrir et observer la fusion et la solidification",
+    "project_objective_fr": "Découvrir et observer la fusion et la solidification de l'eau."
+  },
+  {
+    "id": "TK-GS-LNG-VOC-01",
+    "expected_pdf_page": 9,
+    "current_default_pdf_page": 9,
+    "source_leading_text": "Comprendre, mémoriser,",
+    "project_objective_fr": "Comprendre, mémoriser et réemployer les mots des corpus enseignés (trois corpus par période)."
+  },
+  {
+    "id": "TK-GS-LNG-VOC-02",
+    "expected_pdf_page": 9,
+    "current_default_pdf_page": 9,
+    "source_leading_text": "Organiser les mots en",
+    "project_objective_fr": "Organiser les mots en catégories et en réseaux."
+  },
+  {
+    "id": "TK-GS-LNG-SYN-01",
+    "expected_pdf_page": 10,
+    "current_default_pdf_page": 10,
+    "source_leading_text": "Diversifier les pronoms",
+    "project_objective_fr": "Diversifier les pronoms employés."
+  },
+  {
+    "id": "TK-GS-LNG-SYN-02",
+    "expected_pdf_page": 10,
+    "current_default_pdf_page": 10,
+    "source_leading_text": "Construire à l’oral un système",
+    "project_objective_fr": "Construire à l'oral un système de temps de plus en plus efficace."
+  },
+  {
+    "id": "TK-GS-LNG-SYN-03",
+    "expected_pdf_page": 10,
+    "current_default_pdf_page": 10,
+    "source_leading_text": "Formuler des énoncés de plus",
+    "project_objective_fr": "Formuler des énoncés de plus en plus complexes."
+  },
+  {
+    "id": "TK-GS-LNG-PRN-01",
+    "expected_pdf_page": 11,
+    "current_default_pdf_page": 11,
+    "source_leading_text": "Prononcer correctement les couples de",
+    "project_objective_fr": "Prononcer correctement les couples de consonnes proches suivants : ch/s, ch/j, ch/z."
+  },
+  {
+    "id": "TK-GS-LNG-PRN-02",
+    "expected_pdf_page": 11,
+    "current_default_pdf_page": 11,
+    "source_leading_text": "Prononcer correctement les doubles",
+    "project_objective_fr": "Prononcer correctement les doubles consonnes : br/cr/bl/pl/sl."
+  },
+  {
+    "id": "TK-GS-LNG-DIS-01",
+    "expected_pdf_page": 12,
+    "current_default_pdf_page": 12,
+    "source_leading_text": "Décrire une action ou une activité qui a été",
+    "project_objective_fr": "Décrire une action ou une activité qui a été menée par une autre personne."
+  },
+  {
+    "id": "TK-GS-LNG-DIS-02",
+    "expected_pdf_page": 12,
+    "current_default_pdf_page": 12,
+    "source_leading_text": "Se faire comprendre, par le truchement du",
+    "project_objective_fr": "Se faire comprendre, par le truchement du langage, d'un adulte qui ne connaît rien à la situation évoquée."
+  },
+  {
+    "id": "TK-GS-LNG-DIS-03",
+    "expected_pdf_page": 12,
+    "current_default_pdf_page": 12,
+    "source_leading_text": "Participer à une conversation avec un",
+    "project_objective_fr": "Participer à une conversation avec un adulte ou des pairs et reformuler son propos s'il n'a pas été compris."
+  },
+  {
+    "id": "TK-GS-LNG-DIS-04",
+    "expected_pdf_page": 12,
+    "current_default_pdf_page": 12,
+    "source_leading_text": "Émettre une hypothèse.",
+    "project_objective_fr": "Émettre une hypothèse."
+  },
+  {
+    "id": "TK-GS-LNG-PHE-01",
+    "expected_pdf_page": 14,
+    "current_default_pdf_page": 14,
+    "source_leading_text": "Utiliser les possibilités sonores de la voix.",
+    "project_objective_fr": "Utiliser les possibilités sonores de la voix."
+  },
+  {
+    "id": "TK-GS-LNG-PHE-02",
+    "expected_pdf_page": 14,
+    "current_default_pdf_page": 14,
+    "source_leading_text": "Augmenter sa mémoire auditive et sa capacité de",
+    "project_objective_fr": "Augmenter sa mémoire auditive et sa capacité de concentration."
+  },
+  {
+    "id": "TK-GS-LNG-PHM-01",
+    "expected_pdf_page": 15,
+    "current_default_pdf_page": 15,
+    "source_leading_text": "Supprimer, ajouter, remplacer, inverser, substituer,",
+    "project_objective_fr": "Supprimer, ajouter, remplacer, inverser, substituer, fusionner les syllabes d'un mot."
+  },
+  {
+    "id": "TK-GS-LNG-PHM-02",
+    "expected_pdf_page": 15,
+    "current_default_pdf_page": 15,
+    "source_leading_text": "Repérer et produire des rimes et des assonances.",
+    "project_objective_fr": "Repérer et produire des rimes et des assonances."
+  },
+  {
+    "id": "TK-GS-LNG-PHM-03",
+    "expected_pdf_page": 15,
+    "current_default_pdf_page": 15,
+    "source_leading_text": "Entendre, discriminer, manipuler des phonèmes.",
+    "project_objective_fr": "Entendre, discriminer, manipuler des phonèmes."
+  },
+  {
+    "id": "TK-GS-LNG-LNM-01",
+    "expected_pdf_page": 15,
+    "current_default_pdf_page": 15,
+    "source_leading_text": "Connaitre le nom des lettres de l’alphabet.",
+    "project_objective_fr": "Connaître le nom des lettres de l'alphabet."
+  },
+  {
+    "id": "TK-GS-LNG-LNM-02",
+    "expected_pdf_page": 15,
+    "current_default_pdf_page": 15,
+    "source_leading_text": "Connaitre les différentes graphies d’une même lettre",
+    "project_objective_fr": "Connaître les différentes graphies d'une même lettre (capitale, minuscule script, cursive)."
+  },
+  {
+    "id": "TK-GS-LNG-LNM-03",
+    "expected_pdf_page": 15,
+    "current_default_pdf_page": 15,
+    "source_leading_text": "Distinguer des lettres visuellement proches (b/d, c/e/o,",
+    "project_objective_fr": "Distinguer des lettres visuellement proches (b/d, c/e/o, p/q) grâce à leur écriture cursive et les nommer correctement."
+  },
+  {
+    "id": "TK-GS-LNG-LSN-01",
+    "expected_pdf_page": 15,
+    "current_default_pdf_page": 15,
+    "source_leading_text": "Connaitre le nom des lettres de l’alphabet et leur valeur",
+    "project_objective_fr": "Connaître le nom des lettres de l'alphabet et leur valeur sonore, hormis les occlusives."
+  },
+  {
+    "id": "TK-GS-LNG-LSN-02",
+    "expected_pdf_page": 15,
+    "current_default_pdf_page": 15,
+    "source_leading_text": "Discriminer des mots auditivement proches.",
+    "project_objective_fr": "Discriminer des mots auditivement proches."
+  },
+  {
+    "id": "TK-GS-LNG-SUP-01",
+    "expected_pdf_page": 17,
+    "current_default_pdf_page": 17,
+    "source_leading_text": "Différencier les types d’écrits et associer un écrit à un",
+    "project_objective_fr": "Différencier les types d'écrits et associer un écrit à un projet d'écriture ou de communication."
+  },
+  {
+    "id": "TK-GS-LNG-SUP-02",
+    "expected_pdf_page": 17,
+    "current_default_pdf_page": 17,
+    "source_leading_text": "Repérer et dégager la structure et l’organisation (mise en",
+    "project_objective_fr": "Repérer et dégager la structure et l'organisation (mise en page, typographie) de formes d'écrits fréquemment utilisés (lettre, recette, conte, écrit documentaire, notice de fabrication)."
+  },
+  {
+    "id": "TK-GS-LNG-CMP-01",
+    "expected_pdf_page": 18,
+    "current_default_pdf_page": 18,
+    "source_leading_text": "Construire les caractéristiques des personnages",
+    "project_objective_fr": "Construire les caractéristiques des personnages archétypaux (loup, princesse, ogre, sorcière, renard, fée, etc.)."
+  },
+  {
+    "id": "TK-GS-LNG-CMP-02",
+    "expected_pdf_page": 18,
+    "current_default_pdf_page": 18,
+    "source_leading_text": "Comprendre des histoires où l’enchainement des",
+    "project_objective_fr": "Comprendre des histoires où l'enchaînement des actions est lié au destin de personnages centraux ou secondaires qui évoluent et interagissent, dans des lieux diversifiés."
+  },
+  {
+    "id": "TK-GS-LNG-CMP-03",
+    "expected_pdf_page": 18,
+    "current_default_pdf_page": 18,
+    "source_leading_text": "Comprendre les émotions, les intentions et les",
+    "project_objective_fr": "Comprendre les émotions, les intentions et les sentiments qui animent les personnages."
+  },
+  {
+    "id": "TK-GS-LNG-CMP-04",
+    "expected_pdf_page": 18,
+    "current_default_pdf_page": 18,
+    "source_leading_text": "Établir un lien entre la lecture effectuée et sa propre",
+    "project_objective_fr": "Établir un lien entre la lecture effectuée et sa propre expérience."
+  },
+  {
+    "id": "TK-GS-LNG-GES-01",
+    "expected_pdf_page": 19,
+    "current_default_pdf_page": 19,
+    "source_leading_text": "Tenir correctement son stylo par la pince des doigts et",
+    "project_objective_fr": "Tenir correctement son stylo par la pince des doigts et utiliser de façon coordonnée les quatre articulations (épaule, coude, poignet, doigts)."
+  },
+  {
+    "id": "TK-GS-LNG-GES-02",
+    "expected_pdf_page": 19,
+    "current_default_pdf_page": 19,
+    "source_leading_text": "Travailler la ligature entre deux lettres.",
+    "project_objective_fr": "Travailler la ligature entre deux lettres."
+  },
+  {
+    "id": "TK-GS-LNG-GES-03",
+    "expected_pdf_page": 19,
+    "current_default_pdf_page": 19,
+    "source_leading_text": "Tracer des lettres en écriture cursive, les enchainer.",
+    "project_objective_fr": "Tracer des lettres en écriture cursive et les enchaîner."
+  },
+  {
+    "id": "TK-GS-LNG-ORE-01",
+    "expected_pdf_page": 20,
+    "current_default_pdf_page": 20,
+    "source_leading_text": "Segmenter l’oral en mots, les mots en syllabes, quelques",
+    "project_objective_fr": "Segmenter l'oral en mots, les mots en syllabes, quelques syllabes en phonèmes."
+  },
+  {
+    "id": "TK-GS-LNG-ORE-02",
+    "expected_pdf_page": 20,
+    "current_default_pdf_page": 20,
+    "source_leading_text": "Comprendre que l’écrit encode l’oral et que les sons de",
+    "project_objective_fr": "Comprendre que l'écrit encode l'oral et que les sons de la langue sont codés par des lettres."
+  },
+  {
+    "id": "TK-GS-LNG-ORE-03",
+    "expected_pdf_page": 20,
+    "current_default_pdf_page": 20,
+    "source_leading_text": "Suivre la trace écrite des yeux lors d’une relecture par",
+    "project_objective_fr": "Suivre la trace écrite des yeux lors d'une relecture par l'adulte d'un message produit en dictée à l'adulte."
+  },
+  {
+    "id": "TK-GS-LNG-PRE-01",
+    "expected_pdf_page": 21,
+    "current_default_pdf_page": 21,
+    "source_leading_text": "Mémoriser la graphie d’un mot transparent, en",
+    "project_objective_fr": "Mémoriser la graphie d'un mot transparent en s'appuyant sur la connaissance des lettres et la conscience phonologique, et la retranscrire sur un support."
+  },
+  {
+    "id": "TK-GS-LNG-PRE-02",
+    "expected_pdf_page": 21,
+    "current_default_pdf_page": 21,
+    "source_leading_text": "Réinvestir ses premières connaissances relatives au",
+    "project_objective_fr": "Réinvestir ses premières connaissances relatives au principe alphabétique pour produire un écrit."
+  },
+  {
+    "id": "TK-GS-LNG-PRE-03",
+    "expected_pdf_page": 21,
+    "current_default_pdf_page": 21,
+    "source_leading_text": "Se repérer dans l’alphabet pour retrouver l’écriture",
+    "project_objective_fr": "Se repérer dans l'alphabet pour retrouver l'écriture d'une lettre nécessaire pour produire un écrit."
+  },
+  {
+    "id": "TK-GS-LNG-PRE-04",
+    "expected_pdf_page": 21,
+    "current_default_pdf_page": 21,
+    "source_leading_text": "Mémoriser l’écriture de mots transparents ou de syllabes",
+    "project_objective_fr": "Mémoriser l'écriture de mots transparents ou de syllabes connues pour les réutiliser dans une production d'écrit."
+  },
+  {
+    "id": "TK-GS-LNG-PRE-05",
+    "expected_pdf_page": 21,
+    "current_default_pdf_page": 21,
+    "source_leading_text": "Comprendre qu’il existe une norme pour écrire :",
+    "project_objective_fr": "Comprendre qu'il existe une norme pour écrire : ponctuation, majuscules, mise en page, etc."
+  },
+  {
+    "id": "TK-GS-LNG-PRE-06",
+    "expected_pdf_page": 21,
+    "current_default_pdf_page": 21,
+    "source_leading_text": "Persévérer pour mener la production d’écrit à son",
+    "project_objective_fr": "Persévérer pour mener la production d'écrit à son terme : préparation, énonciation et révision."
+  },
+  {
+    "id": "TK-GS-PHY-DEP-01",
+    "expected_pdf_page": 23,
+    "current_default_pdf_page": 23,
+    "source_leading_text": "Lancer loin et avec précision différents objets.",
+    "project_objective_fr": "Lancer loin et avec précision différents objets."
+  },
+  {
+    "id": "TK-GS-PHY-DEP-02",
+    "expected_pdf_page": 23,
+    "current_default_pdf_page": 23,
+    "source_leading_text": "Courir de plus en plus longtemps sans s’arrêter.",
+    "project_objective_fr": "Courir de plus en plus longtemps sans s'arrêter."
+  },
+  {
+    "id": "TK-GS-PHY-DEP-03",
+    "expected_pdf_page": 23,
+    "current_default_pdf_page": 23,
+    "source_leading_text": "Courir vite et franchir un obstacle sur une distance",
+    "project_objective_fr": "Courir vite et franchir un obstacle sur une distance courte."
+  },
+  {
+    "id": "TK-GS-PHY-DEP-04",
+    "expected_pdf_page": 23,
+    "current_default_pdf_page": 23,
+    "source_leading_text": "Coordonner ses actions et ses déplacements pour",
+    "project_objective_fr": "Coordonner ses actions et ses déplacements pour lancer et pour sauter haut ou loin."
+  },
+  {
+    "id": "TK-GS-PHY-DEP-05",
+    "expected_pdf_page": 23,
+    "current_default_pdf_page": 23,
+    "source_leading_text": "Se situer dans un milieu moins connu grâce à des",
+    "project_objective_fr": "Se situer dans un milieu moins connu grâce à des indices prélevés dans l'environnement."
+  },
+  {
+    "id": "TK-GS-PHY-EQU-01",
+    "expected_pdf_page": 24,
+    "current_default_pdf_page": 24,
+    "source_leading_text": "Construire de nouveaux équilibres par des",
+    "project_objective_fr": "Construire de nouveaux équilibres par des déplacements impliquant une combinaison d'actions."
+  },
+  {
+    "id": "TK-GS-PHY-EQU-02",
+    "expected_pdf_page": 24,
+    "current_default_pdf_page": 24,
+    "source_leading_text": "Explorer le milieu aquatique et développer une",
+    "project_objective_fr": "Explorer le milieu aquatique et développer une nouvelle locomotion dans l'eau."
+  },
+  {
+    "id": "TK-GS-PHY-EQU-03",
+    "expected_pdf_page": 24,
+    "current_default_pdf_page": 24,
+    "source_leading_text": "Respecter les règles de sécurité pour soi et pour les",
+    "project_objective_fr": "Respecter les règles de sécurité pour soi et pour les autres."
+  },
+  {
+    "id": "TK-GS-PHY-EXP-01",
+    "expected_pdf_page": 25,
+    "current_default_pdf_page": 25,
+    "source_leading_text": "Enrichir le geste dansé par de nouvelles",
+    "project_objective_fr": "Enrichir le geste dansé par de nouvelles coordinations motrices, issues également des arts du cirque."
+  },
+  {
+    "id": "TK-GS-PHY-EXP-02",
+    "expected_pdf_page": 25,
+    "current_default_pdf_page": 25,
+    "source_leading_text": "Explorer l’ensemble de l’espace scénique en variant",
+    "project_objective_fr": "Explorer l'ensemble de l'espace scénique en variant les inducteurs (objets, mondes sonores, modes de déplacement, etc.) pour créer des effets."
+  },
+  {
+    "id": "TK-GS-PHY-EXP-03",
+    "expected_pdf_page": 25,
+    "current_default_pdf_page": 25,
+    "source_leading_text": "Danser, seul ou à plusieurs, en créant et en",
+    "project_objective_fr": "Danser, seul ou à plusieurs, en créant et en reproduisant un ou plusieurs gestes et déplacements."
+  },
+  {
+    "id": "TK-GS-PHY-EXP-04",
+    "expected_pdf_page": 25,
+    "current_default_pdf_page": 25,
+    "source_leading_text": "Adopter une posture de spectateur et de spectatrice",
+    "project_objective_fr": "Adopter une posture de spectateur et de spectatrice actifs."
+  },
+  {
+    "id": "TK-GS-PHY-COO-01",
+    "expected_pdf_page": 26,
+    "current_default_pdf_page": 26,
+    "source_leading_text": "Élaborer seul ou à plusieurs des stratégies pour",
+    "project_objective_fr": "Élaborer seul ou à plusieurs des stratégies pour gagner un jeu."
+  },
+  {
+    "id": "TK-GS-PHY-COO-02",
+    "expected_pdf_page": 26,
+    "current_default_pdf_page": 26,
+    "source_leading_text": "Jouer en exerçant des rôles différents : attaquant,",
+    "project_objective_fr": "Jouer en exerçant des rôles différents : attaquant, attaquante, défenseur, défenseuse et arbitre."
+  },
+  {
+    "id": "TK-GS-PHY-COO-03",
+    "expected_pdf_page": 26,
+    "current_default_pdf_page": 26,
+    "source_leading_text": "Éprouver le plaisir de coopérer et de s’opposer dans",
+    "project_objective_fr": "Éprouver le plaisir de coopérer et de s'opposer dans le respect des autres et des règles communes."
+  },
+  {
+    "id": "TK-GS-ART-DES-01",
+    "expected_pdf_page": 28,
+    "current_default_pdf_page": 28,
+    "source_leading_text": "Dessiner pour représenter sur la base d’un modèle.",
+    "project_objective_fr": "Dessiner pour représenter sur la base d'un modèle."
+  },
+  {
+    "id": "TK-GS-ART-DES-02",
+    "expected_pdf_page": 28,
+    "current_default_pdf_page": 28,
+    "source_leading_text": "Dessiner pour représenter un personnage ou un",
+    "project_objective_fr": "Dessiner pour représenter un personnage ou un évènement fictif."
+  },
+  {
+    "id": "TK-GS-ART-DES-03",
+    "expected_pdf_page": 28,
+    "current_default_pdf_page": 28,
+    "source_leading_text": "Participer à la réalisation d’une œuvre collective à",
+    "project_objective_fr": "Participer à la réalisation d'une œuvre collective à partir d'une consigne ou d'un problème à résoudre."
+  },
+  {
+    "id": "TK-GS-ART-DES-04",
+    "expected_pdf_page": 28,
+    "current_default_pdf_page": 28,
+    "source_leading_text": "Utiliser le vocabulaire spécifique au dessin.",
+    "project_objective_fr": "Utiliser le vocabulaire spécifique au dessin."
+  },
+  {
+    "id": "TK-GS-ART-GRA-01",
+    "expected_pdf_page": 29,
+    "current_default_pdf_page": 29,
+    "source_leading_text": "Transformer ou détourner des motifs du répertoire",
+    "project_objective_fr": "Transformer ou détourner des motifs du répertoire pour observer les effets produits."
+  },
+  {
+    "id": "TK-GS-ART-GRA-02",
+    "expected_pdf_page": 29,
+    "current_default_pdf_page": 29,
+    "source_leading_text": "Créer de nouveaux motifs.",
+    "project_objective_fr": "Créer de nouveaux motifs."
+  },
+  {
+    "id": "TK-GS-ART-GRA-03",
+    "expected_pdf_page": 29,
+    "current_default_pdf_page": 29,
+    "source_leading_text": "Réaliser une composition à partir de plusieurs",
+    "project_objective_fr": "Réaliser une composition à partir de plusieurs contraintes."
+  },
+  {
+    "id": "TK-GS-ART-VOL-01",
+    "expected_pdf_page": 30,
+    "current_default_pdf_page": 30,
+    "source_leading_text": "Réaliser des compositions plastiques, seul ou en petit",
+    "project_objective_fr": "Réaliser des compositions plastiques, seul ou en petit groupe, en choisissant et en combinant des matériaux et en réinvestissant des techniques et des procédés."
+  },
+  {
+    "id": "TK-GS-ART-VOL-02",
+    "expected_pdf_page": 30,
+    "current_default_pdf_page": 30,
+    "source_leading_text": "Se familiariser avec différentes formes d’expression",
+    "project_objective_fr": "Se familiariser avec différentes formes d'expression artistique."
+  },
+  {
+    "id": "TK-GS-ART-IMG-01",
+    "expected_pdf_page": 31,
+    "current_default_pdf_page": 31,
+    "source_leading_text": "Différencier des types d’images (portrait, paysage,",
+    "project_objective_fr": "Différencier des types d'images (portrait, paysage, nature morte, etc.)."
+  },
+  {
+    "id": "TK-GS-ART-IMG-02",
+    "expected_pdf_page": 31,
+    "current_default_pdf_page": 31,
+    "source_leading_text": "Identifier et nommer des éléments esthétiques d’une",
+    "project_objective_fr": "Identifier et nommer des éléments esthétiques d'une illustration."
+  },
+  {
+    "id": "TK-GS-ART-VOX-01",
+    "expected_pdf_page": 32,
+    "current_default_pdf_page": 32,
+    "source_leading_text": "Développer et affirmer son inventivité avec sa voix.",
+    "project_objective_fr": "Développer et affirmer son inventivité avec sa voix."
+  },
+  {
+    "id": "TK-GS-ART-VOX-02",
+    "expected_pdf_page": 32,
+    "current_default_pdf_page": 32,
+    "source_leading_text": "Trouver sa place dans un collectif chantant.",
+    "project_objective_fr": "Trouver sa place dans un collectif chantant."
+  },
+  {
+    "id": "TK-GS-ART-VOX-03",
+    "expected_pdf_page": 32,
+    "current_default_pdf_page": 32,
+    "source_leading_text": "Dire ou chanter au moins dix comptines ou chants,",
+    "project_objective_fr": "Dire ou chanter au moins dix comptines ou chants, en réinvestissant ceux appris les années antérieures."
+  },
+  {
+    "id": "TK-GS-ART-INS-01",
+    "expected_pdf_page": 33,
+    "current_default_pdf_page": 33,
+    "source_leading_text": "Explorer le lien entre le son et le geste.",
+    "project_objective_fr": "Explorer le lien entre le son et le geste."
+  },
+  {
+    "id": "TK-GS-ART-INS-02",
+    "expected_pdf_page": 33,
+    "current_default_pdf_page": 33,
+    "source_leading_text": "Créer un paysage sonore en répondant à une",
+    "project_objective_fr": "Créer un paysage sonore en répondant à une consigne simple avec son corps, des objets ou des instruments."
+  },
+  {
+    "id": "TK-GS-ART-INS-03",
+    "expected_pdf_page": 33,
+    "current_default_pdf_page": 33,
+    "source_leading_text": "Créer collectivement une production musicale.",
+    "project_objective_fr": "Créer collectivement une production musicale."
+  },
+  {
+    "id": "TK-GS-ART-ECO-01",
+    "expected_pdf_page": 34,
+    "current_default_pdf_page": 34,
+    "source_leading_text": "Traduire la musique entendue en dessin.",
+    "project_objective_fr": "Traduire la musique entendue en dessin."
+  },
+  {
+    "id": "TK-GS-ART-ECO-02",
+    "expected_pdf_page": 34,
+    "current_default_pdf_page": 34,
+    "source_leading_text": "Écouter une œuvre musicale patrimoniale pour",
+    "project_objective_fr": "Écouter une œuvre musicale patrimoniale pour repérer des éléments musicaux significatifs."
+  },
+  {
+    "id": "TK-GS-ART-ECO-03",
+    "expected_pdf_page": 34,
+    "current_default_pdf_page": 34,
+    "source_leading_text": "Connaitre au moins trois œuvres musicales",
+    "project_objective_fr": "Connaître au moins trois œuvres musicales patrimoniales."
+  },
+  {
+    "id": "TK-GS-ART-PRA-01",
+    "expected_pdf_page": 35,
+    "current_default_pdf_page": 35,
+    "source_leading_text": "Explorer des enchainements d’émotions par le corps",
+    "project_objective_fr": "Explorer des enchaînements d'émotions par le corps et la voix."
+  },
+  {
+    "id": "TK-GS-ART-PRA-02",
+    "expected_pdf_page": 35,
+    "current_default_pdf_page": 35,
+    "source_leading_text": "Explorer des rôles simples.",
+    "project_objective_fr": "Explorer des rôles simples."
+  },
+  {
+    "id": "TK-GS-ART-PRA-03",
+    "expected_pdf_page": 35,
+    "current_default_pdf_page": 35,
+    "source_leading_text": "Explorer le jeu dans une mise en scène collective.",
+    "project_objective_fr": "Explorer le jeu dans une mise en scène collective."
+  },
+  {
+    "id": "TK-GS-ART-SPE-01",
+    "expected_pdf_page": 35,
+    "current_default_pdf_page": 35,
+    "source_leading_text": "Explorer l’espace scénique.",
+    "project_objective_fr": "Explorer l'espace scénique."
+  },
+  {
+    "id": "TK-GS-ART-SPE-02",
+    "expected_pdf_page": 35,
+    "current_default_pdf_page": 35,
+    "source_leading_text": "Explorer des œuvres adaptées.",
+    "project_objective_fr": "Explorer des œuvres adaptées."
+  },
+  {
+    "id": "TK-GS-ART-SPE-03",
+    "expected_pdf_page": 35,
+    "current_default_pdf_page": 35,
+    "source_leading_text": "Rencontrer des artistes et des professionnels.",
+    "project_objective_fr": "Rencontrer des artistes et des professionnels."
+  },
+  {
+    "id": "TK-GS-MTH-QTY-01",
+    "expected_pdf_page": 41,
+    "current_default_pdf_page": 41,
+    "source_leading_text": "Poursuivre la compréhension qu’une",
+    "project_objective_fr": "Poursuivre la compréhension qu'une quantité d'objets ne dépend ni de la nature de ces objets ni de leur organisation spatiale (jusqu'à dix, voire au-delà)."
+  },
+  {
+    "id": "TK-GS-MTH-QTY-02",
+    "expected_pdf_page": 41,
+    "current_default_pdf_page": 41,
+    "source_leading_text": "Poursuivre la compréhension des",
+    "project_objective_fr": "Poursuivre la compréhension que si l'on ajoute un objet à une collection, le nombre qui désigne sa quantité est le suivant, et que chaque nombre s'obtient en ajoutant un au précédent."
+  },
+  {
+    "id": "TK-GS-MTH-QTY-03",
+    "expected_pdf_page": 41,
+    "current_default_pdf_page": 41,
+    "source_leading_text": "Poursuivre les stratégies de parcours",
+    "project_objective_fr": "Poursuivre les stratégies de parcours d'une collection en passant une et une seule fois par chacun de ses éléments."
+  },
+  {
+    "id": "TK-GS-MTH-QTY-04",
+    "expected_pdf_page": 41,
+    "current_default_pdf_page": 41,
+    "source_leading_text": "Dénombrer une collection d’objets",
+    "project_objective_fr": "Dénombrer une collection d'objets (jusqu'à dix, voire au-delà)."
+  },
+  {
+    "id": "TK-GS-MTH-QTY-05",
+    "expected_pdf_page": 41,
+    "current_default_pdf_page": 41,
+    "source_leading_text": "Constituer une collection d’un",
+    "project_objective_fr": "Constituer une collection d'un cardinal donné (jusqu'à dix, voire au-delà)."
+  },
+  {
+    "id": "TK-GS-MTH-QTY-06",
+    "expected_pdf_page": 41,
+    "current_default_pdf_page": 41,
+    "source_leading_text": "Comparer des quantités.",
+    "project_objective_fr": "Comparer des quantités."
+  },
+  {
+    "id": "TK-GS-MTH-QTY-07",
+    "expected_pdf_page": 41,
+    "current_default_pdf_page": 41,
+    "source_leading_text": "Composer et décomposer des",
+    "project_objective_fr": "Composer et décomposer des nombres inférieurs ou égaux à dix, voire au-delà."
+  },
+  {
+    "id": "TK-GS-MTH-QTY-08",
+    "expected_pdf_page": 42,
+    "current_default_pdf_page": 41,
+    "source_leading_text": "Manipuler et verbaliser des",
+    "project_objective_fr": "Manipuler et verbaliser des compositions et des décompositions de nombres (dans une composition, l'ordre ne compte pas)."
+  },
+  {
+    "id": "TK-GS-MTH-QTY-09",
+    "expected_pdf_page": 42,
+    "current_default_pdf_page": 41,
+    "source_leading_text": "Surcompter (c’est-à-dire compter de",
+    "project_objective_fr": "Surcompter (compter de un en un à partir d'un nombre donné)."
+  },
+  {
+    "id": "TK-GS-MTH-QTY-10",
+    "expected_pdf_page": 42,
+    "current_default_pdf_page": 41,
+    "source_leading_text": "Associer une quantité, le nom d’un",
+    "project_objective_fr": "Associer une quantité, le nom d'un nombre et une écriture chiffrée."
+  },
+  {
+    "id": "TK-GS-MTH-QTY-11",
+    "expected_pdf_page": 42,
+    "current_default_pdf_page": 41,
+    "source_leading_text": "Écrire en chiffres les nombres de un",
+    "project_objective_fr": "Écrire en chiffres les nombres de un à dix."
+  },
+  {
+    "id": "TK-GS-MTH-QTY-12",
+    "expected_pdf_page": 42,
+    "current_default_pdf_page": 41,
+    "source_leading_text": "Connaitre et utiliser la comptine",
+    "project_objective_fr": "Connaître et utiliser la comptine numérique jusqu'à trente."
+  },
+  {
+    "id": "TK-GS-MTH-RNG-01",
+    "expected_pdf_page": 43,
+    "current_default_pdf_page": 43,
+    "source_leading_text": "Comprendre la notion de rang d’un",
+    "project_objective_fr": "Comprendre la notion de rang d'un objet."
+  },
+  {
+    "id": "TK-GS-MTH-RNG-02",
+    "expected_pdf_page": 44,
+    "current_default_pdf_page": 43,
+    "source_leading_text": "Déterminer l’effet d’un déplacement",
+    "project_objective_fr": "Déterminer l'effet d'un déplacement sur une position."
+  },
+  {
+    "id": "TK-GS-MTH-RNG-03",
+    "expected_pdf_page": 44,
+    "current_default_pdf_page": 43,
+    "source_leading_text": "Comprendre le lien entre un ajout et",
+    "project_objective_fr": "Comprendre le lien entre un ajout et un avancement et celui entre un retrait et un recul."
+  },
+  {
+    "id": "TK-GS-MTH-RNG-04",
+    "expected_pdf_page": 44,
+    "current_default_pdf_page": 43,
+    "source_leading_text": "Construire la bande numérique",
+    "project_objective_fr": "Construire la bande numérique jusqu'à dix."
+  },
+  {
+    "id": "TK-GS-MTH-PRB-01",
+    "expected_pdf_page": 46,
+    "current_default_pdf_page": 46,
+    "source_leading_text": "Déterminer le tout ou une partie",
+    "project_objective_fr": "Déterminer le tout ou une partie dans un problème de parties-tout (d'abord deux parties, puis éventuellement trois)."
+  },
+  {
+    "id": "TK-GS-MTH-PRB-02",
+    "expected_pdf_page": 46,
+    "current_default_pdf_page": 46,
+    "source_leading_text": "Déterminer la quantité d’objets",
+    "project_objective_fr": "Déterminer la quantité d'objets ayant été ajoutée ou retirée à une collection à partir de ses quantités initiale et finale."
+  },
+  {
+    "id": "TK-GS-MTH-PRB-03",
+    "expected_pdf_page": 46,
+    "current_default_pdf_page": 46,
+    "source_leading_text": "Déterminer la position finale",
+    "project_objective_fr": "Déterminer la position finale (respectivement initiale) à partir de la position initiale (respectivement finale) et d'un déplacement sur une piste du type jeu de l'oie ou sur la bande numérique."
+  },
+  {
+    "id": "TK-GS-MTH-PRB-04",
+    "expected_pdf_page": 46,
+    "current_default_pdf_page": 46,
+    "source_leading_text": "Déterminer le cardinal d’une",
+    "project_objective_fr": "Déterminer le cardinal d'une collection à partir de celui d'une autre collection et de l'écart entre les deux."
+  },
+  {
+    "id": "TK-GS-MTH-PRB-05",
+    "expected_pdf_page": 46,
+    "current_default_pdf_page": 46,
+    "source_leading_text": "Déterminer le tout dans un",
+    "project_objective_fr": "Déterminer le tout dans un problème de groupement d'objets."
+  },
+  {
+    "id": "TK-GS-MTH-PRB-06",
+    "expected_pdf_page": 46,
+    "current_default_pdf_page": 46,
+    "source_leading_text": "Déterminer la valeur d’une part dans",
+    "project_objective_fr": "Déterminer la valeur d'une part dans un problème de partage équitable (avec éventuellement un reste)."
+  },
+  {
+    "id": "TK-GS-MTH-FRM-01",
+    "expected_pdf_page": 48,
+    "current_default_pdf_page": 48,
+    "source_leading_text": "Décrire quelques solides simples :",
+    "project_objective_fr": "Décrire quelques solides simples : cube, pavé, boule, pyramides à base carrée ou triangulaire, cylindre, cône."
+  },
+  {
+    "id": "TK-GS-MTH-FRM-02",
+    "expected_pdf_page": 48,
+    "current_default_pdf_page": 48,
+    "source_leading_text": "Reconnaitre, trier et classer des",
+    "project_objective_fr": "Reconnaître, trier et classer des formes géométriques planes, indépendamment d'autres critères comme la couleur, la taille, l'orientation."
+  },
+  {
+    "id": "TK-GS-MTH-FRM-03",
+    "expected_pdf_page": 48,
+    "current_default_pdf_page": 48,
+    "source_leading_text": "Décrire et nommer quelques figures",
+    "project_objective_fr": "Décrire et nommer quelques figures géométriques simples : carré, rectangle, triangle, disque."
+  },
+  {
+    "id": "TK-GS-MTH-FRM-04",
+    "expected_pdf_page": 48,
+    "current_default_pdf_page": 48,
+    "source_leading_text": "Reproduire des assemblages de",
+    "project_objective_fr": "Reproduire des assemblages de solides (au maximum cinq) et de formes planes (au maximum huit)."
+  },
+  {
+    "id": "TK-GS-MTH-FRM-05",
+    "expected_pdf_page": 48,
+    "current_default_pdf_page": 48,
+    "source_leading_text": "S’approprier la règle comme outil",
+    "project_objective_fr": "S'approprier la règle comme outil de tracé."
+  },
+  {
+    "id": "TK-GS-MTH-GRD-01",
+    "expected_pdf_page": 49,
+    "current_default_pdf_page": 49,
+    "source_leading_text": "Comparer indirectement des",
+    "project_objective_fr": "Comparer indirectement des longueurs d'objets rectilignes."
+  },
+  {
+    "id": "TK-GS-MTH-GRD-02",
+    "expected_pdf_page": 49,
+    "current_default_pdf_page": 49,
+    "source_leading_text": "Ordonner des objets rectilignes",
+    "project_objective_fr": "Ordonner des objets rectilignes selon leur longueur (au maximum cinq)."
+  },
+  {
+    "id": "TK-GS-MTH-GRD-03",
+    "expected_pdf_page": 49,
+    "current_default_pdf_page": 49,
+    "source_leading_text": "Produire un objet rectiligne de",
+    "project_objective_fr": "Produire un objet rectiligne de même longueur qu'un objet donné."
+  },
+  {
+    "id": "TK-GS-MTH-GRD-04",
+    "expected_pdf_page": 49,
+    "current_default_pdf_page": 49,
+    "source_leading_text": "Ordonner les masses de trois objets.",
+    "project_objective_fr": "Ordonner les masses de trois objets et verbaliser les résultats."
+  },
+  {
+    "id": "TK-GS-MTH-GRD-05",
+    "expected_pdf_page": 49,
+    "current_default_pdf_page": 49,
+    "source_leading_text": "Reconnaitre l’égalité de deux masses",
+    "project_objective_fr": "Reconnaître l'égalité de deux masses et verbaliser le résultat."
+  },
+  {
+    "id": "TK-GS-MTH-MOT-01",
+    "expected_pdf_page": 51,
+    "current_default_pdf_page": 51,
+    "source_leading_text": "Repérer et décrire oralement la",
+    "project_objective_fr": "Repérer et décrire oralement la structure d'un motif évolutif (par exemple relevant de la transcription formelle ABAABBAAABBB)."
+  },
+  {
+    "id": "TK-GS-MTH-MOT-02",
+    "expected_pdf_page": 51,
+    "current_default_pdf_page": 51,
+    "source_leading_text": "Identifier la structure d’un motif",
+    "project_objective_fr": "Identifier la structure d'un motif répétitif ou évolutif indépendamment des éléments physiques qui le composent."
+  },
+  {
+    "id": "TK-GS-MTH-MOT-03",
+    "expected_pdf_page": 51,
+    "current_default_pdf_page": 51,
+    "source_leading_text": "Créer des motifs de différentes",
+    "project_objective_fr": "Créer des motifs de différentes natures."
+  },
+  {
+    "id": "TK-GS-TSP-TRP-01",
+    "expected_pdf_page": 54,
+    "current_default_pdf_page": 54,
+    "source_leading_text": "Situer un évènement dans la semaine.",
+    "project_objective_fr": "Situer un évènement dans la semaine."
+  },
+  {
+    "id": "TK-GS-TSP-TRP-02",
+    "expected_pdf_page": 54,
+    "current_default_pdf_page": 54,
+    "source_leading_text": "Continuer à s’approprier les temps conjugués (futur",
+    "project_objective_fr": "Continuer à s'approprier les temps conjugués (futur simple et futur antérieur) et les jours pour situer les évènements dans la semaine et situer un évènement qui va se produire."
+  },
+  {
+    "id": "TK-GS-TSP-TRP-03",
+    "expected_pdf_page": 54,
+    "current_default_pdf_page": 54,
+    "source_leading_text": "Énoncer la date.",
+    "project_objective_fr": "Énoncer la date."
+  },
+  {
+    "id": "TK-GS-TSP-TRP-04",
+    "expected_pdf_page": 54,
+    "current_default_pdf_page": 54,
+    "source_leading_text": "Utiliser des mois qui servent de repères pour se situer",
+    "project_objective_fr": "Utiliser des mois qui servent de repères pour se situer dans l'année."
+  },
+  {
+    "id": "TK-GS-TSP-TRP-05",
+    "expected_pdf_page": 54,
+    "current_default_pdf_page": 54,
+    "source_leading_text": "Nommer la plupart des mois de l’année.",
+    "project_objective_fr": "Nommer la plupart des mois de l'année."
+  },
+  {
+    "id": "TK-GS-TSP-TRP-06",
+    "expected_pdf_page": 54,
+    "current_default_pdf_page": 54,
+    "source_leading_text": "Connaitre les saisons.",
+    "project_objective_fr": "Connaître les saisons."
+  },
+  {
+    "id": "TK-GS-TSP-CHR-01",
+    "expected_pdf_page": 54,
+    "current_default_pdf_page": 54,
+    "source_leading_text": "Repérer les différentes étapes d’un processus ou d’un",
+    "project_objective_fr": "Repérer les différentes étapes d'un processus ou d'un évènement vécu et les ordonner."
+  },
+  {
+    "id": "TK-GS-TSP-CHR-02",
+    "expected_pdf_page": 55,
+    "current_default_pdf_page": 54,
+    "source_leading_text": "Repérer l’antériorité d’une action par rapport à une",
+    "project_objective_fr": "Repérer l'antériorité d'une action par rapport à une autre dans un scénario : imparfait, plus-que-parfait, imparfait du verbe aller à valeur de futur proche dans le passé."
+  },
+  {
+    "id": "TK-GS-TSP-CHR-03",
+    "expected_pdf_page": 55,
+    "current_default_pdf_page": 54,
+    "source_leading_text": "Ordonner des évènements passés les uns par rapport",
+    "project_objective_fr": "Ordonner des évènements passés les uns par rapport aux autres, dans l'année."
+  },
+  {
+    "id": "TK-GS-TSP-CHR-04",
+    "expected_pdf_page": 55,
+    "current_default_pdf_page": 54,
+    "source_leading_text": "Relater des évènements passés ou à venir qui",
+    "project_objective_fr": "Relater des évènements passés ou à venir qui indiquent la succession, l'antériorité, la postériorité et la simultanéité."
+  },
+  {
+    "id": "TK-GS-TSP-DUR-01",
+    "expected_pdf_page": 55,
+    "current_default_pdf_page": 55,
+    "source_leading_text": "Commencer à utiliser les repères donnés par les",
+    "project_objective_fr": "Commencer à utiliser les repères donnés par l'adulte pour organiser son activité dans un temps imparti."
+  },
+  {
+    "id": "TK-GS-TSP-DUR-02",
+    "expected_pdf_page": 55,
+    "current_default_pdf_page": 55,
+    "source_leading_text": "Comparer des durées.",
+    "project_objective_fr": "Comparer des durées."
+  },
+  {
+    "id": "TK-GS-TSP-DUR-03",
+    "expected_pdf_page": 55,
+    "current_default_pdf_page": 55,
+    "source_leading_text": "Comprendre progressivement qu’il existe un temps",
+    "project_objective_fr": "Comprendre progressivement qu'il existe un temps long, un passé très éloigné, des évènements antérieurs à notre propre vie."
+  },
+  {
+    "id": "TK-GS-TSP-EXS-01",
+    "expected_pdf_page": 57,
+    "current_default_pdf_page": 57,
+    "source_leading_text": "Réaliser des assemblages complexes.",
+    "project_objective_fr": "Réaliser des assemblages complexes."
+  },
+  {
+    "id": "TK-GS-TSP-EXS-02",
+    "expected_pdf_page": 57,
+    "current_default_pdf_page": 57,
+    "source_leading_text": "Situer des objets dans un ensemble ordonné.",
+    "project_objective_fr": "Situer des objets dans un ensemble ordonné."
+  },
+  {
+    "id": "TK-GS-TSP-EXS-03",
+    "expected_pdf_page": 57,
+    "current_default_pdf_page": 57,
+    "source_leading_text": "Situer des objets par rapport à soi, construire une",
+    "project_objective_fr": "Situer des objets par rapport à soi, construire une image orientée de son corps."
+  },
+  {
+    "id": "TK-GS-TSP-EXS-04",
+    "expected_pdf_page": 57,
+    "current_default_pdf_page": 57,
+    "source_leading_text": "Réaliser un trajet, un parcours dans un",
+    "project_objective_fr": "Réaliser un trajet, un parcours dans un environnement connu."
+  },
+  {
+    "id": "TK-GS-TSP-EXS-05",
+    "expected_pdf_page": 57,
+    "current_default_pdf_page": 57,
+    "source_leading_text": "Utiliser une page en respectant les normes d’écriture.",
+    "project_objective_fr": "Utiliser une page en respectant les normes d'écriture."
+  },
+  {
+    "id": "TK-GS-TSP-EXS-06",
+    "expected_pdf_page": 57,
+    "current_default_pdf_page": 57,
+    "source_leading_text": "Reconnaitre quelques espaces géographiques sur un",
+    "project_objective_fr": "Reconnaître quelques espaces géographiques sur un planisphère."
+  },
+  {
+    "id": "TK-GS-TSP-EXS-07",
+    "expected_pdf_page": 57,
+    "current_default_pdf_page": 57,
+    "source_leading_text": "Enrichir le lexique relatif à l’espace de mots plus",
+    "project_objective_fr": "Enrichir le lexique relatif à l'espace de mots plus complexes ou désignant un espace plus éloigné."
+  },
+  {
+    "id": "TK-GS-TSP-REP-01",
+    "expected_pdf_page": 58,
+    "current_default_pdf_page": 58,
+    "source_leading_text": "Reproduire un parcours sur une représentation plane.",
+    "project_objective_fr": "Reproduire un parcours sur une représentation plane."
+  },
+  {
+    "id": "TK-GS-TSP-REP-02",
+    "expected_pdf_page": 58,
+    "current_default_pdf_page": 58,
+    "source_leading_text": "Représenter l’environnement proche.",
+    "project_objective_fr": "Représenter l'environnement proche."
+  },
+  {
+    "id": "TK-GS-TSP-REP-03",
+    "expected_pdf_page": 58,
+    "current_default_pdf_page": 58,
+    "source_leading_text": "Restituer oralement un déplacement mémorisé.",
+    "project_objective_fr": "Restituer oralement un déplacement mémorisé."
+  },
+  {
+    "id": "TK-GS-TSP-REP-04",
+    "expected_pdf_page": 58,
+    "current_default_pdf_page": 58,
+    "source_leading_text": "Représenter un déplacement.",
+    "project_objective_fr": "Représenter un déplacement."
+  },
+  {
+    "id": "TK-GS-TSP-REP-05",
+    "expected_pdf_page": 58,
+    "current_default_pdf_page": 58,
+    "source_leading_text": "Représenter la proximité ou l’éloignement d’un sujet.",
+    "project_objective_fr": "Représenter la proximité ou l'éloignement d'un sujet."
+  },
+  {
+    "id": "TK-GS-TSP-REP-06",
+    "expected_pdf_page": 58,
+    "current_default_pdf_page": 58,
+    "source_leading_text": "Représenter divers éléments sur un plan.",
+    "project_objective_fr": "Représenter divers éléments sur un plan."
+  },
+  {
+    "id": "TK-GS-TSP-ENV-01",
+    "expected_pdf_page": 58,
+    "current_default_pdf_page": 58,
+    "source_leading_text": "Reconnaitre les espaces proches de l’école et leurs",
+    "project_objective_fr": "Reconnaître les espaces proches de l'école et leurs usages."
+  },
+  {
+    "id": "TK-GS-TSP-ENV-02",
+    "expected_pdf_page": 58,
+    "current_default_pdf_page": 58,
+    "source_leading_text": "Reconnaitre des espaces moins familiers.",
+    "project_objective_fr": "Reconnaître des espaces moins familiers."
+  },
+  {
+    "id": "TK-GS-TSP-ENV-03",
+    "expected_pdf_page": 58,
+    "current_default_pdf_page": 58,
+    "source_leading_text": "Observer l’habitat proche de l’école.",
+    "project_objective_fr": "Observer l'habitat proche de l'école."
+  },
+  {
+    "id": "TK-GS-VIV-ANI-01",
+    "expected_pdf_page": 60,
+    "current_default_pdf_page": 60,
+    "source_leading_text": "Identifier des éléments morphologiques spécifiques à",
+    "project_objective_fr": "Identifier des éléments morphologiques spécifiques à une espèce végétale ou animale."
+  },
+  {
+    "id": "TK-GS-VIV-ANI-02",
+    "expected_pdf_page": 60,
+    "current_default_pdf_page": 60,
+    "source_leading_text": "Reconnaitre les étapes de la vie d'un animal ou d'une",
+    "project_objective_fr": "Reconnaître les étapes de la vie d'un animal ou d'une plante."
+  },
+  {
+    "id": "TK-GS-VIV-ANI-03",
+    "expected_pdf_page": 60,
+    "current_default_pdf_page": 60,
+    "source_leading_text": "Décrire les besoins essentiels de quelques animaux",
+    "project_objective_fr": "Décrire les besoins essentiels de quelques animaux ou de végétaux."
+  },
+  {
+    "id": "TK-GS-VIV-ANI-04",
+    "expected_pdf_page": 60,
+    "current_default_pdf_page": 60,
+    "source_leading_text": "Contribuer à une action collective favorable à la",
+    "project_objective_fr": "Contribuer à une action collective favorable à la préservation de la biodiversité dans un milieu proche."
+  },
+  {
+    "id": "TK-GS-VIV-COR-01",
+    "expected_pdf_page": 61,
+    "current_default_pdf_page": 61,
+    "source_leading_text": "Identifier et nommer quelques articulations et la",
+    "project_objective_fr": "Identifier et nommer quelques articulations et la segmentation des membres."
+  },
+  {
+    "id": "TK-GS-VIV-COR-02",
+    "expected_pdf_page": 61,
+    "current_default_pdf_page": 61,
+    "source_leading_text": "Se représenter avec un corps articulé en mouvement.",
+    "project_objective_fr": "Se représenter avec un corps articulé en mouvement."
+  },
+  {
+    "id": "TK-GS-VIV-COR-03",
+    "expected_pdf_page": 61,
+    "current_default_pdf_page": 61,
+    "source_leading_text": "Connaitre quelques étapes de la vie d’un enfant",
+    "project_objective_fr": "Connaître quelques étapes de la vie d'un enfant jusqu'à six ans."
+  },
+  {
+    "id": "TK-GS-VIV-OBJ-01",
+    "expected_pdf_page": 62,
+    "current_default_pdf_page": 62,
+    "source_leading_text": "Associer une solution technique à une fonction",
+    "project_objective_fr": "Associer une solution technique à une fonction technique."
+  },
+  {
+    "id": "TK-GS-VIV-OBJ-02",
+    "expected_pdf_page": 62,
+    "current_default_pdf_page": 62,
+    "source_leading_text": "Fabriquer un objet en réponse à un besoin en",
+    "project_objective_fr": "Fabriquer un objet en réponse à un besoin en exploitant des propriétés de matériaux ou des phénomènes physiques (équilibre, magnétisme, perméabilité, opacité ou transparence)."
+  },
+  {
+    "id": "TK-GS-VIV-OBJ-03",
+    "expected_pdf_page": 62,
+    "current_default_pdf_page": 62,
+    "source_leading_text": "Explorer la notion de flottabilité avec des objets",
+    "project_objective_fr": "Explorer la notion de flottabilité avec des objets pleins constitués d'une seule et même matière : plongés dans l'eau, ils flottent tous ou coulent tous."
+  },
+  {
+    "id": "TK-GS-VIV-OBJ-04",
+    "expected_pdf_page": 63,
+    "current_default_pdf_page": 62,
+    "source_leading_text": "Construire, fabriquer, réaliser en suivant une",
+    "project_objective_fr": "Construire, fabriquer, réaliser en suivant une recette ou une fiche technique."
+  },
+  {
+    "id": "TK-GS-VIV-OBJ-05",
+    "expected_pdf_page": 63,
+    "current_default_pdf_page": 62,
+    "source_leading_text": "Élaborer une suite d’instructions pour réaliser une",
+    "project_objective_fr": "Élaborer une suite d'instructions pour réaliser une tâche simple."
+  },
+  {
+    "id": "TK-GS-VIV-OBJ-06",
+    "expected_pdf_page": 63,
+    "current_default_pdf_page": 62,
+    "source_leading_text": "Identifier et prévenir les risques liés à certains",
+    "project_objective_fr": "Identifier et prévenir les risques liés à certains objets."
+  },
+  {
+    "id": "TK-GS-VIV-MAT-01",
+    "expected_pdf_page": 63,
+    "current_default_pdf_page": 63,
+    "source_leading_text": "Identifier et nommer l’état de l’eau dans différentes",
+    "project_objective_fr": "Identifier et nommer l'état de l'eau dans différentes situations."
+  },
+  {
+    "id": "TK-GS-VIV-MAT-02",
+    "expected_pdf_page": 63,
+    "current_default_pdf_page": 63,
+    "source_leading_text": "Identifier la présence de l’air quand il est perceptible",
+    "project_objective_fr": "Identifier la présence de l'air quand il est perceptible par les sens."
+  },
+  {
+    "id": "TK-GS-VIV-MAT-03",
+    "expected_pdf_page": 63,
+    "current_default_pdf_page": 63,
+    "source_leading_text": "Distinguer, parmi quelques solides, ceux qui peuvent",
+    "project_objective_fr": "Distinguer, parmi quelques solides, ceux qui peuvent se dissoudre dans l'eau."
+  },
+  {
+    "id": "TK-GS-VIV-MAT-04",
+    "expected_pdf_page": 63,
+    "current_default_pdf_page": 63,
+    "source_leading_text": "Commencer à agir de manière autonome pour le",
+    "project_objective_fr": "Commencer à agir de manière autonome pour le respect de l'environnement."
+  },
+  {
+    "id": "TK-GS-VIV-MAT-05",
+    "expected_pdf_page": 63,
+    "current_default_pdf_page": 63,
+    "source_leading_text": "Prendre en compte les risques de l’environnement",
+    "project_objective_fr": "Prendre en compte les risques de l'environnement familier."
+  },
+  {
+    "id": "TK-GSB-LNG-VOC-01",
+    "expected_pdf_page": 9,
+    "current_default_pdf_page": 9,
+    "source_leading_text": "Comprendre, mémoriser,",
+    "project_objective_fr": "Comprendre, mémoriser et réemployer les mots des corpus enseignés (deux par période)."
+  },
+  {
+    "id": "TK-GSB-LNG-VOC-02",
+    "expected_pdf_page": 9,
+    "current_default_pdf_page": 9,
+    "source_leading_text": "Organiser les mots en",
+    "project_objective_fr": "Organiser les mots en catégories et en réseaux."
+  },
+  {
+    "id": "TK-GSB-LNG-SYN-01",
+    "expected_pdf_page": 10,
+    "current_default_pdf_page": 10,
+    "source_leading_text": "Diversifier les pronoms",
+    "project_objective_fr": "Diversifier les pronoms employés."
+  },
+  {
+    "id": "TK-GSB-LNG-SYN-02",
+    "expected_pdf_page": 10,
+    "current_default_pdf_page": 10,
+    "source_leading_text": "Construire à l’oral un",
+    "project_objective_fr": "Construire à l'oral un système de temps de plus en plus efficace."
+  },
+  {
+    "id": "TK-GSB-LNG-SYN-03",
+    "expected_pdf_page": 10,
+    "current_default_pdf_page": 10,
+    "source_leading_text": "Formuler des énoncés de",
+    "project_objective_fr": "Formuler des énoncés de plus en plus complexes."
+  },
+  {
+    "id": "TK-GSB-LNG-PRN-01",
+    "expected_pdf_page": 11,
+    "current_default_pdf_page": 11,
+    "source_leading_text": "Distinguer et produire correctement les",
+    "project_objective_fr": "Distinguer et produire correctement les nasales : é/in, a/an, o/on."
+  },
+  {
+    "id": "TK-GSB-LNG-PRN-02",
+    "expected_pdf_page": 11,
+    "current_default_pdf_page": 11,
+    "source_leading_text": "Articuler distinctement les couples de",
+    "project_objective_fr": "Articuler distinctement les couples de consonnes proches : f/v, s/z, p/b, t/d, k/g."
+  },
+  {
+    "id": "TK-GSB-LNG-DIS-01",
+    "expected_pdf_page": 12,
+    "current_default_pdf_page": 12,
+    "source_leading_text": "Dire ce qu’on va faire.",
+    "project_objective_fr": "Dire ce qu'on va faire."
+  },
+  {
+    "id": "TK-GSB-LNG-DIS-02",
+    "expected_pdf_page": 12,
+    "current_default_pdf_page": 12,
+    "source_leading_text": "Dire comment on a fait ou comment on va",
+    "project_objective_fr": "Dire comment on a fait ou comment on va faire."
+  },
+  {
+    "id": "TK-GSB-LNG-DIS-03",
+    "expected_pdf_page": 12,
+    "current_default_pdf_page": 12,
+    "source_leading_text": "Oraliser un court texte mémorisé.",
+    "project_objective_fr": "Oraliser un court texte mémorisé."
+  },
+  {
+    "id": "TK-GSB-LNG-DIS-04",
+    "expected_pdf_page": 12,
+    "current_default_pdf_page": 12,
+    "source_leading_text": "Participer à des échanges en restant dans",
+    "project_objective_fr": "Participer à des échanges en restant dans le propos."
+  },
+  {
+    "id": "TK-GSB-LNG-PHE-01",
+    "expected_pdf_page": 14,
+    "current_default_pdf_page": 14,
+    "source_leading_text": "Utiliser la voix parlée, chantée et les possibilités vocales",
+    "project_objective_fr": "Utiliser la voix parlée, chantée et les possibilités vocales (imitation de sons, onomatopées) afin d'expérimenter différents sons."
+  },
+  {
+    "id": "TK-GSB-LNG-PHE-02",
+    "expected_pdf_page": 14,
+    "current_default_pdf_page": 14,
+    "source_leading_text": "Entendre, discriminer des phonèmes.",
+    "project_objective_fr": "Entendre, discriminer des phonèmes."
+  },
+  {
+    "id": "TK-GSB-LNG-PHM-01",
+    "expected_pdf_page": 14,
+    "current_default_pdf_page": 14,
+    "source_leading_text": "Scander les syllabes d’un mot.",
+    "project_objective_fr": "Scander les syllabes d'un mot."
+  },
+  {
+    "id": "TK-GSB-LNG-PHM-02",
+    "expected_pdf_page": 14,
+    "current_default_pdf_page": 14,
+    "source_leading_text": "Manipuler les syllabes d’un mot (ajout, suppression,",
+    "project_objective_fr": "Manipuler les syllabes d'un mot (ajout, suppression, permutation, répétition, fusion, substitution)."
+  },
+  {
+    "id": "TK-GSB-LNG-PHM-03",
+    "expected_pdf_page": 14,
+    "current_default_pdf_page": 14,
+    "source_leading_text": "Dire des comptines courtes comprenant des phonèmes",
+    "project_objective_fr": "Dire des comptines courtes comprenant des phonèmes proches."
+  },
+  {
+    "id": "TK-GSB-LNG-LNM-01",
+    "expected_pdf_page": 14,
+    "current_default_pdf_page": 14,
+    "source_leading_text": "Nommer les lettres de son prénom et quelques lettres",
+    "project_objective_fr": "Nommer les lettres de son prénom et quelques lettres de mots connus (l'adulte nomme systématiquement les lettres)."
+  },
+  {
+    "id": "TK-GSB-LNG-LNM-02",
+    "expected_pdf_page": 14,
+    "current_default_pdf_page": 14,
+    "source_leading_text": "Connaitre la correspondance entre les lettres scriptes",
+    "project_objective_fr": "Connaître la correspondance entre les lettres scriptes majuscules et minuscules et les lettres cursives minuscules."
+  },
+  {
+    "id": "TK-GSB-LNG-LSN-01",
+    "expected_pdf_page": 14,
+    "current_default_pdf_page": 14,
+    "source_leading_text": "Donner les valeurs sonores de quelques lettres de mots",
+    "project_objective_fr": "Donner les valeurs sonores de quelques lettres de mots simples connus."
+  },
+  {
+    "id": "TK-GSB-LNG-SUP-01",
+    "expected_pdf_page": 17,
+    "current_default_pdf_page": 17,
+    "source_leading_text": "Reconnaitre, nommer et identifier la fonction de",
+    "project_objective_fr": "Reconnaître, nommer et identifier la fonction de différents écrits rencontrés dans la vie courante."
+  },
+  {
+    "id": "TK-GSB-LNG-SUP-02",
+    "expected_pdf_page": 17,
+    "current_default_pdf_page": 17,
+    "source_leading_text": "Prendre conscience de la notion de destinataire et de",
+    "project_objective_fr": "Prendre conscience de la notion de destinataire et de contenu de la requête adressée par un écrit."
+  },
+  {
+    "id": "TK-GSB-LNG-SUP-03",
+    "expected_pdf_page": 17,
+    "current_default_pdf_page": 17,
+    "source_leading_text": "Identifier et utiliser quotidiennement des outils",
+    "project_objective_fr": "Identifier et utiliser quotidiennement des outils fonctionnels pour se repérer, s'organiser, ranger."
+  },
+  {
+    "id": "TK-GSB-LNG-CMP-01",
+    "expected_pdf_page": 17,
+    "current_default_pdf_page": 17,
+    "source_leading_text": "Identifier et décrire le personnage principal et les",
+    "project_objective_fr": "Identifier et décrire le personnage principal et les personnages secondaires."
+  },
+  {
+    "id": "TK-GSB-LNG-CMP-02",
+    "expected_pdf_page": 17,
+    "current_default_pdf_page": 17,
+    "source_leading_text": "Comprendre des histoires dont les actions sont",
+    "project_objective_fr": "Comprendre des histoires dont les actions sont organisées autour d'une structure répétitive (rencontres successives) et commencer à comprendre les informations implicites (émotions, états et sentiments des personnages)."
+  },
+  {
+    "id": "TK-GSB-LNG-GES-01",
+    "expected_pdf_page": 19,
+    "current_default_pdf_page": 19,
+    "source_leading_text": "Adopter une posture adaptée au geste d’écriture.",
+    "project_objective_fr": "Adopter une posture adaptée au geste d'écriture."
+  },
+  {
+    "id": "TK-GSB-LNG-GES-02",
+    "expected_pdf_page": 19,
+    "current_default_pdf_page": 19,
+    "source_leading_text": "Adopter une préhension correcte du stylo et s’entrainer",
+    "project_objective_fr": "Adopter une préhension correcte du stylo et s'entraîner à ne pas le lever en écrivant."
+  },
+  {
+    "id": "TK-GSB-LNG-GES-03",
+    "expected_pdf_page": 19,
+    "current_default_pdf_page": 19,
+    "source_leading_text": "Utiliser de façon coordonnée les quatre articulations qui",
+    "project_objective_fr": "Utiliser de façon coordonnée les quatre articulations qui servent à tenir et guider le crayon (épaule, coude, poignet, doigts)."
+  },
+  {
+    "id": "TK-GSB-LNG-GES-04",
+    "expected_pdf_page": 19,
+    "current_default_pdf_page": 19,
+    "source_leading_text": "Tracer des lettres capitales.",
+    "project_objective_fr": "Tracer des lettres capitales."
+  },
+  {
+    "id": "TK-GSB-LNG-GES-05",
+    "expected_pdf_page": 19,
+    "current_default_pdf_page": 19,
+    "source_leading_text": "S’initier aux tracés de l’écriture cursive.",
+    "project_objective_fr": "S'initier aux tracés de l'écriture cursive."
+  },
+  {
+    "id": "TK-GSB-LNG-ORE-01",
+    "expected_pdf_page": 20,
+    "current_default_pdf_page": 20,
+    "source_leading_text": "Comprendre que lorsque l’adulte lit un même écrit",
+    "project_objective_fr": "Comprendre que lorsque l'adulte lit un même écrit plusieurs fois, ce qu'il lit est toujours identique."
+  },
+  {
+    "id": "TK-GSB-LNG-ORE-02",
+    "expected_pdf_page": 20,
+    "current_default_pdf_page": 20,
+    "source_leading_text": "Comprendre que l’écrit code des sons.",
+    "project_objective_fr": "Comprendre que l'écrit code des sons."
+  },
+  {
+    "id": "TK-GSB-LNG-ORE-03",
+    "expected_pdf_page": 20,
+    "current_default_pdf_page": 20,
+    "source_leading_text": "Proposer au professeur, lors d’une activité de dictée à",
+    "project_objective_fr": "Proposer à l'adulte, lors d'une dictée à l'adulte, le contenu d'un court message, stabiliser un énoncé oral et le mémoriser pour pouvoir ensuite le dicter."
+  },
+  {
+    "id": "TK-GSB-LNG-ORE-04",
+    "expected_pdf_page": 20,
+    "current_default_pdf_page": 20,
+    "source_leading_text": "Comparer la longueur d’un texte écrit et la durée du",
+    "project_objective_fr": "Comparer la longueur d'un texte écrit et la durée du texte entendu."
+  },
+  {
+    "id": "TK-GSB-LNG-ORE-05",
+    "expected_pdf_page": 20,
+    "current_default_pdf_page": 20,
+    "source_leading_text": "Savoir que le sens de la lecture est de gauche à droite et",
+    "project_objective_fr": "Savoir que le sens de la lecture est de gauche à droite et de haut en bas."
+  },
+  {
+    "id": "TK-GSB-LNG-PRE-01",
+    "expected_pdf_page": 20,
+    "current_default_pdf_page": 20,
+    "source_leading_text": "Chercher parmi les outils à sa disposition des modèles",
+    "project_objective_fr": "Chercher parmi les outils à sa disposition des modèles qui seront réutilisés dans un essai d'écriture."
+  },
+  {
+    "id": "TK-GSB-PHY-DEP-01",
+    "expected_pdf_page": 23,
+    "current_default_pdf_page": 23,
+    "source_leading_text": "Lancer loin de manière coordonnée.",
+    "project_objective_fr": "Lancer loin de manière coordonnée."
+  },
+  {
+    "id": "TK-GSB-PHY-DEP-02",
+    "expected_pdf_page": 23,
+    "current_default_pdf_page": 23,
+    "source_leading_text": "Courir vite en ligne droite sur une distance ou une",
+    "project_objective_fr": "Courir vite en ligne droite sur une distance ou une durée courte."
+  },
+  {
+    "id": "TK-GSB-PHY-DEP-03",
+    "expected_pdf_page": 23,
+    "current_default_pdf_page": 23,
+    "source_leading_text": "Sauter sans élan plusieurs obstacles.",
+    "project_objective_fr": "Sauter sans élan plusieurs obstacles."
+  },
+  {
+    "id": "TK-GSB-PHY-DEP-04",
+    "expected_pdf_page": 23,
+    "current_default_pdf_page": 23,
+    "source_leading_text": "Se situer dans un espace élargi et connu grâce à des",
+    "project_objective_fr": "Se situer dans un espace élargi et connu grâce à des indices prélevés dans l'environnement."
+  },
+  {
+    "id": "TK-GSB-PHY-EQU-01",
+    "expected_pdf_page": 24,
+    "current_default_pdf_page": 24,
+    "source_leading_text": "Développer de nouveaux équilibres par des",
+    "project_objective_fr": "Développer de nouveaux équilibres par des déplacements impliquant une perte de repères habituels."
+  },
+  {
+    "id": "TK-GSB-PHY-EQU-02",
+    "expected_pdf_page": 24,
+    "current_default_pdf_page": 24,
+    "source_leading_text": "Comprendre l’intérêt des règles de sécurité dans des",
+    "project_objective_fr": "Comprendre l'intérêt des règles de sécurité dans des activités et environnements inhabituels."
+  },
+  {
+    "id": "TK-GSB-PHY-EXP-01",
+    "expected_pdf_page": 25,
+    "current_default_pdf_page": 25,
+    "source_leading_text": "Découvrir et explorer le geste dansé.",
+    "project_objective_fr": "Découvrir et explorer le geste dansé."
+  },
+  {
+    "id": "TK-GSB-PHY-EXP-02",
+    "expected_pdf_page": 25,
+    "current_default_pdf_page": 25,
+    "source_leading_text": "Découvrir l’espace scénique.",
+    "project_objective_fr": "Découvrir l'espace scénique."
+  },
+  {
+    "id": "TK-GSB-PHY-EXP-03",
+    "expected_pdf_page": 25,
+    "current_default_pdf_page": 25,
+    "source_leading_text": "Développer une posture de spectateur et de",
+    "project_objective_fr": "Développer une posture de spectateur et de spectatrice actifs."
+  },
+  {
+    "id": "TK-GSB-PHY-COO-01",
+    "expected_pdf_page": 26,
+    "current_default_pdf_page": 26,
+    "source_leading_text": "Jouer en coopérant.",
+    "project_objective_fr": "Jouer en coopérant."
+  },
+  {
+    "id": "TK-GSB-PHY-COO-02",
+    "expected_pdf_page": 26,
+    "current_default_pdf_page": 26,
+    "source_leading_text": "Jouer en exerçant des rôles différents : attaquant,",
+    "project_objective_fr": "Jouer en exerçant des rôles différents : attaquant, attaquante et défenseur, défenseuse."
+  },
+  {
+    "id": "TK-GSB-PHY-COO-03",
+    "expected_pdf_page": 26,
+    "current_default_pdf_page": 26,
+    "source_leading_text": "Coopérer dans le respect des autres et des règles",
+    "project_objective_fr": "Coopérer dans le respect des autres et des règles communes."
+  },
+  {
+    "id": "TK-GSB-ART-DES-01",
+    "expected_pdf_page": 28,
+    "current_default_pdf_page": 28,
+    "source_leading_text": "Expérimenter la diversité des outils, des supports, des",
+    "project_objective_fr": "Expérimenter la diversité des outils, des supports, des matériaux et faire des choix."
+  },
+  {
+    "id": "TK-GSB-ART-DES-02",
+    "expected_pdf_page": 28,
+    "current_default_pdf_page": 28,
+    "source_leading_text": "S’exercer au dessin avec une intention de",
+    "project_objective_fr": "S'exercer au dessin avec une intention de représentation."
+  },
+  {
+    "id": "TK-GSB-ART-GRA-01",
+    "expected_pdf_page": 29,
+    "current_default_pdf_page": 29,
+    "source_leading_text": "Exercer et développer sa motricité fine.",
+    "project_objective_fr": "Exercer et développer sa motricité fine."
+  },
+  {
+    "id": "TK-GSB-ART-GRA-02",
+    "expected_pdf_page": 29,
+    "current_default_pdf_page": 29,
+    "source_leading_text": "Repérer des motifs graphiques issus de son",
+    "project_objective_fr": "Repérer des motifs graphiques issus de son environnement."
+  },
+  {
+    "id": "TK-GSB-ART-GRA-03",
+    "expected_pdf_page": 29,
+    "current_default_pdf_page": 29,
+    "source_leading_text": "Reproduire et créer des motifs de plus en plus",
+    "project_objective_fr": "Reproduire et créer des motifs de plus en plus élaborés."
+  },
+  {
+    "id": "TK-GSB-ART-VOL-01",
+    "expected_pdf_page": 30,
+    "current_default_pdf_page": 30,
+    "source_leading_text": "S’approprier les constituants plastiques (couleurs,",
+    "project_objective_fr": "S'approprier les constituants plastiques (couleurs, formes, matières, rythmes, etc.)."
+  },
+  {
+    "id": "TK-GSB-ART-VOL-02",
+    "expected_pdf_page": 30,
+    "current_default_pdf_page": 30,
+    "source_leading_text": "Réaliser une composition en deux ou trois",
+    "project_objective_fr": "Réaliser une composition en deux ou trois dimensions en fonction d'un projet individuel ou collectif."
+  },
+  {
+    "id": "TK-GSB-ART-VOL-03",
+    "expected_pdf_page": 30,
+    "current_default_pdf_page": 30,
+    "source_leading_text": "Découvrir différentes formes d’expression artistique.",
+    "project_objective_fr": "Découvrir différentes formes d'expression artistique."
+  },
+  {
+    "id": "TK-GSB-ART-IMG-01",
+    "expected_pdf_page": 31,
+    "current_default_pdf_page": 31,
+    "source_leading_text": "Différencier une image fixe d’une image animée.",
+    "project_objective_fr": "Différencier une image fixe d'une image animée."
+  },
+  {
+    "id": "TK-GSB-ART-IMG-02",
+    "expected_pdf_page": 31,
+    "current_default_pdf_page": 31,
+    "source_leading_text": "Fabriquer des images à partir d’images existantes.",
+    "project_objective_fr": "Fabriquer des images à partir d'images existantes."
+  },
+  {
+    "id": "TK-GSB-ART-IMG-03",
+    "expected_pdf_page": 31,
+    "current_default_pdf_page": 31,
+    "source_leading_text": "Identifier et nommer des éléments graphiques d’une",
+    "project_objective_fr": "Identifier et nommer des éléments graphiques d'une illustration."
+  },
+  {
+    "id": "TK-GSB-ART-VOX-01",
+    "expected_pdf_page": 32,
+    "current_default_pdf_page": 32,
+    "source_leading_text": "Découvrir et explorer la richesse de sa voix.",
+    "project_objective_fr": "Découvrir et explorer la richesse de sa voix."
+  },
+  {
+    "id": "TK-GSB-ART-VOX-02",
+    "expected_pdf_page": 32,
+    "current_default_pdf_page": 32,
+    "source_leading_text": "Chanter en exprimant une émotion.",
+    "project_objective_fr": "Chanter en exprimant une émotion."
+  },
+  {
+    "id": "TK-GSB-ART-VOX-03",
+    "expected_pdf_page": 32,
+    "current_default_pdf_page": 32,
+    "source_leading_text": "Dire ou chanter au moins huit comptines ou chants,",
+    "project_objective_fr": "Dire ou chanter au moins huit comptines ou chants, en réinvestissant les comptines apprises l'année précédente."
+  },
+  {
+    "id": "TK-GSB-ART-INS-01",
+    "expected_pdf_page": 33,
+    "current_default_pdf_page": 33,
+    "source_leading_text": "Produire des sons à partir de son corps, d’objets et",
+    "project_objective_fr": "Produire des sons à partir de son corps, d'objets et d'instruments."
+  },
+  {
+    "id": "TK-GSB-ART-INS-02",
+    "expected_pdf_page": 33,
+    "current_default_pdf_page": 33,
+    "source_leading_text": "Adapter son geste pour produire un son en fonction",
+    "project_objective_fr": "Adapter son geste pour produire un son en fonction d'une consigne."
+  },
+  {
+    "id": "TK-GSB-ART-INS-03",
+    "expected_pdf_page": 33,
+    "current_default_pdf_page": 33,
+    "source_leading_text": "Reproduire un rythme simple collectivement.",
+    "project_objective_fr": "Reproduire un rythme simple collectivement."
+  },
+  {
+    "id": "TK-GSB-ART-ECO-01",
+    "expected_pdf_page": 33,
+    "current_default_pdf_page": 33,
+    "source_leading_text": "Traduire la musique entendue en mouvements et en",
+    "project_objective_fr": "Traduire la musique entendue en mouvements et en mots."
+  },
+  {
+    "id": "TK-GSB-ART-ECO-02",
+    "expected_pdf_page": 33,
+    "current_default_pdf_page": 33,
+    "source_leading_text": "Exprimer ses émotions après l’écoute d’un extrait",
+    "project_objective_fr": "Exprimer ses émotions après l'écoute d'un extrait musical."
+  },
+  {
+    "id": "TK-GSB-ART-ECO-03",
+    "expected_pdf_page": 33,
+    "current_default_pdf_page": 33,
+    "source_leading_text": "Découvrir au moins deux œuvres musicales",
+    "project_objective_fr": "Découvrir au moins deux œuvres musicales patrimoniales."
+  },
+  {
+    "id": "TK-GSB-ART-PRA-01",
+    "expected_pdf_page": 34,
+    "current_default_pdf_page": 34,
+    "source_leading_text": "Se familiariser avec l’expression des émotions par le",
+    "project_objective_fr": "Se familiariser avec l'expression des émotions par le corps et la voix."
+  },
+  {
+    "id": "TK-GSB-ART-PRA-02",
+    "expected_pdf_page": 34,
+    "current_default_pdf_page": 34,
+    "source_leading_text": "Se familiariser avec des rôles simples.",
+    "project_objective_fr": "Se familiariser avec des rôles simples."
+  },
+  {
+    "id": "TK-GSB-ART-PRA-03",
+    "expected_pdf_page": 34,
+    "current_default_pdf_page": 34,
+    "source_leading_text": "Se familiariser avec le jeu dans une mise en scène",
+    "project_objective_fr": "Se familiariser avec le jeu dans une mise en scène collective."
+  },
+  {
+    "id": "TK-GSB-ART-SPE-01",
+    "expected_pdf_page": 35,
+    "current_default_pdf_page": 35,
+    "source_leading_text": "Se familiariser avec l’espace scénique.",
+    "project_objective_fr": "Se familiariser avec l'espace scénique."
+  },
+  {
+    "id": "TK-GSB-ART-SPE-02",
+    "expected_pdf_page": 35,
+    "current_default_pdf_page": 35,
+    "source_leading_text": "Se familiariser avec des œuvres adaptées.",
+    "project_objective_fr": "Se familiariser avec des œuvres adaptées."
+  },
+  {
+    "id": "TK-GSB-ART-SPE-03",
+    "expected_pdf_page": 35,
+    "current_default_pdf_page": 35,
+    "source_leading_text": "Rencontrer des artistes.",
+    "project_objective_fr": "Rencontrer des artistes."
+  },
+  {
+    "id": "TK-GSB-MTH-QTY-01",
+    "expected_pdf_page": 39,
+    "current_default_pdf_page": 39,
+    "source_leading_text": "Poursuivre la compréhension qu’une",
+    "project_objective_fr": "Poursuivre la compréhension qu'une quantité d'objets ne dépend ni de leur nature ni de leur organisation spatiale."
+  },
+  {
+    "id": "TK-GSB-MTH-QTY-02",
+    "expected_pdf_page": 39,
+    "current_default_pdf_page": 39,
+    "source_leading_text": "Poursuivre la compréhension des",
+    "project_objective_fr": "Poursuivre la compréhension : si on ajoute un objet, le nombre est le suivant ; chaque nombre s'obtient en ajoutant un au précédent."
+  },
+  {
+    "id": "TK-GSB-MTH-QTY-03",
+    "expected_pdf_page": 39,
+    "current_default_pdf_page": 39,
+    "source_leading_text": "Parcourir une collection en passant",
+    "project_objective_fr": "Parcourir une collection en passant une et une seule fois par chacun de ses éléments."
+  },
+  {
+    "id": "TK-GSB-MTH-QTY-04",
+    "expected_pdf_page": 40,
+    "current_default_pdf_page": 39,
+    "source_leading_text": "Dénombrer une collection d’objets",
+    "project_objective_fr": "Dénombrer une collection d'objets (jusqu'à six)."
+  },
+  {
+    "id": "TK-GSB-MTH-QTY-05",
+    "expected_pdf_page": 40,
+    "current_default_pdf_page": 39,
+    "source_leading_text": "Constituer une collection d’un",
+    "project_objective_fr": "Constituer une collection d'un cardinal donné (jusqu'à six objets)."
+  },
+  {
+    "id": "TK-GSB-MTH-QTY-06",
+    "expected_pdf_page": 40,
+    "current_default_pdf_page": 39,
+    "source_leading_text": "Comparer des quantités.",
+    "project_objective_fr": "Comparer des quantités."
+  },
+  {
+    "id": "TK-GSB-MTH-QTY-07",
+    "expected_pdf_page": 40,
+    "current_default_pdf_page": 39,
+    "source_leading_text": "Composer et décomposer des",
+    "project_objective_fr": "Composer et décomposer des nombres inférieurs ou égaux à six."
+  },
+  {
+    "id": "TK-GSB-MTH-QTY-08",
+    "expected_pdf_page": 40,
+    "current_default_pdf_page": 39,
+    "source_leading_text": "Manipuler et verbaliser des",
+    "project_objective_fr": "Manipuler et verbaliser des compositions et des décompositions de nombres."
+  },
+  {
+    "id": "TK-GSB-MTH-QTY-09",
+    "expected_pdf_page": 40,
+    "current_default_pdf_page": 39,
+    "source_leading_text": "Associer une quantité, le nom d’un",
+    "project_objective_fr": "Associer une quantité, le nom d'un nombre et une écriture chiffrée."
+  },
+  {
+    "id": "TK-GSB-MTH-QTY-10",
+    "expected_pdf_page": 40,
+    "current_default_pdf_page": 39,
+    "source_leading_text": "Écrire en chiffres les nombres de un",
+    "project_objective_fr": "Écrire en chiffres les nombres de un à six."
+  },
+  {
+    "id": "TK-GSB-MTH-QTY-11",
+    "expected_pdf_page": 40,
+    "current_default_pdf_page": 39,
+    "source_leading_text": "Connaitre la comptine numérique de",
+    "project_objective_fr": "Connaître la comptine numérique de un à douze."
+  },
+  {
+    "id": "TK-GSB-MTH-RNG-01",
+    "expected_pdf_page": 43,
+    "current_default_pdf_page": 43,
+    "source_leading_text": "Comprendre la notion de rang.",
+    "project_objective_fr": "Comprendre la notion de rang."
+  },
+  {
+    "id": "TK-GSB-MTH-RNG-02",
+    "expected_pdf_page": 43,
+    "current_default_pdf_page": 43,
+    "source_leading_text": "Déterminer l’effet d’un déplacement",
+    "project_objective_fr": "Déterminer l'effet d'un déplacement sur une position."
+  },
+  {
+    "id": "TK-GSB-MTH-RNG-03",
+    "expected_pdf_page": 43,
+    "current_default_pdf_page": 43,
+    "source_leading_text": "Se familiariser avec le début de la",
+    "project_objective_fr": "Se familiariser avec le début de la bande numérique."
+  },
+  {
+    "id": "TK-GSB-MTH-PRB-01",
+    "expected_pdf_page": 45,
+    "current_default_pdf_page": 45,
+    "source_leading_text": "Rechercher le tout ou une partie",
+    "project_objective_fr": "Rechercher le tout ou une partie dans un problème de parties-tout."
+  },
+  {
+    "id": "TK-GSB-MTH-PRB-02",
+    "expected_pdf_page": 45,
+    "current_default_pdf_page": 45,
+    "source_leading_text": "Trouver une position finale à partir",
+    "project_objective_fr": "Trouver une position finale à partir d'une position initiale et d'un déplacement sur une piste du type jeu de l'oie ou sur la bande numérique."
+  },
+  {
+    "id": "TK-GSB-MTH-PRB-03",
+    "expected_pdf_page": 45,
+    "current_default_pdf_page": 45,
+    "source_leading_text": "Rechercher le tout dans un",
+    "project_objective_fr": "Rechercher le tout dans un problème de groupements."
+  },
+  {
+    "id": "TK-GSB-MTH-PRB-04",
+    "expected_pdf_page": 45,
+    "current_default_pdf_page": 45,
+    "source_leading_text": "Rechercher la valeur d’une part dans",
+    "project_objective_fr": "Rechercher la valeur d'une part dans un problème de partage équitable."
+  },
+  {
+    "id": "TK-GSB-MTH-FRM-01",
+    "expected_pdf_page": 48,
+    "current_default_pdf_page": 48,
+    "source_leading_text": "Reconnaitre et classer des solides",
+    "project_objective_fr": "Reconnaître et classer des solides (cube, boule, pyramide à base carrée, cylindre) et des formes géométriques planes (triangle, carré, disque)."
+  },
+  {
+    "id": "TK-GSB-MTH-FRM-02",
+    "expected_pdf_page": 48,
+    "current_default_pdf_page": 48,
+    "source_leading_text": "Reproduire des assemblages de",
+    "project_objective_fr": "Reproduire des assemblages de solides ou de formes planes (au maximum cinq)."
+  },
+  {
+    "id": "TK-GSB-MTH-GRD-01",
+    "expected_pdf_page": 49,
+    "current_default_pdf_page": 49,
+    "source_leading_text": "Comparer directement des",
+    "project_objective_fr": "Comparer directement des longueurs d'objets rectilignes et verbaliser le résultat."
+  },
+  {
+    "id": "TK-GSB-MTH-GRD-02",
+    "expected_pdf_page": 49,
+    "current_default_pdf_page": 49,
+    "source_leading_text": "Classer des objets rectilignes selon",
+    "project_objective_fr": "Classer des objets rectilignes selon leur longueur."
+  },
+  {
+    "id": "TK-GSB-MTH-GRD-03",
+    "expected_pdf_page": 49,
+    "current_default_pdf_page": 49,
+    "source_leading_text": "Ordonner des objets rectilignes",
+    "project_objective_fr": "Ordonner des objets rectilignes selon leur longueur et verbaliser le résultat."
+  },
+  {
+    "id": "TK-GSB-MTH-GRD-04",
+    "expected_pdf_page": 49,
+    "current_default_pdf_page": 49,
+    "source_leading_text": "Comparer les masses de deux objets.",
+    "project_objective_fr": "Comparer les masses de deux objets."
+  },
+  {
+    "id": "TK-GSB-MTH-MOT-01",
+    "expected_pdf_page": 51,
+    "current_default_pdf_page": 51,
+    "source_leading_text": "Mémoriser un motif répétitif simple.",
+    "project_objective_fr": "Mémoriser un motif répétitif simple."
+  },
+  {
+    "id": "TK-GSB-MTH-MOT-02",
+    "expected_pdf_page": 51,
+    "current_default_pdf_page": 51,
+    "source_leading_text": "Reconnaitre un motif répétitif à ses",
+    "project_objective_fr": "Reconnaître un motif répétitif à ses régularités."
+  },
+  {
+    "id": "TK-GSB-MTH-MOT-03",
+    "expected_pdf_page": 51,
+    "current_default_pdf_page": 51,
+    "source_leading_text": "Décrire oralement des motifs",
+    "project_objective_fr": "Décrire oralement des motifs répétitifs simples de différentes natures, sans nécessairement recourir au vocabulaire spécialisé."
+  },
+  {
+    "id": "TK-GSB-MTH-MOT-04",
+    "expected_pdf_page": 51,
+    "current_default_pdf_page": 51,
+    "source_leading_text": "Prolonger l’amorce d’un motif",
+    "project_objective_fr": "Prolonger l'amorce d'un motif répétitif et verbaliser la règle de prolongement utilisée."
+  },
+  {
+    "id": "TK-GSB-TSP-TRP-01",
+    "expected_pdf_page": 53,
+    "current_default_pdf_page": 53,
+    "source_leading_text": "Énoncer le moment de la journée où l’on se situe.",
+    "project_objective_fr": "Énoncer le moment de la journée où l'on se situe."
+  },
+  {
+    "id": "TK-GSB-TSP-TRP-02",
+    "expected_pdf_page": 53,
+    "current_default_pdf_page": 53,
+    "source_leading_text": "Établir des jours qui servent de repères dans la",
+    "project_objective_fr": "Établir des jours qui servent de repères dans la semaine."
+  },
+  {
+    "id": "TK-GSB-TSP-TRP-03",
+    "expected_pdf_page": 53,
+    "current_default_pdf_page": 53,
+    "source_leading_text": "Savoir que la semaine est une suite de sept jours.",
+    "project_objective_fr": "Savoir que la semaine est une suite de sept jours."
+  },
+  {
+    "id": "TK-GSB-TSP-TRP-04",
+    "expected_pdf_page": 53,
+    "current_default_pdf_page": 53,
+    "source_leading_text": "Employer le présent, le futur, le passé composé et",
+    "project_objective_fr": "Employer le présent, le futur, le passé composé et commencer éventuellement à employer l'imparfait pour évoquer des évènements et les resituer dans le temps."
+  },
+  {
+    "id": "TK-GSB-TSP-TRP-05",
+    "expected_pdf_page": 54,
+    "current_default_pdf_page": 53,
+    "source_leading_text": "Approfondir la notion de saison par des observations",
+    "project_objective_fr": "Approfondir la notion de saison par des observations sur la végétation et le climat."
+  },
+  {
+    "id": "TK-GSB-TSP-CHR-01",
+    "expected_pdf_page": 54,
+    "current_default_pdf_page": 54,
+    "source_leading_text": "Restituer la chronologie des actions majeures d’une",
+    "project_objective_fr": "Restituer la chronologie des actions majeures d'une histoire simple."
+  },
+  {
+    "id": "TK-GSB-TSP-CHR-02",
+    "expected_pdf_page": 54,
+    "current_default_pdf_page": 54,
+    "source_leading_text": "Relater et expliquer une action, une procédure en",
+    "project_objective_fr": "Relater et expliquer une action, une procédure en utilisant de premiers connecteurs structurants afin d'inscrire les activités récurrentes de la vie quotidienne dans le temps."
+  },
+  {
+    "id": "TK-GSB-TSP-DUR-01",
+    "expected_pdf_page": 55,
+    "current_default_pdf_page": 55,
+    "source_leading_text": "Percevoir que certaines durées sont stables.",
+    "project_objective_fr": "Percevoir que certaines durées sont stables."
+  },
+  {
+    "id": "TK-GSB-TSP-DUR-02",
+    "expected_pdf_page": 55,
+    "current_default_pdf_page": 55,
+    "source_leading_text": "Enrichir le répertoire de mots qui font référence à la",
+    "project_objective_fr": "Enrichir le répertoire de mots qui font référence à la durée."
+  },
+  {
+    "id": "TK-GSB-TSP-EXS-01",
+    "expected_pdf_page": 56,
+    "current_default_pdf_page": 56,
+    "source_leading_text": "Réaliser des constructions de pièces solides ou de",
+    "project_objective_fr": "Réaliser des constructions de pièces solides ou de formes planes à partir d'une contrainte."
+  },
+  {
+    "id": "TK-GSB-TSP-EXS-02",
+    "expected_pdf_page": 56,
+    "current_default_pdf_page": 56,
+    "source_leading_text": "Situer des objets entre eux.",
+    "project_objective_fr": "Situer des objets entre eux."
+  },
+  {
+    "id": "TK-GSB-TSP-EXS-03",
+    "expected_pdf_page": 56,
+    "current_default_pdf_page": 56,
+    "source_leading_text": "Situer des objets par rapport à soi, différencier la",
+    "project_objective_fr": "Situer des objets par rapport à soi, différencier la proximité de l'éloignement."
+  },
+  {
+    "id": "TK-GSB-TSP-EXS-04",
+    "expected_pdf_page": 56,
+    "current_default_pdf_page": 56,
+    "source_leading_text": "Orienter et utiliser correctement une feuille de",
+    "project_objective_fr": "Orienter et utiliser correctement une feuille de papier."
+  },
+  {
+    "id": "TK-GSB-TSP-EXS-05",
+    "expected_pdf_page": 56,
+    "current_default_pdf_page": 56,
+    "source_leading_text": "Se situer par rapport aux autres.",
+    "project_objective_fr": "Se situer par rapport aux autres."
+  },
+  {
+    "id": "TK-GSB-TSP-EXS-06",
+    "expected_pdf_page": 56,
+    "current_default_pdf_page": 56,
+    "source_leading_text": "Employer les marqueurs spatiaux précédemment",
+    "project_objective_fr": "Employer les marqueurs spatiaux précédemment acquis et en acquérir de nouveaux."
+  },
+  {
+    "id": "TK-GSB-TSP-REP-01",
+    "expected_pdf_page": 57,
+    "current_default_pdf_page": 57,
+    "source_leading_text": "Représenter un espace connu.",
+    "project_objective_fr": "Représenter un espace connu."
+  },
+  {
+    "id": "TK-GSB-TSP-REP-02",
+    "expected_pdf_page": 57,
+    "current_default_pdf_page": 57,
+    "source_leading_text": "Restituer oralement un déplacement à partir d’une",
+    "project_objective_fr": "Restituer oralement un déplacement à partir d'une représentation."
+  },
+  {
+    "id": "TK-GSB-TSP-REP-03",
+    "expected_pdf_page": 57,
+    "current_default_pdf_page": 57,
+    "source_leading_text": "Représenter un déplacement.",
+    "project_objective_fr": "Représenter un déplacement."
+  },
+  {
+    "id": "TK-GSB-TSP-REP-04",
+    "expected_pdf_page": 57,
+    "current_default_pdf_page": 57,
+    "source_leading_text": "Composer et représenter divers éléments.",
+    "project_objective_fr": "Composer et représenter divers éléments."
+  },
+  {
+    "id": "TK-GSB-TSP-ENV-01",
+    "expected_pdf_page": 58,
+    "current_default_pdf_page": 58,
+    "source_leading_text": "Caractériser l’environnement extérieur proche de",
+    "project_objective_fr": "Caractériser l'environnement extérieur proche."
+  },
+  {
+    "id": "TK-GSB-TSP-ENV-02",
+    "expected_pdf_page": 58,
+    "current_default_pdf_page": 58,
+    "source_leading_text": "Découvrir des espaces moins familiers.",
+    "project_objective_fr": "Découvrir des espaces moins familiers."
+  },
+  {
+    "id": "TK-GSB-VIV-ANI-01",
+    "expected_pdf_page": 60,
+    "current_default_pdf_page": 60,
+    "source_leading_text": "Reconnaitre une ou plusieurs étapes d’un cycle de vie",
+    "project_objective_fr": "Reconnaître une ou plusieurs étapes d'un cycle de vie à partir de l'observation d'animaux et de plantes."
+  },
+  {
+    "id": "TK-GSB-VIV-ANI-02",
+    "expected_pdf_page": 60,
+    "current_default_pdf_page": 60,
+    "source_leading_text": "Identifier et décrire les besoins essentiels de",
+    "project_objective_fr": "Identifier et décrire les besoins essentiels de quelques animaux et de végétaux à partir d'observations d'élevage, de cultures et des soins prodigués."
+  },
+  {
+    "id": "TK-GSB-VIV-ANI-03",
+    "expected_pdf_page": 60,
+    "current_default_pdf_page": 60,
+    "source_leading_text": "Observer et nommer le mode de déplacement de",
+    "project_objective_fr": "Observer et nommer le mode de déplacement de quelques animaux en relation avec leur milieu de vie."
+  },
+  {
+    "id": "TK-GSB-VIV-ANI-04",
+    "expected_pdf_page": 60,
+    "current_default_pdf_page": 60,
+    "source_leading_text": "Respecter la vie sous toutes ses formes.",
+    "project_objective_fr": "Respecter la vie sous toutes ses formes."
+  },
+  {
+    "id": "TK-GSB-VIV-COR-01",
+    "expected_pdf_page": 61,
+    "current_default_pdf_page": 61,
+    "source_leading_text": "Identifier et nommer les parties du corps humain.",
+    "project_objective_fr": "Identifier et nommer les parties du corps humain."
+  },
+  {
+    "id": "TK-GSB-VIV-COR-02",
+    "expected_pdf_page": 61,
+    "current_default_pdf_page": 61,
+    "source_leading_text": "Identifier et nommer des organes sensoriels et les",
+    "project_objective_fr": "Identifier et nommer des organes sensoriels et les modalités de perception associées."
+  },
+  {
+    "id": "TK-GSB-VIV-COR-03",
+    "expected_pdf_page": 61,
+    "current_default_pdf_page": 61,
+    "source_leading_text": "Observer des changements liés à sa croissance.",
+    "project_objective_fr": "Observer des changements liés à sa croissance."
+  },
+  {
+    "id": "TK-GSB-VIV-COR-04",
+    "expected_pdf_page": 61,
+    "current_default_pdf_page": 61,
+    "source_leading_text": "Connaitre quelques règles d’hygiène corporelle et de",
+    "project_objective_fr": "Connaître quelques règles d'hygiène corporelle et de propreté."
+  },
+  {
+    "id": "TK-GSB-VIV-OBJ-01",
+    "expected_pdf_page": 62,
+    "current_default_pdf_page": 62,
+    "source_leading_text": "Différencier des matériaux en fonction de leurs",
+    "project_objective_fr": "Différencier des matériaux en fonction de leurs propriétés et différencier un objet du matériau qui le constitue."
+  },
+  {
+    "id": "TK-GSB-VIV-OBJ-02",
+    "expected_pdf_page": 62,
+    "current_default_pdf_page": 62,
+    "source_leading_text": "Désigner et utiliser des outils ou des objets adaptés",
+    "project_objective_fr": "Désigner et utiliser des outils ou des objets adaptés à une situation et à une action technique."
+  },
+  {
+    "id": "TK-GSB-VIV-OBJ-03",
+    "expected_pdf_page": 62,
+    "current_default_pdf_page": 62,
+    "source_leading_text": "Réaliser une construction, fabriquer un objet à",
+    "project_objective_fr": "Réaliser une construction, fabriquer un objet à partir d'un modèle."
+  },
+  {
+    "id": "TK-GSB-VIV-OBJ-04",
+    "expected_pdf_page": 62,
+    "current_default_pdf_page": 62,
+    "source_leading_text": "Reproduire quelques gestes respectueux de",
+    "project_objective_fr": "Reproduire quelques gestes respectueux de l'environnement montrés par l'adulte."
+  },
+  {
+    "id": "TK-GSB-VIV-MAT-01",
+    "expected_pdf_page": 63,
+    "current_default_pdf_page": 63,
+    "source_leading_text": "Identifier une condition favorable à la fusion de la",
+    "project_objective_fr": "Identifier une condition favorable à la fusion de la glace."
+  },
+  {
+    "id": "TK-GSB-VIV-MAT-02",
+    "expected_pdf_page": 63,
+    "current_default_pdf_page": 63,
+    "source_leading_text": "Mettre en évidence la présence d’air en le mettant",
+    "project_objective_fr": "Mettre en évidence la présence d'air en le mettant en mouvement."
+  },
+  {
+    "id": "TK-GSB-VIV-MAT-03",
+    "expected_pdf_page": 63,
+    "current_default_pdf_page": 63,
+    "source_leading_text": "Distinguer les solides qui se dissolvent dans l’eau de",
+    "project_objective_fr": "Distinguer les solides qui se dissolvent dans l'eau de ceux qui ne se dissolvent pas."
+  }
+]

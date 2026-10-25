@@ -1,0 +1,306 @@
+date,weekday,month,iso_week,eligible_teaching_date,eligible_index,exclusion_reason,legal_holiday_rule,school_break,teka_continues_during_break,period,timezone
+2026-09-01,Tuesday,2026-09,2026-W36,yes,1,,,,,P1,Africa/Kinshasa
+2026-09-02,Wednesday,2026-09,2026-W36,yes,2,,,,,P1,Africa/Kinshasa
+2026-09-03,Thursday,2026-09,2026-W36,yes,3,,,,,P1,Africa/Kinshasa
+2026-09-04,Friday,2026-09,2026-W36,yes,4,,,,,P1,Africa/Kinshasa
+2026-09-05,Saturday,2026-09,2026-W36,no,,weekend,,,,P1,Africa/Kinshasa
+2026-09-06,Sunday,2026-09,2026-W36,no,,weekend,,,,P1,Africa/Kinshasa
+2026-09-07,Monday,2026-09,2026-W37,yes,5,,,,,P1,Africa/Kinshasa
+2026-09-08,Tuesday,2026-09,2026-W37,yes,6,,,,,P1,Africa/Kinshasa
+2026-09-09,Wednesday,2026-09,2026-W37,yes,7,,,,,P1,Africa/Kinshasa
+2026-09-10,Thursday,2026-09,2026-W37,yes,8,,,,,P1,Africa/Kinshasa
+2026-09-11,Friday,2026-09,2026-W37,yes,9,,,,,P1,Africa/Kinshasa
+2026-09-12,Saturday,2026-09,2026-W37,no,,weekend,,,,P1,Africa/Kinshasa
+2026-09-13,Sunday,2026-09,2026-W37,no,,weekend,,,,P1,Africa/Kinshasa
+2026-09-14,Monday,2026-09,2026-W38,yes,10,,,,,P1,Africa/Kinshasa
+2026-09-15,Tuesday,2026-09,2026-W38,yes,11,,,,,P1,Africa/Kinshasa
+2026-09-16,Wednesday,2026-09,2026-W38,yes,12,,,,,P1,Africa/Kinshasa
+2026-09-17,Thursday,2026-09,2026-W38,yes,13,,,,,P1,Africa/Kinshasa
+2026-09-18,Friday,2026-09,2026-W38,yes,14,,,,,P1,Africa/Kinshasa
+2026-09-19,Saturday,2026-09,2026-W38,no,,weekend,,,,P1,Africa/Kinshasa
+2026-09-20,Sunday,2026-09,2026-W38,no,,weekend,,,,P1,Africa/Kinshasa
+2026-09-21,Monday,2026-09,2026-W39,yes,15,,,,,P1,Africa/Kinshasa
+2026-09-22,Tuesday,2026-09,2026-W39,yes,16,,,,,P1,Africa/Kinshasa
+2026-09-23,Wednesday,2026-09,2026-W39,yes,17,,,,,P1,Africa/Kinshasa
+2026-09-24,Thursday,2026-09,2026-W39,yes,18,,,,,P1,Africa/Kinshasa
+2026-09-25,Friday,2026-09,2026-W39,yes,19,,,,,P1,Africa/Kinshasa
+2026-09-26,Saturday,2026-09,2026-W39,no,,weekend,,,,P1,Africa/Kinshasa
+2026-09-27,Sunday,2026-09,2026-W39,no,,weekend,,,,P1,Africa/Kinshasa
+2026-09-28,Monday,2026-09,2026-W40,yes,20,,,,,P1,Africa/Kinshasa
+2026-09-29,Tuesday,2026-09,2026-W40,yes,21,,,,,P1,Africa/Kinshasa
+2026-09-30,Wednesday,2026-09,2026-W40,yes,22,,,,,P1,Africa/Kinshasa
+2026-10-01,Thursday,2026-10,2026-W40,yes,23,,,,,P1,Africa/Kinshasa
+2026-10-02,Friday,2026-10,2026-W40,yes,24,,,,,P1,Africa/Kinshasa
+2026-10-03,Saturday,2026-10,2026-W40,no,,weekend,,,,P1,Africa/Kinshasa
+2026-10-04,Sunday,2026-10,2026-W40,no,,weekend,,,,P1,Africa/Kinshasa
+2026-10-05,Monday,2026-10,2026-W41,yes,25,,,,,P1,Africa/Kinshasa
+2026-10-06,Tuesday,2026-10,2026-W41,yes,26,,,,,P1,Africa/Kinshasa
+2026-10-07,Wednesday,2026-10,2026-W41,yes,27,,,,,P1,Africa/Kinshasa
+2026-10-08,Thursday,2026-10,2026-W41,yes,28,,,,,P1,Africa/Kinshasa
+2026-10-09,Friday,2026-10,2026-W41,yes,29,,,,,P1,Africa/Kinshasa
+2026-10-10,Saturday,2026-10,2026-W41,no,,weekend,,,,P1,Africa/Kinshasa
+2026-10-11,Sunday,2026-10,2026-W41,no,,weekend,,,,P1,Africa/Kinshasa
+2026-10-12,Monday,2026-10,2026-W42,yes,30,,,,,P1,Africa/Kinshasa
+2026-10-13,Tuesday,2026-10,2026-W42,yes,31,,,,,P1,Africa/Kinshasa
+2026-10-14,Wednesday,2026-10,2026-W42,yes,32,,,,,P1,Africa/Kinshasa
+2026-10-15,Thursday,2026-10,2026-W42,yes,33,,,,,P1,Africa/Kinshasa
+2026-10-16,Friday,2026-10,2026-W42,yes,34,,,,,P1,Africa/Kinshasa
+2026-10-17,Saturday,2026-10,2026-W42,no,,weekend,,,,P1,Africa/Kinshasa
+2026-10-18,Sunday,2026-10,2026-W42,no,,weekend,,,,P1,Africa/Kinshasa
+2026-10-19,Monday,2026-10,2026-W43,yes,35,,,,,P1,Africa/Kinshasa
+2026-10-20,Tuesday,2026-10,2026-W43,yes,36,,,,,P1,Africa/Kinshasa
+2026-10-21,Wednesday,2026-10,2026-W43,yes,37,,,,,P1,Africa/Kinshasa
+2026-10-22,Thursday,2026-10,2026-W43,yes,38,,,,,P1,Africa/Kinshasa
+2026-10-23,Friday,2026-10,2026-W43,yes,39,,,,,P1,Africa/Kinshasa
+2026-10-24,Saturday,2026-10,2026-W43,no,,weekend,,,,P1,Africa/Kinshasa
+2026-10-25,Sunday,2026-10,2026-W43,no,,weekend,,,,P1,Africa/Kinshasa
+2026-10-26,Monday,2026-10,2026-W44,yes,40,,,,,P1,Africa/Kinshasa
+2026-10-27,Tuesday,2026-10,2026-W44,yes,41,,,,,P1,Africa/Kinshasa
+2026-10-28,Wednesday,2026-10,2026-W44,yes,42,,,,,P1,Africa/Kinshasa
+2026-10-29,Thursday,2026-10,2026-W44,yes,43,,,,,P1,Africa/Kinshasa
+2026-10-30,Friday,2026-10,2026-W44,yes,44,,,,,P1,Africa/Kinshasa
+2026-10-31,Saturday,2026-10,2026-W44,no,,weekend,,,,P1,Africa/Kinshasa
+2026-11-01,Sunday,2026-11,2026-W44,no,,weekend,,,,P1,Africa/Kinshasa
+2026-11-02,Monday,2026-11,2026-W45,yes,45,,,,,P1,Africa/Kinshasa
+2026-11-03,Tuesday,2026-11,2026-W45,yes,46,,,,,P1,Africa/Kinshasa
+2026-11-04,Wednesday,2026-11,2026-W45,yes,47,,,,,P1,Africa/Kinshasa
+2026-11-05,Thursday,2026-11,2026-W45,yes,48,,,RDC school break (first term short break),yes,P2,Africa/Kinshasa
+2026-11-06,Friday,2026-11,2026-W45,yes,49,,,RDC school break (first term short break),yes,P2,Africa/Kinshasa
+2026-11-07,Saturday,2026-11,2026-W45,no,,weekend,,RDC school break (first term short break),n/a (not eligible),P2,Africa/Kinshasa
+2026-11-08,Sunday,2026-11,2026-W45,no,,weekend,,,,P2,Africa/Kinshasa
+2026-11-09,Monday,2026-11,2026-W46,yes,50,,,,,P2,Africa/Kinshasa
+2026-11-10,Tuesday,2026-11,2026-W46,yes,51,,,,,P2,Africa/Kinshasa
+2026-11-11,Wednesday,2026-11,2026-W46,yes,52,,,,,P2,Africa/Kinshasa
+2026-11-12,Thursday,2026-11,2026-W46,yes,53,,,,,P2,Africa/Kinshasa
+2026-11-13,Friday,2026-11,2026-W46,yes,54,,,,,P2,Africa/Kinshasa
+2026-11-14,Saturday,2026-11,2026-W46,no,,weekend,,,,P2,Africa/Kinshasa
+2026-11-15,Sunday,2026-11,2026-W46,no,,weekend,,,,P2,Africa/Kinshasa
+2026-11-16,Monday,2026-11,2026-W47,yes,55,,,,,P2,Africa/Kinshasa
+2026-11-17,Tuesday,2026-11,2026-W47,yes,56,,,,,P2,Africa/Kinshasa
+2026-11-18,Wednesday,2026-11,2026-W47,yes,57,,,,,P2,Africa/Kinshasa
+2026-11-19,Thursday,2026-11,2026-W47,yes,58,,,,,P2,Africa/Kinshasa
+2026-11-20,Friday,2026-11,2026-W47,yes,59,,,,,P2,Africa/Kinshasa
+2026-11-21,Saturday,2026-11,2026-W47,no,,weekend,,,,P2,Africa/Kinshasa
+2026-11-22,Sunday,2026-11,2026-W47,no,,weekend,,,,P2,Africa/Kinshasa
+2026-11-23,Monday,2026-11,2026-W48,yes,60,,,,,P2,Africa/Kinshasa
+2026-11-24,Tuesday,2026-11,2026-W48,yes,61,,,,,P2,Africa/Kinshasa
+2026-11-25,Wednesday,2026-11,2026-W48,yes,62,,,,,P2,Africa/Kinshasa
+2026-11-26,Thursday,2026-11,2026-W48,yes,63,,,,,P2,Africa/Kinshasa
+2026-11-27,Friday,2026-11,2026-W48,yes,64,,,,,P2,Africa/Kinshasa
+2026-11-28,Saturday,2026-11,2026-W48,no,,weekend,,,,P2,Africa/Kinshasa
+2026-11-29,Sunday,2026-11,2026-W48,no,,weekend,,,,P2,Africa/Kinshasa
+2026-11-30,Monday,2026-11,2026-W49,yes,65,,,,,P2,Africa/Kinshasa
+2026-12-01,Tuesday,2026-12,2026-W49,yes,66,,,,,P2,Africa/Kinshasa
+2026-12-02,Wednesday,2026-12,2026-W49,yes,67,,,,,P2,Africa/Kinshasa
+2026-12-03,Thursday,2026-12,2026-W49,yes,68,,,,,P2,Africa/Kinshasa
+2026-12-04,Friday,2026-12,2026-W49,yes,69,,,,,P2,Africa/Kinshasa
+2026-12-05,Saturday,2026-12,2026-W49,no,,weekend,,,,P2,Africa/Kinshasa
+2026-12-06,Sunday,2026-12,2026-W49,no,,weekend,,,,P2,Africa/Kinshasa
+2026-12-07,Monday,2026-12,2026-W50,yes,70,,,,,P2,Africa/Kinshasa
+2026-12-08,Tuesday,2026-12,2026-W50,yes,71,,,,,P2,Africa/Kinshasa
+2026-12-09,Wednesday,2026-12,2026-W50,yes,72,,,,,P2,Africa/Kinshasa
+2026-12-10,Thursday,2026-12,2026-W50,yes,73,,,,,P2,Africa/Kinshasa
+2026-12-11,Friday,2026-12,2026-W50,yes,74,,,,,P2,Africa/Kinshasa
+2026-12-12,Saturday,2026-12,2026-W50,no,,weekend,,,,P2,Africa/Kinshasa
+2026-12-13,Sunday,2026-12,2026-W50,no,,weekend,,,,P2,Africa/Kinshasa
+2026-12-14,Monday,2026-12,2026-W51,yes,75,,,,,P2,Africa/Kinshasa
+2026-12-15,Tuesday,2026-12,2026-W51,yes,76,,,,,P2,Africa/Kinshasa
+2026-12-16,Wednesday,2026-12,2026-W51,yes,77,,,,,P2,Africa/Kinshasa
+2026-12-17,Thursday,2026-12,2026-W51,yes,78,,,,,P2,Africa/Kinshasa
+2026-12-18,Friday,2026-12,2026-W51,yes,79,,,,,P2,Africa/Kinshasa
+2026-12-19,Saturday,2026-12,2026-W51,no,,weekend,,,,P2,Africa/Kinshasa
+2026-12-20,Sunday,2026-12,2026-W51,no,,weekend,,,,P2,Africa/Kinshasa
+2026-12-21,Monday,2026-12,2026-W52,yes,80,,,,,P2,Africa/Kinshasa
+2026-12-22,Tuesday,2026-12,2026-W52,yes,81,,,,,P2,Africa/Kinshasa
+2026-12-23,Wednesday,2026-12,2026-W52,yes,82,,,RDC school break (Christmas / New Year),yes,P3,Africa/Kinshasa
+2026-12-24,Thursday,2026-12,2026-W52,yes,83,,,RDC school break (Christmas / New Year),yes,P3,Africa/Kinshasa
+2026-12-25,Friday,2026-12,2026-W52,no,,RDC legal public holiday 12-25,12-25,RDC school break (Christmas / New Year),n/a (not eligible),P3,Africa/Kinshasa
+2026-12-26,Saturday,2026-12,2026-W52,no,,weekend,,RDC school break (Christmas / New Year),n/a (not eligible),P3,Africa/Kinshasa
+2026-12-27,Sunday,2026-12,2026-W52,no,,weekend,,RDC school break (Christmas / New Year),n/a (not eligible),P3,Africa/Kinshasa
+2026-12-28,Monday,2026-12,2026-W53,yes,84,,,RDC school break (Christmas / New Year),yes,P3,Africa/Kinshasa
+2026-12-29,Tuesday,2026-12,2026-W53,yes,85,,,RDC school break (Christmas / New Year),yes,P3,Africa/Kinshasa
+2026-12-30,Wednesday,2026-12,2026-W53,yes,86,,,RDC school break (Christmas / New Year),yes,P3,Africa/Kinshasa
+2026-12-31,Thursday,2026-12,2026-W53,yes,87,,,RDC school break (Christmas / New Year),yes,P3,Africa/Kinshasa
+2027-01-01,Friday,2027-01,2026-W53,no,,RDC legal public holiday 01-01,01-01,RDC school break (Christmas / New Year),n/a (not eligible),P3,Africa/Kinshasa
+2027-01-02,Saturday,2027-01,2026-W53,no,,weekend,,RDC school break (Christmas / New Year),n/a (not eligible),P3,Africa/Kinshasa
+2027-01-03,Sunday,2027-01,2026-W53,no,,weekend,,RDC school break (Christmas / New Year),n/a (not eligible),P3,Africa/Kinshasa
+2027-01-04,Monday,2027-01,2027-W01,no,,RDC legal public holiday 01-04,01-04,RDC school break (Christmas / New Year),n/a (not eligible),P3,Africa/Kinshasa
+2027-01-05,Tuesday,2027-01,2027-W01,yes,88,,,RDC school break (Christmas / New Year),yes,P3,Africa/Kinshasa
+2027-01-06,Wednesday,2027-01,2027-W01,yes,89,,,RDC school break (Christmas / New Year),yes,P3,Africa/Kinshasa
+2027-01-07,Thursday,2027-01,2027-W01,yes,90,,,RDC school break (Christmas / New Year),yes,P3,Africa/Kinshasa
+2027-01-08,Friday,2027-01,2027-W01,yes,91,,,RDC school break (Christmas / New Year),yes,P3,Africa/Kinshasa
+2027-01-09,Saturday,2027-01,2027-W01,no,,weekend,,RDC school break (Christmas / New Year),n/a (not eligible),P3,Africa/Kinshasa
+2027-01-10,Sunday,2027-01,2027-W01,no,,weekend,,,,P3,Africa/Kinshasa
+2027-01-11,Monday,2027-01,2027-W02,yes,92,,,,,P3,Africa/Kinshasa
+2027-01-12,Tuesday,2027-01,2027-W02,yes,93,,,,,P3,Africa/Kinshasa
+2027-01-13,Wednesday,2027-01,2027-W02,yes,94,,,,,P3,Africa/Kinshasa
+2027-01-14,Thursday,2027-01,2027-W02,yes,95,,,,,P3,Africa/Kinshasa
+2027-01-15,Friday,2027-01,2027-W02,yes,96,,,,,P3,Africa/Kinshasa
+2027-01-16,Saturday,2027-01,2027-W02,no,,weekend; RDC legal public holiday 01-16; observance of Sunday holiday 01-17 (previous-day rule),01-16,,,P3,Africa/Kinshasa
+2027-01-17,Sunday,2027-01,2027-W02,no,,weekend; RDC legal public holiday 01-17,01-17,,,P3,Africa/Kinshasa
+2027-01-18,Monday,2027-01,2027-W03,yes,97,,,,,P3,Africa/Kinshasa
+2027-01-19,Tuesday,2027-01,2027-W03,yes,98,,,,,P3,Africa/Kinshasa
+2027-01-20,Wednesday,2027-01,2027-W03,yes,99,,,,,P3,Africa/Kinshasa
+2027-01-21,Thursday,2027-01,2027-W03,yes,100,,,,,P3,Africa/Kinshasa
+2027-01-22,Friday,2027-01,2027-W03,yes,101,,,,,P3,Africa/Kinshasa
+2027-01-23,Saturday,2027-01,2027-W03,no,,weekend,,,,P3,Africa/Kinshasa
+2027-01-24,Sunday,2027-01,2027-W03,no,,weekend,,,,P3,Africa/Kinshasa
+2027-01-25,Monday,2027-01,2027-W04,yes,102,,,,,P3,Africa/Kinshasa
+2027-01-26,Tuesday,2027-01,2027-W04,yes,103,,,,,P3,Africa/Kinshasa
+2027-01-27,Wednesday,2027-01,2027-W04,yes,104,,,,,P3,Africa/Kinshasa
+2027-01-28,Thursday,2027-01,2027-W04,yes,105,,,,,P3,Africa/Kinshasa
+2027-01-29,Friday,2027-01,2027-W04,yes,106,,,,,P3,Africa/Kinshasa
+2027-01-30,Saturday,2027-01,2027-W04,no,,weekend,,,,P3,Africa/Kinshasa
+2027-01-31,Sunday,2027-01,2027-W04,no,,weekend,,,,P3,Africa/Kinshasa
+2027-02-01,Monday,2027-02,2027-W05,yes,107,,,,,P3,Africa/Kinshasa
+2027-02-02,Tuesday,2027-02,2027-W05,yes,108,,,,,P3,Africa/Kinshasa
+2027-02-03,Wednesday,2027-02,2027-W05,yes,109,,,,,P3,Africa/Kinshasa
+2027-02-04,Thursday,2027-02,2027-W05,yes,110,,,,,P3,Africa/Kinshasa
+2027-02-05,Friday,2027-02,2027-W05,yes,111,,,,,P3,Africa/Kinshasa
+2027-02-06,Saturday,2027-02,2027-W05,no,,weekend,,,,P3,Africa/Kinshasa
+2027-02-07,Sunday,2027-02,2027-W05,no,,weekend,,,,P3,Africa/Kinshasa
+2027-02-08,Monday,2027-02,2027-W06,yes,112,,,,,P3,Africa/Kinshasa
+2027-02-09,Tuesday,2027-02,2027-W06,yes,113,,,,,P3,Africa/Kinshasa
+2027-02-10,Wednesday,2027-02,2027-W06,yes,114,,,,,P3,Africa/Kinshasa
+2027-02-11,Thursday,2027-02,2027-W06,yes,115,,,,,P3,Africa/Kinshasa
+2027-02-12,Friday,2027-02,2027-W06,yes,116,,,,,P3,Africa/Kinshasa
+2027-02-13,Saturday,2027-02,2027-W06,no,,weekend,,,,P3,Africa/Kinshasa
+2027-02-14,Sunday,2027-02,2027-W06,no,,weekend,,,,P3,Africa/Kinshasa
+2027-02-15,Monday,2027-02,2027-W07,yes,117,,,,,P3,Africa/Kinshasa
+2027-02-16,Tuesday,2027-02,2027-W07,yes,118,,,,,P3,Africa/Kinshasa
+2027-02-17,Wednesday,2027-02,2027-W07,yes,119,,,,,P3,Africa/Kinshasa
+2027-02-18,Thursday,2027-02,2027-W07,yes,120,,,RDC school break (second term short break),yes,P4,Africa/Kinshasa
+2027-02-19,Friday,2027-02,2027-W07,yes,121,,,RDC school break (second term short break),yes,P4,Africa/Kinshasa
+2027-02-20,Saturday,2027-02,2027-W07,no,,weekend,,RDC school break (second term short break),n/a (not eligible),P4,Africa/Kinshasa
+2027-02-21,Sunday,2027-02,2027-W07,no,,weekend,,,,P4,Africa/Kinshasa
+2027-02-22,Monday,2027-02,2027-W08,yes,122,,,,,P4,Africa/Kinshasa
+2027-02-23,Tuesday,2027-02,2027-W08,yes,123,,,,,P4,Africa/Kinshasa
+2027-02-24,Wednesday,2027-02,2027-W08,yes,124,,,,,P4,Africa/Kinshasa
+2027-02-25,Thursday,2027-02,2027-W08,yes,125,,,,,P4,Africa/Kinshasa
+2027-02-26,Friday,2027-02,2027-W08,yes,126,,,,,P4,Africa/Kinshasa
+2027-02-27,Saturday,2027-02,2027-W08,no,,weekend,,,,P4,Africa/Kinshasa
+2027-02-28,Sunday,2027-02,2027-W08,no,,weekend,,,,P4,Africa/Kinshasa
+2027-03-01,Monday,2027-03,2027-W09,yes,127,,,,,P4,Africa/Kinshasa
+2027-03-02,Tuesday,2027-03,2027-W09,yes,128,,,,,P4,Africa/Kinshasa
+2027-03-03,Wednesday,2027-03,2027-W09,yes,129,,,,,P4,Africa/Kinshasa
+2027-03-04,Thursday,2027-03,2027-W09,yes,130,,,,,P4,Africa/Kinshasa
+2027-03-05,Friday,2027-03,2027-W09,yes,131,,,,,P4,Africa/Kinshasa
+2027-03-06,Saturday,2027-03,2027-W09,no,,weekend,,,,P4,Africa/Kinshasa
+2027-03-07,Sunday,2027-03,2027-W09,no,,weekend,,,,P4,Africa/Kinshasa
+2027-03-08,Monday,2027-03,2027-W10,yes,132,,,,,P4,Africa/Kinshasa
+2027-03-09,Tuesday,2027-03,2027-W10,yes,133,,,,,P4,Africa/Kinshasa
+2027-03-10,Wednesday,2027-03,2027-W10,yes,134,,,,,P4,Africa/Kinshasa
+2027-03-11,Thursday,2027-03,2027-W10,yes,135,,,,,P4,Africa/Kinshasa
+2027-03-12,Friday,2027-03,2027-W10,yes,136,,,,,P4,Africa/Kinshasa
+2027-03-13,Saturday,2027-03,2027-W10,no,,weekend,,,,P4,Africa/Kinshasa
+2027-03-14,Sunday,2027-03,2027-W10,no,,weekend,,,,P4,Africa/Kinshasa
+2027-03-15,Monday,2027-03,2027-W11,yes,137,,,,,P4,Africa/Kinshasa
+2027-03-16,Tuesday,2027-03,2027-W11,yes,138,,,,,P4,Africa/Kinshasa
+2027-03-17,Wednesday,2027-03,2027-W11,yes,139,,,,,P4,Africa/Kinshasa
+2027-03-18,Thursday,2027-03,2027-W11,yes,140,,,,,P4,Africa/Kinshasa
+2027-03-19,Friday,2027-03,2027-W11,yes,141,,,,,P4,Africa/Kinshasa
+2027-03-20,Saturday,2027-03,2027-W11,no,,weekend,,,,P4,Africa/Kinshasa
+2027-03-21,Sunday,2027-03,2027-W11,no,,weekend,,,,P4,Africa/Kinshasa
+2027-03-22,Monday,2027-03,2027-W12,yes,142,,,RDC school break (Easter),yes,P4,Africa/Kinshasa
+2027-03-23,Tuesday,2027-03,2027-W12,yes,143,,,RDC school break (Easter),yes,P4,Africa/Kinshasa
+2027-03-24,Wednesday,2027-03,2027-W12,yes,144,,,RDC school break (Easter),yes,P4,Africa/Kinshasa
+2027-03-25,Thursday,2027-03,2027-W12,yes,145,,,RDC school break (Easter),yes,P4,Africa/Kinshasa
+2027-03-26,Friday,2027-03,2027-W12,yes,146,,,RDC school break (Easter),yes,P4,Africa/Kinshasa
+2027-03-27,Saturday,2027-03,2027-W12,no,,weekend,,RDC school break (Easter),n/a (not eligible),P4,Africa/Kinshasa
+2027-03-28,Sunday,2027-03,2027-W12,no,,weekend,,RDC school break (Easter),n/a (not eligible),P4,Africa/Kinshasa
+2027-03-29,Monday,2027-03,2027-W13,yes,147,,,RDC school break (Easter),yes,P4,Africa/Kinshasa
+2027-03-30,Tuesday,2027-03,2027-W13,yes,148,,,RDC school break (Easter),yes,P4,Africa/Kinshasa
+2027-03-31,Wednesday,2027-03,2027-W13,yes,149,,,RDC school break (Easter),yes,P4,Africa/Kinshasa
+2027-04-01,Thursday,2027-04,2027-W13,yes,150,,,RDC school break (Easter),yes,P4,Africa/Kinshasa
+2027-04-02,Friday,2027-04,2027-W13,yes,151,,,RDC school break (Easter),yes,P4,Africa/Kinshasa
+2027-04-03,Saturday,2027-04,2027-W13,no,,weekend,,RDC school break (Easter),n/a (not eligible),P4,Africa/Kinshasa
+2027-04-04,Sunday,2027-04,2027-W13,no,,weekend,,,,P5,Africa/Kinshasa
+2027-04-05,Monday,2027-04,2027-W14,yes,152,,,,,P5,Africa/Kinshasa
+2027-04-06,Tuesday,2027-04,2027-W14,no,,RDC legal public holiday 04-06,04-06,,,P5,Africa/Kinshasa
+2027-04-07,Wednesday,2027-04,2027-W14,yes,153,,,,,P5,Africa/Kinshasa
+2027-04-08,Thursday,2027-04,2027-W14,yes,154,,,,,P5,Africa/Kinshasa
+2027-04-09,Friday,2027-04,2027-W14,yes,155,,,,,P5,Africa/Kinshasa
+2027-04-10,Saturday,2027-04,2027-W14,no,,weekend,,,,P5,Africa/Kinshasa
+2027-04-11,Sunday,2027-04,2027-W14,no,,weekend,,,,P5,Africa/Kinshasa
+2027-04-12,Monday,2027-04,2027-W15,yes,156,,,,,P5,Africa/Kinshasa
+2027-04-13,Tuesday,2027-04,2027-W15,yes,157,,,,,P5,Africa/Kinshasa
+2027-04-14,Wednesday,2027-04,2027-W15,yes,158,,,,,P5,Africa/Kinshasa
+2027-04-15,Thursday,2027-04,2027-W15,yes,159,,,,,P5,Africa/Kinshasa
+2027-04-16,Friday,2027-04,2027-W15,yes,160,,,,,P5,Africa/Kinshasa
+2027-04-17,Saturday,2027-04,2027-W15,no,,weekend,,,,P5,Africa/Kinshasa
+2027-04-18,Sunday,2027-04,2027-W15,no,,weekend,,,,P5,Africa/Kinshasa
+2027-04-19,Monday,2027-04,2027-W16,yes,161,,,,,P5,Africa/Kinshasa
+2027-04-20,Tuesday,2027-04,2027-W16,yes,162,,,,,P5,Africa/Kinshasa
+2027-04-21,Wednesday,2027-04,2027-W16,yes,163,,,,,P5,Africa/Kinshasa
+2027-04-22,Thursday,2027-04,2027-W16,yes,164,,,,,P5,Africa/Kinshasa
+2027-04-23,Friday,2027-04,2027-W16,yes,165,,,,,P5,Africa/Kinshasa
+2027-04-24,Saturday,2027-04,2027-W16,no,,weekend,,,,P5,Africa/Kinshasa
+2027-04-25,Sunday,2027-04,2027-W16,no,,weekend,,,,P5,Africa/Kinshasa
+2027-04-26,Monday,2027-04,2027-W17,yes,166,,,,,P5,Africa/Kinshasa
+2027-04-27,Tuesday,2027-04,2027-W17,yes,167,,,,,P5,Africa/Kinshasa
+2027-04-28,Wednesday,2027-04,2027-W17,yes,168,,,,,P5,Africa/Kinshasa
+2027-04-29,Thursday,2027-04,2027-W17,yes,169,,,,,P5,Africa/Kinshasa
+2027-04-30,Friday,2027-04,2027-W17,yes,170,,,,,P5,Africa/Kinshasa
+2027-05-01,Saturday,2027-05,2027-W17,no,,weekend; RDC legal public holiday 05-01,05-01,,,P5,Africa/Kinshasa
+2027-05-02,Sunday,2027-05,2027-W17,no,,weekend,,,,P5,Africa/Kinshasa
+2027-05-03,Monday,2027-05,2027-W18,yes,171,,,,,P5,Africa/Kinshasa
+2027-05-04,Tuesday,2027-05,2027-W18,yes,172,,,,,P5,Africa/Kinshasa
+2027-05-05,Wednesday,2027-05,2027-W18,yes,173,,,,,P5,Africa/Kinshasa
+2027-05-06,Thursday,2027-05,2027-W18,yes,174,,,,,P5,Africa/Kinshasa
+2027-05-07,Friday,2027-05,2027-W18,yes,175,,,,,P5,Africa/Kinshasa
+2027-05-08,Saturday,2027-05,2027-W18,no,,weekend,,,,P5,Africa/Kinshasa
+2027-05-09,Sunday,2027-05,2027-W18,no,,weekend,,,,P5,Africa/Kinshasa
+2027-05-10,Monday,2027-05,2027-W19,yes,176,,,,,P5,Africa/Kinshasa
+2027-05-11,Tuesday,2027-05,2027-W19,yes,177,,,,,P5,Africa/Kinshasa
+2027-05-12,Wednesday,2027-05,2027-W19,yes,178,,,,,P5,Africa/Kinshasa
+2027-05-13,Thursday,2027-05,2027-W19,yes,179,,,,,P5,Africa/Kinshasa
+2027-05-14,Friday,2027-05,2027-W19,yes,180,,,,,P5,Africa/Kinshasa
+2027-05-15,Saturday,2027-05,2027-W19,no,,weekend,,,,P5,Africa/Kinshasa
+2027-05-16,Sunday,2027-05,2027-W19,no,,weekend,,,,P5,Africa/Kinshasa
+2027-05-17,Monday,2027-05,2027-W20,no,,RDC legal public holiday 05-17,05-17,,,P5,Africa/Kinshasa
+2027-05-18,Tuesday,2027-05,2027-W20,yes,181,,,,,P5,Africa/Kinshasa
+2027-05-19,Wednesday,2027-05,2027-W20,yes,182,,,,,P5,Africa/Kinshasa
+2027-05-20,Thursday,2027-05,2027-W20,yes,183,,,,,P5,Africa/Kinshasa
+2027-05-21,Friday,2027-05,2027-W20,yes,184,,,,,P5,Africa/Kinshasa
+2027-05-22,Saturday,2027-05,2027-W20,no,,weekend,,,,P5,Africa/Kinshasa
+2027-05-23,Sunday,2027-05,2027-W20,no,,weekend,,,,P5,Africa/Kinshasa
+2027-05-24,Monday,2027-05,2027-W21,yes,185,,,,,P5,Africa/Kinshasa
+2027-05-25,Tuesday,2027-05,2027-W21,yes,186,,,,,P5,Africa/Kinshasa
+2027-05-26,Wednesday,2027-05,2027-W21,yes,187,,,,,P5,Africa/Kinshasa
+2027-05-27,Thursday,2027-05,2027-W21,yes,188,,,,,P5,Africa/Kinshasa
+2027-05-28,Friday,2027-05,2027-W21,yes,189,,,,,P5,Africa/Kinshasa
+2027-05-29,Saturday,2027-05,2027-W21,no,,weekend,,,,P5,Africa/Kinshasa
+2027-05-30,Sunday,2027-05,2027-W21,no,,weekend,,,,P5,Africa/Kinshasa
+2027-05-31,Monday,2027-05,2027-W22,yes,190,,,,,P5,Africa/Kinshasa
+2027-06-01,Tuesday,2027-06,2027-W22,yes,191,,,,,P5,Africa/Kinshasa
+2027-06-02,Wednesday,2027-06,2027-W22,yes,192,,,,,P5,Africa/Kinshasa
+2027-06-03,Thursday,2027-06,2027-W22,yes,193,,,,,P5,Africa/Kinshasa
+2027-06-04,Friday,2027-06,2027-W22,yes,194,,,,,P5,Africa/Kinshasa
+2027-06-05,Saturday,2027-06,2027-W22,no,,weekend,,,,P5,Africa/Kinshasa
+2027-06-06,Sunday,2027-06,2027-W22,no,,weekend,,,,P5,Africa/Kinshasa
+2027-06-07,Monday,2027-06,2027-W23,yes,195,,,,,P5,Africa/Kinshasa
+2027-06-08,Tuesday,2027-06,2027-W23,yes,196,,,,,P5,Africa/Kinshasa
+2027-06-09,Wednesday,2027-06,2027-W23,yes,197,,,,,P5,Africa/Kinshasa
+2027-06-10,Thursday,2027-06,2027-W23,yes,198,,,,,P5,Africa/Kinshasa
+2027-06-11,Friday,2027-06,2027-W23,yes,199,,,,,P5,Africa/Kinshasa
+2027-06-12,Saturday,2027-06,2027-W23,no,,weekend,,,,P5,Africa/Kinshasa
+2027-06-13,Sunday,2027-06,2027-W23,no,,weekend,,,,P5,Africa/Kinshasa
+2027-06-14,Monday,2027-06,2027-W24,yes,200,,,,,P5,Africa/Kinshasa
+2027-06-15,Tuesday,2027-06,2027-W24,yes,201,,,,,P5,Africa/Kinshasa
+2027-06-16,Wednesday,2027-06,2027-W24,yes,202,,,,,P5,Africa/Kinshasa
+2027-06-17,Thursday,2027-06,2027-W24,yes,203,,,,,P5,Africa/Kinshasa
+2027-06-18,Friday,2027-06,2027-W24,yes,204,,,,,P5,Africa/Kinshasa
+2027-06-19,Saturday,2027-06,2027-W24,no,,weekend,,,,P5,Africa/Kinshasa
+2027-06-20,Sunday,2027-06,2027-W24,no,,weekend,,,,P5,Africa/Kinshasa
+2027-06-21,Monday,2027-06,2027-W25,yes,205,,,,,P5,Africa/Kinshasa
+2027-06-22,Tuesday,2027-06,2027-W25,yes,206,,,,,P5,Africa/Kinshasa
+2027-06-23,Wednesday,2027-06,2027-W25,yes,207,,,,,P5,Africa/Kinshasa
+2027-06-24,Thursday,2027-06,2027-W25,yes,208,,,,,P5,Africa/Kinshasa
+2027-06-25,Friday,2027-06,2027-W25,yes,209,,,,,P5,Africa/Kinshasa
+2027-06-26,Saturday,2027-06,2027-W25,no,,weekend,,,,P5,Africa/Kinshasa
+2027-06-27,Sunday,2027-06,2027-W25,no,,weekend,,,,P5,Africa/Kinshasa
+2027-06-28,Monday,2027-06,2027-W26,yes,210,,,,,P5,Africa/Kinshasa
+2027-06-29,Tuesday,2027-06,2027-W26,yes,211,,,,,P5,Africa/Kinshasa
+2027-06-30,Wednesday,2027-06,2027-W26,no,,RDC legal public holiday 06-30,06-30,,,P5,Africa/Kinshasa
+2027-07-01,Thursday,2027-07,2027-W26,yes,212,,,,,P5,Africa/Kinshasa
+2027-07-02,Friday,2027-07,2027-W26,yes,213,,,,,P5,Africa/Kinshasa

@@ -1,0 +1,81 @@
+{
+ "note": "Accepted Phase 1 baseline (owner acceptance 2026-10-25): exact bytes and SHA-256 recorded before the baseline preservation task. These files are preserved byte-for-byte; PROJECT_CONTEXT.md is excluded because it is a living document updated after acceptance.",
+ "files": {
+  "CODEX_KICKOFF_PROMPT.md": {
+   "bytes": 12902,
+   "sha256": "090b8379427cbe29eced396191d17f8cd064cb0ef018857803872884687df24c"
+  },
+  "TEKA_EDU_PHASE1_PEDAGOGICAL_BLUEPRINT_REPORT.md": {
+   "bytes": 25906,
+   "sha256": "74b64c3ec2ab2c21f280706f065e13b615e7f3ccadddd7b31ca0754c98121d7a"
+  },
+  "docs/pedagogy/ANNUAL_PROGRESSION_2026_2027.md": {
+   "bytes": 33469,
+   "sha256": "e06d83302dc08ffc96dae57972a382bd13436f0bfd5f16d0fd9cb018cd64321b"
+  },
+  "docs/pedagogy/CODEX_INDEPENDENT_REVIEW.json": {
+   "bytes": 8813,
+   "sha256": "96df2011a684b8d69af027701042672dd94b1fd6392bb76d64f91c535a9b74c5"
+  },
+  "docs/pedagogy/CODEX_INDEPENDENT_REVIEW_PROVENANCE.md": {
+   "bytes": 2879,
+   "sha256": "38bf9dd7177f7709d1d5b5b449fab41b3333578785038d186ccbb06bb9e63fc5"
+  },
+  "docs/pedagogy/COVERAGE_MATRIX_2026_2027.csv": {
+   "bytes": 223997,
+   "sha256": "471dc6be4fdcb0f19bf46bbbc8fe2d56389cb0fcf8fac3951a0f17b8086bf058"
+  },
+  "docs/pedagogy/DAILY_LESSON_SPECIFICATION.md": {
+   "bytes": 19434,
+   "sha256": "c028235668fbc74bd4423c4f6c18d178621c2e3b7abde0bf686cd17df73bbc3c"
+  },
+  "docs/pedagogy/GS_COMPETENCY_FRAMEWORK.md": {
+   "bytes": 382544,
+   "sha256": "d5374b32756f5ffd29ac259fb862f000cab562e68017d52a9e1fe0159649a27c"
+  },
+  "docs/pedagogy/GS_READINESS_BRIDGE.md": {
+   "bytes": 328041,
+   "sha256": "c6e81e5283464f68c669e519d751dd8e62b67c85e2a1a32f1cee9a83b142a7fe"
+  },
+  "docs/pedagogy/LANGUAGE_TRANSITION.md": {
+   "bytes": 13500,
+   "sha256": "ae4cc0716b1b9837e68ab8555176f21444c162d080227f2f5d47a3685bd640fa"
+  },
+  "docs/pedagogy/LATE_START_CATCH_UP.md": {
+   "bytes": 23176,
+   "sha256": "e22532ae4dc5302b63283b14ce05427c3ce48f431f5edf2a6271dd6da6a7de25"
+  },
+  "docs/pedagogy/MONTHLY_APPROVAL_PROTOCOL.md": {
+   "bytes": 7382,
+   "sha256": "0f92d5fbb8d4968bbb92d8b5e00f30545c2113023d1d0304a5cf41dc13b80a9f"
+  },
+  "docs/pedagogy/PS_COMPETENCY_FRAMEWORK.md": {
+   "bytes": 250272,
+   "sha256": "ada8be4421d1088916747f8070894b95094cbfb03429cc7906e0a24d104bcf32"
+  },
+  "docs/pedagogy/QA_EVIDENCE_PHASE1.json": {
+   "bytes": 71870,
+   "sha256": "325bf023dac85344bfbe05f865e4410304454b4feb7ee33d4490c2c67824eead"
+  },
+  "docs/pedagogy/README.md": {
+   "bytes": 8132,
+   "sha256": "3987475a87fa9f7af3c0c591f716fb9242571f17c3b4fdd63af0a2a1184327cd"
+  },
+  "docs/pedagogy/SOURCES.md": {
+   "bytes": 9591,
+   "sha256": "e17eeefd3535eedd379e940a0c0c0dbc27d59d7d5bb5d8d972911cde42c99551"
+  },
+  "docs/pedagogy/SOURCE_OBJECTIVE_INVENTORY.md": {
+   "bytes": 26159,
+   "sha256": "e80e86a493711ea5cc50b92ed68216516efc47f73678ed56ec29007f4892aa20"
+  },
+  "docs/pedagogy/calendar_2026_2027.csv": {
+   "bytes": 23030,
+   "sha256": "832fab4802f16005c83c5910544ab0d84c964643ef53a51eacd3c55e3a3b6651"
+  },
+  "docs/pedagogy/competencies.json": {
+   "bytes": 1446511,
+   "sha256": "4d6d52c4dc3a1832103abb8ac86856f6b3269d3954b5c5acad43c0e090c557ac"
+  }
+ }
+}

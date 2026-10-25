@@ -1,0 +1,33 @@
+{
+ "note": "Official source documents pinned for Teka Edu Phase 1. URL and SHA-256 fields only, extracted from docs/pedagogy/SOURCES.md and the Codex Phase 1 EVAR receipt (no authentication or infrastructure facts). The PDFs themselves are not committed: they live in the git-ignored cache tools/pedagogy/source-cache/ under cache_file.",
+ "sources": {
+  "SRC-CUR-2026": {
+   "title": "Programme d'enseignement de l'école maternelle (consolidated: BO n°41 of 31 Oct 2024 and BO n°19 of 7 May 2026)",
+   "url": "https://eduscol.education.gouv.fr/sites/default/files/document/programme-cycle-1-consolide-127565.pdf",
+   "direct_download": true,
+   "cache_file": "fr-curriculum-2026.pdf",
+   "bytes": 1006174,
+   "sha256": "15f244ef5937eaead0a4eb85cb11fceb34cb8a0ac0453ec0a6df5b12006bee8a"
+  },
+  "SRC-EVAR-2025": {
+   "title": "Programme d'éducation à la vie affective et relationnelle à l'école maternelle (février 2025)",
+   "url": "https://www.education.gouv.fr/sites/default/files/document/Programme%20d%E2%80%99%C3%A9ducation%20%C3%A0%20la%20vie%20affective%20et%20relationnelle%20%C3%A0%20l%E2%80%99%C3%A9cole%20maternelle-405258.pdf",
+   "url_context": "https://eduscol.education.gouv.fr/4341/enseigner-au-cycle-1",
+   "url_verified_by": "Codex (independent supervisor)",
+   "url_verified_on": "2026-10-25",
+   "direct_download": true,
+   "cache_file": "evar.pdf",
+   "bytes": 243580,
+   "sha256": "7090b6e2cba1009b063a8bac2ab390f63cfc55aa38256b21e3024e897dba9a97"
+  },
+  "RDC-CALENDAR-2026-2027": {
+   "title": "RDC 2026-2027 school calendar (scanned PDF)",
+   "url": "https://edu-nc.gouv.cd/calendrier-scolaire",
+   "direct_download": false,
+   "manual_note": "Page URL only: the PDF is linked from this official page. Download it manually into the cache as cache_file; it is accepted only if its SHA-256 matches.",
+   "cache_file": "drc-calendar-2026-2027.pdf",
+   "bytes": 4552165,
+   "sha256": "5c4572fa4f204f3fee336bafdc98a7c701d11a9f887effe8670f3662e7367ccd"
+  }
+ }
+}

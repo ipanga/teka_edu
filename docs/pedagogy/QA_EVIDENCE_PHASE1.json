@@ -1,0 +1,3858 @@
+{
+ "attribution": "Claude-authored SELF-validation (validate.py, temporary helper in /private/tmp/teka-phase1-audit). This is NOT the Codex independent verification, which Codex reports separately.",
+ "checks": [
+  {
+   "check": "calendar.weekdays_219",
+   "pass": true,
+   "detail": "weekdays=219"
+  },
+  {
+   "check": "calendar.weekday_holidays_6",
+   "pass": true,
+   "detail": "2026-12-25,2027-01-01,2027-01-04,2027-04-06,2027-05-17,2027-06-30"
+  },
+  {
+   "check": "calendar.eligible_213",
+   "pass": true,
+   "detail": "eligible=213"
+  },
+  {
+   "check": "calendar.monthly_counts",
+   "pass": true,
+   "detail": "[22, 22, 21, 22, 19, 20, 23, 21, 20, 21, 2]"
+  },
+  {
+   "check": "calendar_csv.all_dates",
+   "pass": true,
+   "detail": "rows=305"
+  },
+  {
+   "check": "calendar_csv.eligible_matches_rule",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "calendar_csv.every_excluded_has_reason",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "calendar_csv.breaks_continue",
+   "pass": true,
+   "detail": "eligible break weekdays kept=24"
+  },
+  {
+   "check": "calendar_csv.no_monday_shift",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "check": "calendar.worked_example_entry_2026_10_26_elapsed_39",
+   "pass": true,
+   "detail": "worked example only; actual entry dates are owner-chosen"
+  },
+  {
+   "check": "records.unique_ids",
+   "pass": true,
+   "detail": "records=446"
+  },
+  {
+   "check": "records.required_fields_present",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "check": "records.ids_project_prefix",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "inventory.every_source_row_exactly_once",
+   "pass": true,
+   "detail": "446 source rows"
+  },
+  {
+   "check": "inventory.age_band_mapping",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "records.six_domains_plus_evar",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "records.evar_pdf_page_convention",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "records.curriculum_printed_equals_pdf_minus_1",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "records.page_span_valid",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "check": "records.explicit_spans",
+   "pass": true,
+   "detail": "['TK-GS-LNG-SUP-02', 'TK-GS-VIV-OBJ-03']"
+  },
+  {
+   "check": "records.anchor_text_matches_page_and_row",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "check": "records.start_pages_match_codex_reviewer_mapping",
+   "pass": true,
+   "detail": "415 mapped records, 0 mismatches []; DIV terminal rows PDF16: True"
+  },
+  {
+   "check": "prereq.valid_ids_or_entry",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "check": "prereq.level_consistent",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "check": "prereq.no_cycles",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "check": "prereq.no_self_reference",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "prereq.stage_not_earlier_than_prerequisite_stage",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "check": "content.review_finding_guards",
+   "pass": true,
+   "detail": "{}"
+  },
+  {
+   "check": "bridges.each_referenced_by_a_gs_target",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "check": "quality.no_generic_repeated_fields_in_targets",
+   "pass": true,
+   "detail": "{\"progression\": [], \"french_language_support\": [], \"home_adaptation\": [], \"indicator_lines\": []}"
+  },
+  {
+   "check": "quality.targets_have_2plus_indicators",
+   "pass": true,
+   "detail": "0 targets with one indicator"
+  },
+  {
+   "check": "coverage.header",
+   "pass": true,
+   "detail": "['level', 'date', 'month', 'focus_ids', 'review_ids', 'observe_ids', 'annual_stage', 'planning_note']"
+  },
+  {
+   "check": "coverage.426_rows",
+   "pass": true,
+   "detail": "rows=426"
+  },
+  {
+   "check": "coverage.unique_level_date",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "coverage.PS.dates_equal_eligible",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "coverage.GS.dates_equal_eligible",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "coverage.month_column",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "coverage.daily_caps_3_3_2",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "check": "coverage.ids_exist_and_match_level",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "check": "coverage.bridges_never_focus",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "targets.no_focus",
+   "pass": true,
+   "detail": "0: []"
+  },
+  {
+   "check": "targets.no_review",
+   "pass": true,
+   "detail": "0: []"
+  },
+  {
+   "check": "targets.observe_lt_2",
+   "pass": true,
+   "detail": "0: []"
+  },
+  {
+   "check": "targets.first_event_not_focus",
+   "pass": true,
+   "detail": "0: []"
+  },
+  {
+   "check": "targets.gap_lt_7_days",
+   "pass": true,
+   "detail": "0: []"
+  },
+  {
+   "check": "targets.observations_within_7_days",
+   "pass": true,
+   "detail": "0: []"
+  },
+  {
+   "check": "targets.soft.observe_before_first_review",
+   "pass": true,
+   "detail": "0 documented exceptions"
+  },
+  {
+   "check": "targets.soft.span_lt_90_days",
+   "pass": true,
+   "detail": "2 documented exceptions"
+  },
+  {
+   "check": "targets.soft.fewer_than_3_months",
+   "pass": true,
+   "detail": "0 documented exceptions"
+  },
+  {
+   "check": "schedule.prerequisites_before_dependents",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "check": "schedule.french_language_every_day",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "check": "schedule.maths_at_least_3_days_per_full_week",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "check": "schedule.focus_at_most_two_non_language_domains",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "check": "schedule.no_front_loaded_domain_block",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "check": "evar.PS.three_specific_sessions_cover_three_axes_and_all_notions",
+   "pass": true,
+   "detail": "notions 7/7 missing=[] sessions=[('2026-11-12', ['TK-PS-EVR-CRP-01', 'TK-PS-EVR-CRP-03']), ('2027-01-28', ['TK-PS-EVR-CRP-02', 'TK-PS-EVR-SOC-01']), ('2027-05-05', ['TK-PS-EVR-CRP-04', 'TK-PS-EVR-REL-01', 'TK-PS-EVR-REL-02'])]"
+  },
+  {
+   "check": "evar.GS.three_specific_sessions_cover_three_axes_and_all_notions",
+   "pass": true,
+   "detail": "notions 9/9 missing=[] sessions=[('2026-11-26', ['TK-GS-EVR-REL-03', 'TK-GS-EVR-SOC-02']), ('2027-02-18', ['TK-GS-EVR-CRP-02', 'TK-GS-EVR-CRP-03', 'TK-GS-EVR-REL-02']), ('2027-05-14', ['TK-GS-EVR-CRP-01', 'TK-GS-EVR-REL-01', 'TK-GS-EVR-SOC-01', 'TK-GS-EVR-SOC-03'])]"
+  },
+  {
+   "check": "bridges.each_checked_in_schedule",
+   "pass": true,
+   "detail": "[]"
+  }
+ ],
+ "metrics": {
+  "counts_by_level_type_domain": {
+   "PS-target": {
+    "LNG": 27,
+    "MTH": 17,
+    "PHY": 12,
+    "ART": 24,
+    "TSP": 22,
+    "VIV": 14,
+    "EVR": 7
+   },
+   "GS-target": {
+    "LNG": 41,
+    "MTH": 35,
+    "PHY": 15,
+    "ART": 26,
+    "TSP": 29,
+    "VIV": 18,
+    "EVR": 9
+   },
+   "GS-bridge": {
+    "LNG": 35,
+    "MTH": 28,
+    "PHY": 12,
+    "ART": 26,
+    "TSP": 21,
+    "VIV": 15,
+    "EVR": 13
+   }
+  },
+  "source_rows_by_band_domain": {
+   "A4-": {
+    "LNG": 27,
+    "MTH": 17,
+    "PHY": 12,
+    "ART": 24,
+    "TSP": 22,
+    "VIV": 14,
+    "EVR": 7
+   },
+   "A5+": {
+    "LNG": 39,
+    "MTH": 35,
+    "PHY": 15,
+    "ART": 26,
+    "TSP": 29,
+    "VIV": 18,
+    "EVR": 9
+   },
+   "A4+": {
+    "LNG": 37,
+    "MTH": 28,
+    "PHY": 12,
+    "ART": 26,
+    "TSP": 21,
+    "VIV": 15,
+    "EVR": 13
+   }
+  },
+  "targets_with_single_indicator": [],
+  "introductions_by_level_domain_month": {
+   "PS": {
+    "LNG": {
+     "2026-09": 10,
+     "2026-11": 6,
+     "2026-12": 4,
+     "2027-01": 3,
+     "2027-02": 2,
+     "2027-03": 2
+    },
+    "MTH": {
+     "2026-09": 6,
+     "2026-11": 2,
+     "2026-12": 2,
+     "2027-01": 1,
+     "2027-02": 3,
+     "2027-03": 3
+    },
+    "PHY": {
+     "2026-09": 4,
+     "2026-10": 1,
+     "2026-11": 3,
+     "2026-12": 2,
+     "2027-01": 2
+    },
+    "ART": {
+     "2026-09": 3,
+     "2026-10": 5,
+     "2026-11": 3,
+     "2026-12": 5,
+     "2027-01": 4,
+     "2027-02": 3,
+     "2027-03": 1
+    },
+    "TSP": {
+     "2026-09": 3,
+     "2026-10": 6,
+     "2026-11": 2,
+     "2026-12": 4,
+     "2027-01": 4,
+     "2027-02": 1,
+     "2027-03": 1,
+     "2027-04": 1
+    },
+    "VIV": {
+     "2026-09": 2,
+     "2026-10": 1,
+     "2026-11": 4,
+     "2026-12": 3,
+     "2027-02": 3,
+     "2027-03": 1
+    },
+    "EVR": {
+     "2026-09": 1,
+     "2026-10": 1,
+     "2026-11": 2,
+     "2026-12": 1,
+     "2027-01": 1,
+     "2027-02": 1
+    }
+   },
+   "GS": {
+    "LNG": {
+     "2026-09": 10,
+     "2026-10": 3,
+     "2026-11": 3,
+     "2026-12": 10,
+     "2027-01": 5,
+     "2027-02": 10
+    },
+    "MTH": {
+     "2026-09": 6,
+     "2026-10": 3,
+     "2026-11": 6,
+     "2026-12": 4,
+     "2027-01": 7,
+     "2027-02": 5,
+     "2027-03": 4
+    },
+    "PHY": {
+     "2026-09": 4,
+     "2026-11": 4,
+     "2026-12": 1,
+     "2027-01": 4,
+     "2027-02": 2
+    },
+    "ART": {
+     "2026-09": 3,
+     "2026-10": 4,
+     "2026-11": 5,
+     "2026-12": 3,
+     "2027-01": 6,
+     "2027-02": 3,
+     "2027-03": 2
+    },
+    "TSP": {
+     "2026-09": 3,
+     "2026-10": 3,
+     "2026-11": 2,
+     "2026-12": 6,
+     "2027-01": 4,
+     "2027-02": 9,
+     "2027-03": 2
+    },
+    "VIV": {
+     "2026-09": 4,
+     "2026-10": 1,
+     "2026-11": 3,
+     "2027-01": 5,
+     "2027-02": 5
+    },
+    "EVR": {
+     "2026-09": 1,
+     "2026-10": 1,
+     "2026-11": 2,
+     "2026-12": 2,
+     "2027-01": 3
+    }
+   }
+  },
+  "PS_load": {
+   "avg_focus": 1.16,
+   "avg_review": 1.94,
+   "avg_observe": 1.16,
+   "avg_total_tags": 4.27,
+   "max_total_tags": 6,
+   "days_without_focus": 56,
+   "total_tags_histogram": {
+    "1": 1,
+    "2": 10,
+    "3": 49,
+    "4": 49,
+    "5": 79,
+    "6": 25
+   }
+  },
+  "PS_target_occurrences": {
+   "targets": 123,
+   "min_occurrences": 6,
+   "avg_occurrences": 7.39,
+   "min_observations": 2,
+   "min_reviews": 2,
+   "min_gap_days": 7,
+   "min_span_days": 88,
+   "avg_span_days": 189.5,
+   "min_distinct_months": 3
+  },
+  "GS_load": {
+   "avg_focus": 1.69,
+   "avg_review": 2.3,
+   "avg_observe": 1.65,
+   "avg_total_tags": 5.64,
+   "max_total_tags": 8,
+   "days_without_focus": 46,
+   "total_tags_histogram": {
+    "2": 3,
+    "3": 11,
+    "4": 32,
+    "5": 62,
+    "6": 25,
+    "7": 66,
+    "8": 14
+   }
+  },
+  "GS_target_occurrences": {
+   "targets": 173,
+   "min_occurrences": 5,
+   "avg_occurrences": 6.05,
+   "min_observations": 2,
+   "min_reviews": 1,
+   "min_gap_days": 7,
+   "min_span_days": 89,
+   "avg_span_days": 177.0,
+   "min_distinct_months": 3
+  },
+  "PS_evar_session_notions": {
+   "sessions": [
+    [
+     "2026-11-12",
+     [
+      "TK-PS-EVR-CRP-01",
+      "TK-PS-EVR-CRP-03"
+     ]
+    ],
+    [
+     "2027-01-28",
+     [
+      "TK-PS-EVR-CRP-02",
+      "TK-PS-EVR-SOC-01"
+     ]
+    ],
+    [
+     "2027-05-05",
+     [
+      "TK-PS-EVR-CRP-04",
+      "TK-PS-EVR-REL-01",
+      "TK-PS-EVR-REL-02"
+     ]
+    ]
+   ],
+   "union": 7,
+   "band_notions": 7
+  },
+  "GS_evar_session_notions": {
+   "sessions": [
+    [
+     "2026-11-26",
+     [
+      "TK-GS-EVR-REL-03",
+      "TK-GS-EVR-SOC-02"
+     ]
+    ],
+    [
+     "2027-02-18",
+     [
+      "TK-GS-EVR-CRP-02",
+      "TK-GS-EVR-CRP-03",
+      "TK-GS-EVR-REL-02"
+     ]
+    ],
+    [
+     "2027-05-14",
+     [
+      "TK-GS-EVR-CRP-01",
+      "TK-GS-EVR-REL-01",
+      "TK-GS-EVR-SOC-01",
+      "TK-GS-EVR-SOC-03"
+     ]
+    ]
+   ],
+   "union": 9,
+   "band_notions": 9
+  },
+  "per_target": {
+   "TK-PS-LNG-VOC-01": {
+    "n": 10,
+    "focus": 2,
+    "review": 6,
+    "observe": 2,
+    "first": "2026-09-01",
+    "last": "2027-06-08",
+    "min_gap": 13,
+    "span_days": 280,
+    "months": 7
+   },
+   "TK-PS-LNG-VOC-02": {
+    "n": 8,
+    "focus": 2,
+    "review": 4,
+    "observe": 2,
+    "first": "2026-11-09",
+    "last": "2027-06-02",
+    "min_gap": 10,
+    "span_days": 205,
+    "months": 6
+   },
+   "TK-PS-LNG-SYN-01": {
+    "n": 11,
+    "focus": 3,
+    "review": 6,
+    "observe": 2,
+    "first": "2026-09-02",
+    "last": "2027-06-04",
+    "min_gap": 7,
+    "span_days": 275,
+    "months": 7
+   },
+   "TK-PS-LNG-SYN-02": {
+    "n": 8,
+    "focus": 2,
+    "review": 4,
+    "observe": 2,
+    "first": "2026-12-11",
+    "last": "2027-06-21",
+    "min_gap": 12,
+    "span_days": 192,
+    "months": 6
+   },
+   "TK-PS-LNG-SYN-03": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2027-01-20",
+    "last": "2027-06-10",
+    "min_gap": 12,
+    "span_days": 141,
+    "months": 5
+   },
+   "TK-PS-LNG-PRN-01": {
+    "n": 9,
+    "focus": 2,
+    "review": 5,
+    "observe": 2,
+    "first": "2026-11-02",
+    "last": "2027-06-28",
+    "min_gap": 10,
+    "span_days": 238,
+    "months": 7
+   },
+   "TK-PS-LNG-DIS-01": {
+    "n": 11,
+    "focus": 2,
+    "review": 7,
+    "observe": 2,
+    "first": "2026-09-03",
+    "last": "2027-06-01",
+    "min_gap": 8,
+    "span_days": 271,
+    "months": 7
+   },
+   "TK-PS-LNG-DIS-02": {
+    "n": 11,
+    "focus": 2,
+    "review": 7,
+    "observe": 2,
+    "first": "2026-09-10",
+    "last": "2027-06-22",
+    "min_gap": 7,
+    "span_days": 285,
+    "months": 8
+   },
+   "TK-PS-LNG-DIS-03": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2026-12-24",
+    "last": "2027-05-20",
+    "min_gap": 14,
+    "span_days": 147,
+    "months": 5
+   },
+   "TK-PS-LNG-DIS-04": {
+    "n": 11,
+    "focus": 2,
+    "review": 7,
+    "observe": 2,
+    "first": "2026-09-04",
+    "last": "2027-05-25",
+    "min_gap": 8,
+    "span_days": 263,
+    "months": 7
+   },
+   "TK-PS-LNG-PHE-01": {
+    "n": 11,
+    "focus": 2,
+    "review": 7,
+    "observe": 2,
+    "first": "2026-09-07",
+    "last": "2027-05-24",
+    "min_gap": 9,
+    "span_days": 259,
+    "months": 7
+   },
+   "TK-PS-LNG-PHE-02": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2027-01-06",
+    "last": "2027-05-28",
+    "min_gap": 13,
+    "span_days": 142,
+    "months": 5
+   },
+   "TK-PS-LNG-PHM-01": {
+    "n": 8,
+    "focus": 2,
+    "review": 4,
+    "observe": 2,
+    "first": "2026-11-18",
+    "last": "2027-06-14",
+    "min_gap": 12,
+    "span_days": 208,
+    "months": 6
+   },
+   "TK-PS-LNG-PHM-02": {
+    "n": 11,
+    "focus": 2,
+    "review": 7,
+    "observe": 2,
+    "first": "2026-09-11",
+    "last": "2027-06-07",
+    "min_gap": 7,
+    "span_days": 269,
+    "months": 7
+   },
+   "TK-PS-LNG-LNM-01": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-03-17",
+    "last": "2027-06-25",
+    "min_gap": 12,
+    "span_days": 100,
+    "months": 4
+   },
+   "TK-PS-LNG-DIV-01": {
+    "n": 8,
+    "focus": 2,
+    "review": 4,
+    "observe": 2,
+    "first": "2026-11-26",
+    "last": "2027-06-16",
+    "min_gap": 12,
+    "span_days": 202,
+    "months": 7
+   },
+   "TK-PS-LNG-SUP-01": {
+    "n": 8,
+    "focus": 2,
+    "review": 4,
+    "observe": 2,
+    "first": "2026-11-05",
+    "last": "2027-05-31",
+    "min_gap": 12,
+    "span_days": 207,
+    "months": 6
+   },
+   "TK-PS-LNG-SUP-02": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2027-02-03",
+    "last": "2027-06-29",
+    "min_gap": 12,
+    "span_days": 146,
+    "months": 5
+   },
+   "TK-PS-LNG-CMP-01": {
+    "n": 12,
+    "focus": 2,
+    "review": 8,
+    "observe": 2,
+    "first": "2026-09-08",
+    "last": "2027-07-02",
+    "min_gap": 7,
+    "span_days": 297,
+    "months": 8
+   },
+   "TK-PS-LNG-CMP-02": {
+    "n": 10,
+    "focus": 2,
+    "review": 6,
+    "observe": 2,
+    "first": "2026-09-14",
+    "last": "2027-06-15",
+    "min_gap": 7,
+    "span_days": 274,
+    "months": 7
+   },
+   "TK-PS-LNG-GES-01": {
+    "n": 10,
+    "focus": 2,
+    "review": 6,
+    "observe": 2,
+    "first": "2026-09-09",
+    "last": "2027-06-23",
+    "min_gap": 14,
+    "span_days": 287,
+    "months": 7
+   },
+   "TK-PS-LNG-GES-02": {
+    "n": 8,
+    "focus": 2,
+    "review": 4,
+    "observe": 2,
+    "first": "2026-11-27",
+    "last": "2027-06-17",
+    "min_gap": 13,
+    "span_days": 202,
+    "months": 6
+   },
+   "TK-PS-LNG-GES-03": {
+    "n": 8,
+    "focus": 2,
+    "review": 4,
+    "observe": 2,
+    "first": "2026-12-04",
+    "last": "2027-06-18",
+    "min_gap": 12,
+    "span_days": 196,
+    "months": 6
+   },
+   "TK-PS-LNG-ORE-01": {
+    "n": 8,
+    "focus": 2,
+    "review": 4,
+    "observe": 2,
+    "first": "2026-12-17",
+    "last": "2027-06-24",
+    "min_gap": 14,
+    "span_days": 189,
+    "months": 6
+   },
+   "TK-PS-LNG-ORE-02": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-02-23",
+    "last": "2027-06-03",
+    "min_gap": 13,
+    "span_days": 100,
+    "months": 5
+   },
+   "TK-PS-LNG-PRE-01": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2027-01-05",
+    "last": "2027-05-26",
+    "min_gap": 13,
+    "span_days": 141,
+    "months": 5
+   },
+   "TK-PS-LNG-PRE-02": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-03-26",
+    "last": "2027-07-01",
+    "min_gap": 12,
+    "span_days": 97,
+    "months": 5
+   },
+   "TK-PS-MTH-QTY-01": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2026-12-28",
+    "last": "2027-06-16",
+    "min_gap": 14,
+    "span_days": 170,
+    "months": 5
+   },
+   "TK-PS-MTH-QTY-02": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2026-12-09",
+    "last": "2027-06-02",
+    "min_gap": 12,
+    "span_days": 175,
+    "months": 5
+   },
+   "TK-PS-MTH-QTY-03": {
+    "n": 11,
+    "focus": 2,
+    "review": 7,
+    "observe": 2,
+    "first": "2026-09-09",
+    "last": "2027-05-31",
+    "min_gap": 8,
+    "span_days": 264,
+    "months": 7
+   },
+   "TK-PS-MTH-QTY-04": {
+    "n": 10,
+    "focus": 2,
+    "review": 6,
+    "observe": 2,
+    "first": "2026-09-11",
+    "last": "2027-07-02",
+    "min_gap": 7,
+    "span_days": 294,
+    "months": 7
+   },
+   "TK-PS-MTH-QTY-05": {
+    "n": 12,
+    "focus": 2,
+    "review": 7,
+    "observe": 3,
+    "first": "2026-09-02",
+    "last": "2027-07-01",
+    "min_gap": 9,
+    "span_days": 302,
+    "months": 7
+   },
+   "TK-PS-MTH-QTY-06": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-02-24",
+    "last": "2027-06-04",
+    "min_gap": 12,
+    "span_days": 100,
+    "months": 5
+   },
+   "TK-PS-MTH-QTY-07": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-02-26",
+    "last": "2027-06-08",
+    "min_gap": 12,
+    "span_days": 102,
+    "months": 4
+   },
+   "TK-PS-MTH-QTY-08": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-03-29",
+    "last": "2027-06-29",
+    "min_gap": 10,
+    "span_days": 92,
+    "months": 4
+   },
+   "TK-PS-MTH-QTY-09": {
+    "n": 12,
+    "focus": 2,
+    "review": 8,
+    "observe": 2,
+    "first": "2026-09-03",
+    "last": "2027-06-25",
+    "min_gap": 7,
+    "span_days": 295,
+    "months": 7
+   },
+   "TK-PS-MTH-PRB-01": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-02-05",
+    "last": "2027-05-18",
+    "min_gap": 12,
+    "span_days": 102,
+    "months": 4
+   },
+   "TK-PS-MTH-FRM-01": {
+    "n": 11,
+    "focus": 2,
+    "review": 7,
+    "observe": 2,
+    "first": "2026-09-04",
+    "last": "2027-06-23",
+    "min_gap": 12,
+    "span_days": 292,
+    "months": 8
+   },
+   "TK-PS-MTH-FRM-02": {
+    "n": 8,
+    "focus": 2,
+    "review": 4,
+    "observe": 2,
+    "first": "2026-11-11",
+    "last": "2027-05-12",
+    "min_gap": 11,
+    "span_days": 182,
+    "months": 5
+   },
+   "TK-PS-MTH-FRM-03": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-03-05",
+    "last": "2027-06-15",
+    "min_gap": 12,
+    "span_days": 102,
+    "months": 4
+   },
+   "TK-PS-MTH-GRD-01": {
+    "n": 8,
+    "focus": 2,
+    "review": 4,
+    "observe": 2,
+    "first": "2026-11-04",
+    "last": "2027-05-14",
+    "min_gap": 12,
+    "span_days": 191,
+    "months": 5
+   },
+   "TK-PS-MTH-GRD-02": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-03-03",
+    "last": "2027-06-10",
+    "min_gap": 12,
+    "span_days": 99,
+    "months": 4
+   },
+   "TK-PS-MTH-MOT-01": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2027-01-08",
+    "last": "2027-06-24",
+    "min_gap": 12,
+    "span_days": 167,
+    "months": 5
+   },
+   "TK-PS-MTH-MOT-02": {
+    "n": 12,
+    "focus": 2,
+    "review": 7,
+    "observe": 3,
+    "first": "2026-09-08",
+    "last": "2027-06-07",
+    "min_gap": 8,
+    "span_days": 272,
+    "months": 8
+   },
+   "TK-PS-PHY-DEP-01": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2026-09-03",
+    "last": "2027-04-22",
+    "min_gap": 12,
+    "span_days": 231,
+    "months": 4
+   },
+   "TK-PS-PHY-DEP-02": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2026-09-15",
+    "last": "2027-06-16",
+    "min_gap": 10,
+    "span_days": 274,
+    "months": 6
+   },
+   "TK-PS-PHY-DEP-03": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2026-11-12",
+    "last": "2027-06-01",
+    "min_gap": 12,
+    "span_days": 201,
+    "months": 5
+   },
+   "TK-PS-PHY-DEP-04": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2026-11-19",
+    "last": "2027-06-04",
+    "min_gap": 12,
+    "span_days": 197,
+    "months": 6
+   },
+   "TK-PS-PHY-EQU-01": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2026-09-22",
+    "last": "2027-05-14",
+    "min_gap": 7,
+    "span_days": 234,
+    "months": 5
+   },
+   "TK-PS-PHY-EQU-02": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2026-11-26",
+    "last": "2027-06-09",
+    "min_gap": 13,
+    "span_days": 195,
+    "months": 5
+   },
+   "TK-PS-PHY-EXP-01": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2026-09-29",
+    "last": "2027-05-19",
+    "min_gap": 10,
+    "span_days": 232,
+    "months": 4
+   },
+   "TK-PS-PHY-EXP-02": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2026-12-01",
+    "last": "2027-06-11",
+    "min_gap": 10,
+    "span_days": 192,
+    "months": 5
+   },
+   "TK-PS-PHY-EXP-03": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2027-01-07",
+    "last": "2027-07-02",
+    "min_gap": 12,
+    "span_days": 176,
+    "months": 5
+   },
+   "TK-PS-PHY-COO-01": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2026-12-03",
+    "last": "2027-06-17",
+    "min_gap": 11,
+    "span_days": 196,
+    "months": 5
+   },
+   "TK-PS-PHY-COO-02": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-01-26",
+    "last": "2027-05-05",
+    "min_gap": 10,
+    "span_days": 99,
+    "months": 5
+   },
+   "TK-PS-PHY-COO-03": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2026-10-06",
+    "last": "2027-05-21",
+    "min_gap": 10,
+    "span_days": 227,
+    "months": 5
+   },
+   "TK-PS-ART-DES-01": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2026-09-07",
+    "last": "2027-06-28",
+    "min_gap": 10,
+    "span_days": 294,
+    "months": 5
+   },
+   "TK-PS-ART-DES-02": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2026-11-16",
+    "last": "2027-06-03",
+    "min_gap": 10,
+    "span_days": 199,
+    "months": 5
+   },
+   "TK-PS-ART-GRA-01": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2026-11-23",
+    "last": "2027-06-08",
+    "min_gap": 10,
+    "span_days": 197,
+    "months": 5
+   },
+   "TK-PS-ART-GRA-02": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2026-12-10",
+    "last": "2027-06-18",
+    "min_gap": 12,
+    "span_days": 190,
+    "months": 5
+   },
+   "TK-PS-ART-GRA-03": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-02-08",
+    "last": "2027-05-19",
+    "min_gap": 10,
+    "span_days": 100,
+    "months": 4
+   },
+   "TK-PS-ART-VOL-01": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2026-09-17",
+    "last": "2027-05-13",
+    "min_gap": 8,
+    "span_days": 238,
+    "months": 5
+   },
+   "TK-PS-ART-VOL-02": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2026-11-30",
+    "last": "2027-06-10",
+    "min_gap": 10,
+    "span_days": 192,
+    "months": 5
+   },
+   "TK-PS-ART-VOL-03": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2026-12-03",
+    "last": "2027-06-15",
+    "min_gap": 12,
+    "span_days": 194,
+    "months": 5
+   },
+   "TK-PS-ART-VOL-04": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-01-25",
+    "last": "2027-05-04",
+    "min_gap": 9,
+    "span_days": 99,
+    "months": 5
+   },
+   "TK-PS-ART-IMG-01": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2026-10-15",
+    "last": "2027-06-15",
+    "min_gap": 12,
+    "span_days": 243,
+    "months": 6
+   },
+   "TK-PS-ART-IMG-02": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-02-01",
+    "last": "2027-05-11",
+    "min_gap": 10,
+    "span_days": 99,
+    "months": 4
+   },
+   "TK-PS-ART-VOX-01": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2026-09-24",
+    "last": "2027-05-18",
+    "min_gap": 10,
+    "span_days": 236,
+    "months": 5
+   },
+   "TK-PS-ART-VOX-02": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2026-12-07",
+    "last": "2027-06-17",
+    "min_gap": 10,
+    "span_days": 192,
+    "months": 5
+   },
+   "TK-PS-ART-VOX-03": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2026-10-22",
+    "last": "2027-05-25",
+    "min_gap": 10,
+    "span_days": 215,
+    "months": 5
+   },
+   "TK-PS-ART-INS-01": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2026-10-01",
+    "last": "2027-05-20",
+    "min_gap": 12,
+    "span_days": 231,
+    "months": 5
+   },
+   "TK-PS-ART-INS-02": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2026-12-07",
+    "last": "2027-06-18",
+    "min_gap": 10,
+    "span_days": 193,
+    "months": 5
+   },
+   "TK-PS-ART-INS-03": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-01-14",
+    "last": "2027-04-23",
+    "min_gap": 12,
+    "span_days": 99,
+    "months": 4
+   },
+   "TK-PS-ART-ECO-01": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2026-10-26",
+    "last": "2027-05-26",
+    "min_gap": 10,
+    "span_days": 212,
+    "months": 5
+   },
+   "TK-PS-ART-ECO-02": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2026-10-29",
+    "last": "2027-05-27",
+    "min_gap": 12,
+    "span_days": 210,
+    "months": 6
+   },
+   "TK-PS-ART-PRA-01": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-01-18",
+    "last": "2027-04-27",
+    "min_gap": 10,
+    "span_days": 99,
+    "months": 4
+   },
+   "TK-PS-ART-PRA-02": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2026-12-21",
+    "last": "2027-06-24",
+    "min_gap": 15,
+    "span_days": 185,
+    "months": 6
+   },
+   "TK-PS-ART-PRA-03": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-02-18",
+    "last": "2027-05-31",
+    "min_gap": 12,
+    "span_days": 102,
+    "months": 4
+   },
+   "TK-PS-ART-SPE-01": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-01-21",
+    "last": "2027-04-30",
+    "min_gap": 12,
+    "span_days": 99,
+    "months": 4
+   },
+   "TK-PS-ART-SPE-02": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-03-11",
+    "last": "2027-06-21",
+    "min_gap": 12,
+    "span_days": 102,
+    "months": 4
+   },
+   "TK-PS-TSP-TRP-01": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2026-09-08",
+    "last": "2027-06-29",
+    "min_gap": 10,
+    "span_days": 294,
+    "months": 5
+   },
+   "TK-PS-TSP-TRP-02": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2026-10-16",
+    "last": "2027-06-08",
+    "min_gap": 12,
+    "span_days": 235,
+    "months": 6
+   },
+   "TK-PS-TSP-TRP-03": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2026-11-13",
+    "last": "2027-06-02",
+    "min_gap": 12,
+    "span_days": 201,
+    "months": 5
+   },
+   "TK-PS-TSP-TRP-04": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-02-09",
+    "last": "2027-05-20",
+    "min_gap": 10,
+    "span_days": 100,
+    "months": 4
+   },
+   "TK-PS-TSP-CHR-01": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2026-12-29",
+    "last": "2027-06-29",
+    "min_gap": 14,
+    "span_days": 182,
+    "months": 6
+   },
+   "TK-PS-TSP-CHR-02": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2026-10-30",
+    "last": "2027-05-27",
+    "min_gap": 9,
+    "span_days": 209,
+    "months": 6
+   },
+   "TK-PS-TSP-CHR-03": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-01-08",
+    "last": "2027-04-20",
+    "min_gap": 12,
+    "span_days": 102,
+    "months": 4
+   },
+   "TK-PS-TSP-CHR-04": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2027-01-05",
+    "last": "2027-07-01",
+    "min_gap": 10,
+    "span_days": 177,
+    "months": 5
+   },
+   "TK-PS-TSP-CHR-05": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-04-02",
+    "last": "2027-06-29",
+    "min_gap": 11,
+    "span_days": 88,
+    "months": 3
+   },
+   "TK-PS-TSP-DUR-01": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2026-09-18",
+    "last": "2027-05-14",
+    "min_gap": 9,
+    "span_days": 238,
+    "months": 5
+   },
+   "TK-PS-TSP-DUR-02": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2026-09-25",
+    "last": "2027-05-18",
+    "min_gap": 12,
+    "span_days": 235,
+    "months": 5
+   },
+   "TK-PS-TSP-DUR-03": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-01-29",
+    "last": "2027-05-10",
+    "min_gap": 12,
+    "span_days": 101,
+    "months": 5
+   },
+   "TK-PS-TSP-EXS-01": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2026-10-02",
+    "last": "2027-05-20",
+    "min_gap": 12,
+    "span_days": 230,
+    "months": 5
+   },
+   "TK-PS-TSP-EXS-02": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2026-12-11",
+    "last": "2027-06-21",
+    "min_gap": 12,
+    "span_days": 192,
+    "months": 5
+   },
+   "TK-PS-TSP-EXS-03": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2026-10-09",
+    "last": "2027-05-21",
+    "min_gap": 12,
+    "span_days": 224,
+    "months": 5
+   },
+   "TK-PS-TSP-EXS-04": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2026-10-23",
+    "last": "2027-05-26",
+    "min_gap": 9,
+    "span_days": 215,
+    "months": 5
+   },
+   "TK-PS-TSP-EXS-05": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2026-11-20",
+    "last": "2027-06-07",
+    "min_gap": 12,
+    "span_days": 199,
+    "months": 6
+   },
+   "TK-PS-TSP-EXS-06": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-01-15",
+    "last": "2027-04-26",
+    "min_gap": 12,
+    "span_days": 101,
+    "months": 4
+   },
+   "TK-PS-TSP-EXS-07": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2026-10-13",
+    "last": "2027-05-24",
+    "min_gap": 8,
+    "span_days": 223,
+    "months": 5
+   },
+   "TK-PS-TSP-REP-01": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2026-12-18",
+    "last": "2027-06-23",
+    "min_gap": 13,
+    "span_days": 187,
+    "months": 5
+   },
+   "TK-PS-TSP-REP-02": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-03-19",
+    "last": "2027-06-28",
+    "min_gap": 12,
+    "span_days": 101,
+    "months": 4
+   },
+   "TK-PS-TSP-ENV-01": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2026-12-22",
+    "last": "2027-06-25",
+    "min_gap": 15,
+    "span_days": 185,
+    "months": 5
+   },
+   "TK-PS-VIV-ANI-01": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2026-11-13",
+    "last": "2027-06-01",
+    "min_gap": 12,
+    "span_days": 200,
+    "months": 5
+   },
+   "TK-PS-VIV-ANI-02": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-03-12",
+    "last": "2027-06-22",
+    "min_gap": 12,
+    "span_days": 102,
+    "months": 4
+   },
+   "TK-PS-VIV-ANI-03": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2026-11-06",
+    "last": "2027-05-31",
+    "min_gap": 12,
+    "span_days": 206,
+    "months": 5
+   },
+   "TK-PS-VIV-COR-01": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2026-09-09",
+    "last": "2027-06-25",
+    "min_gap": 12,
+    "span_days": 289,
+    "months": 5
+   },
+   "TK-PS-VIV-COR-02": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2026-11-25",
+    "last": "2027-06-10",
+    "min_gap": 12,
+    "span_days": 197,
+    "months": 5
+   },
+   "TK-PS-VIV-COR-03": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2026-09-16",
+    "last": "2027-05-11",
+    "min_gap": 7,
+    "span_days": 237,
+    "months": 5
+   },
+   "TK-PS-VIV-OBJ-01": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2026-12-16",
+    "last": "2027-06-22",
+    "min_gap": 13,
+    "span_days": 188,
+    "months": 5
+   },
+   "TK-PS-VIV-OBJ-02": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-02-12",
+    "last": "2027-05-25",
+    "min_gap": 12,
+    "span_days": 102,
+    "months": 4
+   },
+   "TK-PS-VIV-OBJ-03": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2026-10-21",
+    "last": "2027-05-25",
+    "min_gap": 8,
+    "span_days": 216,
+    "months": 5
+   },
+   "TK-PS-VIV-OBJ-04": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2026-12-23",
+    "last": "2027-06-28",
+    "min_gap": 14,
+    "span_days": 187,
+    "months": 6
+   },
+   "TK-PS-VIV-MAT-01": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2026-12-30",
+    "last": "2027-07-01",
+    "min_gap": 14,
+    "span_days": 183,
+    "months": 6
+   },
+   "TK-PS-VIV-MAT-02": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2026-11-06",
+    "last": "2027-05-28",
+    "min_gap": 12,
+    "span_days": 203,
+    "months": 5
+   },
+   "TK-PS-VIV-MAT-03": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-02-17",
+    "last": "2027-05-28",
+    "min_gap": 12,
+    "span_days": 100,
+    "months": 4
+   },
+   "TK-PS-VIV-MAT-04": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-02-19",
+    "last": "2027-06-01",
+    "min_gap": 12,
+    "span_days": 102,
+    "months": 5
+   },
+   "TK-PS-EVR-CRP-01": {
+    "n": 8,
+    "focus": 2,
+    "review": 4,
+    "observe": 2,
+    "first": "2026-10-20",
+    "last": "2027-05-24",
+    "min_gap": 7,
+    "span_days": 216,
+    "months": 5
+   },
+   "TK-PS-EVR-CRP-02": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-01-28",
+    "last": "2027-05-07",
+    "min_gap": 12,
+    "span_days": 99,
+    "months": 5
+   },
+   "TK-PS-EVR-CRP-03": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2026-09-10",
+    "last": "2027-06-22",
+    "min_gap": 12,
+    "span_days": 285,
+    "months": 5
+   },
+   "TK-PS-EVR-CRP-04": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-02-11",
+    "last": "2027-05-24",
+    "min_gap": 12,
+    "span_days": 102,
+    "months": 4
+   },
+   "TK-PS-EVR-REL-01": {
+    "n": 8,
+    "focus": 2,
+    "review": 4,
+    "observe": 2,
+    "first": "2026-11-17",
+    "last": "2027-06-03",
+    "min_gap": 10,
+    "span_days": 198,
+    "months": 6
+   },
+   "TK-PS-EVR-REL-02": {
+    "n": 8,
+    "focus": 3,
+    "review": 3,
+    "observe": 2,
+    "first": "2026-12-15",
+    "last": "2027-06-21",
+    "min_gap": 13,
+    "span_days": 188,
+    "months": 6
+   },
+   "TK-PS-EVR-SOC-01": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2026-11-24",
+    "last": "2027-06-09",
+    "min_gap": 10,
+    "span_days": 197,
+    "months": 6
+   },
+   "TK-GS-LNG-VOC-01": {
+    "n": 10,
+    "focus": 3,
+    "review": 4,
+    "observe": 3,
+    "first": "2026-09-03",
+    "last": "2027-06-14",
+    "min_gap": 7,
+    "span_days": 284,
+    "months": 6
+   },
+   "TK-GS-LNG-VOC-02": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2026-11-24",
+    "last": "2027-06-11",
+    "min_gap": 9,
+    "span_days": 199,
+    "months": 5
+   },
+   "TK-GS-LNG-SYN-01": {
+    "n": 9,
+    "focus": 3,
+    "review": 4,
+    "observe": 2,
+    "first": "2026-09-04",
+    "last": "2027-06-10",
+    "min_gap": 11,
+    "span_days": 279,
+    "months": 6
+   },
+   "TK-GS-LNG-SYN-02": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2027-01-15",
+    "last": "2027-06-11",
+    "min_gap": 12,
+    "span_days": 147,
+    "months": 5
+   },
+   "TK-GS-LNG-SYN-03": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2027-01-05",
+    "last": "2027-06-16",
+    "min_gap": 9,
+    "span_days": 162,
+    "months": 4
+   },
+   "TK-GS-LNG-PRN-01": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2026-11-03",
+    "last": "2027-06-22",
+    "min_gap": 9,
+    "span_days": 231,
+    "months": 3
+   },
+   "TK-GS-LNG-PRN-02": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2027-01-20",
+    "last": "2027-06-15",
+    "min_gap": 12,
+    "span_days": 146,
+    "months": 5
+   },
+   "TK-GS-LNG-DIS-01": {
+    "n": 10,
+    "focus": 2,
+    "review": 3,
+    "observe": 5,
+    "first": "2026-09-07",
+    "last": "2027-06-09",
+    "min_gap": 8,
+    "span_days": 275,
+    "months": 5
+   },
+   "TK-GS-LNG-DIS-02": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2027-01-22",
+    "last": "2027-06-21",
+    "min_gap": 12,
+    "span_days": 150,
+    "months": 5
+   },
+   "TK-GS-LNG-DIS-03": {
+    "n": 9,
+    "focus": 3,
+    "review": 4,
+    "observe": 2,
+    "first": "2026-09-08",
+    "last": "2027-06-01",
+    "min_gap": 10,
+    "span_days": 266,
+    "months": 5
+   },
+   "TK-GS-LNG-DIS-04": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2027-01-28",
+    "last": "2027-06-24",
+    "min_gap": 11,
+    "span_days": 147,
+    "months": 5
+   },
+   "TK-GS-LNG-PHE-01": {
+    "n": 10,
+    "focus": 4,
+    "review": 4,
+    "observe": 2,
+    "first": "2026-09-09",
+    "last": "2027-05-20",
+    "min_gap": 8,
+    "span_days": 253,
+    "months": 5
+   },
+   "TK-GS-LNG-PHE-02": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2026-12-04",
+    "last": "2027-06-04",
+    "min_gap": 11,
+    "span_days": 182,
+    "months": 4
+   },
+   "TK-GS-LNG-PHM-01": {
+    "n": 11,
+    "focus": 4,
+    "review": 4,
+    "observe": 3,
+    "first": "2026-09-10",
+    "last": "2027-07-02",
+    "min_gap": 8,
+    "span_days": 295,
+    "months": 6
+   },
+   "TK-GS-LNG-PHM-02": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2026-10-22",
+    "last": "2027-06-25",
+    "min_gap": 9,
+    "span_days": 246,
+    "months": 4
+   },
+   "TK-GS-LNG-PHM-03": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2027-02-02",
+    "last": "2027-06-25",
+    "min_gap": 9,
+    "span_days": 143,
+    "months": 5
+   },
+   "TK-GS-LNG-LNM-01": {
+    "n": 8,
+    "focus": 3,
+    "review": 3,
+    "observe": 2,
+    "first": "2026-09-11",
+    "last": "2027-07-01",
+    "min_gap": 9,
+    "span_days": 293,
+    "months": 6
+   },
+   "TK-GS-LNG-LNM-02": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2026-12-08",
+    "last": "2027-06-02",
+    "min_gap": 9,
+    "span_days": 176,
+    "months": 5
+   },
+   "TK-GS-LNG-LNM-03": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2027-02-09",
+    "last": "2027-07-02",
+    "min_gap": 9,
+    "span_days": 143,
+    "months": 5
+   },
+   "TK-GS-LNG-LSN-01": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2026-12-09",
+    "last": "2027-05-28",
+    "min_gap": 9,
+    "span_days": 170,
+    "months": 4
+   },
+   "TK-GS-LNG-LSN-02": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2026-12-24",
+    "last": "2027-06-22",
+    "min_gap": 14,
+    "span_days": 180,
+    "months": 6
+   },
+   "TK-GS-LNG-DIV-01": {
+    "n": 8,
+    "focus": 2,
+    "review": 4,
+    "observe": 2,
+    "first": "2026-09-14",
+    "last": "2027-07-02",
+    "min_gap": 9,
+    "span_days": 291,
+    "months": 6
+   },
+   "TK-GS-LNG-DIV-02": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2026-12-16",
+    "last": "2027-05-13",
+    "min_gap": 12,
+    "span_days": 148,
+    "months": 5
+   },
+   "TK-GS-LNG-SUP-01": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2026-11-11",
+    "last": "2027-06-17",
+    "min_gap": 9,
+    "span_days": 218,
+    "months": 4
+   },
+   "TK-GS-LNG-SUP-02": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2027-02-04",
+    "last": "2027-06-29",
+    "min_gap": 11,
+    "span_days": 145,
+    "months": 5
+   },
+   "TK-GS-LNG-CMP-01": {
+    "n": 8,
+    "focus": 3,
+    "review": 3,
+    "observe": 2,
+    "first": "2026-09-15",
+    "last": "2027-07-01",
+    "min_gap": 7,
+    "span_days": 289,
+    "months": 6
+   },
+   "TK-GS-LNG-CMP-02": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2026-12-21",
+    "last": "2027-05-11",
+    "min_gap": 10,
+    "span_days": 141,
+    "months": 5
+   },
+   "TK-GS-LNG-CMP-03": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2026-12-17",
+    "last": "2027-05-12",
+    "min_gap": 12,
+    "span_days": 146,
+    "months": 5
+   },
+   "TK-GS-LNG-CMP-04": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2026-12-30",
+    "last": "2027-06-18",
+    "min_gap": 14,
+    "span_days": 170,
+    "months": 5
+   },
+   "TK-GS-LNG-GES-01": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2026-09-16",
+    "last": "2027-06-29",
+    "min_gap": 14,
+    "span_days": 286,
+    "months": 5
+   },
+   "TK-GS-LNG-GES-02": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-02-10",
+    "last": "2027-05-10",
+    "min_gap": 12,
+    "span_days": 89,
+    "months": 4
+   },
+   "TK-GS-LNG-GES-03": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2026-12-23",
+    "last": "2027-07-01",
+    "min_gap": 15,
+    "span_days": 190,
+    "months": 6
+   },
+   "TK-GS-LNG-ORE-01": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2026-10-28",
+    "last": "2027-06-24",
+    "min_gap": 7,
+    "span_days": 239,
+    "months": 4
+   },
+   "TK-GS-LNG-ORE-02": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2026-12-29",
+    "last": "2027-06-21",
+    "min_gap": 14,
+    "span_days": 174,
+    "months": 6
+   },
+   "TK-GS-LNG-ORE-03": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2026-10-21",
+    "last": "2027-06-28",
+    "min_gap": 7,
+    "span_days": 250,
+    "months": 5
+   },
+   "TK-GS-LNG-PRE-01": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-02-18",
+    "last": "2027-05-21",
+    "min_gap": 13,
+    "span_days": 92,
+    "months": 4
+   },
+   "TK-GS-LNG-PRE-02": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-02-23",
+    "last": "2027-05-25",
+    "min_gap": 10,
+    "span_days": 91,
+    "months": 4
+   },
+   "TK-GS-LNG-PRE-03": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-02-16",
+    "last": "2027-05-19",
+    "min_gap": 13,
+    "span_days": 92,
+    "months": 4
+   },
+   "TK-GS-LNG-PRE-04": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-02-24",
+    "last": "2027-05-26",
+    "min_gap": 12,
+    "span_days": 91,
+    "months": 4
+   },
+   "TK-GS-LNG-PRE-05": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-02-25",
+    "last": "2027-05-27",
+    "min_gap": 14,
+    "span_days": 91,
+    "months": 4
+   },
+   "TK-GS-LNG-PRE-06": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-02-26",
+    "last": "2027-05-31",
+    "min_gap": 14,
+    "span_days": 94,
+    "months": 4
+   },
+   "TK-GS-MTH-QTY-01": {
+    "n": 8,
+    "focus": 2,
+    "review": 4,
+    "observe": 2,
+    "first": "2026-09-04",
+    "last": "2027-05-26",
+    "min_gap": 7,
+    "span_days": 264,
+    "months": 5
+   },
+   "TK-GS-MTH-QTY-02": {
+    "n": 9,
+    "focus": 3,
+    "review": 3,
+    "observe": 3,
+    "first": "2026-09-07",
+    "last": "2027-06-28",
+    "min_gap": 7,
+    "span_days": 294,
+    "months": 5
+   },
+   "TK-GS-MTH-QTY-03": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2026-09-08",
+    "last": "2027-06-08",
+    "min_gap": 11,
+    "span_days": 273,
+    "months": 5
+   },
+   "TK-GS-MTH-QTY-04": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2026-10-23",
+    "last": "2027-05-18",
+    "min_gap": 7,
+    "span_days": 207,
+    "months": 4
+   },
+   "TK-GS-MTH-QTY-05": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2026-10-30",
+    "last": "2027-06-23",
+    "min_gap": 11,
+    "span_days": 236,
+    "months": 5
+   },
+   "TK-GS-MTH-QTY-06": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2026-11-02",
+    "last": "2027-06-17",
+    "min_gap": 8,
+    "span_days": 227,
+    "months": 3
+   },
+   "TK-GS-MTH-QTY-07": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2026-12-18",
+    "last": "2027-06-29",
+    "min_gap": 12,
+    "span_days": 193,
+    "months": 5
+   },
+   "TK-GS-MTH-QTY-08": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-01-06",
+    "last": "2027-06-10",
+    "min_gap": 9,
+    "span_days": 155,
+    "months": 5
+   },
+   "TK-GS-MTH-QTY-09": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2026-12-28",
+    "last": "2027-07-01",
+    "min_gap": 11,
+    "span_days": 185,
+    "months": 4
+   },
+   "TK-GS-MTH-QTY-10": {
+    "n": 7,
+    "focus": 2,
+    "review": 3,
+    "observe": 2,
+    "first": "2026-09-10",
+    "last": "2027-06-15",
+    "min_gap": 13,
+    "span_days": 278,
+    "months": 5
+   },
+   "TK-GS-MTH-QTY-11": {
+    "n": 5,
+    "focus": 2,
+    "review": 1,
+    "observe": 2,
+    "first": "2026-11-27",
+    "last": "2027-06-09",
+    "min_gap": 11,
+    "span_days": 194,
+    "months": 4
+   },
+   "TK-GS-MTH-QTY-12": {
+    "n": 7,
+    "focus": 3,
+    "review": 2,
+    "observe": 2,
+    "first": "2026-09-11",
+    "last": "2027-05-11",
+    "min_gap": 7,
+    "span_days": 242,
+    "months": 4
+   },
+   "TK-GS-MTH-RNG-01": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2026-09-15",
+    "last": "2027-05-12",
+    "min_gap": 13,
+    "span_days": 239,
+    "months": 4
+   },
+   "TK-GS-MTH-RNG-02": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2026-12-30",
+    "last": "2027-06-03",
+    "min_gap": 13,
+    "span_days": 155,
+    "months": 5
+   },
+   "TK-GS-MTH-RNG-03": {
+    "n": 5,
+    "focus": 2,
+    "review": 1,
+    "observe": 2,
+    "first": "2027-03-01",
+    "last": "2027-06-01",
+    "min_gap": 9,
+    "span_days": 92,
+    "months": 3
+   },
+   "TK-GS-MTH-RNG-04": {
+    "n": 5,
+    "focus": 2,
+    "review": 1,
+    "observe": 2,
+    "first": "2026-12-02",
+    "last": "2027-06-08",
+    "min_gap": 12,
+    "span_days": 188,
+    "months": 3
+   },
+   "TK-GS-MTH-PRB-01": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-01-11",
+    "last": "2027-06-07",
+    "min_gap": 10,
+    "span_days": 147,
+    "months": 5
+   },
+   "TK-GS-MTH-PRB-02": {
+    "n": 5,
+    "focus": 2,
+    "review": 1,
+    "observe": 2,
+    "first": "2027-03-01",
+    "last": "2027-06-01",
+    "min_gap": 14,
+    "span_days": 92,
+    "months": 3
+   },
+   "TK-GS-MTH-PRB-03": {
+    "n": 5,
+    "focus": 2,
+    "review": 1,
+    "observe": 2,
+    "first": "2027-03-03",
+    "last": "2027-06-03",
+    "min_gap": 13,
+    "span_days": 92,
+    "months": 3
+   },
+   "TK-GS-MTH-PRB-04": {
+    "n": 5,
+    "focus": 2,
+    "review": 1,
+    "observe": 2,
+    "first": "2027-03-03",
+    "last": "2027-06-04",
+    "min_gap": 14,
+    "span_days": 93,
+    "months": 3
+   },
+   "TK-GS-MTH-PRB-05": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-01-06",
+    "last": "2027-06-03",
+    "min_gap": 12,
+    "span_days": 148,
+    "months": 5
+   },
+   "TK-GS-MTH-PRB-06": {
+    "n": 5,
+    "focus": 2,
+    "review": 1,
+    "observe": 2,
+    "first": "2027-02-22",
+    "last": "2027-05-25",
+    "min_gap": 13,
+    "span_days": 92,
+    "months": 4
+   },
+   "TK-GS-MTH-FRM-01": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2026-11-04",
+    "last": "2027-06-22",
+    "min_gap": 12,
+    "span_days": 230,
+    "months": 4
+   },
+   "TK-GS-MTH-FRM-02": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2026-10-16",
+    "last": "2027-06-25",
+    "min_gap": 11,
+    "span_days": 252,
+    "months": 5
+   },
+   "TK-GS-MTH-FRM-03": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-01-18",
+    "last": "2027-06-14",
+    "min_gap": 10,
+    "span_days": 147,
+    "months": 5
+   },
+   "TK-GS-MTH-FRM-04": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-01-22",
+    "last": "2027-06-18",
+    "min_gap": 11,
+    "span_days": 147,
+    "months": 5
+   },
+   "TK-GS-MTH-FRM-05": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-02-03",
+    "last": "2027-06-28",
+    "min_gap": 13,
+    "span_days": 145,
+    "months": 5
+   },
+   "TK-GS-MTH-GRD-01": {
+    "n": 5,
+    "focus": 2,
+    "review": 1,
+    "observe": 2,
+    "first": "2026-11-13",
+    "last": "2027-06-16",
+    "min_gap": 11,
+    "span_days": 215,
+    "months": 3
+   },
+   "TK-GS-MTH-GRD-02": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-01-27",
+    "last": "2027-06-23",
+    "min_gap": 13,
+    "span_days": 147,
+    "months": 5
+   },
+   "TK-GS-MTH-GRD-03": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-02-01",
+    "last": "2027-06-24",
+    "min_gap": 9,
+    "span_days": 143,
+    "months": 4
+   },
+   "TK-GS-MTH-GRD-04": {
+    "n": 5,
+    "focus": 2,
+    "review": 1,
+    "observe": 2,
+    "first": "2026-11-18",
+    "last": "2027-06-15",
+    "min_gap": 13,
+    "span_days": 209,
+    "months": 4
+   },
+   "TK-GS-MTH-GRD-05": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-01-29",
+    "last": "2027-06-25",
+    "min_gap": 11,
+    "span_days": 147,
+    "months": 5
+   },
+   "TK-GS-MTH-MOT-01": {
+    "n": 5,
+    "focus": 2,
+    "review": 1,
+    "observe": 2,
+    "first": "2026-11-25",
+    "last": "2027-06-10",
+    "min_gap": 12,
+    "span_days": 197,
+    "months": 4
+   },
+   "TK-GS-MTH-MOT-02": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-02-01",
+    "last": "2027-06-28",
+    "min_gap": 9,
+    "span_days": 147,
+    "months": 4
+   },
+   "TK-GS-MTH-MOT-03": {
+    "n": 5,
+    "focus": 2,
+    "review": 1,
+    "observe": 2,
+    "first": "2027-02-08",
+    "last": "2027-05-10",
+    "min_gap": 14,
+    "span_days": 91,
+    "months": 4
+   },
+   "TK-GS-PHY-DEP-01": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2026-09-08",
+    "last": "2027-05-11",
+    "min_gap": 8,
+    "span_days": 245,
+    "months": 4
+   },
+   "TK-GS-PHY-DEP-02": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2026-09-17",
+    "last": "2027-05-14",
+    "min_gap": 11,
+    "span_days": 239,
+    "months": 4
+   },
+   "TK-GS-PHY-DEP-03": {
+    "n": 5,
+    "focus": 2,
+    "review": 1,
+    "observe": 2,
+    "first": "2026-11-26",
+    "last": "2027-06-10",
+    "min_gap": 11,
+    "span_days": 196,
+    "months": 4
+   },
+   "TK-GS-PHY-DEP-04": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-02-02",
+    "last": "2027-06-29",
+    "min_gap": 9,
+    "span_days": 147,
+    "months": 5
+   },
+   "TK-GS-PHY-DEP-05": {
+    "n": 5,
+    "focus": 2,
+    "review": 1,
+    "observe": 2,
+    "first": "2027-02-11",
+    "last": "2027-05-13",
+    "min_gap": 12,
+    "span_days": 91,
+    "months": 4
+   },
+   "TK-GS-PHY-EQU-01": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2026-09-22",
+    "last": "2027-05-19",
+    "min_gap": 9,
+    "span_days": 239,
+    "months": 4
+   },
+   "TK-GS-PHY-EQU-02": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-01-14",
+    "last": "2027-06-11",
+    "min_gap": 11,
+    "span_days": 148,
+    "months": 5
+   },
+   "TK-GS-PHY-EQU-03": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2026-09-29",
+    "last": "2027-05-21",
+    "min_gap": 8,
+    "span_days": 234,
+    "months": 5
+   },
+   "TK-GS-PHY-EXP-01": {
+    "n": 5,
+    "focus": 2,
+    "review": 1,
+    "observe": 2,
+    "first": "2026-11-05",
+    "last": "2027-06-21",
+    "min_gap": 11,
+    "span_days": 228,
+    "months": 3
+   },
+   "TK-GS-PHY-EXP-02": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-01-07",
+    "last": "2027-06-04",
+    "min_gap": 11,
+    "span_days": 148,
+    "months": 5
+   },
+   "TK-GS-PHY-EXP-03": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-01-19",
+    "last": "2027-06-16",
+    "min_gap": 9,
+    "span_days": 148,
+    "months": 5
+   },
+   "TK-GS-PHY-EXP-04": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-01-14",
+    "last": "2027-06-09",
+    "min_gap": 11,
+    "span_days": 146,
+    "months": 5
+   },
+   "TK-GS-PHY-COO-01": {
+    "n": 5,
+    "focus": 2,
+    "review": 1,
+    "observe": 2,
+    "first": "2026-11-12",
+    "last": "2027-06-16",
+    "min_gap": 11,
+    "span_days": 216,
+    "months": 3
+   },
+   "TK-GS-PHY-COO-02": {
+    "n": 5,
+    "focus": 2,
+    "review": 1,
+    "observe": 2,
+    "first": "2026-11-19",
+    "last": "2027-06-14",
+    "min_gap": 11,
+    "span_days": 207,
+    "months": 4
+   },
+   "TK-GS-PHY-COO-03": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2026-12-03",
+    "last": "2027-05-31",
+    "min_gap": 8,
+    "span_days": 179,
+    "months": 4
+   },
+   "TK-GS-ART-DES-01": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2026-09-10",
+    "last": "2027-05-13",
+    "min_gap": 11,
+    "span_days": 245,
+    "months": 4
+   },
+   "TK-GS-ART-DES-02": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2026-11-30",
+    "last": "2027-05-31",
+    "min_gap": 7,
+    "span_days": 182,
+    "months": 5
+   },
+   "TK-GS-ART-DES-03": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-02-04",
+    "last": "2027-07-01",
+    "min_gap": 11,
+    "span_days": 147,
+    "months": 5
+   },
+   "TK-GS-ART-DES-04": {
+    "n": 5,
+    "focus": 2,
+    "review": 1,
+    "observe": 2,
+    "first": "2026-12-07",
+    "last": "2027-06-03",
+    "min_gap": 9,
+    "span_days": 178,
+    "months": 4
+   },
+   "TK-GS-ART-GRA-01": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2026-09-21",
+    "last": "2027-05-19",
+    "min_gap": 9,
+    "span_days": 240,
+    "months": 4
+   },
+   "TK-GS-ART-GRA-02": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-01-18",
+    "last": "2027-06-14",
+    "min_gap": 9,
+    "span_days": 147,
+    "months": 5
+   },
+   "TK-GS-ART-GRA-03": {
+    "n": 5,
+    "focus": 2,
+    "review": 1,
+    "observe": 2,
+    "first": "2027-02-08",
+    "last": "2027-05-11",
+    "min_gap": 9,
+    "span_days": 92,
+    "months": 4
+   },
+   "TK-GS-ART-VOL-01": {
+    "n": 5,
+    "focus": 2,
+    "review": 1,
+    "observe": 2,
+    "first": "2026-11-09",
+    "last": "2027-06-18",
+    "min_gap": 9,
+    "span_days": 221,
+    "months": 3
+   },
+   "TK-GS-ART-VOL-02": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-01-07",
+    "last": "2027-06-04",
+    "min_gap": 12,
+    "span_days": 148,
+    "months": 5
+   },
+   "TK-GS-ART-IMG-01": {
+    "n": 5,
+    "focus": 2,
+    "review": 1,
+    "observe": 2,
+    "first": "2026-11-16",
+    "last": "2027-06-15",
+    "min_gap": 9,
+    "span_days": 211,
+    "months": 3
+   },
+   "TK-GS-ART-IMG-02": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-01-25",
+    "last": "2027-06-22",
+    "min_gap": 9,
+    "span_days": 148,
+    "months": 5
+   },
+   "TK-GS-ART-VOX-01": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2026-09-24",
+    "last": "2027-05-20",
+    "min_gap": 9,
+    "span_days": 238,
+    "months": 5
+   },
+   "TK-GS-ART-VOX-02": {
+    "n": 5,
+    "focus": 2,
+    "review": 1,
+    "observe": 2,
+    "first": "2026-12-10",
+    "last": "2027-05-21",
+    "min_gap": 8,
+    "span_days": 162,
+    "months": 4
+   },
+   "TK-GS-ART-VOX-03": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2026-10-01",
+    "last": "2027-05-25",
+    "min_gap": 10,
+    "span_days": 236,
+    "months": 4
+   },
+   "TK-GS-ART-INS-01": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2026-10-08",
+    "last": "2027-05-25",
+    "min_gap": 7,
+    "span_days": 229,
+    "months": 4
+   },
+   "TK-GS-ART-INS-02": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-01-25",
+    "last": "2027-06-21",
+    "min_gap": 9,
+    "span_days": 147,
+    "months": 5
+   },
+   "TK-GS-ART-INS-03": {
+    "n": 5,
+    "focus": 2,
+    "review": 1,
+    "observe": 2,
+    "first": "2027-03-18",
+    "last": "2027-06-18",
+    "min_gap": 11,
+    "span_days": 92,
+    "months": 4
+   },
+   "TK-GS-ART-ECO-01": {
+    "n": 5,
+    "focus": 2,
+    "review": 1,
+    "observe": 2,
+    "first": "2026-10-15",
+    "last": "2027-06-28",
+    "min_gap": 11,
+    "span_days": 256,
+    "months": 4
+   },
+   "TK-GS-ART-ECO-02": {
+    "n": 5,
+    "focus": 2,
+    "review": 1,
+    "observe": 2,
+    "first": "2026-11-23",
+    "last": "2027-06-11",
+    "min_gap": 9,
+    "span_days": 200,
+    "months": 4
+   },
+   "TK-GS-ART-ECO-03": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2026-12-14",
+    "last": "2027-06-01",
+    "min_gap": 9,
+    "span_days": 169,
+    "months": 5
+   },
+   "TK-GS-ART-PRA-01": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-01-28",
+    "last": "2027-06-24",
+    "min_gap": 11,
+    "span_days": 147,
+    "months": 5
+   },
+   "TK-GS-ART-PRA-02": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2026-10-26",
+    "last": "2027-05-27",
+    "min_gap": 7,
+    "span_days": 213,
+    "months": 4
+   },
+   "TK-GS-ART-PRA-03": {
+    "n": 5,
+    "focus": 2,
+    "review": 1,
+    "observe": 2,
+    "first": "2027-02-15",
+    "last": "2027-05-18",
+    "min_gap": 9,
+    "span_days": 92,
+    "months": 4
+   },
+   "TK-GS-ART-SPE-01": {
+    "n": 5,
+    "focus": 2,
+    "review": 1,
+    "observe": 2,
+    "first": "2026-11-23",
+    "last": "2027-06-14",
+    "min_gap": 9,
+    "span_days": 203,
+    "months": 4
+   },
+   "TK-GS-ART-SPE-02": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-01-11",
+    "last": "2027-06-08",
+    "min_gap": 9,
+    "span_days": 148,
+    "months": 5
+   },
+   "TK-GS-ART-SPE-03": {
+    "n": 5,
+    "focus": 2,
+    "review": 1,
+    "observe": 2,
+    "first": "2027-03-08",
+    "last": "2027-06-08",
+    "min_gap": 9,
+    "span_days": 92,
+    "months": 4
+   },
+   "TK-GS-TSP-TRP-01": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2026-09-11",
+    "last": "2027-05-13",
+    "min_gap": 11,
+    "span_days": 244,
+    "months": 4
+   },
+   "TK-GS-TSP-TRP-02": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-02-05",
+    "last": "2027-07-02",
+    "min_gap": 11,
+    "span_days": 147,
+    "months": 5
+   },
+   "TK-GS-TSP-TRP-03": {
+    "n": 5,
+    "focus": 2,
+    "review": 1,
+    "observe": 2,
+    "first": "2026-10-27",
+    "last": "2027-06-24",
+    "min_gap": 9,
+    "span_days": 240,
+    "months": 4
+   },
+   "TK-GS-TSP-TRP-04": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2026-12-22",
+    "last": "2027-06-02",
+    "min_gap": 14,
+    "span_days": 162,
+    "months": 5
+   },
+   "TK-GS-TSP-TRP-05": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2026-12-29",
+    "last": "2027-06-02",
+    "min_gap": 13,
+    "span_days": 155,
+    "months": 4
+   },
+   "TK-GS-TSP-TRP-06": {
+    "n": 5,
+    "focus": 2,
+    "review": 1,
+    "observe": 2,
+    "first": "2027-02-23",
+    "last": "2027-05-26",
+    "min_gap": 9,
+    "span_days": 92,
+    "months": 4
+   },
+   "TK-GS-TSP-CHR-01": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2026-09-18",
+    "last": "2027-05-18",
+    "min_gap": 9,
+    "span_days": 242,
+    "months": 4
+   },
+   "TK-GS-TSP-CHR-02": {
+    "n": 5,
+    "focus": 2,
+    "review": 1,
+    "observe": 2,
+    "first": "2027-02-12",
+    "last": "2027-05-14",
+    "min_gap": 11,
+    "span_days": 91,
+    "months": 4
+   },
+   "TK-GS-TSP-CHR-03": {
+    "n": 5,
+    "focus": 2,
+    "review": 1,
+    "observe": 2,
+    "first": "2027-02-19",
+    "last": "2027-05-24",
+    "min_gap": 11,
+    "span_days": 94,
+    "months": 4
+   },
+   "TK-GS-TSP-CHR-04": {
+    "n": 5,
+    "focus": 2,
+    "review": 1,
+    "observe": 2,
+    "first": "2027-02-26",
+    "last": "2027-05-31",
+    "min_gap": 11,
+    "span_days": 94,
+    "months": 4
+   },
+   "TK-GS-TSP-DUR-01": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2026-09-25",
+    "last": "2027-05-24",
+    "min_gap": 11,
+    "span_days": 241,
+    "months": 5
+   },
+   "TK-GS-TSP-DUR-02": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-01-19",
+    "last": "2027-06-16",
+    "min_gap": 13,
+    "span_days": 148,
+    "months": 5
+   },
+   "TK-GS-TSP-DUR-03": {
+    "n": 5,
+    "focus": 2,
+    "review": 1,
+    "observe": 2,
+    "first": "2027-03-02",
+    "last": "2027-06-02",
+    "min_gap": 9,
+    "span_days": 92,
+    "months": 3
+   },
+   "TK-GS-TSP-EXS-01": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2026-10-02",
+    "last": "2027-05-25",
+    "min_gap": 10,
+    "span_days": 235,
+    "months": 3
+   },
+   "TK-GS-TSP-EXS-02": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2026-12-01",
+    "last": "2027-05-31",
+    "min_gap": 9,
+    "span_days": 181,
+    "months": 4
+   },
+   "TK-GS-TSP-EXS-03": {
+    "n": 5,
+    "focus": 2,
+    "review": 1,
+    "observe": 2,
+    "first": "2026-12-04",
+    "last": "2027-06-07",
+    "min_gap": 11,
+    "span_days": 185,
+    "months": 4
+   },
+   "TK-GS-TSP-EXS-04": {
+    "n": 5,
+    "focus": 2,
+    "review": 1,
+    "observe": 2,
+    "first": "2027-02-12",
+    "last": "2027-05-14",
+    "min_gap": 11,
+    "span_days": 91,
+    "months": 4
+   },
+   "TK-GS-TSP-EXS-05": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2026-11-10",
+    "last": "2027-05-27",
+    "min_gap": 8,
+    "span_days": 198,
+    "months": 3
+   },
+   "TK-GS-TSP-EXS-06": {
+    "n": 5,
+    "focus": 2,
+    "review": 1,
+    "observe": 2,
+    "first": "2027-02-12",
+    "last": "2027-05-18",
+    "min_gap": 12,
+    "span_days": 95,
+    "months": 4
+   },
+   "TK-GS-TSP-EXS-07": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2026-11-17",
+    "last": "2027-05-28",
+    "min_gap": 7,
+    "span_days": 192,
+    "months": 4
+   },
+   "TK-GS-TSP-REP-01": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-01-08",
+    "last": "2027-06-04",
+    "min_gap": 11,
+    "span_days": 147,
+    "months": 5
+   },
+   "TK-GS-TSP-REP-02": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-01-26",
+    "last": "2027-06-23",
+    "min_gap": 9,
+    "span_days": 148,
+    "months": 5
+   },
+   "TK-GS-TSP-REP-03": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2026-12-11",
+    "last": "2027-06-01",
+    "min_gap": 11,
+    "span_days": 172,
+    "months": 5
+   },
+   "TK-GS-TSP-REP-04": {
+    "n": 5,
+    "focus": 2,
+    "review": 1,
+    "observe": 2,
+    "first": "2027-02-19",
+    "last": "2027-05-24",
+    "min_gap": 11,
+    "span_days": 94,
+    "months": 4
+   },
+   "TK-GS-TSP-REP-05": {
+    "n": 5,
+    "focus": 2,
+    "review": 1,
+    "observe": 2,
+    "first": "2027-02-16",
+    "last": "2027-05-19",
+    "min_gap": 9,
+    "span_days": 92,
+    "months": 4
+   },
+   "TK-GS-TSP-REP-06": {
+    "n": 5,
+    "focus": 2,
+    "review": 1,
+    "observe": 2,
+    "first": "2027-03-30",
+    "last": "2027-06-29",
+    "min_gap": 9,
+    "span_days": 91,
+    "months": 4
+   },
+   "TK-GS-TSP-ENV-01": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2026-10-09",
+    "last": "2027-05-26",
+    "min_gap": 9,
+    "span_days": 229,
+    "months": 4
+   },
+   "TK-GS-TSP-ENV-02": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-01-29",
+    "last": "2027-06-25",
+    "min_gap": 12,
+    "span_days": 147,
+    "months": 5
+   },
+   "TK-GS-TSP-ENV-03": {
+    "n": 5,
+    "focus": 2,
+    "review": 1,
+    "observe": 2,
+    "first": "2026-12-11",
+    "last": "2027-05-20",
+    "min_gap": 11,
+    "span_days": 160,
+    "months": 4
+   },
+   "TK-GS-VIV-ANI-01": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2026-09-09",
+    "last": "2027-05-12",
+    "min_gap": 9,
+    "span_days": 245,
+    "months": 4
+   },
+   "TK-GS-VIV-ANI-02": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2026-09-23",
+    "last": "2027-05-20",
+    "min_gap": 9,
+    "span_days": 239,
+    "months": 5
+   },
+   "TK-GS-VIV-ANI-03": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-01-15",
+    "last": "2027-06-11",
+    "min_gap": 11,
+    "span_days": 147,
+    "months": 5
+   },
+   "TK-GS-VIV-ANI-04": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-02-05",
+    "last": "2027-07-02",
+    "min_gap": 12,
+    "span_days": 147,
+    "months": 5
+   },
+   "TK-GS-VIV-COR-01": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2026-09-25",
+    "last": "2027-05-21",
+    "min_gap": 8,
+    "span_days": 238,
+    "months": 5
+   },
+   "TK-GS-VIV-COR-02": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-01-20",
+    "last": "2027-06-17",
+    "min_gap": 9,
+    "span_days": 148,
+    "months": 5
+   },
+   "TK-GS-VIV-COR-03": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-01-08",
+    "last": "2027-06-07",
+    "min_gap": 12,
+    "span_days": 150,
+    "months": 5
+   },
+   "TK-GS-VIV-OBJ-01": {
+    "n": 5,
+    "focus": 2,
+    "review": 1,
+    "observe": 2,
+    "first": "2026-11-06",
+    "last": "2027-06-21",
+    "min_gap": 11,
+    "span_days": 227,
+    "months": 3
+   },
+   "TK-GS-VIV-OBJ-02": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-01-27",
+    "last": "2027-06-22",
+    "min_gap": 9,
+    "span_days": 146,
+    "months": 5
+   },
+   "TK-GS-VIV-OBJ-03": {
+    "n": 5,
+    "focus": 2,
+    "review": 1,
+    "observe": 2,
+    "first": "2027-02-10",
+    "last": "2027-05-12",
+    "min_gap": 9,
+    "span_days": 91,
+    "months": 4
+   },
+   "TK-GS-VIV-OBJ-04": {
+    "n": 5,
+    "focus": 2,
+    "review": 1,
+    "observe": 2,
+    "first": "2027-02-17",
+    "last": "2027-05-20",
+    "min_gap": 9,
+    "span_days": 92,
+    "months": 4
+   },
+   "TK-GS-VIV-OBJ-05": {
+    "n": 5,
+    "focus": 2,
+    "review": 1,
+    "observe": 2,
+    "first": "2027-02-24",
+    "last": "2027-05-27",
+    "min_gap": 9,
+    "span_days": 92,
+    "months": 4
+   },
+   "TK-GS-VIV-OBJ-06": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2026-09-30",
+    "last": "2027-05-24",
+    "min_gap": 9,
+    "span_days": 236,
+    "months": 5
+   },
+   "TK-GS-VIV-MAT-01": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-01-13",
+    "last": "2027-06-10",
+    "min_gap": 9,
+    "span_days": 148,
+    "months": 5
+   },
+   "TK-GS-VIV-MAT-02": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2026-11-18",
+    "last": "2027-05-28",
+    "min_gap": 7,
+    "span_days": 191,
+    "months": 4
+   },
+   "TK-GS-VIV-MAT-03": {
+    "n": 5,
+    "focus": 2,
+    "review": 1,
+    "observe": 2,
+    "first": "2027-02-26",
+    "last": "2027-05-28",
+    "min_gap": 11,
+    "span_days": 91,
+    "months": 4
+   },
+   "TK-GS-VIV-MAT-04": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2026-10-14",
+    "last": "2027-05-26",
+    "min_gap": 9,
+    "span_days": 224,
+    "months": 4
+   },
+   "TK-GS-VIV-MAT-05": {
+    "n": 5,
+    "focus": 2,
+    "review": 1,
+    "observe": 2,
+    "first": "2026-11-27",
+    "last": "2027-06-09",
+    "min_gap": 11,
+    "span_days": 194,
+    "months": 4
+   },
+   "TK-GS-EVR-CRP-01": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2026-09-15",
+    "last": "2027-05-14",
+    "min_gap": 9,
+    "span_days": 241,
+    "months": 4
+   },
+   "TK-GS-EVR-CRP-02": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-01-21",
+    "last": "2027-06-17",
+    "min_gap": 11,
+    "span_days": 147,
+    "months": 5
+   },
+   "TK-GS-EVR-CRP-03": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2026-12-03",
+    "last": "2027-06-07",
+    "min_gap": 11,
+    "span_days": 186,
+    "months": 4
+   },
+   "TK-GS-EVR-REL-01": {
+    "n": 6,
+    "focus": 3,
+    "review": 1,
+    "observe": 2,
+    "first": "2026-11-10",
+    "last": "2027-06-17",
+    "min_gap": 9,
+    "span_days": 219,
+    "months": 4
+   },
+   "TK-GS-EVR-REL-02": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-01-21",
+    "last": "2027-06-18",
+    "min_gap": 12,
+    "span_days": 148,
+    "months": 5
+   },
+   "TK-GS-EVR-REL-03": {
+    "n": 6,
+    "focus": 2,
+    "review": 2,
+    "observe": 2,
+    "first": "2026-11-17",
+    "last": "2027-05-28",
+    "min_gap": 7,
+    "span_days": 192,
+    "months": 4
+   },
+   "TK-GS-EVR-SOC-01": {
+    "n": 7,
+    "focus": 3,
+    "review": 2,
+    "observe": 2,
+    "first": "2027-01-12",
+    "last": "2027-06-09",
+    "min_gap": 9,
+    "span_days": 148,
+    "months": 6
+   },
+   "TK-GS-EVR-SOC-02": {
+    "n": 5,
+    "focus": 2,
+    "review": 1,
+    "observe": 2,
+    "first": "2026-10-29",
+    "last": "2027-06-23",
+    "min_gap": 11,
+    "span_days": 237,
+    "months": 4
+   },
+   "TK-GS-EVR-SOC-03": {
+    "n": 7,
+    "focus": 3,
+    "review": 2,
+    "observe": 2,
+    "first": "2026-12-24",
+    "last": "2027-06-02",
+    "min_gap": 14,
+    "span_days": 160,
+    "months": 6
+   }
+  }
+ },
+ "warnings": [],
+ "exceptions": [
+  {
+   "rule": "span_lt_90_days",
+   "count": 2,
+   "ids": [
+    "TK-PS-TSP-CHR-05",
+    "TK-GS-LNG-GES-02"
+   ]
+  }
+ ],
+ "summary": {
+  "checks_total": 57,
+  "checks_passed": 57,
+  "checks_failed": []
+ }
+}

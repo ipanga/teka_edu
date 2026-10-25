@@ -1,0 +1,2539 @@
+{
+  "method": "Independent pdfplumber objective-column bullet starts; semantic verification still required; not an official identifier registry",
+  "counts": {
+    "LANG": {
+      "U4": 27,
+      "4+": 37,
+      "5+": 39
+    },
+    "MOVE": {
+      "U4": 12,
+      "4+": 12,
+      "5+": 15
+    },
+    "ART": {
+      "U4": 24,
+      "4+": 26,
+      "5+": 26
+    },
+    "MATH": {
+      "U4": 17,
+      "4+": 28,
+      "5+": 35
+    },
+    "TIME_SPACE": {
+      "U4": 22,
+      "4+": 21,
+      "5+": 29
+    },
+    "WORLD": {
+      "U4": 14,
+      "4+": 15,
+      "5+": 18
+    }
+  },
+  "rows": [
+    {
+      "printed_page": 7,
+      "age": "U4",
+      "domain": "LANG",
+      "leading_text": "Comprendre, mémoriser,"
+    },
+    {
+      "printed_page": 7,
+      "age": "U4",
+      "domain": "LANG",
+      "leading_text": "Organiser les mots en"
+    },
+    {
+      "printed_page": 8,
+      "age": "4+",
+      "domain": "LANG",
+      "leading_text": "Comprendre, mémoriser,"
+    },
+    {
+      "printed_page": 8,
+      "age": "4+",
+      "domain": "LANG",
+      "leading_text": "Organiser les mots en"
+    },
+    {
+      "printed_page": 8,
+      "age": "5+",
+      "domain": "LANG",
+      "leading_text": "Comprendre, mémoriser,"
+    },
+    {
+      "printed_page": 8,
+      "age": "5+",
+      "domain": "LANG",
+      "leading_text": "Organiser les mots en"
+    },
+    {
+      "printed_page": 9,
+      "age": "U4",
+      "domain": "LANG",
+      "leading_text": "Diversifier les pronoms"
+    },
+    {
+      "printed_page": 9,
+      "age": "U4",
+      "domain": "LANG",
+      "leading_text": "Construire à l’oral un"
+    },
+    {
+      "printed_page": 9,
+      "age": "U4",
+      "domain": "LANG",
+      "leading_text": "Formuler des énoncés de"
+    },
+    {
+      "printed_page": 9,
+      "age": "4+",
+      "domain": "LANG",
+      "leading_text": "Diversifier les pronoms"
+    },
+    {
+      "printed_page": 9,
+      "age": "4+",
+      "domain": "LANG",
+      "leading_text": "Construire à l’oral un"
+    },
+    {
+      "printed_page": 9,
+      "age": "4+",
+      "domain": "LANG",
+      "leading_text": "Formuler des énoncés de"
+    },
+    {
+      "printed_page": 9,
+      "age": "5+",
+      "domain": "LANG",
+      "leading_text": "Diversifier les pronoms"
+    },
+    {
+      "printed_page": 9,
+      "age": "5+",
+      "domain": "LANG",
+      "leading_text": "Construire à l’oral un système"
+    },
+    {
+      "printed_page": 9,
+      "age": "5+",
+      "domain": "LANG",
+      "leading_text": "Formuler des énoncés de plus"
+    },
+    {
+      "printed_page": 10,
+      "age": "U4",
+      "domain": "LANG",
+      "leading_text": "Articuler distinctement les couples de"
+    },
+    {
+      "printed_page": 10,
+      "age": "4+",
+      "domain": "LANG",
+      "leading_text": "Distinguer et produire correctement les"
+    },
+    {
+      "printed_page": 10,
+      "age": "4+",
+      "domain": "LANG",
+      "leading_text": "Articuler distinctement les couples de"
+    },
+    {
+      "printed_page": 10,
+      "age": "5+",
+      "domain": "LANG",
+      "leading_text": "Prononcer correctement les couples de"
+    },
+    {
+      "printed_page": 10,
+      "age": "5+",
+      "domain": "LANG",
+      "leading_text": "Prononcer correctement les doubles"
+    },
+    {
+      "printed_page": 11,
+      "age": "U4",
+      "domain": "LANG",
+      "leading_text": "Entrer en communication verbale avec un"
+    },
+    {
+      "printed_page": 11,
+      "age": "U4",
+      "domain": "LANG",
+      "leading_text": "Dire ce qu’on fait."
+    },
+    {
+      "printed_page": 11,
+      "age": "U4",
+      "domain": "LANG",
+      "leading_text": "Dire ce qu’on a fait et, peu à peu, ce qu’on"
+    },
+    {
+      "printed_page": 11,
+      "age": "U4",
+      "domain": "LANG",
+      "leading_text": "Prendre part à l’oralisation d’un court texte"
+    },
+    {
+      "printed_page": 11,
+      "age": "4+",
+      "domain": "LANG",
+      "leading_text": "Dire ce qu’on va faire."
+    },
+    {
+      "printed_page": 11,
+      "age": "4+",
+      "domain": "LANG",
+      "leading_text": "Dire comment on a fait ou comment on va"
+    },
+    {
+      "printed_page": 11,
+      "age": "4+",
+      "domain": "LANG",
+      "leading_text": "Oraliser un court texte mémorisé."
+    },
+    {
+      "printed_page": 11,
+      "age": "4+",
+      "domain": "LANG",
+      "leading_text": "Participer à des échanges en restant dans"
+    },
+    {
+      "printed_page": 11,
+      "age": "5+",
+      "domain": "LANG",
+      "leading_text": "Décrire une action ou une activité qui a été"
+    },
+    {
+      "printed_page": 11,
+      "age": "5+",
+      "domain": "LANG",
+      "leading_text": "Se faire comprendre, par le truchement du"
+    },
+    {
+      "printed_page": 11,
+      "age": "5+",
+      "domain": "LANG",
+      "leading_text": "Participer à une conversation avec un"
+    },
+    {
+      "printed_page": 11,
+      "age": "5+",
+      "domain": "LANG",
+      "leading_text": "Émettre une hypothèse."
+    },
+    {
+      "printed_page": 12,
+      "age": "U4",
+      "domain": "LANG",
+      "leading_text": "Identifier les sons de la langue, lors de situations"
+    },
+    {
+      "printed_page": 12,
+      "age": "U4",
+      "domain": "LANG",
+      "leading_text": "Identifier un mot donné à l’oral dans une phrase, dans"
+    },
+    {
+      "printed_page": 12,
+      "age": "U4",
+      "domain": "LANG",
+      "leading_text": "Scander les syllabes d’un mot."
+    },
+    {
+      "printed_page": 12,
+      "age": "U4",
+      "domain": "LANG",
+      "leading_text": "Dire des comptines courtes comprenant des phonèmes"
+    },
+    {
+      "printed_page": 13,
+      "age": "U4",
+      "domain": "LANG",
+      "leading_text": "Reconnaitre et nommer certaines lettres de son prénom"
+    },
+    {
+      "printed_page": 13,
+      "age": "4+",
+      "domain": "LANG",
+      "leading_text": "Utiliser la voix parlée, chantée et les possibilités vocales"
+    },
+    {
+      "printed_page": 13,
+      "age": "4+",
+      "domain": "LANG",
+      "leading_text": "Entendre, discriminer des phonèmes."
+    },
+    {
+      "printed_page": 13,
+      "age": "4+",
+      "domain": "LANG",
+      "leading_text": "Scander les syllabes d’un mot."
+    },
+    {
+      "printed_page": 13,
+      "age": "4+",
+      "domain": "LANG",
+      "leading_text": "Manipuler les syllabes d’un mot (ajout, suppression,"
+    },
+    {
+      "printed_page": 13,
+      "age": "4+",
+      "domain": "LANG",
+      "leading_text": "Dire des comptines courtes comprenant des phonèmes"
+    },
+    {
+      "printed_page": 13,
+      "age": "4+",
+      "domain": "LANG",
+      "leading_text": "Nommer les lettres de son prénom et quelques lettres"
+    },
+    {
+      "printed_page": 13,
+      "age": "4+",
+      "domain": "LANG",
+      "leading_text": "Connaitre la correspondance entre les lettres scriptes"
+    },
+    {
+      "printed_page": 13,
+      "age": "4+",
+      "domain": "LANG",
+      "leading_text": "Donner les valeurs sonores de quelques lettres de mots"
+    },
+    {
+      "printed_page": 13,
+      "age": "5+",
+      "domain": "LANG",
+      "leading_text": "Utiliser les possibilités sonores de la voix."
+    },
+    {
+      "printed_page": 13,
+      "age": "5+",
+      "domain": "LANG",
+      "leading_text": "Augmenter sa mémoire auditive et sa capacité de"
+    },
+    {
+      "printed_page": 14,
+      "age": "5+",
+      "domain": "LANG",
+      "leading_text": "Supprimer, ajouter, remplacer, inverser, substituer,"
+    },
+    {
+      "printed_page": 14,
+      "age": "5+",
+      "domain": "LANG",
+      "leading_text": "Repérer et produire des rimes et des assonances."
+    },
+    {
+      "printed_page": 14,
+      "age": "5+",
+      "domain": "LANG",
+      "leading_text": "Entendre, discriminer, manipuler des phonèmes."
+    },
+    {
+      "printed_page": 14,
+      "age": "5+",
+      "domain": "LANG",
+      "leading_text": "Connaitre le nom des lettres de l’alphabet."
+    },
+    {
+      "printed_page": 14,
+      "age": "5+",
+      "domain": "LANG",
+      "leading_text": "Connaitre les différentes graphies d’une même lettre"
+    },
+    {
+      "printed_page": 14,
+      "age": "5+",
+      "domain": "LANG",
+      "leading_text": "Distinguer des lettres visuellement proches (b/d, c/e/o,"
+    },
+    {
+      "printed_page": 14,
+      "age": "5+",
+      "domain": "LANG",
+      "leading_text": "Connaitre le nom des lettres de l’alphabet et leur valeur"
+    },
+    {
+      "printed_page": 14,
+      "age": "5+",
+      "domain": "LANG",
+      "leading_text": "Discriminer des mots auditivement proches."
+    },
+    {
+      "printed_page": 15,
+      "age": "U4",
+      "domain": "LANG",
+      "leading_text": "Écouter des chants, des comptines, des histoires"
+    },
+    {
+      "printed_page": 15,
+      "age": "4+",
+      "domain": "LANG",
+      "leading_text": "Participer à des jeux dans une autre langue : jeux de"
+    },
+    {
+      "printed_page": 15,
+      "age": "4+",
+      "domain": "LANG",
+      "leading_text": "Comparer des histoires lues en français et dans une"
+    },
+    {
+      "printed_page": 16,
+      "age": "U4",
+      "domain": "LANG",
+      "leading_text": "Repérer les outils fonctionnels utilisés quotidiennement"
+    },
+    {
+      "printed_page": 16,
+      "age": "U4",
+      "domain": "LANG",
+      "leading_text": "Reconnaitre quelques écrits utilisés et produits en classe"
+    },
+    {
+      "printed_page": 16,
+      "age": "U4",
+      "domain": "LANG",
+      "leading_text": "Reconnaitre un personnage, le nommer et le situer dans"
+    },
+    {
+      "printed_page": 16,
+      "age": "U4",
+      "domain": "LANG",
+      "leading_text": "Comprendre des histoires où l’enchainement des"
+    },
+    {
+      "printed_page": 16,
+      "age": "4+",
+      "domain": "LANG",
+      "leading_text": "Reconnaitre, nommer et identifier la fonction de"
+    },
+    {
+      "printed_page": 16,
+      "age": "4+",
+      "domain": "LANG",
+      "leading_text": "Prendre conscience de la notion de destinataire et de"
+    },
+    {
+      "printed_page": 16,
+      "age": "4+",
+      "domain": "LANG",
+      "leading_text": "Identifier et utiliser quotidiennement des outils"
+    },
+    {
+      "printed_page": 16,
+      "age": "4+",
+      "domain": "LANG",
+      "leading_text": "Identifier et décrire le personnage principal et les"
+    },
+    {
+      "printed_page": 16,
+      "age": "4+",
+      "domain": "LANG",
+      "leading_text": "Comprendre des histoires dont les actions sont"
+    },
+    {
+      "printed_page": 16,
+      "age": "5+",
+      "domain": "LANG",
+      "leading_text": "Différencier les types d’écrits et associer un écrit à un"
+    },
+    {
+      "printed_page": 16,
+      "age": "5+",
+      "domain": "LANG",
+      "leading_text": "Repérer et dégager la structure et l’organisation (mise en"
+    },
+    {
+      "printed_page": 17,
+      "age": "5+",
+      "domain": "LANG",
+      "leading_text": "Construire les caractéristiques des personnages"
+    },
+    {
+      "printed_page": 17,
+      "age": "5+",
+      "domain": "LANG",
+      "leading_text": "Comprendre des histoires où l’enchainement des"
+    },
+    {
+      "printed_page": 17,
+      "age": "5+",
+      "domain": "LANG",
+      "leading_text": "Comprendre les émotions, les intentions et les"
+    },
+    {
+      "printed_page": 17,
+      "age": "5+",
+      "domain": "LANG",
+      "leading_text": "Établir un lien entre la lecture effectuée et sa propre"
+    },
+    {
+      "printed_page": 17,
+      "age": "U4",
+      "domain": "LANG",
+      "leading_text": "Participer aux activités de motricité générale, de"
+    },
+    {
+      "printed_page": 17,
+      "age": "U4",
+      "domain": "LANG",
+      "leading_text": "Guider son geste par le regard lorsqu’il trace ou écrit ;"
+    },
+    {
+      "printed_page": 17,
+      "age": "U4",
+      "domain": "LANG",
+      "leading_text": "Prendre des repères spatiaux sur le support utilisé pour"
+    },
+    {
+      "printed_page": 18,
+      "age": "4+",
+      "domain": "LANG",
+      "leading_text": "Adopter une posture adaptée au geste d’écriture."
+    },
+    {
+      "printed_page": 18,
+      "age": "4+",
+      "domain": "LANG",
+      "leading_text": "Adopter une préhension correcte du stylo et s’entrainer"
+    },
+    {
+      "printed_page": 18,
+      "age": "4+",
+      "domain": "LANG",
+      "leading_text": "Utiliser de façon coordonnée les quatre articulations qui"
+    },
+    {
+      "printed_page": 18,
+      "age": "4+",
+      "domain": "LANG",
+      "leading_text": "Tracer des lettres capitales."
+    },
+    {
+      "printed_page": 18,
+      "age": "4+",
+      "domain": "LANG",
+      "leading_text": "S’initier aux tracés de l’écriture cursive."
+    },
+    {
+      "printed_page": 18,
+      "age": "5+",
+      "domain": "LANG",
+      "leading_text": "Tenir correctement son stylo par la pince des doigts et"
+    },
+    {
+      "printed_page": 18,
+      "age": "5+",
+      "domain": "LANG",
+      "leading_text": "Travailler la ligature entre deux lettres."
+    },
+    {
+      "printed_page": 18,
+      "age": "5+",
+      "domain": "LANG",
+      "leading_text": "Tracer des lettres en écriture cursive, les enchainer."
+    },
+    {
+      "printed_page": 19,
+      "age": "U4",
+      "domain": "LANG",
+      "leading_text": "Percevoir que l’écrit encode l’oral."
+    },
+    {
+      "printed_page": 19,
+      "age": "U4",
+      "domain": "LANG",
+      "leading_text": "Utiliser un support écrit connu."
+    },
+    {
+      "printed_page": 19,
+      "age": "U4",
+      "domain": "LANG",
+      "leading_text": "Mimer la posture et les gestes d’écriture de l’adulte lors"
+    },
+    {
+      "printed_page": 19,
+      "age": "U4",
+      "domain": "LANG",
+      "leading_text": "Tracer volontairement des signes abstraits dont on"
+    },
+    {
+      "printed_page": 19,
+      "age": "4+",
+      "domain": "LANG",
+      "leading_text": "Comprendre que lorsque l’adulte lit un même écrit"
+    },
+    {
+      "printed_page": 19,
+      "age": "4+",
+      "domain": "LANG",
+      "leading_text": "Comprendre que l’écrit code des sons."
+    },
+    {
+      "printed_page": 19,
+      "age": "4+",
+      "domain": "LANG",
+      "leading_text": "Proposer au professeur, lors d’une activité de dictée à"
+    },
+    {
+      "printed_page": 19,
+      "age": "4+",
+      "domain": "LANG",
+      "leading_text": "Comparer la longueur d’un texte écrit et la durée du"
+    },
+    {
+      "printed_page": 19,
+      "age": "4+",
+      "domain": "LANG",
+      "leading_text": "Savoir que le sens de la lecture est de gauche à droite et"
+    },
+    {
+      "printed_page": 19,
+      "age": "4+",
+      "domain": "LANG",
+      "leading_text": "Chercher parmi les outils à sa disposition des modèles"
+    },
+    {
+      "printed_page": 19,
+      "age": "5+",
+      "domain": "LANG",
+      "leading_text": "Segmenter l’oral en mots, les mots en syllabes, quelques"
+    },
+    {
+      "printed_page": 19,
+      "age": "5+",
+      "domain": "LANG",
+      "leading_text": "Comprendre que l’écrit encode l’oral et que les sons de"
+    },
+    {
+      "printed_page": 19,
+      "age": "5+",
+      "domain": "LANG",
+      "leading_text": "Suivre la trace écrite des yeux lors d’une relecture par"
+    },
+    {
+      "printed_page": 20,
+      "age": "5+",
+      "domain": "LANG",
+      "leading_text": "Mémoriser la graphie d’un mot transparent, en"
+    },
+    {
+      "printed_page": 20,
+      "age": "5+",
+      "domain": "LANG",
+      "leading_text": "Réinvestir ses premières connaissances relatives au"
+    },
+    {
+      "printed_page": 20,
+      "age": "5+",
+      "domain": "LANG",
+      "leading_text": "Se repérer dans l’alphabet pour retrouver l’écriture"
+    },
+    {
+      "printed_page": 20,
+      "age": "5+",
+      "domain": "LANG",
+      "leading_text": "Mémoriser l’écriture de mots transparents ou de syllabes"
+    },
+    {
+      "printed_page": 20,
+      "age": "5+",
+      "domain": "LANG",
+      "leading_text": "Comprendre qu’il existe une norme pour écrire :"
+    },
+    {
+      "printed_page": 20,
+      "age": "5+",
+      "domain": "LANG",
+      "leading_text": "Persévérer pour mener la production d’écrit à son"
+    },
+    {
+      "printed_page": 22,
+      "age": "U4",
+      "domain": "MOVE",
+      "leading_text": "Manipuler et lancer des objets avec des intentions"
+    },
+    {
+      "printed_page": 22,
+      "age": "U4",
+      "domain": "MOVE",
+      "leading_text": "Courir de manière variée et coordonnée."
+    },
+    {
+      "printed_page": 22,
+      "age": "U4",
+      "domain": "MOVE",
+      "leading_text": "Sauter sans élan un obstacle."
+    },
+    {
+      "printed_page": 22,
+      "age": "U4",
+      "domain": "MOVE",
+      "leading_text": "Se situer dans un espace proche et connu en utilisant"
+    },
+    {
+      "printed_page": 22,
+      "age": "4+",
+      "domain": "MOVE",
+      "leading_text": "Lancer loin de manière coordonnée."
+    },
+    {
+      "printed_page": 22,
+      "age": "4+",
+      "domain": "MOVE",
+      "leading_text": "Courir vite en ligne droite sur une distance ou une"
+    },
+    {
+      "printed_page": 22,
+      "age": "4+",
+      "domain": "MOVE",
+      "leading_text": "Sauter sans élan plusieurs obstacles."
+    },
+    {
+      "printed_page": 22,
+      "age": "4+",
+      "domain": "MOVE",
+      "leading_text": "Se situer dans un espace élargi et connu grâce à des"
+    },
+    {
+      "printed_page": 22,
+      "age": "5+",
+      "domain": "MOVE",
+      "leading_text": "Lancer loin et avec précision différents objets."
+    },
+    {
+      "printed_page": 22,
+      "age": "5+",
+      "domain": "MOVE",
+      "leading_text": "Courir de plus en plus longtemps sans s’arrêter."
+    },
+    {
+      "printed_page": 22,
+      "age": "5+",
+      "domain": "MOVE",
+      "leading_text": "Courir vite et franchir un obstacle sur une distance"
+    },
+    {
+      "printed_page": 22,
+      "age": "5+",
+      "domain": "MOVE",
+      "leading_text": "Coordonner ses actions et ses déplacements pour"
+    },
+    {
+      "printed_page": 22,
+      "age": "5+",
+      "domain": "MOVE",
+      "leading_text": "Se situer dans un milieu moins connu grâce à des"
+    },
+    {
+      "printed_page": 23,
+      "age": "U4",
+      "domain": "MOVE",
+      "leading_text": "Développer de nouveaux équilibres par des modes"
+    },
+    {
+      "printed_page": 23,
+      "age": "U4",
+      "domain": "MOVE",
+      "leading_text": "Développer de nouveaux équilibres dans des"
+    },
+    {
+      "printed_page": 23,
+      "age": "4+",
+      "domain": "MOVE",
+      "leading_text": "Développer de nouveaux équilibres par des"
+    },
+    {
+      "printed_page": 23,
+      "age": "4+",
+      "domain": "MOVE",
+      "leading_text": "Comprendre l’intérêt des règles de sécurité dans des"
+    },
+    {
+      "printed_page": 23,
+      "age": "5+",
+      "domain": "MOVE",
+      "leading_text": "Construire de nouveaux équilibres par des"
+    },
+    {
+      "printed_page": 23,
+      "age": "5+",
+      "domain": "MOVE",
+      "leading_text": "Explorer le milieu aquatique et développer une"
+    },
+    {
+      "printed_page": 23,
+      "age": "5+",
+      "domain": "MOVE",
+      "leading_text": "Respecter les règles de sécurité pour soi et pour les"
+    },
+    {
+      "printed_page": 24,
+      "age": "U4",
+      "domain": "MOVE",
+      "leading_text": "Découvrir et explorer le mouvement comme vecteur"
+    },
+    {
+      "printed_page": 24,
+      "age": "U4",
+      "domain": "MOVE",
+      "leading_text": "Oser s’exprimer avec son corps seul et avec les autres"
+    },
+    {
+      "printed_page": 24,
+      "age": "U4",
+      "domain": "MOVE",
+      "leading_text": "Observer pour produire et reproduire un ou plusieurs"
+    },
+    {
+      "printed_page": 24,
+      "age": "4+",
+      "domain": "MOVE",
+      "leading_text": "Découvrir et explorer le geste dansé."
+    },
+    {
+      "printed_page": 24,
+      "age": "4+",
+      "domain": "MOVE",
+      "leading_text": "Découvrir l’espace scénique."
+    },
+    {
+      "printed_page": 24,
+      "age": "4+",
+      "domain": "MOVE",
+      "leading_text": "Développer une posture de spectateur et de"
+    },
+    {
+      "printed_page": 24,
+      "age": "5+",
+      "domain": "MOVE",
+      "leading_text": "Enrichir le geste dansé par de nouvelles"
+    },
+    {
+      "printed_page": 24,
+      "age": "5+",
+      "domain": "MOVE",
+      "leading_text": "Explorer l’ensemble de l’espace scénique en variant"
+    },
+    {
+      "printed_page": 24,
+      "age": "5+",
+      "domain": "MOVE",
+      "leading_text": "Danser, seul ou à plusieurs, en créant et en"
+    },
+    {
+      "printed_page": 24,
+      "age": "5+",
+      "domain": "MOVE",
+      "leading_text": "Adopter une posture de spectateur et de spectatrice"
+    },
+    {
+      "printed_page": 25,
+      "age": "U4",
+      "domain": "MOVE",
+      "leading_text": "Comprendre et s’approprier un rôle dans les formes"
+    },
+    {
+      "printed_page": 25,
+      "age": "U4",
+      "domain": "MOVE",
+      "leading_text": "Explorer différents jeux moteurs vécus en"
+    },
+    {
+      "printed_page": 25,
+      "age": "U4",
+      "domain": "MOVE",
+      "leading_text": "Éprouver le plaisir de jouer dans le respect des autres"
+    },
+    {
+      "printed_page": 25,
+      "age": "4+",
+      "domain": "MOVE",
+      "leading_text": "Jouer en coopérant."
+    },
+    {
+      "printed_page": 25,
+      "age": "4+",
+      "domain": "MOVE",
+      "leading_text": "Jouer en exerçant des rôles différents : attaquant,"
+    },
+    {
+      "printed_page": 25,
+      "age": "4+",
+      "domain": "MOVE",
+      "leading_text": "Coopérer dans le respect des autres et des règles"
+    },
+    {
+      "printed_page": 25,
+      "age": "5+",
+      "domain": "MOVE",
+      "leading_text": "Élaborer seul ou à plusieurs des stratégies pour"
+    },
+    {
+      "printed_page": 25,
+      "age": "5+",
+      "domain": "MOVE",
+      "leading_text": "Jouer en exerçant des rôles différents : attaquant,"
+    },
+    {
+      "printed_page": 25,
+      "age": "5+",
+      "domain": "MOVE",
+      "leading_text": "Éprouver le plaisir de coopérer et de s’opposer dans"
+    },
+    {
+      "printed_page": 27,
+      "age": "U4",
+      "domain": "ART",
+      "leading_text": "S’exercer au dessin pour développer son habileté"
+    },
+    {
+      "printed_page": 27,
+      "age": "U4",
+      "domain": "ART",
+      "leading_text": "S’exercer progressivement au dessin avec une"
+    },
+    {
+      "printed_page": 27,
+      "age": "4+",
+      "domain": "ART",
+      "leading_text": "Expérimenter la diversité des outils, des supports, des"
+    },
+    {
+      "printed_page": 27,
+      "age": "4+",
+      "domain": "ART",
+      "leading_text": "S’exercer au dessin avec une intention de"
+    },
+    {
+      "printed_page": 27,
+      "age": "5+",
+      "domain": "ART",
+      "leading_text": "Dessiner pour représenter sur la base d’un modèle."
+    },
+    {
+      "printed_page": 27,
+      "age": "5+",
+      "domain": "ART",
+      "leading_text": "Dessiner pour représenter un personnage ou un"
+    },
+    {
+      "printed_page": 27,
+      "age": "5+",
+      "domain": "ART",
+      "leading_text": "Participer à la réalisation d’une œuvre collective à"
+    },
+    {
+      "printed_page": 27,
+      "age": "5+",
+      "domain": "ART",
+      "leading_text": "Utiliser le vocabulaire spécifique au dessin."
+    },
+    {
+      "printed_page": 28,
+      "age": "U4",
+      "domain": "ART",
+      "leading_text": "Explorer des gestes et commencer à les associer à"
+    },
+    {
+      "printed_page": 28,
+      "age": "U4",
+      "domain": "ART",
+      "leading_text": "Repérer des motifs graphiques issus de son"
+    },
+    {
+      "printed_page": 28,
+      "age": "U4",
+      "domain": "ART",
+      "leading_text": "Découvrir des expressions graphiques dans des"
+    },
+    {
+      "printed_page": 28,
+      "age": "4+",
+      "domain": "ART",
+      "leading_text": "Exercer et développer sa motricité fine."
+    },
+    {
+      "printed_page": 28,
+      "age": "4+",
+      "domain": "ART",
+      "leading_text": "Repérer des motifs graphiques issus de son"
+    },
+    {
+      "printed_page": 28,
+      "age": "4+",
+      "domain": "ART",
+      "leading_text": "Reproduire et créer des motifs de plus en plus"
+    },
+    {
+      "printed_page": 28,
+      "age": "5+",
+      "domain": "ART",
+      "leading_text": "Transformer ou détourner des motifs du répertoire"
+    },
+    {
+      "printed_page": 28,
+      "age": "5+",
+      "domain": "ART",
+      "leading_text": "Créer de nouveaux motifs."
+    },
+    {
+      "printed_page": 28,
+      "age": "5+",
+      "domain": "ART",
+      "leading_text": "Réaliser une composition à partir de plusieurs"
+    },
+    {
+      "printed_page": 29,
+      "age": "U4",
+      "domain": "ART",
+      "leading_text": "Explorer l’usage des outils et observer leurs effets sur"
+    },
+    {
+      "printed_page": 29,
+      "age": "U4",
+      "domain": "ART",
+      "leading_text": "Utiliser différents médiums et observer leurs effets"
+    },
+    {
+      "printed_page": 29,
+      "age": "U4",
+      "domain": "ART",
+      "leading_text": "Expérimenter la résistance de certains matériaux."
+    },
+    {
+      "printed_page": 29,
+      "age": "U4",
+      "domain": "ART",
+      "leading_text": "Réaliser individuellement ou collectivement une"
+    },
+    {
+      "printed_page": 29,
+      "age": "4+",
+      "domain": "ART",
+      "leading_text": "S’approprier les constituants plastiques (couleurs,"
+    },
+    {
+      "printed_page": 29,
+      "age": "4+",
+      "domain": "ART",
+      "leading_text": "Réaliser une composition en deux ou trois"
+    },
+    {
+      "printed_page": 29,
+      "age": "4+",
+      "domain": "ART",
+      "leading_text": "Découvrir différentes formes d’expression artistique."
+    },
+    {
+      "printed_page": 29,
+      "age": "5+",
+      "domain": "ART",
+      "leading_text": "Réaliser des compositions plastiques, seul ou en petit"
+    },
+    {
+      "printed_page": 29,
+      "age": "5+",
+      "domain": "ART",
+      "leading_text": "Se familiariser avec différentes formes d’expression"
+    },
+    {
+      "printed_page": 30,
+      "age": "U4",
+      "domain": "ART",
+      "leading_text": "Apprendre à regarder avec attention et à identifier"
+    },
+    {
+      "printed_page": 30,
+      "age": "U4",
+      "domain": "ART",
+      "leading_text": "Découvrir quelques éléments constitutifs d’une"
+    },
+    {
+      "printed_page": 30,
+      "age": "4+",
+      "domain": "ART",
+      "leading_text": "Différencier une image fixe d’une image animée."
+    },
+    {
+      "printed_page": 30,
+      "age": "4+",
+      "domain": "ART",
+      "leading_text": "Fabriquer des images à partir d’images existantes."
+    },
+    {
+      "printed_page": 30,
+      "age": "4+",
+      "domain": "ART",
+      "leading_text": "Identifier et nommer des éléments graphiques d’une"
+    },
+    {
+      "printed_page": 30,
+      "age": "5+",
+      "domain": "ART",
+      "leading_text": "Différencier des types d’images (portrait, paysage,"
+    },
+    {
+      "printed_page": 30,
+      "age": "5+",
+      "domain": "ART",
+      "leading_text": "Identifier et nommer des éléments esthétiques d’une"
+    },
+    {
+      "printed_page": 31,
+      "age": "U4",
+      "domain": "ART",
+      "leading_text": "Dépasser les usages courants de la voix."
+    },
+    {
+      "printed_page": 31,
+      "age": "U4",
+      "domain": "ART",
+      "leading_text": "Chanter en se faisant comprendre des autres."
+    },
+    {
+      "printed_page": 31,
+      "age": "U4",
+      "domain": "ART",
+      "leading_text": "Dire ou chanter au moins cinq comptines."
+    },
+    {
+      "printed_page": 31,
+      "age": "4+",
+      "domain": "ART",
+      "leading_text": "Découvrir et explorer la richesse de sa voix."
+    },
+    {
+      "printed_page": 31,
+      "age": "4+",
+      "domain": "ART",
+      "leading_text": "Chanter en exprimant une émotion."
+    },
+    {
+      "printed_page": 31,
+      "age": "4+",
+      "domain": "ART",
+      "leading_text": "Dire ou chanter au moins huit comptines ou chants,"
+    },
+    {
+      "printed_page": 31,
+      "age": "5+",
+      "domain": "ART",
+      "leading_text": "Développer et affirmer son inventivité avec sa voix."
+    },
+    {
+      "printed_page": 31,
+      "age": "5+",
+      "domain": "ART",
+      "leading_text": "Trouver sa place dans un collectif chantant."
+    },
+    {
+      "printed_page": 31,
+      "age": "5+",
+      "domain": "ART",
+      "leading_text": "Dire ou chanter au moins dix comptines ou chants,"
+    },
+    {
+      "printed_page": 31,
+      "age": "U4",
+      "domain": "ART",
+      "leading_text": "Explorer les possibilités sonores de son corps,"
+    },
+    {
+      "printed_page": 31,
+      "age": "U4",
+      "domain": "ART",
+      "leading_text": "Découvrir les possibilités expressives de son corps,"
+    },
+    {
+      "printed_page": 32,
+      "age": "U4",
+      "domain": "ART",
+      "leading_text": "Observer et commenter ce que font les camarades"
+    },
+    {
+      "printed_page": 32,
+      "age": "4+",
+      "domain": "ART",
+      "leading_text": "Produire des sons à partir de son corps, d’objets et"
+    },
+    {
+      "printed_page": 32,
+      "age": "4+",
+      "domain": "ART",
+      "leading_text": "Adapter son geste pour produire un son en fonction"
+    },
+    {
+      "printed_page": 32,
+      "age": "4+",
+      "domain": "ART",
+      "leading_text": "Reproduire un rythme simple collectivement."
+    },
+    {
+      "printed_page": 32,
+      "age": "5+",
+      "domain": "ART",
+      "leading_text": "Explorer le lien entre le son et le geste."
+    },
+    {
+      "printed_page": 32,
+      "age": "5+",
+      "domain": "ART",
+      "leading_text": "Créer un paysage sonore en répondant à une"
+    },
+    {
+      "printed_page": 32,
+      "age": "5+",
+      "domain": "ART",
+      "leading_text": "Créer collectivement une production musicale."
+    },
+    {
+      "printed_page": 32,
+      "age": "U4",
+      "domain": "ART",
+      "leading_text": "Traduire la musique entendue en mouvements."
+    },
+    {
+      "printed_page": 32,
+      "age": "U4",
+      "domain": "ART",
+      "leading_text": "Développer une posture d’écoute."
+    },
+    {
+      "printed_page": 32,
+      "age": "4+",
+      "domain": "ART",
+      "leading_text": "Traduire la musique entendue en mouvements et en"
+    },
+    {
+      "printed_page": 32,
+      "age": "4+",
+      "domain": "ART",
+      "leading_text": "Exprimer ses émotions après l’écoute d’un extrait"
+    },
+    {
+      "printed_page": 32,
+      "age": "4+",
+      "domain": "ART",
+      "leading_text": "Découvrir au moins deux œuvres musicales"
+    },
+    {
+      "printed_page": 33,
+      "age": "5+",
+      "domain": "ART",
+      "leading_text": "Traduire la musique entendue en dessin."
+    },
+    {
+      "printed_page": 33,
+      "age": "5+",
+      "domain": "ART",
+      "leading_text": "Écouter une œuvre musicale patrimoniale pour"
+    },
+    {
+      "printed_page": 33,
+      "age": "5+",
+      "domain": "ART",
+      "leading_text": "Connaitre au moins trois œuvres musicales"
+    },
+    {
+      "printed_page": 33,
+      "age": "U4",
+      "domain": "ART",
+      "leading_text": "Découvrir différentes façons d’exprimer ses"
+    },
+    {
+      "printed_page": 33,
+      "age": "U4",
+      "domain": "ART",
+      "leading_text": "Découvrir des rôles simples."
+    },
+    {
+      "printed_page": 33,
+      "age": "U4",
+      "domain": "ART",
+      "leading_text": "Découvrir le jeu dans une mise en scène collective."
+    },
+    {
+      "printed_page": 33,
+      "age": "4+",
+      "domain": "ART",
+      "leading_text": "Se familiariser avec l’expression des émotions par le"
+    },
+    {
+      "printed_page": 33,
+      "age": "4+",
+      "domain": "ART",
+      "leading_text": "Se familiariser avec des rôles simples."
+    },
+    {
+      "printed_page": 33,
+      "age": "4+",
+      "domain": "ART",
+      "leading_text": "Se familiariser avec le jeu dans une mise en scène"
+    },
+    {
+      "printed_page": 34,
+      "age": "5+",
+      "domain": "ART",
+      "leading_text": "Explorer des enchainements d’émotions par le corps"
+    },
+    {
+      "printed_page": 34,
+      "age": "5+",
+      "domain": "ART",
+      "leading_text": "Explorer des rôles simples."
+    },
+    {
+      "printed_page": 34,
+      "age": "5+",
+      "domain": "ART",
+      "leading_text": "Explorer le jeu dans une mise en scène collective."
+    },
+    {
+      "printed_page": 34,
+      "age": "U4",
+      "domain": "ART",
+      "leading_text": "Découvrir des œuvres adaptées."
+    },
+    {
+      "printed_page": 34,
+      "age": "U4",
+      "domain": "ART",
+      "leading_text": "Découvrir l’espace scénique."
+    },
+    {
+      "printed_page": 34,
+      "age": "4+",
+      "domain": "ART",
+      "leading_text": "Se familiariser avec l’espace scénique."
+    },
+    {
+      "printed_page": 34,
+      "age": "4+",
+      "domain": "ART",
+      "leading_text": "Se familiariser avec des œuvres adaptées."
+    },
+    {
+      "printed_page": 34,
+      "age": "4+",
+      "domain": "ART",
+      "leading_text": "Rencontrer des artistes."
+    },
+    {
+      "printed_page": 34,
+      "age": "5+",
+      "domain": "ART",
+      "leading_text": "Explorer l’espace scénique."
+    },
+    {
+      "printed_page": 34,
+      "age": "5+",
+      "domain": "ART",
+      "leading_text": "Explorer des œuvres adaptées."
+    },
+    {
+      "printed_page": 34,
+      "age": "5+",
+      "domain": "ART",
+      "leading_text": "Rencontrer des artistes et des professionnels."
+    },
+    {
+      "printed_page": 37,
+      "age": "U4",
+      "domain": "MATH",
+      "leading_text": "Comprendre qu’une quantité"
+    },
+    {
+      "printed_page": 37,
+      "age": "U4",
+      "domain": "MATH",
+      "leading_text": "Comprendre que :"
+    },
+    {
+      "printed_page": 37,
+      "age": "U4",
+      "domain": "MATH",
+      "leading_text": "Dénombrer une collection"
+    },
+    {
+      "printed_page": 37,
+      "age": "U4",
+      "domain": "MATH",
+      "leading_text": "Constituer une collection (jusqu’à"
+    },
+    {
+      "printed_page": 38,
+      "age": "U4",
+      "domain": "MATH",
+      "leading_text": "Comparer des quantités."
+    },
+    {
+      "printed_page": 38,
+      "age": "U4",
+      "domain": "MATH",
+      "leading_text": "Composer et décomposer des"
+    },
+    {
+      "printed_page": 38,
+      "age": "U4",
+      "domain": "MATH",
+      "leading_text": "Manipuler et verbaliser des"
+    },
+    {
+      "printed_page": 38,
+      "age": "U4",
+      "domain": "MATH",
+      "leading_text": "Associer une quantité, le nom d’un"
+    },
+    {
+      "printed_page": 38,
+      "age": "U4",
+      "domain": "MATH",
+      "leading_text": "Connaitre la comptine numérique de"
+    },
+    {
+      "printed_page": 38,
+      "age": "4+",
+      "domain": "MATH",
+      "leading_text": "Poursuivre la compréhension qu’une"
+    },
+    {
+      "printed_page": 38,
+      "age": "4+",
+      "domain": "MATH",
+      "leading_text": "Poursuivre la compréhension des"
+    },
+    {
+      "printed_page": 38,
+      "age": "4+",
+      "domain": "MATH",
+      "leading_text": "Parcourir une collection en passant"
+    },
+    {
+      "printed_page": 39,
+      "age": "4+",
+      "domain": "MATH",
+      "leading_text": "Dénombrer une collection d’objets"
+    },
+    {
+      "printed_page": 39,
+      "age": "4+",
+      "domain": "MATH",
+      "leading_text": "Constituer une collection d’un"
+    },
+    {
+      "printed_page": 39,
+      "age": "4+",
+      "domain": "MATH",
+      "leading_text": "Comparer des quantités."
+    },
+    {
+      "printed_page": 39,
+      "age": "4+",
+      "domain": "MATH",
+      "leading_text": "Composer et décomposer des"
+    },
+    {
+      "printed_page": 39,
+      "age": "4+",
+      "domain": "MATH",
+      "leading_text": "Manipuler et verbaliser des"
+    },
+    {
+      "printed_page": 39,
+      "age": "4+",
+      "domain": "MATH",
+      "leading_text": "Associer une quantité, le nom d’un"
+    },
+    {
+      "printed_page": 39,
+      "age": "4+",
+      "domain": "MATH",
+      "leading_text": "Écrire en chiffres les nombres de un"
+    },
+    {
+      "printed_page": 39,
+      "age": "4+",
+      "domain": "MATH",
+      "leading_text": "Connaitre la comptine numérique de"
+    },
+    {
+      "printed_page": 40,
+      "age": "5+",
+      "domain": "MATH",
+      "leading_text": "Poursuivre la compréhension qu’une"
+    },
+    {
+      "printed_page": 40,
+      "age": "5+",
+      "domain": "MATH",
+      "leading_text": "Poursuivre la compréhension des"
+    },
+    {
+      "printed_page": 40,
+      "age": "5+",
+      "domain": "MATH",
+      "leading_text": "Poursuivre les stratégies de parcours"
+    },
+    {
+      "printed_page": 40,
+      "age": "5+",
+      "domain": "MATH",
+      "leading_text": "Dénombrer une collection d’objets"
+    },
+    {
+      "printed_page": 40,
+      "age": "5+",
+      "domain": "MATH",
+      "leading_text": "Constituer une collection d’un"
+    },
+    {
+      "printed_page": 40,
+      "age": "5+",
+      "domain": "MATH",
+      "leading_text": "Comparer des quantités."
+    },
+    {
+      "printed_page": 40,
+      "age": "5+",
+      "domain": "MATH",
+      "leading_text": "Composer et décomposer des"
+    },
+    {
+      "printed_page": 41,
+      "age": "5+",
+      "domain": "MATH",
+      "leading_text": "Manipuler et verbaliser des"
+    },
+    {
+      "printed_page": 41,
+      "age": "5+",
+      "domain": "MATH",
+      "leading_text": "Surcompter (c’est-à-dire compter de"
+    },
+    {
+      "printed_page": 41,
+      "age": "5+",
+      "domain": "MATH",
+      "leading_text": "Associer une quantité, le nom d’un"
+    },
+    {
+      "printed_page": 41,
+      "age": "5+",
+      "domain": "MATH",
+      "leading_text": "Écrire en chiffres les nombres de un"
+    },
+    {
+      "printed_page": 41,
+      "age": "5+",
+      "domain": "MATH",
+      "leading_text": "Connaitre et utiliser la comptine"
+    },
+    {
+      "printed_page": 42,
+      "age": "4+",
+      "domain": "MATH",
+      "leading_text": "Comprendre la notion de rang."
+    },
+    {
+      "printed_page": 42,
+      "age": "4+",
+      "domain": "MATH",
+      "leading_text": "Déterminer l’effet d’un déplacement"
+    },
+    {
+      "printed_page": 42,
+      "age": "4+",
+      "domain": "MATH",
+      "leading_text": "Se familiariser avec le début de la"
+    },
+    {
+      "printed_page": 42,
+      "age": "5+",
+      "domain": "MATH",
+      "leading_text": "Comprendre la notion de rang d’un"
+    },
+    {
+      "printed_page": 43,
+      "age": "5+",
+      "domain": "MATH",
+      "leading_text": "Déterminer l’effet d’un déplacement"
+    },
+    {
+      "printed_page": 43,
+      "age": "5+",
+      "domain": "MATH",
+      "leading_text": "Comprendre le lien entre un ajout et"
+    },
+    {
+      "printed_page": 43,
+      "age": "5+",
+      "domain": "MATH",
+      "leading_text": "Construire la bande numérique"
+    },
+    {
+      "printed_page": 44,
+      "age": "U4",
+      "domain": "MATH",
+      "leading_text": "Recherche du tout ou d’une partie"
+    },
+    {
+      "printed_page": 44,
+      "age": "4+",
+      "domain": "MATH",
+      "leading_text": "Rechercher le tout ou une partie"
+    },
+    {
+      "printed_page": 44,
+      "age": "4+",
+      "domain": "MATH",
+      "leading_text": "Trouver une position finale à partir"
+    },
+    {
+      "printed_page": 44,
+      "age": "4+",
+      "domain": "MATH",
+      "leading_text": "Rechercher le tout dans un"
+    },
+    {
+      "printed_page": 44,
+      "age": "4+",
+      "domain": "MATH",
+      "leading_text": "Rechercher la valeur d’une part dans"
+    },
+    {
+      "printed_page": 45,
+      "age": "5+",
+      "domain": "MATH",
+      "leading_text": "Déterminer le tout ou une partie"
+    },
+    {
+      "printed_page": 45,
+      "age": "5+",
+      "domain": "MATH",
+      "leading_text": "Déterminer la quantité d’objets"
+    },
+    {
+      "printed_page": 45,
+      "age": "5+",
+      "domain": "MATH",
+      "leading_text": "Déterminer la position finale"
+    },
+    {
+      "printed_page": 45,
+      "age": "5+",
+      "domain": "MATH",
+      "leading_text": "Déterminer le cardinal d’une"
+    },
+    {
+      "printed_page": 45,
+      "age": "5+",
+      "domain": "MATH",
+      "leading_text": "Déterminer le tout dans un"
+    },
+    {
+      "printed_page": 45,
+      "age": "5+",
+      "domain": "MATH",
+      "leading_text": "Déterminer la valeur d’une part dans"
+    },
+    {
+      "printed_page": 46,
+      "age": "U4",
+      "domain": "MATH",
+      "leading_text": "Reconnaitre, trier et classer des"
+    },
+    {
+      "printed_page": 47,
+      "age": "U4",
+      "domain": "MATH",
+      "leading_text": "Percevoir l’invariance de la forme"
+    },
+    {
+      "printed_page": 47,
+      "age": "U4",
+      "domain": "MATH",
+      "leading_text": "Reproduire des assemblages de"
+    },
+    {
+      "printed_page": 47,
+      "age": "4+",
+      "domain": "MATH",
+      "leading_text": "Reconnaitre et classer des solides"
+    },
+    {
+      "printed_page": 47,
+      "age": "4+",
+      "domain": "MATH",
+      "leading_text": "Reproduire des assemblages de"
+    },
+    {
+      "printed_page": 47,
+      "age": "5+",
+      "domain": "MATH",
+      "leading_text": "Décrire quelques solides simples :"
+    },
+    {
+      "printed_page": 47,
+      "age": "5+",
+      "domain": "MATH",
+      "leading_text": "Reconnaitre, trier et classer des"
+    },
+    {
+      "printed_page": 47,
+      "age": "5+",
+      "domain": "MATH",
+      "leading_text": "Décrire et nommer quelques figures"
+    },
+    {
+      "printed_page": 47,
+      "age": "5+",
+      "domain": "MATH",
+      "leading_text": "Reproduire des assemblages de"
+    },
+    {
+      "printed_page": 47,
+      "age": "5+",
+      "domain": "MATH",
+      "leading_text": "S’approprier la règle comme outil"
+    },
+    {
+      "printed_page": 48,
+      "age": "U4",
+      "domain": "MATH",
+      "leading_text": "Reconnaitre un objet de même"
+    },
+    {
+      "printed_page": 48,
+      "age": "U4",
+      "domain": "MATH",
+      "leading_text": "Comparer des objets selon leur"
+    },
+    {
+      "printed_page": 48,
+      "age": "4+",
+      "domain": "MATH",
+      "leading_text": "Comparer directement des"
+    },
+    {
+      "printed_page": 48,
+      "age": "4+",
+      "domain": "MATH",
+      "leading_text": "Classer des objets rectilignes selon"
+    },
+    {
+      "printed_page": 48,
+      "age": "4+",
+      "domain": "MATH",
+      "leading_text": "Ordonner des objets rectilignes"
+    },
+    {
+      "printed_page": 48,
+      "age": "4+",
+      "domain": "MATH",
+      "leading_text": "Comparer les masses de deux objets."
+    },
+    {
+      "printed_page": 48,
+      "age": "5+",
+      "domain": "MATH",
+      "leading_text": "Comparer indirectement des"
+    },
+    {
+      "printed_page": 48,
+      "age": "5+",
+      "domain": "MATH",
+      "leading_text": "Ordonner des objets rectilignes"
+    },
+    {
+      "printed_page": 48,
+      "age": "5+",
+      "domain": "MATH",
+      "leading_text": "Produire un objet rectiligne de"
+    },
+    {
+      "printed_page": 48,
+      "age": "5+",
+      "domain": "MATH",
+      "leading_text": "Ordonner les masses de trois objets."
+    },
+    {
+      "printed_page": 48,
+      "age": "5+",
+      "domain": "MATH",
+      "leading_text": "Reconnaitre l’égalité de deux masses"
+    },
+    {
+      "printed_page": 49,
+      "age": "U4",
+      "domain": "MATH",
+      "leading_text": "Mémoriser un motif répétitif très"
+    },
+    {
+      "printed_page": 49,
+      "age": "U4",
+      "domain": "MATH",
+      "leading_text": "Reproduire un motif répétitif à"
+    },
+    {
+      "printed_page": 50,
+      "age": "4+",
+      "domain": "MATH",
+      "leading_text": "Mémoriser un motif répétitif simple."
+    },
+    {
+      "printed_page": 50,
+      "age": "4+",
+      "domain": "MATH",
+      "leading_text": "Reconnaitre un motif répétitif à ses"
+    },
+    {
+      "printed_page": 50,
+      "age": "4+",
+      "domain": "MATH",
+      "leading_text": "Décrire oralement des motifs"
+    },
+    {
+      "printed_page": 50,
+      "age": "4+",
+      "domain": "MATH",
+      "leading_text": "Prolonger l’amorce d’un motif"
+    },
+    {
+      "printed_page": 50,
+      "age": "5+",
+      "domain": "MATH",
+      "leading_text": "Repérer et décrire oralement la"
+    },
+    {
+      "printed_page": 50,
+      "age": "5+",
+      "domain": "MATH",
+      "leading_text": "Identifier la structure d’un motif"
+    },
+    {
+      "printed_page": 50,
+      "age": "5+",
+      "domain": "MATH",
+      "leading_text": "Créer des motifs de différentes"
+    },
+    {
+      "printed_page": 52,
+      "age": "U4",
+      "domain": "TIME_SPACE",
+      "leading_text": "Acquérir les premiers repères temporels."
+    },
+    {
+      "printed_page": 52,
+      "age": "U4",
+      "domain": "TIME_SPACE",
+      "leading_text": "Identifier les principaux moments d’une journée."
+    },
+    {
+      "printed_page": 52,
+      "age": "U4",
+      "domain": "TIME_SPACE",
+      "leading_text": "Connaitre quelques marqueurs temporels."
+    },
+    {
+      "printed_page": 52,
+      "age": "U4",
+      "domain": "TIME_SPACE",
+      "leading_text": "Aborder la notion de saison à partir de quelques faits"
+    },
+    {
+      "printed_page": 52,
+      "age": "4+",
+      "domain": "TIME_SPACE",
+      "leading_text": "Énoncer le moment de la journée où l’on se situe."
+    },
+    {
+      "printed_page": 52,
+      "age": "4+",
+      "domain": "TIME_SPACE",
+      "leading_text": "Établir des jours qui servent de repères dans la"
+    },
+    {
+      "printed_page": 52,
+      "age": "4+",
+      "domain": "TIME_SPACE",
+      "leading_text": "Savoir que la semaine est une suite de sept jours."
+    },
+    {
+      "printed_page": 52,
+      "age": "4+",
+      "domain": "TIME_SPACE",
+      "leading_text": "Employer le présent, le futur, le passé composé et"
+    },
+    {
+      "printed_page": 53,
+      "age": "4+",
+      "domain": "TIME_SPACE",
+      "leading_text": "Approfondir la notion de saison par des observations"
+    },
+    {
+      "printed_page": 53,
+      "age": "5+",
+      "domain": "TIME_SPACE",
+      "leading_text": "Situer un évènement dans la semaine."
+    },
+    {
+      "printed_page": 53,
+      "age": "5+",
+      "domain": "TIME_SPACE",
+      "leading_text": "Continuer à s’approprier les temps conjugués (futur"
+    },
+    {
+      "printed_page": 53,
+      "age": "5+",
+      "domain": "TIME_SPACE",
+      "leading_text": "Énoncer la date."
+    },
+    {
+      "printed_page": 53,
+      "age": "5+",
+      "domain": "TIME_SPACE",
+      "leading_text": "Utiliser des mois qui servent de repères pour se situer"
+    },
+    {
+      "printed_page": 53,
+      "age": "5+",
+      "domain": "TIME_SPACE",
+      "leading_text": "Nommer la plupart des mois de l’année."
+    },
+    {
+      "printed_page": 53,
+      "age": "5+",
+      "domain": "TIME_SPACE",
+      "leading_text": "Connaitre les saisons."
+    },
+    {
+      "printed_page": 53,
+      "age": "U4",
+      "domain": "TIME_SPACE",
+      "leading_text": "Situer des moments de la journée les uns par"
+    },
+    {
+      "printed_page": 53,
+      "age": "U4",
+      "domain": "TIME_SPACE",
+      "leading_text": "Ordonner entre eux des moments rituels vécus."
+    },
+    {
+      "printed_page": 53,
+      "age": "U4",
+      "domain": "TIME_SPACE",
+      "leading_text": "Comprendre et restituer le déroulement"
+    },
+    {
+      "printed_page": 53,
+      "age": "U4",
+      "domain": "TIME_SPACE",
+      "leading_text": "Se projeter dans l’action que l’on choisit"
+    },
+    {
+      "printed_page": 53,
+      "age": "U4",
+      "domain": "TIME_SPACE",
+      "leading_text": "Commencer à planifier deux activités."
+    },
+    {
+      "printed_page": 53,
+      "age": "4+",
+      "domain": "TIME_SPACE",
+      "leading_text": "Restituer la chronologie des actions majeures d’une"
+    },
+    {
+      "printed_page": 53,
+      "age": "4+",
+      "domain": "TIME_SPACE",
+      "leading_text": "Relater et expliquer une action, une procédure en"
+    },
+    {
+      "printed_page": 53,
+      "age": "5+",
+      "domain": "TIME_SPACE",
+      "leading_text": "Repérer les différentes étapes d’un processus ou d’un"
+    },
+    {
+      "printed_page": 54,
+      "age": "5+",
+      "domain": "TIME_SPACE",
+      "leading_text": "Repérer l’antériorité d’une action par rapport à une"
+    },
+    {
+      "printed_page": 54,
+      "age": "5+",
+      "domain": "TIME_SPACE",
+      "leading_text": "Ordonner des évènements passés les uns par rapport"
+    },
+    {
+      "printed_page": 54,
+      "age": "5+",
+      "domain": "TIME_SPACE",
+      "leading_text": "Relater des évènements passés ou à venir qui"
+    },
+    {
+      "printed_page": 54,
+      "age": "U4",
+      "domain": "TIME_SPACE",
+      "leading_text": "Attendre avant d’obtenir ce que l’on souhaite."
+    },
+    {
+      "printed_page": 54,
+      "age": "U4",
+      "domain": "TIME_SPACE",
+      "leading_text": "Repérer le début et la fin d’une activité."
+    },
+    {
+      "printed_page": 54,
+      "age": "U4",
+      "domain": "TIME_SPACE",
+      "leading_text": "Connaitre quelques mots qui font référence à la"
+    },
+    {
+      "printed_page": 54,
+      "age": "4+",
+      "domain": "TIME_SPACE",
+      "leading_text": "Percevoir que certaines durées sont stables."
+    },
+    {
+      "printed_page": 54,
+      "age": "4+",
+      "domain": "TIME_SPACE",
+      "leading_text": "Enrichir le répertoire de mots qui font référence à la"
+    },
+    {
+      "printed_page": 54,
+      "age": "5+",
+      "domain": "TIME_SPACE",
+      "leading_text": "Commencer à utiliser les repères donnés par les"
+    },
+    {
+      "printed_page": 54,
+      "age": "5+",
+      "domain": "TIME_SPACE",
+      "leading_text": "Comparer des durées."
+    },
+    {
+      "printed_page": 54,
+      "age": "5+",
+      "domain": "TIME_SPACE",
+      "leading_text": "Comprendre progressivement qu’il existe un temps"
+    },
+    {
+      "printed_page": 55,
+      "age": "U4",
+      "domain": "TIME_SPACE",
+      "leading_text": "Réaliser des constructions simples à partir de pièces"
+    },
+    {
+      "printed_page": 55,
+      "age": "U4",
+      "domain": "TIME_SPACE",
+      "leading_text": "Orienter un objet ou une forme."
+    },
+    {
+      "printed_page": 55,
+      "age": "U4",
+      "domain": "TIME_SPACE",
+      "leading_text": "Manipuler des objets volumineux."
+    },
+    {
+      "printed_page": 55,
+      "age": "U4",
+      "domain": "TIME_SPACE",
+      "leading_text": "Orienter un livre ou un autre support d’écrit."
+    },
+    {
+      "printed_page": 55,
+      "age": "U4",
+      "domain": "TIME_SPACE",
+      "leading_text": "Réaliser un trajet, un parcours simple dans l’école."
+    },
+    {
+      "printed_page": 55,
+      "age": "U4",
+      "domain": "TIME_SPACE",
+      "leading_text": "Expérimenter les effets sensoriels de la proximité et"
+    },
+    {
+      "printed_page": 55,
+      "age": "U4",
+      "domain": "TIME_SPACE",
+      "leading_text": "Acquérir les premiers marqueurs qui permettent de"
+    },
+    {
+      "printed_page": 55,
+      "age": "4+",
+      "domain": "TIME_SPACE",
+      "leading_text": "Réaliser des constructions de pièces solides ou de"
+    },
+    {
+      "printed_page": 55,
+      "age": "4+",
+      "domain": "TIME_SPACE",
+      "leading_text": "Situer des objets entre eux."
+    },
+    {
+      "printed_page": 55,
+      "age": "4+",
+      "domain": "TIME_SPACE",
+      "leading_text": "Situer des objets par rapport à soi, différencier la"
+    },
+    {
+      "printed_page": 55,
+      "age": "4+",
+      "domain": "TIME_SPACE",
+      "leading_text": "Orienter et utiliser correctement une feuille de"
+    },
+    {
+      "printed_page": 55,
+      "age": "4+",
+      "domain": "TIME_SPACE",
+      "leading_text": "Se situer par rapport aux autres."
+    },
+    {
+      "printed_page": 55,
+      "age": "4+",
+      "domain": "TIME_SPACE",
+      "leading_text": "Employer les marqueurs spatiaux précédemment"
+    },
+    {
+      "printed_page": 56,
+      "age": "5+",
+      "domain": "TIME_SPACE",
+      "leading_text": "Réaliser des assemblages complexes."
+    },
+    {
+      "printed_page": 56,
+      "age": "5+",
+      "domain": "TIME_SPACE",
+      "leading_text": "Situer des objets dans un ensemble ordonné."
+    },
+    {
+      "printed_page": 56,
+      "age": "5+",
+      "domain": "TIME_SPACE",
+      "leading_text": "Situer des objets par rapport à soi, construire une"
+    },
+    {
+      "printed_page": 56,
+      "age": "5+",
+      "domain": "TIME_SPACE",
+      "leading_text": "Réaliser un trajet, un parcours dans un"
+    },
+    {
+      "printed_page": 56,
+      "age": "5+",
+      "domain": "TIME_SPACE",
+      "leading_text": "Utiliser une page en respectant les normes d’écriture."
+    },
+    {
+      "printed_page": 56,
+      "age": "5+",
+      "domain": "TIME_SPACE",
+      "leading_text": "Reconnaitre quelques espaces géographiques sur un"
+    },
+    {
+      "printed_page": 56,
+      "age": "5+",
+      "domain": "TIME_SPACE",
+      "leading_text": "Enrichir le lexique relatif à l’espace de mots plus"
+    },
+    {
+      "printed_page": 56,
+      "age": "U4",
+      "domain": "TIME_SPACE",
+      "leading_text": "Reproduire un parcours simple."
+    },
+    {
+      "printed_page": 56,
+      "age": "U4",
+      "domain": "TIME_SPACE",
+      "leading_text": "Restituer un déplacement à l’aide de représentations"
+    },
+    {
+      "printed_page": 56,
+      "age": "4+",
+      "domain": "TIME_SPACE",
+      "leading_text": "Représenter un espace connu."
+    },
+    {
+      "printed_page": 56,
+      "age": "4+",
+      "domain": "TIME_SPACE",
+      "leading_text": "Restituer oralement un déplacement à partir d’une"
+    },
+    {
+      "printed_page": 56,
+      "age": "4+",
+      "domain": "TIME_SPACE",
+      "leading_text": "Représenter un déplacement."
+    },
+    {
+      "printed_page": 56,
+      "age": "4+",
+      "domain": "TIME_SPACE",
+      "leading_text": "Composer et représenter divers éléments."
+    },
+    {
+      "printed_page": 57,
+      "age": "5+",
+      "domain": "TIME_SPACE",
+      "leading_text": "Reproduire un parcours sur une représentation plane."
+    },
+    {
+      "printed_page": 57,
+      "age": "5+",
+      "domain": "TIME_SPACE",
+      "leading_text": "Représenter l’environnement proche."
+    },
+    {
+      "printed_page": 57,
+      "age": "5+",
+      "domain": "TIME_SPACE",
+      "leading_text": "Restituer oralement un déplacement mémorisé."
+    },
+    {
+      "printed_page": 57,
+      "age": "5+",
+      "domain": "TIME_SPACE",
+      "leading_text": "Représenter un déplacement."
+    },
+    {
+      "printed_page": 57,
+      "age": "5+",
+      "domain": "TIME_SPACE",
+      "leading_text": "Représenter la proximité ou l’éloignement d’un sujet."
+    },
+    {
+      "printed_page": 57,
+      "age": "5+",
+      "domain": "TIME_SPACE",
+      "leading_text": "Représenter divers éléments sur un plan."
+    },
+    {
+      "printed_page": 57,
+      "age": "U4",
+      "domain": "TIME_SPACE",
+      "leading_text": "Explorer les différents lieux de l’école et leur associer"
+    },
+    {
+      "printed_page": 57,
+      "age": "4+",
+      "domain": "TIME_SPACE",
+      "leading_text": "Caractériser l’environnement extérieur proche de"
+    },
+    {
+      "printed_page": 57,
+      "age": "4+",
+      "domain": "TIME_SPACE",
+      "leading_text": "Découvrir des espaces moins familiers."
+    },
+    {
+      "printed_page": 57,
+      "age": "5+",
+      "domain": "TIME_SPACE",
+      "leading_text": "Reconnaitre les espaces proches de l’école et leurs"
+    },
+    {
+      "printed_page": 57,
+      "age": "5+",
+      "domain": "TIME_SPACE",
+      "leading_text": "Reconnaitre des espaces moins familiers."
+    },
+    {
+      "printed_page": 57,
+      "age": "5+",
+      "domain": "TIME_SPACE",
+      "leading_text": "Observer l’habitat proche de l’école."
+    },
+    {
+      "printed_page": 59,
+      "age": "U4",
+      "domain": "WORLD",
+      "leading_text": "Repérer et nommer les caractéristiques"
+    },
+    {
+      "printed_page": 59,
+      "age": "U4",
+      "domain": "WORLD",
+      "leading_text": "Reconnaitre et nommer le mâle et la femelle, le jeune"
+    },
+    {
+      "printed_page": 59,
+      "age": "U4",
+      "domain": "WORLD",
+      "leading_text": "Prodiguer des soins nécessaires aux élevages et aux"
+    },
+    {
+      "printed_page": 59,
+      "age": "4+",
+      "domain": "WORLD",
+      "leading_text": "Reconnaitre une ou plusieurs étapes d’un cycle de vie"
+    },
+    {
+      "printed_page": 59,
+      "age": "4+",
+      "domain": "WORLD",
+      "leading_text": "Identifier et décrire les besoins essentiels de"
+    },
+    {
+      "printed_page": 59,
+      "age": "4+",
+      "domain": "WORLD",
+      "leading_text": "Observer et nommer le mode de déplacement de"
+    },
+    {
+      "printed_page": 59,
+      "age": "4+",
+      "domain": "WORLD",
+      "leading_text": "Respecter la vie sous toutes ses formes."
+    },
+    {
+      "printed_page": 59,
+      "age": "5+",
+      "domain": "WORLD",
+      "leading_text": "Identifier des éléments morphologiques spécifiques à"
+    },
+    {
+      "printed_page": 59,
+      "age": "5+",
+      "domain": "WORLD",
+      "leading_text": "Reconnaitre les étapes de la vie d'un animal ou d'une"
+    },
+    {
+      "printed_page": 59,
+      "age": "5+",
+      "domain": "WORLD",
+      "leading_text": "Décrire les besoins essentiels de quelques animaux"
+    },
+    {
+      "printed_page": 59,
+      "age": "5+",
+      "domain": "WORLD",
+      "leading_text": "Contribuer à une action collective favorable à la"
+    },
+    {
+      "printed_page": 59,
+      "age": "U4",
+      "domain": "WORLD",
+      "leading_text": "Nommer et représenter quelques parties du corps"
+    },
+    {
+      "printed_page": 60,
+      "age": "U4",
+      "domain": "WORLD",
+      "leading_text": "Découvrir les sens utilisés lors d’expériences"
+    },
+    {
+      "printed_page": 60,
+      "age": "U4",
+      "domain": "WORLD",
+      "leading_text": "Respecter quelques règles d’hygiène de vie, à"
+    },
+    {
+      "printed_page": 60,
+      "age": "4+",
+      "domain": "WORLD",
+      "leading_text": "Identifier et nommer les parties du corps humain."
+    },
+    {
+      "printed_page": 60,
+      "age": "4+",
+      "domain": "WORLD",
+      "leading_text": "Identifier et nommer des organes sensoriels et les"
+    },
+    {
+      "printed_page": 60,
+      "age": "4+",
+      "domain": "WORLD",
+      "leading_text": "Observer des changements liés à sa croissance."
+    },
+    {
+      "printed_page": 60,
+      "age": "4+",
+      "domain": "WORLD",
+      "leading_text": "Connaitre quelques règles d’hygiène corporelle et de"
+    },
+    {
+      "printed_page": 60,
+      "age": "5+",
+      "domain": "WORLD",
+      "leading_text": "Identifier et nommer quelques articulations et la"
+    },
+    {
+      "printed_page": 60,
+      "age": "5+",
+      "domain": "WORLD",
+      "leading_text": "Se représenter avec un corps articulé en mouvement."
+    },
+    {
+      "printed_page": 60,
+      "age": "5+",
+      "domain": "WORLD",
+      "leading_text": "Connaitre quelques étapes de la vie d’un enfant"
+    },
+    {
+      "printed_page": 61,
+      "age": "U4",
+      "domain": "WORLD",
+      "leading_text": "Reconnaitre et comparer des matériaux usuels à"
+    },
+    {
+      "printed_page": 61,
+      "age": "U4",
+      "domain": "WORLD",
+      "leading_text": "Repérer des transformations de matériaux sous"
+    },
+    {
+      "printed_page": 61,
+      "age": "U4",
+      "domain": "WORLD",
+      "leading_text": "Utiliser des objets, connaitre leur nom et leur"
+    },
+    {
+      "printed_page": 61,
+      "age": "U4",
+      "domain": "WORLD",
+      "leading_text": "Réaliser une construction, fabriquer un objet"
+    },
+    {
+      "printed_page": 61,
+      "age": "4+",
+      "domain": "WORLD",
+      "leading_text": "Différencier des matériaux en fonction de leurs"
+    },
+    {
+      "printed_page": 61,
+      "age": "4+",
+      "domain": "WORLD",
+      "leading_text": "Désigner et utiliser des outils ou des objets adaptés"
+    },
+    {
+      "printed_page": 61,
+      "age": "4+",
+      "domain": "WORLD",
+      "leading_text": "Réaliser une construction, fabriquer un objet à"
+    },
+    {
+      "printed_page": 61,
+      "age": "4+",
+      "domain": "WORLD",
+      "leading_text": "Reproduire quelques gestes respectueux de"
+    },
+    {
+      "printed_page": 61,
+      "age": "5+",
+      "domain": "WORLD",
+      "leading_text": "Associer une solution technique à une fonction"
+    },
+    {
+      "printed_page": 61,
+      "age": "5+",
+      "domain": "WORLD",
+      "leading_text": "Fabriquer un objet en réponse à un besoin en"
+    },
+    {
+      "printed_page": 61,
+      "age": "5+",
+      "domain": "WORLD",
+      "leading_text": "Explorer la notion de flottabilité avec des objets"
+    },
+    {
+      "printed_page": 62,
+      "age": "5+",
+      "domain": "WORLD",
+      "leading_text": "Construire, fabriquer, réaliser en suivant une"
+    },
+    {
+      "printed_page": 62,
+      "age": "5+",
+      "domain": "WORLD",
+      "leading_text": "Élaborer une suite d’instructions pour réaliser une"
+    },
+    {
+      "printed_page": 62,
+      "age": "5+",
+      "domain": "WORLD",
+      "leading_text": "Identifier et prévenir les risques liés à certains"
+    },
+    {
+      "printed_page": 62,
+      "age": "U4",
+      "domain": "WORLD",
+      "leading_text": "Explorer quelques caractéristiques des solides et"
+    },
+    {
+      "printed_page": 62,
+      "age": "U4",
+      "domain": "WORLD",
+      "leading_text": "Constater les effets d’un déplacement d’air sur des"
+    },
+    {
+      "printed_page": 62,
+      "age": "U4",
+      "domain": "WORLD",
+      "leading_text": "Réaliser et observer des mélanges."
+    },
+    {
+      "printed_page": 62,
+      "age": "U4",
+      "domain": "WORLD",
+      "leading_text": "Découvrir et observer la fusion et la solidification"
+    },
+    {
+      "printed_page": 62,
+      "age": "4+",
+      "domain": "WORLD",
+      "leading_text": "Identifier une condition favorable à la fusion de la"
+    },
+    {
+      "printed_page": 62,
+      "age": "4+",
+      "domain": "WORLD",
+      "leading_text": "Mettre en évidence la présence d’air en le mettant"
+    },
+    {
+      "printed_page": 62,
+      "age": "4+",
+      "domain": "WORLD",
+      "leading_text": "Distinguer les solides qui se dissolvent dans l’eau de"
+    },
+    {
+      "printed_page": 62,
+      "age": "5+",
+      "domain": "WORLD",
+      "leading_text": "Identifier et nommer l’état de l’eau dans différentes"
+    },
+    {
+      "printed_page": 62,
+      "age": "5+",
+      "domain": "WORLD",
+      "leading_text": "Identifier la présence de l’air quand il est perceptible"
+    },
+    {
+      "printed_page": 62,
+      "age": "5+",
+      "domain": "WORLD",
+      "leading_text": "Distinguer, parmi quelques solides, ceux qui peuvent"
+    },
+    {
+      "printed_page": 62,
+      "age": "5+",
+      "domain": "WORLD",
+      "leading_text": "Commencer à agir de manière autonome pour le"
+    },
+    {
+      "printed_page": 62,
+      "age": "5+",
+      "domain": "WORLD",
+      "leading_text": "Prendre en compte les risques de l’environnement"
+    }
+  ]
+}
