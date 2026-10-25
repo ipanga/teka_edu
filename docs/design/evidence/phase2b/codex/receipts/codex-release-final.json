@@ -1,0 +1,161 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-25T21:57:02.292Z",
+  "method": "Independent fixed synthetic records and subtraction cases against proposed reference model; no backend or formal anonymity proof",
+  "passed": 5,
+  "total": 5,
+  "checks": [
+    {
+      "name": "Three-month release withholds BOTH adjacent month projections",
+      "pass": true,
+      "detail": {
+        "rows": [
+          {
+            "key": "2026-05",
+            "cells": [
+              {
+                "key": "PS",
+                "value": null,
+                "suppressed": true,
+                "reason": "below_threshold"
+              }
+            ]
+          },
+          {
+            "key": "2026-06",
+            "cells": [
+              {
+                "key": "PS",
+                "value": null,
+                "suppressed": true,
+                "reason": "cross_grain"
+              }
+            ]
+          },
+          {
+            "key": "2026-07",
+            "cells": [
+              {
+                "key": "PS",
+                "value": null,
+                "suppressed": true,
+                "reason": "cross_grain"
+              }
+            ]
+          }
+        ],
+        "k": 10
+      }
+    },
+    {
+      "name": "Unsafe July atom is not identified by opposite-side subtraction",
+      "pass": true
+    },
+    {
+      "name": "Cohort-specific small boundary atom masks every cohort projection",
+      "pass": true,
+      "detail": {
+        "id": "independent-cohort",
+        "cutoff": "2026-11-01T00:00:00Z",
+        "metric": "days",
+        "k": 10,
+        "gate": "pass",
+        "checked": {
+          "targets": 1,
+          "equations": 8,
+          "unknowns": 8,
+          "exposed": []
+        },
+        "weekAll": {
+          "rows": [
+            {
+              "key": "2026-S40",
+              "cells": [
+                {
+                  "key": "PS",
+                  "value": 90,
+                  "households": 20,
+                  "suppressed": false,
+                  "reason": null
+                }
+              ]
+            }
+          ],
+          "k": 10
+        },
+        "monthAll": {
+          "rows": [
+            {
+              "key": "2026-09",
+              "cells": [
+                {
+                  "key": "PS",
+                  "value": 30,
+                  "households": 10,
+                  "suppressed": false,
+                  "reason": null
+                }
+              ]
+            },
+            {
+              "key": "2026-10",
+              "cells": [
+                {
+                  "key": "PS",
+                  "value": 60,
+                  "households": 15,
+                  "suppressed": false,
+                  "reason": null
+                }
+              ]
+            }
+          ],
+          "k": 10
+        },
+        "weekByCohort": {
+          "2026-09": {
+            "rows": [
+              {
+                "key": "2026-S40",
+                "cells": [
+                  {
+                    "key": "PS",
+                    "value": null,
+                    "suppressed": true,
+                    "reason": "cross_grain"
+                  }
+                ]
+              }
+            ],
+            "k": 10
+          },
+          "2026-10": {
+            "rows": [
+              {
+                "key": "2026-S40",
+                "cells": [
+                  {
+                    "key": "PS",
+                    "value": null,
+                    "suppressed": true,
+                    "reason": "cross_grain"
+                  }
+                ]
+              }
+            ],
+            "k": 10
+          }
+        }
+      }
+    },
+    {
+      "name": "CSV carries immutable release identity and masks without identifiers",
+      "pass": true,
+      "detail": "version_publication,grain,periode,niveau,cohorte,indicateur,valeur,statut\nindependent-3m,mois_calendaire,2026-05,PS,toutes,days,,masqué (confidentialité)\nindependent-3m,mois_calendaire,2026-06,PS,toutes,days,,masqué (confidentialité)\nindependent-3m,mois_calendaire,2026-07,PS,toutes,days,,masqué (confidentialité)\n"
+    },
+    {
+      "name": "Release gate completes without exposed target",
+      "pass": true
+    }
+  ]
+}

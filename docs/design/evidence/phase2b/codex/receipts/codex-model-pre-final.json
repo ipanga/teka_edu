@@ -1,0 +1,160 @@
+{
+  "reviewer": "Codex",
+  "method": "Independent adversarial examples against Claude-authored pure reference model; NOT backend security verification",
+  "checkedAt": "2026-10-25T20:43:17.330Z",
+  "modelPath": "prototypes/phase2b/shared/model.js",
+  "checks": [
+    {
+      "name": "Owner reads own first sibling",
+      "pass": true
+    },
+    {
+      "name": "Same-level sibling has independent child identity",
+      "pass": true
+    },
+    {
+      "name": "Other household child rejected even with forged household hint",
+      "pass": true
+    },
+    {
+      "name": "Caregiver assigned child readable",
+      "pass": true
+    },
+    {
+      "name": "Caregiver unassigned sibling rejected",
+      "pass": true
+    },
+    {
+      "name": "Read-only caregiver cannot write",
+      "pass": true
+    },
+    {
+      "name": "Global Superadmin cannot automatically read child",
+      "pass": true
+    },
+    {
+      "name": "Pedagogical admin cannot read family records",
+      "pass": true
+    },
+    {
+      "name": "Ordinary adult denied platform user list",
+      "pass": true
+    },
+    {
+      "name": "Superadmin missing MFA denied",
+      "pass": true
+    },
+    {
+      "name": "Pedagogical admin missing MFA denied privileged draft write",
+      "pass": true
+    },
+    {
+      "name": "Editorial owner missing MFA denied acceptance",
+      "pass": true
+    },
+    {
+      "name": "Household owner cannot accept monthly package",
+      "pass": true
+    },
+    {
+      "name": "Privileged future recent-auth proof rejected",
+      "pass": true
+    },
+    {
+      "name": "Self-demotion rejected",
+      "pass": true
+    },
+    {
+      "name": "Self-suspension rejected",
+      "pass": true
+    },
+    {
+      "name": "Day guard rejects different lesson for same child/day",
+      "pass": true
+    },
+    {
+      "name": "Day guard permits different sibling same day",
+      "pass": true
+    },
+    {
+      "name": "Day guard permits resumed logical session another day",
+      "pass": true
+    },
+    {
+      "name": "Completion does not create observation",
+      "pass": true
+    },
+    {
+      "name": "October repeat is not first-ever introduction",
+      "pass": true,
+      "detail": {
+        "introduced": [],
+        "revisited": [
+          {
+            "id": "competency-X",
+            "first": "2026-09-30",
+            "dates": [
+              "2026-10-02"
+            ],
+            "revisits": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Small cohort suppressed with complementary protection",
+      "pass": true
+    },
+    {
+      "name": "Qualified Superadmin requires explicit verified and enrolled proof",
+      "pass": false
+    },
+    {
+      "name": "Unverified or unenrolled or revoked staff are not qualified",
+      "pass": true
+    },
+    {
+      "name": "Staff self-deletion denied: superadmin",
+      "pass": true
+    },
+    {
+      "name": "Staff self-deletion denied: pedagogical_admin",
+      "pass": true
+    },
+    {
+      "name": "Staff self-deletion denied: editorial_owner",
+      "pass": true
+    },
+    {
+      "name": "Staff MFA disable denied: superadmin",
+      "pass": true
+    },
+    {
+      "name": "Staff MFA disable denied: pedagogical_admin",
+      "pass": true
+    },
+    {
+      "name": "Staff MFA disable denied: editorial_owner",
+      "pass": true
+    },
+    {
+      "name": "Revoked caregiver grant denied on next decision",
+      "pass": true
+    },
+    {
+      "name": "Out-of-order ingestion preserves latest actual open date",
+      "pass": true,
+      "detail": {
+        "sessionsPaused": 1
+      }
+    }
+  ],
+  "passed": 31,
+  "total": 32,
+  "failed": [
+    {
+      "name": "Qualified Superadmin requires explicit verified and enrolled proof",
+      "pass": false
+    }
+  ]
+}

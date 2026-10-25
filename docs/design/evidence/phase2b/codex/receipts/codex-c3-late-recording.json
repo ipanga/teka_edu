@@ -1,0 +1,70 @@
+{
+  "reviewer": "Codex",
+  "method": "Pure reference model; illustrative SQL not executed",
+  "case": "Session started22Oct, resumed/paused23Oct and resumed26Oct. An unfinished slot actually done23Oct is backfilled27Oct. Latest actual event date26Oct, while last ingested event has actualDate23Oct.",
+  "expectedOpenAccordingToDocumentedSqlMaxActualDate": 1,
+  "modelOpen": 0,
+  "pass": false,
+  "data": {
+    "sessions": [
+      {
+        "id": "logical-1",
+        "childId": "child-A",
+        "lessonKey": "demo",
+        "activityCount": 2
+      }
+    ],
+    "events": [
+      {
+        "sessionId": "logical-1",
+        "kind": "session_started",
+        "actualDate": "2026-10-22",
+        "ingestedAt": "2026-10-26T10:00:00Z"
+      },
+      {
+        "sessionId": "logical-1",
+        "kind": "session_paused",
+        "actualDate": "2026-10-22",
+        "ingestedAt": "2026-10-26T10:01:00Z"
+      },
+      {
+        "sessionId": "logical-1",
+        "kind": "session_resumed",
+        "actualDate": "2026-10-23",
+        "ingestedAt": "2026-10-26T10:02:00Z"
+      },
+      {
+        "sessionId": "logical-1",
+        "kind": "session_paused",
+        "actualDate": "2026-10-23",
+        "ingestedAt": "2026-10-26T10:03:00Z"
+      },
+      {
+        "sessionId": "logical-1",
+        "kind": "session_resumed",
+        "actualDate": "2026-10-26",
+        "ingestedAt": "2026-10-26T16:00:00Z"
+      },
+      {
+        "sessionId": "logical-1",
+        "kind": "activity_done",
+        "actualDate": "2026-10-23",
+        "ingestedAt": "2026-10-27T10:00:00Z",
+        "activity": 1
+      }
+    ],
+    "observations": [],
+    "lessons": {
+      "demo": {
+        "activities": [
+          {
+            "n": 1,
+            "serves": [
+              "competency-demo"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

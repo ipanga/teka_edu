@@ -1,0 +1,354 @@
+{
+ "description": "Codex independent review evidence for Phase 2 (copied at documentation closure, design-03). initial/ = captures from Codex's review of the design-01 draft (defects found); final/ = captures and measurements of the corrected (design-02) prototype; checks/ = Codex's read-only check outputs and the 20-category review.",
+ "files": [
+  {
+   "path": "final/final-a-active-360.jpg",
+   "source": "/private/tmp/teka-phase2-audit/codex-browser/final-a-active-360.jpg",
+   "sha256": "e7fe317b6d46205ce4129d712bad447f46cd25af08f864af2cc2ce68d7843e62",
+   "pixels": [
+    360,
+    800
+   ]
+  },
+  {
+   "path": "final/final-a-dashboard-1440.jpg",
+   "source": "/private/tmp/teka-phase2-audit/codex-browser/final-a-dashboard-1440.jpg",
+   "sha256": "2facfef0106e1bed9b97fa1595996651ffec10175e91f48d1ba4f120abf73333",
+   "pixels": [
+    1440,
+    900
+   ]
+  },
+  {
+   "path": "final/final-a-dashboard-360.jpg",
+   "source": "/private/tmp/teka-phase2-audit/codex-browser/final-a-dashboard-360.jpg",
+   "sha256": "23cec52a6e5223a2be36a51d40ac86aa6b0a2f58078f1bed9232b39a0d469658",
+   "pixels": [
+    360,
+    800
+   ]
+  },
+  {
+   "path": "final/final-a-dashboard-390.jpg",
+   "source": "/private/tmp/teka-phase2-audit/codex-browser/final-a-dashboard-390.jpg",
+   "sha256": "ed5d893a602ac72496b821fa8bdaaf73954f493008cab4133b5e49285eb853a4",
+   "pixels": [
+    390,
+    844
+   ]
+  },
+  {
+   "path": "final/final-a-dashboard-768.jpg",
+   "source": "/private/tmp/teka-phase2-audit/codex-browser/final-a-dashboard-768.jpg",
+   "sha256": "48773596b2be9310a76c82601419ae5558718ff9893ef044fa59321506f379c5",
+   "pixels": [
+    768,
+    1024
+   ]
+  },
+  {
+   "path": "final/final-active-measurements.json",
+   "source": "/private/tmp/teka-phase2-audit/codex-browser/final-active-measurements.json",
+   "sha256": "c882a492308cfb9528c6f14615647378a05f194199df685a36b0ef4b026b68bd",
+   "pixels": null
+  },
+  {
+   "path": "final/final-admin-correction-desktop.jpg",
+   "source": "/private/tmp/teka-phase2-audit/codex-browser/final-admin-correction-desktop.jpg",
+   "sha256": "e9d00d3d91481a4a739204e089efc4b48eb1935a8a4923d172c59e324500e4b8",
+   "pixels": [
+    1440,
+    900
+   ]
+  },
+  {
+   "path": "final/final-b-desktop.jpg",
+   "source": "/private/tmp/teka-phase2-audit/codex-browser/final-b-desktop.jpg",
+   "sha256": "a37657ada974d9644ab8dd94466c8711b1a6bdae5d26619d245adf633f4a06a9",
+   "pixels": [
+    1440,
+    900
+   ]
+  },
+  {
+   "path": "final/final-b-mobile-360.jpg",
+   "source": "/private/tmp/teka-phase2-audit/codex-browser/final-b-mobile-360.jpg",
+   "sha256": "c4ff2b251ebcc69093763878cc7cf52fabb73d723b912fc48aa6d5393f3247bc",
+   "pixels": [
+    360,
+    800
+   ]
+  },
+  {
+   "path": "final/final-completion-390.jpg",
+   "source": "/private/tmp/teka-phase2-audit/codex-browser/final-completion-390.jpg",
+   "sha256": "34c45e5192ec913d28c0c9ae7bde2527c47061a4d9aa3d1ab40a31a159bb6519",
+   "pixels": [
+    390,
+    844
+   ]
+  },
+  {
+   "path": "final/final-evar-gs.json",
+   "source": "/private/tmp/teka-phase2-audit/codex-browser/final-evar-gs.json",
+   "sha256": "aff3db88210b6d684673514ad80731581ad1f5aebd071761b0ffe871bd3c038d",
+   "pixels": null
+  },
+  {
+   "path": "final/final-evar-programme-gs.jpg",
+   "source": "/private/tmp/teka-phase2-audit/codex-browser/final-evar-programme-gs.jpg",
+   "sha256": "d6040b81affc7cac2eaad6b86ab1328ec92596f7daa8b0da7074a8b42874c754",
+   "pixels": [
+    723,
+    988
+   ]
+  },
+  {
+   "path": "final/final-evar-programme-gs.txt",
+   "source": "/private/tmp/teka-phase2-audit/codex-browser/final-evar-programme-gs.txt",
+   "sha256": "5a5315b20d9f49850cc6aec2886f1fad62c2835e19ff496d5c20f2dc009e8397",
+   "pixels": null
+  },
+  {
+   "path": "final/final-fold-measurements.json",
+   "source": "/private/tmp/teka-phase2-audit/codex-browser/final-fold-measurements.json",
+   "sha256": "1e703b79a71465d74eadf65263936a09793c1ca7e0ad3c8478bad7d274f61f72",
+   "pixels": null
+  },
+  {
+   "path": "final/final-gs-catchup-record-390.jpg",
+   "source": "/private/tmp/teka-phase2-audit/codex-browser/final-gs-catchup-record-390.jpg",
+   "sha256": "cc469f5afaf827cd9f3b4ed2dff1034ada52cb77266a35f70921a298c254a64f",
+   "pixels": [
+    390,
+    844
+   ]
+  },
+  {
+   "path": "final/final-loading-390.jpg",
+   "source": "/private/tmp/teka-phase2-audit/codex-browser/final-loading-390.jpg",
+   "sha256": "d2ff987aa4e57787e30e17894e2c19328fd86960d6e3d004cba61ce34b079f5e",
+   "pixels": [
+    390,
+    844
+   ]
+  },
+  {
+   "path": "final/final-long-reduced-motion-390.jpg",
+   "source": "/private/tmp/teka-phase2-audit/codex-browser/final-long-reduced-motion-390.jpg",
+   "sha256": "201258491c2027f71d52eaea35e617d3563a5793a9e3dac4c2972e8f487f4c78",
+   "pixels": [
+    390,
+    844
+   ]
+  },
+  {
+   "path": "final/final-print-gs.png",
+   "source": "/private/tmp/teka-phase2-audit/codex-browser/final-print-gs.png",
+   "sha256": "27f962f2acaf285db8ef3905a49cbdf19ad397f469f7104f1e91f71670e81726",
+   "pixels": [
+    990,
+    1400
+   ]
+  },
+  {
+   "path": "final/final-print-ps.png",
+   "source": "/private/tmp/teka-phase2-audit/codex-browser/final-print-ps.png",
+   "sha256": "bda18e35a13dde3da0f2fad77a6106d5fdbd13572fbb7b68ce2b30c955ede828",
+   "pixels": [
+    990,
+    1400
+   ]
+  },
+  {
+   "path": "final/final-profiles-390.jpg",
+   "source": "/private/tmp/teka-phase2-audit/codex-browser/final-profiles-390.jpg",
+   "sha256": "4b5d1734319fb33122fc3218490d5a6efeecab2e2b343b2adba7eeb540e62d31",
+   "pixels": [
+    390,
+    844
+   ]
+  },
+  {
+   "path": "initial/initial-a-completion-mobile.jpg",
+   "source": "/private/tmp/teka-phase2-audit/codex-browser/initial-a-completion-mobile.jpg",
+   "sha256": "d1fcc5d94e8a475d9a15056cfb12d6caa7211f474e1433a154ae258ecfac2a98",
+   "pixels": [
+    390,
+    844
+   ]
+  },
+  {
+   "path": "initial/initial-fold-measurements.json",
+   "source": "/private/tmp/teka-phase2-audit/codex-browser/initial-fold-measurements.json",
+   "sha256": "c5b7f78ad6ba5ef393be112f64ca1c5a5fcb21e1abe7c053aa177f24575bb65b",
+   "pixels": null
+  },
+  {
+   "path": "initial/preview-a-active-360.jpg",
+   "source": "/private/tmp/teka-phase2-audit/codex-browser/preview-a-active-360.jpg",
+   "sha256": "936c822cc68a53334d32eae2b056b26222c6b8ac5b6fdf0a274314092ae7863a",
+   "pixels": [
+    360,
+    800
+   ]
+  },
+  {
+   "path": "initial/preview-a-active-mobile.jpg",
+   "source": "/private/tmp/teka-phase2-audit/codex-browser/preview-a-active-mobile.jpg",
+   "sha256": "be3214e4b849e96829a9543278fee4a349eea51f60e4eec00c0e6f9586d965d9",
+   "pixels": [
+    390,
+    844
+   ]
+  },
+  {
+   "path": "initial/preview-a-calendar-holiday-mobile.jpg",
+   "source": "/private/tmp/teka-phase2-audit/codex-browser/preview-a-calendar-holiday-mobile.jpg",
+   "sha256": "4575780378fa91bd2bca3542b32b5ebf5730c08d7d6082b3e727137bc38cd6a2",
+   "pixels": [
+    390,
+    844
+   ]
+  },
+  {
+   "path": "initial/preview-a-calendar-tablet.jpg",
+   "source": "/private/tmp/teka-phase2-audit/codex-browser/preview-a-calendar-tablet.jpg",
+   "sha256": "961f36365834a1817cf3f5f134ac4b56dc2cf416ca58775d8e51193fd91cc43d",
+   "pixels": [
+    768,
+    1024
+   ]
+  },
+  {
+   "path": "initial/preview-a-desktop.jpg",
+   "source": "/private/tmp/teka-phase2-audit/codex-browser/preview-a-desktop.jpg",
+   "sha256": "9ec9b4c8846f4cbcc71757b4caa34926e33d938c78098afdf22768695d95b85c",
+   "pixels": [
+    1440,
+    1000
+   ]
+  },
+  {
+   "path": "initial/preview-a-gs-progress-tablet.jpg",
+   "source": "/private/tmp/teka-phase2-audit/codex-browser/preview-a-gs-progress-tablet.jpg",
+   "sha256": "c06c5b448d3ff3c1970cf4ef3eb723f2c103671bdd07dd6dc4d79da760648b59",
+   "pixels": [
+    768,
+    1024
+   ]
+  },
+  {
+   "path": "initial/preview-a-library-mobile.jpg",
+   "source": "/private/tmp/teka-phase2-audit/codex-browser/preview-a-library-mobile.jpg",
+   "sha256": "248c68c58669fe649589f74c5cbdbf3bf892584faaa938249ba9871a0a55940c",
+   "pixels": [
+    390,
+    844
+   ]
+  },
+  {
+   "path": "initial/preview-a-mobile.jpg",
+   "source": "/private/tmp/teka-phase2-audit/codex-browser/preview-a-mobile.jpg",
+   "sha256": "24dc776b60674b8b84f45095d6fe93d6555ad188c47f05604380b715c8562fa2",
+   "pixels": [
+    390,
+    844
+   ]
+  },
+  {
+   "path": "initial/preview-a-offscreen-mobile.jpg",
+   "source": "/private/tmp/teka-phase2-audit/codex-browser/preview-a-offscreen-mobile.jpg",
+   "sha256": "778b152f2ef1bf4b0305ef99f53c17a9ab2b8831fa6327719bc409d91625de36",
+   "pixels": [
+    390,
+    844
+   ]
+  },
+  {
+   "path": "initial/preview-a-paused-mobile.jpg",
+   "source": "/private/tmp/teka-phase2-audit/codex-browser/preview-a-paused-mobile.jpg",
+   "sha256": "bebe9b6080340e88f4ac2fecd2da4598d923d7a80421f16706501fefc210e823",
+   "pixels": [
+    390,
+    844
+   ]
+  },
+  {
+   "path": "initial/preview-a-preparation-mobile.jpg",
+   "source": "/private/tmp/teka-phase2-audit/codex-browser/preview-a-preparation-mobile.jpg",
+   "sha256": "fd2f84908b3fd0d44ce19496a05a311a12cabef8341fde30bfb3063817852b3c",
+   "pixels": [
+    390,
+    844
+   ]
+  },
+  {
+   "path": "initial/preview-a-programme-desktop.jpg",
+   "source": "/private/tmp/teka-phase2-audit/codex-browser/preview-a-programme-desktop.jpg",
+   "sha256": "3241f80dad40736b5caab7d115ad191643aac11603db62f94e9aba1eb29ab5e0",
+   "pixels": [
+    1440,
+    900
+   ]
+  },
+  {
+   "path": "initial/preview-b-desktop.jpg",
+   "source": "/private/tmp/teka-phase2-audit/codex-browser/preview-b-desktop.jpg",
+   "sha256": "cfc4c4090b51debe2ce2f58d5fabb9396362a22080634f100195be9f626c4038",
+   "pixels": [
+    1440,
+    1000
+   ]
+  },
+  {
+   "path": "initial/print-gs.png",
+   "source": "/private/tmp/teka-phase2-audit/codex-browser/print-gs.png",
+   "sha256": "f8f99b31eca861ed1e092100fc0401c8498555deaf3f80907cc1a1c5d41cfad8",
+   "pixels": [
+    990,
+    1400
+   ]
+  },
+  {
+   "path": "initial/print-ps.png",
+   "source": "/private/tmp/teka-phase2-audit/codex-browser/print-ps.png",
+   "sha256": "4fd02a4f0593ea0fbd3247f118cadb9a49d08f8c0315c47bc4a926dcb73ac1d9",
+   "pixels": [
+    990,
+    1400
+   ]
+  },
+  {
+   "path": "checks/codex-asset-check.json",
+   "source": "/private/tmp/teka-phase2-audit/codex-asset-check.json",
+   "sha256": "1378b953ac19e79b071708b0442203fa081cca041257acef7b911732f9028e2d",
+   "pixels": null
+  },
+  {
+   "path": "checks/codex-projection-check.json",
+   "source": "/private/tmp/teka-phase2-audit/codex-projection-check.json",
+   "sha256": "b21565e584dcaa1b5345175fdb9ca1926b134bdfd0fb7adb11ef8db59826fb5a",
+   "pixels": null
+  },
+  {
+   "path": "checks/codex-print-check.json",
+   "source": "/private/tmp/teka-phase2-audit/codex-print-check.json",
+   "sha256": "f4968a4328848e7fa6d4381ee31cf145a70a4d8d9b94f80daa2319dcc7032297",
+   "pixels": null
+  },
+  {
+   "path": "checks/codex-evidence-method-check.json",
+   "source": "/private/tmp/teka-phase2-audit/codex-evidence-method-check.json",
+   "sha256": "196815bc864af73a4ceb19b953291dc2dc9aec2ac37c6b5544cae10e3b3bed0a",
+   "pixels": null
+  },
+  {
+   "path": "checks/codex-final-review.json",
+   "source": "/private/tmp/teka-phase2-audit/codex-final-review.json",
+   "sha256": "a8398bcc6c1a6fbf3a020e1d6e07afc3d9447025e7f758afea675d20188eea8a",
+   "pixels": null,
+   "note": "spacing-polished copy; original sha256 d04bbe9140d20ff054089d0412977f7979f62844b78f734534de2248e601d219"
+  }
+ ]
+}

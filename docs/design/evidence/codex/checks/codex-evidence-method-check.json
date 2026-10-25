@@ -1,0 +1,20 @@
+{
+  "generated": "2026-10-25T16:38:06.774Z",
+  "all_recorded_dimensions_match": true,
+  "bad": [],
+  "matrix_count": 56,
+  "total_images": 116,
+  "summary": {
+    "checks": 90,
+    "passed": 90,
+    "failed": 0,
+    "audited_captures": 66,
+    "viewport_screenshots": 99,
+    "fullpage_screenshots": 15,
+    "pdf_rasters": 2,
+    "png_files": 116,
+    "pdfs": 2,
+    "axe": "not run: axe-core is not available locally and was not installed",
+    "previous_run_note": "design-01 self-QA reported 65/65 checks with full-document captures; this run uses a different (fixed-viewport) method and a different check set, so the counts are not comparable."
+  }
+}

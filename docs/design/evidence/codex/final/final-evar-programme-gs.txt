@@ -1,0 +1,157 @@
+- link "Aller au contenu principal":
+  - /url: "#main"
+- note:
+  - generic: Prototype · données fictives
+  - generic: "Date de démonstration : lundi 26 octobre 2026"
+  - link "Index du prototype":
+    - /url: ../index.html
+    - generic: Index du prototype
+- banner:
+  - link "Teka Edu":
+    - /url: "#/aujourdhui"
+    - text: Teka
+    - emphasis: Edu
+  - group "Enfant suivi":
+    - button "Petite section":
+      - generic: Petite section
+    - button "Grande section" [active] [pressed]:
+      - generic: Grande section
+  - button "Plus de pages":
+- main:
+  - paragraph:
+    - generic: Grande section · 2026-2027
+  - heading "Programme annuel" [level=1]
+  - paragraph: Le plan de l’année est approuvé. Les séances, elles, sont rédigées mois par mois et publiées seulement après validation.
+  - navigation "Vues du programme":
+    - link "Mois par mois":
+      - /url: "#/programme?vue=mois"
+    - link "Domaines et objectifs":
+      - /url: "#/programme?vue=objectifs"
+  - region "Périodes Teka":
+    - heading "Périodes Teka" [level=2]
+    - strong: P1 · Fondations
+    - generic: 1 sept. – 4 nov.
+    - strong: P2 · Construction
+    - generic: 5 nov. – 22 déc.
+    - strong: P3 · Élargissement
+    - generic: 23 déc. – 17 févr.
+    - strong: P4 · Consolidation
+    - generic: 18 févr. – 3 avr.
+    - strong: P5 · Intégration et révision de l’année
+    - generic: 4 avr. – 2 juil.
+    - paragraph: Périodes de rythme proposées par Teka, pas des trimestres officiels. P4 et P5 consolident et révisent.
+  - region "Domaines et objectifs":
+    - heading "Domaines et objectifs" [level=2]
+    - group "Filtrer par domaine":
+      - link "Tous":
+        - /url: "#/programme?vue=objectifs&type=t"
+      - link "Langage oral et écrit":
+        - /url: "#/programme?vue=objectifs&domaine=LNG&type=t"
+        - text: Langage oral et écrit
+      - link "Premiers outils mathématiques":
+        - /url: "#/programme?vue=objectifs&domaine=MTH&type=t"
+        - text: Premiers outils mathématiques
+      - link "Activités physiques":
+        - /url: "#/programme?vue=objectifs&domaine=PHY&type=t"
+        - text: Activités physiques
+      - link "Activités artistiques":
+        - /url: "#/programme?vue=objectifs&domaine=ART&type=t"
+        - text: Activités artistiques
+      - link "Se repérer dans le temps et l’espace":
+        - /url: "#/programme?vue=objectifs&domaine=TSP&type=t"
+        - text: Se repérer dans le temps et l’espace
+      - link "Vivant, matière et objets":
+        - /url: "#/programme?vue=objectifs&domaine=VIV&type=t"
+        - text: Vivant, matière et objets
+      - link "Vie affective et relationnelle (EVAR)":
+        - /url: "#/programme?vue=objectifs&domaine=EVR&type=t"
+        - text: Vie affective et relationnelle (EVAR)
+    - search:
+      - generic: Chercher un objectif
+      - searchbox "Chercher un objectif"
+      - generic: Type
+      - combobox "Type":
+        - option "Objectifs de l’année (GS)" [selected]
+        - option "Préparations héritées (repères « dès 4 ans »)"
+      - button "Chercher":
+        - text: Chercher
+    - status: 9 objectifs · six domaines du programme et l’EVAR. Les identifiants internes sont dans « Source officielle ».
+    - article:
+      - paragraph: Identifier ses émotions et sentiments et ceux des autres.
+      - generic: Vie affective et relationnelle (EVAR)
+      - paragraph: "Objectif EVAR : Connaître son corps, ses sensations et ses émotions."
+      - paragraph: "Axe « Se connaître, vivre et grandir avec son corps » · Découverte prévue : mardi 15 septembre · 4 passages · 2 observations prévues"
+      - generic "Source officielle":
+        - text: Source officielle
+    - article:
+      - paragraph: Prendre conscience de la différence de sensations selon les personnes et du fait qu’un même évènement n’engendre pas la même réaction chez tous.
+      - generic: Vie affective et relationnelle (EVAR)
+      - paragraph: "Objectif EVAR : Connaître son corps, ses sensations et ses émotions."
+      - paragraph: "Axe « Se connaître, vivre et grandir avec son corps » · Découverte prévue : jeudi 21 janvier · 4 passages · 2 observations prévues"
+      - generic "Source officielle":
+        - text: Source officielle
+    - article:
+      - paragraph: Communiquer de façon efficace et constructive.
+      - generic: Vie affective et relationnelle (EVAR)
+      - paragraph: "Objectif EVAR : Connaître son corps, ses sensations et ses émotions."
+      - paragraph: "Axe « Se connaître, vivre et grandir avec son corps » · Découverte prévue : jeudi 3 décembre · 4 passages · 2 observations prévues"
+      - generic "Source officielle":
+        - text: Source officielle
+    - article:
+      - paragraph: Identifier différents types de sentiments (par exemple, l’amitié, l’amour).
+      - generic: Vie affective et relationnelle (EVAR)
+      - paragraph: "Objectif EVAR : Identifier différents types de sentiments dans sa relation à l’autre."
+      - paragraph: "Axe « Rencontrer les autres et construire avec eux des relations, s’y épanouir » · Découverte prévue : mardi 10 novembre · 4 passages · 2 observations prévues"
+      - generic "Source officielle":
+        - text: Source officielle
+    - article:
+      - paragraph: Définir et prendre conscience de ce qu’est l’amitié.
+      - generic: Vie affective et relationnelle (EVAR)
+      - generic: Dimension collective (classe)
+      - paragraph: "Objectif EVAR : Identifier différents types de sentiments dans sa relation à l’autre."
+      - paragraph: "Axe « Rencontrer les autres et construire avec eux des relations, s’y épanouir » · Découverte prévue : jeudi 21 janvier · 4 passages · 2 observations prévues"
+      - generic "Source officielle":
+        - text: Source officielle
+    - article:
+      - paragraph: Développer des liens sociaux positifs (aller vers l’autre, entrer en relation, nouer des amitiés).
+      - generic: Vie affective et relationnelle (EVAR)
+      - generic: Dimension collective (classe)
+      - paragraph: "Objectif EVAR : Identifier différents types de sentiments dans sa relation à l’autre."
+      - paragraph: "Axe « Rencontrer les autres et construire avec eux des relations, s’y épanouir » · Découverte prévue : mardi 17 novembre · 4 passages · 2 observations prévues"
+      - generic "Source officielle":
+        - text: Source officielle
+    - article:
+      - paragraph: Identifier les ressemblances et les différences physiques entre les filles et les garçons.
+      - generic: Vie affective et relationnelle (EVAR)
+      - paragraph: "Objectif EVAR : Découvrir les ressemblances et les différences entre les autres et soi, respecter les autres dans leur différence ; être respecté par eux."
+      - paragraph: "Axe « Trouver sa place dans la société, y être libre et responsable » · Découverte prévue : mardi 12 janvier · 5 passages · 2 observations prévues"
+      - generic "Source officielle":
+        - text: Source officielle
+    - article:
+      - paragraph: Décrire ce que signifie traiter quelqu’un avec respect et identifier les effets de ses paroles et de ses actes sur les autres.
+      - generic: Vie affective et relationnelle (EVAR)
+      - paragraph: "Objectif EVAR : Découvrir les ressemblances et les différences entre les autres et soi, respecter les autres dans leur différence ; être respecté par eux."
+      - paragraph: "Axe « Trouver sa place dans la société, y être libre et responsable » · Découverte prévue : jeudi 29 octobre · 3 passages · 2 observations prévues"
+      - generic "Source officielle":
+        - text: Source officielle
+    - article:
+      - paragraph: Développer l’empathie et des relations sociales constructives (comportements tels que la collaboration, la coopération, l’entraide).
+      - generic: Vie affective et relationnelle (EVAR)
+      - paragraph: "Objectif EVAR : Découvrir les ressemblances et les différences entre les autres et soi, respecter les autres dans leur différence ; être respecté par eux."
+      - paragraph: "Axe « Trouver sa place dans la société, y être libre et responsable » · Découverte prévue : jeudi 24 décembre · 5 passages · 2 observations prévues"
+      - generic "Source officielle":
+        - text: Source officielle
+- navigation "Navigation principale":
+  - link "Aujourd’hui":
+    - /url: "#/aujourdhui"
+    - generic: Aujourd’hui
+  - link "Calendrier":
+    - /url: "#/calendrier"
+    - generic: Calendrier
+  - link "Progrès":
+    - /url: "#/progres"
+    - generic: Progrès
+  - link "Ressources":
+    - /url: "#/ressources"
+    - generic: Ressources
+- status: "Profil suivi : DEMO-GS, Grande section."

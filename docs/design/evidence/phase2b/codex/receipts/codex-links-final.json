@@ -1,0 +1,899 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-25T22:04:11.288634+00:00",
+  "method": "Independent local Markdown link and heading-target inspection; external source availability not refetched",
+  "total": 142,
+  "passed": 142,
+  "failures": [],
+  "checks": [
+    {
+      "source": "docs/architecture/APPLICATION_ARCHITECTURE.md",
+      "href": "README.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/architecture/APPLICATION_ARCHITECTURE.md",
+      "href": "../../PROJECT_CONTEXT.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/architecture/APPLICATION_ARCHITECTURE.md",
+      "href": "AUTHENTICATION_SECURITY.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/architecture/APPLICATION_ARCHITECTURE.md",
+      "href": "API_FIRST_AND_PWA_STRATEGY.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/architecture/APPLICATION_ARCHITECTURE.md",
+      "href": "RBAC_AND_PERMISSION_MATRIX.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/architecture/APPLICATION_ARCHITECTURE.md",
+      "href": "MULTI_TENANT_DATA_ISOLATION.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/architecture/ADMIN_API_CONTRACTS.md",
+      "href": "RBAC_AND_PERMISSION_MATRIX.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/architecture/ADMIN_API_CONTRACTS.md",
+      "href": "AUTHENTICATION_SECURITY.md#6-accounts-tokens-and-e-mail",
+      "exists": true,
+      "anchor_valid": true,
+      "pass": true
+    },
+    {
+      "source": "docs/architecture/ADMIN_API_CONTRACTS.md",
+      "href": "DATABASE_CONCEPTUAL_MODEL.md#7-transactions-examples",
+      "exists": true,
+      "anchor_valid": true,
+      "pass": true
+    },
+    {
+      "source": "docs/architecture/ADMIN_API_CONTRACTS.md",
+      "href": "DATABASE_CONCEPTUAL_MODEL.md#7-transactions-examples",
+      "exists": true,
+      "anchor_valid": true,
+      "pass": true
+    },
+    {
+      "source": "docs/architecture/ADMIN_API_CONTRACTS.md",
+      "href": "../design/INDIVIDUAL_PROGRESS_AND_STATISTICS.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/architecture/RBAC_AND_PERMISSION_MATRIX.md",
+      "href": "ADMIN_API_CONTRACTS.md#4-households-members-invitations",
+      "exists": true,
+      "anchor_valid": true,
+      "pass": true
+    },
+    {
+      "source": "docs/architecture/RBAC_AND_PERMISSION_MATRIX.md",
+      "href": "DATABASE_CONCEPTUAL_MODEL.md#8a-withdrawing-an-account-deletion-after-sessions-are-revoked-production-proposal-not-prototyped",
+      "exists": true,
+      "anchor_valid": true,
+      "pass": true
+    },
+    {
+      "source": "docs/architecture/RBAC_AND_PERMISSION_MATRIX.md",
+      "href": "AUTHENTICATION_SECURITY.md#4-plugin-evaluation",
+      "exists": true,
+      "anchor_valid": true,
+      "pass": true
+    },
+    {
+      "source": "docs/architecture/RBAC_AND_PERMISSION_MATRIX.md",
+      "href": "DATABASE_CONCEPTUAL_MODEL.md#7-transactions-examples",
+      "exists": true,
+      "anchor_valid": true,
+      "pass": true
+    },
+    {
+      "source": "docs/architecture/README.md",
+      "href": "../design/README.md#phase-2b-family-accounts-superadmin-and-pwa-draft",
+      "exists": true,
+      "anchor_valid": true,
+      "pass": true
+    },
+    {
+      "source": "docs/architecture/README.md",
+      "href": "../../TEKA_EDU_PHASE2B_FAMILY_AND_SUPERADMIN_REPORT.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/architecture/README.md",
+      "href": "APPLICATION_ARCHITECTURE.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/architecture/README.md",
+      "href": "DATABASE_CONCEPTUAL_MODEL.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/architecture/README.md",
+      "href": "RBAC_AND_PERMISSION_MATRIX.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/architecture/README.md",
+      "href": "AUTHENTICATION_SECURITY.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/architecture/README.md",
+      "href": "MULTI_TENANT_DATA_ISOLATION.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/architecture/README.md",
+      "href": "ADMIN_API_CONTRACTS.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/architecture/README.md",
+      "href": "API_FIRST_AND_PWA_STRATEGY.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/architecture/README.md",
+      "href": "PHASE3_IMPLEMENTATION_HANDOFF.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/architecture/API_FIRST_AND_PWA_STRATEGY.md",
+      "href": "ADMIN_API_CONTRACTS.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/architecture/AUTHENTICATION_SECURITY.md",
+      "href": "../design/AUTHENTICATION_AND_ONBOARDING_UX.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/architecture/AUTHENTICATION_SECURITY.md",
+      "href": "RBAC_AND_PERMISSION_MATRIX.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/architecture/AUTHENTICATION_SECURITY.md",
+      "href": "ADMIN_API_CONTRACTS.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/architecture/AUTHENTICATION_SECURITY.md",
+      "href": "API_FIRST_AND_PWA_STRATEGY.md#2-future-flutter-clients",
+      "exists": true,
+      "anchor_valid": true,
+      "pass": true
+    },
+    {
+      "source": "docs/architecture/AUTHENTICATION_SECURITY.md",
+      "href": "../design/evidence/phase2b/RESEARCH_SOURCES.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/architecture/AUTHENTICATION_SECURITY.md",
+      "href": "DATABASE_CONCEPTUAL_MODEL.md#8a-withdrawing-an-account-deletion-after-sessions-are-revoked-production-proposal-not-prototyped",
+      "exists": true,
+      "anchor_valid": true,
+      "pass": true
+    },
+    {
+      "source": "docs/architecture/DATABASE_CONCEPTUAL_MODEL.md",
+      "href": "../design/INDIVIDUAL_PROGRESS_AND_STATISTICS.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/architecture/DATABASE_CONCEPTUAL_MODEL.md",
+      "href": "../design/SUPERADMIN_DASHBOARD_AND_ANALYTICS.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/architecture/DATABASE_CONCEPTUAL_MODEL.md",
+      "href": "MULTI_TENANT_DATA_ISOLATION.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/architecture/MULTI_TENANT_DATA_ISOLATION.md",
+      "href": "DATABASE_CONCEPTUAL_MODEL.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/architecture/MULTI_TENANT_DATA_ISOLATION.md",
+      "href": "RBAC_AND_PERMISSION_MATRIX.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/architecture/MULTI_TENANT_DATA_ISOLATION.md",
+      "href": "DATABASE_CONCEPTUAL_MODEL.md#3-household-zone-tenant-keys-and-composite-constraints",
+      "exists": true,
+      "anchor_valid": true,
+      "pass": true
+    },
+    {
+      "source": "docs/architecture/MULTI_TENANT_DATA_ISOLATION.md",
+      "href": "DATABASE_CONCEPTUAL_MODEL.md#9-row-level-security-defence-in-depth-not-the-primary-control",
+      "exists": true,
+      "anchor_valid": true,
+      "pass": true
+    },
+    {
+      "source": "docs/architecture/MULTI_TENANT_DATA_ISOLATION.md",
+      "href": "../design/SUPERADMIN_DASHBOARD_AND_ANALYTICS.md#5-disclosure-control-for-one-release-proposal",
+      "exists": true,
+      "anchor_valid": true,
+      "pass": true
+    },
+    {
+      "source": "docs/architecture/MULTI_TENANT_DATA_ISOLATION.md",
+      "href": "DATABASE_CONCEPTUAL_MODEL.md#8a-withdrawing-an-account-deletion-after-sessions-are-revoked-production-proposal-not-prototyped",
+      "exists": true,
+      "anchor_valid": true,
+      "pass": true
+    },
+    {
+      "source": "docs/architecture/PHASE3_IMPLEMENTATION_HANDOFF.md",
+      "href": "../design/DESIGN_TO_IMPLEMENTATION_HANDOFF.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/architecture/PHASE3_IMPLEMENTATION_HANDOFF.md",
+      "href": "../design/FAMILY_ACCOUNTS_PRODUCT_REQUIREMENTS.md#2-superseded-phase-2-assumptions-stated-not-silently-rewritten",
+      "exists": true,
+      "anchor_valid": true,
+      "pass": true
+    },
+    {
+      "source": "docs/architecture/PHASE3_IMPLEMENTATION_HANDOFF.md",
+      "href": "AUTHENTICATION_SECURITY.md#10-verification-limits",
+      "exists": true,
+      "anchor_valid": true,
+      "pass": true
+    },
+    {
+      "source": "docs/architecture/PHASE3_IMPLEMENTATION_HANDOFF.md",
+      "href": "MULTI_TENANT_DATA_ISOLATION.md#3-negative-security-tests-planned-for-phase-3",
+      "exists": true,
+      "anchor_valid": true,
+      "pass": true
+    },
+    {
+      "source": "docs/architecture/PHASE3_IMPLEMENTATION_HANDOFF.md",
+      "href": "ADMIN_API_CONTRACTS.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/architecture/PHASE3_IMPLEMENTATION_HANDOFF.md",
+      "href": "MULTI_TENANT_DATA_ISOLATION.md#5-privacy-and-child-data-requirements-production-prerequisites",
+      "exists": true,
+      "anchor_valid": true,
+      "pass": true
+    },
+    {
+      "source": "docs/architecture/PHASE3_IMPLEMENTATION_HANDOFF.md",
+      "href": "../RISKS.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/design/FAMILY_ACCOUNTS_PRODUCT_REQUIREMENTS.md",
+      "href": "../../prototypes/phase2b/index.html",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/design/FAMILY_ACCOUNTS_PRODUCT_REQUIREMENTS.md",
+      "href": "README.md#phase-2b-family-accounts-superadmin-and-pwa-draft",
+      "exists": true,
+      "anchor_valid": true,
+      "pass": true
+    },
+    {
+      "source": "docs/design/FAMILY_ACCOUNTS_PRODUCT_REQUIREMENTS.md",
+      "href": "AUTHENTICATION_AND_ONBOARDING_UX.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/design/FAMILY_ACCOUNTS_PRODUCT_REQUIREMENTS.md",
+      "href": "../architecture/AUTHENTICATION_SECURITY.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/design/FAMILY_ACCOUNTS_PRODUCT_REQUIREMENTS.md",
+      "href": "HOUSEHOLD_AND_CHILD_PROFILES.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/design/FAMILY_ACCOUNTS_PRODUCT_REQUIREMENTS.md",
+      "href": "../architecture/MULTI_TENANT_DATA_ISOLATION.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/design/FAMILY_ACCOUNTS_PRODUCT_REQUIREMENTS.md",
+      "href": "HOUSEHOLD_AND_CHILD_PROFILES.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/design/FAMILY_ACCOUNTS_PRODUCT_REQUIREMENTS.md",
+      "href": "INDIVIDUAL_PROGRESS_AND_STATISTICS.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/design/FAMILY_ACCOUNTS_PRODUCT_REQUIREMENTS.md",
+      "href": "HOUSEHOLD_AND_CHILD_PROFILES.md#4-caregivers-invitations-and-child-grants",
+      "exists": true,
+      "anchor_valid": true,
+      "pass": true
+    },
+    {
+      "source": "docs/design/FAMILY_ACCOUNTS_PRODUCT_REQUIREMENTS.md",
+      "href": "SUPERADMIN_PRODUCT_REQUIREMENTS.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/design/FAMILY_ACCOUNTS_PRODUCT_REQUIREMENTS.md",
+      "href": "SUPERADMIN_DASHBOARD_AND_ANALYTICS.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/design/FAMILY_ACCOUNTS_PRODUCT_REQUIREMENTS.md",
+      "href": "ADMINISTRATION_UX.md#3-pedagogical-administration-pedagogie",
+      "exists": true,
+      "anchor_valid": true,
+      "pass": true
+    },
+    {
+      "source": "docs/design/FAMILY_ACCOUNTS_PRODUCT_REQUIREMENTS.md",
+      "href": "../architecture/RBAC_AND_PERMISSION_MATRIX.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/design/FAMILY_ACCOUNTS_PRODUCT_REQUIREMENTS.md",
+      "href": "../architecture/ADMIN_API_CONTRACTS.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/design/FAMILY_ACCOUNTS_PRODUCT_REQUIREMENTS.md",
+      "href": "../architecture/API_FIRST_AND_PWA_STRATEGY.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/design/FAMILY_ACCOUNTS_PRODUCT_REQUIREMENTS.md",
+      "href": "../architecture/APPLICATION_ARCHITECTURE.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/design/FAMILY_ACCOUNTS_PRODUCT_REQUIREMENTS.md",
+      "href": "../architecture/RBAC_AND_PERMISSION_MATRIX.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/design/FAMILY_ACCOUNTS_PRODUCT_REQUIREMENTS.md",
+      "href": "AUTHENTICATION_AND_ONBOARDING_UX.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/design/FAMILY_ACCOUNTS_PRODUCT_REQUIREMENTS.md",
+      "href": "INDIVIDUAL_PROGRESS_AND_STATISTICS.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/design/FAMILY_ACCOUNTS_PRODUCT_REQUIREMENTS.md",
+      "href": "../architecture/API_FIRST_AND_PWA_STRATEGY.md#4-pwa-strategy",
+      "exists": true,
+      "anchor_valid": true,
+      "pass": true
+    },
+    {
+      "source": "docs/design/AUTHENTICATION_AND_ONBOARDING_UX.md",
+      "href": "../architecture/AUTHENTICATION_SECURITY.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/design/AUTHENTICATION_AND_ONBOARDING_UX.md",
+      "href": "../architecture/ADMIN_API_CONTRACTS.md#3-account-and-authentication-domain-endpoints",
+      "exists": true,
+      "anchor_valid": true,
+      "pass": true
+    },
+    {
+      "source": "docs/design/AUTHENTICATION_AND_ONBOARDING_UX.md",
+      "href": "evidence/phase2b/RESEARCH_SOURCES.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/design/AUTHENTICATION_AND_ONBOARDING_UX.md",
+      "href": "../architecture/AUTHENTICATION_SECURITY.md#5-multi-factor-authentication",
+      "exists": true,
+      "anchor_valid": true,
+      "pass": true
+    },
+    {
+      "source": "docs/design/HOUSEHOLD_AND_CHILD_PROFILES.md",
+      "href": "../architecture/DATABASE_CONCEPTUAL_MODEL.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/design/HOUSEHOLD_AND_CHILD_PROFILES.md",
+      "href": "../architecture/RBAC_AND_PERMISSION_MATRIX.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/design/HOUSEHOLD_AND_CHILD_PROFILES.md",
+      "href": "../architecture/MULTI_TENANT_DATA_ISOLATION.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/design/HOUSEHOLD_AND_CHILD_PROFILES.md",
+      "href": "../architecture/ADMIN_API_CONTRACTS.md#4-households-members-invitations",
+      "exists": true,
+      "anchor_valid": true,
+      "pass": true
+    },
+    {
+      "source": "docs/design/HOUSEHOLD_AND_CHILD_PROFILES.md",
+      "href": "../architecture/MULTI_TENANT_DATA_ISOLATION.md#6-deletion-export-retention-and-backups-proposals",
+      "exists": true,
+      "anchor_valid": true,
+      "pass": true
+    },
+    {
+      "source": "docs/design/INDIVIDUAL_PROGRESS_AND_STATISTICS.md",
+      "href": "SUPERADMIN_DASHBOARD_AND_ANALYTICS.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/design/INDIVIDUAL_PROGRESS_AND_STATISTICS.md",
+      "href": "../architecture/DATABASE_CONCEPTUAL_MODEL.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/design/INDIVIDUAL_PROGRESS_AND_STATISTICS.md",
+      "href": "../architecture/ADMIN_API_CONTRACTS.md#5-children-enrollments-learning-sessions",
+      "exists": true,
+      "anchor_valid": true,
+      "pass": true
+    },
+    {
+      "source": "docs/design/INDIVIDUAL_PROGRESS_AND_STATISTICS.md",
+      "href": "../architecture/MULTI_TENANT_DATA_ISOLATION.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/design/INDIVIDUAL_PROGRESS_AND_STATISTICS.md",
+      "href": "../architecture/ADMIN_API_CONTRACTS.md#5-children-enrollments-learning-sessions",
+      "exists": true,
+      "anchor_valid": true,
+      "pass": true
+    },
+    {
+      "source": "docs/design/SUPERADMIN_PRODUCT_REQUIREMENTS.md",
+      "href": "SUPERADMIN_DASHBOARD_AND_ANALYTICS.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/design/SUPERADMIN_PRODUCT_REQUIREMENTS.md",
+      "href": "ADMINISTRATION_UX.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/design/SUPERADMIN_PRODUCT_REQUIREMENTS.md",
+      "href": "../architecture/RBAC_AND_PERMISSION_MATRIX.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/design/SUPERADMIN_PRODUCT_REQUIREMENTS.md",
+      "href": "../architecture/ADMIN_API_CONTRACTS.md#7-superadmin-endpoints",
+      "exists": true,
+      "anchor_valid": true,
+      "pass": true
+    },
+    {
+      "source": "docs/design/ADMINISTRATION_UX.md",
+      "href": "DESIGN_SYSTEM.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/design/ADMINISTRATION_UX.md",
+      "href": "SUPERADMIN_PRODUCT_REQUIREMENTS.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/design/ADMINISTRATION_UX.md",
+      "href": "SUPERADMIN_DASHBOARD_AND_ANALYTICS.md#7-dashboard-layout-v11-and-analytics-v15",
+      "exists": true,
+      "anchor_valid": true,
+      "pass": true
+    },
+    {
+      "source": "docs/design/ADMINISTRATION_UX.md",
+      "href": "../RISKS.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/design/README.md",
+      "href": "../../TEKA_EDU_PHASE2B_FAMILY_AND_SUPERADMIN_REPORT.md#18-overall-verdict",
+      "exists": true,
+      "anchor_valid": true,
+      "pass": true
+    },
+    {
+      "source": "docs/design/README.md",
+      "href": "FAMILY_ACCOUNTS_PRODUCT_REQUIREMENTS.md#2-superseded-phase-2-assumptions-stated-not-silently-rewritten",
+      "exists": true,
+      "anchor_valid": true,
+      "pass": true
+    },
+    {
+      "source": "docs/design/README.md",
+      "href": "FAMILY_ACCOUNTS_PRODUCT_REQUIREMENTS.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/design/README.md",
+      "href": "AUTHENTICATION_AND_ONBOARDING_UX.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/design/README.md",
+      "href": "HOUSEHOLD_AND_CHILD_PROFILES.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/design/README.md",
+      "href": "INDIVIDUAL_PROGRESS_AND_STATISTICS.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/design/README.md",
+      "href": "SUPERADMIN_PRODUCT_REQUIREMENTS.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/design/README.md",
+      "href": "SUPERADMIN_DASHBOARD_AND_ANALYTICS.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/design/README.md",
+      "href": "ADMINISTRATION_UX.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/design/README.md",
+      "href": "../architecture/README.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/design/README.md",
+      "href": "../../TEKA_EDU_PHASE2B_FAMILY_AND_SUPERADMIN_REPORT.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/design/README.md",
+      "href": "evidence/phase2b/codex/README.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/design/README.md",
+      "href": "evidence/phase2b/codex/MANIFEST.json",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/design/README.md",
+      "href": "evidence/codex/README.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/design/README.md",
+      "href": "PRODUCT_VISION.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/design/README.md",
+      "href": "INFORMATION_ARCHITECTURE.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/design/README.md",
+      "href": "USER_JOURNEYS.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/design/README.md",
+      "href": "DESIGN_DIRECTIONS.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/design/README.md",
+      "href": "DESIGN_SYSTEM.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/design/README.md",
+      "href": "PAGE_SPECIFICATIONS.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/design/README.md",
+      "href": "ACCESSIBILITY_REQUIREMENTS.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/design/README.md",
+      "href": "RESPONSIVE_DESIGN.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/design/README.md",
+      "href": "ILLUSTRATION_GUIDELINES.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/design/README.md",
+      "href": "DESIGN_TO_IMPLEMENTATION_HANDOFF.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/design/README.md",
+      "href": "../../TEKA_EDU_PHASE2_PRODUCT_DESIGN_REPORT.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/design/README.md",
+      "href": "evidence/codex/README.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/design/README.md",
+      "href": "PAGE_SPECIFICATIONS.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/design/README.md",
+      "href": "evidence/self/qa-results.json",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "docs/design/README.md",
+      "href": "evidence/codex/README.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "TEKA_EDU_PHASE2B_FAMILY_AND_SUPERADMIN_REPORT.md",
+      "href": "docs/design/README.md#phase-2b-family-accounts-superadmin-and-pwa-draft",
+      "exists": true,
+      "anchor_valid": true,
+      "pass": true
+    },
+    {
+      "source": "TEKA_EDU_PHASE2B_FAMILY_AND_SUPERADMIN_REPORT.md",
+      "href": "docs/architecture/README.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "TEKA_EDU_PHASE2B_FAMILY_AND_SUPERADMIN_REPORT.md",
+      "href": "docs/design/evidence/phase2b/RESEARCH_SOURCES.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "TEKA_EDU_PHASE2B_FAMILY_AND_SUPERADMIN_REPORT.md",
+      "href": "docs/design/evidence/phase2b/codex/MANIFEST.json",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "TEKA_EDU_PHASE2B_FAMILY_AND_SUPERADMIN_REPORT.md",
+      "href": "docs/design/evidence/phase2b/codex/README.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "TEKA_EDU_PHASE2B_FAMILY_AND_SUPERADMIN_REPORT.md",
+      "href": "docs/architecture/APPLICATION_ARCHITECTURE.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "TEKA_EDU_PHASE2B_FAMILY_AND_SUPERADMIN_REPORT.md",
+      "href": "docs/architecture/ADMIN_API_CONTRACTS.md#4-households-members-invitations",
+      "exists": true,
+      "anchor_valid": true,
+      "pass": true
+    },
+    {
+      "source": "TEKA_EDU_PHASE2B_FAMILY_AND_SUPERADMIN_REPORT.md",
+      "href": "docs/design/FAMILY_ACCOUNTS_PRODUCT_REQUIREMENTS.md#2-superseded-phase-2-assumptions-stated-not-silently-rewritten",
+      "exists": true,
+      "anchor_valid": true,
+      "pass": true
+    },
+    {
+      "source": "TEKA_EDU_PHASE2B_FAMILY_AND_SUPERADMIN_REPORT.md",
+      "href": "docs/design/HOUSEHOLD_AND_CHILD_PROFILES.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "TEKA_EDU_PHASE2B_FAMILY_AND_SUPERADMIN_REPORT.md",
+      "href": "docs/architecture/DATABASE_CONCEPTUAL_MODEL.md#8a-withdrawing-an-account-deletion-after-sessions-are-revoked-production-proposal-not-prototyped",
+      "exists": true,
+      "anchor_valid": true,
+      "pass": true
+    },
+    {
+      "source": "TEKA_EDU_PHASE2B_FAMILY_AND_SUPERADMIN_REPORT.md",
+      "href": "docs/architecture/AUTHENTICATION_SECURITY.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "TEKA_EDU_PHASE2B_FAMILY_AND_SUPERADMIN_REPORT.md",
+      "href": "docs/design/AUTHENTICATION_AND_ONBOARDING_UX.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "TEKA_EDU_PHASE2B_FAMILY_AND_SUPERADMIN_REPORT.md",
+      "href": "docs/design/SUPERADMIN_PRODUCT_REQUIREMENTS.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "TEKA_EDU_PHASE2B_FAMILY_AND_SUPERADMIN_REPORT.md",
+      "href": "docs/design/ADMINISTRATION_UX.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "TEKA_EDU_PHASE2B_FAMILY_AND_SUPERADMIN_REPORT.md",
+      "href": "docs/architecture/RBAC_AND_PERMISSION_MATRIX.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "TEKA_EDU_PHASE2B_FAMILY_AND_SUPERADMIN_REPORT.md",
+      "href": "docs/design/SUPERADMIN_DASHBOARD_AND_ANALYTICS.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "TEKA_EDU_PHASE2B_FAMILY_AND_SUPERADMIN_REPORT.md",
+      "href": "docs/design/INDIVIDUAL_PROGRESS_AND_STATISTICS.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "TEKA_EDU_PHASE2B_FAMILY_AND_SUPERADMIN_REPORT.md",
+      "href": "docs/architecture/DATABASE_CONCEPTUAL_MODEL.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "TEKA_EDU_PHASE2B_FAMILY_AND_SUPERADMIN_REPORT.md",
+      "href": "docs/architecture/ADMIN_API_CONTRACTS.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "TEKA_EDU_PHASE2B_FAMILY_AND_SUPERADMIN_REPORT.md",
+      "href": "docs/architecture/API_FIRST_AND_PWA_STRATEGY.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "TEKA_EDU_PHASE2B_FAMILY_AND_SUPERADMIN_REPORT.md",
+      "href": "docs/architecture/MULTI_TENANT_DATA_ISOLATION.md#5-privacy-and-child-data-requirements-production-prerequisites",
+      "exists": true,
+      "anchor_valid": true,
+      "pass": true
+    },
+    {
+      "source": "TEKA_EDU_PHASE2B_FAMILY_AND_SUPERADMIN_REPORT.md",
+      "href": "docs/RISKS.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": "TEKA_EDU_PHASE2B_FAMILY_AND_SUPERADMIN_REPORT.md",
+      "href": "docs/architecture/PHASE3_IMPLEMENTATION_HANDOFF.md",
+      "exists": true,
+      "pass": true
+    }
+  ]
+}

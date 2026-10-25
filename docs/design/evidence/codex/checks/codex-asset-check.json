@@ -1,0 +1,110 @@
+[
+  {
+    "asset": "family-play",
+    "path": "assets/source/family-play.png",
+    "hash_matches": true,
+    "dimensions_match": true,
+    "alpha_extrema": null
+  },
+  {
+    "asset": "family-play",
+    "path": "assets/web/family-play-480.webp",
+    "hash_matches": true,
+    "dimensions_match": true,
+    "alpha_extrema": null
+  },
+  {
+    "asset": "family-play",
+    "path": "assets/web/family-play-800.webp",
+    "hash_matches": true,
+    "dimensions_match": true,
+    "alpha_extrema": null
+  },
+  {
+    "asset": "family-play",
+    "path": "assets/web/family-play-1200.webp",
+    "hash_matches": true,
+    "dimensions_match": true,
+    "alpha_extrema": null
+  },
+  {
+    "asset": "three-cubes",
+    "path": "assets/source/three-cubes.png",
+    "hash_matches": true,
+    "dimensions_match": true,
+    "alpha_extrema": [
+      0,
+      255
+    ]
+  },
+  {
+    "asset": "three-cubes",
+    "path": "assets/web/three-cubes-320.webp",
+    "hash_matches": true,
+    "dimensions_match": true,
+    "alpha_extrema": [
+      0,
+      255
+    ]
+  },
+  {
+    "asset": "three-cubes",
+    "path": "assets/web/three-cubes-640.webp",
+    "hash_matches": true,
+    "dimensions_match": true,
+    "alpha_extrema": [
+      0,
+      255
+    ]
+  },
+  {
+    "asset": "three-cubes",
+    "path": "assets/web/three-cubes-960.webp",
+    "hash_matches": true,
+    "dimensions_match": true,
+    "alpha_extrema": [
+      0,
+      255
+    ]
+  },
+  {
+    "asset": "seedling-care",
+    "path": "assets/source/seedling-care.png",
+    "hash_matches": true,
+    "dimensions_match": true,
+    "alpha_extrema": [
+      0,
+      255
+    ]
+  },
+  {
+    "asset": "seedling-care",
+    "path": "assets/web/seedling-care-320.webp",
+    "hash_matches": true,
+    "dimensions_match": true,
+    "alpha_extrema": [
+      0,
+      255
+    ]
+  },
+  {
+    "asset": "seedling-care",
+    "path": "assets/web/seedling-care-640.webp",
+    "hash_matches": true,
+    "dimensions_match": true,
+    "alpha_extrema": [
+      0,
+      255
+    ]
+  },
+  {
+    "asset": "seedling-care",
+    "path": "assets/web/seedling-care-960.webp",
+    "hash_matches": true,
+    "dimensions_match": true,
+    "alpha_extrema": [
+      0,
+      255
+    ]
+  }
+]

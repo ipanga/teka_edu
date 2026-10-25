@@ -1,0 +1,152 @@
+{
+  "as_of": "2026-10-25 Africa/Lubumbashi",
+  "author": "Codex independent primary-source review",
+  "package_metadata_file": "/private/tmp/teka-phase2b-audit/package-metadata.json",
+  "candidate_versions": {
+    "better-auth": "1.7.13",
+    "@better-auth/drizzle-adapter": "1.7.13",
+    "@better-auth/passkey": "1.7.13",
+    "next": "16.4.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "drizzle-orm": "0.45.4",
+    "drizzle-kit": "0.31.11",
+    "zod": "4.6.7",
+    "tailwindcss": "4.3.3",
+    "typescript": "7.0.2",
+    "vitest": "5.0.5",
+    "@playwright/test": "1.64.1",
+    "axe-core": "4.14.0",
+    "pg": "8.23.1",
+    "vite": "8.3.5",
+    "@better-auth/core": "1.7.13",
+    "@better-auth/utils": "0.5.1",
+    "better-call": "1.4.4",
+    "@better-fetch/fetch": "1.3.3",
+    "nanostores": "1.5.5"
+  },
+  "status": "Documentation/package-declared compatibility only; no installation or production integration test. Architecture proposals require owner review.",
+  "sources": [
+    {
+      "topic": "Authentication route",
+      "finding": "Better Auth supports a configurable basePath; /api/v1/auth is a valid proposed mount with matching Next handler and client basePath. Set explicit baseURL without an overriding path and exact trustedOrigins. Keep CSRF and origin checks enabled.",
+      "url": "https://better-auth.com/docs/reference/options"
+    },
+    {
+      "topic": "Session revocation",
+      "finding": "Primary session cookie is opaque; disable optional cookieCache initially so revoked sessions cannot survive its cache lifetime. Read current actor status, global roles, membership and child grants on every protected request.",
+      "url": "https://better-auth.com/docs/concepts/session-management"
+    },
+    {
+      "topic": "Admin plugin evaluation",
+      "finding": "Default admin and adminUserIds are overbroad; use explicit custom access control if adopted, never wholesale adminAc defaults. Direct native plugin endpoints must not bypass privileged MFA, recent auth, audit, last-qualified-superadmin transaction locks, or domain status policy. Disable impersonation/password setting/account email override/delete/self promotion. Make adoption or exclusion decision explicit with maintained session revocation integration boundary; do not invent password/session crypto.",
+      "url": "https://better-auth.com/docs/plugins/admin"
+    },
+    {
+      "topic": "Organization evaluation",
+      "finding": "Default owner/admin/member do not enforce child permissions. Invitation email verification is conditional by default; explicitly require it if plugin used. Active organization session value is a UI hint only. Explicit child grants and atomic verified-email-bound single-use invitations are domain requirements.",
+      "url": "https://better-auth.com/docs/plugins/organization"
+    },
+    {
+      "topic": "MFA caveat",
+      "finding": "2FA default challenge covers credential sign-in, not every passwordless sign-in. Server assurance must cover ALL enabled methods and recovery/disable/enrollment routes. Staff MFA required; TOTP enrollment verified, no skipVerificationOnEnable. TOTP is not phishing resistant.",
+      "url": "https://better-auth.com/docs/plugins/2fa"
+    },
+    {
+      "topic": "Passkey",
+      "finding": "Passkey plugin uses SimpleWebAuthn. authenticatorSelection.userVerification defaults preferred, not required. Prefer required user verification for staff and verify assurance server-side, including ceremony result before granting staff access. Exact assertion-assurance integration remains a Phase3 security integration test; never infer MFA from presence of a stored passkey.",
+      "url": "https://better-auth.com/docs/plugins/passkey"
+    },
+    {
+      "topic": "Drizzle adapter",
+      "finding": "Maintained separate @better-auth/drizzle-adapter package supports provider pg. Package peer ranges captured in package-metadata.json. No schema generation, dependency install or integration build executed in Phase2B.",
+      "url": "https://better-auth.com/docs/adapters/drizzle"
+    },
+    {
+      "topic": "Next runtime",
+      "finding": "Official Next installation states Node >=20.9, TypeScript >=5.1. Selected Node24 LTS satisfies Next and current Vitest engines. Candidate package metadata is compatibility evidence only, not a resolved lockfile or tested production application.",
+      "url": "https://nextjs.org/docs/app/getting-started/installation"
+    },
+    {
+      "topic": "Node LTS",
+      "finding": "Node24.22.1 is proposed LTS release candidate as of25Oct2026. Node26 LTS transition is scheduled28Oct2026; do not call26 LTS yet. Local Node22 used prototype checks differs from proposed production Node24.",
+      "url": "https://github.com/nodejs/Release#release-schedule"
+    },
+    {
+      "topic": "Rate-limit advisory",
+      "finding": "GHSA-44jh-23m7-hpcf affects Better Auth Drizzle PostgreSQL DB-backed rate limiting >=1.6.17 <1.7.7, patched1.7.7. Proposed1.7.13 is beyond this patch. Use maintained database rate limits to avoid adding Redis, plus domain limits and trusted proxy handling. Recheck full advisories at Phase3/release; not a vulnerability-free claim.",
+      "url": "https://github.com/better-auth/better-auth/security/advisories/GHSA-44jh-23m7-hpcf"
+    },
+    {
+      "topic": "Auth token-purpose advisory",
+      "finding": "GHSA-965c-763c-88jm affects OAuth database-state plus Magic Link configurations before1.7.7. No magic links or OAuth required initially; use distinct-purpose expiring single-use tokens for verification/reset/invitation, redact URLs and codes.",
+      "url": "https://github.com/better-auth/better-auth/security/advisories/GHSA-965c-763c-88jm"
+    },
+    {
+      "topic": "RLS",
+      "finding": "PostgreSQL row security defaults deny when enabled without matching policies; superusers/BYPASSRLS always bypass, owners normally bypass unless FORCE. Runtime must not own tenant tables or bypass RLS. Transaction-local context, pooled reuse/rollback tests, app authorization mandatory. Existing VPS database version unverified; docs17 semantic reference is not claim of installed version.",
+      "url": "https://www.postgresql.org/docs/17/ddl-rowsecurity.html"
+    },
+    {
+      "topic": "iPhone install",
+      "finding": "Official versionless Apple French instructions: Safari share/menu > Sur ecran d accueil > Open as Web App when offered > Ajouter. Exact labels vary iOS version; no claim real-device tested.",
+      "url": "https://support.apple.com/fr-ma/guide/iphone/iphea86e5236/ios"
+    },
+    {
+      "topic": "Android install",
+      "finding": "Official Chrome Android flow: More > Install and create shortcut > Install, when available. No browser install prompt is guaranteed; offer manual instructions and graceful website use.",
+      "url": "https://support.google.com/chrome/answer/9658361?hl=en&co=GENIE.Platform%3DAndroid"
+    },
+    {
+      "topic": "SW lifecycle",
+      "finding": "Worker lifecycle can leave old clients under old active worker; forcing skipWaiting/clients.claim can disrupt incompatible/dirty forms. Proposed public hashed asset cache only, exclude private HTML/RSC/API/auth/export/admin and no offline personal write queue initially. No SW installed in static prototype.",
+      "url": "https://developer.chrome.com/docs/workbox/service-worker-lifecycle"
+    },
+    {
+      "topic": "DRC privacy law",
+      "finding": "Actual Digital Code text: Arts186-187 declaration/authorization categories; Arts192-194 lawful transparent minimized secure limited retention processing; Art193 incapable-person consent refers common law (do not invent age); Art201 domestic hosting rule with controlled third-country transfer and prior authority permission; Art202 exceptions require qualified applicability assessment. Foreign OVH location must not be presumed permitted. These are production prerequisites, not legal compliance certification.",
+      "url": "https://www.refworld.org/sites/default/files/2025-06/drc_ordonnance_-_loi_no_23-1-_du_mars_2023_portant_code_numerique.pdf"
+    },
+    {
+      "topic": "Current regulator workflow",
+      "finding": "ARPTC official CADRAN portal advertises personal-data declaration, sensitive-data authorization and foreign transfer workflows. Exact current formality, competent authority, controller identity, hosting location, guardian authority, legal basis, subprocessors and any other jurisdiction applicability must be confirmed before production. No real account created or form submitted.",
+      "url": "https://cadran.arptc.gouv.cd/"
+    },
+    {
+      "topic": "Next security advisory",
+      "finding": "GHSA-2464-fhr4-w9xw (14Oct2026): Image Optimization SVG RCE on glibc Linux; patched16.4.1 /15.5.28; upstream sharp>=0.35.5. ProposedNext16.4.3 is beyond patch, but lockfile must resolve patched sharp and full direct/transitive advisories must be rechecked in Phase3. Private data must never enter shared use-cache or draft caches. Current advisory index also lists use-cache data leaks and App Router Server Actions DoS; candidate version alone is not security certification.",
+      "url": "https://github.com/vercel/next.js/security/advisories/GHSA-2464-fhr4-w9xw"
+    },
+    {
+      "topic": "Password policy (Codex DOC-AUTH-01 primary review)",
+      "finding": "Current SP800-63B-4 authenticator requirements: password-only authentication minimum15 characters; MFA password minimum may be8; permit at least64 maximum; allow paste/password managers and avoid composition or routine rotation; use common/context password blocklist. Teka proposal15\u2013128Unicodecodepoints, library normalization/length/blocklist integration to verify inPhase3. No NIST compliance claim. Independently browsed in this review; source receipt added after initial research bundle.",
+      "url": "https://pages.nist.gov/800-63-4/sp800-63b/authenticators/"
+    },
+    {
+      "topic": "PostgreSQL constraint semantics",
+      "finding": "CHECK expressions only constrain the row being inserted or updated; parent academic-year bounds need a service/trigger or valid FK/local-data design. Conditional uniqueness is expressed by a partial unique index. Ordinary self-FKs do not by themselves prove observation correction chains are acyclic; committed-target/single-new-row service constraints must be explicit. Verified from officialPG17constraint documentation during final design review.",
+      "url": "https://www.postgresql.org/docs/17/ddl-constraints.html"
+    }
+  ],
+  "design_requirements": [
+    "Same-level siblings retain distinct immutable child IDs, enrollment IDs and histories; no level-keyed progress.",
+    "Learning day is distinct(child_id, actual_local_date) in approved Africa/Kinshasa business zone, qualified explicit activity. Resumed logical session may span dates and counts completion once; atomic child/date binding prevents stacked lesson sessions per actual day.",
+    "Admin educational analytics require at least10 distinct households per permitted cohort plus complementary suppression and differencing-safe period/filter policy. API and CSV suppress identically with null/suppressed, not zero. Propose threshold, not approved law or anonymization guarantee.",
+    "Monthly content approval remains original project/editorial owner authority, never every household owner or automatic superadmin privilege.",
+    "Deletion and retention numbers are proposals, not statutory deadlines. Last-owner transfer, shared family records, erased child data, backup restore erasure ledger, export expiry and audit minimization need one consistent policy.",
+    "Do not report real backend authorization/security passed for static UI or reference-model tests. No real devices/Safari/Firefox/AT/native zoom passed unless actually executed."
+  ],
+  "compatibility_receipt": "/private/tmp/teka-phase2b-audit/codex-package-compatibility.json",
+  "package_metadata_extended_file": "/private/tmp/teka-phase2b-audit/package-metadata-extended.json",
+  "declared_direct_peer_and_engine_checks": {
+    "pass": true,
+    "checks": 36,
+    "limitations": "Read-only comparison of selected primary npm metadata. Not an installation, resolved transitive graph, production integration build, browser compatibility claim or advisory clearance."
+  },
+  "early_independent_source_review": "/private/tmp/teka-phase2b-audit/codex-review-initial.json",
+  "source_review_instruction": "Read early source findings and correct if still applicable while developing; Codex will independently verify final corrections.",
+  "independent_reference_model_receipt": "/private/tmp/teka-phase2b-audit/codex-model-initial.json",
+  "independent_reference_model_result": "18/22 passed; missing pedagogical/editorial MFA checks, future recent-auth timestamp accepted, range-first introduction misclassification. Source findings in codex-review-initial.json; requires corrections and retest.",
+  "early_independent_browser_review": "/private/tmp/teka-phase2b-audit/codex-ui-initial.json",
+  "browser_review_instruction": "Correct relevant early UI findings; parent browser captured, admin not yet ready. Codex will independently recheck final. No need to interrupt ongoing build."
+}

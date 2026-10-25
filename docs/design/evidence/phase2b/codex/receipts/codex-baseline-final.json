@@ -1,0 +1,17 @@
+{
+  "reviewer": "Codex",
+  "command": "python3 tools/pedagogy/pedagogy.py check --require-sources",
+  "exit_code": 0,
+  "result": "PASS",
+  "accepted_files_byte_identical": "19/19",
+  "phase1_report_manifest": "18/18",
+  "source_files_present": [
+    "SRC-CUR-2026",
+    "SRC-EVAR-2025",
+    "RDC-CALENDAR-2026-2027"
+  ],
+  "claude_self_validation": "57/57; output byte-identical to accepted QA_EVIDENCE_PHASE1.json",
+  "independent_phase1_checker": "35/35; audited data hashes equal accepted; adapted scope check explained by tool, other34 details identical",
+  "recorded_at": "2026-10-25T20:34:34.923076+00:00",
+  "timing": "Executed by Codex in this final review immediately before this receipt; command output retained in the chat tool transcript."
+}

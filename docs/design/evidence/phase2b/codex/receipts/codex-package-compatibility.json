@@ -1,0 +1,310 @@
+{
+  "asOf": "2026-10-25",
+  "reviewer": "Codex",
+  "scope": "Read-only comparison of selected primary npm metadata. Not an installation, resolved transitive graph, production integration build, browser compatibility claim or advisory clearance.",
+  "versions": {
+    "better-auth": "1.7.13",
+    "@better-auth/drizzle-adapter": "1.7.13",
+    "@better-auth/passkey": "1.7.13",
+    "next": "16.4.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "drizzle-orm": "0.45.4",
+    "drizzle-kit": "0.31.11",
+    "zod": "4.6.7",
+    "tailwindcss": "4.3.3",
+    "typescript": "7.0.2",
+    "vitest": "5.0.5",
+    "@playwright/test": "1.64.1",
+    "axe-core": "4.14.0",
+    "pg": "8.23.1",
+    "vite": "8.3.5",
+    "@better-auth/core": "1.7.13",
+    "@better-auth/utils": "0.5.1",
+    "better-call": "1.4.4",
+    "@better-fetch/fetch": "1.3.3",
+    "nanostores": "1.5.5"
+  },
+  "checks": [
+    {
+      "kind": "selected direct peer",
+      "package": "better-auth",
+      "dependency": "pg",
+      "selected": "8.23.1",
+      "range": "^8.0.0",
+      "pass": true
+    },
+    {
+      "kind": "selected direct peer",
+      "package": "better-auth",
+      "dependency": "next",
+      "selected": "16.4.3",
+      "range": "^14.0.0 || ^15.0.0 || ^16.0.0",
+      "pass": true
+    },
+    {
+      "kind": "selected direct peer",
+      "package": "better-auth",
+      "dependency": "react",
+      "selected": "19.3.1",
+      "range": "^18.0.0 || ^19.0.0",
+      "pass": true
+    },
+    {
+      "kind": "selected direct peer",
+      "package": "better-auth",
+      "dependency": "vitest",
+      "selected": "5.0.5",
+      "range": "^2.0.0 || ^3.0.0 || ^4.0.0 || ^5.0.0",
+      "pass": true
+    },
+    {
+      "kind": "selected direct peer",
+      "package": "better-auth",
+      "dependency": "react-dom",
+      "selected": "19.3.1",
+      "range": "^18.0.0 || ^19.0.0",
+      "pass": true
+    },
+    {
+      "kind": "selected direct peer",
+      "package": "better-auth",
+      "dependency": "drizzle-kit",
+      "selected": "0.31.11",
+      "range": ">=0.31.4 || >=1.0.0-beta.1",
+      "pass": true
+    },
+    {
+      "kind": "selected direct peer",
+      "package": "better-auth",
+      "dependency": "drizzle-orm",
+      "selected": "0.45.4",
+      "range": "^0.45.2 || >=1.0.0-rc.1 <2.0.0",
+      "pass": true
+    },
+    {
+      "kind": "selected direct peer",
+      "package": "@better-auth/drizzle-adapter",
+      "dependency": "drizzle-orm",
+      "selected": "0.45.4",
+      "range": "^0.45.2 || >=1.0.0-rc.1 <2.0.0",
+      "pass": true
+    },
+    {
+      "kind": "selected direct peer",
+      "package": "@better-auth/drizzle-adapter",
+      "dependency": "@better-auth/core",
+      "selected": "1.7.13",
+      "range": "^1.7.13",
+      "pass": true
+    },
+    {
+      "kind": "selected direct peer",
+      "package": "@better-auth/drizzle-adapter",
+      "dependency": "@better-auth/utils",
+      "selected": "0.5.1",
+      "range": "^0.4.2 || ^0.5.0",
+      "pass": true
+    },
+    {
+      "kind": "selected direct peer",
+      "package": "@better-auth/passkey",
+      "dependency": "nanostores",
+      "selected": "1.5.5",
+      "range": "^1.0.1",
+      "pass": true
+    },
+    {
+      "kind": "selected direct peer",
+      "package": "@better-auth/passkey",
+      "dependency": "better-auth",
+      "selected": "1.7.13",
+      "range": "^1.7.13",
+      "pass": true
+    },
+    {
+      "kind": "selected direct peer",
+      "package": "@better-auth/passkey",
+      "dependency": "better-call",
+      "selected": "1.4.4",
+      "range": "1.4.4",
+      "pass": true
+    },
+    {
+      "kind": "selected direct peer",
+      "package": "@better-auth/passkey",
+      "dependency": "@better-auth/core",
+      "selected": "1.7.13",
+      "range": "^1.7.13",
+      "pass": true
+    },
+    {
+      "kind": "selected direct peer",
+      "package": "@better-auth/passkey",
+      "dependency": "@better-auth/utils",
+      "selected": "0.5.1",
+      "range": "^0.4.2 || ^0.5.0",
+      "pass": true
+    },
+    {
+      "kind": "selected direct peer",
+      "package": "@better-auth/passkey",
+      "dependency": "@better-fetch/fetch",
+      "selected": "1.3.3",
+      "range": "1.3.3",
+      "pass": true
+    },
+    {
+      "kind": "selected direct peer",
+      "package": "next",
+      "dependency": "react",
+      "selected": "19.3.1",
+      "range": "^18.2.0 || 19.0.0-rc-de68d2f4-20241204 || ^19.0.0",
+      "pass": true
+    },
+    {
+      "kind": "selected direct peer",
+      "package": "next",
+      "dependency": "react-dom",
+      "selected": "19.3.1",
+      "range": "^18.2.0 || 19.0.0-rc-de68d2f4-20241204 || ^19.0.0",
+      "pass": true
+    },
+    {
+      "kind": "selected direct peer",
+      "package": "next",
+      "dependency": "@playwright/test",
+      "selected": "1.64.1",
+      "range": "^1.51.1",
+      "pass": true
+    },
+    {
+      "kind": "node engine",
+      "package": "next",
+      "selected": "24.22.1",
+      "range": ">=20.9.0",
+      "pass": true
+    },
+    {
+      "kind": "node engine",
+      "package": "react",
+      "selected": "24.22.1",
+      "range": ">=0.10.0",
+      "pass": true
+    },
+    {
+      "kind": "selected direct peer",
+      "package": "react-dom",
+      "dependency": "react",
+      "selected": "19.3.1",
+      "range": "^19.3.1",
+      "pass": true
+    },
+    {
+      "kind": "selected direct peer",
+      "package": "drizzle-orm",
+      "dependency": "pg",
+      "selected": "8.23.1",
+      "range": ">=8",
+      "pass": true
+    },
+    {
+      "kind": "node engine",
+      "package": "typescript",
+      "selected": "24.22.1",
+      "range": ">=16.20.0",
+      "pass": true
+    },
+    {
+      "kind": "selected direct peer",
+      "package": "vitest",
+      "dependency": "vite",
+      "selected": "8.3.5",
+      "range": "^6.4.0 || ^7.0.0 || ^8.0.0",
+      "pass": true
+    },
+    {
+      "kind": "node engine",
+      "package": "vitest",
+      "selected": "24.22.1",
+      "range": "^22.12.0 || ^24.0.0 || >=26.0.0",
+      "pass": true
+    },
+    {
+      "kind": "node engine",
+      "package": "@playwright/test",
+      "selected": "24.22.1",
+      "range": ">=20",
+      "pass": true
+    },
+    {
+      "kind": "node engine",
+      "package": "axe-core",
+      "selected": "24.22.1",
+      "range": ">=4",
+      "pass": true
+    },
+    {
+      "kind": "node engine",
+      "package": "pg",
+      "selected": "24.22.1",
+      "range": ">= 16.0.0",
+      "pass": true
+    },
+    {
+      "kind": "node engine",
+      "package": "vite",
+      "selected": "24.22.1",
+      "range": "^20.19.0 || >=22.12.0",
+      "pass": true
+    },
+    {
+      "kind": "selected direct peer",
+      "package": "@better-auth/core",
+      "dependency": "nanostores",
+      "selected": "1.5.5",
+      "range": "^1.0.1",
+      "pass": true
+    },
+    {
+      "kind": "selected direct peer",
+      "package": "@better-auth/core",
+      "dependency": "better-call",
+      "selected": "1.4.4",
+      "range": "1.4.4",
+      "pass": true
+    },
+    {
+      "kind": "selected direct peer",
+      "package": "@better-auth/core",
+      "dependency": "@better-auth/utils",
+      "selected": "0.5.1",
+      "range": "^0.4.2 || ^0.5.0",
+      "pass": true
+    },
+    {
+      "kind": "selected direct peer",
+      "package": "@better-auth/core",
+      "dependency": "@better-fetch/fetch",
+      "selected": "1.3.3",
+      "range": "1.3.3",
+      "pass": true
+    },
+    {
+      "kind": "selected direct peer",
+      "package": "better-call",
+      "dependency": "zod",
+      "selected": "4.6.7",
+      "range": "^4.0.0",
+      "pass": true
+    },
+    {
+      "kind": "node engine",
+      "package": "nanostores",
+      "selected": "24.22.1",
+      "range": "^20.0.0 || >=22.0.0",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

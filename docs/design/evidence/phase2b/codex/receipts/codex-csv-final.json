@@ -1,0 +1,19 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-25T21:07:25.569021+00:00",
+  "actual_file": "docs/design/evidence/phase2b/self/downloads/teka-agregats-fictifs_rel-2026-S43-v1_GS_cohorte-2026-10_8-semaines.csv",
+  "sha256": "6066cbb20c251a1b76d8b28f7c023f898fe7f0b4dfbd59876f9abd1a68889c4a",
+  "downloaded_by": "Claude automated browser QA",
+  "codex_action": "Independently read actual downloaded8week CSV artifact; selected last4canonical weeks plus unchanged all-cohort monthly rows and compared to Codex complete rendered4week GS-Oct preview. Codex did not obtain a native download path.",
+  "actual_data_rows": 20,
+  "compared_data_rows": 12,
+  "checks": {
+    "same_header": true,
+    "all_downloaded_rows_GS": true,
+    "all_rows_same_release": true,
+    "selected_4week_and_month_rows_exactly_match_complete_observed_preview": true,
+    "masked_values_blank_and_generic": true,
+    "no_child_household_email_identifiers": true
+  },
+  "pass": true
+}

@@ -1,0 +1,142 @@
+{
+  "reviewer": "Codex",
+  "phase": "2B",
+  "status": "DRAFT: final correction review pending",
+  "recorded_at": "2026-10-25T21:01:23.869921+00:00",
+  "scope": "Product design and architecture only. Static local prototypes with fictional data; no production authentication/backend/database/deployment; no owner acceptance; no Phase3 authorization.",
+  "independent_checks": [
+    {
+      "requirement": 1,
+      "subject": "Phase1 data unchanged",
+      "result": "PASS",
+      "evidence": "codex-baseline-final.json; codex-preservation-final.json",
+      "detail": "19 accepted files and source PDFs,57 selfchecks,35 independent checker pass;254 preserved files incl27 old prototype files unchanged."
+    },
+    {
+      "requirement": 2,
+      "subject": "Existing Phase2 flows preserved",
+      "result": "PASS",
+      "evidence": "codex-old-flow-review.json",
+      "detail": "Actual390px dashboard/preparation/three-dimensional observation/GS-empty-history/restoredPS checks, plus byte preservation. Claude separately ran90/90 regression."
+    },
+    {
+      "requirement": 3,
+      "subject": "Auth and onboarding coherence",
+      "result": "PASS for reviewed simulated flows; review-only controls cleanup pending",
+      "detail": "Matched verified invitee browser flow grants onlyImani-read, preaccept404, Noe404 afteraccept, replaydoesnotregrant; wrong/unverified/expired/revoked revealnochilddetails.12independent invitationmodelcases pass."
+    },
+    {
+      "requirement": 4,
+      "subject": "Child identities distinguished",
+      "result": "PASS",
+      "detail": "Preferred name, stable profile ID,level/enrollment/start date and child switch; Mila andNoe bothPS with separate counters."
+    },
+    {
+      "requirement": 5,
+      "subject": "Same-level sibling histories",
+      "result": "PASS",
+      "detail": "ActualUI Noe activity write4->5 with2 learningdays unchanged; Mila stays4days/3complete/12activities. Planned/actual/ingested dates shown."
+    },
+    {
+      "requirement": 6,
+      "subject": "Household isolation model",
+      "result": "PASS for design; not backend security verification",
+      "detail": "Pure-model adversarial cross-household hints and grants; actualParentB404, caregiverNoe-only; authorizedC->NoeA deep link aligns scope. Composite constraint review corrections pending."
+    },
+    {
+      "requirement": 7,
+      "subject": "Superadmin role boundaries",
+      "result": "PASS for design/model",
+      "detail": "QualifiedSuperadmin nowrequires explicit true verification/MFAproof.32/32 independent adversarialreferencecases pass; accountMFAenrolledvs sessionassurance separatelyshown; staffdisablebuttondisabled. No backendsecurityverification."
+    },
+    {
+      "requirement": 8,
+      "subject": "Pedagogy role separate",
+      "result": "PASS",
+      "detail": "Actual separate editorial UI at360/768/1440 and deniedSuperadmin; MFA andfreshowner acceptance in reference model. Fictional revision bound to simulateddecision; no real owner acceptance."
+    },
+    {
+      "requirement": 9,
+      "subject": "Global analytics privacy",
+      "result": "PASS for proposed fixed release; production disclosure validation remains required",
+      "detail": "Codex5/5 independentreleasecases pass incl3-month opposite-side subtraction andcohort boundary. ActualGS/October/4week CSVpreview12rows matches scope/version/masks; monthlypanelsexplicitallcohort. No formalanonymityproof."
+    },
+    {
+      "requirement": 10,
+      "subject": "Suspension/recovery/delete/roles",
+      "result": "PASS for reviewed design with ownership contract clarification pending",
+      "detail": "Actual suspend/revocation/preservedcounts; previousreactivatev3 didnotrestore sessions; selfdeleteStaff409; generic recovery; proposed data requests/grace/backups."
+    },
+    {
+      "requirement": 11,
+      "subject": "Staff MFA and privileged actions",
+      "result": "PASS for design",
+      "detail": "BetterAuthplugin assessment, mandatoryallstaffMFA, freshproof0<=age<=10m, controlledprovisioning, nativebypassguard audit, no customcrypto. AI is not a second human; wording correction requested."
+    },
+    {
+      "requirement": 12,
+      "subject": "Responsive visual review",
+      "result": "PASS on reviewed Chromium layouts",
+      "detail": "Freshactual adminDash, familyToday, childProgress at360x800,390x844,768x1024,1440x900 allrootScrollWidth==viewport. Longobservationcorrectiontags nowwrap; actual390evidencecaptured."
+    },
+    {
+      "requirement": 13,
+      "subject": "Keyboard and semantics",
+      "result": "PASS for sampled checks; conformance not established",
+      "detail": "Actual skip-linkfirst, namedbrand, legaldialogheadingfocus/scrollTop0at360/390 andEscapefocusreturn, archive native dialog no backgroundfocus, namedscrollregions andcharttext. No screenreader oraxe execution byCodex."
+    },
+    {
+      "requirement": 14,
+      "subject": "Future mobile API",
+      "result": "PASS for architecture review",
+      "detail": "VersionedREST/service authorization, idempotency, concurrency/datecontracts; future nativecredentials separate; no Fluttercode."
+    },
+    {
+      "requirement": 15,
+      "subject": "Proportionate deployment architecture",
+      "result": "PASS for proposal",
+      "detail": "OneNextmodularmonolith/WebVPS plus newdedicatedDBonexistingPGVPS; jobs samecode; noRedis/Kubernetes/microservices.36 declared peers/engines comparisons only, noinstall/build."
+    }
+  ],
+  "confirmed_later_fixes": [
+    "ACTION-01",
+    "A11Y-LEGAL-01",
+    "STAFF-ACCOUNT-01",
+    "SCOPE-03",
+    "CONFIG-01",
+    "ACCOUNT-MFA-UI-01",
+    "ASSURANCE-02"
+  ],
+  "limits": [
+    "No real authentication/session/MFA/RLS/tenant isolation/security integration exists.",
+    "No real device,iPhoneSafari,Firefox,AndroidChrome,screenreader,assistive technology,nativezoom,OStextscaling oraxe-core verification. CSS/DPRlayoutemulation isnotnativezoom.",
+    "Codex browser download event stalled and returned no path; actualCSVdownload attribution belongs toClaude. Codex may independently inspect the saved artifact.",
+    "No package install/resolved transitive graph/lockfile/Nextbuild/advisory clearance.",
+    "Suppression policy is a proposed conservative design; production joint/delta disclosure review and legal review are prerequisites."
+  ],
+  "evidence_attribution": "Codex scratch files contain independent read-only/code-model/UI review; Claude must copy selected evidence into new repo Phase2B evidence path. Old evidence untouched.",
+  "independent_model_receipts": [
+    {
+      "file": "codex-model-final.json",
+      "passed": 32,
+      "total": 32
+    },
+    {
+      "file": "codex-invitation-final.json",
+      "passed": 12,
+      "total": 12
+    },
+    {
+      "file": "codex-release-final.json",
+      "passed": 5,
+      "total": 5
+    },
+    {
+      "file": "codex-observation-final.json",
+      "passed": 5,
+      "total": 5
+    }
+  ],
+  "independent_model_total": 54,
+  "model_scope": "Proposed reference-model consistency only; notbackendsecuritytests."
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "case": "Parent sur /admin (refus)",
+    "observed": "Accès refusé\n\nCe compte n’a pas le rôle Superadmin. Aucune donnée d’administration n’a été envoyée.\n\nRéponse simulée du serveur : 403 forbidden. Le contrôle a lieu côté serveur sur chaque route et chaque requête d’API ; masquer un lien ne protège rien.\n\nRetour à l’espace famille"
+  },
+  {
+    "case": "Admin. pédagogique sur /admin (refus)",
+    "observed": "Accès refusé\n\nCe compte n’a pas le rôle Superadmin. Aucune donnée d’administration n’a été envoyée.\n\nRéponse simulée du serveur : 403 forbidden. Le contrôle a lieu côté serveur sur chaque route et chaque requête d’API ; masquer un lien ne protège rien.\n\nAller à l’administration pédagogique"
+  },
+  {
+    "case": "Sans second facteur (refus)",
+    "observed": "Second facteur requis\n\nVotre compte a le rôle Superadmin, mais cette session n’a pas été validée avec un second facteur. Aucune donnée d’administration n’est envoyée avant cette étape.\n\nRéponse simulée : 403 mfa_required\n\nValider le second facteur"
+  },
+  {
+    "case": "Superadmin sur /pedagogie (refus)",
+    "observed": "Accès refusé\n\nLe rôle Superadmin n’inclut pas l’édition pédagogique. Un rôle pédagogique distinct, accordé et journalisé, est nécessaire.\n\nRéponse simulée du serveur : 403 forbidden.\n\nRevenir"
+  }
+]

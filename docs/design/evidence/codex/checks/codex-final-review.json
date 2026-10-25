@@ -1,0 +1,161 @@
+{
+  "attribution": "Codex independent review of actual browser-rendered prototypes, read-only artifact checks and native generated illustrations. These are 20 documented review categories, not 20 automated unit tests.",
+  "review_date": "2026-10-25",
+  "status": "PASS for the completed independent prototype/design review",
+  "owner_approval": "Not given. Direction A is proposed; Phase 3 remains unauthorized.",
+  "reviewed_browser": "Codex in-app browser (Chromium); fixed CSS viewport tests, not real mobile devices.",
+  "checks": [
+    {
+      "check": "Keyboard skip and dialog",
+      "result": "PASS",
+      "evidence": "Tab revealed the skip link at (12,12); Enter focused MAIN without changing the route. The native modal traversed its five controls, a browser chrome/body stop, then returned to its first link. No underlying app control received focus. Escape returned focus to Plus de pages."
+    },
+    {
+      "check": "Loading and recovery",
+      "result": "PASS",
+      "evidence": "At 390 x 844 the resource loading state has readable status text and a skeleton without horizontal overflow. The programme error Retry action restored the 11-month programme."
+    },
+    {
+      "check": "Long French and reduced motion",
+      "result": "PASS",
+      "evidence": "The long title/goal stress state wraps without horizontal overflow at 390 and 320 CSS px. Reduced-motion emulation yielded 0 s animation and transition on MAIN. Vertical scrolling remains necessary in this stress state."
+    },
+    {
+      "check": "Library filters and empty search",
+      "result": "PASS",
+      "evidence": "The Audio filter labels verified recordings as unavailable and browser voice as experimental. Fiches A4 yields only the selected-level example. Searching xylophone yields a recoverable empty state. Approved monthly lessons are explicitly unavailable."
+    },
+    {
+      "check": "EVAR visible selectors",
+      "result": "PASS",
+      "evidence": "The actual selectors expose 9 distinct GS and 7 distinct PS EVAR notions under separate parent grouping labels; the former repeated broad headings are corrected. Codex also opened the final hub EVAR link and directly inspected seven PS and nine GS programme cards, each with the broader objective as a separate context line."
+    },
+    {
+      "check": "Compact completion and no false mastery",
+      "result": "PASS",
+      "evidence": "At 390 x 844 the form is 1851 px tall, compared with 3956 px initially. The second observation and help are collapsed; all three dimensions default to Non observé. The 44 px Save button remains visible at y 792–836. A partial session with one activity saved zero observations."
+    },
+    {
+      "check": "Dashboard first viewport",
+      "result": "PASS",
+      "evidence": "All 8 PS/GS configurations at 360 x 800, 390 x 844, 768 x 1024, 1440 x 900 place the whole primary action above the tab bar or viewport edge, with named materials before it. PS action bottoms: 687.34/626.78/592.89/650.39 px. GS: 723.34/639.53/641.64/699.14 px. No horizontal overflow."
+    },
+    {
+      "check": "Active phone controls and persistence",
+      "result": "PASS",
+      "evidence": "At 360 and 390 the lesson footer is 107 px high; its four actions are 44 px high. The 44 px More button fits at 320/360/390. At 320 the footer uses an extra row and 151 px without overflow. Pause survived reload on activity 2."
+    },
+    {
+      "check": "Monthly review errors, acceptance and revision",
+      "result": "PASS",
+      "evidence": "Empty correction focused the unique err-sum-corr summary. Owner words Oui accepted simulated revision 2, cleared stale errors and focused acc-h. Revision 3 invalidated acceptance and focused rev-notice. Accent manquant was accepted as a concise correction, creating revision 4 and focusing corr-sent-h. The 44 slots are clearly labelled as planned."
+    },
+    {
+      "check": "Alternative direction and image composition",
+      "result": "PASS",
+      "evidence": "The actual B desktop rendering differs materially through blue geometric typography and numbered journey tiles. The complete 3:2 family composition is preserved. Noter explicitly hands over to Direction A completion."
+    },
+    {
+      "check": "Calendar and zoom-equivalent reflow",
+      "result": "PASS",
+      "evidence": "25 December is excluded with a stated holiday reason and no Start action. Earlier direct checks also covered 23 December as eligible during vacation, 16 January as excluded weekend/holiday and 18 January as eligible. The 640 CSS px calendar has no horizontal overflow. Native keyboard zoom produced no observable change in IAB and is not claimed as verified."
+    },
+    {
+      "check": "Profiles and qualitative progress",
+      "result": "PASS",
+      "evidence": "PS has one seeded completed session and three observations; GS has zero/zero. PS entry 19 October is explicitly fictional; GS entry is undefined. No full name, photo or birthdate is collected. Progress separates concept, French comprehension and French production without mastery percentages."
+    },
+    {
+      "check": "Preparation and French-first parent support",
+      "result": "PASS",
+      "evidence": "The preparation goal list no longer repeats decorative numbers in the accessibility tree. The 45-minute PS budget separates 13 guided minutes; materials, safety, printer-free alternatives and offscreen guidance are visible. Optional English guidance is marked lang=en."
+    },
+    {
+      "check": "Context-limited observation and validation",
+      "result": "PASS",
+      "evidence": "The compact GS aquatic observation disables Demonstrated and clearly limits home evidence to preparation. Saving all dimensions as Non observé is rejected with focus on the error summary. The earlier empty-form error link correctly focused the competency selector."
+    },
+    {
+      "check": "Earlier lesson immutable dates",
+      "result": "PASS",
+      "evidence": "Repeated after correction: start the GS 22 October sample, finish its first activity, use the early-finish dialog and save Partial without observations. The record preserves planned 22 October, actual 26 October (demo), instead-of 26 October, one activity and zero invented observations."
+    },
+    {
+      "check": "Final small-screen resource and comparison bounds",
+      "result": "PASS",
+      "evidence": "After the additional responsive fixes, all four B primary links fit 360 px (each 79 x 44 px). The resource Aperçu A4 action fits 320 px (left 35, right 285) and opens the selected-level paper preview."
+    },
+    {
+      "check": "Baseline and accepted pedagogy preservation",
+      "result": "PASS",
+      "evidence": "The clean 51-file baseline d2c3d5a673eb1e50e37e66757e3c936aeeb8ace8 was pushed normally to the verified empty private ipanga/teka_edu repository. Codex independently verified the exact remote HEAD and branch ref. Rerunning the portable check after corrections confirmed 19 accepted files byte-identical, 57/57 self checks and 35/35 preserved independent checks. Earlier regeneration reproduced 10/10 outputs."
+    },
+    {
+      "check": "Source-traced prototype projection",
+      "result": "PASS",
+      "evidence": "Independent read-only comparison confirms all 446 primary labels equal approved objective_fr. The 29 EVAR records preserve separate grouping, with 7 PS targets, 9 GS targets and 13 GS bridge notions distinct within each group. The projection retains 305 dates, 213 eligible dates per level, 426 slots and 24 eligible vacation dates. Accepted sources are unchanged."
+    },
+    {
+      "check": "Native illustration provenance and derivatives",
+      "result": "PASS",
+      "evidence": "Codex generated and visually inspected 3 originals with native image_gen.imagegen. The manifest preserves full prompts, provenance and hashes. All 12 source/derivative hashes and dimensions match; transparent object PNGs/WebPs retain alpha 0–255. Quantities are exactly 3 cubes and 1 plant/1 pot/1 watering can. No external image API."
+    },
+    {
+      "check": "Final print and screenshot evidence integrity",
+      "result": "PASS",
+      "evidence": "Codex independently rasterized both final actual PDFs with Poppler and read them with pypdf: one A4 page each, 594.95996 x 841.91998 pt; all three observation dimensions, the complete 45-minute budget, demonstration stamp, safety and printer-free variant, with no URL headers or clipping. All 116 self PNG dimensions match metadata. The 56 primary matrix files are exactly 360 x 800, 390 x 844, 768 x 1024, 1440 x 900 at DPR 1; 99 viewport, 15 full-page and 2 PDF-raster images are distinguished."
+    }
+  ],
+  "summary": {
+    "review_categories": 20,
+    "passed": 20,
+    "failed": 0
+  },
+  "limitations": [
+    "No actual screen reader or real-device tests; Safari and Firefox were not tested.",
+    "Axe was unavailable and was not installed. Contrast checks do not establish WCAG certification.",
+    "Native keyboard zoom produced no observable change in IAB. 640 CSS px layout-equivalent and 320 CSS px reflow were checked; OS text scaling was not.",
+    "The artificial long title/goal stress state wraps without horizontal overflow but moves the primary action below the first viewport. Default PS/GS actions fit all four required viewports.",
+    "Only fictional local sessionStorage is used. Real lessons, authentication, database access and production behavior remain outside Phase 2."
+  ],
+  "supporting_files": [
+    "codex-projection-check.json",
+    "codex-asset-check.json",
+    "codex-print-check.json",
+    "codex-evidence-method-check.json",
+    "codex-browser/final-fold-measurements.json",
+    "codex-browser/final-active-measurements.json"
+  ],
+  "reviewed_prototype_sha256": {
+    "prototypes/phase2/a/app.css": "8f6d583c0fabefb5275a989b5d9da880d5bb986b063a12ce30143fb505bdd0f1",
+    "prototypes/phase2/a/app.js": "892632e7275f0c814b04ded01beb8484d2dfe43d2cc731bb6cb5cf0a3cb32890",
+    "prototypes/phase2/a/index.html": "a417f0037b75be65edd3a24ca87c1863e8fea04fdeccd57c4ea5d0119d97b447",
+    "prototypes/phase2/a/tokens.css": "23547330b48c342f28b07a149ed61f315d5aa836e2d7833a45d9e46a087f709c",
+    "prototypes/phase2/assets/manifest.json": "b39539c4c6fb171bedd1caa03c6136f2cb1cff583717e9c70ee3ca35913e3cdd",
+    "prototypes/phase2/assets/source/family-play.png": "4b0d3374f72badccd1e84ba676c146913f69d19fc2ff207dd9f3af21f8e1f0c7",
+    "prototypes/phase2/assets/source/seedling-care.png": "206076197fbac59ebb3d2b65bef8caec46c619e6d89ae7be419a9c6b48861b25",
+    "prototypes/phase2/assets/source/three-cubes.png": "9d4234b24c5f953f5edb29a9d3261a47e14918ef90667a23a92cc1d8a16bf566",
+    "prototypes/phase2/assets/web/family-play-1200.webp": "e0975a4766399f0301815f85bfffd6abe1af86d7ff147ce60471656c7bf7a4f9",
+    "prototypes/phase2/assets/web/family-play-480.webp": "9837fee27d310471b6027bb7ade2985861fe5778dae61a18be141976a60adfd0",
+    "prototypes/phase2/assets/web/family-play-800.webp": "969829ef6774721781f2adae4bfea4f917a6b17feb75d12db406c742e4c40354",
+    "prototypes/phase2/assets/web/seedling-care-320.webp": "2f124798be503284d88f52a1b08c3a48859ad1043fcfb9173be3ce029c9b5461",
+    "prototypes/phase2/assets/web/seedling-care-640.webp": "2879f72106cff1308f9124cbccc5a548ecbfe85749f5f392ac41fbedbda4b8d9",
+    "prototypes/phase2/assets/web/seedling-care-960.webp": "a7d6dfac09def2a233497de70ed808bb3d674842f24cb9349220e61cd3d27193",
+    "prototypes/phase2/assets/web/three-cubes-320.webp": "b71120893fdfa73aeb95db143393e2b77616b5a80437806dfe339306df45b048",
+    "prototypes/phase2/assets/web/three-cubes-640.webp": "24769196dc49b697f4f6ceb1961a14ceb83cd07d551fd6e809e8c339e1f7e6b0",
+    "prototypes/phase2/assets/web/three-cubes-960.webp": "8fbd7f05d84c7a98ca89b412798a054acd1ccf03b6ca3eab67ef29b605643c45",
+    "prototypes/phase2/b/app.css": "2cb1367dbb8bc2052c9cb0f8b526757e851da8bca0ac3a4bd71bfaea46d9b179",
+    "prototypes/phase2/b/app.js": "7104b43be136878a751f2b41e21e59ebeb2d2a509c2a2199040f19e5986306fa",
+    "prototypes/phase2/b/index.html": "878d327133914e8ad6e4635120263ba8c98f6e2977fcc6c7cfa69fa27239f991",
+    "prototypes/phase2/b/tokens.css": "ffa31fa74670efa3530b658c9afb9492653e11f2e26a275b323c6c164a7bfbf7",
+    "prototypes/phase2/index.html": "0ddfdb00536ffe06579caaed1df7ecbc3505faf53e6d8737f6ba827ec7202fea",
+    "prototypes/phase2/shared/data/calendar.js": "f1e1040741696056a3232e018976cb9d14c5ae1a0c6ca1388584bc64a83a9ed6",
+    "prototypes/phase2/shared/data/demo.js": "07a0d4d4b2e12fef6e2c81010cd267c61757884d8d9b6650a4f4ca752d4aefc9",
+    "prototypes/phase2/shared/data/media.js": "ebedbc6ffdc2d1688ca35130bbc36a1bc277f91b74a9a517176254c057106da5",
+    "prototypes/phase2/shared/data/programme.js": "0b9669df9f8a38208930a3453aee07ab006249a93c87ea9254494e0aa0cc4584",
+    "prototypes/phase2/shared/icons.js": "dcedd25c10b41a1d0d95aa450af8ce97a8a347f893733981b112064e11a9a98d"
+  },
+  "project_copy_note": "Spacing-polished project copy of Codex's review file; review facts, counts and measurements unchanged. The status label originally read 'PASS for prototype design and independent QA; final documentation closure still required' and was updated at documentation closure (design-03) as instructed by Codex.",
+  "original_path": "/private/tmp/teka-phase2-audit/codex-final-review.json",
+  "original_sha256": "d04bbe9140d20ff054089d0412977f7979f62844b78f734534de2248e601d219"
+}

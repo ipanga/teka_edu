@@ -1,0 +1,22 @@
+[
+  {
+    "scenario": "Sans second facteur (refus)",
+    "text": "Second facteur requis\n\nVotre compte a le rôle Superadmin, mais cette session n’a pas été validée avec un second facteur.\n\nRéponse simulée : 403 mfa_required. Exigence de production : le serveur devra refuser cette requête lui-même, sur chaque route et chaque appel d’API, sans renvoyer de données ; masquer un lien ne protège rien. Ce prototype statique ne fait aucun contrôle réel et charge toutes ses données fictives dans le navigateur.\n\nValider le second facteur"
+  },
+  {
+    "scenario": "Parent sur /admin (refus)",
+    "text": "Accès refusé\n\nCe compte n’a pas le rôle Superadmin.\n\nRéponse simulée : 403 forbidden. Exigence de production : le serveur devra refuser cette requête lui-même, sur chaque route et chaque appel d’API, sans renvoyer de données ; masquer un lien ne protège rien. Ce prototype statique ne fait aucun contrôle réel et charge toutes ses données fictives dans le navigateur.\n\nRetour à l’espace famille"
+  },
+  {
+    "scenario": "Admin. pédagogique sur /admin (refus)",
+    "text": "Accès refusé\n\nCe compte n’a pas le rôle Superadmin.\n\nRéponse simulée : 403 forbidden. Exigence de production : le serveur devra refuser cette requête lui-même, sur chaque route et chaque appel d’API, sans renvoyer de données ; masquer un lien ne protège rien. Ce prototype statique ne fait aucun contrôle réel et charge toutes ses données fictives dans le navigateur.\n\nAller à l’administration pédagogique"
+  },
+  {
+    "scenario": "Superadmin sur /pedagogie (refus)",
+    "text": "Accès refusé\n\nLe rôle Superadmin n’inclut pas l’édition pédagogique. Un rôle pédagogique distinct, accordé et journalisé, est nécessaire.\n\nRéponse simulée : 403 forbidden. Exigence de production : le serveur devra refuser cette requête lui-même, sur chaque route et chaque appel d’API, sans renvoyer de données ; masquer un lien ne protège rien. Ce prototype statique ne fait aucun contrôle réel et charge toutes ses données fictives dans le navigateur.\n\nRevenir"
+  },
+  {
+    "scenario": "Parent B ouvre le profil de Mila (refus)",
+    "text": "Profil introuvable\n\nCe profil n’existe pas ou ne vous est pas accessible. Un profil d’un autre foyer, ou non confié, répond exactement comme un profil inexistant.\n\nRéponse simulée : 404 not_found. Exigence de production : le serveur devra refuser cette requête lui-même, sur chaque route et chaque appel d’API, sans renvoyer de données ; masquer un lien ne protège rien. Ce prototype statique ne fait aucun contrôle réel et charge toutes ses données fictives dans le navigateur.\n\nRevenir"
+  }
+]

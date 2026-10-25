@@ -24,3 +24,65 @@ tools/pedagogy/source-cache/
 
 # Dependencies (future phases)
 node_modules/
+
+# Local, never-committed archives (full Phase 2/2B evidence + source-PDF cache):
+# see docs/preservation/PHASE2_2B_ACCEPTED_BASELINE.md
+/.local-archives/
+
+# Phase 2/2B evidence images: only a curated subset is committed. Every omitted image
+# stays in place on disk and in the local archive; the per-file list is
+# docs/preservation/phase2-2b-evidence-selection.json. Only image/PDF files are
+# excluded here; all JSON/CSV/Markdown receipts and scripts are committed.
+# Phase 2 (Claude self-QA): keep the 28 matrix captures linked by the Phase 2 report.
+/docs/design/evidence/self/screens/*.png
+!/docs/design/evidence/self/screens/*_390x844.png
+!/docs/design/evidence/self/screens/*_1440x900.png
+/docs/design/evidence/self/screens-full/*.png
+/docs/design/evidence/self/states/*.png
+/docs/design/evidence/self/print/*.png
+/docs/design/evidence/self/print/*.pdf
+# Phase 2 (Codex): final/ is committed in full; design-01 initial captures are archived.
+/docs/design/evidence/codex/initial/*.jpg
+/docs/design/evidence/codex/initial/*.png
+# Phase 2B (Claude self-QA): mobile 390 + desktop 1440 for registration, verification,
+# login, onboarding, siblings Today, progress, invitations, admin, analytics, pedagogie.
+/docs/design/evidence/phase2b/self/screens/*.png
+!/docs/design/evidence/phase2b/self/screens/V02-registration_390x844.png
+!/docs/design/evidence/phase2b/self/screens/V02-registration_1440x900.png
+!/docs/design/evidence/phase2b/self/screens/V03-email-verification_390x844.png
+!/docs/design/evidence/phase2b/self/screens/V03-email-verification_1440x900.png
+!/docs/design/evidence/phase2b/self/screens/V04-login-recovery_390x844.png
+!/docs/design/evidence/phase2b/self/screens/V04-login-recovery_1440x900.png
+!/docs/design/evidence/phase2b/self/screens/V05-household-onboarding_390x844.png
+!/docs/design/evidence/phase2b/self/screens/V05-household-onboarding_1440x900.png
+!/docs/design/evidence/phase2b/self/screens/V07-same-level-siblings_390x844.png
+!/docs/design/evidence/phase2b/self/screens/V07-same-level-siblings_1440x900.png
+!/docs/design/evidence/phase2b/self/screens/V08-individual-progress_390x844.png
+!/docs/design/evidence/phase2b/self/screens/V08-individual-progress_1440x900.png
+!/docs/design/evidence/phase2b/self/screens/V10-caregiver-invitations_390x844.png
+!/docs/design/evidence/phase2b/self/screens/V10-caregiver-invitations_1440x900.png
+!/docs/design/evidence/phase2b/self/screens/V11-superadmin-dashboard_390x844.png
+!/docs/design/evidence/phase2b/self/screens/V11-superadmin-dashboard_1440x900.png
+!/docs/design/evidence/phase2b/self/screens/V12-users-list_390x844.png
+!/docs/design/evidence/phase2b/self/screens/V12-users-list_1440x900.png
+!/docs/design/evidence/phase2b/self/screens/V15-global-analytics_390x844.png
+!/docs/design/evidence/phase2b/self/screens/V15-global-analytics_1440x900.png
+!/docs/design/evidence/phase2b/self/screens/V18-pedagogical-administration_390x844.png
+!/docs/design/evidence/phase2b/self/screens/V18-pedagogical-administration_1440x900.png
+/docs/design/evidence/phase2b/self/screens-full/*.png
+/docs/design/evidence/phase2b/self/states/*.png
+!/docs/design/evidence/phase2b/self/states/S04-parentB-denied-mila_1440x900.png
+!/docs/design/evidence/phase2b/self/states/S09-pedagogue-denied-admin_1440x900.png
+# Phase 2 regression copy (unchanged Phase 2 build): images archived, JSON committed.
+/docs/design/evidence/phase2b/self/phase2-regression/**/*.png
+/docs/design/evidence/phase2b/self/phase2-regression/**/*.pdf
+# Phase 2B (Codex): frozen-build recaptures and final denial/MFA captures committed.
+/docs/design/evidence/phase2b/codex/screenshots/*.jpg
+!/docs/design/evidence/phase2b/codex/screenshots/admin-dashboard-1440-final.jpg
+!/docs/design/evidence/phase2b/codex/screenshots/family-today-360-final.jpg
+!/docs/design/evidence/phase2b/codex/screenshots/parent-admin-denied-768-final.jpg
+!/docs/design/evidence/phase2b/codex/screenshots/pedagogue-admin-denied-768-final.jpg
+!/docs/design/evidence/phase2b/codex/screenshots/superadmin-pedagogy-denied-768-final.jpg
+!/docs/design/evidence/phase2b/codex/screenshots/parent-b-other-household-denied-768-final.jpg
+!/docs/design/evidence/phase2b/codex/screenshots/staff-family-route-mfa-360-final.jpg
+!/docs/design/evidence/phase2b/codex/screenshots/superadmin-no-mfa-768-final.jpg

@@ -1,0 +1,225 @@
+{
+  "reviewer": "Codex",
+  "phase": "Early actual-browser review; family shell still being built",
+  "findings": [
+    {
+      "id": "UX-01",
+      "severity": "major",
+      "finding": "Registration requires acknowledging privacy notice, but Confidentialit\u00e9 and Conditions footer links both route to the landing page (#/). Provide accessible clearly draft prototype notices or a modal with proposed data use/rights and unapproved-legal-text label. User must be able to inspect notice before acknowledgement. No production legal compliance claim."
+    },
+    {
+      "id": "UX-02",
+      "severity": "minor",
+      "finding": "Registration explanatory simulation note describes payload fields, role injection and server behavior inside parent flow. Keep persistent fictional/no-auth banner and concise demo guidance; move security/implementation details to review hub/docs so product copy helps parents make decisions."
+    },
+    {
+      "id": "UX-03",
+      "severity": "major",
+      "finding": "At390x844 Today top sibling explanation occupies153px after ~350px of chrome/intro; first child is completed Mila and no useful child action is visible above fold. Reduce introductory material (put same-class notice in family management or collapsible help) and add compact child navigation/selection near top. Make at least selected child action visible at360/390 fixed heights; do not inflate viewport screenshots."
+    },
+    {
+      "id": "UX-04",
+      "severity": "resolved by Claude during initial build",
+      "finding": "Initial390px child progress header overflow/select cropped and month abbreviation octo.; reloaded after implementer fix, header now fits with measured scrollWidth390 and dates oct. Captured final360/390/768/1440 progress frames."
+    },
+    {
+      "id": "A11Y-01",
+      "severity": "major",
+      "finding": "At360 CSSpx the parent wordmark hides its text; remaining home/brand link has no accessible name (CUA DOM snapshot banner link blank and AX link blank). Set explicit accessible name for every icon-only brand/home link, including admin/pedagogical shells if same pattern. Verify visible360 DOM/AX name."
+    },
+    {
+      "id": "UX-05",
+      "severity": "minor",
+      "finding": "After creating first onboarding child, Continue appears below an entire blank Add another child form. Place Continue immediately after created profiles or make optional additional-child form collapsible, so onboarding can advance without scrolling through an unused form."
+    },
+    {
+      "id": "SCOPE-01",
+      "severity": "major",
+      "finding": "New parent created26Oct shows ParentA device fixtures with activity19/24Oct (before account creation). Account/device mocks need adult-owned fixtures/filtered scope. A newly created adult should have only its own current demo session. Do not let shared prototype device list imply global account session visibility."
+    },
+    {
+      "id": "PRIVACY-UI-01",
+      "severity": "major",
+      "finding": "After new-parent child creation followed by logout, visitor/public/login/recovery/install accessibility trees still expose role=status \"Profil de Enfant QA cr\u00e9\u00e9.\". Clear live-status/toast text and any child-identifying transient DOM on logout and household/actor change, and verify via DOM/AX after transition. This is static demo evidence, not real-user leakage, but contradicts proposed clearing behavior."
+    },
+    {
+      "id": "PWA-COPY-01",
+      "severity": "minor",
+      "finding": "PWA section \"Jamais gard\u00e9\" is too absolute for browser memory/user downloads. Say no automatic offline copy/cache of personal pages and keep intended public-only whitelist; make explicit that downloaded exports are controlled by user. Match latest official Android install labels with version-dependent alternatives and iPhone Open as Web App when offered."
+    },
+    {
+      "id": "RESP-01",
+      "severity": "major",
+      "finding": "Superadmin dashboard has actual horizontal document overflow at all4 widths:360->706,390->766,768->1509,1440->2009. CUA DOM geometry identifies down-icon inside chart data-table summary styled width531px height150px displayblock at1440. Broad .chart svg rule hits nested UI icons. Scope chart drawing rule to direct chart SVG (or equivalent) and keep summary icon20px; independently recheck root widths all4 plus charts lower page."
+    },
+    {
+      "id": "ACTION-01",
+      "severity": "major",
+      "finding": "First suspension after fresh reauthentication does not apply: opened ParentA detail, Suspendre -> entered fictional password and6digitcode -> Confirmer -> reason dialog -> empty reason validation -> enteredQA reason -> Suspendre le compte. Dialog closes, but account remainsActif/v1/2sessions/noevent. Likely queued native dialog close event from reauth resolves newly opened P.confirm(null) before submission; shared dialog close listeners race across chained dialogs. Fix lifecycle so previous close completes before next dialog listener is attached (resolve only from matching close event/token), and test first sensitive operation after fresh reauth, not merely second attempt with already-fresh proof. Applies export/delete/other chained confirmations too."
+    },
+    {
+      "id": "METRIC-01",
+      "severity": "major",
+      "finding": "Analytics period selector currently has only one8-week option, so it is not a functioning date-range filter. Provide useful allowed fixed ranges or start/end complete-week selectors over canonical suppressed cells. Keep partialcurrentweek excluded and make mask invariant across chosen ranges/CSV. Avoid arbitrary tiny overlapping queries."
+    },
+    {
+      "id": "METRIC-02",
+      "severity": "review",
+      "finding": "Activation funnel currently mixes parent-account grain (parents, verified, adults withhousehold) and household grain (withchild, withlearning). Prefer household-created -> household-withchild -> household-withactualday at onehouseholdgrain, with separate registration/verification metrics, or clearly label different grain measures without implying conversion funnel."
+    },
+    {
+      "id": "SCOPE-02",
+      "severity": "major",
+      "finding": "Userlist usr_A02 caregiver has2memberships and authorizedNoe child, butassociatedchildcount0 because fixtures countownerhouseholdchildrenonly. Countdistinct current authorized childprofiles (ownerownhousehold + explicit caregivergrants, deduplicated) or provide both precisely-labelled counts; matchrequiredassociatedchildcount without revealingnames. Also newparent lastActive25Oct is beforecreated26Oct; fix fictionaltemporalconsistency."
+    },
+    {
+      "id": "METRIC-03",
+      "severity": "major",
+      "finding": "Global dashboard/analytics currently show weekly learning usage only; owner explicitly requires monthly usage trends/monthly platform activity as well. Add an explicit calendar-month learning view/history with exact numerator/period/deduplication and partial-current-month state. Do not silently relabel ISO-week sums as calendar months when weeks straddle month boundaries. Use safe precomputed fictional aggregates and ensure cross-grain disclosure policy or withhold unsafe cells; production recomputes from authoritative actual dates."
+    },
+    {
+      "id": "A11Y-TABLE-01",
+      "severity": "review",
+      "finding": "Admin tables use horizontal .table-wrap atmobile but wrapper currently lacks tabindex/accessible region label. Ensure users can keyboard-scroll wide tables and understand overflow (focusable named region/visible scroll cue or responsive cards), while keeping proper table header/caption semantics. Verify after main overflow fix."
+    },
+    {
+      "id": "TIME-01",
+      "severity": "minor",
+      "finding": "P.audit uses newDate().getHours() (systemlocal+02) with fakeP.TODAY butadminlabel saysKinshasa(+01). Use deterministic fictional timestamps or explicit Africa/Kinshasa formatting for newmockevents; avoid mixing actual local clock and fixeddemodate with mislabeledtimezone."
+    },
+    {
+      "id": "CSV-01",
+      "severity": "major",
+      "finding": "Actual browser analytics filtered niveau=GS&cohorte=2026-10: ExportCSV preview contains PS rows as well asGS. Export must honor selected level, cohort and allowed period range/grain exactly. Same suppression masks and values as chart/table. Also generic suppression status/legend should say confidentialite, since complementary cells may have>=10households; currently everymaskedCSVrowclaims<10, which is false forcomplementary/empty cells."
+    },
+    {
+      "id": "CONFIG-01",
+      "severity": "major",
+      "finding": "Owner requires Superadmin operational content-publication visibility management. Currentconfiguration onlylinks /pedagogie and says Superadmincannotpublish; nooperationalvisibilitycontrol. Add narrowly scoped audited recent-auth emergencyhide/restore for an ALREADY editorial-owner-accepted immutable revision (never accept/edit/publish anunapprovedrevision). Keep finalcurriculumacceptance originaleditorialowneronly. If nothingrealpublished, showzero-real-content/demonstrationstate clearly; noactualmonthlycontentauthoring. AlignRBAC/API/audit/docsthroughthisseparation."
+    },
+    {
+      "id": "SCOPE-03",
+      "severity": "major",
+      "finding": "Actualcaregiver2householdflow: selectFoyerC(owner) -> Todayemptycorrect -> openknownauthorizedNoeAprofileURL /app/enfants/chd_9PX2. ProgressshowsNoeA2days, butheaderhouseholdselectremainsFoyerC(owner) andchildselectempty. Thisisvisiblescopeconfusionthatcouldleadtoactivityrecordedunderwrongperceivedfamily. Afterauthorizingchildresourceagainstitsrealhousehold, alignactivedisplayedhousehold/breadcrumb/childswitcherwithresourcehouseholdA(andcleardraftswithsafeunsavedguard), neverderiveauthorizationfrompicker. Applysame toroutesedit/observation/archive asappropriate; deniedresourcesmustnotdiscloseotherhousehold. RetestC->deepNoeA->headerA+Noeandexplicitcaregiverpermissions."
+    },
+    {
+      "id": "SECURITY-COPY-01",
+      "severity": "major",
+      "finding": "Admindenied/MFAgatecopycurrentlyclaims \"Aucune donnee dadministration naeteenvoyee\" andpresenttense \"Lecontrolealieu cot\u00e9s erveur\" althoughstaticJSloadsallfictionalfixtures. Keepgenericproductdenialplusclearsimulationannotation; sayproductionMUST enforceonserver, notclaimimplementedsecurity/withheldpayload. Allmockfixturespublicexplicitly. Familydeniedviewhaspresenttense \"Lecontr\u00f4ler\u00e9elalieu c\u00f4t\u00e9serveur\" likewisefuturetense orreviewannotation."
+    },
+    {
+      "id": "INVITE-01",
+      "severity": "major",
+      "finding": "Public visitor invitation page currentlydisplayschildpreferredname \"Imani (lecture seule)\" beforeauthenticatedadult/verifiedinvitedemail. Keep unauthenticated/wrong-account landing generic (nochildnames/IDs/privatehouseholdlabel orgrantdetails). Aftervalidatingauthenticatedverifiedinvitedemail+singleusepurposeboundinvitation, showminimalgrantpreview; access tolearningrecordsonlyafteratomicmembershipaccept. Add matching APIscope/negativecases/tests anddocumentexplicitinvitationpreviewcapability ifneeded. Allcurrentdatafictional; thisisdesignprivacyboundaryfinding. Currenthappy-pathlinkalsojumpsdirectlytoetat=accepteeandthenasCaregiverA,whoseemailaidant.a differsfrominvitedtante.a andwhosegrantNoediffersfrominvitedImani. Addacoherentfictionalverifiedintended-invitee scenariotoexerciseactualreference-modelacceptanceandassignedImaniread-onlygrant; queryetatmustnot bypassactor/email/statusvalidation. Rejectvisitor/unverified/wrongemail/revoked/expired/replayedbyotheractor; sameadultidempotentreplaymayreturnsamemembership. Keepallfakeclearlylabelledandnorealauth/tokens/accounts.",
+      "ui_retest_partial": "Actual390 visitor landing hides child details, and old?etat=apercu cannot bypass actor checks. New matched invitee scenario is in hub. However new invitation view now includes buttons TanteAverified/unverified/otheraccount/nonconnected that switchactors inside the parent product flow. Keep actor/scenario selection ONLY in review hub, as the documented design boundary promises; replace these inline controls with a simple link to review hub if useful. State links may be hub entries. Do not claim rolepicker-onlyhub while embedding actorpicker in invitation."
+    },
+    {
+      "id": "STAFF-ACCOUNT-01",
+      "severity": "major",
+      "finding": "FamilysettingsdeleteAccount handler currently has no globalstaff/lastSuperadminguard; afterpassword-only requireRecentAuth() and noownedhousehold it schedulesdeletion evenforSuperadmin/editorialstaff. Deny self-service deletion whileanyprivilegedglobalroleheld (orimplementoneatomicall-pathqualifiedstaffguard), explaincontrolledrole-removal first, andcoverdirectBetterAuthselfdelete/nativeproviderpaths incontracts. Central step-up must inferstaff fromcurrentserveractor, not trust opts.admin/callerroute; sharedparentsettingsfunctions shouldrequirefreshMFAforstaff identity/credential/export/delete actions. RequireRecentAuth currentlyonlyadds MFAif opts.admintrue, so account routescouldweakenstaffstep-up. Add reference-model/UInegativecases; no realaccountsaffected.",
+      "native_recovery_wording": "AuthSecurity currently groups backup-code regeneration with 2FA disable/reset under staff409. Distinguish qualification-removing disable/reset (denied while role held/controlled recovery) from regenerating recovery codes (allowed with fresh staff second factor, revoke old codes, audit), matching the active staff account button. Avoid saying the prototype never accepts password input: it processes fictional fields then clears them; it never authenticates/stores/transmits credentials."
+    },
+    {
+      "id": "ANALYTICS-02",
+      "severity": "major",
+      "finding": "Newcross-grainmonthguardonlychecks PL.atoms(null) (allcohorts), whileweeklycohorttables arealsopublished. Counterexample: weekSep28-Oct4, September-cohort10householdslearnSep28-30 (30childdays), only5ofthosehouseholdslearnOct1-4 (20days); October-cohort10householdslearnOct1-4 (40days). Allmonthly-weekatoms have>=10households (Sep10,Oct15), soall-atomguardallowsmonths. Bothcohortweekcellsalso>=10 (Sepcohort50days/10households,Octcohort40/10), released. PublishedSeptembermonth minuswholeSeptemberweeks reveals30days Sep28-30; September-cohortboundaryweek50 minus30 reveals20Octdaysfromonly5households. Monthguardmustconsideratomsforeachallowedcohort/level aswellasall, propagateforcedmasksacrossallprojections/cohorts, ordisableunsafeprojections. Addindependentcounterexampletest; do notclaimallsubtractionprotectedfrom2Dtests alone. Alsofreezeversionedprivateaggregatecutoffs andavoidrevealinglate1householdcorrectionsbyrepeatedsnapshotdifferencing: publicationversion/cutoff+delta/jointdisclosurereviewgatebeforeproduction. No arbitrarydailyqueryfilters. Critical: simplymaskingtheMONTHCONTAININGthe smallatom isnot sufficient; neighboringmonth+boundaryweektotalcanrevealthatatomfromtheoppositeside. Useatom.week towithhold BOTHcalendar-month projections touchinganunsafe boundary (acrossallallowedcohorts/levels) andpropagatejointcomplements, orwithholdweekly/cohortprojectioninstead. Includea3+monthcounterexample: 2othermonthsalreadysuppressedmeansa1-hidden-cellcomplementrulewillnotautomaticallyhidetheunsafeadjacentmonth.",
+      "independent_3month_receipt": "codex-cross-grain-3month.json",
+      "still_failing": "Independent actual M.suppress counterexample returns pass:false and reconstructs20 days from5 households inJuly by publishedJune andboundaryweeks; fixes currently missing on all-cohort weekly path."
+    },
+    {
+      "id": "DOC-AUTH-01",
+      "severity": "major",
+      "finding": "AUTHENTICATION_AND_ONBOARDING_UX section3 proposes12characters while citingtheNISTSP800-63Bapproach. CurrentprimaryNISTSP800-63B-4 section3.1.1.2 requiresminimum15forpassword-onlyauthentication; parentsMFAisoptional. Alignproposal/UI/contracts to15(orremoveunsupportedconformityclaimandexplicitlyjustifydeviation). Prefer15\u2013128, passphrases/paste/autofill, nocomposition/rotationrules, plannedlocalcommon/contextpasswordblocklistwithoutthirdpartybreachlookup. Do notclaimfullNISTcompliance; Unicodecounting/normalisationandlibraryintegrationmustbeverifiedbeforeproduction. Primarysource https://pages.nist.gov/800-63-4/sp800-63b/authenticators/ lines38\u201358, reviewed2026-10-25."
+    },
+    {
+      "id": "DOC-METRICS-01",
+      "severity": "major",
+      "finding": "TheillustrativeSQLintheglobalmetricsdocdoesnotmatchitscatalogue: O2omitsO1deletedaccountexclusion, O4doesnotjoin/filterO1populationatall (currentstaff/deletedaccounts included), andL3doesnotshowthedeletedchild/householdexclusionpromisedbycommonconventions. Usea clearlydefinedbasepopulationCTEandconsistentfiltersforallrelevantqueries. Alsocurrentrolefiltersmutatehistoricalregistrationtrendswhenanexistingparentbecomesstaff; preferimmutablepublic/familyregistrationoriginorincludealladultregistrationsandlabelthepopulationprecisely. KeepSQLillustrative/notexecuted, butsemanticallyconsistentwithcatalogue,cutoff,deletionandAPIdefinitions. Replaceautomaticrepublicationafterdeletionwiththejoint/versioneddisclosurepolicyfromANALYTICS02.",
+      "lifecycle_followup": "Model household enum is active/deletion_scheduled, but SQL uses h.status<>deleted (a nonexistent terminal enum); reconcile live-child population and immediate hide/exclusion at household deletion scheduling. Services must deny normal child reads/writes under a hidden/deletion-scheduled household; recovery/cancel endpoints remain separate if a withdrawal window is promised. Keep suspension independent (other members retain authorized access)."
+    },
+    {
+      "id": "A11Y-LEGAL-01",
+      "severity": "major",
+      "finding": "Actual390pxprivacydialogopensscrolledtobottom: actionsetsautofocusonFermer, soP.openDialogprefersitoverheading. Parentseeslastsectionbutnotnoticeheader/draftlabelonopen. Focusthestaticheading/introattopforlonglegalcontent, removeautofocusfrombottomclosebutton, resetscrollpositionappropriately,andavoidduplicatetitles. Escapereturnstoprivacyreadtriggeralreadyworks. Capturedprivacy-notice-dialog-390-corrected.jpgdocumentsbottom-on-open; retestfirstvisibleheaderanddraftlabelat360/390."
+    },
+    {
+      "id": "DOC-STATS-02",
+      "severity": "major",
+      "finding": "C3reference-model/documentedSQLmismatchforlateactivityrecording. SeeCodexreceipt codex-c3-late-recording.json: sessionstarted22Oct,resumed/paused23Oct,resumed26Oct; anunfinishedslotactuallydone23Oct isbackfilled27Oct. SQLusesmax(actual_local_date)=26Oct, soopenperiod26Octcount1; M.childStatsuseslastarrayeventactualDate23Oct,soreturns0. Chooseanddocumentonesemantics(preferlatestACTUALeventdateforopen-sessionattribution), alignmodel/SQL/UIandtestout-of-orderingestion. AlsoexplicitlystatewhetherC10-C12latestobservedvaluesarecurrentall-timeorperiod/as-offiltered, andmakeSQLfollowit. Ifcorrectionlinksreplaceevidence, defineeffective/supersededheadsforlatestvaluesandobservationcountssoaretractedobservationisnotresurrectedbyfilteringoutnot_observed.",
+      "followup": "C13 SQL still counts superseded rows; make C10-C14 effective counts/history/corrections coherent (effective summary, complete immutable evidence history with correction labels). Model observations count currently raw in-range length; if this intentionally counts all evidence including superseded, label it separately from effective summaries. No correction may resurrect invalid evidence."
+    },
+    {
+      "id": "DOC-CONSTRAINTS-01",
+      "severity": "major",
+      "finding": "The conceptual model says every child relation includes the household in its composite FK, but activity_event and session_day_binding only FK (session_id, child_id), leaving their household_id unconstrained; observation.session_id has no same-child/household FK, supersedes has no same-child/competency chain rule, and invitation_child_grant lacks an invitation+household FK. State exact UNIQUE (id,child_id,household_id) parent keys/triple FKs (or explicit equivalent direct child+household FKs), invitation (id,household_id) and inviter membership composite FK. Observation correction links must be same child/household/competency, acyclic with one effective head; archived curriculum references immutable. Do not claim a database invariant from a missing constraint.",
+      "postgres_semantics_addendum": "Current model still says CHECK start_date within academic_year: an ordinary PostgreSQL CHECK cannot look up parent rows. Label this as a transactional service/constraint-trigger validation against immutable academic-year bounds, or duplicate local bounds with explicit validated FK semantics. Primary PG17DDLconstraints documentation confirms row-only CHECKs. Also do not claim observation FK+immutable rows alone prove acyclicity: multirow INSERT can create an A<->B self-FK cycle. Explicit service guard requires a NEW server-issuedID and an earlier committed target, locked; single-row writes / no bulk import bypass, or a proper DB trigger. Keep FK/unique guarantees distinct from service guarantees."
+    },
+    {
+      "id": "DOC-TRANSACTIONS-01",
+      "severity": "major",
+      "finding": "The day guard is documented only on start/resume. An activity/backfill or complete endpoint accepting actualDate must also atomically bind that child/date to the same logical session, fail 409 if another session owns it, and validate date/window before writing; otherwise those routes bypass one-session/day. Explicitly cover every dated learning-event write. For last qualified Superadmin, specify one shared transaction serialization guard (e.g. dedicated singleton guard row locked before rereading current roles/user status/verification/MFA), shared by all qualification-removal paths including native auth hooks; count reread after acquiring lock. Locking unspecified joined grant rows alone is not a demonstrated concurrency proof. No migrations/backend now; design only.",
+      "activity_slot_addendum": "Also define semantic activity-slot uniqueness across devices/adults, beyond actor-scoped24h Idempotency-Key: one authoritative activity_done per (session_id,activity_index), partial UNIQUE or equivalent transaction guard. Same slot with identical actualDate/catchup replays/no-ops; conflicting date/source returns409 without writing or creating a day binding. Otherwise different request keys can add same slot on different dates: SQLC1counts both dates while reference M.childStats first-seen-slot counts one, and C4 SQLmin differs from first-ingested. M.recordDatedEvent currently pushes duplicates and binds new days. Add a cross-actor/different-key duplicate-slot negative example; preserve valid backfill of an unfinished slot."
+    },
+    {
+      "id": "DOC-PROVISIONING-01",
+      "severity": "moderate",
+      "finding": "AUTHENTICATION_SECURITY section8 calls owner plus Codex/operator review two people present. Codex is not an independent second human. Use an owner-authorized audited operator bootstrap and independent review; if a two-human policy is proposed, explicitly require two actual humans and label it a policy choice, not an already-met prerequisite. Avoid inventing a new mandatory human staffing blocker."
+    },
+    {
+      "id": "DOC-VERSION-01",
+      "severity": "minor",
+      "finding": "APPLICATION_ARCHITECTURE calls Node24.22.1 an Active LTS security release on21Oct. The supplied source review verified Node24 LTS and candidate version, not that release subtype/date/lifecycle qualifier. Use simply Node24 LTS unless that exact primary claim is reverified. Keep compatibility limited to36 declared peer/engine comparisons, not a full install/build."
+    },
+    {
+      "id": "ACCOUNT-MFA-UI-01",
+      "severity": "moderate",
+      "finding": "Real360px Moncompte under Superadmin1 (fixture MFA-enrolled and current session MFA verified) shows Activer because vAccount uses only P.memory.parentMfa defaultfalse. Derive enrollment display from current adult fixture plus per-adult simulation changes, preserve session assurance distinction, and enforce staff cannot disable. Current deletion409 and family-route MFA step-up are independently confirmed fixed."
+    },
+    {
+      "id": "DOC-OWNERSHIP-01",
+      "severity": "moderate",
+      "finding": "Account deletion UI and docs promise transfer ownership or delete household, but ADMIN_API_CONTRACTS has no ownership-transfer endpoint and invitations only create caregivers. Define a concrete controlled ownership-transfer contract/state (existing active verified adult, owner recent auth, explicit recipient acceptance/assurance, atomic membership locks preserving >=1 owner, audit, no global roles granted; former owner rights deliberate). If not prototyped, label production-proposed clearly and explain usable deletion alternative; do not claim transfer UI implemented. Also current DB text says adult deletion allowed only when owns no household while API/UI says only sole owner; align on must transfer/end own owner membership safely before deletion.",
+      "withdrawal_addendum": "Deletion grace must be usable after sessions are revoked and status becomes deletion_requested: current common actor gate rejects that status. Define an explicit narrowly purpose-bound cancellation authentication/session exception (holder verifies credentials+enrolledfactor; short-lived permission only to deletion-status/withdraw; no household/admin/export access), or another maintained-library-safe authenticated recovery design. Do not silently allow ordinary login/full access for deletion_requested. Define who can cancel child/household scheduled deletion and its contract if7daywithdrawal is promised; label any unprototyped recovery step proposed only."
+    },
+    {
+      "id": "CONFIG-02",
+      "severity": "minor",
+      "finding": "Admin config offers5/10/15minute recent-auth windows while model and contracts enforce fixed10minutes. Prefer display/lock the approved proposed10minutes in2B (or implement a validated consistent bounded setting everywhere); do not present an ignored saved security policy as effective. Do not relax mandatory MFA/impersonation locks."
+    },
+    {
+      "id": "ASSURANCE-02",
+      "severity": "major",
+      "finding": "M.qualifiedSupers uses verified!==false and mfaEnrolled!==false, so an active staff row with missing verification/MFA proof is counted as qualified. Independent case [{known,active,verified:true,mfaEnrolled:true},{missing-proof,active}] returns2 instead of1. Require explicit true fields and active held role; unknown assurance must not protect a last-qualified removal. Correct independent fixture builder (it uses mfa:true instead of mfaEnrolled:true) before adding last-qualified tests, clearly retain independent attribution. Production SQL should require true predicates."
+    }
+  ],
+  "observed_checks": [
+    "Registration empty submit produces linked4-error summary with focus",
+    "Fictional registration transitions generic masked address confirmation; no real email",
+    "Expired verification offers resend form",
+    "Noe progress2days/0completed/4activities/2observations vsMila4days/3completed/12activities/3observations; select child switches identity/name/ID/history",
+    "Completion separate from observation/mastery; actual22Oct vsplanned21Oct vsingested24Oct explicitly shown",
+    "Actual CUA captured child progress at360x800,390x844,768x1024,1440x900; allDPR1 and document widths match viewport after header fix",
+    "Full fictional registration -> verification -> create household -> create firstPSchild -> optional invitation skip -> ready summary worked at360px",
+    "Archive confirmation at360 shows named child and preservation/reversibility; native modal hides background fromAX, Escape restores archive trigger focus; Tab visited controls and browser chrome (BODY once), not background controls",
+    "Account shows export, last-household-owner deletion guard, password change, optionalparent2FA, device revoke and recovery guidance",
+    "Logout confirmation offers current/otherdevices option; confirming routes visitor and removes authenticated navigation (but stale child status finding remains)",
+    "Forgot password yields generic confirmation and valid/expired/used link review states",
+    "PWA dirty-entry simulation disables Update and explains it will wait; verified disabled DOM and actual360 screenshot, no worker installed",
+    "First fresh-auth suspension failed butsecondattempt (alreadyrecent) succeeded; confirms sharedclose-event sequence issue. Reactivation succeeded, revoked sessions remainedrevoked andchildcount4 preserved; audit events recordedmockreason. Claude selfQA subsequently reported thisbugfixed; Codexneedsfreshreloadretest.",
+    "AdminhouseholddetailshowsID, owneremail, creationdate, authorizedadults andactive/archivedchildcounts; nochildnames/observations/individualdifficulties displayed",
+    "CaregiverA seesonlyNoegrant, maskedowneremail,2householdsselector. SwitchingFoyerCcorrectlyshowsowneremptyworkspace; deeplinkbacktoauthorizedNoeexposedheader scopefindingSCOPE03.",
+    "Realbrowserglobalnegativecases: parent/pedagogicaladmincannotopenadminshell; SuperadminsessionwithoutMFAshowschallenge; globalSuperadmincannotopened itorialshell automatically; allarestaticreferenceUI checks",
+    "Corrected360x800Today hascompactchildselector andNoeReprendre visibleabovefold; actualCUA screenshotfamily-today-360-corrected.jpg",
+    "WroteactualfictionalNoeactivity2,resumedthenpaused: Noeactivities4->5, learningdaysremain2; selectedMilaafterward4days/3completed/12activitiesunchanged. ActualUIwrite-isolationexample, notbackendverification.",
+    "Codex fresh390 registration body focus; first Tab reaches skip link. Legal dialog heading focused, scrollTop0/titleTop44 and draft notice visible at390 and360; Escape restores read trigger.",
+    "Codex fresh360 reset -> Superadmin userA suspend -> password+TOTP -> reason -> first confirmation succeeds v2; all sessions revoked; child count4 retained. ACTION-01 fixed.",
+    "Codex actual360 Superadmin family /app/compte self-delete refuses409staff_role_held before credentials; change-email prompts password+TOTP. STAFF-ACCOUNT-01 fixed.",
+    "Codex actual360 caregiver selected empty owned householdC, then opened authorizedNoeA resource. Selector and notice align toFoyerA, child selectorNoePS, stats2/0/4/25, no authorization from picker. SCOPE-03 fixed.",
+    "Codex actual1440 fictional editorial-owner acceptance uses password+TOTP and binds revisionr2; changing hubactor toSuperadmin then config allows only emergencyhide/restore of that accepted revision with stepup/reason; both actions audited ascontent.emergency_hide/restore; no real content or owner acceptance. CONFIG-01 fixed."
+  ],
+  "limitations": [
+    "No real backend security verified",
+    "Other views/admin and final fixes still pending independent review",
+    "Codex nativebrowser download event/anchor attempt stalled in tooling; no downloadedfile pathreturned, CUA kernel reset. Do not claim actual Codex download verified. Codex reviewedvisibleCSVpreview; Claude shouldverify actualdownload and preserveoutput artifact forindependentcontentinspection."
+  ]
+}

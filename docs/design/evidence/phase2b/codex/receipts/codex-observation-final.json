@@ -1,0 +1,47 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-25T21:57:02.322Z",
+  "method": "Independent fixed observation correction/as-of cases against reference model; no PostgreSQL execution",
+  "passed": 5,
+  "total": 5,
+  "checks": [
+    {
+      "name": "Pre-correction as-of value remains available",
+      "pass": true
+    },
+    {
+      "name": "Correction retracting a dimension never resurrects superseded value",
+      "pass": true
+    },
+    {
+      "name": "Other child cannot inherit this observation",
+      "pass": true
+    },
+    {
+      "name": "Effective summary count and complete evidence count are distinct",
+      "pass": true,
+      "detail": {
+        "childId": "childA",
+        "learningDays": 0,
+        "learningDates": [],
+        "sessionsCompleted": 0,
+        "sessionsEndedPartial": 0,
+        "sessionsPaused": 0,
+        "activitiesCompleted": 0,
+        "selfReportedMinutes": null,
+        "sessionsWithReportedTime": 0,
+        "months": [],
+        "introduced": [],
+        "revisited": [],
+        "practised": [],
+        "observations": 1,
+        "observationRecords": 2,
+        "supersededObservations": 1
+      }
+    },
+    {
+      "name": "Cross-child correction refused",
+      "pass": true
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+/* Direction B · « Carnet azur » — comparison tokens (prototype, not owner-approved). */
+:root {
+  --paper: #F7F9FC;
+  --surface: #FFFFFF;
+  --ink: #12305A;
+  --muted: #4D5D74;
+  --blue: #1F4E8C;
+  --blue-hover: #173E72;
+  --on-blue: #FFFFFF;
+  --azure-tint: #E6EEF8;
+  --azure-soft: #F1F5FB;
+  --warm: #C7781E;
+  --warm-tint: #FBF0E0;
+  --warm-text: #8A4F0E;
+  --control-border: #6E7F97;
+  --hairline: #DCE3EE;
+  --focus: #B3570F;
+
+  --font-sans: "Avenir Next", "Avenir", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --font-num: ui-rounded, "SF Pro Rounded", "Avenir Next", system-ui, sans-serif;
+  --r-sm: 4px; --r-md: 8px; --r-lg: 12px;
+  --target-min: 44px;
+}

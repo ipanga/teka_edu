@@ -1,0 +1,32 @@
+{
+  "reviewer": "Codex",
+  "method": "Actual CUA browser interaction",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "url": "http://127.0.0.1:8765/a/index.html",
+  "checks": [
+    {
+      "name": "Dashboard main action visible",
+      "pass": true
+    },
+    {
+      "name": "Preparation link opens matching PS lesson",
+      "pass": true
+    },
+    {
+      "name": "Progress shows dated three-dimensional observations",
+      "pass": true
+    },
+    {
+      "name": "Switch to GS displays empty history independently",
+      "pass": true
+    },
+    {
+      "name": "Restored initial PS dashboard preference",
+      "pass": true
+    }
+  ],
+  "limitations": "Selected regression flows; full preserved-flow automated checks delegated separately. No real backend or actual assistive technology tested."
+}

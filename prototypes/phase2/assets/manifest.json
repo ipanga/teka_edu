@@ -1,0 +1,139 @@
+{
+ "receipt": "/private/tmp/teka-phase2-audit/illustrations-ready.json",
+ "generator": "Codex using the built-in native image_gen.imagegen tool",
+ "generated_on": "2026-10-25",
+ "codex_review": {
+  "reviewer": "Codex",
+  "status": "PASS for prototype integration",
+  "checks": [
+   "Family image: one fictional parent and exactly two preschool children sharing off-screen play; no text/devices; contemporary home context; no real family likeness requested",
+   "Count image: exactly three separate visible cubes, sage/ochre/terracotta; no letters/numerals/extra blocks",
+   "Plant image: exactly one plant in one pot and one watering can; no species identity claimed",
+   "Coherent warm, matte, textured art direction; no logos or watermark; requested transparent cutouts for objects"
+  ]
+ },
+ "processing": "Originals copied byte-for-byte; derivatives are proportional resizes encoded as WebP (quality 82, method 6, alpha kept). No semantic edits.",
+ "licence_note": "Original illustrations generated for Teka Edu by Codex with its native image tool; no stock images, no external image API. Licence terms of the generating service apply; not reviewed here.",
+ "assets": [
+  {
+   "name": "family-play",
+   "key": "offscreen",
+   "alt_fr": "Un adulte et deux jeunes enfants jouent par terre avec des blocs en bois et un livre d’images ouvert, sans écran.",
+   "role": "Décorative et contextuelle : accueil, rappel « posez l’écran ». Jamais utilisée pour compter (blocs de tailles variées).",
+   "original": {
+    "path": "assets/source/family-play.png",
+    "sha256": "4b0d3374f72badccd1e84ba676c146913f69d19fc2ff207dd9f3af21f8e1f0c7",
+    "bytes": 2914781,
+    "width": 1536,
+    "height": 1024,
+    "mode": "RGB",
+    "codex_source_path": "/Users/Apple/.codex/generated_images/01a17294-eabb-7aa3-bbb7-7ff6c610b598/exec-45aa0254-0ded-4441-96e5-dbdc59164c35.png"
+   },
+   "prompt": "Use case: illustration-story. Asset type: a polished wide hero illustration for Teka Edu, a premium French-first preschool parent guidance prototype. Primary request: one fictional Black African parent and exactly two preschool children, roughly ages three and five, warmly engaged in an off-screen hands-on activity together in a calm contemporary home, with a few large wooden play objects and an open picture book. The children are not looking at screens. Culturally grounded in everyday urban Democratic Republic of Congo life without flags, safari motifs, exotic stereotypes, poverty imagery, or identifiable real people. Style: refined editorial gouache and cut-paper picture-book illustration, confident simple silhouettes, subtle paper texture, natural proportions and hands, warm and respectful, sophisticated rather than babyish. Composition: horizontal landscape, self-contained vignette with comfortable breathing room, all people and relevant objects fully visible; simple uncluttered warm ivory background. Palette: warm ivory #FAF8F2, forest #254F43, sage #BAC9A2, muted ochre #D4AA58, terracotta #C47B5F, rich natural brown skin tones. Soft daylight. No text, letters, digits, logos, watermark, UI, borders, digital device, confetti or decorative clutter. This is a decorative parent-facing brand illustration, not an image of the actual family and not a complete lesson.",
+   "transparent_background_requested": false,
+   "derivatives": [
+    {
+     "path": "assets/web/family-play-480.webp",
+     "width": 480,
+     "height": 320,
+     "bytes": 37134,
+     "sha256": "9837fee27d310471b6027bb7ade2985861fe5778dae61a18be141976a60adfd0"
+    },
+    {
+     "path": "assets/web/family-play-800.webp",
+     "width": 800,
+     "height": 533,
+     "bytes": 87256,
+     "sha256": "969829ef6774721781f2adae4bfea4f917a6b17feb75d12db406c742e4c40354"
+    },
+    {
+     "path": "assets/web/family-play-1200.webp",
+     "width": 1200,
+     "height": 800,
+     "bytes": 169034,
+     "sha256": "e0975a4766399f0301815f85bfffd6abe1af86d7ff147ce60471656c7bf7a4f9"
+    }
+   ]
+  },
+  {
+   "name": "three-cubes",
+   "key": "cubes",
+   "alt_fr": "Trois grands cubes en bois : un vert sauge, un ocre, un terre cuite.",
+   "role": "Support d’activité : compter trois grands cubes (extrait PS illustratif) ; fiche A4.",
+   "original": {
+    "path": "assets/source/three-cubes.png",
+    "sha256": "9d4234b24c5f953f5edb29a9d3261a47e14918ef90667a23a92cc1d8a16bf566",
+    "bytes": 1557537,
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA",
+    "codex_source_path": "/Users/Apple/.codex/generated_images/01a17294-eabb-7aa3-bbb7-7ff6c610b598/exec-42c5d600-67a8-47af-aa5d-4ec3b8ddc1c6.png"
+   },
+   "prompt": "Use case: scientific-educational. Asset type: transparent-background learning-object illustration for Teka Edu, visually consistent with a refined editorial gouache and cut-paper preschool picture-book style. Depict EXACTLY THREE large cubic wooden play blocks, one muted sage, one muted ochre, one muted terracotta. Three cubes total, clearly separated silhouettes, no overlap, no stacking, every cube fully visible, no extra blocks or small accessories. Show simple believable cube geometry in a gentle three-quarter view. The count must be unambiguously three. Subtle handmade paper grain and restrained shading, warm natural wooden edges, sophisticated calm editorial illustration, not glossy plastic or 3D emoji. Palette: sage #BAC9A2, ochre #D4AA58, terracotta #C47B5F, forest #254F43 detail. Centered square composition with generous clear space around all objects. Genuinely transparent background, no coloured panel, no text, numerals, letters, faces, limbs, logos or watermark. These represent large safe preschool blocks, not tiny beads.",
+   "transparent_background_requested": true,
+   "derivatives": [
+    {
+     "path": "assets/web/three-cubes-320.webp",
+     "width": 320,
+     "height": 320,
+     "bytes": 16496,
+     "sha256": "b71120893fdfa73aeb95db143393e2b77616b5a80437806dfe339306df45b048"
+    },
+    {
+     "path": "assets/web/three-cubes-640.webp",
+     "width": 640,
+     "height": 640,
+     "bytes": 49226,
+     "sha256": "24769196dc49b697f4f6ceb1961a14ceb83cd07d551fd6e809e8c339e1f7e6b0"
+    },
+    {
+     "path": "assets/web/three-cubes-960.webp",
+     "width": 960,
+     "height": 960,
+     "bytes": 105408,
+     "sha256": "8fbd7f05d84c7a98ca89b412798a054acd1ccf03b6ca3eab67ef29b605643c45"
+    }
+   ]
+  },
+  {
+   "name": "seedling-care",
+   "key": "seedling",
+   "alt_fr": "Une jeune pousse dans un pot en terre cuite, à côté d’un petit arrosoir vert.",
+   "role": "Support d’activité : prendre soin d’une plante (extrait GS illustratif) ; fiche A4.",
+   "original": {
+    "path": "assets/source/seedling-care.png",
+    "sha256": "206076197fbac59ebb3d2b65bef8caec46c619e6d89ae7be419a9c6b48861b25",
+    "bytes": 1103899,
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA",
+    "codex_source_path": "/Users/Apple/.codex/generated_images/01a17294-eabb-7aa3-bbb7-7ff6c610b598/exec-90e98bb8-8be3-4693-9058-148783ecc97d.png"
+   },
+   "prompt": "Use case: illustration-story. Asset type: transparent-background resource illustration for Teka Edu, in the same refined editorial gouache and cut-paper preschool picture-book style: quiet matte colours, subtle paper grain, confident clean silhouettes and gentle shading. Depict exactly ONE healthy small seedling with botanically plausible stems and green leaves, growing in exactly ONE simple terracotta pot with dark soil, and exactly ONE small sage-green watering can standing beside it. All objects fully visible and separated enough to read clearly; no other pots, plants, flowers, tools or containers. Watering can is upright, not pouring. Warm everyday home-gardening context suitable for children three to five with a parent. Palette: warm terracotta #C47B5F, sage #BAC9A2, forest green #254F43, restrained ochre #D4AA58. Centered square self-contained composition, generous transparent negative space, genuine transparent background. No text, labels, letters, numbers, hands, faces, insects, logos, border or watermark. This is a general plant-observation visual, with no claim to identify a particular species.",
+   "transparent_background_requested": true,
+   "derivatives": [
+    {
+     "path": "assets/web/seedling-care-320.webp",
+     "width": 320,
+     "height": 320,
+     "bytes": 19842,
+     "sha256": "2f124798be503284d88f52a1b08c3a48859ad1043fcfb9173be3ce029c9b5461"
+    },
+    {
+     "path": "assets/web/seedling-care-640.webp",
+     "width": 640,
+     "height": 640,
+     "bytes": 53854,
+     "sha256": "2879f72106cff1308f9124cbccc5a548ecbfe85749f5f392ac41fbedbda4b8d9"
+    },
+    {
+     "path": "assets/web/seedling-care-960.webp",
+     "width": 960,
+     "height": 960,
+     "bytes": 106790,
+     "sha256": "a7d6dfac09def2a233497de70ed808bb3d674842f24cb9349220e61cd3d27193"
+    }
+   ]
+  }
+ ]
+}

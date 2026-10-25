@@ -1,0 +1,16 @@
+const fs=require('fs');const M=require('/Users/Apple/Documents/AppDev/Flutter/teka_edu/prototypes/phase2b/shared/model.js');const checks=[];const t=(name,pass,detail)=>checks.push({name,pass:!!pass,detail});
+const db={households:[{id:'H-A',status:'active'}],children:[{id:'Imani-ID',name:'Imani',householdId:'H-A'},{id:'Noe-ID',name:'Noé',householdId:'H-A'}],memberships:[],grants:[],invitations:[{id:'invite',householdId:'H-A',email:'tante@exemple.test',status:'pending',expiresAt:'2026-10-31',grants:[{childId:'Imani-ID',permission:'read'}]}]};
+const actor={userId:'tante',email:'tante@exemple.test',verified:true,status:'active',globalRoles:[],session:{valid:true,mfa:false}};const ctx={db,today:'2026-10-26'};
+const anon=M.invitationView(null,'invite',ctx);t('Anonymous invitation exposes no private grant preview',anon.status===401&&!JSON.stringify(anon).includes('Imani'));
+const wrong=M.invitationView({...actor,userId:'other',email:'other@exemple.test'},'invite',ctx);t('Wrong verified account gets no child preview',!wrong.allow&&!JSON.stringify(wrong).includes('Imani'));
+t('Unverified intended account cannot preview',!M.invitationView({...actor,verified:false},'invite',ctx).allow);
+t('Suspended intended account cannot preview',!M.invitationView({...actor,status:'suspended'},'invite',ctx).allow);
+t('Expired invitation cannot be accepted',!M.acceptInvitation(actor,'invite',{db,today:'2026-11-01'}).allow&&db.memberships.length===0);
+t('Revoked invitation cannot be accepted',!M.acceptInvitation(actor,'invite',{db:{...db,invitations:[{...db.invitations[0],status:'revoked'}]},today:ctx.today}).allow);
+const preview=M.invitationView(actor,'invite',ctx);t('Verified intended invitee sees only minimal intended grant',preview.preview?.grants?.length===1&&preview.preview.grants[0].preferredName==='Imani'&&preview.preview.grants[0].permission==='read',preview);
+t('Preview does not grant learning access',!M.can(actor,'child:read',{childId:'Imani-ID'},{db}).allow);
+const accepted=M.acceptInvitation(actor,'invite',ctx);t('Acceptance creates precise caregiver grant',accepted.status===201&&db.memberships.length===1&&db.grants.length===1&&db.grants[0].childId==='Imani-ID'&&db.grants[0].permission==='read');
+t('Accepted invitee can read Imani and cannot read Noe or record Imani',M.can(actor,'child:read',{childId:'Imani-ID'},{db}).allow&&!M.can(actor,'child:read',{childId:'Noe-ID'},{db}).allow&&!M.can(actor,'child:record',{childId:'Imani-ID'},{db}).allow);
+const replay=M.acceptInvitation(actor,'invite',ctx);t('Same-invitee replay creates no additional membership or grant',replay.replayed===true&&db.memberships.length===1&&db.grants.length===1);
+t('Different account cannot replay accepted invitation',!M.acceptInvitation({...actor,userId:'other',email:'other@exemple.test'},'invite',ctx).allow);
+const out={reviewer:'Codex',at:new Date().toISOString(),method:'Independent pure reference-model examples; no real invitation/token/email/authentication',passed:checks.filter(x=>x.pass).length,total:checks.length,checks};fs.writeFileSync('/private/tmp/teka-phase2b-audit/codex-invitation-final.json',JSON.stringify(out,null,2));console.log(JSON.stringify({passed:out.passed,total:out.total,failed:checks.filter(x=>!x.pass)},null,2));

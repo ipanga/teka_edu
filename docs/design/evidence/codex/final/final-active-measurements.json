@@ -1,0 +1,236 @@
+[
+  {
+    "actions": [
+      {
+        "rect": {
+          "bottom": 702,
+          "height": 44,
+          "left": 16,
+          "right": 153.203125,
+          "top": 658,
+          "width": 137.203125,
+          "x": 16,
+          "y": 658
+        },
+        "text": "Précédent"
+      },
+      {
+        "rect": {
+          "bottom": 702,
+          "height": 44,
+          "left": 161.203125,
+          "right": 304,
+          "top": 658,
+          "width": 142.796875,
+          "x": 161.203125,
+          "y": 658
+        },
+        "text": "Activité suivante"
+      },
+      {
+        "rect": {
+          "bottom": 750,
+          "height": 44,
+          "left": 16,
+          "right": 172.671875,
+          "top": 706,
+          "width": 156.671875,
+          "x": 16,
+          "y": 706
+        },
+        "text": "Passer cette activité"
+      },
+      {
+        "rect": {
+          "bottom": 794,
+          "height": 44,
+          "left": 16,
+          "right": 174.9375,
+          "top": 750,
+          "width": 158.9375,
+          "x": 16,
+          "y": 750
+        },
+        "text": "Terminer maintenant"
+      }
+    ],
+    "docWidth": 320,
+    "footer": {
+      "bottom": 800,
+      "height": 151,
+      "left": 0,
+      "right": 320,
+      "top": 649,
+      "width": 320,
+      "x": 0,
+      "y": 649
+    },
+    "more": {
+      "bottom": 113.1484375,
+      "height": 44,
+      "left": 260,
+      "right": 304,
+      "top": 69.1484375,
+      "width": 44,
+      "x": 260,
+      "y": 69.1484375
+    },
+    "width": 320
+  },
+  {
+    "actions": [
+      {
+        "rect": {
+          "bottom": 746,
+          "height": 44,
+          "left": 16,
+          "right": 153.203125,
+          "top": 702,
+          "width": 137.203125,
+          "x": 16,
+          "y": 702
+        },
+        "text": "Précédent"
+      },
+      {
+        "rect": {
+          "bottom": 746,
+          "height": 44,
+          "left": 161.203125,
+          "right": 344,
+          "top": 702,
+          "width": 182.796875,
+          "x": 161.203125,
+          "y": 702
+        },
+        "text": "Activité suivante"
+      },
+      {
+        "rect": {
+          "bottom": 794,
+          "height": 44,
+          "left": 16,
+          "right": 172.671875,
+          "top": 750,
+          "width": 156.671875,
+          "x": 16,
+          "y": 750
+        },
+        "text": "Passer cette activité"
+      },
+      {
+        "rect": {
+          "bottom": 794,
+          "height": 44,
+          "left": 185.0625,
+          "right": 344,
+          "top": 750,
+          "width": 158.9375,
+          "x": 185.0625,
+          "y": 750
+        },
+        "text": "Terminer maintenant"
+      }
+    ],
+    "docWidth": 360,
+    "footer": {
+      "bottom": 800,
+      "height": 107,
+      "left": 0,
+      "right": 360,
+      "top": 693,
+      "width": 360,
+      "x": 0,
+      "y": 693
+    },
+    "more": {
+      "bottom": 113.1484375,
+      "height": 44,
+      "left": 300,
+      "right": 344,
+      "top": 69.1484375,
+      "width": 44,
+      "x": 300,
+      "y": 69.1484375
+    },
+    "width": 360
+  },
+  {
+    "actions": [
+      {
+        "rect": {
+          "bottom": 790,
+          "height": 44,
+          "left": 16,
+          "right": 153.203125,
+          "top": 746,
+          "width": 137.203125,
+          "x": 16,
+          "y": 746
+        },
+        "text": "Précédent"
+      },
+      {
+        "rect": {
+          "bottom": 790,
+          "height": 44,
+          "left": 161.203125,
+          "right": 345.953125,
+          "top": 746,
+          "width": 184.75,
+          "x": 161.203125,
+          "y": 746
+        },
+        "text": "Activité suivante"
+      },
+      {
+        "rect": {
+          "bottom": 838,
+          "height": 44,
+          "left": 16,
+          "right": 172.671875,
+          "top": 794,
+          "width": 156.671875,
+          "x": 16,
+          "y": 794
+        },
+        "text": "Passer cette activité"
+      },
+      {
+        "rect": {
+          "bottom": 838,
+          "height": 44,
+          "left": 187.015625,
+          "right": 345.953125,
+          "top": 794,
+          "width": 158.9375,
+          "x": 187.015625,
+          "y": 794
+        },
+        "text": "Terminer maintenant"
+      }
+    ],
+    "docWidth": 390,
+    "footer": {
+      "bottom": 844,
+      "height": 107,
+      "left": 0,
+      "right": 390,
+      "top": 737,
+      "width": 390,
+      "x": 0,
+      "y": 737
+    },
+    "more": {
+      "bottom": 113.1484375,
+      "height": 44,
+      "left": 330,
+      "right": 374,
+      "top": 69.1484375,
+      "width": 44,
+      "x": 330,
+      "y": 69.1484375
+    },
+    "width": 390
+  }
+]

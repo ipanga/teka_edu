@@ -1,0 +1,3818 @@
+{
+ "title": "Phase 2/2B accepted baseline: committed evidence selection and local archive manifest",
+ "generated_by": "Claude Code CLI (native Claude Max authentication) under Codex orchestration, Phase 3A preservation task",
+ "generated_at": "2026-10-26T00:42:41+02:00",
+ "explanation": "All design evidence that existed on 2026-10-26 is archived locally (git-ignored). Only a curated subset of images is committed; all JSON/CSV/Markdown receipts and scripts are committed. Omitted images stay at their original paths on disk (git-ignored) and in the archive. Historical manifests (e.g. phase2b/codex/MANIFEST.json, codex/manifest.json, image-manifest-final.json, qa-results.json) describe the FULL evidence set and are kept unchanged, so some files they list are not in Git.",
+ "archive": {
+  "location": ".local-archives/phase2-2b-2026-10-26/",
+  "git_ignored_by": "/.local-archives/ in .gitignore",
+  "evidence_tar": {
+   "file": ".local-archives/phase2-2b-2026-10-26/phase2-2b-design-evidence-full.tar.gz",
+   "bytes": 55656664,
+   "sha256": "1423c5d1f2724b6ff3789afb02d3b8c9b0dd7669466cb9460fd4d5a7dfb1deec"
+  },
+  "evidence_content_aggregate_sha256": "c6541a947ac1fc1c7608d245230b3d92037bc1def76b87d77cc3534afd21ff7a",
+  "aggregate_rule": "sha256 over sorted 'path\\0sha256(file)\\n'",
+  "source_pdf_cache_tar": {
+   "file": ".local-archives/phase2-2b-2026-10-26/phase1-official-source-pdf-cache.tar.gz",
+   "bytes": 5254544,
+   "sha256": "df999356ba659586048d176ba5ee1488eb610445e1dba10b6e367ae0e73ee836"
+  },
+  "source_pdf_cache_aggregate_sha256": "65d2f017d306869ace76e3ee86961382aa00158f6401478be187ad8980b7abec",
+  "restore": {
+   "verify_into_scratch": [
+    "mkdir -p /private/tmp/teka-evidence-restore",
+    "tar -xzf .local-archives/phase2-2b-2026-10-26/phase2-2b-design-evidence-full.tar.gz -C /private/tmp/teka-evidence-restore",
+    "(cd /private/tmp/teka-evidence-restore && shasum -a 256 -c \"$OLDPWD/.local-archives/phase2-2b-2026-10-26/SHA256SUMS-evidence.txt\")"
+   ],
+   "restore_missing_files_in_place_without_overwriting": "tar -xzkf .local-archives/phase2-2b-2026-10-26/phase2-2b-design-evidence-full.tar.gz -C .",
+   "restore_source_pdf_cache": "tar -xzkf .local-archives/phase2-2b-2026-10-26/phase1-official-source-pdf-cache.tar.gz -C .  # then: python3 tools/pedagogy/pedagogy.py sources status",
+   "note": "Run from the repository root. -k never overwrites existing files."
+  },
+  "external_upload": "none"
+ },
+ "counts": {
+  "evidence_files": 535,
+  "evidence_bytes": 59373501,
+  "committed_files": 137,
+  "committed_bytes": 8813323,
+  "committed_images": 76,
+  "archived_only_files": 398,
+  "archived_only_bytes": 50560178,
+  "source_pdfs_archived_not_committed": 3
+ },
+ "model_check_refresh": {
+  "path": "docs/design/evidence/phase2b/self/model-check.json",
+  "sha256": "1bb291a79e0d6b07e14a872abf7ddbfd672eaae486726b2c822202becfa58a1a",
+  "generated": "2026-10-25T22:34:25.236Z",
+  "result": "75/75",
+  "provenance": "Codex EXECUTED the Claude-authored checker tools/design2b/model_check.mjs at 2026-10-25T22:34:25.236Z (before the Phase 3A preservation snapshot), which regenerated this file in place. It is therefore NOT the historical Claude-run receipt. The bytes of the previous Claude-run receipt (also 75/75 per the Phase 2B report and codex-final-authorization.json) were overwritten before this snapshot and are not in this archive; no prior timestamp is asserted and no older (70-case) receipt was restored. The model, fixtures and prototype bytes are unchanged (Phase 2B build 7c979e81... verified). Claude re-ran the same checker on a scratch mirror during Phase 3A preservation (output outside the repository): 75/75, identical except the 'generated' field."
+ },
+ "files": [
+  {
+   "path": "docs/design/evidence/codex/README.md",
+   "bytes": 12124,
+   "sha256": "180ea6fac536a9c95cf0532b9c7c1504441d2cdf7cfe5b06b11ab74a5d31a555",
+   "committed": true,
+   "kind": "data_or_text"
+  },
+  {
+   "path": "docs/design/evidence/codex/checks/codex-asset-check.json",
+   "bytes": 2181,
+   "sha256": "1378b953ac19e79b071708b0442203fa081cca041257acef7b911732f9028e2d",
+   "committed": true,
+   "kind": "data_or_text"
+  },
+  {
+   "path": "docs/design/evidence/codex/checks/codex-evidence-method-check.json",
+   "bytes": 654,
+   "sha256": "196815bc864af73a4ceb19b953291dc2dc9aec2ac37c6b5544cae10e3b3bed0a",
+   "committed": true,
+   "kind": "data_or_text"
+  },
+  {
+   "path": "docs/design/evidence/codex/checks/codex-final-review.json",
+   "bytes": 13387,
+   "sha256": "a8398bcc6c1a6fbf3a020e1d6e07afc3d9447025e7f758afea675d20188eea8a",
+   "committed": true,
+   "kind": "data_or_text"
+  },
+  {
+   "path": "docs/design/evidence/codex/checks/codex-print-check.json",
+   "bytes": 1176,
+   "sha256": "f4968a4328848e7fa6d4381ee31cf145a70a4d8d9b94f80daa2319dcc7032297",
+   "committed": true,
+   "kind": "data_or_text"
+  },
+  {
+   "path": "docs/design/evidence/codex/checks/codex-projection-check.json",
+   "bytes": 353,
+   "sha256": "b21565e584dcaa1b5345175fdb9ca1926b134bdfd0fb7adb11ef8db59826fb5a",
+   "committed": true,
+   "kind": "data_or_text"
+  },
+  {
+   "path": "docs/design/evidence/codex/final/final-a-active-360.jpg",
+   "bytes": 40758,
+   "sha256": "e7fe317b6d46205ce4129d712bad447f46cd25af08f864af2cc2ce68d7843e62",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/codex/final/final-a-dashboard-1440.jpg",
+   "bytes": 102002,
+   "sha256": "2facfef0106e1bed9b97fa1595996651ffec10175e91f48d1ba4f120abf73333",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/codex/final/final-a-dashboard-360.jpg",
+   "bytes": 41935,
+   "sha256": "23cec52a6e5223a2be36a51d40ac86aa6b0a2f58078f1bed9232b39a0d469658",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/codex/final/final-a-dashboard-390.jpg",
+   "bytes": 52874,
+   "sha256": "ed5d893a602ac72496b821fa8bdaaf73954f493008cab4133b5e49285eb853a4",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/codex/final/final-a-dashboard-768.jpg",
+   "bytes": 96814,
+   "sha256": "48773596b2be9310a76c82601419ae5558718ff9893ef044fa59321506f379c5",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/codex/final/final-active-measurements.json",
+   "bytes": 4641,
+   "sha256": "c882a492308cfb9528c6f14615647378a05f194199df685a36b0ef4b026b68bd",
+   "committed": true,
+   "kind": "data_or_text"
+  },
+  {
+   "path": "docs/design/evidence/codex/final/final-admin-correction-desktop.jpg",
+   "bytes": 64147,
+   "sha256": "e9d00d3d91481a4a739204e089efc4b48eb1935a8a4923d172c59e324500e4b8",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/codex/final/final-b-desktop.jpg",
+   "bytes": 123520,
+   "sha256": "a37657ada974d9644ab8dd94466c8711b1a6bdae5d26619d245adf633f4a06a9",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/codex/final/final-b-mobile-360.jpg",
+   "bytes": 38512,
+   "sha256": "c4ff2b251ebcc69093763878cc7cf52fabb73d723b912fc48aa6d5393f3247bc",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/codex/final/final-completion-390.jpg",
+   "bytes": 43582,
+   "sha256": "34c45e5192ec913d28c0c9ae7bde2527c47061a4d9aa3d1ab40a31a159bb6519",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/codex/final/final-evar-gs.json",
+   "bytes": 1820,
+   "sha256": "aff3db88210b6d684673514ad80731581ad1f5aebd071761b0ffe871bd3c038d",
+   "committed": true,
+   "kind": "data_or_text"
+  },
+  {
+   "path": "docs/design/evidence/codex/final/final-evar-programme-gs.jpg",
+   "bytes": 89481,
+   "sha256": "d6040b81affc7cac2eaad6b86ab1328ec92596f7daa8b0da7074a8b42874c754",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/codex/final/final-evar-programme-gs.txt",
+   "bytes": 8805,
+   "sha256": "5a5315b20d9f49850cc6aec2886f1fad62c2835e19ff496d5c20f2dc009e8397",
+   "committed": true,
+   "kind": "data_or_text"
+  },
+  {
+   "path": "docs/design/evidence/codex/final/final-fold-measurements.json",
+   "bytes": 7566,
+   "sha256": "1e703b79a71465d74eadf65263936a09793c1ca7e0ad3c8478bad7d274f61f72",
+   "committed": true,
+   "kind": "data_or_text"
+  },
+  {
+   "path": "docs/design/evidence/codex/final/final-gs-catchup-record-390.jpg",
+   "bytes": 41625,
+   "sha256": "cc469f5afaf827cd9f3b4ed2dff1034ada52cb77266a35f70921a298c254a64f",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/codex/final/final-loading-390.jpg",
+   "bytes": 37678,
+   "sha256": "d2ff987aa4e57787e30e17894e2c19328fd86960d6e3d004cba61ce34b079f5e",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/codex/final/final-long-reduced-motion-390.jpg",
+   "bytes": 57471,
+   "sha256": "201258491c2027f71d52eaea35e617d3563a5793a9e3dac4c2972e8f487f4c78",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/codex/final/final-print-gs.png",
+   "bytes": 141010,
+   "sha256": "27f962f2acaf285db8ef3905a49cbdf19ad397f469f7104f1e91f71670e81726",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/codex/final/final-print-ps.png",
+   "bytes": 144770,
+   "sha256": "bda18e35a13dde3da0f2fad77a6106d5fdbd13572fbb7b68ce2b30c955ede828",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/codex/final/final-profiles-390.jpg",
+   "bytes": 48775,
+   "sha256": "4b5d1734319fb33122fc3218490d5a6efeecab2e2b343b2adba7eeb540e62d31",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/codex/initial/initial-a-completion-mobile.jpg",
+   "bytes": 39026,
+   "sha256": "d1fcc5d94e8a475d9a15056cfb12d6caa7211f474e1433a154ae258ecfac2a98",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/codex/initial/initial-fold-measurements.json",
+   "bytes": 661,
+   "sha256": "c5b7f78ad6ba5ef393be112f64ca1c5a5fcb21e1abe7c053aa177f24575bb65b",
+   "committed": true,
+   "kind": "data_or_text"
+  },
+  {
+   "path": "docs/design/evidence/codex/initial/preview-a-active-360.jpg",
+   "bytes": 37244,
+   "sha256": "936c822cc68a53334d32eae2b056b26222c6b8ac5b6fdf0a274314092ae7863a",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/codex/initial/preview-a-active-mobile.jpg",
+   "bytes": 45529,
+   "sha256": "be3214e4b849e96829a9543278fee4a349eea51f60e4eec00c0e6f9586d965d9",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/codex/initial/preview-a-calendar-holiday-mobile.jpg",
+   "bytes": 47141,
+   "sha256": "4575780378fa91bd2bca3542b32b5ebf5730c08d7d6082b3e727137bc38cd6a2",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/codex/initial/preview-a-calendar-tablet.jpg",
+   "bytes": 83328,
+   "sha256": "961f36365834a1817cf3f5f134ac4b56dc2cf416ca58775d8e51193fd91cc43d",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/codex/initial/preview-a-desktop.jpg",
+   "bytes": 139650,
+   "sha256": "9ec9b4c8846f4cbcc71757b4caa34926e33d938c78098afdf22768695d95b85c",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/codex/initial/preview-a-gs-progress-tablet.jpg",
+   "bytes": 77517,
+   "sha256": "c06c5b448d3ff3c1970cf4ef3eb723f2c103671bdd07dd6dc4d79da760648b59",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/codex/initial/preview-a-library-mobile.jpg",
+   "bytes": 40376,
+   "sha256": "248c68c58669fe649589f74c5cbdbf3bf892584faaa938249ba9871a0a55940c",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/codex/initial/preview-a-mobile.jpg",
+   "bytes": 59904,
+   "sha256": "24dc776b60674b8b84f45095d6fe93d6555ad188c47f05604380b715c8562fa2",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/codex/initial/preview-a-offscreen-mobile.jpg",
+   "bytes": 39008,
+   "sha256": "778b152f2ef1bf4b0305ef99f53c17a9ab2b8831fa6327719bc409d91625de36",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/codex/initial/preview-a-paused-mobile.jpg",
+   "bytes": 30887,
+   "sha256": "bebe9b6080340e88f4ac2fecd2da4598d923d7a80421f16706501fefc210e823",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/codex/initial/preview-a-preparation-mobile.jpg",
+   "bytes": 44814,
+   "sha256": "fd2f84908b3fd0d44ce19496a05a311a12cabef8341fde30bfb3063817852b3c",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/codex/initial/preview-a-programme-desktop.jpg",
+   "bytes": 90392,
+   "sha256": "3241f80dad40736b5caab7d115ad191643aac11603db62f94e9aba1eb29ab5e0",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/codex/initial/preview-b-desktop.jpg",
+   "bytes": 111478,
+   "sha256": "cfc4c4090b51debe2ce2f58d5fabb9396362a22080634f100195be9f626c4038",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/codex/initial/print-gs.png",
+   "bytes": 137292,
+   "sha256": "f8f99b31eca861ed1e092100fc0401c8498555deaf3f80907cc1a1c5d41cfad8",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/codex/initial/print-ps.png",
+   "bytes": 139323,
+   "sha256": "4fd02a4f0593ea0fbd3247f118cadb9a49d08f8c0315c47bc4a926dcb73ac1d9",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/codex/manifest.json",
+   "bytes": 11216,
+   "sha256": "e2b936602f0add53d337ef221011b229c7bb595187258a91ca1c52da4dfac5df",
+   "committed": true,
+   "kind": "data_or_text"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/RESEARCH_SOURCES.md",
+   "bytes": 4816,
+   "sha256": "bcd75852331f6900667d9f0ba837acdccd4be848486f64fae64fcdbcfc89be43",
+   "committed": true,
+   "kind": "data_or_text"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/MANIFEST.json",
+   "bytes": 71922,
+   "sha256": "43a8429e592e9aadf15d7acd4df410436a82c6f7288f4b7ceef24beaef58f4d0",
+   "committed": true,
+   "kind": "data_or_text"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/README.md",
+   "bytes": 5108,
+   "sha256": "ad3f8cd5705555fb2b0ac0906b0d3dd38ffbdb22ea8d53649ca1fb7b07cf1445",
+   "committed": true,
+   "kind": "data_or_text"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/receipts/codex-baseline-final.json",
+   "bytes": 754,
+   "sha256": "84011ccaf17fafc158ff1fad0d7f20df77c13bc877219f89a15919f6489ce025",
+   "committed": true,
+   "kind": "data_or_text"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/receipts/codex-c3-late-recording.json",
+   "bytes": 1827,
+   "sha256": "168f778639819e4dacce6cfb75037b6fb2dafc94f392ae311e00097874392be0",
+   "committed": true,
+   "kind": "data_or_text"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/receipts/codex-cross-grain-3month.json",
+   "bytes": 4321,
+   "sha256": "8e507c28ce1c7b42977a0f116bc7e54f09842ff574dec9fcdc2b641dd08a55c4",
+   "committed": true,
+   "kind": "data_or_text"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/receipts/codex-csv-final.json",
+   "bytes": 949,
+   "sha256": "b50612686c4865cda4709325024e4c80dd0b55178f42f9290f9b81173d2fbc45",
+   "committed": true,
+   "kind": "data_or_text"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/receipts/codex-csv-preview-final.csv",
+   "bytes": 1120,
+   "sha256": "9a6a55787475da1082d0ba1165f73ae764d8188a51c04ae7405bd4dfe57bebc1",
+   "committed": true,
+   "kind": "data_or_text"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/receipts/codex-final-authorization.json",
+   "bytes": 3694,
+   "sha256": "85c3c5358780eb7dd76e19a4c9419fb94cdb18ac27c27aa1a1350ffbe3188551",
+   "committed": true,
+   "kind": "data_or_text"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/receipts/codex-final-doc-clarifications.json",
+   "bytes": 1420,
+   "sha256": "cf19e459e9e434e83c992663f2bcc7fd962975fc6c2bb67cf99b20810c63ac74",
+   "committed": true,
+   "kind": "data_or_text"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/receipts/codex-final-review.json",
+   "bytes": 10088,
+   "sha256": "deaf7c0b058b5b37a58919710b884f2cd0613e169b14fbdbeb0873d1e2b9da9b",
+   "committed": true,
+   "kind": "data_or_text"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/receipts/codex-invitation-final.json",
+   "bytes": 1685,
+   "sha256": "3fafd12878951d0769bbb02e0d0e8ac39084fffe513ed05fc280f918e7a7e208",
+   "committed": true,
+   "kind": "data_or_text"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/receipts/codex-links-final.json",
+   "bytes": 26615,
+   "sha256": "075f569ad16ce893fec0b3128479494074c9776b2475722fd89246cafe2897ea",
+   "committed": true,
+   "kind": "data_or_text"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/receipts/codex-model-final.json",
+   "bytes": 4098,
+   "sha256": "3bb032f0cef8064bbf5df0ba9b61ad34cd8bba52362e1118b8957cbe2ae11b3b",
+   "committed": true,
+   "kind": "data_or_text"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/receipts/codex-model-initial.json",
+   "bytes": 3158,
+   "sha256": "38215057038e8a12204915517dc2df0ff896c1b99f1e90d3fecd53d5c9f6fcdb",
+   "committed": true,
+   "kind": "data_or_text"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/receipts/codex-model-intermediate.json",
+   "bytes": 2613,
+   "sha256": "a4d7154e3a93f72f8408280ce1e53023577c6031fe86b38460d41a93a74e6031",
+   "committed": true,
+   "kind": "data_or_text"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/receipts/codex-model-pre-final.json",
+   "bytes": 3762,
+   "sha256": "208d55201f7dc8a072f55aa183e769c7a7191110cff3f178d2b31c8780a1f49c",
+   "committed": true,
+   "kind": "data_or_text"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/receipts/codex-observation-final.json",
+   "bytes": 1235,
+   "sha256": "c250717ef5f210cb09c875b52dacad01bd8ea99bd25cafc073d1eb171d4b3169",
+   "committed": true,
+   "kind": "data_or_text"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/receipts/codex-old-flow-review.json",
+   "bytes": 814,
+   "sha256": "60a6d6c1ba9d77f17fcf06b3d30225af710d3b8d3cf321a2bf3dee50ac2fd20f",
+   "committed": true,
+   "kind": "data_or_text"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/receipts/codex-package-compatibility.json",
+   "bytes": 7736,
+   "sha256": "7ad837744b8e5dde295d310e5535c5fc6e45d9261934ad90a0166f2f85061a4c",
+   "committed": true,
+   "kind": "data_or_text"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/receipts/codex-preservation-final.json",
+   "bytes": 72358,
+   "sha256": "0c04134225ec96339c287389b714237777e914a40792f4e85fcf4664371af62f",
+   "committed": true,
+   "kind": "data_or_text"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/receipts/codex-preservation-initial.json",
+   "bytes": 69333,
+   "sha256": "c2b2fca5d91ba858b7b323e291d228a9cb7a3f5a7caaac51b2d5b50912bd7870",
+   "committed": true,
+   "kind": "data_or_text"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/receipts/codex-release-final.json",
+   "bytes": 4225,
+   "sha256": "ea1ad5504f8c7e00db2904a4efdbc6691619c9c0d3a4c554e4bd2a661d5b8d96",
+   "committed": true,
+   "kind": "data_or_text"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/receipts/codex-research-final.json",
+   "bytes": 13179,
+   "sha256": "4492774cfd7a169f26b69edcf5db3d74379ca982c804299285bff375a228d1dd",
+   "committed": true,
+   "kind": "data_or_text"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/receipts/codex-research-initial.json",
+   "bytes": 2380,
+   "sha256": "358fc31075d6f3292d5a494ca279e564aad90e28dcea7f0a498160fc585e0325",
+   "committed": true,
+   "kind": "data_or_text"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/receipts/codex-review-draft.json",
+   "bytes": 7060,
+   "sha256": "faa1ffedcd6fb809f2e78d56c306981c5ffca38d75da1872b495557da2494244",
+   "committed": true,
+   "kind": "data_or_text"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/receipts/codex-review-initial.json",
+   "bytes": 2092,
+   "sha256": "1ff51956762524786f0754793191b23f8ddbfb624450fbcf4a884d605a68c1b3",
+   "committed": true,
+   "kind": "data_or_text"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/receipts/codex-scope-final.json",
+   "bytes": 175,
+   "sha256": "efda0228bc6fbe8b2d6cec32c3d1b9b16d169bd1a1d3a6f70aa8ba25a3dc51b9",
+   "committed": true,
+   "kind": "data_or_text"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/receipts/codex-slot-final.json",
+   "bytes": 1445,
+   "sha256": "c35e050411749f8861f1926ca46cf2b9341b30554d978c73bd68ea4a922a65a9",
+   "committed": true,
+   "kind": "data_or_text"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/receipts/codex-ui-initial.json",
+   "bytes": 31222,
+   "sha256": "6a78540ede5d8351000e89c278ea1ce482629051f2792ce54c06f85b9a62850d",
+   "committed": true,
+   "kind": "data_or_text"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/receipts/package-metadata-extended.json",
+   "bytes": 15649,
+   "sha256": "62522aedc97bc92ff507c4e0132fe781c36e1b9420b80e453807589f88c9ee17",
+   "committed": true,
+   "kind": "data_or_text"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/receipts/package-metadata.json",
+   "bytes": 11635,
+   "sha256": "95b09bad0f6ecbdfd98f8abc6e5e77acc101912cf6c04e87e2de4148b38a1f05",
+   "committed": true,
+   "kind": "data_or_text"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/account-360.jpg",
+   "bytes": 31266,
+   "sha256": "32d901260f2150b0276b9e5086596778e02e7d71de80ffc2319c40b24ce4e8e5",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/admin-audit-1440-initial.jpg",
+   "bytes": 133088,
+   "sha256": "f01c3ca0a9e11d5387134c42b77d30380844c44491e4d1f2ce7168250a323916",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/admin-config-1440-initial.jpg",
+   "bytes": 120901,
+   "sha256": "1f3289e164101d24d083800f309f0315566f0ffae2049ad8bd7cdbc7e9bc4aa0",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/admin-content-visibility-audit-1440-final.jpg",
+   "bytes": 137117,
+   "sha256": "fddf76966ec512c4c30de2c27e2e28aa3b2907ad6e67f40f8cf8e2ffa72b2578",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/admin-dashboard-1440-corrected.jpg",
+   "bytes": 107574,
+   "sha256": "4f327ea348b4744aa871d13f132258f4f728f2cc06cdad0657a0b39ed0bbb46c",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/admin-dashboard-1440-final.jpg",
+   "bytes": 110471,
+   "sha256": "31e56a03cde443145e4dd9b2999e0d7cc98bb6af8ac45ab65a0121272a1b6b24",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/admin-dashboard-1440-initial.jpg",
+   "bytes": 105806,
+   "sha256": "00b03057ece2052a7fd1fba0b02c16b22daa08901d0de55c511dfd9a9f304b61",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/admin-dashboard-360-corrected.jpg",
+   "bytes": 41356,
+   "sha256": "d6c15b6e2ddf74684b559a0c7222a25908ec1ea20061bc298eb4d829eb178233",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/admin-dashboard-360-final.jpg",
+   "bytes": 47869,
+   "sha256": "bbd25fe31a686c8451147811d9ad06ecedd18c9b88331a77ddec787a3b44d44e",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/admin-dashboard-360-initial.jpg",
+   "bytes": 42092,
+   "sha256": "b97d29710f267e41e384a57f6632bc8b5cc76314490f1795724060bb68117467",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/admin-dashboard-390-corrected.jpg",
+   "bytes": 43473,
+   "sha256": "d6b5c5ffd7a4a137189a11c31351bf940893fb28beda8ace393bf0f58a723a18",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/admin-dashboard-390-final.jpg",
+   "bytes": 49824,
+   "sha256": "239e73a71e9cf612bc662dd26fe0053bfb8ffee923dc50773e2bf23395596de4",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/admin-dashboard-390-initial.jpg",
+   "bytes": 43876,
+   "sha256": "641f5ff152b4b7f6e0a27b96319251062b82c6fa4c44feb6342cf22516b03a78",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/admin-dashboard-768-corrected.jpg",
+   "bytes": 86757,
+   "sha256": "41b430391576d5f2362010137a3bb000910bf18eae088b210d36ec515e63843c",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/admin-dashboard-768-final.jpg",
+   "bytes": 93412,
+   "sha256": "07bd501ee72bc77e09539e9964d08ede10d08c8adf8441db650c65c3ad75bed2",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/admin-dashboard-768-initial.jpg",
+   "bytes": 85538,
+   "sha256": "6271ed47dfd9dd5a862bd36ee270ac776e616eddb4caa80899f1c42d8b7d5da3",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/admin-emergency-hide-accepted-revision-1440-final.jpg",
+   "bytes": 122652,
+   "sha256": "9271bf7712734e2e0a30436e846f85d51f044dc8d30ddb4da440be4d50c4e498",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/admin-emergency-hide-outcome-1440-final.jpg",
+   "bytes": 144806,
+   "sha256": "f827e6ef31c30c77a2e6fc3329a1f90dcf20ab50b7e92ee63f2ad5ab151f448b",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/admin-first-suspension-360-final.jpg",
+   "bytes": 35976,
+   "sha256": "3aceaf13c343aebcb299ff130569a9664ac67b77c0ecd0f29ec2c3a582dd4e45",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/admin-household-detail-1440.jpg",
+   "bytes": 96109,
+   "sha256": "3569a0c976b73d5ef41e6a100470e682006bcadf1eab84436430a81967d6e482",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/admin-recent-auth-390.jpg",
+   "bytes": 41847,
+   "sha256": "af5addde16afe36afe2337d65668eb54031ac9bbb655bcac22b9fe88ff7699ae",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/admin-users-filter-1440.jpg",
+   "bytes": 78161,
+   "sha256": "4510732993889bd44cc3f05568fa8c4f08f614e9aea0fcff4a927b019babfe30",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/analytics-gs-oct-w4-csv-preview-1440-final.jpg",
+   "bytes": 171997,
+   "sha256": "fff1dfc667decb8c96c723d238a0e7dd2eeb76e57a2ebd6db34165381e4ca111",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/archive-dialog-360.jpg",
+   "bytes": 38169,
+   "sha256": "e5f2ff4103389f61d102b28694f95aa9fa1f26e020690c16806bd1437e8c2ce6",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/captures-new.json",
+   "bytes": 19906,
+   "sha256": "dad2ac59f082cdfa76d79d47517d1fa9bb8861344f4ffc0b4f02f4b3dc828695",
+   "committed": true,
+   "kind": "data_or_text"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/caregiver-authorized-deeplink-aligns-household-360-final.jpg",
+   "bytes": 34501,
+   "sha256": "ca67ae10c88e58d272aeecf4d67f5fd63f3edd952d2a5776cf76e302856b5d4c",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/caregiver-households-768-initial.jpg",
+   "bytes": 48950,
+   "sha256": "37a8acdf426573341a3a506574a365afb0dc8f954c3285d1d07b2f651aa57226",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/children-1440.jpg",
+   "bytes": 90226,
+   "sha256": "e2e760b08e79d95f98f12fb8707cce67ffe7687f997f85a68f604f2f898e889e",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/denial-results-final.json",
+   "bytes": 2727,
+   "sha256": "02b69ef04b3417a43ad0611cd62cc0b2c625e0d383242ae30c0e204f94a5f7a8",
+   "committed": true,
+   "kind": "data_or_text"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/denial-results.json",
+   "bytes": 1414,
+   "sha256": "b90b778048f2c9fb2b5b558918767c514e1b71af3e4ae803a5f0ca07e7f8bd71",
+   "committed": true,
+   "kind": "data_or_text"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/family-today-1440-final.jpg",
+   "bytes": 110122,
+   "sha256": "873712ef30b515b7798da16267b98a06a583f9f5dab6a82c23453587b686d4d3",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/family-today-360-corrected.jpg",
+   "bytes": 36384,
+   "sha256": "9d01b11228e6663cd49cd05538e9f2f5e2ec3097df2eba64b262f31252d20018",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/family-today-360-final.jpg",
+   "bytes": 38657,
+   "sha256": "21b89a497f901ac316f41163d0edd69646c0117c872ef6d8d624c051b4f5c080",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/family-today-390-final.jpg",
+   "bytes": 41357,
+   "sha256": "7de6153b88631ebeaf18fb8e7f8fbb6513b6ced16591d05301654645cada25c0",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/family-today-390-initial.jpg",
+   "bytes": 47302,
+   "sha256": "02281134bea7ddd549b9a281410c0b728acd748c82df2278c69f4e355bd0bc19",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/family-today-768-final.jpg",
+   "bytes": 73001,
+   "sha256": "997397479d8f11dd2238675a65f7253f63629970c985656f5e83188e4d32d247",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/image-manifest-final.json",
+   "bytes": 52071,
+   "sha256": "2443dba28a43d714ba79fab09352cba3c5030bd2aa312f2155aad1c749cf3cc7",
+   "committed": true,
+   "kind": "data_or_text"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/install-360-initial.jpg",
+   "bytes": 25626,
+   "sha256": "dd88730b4664cffe9f4af15a27c5e0c1caf248daf9a8f7e54a1b2eeb0cd69d8b",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/invitation-accepted-only-imani-readonly-390-final.jpg",
+   "bytes": 45038,
+   "sha256": "69c4bf0cbc4cb91a4ff4f1e5d30231263522964da2fe4807a61fe1a10c517c8f",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/invitation-final-browser.json",
+   "bytes": 1810,
+   "sha256": "beb0044575071bf20c5f328d585ceb98f0f5428cc7de57f9888cb0a4e35a9070",
+   "committed": true,
+   "kind": "data_or_text"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/invitation-public-768-initial.jpg",
+   "bytes": 53643,
+   "sha256": "50a50669f371ecc5e609e13d3e3c6a7cfe1e26451aea265997002f908dc3bae8",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/invitation-public-private-details-hidden-390-final.jpg",
+   "bytes": 54251,
+   "sha256": "bd51a8eaab20051060f944fda4b2069fef4df2b04706cc6c126f95e0a6f42ddb",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/invitation-revoked-generic-390-final.jpg",
+   "bytes": 38737,
+   "sha256": "13f943f30e93700fa70883c0dd7d7f91e25d9e6f6b8cf9c748fd95a8e24b4b43",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/invitation-verified-intended-grant-preview-390-final.jpg",
+   "bytes": 45688,
+   "sha256": "3b4d1028c8efde383516cb3816b1a6b44a9acbe92be458271a9f4e530878ffea",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/landing-1280-initial.jpg",
+   "bytes": 102389,
+   "sha256": "851b2d67ee6dadb395232914942ce7c7d80adb5a8df943be10de70aa3607a1e1",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/login-360.jpg",
+   "bytes": 39087,
+   "sha256": "c5c9c1a28155c91cce80fbcce34f2b114ae70cc16fe2cef4fa1f9a2a2e487c7a",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/mila-progress-1440-final.jpg",
+   "bytes": 90599,
+   "sha256": "64ab8c95b7d72390c7f6ab43ebed4263c2c01452808bfddcd84291135cc199a2",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/mila-progress-1440.jpg",
+   "bytes": 90551,
+   "sha256": "df216ae03b3af395fc9fba949d0c7783ad8d772e7b40199caf6751fd6f116035",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/mila-progress-360-final.jpg",
+   "bytes": 33433,
+   "sha256": "9f8e7856f615c3af0ae437c3cca98075fd2be294fa0aa4af06e60ea462277093",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/mila-progress-360.jpg",
+   "bytes": 33830,
+   "sha256": "80fbb027bbadbe9be58667bc4fb6c680038bc83482d750c2f98a42d6a866699a",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/mila-progress-390-final.jpg",
+   "bytes": 40776,
+   "sha256": "dc6e52cbbbcf92df45a98a33d934a86ac10dcd42002d12bf58a1d644f52464dc",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/mila-progress-390.jpg",
+   "bytes": 41402,
+   "sha256": "dcfbfb475d24bce2be2d9a7b76ff0231cfdb1f09868e0ac267c7ad68926cfb1e",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/mila-progress-768-final.jpg",
+   "bytes": 67056,
+   "sha256": "608c8a50a9a66c98374594ce4bc95b1b0a31f7d1d1cf3b395f61da8ca7ab76ce",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/mila-progress-768.jpg",
+   "bytes": 66896,
+   "sha256": "6acb59199d0ecc055e3c03f563018379df1db70beb0a8b9c1c3b775322edc68c",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/mila-unaffected-by-noe-360.jpg",
+   "bytes": 32069,
+   "sha256": "df653e4e87e129ef0b9c3d185aa89f744f271683bcd7d4f72a17207da68f661b",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/noe-after-own-activity-360.jpg",
+   "bytes": 32806,
+   "sha256": "54ece21efabea4415ec4141a3f3c034da00394877c916f9435e57f01cf273515",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/noe-progress-390-initial.jpg",
+   "bytes": 40888,
+   "sha256": "898e43742aa611f397d434a7bcd913c907483bd1cd8eaad0b58db19483f96d46",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/observation-corrections-wrapped-390-final.jpg",
+   "bytes": 50134,
+   "sha256": "c60d940ad77e913b4288e96bffd5627b1d8e2296774481f6173fb3b360c1de2f",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/old-phase2-dashboard-390.jpg",
+   "bytes": 52291,
+   "sha256": "1ef1052e5530eda22d64bde66c52f201c8569a738e64ddbab27af30d01cba87f",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/old-phase2-gs-empty-390.jpg",
+   "bytes": 49403,
+   "sha256": "7c42d1c1aaaa54b094a1735e5004eaaff825dc56386d9604b6d1747c09466901",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/old-phase2-preparation-390.jpg",
+   "bytes": 45903,
+   "sha256": "1c80ac1aa2059fb4536164e28544067a60808bb41ed599cd1f3c2516fe11a25b",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/onboarding-360.jpg",
+   "bytes": 42048,
+   "sha256": "9c05d0368e9313842fd07c08ec6d565c002fbf363a84db3ac02f07bd5fb0f5ef",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/parent-admin-denied-768-final.jpg",
+   "bytes": 40229,
+   "sha256": "d03ba6250d1c0a3e680929b7e5df2796ace124ecc37ae9ef801ba9657111db4c",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/parent-admin-denied-768.jpg",
+   "bytes": 33907,
+   "sha256": "3bc9ae97702b0ba89567e63fcaf64813634f10f668556684fe041df6584aae62",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/parent-b-other-household-denied-768-final.jpg",
+   "bytes": 51544,
+   "sha256": "fcf68b380673e67fe358f4c12efefd9c35c79f4f7cb65bc710153252b396696d",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/parent-b-other-household-denied-768.jpg",
+   "bytes": 42583,
+   "sha256": "bae934e62f5ccb952321768849b6e96b844cb20bf8b46f5282dbb71cec63e9be",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/pedagogue-admin-denied-768-final.jpg",
+   "bytes": 41486,
+   "sha256": "1dc9b2c630e8fdafa90a19bb0434fdb4adf222f447fb3c6be9856994f9e4837b",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/pedagogue-admin-denied-768.jpg",
+   "bytes": 34465,
+   "sha256": "5b43dcc9522c68fbee4df7ba9f383a8dc16444dbd2b822392be549223d816110",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/pedagogy-packet-1440.jpg",
+   "bytes": 107376,
+   "sha256": "72a1f453e060fb838a98f0a6dae0aecd7766b8efeb775c54c5e7a43a7f1ffd5f",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/pedagogy-packet-360.jpg",
+   "bytes": 40717,
+   "sha256": "24ff4af06c7a626c2f8876b674931f77a51584443936bae0c65f37e019cae714",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/pedagogy-packet-768.jpg",
+   "bytes": 83860,
+   "sha256": "a62a6401deaa2355bd28cb97904f87fc89296be12d9cc117be287f2cbf05a796",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/privacy-dialog-top-360-final.jpg",
+   "bytes": 50901,
+   "sha256": "b06b976e62f0fadf2d667fc7cf1a014cab5c92422c4ef78c5cfd87d6b085e328",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/privacy-dialog-top-390-final.jpg",
+   "bytes": 58458,
+   "sha256": "4c66786cea49738e40bf20c9bf1410d9892245e34b7035596db6a03a8f33144f",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/privacy-notice-dialog-390-corrected.jpg",
+   "bytes": 59595,
+   "sha256": "7377cdbbb57785f4488648d688f18a478e95afdd0723d9f5ecf58372e0cb99fe",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/registration-390-initial.jpg",
+   "bytes": 45878,
+   "sha256": "b9251fc914ee05f15463254f2fdc18ad50dac077906c5c44bd06dc2c467cc85f",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/staff-family-route-mfa-360-final.jpg",
+   "bytes": 39183,
+   "sha256": "e4a9d5e89cb3b4edc8233fdf0e93a0fa1b3ffa6facb6576731de14cf836c9974",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/staff-mfa-enrolled-and-disable-blocked-1440-final.jpg",
+   "bytes": 99990,
+   "sha256": "752526463c465a01ceca0b2307756736674a3b356953699b08a62de4cfee10b8",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/staff-recovery-regeneration-fictional-result-390-final.jpg",
+   "bytes": 42817,
+   "sha256": "ca7eea5e54188884a53c5a9c8d987700313bce942eb0a448bb4fa476686982dd",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/staff-recovery-regeneration-requires-fresh-mfa-390-final.jpg",
+   "bytes": 42115,
+   "sha256": "f72b28bec079a3b16b143925cf2fa8dfb249a762606c692b5fd776bed09db9eb",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/staff-self-deletion-denied-360-final.jpg",
+   "bytes": 33947,
+   "sha256": "9418c7d8371f58ba4cf78c451d636fdb9d245a836b1c8991e2005b67c98beeb9",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/superadmin-no-mfa-768-final.jpg",
+   "bytes": 45284,
+   "sha256": "450e1cbce592add676b3d6614f3d353ddd56c2a0d87b1072e71de9ec88675a11",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/superadmin-no-mfa-768.jpg",
+   "bytes": 35695,
+   "sha256": "c0de3592dab3152639d080a37f3f79d8e5043111479780066f5fa79458f9f876",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/superadmin-pedagogy-denied-768-final.jpg",
+   "bytes": 43825,
+   "sha256": "d12b3271267b89e3268fa9b8f14aa5958718be1eaeaf68802bf7bc0f84281eda",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/superadmin-pedagogy-denied-768.jpg",
+   "bytes": 30288,
+   "sha256": "b1c68bbc40aea86550389adb59160524962958640d43faf03cb6113c98c60bcf",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/update-dirty-360.jpg",
+   "bytes": 45385,
+   "sha256": "2e2e8c4d9606f7ca70026e753ebded4be2c88cd93b3b0c6a2ada9321e4079d47",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/screenshots/verification-expired-390.jpg",
+   "bytes": 32937,
+   "sha256": "d7ef26a9bc43304494ad5178ab43e8c3bd4e4e4934c236608d8ee5dabcb98045",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/scripts/cross_grain_review.cjs",
+   "bytes": 1946,
+   "sha256": "3321eb7197d8bafdc19485720747dfdd4883fa9534d4ca9f032d50bcc5a75968",
+   "committed": true,
+   "kind": "data_or_text"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/scripts/independent_invitation_review.cjs",
+   "bytes": 3252,
+   "sha256": "6ea722857aa891dadd9cc8e259199dfc716ff6cad5eb15ae694fd95217cbf789",
+   "committed": true,
+   "kind": "data_or_text"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/scripts/independent_model_review.cjs",
+   "bytes": 7582,
+   "sha256": "331028a02d95bf68d1ca74b848dafd2a78d9b2446eb30255a8509e719ccdf614",
+   "committed": true,
+   "kind": "data_or_text"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/scripts/independent_observation_review.cjs",
+   "bytes": 1742,
+   "sha256": "6a533a957d4c46f2b5414349c56604f54f0c98d1ffdba1821394165aada378b8",
+   "committed": true,
+   "kind": "data_or_text"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/scripts/independent_preservation_review.py",
+   "bytes": 1965,
+   "sha256": "218c480bfb78ed14d435e0321ef2ba376336eb6b0df8fb9139cc382900f4a38b",
+   "committed": true,
+   "kind": "data_or_text"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/scripts/independent_release_review.cjs",
+   "bytes": 3586,
+   "sha256": "78ee53e041de471a1f0c34f59462ad3a8ce8aa3193d82887eef5c39c5f4c5979",
+   "committed": true,
+   "kind": "data_or_text"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/codex/scripts/independent_slot_review.cjs",
+   "bytes": 2503,
+   "sha256": "3ac0cf18666ce57c08479aeac3d36b2fb66eb3c84c5f2f4dc3295668a7f0a62a",
+   "committed": true,
+   "kind": "data_or_text"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/downloads/teka-agregats-fictifs_rel-2026-S43-v1_GS_cohorte-2026-10_8-semaines.csv",
+   "bytes": 1892,
+   "sha256": "6066cbb20c251a1b76d8b28f7c023f898fe7f0b4dfbd59876f9abd1a68889c4a",
+   "committed": true,
+   "kind": "data_or_text"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/model-check.json",
+   "bytes": 15208,
+   "sha256": "1bb291a79e0d6b07e14a872abf7ddbfd672eaae486726b2c822202becfa58a1a",
+   "committed": true,
+   "kind": "data_or_text"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/print/gs-petit-jardinier.pdf",
+   "bytes": 284958,
+   "sha256": "8a231822b8b3687d397012a5e338c7777c626bea21219d51511c88331d76ffca",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/print/gs-petit-jardinier_pdf-raster-1.png",
+   "bytes": 84113,
+   "sha256": "cc1face17babe34aeeff8f8d194217c2102baf695ac65398f2d18862f43e87d2",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/print/gs-petit-jardinier_print-media_794x1123_full.png",
+   "bytes": 157419,
+   "sha256": "72f36ed36bbcfc0f676c0d7c77dc746a43a69d6a6dea8cf69c768e316c3283a7",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/print/ps-trois-cubes.pdf",
+   "bytes": 281481,
+   "sha256": "278aeec085bf88d405f480e9276726818cf44c53751096c1b16183f53733ea16",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/print/ps-trois-cubes_pdf-raster-1.png",
+   "bytes": 85668,
+   "sha256": "6206ff4e989106db371e24f73da3d2c693db0fac212bcd4e645ed980f905cc4e",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/print/ps-trois-cubes_print-media_794x1123_full.png",
+   "bytes": 158372,
+   "sha256": "dbc70899cca88c7f002af2342493b6b54ecb3dd80110dc09121f57c1a69f53a9",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/qa-results.json",
+   "bytes": 108586,
+   "sha256": "51d2c52338a5adde7f51d80847744b424277ffddf7589ef708f537bf9a668317",
+   "committed": true,
+   "kind": "data_or_text"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/screens-full/A01-dashboard_390x844_full.png",
+   "bytes": 336674,
+   "sha256": "c40e7dfc499834068a8018ff337424912fbd089c05b81d19b45ffcdc5d8a0257",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/screens-full/A02-profiles_390x844_full.png",
+   "bytes": 150969,
+   "sha256": "c9ead8657a23cbda89176192649b1bc6fa8e82067d8650d7c4b6838d84fb7a91",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/screens-full/A03-lesson-overview_390x844_full.png",
+   "bytes": 286455,
+   "sha256": "d7a9e69ee133a44fefdd9efc90a64dfa8a0336f774e10afcf327ff0a972261b2",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/screens-full/A04-lesson-active_390x844_full.png",
+   "bytes": 197271,
+   "sha256": "6dcbba5ca3197c096e6f4d2f00eae08dfd2f25ebd077e0341678552a4f4b9c78",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/screens-full/A05-completion-observation_390x844_full.png",
+   "bytes": 134947,
+   "sha256": "55c9f03bdadbbc03d988622339c516bc7fa7b533cab2e7a63aa6175a0587a47d",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/screens-full/A06-calendar_390x844_full.png",
+   "bytes": 149697,
+   "sha256": "d3464692946f31458b9d77d5370e25153c6a78b1f9daa56d37f2be123a0eeb74",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/screens-full/A07-annual-programme_390x844_full.png",
+   "bytes": 274402,
+   "sha256": "4e85ca09e55eedec6d24f5323809f459f89da341efa9e3a65367605df4b159b2",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/screens-full/A08-competency-progress_390x844_full.png",
+   "bytes": 294434,
+   "sha256": "0925ba537de19245cba0a8b7e46c0fe105682584eb08630494094b694d419c1c",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/screens-full/A09-resource-library_390x844_full.png",
+   "bytes": 522521,
+   "sha256": "093e00c1cd41c459e095f1e646063dd334094d015287b06c36b1699a2ef27782",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/screens-full/A10-admin-monthly-approval_390x844_full.png",
+   "bytes": 153840,
+   "sha256": "ac109af2faaaff6171c8f2fc392a229f89afc231d554cb93c4e3ef1bd7601dbb",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/screens-full/A11-a4-printable_390x844_full.png",
+   "bytes": 95653,
+   "sha256": "a099e03bb6005fbbfcc91d620ddb6c9ac32ec9c2d49e8d5c06227fd06bfca522",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/screens/A01-dashboard_1440x900.png",
+   "bytes": 308792,
+   "sha256": "1bce69672ddf7d915cebcde6fea31080c05b588ffd8364463d43927f7cc01a48",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/screens/A01-dashboard_360x800.png",
+   "bytes": 67338,
+   "sha256": "0c36dbe67dfbc25094a1d419b72bf835c6b8214cbb5186c55cb42ebd13ca5464",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/screens/A01-dashboard_390x844.png",
+   "bytes": 133107,
+   "sha256": "94c6ab025b870205622e60b68191d2d0fa276b3c6e78b06c03495bb99f60d79d",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/screens/A01-dashboard_768x1024.png",
+   "bytes": 265355,
+   "sha256": "2b6e468edc6bbaaf08b579faef7e535dfa3ae0555870ffe228f597b5278d3b85",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/screens/A02-profiles_1440x900.png",
+   "bytes": 140789,
+   "sha256": "51f9ec098f6bec7aa5ac483c1703226aa3808e4552ddc56c70d426446cecaedc",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/screens/A02-profiles_360x800.png",
+   "bytes": 65931,
+   "sha256": "1b66386f890ae6bd25154650eee21957a4aa9fe5088375bceb53035b767041bf",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/screens/A02-profiles_390x844.png",
+   "bytes": 78256,
+   "sha256": "812de20556c8006e043a8e92a0b6f344de8e32a2cbda82c9df63cba65e83685f",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/screens/A02-profiles_768x1024.png",
+   "bytes": 149108,
+   "sha256": "64e6e7593af121e5f0472fabdffb47ed1ce0deb06c3ab702859fb90af7c62e27",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/screens/A03-lesson-overview_1440x900.png",
+   "bytes": 159833,
+   "sha256": "cca41bbb9c0f01b3aa071dce860a9322dc36730e8974f7de20e34bcd15a92790",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/screens/A03-lesson-overview_360x800.png",
+   "bytes": 68157,
+   "sha256": "9a3e2990853873cd5673c51f1b09ac69476160dff9f833fa0562ef8ede59f458",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/screens/A03-lesson-overview_390x844.png",
+   "bytes": 81007,
+   "sha256": "3023ee490f99a90b4a41358e0d2af91a8872e2e8a5c30b2f32cf4550bdb31e08",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/screens/A03-lesson-overview_768x1024.png",
+   "bytes": 119186,
+   "sha256": "0e1151c07360c924e582c4c9b3da3bfe6312dcfd2b82e9265d28499f9adf5348",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/screens/A04-lesson-active_1440x900.png",
+   "bytes": 261428,
+   "sha256": "2cc8c56a6918233fd529645d58d7e2904211b5ba497b5b8f359b9b4ffd6a4ed6",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/screens/A04-lesson-active_360x800.png",
+   "bytes": 63595,
+   "sha256": "c910a8181e88ab733ae3de332a2d53f913127d81431d9bb9f13a622e4b7792d8",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/screens/A04-lesson-active_390x844.png",
+   "bytes": 69265,
+   "sha256": "92c1ea35a6b905045b4ec822b8a200782da4b993a4670756ba6f8f2a9b52ec4a",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/screens/A04-lesson-active_768x1024.png",
+   "bytes": 115481,
+   "sha256": "8b90e633851276804749059c3007a52472b332d0d97868a0af86587a6b75bda3",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/screens/A05-completion-observation_1440x900.png",
+   "bytes": 115625,
+   "sha256": "1f0dd16d31957ab7bc737cb8dd8c9122408559e952c17bac3124a202110bc6ac",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/screens/A05-completion-observation_360x800.png",
+   "bytes": 62055,
+   "sha256": "70125704ade135bc1dcc3437088fd82b12482c2a7347e02578417adf45c95d73",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/screens/A05-completion-observation_390x844.png",
+   "bytes": 67897,
+   "sha256": "b9cd2d40d231d9d61e43d7d70e583fbc92f0216c12f87c36dac65a5a9a387b77",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/screens/A05-completion-observation_768x1024.png",
+   "bytes": 111525,
+   "sha256": "fb43a13105469337f6ac5464fbf8ba1e959b3d9f7ae75a6116d41be1aa7e0e19",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/screens/A06-calendar_1440x900.png",
+   "bytes": 166397,
+   "sha256": "e4c54969151b5372073cfac74be8c02c119447f0421f00840debd8d2c02ee45a",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/screens/A06-calendar_360x800.png",
+   "bytes": 63430,
+   "sha256": "27e20a2b4eb59712c47379a745fd07c0fa9f4a2cad084b6a185a7d6f11390d42",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/screens/A06-calendar_390x844.png",
+   "bytes": 71353,
+   "sha256": "3b70261f5191a9a926df426b5d2f023e9dd5048a40141aad7b93e7619854c426",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/screens/A06-calendar_768x1024.png",
+   "bytes": 111249,
+   "sha256": "fc955dfa4386974447805fe2c4e7fef7c63d0fbd8c36a5aca770f6c23e1fefca",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/screens/A07-annual-programme_1440x900.png",
+   "bytes": 150403,
+   "sha256": "b72619bc7ad7cdf52f808aa9fd12bcf5222c27273f9becbbbff1785459fc9a73",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/screens/A07-annual-programme_360x800.png",
+   "bytes": 69269,
+   "sha256": "5aa3d429531410fce7a58280b79f91920b570cd76cd4a9bd893577d91824ba25",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/screens/A07-annual-programme_390x844.png",
+   "bytes": 79123,
+   "sha256": "33baf671882c6015ea8329145cbe356c246e8ed8829587856e76833c047b45d8",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/screens/A07-annual-programme_768x1024.png",
+   "bytes": 140558,
+   "sha256": "24691a771831009c041cfecfa128a6d4fa405ed1f79565ec12eb4376b5dae42a",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/screens/A08-competency-progress_1440x900.png",
+   "bytes": 156108,
+   "sha256": "6549618202e57e66fd08cdd3465617b1e5731f4be80772b9003bdad18f5ae5c1",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/screens/A08-competency-progress_360x800.png",
+   "bytes": 64603,
+   "sha256": "7bb8baa8f1e517fe52c43a2c3bf11ec464dd39dcaac16086902c27bc743535b8",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/screens/A08-competency-progress_390x844.png",
+   "bytes": 75636,
+   "sha256": "a7fa6e24d652f161724062a93fa0b856b80168e6bc0ed7c43e0ca441521965d8",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/screens/A08-competency-progress_768x1024.png",
+   "bytes": 125916,
+   "sha256": "dbc85482b9f31d5c2be0d26f33086c49d10e0ca59fe1154cec0f0870dea3f9a7",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/screens/A09-resource-library_1440x900.png",
+   "bytes": 303358,
+   "sha256": "218ee6af78c4d742adc99e9cd87a28c8046a6dd8a43f257f9f63b9a93a11c8fc",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/screens/A09-resource-library_360x800.png",
+   "bytes": 58888,
+   "sha256": "f46536a00372cafbb310a802d8c761815308b233d3d2025286fd1b13f4ed8894",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/screens/A09-resource-library_390x844.png",
+   "bytes": 72296,
+   "sha256": "ac9af857c6996b84453003381ff09601eff5ff3c2387ffaf01a9527c5c5c1bc4",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/screens/A09-resource-library_768x1024.png",
+   "bytes": 353947,
+   "sha256": "e578295ef64ffa4bdeea5f76402d0eb3b1585ccea4170484709039ac8bed540c",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/screens/A10-admin-monthly-approval_1440x900.png",
+   "bytes": 155882,
+   "sha256": "7ce087a9e1cfa0cbed16469a05288335376817eea917efc5f59ab8be9df95cd7",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/screens/A10-admin-monthly-approval_360x800.png",
+   "bytes": 63595,
+   "sha256": "648e4cd58f665b24ea4b627f98c4c7ff10db02995d7768c4904b0d9213b3da33",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/screens/A10-admin-monthly-approval_390x844.png",
+   "bytes": 69126,
+   "sha256": "fa9506a86eca386bc63aa1ae502041b04410820de6e3becf6509237259f61655",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/screens/A10-admin-monthly-approval_768x1024.png",
+   "bytes": 142119,
+   "sha256": "141932ed930705f80970b277f37aa630e44a9baf4566c8e8f73b933af33e186c",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/screens/A11-a4-printable_1440x900.png",
+   "bytes": 163245,
+   "sha256": "9e6c541e7b99479955ff896ef0998ba1d409d0e384dd9bdcd327b17213fc36cd",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/screens/A11-a4-printable_360x800.png",
+   "bytes": 71269,
+   "sha256": "36bac146274cc5871ae77d1a9630ea9c490df0303d027724fbe60f67d19b132a",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/screens/A11-a4-printable_390x844.png",
+   "bytes": 82927,
+   "sha256": "640a99193d789563526d49ec5e9e39faf00d4db5937fc35e622015bf7d9a2067",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/screens/A11-a4-printable_768x1024.png",
+   "bytes": 141307,
+   "sha256": "bd66f1bb14a003fa651c0862423021a17c8855568a16fd550aefe3b8048b7332",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/screens/B01-dashboard_1440x900.png",
+   "bytes": 504504,
+   "sha256": "a5a07afa24b4df25ad1294a373c6a373e1c9be1750a3c95680cfab2c0aa995f7",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/screens/B01-dashboard_360x800.png",
+   "bytes": 54050,
+   "sha256": "0550cd4d1cf0c504d4a8333ff645748751397d3e55590c750da352abfb335672",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/screens/B01-dashboard_390x844.png",
+   "bytes": 57341,
+   "sha256": "8ce7c2c7f33b4fa13b914edba2555851bfa17016500956f221869cdd22210082",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/screens/B01-dashboard_768x1024.png",
+   "bytes": 98969,
+   "sha256": "dd74bf387daa254c4378e8ce6ab73ef7ec61a464620fac63de4a368728785b0f",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/screens/B02-lesson-overview_1440x900.png",
+   "bytes": 111541,
+   "sha256": "662ec384b79714aca98fe4411a7e1bbe54f38c6f8ae60745330c2d9cac7fb63d",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/screens/B02-lesson-overview_360x800.png",
+   "bytes": 57286,
+   "sha256": "90c081e492e32beb0abd927a968e8e165ddbde032a862d560ee2763b31b8d042",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/screens/B02-lesson-overview_390x844.png",
+   "bytes": 56847,
+   "sha256": "8ebbe9b4077b8472944fbb5ec1daa14a193b26580e4c2c44d12ba1f9e6a10a5e",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/screens/B02-lesson-overview_768x1024.png",
+   "bytes": 106419,
+   "sha256": "88198b15823ebf87841a4faefa3834d5d9f032128b0ad7c0d389eea6d20649c1",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/screens/B03-lesson-active_1440x900.png",
+   "bytes": 165063,
+   "sha256": "fea510d321f9995eafebb24d8a1989f6b1d0b0d7d2385215185e066efe71c76c",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/screens/B03-lesson-active_360x800.png",
+   "bytes": 71940,
+   "sha256": "4dc7481a1c7ffb818bbb71e10a4492bf407950acc0485e9b272566946cbb7c85",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/screens/B03-lesson-active_390x844.png",
+   "bytes": 96180,
+   "sha256": "37c4b613f0bfd12e4463d935b8b015cacee1fb27c5a778a51d183bfe1a62eb05",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/screens/B03-lesson-active_768x1024.png",
+   "bytes": 128153,
+   "sha256": "954fc0de594d405147a223daa40d72b2c11e1cfb2d6b25868a1a7ba8aee4bcc5",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/states/F-dashboard-gs_1440x900.png",
+   "bytes": 320400,
+   "sha256": "830efe211f3814151be85e3f9496deab894f139f42cef8286c87af1d7a1ac750",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/states/F-dashboard-gs_360x800.png",
+   "bytes": 65393,
+   "sha256": "e1ba25204face8831df2f340373fab2dd9878b69d1456ba09afad2f22040be20",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/states/F-dashboard-gs_390x844.png",
+   "bytes": 125836,
+   "sha256": "614fe40d7ef5028f97219d8ef14033c6852e201bdd0c507d99cd24f74cfc36e3",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/states/F-dashboard-gs_768x1024.png",
+   "bytes": 248399,
+   "sha256": "758c0d439ef4d1f2eb87aba4e8734d12285eb55343912ce98d36d61c845dd247",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/states/S00-prototype-hub_1440x900.png",
+   "bytes": 133965,
+   "sha256": "642ab83528432468d04b68c46b90621bf2b4cbb4858455ebe757adaaec4df40b",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/states/S00-prototype-hub_1440x900_full.png",
+   "bytes": 398224,
+   "sha256": "630061dc501b93cb1efb14ea594bd3c1db1da3e32821f52a408971210c07e514",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/states/S01-active-step2_1440x900.png",
+   "bytes": 262185,
+   "sha256": "9f42dd551f72154113fa551936f6f5b017d70fbec0b0e39fe03b7a1ad99242b0",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/states/S02-observation-validation-error_1440x900.png",
+   "bytes": 115345,
+   "sha256": "0a851fffb8bb64f2b2acc506aa01f6c13ae0834f1d5386634f79a94bb9f1e327",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/states/S03-summary_1440x900.png",
+   "bytes": 139340,
+   "sha256": "d48b259b8533dc86634de5f2545dfa4fed130f9acfe2fa1dee48a4bcf4458dff",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/states/S04-paused-after-reload_1440x900.png",
+   "bytes": 78292,
+   "sha256": "2395d9be8c1596cf5bb1218860a981da5e5acb81fbf4a7f9a9641fbf84e9500e",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/states/S05-screen-away_1440x900.png",
+   "bytes": 363355,
+   "sha256": "aee4d39f1f7dfc3b7c0908419f0529bec5f4585f3ad121a826abfb43334a913c",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/states/S06-calendar-earlier-lesson-gs_1440x900.png",
+   "bytes": 165103,
+   "sha256": "0fed2b0b175a15dd21a9050dba205dfebc47ab8388ca1567194c2ee6ead1b55b",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/states/S07-catchup-summary_1440x900.png",
+   "bytes": 144338,
+   "sha256": "93be8a74a22e9017cb9f61908ac09d3e173e8f625241343fb95016471eba1c8e",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/states/S08-one-session-per-day-dialog_1440x900.png",
+   "bytes": 186055,
+   "sha256": "58ddfc2e9053283f08c329e94625dfd4f5dab14a14afec19219c9abf7775adcb",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/states/S09-calendar-2026-12-23_1440x900.png",
+   "bytes": 174933,
+   "sha256": "69c1a26bf3a8ac2db7e6b6c7b123aa1c8de88bea7207768b8c70306daba3bbd3",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/states/S09-calendar-2026-12-25_1440x900.png",
+   "bytes": 153792,
+   "sha256": "6d7a706a19a8028f79c7f64d568b454b7bd1cf373e8029d4c460c337d0fae4af",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/states/S09-calendar-2027-01-16_1440x900.png",
+   "bytes": 163472,
+   "sha256": "5e0a6843d25951d7adb612e6e35c2b5083ffd8c7c49e143cd7c8efda814d52fa",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/states/S10-progress-gs-empty_390x844.png",
+   "bytes": 75922,
+   "sha256": "a54cf600856515d4cd382b70d762e2a8ee47bef9a1030860ba916ab0a594b3ef",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/states/S11-spontaneous-validation_390x844.png",
+   "bytes": 71594,
+   "sha256": "519801c4f65ebbb14a0cefd2eaf0e99a98d0366b3fcf146e9f0b4e3c3112b402",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/states/S12-context-limited-objective_390x844.png",
+   "bytes": 72950,
+   "sha256": "56d84f5d32774b309a536679d41e189b7789836ef5ed3e62959dfef40f0a16ef",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/states/S13-admin-correction-validation_1440x900.png",
+   "bytes": 128096,
+   "sha256": "3d95a0e957331f4b3f8865095b53ce53cc0642a9438c363e015589b2105ccfbd",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/states/S14-admin-accepted_1440x900.png",
+   "bytes": 141115,
+   "sha256": "62edf38cd69b08bd196bf00f4b460dc920f78c14b9516b22ccca0852e8bcfb8f",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/states/S15-admin-revision-invalidated_1440x900.png",
+   "bytes": 119005,
+   "sha256": "52abcd7c9f250072689c8f39148ee77945cb18dcc59a0fbf3592a7e9196dca98",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/states/S16-admin-revision-compare_1440x900.png",
+   "bytes": 119572,
+   "sha256": "ed525e560d98ae63b027a52075bafbd88063aaecc1aa0afbfbe32c6ba3f46a77",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/states/S17-long-french-dashboard_360x800.png",
+   "bytes": 84497,
+   "sha256": "1b1988802c2ac18141ca4b55b0c07e8df8dd2e68f0c48c48e9caed9f0c27653c",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/states/S18-loading-dashboard_390x844.png",
+   "bytes": 32117,
+   "sha256": "dac7fd7ee9587ac75fbdd6290ed2ca614ae4b149414c9bfd7cde580627a6725d",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/states/S19-error-dashboard_390x844.png",
+   "bytes": 43010,
+   "sha256": "7a2b6871eeca969239ae38acfed2149a611315d8942f1e02584556eb582b70bc",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/states/S20-empty-approved-lessons_390x844.png",
+   "bytes": 62597,
+   "sha256": "c9a88e85ef71202c79c8e40884130ae712038a15b628488a0ffab0619fcdb5b8",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/states/S21-empty-search_390x844.png",
+   "bytes": 61396,
+   "sha256": "47aa3b5b339a6994d387a0938548f9b6285a6bcbcb04f7e7fd8d6b7b356f01d2",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/states/S22-long-french-overview_360x800.png",
+   "bytes": 84549,
+   "sha256": "c542036b75ccfe0a708d43cbb0d1a6656a50c0839d7ace9324c35dbcf56520e7",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/states/S23-programme-objectives-filter_1440x900.png",
+   "bytes": 162200,
+   "sha256": "f94f0b0c670950b48fc81149f77c573edbfbf8c74b3141e9f6fc4c6b45da80b8",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/states/S24-calendar-december-break_390x844.png",
+   "bytes": 72135,
+   "sha256": "2e3803f30af99d05850131f735e51abb452f64a42379540f0f0ce66b3e566b67",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/states/S25-gs-dashboard_1440x900.png",
+   "bytes": 320400,
+   "sha256": "830efe211f3814151be85e3f9496deab894f139f42cef8286c87af1d7a1ac750",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/states/S26-library-audio-future_1440x900.png",
+   "bytes": 103317,
+   "sha256": "332d2dac789be24ebc8650d7ed0fe31e6eb55258ed1a5c7784c54986b0e5c0c3",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/states/S27-keyboard-focus-visible_1440x900.png",
+   "bytes": 310558,
+   "sha256": "f0cc98ee443636fbde8f807070ea3dc923671ba9c55722ea5145c9fe488ff525",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/states/S28-layout_640css_dpr2_zoom_equivalent-A01-dashboard_640x720.png",
+   "bytes": 501044,
+   "sha256": "0807dbb7fac0544050d6c0526d36f0d56e49bb1582e5019293a3274aa5b4056e",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/states/S28-layout_640css_dpr2_zoom_equivalent-A04-lesson-active_640x720.png",
+   "bytes": 170779,
+   "sha256": "1ce320f5d5dac6507b1d766ea68e8c9518d24d6604bbce4ae664f356f3201daf",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/states/S28-layout_640css_dpr2_zoom_equivalent-A06-calendar_640x720.png",
+   "bytes": 183439,
+   "sha256": "ec2eb4aa3bbbeeb94bef8955f67628858c3cdc54312a0e724bea3ddcee5117d2",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/states/S28-reflow_320css-A01-dashboard_320x720.png",
+   "bytes": 60702,
+   "sha256": "4b7cb4b324bc2edab12699f6bc1c5c07e0bc8dcfd68a42cc4dc83b0ea00cf3fd",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/states/S28-reflow_320css-A04-lesson-active_320x720.png",
+   "bytes": 50880,
+   "sha256": "038ab6bd01343400763741e654d95c254558f425e71aa4fc3dec1cbb71a808b1",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/states/S28-reflow_320css-A06-calendar_320x720.png",
+   "bytes": 57601,
+   "sha256": "52f6289d93bb2b3ee07b70073acc15c64c54e8cd1fb6a2e01607bbef2ccb772f",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/states/S29-completion-short_390x844.png",
+   "bytes": 67897,
+   "sha256": "b9cd2d40d231d9d61e43d7d70e583fbc92f0216c12f87c36dac65a5a9a387b77",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/states/S29-completion-short_390x844_full.png",
+   "bytes": 134947,
+   "sha256": "55c9f03bdadbbc03d988622339c516bc7fa7b533cab2e7a63aa6175a0587a47d",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/states/S30-evar-selector-gs_390x844.png",
+   "bytes": 65776,
+   "sha256": "515a1253c3f5857ee13a44b5250eab51a74a1537f11209efc6bc8d619c5b75b8",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/phase2-regression/states/S31-evar-programme-gs_390x844.png",
+   "bytes": 80237,
+   "sha256": "aeabf99ea2f7e51f343b38cbaf58387942b52c88ef6a0e0be1b3e6048c1ad6a3",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/qa-results.json",
+   "bytes": 124858,
+   "sha256": "ad8191bf96ae1a1f521b7efca4b66d312873f85e5e3cacf133f07b71d1a30079",
+   "committed": true,
+   "kind": "data_or_text"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens-full/V01-public-landing_390x844_full.png",
+   "bytes": 341171,
+   "sha256": "d1414f39ac3c97aa7fcbc63ae74109ba6bb2c4935d9779ed73718dbc86f9e6a5",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens-full/V02-registration_390x844_full.png",
+   "bytes": 106311,
+   "sha256": "ed92a353e9e94d245ebb3aa72f3d8431ead10b12f382d8c193bfb87c3c2d4ca5",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens-full/V03-email-verification_390x844_full.png",
+   "bytes": 56370,
+   "sha256": "8982388afa3aa3b2c0326a1083af26bce6bfbea7920b1a5d89073a6acac157c2",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens-full/V04-login-recovery_390x844_full.png",
+   "bytes": 66027,
+   "sha256": "0b3fffbade29c717ef24f698c01bf3bc3538d20a3a1ce2cf139e8a4fc085b117",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens-full/V05-household-onboarding_390x844_full.png",
+   "bytes": 62656,
+   "sha256": "c4b53f1e1768ace1e4f5e829181d3b56445298471a41aa2c36e50b3db03ab7ad",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens-full/V06-add-edit-child_390x844_full.png",
+   "bytes": 150615,
+   "sha256": "d5cd1f6763a2f17d1660e2f01aaa96eeadbb6bca1c511be4ea2120632820fb6b",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens-full/V07-same-level-siblings_390x844_full.png",
+   "bytes": 100255,
+   "sha256": "da617bbc8f8ff52d43fd6fa2fda92b15ae40fd81ab7a282f8d4a0d48243b3291",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens-full/V08-individual-progress_390x844_full.png",
+   "bytes": 422867,
+   "sha256": "0ddb8af4d2f1e09afc29f7f7c62d52c29ad462652b72dae5b296dca4f3bbb836",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens-full/V09-parent-account-settings_390x844_full.png",
+   "bytes": 253115,
+   "sha256": "b4e1542b55f779dbe82874be2451c6982eea8cf3ff91231d1320271b7b814893",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens-full/V10-caregiver-invitations_390x844_full.png",
+   "bytes": 180974,
+   "sha256": "f49ce4c361c3c739f88279c2cffd7b54242eadd6207ab0d687e87b9b9874ae45",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens-full/V11-superadmin-dashboard_390x844_full.png",
+   "bytes": 274391,
+   "sha256": "00ff7b2086e63f863e70d07f30a4ff8e5ecbec7a924f6c81cc0be1587edd0dac",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens-full/V12-users-list_390x844_full.png",
+   "bytes": 165207,
+   "sha256": "9f98bc432d7058a6552371e69718a4c6e0f7d4e340386a33d2d40539c598ef9d",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens-full/V13-user-detail-status_390x844_full.png",
+   "bytes": 190631,
+   "sha256": "40f0c91a5ee4361af4e6229506268ccfd7f4ff4a7ecbddc349fcc2a9e1bb24c4",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens-full/V14-household-overview_390x844_full.png",
+   "bytes": 204342,
+   "sha256": "acc00bbbb6b33497f28694e9ba1bfa2ad6a8f62f5932e8fcf312c282949b919a",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens-full/V15-global-analytics_390x844_full.png",
+   "bytes": 393156,
+   "sha256": "163789fadf8cd614c60b3d87a56b05c6052048f3795f96c7ef3c49a9987b2c69",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens-full/V16-audit-security_390x844_full.png",
+   "bytes": 172367,
+   "sha256": "782b6c94385296497e1b5b61f3ca9eb48f2aed3f1cf34dca23f7b410b6668314",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens-full/V17-platform-configuration_390x844_full.png",
+   "bytes": 371758,
+   "sha256": "865370e2cea5c768a5e7d664901837de9807be1e83752656e8dac1ac878e82fd",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens-full/V18-pedagogical-administration_390x844_full.png",
+   "bytes": 261281,
+   "sha256": "f5678b5d3b5679cb00970dbc7d4995bb9b1891e8ae1e92206aceacf2ac0ea97b",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens/V01-public-landing_1440x900.png",
+   "bytes": 447299,
+   "sha256": "94cf342e25557adb6b05d9d57d8d44f7a1915308080621a5a7cb426a57c06009",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens/V01-public-landing_360x800.png",
+   "bytes": 118768,
+   "sha256": "e70613f1de042c5d75aecc8e3c9eff46fede8ca1fd08bb65f0d95397bfea326a",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens/V01-public-landing_390x844.png",
+   "bytes": 168551,
+   "sha256": "30ef29995025934daac5fa486d309c3680182f4809a426e8bff07017d72fdfde",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens/V01-public-landing_768x1024.png",
+   "bytes": 270385,
+   "sha256": "1e203e3fd6821549cdce5e5f337feffaedf4b6ec82b665eec2a76b68cb471cfc",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens/V02-registration_1440x900.png",
+   "bytes": 97699,
+   "sha256": "a4c48d2c057e7559a93bd6a73ec204682f608a2069a287cd5ffade70eccc8956",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens/V02-registration_360x800.png",
+   "bytes": 58320,
+   "sha256": "e8febbabbd78030122149e2f9ed9b035916c590967150509e2660a6010327629",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens/V02-registration_390x844.png",
+   "bytes": 64970,
+   "sha256": "b33679896612208bba872eadce002501233b47072fc9ebb0c04e3df660ec8d4f",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens/V02-registration_768x1024.png",
+   "bytes": 103706,
+   "sha256": "9bcf4623388c48cf30f6b1661b5906e327c839867a2db7ddafaf6e3bde3e55af",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens/V03-email-verification_1440x900.png",
+   "bytes": 67018,
+   "sha256": "e5b666f55b51f876a53cba180a0ded8b1d79e48958108b13ecea4e0862e92ee3",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens/V03-email-verification_360x800.png",
+   "bytes": 52752,
+   "sha256": "749f6d7a3e79f9d7387f9ef8001e6f4ac0f3aed358555449d89ae7ed64d434e1",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens/V03-email-verification_390x844.png",
+   "bytes": 53626,
+   "sha256": "00e7824f37231cba271f6df508aea68fa22ddaabefb6564523a3ca42f4218f47",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens/V03-email-verification_768x1024.png",
+   "bytes": 56313,
+   "sha256": "8dee31f405e18161cb77bab410048fa949ad573ca1fd0c9fb1a55fc3accc007c",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens/V04-login-recovery_1440x900.png",
+   "bytes": 77230,
+   "sha256": "8b5f50a58f0e95bcf546784b7d1e1d863909e571c4647b573b0b4e6467792e31",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens/V04-login-recovery_360x800.png",
+   "bytes": 53337,
+   "sha256": "06d4215cc17a92158696b56f325d77eb4adf5cca1266269656a6573b74d9bf78",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens/V04-login-recovery_390x844.png",
+   "bytes": 53271,
+   "sha256": "06a84ce1f9c705103ce3ab98c3e2ffa68d61b0fea089a52c47a0eda718007990",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens/V04-login-recovery_768x1024.png",
+   "bytes": 66845,
+   "sha256": "47cc27e8428937055ac89adddbbfac3682328625189ced03ec3a20809f1ac9be",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens/V05-household-onboarding_1440x900.png",
+   "bytes": 95520,
+   "sha256": "bfb9202819a46124688f14a8934c00ddc560cfe7c06de2ee06f3f9d4c2445a0d",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens/V05-household-onboarding_360x800.png",
+   "bytes": 59731,
+   "sha256": "93f090c44b928b68126e06eafab9d93617333bbbdde4e4fe84c0bd6511ab1e43",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens/V05-household-onboarding_390x844.png",
+   "bytes": 62276,
+   "sha256": "f002664a2081be14e21e4d35879db3eba1357ef14e1b1999a357834920eeb5a5",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens/V05-household-onboarding_768x1024.png",
+   "bytes": 69475,
+   "sha256": "ac7f4eecd1aa844f00813fe359e131e8bcd7821be0897450c7c945682b57ee3f",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens/V06-add-edit-child_1440x900.png",
+   "bytes": 113231,
+   "sha256": "04de72a4c98ef1cca11fcb24e9661f7f6150225d0b1557a8e5971ab0bd023054",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens/V06-add-edit-child_360x800.png",
+   "bytes": 57736,
+   "sha256": "5aa42c161c81a634cbe384339c41d09fc57ebd0503433da55f99cd50cf466b8a",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens/V06-add-edit-child_390x844.png",
+   "bytes": 65126,
+   "sha256": "e954abb1802dd65f0fd8ed92115ebde956fe0ab4322c0599fb15ab47bec03600",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens/V06-add-edit-child_768x1024.png",
+   "bytes": 93454,
+   "sha256": "bf4933257fd52328a4c17f8cdd4244c249911a5d4ef5fc346705725076ef1eb9",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens/V07-same-level-siblings_1440x900.png",
+   "bytes": 157811,
+   "sha256": "9b31b04b1b965f3b0df9cf136959033af5343e8cc67bf07b80bedcb07de1450f",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens/V07-same-level-siblings_360x800.png",
+   "bytes": 59607,
+   "sha256": "bf7d1e5f54b91e1bd69fc7f4e24c371033926b42bb27bc34efc4c8e05b0dc206",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens/V07-same-level-siblings_390x844.png",
+   "bytes": 63854,
+   "sha256": "d22bedd5fbf4c83fea34b0c9c319c314de0c029b08a6bce3c80d5b34325c3f31",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens/V07-same-level-siblings_768x1024.png",
+   "bytes": 109425,
+   "sha256": "99d21dc8d23bc8b57b332ff94c005902fa6bb0a26a13abcbb51cfaee320ef6d8",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens/V08-individual-progress_1440x900.png",
+   "bytes": 130376,
+   "sha256": "f44ecee0f308705812625a2e405b6c77b8abe31ee6c7c0a381ca40d336c74a88",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens/V08-individual-progress_360x800.png",
+   "bytes": 52901,
+   "sha256": "e40e054be52403dde20662c97f8e0f28fda516c74a8cb37dbde5bf3f9c71a550",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens/V08-individual-progress_390x844.png",
+   "bytes": 65058,
+   "sha256": "b440dcce21e84bda3c0cd9a6240279280ecfab8637a0108401237772b8975956",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens/V08-individual-progress_768x1024.png",
+   "bytes": 101552,
+   "sha256": "f00cb8b0a7ef85634a22a1895d0b2d7d19c231c09c8a1b6c71efb712a58dc6ad",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens/V09-parent-account-settings_1440x900.png",
+   "bytes": 111209,
+   "sha256": "4aa42c2c010368a842957290127899441a5f2b91a64d1d1b9e8ba0199193e7b1",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens/V09-parent-account-settings_360x800.png",
+   "bytes": 51758,
+   "sha256": "7a5dfc85fa1c203c75b7fd690f03182422e5859d017691c66e88fc0f4a20b5f3",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens/V09-parent-account-settings_390x844.png",
+   "bytes": 56281,
+   "sha256": "1fbc4076fb1c6b50756569fc03e297a512fc94c6feaadfb0317976833e96c002",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens/V09-parent-account-settings_768x1024.png",
+   "bytes": 93025,
+   "sha256": "f91c87fdee2edd0aa42fafa708cf1a55f98df0a45e9289e9b3e8c82a6458ea26",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens/V10-caregiver-invitations_1440x900.png",
+   "bytes": 121088,
+   "sha256": "2d7f30ae8db083ec5eae5b904f000ba018daf8045b9c0b7c559eec06695cb57d",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens/V10-caregiver-invitations_360x800.png",
+   "bytes": 63568,
+   "sha256": "f92f804407a69b41788a1656a7e2ef52339d6aecf905cb78e0f1b8154369de0c",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens/V10-caregiver-invitations_390x844.png",
+   "bytes": 70321,
+   "sha256": "52e8d98ad02155212a4f12c07687411d26241010a422b34f1ea72349cf839e3b",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens/V10-caregiver-invitations_768x1024.png",
+   "bytes": 98273,
+   "sha256": "102f4c081c6a77e4dc3f89ed90c370d3d35371522b0b709472a1e2cf6f004007",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens/V11-superadmin-dashboard_1440x900.png",
+   "bytes": 173622,
+   "sha256": "ca23a0b7987b192714c71a29f7e8f2ae5c0ff8f2235df2c6d1518d7772bb4cbb",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens/V11-superadmin-dashboard_360x800.png",
+   "bytes": 72454,
+   "sha256": "ff55abff2bb4c19c077c2ae27b96c753f183f1300fe76a37ee7e998e80a2b581",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens/V11-superadmin-dashboard_390x844.png",
+   "bytes": 78057,
+   "sha256": "aa6dbc1c08e0af88a75dd738cc9a7b54662b957dd3a5fbd2330d69fb25c11046",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens/V11-superadmin-dashboard_768x1024.png",
+   "bytes": 139877,
+   "sha256": "b857f26ae4de0571b5725155c1fa396fe4d0b778c0f18418963628de92359d94",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens/V12-users-list_1440x900.png",
+   "bytes": 175648,
+   "sha256": "1d8a8c40b6d7e92875806a9a0f519a6217af52ab46982bf68428701e22bffb0a",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens/V12-users-list_360x800.png",
+   "bytes": 64130,
+   "sha256": "317a3d431d3a42a082055b1f2b30269a184a293093d350f1b0a3735b925beedb",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens/V12-users-list_390x844.png",
+   "bytes": 72526,
+   "sha256": "c44496662c096d7d2520b99cc4d93ebe9e64a3911c0194ed47ab21c06f90c95a",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens/V12-users-list_768x1024.png",
+   "bytes": 133537,
+   "sha256": "7940421c8545bf57dc7e9a235fccca36266281a64eee00ef29f9ce7434972f66",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens/V13-user-detail-status_1440x900.png",
+   "bytes": 214093,
+   "sha256": "0dde4cb4ac240be44e1f626845f0d9e07b9c5aaa827483bfc0eeefed8343b63f",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens/V13-user-detail-status_360x800.png",
+   "bytes": 54602,
+   "sha256": "2b96807b528363598c871783c1cfadb6e4119b29c2c305834fb2401390c08be0",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens/V13-user-detail-status_390x844.png",
+   "bytes": 56996,
+   "sha256": "b2d355be1d4a85dee3b40e32b2453d9048d936136d6e9ddc0c4b3f34141a9c96",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens/V13-user-detail-status_768x1024.png",
+   "bytes": 103298,
+   "sha256": "13869f783326887dc8b6100c4aa48ef6188800e8d013179f08eb6074fbe56bc4",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens/V14-household-overview_1440x900.png",
+   "bytes": 136523,
+   "sha256": "ee63d942eb1a5b4e18a308b6e5ba94aaa1355f61c1a3048d9b3eed6d824fd359",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens/V14-household-overview_360x800.png",
+   "bytes": 53376,
+   "sha256": "ca27b072b0c70d314202e3b2343752d9f1c79fe5c10ee2727b5e5dd0d72d1c7f",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens/V14-household-overview_390x844.png",
+   "bytes": 58400,
+   "sha256": "700c660f7f8e63879cac2baa913180bf63d9b29735016cc0ce7b7d47baf70f4c",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens/V14-household-overview_768x1024.png",
+   "bytes": 97567,
+   "sha256": "fe99ab64b210f377f7de214d1d4505b63856bb98d45105da27c0dd8b1f35d08d",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens/V15-global-analytics_1440x900.png",
+   "bytes": 210746,
+   "sha256": "cd6cc806fdd55f8e679ab1baa6b66f75dcbbc5cce2a7f1ac21cf63b16c53b0f3",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens/V15-global-analytics_360x800.png",
+   "bytes": 78097,
+   "sha256": "ed41dea59e49d279f60a76464e1e160c4e613a2c68f09190f5a3eb4f5d21372b",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens/V15-global-analytics_390x844.png",
+   "bytes": 86667,
+   "sha256": "cbf61793fc2f631e378126770fe122f5fe027c7f1faffa4a9b302d5439c369ae",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens/V15-global-analytics_768x1024.png",
+   "bytes": 160341,
+   "sha256": "544bcde0845f918f2de1de55d233e54e8dd247a14ca0720b2a8f7fc7a176067e",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens/V16-audit-security_1440x900.png",
+   "bytes": 182539,
+   "sha256": "3df86e595a775b7434d05695b6914d77b31d068ef1e4933fa7f74920502b4cf2",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens/V16-audit-security_360x800.png",
+   "bytes": 55131,
+   "sha256": "9dcab2fc5a3ca3451667ee3cf24df1bdece03da554d0cc9b84303e529fafcdc9",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens/V16-audit-security_390x844.png",
+   "bytes": 61420,
+   "sha256": "45d844e5ffc433c621cc4e1ccac8ba69dae2a0f015dc4134f0cda530e424f5de",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens/V16-audit-security_768x1024.png",
+   "bytes": 126478,
+   "sha256": "96f0ef7e5577e1d9eb25dbb85a25bda2031e8461860011d8352e1da6303d2c8d",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens/V17-platform-configuration_1440x900.png",
+   "bytes": 184580,
+   "sha256": "18594adbad4d39a66c6e5bfb531bce8d880066510f04c0e8cd9508dd5b962e05",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens/V17-platform-configuration_360x800.png",
+   "bytes": 70215,
+   "sha256": "fdc1cae5a6554fa54e3f5cadcf4a91238c5ac8f38492799de1abbe91dfa69344",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens/V17-platform-configuration_390x844.png",
+   "bytes": 73133,
+   "sha256": "1ec4378e9f3c483ab3cb6f5308a64d22ec5b05d10ad8161b55840657a14f68d0",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens/V17-platform-configuration_768x1024.png",
+   "bytes": 124514,
+   "sha256": "7d2b462976dc06d55b43bdbff0ee56d81a843f4f74cc2159edb73c6aa8677139",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens/V18-pedagogical-administration_1440x900.png",
+   "bytes": 163847,
+   "sha256": "8be2e53fa8766d0a8aa3afe567f48a7ee79f10cfc7dcd7079a8b863a8b534d08",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens/V18-pedagogical-administration_360x800.png",
+   "bytes": 69044,
+   "sha256": "e74c30964f824315460c61822103d16c5983f61f57620736152f86df4c0503c9",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens/V18-pedagogical-administration_390x844.png",
+   "bytes": 77991,
+   "sha256": "4c00cdbc00f19d147194aa995ea93045448b05d65d65fbb75a7756b33d866667",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/screens/V18-pedagogical-administration_768x1024.png",
+   "bytes": 125829,
+   "sha256": "935f50531c3436da94407dc0844252361342597afdece6511fe5439ae5f0ae2c",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/states/S01-siblings-today_1440x900.png",
+   "bytes": 157811,
+   "sha256": "9b31b04b1b965f3b0df9cf136959033af5343e8cc67bf07b80bedcb07de1450f",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/states/S02-one-session-per-day-409_1440x900.png",
+   "bytes": 193267,
+   "sha256": "d979b155817a3548a7a17648fddd0bbc8fd753665a6b8d18d5b46c4c21103612",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/states/S03-progress-noe-same-class_1440x900.png",
+   "bytes": 128491,
+   "sha256": "6dd9df638a5270953181cf149b99d9a0ed6ac80617bf33c2720dbf606246c7f1",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/states/S04-parentB-denied-mila_1440x900.png",
+   "bytes": 98880,
+   "sha256": "4bf6541723889acb60d9e2046a6c71d73f27b4dc2ffec78313c90289b5349790",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/states/S05-caregiver-one-grant_1440x900.png",
+   "bytes": 116687,
+   "sha256": "ed339db8b6289a8f7d0bad18e529bd5a954603dbba8956aca6b9f9a5eba694e9",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/states/S06-observation-language-guard_1440x900.png",
+   "bytes": 162058,
+   "sha256": "f425d67d54118e525ff7850ae3b16ee207252cf10f7913a331bbbe280e12c57c",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/states/S07-enrollment-change-history_1440x900.png",
+   "bytes": 112999,
+   "sha256": "eb967651bd93f468215f9932680822137f752d81b1ca2d5c240bac906bf7f19c",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/states/S08-invitations_1440x900_full.png",
+   "bytes": 251663,
+   "sha256": "8c76d7c8a20d03685ba9823e08872a6d2db2686c4591263be8c1e6b948600f88",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/states/S09-pedagogue-denied-admin_1440x900.png",
+   "bytes": 58665,
+   "sha256": "419083dac92ff9e6dea86f4130952646a1a0f026690ba52316a6770598f1c0fa",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/states/S10-users-filter-suspended_1440x900.png",
+   "bytes": 128761,
+   "sha256": "206afddf165001a9070aa819002805b25870b460d4c9ec8e62a68fa10c92e9e8",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/states/S11-suspend-reason-required_1440x900.png",
+   "bytes": 249347,
+   "sha256": "ffce13a0287b94a504995ceb53484614f8b988ee5d558e7e071397fd3e2d88a0",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/states/S12-own-account-guards_1440x900.png",
+   "bytes": 223366,
+   "sha256": "cf3096f8b8084b281f6e23aa3cc7045ef9628258104351f5954adf73618200a0",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/states/S13-low-cohort-suppressed_1440x900_full.png",
+   "bytes": 494437,
+   "sha256": "f047a11b03c801a6e07f3ade225ee2de649c7e8519c857bfaa0385d7b79e407b",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/states/S14-csv-export-preview_1440x900.png",
+   "bytes": 310939,
+   "sha256": "63d0f1b82d7572cf946e91731b60db77fb8e9d2c3b9c17729a294a15c940323f",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/states/S15-config-version-conflict_1440x900.png",
+   "bytes": 215187,
+   "sha256": "2b30afb81508e8e0c38eb9299f8db42f3a1e2cf043e8acb117557b9df97905f9",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/states/S16-owner-acceptance-record_1440x900.png",
+   "bytes": 104789,
+   "sha256": "c266998a81f992e457cd6b600218e9f4d94e45834482a95f71e7c3a507b852ea",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/states/S17-revision-invalidates-acceptance_1440x900.png",
+   "bytes": 176396,
+   "sha256": "9cd25fc2ba27b9646777b8a11bb137cb87f41c0f104b1e8edcdf66c541ffdeda",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/states/S18-pwa-update-deferred-draft_1440x900.png",
+   "bytes": 153652,
+   "sha256": "ec2b4101e2e851d46d7ab5d3395c83c4ca2fa334cdad495a71f4abb1d088c7f0",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/states/S19-pwa-offline_390x844.png",
+   "bytes": 77011,
+   "sha256": "3c6c981cb5ac8681a1532a7a026336d833e4c0f83fa65418e9b17c0cfc15a4be",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/states/S20-pwa-install-iphone_390x844.png",
+   "bytes": 83092,
+   "sha256": "b1e3d96f2fe9eab2ac5613f8e04c60072d2487845602f887d62a6d1b5e44bb8c",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/states/S21-keyboard-focus-admin_1440x900.png",
+   "bytes": 176469,
+   "sha256": "c829eee251a9acac782ed0b40def1f4c67dc79db90b93571585d2f2cb67875f7",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/states/S22-reflow-320-progress_320x720.png",
+   "bytes": 49916,
+   "sha256": "3b0eeb07f85759ee26f11924e8220bd26b190e4897680a490457792af2ace043",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/states/S23-reflow-320-users_320x720.png",
+   "bytes": 45781,
+   "sha256": "2e1b32382bcb8e46a04ab37896e700f6f32fdcb1072e46c0b449c970e0515ff1",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/states/S24-zoom-equivalent-720css-dpr2-dashboard.png",
+   "bytes": 165639,
+   "sha256": "c55eb8d5978a264eac877736e929f9b4e38bcdda4d88fbe20d807fa767874039",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/states/S25-admin-mobile-menu_390x844.png",
+   "bytes": 43186,
+   "sha256": "303f4108db062bdddde5afcc247b284462529cf4f52856d7178f61cd615a3ac8",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/states/S26-draft-privacy-notice_1440x900.png",
+   "bytes": 140743,
+   "sha256": "704dcb8cd6b32187abb2e7173256b20b1a8feab2982bdcf357f27f1f4d8bd8d7",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/states/S27-today-chooser-imani_390x844.png",
+   "bytes": 60476,
+   "sha256": "bc173ac00c3c8520ba59232b509a2bfc18420df4bd0e8fc5f564ce44818f5ee9",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/states/S28-analytics-4-weeks-months_1440x900_full.png",
+   "bytes": 472563,
+   "sha256": "b21a1b15cdd570d24815967a772a128ca11d6b02a82bd8425a0c3f2dc2f696e8",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/states/S29-invitation-generic-landing_1440x900.png",
+   "bytes": 101493,
+   "sha256": "ae2aab6b00dfbbbc3b7e360337b689bf120ebe7c9913ee81ff2fa4faa18b6543",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/states/S30-household-aligned-to-child_1440x900.png",
+   "bytes": 134684,
+   "sha256": "534aecb9ee1a0c5e57184feecf896fa3d49a15040ae2a88514b0c5c4934cb650",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/states/S31-content-emergency-hidden-editorial_1440x900.png",
+   "bytes": 172594,
+   "sha256": "95a7f55a5d676f1f8eddc01d5736e85b1e00a176eb3c32a904e0a3c8f246ea93",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/states/S32-privacy-dialog-opens-at-heading_390x844.png",
+   "bytes": 90376,
+   "sha256": "86115de8d167a00d1403d5786474c13288a29fe6db47d5fee005b9585238484e",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/states/S33-invitation-verified-invitee-preview_1440x900.png",
+   "bytes": 90742,
+   "sha256": "5d87c54eb0cddad823c1a36485d1c8b81052466c7ff01832f4ffce7f2027a1a3",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/states/S34-invitee-after-acceptance-today_1440x900.png",
+   "bytes": 105440,
+   "sha256": "6ebd80468450cd0f082d41d2ef0bc5d6c32ed902a7524668e4f8ce5660a00a2b",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/phase2b/self/states/S35-staff-account-mfa-enrolled_1440x900.png",
+   "bytes": 129973,
+   "sha256": "cb27b1c3b18f057f7cc3215ca23bd3c5c001ce4c29055b1445217be5ee54fa14",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/print/gs-petit-jardinier.pdf",
+   "bytes": 284958,
+   "sha256": "3668a9454c0852e8c641e237018c4c85280a096b70733cbf2fd287dd3e0c6392",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/print/gs-petit-jardinier_pdf-raster-1.png",
+   "bytes": 84113,
+   "sha256": "cc1face17babe34aeeff8f8d194217c2102baf695ac65398f2d18862f43e87d2",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/print/gs-petit-jardinier_print-media_794x1123_full.png",
+   "bytes": 157419,
+   "sha256": "72f36ed36bbcfc0f676c0d7c77dc746a43a69d6a6dea8cf69c768e316c3283a7",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/print/ps-trois-cubes.pdf",
+   "bytes": 281481,
+   "sha256": "362588964544b3a02822a26084dbd61c9ef777d6190306cf1618ccfd4c070ead",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/print/ps-trois-cubes_pdf-raster-1.png",
+   "bytes": 85668,
+   "sha256": "6206ff4e989106db371e24f73da3d2c693db0fac212bcd4e645ed980f905cc4e",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/print/ps-trois-cubes_print-media_794x1123_full.png",
+   "bytes": 158372,
+   "sha256": "dbc70899cca88c7f002af2342493b6b54ecb3dd80110dc09121f57c1a69f53a9",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/qa-results.json",
+   "bytes": 103474,
+   "sha256": "fea23c245d0cc67275779ac70534a1c402969c86b9fe5b26380e6b545b3393c4",
+   "committed": true,
+   "kind": "data_or_text"
+  },
+  {
+   "path": "docs/design/evidence/self/screens-full/A01-dashboard_390x844_full.png",
+   "bytes": 336674,
+   "sha256": "c40e7dfc499834068a8018ff337424912fbd089c05b81d19b45ffcdc5d8a0257",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/screens-full/A02-profiles_390x844_full.png",
+   "bytes": 150969,
+   "sha256": "c9ead8657a23cbda89176192649b1bc6fa8e82067d8650d7c4b6838d84fb7a91",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/screens-full/A03-lesson-overview_390x844_full.png",
+   "bytes": 286455,
+   "sha256": "d7a9e69ee133a44fefdd9efc90a64dfa8a0336f774e10afcf327ff0a972261b2",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/screens-full/A04-lesson-active_390x844_full.png",
+   "bytes": 197271,
+   "sha256": "6dcbba5ca3197c096e6f4d2f00eae08dfd2f25ebd077e0341678552a4f4b9c78",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/screens-full/A05-completion-observation_390x844_full.png",
+   "bytes": 134947,
+   "sha256": "55c9f03bdadbbc03d988622339c516bc7fa7b533cab2e7a63aa6175a0587a47d",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/screens-full/A06-calendar_390x844_full.png",
+   "bytes": 149697,
+   "sha256": "d3464692946f31458b9d77d5370e25153c6a78b1f9daa56d37f2be123a0eeb74",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/screens-full/A07-annual-programme_390x844_full.png",
+   "bytes": 274402,
+   "sha256": "4e85ca09e55eedec6d24f5323809f459f89da341efa9e3a65367605df4b159b2",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/screens-full/A08-competency-progress_390x844_full.png",
+   "bytes": 294434,
+   "sha256": "0925ba537de19245cba0a8b7e46c0fe105682584eb08630494094b694d419c1c",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/screens-full/A09-resource-library_390x844_full.png",
+   "bytes": 522521,
+   "sha256": "093e00c1cd41c459e095f1e646063dd334094d015287b06c36b1699a2ef27782",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/screens-full/A10-admin-monthly-approval_390x844_full.png",
+   "bytes": 153840,
+   "sha256": "ac109af2faaaff6171c8f2fc392a229f89afc231d554cb93c4e3ef1bd7601dbb",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/screens-full/A11-a4-printable_390x844_full.png",
+   "bytes": 95653,
+   "sha256": "a099e03bb6005fbbfcc91d620ddb6c9ac32ec9c2d49e8d5c06227fd06bfca522",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/screens/A01-dashboard_1440x900.png",
+   "bytes": 308792,
+   "sha256": "1bce69672ddf7d915cebcde6fea31080c05b588ffd8364463d43927f7cc01a48",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/screens/A01-dashboard_360x800.png",
+   "bytes": 67338,
+   "sha256": "0c36dbe67dfbc25094a1d419b72bf835c6b8214cbb5186c55cb42ebd13ca5464",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/screens/A01-dashboard_390x844.png",
+   "bytes": 133107,
+   "sha256": "94c6ab025b870205622e60b68191d2d0fa276b3c6e78b06c03495bb99f60d79d",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/screens/A01-dashboard_768x1024.png",
+   "bytes": 265355,
+   "sha256": "2b6e468edc6bbaaf08b579faef7e535dfa3ae0555870ffe228f597b5278d3b85",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/screens/A02-profiles_1440x900.png",
+   "bytes": 140789,
+   "sha256": "51f9ec098f6bec7aa5ac483c1703226aa3808e4552ddc56c70d426446cecaedc",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/screens/A02-profiles_360x800.png",
+   "bytes": 65931,
+   "sha256": "1b66386f890ae6bd25154650eee21957a4aa9fe5088375bceb53035b767041bf",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/screens/A02-profiles_390x844.png",
+   "bytes": 78256,
+   "sha256": "812de20556c8006e043a8e92a0b6f344de8e32a2cbda82c9df63cba65e83685f",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/screens/A02-profiles_768x1024.png",
+   "bytes": 149108,
+   "sha256": "64e6e7593af121e5f0472fabdffb47ed1ce0deb06c3ab702859fb90af7c62e27",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/screens/A03-lesson-overview_1440x900.png",
+   "bytes": 159833,
+   "sha256": "cca41bbb9c0f01b3aa071dce860a9322dc36730e8974f7de20e34bcd15a92790",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/screens/A03-lesson-overview_360x800.png",
+   "bytes": 68157,
+   "sha256": "9a3e2990853873cd5673c51f1b09ac69476160dff9f833fa0562ef8ede59f458",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/screens/A03-lesson-overview_390x844.png",
+   "bytes": 81007,
+   "sha256": "3023ee490f99a90b4a41358e0d2af91a8872e2e8a5c30b2f32cf4550bdb31e08",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/screens/A03-lesson-overview_768x1024.png",
+   "bytes": 119186,
+   "sha256": "0e1151c07360c924e582c4c9b3da3bfe6312dcfd2b82e9265d28499f9adf5348",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/screens/A04-lesson-active_1440x900.png",
+   "bytes": 261428,
+   "sha256": "2cc8c56a6918233fd529645d58d7e2904211b5ba497b5b8f359b9b4ffd6a4ed6",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/screens/A04-lesson-active_360x800.png",
+   "bytes": 63595,
+   "sha256": "c910a8181e88ab733ae3de332a2d53f913127d81431d9bb9f13a622e4b7792d8",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/screens/A04-lesson-active_390x844.png",
+   "bytes": 69265,
+   "sha256": "92c1ea35a6b905045b4ec822b8a200782da4b993a4670756ba6f8f2a9b52ec4a",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/screens/A04-lesson-active_768x1024.png",
+   "bytes": 115481,
+   "sha256": "8b90e633851276804749059c3007a52472b332d0d97868a0af86587a6b75bda3",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/screens/A05-completion-observation_1440x900.png",
+   "bytes": 115625,
+   "sha256": "1f0dd16d31957ab7bc737cb8dd8c9122408559e952c17bac3124a202110bc6ac",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/screens/A05-completion-observation_360x800.png",
+   "bytes": 62055,
+   "sha256": "70125704ade135bc1dcc3437088fd82b12482c2a7347e02578417adf45c95d73",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/screens/A05-completion-observation_390x844.png",
+   "bytes": 67897,
+   "sha256": "b9cd2d40d231d9d61e43d7d70e583fbc92f0216c12f87c36dac65a5a9a387b77",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/screens/A05-completion-observation_768x1024.png",
+   "bytes": 111525,
+   "sha256": "fb43a13105469337f6ac5464fbf8ba1e959b3d9f7ae75a6116d41be1aa7e0e19",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/screens/A06-calendar_1440x900.png",
+   "bytes": 166397,
+   "sha256": "e4c54969151b5372073cfac74be8c02c119447f0421f00840debd8d2c02ee45a",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/screens/A06-calendar_360x800.png",
+   "bytes": 63430,
+   "sha256": "27e20a2b4eb59712c47379a745fd07c0fa9f4a2cad084b6a185a7d6f11390d42",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/screens/A06-calendar_390x844.png",
+   "bytes": 71353,
+   "sha256": "3b70261f5191a9a926df426b5d2f023e9dd5048a40141aad7b93e7619854c426",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/screens/A06-calendar_768x1024.png",
+   "bytes": 111249,
+   "sha256": "fc955dfa4386974447805fe2c4e7fef7c63d0fbd8c36a5aca770f6c23e1fefca",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/screens/A07-annual-programme_1440x900.png",
+   "bytes": 150403,
+   "sha256": "b72619bc7ad7cdf52f808aa9fd12bcf5222c27273f9becbbbff1785459fc9a73",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/screens/A07-annual-programme_360x800.png",
+   "bytes": 69269,
+   "sha256": "5aa3d429531410fce7a58280b79f91920b570cd76cd4a9bd893577d91824ba25",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/screens/A07-annual-programme_390x844.png",
+   "bytes": 79123,
+   "sha256": "33baf671882c6015ea8329145cbe356c246e8ed8829587856e76833c047b45d8",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/screens/A07-annual-programme_768x1024.png",
+   "bytes": 140558,
+   "sha256": "24691a771831009c041cfecfa128a6d4fa405ed1f79565ec12eb4376b5dae42a",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/screens/A08-competency-progress_1440x900.png",
+   "bytes": 156108,
+   "sha256": "6549618202e57e66fd08cdd3465617b1e5731f4be80772b9003bdad18f5ae5c1",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/screens/A08-competency-progress_360x800.png",
+   "bytes": 64603,
+   "sha256": "7bb8baa8f1e517fe52c43a2c3bf11ec464dd39dcaac16086902c27bc743535b8",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/screens/A08-competency-progress_390x844.png",
+   "bytes": 75636,
+   "sha256": "a7fa6e24d652f161724062a93fa0b856b80168e6bc0ed7c43e0ca441521965d8",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/screens/A08-competency-progress_768x1024.png",
+   "bytes": 125916,
+   "sha256": "dbc85482b9f31d5c2be0d26f33086c49d10e0ca59fe1154cec0f0870dea3f9a7",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/screens/A09-resource-library_1440x900.png",
+   "bytes": 303358,
+   "sha256": "218ee6af78c4d742adc99e9cd87a28c8046a6dd8a43f257f9f63b9a93a11c8fc",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/screens/A09-resource-library_360x800.png",
+   "bytes": 58888,
+   "sha256": "f46536a00372cafbb310a802d8c761815308b233d3d2025286fd1b13f4ed8894",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/screens/A09-resource-library_390x844.png",
+   "bytes": 72296,
+   "sha256": "ac9af857c6996b84453003381ff09601eff5ff3c2387ffaf01a9527c5c5c1bc4",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/screens/A09-resource-library_768x1024.png",
+   "bytes": 353947,
+   "sha256": "e578295ef64ffa4bdeea5f76402d0eb3b1585ccea4170484709039ac8bed540c",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/screens/A10-admin-monthly-approval_1440x900.png",
+   "bytes": 155882,
+   "sha256": "7ce087a9e1cfa0cbed16469a05288335376817eea917efc5f59ab8be9df95cd7",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/screens/A10-admin-monthly-approval_360x800.png",
+   "bytes": 63595,
+   "sha256": "648e4cd58f665b24ea4b627f98c4c7ff10db02995d7768c4904b0d9213b3da33",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/screens/A10-admin-monthly-approval_390x844.png",
+   "bytes": 69126,
+   "sha256": "fa9506a86eca386bc63aa1ae502041b04410820de6e3becf6509237259f61655",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/screens/A10-admin-monthly-approval_768x1024.png",
+   "bytes": 142119,
+   "sha256": "141932ed930705f80970b277f37aa630e44a9baf4566c8e8f73b933af33e186c",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/screens/A11-a4-printable_1440x900.png",
+   "bytes": 163245,
+   "sha256": "9e6c541e7b99479955ff896ef0998ba1d409d0e384dd9bdcd327b17213fc36cd",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/screens/A11-a4-printable_360x800.png",
+   "bytes": 71269,
+   "sha256": "36bac146274cc5871ae77d1a9630ea9c490df0303d027724fbe60f67d19b132a",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/screens/A11-a4-printable_390x844.png",
+   "bytes": 82927,
+   "sha256": "640a99193d789563526d49ec5e9e39faf00d4db5937fc35e622015bf7d9a2067",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/screens/A11-a4-printable_768x1024.png",
+   "bytes": 141307,
+   "sha256": "bd66f1bb14a003fa651c0862423021a17c8855568a16fd550aefe3b8048b7332",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/screens/B01-dashboard_1440x900.png",
+   "bytes": 504504,
+   "sha256": "a5a07afa24b4df25ad1294a373c6a373e1c9be1750a3c95680cfab2c0aa995f7",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/screens/B01-dashboard_360x800.png",
+   "bytes": 54050,
+   "sha256": "0550cd4d1cf0c504d4a8333ff645748751397d3e55590c750da352abfb335672",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/screens/B01-dashboard_390x844.png",
+   "bytes": 57341,
+   "sha256": "8ce7c2c7f33b4fa13b914edba2555851bfa17016500956f221869cdd22210082",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/screens/B01-dashboard_768x1024.png",
+   "bytes": 98969,
+   "sha256": "dd74bf387daa254c4378e8ce6ab73ef7ec61a464620fac63de4a368728785b0f",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/screens/B02-lesson-overview_1440x900.png",
+   "bytes": 111541,
+   "sha256": "662ec384b79714aca98fe4411a7e1bbe54f38c6f8ae60745330c2d9cac7fb63d",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/screens/B02-lesson-overview_360x800.png",
+   "bytes": 57286,
+   "sha256": "90c081e492e32beb0abd927a968e8e165ddbde032a862d560ee2763b31b8d042",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/screens/B02-lesson-overview_390x844.png",
+   "bytes": 56847,
+   "sha256": "8ebbe9b4077b8472944fbb5ec1daa14a193b26580e4c2c44d12ba1f9e6a10a5e",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/screens/B02-lesson-overview_768x1024.png",
+   "bytes": 106419,
+   "sha256": "88198b15823ebf87841a4faefa3834d5d9f032128b0ad7c0d389eea6d20649c1",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/screens/B03-lesson-active_1440x900.png",
+   "bytes": 165063,
+   "sha256": "fea510d321f9995eafebb24d8a1989f6b1d0b0d7d2385215185e066efe71c76c",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/screens/B03-lesson-active_360x800.png",
+   "bytes": 71940,
+   "sha256": "4dc7481a1c7ffb818bbb71e10a4492bf407950acc0485e9b272566946cbb7c85",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/screens/B03-lesson-active_390x844.png",
+   "bytes": 96180,
+   "sha256": "37c4b613f0bfd12e4463d935b8b015cacee1fb27c5a778a51d183bfe1a62eb05",
+   "committed": true,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/screens/B03-lesson-active_768x1024.png",
+   "bytes": 128153,
+   "sha256": "954fc0de594d405147a223daa40d72b2c11e1cfb2d6b25868a1a7ba8aee4bcc5",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/states/F-dashboard-gs_1440x900.png",
+   "bytes": 320400,
+   "sha256": "830efe211f3814151be85e3f9496deab894f139f42cef8286c87af1d7a1ac750",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/states/F-dashboard-gs_360x800.png",
+   "bytes": 65393,
+   "sha256": "e1ba25204face8831df2f340373fab2dd9878b69d1456ba09afad2f22040be20",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/states/F-dashboard-gs_390x844.png",
+   "bytes": 125836,
+   "sha256": "614fe40d7ef5028f97219d8ef14033c6852e201bdd0c507d99cd24f74cfc36e3",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/states/F-dashboard-gs_768x1024.png",
+   "bytes": 248399,
+   "sha256": "758c0d439ef4d1f2eb87aba4e8734d12285eb55343912ce98d36d61c845dd247",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/states/S00-prototype-hub_1440x900.png",
+   "bytes": 133965,
+   "sha256": "642ab83528432468d04b68c46b90621bf2b4cbb4858455ebe757adaaec4df40b",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/states/S00-prototype-hub_1440x900_full.png",
+   "bytes": 398224,
+   "sha256": "630061dc501b93cb1efb14ea594bd3c1db1da3e32821f52a408971210c07e514",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/states/S01-active-step2_1440x900.png",
+   "bytes": 262185,
+   "sha256": "9f42dd551f72154113fa551936f6f5b017d70fbec0b0e39fe03b7a1ad99242b0",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/states/S02-observation-validation-error_1440x900.png",
+   "bytes": 115345,
+   "sha256": "0a851fffb8bb64f2b2acc506aa01f6c13ae0834f1d5386634f79a94bb9f1e327",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/states/S03-summary_1440x900.png",
+   "bytes": 139340,
+   "sha256": "d48b259b8533dc86634de5f2545dfa4fed130f9acfe2fa1dee48a4bcf4458dff",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/states/S04-paused-after-reload_1440x900.png",
+   "bytes": 78292,
+   "sha256": "2395d9be8c1596cf5bb1218860a981da5e5acb81fbf4a7f9a9641fbf84e9500e",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/states/S05-screen-away_1440x900.png",
+   "bytes": 363355,
+   "sha256": "aee4d39f1f7dfc3b7c0908419f0529bec5f4585f3ad121a826abfb43334a913c",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/states/S06-calendar-earlier-lesson-gs_1440x900.png",
+   "bytes": 165103,
+   "sha256": "0fed2b0b175a15dd21a9050dba205dfebc47ab8388ca1567194c2ee6ead1b55b",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/states/S07-catchup-summary_1440x900.png",
+   "bytes": 144338,
+   "sha256": "93be8a74a22e9017cb9f61908ac09d3e173e8f625241343fb95016471eba1c8e",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/states/S08-one-session-per-day-dialog_1440x900.png",
+   "bytes": 186055,
+   "sha256": "58ddfc2e9053283f08c329e94625dfd4f5dab14a14afec19219c9abf7775adcb",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/states/S09-calendar-2026-12-23_1440x900.png",
+   "bytes": 174933,
+   "sha256": "69c1a26bf3a8ac2db7e6b6c7b123aa1c8de88bea7207768b8c70306daba3bbd3",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/states/S09-calendar-2026-12-25_1440x900.png",
+   "bytes": 153792,
+   "sha256": "6d7a706a19a8028f79c7f64d568b454b7bd1cf373e8029d4c460c337d0fae4af",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/states/S09-calendar-2027-01-16_1440x900.png",
+   "bytes": 163472,
+   "sha256": "5e0a6843d25951d7adb612e6e35c2b5083ffd8c7c49e143cd7c8efda814d52fa",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/states/S10-progress-gs-empty_390x844.png",
+   "bytes": 75922,
+   "sha256": "a54cf600856515d4cd382b70d762e2a8ee47bef9a1030860ba916ab0a594b3ef",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/states/S11-spontaneous-validation_390x844.png",
+   "bytes": 71594,
+   "sha256": "519801c4f65ebbb14a0cefd2eaf0e99a98d0366b3fcf146e9f0b4e3c3112b402",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/states/S12-context-limited-objective_390x844.png",
+   "bytes": 72950,
+   "sha256": "56d84f5d32774b309a536679d41e189b7789836ef5ed3e62959dfef40f0a16ef",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/states/S13-admin-correction-validation_1440x900.png",
+   "bytes": 140039,
+   "sha256": "5537f1dc5eebc3b0468b71abd43f9bfa6f3b05ab057951011132f1c204a58847",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/states/S14-admin-accepted_1440x900.png",
+   "bytes": 141115,
+   "sha256": "62edf38cd69b08bd196bf00f4b460dc920f78c14b9516b22ccca0852e8bcfb8f",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/states/S15-admin-revision-invalidated_1440x900.png",
+   "bytes": 119005,
+   "sha256": "52abcd7c9f250072689c8f39148ee77945cb18dcc59a0fbf3592a7e9196dca98",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/states/S16-admin-revision-compare_1440x900.png",
+   "bytes": 119572,
+   "sha256": "ed525e560d98ae63b027a52075bafbd88063aaecc1aa0afbfbe32c6ba3f46a77",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/states/S17-long-french-dashboard_360x800.png",
+   "bytes": 84497,
+   "sha256": "1b1988802c2ac18141ca4b55b0c07e8df8dd2e68f0c48c48e9caed9f0c27653c",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/states/S18-loading-dashboard_390x844.png",
+   "bytes": 32114,
+   "sha256": "9d5836803e300e0795633cdce33b4a5eb09f78bd959cc85e5768dd2f284439b2",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/states/S19-error-dashboard_390x844.png",
+   "bytes": 43010,
+   "sha256": "7a2b6871eeca969239ae38acfed2149a611315d8942f1e02584556eb582b70bc",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/states/S20-empty-approved-lessons_390x844.png",
+   "bytes": 62597,
+   "sha256": "c9a88e85ef71202c79c8e40884130ae712038a15b628488a0ffab0619fcdb5b8",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/states/S21-empty-search_390x844.png",
+   "bytes": 61396,
+   "sha256": "47aa3b5b339a6994d387a0938548f9b6285a6bcbcb04f7e7fd8d6b7b356f01d2",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/states/S22-long-french-overview_360x800.png",
+   "bytes": 84549,
+   "sha256": "c542036b75ccfe0a708d43cbb0d1a6656a50c0839d7ace9324c35dbcf56520e7",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/states/S23-programme-objectives-filter_1440x900.png",
+   "bytes": 162200,
+   "sha256": "f94f0b0c670950b48fc81149f77c573edbfbf8c74b3141e9f6fc4c6b45da80b8",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/states/S24-calendar-december-break_390x844.png",
+   "bytes": 72135,
+   "sha256": "2e3803f30af99d05850131f735e51abb452f64a42379540f0f0ce66b3e566b67",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/states/S25-gs-dashboard_1440x900.png",
+   "bytes": 320400,
+   "sha256": "830efe211f3814151be85e3f9496deab894f139f42cef8286c87af1d7a1ac750",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/states/S26-library-audio-future_1440x900.png",
+   "bytes": 103317,
+   "sha256": "332d2dac789be24ebc8650d7ed0fe31e6eb55258ed1a5c7784c54986b0e5c0c3",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/states/S27-keyboard-focus-visible_1440x900.png",
+   "bytes": 310558,
+   "sha256": "f0cc98ee443636fbde8f807070ea3dc923671ba9c55722ea5145c9fe488ff525",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/states/S28-layout_640css_dpr2_zoom_equivalent-A01-dashboard_640x720.png",
+   "bytes": 501044,
+   "sha256": "0807dbb7fac0544050d6c0526d36f0d56e49bb1582e5019293a3274aa5b4056e",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/states/S28-layout_640css_dpr2_zoom_equivalent-A04-lesson-active_640x720.png",
+   "bytes": 170826,
+   "sha256": "d6d05747807eb4eb96ea9a567d964c7da85f0a215e59c3a017849fc78cf5f031",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/states/S28-layout_640css_dpr2_zoom_equivalent-A06-calendar_640x720.png",
+   "bytes": 183439,
+   "sha256": "ec2eb4aa3bbbeeb94bef8955f67628858c3cdc54312a0e724bea3ddcee5117d2",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/states/S28-reflow_320css-A01-dashboard_320x720.png",
+   "bytes": 60702,
+   "sha256": "4b7cb4b324bc2edab12699f6bc1c5c07e0bc8dcfd68a42cc4dc83b0ea00cf3fd",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/states/S28-reflow_320css-A04-lesson-active_320x720.png",
+   "bytes": 50880,
+   "sha256": "038ab6bd01343400763741e654d95c254558f425e71aa4fc3dec1cbb71a808b1",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/states/S28-reflow_320css-A06-calendar_320x720.png",
+   "bytes": 57601,
+   "sha256": "52f6289d93bb2b3ee07b70073acc15c64c54e8cd1fb6a2e01607bbef2ccb772f",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/states/S29-completion-short_390x844.png",
+   "bytes": 67897,
+   "sha256": "b9cd2d40d231d9d61e43d7d70e583fbc92f0216c12f87c36dac65a5a9a387b77",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/states/S29-completion-short_390x844_full.png",
+   "bytes": 134947,
+   "sha256": "55c9f03bdadbbc03d988622339c516bc7fa7b533cab2e7a63aa6175a0587a47d",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/states/S30-evar-selector-gs_390x844.png",
+   "bytes": 65776,
+   "sha256": "515a1253c3f5857ee13a44b5250eab51a74a1537f11209efc6bc8d619c5b75b8",
+   "committed": false,
+   "kind": "image_or_pdf"
+  },
+  {
+   "path": "docs/design/evidence/self/states/S31-evar-programme-gs_390x844.png",
+   "bytes": 80237,
+   "sha256": "aeabf99ea2f7e51f343b38cbaf58387942b52c88ef6a0e0be1b3e6048c1ad6a3",
+   "committed": false,
+   "kind": "image_or_pdf"
+  }
+ ],
+ "source_pdf_cache": [
+  {
+   "path": "tools/pedagogy/source-cache/drc-calendar-2026-2027.pdf",
+   "bytes": 4552165,
+   "sha256": "5c4572fa4f204f3fee336bafdc98a7c701d11a9f887effe8670f3662e7367ccd",
+   "committed": false
+  },
+  {
+   "path": "tools/pedagogy/source-cache/evar.pdf",
+   "bytes": 243580,
+   "sha256": "7090b6e2cba1009b063a8bac2ab390f63cfc55aa38256b21e3024e897dba9a97",
+   "committed": false
+  },
+  {
+   "path": "tools/pedagogy/source-cache/fr-curriculum-2026.pdf",
+   "bytes": 1006174,
+   "sha256": "15f244ef5937eaead0a4eb85cb11fceb34cb8a0ac0453ec0a6df5b12006bee8a",
+   "committed": false
+  }
+ ]
+}

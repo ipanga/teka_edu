@@ -1,0 +1,1534 @@
+{
+  "reviewer": "Codex",
+  "checked_at": "2026-10-25T18:11:49.239222+00:00",
+  "protected_files": 254,
+  "byte_identical": 254,
+  "phase2_prototype_files": 27,
+  "failures": [],
+  "files": [
+    {
+      "path": ".gitignore",
+      "same": true,
+      "before": "ba1f898b8ea05899697fa66354d32b09213ef0da1304e5ab9cac750974f52658",
+      "after": "ba1f898b8ea05899697fa66354d32b09213ef0da1304e5ab9cac750974f52658"
+    },
+    {
+      "path": "CODEX_KICKOFF_PROMPT.md",
+      "same": true,
+      "before": "090b8379427cbe29eced396191d17f8cd064cb0ef018857803872884687df24c",
+      "after": "090b8379427cbe29eced396191d17f8cd064cb0ef018857803872884687df24c"
+    },
+    {
+      "path": "TEKA_EDU_PHASE1_PEDAGOGICAL_BLUEPRINT_REPORT.md",
+      "same": true,
+      "before": "74b64c3ec2ab2c21f280706f065e13b615e7f3ccadddd7b31ca0754c98121d7a",
+      "after": "74b64c3ec2ab2c21f280706f065e13b615e7f3ccadddd7b31ca0754c98121d7a"
+    },
+    {
+      "path": "TEKA_EDU_PHASE2_PRODUCT_DESIGN_REPORT.md",
+      "same": true,
+      "before": "5ffe0041b764dc0e5eb94ac7931574c32acce99e34a37bebb765137e0b0f39f5",
+      "after": "5ffe0041b764dc0e5eb94ac7931574c32acce99e34a37bebb765137e0b0f39f5"
+    },
+    {
+      "path": "docs/CURRICULUM_SOURCES.md",
+      "same": true,
+      "before": "374a0ab6ee9abdca2aa6abb3e35aea9bd3b67d294c7b2e9ccb2cfe351a80a509",
+      "after": "374a0ab6ee9abdca2aa6abb3e35aea9bd3b67d294c7b2e9ccb2cfe351a80a509"
+    },
+    {
+      "path": "docs/design/ACCESSIBILITY_REQUIREMENTS.md",
+      "same": true,
+      "before": "f96fe52a27b8058f46cf9faa9956a1f195843b41d63dd6b2ccfe2f3b6b33e0e2",
+      "after": "f96fe52a27b8058f46cf9faa9956a1f195843b41d63dd6b2ccfe2f3b6b33e0e2"
+    },
+    {
+      "path": "docs/design/DESIGN_DIRECTIONS.md",
+      "same": true,
+      "before": "3117da71439042952d67d7d940651b6d4e95b2c05b62494bdbf50511ea707c6c",
+      "after": "3117da71439042952d67d7d940651b6d4e95b2c05b62494bdbf50511ea707c6c"
+    },
+    {
+      "path": "docs/design/DESIGN_SYSTEM.md",
+      "same": true,
+      "before": "a8f4333a4ca2a054935f7ec9093ec9ed2523c43bb4e572bbb34eb92527b5253b",
+      "after": "a8f4333a4ca2a054935f7ec9093ec9ed2523c43bb4e572bbb34eb92527b5253b"
+    },
+    {
+      "path": "docs/design/DESIGN_TO_IMPLEMENTATION_HANDOFF.md",
+      "same": true,
+      "before": "843420ce20c62ad5aa07dac8526fa13607b94993211acf5fc006bb49059ab4f2",
+      "after": "843420ce20c62ad5aa07dac8526fa13607b94993211acf5fc006bb49059ab4f2"
+    },
+    {
+      "path": "docs/design/ILLUSTRATION_GUIDELINES.md",
+      "same": true,
+      "before": "29055e363fcb9da1b4d24c20189f60f6009cb1536ab921097b1e1805edb9cec4",
+      "after": "29055e363fcb9da1b4d24c20189f60f6009cb1536ab921097b1e1805edb9cec4"
+    },
+    {
+      "path": "docs/design/INFORMATION_ARCHITECTURE.md",
+      "same": true,
+      "before": "e83f9daeee0c05a574b6ce374ec5522709249d800b34bece5395ef02f4e32221",
+      "after": "e83f9daeee0c05a574b6ce374ec5522709249d800b34bece5395ef02f4e32221"
+    },
+    {
+      "path": "docs/design/PAGE_SPECIFICATIONS.md",
+      "same": true,
+      "before": "17f0707f1516c072a50f1bd364d3b59ae928a9307527b8746dbf376f6a8b107a",
+      "after": "17f0707f1516c072a50f1bd364d3b59ae928a9307527b8746dbf376f6a8b107a"
+    },
+    {
+      "path": "docs/design/PRODUCT_VISION.md",
+      "same": true,
+      "before": "2ab4a99d6d65a39979e975c189aa37c266dade0e9a613c0b70550087f8089852",
+      "after": "2ab4a99d6d65a39979e975c189aa37c266dade0e9a613c0b70550087f8089852"
+    },
+    {
+      "path": "docs/design/RESPONSIVE_DESIGN.md",
+      "same": true,
+      "before": "42843e89fca1a9b6e88334321f933a05095fa9c83304b41a6b9b8c187005ce58",
+      "after": "42843e89fca1a9b6e88334321f933a05095fa9c83304b41a6b9b8c187005ce58"
+    },
+    {
+      "path": "docs/design/USER_JOURNEYS.md",
+      "same": true,
+      "before": "770ca73838e8e35715a488c9410e84c1434addeae25bb1ca7dcc8f7c9d0abdf2",
+      "after": "770ca73838e8e35715a488c9410e84c1434addeae25bb1ca7dcc8f7c9d0abdf2"
+    },
+    {
+      "path": "docs/design/evidence/codex/README.md",
+      "same": true,
+      "before": "180ea6fac536a9c95cf0532b9c7c1504441d2cdf7cfe5b06b11ab74a5d31a555",
+      "after": "180ea6fac536a9c95cf0532b9c7c1504441d2cdf7cfe5b06b11ab74a5d31a555"
+    },
+    {
+      "path": "docs/design/evidence/codex/checks/codex-asset-check.json",
+      "same": true,
+      "before": "1378b953ac19e79b071708b0442203fa081cca041257acef7b911732f9028e2d",
+      "after": "1378b953ac19e79b071708b0442203fa081cca041257acef7b911732f9028e2d"
+    },
+    {
+      "path": "docs/design/evidence/codex/checks/codex-evidence-method-check.json",
+      "same": true,
+      "before": "196815bc864af73a4ceb19b953291dc2dc9aec2ac37c6b5544cae10e3b3bed0a",
+      "after": "196815bc864af73a4ceb19b953291dc2dc9aec2ac37c6b5544cae10e3b3bed0a"
+    },
+    {
+      "path": "docs/design/evidence/codex/checks/codex-final-review.json",
+      "same": true,
+      "before": "a8398bcc6c1a6fbf3a020e1d6e07afc3d9447025e7f758afea675d20188eea8a",
+      "after": "a8398bcc6c1a6fbf3a020e1d6e07afc3d9447025e7f758afea675d20188eea8a"
+    },
+    {
+      "path": "docs/design/evidence/codex/checks/codex-print-check.json",
+      "same": true,
+      "before": "f4968a4328848e7fa6d4381ee31cf145a70a4d8d9b94f80daa2319dcc7032297",
+      "after": "f4968a4328848e7fa6d4381ee31cf145a70a4d8d9b94f80daa2319dcc7032297"
+    },
+    {
+      "path": "docs/design/evidence/codex/checks/codex-projection-check.json",
+      "same": true,
+      "before": "b21565e584dcaa1b5345175fdb9ca1926b134bdfd0fb7adb11ef8db59826fb5a",
+      "after": "b21565e584dcaa1b5345175fdb9ca1926b134bdfd0fb7adb11ef8db59826fb5a"
+    },
+    {
+      "path": "docs/design/evidence/codex/final/final-a-active-360.jpg",
+      "same": true,
+      "before": "e7fe317b6d46205ce4129d712bad447f46cd25af08f864af2cc2ce68d7843e62",
+      "after": "e7fe317b6d46205ce4129d712bad447f46cd25af08f864af2cc2ce68d7843e62"
+    },
+    {
+      "path": "docs/design/evidence/codex/final/final-a-dashboard-1440.jpg",
+      "same": true,
+      "before": "2facfef0106e1bed9b97fa1595996651ffec10175e91f48d1ba4f120abf73333",
+      "after": "2facfef0106e1bed9b97fa1595996651ffec10175e91f48d1ba4f120abf73333"
+    },
+    {
+      "path": "docs/design/evidence/codex/final/final-a-dashboard-360.jpg",
+      "same": true,
+      "before": "23cec52a6e5223a2be36a51d40ac86aa6b0a2f58078f1bed9232b39a0d469658",
+      "after": "23cec52a6e5223a2be36a51d40ac86aa6b0a2f58078f1bed9232b39a0d469658"
+    },
+    {
+      "path": "docs/design/evidence/codex/final/final-a-dashboard-390.jpg",
+      "same": true,
+      "before": "ed5d893a602ac72496b821fa8bdaaf73954f493008cab4133b5e49285eb853a4",
+      "after": "ed5d893a602ac72496b821fa8bdaaf73954f493008cab4133b5e49285eb853a4"
+    },
+    {
+      "path": "docs/design/evidence/codex/final/final-a-dashboard-768.jpg",
+      "same": true,
+      "before": "48773596b2be9310a76c82601419ae5558718ff9893ef044fa59321506f379c5",
+      "after": "48773596b2be9310a76c82601419ae5558718ff9893ef044fa59321506f379c5"
+    },
+    {
+      "path": "docs/design/evidence/codex/final/final-active-measurements.json",
+      "same": true,
+      "before": "c882a492308cfb9528c6f14615647378a05f194199df685a36b0ef4b026b68bd",
+      "after": "c882a492308cfb9528c6f14615647378a05f194199df685a36b0ef4b026b68bd"
+    },
+    {
+      "path": "docs/design/evidence/codex/final/final-admin-correction-desktop.jpg",
+      "same": true,
+      "before": "e9d00d3d91481a4a739204e089efc4b48eb1935a8a4923d172c59e324500e4b8",
+      "after": "e9d00d3d91481a4a739204e089efc4b48eb1935a8a4923d172c59e324500e4b8"
+    },
+    {
+      "path": "docs/design/evidence/codex/final/final-b-desktop.jpg",
+      "same": true,
+      "before": "a37657ada974d9644ab8dd94466c8711b1a6bdae5d26619d245adf633f4a06a9",
+      "after": "a37657ada974d9644ab8dd94466c8711b1a6bdae5d26619d245adf633f4a06a9"
+    },
+    {
+      "path": "docs/design/evidence/codex/final/final-b-mobile-360.jpg",
+      "same": true,
+      "before": "c4ff2b251ebcc69093763878cc7cf52fabb73d723b912fc48aa6d5393f3247bc",
+      "after": "c4ff2b251ebcc69093763878cc7cf52fabb73d723b912fc48aa6d5393f3247bc"
+    },
+    {
+      "path": "docs/design/evidence/codex/final/final-completion-390.jpg",
+      "same": true,
+      "before": "34c45e5192ec913d28c0c9ae7bde2527c47061a4d9aa3d1ab40a31a159bb6519",
+      "after": "34c45e5192ec913d28c0c9ae7bde2527c47061a4d9aa3d1ab40a31a159bb6519"
+    },
+    {
+      "path": "docs/design/evidence/codex/final/final-evar-gs.json",
+      "same": true,
+      "before": "aff3db88210b6d684673514ad80731581ad1f5aebd071761b0ffe871bd3c038d",
+      "after": "aff3db88210b6d684673514ad80731581ad1f5aebd071761b0ffe871bd3c038d"
+    },
+    {
+      "path": "docs/design/evidence/codex/final/final-evar-programme-gs.jpg",
+      "same": true,
+      "before": "d6040b81affc7cac2eaad6b86ab1328ec92596f7daa8b0da7074a8b42874c754",
+      "after": "d6040b81affc7cac2eaad6b86ab1328ec92596f7daa8b0da7074a8b42874c754"
+    },
+    {
+      "path": "docs/design/evidence/codex/final/final-evar-programme-gs.txt",
+      "same": true,
+      "before": "5a5315b20d9f49850cc6aec2886f1fad62c2835e19ff496d5c20f2dc009e8397",
+      "after": "5a5315b20d9f49850cc6aec2886f1fad62c2835e19ff496d5c20f2dc009e8397"
+    },
+    {
+      "path": "docs/design/evidence/codex/final/final-fold-measurements.json",
+      "same": true,
+      "before": "1e703b79a71465d74eadf65263936a09793c1ca7e0ad3c8478bad7d274f61f72",
+      "after": "1e703b79a71465d74eadf65263936a09793c1ca7e0ad3c8478bad7d274f61f72"
+    },
+    {
+      "path": "docs/design/evidence/codex/final/final-gs-catchup-record-390.jpg",
+      "same": true,
+      "before": "cc469f5afaf827cd9f3b4ed2dff1034ada52cb77266a35f70921a298c254a64f",
+      "after": "cc469f5afaf827cd9f3b4ed2dff1034ada52cb77266a35f70921a298c254a64f"
+    },
+    {
+      "path": "docs/design/evidence/codex/final/final-loading-390.jpg",
+      "same": true,
+      "before": "d2ff987aa4e57787e30e17894e2c19328fd86960d6e3d004cba61ce34b079f5e",
+      "after": "d2ff987aa4e57787e30e17894e2c19328fd86960d6e3d004cba61ce34b079f5e"
+    },
+    {
+      "path": "docs/design/evidence/codex/final/final-long-reduced-motion-390.jpg",
+      "same": true,
+      "before": "201258491c2027f71d52eaea35e617d3563a5793a9e3dac4c2972e8f487f4c78",
+      "after": "201258491c2027f71d52eaea35e617d3563a5793a9e3dac4c2972e8f487f4c78"
+    },
+    {
+      "path": "docs/design/evidence/codex/final/final-print-gs.png",
+      "same": true,
+      "before": "27f962f2acaf285db8ef3905a49cbdf19ad397f469f7104f1e91f71670e81726",
+      "after": "27f962f2acaf285db8ef3905a49cbdf19ad397f469f7104f1e91f71670e81726"
+    },
+    {
+      "path": "docs/design/evidence/codex/final/final-print-ps.png",
+      "same": true,
+      "before": "bda18e35a13dde3da0f2fad77a6106d5fdbd13572fbb7b68ce2b30c955ede828",
+      "after": "bda18e35a13dde3da0f2fad77a6106d5fdbd13572fbb7b68ce2b30c955ede828"
+    },
+    {
+      "path": "docs/design/evidence/codex/final/final-profiles-390.jpg",
+      "same": true,
+      "before": "4b5d1734319fb33122fc3218490d5a6efeecab2e2b343b2adba7eeb540e62d31",
+      "after": "4b5d1734319fb33122fc3218490d5a6efeecab2e2b343b2adba7eeb540e62d31"
+    },
+    {
+      "path": "docs/design/evidence/codex/initial/initial-a-completion-mobile.jpg",
+      "same": true,
+      "before": "d1fcc5d94e8a475d9a15056cfb12d6caa7211f474e1433a154ae258ecfac2a98",
+      "after": "d1fcc5d94e8a475d9a15056cfb12d6caa7211f474e1433a154ae258ecfac2a98"
+    },
+    {
+      "path": "docs/design/evidence/codex/initial/initial-fold-measurements.json",
+      "same": true,
+      "before": "c5b7f78ad6ba5ef393be112f64ca1c5a5fcb21e1abe7c053aa177f24575bb65b",
+      "after": "c5b7f78ad6ba5ef393be112f64ca1c5a5fcb21e1abe7c053aa177f24575bb65b"
+    },
+    {
+      "path": "docs/design/evidence/codex/initial/preview-a-active-360.jpg",
+      "same": true,
+      "before": "936c822cc68a53334d32eae2b056b26222c6b8ac5b6fdf0a274314092ae7863a",
+      "after": "936c822cc68a53334d32eae2b056b26222c6b8ac5b6fdf0a274314092ae7863a"
+    },
+    {
+      "path": "docs/design/evidence/codex/initial/preview-a-active-mobile.jpg",
+      "same": true,
+      "before": "be3214e4b849e96829a9543278fee4a349eea51f60e4eec00c0e6f9586d965d9",
+      "after": "be3214e4b849e96829a9543278fee4a349eea51f60e4eec00c0e6f9586d965d9"
+    },
+    {
+      "path": "docs/design/evidence/codex/initial/preview-a-calendar-holiday-mobile.jpg",
+      "same": true,
+      "before": "4575780378fa91bd2bca3542b32b5ebf5730c08d7d6082b3e727137bc38cd6a2",
+      "after": "4575780378fa91bd2bca3542b32b5ebf5730c08d7d6082b3e727137bc38cd6a2"
+    },
+    {
+      "path": "docs/design/evidence/codex/initial/preview-a-calendar-tablet.jpg",
+      "same": true,
+      "before": "961f36365834a1817cf3f5f134ac4b56dc2cf416ca58775d8e51193fd91cc43d",
+      "after": "961f36365834a1817cf3f5f134ac4b56dc2cf416ca58775d8e51193fd91cc43d"
+    },
+    {
+      "path": "docs/design/evidence/codex/initial/preview-a-desktop.jpg",
+      "same": true,
+      "before": "9ec9b4c8846f4cbcc71757b4caa34926e33d938c78098afdf22768695d95b85c",
+      "after": "9ec9b4c8846f4cbcc71757b4caa34926e33d938c78098afdf22768695d95b85c"
+    },
+    {
+      "path": "docs/design/evidence/codex/initial/preview-a-gs-progress-tablet.jpg",
+      "same": true,
+      "before": "c06c5b448d3ff3c1970cf4ef3eb723f2c103671bdd07dd6dc4d79da760648b59",
+      "after": "c06c5b448d3ff3c1970cf4ef3eb723f2c103671bdd07dd6dc4d79da760648b59"
+    },
+    {
+      "path": "docs/design/evidence/codex/initial/preview-a-library-mobile.jpg",
+      "same": true,
+      "before": "248c68c58669fe649589f74c5cbdbf3bf892584faaa938249ba9871a0a55940c",
+      "after": "248c68c58669fe649589f74c5cbdbf3bf892584faaa938249ba9871a0a55940c"
+    },
+    {
+      "path": "docs/design/evidence/codex/initial/preview-a-mobile.jpg",
+      "same": true,
+      "before": "24dc776b60674b8b84f45095d6fe93d6555ad188c47f05604380b715c8562fa2",
+      "after": "24dc776b60674b8b84f45095d6fe93d6555ad188c47f05604380b715c8562fa2"
+    },
+    {
+      "path": "docs/design/evidence/codex/initial/preview-a-offscreen-mobile.jpg",
+      "same": true,
+      "before": "778b152f2ef1bf4b0305ef99f53c17a9ab2b8831fa6327719bc409d91625de36",
+      "after": "778b152f2ef1bf4b0305ef99f53c17a9ab2b8831fa6327719bc409d91625de36"
+    },
+    {
+      "path": "docs/design/evidence/codex/initial/preview-a-paused-mobile.jpg",
+      "same": true,
+      "before": "bebe9b6080340e88f4ac2fecd2da4598d923d7a80421f16706501fefc210e823",
+      "after": "bebe9b6080340e88f4ac2fecd2da4598d923d7a80421f16706501fefc210e823"
+    },
+    {
+      "path": "docs/design/evidence/codex/initial/preview-a-preparation-mobile.jpg",
+      "same": true,
+      "before": "fd2f84908b3fd0d44ce19496a05a311a12cabef8341fde30bfb3063817852b3c",
+      "after": "fd2f84908b3fd0d44ce19496a05a311a12cabef8341fde30bfb3063817852b3c"
+    },
+    {
+      "path": "docs/design/evidence/codex/initial/preview-a-programme-desktop.jpg",
+      "same": true,
+      "before": "3241f80dad40736b5caab7d115ad191643aac11603db62f94e9aba1eb29ab5e0",
+      "after": "3241f80dad40736b5caab7d115ad191643aac11603db62f94e9aba1eb29ab5e0"
+    },
+    {
+      "path": "docs/design/evidence/codex/initial/preview-b-desktop.jpg",
+      "same": true,
+      "before": "cfc4c4090b51debe2ce2f58d5fabb9396362a22080634f100195be9f626c4038",
+      "after": "cfc4c4090b51debe2ce2f58d5fabb9396362a22080634f100195be9f626c4038"
+    },
+    {
+      "path": "docs/design/evidence/codex/initial/print-gs.png",
+      "same": true,
+      "before": "f8f99b31eca861ed1e092100fc0401c8498555deaf3f80907cc1a1c5d41cfad8",
+      "after": "f8f99b31eca861ed1e092100fc0401c8498555deaf3f80907cc1a1c5d41cfad8"
+    },
+    {
+      "path": "docs/design/evidence/codex/initial/print-ps.png",
+      "same": true,
+      "before": "4fd02a4f0593ea0fbd3247f118cadb9a49d08f8c0315c47bc4a926dcb73ac1d9",
+      "after": "4fd02a4f0593ea0fbd3247f118cadb9a49d08f8c0315c47bc4a926dcb73ac1d9"
+    },
+    {
+      "path": "docs/design/evidence/codex/manifest.json",
+      "same": true,
+      "before": "e2b936602f0add53d337ef221011b229c7bb595187258a91ca1c52da4dfac5df",
+      "after": "e2b936602f0add53d337ef221011b229c7bb595187258a91ca1c52da4dfac5df"
+    },
+    {
+      "path": "docs/design/evidence/self/print/gs-petit-jardinier.pdf",
+      "same": true,
+      "before": "3668a9454c0852e8c641e237018c4c85280a096b70733cbf2fd287dd3e0c6392",
+      "after": "3668a9454c0852e8c641e237018c4c85280a096b70733cbf2fd287dd3e0c6392"
+    },
+    {
+      "path": "docs/design/evidence/self/print/gs-petit-jardinier_pdf-raster-1.png",
+      "same": true,
+      "before": "cc1face17babe34aeeff8f8d194217c2102baf695ac65398f2d18862f43e87d2",
+      "after": "cc1face17babe34aeeff8f8d194217c2102baf695ac65398f2d18862f43e87d2"
+    },
+    {
+      "path": "docs/design/evidence/self/print/gs-petit-jardinier_print-media_794x1123_full.png",
+      "same": true,
+      "before": "72f36ed36bbcfc0f676c0d7c77dc746a43a69d6a6dea8cf69c768e316c3283a7",
+      "after": "72f36ed36bbcfc0f676c0d7c77dc746a43a69d6a6dea8cf69c768e316c3283a7"
+    },
+    {
+      "path": "docs/design/evidence/self/print/ps-trois-cubes.pdf",
+      "same": true,
+      "before": "362588964544b3a02822a26084dbd61c9ef777d6190306cf1618ccfd4c070ead",
+      "after": "362588964544b3a02822a26084dbd61c9ef777d6190306cf1618ccfd4c070ead"
+    },
+    {
+      "path": "docs/design/evidence/self/print/ps-trois-cubes_pdf-raster-1.png",
+      "same": true,
+      "before": "6206ff4e989106db371e24f73da3d2c693db0fac212bcd4e645ed980f905cc4e",
+      "after": "6206ff4e989106db371e24f73da3d2c693db0fac212bcd4e645ed980f905cc4e"
+    },
+    {
+      "path": "docs/design/evidence/self/print/ps-trois-cubes_print-media_794x1123_full.png",
+      "same": true,
+      "before": "dbc70899cca88c7f002af2342493b6b54ecb3dd80110dc09121f57c1a69f53a9",
+      "after": "dbc70899cca88c7f002af2342493b6b54ecb3dd80110dc09121f57c1a69f53a9"
+    },
+    {
+      "path": "docs/design/evidence/self/qa-results.json",
+      "same": true,
+      "before": "fea23c245d0cc67275779ac70534a1c402969c86b9fe5b26380e6b545b3393c4",
+      "after": "fea23c245d0cc67275779ac70534a1c402969c86b9fe5b26380e6b545b3393c4"
+    },
+    {
+      "path": "docs/design/evidence/self/screens-full/A01-dashboard_390x844_full.png",
+      "same": true,
+      "before": "c40e7dfc499834068a8018ff337424912fbd089c05b81d19b45ffcdc5d8a0257",
+      "after": "c40e7dfc499834068a8018ff337424912fbd089c05b81d19b45ffcdc5d8a0257"
+    },
+    {
+      "path": "docs/design/evidence/self/screens-full/A02-profiles_390x844_full.png",
+      "same": true,
+      "before": "c9ead8657a23cbda89176192649b1bc6fa8e82067d8650d7c4b6838d84fb7a91",
+      "after": "c9ead8657a23cbda89176192649b1bc6fa8e82067d8650d7c4b6838d84fb7a91"
+    },
+    {
+      "path": "docs/design/evidence/self/screens-full/A03-lesson-overview_390x844_full.png",
+      "same": true,
+      "before": "d7a9e69ee133a44fefdd9efc90a64dfa8a0336f774e10afcf327ff0a972261b2",
+      "after": "d7a9e69ee133a44fefdd9efc90a64dfa8a0336f774e10afcf327ff0a972261b2"
+    },
+    {
+      "path": "docs/design/evidence/self/screens-full/A04-lesson-active_390x844_full.png",
+      "same": true,
+      "before": "6dcbba5ca3197c096e6f4d2f00eae08dfd2f25ebd077e0341678552a4f4b9c78",
+      "after": "6dcbba5ca3197c096e6f4d2f00eae08dfd2f25ebd077e0341678552a4f4b9c78"
+    },
+    {
+      "path": "docs/design/evidence/self/screens-full/A05-completion-observation_390x844_full.png",
+      "same": true,
+      "before": "55c9f03bdadbbc03d988622339c516bc7fa7b533cab2e7a63aa6175a0587a47d",
+      "after": "55c9f03bdadbbc03d988622339c516bc7fa7b533cab2e7a63aa6175a0587a47d"
+    },
+    {
+      "path": "docs/design/evidence/self/screens-full/A06-calendar_390x844_full.png",
+      "same": true,
+      "before": "d3464692946f31458b9d77d5370e25153c6a78b1f9daa56d37f2be123a0eeb74",
+      "after": "d3464692946f31458b9d77d5370e25153c6a78b1f9daa56d37f2be123a0eeb74"
+    },
+    {
+      "path": "docs/design/evidence/self/screens-full/A07-annual-programme_390x844_full.png",
+      "same": true,
+      "before": "4e85ca09e55eedec6d24f5323809f459f89da341efa9e3a65367605df4b159b2",
+      "after": "4e85ca09e55eedec6d24f5323809f459f89da341efa9e3a65367605df4b159b2"
+    },
+    {
+      "path": "docs/design/evidence/self/screens-full/A08-competency-progress_390x844_full.png",
+      "same": true,
+      "before": "0925ba537de19245cba0a8b7e46c0fe105682584eb08630494094b694d419c1c",
+      "after": "0925ba537de19245cba0a8b7e46c0fe105682584eb08630494094b694d419c1c"
+    },
+    {
+      "path": "docs/design/evidence/self/screens-full/A09-resource-library_390x844_full.png",
+      "same": true,
+      "before": "093e00c1cd41c459e095f1e646063dd334094d015287b06c36b1699a2ef27782",
+      "after": "093e00c1cd41c459e095f1e646063dd334094d015287b06c36b1699a2ef27782"
+    },
+    {
+      "path": "docs/design/evidence/self/screens-full/A10-admin-monthly-approval_390x844_full.png",
+      "same": true,
+      "before": "ac109af2faaaff6171c8f2fc392a229f89afc231d554cb93c4e3ef1bd7601dbb",
+      "after": "ac109af2faaaff6171c8f2fc392a229f89afc231d554cb93c4e3ef1bd7601dbb"
+    },
+    {
+      "path": "docs/design/evidence/self/screens-full/A11-a4-printable_390x844_full.png",
+      "same": true,
+      "before": "a099e03bb6005fbbfcc91d620ddb6c9ac32ec9c2d49e8d5c06227fd06bfca522",
+      "after": "a099e03bb6005fbbfcc91d620ddb6c9ac32ec9c2d49e8d5c06227fd06bfca522"
+    },
+    {
+      "path": "docs/design/evidence/self/screens/A01-dashboard_1440x900.png",
+      "same": true,
+      "before": "1bce69672ddf7d915cebcde6fea31080c05b588ffd8364463d43927f7cc01a48",
+      "after": "1bce69672ddf7d915cebcde6fea31080c05b588ffd8364463d43927f7cc01a48"
+    },
+    {
+      "path": "docs/design/evidence/self/screens/A01-dashboard_360x800.png",
+      "same": true,
+      "before": "0c36dbe67dfbc25094a1d419b72bf835c6b8214cbb5186c55cb42ebd13ca5464",
+      "after": "0c36dbe67dfbc25094a1d419b72bf835c6b8214cbb5186c55cb42ebd13ca5464"
+    },
+    {
+      "path": "docs/design/evidence/self/screens/A01-dashboard_390x844.png",
+      "same": true,
+      "before": "94c6ab025b870205622e60b68191d2d0fa276b3c6e78b06c03495bb99f60d79d",
+      "after": "94c6ab025b870205622e60b68191d2d0fa276b3c6e78b06c03495bb99f60d79d"
+    },
+    {
+      "path": "docs/design/evidence/self/screens/A01-dashboard_768x1024.png",
+      "same": true,
+      "before": "2b6e468edc6bbaaf08b579faef7e535dfa3ae0555870ffe228f597b5278d3b85",
+      "after": "2b6e468edc6bbaaf08b579faef7e535dfa3ae0555870ffe228f597b5278d3b85"
+    },
+    {
+      "path": "docs/design/evidence/self/screens/A02-profiles_1440x900.png",
+      "same": true,
+      "before": "51f9ec098f6bec7aa5ac483c1703226aa3808e4552ddc56c70d426446cecaedc",
+      "after": "51f9ec098f6bec7aa5ac483c1703226aa3808e4552ddc56c70d426446cecaedc"
+    },
+    {
+      "path": "docs/design/evidence/self/screens/A02-profiles_360x800.png",
+      "same": true,
+      "before": "1b66386f890ae6bd25154650eee21957a4aa9fe5088375bceb53035b767041bf",
+      "after": "1b66386f890ae6bd25154650eee21957a4aa9fe5088375bceb53035b767041bf"
+    },
+    {
+      "path": "docs/design/evidence/self/screens/A02-profiles_390x844.png",
+      "same": true,
+      "before": "812de20556c8006e043a8e92a0b6f344de8e32a2cbda82c9df63cba65e83685f",
+      "after": "812de20556c8006e043a8e92a0b6f344de8e32a2cbda82c9df63cba65e83685f"
+    },
+    {
+      "path": "docs/design/evidence/self/screens/A02-profiles_768x1024.png",
+      "same": true,
+      "before": "64e6e7593af121e5f0472fabdffb47ed1ce0deb06c3ab702859fb90af7c62e27",
+      "after": "64e6e7593af121e5f0472fabdffb47ed1ce0deb06c3ab702859fb90af7c62e27"
+    },
+    {
+      "path": "docs/design/evidence/self/screens/A03-lesson-overview_1440x900.png",
+      "same": true,
+      "before": "cca41bbb9c0f01b3aa071dce860a9322dc36730e8974f7de20e34bcd15a92790",
+      "after": "cca41bbb9c0f01b3aa071dce860a9322dc36730e8974f7de20e34bcd15a92790"
+    },
+    {
+      "path": "docs/design/evidence/self/screens/A03-lesson-overview_360x800.png",
+      "same": true,
+      "before": "9a3e2990853873cd5673c51f1b09ac69476160dff9f833fa0562ef8ede59f458",
+      "after": "9a3e2990853873cd5673c51f1b09ac69476160dff9f833fa0562ef8ede59f458"
+    },
+    {
+      "path": "docs/design/evidence/self/screens/A03-lesson-overview_390x844.png",
+      "same": true,
+      "before": "3023ee490f99a90b4a41358e0d2af91a8872e2e8a5c30b2f32cf4550bdb31e08",
+      "after": "3023ee490f99a90b4a41358e0d2af91a8872e2e8a5c30b2f32cf4550bdb31e08"
+    },
+    {
+      "path": "docs/design/evidence/self/screens/A03-lesson-overview_768x1024.png",
+      "same": true,
+      "before": "0e1151c07360c924e582c4c9b3da3bfe6312dcfd2b82e9265d28499f9adf5348",
+      "after": "0e1151c07360c924e582c4c9b3da3bfe6312dcfd2b82e9265d28499f9adf5348"
+    },
+    {
+      "path": "docs/design/evidence/self/screens/A04-lesson-active_1440x900.png",
+      "same": true,
+      "before": "2cc8c56a6918233fd529645d58d7e2904211b5ba497b5b8f359b9b4ffd6a4ed6",
+      "after": "2cc8c56a6918233fd529645d58d7e2904211b5ba497b5b8f359b9b4ffd6a4ed6"
+    },
+    {
+      "path": "docs/design/evidence/self/screens/A04-lesson-active_360x800.png",
+      "same": true,
+      "before": "c910a8181e88ab733ae3de332a2d53f913127d81431d9bb9f13a622e4b7792d8",
+      "after": "c910a8181e88ab733ae3de332a2d53f913127d81431d9bb9f13a622e4b7792d8"
+    },
+    {
+      "path": "docs/design/evidence/self/screens/A04-lesson-active_390x844.png",
+      "same": true,
+      "before": "92c1ea35a6b905045b4ec822b8a200782da4b993a4670756ba6f8f2a9b52ec4a",
+      "after": "92c1ea35a6b905045b4ec822b8a200782da4b993a4670756ba6f8f2a9b52ec4a"
+    },
+    {
+      "path": "docs/design/evidence/self/screens/A04-lesson-active_768x1024.png",
+      "same": true,
+      "before": "8b90e633851276804749059c3007a52472b332d0d97868a0af86587a6b75bda3",
+      "after": "8b90e633851276804749059c3007a52472b332d0d97868a0af86587a6b75bda3"
+    },
+    {
+      "path": "docs/design/evidence/self/screens/A05-completion-observation_1440x900.png",
+      "same": true,
+      "before": "1f0dd16d31957ab7bc737cb8dd8c9122408559e952c17bac3124a202110bc6ac",
+      "after": "1f0dd16d31957ab7bc737cb8dd8c9122408559e952c17bac3124a202110bc6ac"
+    },
+    {
+      "path": "docs/design/evidence/self/screens/A05-completion-observation_360x800.png",
+      "same": true,
+      "before": "70125704ade135bc1dcc3437088fd82b12482c2a7347e02578417adf45c95d73",
+      "after": "70125704ade135bc1dcc3437088fd82b12482c2a7347e02578417adf45c95d73"
+    },
+    {
+      "path": "docs/design/evidence/self/screens/A05-completion-observation_390x844.png",
+      "same": true,
+      "before": "b9cd2d40d231d9d61e43d7d70e583fbc92f0216c12f87c36dac65a5a9a387b77",
+      "after": "b9cd2d40d231d9d61e43d7d70e583fbc92f0216c12f87c36dac65a5a9a387b77"
+    },
+    {
+      "path": "docs/design/evidence/self/screens/A05-completion-observation_768x1024.png",
+      "same": true,
+      "before": "fb43a13105469337f6ac5464fbf8ba1e959b3d9f7ae75a6116d41be1aa7e0e19",
+      "after": "fb43a13105469337f6ac5464fbf8ba1e959b3d9f7ae75a6116d41be1aa7e0e19"
+    },
+    {
+      "path": "docs/design/evidence/self/screens/A06-calendar_1440x900.png",
+      "same": true,
+      "before": "e4c54969151b5372073cfac74be8c02c119447f0421f00840debd8d2c02ee45a",
+      "after": "e4c54969151b5372073cfac74be8c02c119447f0421f00840debd8d2c02ee45a"
+    },
+    {
+      "path": "docs/design/evidence/self/screens/A06-calendar_360x800.png",
+      "same": true,
+      "before": "27e20a2b4eb59712c47379a745fd07c0fa9f4a2cad084b6a185a7d6f11390d42",
+      "after": "27e20a2b4eb59712c47379a745fd07c0fa9f4a2cad084b6a185a7d6f11390d42"
+    },
+    {
+      "path": "docs/design/evidence/self/screens/A06-calendar_390x844.png",
+      "same": true,
+      "before": "3b70261f5191a9a926df426b5d2f023e9dd5048a40141aad7b93e7619854c426",
+      "after": "3b70261f5191a9a926df426b5d2f023e9dd5048a40141aad7b93e7619854c426"
+    },
+    {
+      "path": "docs/design/evidence/self/screens/A06-calendar_768x1024.png",
+      "same": true,
+      "before": "fc955dfa4386974447805fe2c4e7fef7c63d0fbd8c36a5aca770f6c23e1fefca",
+      "after": "fc955dfa4386974447805fe2c4e7fef7c63d0fbd8c36a5aca770f6c23e1fefca"
+    },
+    {
+      "path": "docs/design/evidence/self/screens/A07-annual-programme_1440x900.png",
+      "same": true,
+      "before": "b72619bc7ad7cdf52f808aa9fd12bcf5222c27273f9becbbbff1785459fc9a73",
+      "after": "b72619bc7ad7cdf52f808aa9fd12bcf5222c27273f9becbbbff1785459fc9a73"
+    },
+    {
+      "path": "docs/design/evidence/self/screens/A07-annual-programme_360x800.png",
+      "same": true,
+      "before": "5aa3d429531410fce7a58280b79f91920b570cd76cd4a9bd893577d91824ba25",
+      "after": "5aa3d429531410fce7a58280b79f91920b570cd76cd4a9bd893577d91824ba25"
+    },
+    {
+      "path": "docs/design/evidence/self/screens/A07-annual-programme_390x844.png",
+      "same": true,
+      "before": "33baf671882c6015ea8329145cbe356c246e8ed8829587856e76833c047b45d8",
+      "after": "33baf671882c6015ea8329145cbe356c246e8ed8829587856e76833c047b45d8"
+    },
+    {
+      "path": "docs/design/evidence/self/screens/A07-annual-programme_768x1024.png",
+      "same": true,
+      "before": "24691a771831009c041cfecfa128a6d4fa405ed1f79565ec12eb4376b5dae42a",
+      "after": "24691a771831009c041cfecfa128a6d4fa405ed1f79565ec12eb4376b5dae42a"
+    },
+    {
+      "path": "docs/design/evidence/self/screens/A08-competency-progress_1440x900.png",
+      "same": true,
+      "before": "6549618202e57e66fd08cdd3465617b1e5731f4be80772b9003bdad18f5ae5c1",
+      "after": "6549618202e57e66fd08cdd3465617b1e5731f4be80772b9003bdad18f5ae5c1"
+    },
+    {
+      "path": "docs/design/evidence/self/screens/A08-competency-progress_360x800.png",
+      "same": true,
+      "before": "7bb8baa8f1e517fe52c43a2c3bf11ec464dd39dcaac16086902c27bc743535b8",
+      "after": "7bb8baa8f1e517fe52c43a2c3bf11ec464dd39dcaac16086902c27bc743535b8"
+    },
+    {
+      "path": "docs/design/evidence/self/screens/A08-competency-progress_390x844.png",
+      "same": true,
+      "before": "a7fa6e24d652f161724062a93fa0b856b80168e6bc0ed7c43e0ca441521965d8",
+      "after": "a7fa6e24d652f161724062a93fa0b856b80168e6bc0ed7c43e0ca441521965d8"
+    },
+    {
+      "path": "docs/design/evidence/self/screens/A08-competency-progress_768x1024.png",
+      "same": true,
+      "before": "dbc85482b9f31d5c2be0d26f33086c49d10e0ca59fe1154cec0f0870dea3f9a7",
+      "after": "dbc85482b9f31d5c2be0d26f33086c49d10e0ca59fe1154cec0f0870dea3f9a7"
+    },
+    {
+      "path": "docs/design/evidence/self/screens/A09-resource-library_1440x900.png",
+      "same": true,
+      "before": "218ee6af78c4d742adc99e9cd87a28c8046a6dd8a43f257f9f63b9a93a11c8fc",
+      "after": "218ee6af78c4d742adc99e9cd87a28c8046a6dd8a43f257f9f63b9a93a11c8fc"
+    },
+    {
+      "path": "docs/design/evidence/self/screens/A09-resource-library_360x800.png",
+      "same": true,
+      "before": "f46536a00372cafbb310a802d8c761815308b233d3d2025286fd1b13f4ed8894",
+      "after": "f46536a00372cafbb310a802d8c761815308b233d3d2025286fd1b13f4ed8894"
+    },
+    {
+      "path": "docs/design/evidence/self/screens/A09-resource-library_390x844.png",
+      "same": true,
+      "before": "ac9af857c6996b84453003381ff09601eff5ff3c2387ffaf01a9527c5c5c1bc4",
+      "after": "ac9af857c6996b84453003381ff09601eff5ff3c2387ffaf01a9527c5c5c1bc4"
+    },
+    {
+      "path": "docs/design/evidence/self/screens/A09-resource-library_768x1024.png",
+      "same": true,
+      "before": "e578295ef64ffa4bdeea5f76402d0eb3b1585ccea4170484709039ac8bed540c",
+      "after": "e578295ef64ffa4bdeea5f76402d0eb3b1585ccea4170484709039ac8bed540c"
+    },
+    {
+      "path": "docs/design/evidence/self/screens/A10-admin-monthly-approval_1440x900.png",
+      "same": true,
+      "before": "7ce087a9e1cfa0cbed16469a05288335376817eea917efc5f59ab8be9df95cd7",
+      "after": "7ce087a9e1cfa0cbed16469a05288335376817eea917efc5f59ab8be9df95cd7"
+    },
+    {
+      "path": "docs/design/evidence/self/screens/A10-admin-monthly-approval_360x800.png",
+      "same": true,
+      "before": "648e4cd58f665b24ea4b627f98c4c7ff10db02995d7768c4904b0d9213b3da33",
+      "after": "648e4cd58f665b24ea4b627f98c4c7ff10db02995d7768c4904b0d9213b3da33"
+    },
+    {
+      "path": "docs/design/evidence/self/screens/A10-admin-monthly-approval_390x844.png",
+      "same": true,
+      "before": "fa9506a86eca386bc63aa1ae502041b04410820de6e3becf6509237259f61655",
+      "after": "fa9506a86eca386bc63aa1ae502041b04410820de6e3becf6509237259f61655"
+    },
+    {
+      "path": "docs/design/evidence/self/screens/A10-admin-monthly-approval_768x1024.png",
+      "same": true,
+      "before": "141932ed930705f80970b277f37aa630e44a9baf4566c8e8f73b933af33e186c",
+      "after": "141932ed930705f80970b277f37aa630e44a9baf4566c8e8f73b933af33e186c"
+    },
+    {
+      "path": "docs/design/evidence/self/screens/A11-a4-printable_1440x900.png",
+      "same": true,
+      "before": "9e6c541e7b99479955ff896ef0998ba1d409d0e384dd9bdcd327b17213fc36cd",
+      "after": "9e6c541e7b99479955ff896ef0998ba1d409d0e384dd9bdcd327b17213fc36cd"
+    },
+    {
+      "path": "docs/design/evidence/self/screens/A11-a4-printable_360x800.png",
+      "same": true,
+      "before": "36bac146274cc5871ae77d1a9630ea9c490df0303d027724fbe60f67d19b132a",
+      "after": "36bac146274cc5871ae77d1a9630ea9c490df0303d027724fbe60f67d19b132a"
+    },
+    {
+      "path": "docs/design/evidence/self/screens/A11-a4-printable_390x844.png",
+      "same": true,
+      "before": "640a99193d789563526d49ec5e9e39faf00d4db5937fc35e622015bf7d9a2067",
+      "after": "640a99193d789563526d49ec5e9e39faf00d4db5937fc35e622015bf7d9a2067"
+    },
+    {
+      "path": "docs/design/evidence/self/screens/A11-a4-printable_768x1024.png",
+      "same": true,
+      "before": "bd66f1bb14a003fa651c0862423021a17c8855568a16fd550aefe3b8048b7332",
+      "after": "bd66f1bb14a003fa651c0862423021a17c8855568a16fd550aefe3b8048b7332"
+    },
+    {
+      "path": "docs/design/evidence/self/screens/B01-dashboard_1440x900.png",
+      "same": true,
+      "before": "a5a07afa24b4df25ad1294a373c6a373e1c9be1750a3c95680cfab2c0aa995f7",
+      "after": "a5a07afa24b4df25ad1294a373c6a373e1c9be1750a3c95680cfab2c0aa995f7"
+    },
+    {
+      "path": "docs/design/evidence/self/screens/B01-dashboard_360x800.png",
+      "same": true,
+      "before": "0550cd4d1cf0c504d4a8333ff645748751397d3e55590c750da352abfb335672",
+      "after": "0550cd4d1cf0c504d4a8333ff645748751397d3e55590c750da352abfb335672"
+    },
+    {
+      "path": "docs/design/evidence/self/screens/B01-dashboard_390x844.png",
+      "same": true,
+      "before": "8ce7c2c7f33b4fa13b914edba2555851bfa17016500956f221869cdd22210082",
+      "after": "8ce7c2c7f33b4fa13b914edba2555851bfa17016500956f221869cdd22210082"
+    },
+    {
+      "path": "docs/design/evidence/self/screens/B01-dashboard_768x1024.png",
+      "same": true,
+      "before": "dd74bf387daa254c4378e8ce6ab73ef7ec61a464620fac63de4a368728785b0f",
+      "after": "dd74bf387daa254c4378e8ce6ab73ef7ec61a464620fac63de4a368728785b0f"
+    },
+    {
+      "path": "docs/design/evidence/self/screens/B02-lesson-overview_1440x900.png",
+      "same": true,
+      "before": "662ec384b79714aca98fe4411a7e1bbe54f38c6f8ae60745330c2d9cac7fb63d",
+      "after": "662ec384b79714aca98fe4411a7e1bbe54f38c6f8ae60745330c2d9cac7fb63d"
+    },
+    {
+      "path": "docs/design/evidence/self/screens/B02-lesson-overview_360x800.png",
+      "same": true,
+      "before": "90c081e492e32beb0abd927a968e8e165ddbde032a862d560ee2763b31b8d042",
+      "after": "90c081e492e32beb0abd927a968e8e165ddbde032a862d560ee2763b31b8d042"
+    },
+    {
+      "path": "docs/design/evidence/self/screens/B02-lesson-overview_390x844.png",
+      "same": true,
+      "before": "8ebbe9b4077b8472944fbb5ec1daa14a193b26580e4c2c44d12ba1f9e6a10a5e",
+      "after": "8ebbe9b4077b8472944fbb5ec1daa14a193b26580e4c2c44d12ba1f9e6a10a5e"
+    },
+    {
+      "path": "docs/design/evidence/self/screens/B02-lesson-overview_768x1024.png",
+      "same": true,
+      "before": "88198b15823ebf87841a4faefa3834d5d9f032128b0ad7c0d389eea6d20649c1",
+      "after": "88198b15823ebf87841a4faefa3834d5d9f032128b0ad7c0d389eea6d20649c1"
+    },
+    {
+      "path": "docs/design/evidence/self/screens/B03-lesson-active_1440x900.png",
+      "same": true,
+      "before": "fea510d321f9995eafebb24d8a1989f6b1d0b0d7d2385215185e066efe71c76c",
+      "after": "fea510d321f9995eafebb24d8a1989f6b1d0b0d7d2385215185e066efe71c76c"
+    },
+    {
+      "path": "docs/design/evidence/self/screens/B03-lesson-active_360x800.png",
+      "same": true,
+      "before": "4dc7481a1c7ffb818bbb71e10a4492bf407950acc0485e9b272566946cbb7c85",
+      "after": "4dc7481a1c7ffb818bbb71e10a4492bf407950acc0485e9b272566946cbb7c85"
+    },
+    {
+      "path": "docs/design/evidence/self/screens/B03-lesson-active_390x844.png",
+      "same": true,
+      "before": "37c4b613f0bfd12e4463d935b8b015cacee1fb27c5a778a51d183bfe1a62eb05",
+      "after": "37c4b613f0bfd12e4463d935b8b015cacee1fb27c5a778a51d183bfe1a62eb05"
+    },
+    {
+      "path": "docs/design/evidence/self/screens/B03-lesson-active_768x1024.png",
+      "same": true,
+      "before": "954fc0de594d405147a223daa40d72b2c11e1cfb2d6b25868a1a7ba8aee4bcc5",
+      "after": "954fc0de594d405147a223daa40d72b2c11e1cfb2d6b25868a1a7ba8aee4bcc5"
+    },
+    {
+      "path": "docs/design/evidence/self/states/F-dashboard-gs_1440x900.png",
+      "same": true,
+      "before": "830efe211f3814151be85e3f9496deab894f139f42cef8286c87af1d7a1ac750",
+      "after": "830efe211f3814151be85e3f9496deab894f139f42cef8286c87af1d7a1ac750"
+    },
+    {
+      "path": "docs/design/evidence/self/states/F-dashboard-gs_360x800.png",
+      "same": true,
+      "before": "e1ba25204face8831df2f340373fab2dd9878b69d1456ba09afad2f22040be20",
+      "after": "e1ba25204face8831df2f340373fab2dd9878b69d1456ba09afad2f22040be20"
+    },
+    {
+      "path": "docs/design/evidence/self/states/F-dashboard-gs_390x844.png",
+      "same": true,
+      "before": "614fe40d7ef5028f97219d8ef14033c6852e201bdd0c507d99cd24f74cfc36e3",
+      "after": "614fe40d7ef5028f97219d8ef14033c6852e201bdd0c507d99cd24f74cfc36e3"
+    },
+    {
+      "path": "docs/design/evidence/self/states/F-dashboard-gs_768x1024.png",
+      "same": true,
+      "before": "758c0d439ef4d1f2eb87aba4e8734d12285eb55343912ce98d36d61c845dd247",
+      "after": "758c0d439ef4d1f2eb87aba4e8734d12285eb55343912ce98d36d61c845dd247"
+    },
+    {
+      "path": "docs/design/evidence/self/states/S00-prototype-hub_1440x900.png",
+      "same": true,
+      "before": "642ab83528432468d04b68c46b90621bf2b4cbb4858455ebe757adaaec4df40b",
+      "after": "642ab83528432468d04b68c46b90621bf2b4cbb4858455ebe757adaaec4df40b"
+    },
+    {
+      "path": "docs/design/evidence/self/states/S00-prototype-hub_1440x900_full.png",
+      "same": true,
+      "before": "630061dc501b93cb1efb14ea594bd3c1db1da3e32821f52a408971210c07e514",
+      "after": "630061dc501b93cb1efb14ea594bd3c1db1da3e32821f52a408971210c07e514"
+    },
+    {
+      "path": "docs/design/evidence/self/states/S01-active-step2_1440x900.png",
+      "same": true,
+      "before": "9f42dd551f72154113fa551936f6f5b017d70fbec0b0e39fe03b7a1ad99242b0",
+      "after": "9f42dd551f72154113fa551936f6f5b017d70fbec0b0e39fe03b7a1ad99242b0"
+    },
+    {
+      "path": "docs/design/evidence/self/states/S02-observation-validation-error_1440x900.png",
+      "same": true,
+      "before": "0a851fffb8bb64f2b2acc506aa01f6c13ae0834f1d5386634f79a94bb9f1e327",
+      "after": "0a851fffb8bb64f2b2acc506aa01f6c13ae0834f1d5386634f79a94bb9f1e327"
+    },
+    {
+      "path": "docs/design/evidence/self/states/S03-summary_1440x900.png",
+      "same": true,
+      "before": "d48b259b8533dc86634de5f2545dfa4fed130f9acfe2fa1dee48a4bcf4458dff",
+      "after": "d48b259b8533dc86634de5f2545dfa4fed130f9acfe2fa1dee48a4bcf4458dff"
+    },
+    {
+      "path": "docs/design/evidence/self/states/S04-paused-after-reload_1440x900.png",
+      "same": true,
+      "before": "2395d9be8c1596cf5bb1218860a981da5e5acb81fbf4a7f9a9641fbf84e9500e",
+      "after": "2395d9be8c1596cf5bb1218860a981da5e5acb81fbf4a7f9a9641fbf84e9500e"
+    },
+    {
+      "path": "docs/design/evidence/self/states/S05-screen-away_1440x900.png",
+      "same": true,
+      "before": "aee4d39f1f7dfc3b7c0908419f0529bec5f4585f3ad121a826abfb43334a913c",
+      "after": "aee4d39f1f7dfc3b7c0908419f0529bec5f4585f3ad121a826abfb43334a913c"
+    },
+    {
+      "path": "docs/design/evidence/self/states/S06-calendar-earlier-lesson-gs_1440x900.png",
+      "same": true,
+      "before": "0fed2b0b175a15dd21a9050dba205dfebc47ab8388ca1567194c2ee6ead1b55b",
+      "after": "0fed2b0b175a15dd21a9050dba205dfebc47ab8388ca1567194c2ee6ead1b55b"
+    },
+    {
+      "path": "docs/design/evidence/self/states/S07-catchup-summary_1440x900.png",
+      "same": true,
+      "before": "93be8a74a22e9017cb9f61908ac09d3e173e8f625241343fb95016471eba1c8e",
+      "after": "93be8a74a22e9017cb9f61908ac09d3e173e8f625241343fb95016471eba1c8e"
+    },
+    {
+      "path": "docs/design/evidence/self/states/S08-one-session-per-day-dialog_1440x900.png",
+      "same": true,
+      "before": "58ddfc2e9053283f08c329e94625dfd4f5dab14a14afec19219c9abf7775adcb",
+      "after": "58ddfc2e9053283f08c329e94625dfd4f5dab14a14afec19219c9abf7775adcb"
+    },
+    {
+      "path": "docs/design/evidence/self/states/S09-calendar-2026-12-23_1440x900.png",
+      "same": true,
+      "before": "69c1a26bf3a8ac2db7e6b6c7b123aa1c8de88bea7207768b8c70306daba3bbd3",
+      "after": "69c1a26bf3a8ac2db7e6b6c7b123aa1c8de88bea7207768b8c70306daba3bbd3"
+    },
+    {
+      "path": "docs/design/evidence/self/states/S09-calendar-2026-12-25_1440x900.png",
+      "same": true,
+      "before": "6d7a706a19a8028f79c7f64d568b454b7bd1cf373e8029d4c460c337d0fae4af",
+      "after": "6d7a706a19a8028f79c7f64d568b454b7bd1cf373e8029d4c460c337d0fae4af"
+    },
+    {
+      "path": "docs/design/evidence/self/states/S09-calendar-2027-01-16_1440x900.png",
+      "same": true,
+      "before": "5e0a6843d25951d7adb612e6e35c2b5083ffd8c7c49e143cd7c8efda814d52fa",
+      "after": "5e0a6843d25951d7adb612e6e35c2b5083ffd8c7c49e143cd7c8efda814d52fa"
+    },
+    {
+      "path": "docs/design/evidence/self/states/S10-progress-gs-empty_390x844.png",
+      "same": true,
+      "before": "a54cf600856515d4cd382b70d762e2a8ee47bef9a1030860ba916ab0a594b3ef",
+      "after": "a54cf600856515d4cd382b70d762e2a8ee47bef9a1030860ba916ab0a594b3ef"
+    },
+    {
+      "path": "docs/design/evidence/self/states/S11-spontaneous-validation_390x844.png",
+      "same": true,
+      "before": "519801c4f65ebbb14a0cefd2eaf0e99a98d0366b3fcf146e9f0b4e3c3112b402",
+      "after": "519801c4f65ebbb14a0cefd2eaf0e99a98d0366b3fcf146e9f0b4e3c3112b402"
+    },
+    {
+      "path": "docs/design/evidence/self/states/S12-context-limited-objective_390x844.png",
+      "same": true,
+      "before": "56d84f5d32774b309a536679d41e189b7789836ef5ed3e62959dfef40f0a16ef",
+      "after": "56d84f5d32774b309a536679d41e189b7789836ef5ed3e62959dfef40f0a16ef"
+    },
+    {
+      "path": "docs/design/evidence/self/states/S13-admin-correction-validation_1440x900.png",
+      "same": true,
+      "before": "5537f1dc5eebc3b0468b71abd43f9bfa6f3b05ab057951011132f1c204a58847",
+      "after": "5537f1dc5eebc3b0468b71abd43f9bfa6f3b05ab057951011132f1c204a58847"
+    },
+    {
+      "path": "docs/design/evidence/self/states/S14-admin-accepted_1440x900.png",
+      "same": true,
+      "before": "62edf38cd69b08bd196bf00f4b460dc920f78c14b9516b22ccca0852e8bcfb8f",
+      "after": "62edf38cd69b08bd196bf00f4b460dc920f78c14b9516b22ccca0852e8bcfb8f"
+    },
+    {
+      "path": "docs/design/evidence/self/states/S15-admin-revision-invalidated_1440x900.png",
+      "same": true,
+      "before": "52abcd7c9f250072689c8f39148ee77945cb18dcc59a0fbf3592a7e9196dca98",
+      "after": "52abcd7c9f250072689c8f39148ee77945cb18dcc59a0fbf3592a7e9196dca98"
+    },
+    {
+      "path": "docs/design/evidence/self/states/S16-admin-revision-compare_1440x900.png",
+      "same": true,
+      "before": "ed525e560d98ae63b027a52075bafbd88063aaecc1aa0afbfbe32c6ba3f46a77",
+      "after": "ed525e560d98ae63b027a52075bafbd88063aaecc1aa0afbfbe32c6ba3f46a77"
+    },
+    {
+      "path": "docs/design/evidence/self/states/S17-long-french-dashboard_360x800.png",
+      "same": true,
+      "before": "1b1988802c2ac18141ca4b55b0c07e8df8dd2e68f0c48c48e9caed9f0c27653c",
+      "after": "1b1988802c2ac18141ca4b55b0c07e8df8dd2e68f0c48c48e9caed9f0c27653c"
+    },
+    {
+      "path": "docs/design/evidence/self/states/S18-loading-dashboard_390x844.png",
+      "same": true,
+      "before": "9d5836803e300e0795633cdce33b4a5eb09f78bd959cc85e5768dd2f284439b2",
+      "after": "9d5836803e300e0795633cdce33b4a5eb09f78bd959cc85e5768dd2f284439b2"
+    },
+    {
+      "path": "docs/design/evidence/self/states/S19-error-dashboard_390x844.png",
+      "same": true,
+      "before": "7a2b6871eeca969239ae38acfed2149a611315d8942f1e02584556eb582b70bc",
+      "after": "7a2b6871eeca969239ae38acfed2149a611315d8942f1e02584556eb582b70bc"
+    },
+    {
+      "path": "docs/design/evidence/self/states/S20-empty-approved-lessons_390x844.png",
+      "same": true,
+      "before": "c9a88e85ef71202c79c8e40884130ae712038a15b628488a0ffab0619fcdb5b8",
+      "after": "c9a88e85ef71202c79c8e40884130ae712038a15b628488a0ffab0619fcdb5b8"
+    },
+    {
+      "path": "docs/design/evidence/self/states/S21-empty-search_390x844.png",
+      "same": true,
+      "before": "47aa3b5b339a6994d387a0938548f9b6285a6bcbcb04f7e7fd8d6b7b356f01d2",
+      "after": "47aa3b5b339a6994d387a0938548f9b6285a6bcbcb04f7e7fd8d6b7b356f01d2"
+    },
+    {
+      "path": "docs/design/evidence/self/states/S22-long-french-overview_360x800.png",
+      "same": true,
+      "before": "c542036b75ccfe0a708d43cbb0d1a6656a50c0839d7ace9324c35dbcf56520e7",
+      "after": "c542036b75ccfe0a708d43cbb0d1a6656a50c0839d7ace9324c35dbcf56520e7"
+    },
+    {
+      "path": "docs/design/evidence/self/states/S23-programme-objectives-filter_1440x900.png",
+      "same": true,
+      "before": "f94f0b0c670950b48fc81149f77c573edbfbf8c74b3141e9f6fc4c6b45da80b8",
+      "after": "f94f0b0c670950b48fc81149f77c573edbfbf8c74b3141e9f6fc4c6b45da80b8"
+    },
+    {
+      "path": "docs/design/evidence/self/states/S24-calendar-december-break_390x844.png",
+      "same": true,
+      "before": "2e3803f30af99d05850131f735e51abb452f64a42379540f0f0ce66b3e566b67",
+      "after": "2e3803f30af99d05850131f735e51abb452f64a42379540f0f0ce66b3e566b67"
+    },
+    {
+      "path": "docs/design/evidence/self/states/S25-gs-dashboard_1440x900.png",
+      "same": true,
+      "before": "830efe211f3814151be85e3f9496deab894f139f42cef8286c87af1d7a1ac750",
+      "after": "830efe211f3814151be85e3f9496deab894f139f42cef8286c87af1d7a1ac750"
+    },
+    {
+      "path": "docs/design/evidence/self/states/S26-library-audio-future_1440x900.png",
+      "same": true,
+      "before": "332d2dac789be24ebc8650d7ed0fe31e6eb55258ed1a5c7784c54986b0e5c0c3",
+      "after": "332d2dac789be24ebc8650d7ed0fe31e6eb55258ed1a5c7784c54986b0e5c0c3"
+    },
+    {
+      "path": "docs/design/evidence/self/states/S27-keyboard-focus-visible_1440x900.png",
+      "same": true,
+      "before": "f0cc98ee443636fbde8f807070ea3dc923671ba9c55722ea5145c9fe488ff525",
+      "after": "f0cc98ee443636fbde8f807070ea3dc923671ba9c55722ea5145c9fe488ff525"
+    },
+    {
+      "path": "docs/design/evidence/self/states/S28-layout_640css_dpr2_zoom_equivalent-A01-dashboard_640x720.png",
+      "same": true,
+      "before": "0807dbb7fac0544050d6c0526d36f0d56e49bb1582e5019293a3274aa5b4056e",
+      "after": "0807dbb7fac0544050d6c0526d36f0d56e49bb1582e5019293a3274aa5b4056e"
+    },
+    {
+      "path": "docs/design/evidence/self/states/S28-layout_640css_dpr2_zoom_equivalent-A04-lesson-active_640x720.png",
+      "same": true,
+      "before": "d6d05747807eb4eb96ea9a567d964c7da85f0a215e59c3a017849fc78cf5f031",
+      "after": "d6d05747807eb4eb96ea9a567d964c7da85f0a215e59c3a017849fc78cf5f031"
+    },
+    {
+      "path": "docs/design/evidence/self/states/S28-layout_640css_dpr2_zoom_equivalent-A06-calendar_640x720.png",
+      "same": true,
+      "before": "ec2eb4aa3bbbeeb94bef8955f67628858c3cdc54312a0e724bea3ddcee5117d2",
+      "after": "ec2eb4aa3bbbeeb94bef8955f67628858c3cdc54312a0e724bea3ddcee5117d2"
+    },
+    {
+      "path": "docs/design/evidence/self/states/S28-reflow_320css-A01-dashboard_320x720.png",
+      "same": true,
+      "before": "4b7cb4b324bc2edab12699f6bc1c5c07e0bc8dcfd68a42cc4dc83b0ea00cf3fd",
+      "after": "4b7cb4b324bc2edab12699f6bc1c5c07e0bc8dcfd68a42cc4dc83b0ea00cf3fd"
+    },
+    {
+      "path": "docs/design/evidence/self/states/S28-reflow_320css-A04-lesson-active_320x720.png",
+      "same": true,
+      "before": "038ab6bd01343400763741e654d95c254558f425e71aa4fc3dec1cbb71a808b1",
+      "after": "038ab6bd01343400763741e654d95c254558f425e71aa4fc3dec1cbb71a808b1"
+    },
+    {
+      "path": "docs/design/evidence/self/states/S28-reflow_320css-A06-calendar_320x720.png",
+      "same": true,
+      "before": "52f6289d93bb2b3ee07b70073acc15c64c54e8cd1fb6a2e01607bbef2ccb772f",
+      "after": "52f6289d93bb2b3ee07b70073acc15c64c54e8cd1fb6a2e01607bbef2ccb772f"
+    },
+    {
+      "path": "docs/design/evidence/self/states/S29-completion-short_390x844.png",
+      "same": true,
+      "before": "b9cd2d40d231d9d61e43d7d70e583fbc92f0216c12f87c36dac65a5a9a387b77",
+      "after": "b9cd2d40d231d9d61e43d7d70e583fbc92f0216c12f87c36dac65a5a9a387b77"
+    },
+    {
+      "path": "docs/design/evidence/self/states/S29-completion-short_390x844_full.png",
+      "same": true,
+      "before": "55c9f03bdadbbc03d988622339c516bc7fa7b533cab2e7a63aa6175a0587a47d",
+      "after": "55c9f03bdadbbc03d988622339c516bc7fa7b533cab2e7a63aa6175a0587a47d"
+    },
+    {
+      "path": "docs/design/evidence/self/states/S30-evar-selector-gs_390x844.png",
+      "same": true,
+      "before": "515a1253c3f5857ee13a44b5250eab51a74a1537f11209efc6bc8d619c5b75b8",
+      "after": "515a1253c3f5857ee13a44b5250eab51a74a1537f11209efc6bc8d619c5b75b8"
+    },
+    {
+      "path": "docs/design/evidence/self/states/S31-evar-programme-gs_390x844.png",
+      "same": true,
+      "before": "aeabf99ea2f7e51f343b38cbaf58387942b52c88ef6a0e0be1b3e6048c1ad6a3",
+      "after": "aeabf99ea2f7e51f343b38cbaf58387942b52c88ef6a0e0be1b3e6048c1ad6a3"
+    },
+    {
+      "path": "docs/pedagogy/ANNUAL_PROGRESSION_2026_2027.md",
+      "same": true,
+      "before": "e06d83302dc08ffc96dae57972a382bd13436f0bfd5f16d0fd9cb018cd64321b",
+      "after": "e06d83302dc08ffc96dae57972a382bd13436f0bfd5f16d0fd9cb018cd64321b"
+    },
+    {
+      "path": "docs/pedagogy/CODEX_INDEPENDENT_REVIEW.json",
+      "same": true,
+      "before": "96df2011a684b8d69af027701042672dd94b1fd6392bb76d64f91c535a9b74c5",
+      "after": "96df2011a684b8d69af027701042672dd94b1fd6392bb76d64f91c535a9b74c5"
+    },
+    {
+      "path": "docs/pedagogy/CODEX_INDEPENDENT_REVIEW_PROVENANCE.md",
+      "same": true,
+      "before": "38bf9dd7177f7709d1d5b5b449fab41b3333578785038d186ccbb06bb9e63fc5",
+      "after": "38bf9dd7177f7709d1d5b5b449fab41b3333578785038d186ccbb06bb9e63fc5"
+    },
+    {
+      "path": "docs/pedagogy/COVERAGE_MATRIX_2026_2027.csv",
+      "same": true,
+      "before": "471dc6be4fdcb0f19bf46bbbc8fe2d56389cb0fcf8fac3951a0f17b8086bf058",
+      "after": "471dc6be4fdcb0f19bf46bbbc8fe2d56389cb0fcf8fac3951a0f17b8086bf058"
+    },
+    {
+      "path": "docs/pedagogy/DAILY_LESSON_SPECIFICATION.md",
+      "same": true,
+      "before": "c028235668fbc74bd4423c4f6c18d178621c2e3b7abde0bf686cd17df73bbc3c",
+      "after": "c028235668fbc74bd4423c4f6c18d178621c2e3b7abde0bf686cd17df73bbc3c"
+    },
+    {
+      "path": "docs/pedagogy/GS_COMPETENCY_FRAMEWORK.md",
+      "same": true,
+      "before": "d5374b32756f5ffd29ac259fb862f000cab562e68017d52a9e1fe0159649a27c",
+      "after": "d5374b32756f5ffd29ac259fb862f000cab562e68017d52a9e1fe0159649a27c"
+    },
+    {
+      "path": "docs/pedagogy/GS_READINESS_BRIDGE.md",
+      "same": true,
+      "before": "c6e81e5283464f68c669e519d751dd8e62b67c85e2a1a32f1cee9a83b142a7fe",
+      "after": "c6e81e5283464f68c669e519d751dd8e62b67c85e2a1a32f1cee9a83b142a7fe"
+    },
+    {
+      "path": "docs/pedagogy/LANGUAGE_TRANSITION.md",
+      "same": true,
+      "before": "ae4cc0716b1b9837e68ab8555176f21444c162d080227f2f5d47a3685bd640fa",
+      "after": "ae4cc0716b1b9837e68ab8555176f21444c162d080227f2f5d47a3685bd640fa"
+    },
+    {
+      "path": "docs/pedagogy/LATE_START_CATCH_UP.md",
+      "same": true,
+      "before": "e22532ae4dc5302b63283b14ce05427c3ce48f431f5edf2a6271dd6da6a7de25",
+      "after": "e22532ae4dc5302b63283b14ce05427c3ce48f431f5edf2a6271dd6da6a7de25"
+    },
+    {
+      "path": "docs/pedagogy/MONTHLY_APPROVAL_PROTOCOL.md",
+      "same": true,
+      "before": "0f92d5fbb8d4968bbb92d8b5e00f30545c2113023d1d0304a5cf41dc13b80a9f",
+      "after": "0f92d5fbb8d4968bbb92d8b5e00f30545c2113023d1d0304a5cf41dc13b80a9f"
+    },
+    {
+      "path": "docs/pedagogy/PS_COMPETENCY_FRAMEWORK.md",
+      "same": true,
+      "before": "ada8be4421d1088916747f8070894b95094cbfb03429cc7906e0a24d104bcf32",
+      "after": "ada8be4421d1088916747f8070894b95094cbfb03429cc7906e0a24d104bcf32"
+    },
+    {
+      "path": "docs/pedagogy/QA_EVIDENCE_PHASE1.json",
+      "same": true,
+      "before": "325bf023dac85344bfbe05f865e4410304454b4feb7ee33d4490c2c67824eead",
+      "after": "325bf023dac85344bfbe05f865e4410304454b4feb7ee33d4490c2c67824eead"
+    },
+    {
+      "path": "docs/pedagogy/README.md",
+      "same": true,
+      "before": "3987475a87fa9f7af3c0c591f716fb9242571f17c3b4fdd63af0a2a1184327cd",
+      "after": "3987475a87fa9f7af3c0c591f716fb9242571f17c3b4fdd63af0a2a1184327cd"
+    },
+    {
+      "path": "docs/pedagogy/SOURCES.md",
+      "same": true,
+      "before": "e17eeefd3535eedd379e940a0c0c0dbc27d59d7d5bb5d8d972911cde42c99551",
+      "after": "e17eeefd3535eedd379e940a0c0c0dbc27d59d7d5bb5d8d972911cde42c99551"
+    },
+    {
+      "path": "docs/pedagogy/SOURCE_OBJECTIVE_INVENTORY.md",
+      "same": true,
+      "before": "e80e86a493711ea5cc50b92ed68216516efc47f73678ed56ec29007f4892aa20",
+      "after": "e80e86a493711ea5cc50b92ed68216516efc47f73678ed56ec29007f4892aa20"
+    },
+    {
+      "path": "docs/pedagogy/calendar_2026_2027.csv",
+      "same": true,
+      "before": "832fab4802f16005c83c5910544ab0d84c964643ef53a51eacd3c55e3a3b6651",
+      "after": "832fab4802f16005c83c5910544ab0d84c964643ef53a51eacd3c55e3a3b6651"
+    },
+    {
+      "path": "docs/pedagogy/competencies.json",
+      "same": true,
+      "before": "4d6d52c4dc3a1832103abb8ac86856f6b3269d3954b5c5acad43c0e090c557ac",
+      "after": "4d6d52c4dc3a1832103abb8ac86856f6b3269d3954b5c5acad43c0e090c557ac"
+    },
+    {
+      "path": "docs/preservation/BASELINE_PRESERVATION.md",
+      "same": true,
+      "before": "6b6025b41ca18e96e0ae75a5e7ba3f39c49ad4eb62a6dc8e750320fa876ff010",
+      "after": "6b6025b41ca18e96e0ae75a5e7ba3f39c49ad4eb62a6dc8e750320fa876ff010"
+    },
+    {
+      "path": "prototypes/phase2/a/app.css",
+      "same": true,
+      "before": "8f6d583c0fabefb5275a989b5d9da880d5bb986b063a12ce30143fb505bdd0f1",
+      "after": "8f6d583c0fabefb5275a989b5d9da880d5bb986b063a12ce30143fb505bdd0f1"
+    },
+    {
+      "path": "prototypes/phase2/a/app.js",
+      "same": true,
+      "before": "892632e7275f0c814b04ded01beb8484d2dfe43d2cc731bb6cb5cf0a3cb32890",
+      "after": "892632e7275f0c814b04ded01beb8484d2dfe43d2cc731bb6cb5cf0a3cb32890"
+    },
+    {
+      "path": "prototypes/phase2/a/index.html",
+      "same": true,
+      "before": "a417f0037b75be65edd3a24ca87c1863e8fea04fdeccd57c4ea5d0119d97b447",
+      "after": "a417f0037b75be65edd3a24ca87c1863e8fea04fdeccd57c4ea5d0119d97b447"
+    },
+    {
+      "path": "prototypes/phase2/a/tokens.css",
+      "same": true,
+      "before": "23547330b48c342f28b07a149ed61f315d5aa836e2d7833a45d9e46a087f709c",
+      "after": "23547330b48c342f28b07a149ed61f315d5aa836e2d7833a45d9e46a087f709c"
+    },
+    {
+      "path": "prototypes/phase2/assets/manifest.json",
+      "same": true,
+      "before": "b39539c4c6fb171bedd1caa03c6136f2cb1cff583717e9c70ee3ca35913e3cdd",
+      "after": "b39539c4c6fb171bedd1caa03c6136f2cb1cff583717e9c70ee3ca35913e3cdd"
+    },
+    {
+      "path": "prototypes/phase2/assets/source/family-play.png",
+      "same": true,
+      "before": "4b0d3374f72badccd1e84ba676c146913f69d19fc2ff207dd9f3af21f8e1f0c7",
+      "after": "4b0d3374f72badccd1e84ba676c146913f69d19fc2ff207dd9f3af21f8e1f0c7"
+    },
+    {
+      "path": "prototypes/phase2/assets/source/seedling-care.png",
+      "same": true,
+      "before": "206076197fbac59ebb3d2b65bef8caec46c619e6d89ae7be419a9c6b48861b25",
+      "after": "206076197fbac59ebb3d2b65bef8caec46c619e6d89ae7be419a9c6b48861b25"
+    },
+    {
+      "path": "prototypes/phase2/assets/source/three-cubes.png",
+      "same": true,
+      "before": "9d4234b24c5f953f5edb29a9d3261a47e14918ef90667a23a92cc1d8a16bf566",
+      "after": "9d4234b24c5f953f5edb29a9d3261a47e14918ef90667a23a92cc1d8a16bf566"
+    },
+    {
+      "path": "prototypes/phase2/assets/web/family-play-1200.webp",
+      "same": true,
+      "before": "e0975a4766399f0301815f85bfffd6abe1af86d7ff147ce60471656c7bf7a4f9",
+      "after": "e0975a4766399f0301815f85bfffd6abe1af86d7ff147ce60471656c7bf7a4f9"
+    },
+    {
+      "path": "prototypes/phase2/assets/web/family-play-480.webp",
+      "same": true,
+      "before": "9837fee27d310471b6027bb7ade2985861fe5778dae61a18be141976a60adfd0",
+      "after": "9837fee27d310471b6027bb7ade2985861fe5778dae61a18be141976a60adfd0"
+    },
+    {
+      "path": "prototypes/phase2/assets/web/family-play-800.webp",
+      "same": true,
+      "before": "969829ef6774721781f2adae4bfea4f917a6b17feb75d12db406c742e4c40354",
+      "after": "969829ef6774721781f2adae4bfea4f917a6b17feb75d12db406c742e4c40354"
+    },
+    {
+      "path": "prototypes/phase2/assets/web/seedling-care-320.webp",
+      "same": true,
+      "before": "2f124798be503284d88f52a1b08c3a48859ad1043fcfb9173be3ce029c9b5461",
+      "after": "2f124798be503284d88f52a1b08c3a48859ad1043fcfb9173be3ce029c9b5461"
+    },
+    {
+      "path": "prototypes/phase2/assets/web/seedling-care-640.webp",
+      "same": true,
+      "before": "2879f72106cff1308f9124cbccc5a548ecbfe85749f5f392ac41fbedbda4b8d9",
+      "after": "2879f72106cff1308f9124cbccc5a548ecbfe85749f5f392ac41fbedbda4b8d9"
+    },
+    {
+      "path": "prototypes/phase2/assets/web/seedling-care-960.webp",
+      "same": true,
+      "before": "a7d6dfac09def2a233497de70ed808bb3d674842f24cb9349220e61cd3d27193",
+      "after": "a7d6dfac09def2a233497de70ed808bb3d674842f24cb9349220e61cd3d27193"
+    },
+    {
+      "path": "prototypes/phase2/assets/web/three-cubes-320.webp",
+      "same": true,
+      "before": "b71120893fdfa73aeb95db143393e2b77616b5a80437806dfe339306df45b048",
+      "after": "b71120893fdfa73aeb95db143393e2b77616b5a80437806dfe339306df45b048"
+    },
+    {
+      "path": "prototypes/phase2/assets/web/three-cubes-640.webp",
+      "same": true,
+      "before": "24769196dc49b697f4f6ceb1961a14ceb83cd07d551fd6e809e8c339e1f7e6b0",
+      "after": "24769196dc49b697f4f6ceb1961a14ceb83cd07d551fd6e809e8c339e1f7e6b0"
+    },
+    {
+      "path": "prototypes/phase2/assets/web/three-cubes-960.webp",
+      "same": true,
+      "before": "8fbd7f05d84c7a98ca89b412798a054acd1ccf03b6ca3eab67ef29b605643c45",
+      "after": "8fbd7f05d84c7a98ca89b412798a054acd1ccf03b6ca3eab67ef29b605643c45"
+    },
+    {
+      "path": "prototypes/phase2/b/app.css",
+      "same": true,
+      "before": "2cb1367dbb8bc2052c9cb0f8b526757e851da8bca0ac3a4bd71bfaea46d9b179",
+      "after": "2cb1367dbb8bc2052c9cb0f8b526757e851da8bca0ac3a4bd71bfaea46d9b179"
+    },
+    {
+      "path": "prototypes/phase2/b/app.js",
+      "same": true,
+      "before": "7104b43be136878a751f2b41e21e59ebeb2d2a509c2a2199040f19e5986306fa",
+      "after": "7104b43be136878a751f2b41e21e59ebeb2d2a509c2a2199040f19e5986306fa"
+    },
+    {
+      "path": "prototypes/phase2/b/index.html",
+      "same": true,
+      "before": "878d327133914e8ad6e4635120263ba8c98f6e2977fcc6c7cfa69fa27239f991",
+      "after": "878d327133914e8ad6e4635120263ba8c98f6e2977fcc6c7cfa69fa27239f991"
+    },
+    {
+      "path": "prototypes/phase2/b/tokens.css",
+      "same": true,
+      "before": "ffa31fa74670efa3530b658c9afb9492653e11f2e26a275b323c6c164a7bfbf7",
+      "after": "ffa31fa74670efa3530b658c9afb9492653e11f2e26a275b323c6c164a7bfbf7"
+    },
+    {
+      "path": "prototypes/phase2/index.html",
+      "same": true,
+      "before": "0ddfdb00536ffe06579caaed1df7ecbc3505faf53e6d8737f6ba827ec7202fea",
+      "after": "0ddfdb00536ffe06579caaed1df7ecbc3505faf53e6d8737f6ba827ec7202fea"
+    },
+    {
+      "path": "prototypes/phase2/shared/data/calendar.js",
+      "same": true,
+      "before": "f1e1040741696056a3232e018976cb9d14c5ae1a0c6ca1388584bc64a83a9ed6",
+      "after": "f1e1040741696056a3232e018976cb9d14c5ae1a0c6ca1388584bc64a83a9ed6"
+    },
+    {
+      "path": "prototypes/phase2/shared/data/demo.js",
+      "same": true,
+      "before": "07a0d4d4b2e12fef6e2c81010cd267c61757884d8d9b6650a4f4ca752d4aefc9",
+      "after": "07a0d4d4b2e12fef6e2c81010cd267c61757884d8d9b6650a4f4ca752d4aefc9"
+    },
+    {
+      "path": "prototypes/phase2/shared/data/media.js",
+      "same": true,
+      "before": "ebedbc6ffdc2d1688ca35130bbc36a1bc277f91b74a9a517176254c057106da5",
+      "after": "ebedbc6ffdc2d1688ca35130bbc36a1bc277f91b74a9a517176254c057106da5"
+    },
+    {
+      "path": "prototypes/phase2/shared/data/programme.js",
+      "same": true,
+      "before": "0b9669df9f8a38208930a3453aee07ab006249a93c87ea9254494e0aa0cc4584",
+      "after": "0b9669df9f8a38208930a3453aee07ab006249a93c87ea9254494e0aa0cc4584"
+    },
+    {
+      "path": "prototypes/phase2/shared/icons.js",
+      "same": true,
+      "before": "dcedd25c10b41a1d0d95aa450af8ce97a8a347f893733981b112064e11a9a98d",
+      "after": "dcedd25c10b41a1d0d95aa450af8ce97a8a347f893733981b112064e11a9a98d"
+    },
+    {
+      "path": "tools/design/build_prototype_data.py",
+      "same": true,
+      "before": "c03a1dde124124a7cf4ad7a6a167fa355a79a02e4cc199f284245106988c8685",
+      "after": "c03a1dde124124a7cf4ad7a6a167fa355a79a02e4cc199f284245106988c8685"
+    },
+    {
+      "path": "tools/design/check_contrast.py",
+      "same": true,
+      "before": "059eea5a77e6c31c3d3885e5392ab8d78367ecd49088d442dd6e5ef079123c0f",
+      "after": "059eea5a77e6c31c3d3885e5392ab8d78367ecd49088d442dd6e5ef079123c0f"
+    },
+    {
+      "path": "tools/design/lib/audit.mjs",
+      "same": true,
+      "before": "94b38b1af61e1b6af7aabb6a86c5fdfdecd7f3749f9cafd710685d14ed091396",
+      "after": "94b38b1af61e1b6af7aabb6a86c5fdfdecd7f3749f9cafd710685d14ed091396"
+    },
+    {
+      "path": "tools/design/lib/browser.mjs",
+      "same": true,
+      "before": "96b733d2c87256cda677a55f3d3e10dee062b092a251dfb95cd5ed976b35b3ec",
+      "after": "96b733d2c87256cda677a55f3d3e10dee062b092a251dfb95cd5ed976b35b3ec"
+    },
+    {
+      "path": "tools/design/optimize_assets.py",
+      "same": true,
+      "before": "d33ea33126245f826fa90584c46bf44264f9b5195cc147ca4a13461711520e57",
+      "after": "d33ea33126245f826fa90584c46bf44264f9b5195cc147ca4a13461711520e57"
+    },
+    {
+      "path": "tools/design/qa.mjs",
+      "same": true,
+      "before": "df1a1ae5b0c7c550b2b13c0092f3599a72fe8b2eee438488a2daf2d3657ff6eb",
+      "after": "df1a1ae5b0c7c550b2b13c0092f3599a72fe8b2eee438488a2daf2d3657ff6eb"
+    },
+    {
+      "path": "tools/design/serve.py",
+      "same": true,
+      "before": "ba967c026b10ec2da2baeb7b2942db340b1d4c8816023d9d54bdc377d6295810",
+      "after": "ba967c026b10ec2da2baeb7b2942db340b1d4c8816023d9d54bdc377d6295810"
+    },
+    {
+      "path": "tools/pedagogy/README.md",
+      "same": true,
+      "before": "dd1ebf2ca391568081ba39e638597f49b099ec4a9334062b73c4fe1d98b5a42f",
+      "after": "dd1ebf2ca391568081ba39e638597f49b099ec4a9334062b73c4fe1d98b5a42f"
+    },
+    {
+      "path": "tools/pedagogy/fixtures/accepted_phase1_baseline.json",
+      "same": true,
+      "before": "988a71e873c0f1d21525773654574c470b9ec11df49a08b241d4f342ed479333",
+      "after": "988a71e873c0f1d21525773654574c470b9ec11df49a08b241d4f342ed479333"
+    },
+    {
+      "path": "tools/pedagogy/fixtures/codex-expected-source-pages.json",
+      "same": true,
+      "before": "fabb06bd748f77a832c76a024226b90588fa3928e6f0acc617a1088111e66561",
+      "after": "fabb06bd748f77a832c76a024226b90588fa3928e6f0acc617a1088111e66561"
+    },
+    {
+      "path": "tools/pedagogy/fixtures/codex-independent-row-counts.json",
+      "same": true,
+      "before": "d286c3cc2e95dfea97e35c7ebcaebaf4f872010af5f2bc1289ee9f9063cc1c01",
+      "after": "d286c3cc2e95dfea97e35c7ebcaebaf4f872010af5f2bc1289ee9f9063cc1c01"
+    },
+    {
+      "path": "tools/pedagogy/fixtures/official_sources.json",
+      "same": true,
+      "before": "97b54ab36a803ee15856e428836239da7a8acd3496cf43b3c584f61a77631a64",
+      "after": "97b54ab36a803ee15856e428836239da7a8acd3496cf43b3c584f61a77631a64"
+    },
+    {
+      "path": "tools/pedagogy/generator/build.py",
+      "same": true,
+      "before": "437820cdc60ba5c5ac1d19bbb596ce7ba1633a30517ebca0b283860386941927",
+      "after": "437820cdc60ba5c5ac1d19bbb596ce7ba1633a30517ebca0b283860386941927"
+    },
+    {
+      "path": "tools/pedagogy/generator/cal.py",
+      "same": true,
+      "before": "e65bed24abc073722cc4c70b7285ae91e6ba8250ea7f0475b8b782612f6112dc",
+      "after": "e65bed24abc073722cc4c70b7285ae91e6ba8250ea7f0475b8b782612f6112dc"
+    },
+    {
+      "path": "tools/pedagogy/generator/catchup_tables.py",
+      "same": true,
+      "before": "6b2e566a6544c054faf6e331aceeafaa75fe070f2c62c966febffc9842e619a0",
+      "after": "6b2e566a6544c054faf6e331aceeafaa75fe070f2c62c966febffc9842e619a0"
+    },
+    {
+      "path": "tools/pedagogy/generator/common.py",
+      "same": true,
+      "before": "6446e440d66332fd8dfa81ad23c5cf3e23d3462d052b9265f5a416fcc71d119b",
+      "after": "6446e440d66332fd8dfa81ad23c5cf3e23d3462d052b9265f5a416fcc71d119b"
+    },
+    {
+      "path": "tools/pedagogy/generator/data_gs.py",
+      "same": true,
+      "before": "4927d9c3ead441c83ee76124b58aa39f7a6593e287cc6b4f3316dcb9afe2c7ba",
+      "after": "4927d9c3ead441c83ee76124b58aa39f7a6593e287cc6b4f3316dcb9afe2c7ba"
+    },
+    {
+      "path": "tools/pedagogy/generator/data_gsb.py",
+      "same": true,
+      "before": "e9aad04ba49b0fac728370fe70960d8596a77f9b3fb831ff4012c8d7dae11726",
+      "after": "e9aad04ba49b0fac728370fe70960d8596a77f9b3fb831ff4012c8d7dae11726"
+    },
+    {
+      "path": "tools/pedagogy/generator/data_ps.py",
+      "same": true,
+      "before": "48a7d8d135569fb6c9a592de0c4764fbf352913a65ca1448def8a117df32cb4e",
+      "after": "48a7d8d135569fb6c9a592de0c4764fbf352913a65ca1448def8a117df32cb4e"
+    },
+    {
+      "path": "tools/pedagogy/generator/enrich.py",
+      "same": true,
+      "before": "edb037f0b13b0ac09b81ac98c259385c23b50cfb10b514490358895225ef1af1",
+      "after": "edb037f0b13b0ac09b81ac98c259385c23b50cfb10b514490358895225ef1af1"
+    },
+    {
+      "path": "tools/pedagogy/generator/enrich_stage.py",
+      "same": true,
+      "before": "07348700136c7b3a8e0dbe9d9162d26841d2b4d326a3b5753ac78cbcbf2c916a",
+      "after": "07348700136c7b3a8e0dbe9d9162d26841d2b4d326a3b5753ac78cbcbf2c916a"
+    },
+    {
+      "path": "tools/pedagogy/generator/gen_md.py",
+      "same": true,
+      "before": "b068bce3b6794fe6eb03f0f5780a3b65536d68b508e47594d3ed75d9a6f8f6f4",
+      "after": "b068bce3b6794fe6eb03f0f5780a3b65536d68b508e47594d3ed75d9a6f8f6f4"
+    },
+    {
+      "path": "tools/pedagogy/generator/insert_generated.py",
+      "same": true,
+      "before": "84c628e64315a579d1b5d710d05347a98ef735b671f78d25e771b8954e10db62",
+      "after": "84c628e64315a579d1b5d710d05347a98ef735b671f78d25e771b8954e10db62"
+    },
+    {
+      "path": "tools/pedagogy/generator/pages_fix.py",
+      "same": true,
+      "before": "7fad2b709fd397ff53939d632c333a3fb07e1ebcd14a7d1177efd9a6e07d9aba",
+      "after": "7fad2b709fd397ff53939d632c333a3fb07e1ebcd14a7d1177efd9a6e07d9aba"
+    },
+    {
+      "path": "tools/pedagogy/generator/paths.py",
+      "same": true,
+      "before": "0d6ce7722a225cab0f1a9525fc8d2d98abef530c55274805192047d39b994794",
+      "after": "0d6ce7722a225cab0f1a9525fc8d2d98abef530c55274805192047d39b994794"
+    },
+    {
+      "path": "tools/pedagogy/generator/templates/annual_head.md",
+      "same": true,
+      "before": "a65d3d46f65ea185c4c5829a588baef4b34b2ec2ab88351fe69f59e3f962310b",
+      "after": "a65d3d46f65ea185c4c5829a588baef4b34b2ec2ab88351fe69f59e3f962310b"
+    },
+    {
+      "path": "tools/pedagogy/generator/templates/late_start_head.md",
+      "same": true,
+      "before": "b396cee3bed49c1a0b90ca2dee0628473553c64f16bb7611902fcb71c5b49fff",
+      "after": "b396cee3bed49c1a0b90ca2dee0628473553c64f16bb7611902fcb71c5b49fff"
+    },
+    {
+      "path": "tools/pedagogy/generator/validate.py",
+      "same": true,
+      "before": "4150918bbeaebc90cfd35fc5486e849b26a7090d0c884e6247d6ba4a922e477d",
+      "after": "4150918bbeaebc90cfd35fc5486e849b26a7090d0c884e6247d6ba4a922e477d"
+    },
+    {
+      "path": "tools/pedagogy/independent_review/ADAPTATIONS.md",
+      "same": true,
+      "before": "48949e15747fec2b8776ffb7957e0411c84d2ea0436ade6865cad7df6b4bb87d",
+      "after": "48949e15747fec2b8776ffb7957e0411c84d2ea0436ade6865cad7df6b4bb87d"
+    },
+    {
+      "path": "tools/pedagogy/independent_review/independent_review.py",
+      "same": true,
+      "before": "a21d1ff1732bec611af569555134569077258b0193bc36f43222a016f09ea955",
+      "after": "a21d1ff1732bec611af569555134569077258b0193bc36f43222a016f09ea955"
+    },
+    {
+      "path": "tools/pedagogy/pedagogy.py",
+      "same": true,
+      "before": "66295084e0b443f2d2534d0856746035aa0c0210c8f107c5893325083f709d73",
+      "after": "66295084e0b443f2d2534d0856746035aa0c0210c8f107c5893325083f709d73"
+    }
+  ]
+}

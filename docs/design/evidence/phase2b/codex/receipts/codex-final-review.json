@@ -1,0 +1,185 @@
+{
+  "reviewer": "Codex",
+  "phase": "2B",
+  "status": "FINAL",
+  "recorded_at": "2026-10-25T21:01:23.869921+00:00",
+  "scope": "Product design and architecture only. Static local prototypes with fictional data; no production authentication/backend/database/deployment; no owner acceptance; no Phase3 authorization.",
+  "independent_checks": [
+    {
+      "requirement": 1,
+      "subject": "Phase1 data unchanged",
+      "result": "PASS",
+      "evidence": "codex-baseline-final.json; codex-preservation-final.json",
+      "detail": "19 accepted files and source PDFs,57 selfchecks,35 independent checker pass;254 preserved files incl27 old prototype files unchanged."
+    },
+    {
+      "requirement": 2,
+      "subject": "Existing Phase2 flows preserved",
+      "result": "PASS",
+      "evidence": "codex-old-flow-review.json",
+      "detail": "Actual390px dashboard/preparation/three-dimensional observation/GS-empty-history/restoredPS checks, plus byte preservation. Claude separately ran90/90 regression."
+    },
+    {
+      "requirement": 3,
+      "subject": "Auth and onboarding coherence",
+      "result": "PASS within Phase2B design/reference-model scope; real implementation not verified",
+      "detail": "Actual registration/onboarding/recovery/account/invitation flows reviewed. Matched intended invitee receives exactlyImani-read; preaccept and unassignedchild404; rejectedstatesgeneric. Actor selectors nowonlyreviewhub. Production-only ownershiptransfer/deletionwithdrawal exceptions documented explicitly."
+    },
+    {
+      "requirement": 4,
+      "subject": "Child identities distinguished",
+      "result": "PASS",
+      "detail": "Preferred name, stable profile ID,level/enrollment/start date and child switch; Mila andNoe bothPS with separate counters."
+    },
+    {
+      "requirement": 5,
+      "subject": "Same-level sibling histories",
+      "result": "PASS",
+      "detail": "ActualUI Noe activity write4->5 with2 learningdays unchanged; Mila stays4days/3complete/12activities. Planned/actual/ingested dates shown."
+    },
+    {
+      "requirement": 6,
+      "subject": "Household isolation model",
+      "result": "PASS within Phase2B design/reference-model scope; real implementation not verified",
+      "detail": "Cross-household, caregiver, path-scope and lifecycle consistency reviewed; exact composite FK triples, typed membership permissions, current household status checks and RLS defence-in-depth proposal. All real server/PG security tests remainPhase3."
+    },
+    {
+      "requirement": 7,
+      "subject": "Superadmin role boundaries",
+      "result": "PASS within Phase2B design/reference-model scope; real implementation not verified",
+      "detail": "QualifiedSuperadmin nowrequires explicit true verification/MFAproof.32/32 independent adversarialreferencecases pass; accountMFAenrolledvs sessionassurance separatelyshown; staffdisablebuttondisabled. No backendsecurityverification."
+    },
+    {
+      "requirement": 8,
+      "subject": "Pedagogy role separate",
+      "result": "PASS",
+      "detail": "Actual separate editorial UI at360/768/1440 and deniedSuperadmin; MFA andfreshowner acceptance in reference model. Fictional revision bound to simulateddecision; no real owner acceptance."
+    },
+    {
+      "requirement": 9,
+      "subject": "Global analytics privacy",
+      "result": "PASS within Phase2B design/reference-model scope; real implementation not verified",
+      "detail": "Codex5/5 independentreleasecases pass incl3-month opposite-side subtraction andcohort boundary. ActualGS/October/4week CSVpreview12rows matches scope/version/masks; monthlypanelsexplicitallcohort. No formalanonymityproof."
+    },
+    {
+      "requirement": 10,
+      "subject": "Suspension/recovery/delete/roles",
+      "result": "PASS within Phase2B design/reference-model scope; real implementation not verified",
+      "detail": "Actual suspend/revoke/preservedcounts and priorreactivate behavior reviewed; staff selfdelete409; MFAenrollment and guarded recovery-code regeneration reviewed; ownershiptransfer and restricted cancellation-after-revocation proposed, not misrepresented as implemented."
+    },
+    {
+      "requirement": 11,
+      "subject": "Staff MFA and privileged actions",
+      "result": "PASS for design",
+      "detail": "BetterAuthplugin assessment, mandatoryallstaffMFA, freshproof0<=age<=10m, controlledprovisioning, nativebypassguard audit, no customcrypto. AI is not a second human; wording correction requested."
+    },
+    {
+      "requirement": 12,
+      "subject": "Responsive visual review",
+      "result": "PASS on reviewed Chromium layouts",
+      "detail": "Freshactual adminDash, familyToday, childProgress at360x800,390x844,768x1024,1440x900 allrootScrollWidth==viewport. Longobservationcorrectiontags nowwrap; actual390evidencecaptured."
+    },
+    {
+      "requirement": 13,
+      "subject": "Keyboard and semantics",
+      "result": "PASS for sampled checks; conformance not established",
+      "detail": "Actual skip-linkfirst, namedbrand, legaldialogheadingfocus/scrollTop0at360/390 andEscapefocusreturn, archive native dialog no backgroundfocus, namedscrollregions andcharttext. No screenreader oraxe execution byCodex."
+    },
+    {
+      "requirement": 14,
+      "subject": "Future mobile API",
+      "result": "PASS for architecture review",
+      "detail": "VersionedREST/service authorization, idempotency, concurrency/datecontracts; future nativecredentials separate; no Fluttercode."
+    },
+    {
+      "requirement": 15,
+      "subject": "Proportionate deployment architecture",
+      "result": "PASS for proposal",
+      "detail": "OneNextmodularmonolith/WebVPS plus newdedicatedDBonexistingPGVPS; jobs samecode; noRedis/Kubernetes/microservices.36 declared peers/engines comparisons only, noinstall/build."
+    }
+  ],
+  "confirmed_later_fixes": [
+    "ACTION-01",
+    "A11Y-LEGAL-01",
+    "STAFF-ACCOUNT-01",
+    "SCOPE-03",
+    "CONFIG-01",
+    "ACCOUNT-MFA-UI-01",
+    "ASSURANCE-02"
+  ],
+  "limits": [
+    "No real authentication/session/MFA/RLS/tenant isolation/security integration exists.",
+    "No real device,iPhoneSafari,Firefox,AndroidChrome,screenreader,assistive technology,nativezoom,OStextscaling oraxe-core verification. CSS/DPRlayoutemulation isnotnativezoom.",
+    "Codex browser download event stalled and returned no path; actualCSVdownload attribution belongs toClaude. Codex may independently inspect the saved artifact.",
+    "No package install/resolved transitive graph/lockfile/Nextbuild/advisory clearance.",
+    "Suppression policy is a proposed conservative design; production joint/delta disclosure review and legal review are prerequisites."
+  ],
+  "evidence_attribution": "Codex scratch files contain independent read-only/code-model/UI review; Claude must copy selected evidence into new repo Phase2B evidence path. Old evidence untouched.",
+  "independent_model_receipts": [
+    {
+      "file": "codex-model-final.json",
+      "passed": 36,
+      "total": 36
+    },
+    {
+      "file": "codex-invitation-final.json",
+      "passed": 12,
+      "total": 12
+    },
+    {
+      "file": "codex-release-final.json",
+      "passed": 5,
+      "total": 5
+    },
+    {
+      "file": "codex-observation-final.json",
+      "passed": 5,
+      "total": 5
+    },
+    {
+      "file": "codex-slot-final.json",
+      "passed": 6,
+      "total": 6
+    }
+  ],
+  "independent_model_total": 64,
+  "model_scope": "Proposed reference-model consistency only; notbackendsecuritytests.",
+  "reviewed_at": "2026-10-25T23:58:06.719451+02:00",
+  "build_sha256": "7c979e8170e2fb8b87d0eb9f0ec9d52ed62fc10cf5e70fc0adc3ffd7f23b9fa6",
+  "verdict": "PASS WITH BLOCKERS",
+  "verdict_scope": "Phase2B design/prototype extension is complete for owner review. Blockers are prerequisites to implementing or releasing a real system; this is not a production security certification, owner acceptance, or authorization to startPhase3.",
+  "independent_model_passed": 64,
+  "self_checks": {
+    "attribution": "Claude-authored and executed, not Codex independent tests",
+    "browser": {
+      "total": 57,
+      "passed": 57,
+      "failed": [],
+      "images": 125,
+      "viewport_images": 104,
+      "fullpage_images": 21
+    },
+    "model": {
+      "passed": 75,
+      "total": 75
+    },
+    "old_phase2_regression": "90/90 previously executed byClaude; old27prototypefiles unchanged, selected5flows independently reviewed byCodex."
+  },
+  "preservation": {
+    "byte_identical": 254,
+    "protected": 254,
+    "old_phase2_files": 27,
+    "receipt": "codex-preservation-final.json"
+  },
+  "csv_review": "codex-csv-final.json: actualClaude-downloaded8week file independently read, its4week canonical subset+monthrows12/12 exactlymatches Codex complete DOMpreview. Codex didnotdownloadafile.",
+  "production_prerequisites": [
+    "Owner review/acceptance and separate explicit Phase3 authorization before implementation; separate fresh production authorization before anydeployment.",
+    "Pin and integrate maintained dependency versions, verify TypeScript/Next support and all direct/transitive advisories on a real lockfile/build.",
+    "Implement and adversarially test real auth/MFA/native-route guards, sessions/revocation, household isolation/RLS/composite constraints and concurrency. No backend exists today.",
+    "Validate full aggregate catalogue, bounds/outside-knowledge risks and joint/delta disclosure gate across releases before real child-derived statistics. Current audit models exact linear differencing only.",
+    "Qualified privacy/legal review: controller/guardian authority, hosting region/transfer/formalities, approved retention/export/deletion/backups, including frozen aggregate retention.",
+    "Real iPhoneSafari/AndroidChrome, Firefox, actualhome-screenPWA, screenreader, nativezoom/OStextscale andaxe/accessibility checks before release."
+  ],
+  "remaining_phase2b_code_issues": [],
+  "final_doc_clarifications": "codex-final-doc-clarifications.json: minor contract wording only; apply at final integration and Codex will inspect resulting files before delivery."
+}

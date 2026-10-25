@@ -1,0 +1,362 @@
+[
+  {
+    "level": "PS",
+    "action": {
+      "bottom": 687.3359375,
+      "height": 54,
+      "left": 35,
+      "right": 325,
+      "top": 633.3359375,
+      "width": 290,
+      "x": 35,
+      "y": 633.3359375
+    },
+    "docWidth": 360,
+    "height": 800,
+    "materials": [
+      {
+        "rect": {
+          "bottom": 509.3359375,
+          "height": 30,
+          "left": 35,
+          "right": 170.4453125,
+          "top": 479.3359375,
+          "width": 135.4453125,
+          "x": 35,
+          "y": 479.3359375
+        },
+        "text": "3 grands cubes"
+      },
+      {
+        "rect": {
+          "bottom": 545.3359375,
+          "height": 30,
+          "left": 35,
+          "right": 215.4765625,
+          "top": 515.3359375,
+          "width": 180.4765625,
+          "x": 35,
+          "y": 515.3359375
+        },
+        "text": "Un livre ou un doudou"
+      },
+      {
+        "rect": {
+          "bottom": 581.3359375,
+          "height": 30,
+          "left": 35,
+          "right": 192.46875,
+          "top": 551.3359375,
+          "width": 157.46875,
+          "x": 35,
+          "y": 551.3359375
+        },
+        "text": "Un espace dégagé"
+      },
+      {
+        "rect": {
+          "bottom": 617.3359375,
+          "height": 30,
+          "left": 35,
+          "right": 163.8671875,
+          "top": 587.3359375,
+          "width": 128.8671875,
+          "x": 35,
+          "y": 587.3359375
+        },
+        "text": "Un verre d’eau"
+      }
+    ],
+    "scrollY": 0,
+    "usableBottom": 737,
+    "width": 360
+  },
+  {
+    "level": "PS",
+    "action": {
+      "bottom": 626.78125,
+      "height": 54,
+      "left": 35,
+      "right": 355,
+      "top": 572.78125,
+      "width": 320,
+      "x": 35,
+      "y": 572.78125
+    },
+    "docWidth": 390,
+    "height": 844,
+    "materials": [
+      {
+        "rect": {
+          "bottom": 484.78125,
+          "height": 30,
+          "left": 35,
+          "right": 170.4453125,
+          "top": 454.78125,
+          "width": 135.4453125,
+          "x": 35,
+          "y": 454.78125
+        },
+        "text": "3 grands cubes"
+      },
+      {
+        "rect": {
+          "bottom": 520.78125,
+          "height": 30,
+          "left": 35,
+          "right": 215.4765625,
+          "top": 490.78125,
+          "width": 180.4765625,
+          "x": 35,
+          "y": 490.78125
+        },
+        "text": "Un livre ou un doudou"
+      },
+      {
+        "rect": {
+          "bottom": 556.78125,
+          "height": 30,
+          "left": 35,
+          "right": 192.46875,
+          "top": 526.78125,
+          "width": 157.46875,
+          "x": 35,
+          "y": 526.78125
+        },
+        "text": "Un espace dégagé"
+      },
+      {
+        "rect": {
+          "bottom": 556.78125,
+          "height": 30,
+          "left": 198.46875,
+          "right": 327.3359375,
+          "top": 526.78125,
+          "width": 128.8671875,
+          "x": 198.46875,
+          "y": 526.78125
+        },
+        "text": "Un verre d’eau"
+      }
+    ],
+    "scrollY": 0,
+    "usableBottom": 781,
+    "width": 390
+  },
+  {
+    "level": "PS",
+    "action": {
+      "bottom": 592.890625,
+      "height": 54,
+      "left": 45.53125,
+      "right": 277.90625,
+      "top": 538.890625,
+      "width": 232.375,
+      "x": 45.53125,
+      "y": 538.890625
+    },
+    "docWidth": 768,
+    "height": 1024,
+    "materials": [
+      {
+        "rect": {
+          "bottom": 486.890625,
+          "height": 30,
+          "left": 45.53125,
+          "right": 180.9765625,
+          "top": 456.890625,
+          "width": 135.4453125,
+          "x": 45.53125,
+          "y": 456.890625
+        },
+        "text": "3 grands cubes"
+      },
+      {
+        "rect": {
+          "bottom": 486.890625,
+          "height": 30,
+          "left": 186.9765625,
+          "right": 367.453125,
+          "top": 456.890625,
+          "width": 180.4765625,
+          "x": 186.9765625,
+          "y": 456.890625
+        },
+        "text": "Un livre ou un doudou"
+      },
+      {
+        "rect": {
+          "bottom": 522.890625,
+          "height": 30,
+          "left": 45.53125,
+          "right": 203,
+          "top": 492.890625,
+          "width": 157.46875,
+          "x": 45.53125,
+          "y": 492.890625
+        },
+        "text": "Un espace dégagé"
+      },
+      {
+        "rect": {
+          "bottom": 522.890625,
+          "height": 30,
+          "left": 209,
+          "right": 337.8671875,
+          "top": 492.890625,
+          "width": 128.8671875,
+          "x": 209,
+          "y": 492.890625
+        },
+        "text": "Un verre d’eau"
+      }
+    ],
+    "scrollY": 0,
+    "usableBottom": 961,
+    "width": 768
+  },
+  {
+    "level": "PS",
+    "action": {
+      "bottom": 650.390625,
+      "height": 54,
+      "left": 309,
+      "right": 541.375,
+      "top": 596.390625,
+      "width": 232.375,
+      "x": 309,
+      "y": 596.390625
+    },
+    "docWidth": 1440,
+    "height": 900,
+    "materials": [
+      {
+        "rect": {
+          "bottom": 544.390625,
+          "height": 30,
+          "left": 309,
+          "right": 444.4453125,
+          "top": 514.390625,
+          "width": 135.4453125,
+          "x": 309,
+          "y": 514.390625
+        },
+        "text": "3 grands cubes"
+      },
+      {
+        "rect": {
+          "bottom": 544.390625,
+          "height": 30,
+          "left": 450.4453125,
+          "right": 630.921875,
+          "top": 514.390625,
+          "width": 180.4765625,
+          "x": 450.4453125,
+          "y": 514.390625
+        },
+        "text": "Un livre ou un doudou"
+      },
+      {
+        "rect": {
+          "bottom": 580.390625,
+          "height": 30,
+          "left": 309,
+          "right": 466.46875,
+          "top": 550.390625,
+          "width": 157.46875,
+          "x": 309,
+          "y": 550.390625
+        },
+        "text": "Un espace dégagé"
+      },
+      {
+        "rect": {
+          "bottom": 580.390625,
+          "height": 30,
+          "left": 472.46875,
+          "right": 601.3359375,
+          "top": 550.390625,
+          "width": 128.8671875,
+          "x": 472.46875,
+          "y": 550.390625
+        },
+        "text": "Un verre d’eau"
+      }
+    ],
+    "scrollY": 0,
+    "usableBottom": 900,
+    "width": 1440
+  },
+  {
+    "level": "GS",
+    "action": {
+      "bottom": 723.3359375,
+      "height": 54,
+      "left": 35,
+      "right": 325,
+      "top": 669.3359375,
+      "width": 290,
+      "x": 35,
+      "y": 669.3359375
+    },
+    "docWidth": 360,
+    "height": 800,
+    "scrollY": 0,
+    "usableBottom": 737,
+    "width": 360
+  },
+  {
+    "level": "GS",
+    "action": {
+      "bottom": 639.53125,
+      "height": 54,
+      "left": 35,
+      "right": 355,
+      "top": 585.53125,
+      "width": 320,
+      "x": 35,
+      "y": 585.53125
+    },
+    "docWidth": 390,
+    "height": 844,
+    "scrollY": 0,
+    "usableBottom": 781,
+    "width": 390
+  },
+  {
+    "level": "GS",
+    "action": {
+      "bottom": 641.640625,
+      "height": 54,
+      "left": 45.53125,
+      "right": 277.90625,
+      "top": 587.640625,
+      "width": 232.375,
+      "x": 45.53125,
+      "y": 587.640625
+    },
+    "docWidth": 768,
+    "height": 1024,
+    "scrollY": 0,
+    "usableBottom": 961,
+    "width": 768
+  },
+  {
+    "level": "GS",
+    "action": {
+      "bottom": 699.140625,
+      "height": 54,
+      "left": 309,
+      "right": 541.375,
+      "top": 645.140625,
+      "width": 232.375,
+      "x": 309,
+      "y": 645.140625
+    },
+    "docWidth": 1440,
+    "height": 900,
+    "scrollY": 0,
+    "usableBottom": 900,
+    "width": 1440
+  }
+]

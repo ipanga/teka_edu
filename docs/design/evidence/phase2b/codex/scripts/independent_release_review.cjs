@@ -1,0 +1,24 @@
+const fs=require('fs');const M=require('/Users/Apple/Documents/AppDev/Flutter/teka_edu/prototypes/phase2b/shared/model.js');
+const checks=[];const t=(name,pass,detail)=>checks.push({name,pass:!!pass,detail});
+const records=[];const rec=(hh,date,cohort='all')=>records.push({hh,level:'PS',cohort,date,v:{days:1}});
+for(let h=0;h<5;h++)for(let d=1;d<=4;d++)rec('H'+h,'2026-05-0'+d);
+const add=(iso,d)=>new Date(Date.parse(iso+'T12:00:00Z')+d*86400000).toISOString().slice(0,10);
+for(const start of ['2026-06-01','2026-06-08','2026-06-15','2026-06-22'])for(let h=0;h<20;h++)for(let d=0;d<5;d++)rec('H'+h,add(start,d));
+for(let h=0;h<20;h++){rec('H'+h,'2026-06-29');rec('H'+h,'2026-06-30');rec('H'+h,'2026-06-30');}
+for(let h=0;h<5;h++)for(let d=1;d<=4;d++)rec('H'+h,'2026-07-0'+d);
+for(let h=0;h<20;h++)for(let d=6;d<=15;d++)rec('H'+h,'2026-07-'+String(d).padStart(2,'0'));
+const weeks=['2026-06-01','2026-06-08','2026-06-15','2026-06-22','2026-06-29'].map((start,i)=>({key:'2026-S'+(23+i),start,end:add(start,6)}));
+const months=[{key:'2026-05',start:'2026-05-01',end:'2026-05-31'},{key:'2026-06',start:'2026-06-01',end:'2026-06-30'},{key:'2026-07',start:'2026-07-01',end:'2026-07-31'}];
+const release=M.buildRelease({id:'independent-3m',cutoff:'2026-08-01T00:00:00Z',levels:['PS'],cohorts:[],weeks,months,records,metric:'days',k:10});
+t('Three-month release withholds BOTH adjacent month projections',release.monthAll.rows.filter(r=>['2026-06','2026-07'].includes(r.key)).every(r=>r.cells[0].suppressed&&r.cells[0].value===null),release.monthAll);
+t('Unsafe July atom is not identified by opposite-side subtraction',release.monthAll.rows[1].cells[0].suppressed || release.weekAll.rows.some(r=>r.cells[0].suppressed));
+const cohortRecords=[];const cr=(hh,cohort,date)=>cohortRecords.push({hh,cohort,date,level:'PS',v:{days:1}});
+for(let h=0;h<10;h++)for(let d=28;d<=30;d++)cr('S'+h,'2026-09','2026-09-'+d);
+for(let h=0;h<5;h++)for(let d=1;d<=4;d++)cr('S'+h,'2026-09','2026-10-0'+d);
+for(let h=0;h<10;h++)for(let d=1;d<=4;d++)cr('O'+h,'2026-10','2026-10-0'+d);
+const cohort=M.buildRelease({id:'independent-cohort',cutoff:'2026-11-01T00:00:00Z',levels:['PS'],cohorts:['2026-09','2026-10'],weeks:[{key:'2026-S40',start:'2026-09-28',end:'2026-10-04'}],months:[{key:'2026-09',start:'2026-09-01',end:'2026-09-30'},{key:'2026-10',start:'2026-10-01',end:'2026-10-31'}],records:cohortRecords,metric:'days',k:10});
+t('Cohort-specific small boundary atom masks every cohort projection',Object.values(cohort.weekByCohort).every(table=>table.rows[0].cells[0].suppressed&&table.rows[0].cells[0].value===null),cohort);
+const csv=M.aggregateCsv({release:release.id,grain:'mois_calendaire',levels:['PS'],cohort:'toutes',metric:'days'},release.monthAll);
+t('CSV carries immutable release identity and masks without identifiers',csv.includes('independent-3m')&&!/H[0-9]|@|hh_|chd_|households|below_threshold/.test(csv)&&csv.includes('masqué (confidentialité)'),csv);
+t('Release gate completes without exposed target',release.gate==='pass'&&release.checked.exposed.length===0&&cohort.gate==='pass'&&cohort.checked.exposed.length===0);
+const out={reviewer:'Codex',at:new Date().toISOString(),method:'Independent fixed synthetic records and subtraction cases against proposed reference model; no backend or formal anonymity proof',passed:checks.filter(x=>x.pass).length,total:checks.length,checks};fs.writeFileSync('/private/tmp/teka-phase2b-audit/codex-release-final.json',JSON.stringify(out,null,2));console.log(JSON.stringify({passed:out.passed,total:out.total,failed:checks.filter(x=>!x.pass)},null,2));

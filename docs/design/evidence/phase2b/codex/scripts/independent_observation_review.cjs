@@ -1,0 +1,8 @@
+const fs=require('fs');const M=require('/Users/Apple/Documents/AppDev/Flutter/teka_edu/prototypes/phase2b/shared/model.js');const checks=[];const t=(name,pass,detail)=>checks.push({name,pass:!!pass,detail});
+const obs=[{id:'original',childId:'childA',householdId:'houseA',comp:'competencyX',date:'2026-09-30',concept:'demonstrated',help:'independent'},{id:'correction',childId:'childA',householdId:'houseA',comp:'competencyX',date:'2026-10-02',concept:'none',help:'prompted',supersedes:'original'}];
+t('Pre-correction as-of value remains available',M.latestDimension(obs,'childA','competencyX','concept','2026-09-30')?.observationId==='original');
+t('Correction retracting a dimension never resurrects superseded value',M.latestDimension(obs,'childA','competencyX','concept','2026-10-31')===null);
+t('Other child cannot inherit this observation',M.latestDimension(obs,'childB','competencyX','concept','2026-10-31')===null);
+const st=M.childStats('childA',{sessions:[],events:[],lessons:{},observations:obs});t('Effective summary count and complete evidence count are distinct',st.observations===1&&st.observationRecords===2&&st.supersededObservations===1,st);
+t('Cross-child correction refused',M.validateCorrection({...obs[1],childId:'childB'},obs[0],obs).includes('correction_other_child'));
+const out={reviewer:'Codex',at:new Date().toISOString(),method:'Independent fixed observation correction/as-of cases against reference model; no PostgreSQL execution',passed:checks.filter(x=>x.pass).length,total:checks.length,checks};fs.writeFileSync('/private/tmp/teka-phase2b-audit/codex-observation-final.json',JSON.stringify(out,null,2));console.log(JSON.stringify({passed:out.passed,total:out.total,failed:checks.filter(x=>!x.pass)},null,2));

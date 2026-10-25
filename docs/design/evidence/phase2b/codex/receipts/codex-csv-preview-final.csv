@@ -1,0 +1,13 @@
+version_publication,grain,periode,niveau,cohorte,indicateur,valeur,statut
+rel-2026-S43-v1,semaine_iso,2026-S40,GS,2026-10,journees_apprentissage,,masqué (confidentialité)
+rel-2026-S43-v1,semaine_iso,2026-S41,GS,2026-10,journees_apprentissage,,masqué (confidentialité)
+rel-2026-S43-v1,semaine_iso,2026-S42,GS,2026-10,journees_apprentissage,40,publié
+rel-2026-S43-v1,semaine_iso,2026-S43,GS,2026-10,journees_apprentissage,63,publié
+rel-2026-S43-v1,semaine_iso,2026-S40,GS,2026-10,seances_terminees,,masqué (confidentialité)
+rel-2026-S43-v1,semaine_iso,2026-S41,GS,2026-10,seances_terminees,,masqué (confidentialité)
+rel-2026-S43-v1,semaine_iso,2026-S42,GS,2026-10,seances_terminees,30,publié
+rel-2026-S43-v1,semaine_iso,2026-S43,GS,2026-10,seances_terminees,47,publié
+rel-2026-S43-v1,mois_civil,2026-09,GS,toutes,journees_apprentissage,,masqué (confidentialité)
+rel-2026-S43-v1,mois_civil,2026-10,GS,toutes,journees_apprentissage,397,publié
+rel-2026-S43-v1,mois_civil,2026-09,GS,toutes,seances_terminees,,masqué (confidentialité)
+rel-2026-S43-v1,mois_civil,2026-10,GS,toutes,seances_terminees,320,publié

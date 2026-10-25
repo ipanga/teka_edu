@@ -1,0 +1,190 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-25T20:43:17.289Z",
+  "kind": "Independent 3-month opposite-side differencing counterexample against pure reference model; no real data",
+  "atoms": [
+    {
+      "week": "2026-S27",
+      "month": "2026-06",
+      "level": "PS",
+      "households": 20
+    },
+    {
+      "week": "2026-S27",
+      "month": "2026-07",
+      "level": "PS",
+      "households": 5
+    },
+    {
+      "week": "2026-S27",
+      "month": "2026-06",
+      "level": "GS",
+      "households": 20
+    },
+    {
+      "week": "2026-S27",
+      "month": "2026-07",
+      "level": "GS",
+      "households": 5
+    }
+  ],
+  "months": {
+    "rows": [
+      {
+        "key": "2026-05",
+        "cells": [
+          {
+            "key": "PS",
+            "value": null,
+            "suppressed": true,
+            "reason": "below_threshold"
+          },
+          {
+            "key": "GS",
+            "value": null,
+            "suppressed": true,
+            "reason": "below_threshold"
+          }
+        ]
+      },
+      {
+        "key": "2026-06",
+        "cells": [
+          {
+            "key": "PS",
+            "value": null,
+            "suppressed": true,
+            "reason": "cross_grain"
+          },
+          {
+            "key": "GS",
+            "value": null,
+            "suppressed": true,
+            "reason": "cross_grain"
+          }
+        ]
+      },
+      {
+        "key": "2026-07",
+        "cells": [
+          {
+            "key": "PS",
+            "value": null,
+            "suppressed": true,
+            "reason": "cross_grain"
+          },
+          {
+            "key": "GS",
+            "value": null,
+            "suppressed": true,
+            "reason": "cross_grain"
+          }
+        ]
+      }
+    ],
+    "k": 10
+  },
+  "weeks": {
+    "rows": [
+      {
+        "key": "2026-S23",
+        "cells": [
+          {
+            "key": "PS",
+            "value": 100,
+            "households": 20,
+            "suppressed": false,
+            "reason": null
+          },
+          {
+            "key": "GS",
+            "value": 100,
+            "households": 20,
+            "suppressed": false,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "key": "2026-S24",
+        "cells": [
+          {
+            "key": "PS",
+            "value": 100,
+            "households": 20,
+            "suppressed": false,
+            "reason": null
+          },
+          {
+            "key": "GS",
+            "value": 100,
+            "households": 20,
+            "suppressed": false,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "key": "2026-S25",
+        "cells": [
+          {
+            "key": "PS",
+            "value": 100,
+            "households": 20,
+            "suppressed": false,
+            "reason": null
+          },
+          {
+            "key": "GS",
+            "value": 100,
+            "households": 20,
+            "suppressed": false,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "key": "2026-S26",
+        "cells": [
+          {
+            "key": "PS",
+            "value": 100,
+            "households": 20,
+            "suppressed": false,
+            "reason": null
+          },
+          {
+            "key": "GS",
+            "value": 100,
+            "households": 20,
+            "suppressed": false,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "key": "2026-S27",
+        "cells": [
+          {
+            "key": "PS",
+            "value": 80,
+            "households": 20,
+            "suppressed": false,
+            "reason": null
+          },
+          {
+            "key": "GS",
+            "value": 80,
+            "households": 20,
+            "suppressed": false,
+            "reason": null
+          }
+        ]
+      }
+    ],
+    "k": 10
+  },
+  "explanation": "June2026 begins on Monday: four complete June weeks of100 days plus the Jun29-Jul5 boundary week. June month460 minus four weeks400 exposes June boundary60. Published boundary week80 minus60 reveals July atom20 contributed by5 households. May already has a primary suppression and July is forced, leaving June visible because two other month cells are hidden. Masking only the containing July month therefore fails.",
+  "inferredSmallAtom": null,
+  "pass": true
+}

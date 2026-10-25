@@ -1,0 +1,18 @@
+{
+  "reviewer": "Codex",
+  "scope": "Final documentation clarifications only; no prototype/model change",
+  "items": [
+    {
+      "file": "docs/architecture/ADMIN_API_CONTRACTS.md",
+      "change": "Split the ownership-transfer accept/decline row: only accept returns role=owner; decline returns status=declined with roles unchanged, matching the reviewed DB transaction. Add GET /ownership-transfers/{tid} for intended recipient/current owner to see status, expiry, full-owner scope and formerOwnerOutcome before consent, without exposing ungranted child names or learning records. This clarifies an already proposed/unprototyped flow."
+    },
+    {
+      "file": "docs/architecture/AUTHENTICATION_SECURITY.md",
+      "change": "Section10 still groups native recovery routes as refused for staff. Align with section6: native self-delete and qualification-removing 2FA disable/reset are refused; backup-code regeneration is allowed with fresh staff MFA proof and audit; lost-factor recovery follows the restricted controlled procedure."
+    },
+    {
+      "file": "docs/architecture/DATABASE_CONCEPTUAL_MODEL.md",
+      "change": "State the conceptual NOT NULL convention explicitly for primary identifiers, tenant keys, required states and copied enrollment year_start/year_end bounds (nullable exceptions already marked). This makes the documented FK+row-CHECK proof unambiguous; no migration is written."
+    }
+  ]
+}

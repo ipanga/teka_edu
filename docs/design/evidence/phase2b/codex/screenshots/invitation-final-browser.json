@@ -1,0 +1,22 @@
+[
+  {
+    "scenario": "Tante A, adresse non vérifiée",
+    "text": "Vérifiez d’abord votre adresse\n\nUne invitation ne s’ouvre qu’avec une adresse e-mail vérifiée. Ouvrez le lien de vérification reçu, puis revenez sur ce lien d’invitation.\n\nSimulation. Revue (scénarios fictifs) : Tante A, adresse vérifiée · adresse non vérifiée · un autre compte · non connecté. Liens : en attente · expiré · annulé.\n\nVérification de l’adresse",
+    "privateNameAbsent": true
+  },
+  {
+    "scenario": "Autre compte connecté (Parent B)",
+    "text": "Cette invitation ne correspond pas à ce compte\n\nVous êtes connecté·e avec un compte différent de celui qui a été invité. Une invitation ne s’accepte qu’avec l’adresse invitée, vérifiée.\n\nSimulation. Revue (scénarios fictifs) : Tante A, adresse vérifiée · adresse non vérifiée · un autre compte · non connecté. Liens : en attente · expiré · annulé.\n\nChanger de compte",
+    "privateNameAbsent": true
+  },
+  {
+    "scenario": "Lien expiré (Tante A)",
+    "text": "Invitation expirée\n\nLes invitations sont valables 7 jours. Demandez à la personne qui vous a invité·e d’en envoyer une nouvelle.\n\nSimulation. Revue (scénarios fictifs) : Tante A, adresse vérifiée · adresse non vérifiée · un autre compte · non connecté. Liens : en attente · expiré · annulé.\n\nAccueil",
+    "privateNameAbsent": true
+  },
+  {
+    "scenario": "Lien annulé (Tante A)",
+    "text": "Invitation annulée\n\nCette invitation a été annulée. Aucun accès n’a été accordé.\n\nSimulation. Revue (scénarios fictifs) : Tante A, adresse vérifiée · adresse non vérifiée · un autre compte · non connecté. Liens : en attente · expiré · annulé.\n\nAccueil",
+    "privateNameAbsent": true
+  }
+]

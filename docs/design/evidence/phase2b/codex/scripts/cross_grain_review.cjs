@@ -1,0 +1,11 @@
+const fs=require('fs');
+const M=require('/Users/Apple/Documents/AppDev/Flutter/teka_edu/prototypes/phase2b/shared/model.js');
+const atom=[{week:'2026-S27',month:'2026-06',level:'PS',households:20},{week:'2026-S27',month:'2026-07',level:'PS',households:5},{week:'2026-S27',month:'2026-06',level:'GS',households:20},{week:'2026-S27',month:'2026-07',level:'GS',households:5}];
+const cells=(v,h)=>['PS','GS'].map(key=>({key,value:v,households:h}));
+const months=M.suppress({rows:[{key:'2026-05',cells:cells(10,5)},{key:'2026-06',cells:cells(460,20)},{key:'2026-07',cells:cells(200,20)}]},10,M.crossGrainForced(atom));
+const weeks=M.suppress({rows:['2026-S23','2026-S24','2026-S25','2026-S26','2026-S27'].map((key,i)=>({key,cells:cells(i===4?80:100,20)}))});
+const june=months.rows.find(x=>x.key==='2026-06').cells[0];
+const published=weeks.rows.every(x=>!x.cells[0].suppressed)&&!june.suppressed;
+const inferred=published?weeks.rows[4].cells[0].value-(june.value-weeks.rows.slice(0,4).reduce((a,r)=>a+r.cells[0].value,0)):null;
+const result={reviewer:'Codex',at:new Date().toISOString(),kind:'Independent 3-month opposite-side differencing counterexample against pure reference model; no real data',atoms:atom,months,weeks,explanation:'June2026 begins on Monday: four complete June weeks of100 days plus the Jun29-Jul5 boundary week. June month460 minus four weeks400 exposes June boundary60. Published boundary week80 minus60 reveals July atom20 contributed by5 households. May already has a primary suppression and July is forced, leaving June visible because two other month cells are hidden. Masking only the containing July month therefore fails.',inferredSmallAtom:inferred,pass:!published};
+fs.writeFileSync('/private/tmp/teka-phase2b-audit/codex-cross-grain-3month.json',JSON.stringify(result,null,2));console.log(JSON.stringify({pass:result.pass,inferredSmallAtom:inferred,months:months.rows.map(r=>({month:r.key,PS:r.cells[0]}))},null,2));

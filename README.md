@@ -2,16 +2,21 @@
 
 French-first, parent-guided supplementary home learning for Petite Section (PS) and Grande Section (GS) in the DRC, 2026-2027. This repository is the from-scratch rebuild. No application code exists yet.
 
-## Current status (2026-10-25)
+## Current status (2026-10-26)
+
+**Phase 2 and Phase 2B are accepted by the owner (2026-10-26) with their documented limitations; Direction A « L'Atelier clair » is the approved design foundation; Phase 3A (local application foundation, database and authentication) is authorised and in progress.** Phase 3B, later phases and any production change are not authorised. The table rows for 2 and 2B keep their delivery history; preservation record: [`docs/preservation/PHASE2_2B_ACCEPTED_BASELINE.md`](docs/preservation/PHASE2_2B_ACCEPTED_BASELINE.md).
 
 | Phase | Status |
 |---|---|
 | 0 - Discovery | Accepted by the owner, 2026-10-25 |
 | 1 - Pedagogical blueprint | **Accepted by the owner, 2026-10-25**. Approved educational baseline |
-| 2 - Product design and prototypes | Authorised by the owner, 2026-10-25; in progress (first task: this baseline preservation) |
-| 3 and later | Not authorised |
+| 2 - Product design and prototypes | Authorised by the owner, 2026-10-25. **Design package complete, overall PASS; owner review pending.** Baseline preserved; prototypes and design docs in [`docs/design/`](docs/design/README.md); report [`TEKA_EDU_PHASE2_PRODUCT_DESIGN_REPORT.md`](TEKA_EDU_PHASE2_PRODUCT_DESIGN_REPORT.md). Claude self-QA 90/90, Codex independent review PASS (20 review categories). Direction A *proposed*, not approved. Design changes are local and uncommitted. Owner review on 2026-10-25: Direction A is the preferred foundation (final acceptance pending) |
+| 2B - Family accounts, Superadmin, PWA architecture | **Authorised by the owner, 2026-10-25** (design and architecture only). **Scope complete; Codex final verdict PASS WITH BLOCKERS (production prerequisites); owner review and acceptance pending.** Prototypes [`prototypes/phase2b/`](prototypes/phase2b/index.html), docs [`docs/design/`](docs/design/README.md#phase-2b-family-accounts-superadmin-and-pwa) + [`docs/architecture/`](docs/architecture/README.md), report [`TEKA_EDU_PHASE2B_FAMILY_AND_SUPERADMIN_REPORT.md`](TEKA_EDU_PHASE2B_FAMILY_AND_SUPERADMIN_REPORT.md). Web/PWA approved. Uncommitted |
+| 2 / 2B acceptance | **Accepted by the owner, 2026-10-26**, with documented limitations (Phase 2B blockers remain implementation/pre-production work, not claimed as tested). Full evidence archived locally; curated images committed |
+| 3A - Local foundation, database, authentication | **Authorised by the owner, 2026-10-26; in progress** |
+| 3B and later | Not authorised |
 
-The Phase 1 files say "owner acceptance pending" in their banners. That was their status when they were delivered. They are preserved byte-for-byte as accepted historical artifacts and are not rewritten. Current status is kept in [`docs/PHASE_STATUS.md`](docs/PHASE_STATUS.md) and [`PROJECT_CONTEXT.md`](PROJECT_CONTEXT.md).
+The Phase 1, Phase 2 and Phase 2B files say "owner acceptance pending" (and, for Phase 2/2B, "Phase 3 not authorised" or "uncommitted") in their banners. That was their status when they were delivered. They are preserved byte-for-byte as accepted historical artifacts and are not rewritten. Current status is kept in [`docs/PHASE_STATUS.md`](docs/PHASE_STATUS.md) and [`PROJECT_CONTEXT.md`](PROJECT_CONTEXT.md).
 
 ## Start here
 
@@ -19,6 +24,8 @@ The Phase 1 files say "owner acceptance pending" in their banners. That was thei
 2. [`CODEX_KICKOFF_PROMPT.md`](CODEX_KICKOFF_PROMPT.md): orchestration rules
 3. [`TEKA_EDU_PHASE1_PEDAGOGICAL_BLUEPRINT_REPORT.md`](TEKA_EDU_PHASE1_PEDAGOGICAL_BLUEPRINT_REPORT.md): accepted Phase 1 report
 4. [`docs/pedagogy/`](docs/pedagogy/README.md): approved curriculum baseline (446 objective records, 213-date calendar per level, 426-slot coverage matrix)
+5. [`TEKA_EDU_PHASE2_PRODUCT_DESIGN_REPORT.md`](TEKA_EDU_PHASE2_PRODUCT_DESIGN_REPORT.md) and [`docs/design/`](docs/design/README.md): Phase 2 design package (accepted 2026-10-26). To view the prototypes locally, run `python3 tools/design/serve.py --port 8765` from the repository root and open http://127.0.0.1:8765/index.html
+6. [`TEKA_EDU_PHASE2B_FAMILY_AND_SUPERADMIN_REPORT.md`](TEKA_EDU_PHASE2B_FAMILY_AND_SUPERADMIN_REPORT.md) (Codex final verdict: PASS WITH BLOCKERS; accepted by the owner 2026-10-26 within its design scope), [`docs/architecture/`](docs/architecture/README.md) and the Phase 2B section of [`docs/design/README.md`](docs/design/README.md): family accounts, Superadmin and PWA design. To view: `python3 tools/design2b/serve.py --port 8766 --expires-in 7200`, then http://127.0.0.1:8766/phase2b/index.html
 
 ## Continuity ledgers
 
@@ -29,6 +36,7 @@ The Phase 1 files say "owner acceptance pending" in their banners. That was thei
 | [`docs/RISKS.md`](docs/RISKS.md) | Open risks and unknowns |
 | [`docs/CURRICULUM_SOURCES.md`](docs/CURRICULUM_SOURCES.md) | Official sources and pinned hashes (links to the full register) |
 | [`docs/preservation/BASELINE_PRESERVATION.md`](docs/preservation/BASELINE_PRESERVATION.md) | How the accepted baseline was verified and versioned |
+| [`docs/preservation/PHASE2_2B_ACCEPTED_BASELINE.md`](docs/preservation/PHASE2_2B_ACCEPTED_BASELINE.md) | Phase 2/2B preservation: committed evidence selection, local archive, restore commands |
 
 ## Verify the approved baseline
 

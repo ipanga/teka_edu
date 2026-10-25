@@ -1,0 +1,53 @@
+[
+  {
+    "group": "EVAR · Connaître son corps, ses sensations et ses émotions.",
+    "options": [
+      {
+        "label": "Identifier ses émotions et sentiments et ceux des autres.",
+        "value": "TK-GS-EVR-CRP-01"
+      },
+      {
+        "label": "Prendre conscience de la différence de sensations selon les personnes et du fait qu’un m…",
+        "value": "TK-GS-EVR-CRP-02"
+      },
+      {
+        "label": "Communiquer de façon efficace et constructive.",
+        "value": "TK-GS-EVR-CRP-03"
+      }
+    ]
+  },
+  {
+    "group": "EVAR · Identifier différents types de sentiments dans sa relation à l’autre.",
+    "options": [
+      {
+        "label": "Identifier différents types de sentiments (par exemple, l’amitié, l’amour).",
+        "value": "TK-GS-EVR-REL-01"
+      },
+      {
+        "label": "Définir et prendre conscience de ce qu’est l’amitié.",
+        "value": "TK-GS-EVR-REL-02"
+      },
+      {
+        "label": "Développer des liens sociaux positifs (aller vers l’autre, entrer en relation, nouer des…",
+        "value": "TK-GS-EVR-REL-03"
+      }
+    ]
+  },
+  {
+    "group": "EVAR · Découvrir les ressemblances et les différences entre les autres et soi, respecter les autres dans leur différence ; être respecté par eux.",
+    "options": [
+      {
+        "label": "Identifier les ressemblances et les différences physiques entre les filles et les garçons.",
+        "value": "TK-GS-EVR-SOC-01"
+      },
+      {
+        "label": "Décrire ce que signifie traiter quelqu’un avec respect et identifier les effets de ses p…",
+        "value": "TK-GS-EVR-SOC-02"
+      },
+      {
+        "label": "Développer l’empathie et des relations sociales constructives (comportements tels que la…",
+        "value": "TK-GS-EVR-SOC-03"
+      }
+    ]
+  }
+]

@@ -1,0 +1,29 @@
+{
+  "status": "Independent source review of early code; UI not ready; confirm against final implementation",
+  "findings": [
+    {
+      "id": "RBAC-01",
+      "severity": "major",
+      "file": "prototypes/phase2b/shared/model.js",
+      "finding": "CURRICULUM_ACTIONS branch does not require session MFA although pedagogical staff/editorial owner are privileged accounts. Superadmin branch enforces it; pedagogical branch currently returns allow without it. Apply staff assurance across both branches and tests; UI demo has MFA but reference model must deny missing assurance."
+    },
+    {
+      "id": "RBAC-02",
+      "severity": "major",
+      "file": "prototypes/phase2b/shared/model.js",
+      "finding": "Last active Superadmin check only protects role_superadmin_revoke; target suspension can remove remaining qualified staff access, including concurrent/other-account paths. Qualified count should include active verified MFA-enrolled staff, check target status appropriately, and design DB serialized transaction across every removal path (suspend/delete/demote/MFA disable), not UI alone. Reference model must at least cover relevant prototype actions."
+    },
+    {
+      "id": "STAT-01",
+      "severity": "review",
+      "file": "prototypes/phase2b/shared/model.js",
+      "finding": "childStats applies opts range before computing first competency exposure; a competency introduced before range and revisited within range is classified introduced in that range. Decide/align labels and contracts: first-ever introductions require all-time first exposure before range filtering; unique competencies encountered in period can be a separately labelled measure. Need explicit multi-month test."
+    },
+    {
+      "id": "ASSURANCE-01",
+      "severity": "review",
+      "file": "prototypes/phase2b/shared/model.js",
+      "finding": "Recent-auth age guard accepts future timestamps. Server derives proof, but safe reference model should require 0 <= now - recentAuthAt <= limit. Do not trust client mfa flags in production; this model is explicitly only static demo."
+    }
+  ]
+}

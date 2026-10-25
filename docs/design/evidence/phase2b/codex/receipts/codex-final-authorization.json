@@ -1,0 +1,50 @@
+{
+  "status": "FINAL",
+  "issued_by": "Codex",
+  "issued_at": "2026-10-25T23:58:06.719451+02:00",
+  "scope": "Final Phase2B review/report integration only; not owner acceptance, not Phase3 or deployment authorization",
+  "verdict": "PASS WITH BLOCKERS",
+  "review_receipt": "codex-final-review.json",
+  "build_sha256": "7c979e8170e2fb8b87d0eb9f0ec9d52ed62fc10cf5e70fc0adc3ffd7f23b9fa6",
+  "independent_cases": 64,
+  "independent_passed": 64,
+  "self_browser_checks": {
+    "total": 57,
+    "passed": 57,
+    "failed": [],
+    "images": 125,
+    "viewport_images": 104,
+    "fullpage_images": 21
+  },
+  "self_model_checks": {
+    "passed": 75,
+    "total": 75
+  },
+  "preserved_files": 254,
+  "protected_files": 254,
+  "phase2_prototype_files": 27,
+  "local_links_checked": 135,
+  "production_prerequisites": [
+    "Owner review/acceptance and separate explicit Phase3 authorization before implementation; separate fresh production authorization before anydeployment.",
+    "Pin and integrate maintained dependency versions, verify TypeScript/Next support and all direct/transitive advisories on a real lockfile/build.",
+    "Implement and adversarially test real auth/MFA/native-route guards, sessions/revocation, household isolation/RLS/composite constraints and concurrency. No backend exists today.",
+    "Validate full aggregate catalogue, bounds/outside-knowledge risks and joint/delta disclosure gate across releases before real child-derived statistics. Current audit models exact linear differencing only.",
+    "Qualified privacy/legal review: controller/guardian authority, hosting region/transfer/formalities, approved retention/export/deletion/backups, including frozen aggregate retention.",
+    "Real iPhoneSafari/AndroidChrome, Firefox, actualhome-screenPWA, screenreader, nativezoom/OStextscale andaxe/accessibility checks before release."
+  ],
+  "final_integration_instructions": [
+    "Apply the three documentation clarifications in codex-final-doc-clarifications.json (GEToffer/declineresponse, AuthSecsection10recoverywording, explicitNOTNULL convention). No prototype/model/CSS changes. Codex will inspect them before delivery.",
+    "Refresh copied Codex receipts from scratch AFTER reading this receipt, including updated36case model,12invitation,5release,5observation,6slot, CSV,preservation,scope,links,finalreview and image manifest. Preserve attribution and bytes.",
+    "Refresh screenshots and image-manifest-final.json from codex-browser (81JPEGs, latestmetadata perfilename; earlierimages clearlysuperseded). The final1440dashboard and360Today were freshlyrecaptured on frozen7c979e..; refreshthese copiedfiles andmetadata evenifalreadycopied. Keep canonicalmanifest with theimages or provide an explicit pathmap.",
+    "State64/64 independent reference-model cases, Claude75/75 model and57/57 browserchecks if finalfiles stillconfirm. No real backend/auth/security/device proof;20primarysources and36declaredpeer/enginechecks only.",
+    "Record PASS WITH BLOCKERS with the blockersexplicitlybefore real implementation/release; Phase2Bscope complete, owneracceptancepending, Phase3notstarted. Updateall18reportsections/ledgers coherently.",
+    "Run final local link/preservation checks and return final-integration-03-result.json. Keep branchHEAD and allpriorwork; no commit/push/deploy/Phase3."
+  ],
+  "evidence_refresh_at": "2026-10-25T21:58:38.660778+00:00",
+  "image_manifest": {
+    "images": 81,
+    "measured_viewport_entries": 55,
+    "dimension_failures": [],
+    "note": "The final360Today capture initially raced viewport resize; Codex recaptured a settled frame and regenerated the manifest. Copy latest bytes; no dimension mismatch remains."
+  }
+}

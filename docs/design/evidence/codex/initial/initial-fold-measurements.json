@@ -1,0 +1,34 @@
+[
+  {
+    "documentHeight": 3021,
+    "height": 800,
+    "primaryBottom": 1092.1015625,
+    "primaryTop": 1038.1015625,
+    "visibleBottom": 737,
+    "width": 360
+  },
+  {
+    "documentHeight": 2894,
+    "height": 844,
+    "primaryBottom": 1039.671875,
+    "primaryTop": 985.671875,
+    "visibleBottom": 781,
+    "width": 390
+  },
+  {
+    "documentHeight": 2299,
+    "height": 1024,
+    "primaryBottom": 1096.5234375,
+    "primaryTop": 1042.5234375,
+    "visibleBottom": 961,
+    "width": 768
+  },
+  {
+    "documentHeight": 1670,
+    "height": 900,
+    "primaryBottom": 987.890625,
+    "primaryTop": 933.890625,
+    "visibleBottom": 900,
+    "width": 1440
+  }
+]

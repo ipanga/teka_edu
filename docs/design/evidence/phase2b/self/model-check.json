@@ -1,0 +1,386 @@
+{
+ "generated": "2026-10-25T22:34:25.236Z",
+ "tool": "tools/design2b/model_check.mjs",
+ "node": "v22.22.2",
+ "attribution": "Claude-authored self-check of the PROPOSED reference model and fictional fixtures. No backend, database or authentication exists; these are design-consistency checks, not security tests.",
+ "total": 75,
+ "passed": 75,
+ "failed": [],
+ "checks": [
+  {
+   "id": "isolation.cross_household_same_level",
+   "result": "pass",
+   "detail": "A reads Mila/Noé; A→Sami 404; B→Mila 404; B record Noé 404; B reads Sami"
+  },
+  {
+   "id": "isolation.unknown_equals_foreign",
+   "result": "pass",
+   "detail": "Unknown and other-household children give the same 404 not_found"
+  },
+  {
+   "id": "isolation.client_household_hint_ignored",
+   "result": "pass",
+   "detail": "B passing its own householdId with Mila's id is still 404"
+  },
+  {
+   "id": "grants.caregiver_allow_list",
+   "result": "pass",
+   "detail": "Granted Noé only; Mila and Imani 404 (no grant = invisible)"
+  },
+  {
+   "id": "grants.caregiver_owner_only_actions",
+   "result": "pass",
+   "detail": "Caregiver cannot edit, invite or create in A; same adult owns household C and may create there"
+  },
+  {
+   "id": "grants.read_only_cannot_record",
+   "result": "pass",
+   "detail": "A read-only grant cannot record sessions/observations"
+  },
+  {
+   "id": "grants.revocation_effective_next_request",
+   "result": "pass",
+   "detail": "After revocation the next check is 404"
+  },
+  {
+   "id": "children.archive_read_only",
+   "result": "pass",
+   "detail": "Archived: read + restore allowed; record/update 409"
+  },
+  {
+   "id": "account.suspended_denied",
+   "result": "pass",
+   "detail": "Suspended adult: all denied"
+  },
+  {
+   "id": "account.unverified_denied",
+   "result": "pass",
+   "detail": "Unverified adult cannot create household data"
+  },
+  {
+   "id": "account.revoked_session_denied",
+   "result": "pass",
+   "detail": "Revoked/expired session: 401"
+  },
+  {
+   "id": "superadmin.no_child_access",
+   "result": "pass",
+   "detail": "Superadmin has no membership: children 404"
+  },
+  {
+   "id": "superadmin.mfa_required",
+   "result": "pass",
+   "detail": "No second factor in session: 403 mfa_required"
+  },
+  {
+   "id": "superadmin.recent_auth_for_sensitive",
+   "result": "pass",
+   "detail": "Sensitive actions need re-auth within 10 min; listing does not"
+  },
+  {
+   "id": "superadmin.self_demotion_denied",
+   "result": "pass",
+   "detail": "Cannot remove own Superadmin role"
+  },
+  {
+   "id": "superadmin.self_suspension_denied",
+   "result": "pass",
+   "detail": "Cannot suspend own account"
+  },
+  {
+   "id": "superadmin.last_qualified_all_paths",
+   "result": "pass",
+   "detail": "Removing the last QUALIFIED (active, verified, MFA-enrolled) Superadmin is refused for demote, suspend and delete (last_superadmin, last_superadmin, last_superadmin); allowed when two are qualified. Server re-checks inside one serialized transaction"
+  },
+  {
+   "id": "superadmin.future_recent_auth_rejected",
+   "result": "pass",
+   "detail": "A future-dated or expired (>10 min) re-authentication proof is rejected"
+  },
+  {
+   "id": "account.staff_self_delete_blocked",
+   "result": "pass",
+   "detail": "Staff cannot self-delete while holding a role; a parent can after re-auth"
+  },
+  {
+   "id": "superadmin.content_visibility_sensitive",
+   "result": "pass",
+   "detail": "Emergency hide/restore needs Superadmin + MFA + re-auth; not available to pedagogical staff"
+  },
+  {
+   "id": "superadmin.staff_mfa_mandatory",
+   "result": "pass",
+   "detail": "Staff cannot disable their second factor while holding a role; a parent can (after re-auth)"
+  },
+  {
+   "id": "superadmin.not_editorial",
+   "result": "pass",
+   "detail": "Superadmin role does not include editorial access"
+  },
+  {
+   "id": "editorial.pedagogue_scope",
+   "result": "pass",
+   "detail": "Pedagogue drafts; cannot accept, list users or read children"
+  },
+  {
+   "id": "editorial.owner_capability_distinct",
+   "result": "pass",
+   "detail": "Only the editorial-owner capability accepts (with fresh re-auth); a household owner or Superadmin does not"
+  },
+  {
+   "id": "editorial.staff_mfa_required",
+   "result": "pass",
+   "detail": "Pedagogical and editorial staff without a second factor in session are refused"
+  },
+  {
+   "id": "rbac.deny_by_default",
+   "result": "pass",
+   "detail": "Unknown actions are denied"
+  },
+  {
+   "id": "stats.mila_learning_days",
+   "result": "pass",
+   "detail": "Mila days 4 (2026-10-21 2026-10-22 2026-10-23 2026-10-26): pause on 22 + resume on 23 both count; retries do not"
+  },
+  {
+   "id": "stats.retry_deduplicated",
+   "result": "pass",
+   "detail": "Mila activities 12 (activity 2 of 21 Oct recorded twice counts once)"
+  },
+  {
+   "id": "stats.session_status",
+   "result": "pass",
+   "detail": "Mila 3 completed; Noé 0 completed, 1 ended partial, 1 paused"
+  },
+  {
+   "id": "stats.self_reported_time_nullable",
+   "result": "pass",
+   "detail": "Mila 75 min over 2 sessions; Imani null (never reported, not zero)"
+  },
+  {
+   "id": "stats.exposure_not_planned_tags",
+   "result": "pass",
+   "detail": "Mila introduced 10 from done activities only (26 Oct activity 3 was replaced by a catch-up block, so TK-PS-ART-ECO-01 is not counted although planned); revisited TK-PS-MTH-MOT-02"
+  },
+  {
+   "id": "stats.skipped_activity_no_exposure",
+   "result": "pass",
+   "detail": "Noé skipped activity 4 of 21 Oct: its competency is not counted"
+  },
+  {
+   "id": "stats.siblings_disjoint",
+   "result": "pass",
+   "detail": "Same-level siblings differ: Mila 2026-10-21,2026-10-22,2026-10-23,2026-10-26, Noé 2026-10-22,2026-10-26; Sami (B) 2"
+  },
+  {
+   "id": "stats.period_filter_actual_date",
+   "result": "pass",
+   "detail": "Period filters use the ACTUAL local date (23 and 26 Oct)"
+  },
+  {
+   "id": "stats.period_first_ever_vs_revisit",
+   "result": "pass",
+   "detail": "23–31 Oct: 3 first-ever exposures, 1 revisit (MOT-02 first seen 21 Oct), 4 practised; a competency first seen before the period is never \"introduced\" in it"
+  },
+  {
+   "id": "stats.late_recording_open_session_attribution",
+   "result": "pass",
+   "detail": "Session resumed 26 Oct with a 23 Oct activity ingested on 27 Oct: open on 26 Oct (latest actual date, as in the SQL), learning day on 23 Oct only"
+  },
+  {
+   "id": "stats.october_repeat_not_introduction",
+   "result": "pass",
+   "detail": "September first exposure + October repeat: October shows 0 introduced, 1 revisited"
+  },
+  {
+   "id": "stats.planned_actual_ingested_separate",
+   "result": "pass",
+   "detail": "Noé: planned 21, actual 22, ingested 24 Oct are three distinct fields"
+  },
+  {
+   "id": "stats.completion_creates_no_observation",
+   "result": "pass",
+   "detail": "Closing a session adds no observation record"
+  },
+  {
+   "id": "observations.language_guard",
+   "result": "pass",
+   "detail": "Language objective needs a French answer to be demonstrated; a counting concept may be shown with English"
+  },
+  {
+   "id": "observations.context_limited_guard",
+   "result": "pass",
+   "detail": "Aquatic objective cannot be demonstrated from home evidence"
+  },
+  {
+   "id": "observations.not_all_unobserved",
+   "result": "pass",
+   "detail": "At least one dimension must be observed"
+  },
+  {
+   "id": "sessions.one_per_child_per_day",
+   "result": "pass",
+   "detail": "Second session for Mila on 26 Oct: 409 day_already_bound"
+  },
+  {
+   "id": "sessions.sibling_same_day_independent",
+   "result": "pass",
+   "detail": "Imani can start on the same day"
+  },
+  {
+   "id": "sessions.resume_binds_new_day",
+   "result": "pass",
+   "detail": "Resuming the same session is idempotent today and binds a new day tomorrow"
+  },
+  {
+   "id": "idempotency.replay_and_conflict",
+   "result": "pass",
+   "detail": "Same key+payload replays; same key+other payload 409; key scoped by actor (other actor runs once)"
+  },
+  {
+   "id": "aggregates.primary_and_row_complementary",
+   "result": "pass",
+   "detail": "All cells <10 households hidden; no row with a single hidden real value; no published zero (6 hidden of 16)"
+  },
+  {
+   "id": "aggregates.partition_differencing_blocked",
+   "result": "pass",
+   "detail": "Every small October cell is hidden AND its September counterpart is hidden, so \"all minus September\" cannot reveal it"
+  },
+  {
+   "id": "aggregates.cross_grain_week_month",
+   "result": "pass",
+   "detail": "6 all-household week∩month slices in the fixtures (none sensitive); a synthetic 3-household slice of S40 withholds BOTH September and October for that level (opposite-side differencing), not only the month containing it"
+  },
+  {
+   "id": "aggregates.release_gate_fixture",
+   "result": "pass",
+   "detail": "Both metrics: gate pass; 11+9 sensitive cells/atoms checked, none an exact linear combination of the published cells (unknowns 40, equations 40/42)"
+  },
+  {
+   "id": "aggregates.release_cohort_atom_guard",
+   "result": "pass",
+   "detail": "Wherever a cohort's S40 slice has 1-9 contributing households (6 metric/level/cohort cases: days/PS/2026-09, days/PS/2026-10, days/GS/2026-09, days/GS/2026-10, sessions/GS/2026-09, sessions/GS/2026-10), S40 is withheld in every cohort table"
+  },
+  {
+   "id": "aggregates.release_no_published_small_or_zero",
+   "result": "pass",
+   "detail": "No published zero and every published cell came from >= 10 households (households removed from masked cells)"
+  },
+  {
+   "id": "aggregates.release_ranges_slice_canonical",
+   "result": "pass",
+   "detail": "The 4-week range is a slice of the 8-week canonical release (identical cells and masks)"
+  },
+  {
+   "id": "aggregates.codex_3month_opposite_side",
+   "result": "pass",
+   "detail": "Weeks 4x100 + boundary 80 stay published; May (primary), June AND July withheld, so 80 - (460 - 400) = 20 days of 5 households cannot be computed; same result through M.suppress + M.crossGrainForced (Codex receipt shape)"
+  },
+  {
+   "id": "aggregates.codex_cohort_partition_counterexample",
+   "result": "pass",
+   "detail": "September cohort: 10 households on Sep 28-30, only 5 of them on Oct 1-4; October cohort 10 households: the boundary week is withheld in both cohort tables and the audit finds no exact subtraction of the 5-household slice"
+  },
+  {
+   "id": "aggregates.csv_contains_no_identifiers",
+   "result": "pass",
+   "detail": "No e-mail, id or fine timestamp; masked rows say only \"masqué (confidentialité)\" (no reason, no false \"<10\" claim); release id in every row"
+  },
+  {
+   "id": "aggregates.csv_honours_filters",
+   "result": "pass",
+   "detail": "GS + October cohort + 4 weeks: 8 weekly rows (GS only, S40-S43, cohort 2026-10, same values/masks as the cohort table) + 4 monthly rows (GS, all cohorts, as on screen); no PS row"
+  },
+  {
+   "id": "isolation.mismatched_parent_path_404",
+   "result": "pass",
+   "detail": "GET /households/{B}/children/{Mila} is 404 even for her owner; caregiver A with household C in the path and Noé (household A) is 404; the child-only route resolves Noé to household A and allows"
+  },
+  {
+   "id": "invitations.no_detail_before_verified_invitee",
+   "result": "pass",
+   "detail": "Visitor 401, unverified 403, other account 403, expired 410, revoked 410: none returns a child name, id, household label or grant"
+  },
+  {
+   "id": "invitations.minimal_preview_for_verified_invitee",
+   "result": "pass",
+   "detail": "Verified tante.a sees only \"Imani, read\" and the expiry (no ids, no household label)"
+  },
+  {
+   "id": "invitations.atomic_accept_exact_grant",
+   "result": "pass",
+   "detail": "Before acceptance Imani is 404; acceptance creates ONE caregiver membership with exactly Imani/read: read allowed, record 403, Mila and Noé 404"
+  },
+  {
+   "id": "invitations.replay_and_other_actor",
+   "result": "pass",
+   "detail": "Same adult replay returns the same membership (no duplicate); another adult is refused"
+  },
+  {
+   "id": "invitations.accept_refused_states",
+   "result": "pass",
+   "detail": "Unverified or expired acceptance writes nothing (all-or-nothing)"
+  },
+  {
+   "id": "account.staff_stepup_requires_mfa",
+   "result": "pass",
+   "detail": "A Superadmin password-only proof is refused for admin and own identity/export actions (no caller option can weaken it); with the second factor allowed; a parent password re-auth suffices"
+  },
+  {
+   "id": "account.staff_self_delete_any_role",
+   "result": "pass",
+   "detail": "Superadmin, pedagogical and editorial accounts: self-service deletion 409 staff_role_held even with a fresh MFA proof"
+  },
+  {
+   "id": "superadmin.content_visibility_accepted_only",
+   "result": "pass",
+   "detail": "Hide/restore allowed only when the target revision has the editorial owner acceptance; never on a draft or ready-for-owner revision"
+  },
+  {
+   "id": "sessions.every_dated_write_binds_day",
+   "result": "pass",
+   "detail": "Activity on an owned day is written; an activity/backfill of another session on a day already bound (Mila 26 Oct) is 409 and writes nothing; a backfill on a free day binds that day first"
+  },
+  {
+   "id": "sessions.activity_slot_semantic_unique",
+   "result": "pass",
+   "detail": "Slot ses_N1#1 recorded by one adult: another adult with another request key replays (no write); another date or source is 409 activity_slot_conflict with no event and no day binding; SQL-style C1 (2) equals M.childStats (2); unfinished slot 4 may still be recorded late"
+  },
+  {
+   "id": "sessions.missing_session_refused",
+   "result": "pass",
+   "detail": "A write naming no existing session is 404 and does not throw"
+  },
+  {
+   "id": "lifecycle.household_scheduled_hidden_cancel_only",
+   "result": "pass",
+   "detail": "Household A deletion-scheduled: owner gets 409 household_deletion_scheduled (no data) on child read/record/export and household read, caregiver gets 404; only household:deletion_cancel works (owner, fresh re-auth); 409 nothing_to_withdraw when nothing is scheduled; caregiver's own household C unaffected"
+  },
+  {
+   "id": "lifecycle.child_deleted_hidden_owner_cancel",
+   "result": "pass",
+   "detail": "Deleted (not purged) Noé: hidden from every normal read (404, also for the owner); only the owner may withdraw (child:deletion_cancel, fresh re-auth); the caregiver gets the same 404 on the withdrawal route; a non-deleted child has nothing to withdraw"
+  },
+  {
+   "id": "lifecycle.owner_suspension_preserves_household",
+   "result": "pass",
+   "detail": "Suspended owner: 403 account_suspended; household unchanged and the caregiver keeps reading Noé"
+  },
+  {
+   "id": "observations.correction_effective_vs_history",
+   "result": "pass",
+   "detail": "Mila: 4 immutable records, 1 superseded by its correction -> 3 effective in summaries; corrections must target the same child and competency, one effective head"
+  },
+  {
+   "id": "observations.superseded_not_resurrected",
+   "result": "pass",
+   "detail": "As of 21 Oct the concept is \"demonstrated\"; as of 23 Oct it was retracted by a correction whose concept is not observed: result is \"no observed value\", never the superseded one"
+  },
+  {
+   "id": "fixtures.reserved_domains_only",
+   "result": "pass",
+   "detail": "14 e-mail-like strings, all @exemple.test"
+  }
+ ]
+}

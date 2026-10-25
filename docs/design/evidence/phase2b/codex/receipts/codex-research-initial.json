@@ -1,0 +1,30 @@
+{
+  "date": "2026-10-25",
+  "status": "Initial primary-source facts; Codex is verifying detailed plugin/security/PWA compatibility next. Read codex-research-final.json before finalising architecture versions/plugin decisions if present.",
+  "facts": [
+    {
+      "claim": "Better Auth latest stable release displayed today is1.7.13;1.8.0-beta.2 is prerelease. Candidate, not installed or integrated.",
+      "url": "https://github.com/better-auth/better-auth/releases"
+    },
+    {
+      "claim": "The maintained Drizzle adapter is now a separate @better-auth/drizzle-adapter package; supports provider pg. Verify exact adapter peer/engine versions rather than assume same version as core.",
+      "url": "https://better-auth.com/docs/adapters/drizzle"
+    },
+    {
+      "claim": "Admin plugin supports broad user administration including impersonation and password changes; do not accept default permissions. Evaluate explicit restricted ACL and direct native-plugin endpoint bypass/last-superadmin guard risks. Adoption decision must be reasoned, not automatic.",
+      "url": "https://better-auth.com/docs/plugins/admin"
+    },
+    {
+      "claim": "Organization plugin defaults to generic owner/admin/member roles and is not child-granular authorization. Its requireEmailVerificationOnInvitation option should be explicitly true if adopted; current docs conditional defaults are insufficient for our explicit policy. ActiveOrganization is a UI context, not a household authorization proof.",
+      "url": "https://better-auth.com/docs/plugins/organization"
+    },
+    {
+      "claim": "2FA plugin default enforcement covers credential sign-in; passwordless/passkey/OAuth flows are not challenged by default. Privileged MFA/recent-auth must be enforced server-side across every permitted method, including enrollment/disabling/reset/recovery. TOTP is not phishing resistant; prefer verified user-verifying WebAuthn options when supported, not a misleading label.",
+      "url": "https://better-auth.com/docs/plugins/2fa"
+    },
+    {
+      "claim": "Node24.22.1 is a released LTS security patch candidate as of21Oct2026. Node26 is Current until its scheduled28OctLTS transition; do not call26LTS on25Oct. Existing local Node22 used for static prototype QA is not the proposed production runtime.",
+      "url": "https://github.com/nodejs/Release#release-schedule"
+    }
+  ]
+}

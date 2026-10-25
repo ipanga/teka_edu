@@ -1,0 +1,34 @@
+[
+  {
+    "path": "docs/design/evidence/self/print/ps-trois-cubes.pdf",
+    "sha256": "362588964544b3a02822a26084dbd61c9ef777d6190306cf1618ccfd4c070ead",
+    "pages": 1,
+    "media_box": [
+      0.0,
+      0.0,
+      594.95996,
+      841.91998
+    ],
+    "three_dimensions": true,
+    "demo_stamp": true,
+    "url_header": false,
+    "pixels_identical_to_last_visually_reviewed_render": true,
+    "budget": "Déroulé : 4 activités 22 min + rituel dʼouverture 2 + jeu libre 10 + pause mouvement 5 + repos et boisson 5 + rituel de fin 1 = 45 min · dont 13 min guidées (10 à 15 au plus). Repères, pas un minuteur."
+  },
+  {
+    "path": "docs/design/evidence/self/print/gs-petit-jardinier.pdf",
+    "sha256": "3668a9454c0852e8c641e237018c4c85280a096b70733cbf2fd287dd3e0c6392",
+    "pages": 1,
+    "media_box": [
+      0.0,
+      0.0,
+      594.95996,
+      841.91998
+    ],
+    "three_dimensions": true,
+    "demo_stamp": true,
+    "url_header": false,
+    "pixels_identical_to_last_visually_reviewed_render": true,
+    "budget": "Déroulé : 4 activités 34 min + rituel dʼouverture 3 + pause mouvement 4 + transitions et eau 4 = 45 min. Repères, pas un minuteur."
+  }
+]

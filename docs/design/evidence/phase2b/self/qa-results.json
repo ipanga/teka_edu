@@ -1,0 +1,5135 @@
+{
+ "generated": "2026-10-25T21:50:21.681Z",
+ "base": "http://127.0.0.1:63365/phase2b/",
+ "tool": "tools/design2b/qa.mjs",
+ "attribution": "Claude self-QA (automated, Chromium only). Not Codex review, not axe-core, not a WCAG certification, not a backend or security test.",
+ "browser": {
+  "executablePath": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  "version": "156.0.8078.47"
+ },
+ "node": "v22.22.2",
+ "checks": [
+  {
+   "id": "matrix.captures_18x4",
+   "result": "pass",
+   "detail": "72 viewport captures (18 views x 4 viewports)"
+  },
+  {
+   "id": "matrix.no_horizontal_overflow",
+   "result": "pass",
+   "detail": "0 overflow in 72 captures"
+  },
+  {
+   "id": "matrix.one_h1_one_main",
+   "result": "pass",
+   "detail": "one h1 and one main everywhere"
+  },
+  {
+   "id": "matrix.lang_fr",
+   "result": "pass",
+   "detail": "html lang=fr"
+  },
+  {
+   "id": "matrix.named_controls",
+   "result": "pass",
+   "detail": "0 unnamed controls"
+  },
+  {
+   "id": "matrix.images_alt",
+   "result": "pass",
+   "detail": "all images have alt"
+  },
+  {
+   "id": "matrix.text_contrast",
+   "result": "pass",
+   "detail": "0 rendered text nodes below 4.5:1 / 3:1"
+  },
+  {
+   "id": "matrix.targets_aa_24px",
+   "result": "pass",
+   "detail": "0 controls below 24x24 CSS px (inline text links excepted)"
+  },
+  {
+   "id": "matrix.controls_in_bounds",
+   "result": "pass",
+   "detail": "0 controls outside viewport/scroller or clipped in fixed bars"
+  },
+  {
+   "id": "matrix.persistent_prototype_label",
+   "result": "pass",
+   "detail": "prototype/fictional/no-auth strip at top of all 72 captures"
+  },
+  {
+   "id": "matrix.no_console_errors",
+   "result": "pass",
+   "detail": "0 console errors"
+  },
+  {
+   "id": "flow.registration_validation_focus",
+   "result": "pass",
+   "detail": "error summary focused (reg-sum), 4 errors"
+  },
+  {
+   "id": "flow.registration_no_secret_retained",
+   "result": "pass",
+   "detail": "confirmation shown (#/inscription?etat=envoye); password/e-mail absent from storage and inputs"
+  },
+  {
+   "id": "flow.auth_error_states",
+   "result": "pass",
+   "detail": "7 auth states render their own heading"
+  },
+  {
+   "id": "flow.login_logout",
+   "result": "pass",
+   "detail": "login → Aujourd’hui; logout → Vous êtes déconnecté·e; scenario visitor; password not stored"
+  },
+  {
+   "id": "flow.onboarding_household_child",
+   "result": "pass",
+   "detail": "step-2 errors 2; final step lists the new child"
+  },
+  {
+   "id": "flow.siblings_distinct_today",
+   "result": "pass",
+   "detail": "3 cards: Mila done, Noé paused, Imani not started"
+  },
+  {
+   "id": "flow.session_start_counts_day_once",
+   "result": "pass",
+   "detail": "Imani learning days now 2; 2 day bindings"
+  },
+  {
+   "id": "flow.one_session_per_child_day",
+   "result": "pass",
+   "detail": "Une seule séance par jour"
+  },
+  {
+   "id": "flow.progress_stats_mila",
+   "result": "pass",
+   "detail": "tiles 4 | 3 | 0 | 12 | 75 min; planned/actual dates shown; 1 revisit"
+  },
+  {
+   "id": "flow.progress_stats_noe_distinct",
+   "result": "pass",
+   "detail": "Noé tiles 2 | 0 | 2 | 4 | 25 min; ingestion date and \"instead of\" shown"
+  },
+  {
+   "id": "flow.isolation_and_grants_ui",
+   "result": "pass",
+   "detail": "B→Mila 404-style, caregiver sees Noé only (1 card), owner-only actions refused, visitor sent to login"
+  },
+  {
+   "id": "flow.household_switch_clears_memory",
+   "result": "pass",
+   "detail": "household C shown empty; in-memory keys 0"
+  },
+  {
+   "id": "flow.observation_guards",
+   "result": "pass",
+   "detail": "language guard shown; valid observation saved (2)"
+  },
+  {
+   "id": "flow.archive_restore_enrollment",
+   "result": "pass",
+   "detail": "archive banner, restore returns form, enrollment change closes PS with 3 sessions kept"
+  },
+  {
+   "id": "flow.invitation_default_none_revoke",
+   "result": "pass",
+   "detail": "validation 1; new invitation grants no child; revoked"
+  },
+  {
+   "id": "flow.recent_auth_export",
+   "result": "pass",
+   "detail": "re-auth dialog, empty refused, export pending; secret not stored"
+  },
+  {
+   "id": "flow.admin_gates",
+   "result": "pass",
+   "detail": "parent/pedagogue 403, no-MFA superadmin step-up, visitor login; superadmin refused on /pedagogie; no table data rendered"
+  },
+  {
+   "id": "flow.users_pagination_filter",
+   "result": "pass",
+   "detail": "page size 20; page 2 differs; 2 suspended; empty state"
+  },
+  {
+   "id": "flow.suspend_preserves_household",
+   "result": "pass",
+   "detail": "reason required; status Suspendu; audited without secrets; parent blocked; 4 child profiles kept"
+  },
+  {
+   "id": "flow.self_protection",
+   "result": "pass",
+   "detail": "own suspend/demote are disabled with an explanation"
+  },
+  {
+   "id": "flow.analytics_suppression_csv",
+   "result": "pass",
+   "detail": "21 suppressed cells; no published zero; actual downloaded file teka-agregats-fictifs_rel-2026-S43-v1_GS_cohorte-2026-10_8-semaines.csv (20 rows): release rel-2026-S43-v1, GS only, October cohort for 16 weekly rows, all cohorts for 4 monthly rows (as on screen), weekly values/masks equal to the on-screen table, generic mask label without reason, preview identical to the file"
+  },
+  {
+   "id": "flow.config_save_and_conflict",
+   "result": "pass",
+   "detail": "save bar \"1 modification(s) non enregistrée(s). Ve\", saved v8, then 409 conflict dialog"
+  },
+  {
+   "id": "flow.editorial_acceptance_binding",
+   "result": "pass",
+   "detail": "pedagogue cannot accept; owner re-authenticates, words recorded verbatim and bound to r2; production not authorised; r3 invalidates; next month never automatic"
+  },
+  {
+   "id": "flow.pwa_states_no_sw",
+   "result": "pass",
+   "detail": "update deferred while draft; offline notice; 0 service worker registrations"
+  },
+  {
+   "id": "flow.keyboard_focus",
+   "result": "pass",
+   "detail": "skip link first on load; every focused control visible, ringed and not covered; dialog keeps and returns focus. famille/index.html#/: 10 stops then end of page"
+  },
+  {
+   "id": "flow.reduced_motion",
+   "result": "pass",
+   "detail": "none 0s"
+  },
+  {
+   "id": "flow.reflow_320",
+   "result": "pass",
+   "detail": "18/18 views without horizontal overflow at 320 CSS px"
+  },
+  {
+   "id": "flow.zoom_equivalent_200pct_layout",
+   "result": "pass",
+   "detail": "18/18 views at 720x450 CSS px, DPR 2 (layout emulation of 1440x900 at 200 %; NOT native zoom)"
+  },
+  {
+   "id": "flow.admin_mobile_menu",
+   "result": "pass",
+   "detail": "menu opens with focus inside (true); Escape closes and returns focus (true)"
+  },
+  {
+   "id": "flow.legal_notices_before_consent",
+   "result": "pass",
+   "detail": "privacy notice (draft, not legally validated) opens from the registration form at its heading (focused, scrollTop 0, one title) at 390x844; terms page reachable from the footer"
+  },
+  {
+   "id": "flow.logout_clears_transient_and_devices_scoped",
+   "result": "pass",
+   "detail": "announcement named the child before logout, not after; new adult sees 1 session (its own)"
+  },
+  {
+   "id": "flow.today_chooser_state_labels",
+   "result": "pass",
+   "detail": "chooser: Mila \", séance terminée\", Noé \", séance en pause\", Imani \", séance en cours\" (in progress is no longer labelled paused)"
+  },
+  {
+   "id": "flow.today_action_above_fold_phone",
+   "result": "pass",
+   "detail": "360 ok (Noé, action bottom 637 < tab bar 737); 390 ok (Noé, action bottom 637 < tab bar 781)"
+  },
+  {
+   "id": "flow.analytics_ranges_and_months",
+   "result": "pass",
+   "detail": "8-week and 4-week views agree cell-for-cell on S40–S43; monthly table with provisional October"
+  },
+  {
+   "id": "flow.scrollable_tables_keyboard",
+   "result": "pass",
+   "detail": "{\"tab\":\"0\",\"role\":\"region\",\"label\":\"Comptes adultes, page 1 (défilement horizontal)\"}"
+  },
+  {
+   "id": "flow.invitation_verified_invitee_only",
+   "result": "pass",
+   "detail": "generic for visitor (also with ?etat=apercu), other account (also with ?etat=acceptee), unverified, expired and revoked; minimal preview \"Imani (lecture seule)\" only for the verified intended invitee tante.a"
+  },
+  {
+   "id": "flow.invitation_no_inline_actor_switch",
+   "result": "pass",
+   "detail": "6 invitation states + owner household page: 0 actor/scenario controls, only accept/sign-out actions, a link back to the review hub ([0,0,0,0,0,0])"
+  },
+  {
+   "id": "flow.invitation_atomic_accept_exact_grant",
+   "result": "pass",
+   "detail": "acceptance as tante.a@exemple.test: 1 membership, grants chd_5GT4:read, Today shows Imani with 0 recording control(s); replay says already joined, still 1 membership"
+  },
+  {
+   "id": "flow.staff_self_delete_blocked",
+   "result": "pass",
+   "detail": "staff account: self-deletion explained as unavailable (409 staff_role_held); step-up from family settings asks the second factor because the actor is staff"
+  },
+  {
+   "id": "flow.staff_recovery_codes_stepup",
+   "result": "pass",
+   "detail": "staff \"Régénérer les codes\": step-up asks password + second factor before any code is shown; after it, example codes are shown (MFA stays enrolled; disable remains refused)"
+  },
+  {
+   "id": "flow.account_mfa_per_adult",
+   "result": "pass",
+   "detail": "Superadmin 1: enrollment \"Activée\" (fixture), session \"second facteur vérifié\", Désactiver refused; Parent A: not enrolled (\"Activer\"), session password only"
+  },
+  {
+   "id": "flow.household_aligns_with_child",
+   "result": "pass",
+   "detail": "authorised deep link to Noé from household C: switcher hh_A7Q2, child selector \"Noé · PS*\", notice shown; unrelated Mila: 404-style page naming nobody, displayed household unchanged (hh_C2M5)"
+  },
+  {
+   "id": "flow.config_recent_auth_locked_10min",
+   "result": "pass",
+   "detail": "Re-authentication window shown as a locked 10 minutes (no ignored 5/15 minute setting)"
+  },
+  {
+   "id": "flow.content_emergency_hide_accepted_only",
+   "result": "pass",
+   "detail": "no action before acceptance; after the editorial owner accepted r2, the Superadmin hid it (re-auth + reason, revision unchanged, state stays accepted/published); editorial view shows the notice"
+  },
+  {
+   "id": "flow.storage_single_namespaced_key",
+   "result": "pass",
+   "detail": "sessionStorage [\"teka-proto-phase2b:v1\"]; localStorage 0 keys"
+  },
+  {
+   "id": "flow.no_external_requests",
+   "result": "pass",
+   "detail": "all requests to the local preview origin (plus data:/blob:)"
+  }
+ ],
+ "captures": [
+  {
+   "id": "V01-public-landing",
+   "scenario": "visitor",
+   "url": "famille/index.html#/",
+   "viewport": {
+    "width": 360,
+    "height": 800,
+    "dpr": 1
+   },
+   "audit": {
+    "viewport": {
+     "width": 360,
+     "height": 800,
+     "dpr": 1
+    },
+    "controls_out_of_bounds": [],
+    "fixed_bar_controls_clipped": [],
+    "sidebar_foot_bottom": null,
+    "lesson_actions_height": null,
+    "forbidden_copy": [],
+    "overflow_px": 0,
+    "document_height": 2613,
+    "h1_count": 1,
+    "main_count": 1,
+    "images_missing_alt": 0,
+    "unnamed_controls": [],
+    "contrast_failures": [],
+    "targets_below_24": [],
+    "primary_below_44": [],
+    "html_lang": "fr",
+    "english_blocks_unmarked": 0,
+    "prototype_label": true,
+    "aria_current_nav": false,
+    "visible_tabbar_links": 0
+   },
+   "strip": {
+    "text": "Prototype · fictif · aucune authentification, aucun e-mail ni serveur réels\nScénario : Visiteur non connecté\nRevue Phase 2B",
+    "top": 0,
+    "visible": true
+   }
+  },
+  {
+   "id": "V02-registration",
+   "scenario": "visitor",
+   "url": "famille/index.html#/inscription",
+   "viewport": {
+    "width": 360,
+    "height": 800,
+    "dpr": 1
+   },
+   "audit": {
+    "viewport": {
+     "width": 360,
+     "height": 800,
+     "dpr": 1
+    },
+    "controls_out_of_bounds": [],
+    "fixed_bar_controls_clipped": [],
+    "sidebar_foot_bottom": null,
+    "lesson_actions_height": null,
+    "forbidden_copy": [],
+    "overflow_px": 0,
+    "document_height": 1511,
+    "h1_count": 1,
+    "main_count": 1,
+    "images_missing_alt": 0,
+    "unnamed_controls": [],
+    "contrast_failures": [],
+    "targets_below_24": [],
+    "primary_below_44": [],
+    "html_lang": "fr",
+    "english_blocks_unmarked": 0,
+    "prototype_label": true,
+    "aria_current_nav": false,
+    "visible_tabbar_links": 0
+   },
+   "strip": {
+    "text": "Prototype · fictif · aucune authentification, aucun e-mail ni serveur réels\nScénario : Visiteur non connecté\nRevue Phase 2B",
+    "top": 0,
+    "visible": true
+   }
+  },
+  {
+   "id": "V03-email-verification",
+   "scenario": "visitor",
+   "url": "famille/index.html#/verification?etat=valide",
+   "viewport": {
+    "width": 360,
+    "height": 800,
+    "dpr": 1
+   },
+   "audit": {
+    "viewport": {
+     "width": 360,
+     "height": 800,
+     "dpr": 1
+    },
+    "controls_out_of_bounds": [],
+    "fixed_bar_controls_clipped": [],
+    "sidebar_foot_bottom": null,
+    "lesson_actions_height": null,
+    "forbidden_copy": [],
+    "overflow_px": 0,
+    "document_height": 868,
+    "h1_count": 1,
+    "main_count": 1,
+    "images_missing_alt": 0,
+    "unnamed_controls": [],
+    "contrast_failures": [],
+    "targets_below_24": [],
+    "primary_below_44": [],
+    "html_lang": "fr",
+    "english_blocks_unmarked": 0,
+    "prototype_label": true,
+    "aria_current_nav": false,
+    "visible_tabbar_links": 0
+   },
+   "strip": {
+    "text": "Prototype · fictif · aucune authentification, aucun e-mail ni serveur réels\nScénario : Visiteur non connecté\nRevue Phase 2B",
+    "top": 0,
+    "visible": true
+   }
+  },
+  {
+   "id": "V04-login-recovery",
+   "scenario": "visitor",
+   "url": "famille/index.html#/connexion",
+   "viewport": {
+    "width": 360,
+    "height": 800,
+    "dpr": 1
+   },
+   "audit": {
+    "viewport": {
+     "width": 360,
+     "height": 800,
+     "dpr": 1
+    },
+    "controls_out_of_bounds": [],
+    "fixed_bar_controls_clipped": [],
+    "sidebar_foot_bottom": null,
+    "lesson_actions_height": null,
+    "forbidden_copy": [],
+    "overflow_px": 0,
+    "document_height": 1112,
+    "h1_count": 1,
+    "main_count": 1,
+    "images_missing_alt": 0,
+    "unnamed_controls": [],
+    "contrast_failures": [],
+    "targets_below_24": [],
+    "primary_below_44": [],
+    "html_lang": "fr",
+    "english_blocks_unmarked": 0,
+    "prototype_label": true,
+    "aria_current_nav": false,
+    "visible_tabbar_links": 0
+   },
+   "strip": {
+    "text": "Prototype · fictif · aucune authentification, aucun e-mail ni serveur réels\nScénario : Visiteur non connecté\nRevue Phase 2B",
+    "top": 0,
+    "visible": true
+   }
+  },
+  {
+   "id": "V05-household-onboarding",
+   "scenario": "newParent",
+   "url": "famille/index.html#/bienvenue/1",
+   "viewport": {
+    "width": 360,
+    "height": 800,
+    "dpr": 1
+   },
+   "audit": {
+    "viewport": {
+     "width": 360,
+     "height": 800,
+     "dpr": 1
+    },
+    "controls_out_of_bounds": [],
+    "fixed_bar_controls_clipped": [],
+    "sidebar_foot_bottom": null,
+    "lesson_actions_height": null,
+    "forbidden_copy": [],
+    "overflow_px": 0,
+    "document_height": 868,
+    "h1_count": 1,
+    "main_count": 1,
+    "images_missing_alt": 0,
+    "unnamed_controls": [],
+    "contrast_failures": [],
+    "targets_below_24": [],
+    "primary_below_44": [],
+    "html_lang": "fr",
+    "english_blocks_unmarked": 0,
+    "prototype_label": true,
+    "aria_current_nav": true,
+    "visible_tabbar_links": 4
+   },
+   "strip": {
+    "text": "Prototype · fictif · aucune authentification, aucun e-mail ni serveur réels\nScénario : Nouveau parent\nRevue Phase 2B",
+    "top": 0,
+    "visible": true
+   }
+  },
+  {
+   "id": "V06-add-edit-child",
+   "scenario": "parentA",
+   "url": "famille/index.html#/app/enfants/chd_9PX2/modifier",
+   "viewport": {
+    "width": 360,
+    "height": 800,
+    "dpr": 1
+   },
+   "audit": {
+    "viewport": {
+     "width": 360,
+     "height": 800,
+     "dpr": 1
+    },
+    "controls_out_of_bounds": [],
+    "fixed_bar_controls_clipped": [],
+    "sidebar_foot_bottom": null,
+    "lesson_actions_height": null,
+    "forbidden_copy": [],
+    "overflow_px": 0,
+    "document_height": 2098,
+    "h1_count": 1,
+    "main_count": 1,
+    "images_missing_alt": 0,
+    "unnamed_controls": [],
+    "contrast_failures": [],
+    "targets_below_24": [],
+    "primary_below_44": [],
+    "html_lang": "fr",
+    "english_blocks_unmarked": 0,
+    "prototype_label": true,
+    "aria_current_nav": true,
+    "visible_tabbar_links": 4
+   },
+   "strip": {
+    "text": "Prototype · fictif · aucune authentification, aucun e-mail ni serveur réels\nScénario : Parent A\nRevue Phase 2B",
+    "top": 0,
+    "visible": true
+   }
+  },
+  {
+   "id": "V07-same-level-siblings",
+   "scenario": "parentA",
+   "url": "famille/index.html#/app/aujourdhui",
+   "viewport": {
+    "width": 360,
+    "height": 800,
+    "dpr": 1
+   },
+   "audit": {
+    "viewport": {
+     "width": 360,
+     "height": 800,
+     "dpr": 1
+    },
+    "controls_out_of_bounds": [],
+    "fixed_bar_controls_clipped": [],
+    "sidebar_foot_bottom": null,
+    "lesson_actions_height": null,
+    "forbidden_copy": [],
+    "overflow_px": 0,
+    "document_height": 1383,
+    "h1_count": 1,
+    "main_count": 1,
+    "images_missing_alt": 0,
+    "unnamed_controls": [],
+    "contrast_failures": [],
+    "targets_below_24": [],
+    "primary_below_44": [],
+    "html_lang": "fr",
+    "english_blocks_unmarked": 0,
+    "prototype_label": true,
+    "aria_current_nav": true,
+    "visible_tabbar_links": 4
+   },
+   "strip": {
+    "text": "Prototype · fictif · aucune authentification, aucun e-mail ni serveur réels\nScénario : Parent A\nRevue Phase 2B",
+    "top": 0,
+    "visible": true
+   }
+  },
+  {
+   "id": "V08-individual-progress",
+   "scenario": "parentA",
+   "url": "famille/index.html#/app/enfants/chd_3MK8",
+   "viewport": {
+    "width": 360,
+    "height": 800,
+    "dpr": 1
+   },
+   "audit": {
+    "viewport": {
+     "width": 360,
+     "height": 800,
+     "dpr": 1
+    },
+    "controls_out_of_bounds": [],
+    "fixed_bar_controls_clipped": [],
+    "sidebar_foot_bottom": null,
+    "lesson_actions_height": null,
+    "forbidden_copy": [],
+    "overflow_px": 0,
+    "document_height": 5415,
+    "h1_count": 1,
+    "main_count": 1,
+    "images_missing_alt": 0,
+    "unnamed_controls": [],
+    "contrast_failures": [],
+    "targets_below_24": [],
+    "primary_below_44": [],
+    "html_lang": "fr",
+    "english_blocks_unmarked": 0,
+    "prototype_label": true,
+    "aria_current_nav": true,
+    "visible_tabbar_links": 4
+   },
+   "strip": {
+    "text": "Prototype · fictif · aucune authentification, aucun e-mail ni serveur réels\nScénario : Parent A\nRevue Phase 2B",
+    "top": 0,
+    "visible": true
+   }
+  },
+  {
+   "id": "V09-parent-account-settings",
+   "scenario": "parentA",
+   "url": "famille/index.html#/app/compte",
+   "viewport": {
+    "width": 360,
+    "height": 800,
+    "dpr": 1
+   },
+   "audit": {
+    "viewport": {
+     "width": 360,
+     "height": 800,
+     "dpr": 1
+    },
+    "controls_out_of_bounds": [],
+    "fixed_bar_controls_clipped": [],
+    "sidebar_foot_bottom": null,
+    "lesson_actions_height": null,
+    "forbidden_copy": [],
+    "overflow_px": 0,
+    "document_height": 3424,
+    "h1_count": 1,
+    "main_count": 1,
+    "images_missing_alt": 0,
+    "unnamed_controls": [],
+    "contrast_failures": [],
+    "targets_below_24": [],
+    "primary_below_44": [
+     "btn \"Déconnecter les autr\" 261x36",
+     "btn \"Déconnecter\" 290x36",
+     "btn \"Déconnecter\" 290x36"
+    ],
+    "html_lang": "fr",
+    "english_blocks_unmarked": 0,
+    "prototype_label": true,
+    "aria_current_nav": true,
+    "visible_tabbar_links": 4
+   },
+   "strip": {
+    "text": "Prototype · fictif · aucune authentification, aucun e-mail ni serveur réels\nScénario : Parent A\nRevue Phase 2B",
+    "top": 0,
+    "visible": true
+   }
+  },
+  {
+   "id": "V10-caregiver-invitations",
+   "scenario": "parentA",
+   "url": "famille/index.html#/app/foyer",
+   "viewport": {
+    "width": 360,
+    "height": 800,
+    "dpr": 1
+   },
+   "audit": {
+    "viewport": {
+     "width": 360,
+     "height": 800,
+     "dpr": 1
+    },
+    "controls_out_of_bounds": [],
+    "fixed_bar_controls_clipped": [],
+    "sidebar_foot_bottom": null,
+    "lesson_actions_height": null,
+    "forbidden_copy": [],
+    "overflow_px": 0,
+    "document_height": 2605,
+    "h1_count": 1,
+    "main_count": 1,
+    "images_missing_alt": 0,
+    "unnamed_controls": [],
+    "contrast_failures": [],
+    "targets_below_24": [],
+    "primary_below_44": [
+     "btn \"Modifier les accès\" 156x36",
+     "btn \"Retirer\" 74x36",
+     "btn \"Annuler\" 82x36",
+     "btn \"Renvoyer\" 92x36",
+     "btn \"Renvoyer\" 92x36"
+    ],
+    "html_lang": "fr",
+    "english_blocks_unmarked": 0,
+    "prototype_label": true,
+    "aria_current_nav": true,
+    "visible_tabbar_links": 4
+   },
+   "strip": {
+    "text": "Prototype · fictif · aucune authentification, aucun e-mail ni serveur réels\nScénario : Parent A\nRevue Phase 2B",
+    "top": 0,
+    "visible": true
+   }
+  },
+  {
+   "id": "V11-superadmin-dashboard",
+   "scenario": "superadmin",
+   "url": "admin/index.html#/",
+   "viewport": {
+    "width": 360,
+    "height": 800,
+    "dpr": 1
+   },
+   "audit": {
+    "viewport": {
+     "width": 360,
+     "height": 800,
+     "dpr": 1
+    },
+    "controls_out_of_bounds": [],
+    "fixed_bar_controls_clipped": [],
+    "sidebar_foot_bottom": null,
+    "lesson_actions_height": null,
+    "forbidden_copy": [],
+    "overflow_px": 0,
+    "document_height": 4126,
+    "h1_count": 1,
+    "main_count": 1,
+    "images_missing_alt": 0,
+    "unnamed_controls": [],
+    "contrast_failures": [],
+    "targets_below_24": [],
+    "primary_below_44": [
+     "btn \"Menu\" 93x36",
+     "btn \"Déconnexion\" 146x36"
+    ],
+    "html_lang": "fr",
+    "english_blocks_unmarked": 0,
+    "prototype_label": true,
+    "aria_current_nav": false,
+    "visible_tabbar_links": 0
+   },
+   "strip": {
+    "text": "Prototype · fictif · aucune authentification, aucun e-mail ni serveur réels\nScénario : Superadmin 1\nRevue Phase 2B",
+    "top": 0,
+    "visible": true
+   }
+  },
+  {
+   "id": "V12-users-list",
+   "scenario": "superadmin",
+   "url": "admin/index.html#/utilisateurs",
+   "viewport": {
+    "width": 360,
+    "height": 800,
+    "dpr": 1
+   },
+   "audit": {
+    "viewport": {
+     "width": 360,
+     "height": 800,
+     "dpr": 1
+    },
+    "controls_out_of_bounds": [],
+    "fixed_bar_controls_clipped": [],
+    "sidebar_foot_bottom": null,
+    "lesson_actions_height": null,
+    "forbidden_copy": [],
+    "overflow_px": 0,
+    "document_height": 2029,
+    "h1_count": 1,
+    "main_count": 1,
+    "images_missing_alt": 0,
+    "unnamed_controls": [],
+    "contrast_failures": [],
+    "targets_below_24": [],
+    "primary_below_44": [
+     "btn \"Menu\" 93x36",
+     "btn \"Déconnexion\" 146x36",
+     "btn \"Filtrer\" 95x36",
+     "btn \"Réinitialiser\" 110x36",
+     "btn \"Page 1\" 33x36",
+     "btn \"Page 2\" 35x36",
+     "btn \"Page 3\" 36x36",
+     "btn \"Page 4\" 36x36",
+     "btn \"Page 5\" 36x36",
+     "btn \"Page 6\" 36x36",
+     "btn \"Page 7\" 35x36",
+     "btn \"Suivante\" 115x36"
+    ],
+    "html_lang": "fr",
+    "english_blocks_unmarked": 0,
+    "prototype_label": true,
+    "aria_current_nav": true,
+    "visible_tabbar_links": 0
+   },
+   "strip": {
+    "text": "Prototype · fictif · aucune authentification, aucun e-mail ni serveur réels\nScénario : Superadmin 1\nRevue Phase 2B",
+    "top": 0,
+    "visible": true
+   }
+  },
+  {
+   "id": "V13-user-detail-status",
+   "scenario": "superadmin",
+   "url": "admin/index.html#/utilisateurs/usr_A01",
+   "viewport": {
+    "width": 360,
+    "height": 800,
+    "dpr": 1
+   },
+   "audit": {
+    "viewport": {
+     "width": 360,
+     "height": 800,
+     "dpr": 1
+    },
+    "controls_out_of_bounds": [],
+    "fixed_bar_controls_clipped": [],
+    "sidebar_foot_bottom": null,
+    "lesson_actions_height": null,
+    "forbidden_copy": [],
+    "overflow_px": 0,
+    "document_height": 2614,
+    "h1_count": 1,
+    "main_count": 1,
+    "images_missing_alt": 0,
+    "unnamed_controls": [],
+    "contrast_failures": [],
+    "targets_below_24": [],
+    "primary_below_44": [
+     "btn \"Menu\" 93x36",
+     "btn \"Déconnexion\" 146x36",
+     "btn \"Suspendre\" 294x36",
+     "btn \"Révoquer les session\" 294x36",
+     "btn \"Envoyer le lien\" 294x36",
+     "btn \"Préparer l’export\" 294x36",
+     "btn \"Accorder\" 294x36"
+    ],
+    "html_lang": "fr",
+    "english_blocks_unmarked": 0,
+    "prototype_label": true,
+    "aria_current_nav": false,
+    "visible_tabbar_links": 0
+   },
+   "strip": {
+    "text": "Prototype · fictif · aucune authentification, aucun e-mail ni serveur réels\nScénario : Superadmin 1\nRevue Phase 2B",
+    "top": 0,
+    "visible": true
+   }
+  },
+  {
+   "id": "V14-household-overview",
+   "scenario": "superadmin",
+   "url": "admin/index.html#/foyers?foyer=hh_A7Q2",
+   "viewport": {
+    "width": 360,
+    "height": 800,
+    "dpr": 1
+   },
+   "audit": {
+    "viewport": {
+     "width": 360,
+     "height": 800,
+     "dpr": 1
+    },
+    "controls_out_of_bounds": [],
+    "fixed_bar_controls_clipped": [],
+    "sidebar_foot_bottom": null,
+    "lesson_actions_height": null,
+    "forbidden_copy": [],
+    "overflow_px": 0,
+    "document_height": 2660,
+    "h1_count": 1,
+    "main_count": 1,
+    "images_missing_alt": 0,
+    "unnamed_controls": [],
+    "contrast_failures": [],
+    "targets_below_24": [],
+    "primary_below_44": [
+     "btn \"Menu\" 93x36",
+     "btn \"Déconnexion\" 146x36",
+     "btn \"Filtrer\" 95x36",
+     "btn \"Réinitialiser\" 110x36",
+     "btn \"Fermer\" 77x24",
+     "btn \"Accès de support à c\" 252x36",
+     "btn \"Suivante\" 88x36"
+    ],
+    "html_lang": "fr",
+    "english_blocks_unmarked": 0,
+    "prototype_label": true,
+    "aria_current_nav": false,
+    "visible_tabbar_links": 0
+   },
+   "strip": {
+    "text": "Prototype · fictif · aucune authentification, aucun e-mail ni serveur réels\nScénario : Superadmin 1\nRevue Phase 2B",
+    "top": 0,
+    "visible": true
+   }
+  },
+  {
+   "id": "V15-global-analytics",
+   "scenario": "superadmin",
+   "url": "admin/index.html#/analyses",
+   "viewport": {
+    "width": 360,
+    "height": 800,
+    "dpr": 1
+   },
+   "audit": {
+    "viewport": {
+     "width": 360,
+     "height": 800,
+     "dpr": 1
+    },
+    "controls_out_of_bounds": [],
+    "fixed_bar_controls_clipped": [],
+    "sidebar_foot_bottom": null,
+    "lesson_actions_height": null,
+    "forbidden_copy": [],
+    "overflow_px": 0,
+    "document_height": 4805,
+    "h1_count": 1,
+    "main_count": 1,
+    "images_missing_alt": 0,
+    "unnamed_controls": [],
+    "contrast_failures": [],
+    "targets_below_24": [],
+    "primary_below_44": [
+     "btn \"Menu\" 93x36",
+     "btn \"Déconnexion\" 146x36",
+     "btn \"Appliquer\" 96x36",
+     "btn \"Export CSV agrégé\" 188x36"
+    ],
+    "html_lang": "fr",
+    "english_blocks_unmarked": 0,
+    "prototype_label": true,
+    "aria_current_nav": false,
+    "visible_tabbar_links": 0
+   },
+   "strip": {
+    "text": "Prototype · fictif · aucune authentification, aucun e-mail ni serveur réels\nScénario : Superadmin 1\nRevue Phase 2B",
+    "top": 0,
+    "visible": true
+   }
+  },
+  {
+   "id": "V16-audit-security",
+   "scenario": "superadmin",
+   "url": "admin/index.html#/securite",
+   "viewport": {
+    "width": 360,
+    "height": 800,
+    "dpr": 1
+   },
+   "audit": {
+    "viewport": {
+     "width": 360,
+     "height": 800,
+     "dpr": 1
+    },
+    "controls_out_of_bounds": [],
+    "fixed_bar_controls_clipped": [],
+    "sidebar_foot_bottom": null,
+    "lesson_actions_height": null,
+    "forbidden_copy": [],
+    "overflow_px": 0,
+    "document_height": 2330,
+    "h1_count": 1,
+    "main_count": 1,
+    "images_missing_alt": 0,
+    "unnamed_controls": [],
+    "contrast_failures": [],
+    "targets_below_24": [],
+    "primary_below_44": [
+     "btn \"Menu\" 93x36",
+     "btn \"Déconnexion\" 146x36",
+     "btn \"Filtrer\" 95x36",
+     "btn \"Réinitialiser\" 110x36",
+     "btn \"Suivante\" 88x36"
+    ],
+    "html_lang": "fr",
+    "english_blocks_unmarked": 0,
+    "prototype_label": true,
+    "aria_current_nav": false,
+    "visible_tabbar_links": 0
+   },
+   "strip": {
+    "text": "Prototype · fictif · aucune authentification, aucun e-mail ni serveur réels\nScénario : Superadmin 1\nRevue Phase 2B",
+    "top": 0,
+    "visible": true
+   }
+  },
+  {
+   "id": "V17-platform-configuration",
+   "scenario": "superadmin",
+   "url": "admin/index.html#/configuration",
+   "viewport": {
+    "width": 360,
+    "height": 800,
+    "dpr": 1
+   },
+   "audit": {
+    "viewport": {
+     "width": 360,
+     "height": 800,
+     "dpr": 1
+    },
+    "controls_out_of_bounds": [],
+    "fixed_bar_controls_clipped": [],
+    "sidebar_foot_bottom": null,
+    "lesson_actions_height": null,
+    "forbidden_copy": [],
+    "overflow_px": 0,
+    "document_height": 5073,
+    "h1_count": 1,
+    "main_count": 1,
+    "images_missing_alt": 0,
+    "unnamed_controls": [],
+    "contrast_failures": [],
+    "targets_below_24": [],
+    "primary_below_44": [
+     "btn \"Menu\" 93x36",
+     "btn \"Déconnexion\" 146x36",
+     "btn \"Annuler les modifica\" 208x36",
+     "btn \"Enregistrer (v7 → v8\" 178x36"
+    ],
+    "html_lang": "fr",
+    "english_blocks_unmarked": 0,
+    "prototype_label": true,
+    "aria_current_nav": false,
+    "visible_tabbar_links": 0
+   },
+   "strip": {
+    "text": "Prototype · fictif · aucune authentification, aucun e-mail ni serveur réels\nScénario : Superadmin 1\nRevue Phase 2B",
+    "top": 0,
+    "visible": true
+   }
+  },
+  {
+   "id": "V18-pedagogical-administration",
+   "scenario": "editorialOwner",
+   "url": "pedagogie/index.html#/paquet/2026-09",
+   "viewport": {
+    "width": 360,
+    "height": 800,
+    "dpr": 1
+   },
+   "audit": {
+    "viewport": {
+     "width": 360,
+     "height": 800,
+     "dpr": 1
+    },
+    "controls_out_of_bounds": [],
+    "fixed_bar_controls_clipped": [],
+    "sidebar_foot_bottom": null,
+    "lesson_actions_height": null,
+    "forbidden_copy": [],
+    "overflow_px": 0,
+    "document_height": 3437,
+    "h1_count": 1,
+    "main_count": 1,
+    "images_missing_alt": 0,
+    "unnamed_controls": [],
+    "contrast_failures": [],
+    "targets_below_24": [],
+    "primary_below_44": [
+     "btn \"Déconnexion\" 146x36"
+    ],
+    "html_lang": "fr",
+    "english_blocks_unmarked": 0,
+    "prototype_label": true,
+    "aria_current_nav": true,
+    "visible_tabbar_links": 0
+   },
+   "strip": {
+    "text": "Prototype · fictif · aucune authentification, aucun e-mail ni serveur réels\nScénario : Responsable éditorial du projet\nRevue Phase 2B",
+    "top": 0,
+    "visible": true
+   }
+  },
+  {
+   "id": "V01-public-landing",
+   "scenario": "visitor",
+   "url": "famille/index.html#/",
+   "viewport": {
+    "width": 390,
+    "height": 844,
+    "dpr": 1
+   },
+   "audit": {
+    "viewport": {
+     "width": 390,
+     "height": 844,
+     "dpr": 1
+    },
+    "controls_out_of_bounds": [],
+    "fixed_bar_controls_clipped": [],
+    "sidebar_foot_bottom": null,
+    "lesson_actions_height": null,
+    "forbidden_copy": [],
+    "overflow_px": 0,
+    "document_height": 2460,
+    "h1_count": 1,
+    "main_count": 1,
+    "images_missing_alt": 0,
+    "unnamed_controls": [],
+    "contrast_failures": [],
+    "targets_below_24": [],
+    "primary_below_44": [],
+    "html_lang": "fr",
+    "english_blocks_unmarked": 0,
+    "prototype_label": true,
+    "aria_current_nav": false,
+    "visible_tabbar_links": 0
+   },
+   "strip": {
+    "text": "Prototype · fictif · aucune authentification, aucun e-mail ni serveur réels\nScénario : Visiteur non connecté\nRevue Phase 2B",
+    "top": 0,
+    "visible": true
+   }
+  },
+  {
+   "id": "V02-registration",
+   "scenario": "visitor",
+   "url": "famille/index.html#/inscription",
+   "viewport": {
+    "width": 390,
+    "height": 844,
+    "dpr": 1
+   },
+   "audit": {
+    "viewport": {
+     "width": 390,
+     "height": 844,
+     "dpr": 1
+    },
+    "controls_out_of_bounds": [],
+    "fixed_bar_controls_clipped": [],
+    "sidebar_foot_bottom": null,
+    "lesson_actions_height": null,
+    "forbidden_copy": [],
+    "overflow_px": 0,
+    "document_height": 1476,
+    "h1_count": 1,
+    "main_count": 1,
+    "images_missing_alt": 0,
+    "unnamed_controls": [],
+    "contrast_failures": [],
+    "targets_below_24": [],
+    "primary_below_44": [],
+    "html_lang": "fr",
+    "english_blocks_unmarked": 0,
+    "prototype_label": true,
+    "aria_current_nav": false,
+    "visible_tabbar_links": 0
+   },
+   "strip": {
+    "text": "Prototype · fictif · aucune authentification, aucun e-mail ni serveur réels\nScénario : Visiteur non connecté\nRevue Phase 2B",
+    "top": 0,
+    "visible": true
+   }
+  },
+  {
+   "id": "V03-email-verification",
+   "scenario": "visitor",
+   "url": "famille/index.html#/verification?etat=valide",
+   "viewport": {
+    "width": 390,
+    "height": 844,
+    "dpr": 1
+   },
+   "audit": {
+    "viewport": {
+     "width": 390,
+     "height": 844,
+     "dpr": 1
+    },
+    "controls_out_of_bounds": [],
+    "fixed_bar_controls_clipped": [],
+    "sidebar_foot_bottom": null,
+    "lesson_actions_height": null,
+    "forbidden_copy": [],
+    "overflow_px": 0,
+    "document_height": 912,
+    "h1_count": 1,
+    "main_count": 1,
+    "images_missing_alt": 0,
+    "unnamed_controls": [],
+    "contrast_failures": [],
+    "targets_below_24": [],
+    "primary_below_44": [],
+    "html_lang": "fr",
+    "english_blocks_unmarked": 0,
+    "prototype_label": true,
+    "aria_current_nav": false,
+    "visible_tabbar_links": 0
+   },
+   "strip": {
+    "text": "Prototype · fictif · aucune authentification, aucun e-mail ni serveur réels\nScénario : Visiteur non connecté\nRevue Phase 2B",
+    "top": 0,
+    "visible": true
+   }
+  },
+  {
+   "id": "V04-login-recovery",
+   "scenario": "visitor",
+   "url": "famille/index.html#/connexion",
+   "viewport": {
+    "width": 390,
+    "height": 844,
+    "dpr": 1
+   },
+   "audit": {
+    "viewport": {
+     "width": 390,
+     "height": 844,
+     "dpr": 1
+    },
+    "controls_out_of_bounds": [],
+    "fixed_bar_controls_clipped": [],
+    "sidebar_foot_bottom": null,
+    "lesson_actions_height": null,
+    "forbidden_copy": [],
+    "overflow_px": 0,
+    "document_height": 1042,
+    "h1_count": 1,
+    "main_count": 1,
+    "images_missing_alt": 0,
+    "unnamed_controls": [],
+    "contrast_failures": [],
+    "targets_below_24": [],
+    "primary_below_44": [],
+    "html_lang": "fr",
+    "english_blocks_unmarked": 0,
+    "prototype_label": true,
+    "aria_current_nav": false,
+    "visible_tabbar_links": 0
+   },
+   "strip": {
+    "text": "Prototype · fictif · aucune authentification, aucun e-mail ni serveur réels\nScénario : Visiteur non connecté\nRevue Phase 2B",
+    "top": 0,
+    "visible": true
+   }
+  },
+  {
+   "id": "V05-household-onboarding",
+   "scenario": "newParent",
+   "url": "famille/index.html#/bienvenue/1",
+   "viewport": {
+    "width": 390,
+    "height": 844,
+    "dpr": 1
+   },
+   "audit": {
+    "viewport": {
+     "width": 390,
+     "height": 844,
+     "dpr": 1
+    },
+    "controls_out_of_bounds": [],
+    "fixed_bar_controls_clipped": [],
+    "sidebar_foot_bottom": null,
+    "lesson_actions_height": null,
+    "forbidden_copy": [],
+    "overflow_px": 0,
+    "document_height": 912,
+    "h1_count": 1,
+    "main_count": 1,
+    "images_missing_alt": 0,
+    "unnamed_controls": [],
+    "contrast_failures": [],
+    "targets_below_24": [],
+    "primary_below_44": [],
+    "html_lang": "fr",
+    "english_blocks_unmarked": 0,
+    "prototype_label": true,
+    "aria_current_nav": true,
+    "visible_tabbar_links": 4
+   },
+   "strip": {
+    "text": "Prototype · fictif · aucune authentification, aucun e-mail ni serveur réels\nScénario : Nouveau parent\nRevue Phase 2B",
+    "top": 0,
+    "visible": true
+   }
+  },
+  {
+   "id": "V06-add-edit-child",
+   "scenario": "parentA",
+   "url": "famille/index.html#/app/enfants/chd_9PX2/modifier",
+   "viewport": {
+    "width": 390,
+    "height": 844,
+    "dpr": 1
+   },
+   "audit": {
+    "viewport": {
+     "width": 390,
+     "height": 844,
+     "dpr": 1
+    },
+    "controls_out_of_bounds": [],
+    "fixed_bar_controls_clipped": [],
+    "sidebar_foot_bottom": null,
+    "lesson_actions_height": null,
+    "forbidden_copy": [],
+    "overflow_px": 0,
+    "document_height": 2025,
+    "h1_count": 1,
+    "main_count": 1,
+    "images_missing_alt": 0,
+    "unnamed_controls": [],
+    "contrast_failures": [],
+    "targets_below_24": [],
+    "primary_below_44": [],
+    "html_lang": "fr",
+    "english_blocks_unmarked": 0,
+    "prototype_label": true,
+    "aria_current_nav": true,
+    "visible_tabbar_links": 4
+   },
+   "strip": {
+    "text": "Prototype · fictif · aucune authentification, aucun e-mail ni serveur réels\nScénario : Parent A\nRevue Phase 2B",
+    "top": 0,
+    "visible": true
+   }
+  },
+  {
+   "id": "V07-same-level-siblings",
+   "scenario": "parentA",
+   "url": "famille/index.html#/app/aujourdhui",
+   "viewport": {
+    "width": 390,
+    "height": 844,
+    "dpr": 1
+   },
+   "audit": {
+    "viewport": {
+     "width": 390,
+     "height": 844,
+     "dpr": 1
+    },
+    "controls_out_of_bounds": [],
+    "fixed_bar_controls_clipped": [],
+    "sidebar_foot_bottom": null,
+    "lesson_actions_height": null,
+    "forbidden_copy": [],
+    "overflow_px": 0,
+    "document_height": 1335,
+    "h1_count": 1,
+    "main_count": 1,
+    "images_missing_alt": 0,
+    "unnamed_controls": [],
+    "contrast_failures": [],
+    "targets_below_24": [],
+    "primary_below_44": [],
+    "html_lang": "fr",
+    "english_blocks_unmarked": 0,
+    "prototype_label": true,
+    "aria_current_nav": true,
+    "visible_tabbar_links": 4
+   },
+   "strip": {
+    "text": "Prototype · fictif · aucune authentification, aucun e-mail ni serveur réels\nScénario : Parent A\nRevue Phase 2B",
+    "top": 0,
+    "visible": true
+   }
+  },
+  {
+   "id": "V08-individual-progress",
+   "scenario": "parentA",
+   "url": "famille/index.html#/app/enfants/chd_3MK8",
+   "viewport": {
+    "width": 390,
+    "height": 844,
+    "dpr": 1
+   },
+   "audit": {
+    "viewport": {
+     "width": 390,
+     "height": 844,
+     "dpr": 1
+    },
+    "controls_out_of_bounds": [],
+    "fixed_bar_controls_clipped": [],
+    "sidebar_foot_bottom": null,
+    "lesson_actions_height": null,
+    "forbidden_copy": [],
+    "overflow_px": 0,
+    "document_height": 5064,
+    "h1_count": 1,
+    "main_count": 1,
+    "images_missing_alt": 0,
+    "unnamed_controls": [],
+    "contrast_failures": [],
+    "targets_below_24": [],
+    "primary_below_44": [],
+    "html_lang": "fr",
+    "english_blocks_unmarked": 0,
+    "prototype_label": true,
+    "aria_current_nav": true,
+    "visible_tabbar_links": 4
+   },
+   "strip": {
+    "text": "Prototype · fictif · aucune authentification, aucun e-mail ni serveur réels\nScénario : Parent A\nRevue Phase 2B",
+    "top": 0,
+    "visible": true
+   }
+  },
+  {
+   "id": "V09-parent-account-settings",
+   "scenario": "parentA",
+   "url": "famille/index.html#/app/compte",
+   "viewport": {
+    "width": 390,
+    "height": 844,
+    "dpr": 1
+   },
+   "audit": {
+    "viewport": {
+     "width": 390,
+     "height": 844,
+     "dpr": 1
+    },
+    "controls_out_of_bounds": [],
+    "fixed_bar_controls_clipped": [],
+    "sidebar_foot_bottom": null,
+    "lesson_actions_height": null,
+    "forbidden_copy": [],
+    "overflow_px": 0,
+    "document_height": 3376,
+    "h1_count": 1,
+    "main_count": 1,
+    "images_missing_alt": 0,
+    "unnamed_controls": [],
+    "contrast_failures": [],
+    "targets_below_24": [],
+    "primary_below_44": [
+     "btn \"Déconnecter les autr\" 261x36",
+     "btn \"Déconnecter\" 320x36",
+     "btn \"Déconnecter\" 320x36"
+    ],
+    "html_lang": "fr",
+    "english_blocks_unmarked": 0,
+    "prototype_label": true,
+    "aria_current_nav": true,
+    "visible_tabbar_links": 4
+   },
+   "strip": {
+    "text": "Prototype · fictif · aucune authentification, aucun e-mail ni serveur réels\nScénario : Parent A\nRevue Phase 2B",
+    "top": 0,
+    "visible": true
+   }
+  },
+  {
+   "id": "V10-caregiver-invitations",
+   "scenario": "parentA",
+   "url": "famille/index.html#/app/foyer",
+   "viewport": {
+    "width": 390,
+    "height": 844,
+    "dpr": 1
+   },
+   "audit": {
+    "viewport": {
+     "width": 390,
+     "height": 844,
+     "dpr": 1
+    },
+    "controls_out_of_bounds": [],
+    "fixed_bar_controls_clipped": [],
+    "sidebar_foot_bottom": null,
+    "lesson_actions_height": null,
+    "forbidden_copy": [],
+    "overflow_px": 0,
+    "document_height": 2582,
+    "h1_count": 1,
+    "main_count": 1,
+    "images_missing_alt": 0,
+    "unnamed_controls": [],
+    "contrast_failures": [],
+    "targets_below_24": [],
+    "primary_below_44": [
+     "btn \"Modifier les accès\" 156x36",
+     "btn \"Retirer\" 74x36",
+     "btn \"Annuler\" 82x36",
+     "btn \"Renvoyer\" 92x36",
+     "btn \"Renvoyer\" 92x36"
+    ],
+    "html_lang": "fr",
+    "english_blocks_unmarked": 0,
+    "prototype_label": true,
+    "aria_current_nav": true,
+    "visible_tabbar_links": 4
+   },
+   "strip": {
+    "text": "Prototype · fictif · aucune authentification, aucun e-mail ni serveur réels\nScénario : Parent A\nRevue Phase 2B",
+    "top": 0,
+    "visible": true
+   }
+  },
+  {
+   "id": "V11-superadmin-dashboard",
+   "scenario": "superadmin",
+   "url": "admin/index.html#/",
+   "viewport": {
+    "width": 390,
+    "height": 844,
+    "dpr": 1
+   },
+   "audit": {
+    "viewport": {
+     "width": 390,
+     "height": 844,
+     "dpr": 1
+    },
+    "controls_out_of_bounds": [],
+    "fixed_bar_controls_clipped": [],
+    "sidebar_foot_bottom": null,
+    "lesson_actions_height": null,
+    "forbidden_copy": [],
+    "overflow_px": 0,
+    "document_height": 4090,
+    "h1_count": 1,
+    "main_count": 1,
+    "images_missing_alt": 0,
+    "unnamed_controls": [],
+    "contrast_failures": [],
+    "targets_below_24": [],
+    "primary_below_44": [
+     "btn \"Menu\" 93x36",
+     "btn \"Déconnexion\" 146x36"
+    ],
+    "html_lang": "fr",
+    "english_blocks_unmarked": 0,
+    "prototype_label": true,
+    "aria_current_nav": false,
+    "visible_tabbar_links": 0
+   },
+   "strip": {
+    "text": "Prototype · fictif · aucune authentification, aucun e-mail ni serveur réels\nScénario : Superadmin 1\nRevue Phase 2B",
+    "top": 0,
+    "visible": true
+   }
+  },
+  {
+   "id": "V12-users-list",
+   "scenario": "superadmin",
+   "url": "admin/index.html#/utilisateurs",
+   "viewport": {
+    "width": 390,
+    "height": 844,
+    "dpr": 1
+   },
+   "audit": {
+    "viewport": {
+     "width": 390,
+     "height": 844,
+     "dpr": 1
+    },
+    "controls_out_of_bounds": [],
+    "fixed_bar_controls_clipped": [],
+    "sidebar_foot_bottom": null,
+    "lesson_actions_height": null,
+    "forbidden_copy": [],
+    "overflow_px": 0,
+    "document_height": 2029,
+    "h1_count": 1,
+    "main_count": 1,
+    "images_missing_alt": 0,
+    "unnamed_controls": [],
+    "contrast_failures": [],
+    "targets_below_24": [],
+    "primary_below_44": [
+     "btn \"Menu\" 93x36",
+     "btn \"Déconnexion\" 146x36",
+     "btn \"Filtrer\" 95x36",
+     "btn \"Réinitialiser\" 110x36",
+     "btn \"Page 1\" 33x36",
+     "btn \"Page 2\" 35x36",
+     "btn \"Page 3\" 36x36",
+     "btn \"Page 4\" 36x36",
+     "btn \"Page 5\" 36x36",
+     "btn \"Page 6\" 36x36",
+     "btn \"Page 7\" 35x36",
+     "btn \"Suivante\" 115x36"
+    ],
+    "html_lang": "fr",
+    "english_blocks_unmarked": 0,
+    "prototype_label": true,
+    "aria_current_nav": true,
+    "visible_tabbar_links": 0
+   },
+   "strip": {
+    "text": "Prototype · fictif · aucune authentification, aucun e-mail ni serveur réels\nScénario : Superadmin 1\nRevue Phase 2B",
+    "top": 0,
+    "visible": true
+   }
+  },
+  {
+   "id": "V13-user-detail-status",
+   "scenario": "superadmin",
+   "url": "admin/index.html#/utilisateurs/usr_A01",
+   "viewport": {
+    "width": 390,
+    "height": 844,
+    "dpr": 1
+   },
+   "audit": {
+    "viewport": {
+     "width": 390,
+     "height": 844,
+     "dpr": 1
+    },
+    "controls_out_of_bounds": [],
+    "fixed_bar_controls_clipped": [],
+    "sidebar_foot_bottom": null,
+    "lesson_actions_height": null,
+    "forbidden_copy": [],
+    "overflow_px": 0,
+    "document_height": 2545,
+    "h1_count": 1,
+    "main_count": 1,
+    "images_missing_alt": 0,
+    "unnamed_controls": [],
+    "contrast_failures": [],
+    "targets_below_24": [],
+    "primary_below_44": [
+     "btn \"Menu\" 93x36",
+     "btn \"Déconnexion\" 146x36",
+     "btn \"Suspendre\" 324x36",
+     "btn \"Révoquer les session\" 324x36",
+     "btn \"Envoyer le lien\" 324x36",
+     "btn \"Préparer l’export\" 324x36",
+     "btn \"Accorder\" 324x36"
+    ],
+    "html_lang": "fr",
+    "english_blocks_unmarked": 0,
+    "prototype_label": true,
+    "aria_current_nav": false,
+    "visible_tabbar_links": 0
+   },
+   "strip": {
+    "text": "Prototype · fictif · aucune authentification, aucun e-mail ni serveur réels\nScénario : Superadmin 1\nRevue Phase 2B",
+    "top": 0,
+    "visible": true
+   }
+  },
+  {
+   "id": "V14-household-overview",
+   "scenario": "superadmin",
+   "url": "admin/index.html#/foyers?foyer=hh_A7Q2",
+   "viewport": {
+    "width": 390,
+    "height": 844,
+    "dpr": 1
+   },
+   "audit": {
+    "viewport": {
+     "width": 390,
+     "height": 844,
+     "dpr": 1
+    },
+    "controls_out_of_bounds": [],
+    "fixed_bar_controls_clipped": [],
+    "sidebar_foot_bottom": null,
+    "lesson_actions_height": null,
+    "forbidden_copy": [],
+    "overflow_px": 0,
+    "document_height": 2588,
+    "h1_count": 1,
+    "main_count": 1,
+    "images_missing_alt": 0,
+    "unnamed_controls": [],
+    "contrast_failures": [],
+    "targets_below_24": [],
+    "primary_below_44": [
+     "btn \"Menu\" 93x36",
+     "btn \"Déconnexion\" 146x36",
+     "btn \"Filtrer\" 95x36",
+     "btn \"Réinitialiser\" 110x36",
+     "btn \"Fermer\" 77x24",
+     "btn \"Accès de support à c\" 252x36",
+     "btn \"Suivante\" 88x36"
+    ],
+    "html_lang": "fr",
+    "english_blocks_unmarked": 0,
+    "prototype_label": true,
+    "aria_current_nav": false,
+    "visible_tabbar_links": 0
+   },
+   "strip": {
+    "text": "Prototype · fictif · aucune authentification, aucun e-mail ni serveur réels\nScénario : Superadmin 1\nRevue Phase 2B",
+    "top": 0,
+    "visible": true
+   }
+  },
+  {
+   "id": "V15-global-analytics",
+   "scenario": "superadmin",
+   "url": "admin/index.html#/analyses",
+   "viewport": {
+    "width": 390,
+    "height": 844,
+    "dpr": 1
+   },
+   "audit": {
+    "viewport": {
+     "width": 390,
+     "height": 844,
+     "dpr": 1
+    },
+    "controls_out_of_bounds": [],
+    "fixed_bar_controls_clipped": [],
+    "sidebar_foot_bottom": null,
+    "lesson_actions_height": null,
+    "forbidden_copy": [],
+    "overflow_px": 0,
+    "document_height": 4737,
+    "h1_count": 1,
+    "main_count": 1,
+    "images_missing_alt": 0,
+    "unnamed_controls": [],
+    "contrast_failures": [],
+    "targets_below_24": [],
+    "primary_below_44": [
+     "btn \"Menu\" 93x36",
+     "btn \"Déconnexion\" 146x36",
+     "btn \"Appliquer\" 96x36",
+     "btn \"Export CSV agrégé\" 188x36"
+    ],
+    "html_lang": "fr",
+    "english_blocks_unmarked": 0,
+    "prototype_label": true,
+    "aria_current_nav": false,
+    "visible_tabbar_links": 0
+   },
+   "strip": {
+    "text": "Prototype · fictif · aucune authentification, aucun e-mail ni serveur réels\nScénario : Superadmin 1\nRevue Phase 2B",
+    "top": 0,
+    "visible": true
+   }
+  },
+  {
+   "id": "V16-audit-security",
+   "scenario": "superadmin",
+   "url": "admin/index.html#/securite",
+   "viewport": {
+    "width": 390,
+    "height": 844,
+    "dpr": 1
+   },
+   "audit": {
+    "viewport": {
+     "width": 390,
+     "height": 844,
+     "dpr": 1
+    },
+    "controls_out_of_bounds": [],
+    "fixed_bar_controls_clipped": [],
+    "sidebar_foot_bottom": null,
+    "lesson_actions_height": null,
+    "forbidden_copy": [],
+    "overflow_px": 0,
+    "document_height": 2302,
+    "h1_count": 1,
+    "main_count": 1,
+    "images_missing_alt": 0,
+    "unnamed_controls": [],
+    "contrast_failures": [],
+    "targets_below_24": [],
+    "primary_below_44": [
+     "btn \"Menu\" 93x36",
+     "btn \"Déconnexion\" 146x36",
+     "btn \"Filtrer\" 95x36",
+     "btn \"Réinitialiser\" 110x36",
+     "btn \"Suivante\" 88x36"
+    ],
+    "html_lang": "fr",
+    "english_blocks_unmarked": 0,
+    "prototype_label": true,
+    "aria_current_nav": false,
+    "visible_tabbar_links": 0
+   },
+   "strip": {
+    "text": "Prototype · fictif · aucune authentification, aucun e-mail ni serveur réels\nScénario : Superadmin 1\nRevue Phase 2B",
+    "top": 0,
+    "visible": true
+   }
+  },
+  {
+   "id": "V17-platform-configuration",
+   "scenario": "superadmin",
+   "url": "admin/index.html#/configuration",
+   "viewport": {
+    "width": 390,
+    "height": 844,
+    "dpr": 1
+   },
+   "audit": {
+    "viewport": {
+     "width": 390,
+     "height": 844,
+     "dpr": 1
+    },
+    "controls_out_of_bounds": [],
+    "fixed_bar_controls_clipped": [],
+    "sidebar_foot_bottom": null,
+    "lesson_actions_height": null,
+    "forbidden_copy": [],
+    "overflow_px": 0,
+    "document_height": 4907,
+    "h1_count": 1,
+    "main_count": 1,
+    "images_missing_alt": 0,
+    "unnamed_controls": [],
+    "contrast_failures": [],
+    "targets_below_24": [],
+    "primary_below_44": [
+     "btn \"Menu\" 93x36",
+     "btn \"Déconnexion\" 146x36",
+     "btn \"Annuler les modifica\" 208x36",
+     "btn \"Enregistrer (v7 → v8\" 178x36"
+    ],
+    "html_lang": "fr",
+    "english_blocks_unmarked": 0,
+    "prototype_label": true,
+    "aria_current_nav": false,
+    "visible_tabbar_links": 0
+   },
+   "strip": {
+    "text": "Prototype · fictif · aucune authentification, aucun e-mail ni serveur réels\nScénario : Superadmin 1\nRevue Phase 2B",
+    "top": 0,
+    "visible": true
+   }
+  },
+  {
+   "id": "V18-pedagogical-administration",
+   "scenario": "editorialOwner",
+   "url": "pedagogie/index.html#/paquet/2026-09",
+   "viewport": {
+    "width": 390,
+    "height": 844,
+    "dpr": 1
+   },
+   "audit": {
+    "viewport": {
+     "width": 390,
+     "height": 844,
+     "dpr": 1
+    },
+    "controls_out_of_bounds": [],
+    "fixed_bar_controls_clipped": [],
+    "sidebar_foot_bottom": null,
+    "lesson_actions_height": null,
+    "forbidden_copy": [],
+    "overflow_px": 0,
+    "document_height": 3210,
+    "h1_count": 1,
+    "main_count": 1,
+    "images_missing_alt": 0,
+    "unnamed_controls": [],
+    "contrast_failures": [],
+    "targets_below_24": [],
+    "primary_below_44": [
+     "btn \"Déconnexion\" 146x36"
+    ],
+    "html_lang": "fr",
+    "english_blocks_unmarked": 0,
+    "prototype_label": true,
+    "aria_current_nav": true,
+    "visible_tabbar_links": 0
+   },
+   "strip": {
+    "text": "Prototype · fictif · aucune authentification, aucun e-mail ni serveur réels\nScénario : Responsable éditorial du projet\nRevue Phase 2B",
+    "top": 0,
+    "visible": true
+   }
+  },
+  {
+   "id": "V01-public-landing",
+   "scenario": "visitor",
+   "url": "famille/index.html#/",
+   "viewport": {
+    "width": 768,
+    "height": 1024,
+    "dpr": 1
+   },
+   "audit": {
+    "viewport": {
+     "width": 768,
+     "height": 1024,
+     "dpr": 1
+    },
+    "controls_out_of_bounds": [],
+    "fixed_bar_controls_clipped": [],
+    "sidebar_foot_bottom": null,
+    "lesson_actions_height": null,
+    "forbidden_copy": [],
+    "overflow_px": 0,
+    "document_height": 1640,
+    "h1_count": 1,
+    "main_count": 1,
+    "images_missing_alt": 0,
+    "unnamed_controls": [],
+    "contrast_failures": [],
+    "targets_below_24": [],
+    "primary_below_44": [],
+    "html_lang": "fr",
+    "english_blocks_unmarked": 0,
+    "prototype_label": true,
+    "aria_current_nav": false,
+    "visible_tabbar_links": 0
+   },
+   "strip": {
+    "text": "Prototype · données fictives · aucune authentification, aucun e-mail ni serveur réels\nScénario : Visiteur non connecté\nRevue Phase 2B",
+    "top": 0,
+    "visible": true
+   }
+  },
+  {
+   "id": "V02-registration",
+   "scenario": "visitor",
+   "url": "famille/index.html#/inscription",
+   "viewport": {
+    "width": 768,
+    "height": 1024,
+    "dpr": 1
+   },
+   "audit": {
+    "viewport": {
+     "width": 768,
+     "height": 1024,
+     "dpr": 1
+    },
+    "controls_out_of_bounds": [],
+    "fixed_bar_controls_clipped": [],
+    "sidebar_foot_bottom": null,
+    "lesson_actions_height": null,
+    "forbidden_copy": [],
+    "overflow_px": 0,
+    "document_height": 1222,
+    "h1_count": 1,
+    "main_count": 1,
+    "images_missing_alt": 0,
+    "unnamed_controls": [],
+    "contrast_failures": [],
+    "targets_below_24": [],
+    "primary_below_44": [],
+    "html_lang": "fr",
+    "english_blocks_unmarked": 0,
+    "prototype_label": true,
+    "aria_current_nav": false,
+    "visible_tabbar_links": 0
+   },
+   "strip": {
+    "text": "Prototype · données fictives · aucune authentification, aucun e-mail ni serveur réels\nScénario : Visiteur non connecté\nRevue Phase 2B",
+    "top": 0,
+    "visible": true
+   }
+  },
+  {
+   "id": "V03-email-verification",
+   "scenario": "visitor",
+   "url": "famille/index.html#/verification?etat=valide",
+   "viewport": {
+    "width": 768,
+    "height": 1024,
+    "dpr": 1
+   },
+   "audit": {
+    "viewport": {
+     "width": 768,
+     "height": 1024,
+     "dpr": 1
+    },
+    "controls_out_of_bounds": [],
+    "fixed_bar_controls_clipped": [],
+    "sidebar_foot_bottom": null,
+    "lesson_actions_height": null,
+    "forbidden_copy": [],
+    "overflow_px": 0,
+    "document_height": 1085,
+    "h1_count": 1,
+    "main_count": 1,
+    "images_missing_alt": 0,
+    "unnamed_controls": [],
+    "contrast_failures": [],
+    "targets_below_24": [],
+    "primary_below_44": [],
+    "html_lang": "fr",
+    "english_blocks_unmarked": 0,
+    "prototype_label": true,
+    "aria_current_nav": false,
+    "visible_tabbar_links": 0
+   },
+   "strip": {
+    "text": "Prototype · données fictives · aucune authentification, aucun e-mail ni serveur réels\nScénario : Visiteur non connecté\nRevue Phase 2B",
+    "top": 0,
+    "visible": true
+   }
+  },
+  {
+   "id": "V04-login-recovery",
+   "scenario": "visitor",
+   "url": "famille/index.html#/connexion",
+   "viewport": {
+    "width": 768,
+    "height": 1024,
+    "dpr": 1
+   },
+   "audit": {
+    "viewport": {
+     "width": 768,
+     "height": 1024,
+     "dpr": 1
+    },
+    "controls_out_of_bounds": [],
+    "fixed_bar_controls_clipped": [],
+    "sidebar_foot_bottom": null,
+    "lesson_actions_height": null,
+    "forbidden_copy": [],
+    "overflow_px": 0,
+    "document_height": 1085,
+    "h1_count": 1,
+    "main_count": 1,
+    "images_missing_alt": 0,
+    "unnamed_controls": [],
+    "contrast_failures": [],
+    "targets_below_24": [],
+    "primary_below_44": [],
+    "html_lang": "fr",
+    "english_blocks_unmarked": 0,
+    "prototype_label": true,
+    "aria_current_nav": false,
+    "visible_tabbar_links": 0
+   },
+   "strip": {
+    "text": "Prototype · données fictives · aucune authentification, aucun e-mail ni serveur réels\nScénario : Visiteur non connecté\nRevue Phase 2B",
+    "top": 0,
+    "visible": true
+   }
+  },
+  {
+   "id": "V05-household-onboarding",
+   "scenario": "newParent",
+   "url": "famille/index.html#/bienvenue/1",
+   "viewport": {
+    "width": 768,
+    "height": 1024,
+    "dpr": 1
+   },
+   "audit": {
+    "viewport": {
+     "width": 768,
+     "height": 1024,
+     "dpr": 1
+    },
+    "controls_out_of_bounds": [],
+    "fixed_bar_controls_clipped": [],
+    "sidebar_foot_bottom": null,
+    "lesson_actions_height": null,
+    "forbidden_copy": [],
+    "overflow_px": 0,
+    "document_height": 1085,
+    "h1_count": 1,
+    "main_count": 1,
+    "images_missing_alt": 0,
+    "unnamed_controls": [],
+    "contrast_failures": [],
+    "targets_below_24": [],
+    "primary_below_44": [],
+    "html_lang": "fr",
+    "english_blocks_unmarked": 0,
+    "prototype_label": true,
+    "aria_current_nav": true,
+    "visible_tabbar_links": 4
+   },
+   "strip": {
+    "text": "Prototype · données fictives · aucune authentification, aucun e-mail ni serveur réels\nScénario : Nouveau parent · sans foyer\nRevue Phase 2B",
+    "top": 0,
+    "visible": true
+   }
+  },
+  {
+   "id": "V06-add-edit-child",
+   "scenario": "parentA",
+   "url": "famille/index.html#/app/enfants/chd_9PX2/modifier",
+   "viewport": {
+    "width": 768,
+    "height": 1024,
+    "dpr": 1
+   },
+   "audit": {
+    "viewport": {
+     "width": 768,
+     "height": 1024,
+     "dpr": 1
+    },
+    "controls_out_of_bounds": [],
+    "fixed_bar_controls_clipped": [],
+    "sidebar_foot_bottom": null,
+    "lesson_actions_height": null,
+    "forbidden_copy": [],
+    "overflow_px": 0,
+    "document_height": 1655,
+    "h1_count": 1,
+    "main_count": 1,
+    "images_missing_alt": 0,
+    "unnamed_controls": [],
+    "contrast_failures": [],
+    "targets_below_24": [],
+    "primary_below_44": [],
+    "html_lang": "fr",
+    "english_blocks_unmarked": 0,
+    "prototype_label": true,
+    "aria_current_nav": true,
+    "visible_tabbar_links": 4
+   },
+   "strip": {
+    "text": "Prototype · données fictives · aucune authentification, aucun e-mail ni serveur réels\nScénario : Parent A · propriétaire du foyer A\nRevue Phase 2B",
+    "top": 0,
+    "visible": true
+   }
+  },
+  {
+   "id": "V07-same-level-siblings",
+   "scenario": "parentA",
+   "url": "famille/index.html#/app/aujourdhui",
+   "viewport": {
+    "width": 768,
+    "height": 1024,
+    "dpr": 1
+   },
+   "audit": {
+    "viewport": {
+     "width": 768,
+     "height": 1024,
+     "dpr": 1
+    },
+    "controls_out_of_bounds": [],
+    "fixed_bar_controls_clipped": [],
+    "sidebar_foot_bottom": null,
+    "lesson_actions_height": null,
+    "forbidden_copy": [],
+    "overflow_px": 0,
+    "document_height": 1488,
+    "h1_count": 1,
+    "main_count": 1,
+    "images_missing_alt": 0,
+    "unnamed_controls": [],
+    "contrast_failures": [],
+    "targets_below_24": [],
+    "primary_below_44": [],
+    "html_lang": "fr",
+    "english_blocks_unmarked": 0,
+    "prototype_label": true,
+    "aria_current_nav": true,
+    "visible_tabbar_links": 4
+   },
+   "strip": {
+    "text": "Prototype · données fictives · aucune authentification, aucun e-mail ni serveur réels\nScénario : Parent A · propriétaire du foyer A\nRevue Phase 2B",
+    "top": 0,
+    "visible": true
+   }
+  },
+  {
+   "id": "V08-individual-progress",
+   "scenario": "parentA",
+   "url": "famille/index.html#/app/enfants/chd_3MK8",
+   "viewport": {
+    "width": 768,
+    "height": 1024,
+    "dpr": 1
+   },
+   "audit": {
+    "viewport": {
+     "width": 768,
+     "height": 1024,
+     "dpr": 1
+    },
+    "controls_out_of_bounds": [],
+    "fixed_bar_controls_clipped": [],
+    "sidebar_foot_bottom": null,
+    "lesson_actions_height": null,
+    "forbidden_copy": [],
+    "overflow_px": 0,
+    "document_height": 3706,
+    "h1_count": 1,
+    "main_count": 1,
+    "images_missing_alt": 0,
+    "unnamed_controls": [],
+    "contrast_failures": [],
+    "targets_below_24": [],
+    "primary_below_44": [],
+    "html_lang": "fr",
+    "english_blocks_unmarked": 0,
+    "prototype_label": true,
+    "aria_current_nav": true,
+    "visible_tabbar_links": 4
+   },
+   "strip": {
+    "text": "Prototype · données fictives · aucune authentification, aucun e-mail ni serveur réels\nScénario : Parent A · propriétaire du foyer A\nRevue Phase 2B",
+    "top": 0,
+    "visible": true
+   }
+  },
+  {
+   "id": "V09-parent-account-settings",
+   "scenario": "parentA",
+   "url": "famille/index.html#/app/compte",
+   "viewport": {
+    "width": 768,
+    "height": 1024,
+    "dpr": 1
+   },
+   "audit": {
+    "viewport": {
+     "width": 768,
+     "height": 1024,
+     "dpr": 1
+    },
+    "controls_out_of_bounds": [],
+    "fixed_bar_controls_clipped": [],
+    "sidebar_foot_bottom": null,
+    "lesson_actions_height": null,
+    "forbidden_copy": [],
+    "overflow_px": 0,
+    "document_height": 2587,
+    "h1_count": 1,
+    "main_count": 1,
+    "images_missing_alt": 0,
+    "unnamed_controls": [],
+    "contrast_failures": [],
+    "targets_below_24": [],
+    "primary_below_44": [
+     "btn \"Déconnecter les autr\" 261x36",
+     "btn \"Déconnecter\" 118x36",
+     "btn \"Déconnecter\" 118x36"
+    ],
+    "html_lang": "fr",
+    "english_blocks_unmarked": 0,
+    "prototype_label": true,
+    "aria_current_nav": true,
+    "visible_tabbar_links": 4
+   },
+   "strip": {
+    "text": "Prototype · données fictives · aucune authentification, aucun e-mail ni serveur réels\nScénario : Parent A · propriétaire du foyer A\nRevue Phase 2B",
+    "top": 0,
+    "visible": true
+   }
+  },
+  {
+   "id": "V10-caregiver-invitations",
+   "scenario": "parentA",
+   "url": "famille/index.html#/app/foyer",
+   "viewport": {
+    "width": 768,
+    "height": 1024,
+    "dpr": 1
+   },
+   "audit": {
+    "viewport": {
+     "width": 768,
+     "height": 1024,
+     "dpr": 1
+    },
+    "controls_out_of_bounds": [],
+    "fixed_bar_controls_clipped": [],
+    "sidebar_foot_bottom": null,
+    "lesson_actions_height": null,
+    "forbidden_copy": [],
+    "overflow_px": 0,
+    "document_height": 2081,
+    "h1_count": 1,
+    "main_count": 1,
+    "images_missing_alt": 0,
+    "unnamed_controls": [],
+    "contrast_failures": [],
+    "targets_below_24": [],
+    "primary_below_44": [
+     "btn \"Modifier les accès\" 156x36",
+     "btn \"Retirer\" 74x36",
+     "btn \"Annuler\" 82x36",
+     "btn \"Renvoyer\" 92x36",
+     "btn \"Renvoyer\" 92x36"
+    ],
+    "html_lang": "fr",
+    "english_blocks_unmarked": 0,
+    "prototype_label": true,
+    "aria_current_nav": true,
+    "visible_tabbar_links": 4
+   },
+   "strip": {
+    "text": "Prototype · données fictives · aucune authentification, aucun e-mail ni serveur réels\nScénario : Parent A · propriétaire du foyer A\nRevue Phase 2B",
+    "top": 0,
+    "visible": true
+   }
+  },
+  {
+   "id": "V11-superadmin-dashboard",
+   "scenario": "superadmin",
+   "url": "admin/index.html#/",
+   "viewport": {
+    "width": 768,
+    "height": 1024,
+    "dpr": 1
+   },
+   "audit": {
+    "viewport": {
+     "width": 768,
+     "height": 1024,
+     "dpr": 1
+    },
+    "controls_out_of_bounds": [],
+    "fixed_bar_controls_clipped": [],
+    "sidebar_foot_bottom": null,
+    "lesson_actions_height": null,
+    "forbidden_copy": [],
+    "overflow_px": 0,
+    "document_height": 2971,
+    "h1_count": 1,
+    "main_count": 1,
+    "images_missing_alt": 0,
+    "unnamed_controls": [],
+    "contrast_failures": [],
+    "targets_below_24": [],
+    "primary_below_44": [
+     "btn \"Menu\" 93x36",
+     "btn \"Déconnexion\" 146x36"
+    ],
+    "html_lang": "fr",
+    "english_blocks_unmarked": 0,
+    "prototype_label": true,
+    "aria_current_nav": false,
+    "visible_tabbar_links": 0
+   },
+   "strip": {
+    "text": "Prototype · données fictives · aucune authentification, aucun e-mail ni serveur réels\nScénario : Superadmin 1 · MFA vérifiée\nRevue Phase 2B",
+    "top": 0,
+    "visible": true
+   }
+  },
+  {
+   "id": "V12-users-list",
+   "scenario": "superadmin",
+   "url": "admin/index.html#/utilisateurs",
+   "viewport": {
+    "width": 768,
+    "height": 1024,
+    "dpr": 1
+   },
+   "audit": {
+    "viewport": {
+     "width": 768,
+     "height": 1024,
+     "dpr": 1
+    },
+    "controls_out_of_bounds": [],
+    "fixed_bar_controls_clipped": [],
+    "sidebar_foot_bottom": null,
+    "lesson_actions_height": null,
+    "forbidden_copy": [],
+    "overflow_px": 0,
+    "document_height": 1883,
+    "h1_count": 1,
+    "main_count": 1,
+    "images_missing_alt": 0,
+    "unnamed_controls": [],
+    "contrast_failures": [],
+    "targets_below_24": [],
+    "primary_below_44": [
+     "btn \"Menu\" 93x36",
+     "btn \"Déconnexion\" 146x36",
+     "btn \"Filtrer\" 95x36",
+     "btn \"Réinitialiser\" 110x36",
+     "btn \"Page 1\" 33x36",
+     "btn \"Page 2\" 35x36",
+     "btn \"Page 3\" 36x36",
+     "btn \"Page 4\" 36x36",
+     "btn \"Page 5\" 36x36",
+     "btn \"Page 6\" 36x36",
+     "btn \"Page 7\" 35x36",
+     "btn \"Suivante\" 115x36"
+    ],
+    "html_lang": "fr",
+    "english_blocks_unmarked": 0,
+    "prototype_label": true,
+    "aria_current_nav": true,
+    "visible_tabbar_links": 0
+   },
+   "strip": {
+    "text": "Prototype · données fictives · aucune authentification, aucun e-mail ni serveur réels\nScénario : Superadmin 1 · MFA vérifiée\nRevue Phase 2B",
+    "top": 0,
+    "visible": true
+   }
+  },
+  {
+   "id": "V13-user-detail-status",
+   "scenario": "superadmin",
+   "url": "admin/index.html#/utilisateurs/usr_A01",
+   "viewport": {
+    "width": 768,
+    "height": 1024,
+    "dpr": 1
+   },
+   "audit": {
+    "viewport": {
+     "width": 768,
+     "height": 1024,
+     "dpr": 1
+    },
+    "controls_out_of_bounds": [],
+    "fixed_bar_controls_clipped": [],
+    "sidebar_foot_bottom": null,
+    "lesson_actions_height": null,
+    "forbidden_copy": [],
+    "overflow_px": 0,
+    "document_height": 1796,
+    "h1_count": 1,
+    "main_count": 1,
+    "images_missing_alt": 0,
+    "unnamed_controls": [],
+    "contrast_failures": [],
+    "targets_below_24": [],
+    "primary_below_44": [
+     "btn \"Menu\" 93x36",
+     "btn \"Déconnexion\" 146x36",
+     "btn \"Suspendre\" 103x36",
+     "btn \"Révoquer les session\" 185x36",
+     "btn \"Envoyer le lien\" 129x36",
+     "btn \"Préparer l’export\" 147x36",
+     "btn \"Accorder\" 92x36"
+    ],
+    "html_lang": "fr",
+    "english_blocks_unmarked": 0,
+    "prototype_label": true,
+    "aria_current_nav": false,
+    "visible_tabbar_links": 0
+   },
+   "strip": {
+    "text": "Prototype · données fictives · aucune authentification, aucun e-mail ni serveur réels\nScénario : Superadmin 1 · MFA vérifiée\nRevue Phase 2B",
+    "top": 0,
+    "visible": true
+   }
+  },
+  {
+   "id": "V14-household-overview",
+   "scenario": "superadmin",
+   "url": "admin/index.html#/foyers?foyer=hh_A7Q2",
+   "viewport": {
+    "width": 768,
+    "height": 1024,
+    "dpr": 1
+   },
+   "audit": {
+    "viewport": {
+     "width": 768,
+     "height": 1024,
+     "dpr": 1
+    },
+    "controls_out_of_bounds": [],
+    "fixed_bar_controls_clipped": [],
+    "sidebar_foot_bottom": null,
+    "lesson_actions_height": null,
+    "forbidden_copy": [],
+    "overflow_px": 0,
+    "document_height": 2367,
+    "h1_count": 1,
+    "main_count": 1,
+    "images_missing_alt": 0,
+    "unnamed_controls": [],
+    "contrast_failures": [],
+    "targets_below_24": [],
+    "primary_below_44": [
+     "btn \"Menu\" 93x36",
+     "btn \"Déconnexion\" 146x36",
+     "btn \"Filtrer\" 95x36",
+     "btn \"Réinitialiser\" 110x36",
+     "btn \"Fermer\" 77x24",
+     "btn \"Accès de support à c\" 252x36",
+     "btn \"Suivante\" 88x36"
+    ],
+    "html_lang": "fr",
+    "english_blocks_unmarked": 0,
+    "prototype_label": true,
+    "aria_current_nav": false,
+    "visible_tabbar_links": 0
+   },
+   "strip": {
+    "text": "Prototype · données fictives · aucune authentification, aucun e-mail ni serveur réels\nScénario : Superadmin 1 · MFA vérifiée\nRevue Phase 2B",
+    "top": 0,
+    "visible": true
+   }
+  },
+  {
+   "id": "V15-global-analytics",
+   "scenario": "superadmin",
+   "url": "admin/index.html#/analyses",
+   "viewport": {
+    "width": 768,
+    "height": 1024,
+    "dpr": 1
+   },
+   "audit": {
+    "viewport": {
+     "width": 768,
+     "height": 1024,
+     "dpr": 1
+    },
+    "controls_out_of_bounds": [],
+    "fixed_bar_controls_clipped": [],
+    "sidebar_foot_bottom": null,
+    "lesson_actions_height": null,
+    "forbidden_copy": [],
+    "overflow_px": 0,
+    "document_height": 4359,
+    "h1_count": 1,
+    "main_count": 1,
+    "images_missing_alt": 0,
+    "unnamed_controls": [],
+    "contrast_failures": [],
+    "targets_below_24": [],
+    "primary_below_44": [
+     "btn \"Menu\" 93x36",
+     "btn \"Déconnexion\" 146x36",
+     "btn \"Appliquer\" 96x36",
+     "btn \"Export CSV agrégé\" 188x36"
+    ],
+    "html_lang": "fr",
+    "english_blocks_unmarked": 0,
+    "prototype_label": true,
+    "aria_current_nav": false,
+    "visible_tabbar_links": 0
+   },
+   "strip": {
+    "text": "Prototype · données fictives · aucune authentification, aucun e-mail ni serveur réels\nScénario : Superadmin 1 · MFA vérifiée\nRevue Phase 2B",
+    "top": 0,
+    "visible": true
+   }
+  },
+  {
+   "id": "V16-audit-security",
+   "scenario": "superadmin",
+   "url": "admin/index.html#/securite",
+   "viewport": {
+    "width": 768,
+    "height": 1024,
+    "dpr": 1
+   },
+   "audit": {
+    "viewport": {
+     "width": 768,
+     "height": 1024,
+     "dpr": 1
+    },
+    "controls_out_of_bounds": [],
+    "fixed_bar_controls_clipped": [],
+    "sidebar_foot_bottom": null,
+    "lesson_actions_height": null,
+    "forbidden_copy": [],
+    "overflow_px": 0,
+    "document_height": 1700,
+    "h1_count": 1,
+    "main_count": 1,
+    "images_missing_alt": 0,
+    "unnamed_controls": [],
+    "contrast_failures": [],
+    "targets_below_24": [],
+    "primary_below_44": [
+     "btn \"Menu\" 93x36",
+     "btn \"Déconnexion\" 146x36",
+     "btn \"Filtrer\" 95x36",
+     "btn \"Réinitialiser\" 110x36",
+     "btn \"Suivante\" 88x36"
+    ],
+    "html_lang": "fr",
+    "english_blocks_unmarked": 0,
+    "prototype_label": true,
+    "aria_current_nav": false,
+    "visible_tabbar_links": 0
+   },
+   "strip": {
+    "text": "Prototype · données fictives · aucune authentification, aucun e-mail ni serveur réels\nScénario : Superadmin 1 · MFA vérifiée\nRevue Phase 2B",
+    "top": 0,
+    "visible": true
+   }
+  },
+  {
+   "id": "V17-platform-configuration",
+   "scenario": "superadmin",
+   "url": "admin/index.html#/configuration",
+   "viewport": {
+    "width": 768,
+    "height": 1024,
+    "dpr": 1
+   },
+   "audit": {
+    "viewport": {
+     "width": 768,
+     "height": 1024,
+     "dpr": 1
+    },
+    "controls_out_of_bounds": [],
+    "fixed_bar_controls_clipped": [],
+    "sidebar_foot_bottom": null,
+    "lesson_actions_height": null,
+    "forbidden_copy": [],
+    "overflow_px": 0,
+    "document_height": 3439,
+    "h1_count": 1,
+    "main_count": 1,
+    "images_missing_alt": 0,
+    "unnamed_controls": [],
+    "contrast_failures": [],
+    "targets_below_24": [],
+    "primary_below_44": [
+     "btn \"Menu\" 93x36",
+     "btn \"Déconnexion\" 146x36",
+     "btn \"Annuler les modifica\" 208x36",
+     "btn \"Enregistrer (v7 → v8\" 178x36"
+    ],
+    "html_lang": "fr",
+    "english_blocks_unmarked": 0,
+    "prototype_label": true,
+    "aria_current_nav": false,
+    "visible_tabbar_links": 0
+   },
+   "strip": {
+    "text": "Prototype · données fictives · aucune authentification, aucun e-mail ni serveur réels\nScénario : Superadmin 1 · MFA vérifiée\nRevue Phase 2B",
+    "top": 0,
+    "visible": true
+   }
+  },
+  {
+   "id": "V18-pedagogical-administration",
+   "scenario": "editorialOwner",
+   "url": "pedagogie/index.html#/paquet/2026-09",
+   "viewport": {
+    "width": 768,
+    "height": 1024,
+    "dpr": 1
+   },
+   "audit": {
+    "viewport": {
+     "width": 768,
+     "height": 1024,
+     "dpr": 1
+    },
+    "controls_out_of_bounds": [],
+    "fixed_bar_controls_clipped": [],
+    "sidebar_foot_bottom": null,
+    "lesson_actions_height": null,
+    "forbidden_copy": [],
+    "overflow_px": 0,
+    "document_height": 2353,
+    "h1_count": 1,
+    "main_count": 1,
+    "images_missing_alt": 0,
+    "unnamed_controls": [],
+    "contrast_failures": [],
+    "targets_below_24": [],
+    "primary_below_44": [
+     "btn \"Déconnexion\" 146x36"
+    ],
+    "html_lang": "fr",
+    "english_blocks_unmarked": 0,
+    "prototype_label": true,
+    "aria_current_nav": true,
+    "visible_tabbar_links": 0
+   },
+   "strip": {
+    "text": "Prototype · données fictives · aucune authentification, aucun e-mail ni serveur réels\nScénario : Responsable éditorial du projet\nRevue Phase 2B",
+    "top": 0,
+    "visible": true
+   }
+  },
+  {
+   "id": "V01-public-landing",
+   "scenario": "visitor",
+   "url": "famille/index.html#/",
+   "viewport": {
+    "width": 1440,
+    "height": 900,
+    "dpr": 1
+   },
+   "audit": {
+    "viewport": {
+     "width": 1440,
+     "height": 900,
+     "dpr": 1
+    },
+    "controls_out_of_bounds": [],
+    "fixed_bar_controls_clipped": [],
+    "sidebar_foot_bottom": null,
+    "lesson_actions_height": null,
+    "forbidden_copy": [],
+    "overflow_px": 0,
+    "document_height": 1487,
+    "h1_count": 1,
+    "main_count": 1,
+    "images_missing_alt": 0,
+    "unnamed_controls": [],
+    "contrast_failures": [],
+    "targets_below_24": [],
+    "primary_below_44": [],
+    "html_lang": "fr",
+    "english_blocks_unmarked": 0,
+    "prototype_label": true,
+    "aria_current_nav": false,
+    "visible_tabbar_links": 0
+   },
+   "strip": {
+    "text": "Prototype · données fictives · aucune authentification, aucun e-mail ni serveur réels\nScénario : Visiteur non connecté\nRevue Phase 2B",
+    "top": 0,
+    "visible": true
+   }
+  },
+  {
+   "id": "V02-registration",
+   "scenario": "visitor",
+   "url": "famille/index.html#/inscription",
+   "viewport": {
+    "width": 1440,
+    "height": 900,
+    "dpr": 1
+   },
+   "audit": {
+    "viewport": {
+     "width": 1440,
+     "height": 900,
+     "dpr": 1
+    },
+    "controls_out_of_bounds": [],
+    "fixed_bar_controls_clipped": [],
+    "sidebar_foot_bottom": null,
+    "lesson_actions_height": null,
+    "forbidden_copy": [],
+    "overflow_px": 0,
+    "document_height": 1250,
+    "h1_count": 1,
+    "main_count": 1,
+    "images_missing_alt": 0,
+    "unnamed_controls": [],
+    "contrast_failures": [],
+    "targets_below_24": [],
+    "primary_below_44": [],
+    "html_lang": "fr",
+    "english_blocks_unmarked": 0,
+    "prototype_label": true,
+    "aria_current_nav": false,
+    "visible_tabbar_links": 0
+   },
+   "strip": {
+    "text": "Prototype · données fictives · aucune authentification, aucun e-mail ni serveur réels\nScénario : Visiteur non connecté\nRevue Phase 2B",
+    "top": 0,
+    "visible": true
+   }
+  },
+  {
+   "id": "V03-email-verification",
+   "scenario": "visitor",
+   "url": "famille/index.html#/verification?etat=valide",
+   "viewport": {
+    "width": 1440,
+    "height": 900,
+    "dpr": 1
+   },
+   "audit": {
+    "viewport": {
+     "width": 1440,
+     "height": 900,
+     "dpr": 1
+    },
+    "controls_out_of_bounds": [],
+    "fixed_bar_controls_clipped": [],
+    "sidebar_foot_bottom": null,
+    "lesson_actions_height": null,
+    "forbidden_copy": [],
+    "overflow_px": 0,
+    "document_height": 937,
+    "h1_count": 1,
+    "main_count": 1,
+    "images_missing_alt": 0,
+    "unnamed_controls": [],
+    "contrast_failures": [],
+    "targets_below_24": [],
+    "primary_below_44": [],
+    "html_lang": "fr",
+    "english_blocks_unmarked": 0,
+    "prototype_label": true,
+    "aria_current_nav": false,
+    "visible_tabbar_links": 0
+   },
+   "strip": {
+    "text": "Prototype · données fictives · aucune authentification, aucun e-mail ni serveur réels\nScénario : Visiteur non connecté\nRevue Phase 2B",
+    "top": 0,
+    "visible": true
+   }
+  },
+  {
+   "id": "V04-login-recovery",
+   "scenario": "visitor",
+   "url": "famille/index.html#/connexion",
+   "viewport": {
+    "width": 1440,
+    "height": 900,
+    "dpr": 1
+   },
+   "audit": {
+    "viewport": {
+     "width": 1440,
+     "height": 900,
+     "dpr": 1
+    },
+    "controls_out_of_bounds": [],
+    "fixed_bar_controls_clipped": [],
+    "sidebar_foot_bottom": null,
+    "lesson_actions_height": null,
+    "forbidden_copy": [],
+    "overflow_px": 0,
+    "document_height": 937,
+    "h1_count": 1,
+    "main_count": 1,
+    "images_missing_alt": 0,
+    "unnamed_controls": [],
+    "contrast_failures": [],
+    "targets_below_24": [],
+    "primary_below_44": [],
+    "html_lang": "fr",
+    "english_blocks_unmarked": 0,
+    "prototype_label": true,
+    "aria_current_nav": false,
+    "visible_tabbar_links": 0
+   },
+   "strip": {
+    "text": "Prototype · données fictives · aucune authentification, aucun e-mail ni serveur réels\nScénario : Visiteur non connecté\nRevue Phase 2B",
+    "top": 0,
+    "visible": true
+   }
+  },
+  {
+   "id": "V05-household-onboarding",
+   "scenario": "newParent",
+   "url": "famille/index.html#/bienvenue/1",
+   "viewport": {
+    "width": 1440,
+    "height": 900,
+    "dpr": 1
+   },
+   "audit": {
+    "viewport": {
+     "width": 1440,
+     "height": 900,
+     "dpr": 1
+    },
+    "controls_out_of_bounds": [],
+    "fixed_bar_controls_clipped": [],
+    "sidebar_foot_bottom": 829.75,
+    "lesson_actions_height": null,
+    "forbidden_copy": [],
+    "overflow_px": 0,
+    "document_height": 937,
+    "h1_count": 1,
+    "main_count": 1,
+    "images_missing_alt": 0,
+    "unnamed_controls": [],
+    "contrast_failures": [],
+    "targets_below_24": [],
+    "primary_below_44": [],
+    "html_lang": "fr",
+    "english_blocks_unmarked": 0,
+    "prototype_label": true,
+    "aria_current_nav": true,
+    "visible_tabbar_links": 0
+   },
+   "strip": {
+    "text": "Prototype · données fictives · aucune authentification, aucun e-mail ni serveur réels\nScénario : Nouveau parent · sans foyer\nRevue Phase 2B",
+    "top": 0,
+    "visible": true
+   }
+  },
+  {
+   "id": "V06-add-edit-child",
+   "scenario": "parentA",
+   "url": "famille/index.html#/app/enfants/chd_9PX2/modifier",
+   "viewport": {
+    "width": 1440,
+    "height": 900,
+    "dpr": 1
+   },
+   "audit": {
+    "viewport": {
+     "width": 1440,
+     "height": 900,
+     "dpr": 1
+    },
+    "controls_out_of_bounds": [],
+    "fixed_bar_controls_clipped": [],
+    "sidebar_foot_bottom": 829.75,
+    "lesson_actions_height": null,
+    "forbidden_copy": [],
+    "overflow_px": 0,
+    "document_height": 1708,
+    "h1_count": 1,
+    "main_count": 1,
+    "images_missing_alt": 0,
+    "unnamed_controls": [],
+    "contrast_failures": [],
+    "targets_below_24": [],
+    "primary_below_44": [],
+    "html_lang": "fr",
+    "english_blocks_unmarked": 0,
+    "prototype_label": true,
+    "aria_current_nav": true,
+    "visible_tabbar_links": 0
+   },
+   "strip": {
+    "text": "Prototype · données fictives · aucune authentification, aucun e-mail ni serveur réels\nScénario : Parent A · propriétaire du foyer A\nRevue Phase 2B",
+    "top": 0,
+    "visible": true
+   }
+  },
+  {
+   "id": "V07-same-level-siblings",
+   "scenario": "parentA",
+   "url": "famille/index.html#/app/aujourdhui",
+   "viewport": {
+    "width": 1440,
+    "height": 900,
+    "dpr": 1
+   },
+   "audit": {
+    "viewport": {
+     "width": 1440,
+     "height": 900,
+     "dpr": 1
+    },
+    "controls_out_of_bounds": [],
+    "fixed_bar_controls_clipped": [],
+    "sidebar_foot_bottom": 829.75,
+    "lesson_actions_height": null,
+    "forbidden_copy": [],
+    "overflow_px": 0,
+    "document_height": 1084,
+    "h1_count": 1,
+    "main_count": 1,
+    "images_missing_alt": 0,
+    "unnamed_controls": [],
+    "contrast_failures": [],
+    "targets_below_24": [],
+    "primary_below_44": [],
+    "html_lang": "fr",
+    "english_blocks_unmarked": 0,
+    "prototype_label": true,
+    "aria_current_nav": true,
+    "visible_tabbar_links": 0
+   },
+   "strip": {
+    "text": "Prototype · données fictives · aucune authentification, aucun e-mail ni serveur réels\nScénario : Parent A · propriétaire du foyer A\nRevue Phase 2B",
+    "top": 0,
+    "visible": true
+   }
+  },
+  {
+   "id": "V08-individual-progress",
+   "scenario": "parentA",
+   "url": "famille/index.html#/app/enfants/chd_3MK8",
+   "viewport": {
+    "width": 1440,
+    "height": 900,
+    "dpr": 1
+   },
+   "audit": {
+    "viewport": {
+     "width": 1440,
+     "height": 900,
+     "dpr": 1
+    },
+    "controls_out_of_bounds": [],
+    "fixed_bar_controls_clipped": [],
+    "sidebar_foot_bottom": 829.75,
+    "lesson_actions_height": null,
+    "forbidden_copy": [],
+    "overflow_px": 0,
+    "document_height": 2959,
+    "h1_count": 1,
+    "main_count": 1,
+    "images_missing_alt": 0,
+    "unnamed_controls": [],
+    "contrast_failures": [],
+    "targets_below_24": [],
+    "primary_below_44": [],
+    "html_lang": "fr",
+    "english_blocks_unmarked": 0,
+    "prototype_label": true,
+    "aria_current_nav": true,
+    "visible_tabbar_links": 0
+   },
+   "strip": {
+    "text": "Prototype · données fictives · aucune authentification, aucun e-mail ni serveur réels\nScénario : Parent A · propriétaire du foyer A\nRevue Phase 2B",
+    "top": 0,
+    "visible": true
+   }
+  },
+  {
+   "id": "V09-parent-account-settings",
+   "scenario": "parentA",
+   "url": "famille/index.html#/app/compte",
+   "viewport": {
+    "width": 1440,
+    "height": 900,
+    "dpr": 1
+   },
+   "audit": {
+    "viewport": {
+     "width": 1440,
+     "height": 900,
+     "dpr": 1
+    },
+    "controls_out_of_bounds": [],
+    "fixed_bar_controls_clipped": [],
+    "sidebar_foot_bottom": 829.75,
+    "lesson_actions_height": null,
+    "forbidden_copy": [],
+    "overflow_px": 0,
+    "document_height": 2638,
+    "h1_count": 1,
+    "main_count": 1,
+    "images_missing_alt": 0,
+    "unnamed_controls": [],
+    "contrast_failures": [],
+    "targets_below_24": [],
+    "primary_below_44": [
+     "btn \"Déconnecter les autr\" 261x36",
+     "btn \"Déconnecter\" 118x36",
+     "btn \"Déconnecter\" 118x36"
+    ],
+    "html_lang": "fr",
+    "english_blocks_unmarked": 0,
+    "prototype_label": true,
+    "aria_current_nav": true,
+    "visible_tabbar_links": 0
+   },
+   "strip": {
+    "text": "Prototype · données fictives · aucune authentification, aucun e-mail ni serveur réels\nScénario : Parent A · propriétaire du foyer A\nRevue Phase 2B",
+    "top": 0,
+    "visible": true
+   }
+  },
+  {
+   "id": "V10-caregiver-invitations",
+   "scenario": "parentA",
+   "url": "famille/index.html#/app/foyer",
+   "viewport": {
+    "width": 1440,
+    "height": 900,
+    "dpr": 1
+   },
+   "audit": {
+    "viewport": {
+     "width": 1440,
+     "height": 900,
+     "dpr": 1
+    },
+    "controls_out_of_bounds": [],
+    "fixed_bar_controls_clipped": [],
+    "sidebar_foot_bottom": 829.75,
+    "lesson_actions_height": null,
+    "forbidden_copy": [],
+    "overflow_px": 0,
+    "document_height": 2112,
+    "h1_count": 1,
+    "main_count": 1,
+    "images_missing_alt": 0,
+    "unnamed_controls": [],
+    "contrast_failures": [],
+    "targets_below_24": [],
+    "primary_below_44": [
+     "btn \"Modifier les accès\" 156x36",
+     "btn \"Retirer\" 74x36",
+     "btn \"Annuler\" 82x36",
+     "btn \"Renvoyer\" 92x36",
+     "btn \"Renvoyer\" 92x36"
+    ],
+    "html_lang": "fr",
+    "english_blocks_unmarked": 0,
+    "prototype_label": true,
+    "aria_current_nav": true,
+    "visible_tabbar_links": 0
+   },
+   "strip": {
+    "text": "Prototype · données fictives · aucune authentification, aucun e-mail ni serveur réels\nScénario : Parent A · propriétaire du foyer A\nRevue Phase 2B",
+    "top": 0,
+    "visible": true
+   }
+  },
+  {
+   "id": "V11-superadmin-dashboard",
+   "scenario": "superadmin",
+   "url": "admin/index.html#/",
+   "viewport": {
+    "width": 1440,
+    "height": 900,
+    "dpr": 1
+   },
+   "audit": {
+    "viewport": {
+     "width": 1440,
+     "height": 900,
+     "dpr": 1
+    },
+    "controls_out_of_bounds": [],
+    "fixed_bar_controls_clipped": [],
+    "sidebar_foot_bottom": null,
+    "lesson_actions_height": null,
+    "forbidden_copy": [],
+    "overflow_px": 0,
+    "document_height": 2276,
+    "h1_count": 1,
+    "main_count": 1,
+    "images_missing_alt": 0,
+    "unnamed_controls": [],
+    "contrast_failures": [],
+    "targets_below_24": [],
+    "primary_below_44": [
+     "btn \"Déconnexion\" 146x36"
+    ],
+    "html_lang": "fr",
+    "english_blocks_unmarked": 0,
+    "prototype_label": true,
+    "aria_current_nav": true,
+    "visible_tabbar_links": 0
+   },
+   "strip": {
+    "text": "Prototype · données fictives · aucune authentification, aucun e-mail ni serveur réels\nScénario : Superadmin 1 · MFA vérifiée\nRevue Phase 2B",
+    "top": 0,
+    "visible": true
+   }
+  },
+  {
+   "id": "V12-users-list",
+   "scenario": "superadmin",
+   "url": "admin/index.html#/utilisateurs",
+   "viewport": {
+    "width": 1440,
+    "height": 900,
+    "dpr": 1
+   },
+   "audit": {
+    "viewport": {
+     "width": 1440,
+     "height": 900,
+     "dpr": 1
+    },
+    "controls_out_of_bounds": [],
+    "fixed_bar_controls_clipped": [],
+    "sidebar_foot_bottom": null,
+    "lesson_actions_height": null,
+    "forbidden_copy": [],
+    "overflow_px": 0,
+    "document_height": 1726,
+    "h1_count": 1,
+    "main_count": 1,
+    "images_missing_alt": 0,
+    "unnamed_controls": [],
+    "contrast_failures": [],
+    "targets_below_24": [],
+    "primary_below_44": [
+     "btn \"Déconnexion\" 146x36",
+     "btn \"Filtrer\" 95x36",
+     "btn \"Réinitialiser\" 110x36",
+     "btn \"Page 1\" 33x36",
+     "btn \"Page 2\" 35x36",
+     "btn \"Page 3\" 36x36",
+     "btn \"Page 4\" 36x36",
+     "btn \"Page 5\" 36x36",
+     "btn \"Page 6\" 36x36",
+     "btn \"Page 7\" 35x36",
+     "btn \"Suivante\" 115x36"
+    ],
+    "html_lang": "fr",
+    "english_blocks_unmarked": 0,
+    "prototype_label": true,
+    "aria_current_nav": true,
+    "visible_tabbar_links": 0
+   },
+   "strip": {
+    "text": "Prototype · données fictives · aucune authentification, aucun e-mail ni serveur réels\nScénario : Superadmin 1 · MFA vérifiée\nRevue Phase 2B",
+    "top": 0,
+    "visible": true
+   }
+  },
+  {
+   "id": "V13-user-detail-status",
+   "scenario": "superadmin",
+   "url": "admin/index.html#/utilisateurs/usr_A01",
+   "viewport": {
+    "width": 1440,
+    "height": 900,
+    "dpr": 1
+   },
+   "audit": {
+    "viewport": {
+     "width": 1440,
+     "height": 900,
+     "dpr": 1
+    },
+    "controls_out_of_bounds": [],
+    "fixed_bar_controls_clipped": [],
+    "sidebar_foot_bottom": null,
+    "lesson_actions_height": null,
+    "forbidden_copy": [],
+    "overflow_px": 0,
+    "document_height": 1288,
+    "h1_count": 1,
+    "main_count": 1,
+    "images_missing_alt": 0,
+    "unnamed_controls": [],
+    "contrast_failures": [],
+    "targets_below_24": [],
+    "primary_below_44": [
+     "btn \"Déconnexion\" 146x36",
+     "btn \"Suspendre\" 103x36",
+     "btn \"Révoquer les session\" 185x36",
+     "btn \"Envoyer le lien\" 129x36",
+     "btn \"Préparer l’export\" 147x36",
+     "btn \"Accorder\" 92x36"
+    ],
+    "html_lang": "fr",
+    "english_blocks_unmarked": 0,
+    "prototype_label": true,
+    "aria_current_nav": true,
+    "visible_tabbar_links": 0
+   },
+   "strip": {
+    "text": "Prototype · données fictives · aucune authentification, aucun e-mail ni serveur réels\nScénario : Superadmin 1 · MFA vérifiée\nRevue Phase 2B",
+    "top": 0,
+    "visible": true
+   }
+  },
+  {
+   "id": "V14-household-overview",
+   "scenario": "superadmin",
+   "url": "admin/index.html#/foyers?foyer=hh_A7Q2",
+   "viewport": {
+    "width": 1440,
+    "height": 900,
+    "dpr": 1
+   },
+   "audit": {
+    "viewport": {
+     "width": 1440,
+     "height": 900,
+     "dpr": 1
+    },
+    "controls_out_of_bounds": [],
+    "fixed_bar_controls_clipped": [],
+    "sidebar_foot_bottom": null,
+    "lesson_actions_height": null,
+    "forbidden_copy": [],
+    "overflow_px": 0,
+    "document_height": 2215,
+    "h1_count": 1,
+    "main_count": 1,
+    "images_missing_alt": 0,
+    "unnamed_controls": [],
+    "contrast_failures": [],
+    "targets_below_24": [],
+    "primary_below_44": [
+     "btn \"Déconnexion\" 146x36",
+     "btn \"Filtrer\" 95x36",
+     "btn \"Réinitialiser\" 110x36",
+     "btn \"Fermer\" 77x24",
+     "btn \"Accès de support à c\" 252x36",
+     "btn \"Suivante\" 88x36"
+    ],
+    "html_lang": "fr",
+    "english_blocks_unmarked": 0,
+    "prototype_label": true,
+    "aria_current_nav": true,
+    "visible_tabbar_links": 0
+   },
+   "strip": {
+    "text": "Prototype · données fictives · aucune authentification, aucun e-mail ni serveur réels\nScénario : Superadmin 1 · MFA vérifiée\nRevue Phase 2B",
+    "top": 0,
+    "visible": true
+   }
+  },
+  {
+   "id": "V15-global-analytics",
+   "scenario": "superadmin",
+   "url": "admin/index.html#/analyses",
+   "viewport": {
+    "width": 1440,
+    "height": 900,
+    "dpr": 1
+   },
+   "audit": {
+    "viewport": {
+     "width": 1440,
+     "height": 900,
+     "dpr": 1
+    },
+    "controls_out_of_bounds": [],
+    "fixed_bar_controls_clipped": [],
+    "sidebar_foot_bottom": null,
+    "lesson_actions_height": null,
+    "forbidden_copy": [],
+    "overflow_px": 0,
+    "document_height": 2513,
+    "h1_count": 1,
+    "main_count": 1,
+    "images_missing_alt": 0,
+    "unnamed_controls": [],
+    "contrast_failures": [],
+    "targets_below_24": [],
+    "primary_below_44": [
+     "btn \"Déconnexion\" 146x36",
+     "btn \"Appliquer\" 96x36",
+     "btn \"Export CSV agrégé\" 188x36"
+    ],
+    "html_lang": "fr",
+    "english_blocks_unmarked": 0,
+    "prototype_label": true,
+    "aria_current_nav": true,
+    "visible_tabbar_links": 0
+   },
+   "strip": {
+    "text": "Prototype · données fictives · aucune authentification, aucun e-mail ni serveur réels\nScénario : Superadmin 1 · MFA vérifiée\nRevue Phase 2B",
+    "top": 0,
+    "visible": true
+   }
+  },
+  {
+   "id": "V16-audit-security",
+   "scenario": "superadmin",
+   "url": "admin/index.html#/securite",
+   "viewport": {
+    "width": 1440,
+    "height": 900,
+    "dpr": 1
+   },
+   "audit": {
+    "viewport": {
+     "width": 1440,
+     "height": 900,
+     "dpr": 1
+    },
+    "controls_out_of_bounds": [],
+    "fixed_bar_controls_clipped": [],
+    "sidebar_foot_bottom": null,
+    "lesson_actions_height": null,
+    "forbidden_copy": [],
+    "overflow_px": 0,
+    "document_height": 1545,
+    "h1_count": 1,
+    "main_count": 1,
+    "images_missing_alt": 0,
+    "unnamed_controls": [],
+    "contrast_failures": [],
+    "targets_below_24": [],
+    "primary_below_44": [
+     "btn \"Déconnexion\" 146x36",
+     "btn \"Filtrer\" 95x36",
+     "btn \"Réinitialiser\" 110x36",
+     "btn \"Suivante\" 88x36"
+    ],
+    "html_lang": "fr",
+    "english_blocks_unmarked": 0,
+    "prototype_label": true,
+    "aria_current_nav": true,
+    "visible_tabbar_links": 0
+   },
+   "strip": {
+    "text": "Prototype · données fictives · aucune authentification, aucun e-mail ni serveur réels\nScénario : Superadmin 1 · MFA vérifiée\nRevue Phase 2B",
+    "top": 0,
+    "visible": true
+   }
+  },
+  {
+   "id": "V17-platform-configuration",
+   "scenario": "superadmin",
+   "url": "admin/index.html#/configuration",
+   "viewport": {
+    "width": 1440,
+    "height": 900,
+    "dpr": 1
+   },
+   "audit": {
+    "viewport": {
+     "width": 1440,
+     "height": 900,
+     "dpr": 1
+    },
+    "controls_out_of_bounds": [],
+    "fixed_bar_controls_clipped": [],
+    "sidebar_foot_bottom": null,
+    "lesson_actions_height": null,
+    "forbidden_copy": [],
+    "overflow_px": 0,
+    "document_height": 2508,
+    "h1_count": 1,
+    "main_count": 1,
+    "images_missing_alt": 0,
+    "unnamed_controls": [],
+    "contrast_failures": [],
+    "targets_below_24": [],
+    "primary_below_44": [
+     "btn \"Déconnexion\" 146x36",
+     "btn \"Annuler les modifica\" 208x36",
+     "btn \"Enregistrer (v7 → v8\" 178x36"
+    ],
+    "html_lang": "fr",
+    "english_blocks_unmarked": 0,
+    "prototype_label": true,
+    "aria_current_nav": true,
+    "visible_tabbar_links": 0
+   },
+   "strip": {
+    "text": "Prototype · données fictives · aucune authentification, aucun e-mail ni serveur réels\nScénario : Superadmin 1 · MFA vérifiée\nRevue Phase 2B",
+    "top": 0,
+    "visible": true
+   }
+  },
+  {
+   "id": "V18-pedagogical-administration",
+   "scenario": "editorialOwner",
+   "url": "pedagogie/index.html#/paquet/2026-09",
+   "viewport": {
+    "width": 1440,
+    "height": 900,
+    "dpr": 1
+   },
+   "audit": {
+    "viewport": {
+     "width": 1440,
+     "height": 900,
+     "dpr": 1
+    },
+    "controls_out_of_bounds": [],
+    "fixed_bar_controls_clipped": [],
+    "sidebar_foot_bottom": null,
+    "lesson_actions_height": null,
+    "forbidden_copy": [],
+    "overflow_px": 0,
+    "document_height": 1577,
+    "h1_count": 1,
+    "main_count": 1,
+    "images_missing_alt": 0,
+    "unnamed_controls": [],
+    "contrast_failures": [],
+    "targets_below_24": [],
+    "primary_below_44": [
+     "btn \"Déconnexion\" 146x36"
+    ],
+    "html_lang": "fr",
+    "english_blocks_unmarked": 0,
+    "prototype_label": true,
+    "aria_current_nav": true,
+    "visible_tabbar_links": 0
+   },
+   "strip": {
+    "text": "Prototype · données fictives · aucune authentification, aucun e-mail ni serveur réels\nScénario : Responsable éditorial du projet\nRevue Phase 2B",
+    "top": 0,
+    "visible": true
+   }
+  }
+ ],
+ "images": [
+  {
+   "file": "docs/design/evidence/phase2b/self/screens/V01-public-landing_360x800.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 360,
+    "height": 800
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 360,
+    "height": 800
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens/V02-registration_360x800.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 360,
+    "height": 800
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 360,
+    "height": 800
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens/V03-email-verification_360x800.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 360,
+    "height": 800
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 360,
+    "height": 800
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens/V04-login-recovery_360x800.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 360,
+    "height": 800
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 360,
+    "height": 800
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens/V05-household-onboarding_360x800.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 360,
+    "height": 800
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 360,
+    "height": 800
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens/V06-add-edit-child_360x800.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 360,
+    "height": 800
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 360,
+    "height": 800
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens/V07-same-level-siblings_360x800.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 360,
+    "height": 800
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 360,
+    "height": 800
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens/V08-individual-progress_360x800.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 360,
+    "height": 800
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 360,
+    "height": 800
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens/V09-parent-account-settings_360x800.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 360,
+    "height": 800
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 360,
+    "height": 800
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens/V10-caregiver-invitations_360x800.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 360,
+    "height": 800
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 360,
+    "height": 800
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens/V11-superadmin-dashboard_360x800.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 360,
+    "height": 800
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 360,
+    "height": 800
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens/V12-users-list_360x800.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 360,
+    "height": 800
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 360,
+    "height": 800
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens/V13-user-detail-status_360x800.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 360,
+    "height": 800
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 360,
+    "height": 800
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens/V14-household-overview_360x800.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 360,
+    "height": 800
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 360,
+    "height": 800
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens/V15-global-analytics_360x800.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 360,
+    "height": 800
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 360,
+    "height": 800
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens/V16-audit-security_360x800.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 360,
+    "height": 800
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 360,
+    "height": 800
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens/V17-platform-configuration_360x800.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 360,
+    "height": 800
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 360,
+    "height": 800
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens/V18-pedagogical-administration_360x800.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 360,
+    "height": 800
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 360,
+    "height": 800
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens/V01-public-landing_390x844.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 390,
+    "height": 844
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens-full/V01-public-landing_390x844_full.png",
+   "kind": "fullpage",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 390,
+    "height": 2460
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens/V02-registration_390x844.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 390,
+    "height": 844
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens-full/V02-registration_390x844_full.png",
+   "kind": "fullpage",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 390,
+    "height": 1476
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens/V03-email-verification_390x844.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 390,
+    "height": 844
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens-full/V03-email-verification_390x844_full.png",
+   "kind": "fullpage",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 390,
+    "height": 912
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens/V04-login-recovery_390x844.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 390,
+    "height": 844
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens-full/V04-login-recovery_390x844_full.png",
+   "kind": "fullpage",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 390,
+    "height": 1042
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens/V05-household-onboarding_390x844.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 390,
+    "height": 844
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens-full/V05-household-onboarding_390x844_full.png",
+   "kind": "fullpage",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 390,
+    "height": 912
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens/V06-add-edit-child_390x844.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 390,
+    "height": 844
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens-full/V06-add-edit-child_390x844_full.png",
+   "kind": "fullpage",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 390,
+    "height": 2025
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens/V07-same-level-siblings_390x844.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 390,
+    "height": 844
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens-full/V07-same-level-siblings_390x844_full.png",
+   "kind": "fullpage",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 390,
+    "height": 1335
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens/V08-individual-progress_390x844.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 390,
+    "height": 844
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens-full/V08-individual-progress_390x844_full.png",
+   "kind": "fullpage",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 390,
+    "height": 5064
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens/V09-parent-account-settings_390x844.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 390,
+    "height": 844
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens-full/V09-parent-account-settings_390x844_full.png",
+   "kind": "fullpage",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 390,
+    "height": 3376
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens/V10-caregiver-invitations_390x844.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 390,
+    "height": 844
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens-full/V10-caregiver-invitations_390x844_full.png",
+   "kind": "fullpage",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 390,
+    "height": 2582
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens/V11-superadmin-dashboard_390x844.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 390,
+    "height": 844
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens-full/V11-superadmin-dashboard_390x844_full.png",
+   "kind": "fullpage",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 390,
+    "height": 4090
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens/V12-users-list_390x844.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 390,
+    "height": 844
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens-full/V12-users-list_390x844_full.png",
+   "kind": "fullpage",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 390,
+    "height": 2029
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens/V13-user-detail-status_390x844.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 390,
+    "height": 844
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens-full/V13-user-detail-status_390x844_full.png",
+   "kind": "fullpage",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 390,
+    "height": 2545
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens/V14-household-overview_390x844.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 390,
+    "height": 844
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens-full/V14-household-overview_390x844_full.png",
+   "kind": "fullpage",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 390,
+    "height": 2588
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens/V15-global-analytics_390x844.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 390,
+    "height": 844
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens-full/V15-global-analytics_390x844_full.png",
+   "kind": "fullpage",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 390,
+    "height": 4737
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens/V16-audit-security_390x844.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 390,
+    "height": 844
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens-full/V16-audit-security_390x844_full.png",
+   "kind": "fullpage",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 390,
+    "height": 2302
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens/V17-platform-configuration_390x844.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 390,
+    "height": 844
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens-full/V17-platform-configuration_390x844_full.png",
+   "kind": "fullpage",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 390,
+    "height": 4907
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens/V18-pedagogical-administration_390x844.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 390,
+    "height": 844
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens-full/V18-pedagogical-administration_390x844_full.png",
+   "kind": "fullpage",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 390,
+    "height": 3210
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens/V01-public-landing_768x1024.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 768,
+    "height": 1024
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 768,
+    "height": 1024
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens/V02-registration_768x1024.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 768,
+    "height": 1024
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 768,
+    "height": 1024
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens/V03-email-verification_768x1024.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 768,
+    "height": 1024
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 768,
+    "height": 1024
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens/V04-login-recovery_768x1024.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 768,
+    "height": 1024
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 768,
+    "height": 1024
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens/V05-household-onboarding_768x1024.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 768,
+    "height": 1024
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 768,
+    "height": 1024
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens/V06-add-edit-child_768x1024.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 768,
+    "height": 1024
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 768,
+    "height": 1024
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens/V07-same-level-siblings_768x1024.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 768,
+    "height": 1024
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 768,
+    "height": 1024
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens/V08-individual-progress_768x1024.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 768,
+    "height": 1024
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 768,
+    "height": 1024
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens/V09-parent-account-settings_768x1024.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 768,
+    "height": 1024
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 768,
+    "height": 1024
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens/V10-caregiver-invitations_768x1024.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 768,
+    "height": 1024
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 768,
+    "height": 1024
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens/V11-superadmin-dashboard_768x1024.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 768,
+    "height": 1024
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 768,
+    "height": 1024
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens/V12-users-list_768x1024.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 768,
+    "height": 1024
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 768,
+    "height": 1024
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens/V13-user-detail-status_768x1024.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 768,
+    "height": 1024
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 768,
+    "height": 1024
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens/V14-household-overview_768x1024.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 768,
+    "height": 1024
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 768,
+    "height": 1024
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens/V15-global-analytics_768x1024.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 768,
+    "height": 1024
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 768,
+    "height": 1024
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens/V16-audit-security_768x1024.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 768,
+    "height": 1024
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 768,
+    "height": 1024
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens/V17-platform-configuration_768x1024.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 768,
+    "height": 1024
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 768,
+    "height": 1024
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens/V18-pedagogical-administration_768x1024.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 768,
+    "height": 1024
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 768,
+    "height": 1024
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens/V01-public-landing_1440x900.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 1440,
+    "height": 900
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens/V02-registration_1440x900.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 1440,
+    "height": 900
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens/V03-email-verification_1440x900.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 1440,
+    "height": 900
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens/V04-login-recovery_1440x900.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 1440,
+    "height": 900
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens/V05-household-onboarding_1440x900.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 1440,
+    "height": 900
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens/V06-add-edit-child_1440x900.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 1440,
+    "height": 900
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens/V07-same-level-siblings_1440x900.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 1440,
+    "height": 900
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens/V08-individual-progress_1440x900.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 1440,
+    "height": 900
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens/V09-parent-account-settings_1440x900.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 1440,
+    "height": 900
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens/V10-caregiver-invitations_1440x900.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 1440,
+    "height": 900
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens/V11-superadmin-dashboard_1440x900.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 1440,
+    "height": 900
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens/V12-users-list_1440x900.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 1440,
+    "height": 900
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens/V13-user-detail-status_1440x900.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 1440,
+    "height": 900
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens/V14-household-overview_1440x900.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 1440,
+    "height": 900
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens/V15-global-analytics_1440x900.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 1440,
+    "height": 900
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens/V16-audit-security_1440x900.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 1440,
+    "height": 900
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens/V17-platform-configuration_1440x900.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 1440,
+    "height": 900
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/screens/V18-pedagogical-administration_1440x900.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 1440,
+    "height": 900
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/states/S01-siblings-today_1440x900.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 1440,
+    "height": 900
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/states/S02-one-session-per-day-409_1440x900.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 1440,
+    "height": 900
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/states/S03-progress-noe-same-class_1440x900.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 1440,
+    "height": 900
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/states/S04-parentB-denied-mila_1440x900.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 1440,
+    "height": 900
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/states/S05-caregiver-one-grant_1440x900.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 1440,
+    "height": 900
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/states/S06-observation-language-guard_1440x900.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 1440,
+    "height": 900
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/states/S07-enrollment-change-history_1440x900.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 1440,
+    "height": 900
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/states/S08-invitations_1440x900_full.png",
+   "kind": "fullpage",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 1440,
+    "height": 2163
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/states/S09-pedagogue-denied-admin_1440x900.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 1440,
+    "height": 900
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/states/S10-users-filter-suspended_1440x900.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 1440,
+    "height": 900
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/states/S11-suspend-reason-required_1440x900.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 1440,
+    "height": 900
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/states/S12-own-account-guards_1440x900.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 1440,
+    "height": 900
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/states/S13-low-cohort-suppressed_1440x900_full.png",
+   "kind": "fullpage",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 1440,
+    "height": 2835
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/states/S14-csv-export-preview_1440x900.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 1440,
+    "height": 900
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/states/S15-config-version-conflict_1440x900.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 1440,
+    "height": 900
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/states/S16-owner-acceptance-record_1440x900.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 1440,
+    "height": 900
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/states/S17-revision-invalidates-acceptance_1440x900.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 1440,
+    "height": 900
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/states/S18-pwa-update-deferred-draft_1440x900.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 1440,
+    "height": 900
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/states/S19-pwa-offline_390x844.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 390,
+    "height": 844
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/states/S20-pwa-install-iphone_390x844.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 390,
+    "height": 844
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/states/S21-keyboard-focus-admin_1440x900.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 1440,
+    "height": 900
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/states/S22-reflow-320-progress_320x720.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 320,
+    "height": 720
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 320,
+    "height": 720
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/states/S23-reflow-320-users_320x720.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 320,
+    "height": 720
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 320,
+    "height": 720
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/states/S24-zoom-equivalent-720css-dpr2-dashboard.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 720,
+    "height": 450
+   },
+   "dpr": 2,
+   "pixels": {
+    "width": 1440,
+    "height": 900
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/states/S25-admin-mobile-menu_390x844.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 390,
+    "height": 844
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/states/S32-privacy-dialog-opens-at-heading_390x844.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 390,
+    "height": 844
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/states/S26-draft-privacy-notice_1440x900.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 1440,
+    "height": 900
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/states/S27-today-chooser-imani_390x844.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 390,
+    "height": 844
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/states/S28-analytics-4-weeks-months_1440x900_full.png",
+   "kind": "fullpage",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 1440,
+    "height": 2746
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/states/S29-invitation-generic-landing_1440x900.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 1440,
+    "height": 900
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/states/S33-invitation-verified-invitee-preview_1440x900.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 1440,
+    "height": 900
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/states/S34-invitee-after-acceptance-today_1440x900.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 1440,
+    "height": 900
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/states/S35-staff-account-mfa-enrolled_1440x900.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 1440,
+    "height": 900
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/states/S30-household-aligned-to-child_1440x900.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 1440,
+    "height": 900
+   }
+  },
+  {
+   "file": "docs/design/evidence/phase2b/self/states/S31-content-emergency-hidden-editorial_1440x900.png",
+   "kind": "viewport",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "dpr": 1,
+   "pixels": {
+    "width": 1440,
+    "height": 900
+   }
+  }
+ ],
+ "external_requests": [],
+ "navigation_retries": [],
+ "primary_below_44_preference": 193,
+ "csv_download": {
+  "file": "docs/design/evidence/phase2b/self/downloads/teka-agregats-fictifs_rel-2026-S43-v1_GS_cohorte-2026-10_8-semaines.csv",
+  "suggestedFilename": "teka-agregats-fictifs_rel-2026-S43-v1_GS_cohorte-2026-10_8-semaines.csv",
+  "bytes": 1892,
+  "lines": 21,
+  "release": "rel-2026-S43-v1",
+  "filters": "niveau=GS, cohorte=2026-10, 8 semaines",
+  "obtainedBy": "Claude self-QA: Playwright download event in local Chromium, file saved with saveAs (NOT a Codex download)",
+  "previewEqualsFile": true,
+  "weeklyMatchesScreen": true
+ },
+ "server": "in-process --self-serve (127.0.0.1, ephemeral port, closed at end of run)",
+ "summary": {
+  "total": 57,
+  "passed": 57,
+  "failed": [],
+  "images": 125,
+  "viewport_images": 104,
+  "fullpage_images": 21
+ }
+}

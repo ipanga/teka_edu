@@ -1,0 +1,54 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-25T21:57:02.354Z",
+  "method": "Independent semantic duplicate-slot cases against reference model; two request identities and adult author IDs; no server concurrency or PostgreSQL execution",
+  "passed": 6,
+  "total": 6,
+  "checks": [
+    {
+      "name": "First authoritative activity creates one event and day binding",
+      "pass": true
+    },
+    {
+      "name": "Same-slot identical completion by another adult replays without duplication",
+      "pass": true,
+      "detail": {
+        "response": {
+          "ok": true,
+          "status": 200,
+          "code": "activity_already_recorded",
+          "replayed": true,
+          "eventId": "event1"
+        },
+        "eventCount": 1,
+        "bindingCount": 1
+      }
+    },
+    {
+      "name": "Same-slot conflicting date refused before creating a binding",
+      "pass": true,
+      "detail": {
+        "response": {
+          "ok": false,
+          "status": 409,
+          "code": "activity_slot_conflict",
+          "eventId": "event1"
+        },
+        "eventCount": 1,
+        "bindingCount": 1
+      }
+    },
+    {
+      "name": "Same-slot conflicting source refused without mutation",
+      "pass": true
+    },
+    {
+      "name": "Valid late completion of an unfinished slot remains allowed",
+      "pass": true
+    },
+    {
+      "name": "Different sibling may complete its own slot on the same day",
+      "pass": true
+    }
+  ]
+}

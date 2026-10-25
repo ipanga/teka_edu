@@ -1,0 +1,71 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-25T21:57:02.256Z",
+  "method": "Independent pure reference-model examples; no real invitation/token/email/authentication",
+  "passed": 12,
+  "total": 12,
+  "checks": [
+    {
+      "name": "Anonymous invitation exposes no private grant preview",
+      "pass": true
+    },
+    {
+      "name": "Wrong verified account gets no child preview",
+      "pass": true
+    },
+    {
+      "name": "Unverified intended account cannot preview",
+      "pass": true
+    },
+    {
+      "name": "Suspended intended account cannot preview",
+      "pass": true
+    },
+    {
+      "name": "Expired invitation cannot be accepted",
+      "pass": true
+    },
+    {
+      "name": "Revoked invitation cannot be accepted",
+      "pass": true
+    },
+    {
+      "name": "Verified intended invitee sees only minimal intended grant",
+      "pass": true,
+      "detail": {
+        "allow": true,
+        "status": 200,
+        "code": "ok",
+        "preview": {
+          "grants": [
+            {
+              "preferredName": "Imani",
+              "permission": "read"
+            }
+          ],
+          "expiresAt": "2026-10-31"
+        }
+      }
+    },
+    {
+      "name": "Preview does not grant learning access",
+      "pass": true
+    },
+    {
+      "name": "Acceptance creates precise caregiver grant",
+      "pass": true
+    },
+    {
+      "name": "Accepted invitee can read Imani and cannot read Noe or record Imani",
+      "pass": true
+    },
+    {
+      "name": "Same-invitee replay creates no additional membership or grant",
+      "pass": true
+    },
+    {
+      "name": "Different account cannot replay accepted invitation",
+      "pass": true
+    }
+  ]
+}
