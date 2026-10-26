@@ -22,6 +22,34 @@
       "when": 1792972863522,
       "tag": "0002_auth_id_defaults_and_insert_guard",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1792991970390,
+      "tag": "0003_children_enrollments_grants",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1792992008009,
+      "tag": "0004_rls_context_and_policies",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1793011066410,
+      "tag": "0005_invitations_and_membership_links",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1793011089296,
+      "tag": "0006_invitation_rls_context_and_grants",
+      "breakpoints": true
     }
   ]
 }

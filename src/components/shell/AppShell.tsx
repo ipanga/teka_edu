@@ -2,8 +2,15 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { Brand } from "@/components/ui/Brand";
 import { Icon, type IconName } from "@/components/ui/Icon";
+import { familyHref } from "@/shared/links";
+import { HouseholdSwitcher } from "./HouseholdSwitcher";
 import { LocalStrip } from "./LocalStrip";
 import { SignOutButton } from "./SignOutButton";
+
+/** Private household label: the owner's optional name, else a neutral one. */
+export function householdLabel(h: { displayName: string | null; myRole: "owner" | "caregiver" }): string {
+  return h.displayName ?? (h.myRole === "owner" ? "Mon foyer" : "Foyer sans nom");
+}
 
 export type AppSection = "enfants" | "foyer" | "compte";
 
@@ -13,32 +20,43 @@ const NAV: { id: AppSection; label: string; tab: string; icon: IconName; href: s
   { id: "compte", label: "Mon compte", tab: "Compte", icon: "user", href: "/app/compte" },
 ];
 
-/** Authenticated family shell: slim sidebar (>= 900 px), bottom tab bar below. */
+type ShellHousehold = { id: string; displayName: string | null; myRole: "owner" | "caregiver" };
+
+/**
+ * Authenticated family shell: slim sidebar (>= 900 px), bottom tab bar below. The top bar
+ * shows the DISPLAYED household (a pill, or a switcher when the adult belongs to several);
+ * on a child page that is always the child's own household. Every navigation link
+ * carries that household (`?foyer=`, correction R44), so general navigation keeps
+ * displaying it; the server re-validates it on every page.
+ */
 export function AppShell({
   current,
   email,
-  householdName,
+  household,
+  households,
   children,
 }: {
   current: AppSection | null;
   email: string;
-  householdName?: string | null;
+  household?: ShellHousehold;
+  households?: ShellHousehold[];
   children: ReactNode;
 }) {
+  const hid = household?.id ?? null;
   return (
     <>
       <LocalStrip />
       <div className="app">
         <div className="sidebar">
           <div>
-            <Brand href="/app" />
+            <Brand href={familyHref("/app", hid)} />
           </div>
           <nav aria-label="Navigation principale">
             <p className="nav-label">Espace famille</p>
             <ul className="nav">
               {NAV.map((n) => (
                 <li key={n.id}>
-                  <Link href={n.href} aria-current={current === n.id ? "page" : undefined}>
+                  <Link href={familyHref(n.href, hid)} aria-current={current === n.id ? "page" : undefined}>
                     <Icon name={n.icon} />
                     <span>{n.label}</span>
                   </Link>
@@ -53,11 +71,13 @@ export function AppShell({
         </div>
         <div className="main-col">
           <header className="topbar">
-            <Brand href="/app" />
-            {householdName !== undefined ? (
+            <Brand href={familyHref("/app", hid)} />
+            {household && households && households.length > 1 ? (
+              <HouseholdSwitcher households={households.map((h) => ({ id: h.id, label: householdLabel(h) }))} current={household.id} />
+            ) : household ? (
               <span className="hh-pill">
                 <Icon name="home" />
-                {householdName ?? "Mon foyer"}
+                {householdLabel(household)}
               </span>
             ) : null}
             <span className="topbar-spacer" />
@@ -68,7 +88,7 @@ export function AppShell({
         </div>
         <nav className="tabbar" aria-label="Navigation principale (mobile)">
           {NAV.map((n) => (
-            <Link key={n.id} href={n.href} aria-current={current === n.id ? "page" : undefined}>
+            <Link key={n.id} href={familyHref(n.href, hid)} aria-current={current === n.id ? "page" : undefined}>
               <span className="tab-ic">
                 <Icon name={n.icon} />
               </span>

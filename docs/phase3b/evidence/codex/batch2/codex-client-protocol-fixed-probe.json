@@ -1,0 +1,93 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-26T16:52:00.136Z",
+  "scope": "Actual localHTTP transport fixture and exportedclienthelper/actualinvitationresponsecontract; no actualapp acceptance or browserclaim. Actualappcommit/bodyinjection separately covered by independentlyrunE2E.",
+  "sourceHashes": {
+    "src/components/forms/api.ts": "3240fa608f75149cca2351cbbcbc9adc3a8e29b4787d45110c774203114db620",
+    "src/shared/contracts/invitations.ts": "4dab072f706ef0e491782e0ffacb1ef81bd85ae454972be85f4ba25549181b55"
+  },
+  "cases": [
+    {
+      "case": "valid-json-object",
+      "status": 201,
+      "expectedSuccess": true,
+      "reportedSuccess": true,
+      "unusable": false,
+      "operatorThrows": false,
+      "pass": true
+    },
+    {
+      "case": "valid-accept-shape",
+      "status": 201,
+      "expectedSuccess": true,
+      "reportedSuccess": true,
+      "unusable": false,
+      "operatorThrows": false,
+      "pass": true
+    },
+    {
+      "case": "legitimate-no-content",
+      "status": 204,
+      "expectedSuccess": true,
+      "reportedSuccess": true,
+      "unusable": false,
+      "operatorThrows": false,
+      "pass": true
+    },
+    {
+      "case": "no-content-incompatible-with-explicit-shape",
+      "status": 204,
+      "expectedSuccess": false,
+      "reportedSuccess": false,
+      "unusable": true,
+      "operatorThrows": false,
+      "pass": true
+    },
+    {
+      "case": "empty-success",
+      "status": 201,
+      "expectedSuccess": false,
+      "reportedSuccess": false,
+      "unusable": true,
+      "operatorThrows": false,
+      "pass": true
+    },
+    {
+      "case": "malformed-success",
+      "status": 201,
+      "expectedSuccess": false,
+      "reportedSuccess": false,
+      "unusable": true,
+      "operatorThrows": false,
+      "pass": true
+    },
+    {
+      "case": "null-success",
+      "status": 200,
+      "expectedSuccess": false,
+      "reportedSuccess": false,
+      "unusable": true,
+      "operatorThrows": false,
+      "pass": true
+    },
+    {
+      "case": "actual-truncated-body-after-success-headers",
+      "status": 201,
+      "expectedSuccess": false,
+      "reportedSuccess": false,
+      "unusable": true,
+      "operatorThrows": false,
+      "pass": true
+    },
+    {
+      "case": "wrong-shape-json-success",
+      "status": 201,
+      "expectedSuccess": false,
+      "reportedSuccess": false,
+      "unusable": true,
+      "operatorThrows": false,
+      "pass": true
+    }
+  ],
+  "status": "PASS"
+}

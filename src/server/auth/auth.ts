@@ -13,6 +13,7 @@ import { drizzleAdapter } from "@better-auth/drizzle-adapter";
 import { betterAuth } from "better-auth";
 import { APIError, createAuthMiddleware } from "better-auth/api";
 import { and, eq, isNull, sql } from "drizzle-orm";
+import { COOKIE_PREFIX } from "../config/cookies";
 import type { Db } from "../db/client";
 import { authEmailVerificationUse, authUser, betterAuthSchema, staffRoleGrant } from "../db/schema";
 import { recordAudit } from "../services/audit";
@@ -205,7 +206,8 @@ export function createAuth(deps: AuthDeps) {
       },
     },
     advanced: {
-      cookiePrefix: "teka",
+      // "teka3b" (src/server/config/cookies.ts): distinct from the accepted Phase 3A stack.
+      cookiePrefix: COOKIE_PREFIX,
       useSecureCookies: deps.secureCookies,
       defaultCookieAttributes: { httpOnly: true, sameSite: "lax", path: "/" },
       ipAddress: { ipAddressHeaders: [CLIENT_IP_HEADER] },

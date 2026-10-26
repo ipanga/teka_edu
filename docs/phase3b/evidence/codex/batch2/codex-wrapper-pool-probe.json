@@ -1,0 +1,36 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-26T10:56:33.354Z",
+  "scope": "Actual exported withActor wrapper and real PG restricted runtime with poolmax1 and private existing fictional session, not networkHTTP",
+  "sourceHashes": {
+    "src/server/http/route.ts": "a3666897cb9c1f90c4b7b1f54e8bd91a4b946919480f5790b8866fa5b8f549b0",
+    "src/server/services/rate-limit.ts": "08c099df2290a381d6b33bc601676fd69632f16a5218ea1e54ccad30f558f8bf",
+    "src/app/api/v1/invitations/preview/route.ts": "fa026692cf79a1891f63cc0fa26e174352b6796660f10225597f247a1685d104",
+    "src/app/api/v1/invitations/accept/route.ts": "156d776d849a001a00960d335f73a27cab520f223c90832d3be5cd82f4100555"
+  },
+  "cases": [
+    {
+      "limited": false,
+      "status": 200,
+      "completed": true,
+      "durationMs": 48,
+      "pool": {
+        "total": 1,
+        "idle": 1,
+        "waiting": 0
+      }
+    },
+    {
+      "limited": true,
+      "status": 200,
+      "completed": true,
+      "durationMs": 5,
+      "pool": {
+        "total": 1,
+        "idle": 1,
+        "waiting": 0
+      }
+    }
+  ],
+  "status": "PASS"
+}

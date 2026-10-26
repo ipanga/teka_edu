@@ -19,6 +19,8 @@ describe("staff areas (Phase 3A: always closed)", () => {
   it("answers 401 to anonymous, 403 forbidden to parents, 403 mfa_required to staff", () => {
     expect(decideStaffArea({ kind: "denied", code: "unauthenticated" }, "admin")).toMatchObject({ allow: false, status: 401 });
     expect(decideStaffArea({ kind: "actor", actor: actor() }, "admin")).toMatchObject({ allow: false, status: 403, code: "forbidden" });
+    // Phase 3B.1: pages and the proxy decide on the identity resolution (same answer).
+    expect(decideStaffArea({ kind: "identity", identity: actor() }, "admin")).toMatchObject({ allow: false, status: 403, code: "forbidden" });
     expect(decideStaffArea({ kind: "denied", code: "staff_access_disabled", staffRoles: ["superadmin"] }, "admin")).toMatchObject({
       allow: false,
       status: 403,

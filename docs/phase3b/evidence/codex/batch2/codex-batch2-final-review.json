@@ -1,0 +1,80 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-26T17:05:36.675700+00:00",
+  "verdict": "BATCH_3B2_PASS_TO_PROCEED_3B3",
+  "source_digest": "aaee38d4f2839791fa1bce093b6c0a5ab6e5399069a1c37db6295e7c9fb2b5e0",
+  "source_files": 213,
+  "all_source_hashes_rechecked_after_suite": true,
+  "counts": {
+    "unit": 222,
+    "integration": 252,
+    "e2e": 47,
+    "skipped": 0,
+    "flaky": 0,
+    "a11y_layout_checks": 140,
+    "a11y_by_report": {
+      "children-a11y-results.json": 40,
+      "invitations-a11y-results.json": 60,
+      "visual-a11y-results.json": 40
+    },
+    "actual_core_http_checks": 31,
+    "actual_edge_http_checks": 36,
+    "actual_transport_cases": 9
+  },
+  "checks": {
+    "typecheck": "PASS",
+    "lint": "PASS",
+    "production_build": "PASS",
+    "npm_ls": "PASS28direct0problems",
+    "audit_production": {
+      "info": 0,
+      "low": 0,
+      "moderate": 4,
+      "high": 0,
+      "critical": 0,
+      "total": 4
+    },
+    "audit_all": {
+      "info": 0,
+      "low": 0,
+      "moderate": 4,
+      "high": 0,
+      "critical": 0,
+      "total": 4
+    },
+    "pg": "8FORCE_RLStables20revieweddefiners7appliedSQLhashmatches4actualSQLdenials",
+    "runtime": "actualpublishedimagec035db96 nonrootUID1000/readonly/capdrop/noNewPrivileges/noadmin-migratorenv/noenvfiles-or-buildtools",
+    "preservation": "367protectedfilesunchanged;213frozenfilesunchanged;accepted3Aenv/containers/12tablefingerprintsunchanged",
+    "pedagogy": "19acceptedfiles18reportmanifest3pinnedPDFs57selfvalidator35Codexcheckerallpass"
+  },
+  "closed": [
+    "B2-UNCERTAIN-ACCEPT-UI (realappcommitthenresponseloss+selfauthoredregressionsindependentlyexecuted)",
+    "B2-UNUSABLE-SUCCESS-BODY (realhelperHTTPproof+realservercommit/browserbodyinjection+independentfullsuite)",
+    "B2-SHAPED-204 (actualexportedhelper/realHTTPresponsecontractproof, NOTclaim actualappacceptanceuses204)",
+    "B2-DIALOG-POSITION (freshactualCua4widthgeometry/screens+independentlyexecutedgeometryassertions)",
+    "R44DISPLAYALIGN (actualswitchack/rootmanualplusstaleinflightnavigationE2E)",
+    "POOL-LIMITPLACEMENT (actualwrappermax1runtimeprobe+unchangedserverhash)"
+  ],
+  "evidence": [
+    "codex-batch2/codex-independent-suite.json",
+    "codex-batch2-core-http-probe.json",
+    "codex-batch2-edge-http-probe.json",
+    "codex-client-protocol-fixed-probe.json",
+    "codex-batch2-db-catalog-and-migrations.json",
+    "codex-batch2-runtime-hardening.json",
+    "codex-batch2-final-preservation.json",
+    "codex-batch2-pedagogy-check.json",
+    "codex-batch2-browser-review.json",
+    "codex-wrapper-pool-probe.json"
+  ],
+  "limitations": [
+    "R51:oldernon-invitationformsuseusualretrymessageforunknownoutcomes; sensitivenewaccount/MFAflowsmusthandleunknownoutcomeshonestly",
+    "4existingmoderateDrizzleKit/esbuildtoolingadvisoriesinbothnpmviews;actualruntimecontainsnobuildtooling,zeroHighCritical",
+    "Recordpermissionfoundationonly;noactuallearningwriteendpointimplemented",
+    "Chromium/axeandviewportonly;realdevice/Safari/Firefox/screenreader/WCAGcertificationnotclaimed",
+    "3B3account/MFA,consolidated17sectionreport,reviewedcommits/normalpush/actualremoteCIstillrequired"
+  ],
+  "next": "Native safeevidencepackaging/stage only\u2192Codexindexreview\u2192nativeclearcommit+normalpush;thenpinnedBetterAuthsource-note-onlygateandCodexreviewbeforeMFAintegration. Noownertransitiongate.",
+  "not_owner_acceptance": true,
+  "not_final_phase3b_completion": true
+}

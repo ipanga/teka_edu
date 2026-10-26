@@ -7,10 +7,10 @@ import { formatDateTimeFr, loadFamilyContext } from "@/server/pages/family";
 
 export const metadata: Metadata = { title: "Mon compte" };
 
-export default async function AccountPage() {
-  const { actor, household } = await loadFamilyContext();
+export default async function AccountPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const { actor, household, households } = await loadFamilyContext(undefined, undefined, { searchParams: await searchParams });
   return (
-    <AppShell current="compte" email={actor.email} householdName={household.displayName}>
+    <AppShell current="compte" email={actor.email} household={household} households={households}>
       <div className="page-head">
         <h1>Mon compte</h1>
       </div>

@@ -1,6 +1,9 @@
 /**
- * Household zone, Phase 3A subset: the household (tenant) and its memberships.
- * Child profiles, grants, invitations and learning records are later workstreams.
+ * Household zone: the household (tenant) and its memberships (Phase 3A). Child profiles,
+ * enrollments and grants are in ./children.ts (Phase 3B.1); invitations in
+ * ./invitations.ts (Phase 3B.2); learning records are a later workstream. Row-level
+ * security (Phase 3B.1 migration 0004, Phase 3B.2 migration 0006) applies to every
+ * household-zone table.
  *
  * Database invariants claimed here (and tested in tests/integration/db-constraints):
  * - at most one active owner per household (partial UNIQUE);
@@ -63,12 +66,30 @@ export const householdMembership = pgTable(
     status: text("status", { enum: MEMBERSHIP_STATUSES }).notNull().default("active"),
     createdAt: ts("created_at").notNull().defaultNow(),
     endedAt: ts("ended_at"),
+    // Phase 3B.2: the invitation a caregiver membership was created from (NULL for the
+    // owner bootstrap and for pre-3B.2 fixture rows). The composite foreign key
+    // (invitation_id, household_id) -> household_invitation(id, household_id) is declared
+    // in the reviewed migration 0006 (a Drizzle reference here would be circular).
+    invitationId: uuid("invitation_id"),
+    // Phase 3B.2: optimistic concurrency for grant replacement and removal; every UPDATE
+    // advances it by exactly one (trigger in 0006).
+    version: integer("version").notNull().default(1),
   },
   (t) => [
     unique("household_membership_id_household_key").on(t.id, t.householdId),
+    // Phase 3B.1: lets a child grant require a CAREGIVER membership of the same household
+    // through a composite foreign key (id, household_id, role).
+    unique("household_membership_id_household_role_key").on(t.id, t.householdId, t.role),
     check("household_membership_role_check", sql`${t.role} in ('owner', 'caregiver')`),
     check("household_membership_status_check", sql`${t.status} in ('active', 'removed', 'left')`),
     check("household_membership_ended_consistency", sql`(${t.status} = 'active') = (${t.endedAt} is null)`),
+    // An owner membership never comes from an invitation (invitations create caregivers only).
+    check("household_membership_invitation_role", sql`${t.invitationId} is null or ${t.role} = 'caregiver'`),
+    check("household_membership_version_positive", sql`${t.version} >= 1`),
+    // One membership per invitation, ever (a replay can never create a second one).
+    uniqueIndex("household_membership_invitation_uq")
+      .on(t.invitationId)
+      .where(sql`${t.invitationId} is not null`),
     uniqueIndex("household_membership_active_member_uq")
       .on(t.householdId, t.userId)
       .where(sql`${t.status} = 'active'`),

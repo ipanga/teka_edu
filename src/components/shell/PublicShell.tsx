@@ -7,7 +7,7 @@ import { LocalStrip } from "./LocalStrip";
 /** Public pages (landing, authentication, draft notices): Direction A public shell. */
 export async function PublicShell({ children }: { children: ReactNode }) {
   const resolution = await getPageResolution();
-  const signedIn = resolution.kind === "actor";
+  const signedIn = resolution.kind === "identity";
   return (
     <>
       <LocalStrip />

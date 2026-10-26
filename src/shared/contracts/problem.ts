@@ -27,6 +27,27 @@ export const PROBLEM_CODES = [
   "idempotency_key_required",
   "idempotency_key_reused",
   "initial_household_exists",
+  // Phase 3B.1: child profiles and enrollments.
+  "invalid_name",
+  "date_outside_year",
+  "version_conflict",
+  "child_archived",
+  "child_not_archived",
+  "same_level",
+  // Phase 3B.2: invitations, members and caregiver grants.
+  "self_invitation",
+  "already_member",
+  "invitation_pending",
+  "invitation_not_pending",
+  "invitation_invalid",
+  "invitation_wrong_account",
+  "invitation_expired",
+  "invitation_revoked",
+  "invitation_used",
+  "invitation_grants_stale",
+  "last_owner",
+  "not_caregiver",
+  "member_not_active",
   "rate_limited",
   "payload_too_large",
   "internal_error",
@@ -45,6 +66,8 @@ export type Problem = {
   errors?: FieldError[];
   requestId?: string;
   retryAfterSeconds?: number;
+  /** 409 version_conflict: the version currently stored (nothing was overwritten). */
+  currentVersion?: number;
 };
 
 export const PROBLEM_TYPE_BASE = "https://teka.invalid/problems/";

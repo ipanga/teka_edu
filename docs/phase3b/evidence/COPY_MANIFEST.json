@@ -1,0 +1,372 @@
+{
+ "written_by": "Claude Code CLI (batch2-package-00); this manifest is Claude-authored, the copied files are not",
+ "copied_files": 40,
+ "not_copied": [
+  "browser-batch2/invitation-validation-390.png (partial capture taken before the error was visible)",
+  "private credential/state files referenced by probes (codex-mutation-race-credentials.json, codex-mutation-race-fixed-credentials.json, codex-batch2-private/)",
+  "browser-batch2-final/manifest.json: cited by codex-batch2-browser-review.json but absent from scratch; the 4 final confirmation PNGs are in browser-batch2/ (manifest entries at 16:52Z)",
+  "raw logs, unit/integration/E2E JSON reports, audit JSON, 140 ignored E2E screenshots, CLI transcripts/events"
+ ],
+ "files": [
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch1-final-review.json",
+   "path": "codex/batch1/codex-batch1-final-review.json",
+   "sha256": "0e955a642667779d2f8dd9268124ebb2e5a59aadd7d83fbc1927fb45637c2740",
+   "bytes": 957,
+   "author": "Codex",
+   "scope": "3B.1 final verdict (source 4642e039)",
+   "byte_exact": true
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch1-fix/codex-independent-suite.json",
+   "path": "codex/batch1/codex-independent-suite.json",
+   "sha256": "efbf0b9d05c8a38e8bc978b7b73527f7ecd3fdfff105f02729345ee0f65fc9e7",
+   "bytes": 7325,
+   "author": "Codex",
+   "scope": "3B.1 Codex execution of Claude-authored suites (190/202/33)",
+   "byte_exact": true
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-mutation-revocation-probe.json",
+   "path": "codex/batch1/codex-mutation-revocation-probe.json",
+   "sha256": "08a2aeae5cb6e7300015ffa75dc3a6b4365095a7bc776abe5232a215ba5f4855",
+   "bytes": 1675,
+   "author": "Codex",
+   "scope": "B1-MUTATION-REVOCATION-01 BEFORE: finding reproduced (pre-fix source)",
+   "byte_exact": true
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-mutation-revocation-fixed-probe.json",
+   "path": "codex/batch1/codex-mutation-revocation-fixed-probe.json",
+   "sha256": "0285da2447cb56b4082eff2160b97f739193bf1d279b4f05322daafd3501ed16",
+   "bytes": 2050,
+   "author": "Codex",
+   "scope": "B1-MUTATION-REVOCATION-01 AFTER: no false success (batch1-fix-02 source)",
+   "byte_exact": true
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch2-final-review.json",
+   "path": "codex/batch2/codex-batch2-final-review.json",
+   "sha256": "bdcef1911033a55d158ea9477afe9b652f6d1a12bc63f8f351c5de990369f473",
+   "bytes": 3453,
+   "author": "Codex",
+   "scope": "3B.2 final verdict (source aaee38d4)",
+   "byte_exact": true
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch2/codex-independent-suite.json",
+   "path": "codex/batch2/codex-independent-suite.json",
+   "sha256": "99dc4fd4ba81f39bdd79b7c68715e861f5dd0d18697aa78b7b8fc11a64fda3ad",
+   "bytes": 7249,
+   "author": "Codex",
+   "scope": "3B.2 Codex execution of Claude-authored suites (222/252/47)",
+   "byte_exact": true
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch2/codex-children-a11y-results.json",
+   "path": "codex/batch2/codex-children-a11y-results.json",
+   "sha256": "29ceea8a6f5ea4f9d4ad222ca4ebd0828b707c943a8116f422185d0bbacb799a",
+   "bytes": 10354,
+   "author": "Codex-run",
+   "scope": "40 audits written by Claude-authored children.spec, executed by Codex",
+   "byte_exact": true
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch2/codex-invitations-a11y-results.json",
+   "path": "codex/batch2/codex-invitations-a11y-results.json",
+   "sha256": "6dab9985fee46e8c933954f5efb60308dee906bd632e4b513068fada1703ca10",
+   "bytes": 16066,
+   "author": "Codex-run",
+   "scope": "60 audits written by Claude-authored invitations.spec, executed by Codex",
+   "byte_exact": true
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch2/codex-visual-a11y-results.json",
+   "path": "codex/batch2/codex-visual-a11y-results.json",
+   "sha256": "bae8aac414e51c6b484fade149e3c94910b8bc29c2d8560be7e661d4c500bb82",
+   "bytes": 10082,
+   "author": "Codex-run",
+   "scope": "40 audits written by Claude-authored visual-a11y.spec, executed by Codex",
+   "byte_exact": true
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch2-core-http-probe.json",
+   "path": "codex/batch2/codex-batch2-core-http-probe.json",
+   "sha256": "ad6c77e7dc390b4484ba2242fc65a304225b786d187896f7ed22dc59f09ddd2e",
+   "bytes": 5319,
+   "author": "Codex",
+   "scope": "31 actual HTTP core checks (own fictional fixtures)",
+   "byte_exact": true
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch2-edge-http-probe.json",
+   "path": "codex/batch2/codex-batch2-edge-http-probe.json",
+   "sha256": "0ee8640fd9802283f0555367eeeb7ce9f6f0c30e768ff9b1a11d22163edd986f",
+   "bytes": 5019,
+   "author": "Codex",
+   "scope": "36 actual HTTP edge checks incl. two lock-stage 401 rollbacks and the time-only expiry fixture",
+   "byte_exact": true
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-client-protocol-probe.json",
+   "path": "codex/batch2/codex-client-protocol-probe.json",
+   "sha256": "3411c7463d5ff2a1fafcbc2d5a7f3debe1869da822a7f71baf27a09ca2ca115e",
+   "bytes": 1295,
+   "author": "Codex",
+   "scope": "B2-UNUSABLE-SUCCESS-BODY INITIAL: helper-only finding (api.ts 3ed30268)",
+   "byte_exact": true
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-client-protocol-shape204-probe.json",
+   "path": "codex/batch2/codex-client-protocol-shape204-probe.json",
+   "sha256": "1163f58b77b8297159c0c5139aa6d31d8bde0bd560f123b20d2fd8a6293b41aa",
+   "bytes": 930,
+   "author": "Codex",
+   "scope": "B2-SHAPED-204 MID: helper-only finding (api.ts e2f4c329)",
+   "byte_exact": true
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-client-protocol-fixed-probe.json",
+   "path": "codex/batch2/codex-client-protocol-fixed-probe.json",
+   "sha256": "6a59f58f2318b8a161c6c82f4c09c6715678f6542d739c59cf0bf92dc9b19690",
+   "bytes": 2473,
+   "author": "Codex",
+   "scope": "FIXED: 9 helper/real-transport cases pass (api.ts 3240fa60)",
+   "byte_exact": true
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch2-db-catalog-and-migrations.json",
+   "path": "codex/batch2/codex-batch2-db-catalog-and-migrations.json",
+   "sha256": "7c3df6ff8f636e4460b81eeb977a1cf28008c5e9d389918f842479594d7e8425",
+   "bytes": 7749,
+   "author": "Codex",
+   "scope": "8 FORCE RLS tables, 20 definers, 4 SQL denials, 7 applied hashes",
+   "byte_exact": true
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch2-runtime-hardening.json",
+   "path": "codex/batch2/codex-batch2-runtime-hardening.json",
+   "sha256": "d65c505d124b8a9fb20b6e253f6ce24caa92fa474e8dc2cc93c735a1d14d8aec",
+   "bytes": 1560,
+   "author": "Codex",
+   "scope": "runtime container hardening (env names only)",
+   "byte_exact": true
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch2-final-preservation.json",
+   "path": "codex/batch2/codex-batch2-final-preservation.json",
+   "sha256": "c80dfe49fb08e1ee125f4b4c62ee49b7dc545bfa2d3b45b84283a0fefef1298b",
+   "bytes": 472,
+   "author": "Codex",
+   "scope": "367 protected + 213 frozen files unchanged; 3A env/containers/fingerprints",
+   "byte_exact": true
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch2-pedagogy-check.json",
+   "path": "codex/batch2/codex-batch2-pedagogy-check.json",
+   "sha256": "c29250dbd2c320e3e4e63e26dd7eebf28665da58f130d72b28e7d239f24f221f",
+   "bytes": 548,
+   "author": "Codex",
+   "scope": "pedagogy check --require-sources PASS",
+   "byte_exact": true
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch2-browser-review.json",
+   "path": "codex/batch2/codex-batch2-browser-review.json",
+   "sha256": "306e65e977f35c892d7006d7f374b51a97c3d53addf41b611c285257db55941b",
+   "bytes": 1511,
+   "author": "Codex",
+   "scope": "actual browser review (18 captures listed; see INDEX)",
+   "byte_exact": true
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-wrapper-pool-probe.json",
+   "path": "codex/batch2/codex-wrapper-pool-probe.json",
+   "sha256": "699fc71b263feb05222893724432ec3096c9560f84542ddce65c46550d38db68",
+   "bytes": 1097,
+   "author": "Codex",
+   "scope": "POOL-LIMITPLACEMENT: wrapper with pool max 1",
+   "byte_exact": true
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/browser-batch2/manifest.json",
+   "path": "codex/screenshots/manifest.json",
+   "sha256": "e3d1c82143d9b04d48e859f2d4fc0f8481129862e6a06e9e5b97c827342cb394",
+   "bytes": 7158,
+   "author": "Codex",
+   "scope": "Codex capture manifest (18 entries; invitation-validation-390 not copied)",
+   "byte_exact": true
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/browser-batch2-final/dialog-geometry.json",
+   "path": "codex/screenshots/dialog-geometry.json",
+   "sha256": "14c29114f598da60e55a552fb53b88934386fb5c89b3232923650a7cd660f730",
+   "bytes": 948,
+   "author": "Codex",
+   "scope": "AFTER fix04: measured dialog geometry at 4 widths",
+   "byte_exact": true
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/batch2-fix-04/source-digest.json",
+   "path": "claude/batch2-fix-04-source-digest.json",
+   "sha256": "07644f96c9c4b416ba2bb6fd774981a0d69694c88d64f228e28b3fb37660fe98",
+   "bytes": 25422,
+   "author": "Claude",
+   "scope": "per-file hashes of the frozen 213-file source aaee38d4 (Claude-generated)",
+   "byte_exact": true
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/browser-batch2/household-owner-360.png",
+   "path": "codex/screenshots/household-owner-360.png",
+   "sha256": "5366c04b95aa6147fb98193cfa32ae6db3037ac4e69476bf4fac55f449d94117",
+   "bytes": 180099,
+   "author": "Codex",
+   "scope": "BEFORE fix04 (fix02 source 2596bf66)",
+   "byte_exact": true
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/browser-batch2/household-owner-390.png",
+   "path": "codex/screenshots/household-owner-390.png",
+   "sha256": "9206c6ac29c3cf4baaacd97220d1becee2a6664cd7be98f88a905dca6709dce4",
+   "bytes": 182390,
+   "author": "Codex",
+   "scope": "BEFORE fix04 (fix02 source 2596bf66)",
+   "byte_exact": true
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/browser-batch2/household-owner-768.png",
+   "path": "codex/screenshots/household-owner-768.png",
+   "sha256": "e086c068407b0f3ad6a6044f18880c81a00c66963c1941d2bc42fc0d4a04d6cb",
+   "bytes": 186269,
+   "author": "Codex",
+   "scope": "BEFORE fix04 (fix02 source 2596bf66)",
+   "byte_exact": true
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/browser-batch2/household-owner-1440.png",
+   "path": "codex/screenshots/household-owner-1440.png",
+   "sha256": "ba1907804133a260842c9b56123bdb58fa6c5d863d3d2afbf56b0ab4d5397b2f",
+   "bytes": 217681,
+   "author": "Codex",
+   "scope": "BEFORE fix04 (fix02 source 2596bf66)",
+   "byte_exact": true
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/browser-batch2/grants-dialog-360.png",
+   "path": "codex/screenshots/grants-dialog-360.png",
+   "sha256": "e2df753e724e6c996b7ba6f397c8855d94ba48a82bf76a21e3e076cb6373868e",
+   "bytes": 40223,
+   "author": "Codex",
+   "scope": "BEFORE fix04 (fix02 source 2596bf66)",
+   "byte_exact": true
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/browser-batch2/grants-dialog-390.png",
+   "path": "codex/screenshots/grants-dialog-390.png",
+   "sha256": "5d04852828c237033b12f150f9683dcef98cf77be6a00253f3a1bb8060e9b693",
+   "bytes": 43531,
+   "author": "Codex",
+   "scope": "BEFORE fix04 (fix02 source 2596bf66)",
+   "byte_exact": true
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/browser-batch2/grants-dialog-768.png",
+   "path": "codex/screenshots/grants-dialog-768.png",
+   "sha256": "68bd23bb1fb467f1a5b57c3aa584fdcc9dba786ce5c67b103faa8abe9dee6900",
+   "bytes": 73648,
+   "author": "Codex",
+   "scope": "BEFORE fix04 (fix02 source 2596bf66)",
+   "byte_exact": true
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/browser-batch2/grants-dialog-1440.png",
+   "path": "codex/screenshots/grants-dialog-1440.png",
+   "sha256": "31ad085f220d6b7bc10616dffb4ef2339d105142e637893c0136e33c2a50617c",
+   "bytes": 85594,
+   "author": "Codex",
+   "scope": "BEFORE fix04 (fix02 source 2596bf66)",
+   "byte_exact": true
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/browser-batch2/household-caregiver-360.png",
+   "path": "codex/screenshots/household-caregiver-360.png",
+   "sha256": "11e1d1066eddc5fa6cc97ab1b07f87961a2b5453ba8e34f8f3afaae4cf67cf40",
+   "bytes": 60787,
+   "author": "Codex",
+   "scope": "BEFORE fix04 (fix02 source 2596bf66)",
+   "byte_exact": true
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/browser-batch2/household-caregiver-390.png",
+   "path": "codex/screenshots/household-caregiver-390.png",
+   "sha256": "120c96757e7ebcffe1f383bd12b41a57c0843371dd7b75c0ed7391d581e0b3b0",
+   "bytes": 64426,
+   "author": "Codex",
+   "scope": "BEFORE fix04 (fix02 source 2596bf66)",
+   "byte_exact": true
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/browser-batch2/household-caregiver-768.png",
+   "path": "codex/screenshots/household-caregiver-768.png",
+   "sha256": "818a74373046d98332c55127d73a1653368de2ff1185aed6848c9a12bbd8c946",
+   "bytes": 71325,
+   "author": "Codex",
+   "scope": "BEFORE fix04 (fix02 source 2596bf66)",
+   "byte_exact": true
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/browser-batch2/household-caregiver-1440.png",
+   "path": "codex/screenshots/household-caregiver-1440.png",
+   "sha256": "a40575f8a366d653088ce0923580690534f77a06614264f6d4921b82d60b696a",
+   "bytes": 88776,
+   "author": "Codex",
+   "scope": "BEFORE fix04 (fix02 source 2596bf66)",
+   "byte_exact": true
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/browser-batch2/confirmation-centered-360.png",
+   "path": "codex/screenshots/confirmation-centered-360.png",
+   "sha256": "99d5ecc7c21e7b44dc4fff45c9b5316803e987b0083ea6efabee3693b9c61d49",
+   "bytes": 31929,
+   "author": "Codex",
+   "scope": "AFTER fix04 runtime",
+   "byte_exact": true
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/browser-batch2/confirmation-centered-390.png",
+   "path": "codex/screenshots/confirmation-centered-390.png",
+   "sha256": "6815935e975c0aacc87cfed26e254729284a62974731a96a06a3b3a0cbe59c36",
+   "bytes": 34702,
+   "author": "Codex",
+   "scope": "AFTER fix04 runtime",
+   "byte_exact": true
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/browser-batch2/confirmation-centered-768.png",
+   "path": "codex/screenshots/confirmation-centered-768.png",
+   "sha256": "b3928385a707cf74da395fae278735c40e6149c8082fc4a6c31e644b80756d5e",
+   "bytes": 59594,
+   "author": "Codex",
+   "scope": "AFTER fix04 runtime",
+   "byte_exact": true
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/browser-batch2/confirmation-centered-1440.png",
+   "path": "codex/screenshots/confirmation-centered-1440.png",
+   "sha256": "f68fd635c6ac5759cb1bfd1adb9ce26f8a1fd0a1dbbc88323f5644f7ea6352a0",
+   "bytes": 68498,
+   "author": "Codex",
+   "scope": "AFTER fix04 runtime",
+   "byte_exact": true
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/browser-batch2/invitation-validation-field-focus-390.png",
+   "path": "codex/screenshots/invitation-validation-field-focus-390.png",
+   "sha256": "b83dcc111626be1740274fdeee1fad5c1250875215bb39e96a9e63f41a4b4ee6",
+   "bytes": 44196,
+   "author": "Codex",
+   "scope": "BEFORE fix04 (fix02 source 2596bf66)",
+   "byte_exact": true
+  }
+ ]
+}

@@ -165,7 +165,9 @@ test("mobile navigation: bottom tab bar with the current section marked", async 
   await expect(tabbar).toBeVisible();
   await expect(tabbar.getByRole("link", { name: "Foyer" })).toHaveAttribute("aria-current", "page");
   await tabbar.getByRole("link", { name: "Compte" }).click();
-  await expect(page).toHaveURL(/\/app\/compte$/);
+  // Phase 3B.2 (correction R44): family links name the displayed household (?foyer=).
+  const me = (await (await page.request.get("/api/v1/me")).json()) as { memberships: { householdId: string }[] };
+  await expect(page).toHaveURL(new RegExp(`/app/compte\\?foyer=${me.memberships[0]!.householdId}$`));
   await page.setViewportSize({ width: 1440, height: 900 });
   await expect(page.getByRole("navigation", { name: "Navigation principale", exact: true })).toBeVisible();
   await expect(tabbar).toBeHidden();

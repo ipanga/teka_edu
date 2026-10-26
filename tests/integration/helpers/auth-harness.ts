@@ -15,7 +15,7 @@ import { requireEnv, type TestDb } from "./test-db";
 
 export const ORIGIN = "http://localhost:3000";
 
-export type SentMail = { kind: "verification" | "reset" | "changed"; to: string; url?: string };
+export type SentMail = { kind: "verification" | "reset" | "changed" | "invitation"; to: string; url?: string };
 
 export function recordingMailer(): Mailer & { sent: SentMail[]; last(kind: SentMail["kind"], to: string): SentMail | undefined } {
   const sent: SentMail[] = [];
@@ -34,6 +34,10 @@ export function recordingMailer(): Mailer & { sent: SentMail[]; last(kind: SentM
     },
     sendPasswordChanged: (to) => {
       sent.push({ kind: "changed", to });
+      return Promise.resolve();
+    },
+    sendInvitation: (to, url) => {
+      sent.push({ kind: "invitation", to, url });
       return Promise.resolve();
     },
   };

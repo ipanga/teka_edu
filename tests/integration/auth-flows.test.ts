@@ -7,6 +7,7 @@ import { createEmailVerificationToken } from "better-auth/api";
 import { eq, sql } from "drizzle-orm";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { sha256Hex } from "@/server/auth/auth";
+import { SESSION_COOKIE } from "@/server/config/cookies";
 import { authSession, authUser, authVerification } from "@/server/db/schema";
 import { cookieJar, createHarness, GOOD_PASSWORD, ORIGIN, uniqueEmail, type Harness } from "./helpers/auth-harness";
 import { actorFor, linkPath, resetRateLimits, resolutionFor, signIn, signUp, verifiedAdult, verifyFromMail } from "./helpers/flows";
@@ -281,7 +282,10 @@ describe("sign-in, sessions and sign-out", () => {
     expect(res.status).toBe(200);
     const text = await res.text();
     expect(JSON.parse(text)).toEqual({ status: "signed_in" });
-    const cookie = res.headers.getSetCookie().find((c) => c.startsWith("teka.session_token="));
+    // Phase 3B cookie namespace (src/server/config/cookies.ts): "teka3b.", attributes unchanged.
+    expect(SESSION_COOKIE).toBe("teka3b.session_token");
+    const cookie = res.headers.getSetCookie().find((c) => c.startsWith(`${SESSION_COOKIE}=`));
+    expect(res.headers.getSetCookie().some((c) => c.startsWith("teka.session_token="))).toBe(false);
     expect(cookie).toBeDefined();
     expect(cookie).toMatch(/HttpOnly/i);
     expect(cookie).toMatch(/SameSite=Lax/i);
@@ -311,7 +315,7 @@ describe("sign-in, sessions and sign-out", () => {
     expect(await sessionsOf(email)).toBe(1);
     const out = await h.call("POST", "/api/v1/auth/sign-out", { body: {}, cookie });
     expect(out.status).toBe(200);
-    expect(out.headers.getSetCookie().some((c) => c.startsWith("teka.session_token=") && /Max-Age=0/i.test(c))).toBe(true);
+    expect(out.headers.getSetCookie().some((c) => c.startsWith(`${SESSION_COOKIE}=`) && /Max-Age=0/i.test(c))).toBe(true);
     expect(await sessionsOf(email)).toBe(0);
     expect(await actorFor(h, cookie)).toBeNull();
   });
@@ -568,6 +572,6 @@ describe("cookies across the wrapper", () => {
     const email = uniqueEmail("jar");
     const { cookie } = await verifiedAdult(h, email);
     const out = await h.call("POST", "/api/v1/auth/sign-out", { body: {}, cookie });
-    expect(cookieJar(out, cookie)).not.toContain("teka.session_token=");
+    expect(cookieJar(out, cookie)).not.toContain(`${SESSION_COOKIE}=`);
   });
 });

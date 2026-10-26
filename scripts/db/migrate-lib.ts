@@ -7,8 +7,13 @@ import { assertLocalDatabaseUrl, describeDatabaseUrl, LocalGuardError } from "..
 
 export const MIGRATIONS_FOLDER = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../src/server/db/migrations");
 
-/** Applies the reviewed SQL migrations as the migrator role (object owner). */
-export async function runMigrations(migratorUrl: string): Promise<{ applied: number; total: number }> {
+/**
+ * Applies the reviewed SQL migrations as the migrator role (object owner). Every pending
+ * migration is applied in ONE transaction (drizzle-orm migrator): a failure leaves the
+ * database exactly as it was. `folder` exists for the migration-safety tests only
+ * (partial or deliberately broken copies in a temporary directory).
+ */
+export async function runMigrations(migratorUrl: string, folder: string = MIGRATIONS_FOLDER): Promise<{ applied: number; total: number }> {
   assertLocalDatabaseUrl(migratorUrl, "DATABASE_MIGRATOR_URL");
   if (describeDatabaseUrl(migratorUrl).user !== "teka_migrator") {
     throw new LocalGuardError("Migrations must run as the teka_migrator role");
@@ -18,7 +23,7 @@ export async function runMigrations(migratorUrl: string): Promise<{ applied: num
   try {
     const db = drizzle(client);
     const before = await countApplied(client);
-    await migrate(db, { migrationsFolder: MIGRATIONS_FOLDER, migrationsSchema: "drizzle", migrationsTable: "__drizzle_migrations" });
+    await migrate(db, { migrationsFolder: folder, migrationsSchema: "drizzle", migrationsTable: "__drizzle_migrations" });
     const after = await countApplied(client);
     return { applied: after - before, total: after };
   } finally {

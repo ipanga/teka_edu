@@ -1,0 +1,185 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-26T16:16:38.790838+00:00",
+  "scope": "Actual HTTP+Mailpit fictional local own fixtures, followed by actual restricted PostgreSQL predicate; no mock auth",
+  "cases": [
+    {
+      "case": "owner creates actual per-child invitation",
+      "actual_status": 201,
+      "expected_status": 201
+    },
+    {
+      "case": "handoff secret not echoed",
+      "actual_status": 204,
+      "expected_status": 204
+    },
+    {
+      "case": "anonymous preview denies and reveals no names",
+      "actual_status": 401,
+      "expected_status": 401,
+      "handoff_cookie_retained": true
+    },
+    {
+      "case": "handoff secret not echoed",
+      "actual_status": 204,
+      "expected_status": 204
+    },
+    {
+      "case": "wrong verified adult denied without family details",
+      "actual_status": 403,
+      "expected_status": 403
+    },
+    {
+      "case": "handoff secret not echoed",
+      "actual_status": 204,
+      "expected_status": 204
+    },
+    {
+      "case": "intended verified adult minimal preview",
+      "actual_status": 200,
+      "expected_status": 200
+    },
+    {
+      "case": "concurrent acceptance one creation four safe replays",
+      "actual_status": 201,
+      "expected_status": 201,
+      "statuses": [
+        200,
+        200,
+        201,
+        200,
+        200
+      ],
+      "unique_memberships": 1
+    },
+    {
+      "case": "main browser-equivalent cookie accepted replay",
+      "actual_status": 200,
+      "expected_status": 200
+    },
+    {
+      "case": "read grant real supported child route positive",
+      "actual_status": 200,
+      "expected_status": 200
+    },
+    {
+      "case": "ungranted sibling stays hidden",
+      "actual_status": 404,
+      "expected_status": 404
+    },
+    {
+      "case": "unrelated household child stays hidden",
+      "actual_status": 404,
+      "expected_status": 404
+    },
+    {
+      "case": "read-only caregiver cannot edit",
+      "actual_status": 403,
+      "expected_status": 403
+    },
+    {
+      "case": "own other household remains independently authorized",
+      "actual_status": 200,
+      "expected_status": 200
+    },
+    {
+      "case": "display hint acknowledged but grants no foreign scope",
+      "actual_status": 200,
+      "expected_status": 200
+    },
+    {
+      "case": "unrelated child still hidden after display switch",
+      "actual_status": 404,
+      "expected_status": 404
+    },
+    {
+      "case": "owner revokes complete per-child grant set",
+      "actual_status": 200,
+      "expected_status": 200
+    },
+    {
+      "case": "live caregiver session loses access immediately",
+      "actual_status": 404,
+      "expected_status": 404
+    },
+    {
+      "case": "handoff secret not echoed",
+      "actual_status": 204,
+      "expected_status": 204
+    },
+    {
+      "case": "accepted invitation replay after grant revocation",
+      "actual_status": 200,
+      "expected_status": 200
+    },
+    {
+      "case": "replay never restores revoked access",
+      "actual_status": 404,
+      "expected_status": 404
+    },
+    {
+      "case": "owner grants record foundation to other sibling only",
+      "actual_status": 200,
+      "expected_status": 200
+    },
+    {
+      "case": "record grant reads selected sibling",
+      "actual_status": 200,
+      "expected_status": 200
+    },
+    {
+      "case": "record foundation does not grant profile editing",
+      "actual_status": 403,
+      "expected_status": 403
+    },
+    {
+      "case": "first sibling still denied after grant replacement",
+      "actual_status": 404,
+      "expected_status": 404
+    },
+    {
+      "case": "owner removes caregiver with current membership version",
+      "actual_status": 204,
+      "expected_status": 204
+    },
+    {
+      "case": "membership removal effective with live cookie",
+      "actual_status": 404,
+      "expected_status": 404
+    },
+    {
+      "case": "handoff secret not echoed",
+      "actual_status": 204,
+      "expected_status": 204
+    },
+    {
+      "case": "replay after membership removal remains noop",
+      "actual_status": 200,
+      "expected_status": 200
+    },
+    {
+      "case": "removed household remains inaccessible after replay",
+      "actual_status": 404,
+      "expected_status": 404
+    },
+    {
+      "case": "own separate household remains accessible after removal",
+      "actual_status": 200,
+      "expected_status": 200
+    }
+  ],
+  "source_marker": "codex-batch2-backend-start-verification.json",
+  "probe_correction": "The display-household endpoint correctly returns200 JSON acknowledgement; original scratchprobe incorrectly expected204. Confirmed current route contract and resumed existing real accepted fixture without repeating acceptance.",
+  "resume_correction": "First continuation omitted binding of previously saved private token. State reloaded and continuation resumes after successful grant revocation, without repeating it.",
+  "record_foundation_sql": {
+    "runtime": "teka_app",
+    "record_selected": true,
+    "record_ungranted": false,
+    "record_foreign": false
+  },
+  "no_learning_record_endpoint_claim": true,
+  "status": "PASS",
+  "production_touched": false,
+  "private_state_path": "/private/tmp/teka-phase3b-audit/codex-batch2-private/core-state.json",
+  "completed_at": "2026-10-26T16:17:42.706208+00:00"
+}

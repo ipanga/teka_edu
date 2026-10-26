@@ -1,23 +1,35 @@
 /**
  * Resolves the current adult on EVERY protected request from current database state.
- * The session cookie is validated by Better Auth against the session table (cookie
- * cache disabled); then status, e-mail verification, staff grants and memberships are
- * re-read. Nothing is taken from the client (no user id, household id or role hint).
+ * Nothing is taken from the client (no user id, household id or role hint).
+ *
+ * Two steps (Phase 3B.1, row-level security):
+ * 1. resolveIdentity: Better Auth validates the session cookie against the session table
+ *    (cookie cache disabled); then status, e-mail verification and staff grants are
+ *    re-read. Identity tables only (no RLS), so the edge proxy can use it as well.
+ * 2. loadActor, INSIDE the request-context transaction (src/server/db/context.ts): the
+ *    database re-validates the context (teka_ctx_user()) and the adult's active
+ *    memberships are read through the household-zone policies.
+ * resolveActor runs both for callers that only need the actor (e.g. /api/v1/me).
  */
-import { and, eq, isNull } from "drizzle-orm";
+import { and, asc, eq, isNull } from "drizzle-orm";
 import type { TekaAuth } from "../auth/auth";
 import type { Db } from "../db/client";
+import { contextUser, withRequestContext, type ContextTx } from "../db/context";
 import { authUser, household, householdMembership, staffRoleGrant, type StaffRole } from "../db/schema";
 
 export type Membership = { householdId: string; role: "owner" | "caregiver" };
 
-export type Actor = {
+/** A library-validated session of an active, verified adult without staff grant. */
+export type Identity = {
   userId: string;
   email: string;
-  emailVerified: true;
-  status: "active";
   sessionId: string;
   sessionExpiresAt: Date;
+};
+
+export type Actor = Identity & {
+  emailVerified: true;
+  status: "active";
   memberships: Membership[];
 };
 
@@ -28,9 +40,9 @@ export type ActorDenialCode =
   | "email_unverified"
   | "staff_access_disabled";
 
-export type ActorResolution =
-  | { kind: "actor"; actor: Actor }
-  | { kind: "denied"; code: ActorDenialCode; staffRoles?: StaffRole[] };
+export type Denied = { kind: "denied"; code: ActorDenialCode; staffRoles?: StaffRole[] };
+export type IdentityResolution = { kind: "identity"; identity: Identity } | Denied;
+export type ActorResolution = { kind: "actor"; actor: Actor } | Denied;
 
 export const DENIAL_STATUS: Record<ActorDenialCode, number> = {
   unauthenticated: 401,
@@ -45,12 +57,12 @@ export type ResolveOptions = {
   refresh: boolean;
 };
 
-export async function resolveActor(
+export async function resolveIdentity(
   auth: TekaAuth,
   db: Db,
   headers: Headers,
   opts: ResolveOptions,
-): Promise<{ resolution: ActorResolution; setCookies: string[] }> {
+): Promise<{ resolution: IdentityResolution; setCookies: string[] }> {
   let setCookies: string[] = [];
   let session: { id: string; userId: string; expiresAt: Date } | null = null;
   try {
@@ -91,25 +103,38 @@ export async function resolveActor(
     return { resolution: { kind: "denied", code: "staff_access_disabled", staffRoles: grants.map((g) => g.role) }, setCookies };
   }
 
-  const memberships = await db
+  return {
+    resolution: { kind: "identity", identity: { userId: user.id, email: user.email, sessionId: session.id, sessionExpiresAt: session.expiresAt } },
+    setCookies,
+  };
+}
+
+/**
+ * Completes the actor inside the request-context transaction. If PostgreSQL does not
+ * accept the context (the session was revoked or expired, the adult suspended or given a
+ * staff grant since step 1), the request is treated as unauthenticated: fail closed.
+ */
+export async function loadActor(tx: ContextTx, identity: Identity): Promise<ActorResolution> {
+  const uid = await contextUser(tx);
+  if (uid !== identity.userId) return { kind: "denied", code: "unauthenticated" };
+  const memberships = await tx
     .select({ householdId: householdMembership.householdId, role: householdMembership.role })
     .from(householdMembership)
     .innerJoin(household, eq(household.id, householdMembership.householdId))
-    .where(and(eq(householdMembership.userId, user.id), eq(householdMembership.status, "active"), eq(household.status, "active")));
+    .where(and(eq(householdMembership.userId, identity.userId), eq(householdMembership.status, "active"), eq(household.status, "active")))
+    .orderBy(asc(household.createdAt));
+  return { kind: "actor", actor: { ...identity, emailVerified: true, status: "active", memberships } };
+}
 
-  return {
-    resolution: {
-      kind: "actor",
-      actor: {
-        userId: user.id,
-        email: user.email,
-        emailVerified: true,
-        status: "active",
-        sessionId: session.id,
-        sessionExpiresAt: session.expiresAt,
-        memberships,
-      },
-    },
-    setCookies,
-  };
+/** Identity + actor in one call (its own short context transaction). */
+export async function resolveActor(
+  auth: TekaAuth,
+  db: Db,
+  headers: Headers,
+  opts: ResolveOptions,
+): Promise<{ resolution: ActorResolution; setCookies: string[] }> {
+  const { resolution, setCookies } = await resolveIdentity(auth, db, headers, opts);
+  if (resolution.kind === "denied") return { resolution, setCookies };
+  const actor = await withRequestContext(db, resolution.identity, (tx) => loadActor(tx, resolution.identity));
+  return { resolution: actor, setCookies };
 }

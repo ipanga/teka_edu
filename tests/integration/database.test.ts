@@ -2,27 +2,43 @@
  * Real PostgreSQL 17: clean-database migrations, re-run, role model and the database
  * invariants claimed in docs/phase3a/DATABASE.md. Each statement that must fail is run
  * as the role whose privilege is being tested.
+ *
+ * Phase 3B.1 provenance (FORCE ROW LEVEL SECURITY on the household zone, migration 0004):
+ * - the runtime role now needs a valid request context to touch household rows: the
+ *   invariant tests that used to insert households without one now set a real context
+ *   (helpers/rls.ts), and additionally assert that WITHOUT a context the same statement
+ *   is refused;
+ * - the table owner (teka_migrator) sees no household row any more, so the two owner-only
+ *   trigger checks run through the labelled privileged fixture (superuser, disposable
+ *   database only), and the owner's blindness is asserted explicitly;
+ * - the expected migration count and table list include 0003/0004 and the new tables.
+ * Every Phase 3A assertion is kept.
  */
 import { sql } from "drizzle-orm";
 import pg from "pg";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { runMigrations } from "../../scripts/db/migrate-lib";
+import { failsWith, inTx, rawAdult } from "./helpers/rls";
 import { createTestDb, type TestDb } from "./helpers/test-db";
 
 let t: TestDb;
 let app: pg.Client;
 let owner: pg.Client;
+let fixture: pg.Client;
 
 beforeAll(async () => {
   t = await createTestDb("db");
   app = new pg.Client({ connectionString: t.appUrl });
   owner = new pg.Client({ connectionString: t.migratorUrl });
+  fixture = new pg.Client({ connectionString: t.fixtureUrl }); // PRIVILEGED FIXTURE (see test-db.ts)
   await app.connect();
   await owner.connect();
+  await fixture.connect();
 });
 afterAll(async () => {
   await app?.end();
   await owner?.end();
+  await fixture?.end();
   await t?.drop();
 });
 
@@ -46,11 +62,13 @@ async function newUser(client: pg.Client, email: string): Promise<string> {
 describe("migrations", () => {
   it("apply on a clean database and are a no-op when re-run", async () => {
     const applied = await owner.query<{ n: number }>("select count(*)::int as n from drizzle.__drizzle_migrations");
-    expect(applied.rows[0]!.n).toBe(3);
+    // 0000-0002 (Phase 3A), 0003-0004 (3B.1), 0005-0006 (3B.2).
+    expect(applied.rows[0]!.n).toBe(7);
     const again = await runMigrations(t.migratorUrl);
-    expect(again).toEqual({ applied: 0, total: 3 });
+    expect(again).toEqual({ applied: 0, total: 7 });
     const tables = await owner.query<{ tablename: string; tableowner: string }>("select tablename, tableowner from pg_tables where schemaname = 'public' order by 1");
     expect(tables.rows.map((r) => r.tablename)).toEqual([
+      "academic_year",
       "audit_event",
       "auth_account",
       "auth_email_verification_use",
@@ -58,9 +76,14 @@ describe("migrations", () => {
       "auth_session",
       "auth_user",
       "auth_verification",
+      "child_enrollment",
+      "child_grant",
+      "child_profile",
       "household",
+      "household_invitation",
       "household_membership",
       "idempotency_record",
+      "invitation_child_grant",
       "staff_guard",
       "staff_role_grant",
     ]);
@@ -127,47 +150,67 @@ describe("role model", () => {
 });
 
 describe("household invariants", () => {
+  /** A household with its owner, created by the runtime role through the bootstrap policy. */
+  async function ownedHousehold(label: string) {
+    const ids = await rawAdult(app, `${label}@exemple.test`);
+    const hid = crypto.randomUUID();
+    await inTx(app, ids, async () => {
+      await app.query("insert into household (id, created_by_user_id) values ($1, $2)", [hid, ids.userId]);
+      await app.query("insert into household_membership (household_id, user_id, role) values ($1, $2, 'owner')", [hid, ids.userId]);
+    });
+    return { ids, hid };
+  }
+
   it("at most one active owner per household (partial unique index)", async () => {
-    const a = await newUser(app, "own.a@exemple.test");
-    const b = await newUser(app, "own.b@exemple.test");
-    await app.query("begin");
-    const h = await app.query<{ id: string }>("insert into household (created_by_user_id) values ($1) returning id", [a]);
-    await app.query("insert into household_membership (household_id, user_id, role) values ($1, $2, 'owner')", [h.rows[0]!.id, a]);
-    await app.query("commit");
-    expect(await fails(app, "insert into household_membership (household_id, user_id, role) values ($1, $2, 'owner')", [h.rows[0]!.id, b])).toBe("23505");
-    expect(await fails(app, "insert into household_membership (household_id, user_id, role) values ($1, $2, 'caregiver')", [h.rows[0]!.id, a])).toBe("23505");
+    const { ids: a, hid } = await ownedHousehold("own.a");
+    const b = await rawAdult(app, "own.b@exemple.test");
+    // The indexes themselves (PRIVILEGED FIXTURE: bypasses RLS to reach the constraint).
+    expect(await failsWith(fixture, null, "insert into household_membership (household_id, user_id, role) values ($1, $2, 'owner')", [hid, b.userId])).toBe("23505");
+    expect(await failsWith(fixture, null, "insert into household_membership (household_id, user_id, role) values ($1, $2, 'caregiver')", [hid, a.userId])).toBe("23505");
+    // And the runtime role cannot even attempt it: no policy lets it add a member to a
+    // household that already has one (RLS refusal before the index).
+    expect(await failsWith(app, a, "insert into household_membership (household_id, user_id, role) values ($1, $2, 'owner')", [hid, b.userId])).toBe("42501");
+    expect(await failsWith(app, b, "insert into household_membership (household_id, user_id, role) values ($1, $2, 'owner')", [hid, b.userId])).toBe("42501");
+    expect(await failsWith(app, a, "insert into household_membership (household_id, user_id, role) values ($1, $2, 'caregiver')", [hid, a.userId])).toBe("42501");
   });
 
-  it("at least one active owner at commit (deferred constraint trigger)", async () => {
-    const a = await newUser(app, "noowner@exemple.test");
-    expect(await fails(app, "insert into household (created_by_user_id) values ($1)", [a])).toBe("23514");
-    const none = await app.query("select count(*)::int as n from household where created_by_user_id = $1", [a]);
+  it("at least one active owner at commit (deferred constraint trigger), even though the inserting runtime role cannot see the new row", async () => {
+    const a = await rawAdult(app, "noowner@exemple.test");
+    // With a valid context the insert passes the policy; the 0004 SECURITY DEFINER trigger
+    // (teka_authz) still sees the ownerless household at commit and refuses it. With the
+    // 0001 SECURITY INVOKER version this would pass vacuously under RLS.
+    expect(await failsWith(app, a, "insert into household (created_by_user_id) values ($1)", [a.userId])).toBe("23514");
+    expect(await failsWith(app, null, "insert into household (created_by_user_id) values ($1)", [a.userId])).toBe("42501");
+    const none = await fixture.query("select count(*)::int as n from household where created_by_user_id = $1", [a.userId]);
     expect(none.rows[0]).toEqual({ n: 0 });
   });
 
-  it("refuses ending the only owner membership (checked by the owner role, which can update)", async () => {
-    const a = await newUser(app, "endowner@exemple.test");
-    await app.query("begin");
-    const h = await app.query<{ id: string }>("insert into household (created_by_user_id) values ($1) returning id", [a]);
-    await app.query("insert into household_membership (household_id, user_id, role) values ($1, $2, 'owner')", [h.rows[0]!.id, a]);
-    await app.query("commit");
-    expect(await fails(owner, "update household_membership set status = 'left', ended_at = now() where household_id = $1", [h.rows[0]!.id])).toBe("23514");
-    expect(await fails(owner, "delete from household_membership where household_id = $1", [h.rows[0]!.id])).toBe("23514");
-    expect(await fails(owner, "update household_membership set household_id = gen_random_uuid() where household_id = $1", [h.rows[0]!.id])).toBe("23514");
+  it("refuses ending the only owner membership (trigger checks; the owner role no longer sees household rows)", async () => {
+    const { hid } = await ownedHousehold("endowner");
+    // FORCE RLS: the table owner has no policy, so its statements touch 0 rows.
+    expect((await owner.query("update household_membership set status = 'left', ended_at = now() where household_id = $1", [hid])).rowCount).toBe(0);
+    expect((await owner.query("select count(*)::int as n from household where id = $1", [hid])).rows[0]).toEqual({ n: 0 });
+    // The invariant triggers themselves (PRIVILEGED FIXTURE reaches the rows).
+    expect(await failsWith(fixture, null, "update household_membership set status = 'left', ended_at = now() where household_id = $1", [hid])).toBe("23514");
+    expect(await failsWith(fixture, null, "delete from household_membership where household_id = $1", [hid])).toBe("23514");
+    expect(await failsWith(fixture, null, "update household_membership set household_id = gen_random_uuid() where household_id = $1", [hid])).toBe("23514");
     // A purge that deletes the household row itself is consistent.
-    await owner.query("delete from household where id = $1", [h.rows[0]!.id]);
+    await fixture.query("delete from household where id = $1", [hid]);
   });
 
-  it("runtime role cannot update or delete households and memberships in Phase 3A", async () => {
+  it("runtime role cannot update or delete households and memberships (Phase 3A, still true in 3B.1)", async () => {
     expect(await fails(app, "update household set display_name = 'x'")).toBe("42501");
     expect(await fails(app, "delete from household_membership")).toBe("42501");
   });
 
   it("checks household names and status consistency", async () => {
-    const a = await newUser(app, "names@exemple.test");
-    expect(await fails(app, "insert into household (created_by_user_id, display_name) values ($1, $2)", [a, "x".repeat(41)])).toBe("23514");
-    expect(await fails(app, "insert into household (created_by_user_id, display_name) values ($1, ' padded ')", [a])).toBe("23514");
-    expect(await fails(app, "insert into household (created_by_user_id, status) values ($1, 'deletion_scheduled')", [a])).toBe("23514");
+    const a = await rawAdult(app, "names@exemple.test");
+    expect(await failsWith(app, a, "insert into household (created_by_user_id, display_name) values ($1, $2)", [a.userId, "x".repeat(41)])).toBe("23514");
+    expect(await failsWith(app, a, "insert into household (created_by_user_id, display_name) values ($1, ' padded ')", [a.userId])).toBe("23514");
+    // The CHECK itself (PRIVILEGED FIXTURE), and the runtime role is refused earlier by the
+    // creator policy (a new household is always active).
+    expect(await failsWith(fixture, null, "insert into household (created_by_user_id, status) values ($1, 'deletion_scheduled')", [a.userId])).toBe("23514");
+    expect(await failsWith(app, a, "insert into household (created_by_user_id, status) values ($1, 'deletion_scheduled')", [a.userId])).toBe("42501");
   });
 });
 

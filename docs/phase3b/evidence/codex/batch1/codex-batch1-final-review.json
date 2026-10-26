@@ -1,0 +1,31 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-26T10:24:39.668971+00:00",
+  "verdict": "BATCH_3B1_PASS_TO_PROCEED_3B2",
+  "source_digest": "4642e039f9c8d281db0c3fb09d1b95efacd3ee448dc94c4c17f5827ffd461673",
+  "evidence": [
+    "codex-batch1-fix/codex-independent-suite.json",
+    "codex-mutation-revocation-fixed-probe.json",
+    "codex-batch1-fix-sql-catalog.json",
+    "codex-3a-preservation-batch1-fix-comparison.json",
+    "codex-batch1-browser-review.json"
+  ],
+  "counts": {
+    "unit": 190,
+    "integration": 202,
+    "e2e": 33,
+    "skipped": 0,
+    "flaky": 0
+  },
+  "closed": [
+    "B1-MUTATION-REVOCATION-01",
+    "FAMILY-RESOURCE-FALLBACK (unit/source invariant only)",
+    "UI-TECHNICAL-HEADER",
+    "UI-YEAR-LABEL"
+  ],
+  "carry_forward": [
+    "DISPLAY-ALIGN-PERSISTENCE mandatory fix+multiHH actual browser/runtime test batch2",
+    "Full Phase3B account/MFA/final regression/remoteCI/report still required"
+  ],
+  "not_owner_acceptance": true
+}

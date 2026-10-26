@@ -9,10 +9,12 @@ import { ErrorSummary, fieldError, type FormError } from "@/components/ui/ErrorS
 import { PasswordField, TextField } from "@/components/ui/Field";
 import { Notice } from "@/components/ui/Notice";
 import { messageFor, NETWORK_ERROR } from "@/shared/i18n/fr";
+import { RETURN_SUITES, type ReturnSuite } from "@/shared/links";
 
 export type LoginNotice = { tone: "ochre" | "danger"; text: string } | null;
 
-export function LoginForm({ notice }: { notice: LoginNotice }) {
+/** `suite`: a fixed, allow-listed return target (never a URL from the request). */
+export function LoginForm({ notice, suite = null }: { notice: LoginNotice; suite?: ReturnSuite | null }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [errors, setErrors] = useState<FormError[]>([]);
@@ -38,7 +40,7 @@ export function LoginForm({ notice }: { notice: LoginNotice }) {
     if (r.ok) {
       setPassword("");
       // Full navigation: the server resolves the session and the household again.
-      window.location.assign("/app");
+      window.location.assign(suite ? RETURN_SUITES[suite] : "/app");
       return;
     }
     setBusy(false);
@@ -111,7 +113,7 @@ export function LoginForm({ notice }: { notice: LoginNotice }) {
         </form>
       </div>
       <p className="small form-foot">
-        Pas encore de compte ? <Link href="/inscription">Créer un compte parent</Link>
+        Pas encore de compte ? <Link href={suite ? `/inscription?suite=${suite}` : "/inscription"}>Créer un compte parent</Link>
       </p>
     </div>
   );

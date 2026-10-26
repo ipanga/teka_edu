@@ -1,0 +1,314 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-26T17:00:05.095379+00:00",
+  "status": "PASS",
+  "scope": "Actual local3BdevelopmentPG17 catalog and restricted runtime statements; UI-onlycorrection active, SQL0000-0006frozen",
+  "runtime": {
+    "runtime": "teka_app",
+    "context_null": true,
+    "visible_children": 0,
+    "visible_invitations": 0,
+    "token_hash_select": false,
+    "helper_membership": false
+  },
+  "forced_tables": [
+    {
+      "table": "child_enrollment",
+      "owner": "teka_migrator",
+      "rls": true,
+      "force": true,
+      "truncate": false
+    },
+    {
+      "table": "child_grant",
+      "owner": "teka_migrator",
+      "rls": true,
+      "force": true,
+      "truncate": false
+    },
+    {
+      "table": "child_profile",
+      "owner": "teka_migrator",
+      "rls": true,
+      "force": true,
+      "truncate": false
+    },
+    {
+      "table": "household",
+      "owner": "teka_migrator",
+      "rls": true,
+      "force": true,
+      "truncate": false
+    },
+    {
+      "table": "household_invitation",
+      "owner": "teka_migrator",
+      "rls": true,
+      "force": true,
+      "truncate": false
+    },
+    {
+      "table": "household_membership",
+      "owner": "teka_migrator",
+      "rls": true,
+      "force": true,
+      "truncate": false
+    },
+    {
+      "table": "idempotency_record",
+      "owner": "teka_migrator",
+      "rls": true,
+      "force": true,
+      "truncate": false
+    },
+    {
+      "table": "invitation_child_grant",
+      "owner": "teka_migrator",
+      "rls": true,
+      "force": true,
+      "truncate": false
+    }
+  ],
+  "security_definers": [
+    {
+      "function": "teka_ctx_email",
+      "owner": "teka_authz",
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "public_execute": false,
+      "app_execute": false
+    },
+    {
+      "function": "teka_ctx_invitation_hash",
+      "owner": "teka_authz",
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "public_execute": false,
+      "app_execute": false
+    },
+    {
+      "function": "teka_ctx_user",
+      "owner": "teka_authz",
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "public_execute": false,
+      "app_execute": true
+    },
+    {
+      "function": "teka_enrollment_requires_active_child",
+      "owner": "teka_authz",
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "public_execute": false,
+      "app_execute": false
+    },
+    {
+      "function": "teka_household_requires_owner",
+      "owner": "teka_authz",
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "public_execute": false,
+      "app_execute": false
+    },
+    {
+      "function": "teka_invitation_accept_exact",
+      "owner": "teka_authz",
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "public_execute": false,
+      "app_execute": false
+    },
+    {
+      "function": "teka_invitation_lookup",
+      "owner": "teka_authz",
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "public_execute": false,
+      "app_execute": true
+    },
+    {
+      "function": "teka_invitation_preview",
+      "owner": "teka_authz",
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "public_execute": false,
+      "app_execute": true
+    },
+    {
+      "function": "teka_rls_can_read_child",
+      "owner": "teka_authz",
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "public_execute": false,
+      "app_execute": true
+    },
+    {
+      "function": "teka_rls_can_record_child",
+      "owner": "teka_authz",
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "public_execute": false,
+      "app_execute": true
+    },
+    {
+      "function": "teka_rls_household_is_bootstrappable",
+      "owner": "teka_authz",
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "public_execute": false,
+      "app_execute": true
+    },
+    {
+      "function": "teka_rls_invitation_acceptable",
+      "owner": "teka_authz",
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "public_execute": false,
+      "app_execute": true
+    },
+    {
+      "function": "teka_rls_invitation_grant_fillable",
+      "owner": "teka_authz",
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "public_execute": false,
+      "app_execute": true
+    },
+    {
+      "function": "teka_rls_invitation_grant_matches",
+      "owner": "teka_authz",
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "public_execute": false,
+      "app_execute": true
+    },
+    {
+      "function": "teka_rls_invitation_is_mine",
+      "owner": "teka_authz",
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "public_execute": false,
+      "app_execute": true
+    },
+    {
+      "function": "teka_rls_invitation_membership_matches",
+      "owner": "teka_authz",
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "public_execute": false,
+      "app_execute": true
+    },
+    {
+      "function": "teka_rls_is_active_member",
+      "owner": "teka_authz",
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "public_execute": false,
+      "app_execute": true
+    },
+    {
+      "function": "teka_rls_is_my_active_membership",
+      "owner": "teka_authz",
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "public_execute": false,
+      "app_execute": true
+    },
+    {
+      "function": "teka_rls_is_owner",
+      "owner": "teka_authz",
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "public_execute": false,
+      "app_execute": true
+    },
+    {
+      "function": "teka_rls_owner_can_grant",
+      "owner": "teka_authz",
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "public_execute": false,
+      "app_execute": true
+    }
+  ],
+  "direct_sql_negatives": [
+    {
+      "case": "token_hash_column",
+      "rejected": true,
+      "exit_code": 3
+    },
+    {
+      "case": "internal_email_helper",
+      "rejected": true,
+      "exit_code": 3
+    },
+    {
+      "case": "internal_token_helper",
+      "rejected": true,
+      "exit_code": 3
+    },
+    {
+      "case": "helper_role_escalation",
+      "rejected": true,
+      "exit_code": 3
+    }
+  ],
+  "applied_migrations": [
+    {
+      "tag": "0000_foundation_schema",
+      "sha256": "f81434e452b1c1f17df12b2d8bd2cb27ae119a13d3bd09086939a0eb7f467498",
+      "applied_matches_source": true
+    },
+    {
+      "tag": "0001_security_invariants_and_grants",
+      "sha256": "c9db79bbfe8b87d7a5929018363f990cdde5f2432c1f92affefbe1a7eb41502e",
+      "applied_matches_source": true
+    },
+    {
+      "tag": "0002_auth_id_defaults_and_insert_guard",
+      "sha256": "c212bcfaf24de47be997207a95ef2aba3ab690c15ecc331ccf9fff16d4494c32",
+      "applied_matches_source": true
+    },
+    {
+      "tag": "0003_children_enrollments_grants",
+      "sha256": "3b6902fca4a88afa929b6dc3a464528862bc5385b9c2ba3c91579525e29b026d",
+      "applied_matches_source": true
+    },
+    {
+      "tag": "0004_rls_context_and_policies",
+      "sha256": "704c844b11054f7ca8b8e1202b17ffd73a58c7dcd98360e744ef4b77cf05cd46",
+      "applied_matches_source": true
+    },
+    {
+      "tag": "0005_invitations_and_membership_links",
+      "sha256": "e136ae38fc43a856cb5df4cb1940195902d16db1e93b9b4fb3de7eead121fcc1",
+      "applied_matches_source": true
+    },
+    {
+      "tag": "0006_invitation_rls_context_and_grants",
+      "sha256": "cb74e159e7d335101deb45f6615390e1585514e161dec75fd7dd31f768187037",
+      "applied_matches_source": true
+    }
+  ],
+  "no_application_data_or_secret_values_saved": true
+}

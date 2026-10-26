@@ -1,0 +1,50 @@
+[
+  {
+    "centerErrorX": 0,
+    "centerErrorY": 0.00390625,
+    "clientWidth": 322,
+    "dialogHeight": 257.5859375,
+    "dialogWidth": 322,
+    "height": 800,
+    "scrollWidth": 322,
+    "width": 360,
+    "x": 19,
+    "y": 271.203125
+  },
+  {
+    "centerErrorX": 0,
+    "centerErrorY": 0.00390625,
+    "clientWidth": 352,
+    "dialogHeight": 257.5859375,
+    "dialogWidth": 352,
+    "height": 844,
+    "scrollWidth": 352,
+    "width": 390,
+    "x": 19,
+    "y": 293.203125
+  },
+  {
+    "centerErrorX": 0,
+    "centerErrorY": 0.00390625,
+    "clientWidth": 520,
+    "dialogHeight": 207.9921875,
+    "dialogWidth": 520,
+    "height": 1024,
+    "scrollWidth": 520,
+    "width": 768,
+    "x": 124,
+    "y": 408
+  },
+  {
+    "centerErrorX": 0,
+    "centerErrorY": 0.00390625,
+    "clientWidth": 520,
+    "dialogHeight": 207.9921875,
+    "dialogWidth": 520,
+    "height": 900,
+    "scrollWidth": 520,
+    "width": 1440,
+    "x": 460,
+    "y": 346
+  }
+]

@@ -1,35 +1,90 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { AppShell } from "@/components/shell/AppShell";
+import { ChildCards } from "@/components/children/ChildCards";
+import { AppShell, householdLabel } from "@/components/shell/AppShell";
 import { Icon } from "@/components/ui/Icon";
+import { Notice } from "@/components/ui/Notice";
+import { hasSameLevelSiblings, toCard } from "@/server/pages/children";
 import { loadFamilyContext } from "@/server/pages/family";
+import { listChildren } from "@/server/services/children";
+import { familyHref } from "@/shared/links";
 
 export const metadata: Metadata = { title: "Mes enfants" };
 
-export default async function ChildrenPage() {
-  const { actor, household } = await loadFamilyContext();
+export default async function ChildrenPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const { actor, household, households, data } = await loadFamilyContext((a, tx, d) => listChildren(tx, a, d.displayed.id), undefined, { searchParams: await searchParams });
+  const owner = household.myRole === "owner";
+  const all = data?.children ?? [];
+  const active = all.filter((c) => c.archivedAt === null);
+  const archivedCount = all.length - active.length;
+  const hid = household.id;
   return (
-    <AppShell current="enfants" email={actor.email} householdName={household.displayName}>
+    <AppShell current="enfants" email={actor.email} household={household} households={households}>
       <div className="page-head">
         <p className="eyebrow">
           <Icon name="home" />
-          {household.displayName ?? "Mon foyer"}
+          {householdLabel(household)}
         </p>
         <h1>Mes enfants</h1>
-      </div>
-      <section className="empty" aria-labelledby="empty-title">
-        <span className="empty-icon">
-          <Icon name="users" />
-        </span>
-        <h2 id="empty-title">Aucun profil d’enfant pour l’instant</h2>
-        <p>
-          L’ajout des profils d’enfants, les séances et le suivi de chaque enfant arrivent dans une prochaine version de Teka Edu. Votre
-          foyer est prêt à les accueillir.
+        <p className="lede">
+          {owner ? "Les profils de votre foyer. Un enfant n’a pas de compte : c’est vous qui gérez son profil." : "Les profils qui vous ont été confiés dans ce foyer."}
         </p>
-        <Link className="btn btn-secondary" href="/app/foyer">
-          Voir mon foyer
-        </Link>
-      </section>
+      </div>
+      <div className="stack-lg">
+        {owner || archivedCount > 0 ? (
+          <div className="row">
+            {owner ? (
+              <Link className="btn btn-primary" href={familyHref("/app/enfants/ajouter", hid)}>
+                <Icon name="plus" />
+                Ajouter un enfant
+              </Link>
+            ) : null}
+            {owner ? (
+              <Link className="btn btn-secondary" href={familyHref("/app/foyer", hid)}>
+                <Icon name="users" />
+                Adultes et invitations
+              </Link>
+            ) : null}
+            {archivedCount > 0 ? (
+              <Link className="btn btn-secondary" href={familyHref("/app/enfants/archives", hid)}>
+                <Icon name="archive" />
+                Profils archivés ({archivedCount})
+              </Link>
+            ) : null}
+          </div>
+        ) : null}
+        {active.length > 0 ? (
+          <ChildCards cards={active.map(toCard)} canManage={owner} householdId={hid} />
+        ) : (
+          <section className="empty" aria-labelledby="empty-title">
+            <span className="empty-icon">
+              <Icon name="users" />
+            </span>
+            <h2 id="empty-title">{owner ? "Aucun profil d’enfant pour l’instant" : "Aucun profil ne vous a été confié"}</h2>
+            <p>
+              {owner
+                ? "Ajoutez le profil d’un enfant pour commencer : un prénom d’usage, son niveau et, si vous le souhaitez, une date de début."
+                : "Le propriétaire du foyer choisit les profils que vous pouvez voir. Aucun ne vous a encore été confié dans ce foyer."}
+            </p>
+            {owner ? (
+              <Link className="btn btn-primary" href={familyHref("/app/enfants/ajouter", hid)}>
+                Ajouter un enfant
+              </Link>
+            ) : null}
+          </section>
+        )}
+        {hasSameLevelSiblings(active) ? (
+          <Notice tone="sage" icon="users" role="note">
+            <p>
+              <strong>Deux enfants dans la même classe ?</strong> Chacun a son propre profil, son historique et, plus tard, ses séances et
+              ses observations. Rien n’est partagé entre leurs profils, et Teka ne les compare jamais.
+            </p>
+          </Notice>
+        ) : null}
+        <Notice tone="sage" role="note">
+          <p>Les séances du jour et le suivi de chaque enfant arrivent dans une prochaine version de Teka Edu : aucun progrès n’est affiché avant.</p>
+        </Notice>
+      </div>
     </AppShell>
   );
 }

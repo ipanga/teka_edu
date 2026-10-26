@@ -68,6 +68,9 @@ export default async function VerificationPage({ searchParams }: { searchParams:
         }
       >
         <p>Merci. Votre compte est actif. Connectez-vous, puis créez l’espace de votre famille.</p>
+        <p className="small">
+          Vous avez reçu une invitation à rejoindre un foyer ? <Link href="/connexion?suite=invitation">Connectez-vous pour l’ouvrir</Link>.
+        </p>
       </StateCard>
     );
   }

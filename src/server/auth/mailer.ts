@@ -10,6 +10,12 @@ export type Mailer = {
   sendVerification(to: string, url: string): Promise<void>;
   sendPasswordReset(to: string, url: string): Promise<void>;
   sendPasswordChanged(to: string): Promise<void>;
+  /**
+   * Phase 3B.2 caregiver invitation. The link carries the token in its FRAGMENT. The
+   * message names no child, no household label and no inviter address: a mistyped or
+   * intercepted address learns nothing about the family.
+   */
+  sendInvitation(to: string, url: string): Promise<void>;
 };
 
 type MailerConfig = { host: string; port: number; from: string; appOrigin: string };
@@ -94,6 +100,22 @@ export function createMailer(cfg: MailerConfig): Mailer {
           "Le mot de passe de votre compte Teka Edu vient d’être modifié. Toutes vos sessions ont été fermées.",
           "Si vous n’êtes pas à l’origine de ce changement, demandez immédiatement un nouveau lien de réinitialisation.",
         ]),
+      );
+    },
+    async sendInvitation(to, url) {
+      assertLink(url);
+      await send(
+        to,
+        "Invitation à rejoindre un foyer sur Teka Edu",
+        layout(
+          "Vous êtes invité·e à rejoindre un foyer",
+          [
+            "Un adulte vous invite à rejoindre son foyer sur Teka Edu, avec votre propre compte.",
+            "Pour voir ce qui vous est proposé et répondre, ouvrez le lien puis connectez-vous (ou créez un compte) avec cette adresse e-mail, confirmée. Aucun détail n’est affiché avant.",
+            "Ce lien est valable 7 jours et ne sert qu’à cette adresse. Si vous ne connaissez pas l’expéditeur, ignorez ce message.",
+          ],
+          { label: "Ouvrir l’invitation", url },
+        ),
       );
     },
   };

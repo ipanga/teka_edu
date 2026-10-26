@@ -49,8 +49,9 @@ export async function findRecord(tx: Tx, s: Scope): Promise<{ fingerprint: strin
   return { fingerprint: row.requestFingerprint, response: { status: row.responseStatus, body: row.responseBody } };
 }
 
-export async function storeRecord(tx: Tx, s: Scope, fp: string, response: StoredResponse): Promise<void> {
-  await tx.insert(idempotencyRecord).values({
+/** Stores the response of a completed creation; returns the number of rows written (1). */
+export async function storeRecord(tx: Tx, s: Scope, fp: string, response: StoredResponse): Promise<number> {
+  const r = await tx.insert(idempotencyRecord).values({
     actorUserId: s.actorUserId,
     householdId: s.householdId,
     operation: s.operation,
@@ -62,4 +63,5 @@ export async function storeRecord(tx: Tx, s: Scope, fp: string, response: Stored
     // Database clock for both created_at and expires_at (the CHECK compares them).
     expiresAt: sql`now() + make_interval(secs => ${IDEMPOTENCY_TTL_MS / 1000})`,
   });
+  return r.rowCount ?? 0;
 }

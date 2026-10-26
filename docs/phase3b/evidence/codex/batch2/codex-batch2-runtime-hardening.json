@@ -1,0 +1,60 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-26T17:01:13.100177+00:00",
+  "status": "PASS",
+  "scope": "ActualpublishedBappcontainerread-onlymetadata andruntimefilesystem/envNAMESonly; no envvaluesreadorprinted, noOSvulnerabilityscanclaim",
+  "checks": {
+    "nonroot": true,
+    "read_only_root": true,
+    "drop_all_capabilities": true,
+    "no_new_privileges": true,
+    "no_admin_migrator_env": true,
+    "no_env_or_build_tools_files": true,
+    "healthy": true
+  },
+  "container": {
+    "container": "62e16a7a2a58c9e030180bb52edc3e30c03be69ea7a96d93af71d35d0d36d7ff",
+    "image": "sha256:c035db96b816f3fbe61336a6af34c5972ab30be14d7743ace45bd1d0b20e83d6",
+    "readonly_rootfs": true,
+    "cap_drop": [
+      "ALL"
+    ],
+    "security_options": [
+      "no-new-privileges:true"
+    ],
+    "configured_user": "node",
+    "health": "healthy"
+  },
+  "runtime": {
+    "uid": 1000,
+    "environmentNames": [
+      "APP_ORIGIN",
+      "BETTER_AUTH_SECRET",
+      "BETTER_AUTH_TELEMETRY",
+      "DATABASE_URL",
+      "HOME",
+      "HOSTNAME",
+      "MAIL_FROM",
+      "NEXT_TELEMETRY_DISABLED",
+      "NODE_ENV",
+      "NODE_VERSION",
+      "NPM_CONFIG_AUDIT",
+      "NPM_CONFIG_FUND",
+      "NPM_CONFIG_UPDATE_NOTIFIER",
+      "PATH",
+      "PORT",
+      "SMTP_HOST",
+      "SMTP_PORT",
+      "TEKA_ENV",
+      "YARN_VERSION"
+    ],
+    "forbiddenAdminMigratorEnv": [],
+    "files": {
+      ".env": false,
+      ".env.phase3b": false,
+      "node_modules/esbuild": false,
+      "node_modules/drizzle-kit": false,
+      "node_modules/typescript": false
+    }
+  }
+}

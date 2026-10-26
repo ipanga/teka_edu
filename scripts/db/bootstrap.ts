@@ -11,7 +11,7 @@ async function main(): Promise<void> {
   if (!adminUrl) throw new Error("DATABASE_ADMIN_URL is required");
   await ensureRoles(adminUrl, readRolePasswords());
   const { created } = await ensureDatabase(adminUrl, dbName);
-  console.info(`[bootstrap] roles teka_migrator/teka_app asserted; database ${dbName} ${created ? "created" : "already present"}`);
+  console.info(`[bootstrap] roles teka_migrator/teka_app/teka_authz asserted; database ${dbName} ${created ? "created" : "already present"}`);
 }
 
 main().catch((e: unknown) => {

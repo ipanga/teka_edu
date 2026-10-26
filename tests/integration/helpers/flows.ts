@@ -1,6 +1,7 @@
 import { sql } from "drizzle-orm";
 import { expect } from "vitest";
 import { resolveActor, type Actor } from "@/server/actor/actor";
+import { withRequestContext, type ContextTx } from "@/server/db/context";
 import { cookieJar, GOOD_PASSWORD, ORIGIN, type Harness } from "./auth-harness";
 
 /** Path + query of an e-mailed link (always same-origin). */
@@ -38,6 +39,14 @@ export async function verifiedAdult(h: Harness, email: string, password = GOOD_P
   const actor = await actorFor(h, cookie);
   if (!actor) throw new Error("expected an actor");
   return { cookie, actor };
+}
+
+/**
+ * Runs a household-zone service exactly as a request does: one transaction with the real
+ * request context of the actor's session (src/server/db/context.ts), as teka_app.
+ */
+export function inCtx<T>(h: Harness, actor: Pick<Actor, "sessionId" | "userId">, fn: (tx: ContextTx) => Promise<T>): Promise<T> {
+  return withRequestContext(h.db, { sessionId: actor.sessionId, userId: actor.userId }, fn);
 }
 
 export async function actorFor(h: Harness, cookie: string): Promise<Actor | null> {

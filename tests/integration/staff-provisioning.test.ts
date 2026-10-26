@@ -6,11 +6,12 @@ import { randomUUID } from "node:crypto";
 import { eq, sql } from "drizzle-orm";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { decideStaffArea } from "@/server/authz/policy";
+import { SESSION_COOKIE } from "@/server/config/cookies";
 import { auditEvent, authSession, household, householdMembership, staffRoleGrant } from "@/server/db/schema";
 import { createInitialHousehold } from "@/server/services/households";
 import { provisionStaff, ProvisionRefused } from "../../scripts/operator/provision-lib";
 import { createHarness, GOOD_PASSWORD, uniqueEmail, type Harness } from "./helpers/auth-harness";
-import { resetRateLimits, resolutionFor, signIn, signUp, verifiedAdult } from "./helpers/flows";
+import { inCtx, resetRateLimits, resolutionFor, signIn, signUp, verifiedAdult } from "./helpers/flows";
 import { createTestDb, type TestDb } from "./helpers/test-db";
 
 let t: TestDb;
@@ -96,17 +97,18 @@ describe("staff access is disabled in Phase 3A (no MFA yet)", () => {
     const { res } = await signIn(h, email, GOOD_PASSWORD);
     expect(res.status).toBe(403);
     expect(((await res.json()) as { code: string }).code).toBe("staff_access_disabled");
-    expect(res.headers.getSetCookie().some((c) => c.startsWith("teka.session_token=") && !/Max-Age=0/i.test(c))).toBe(false);
+    expect(res.headers.getSetCookie().some((c) => c.startsWith(`${SESSION_COOKIE}=`) && !/Max-Age=0/i.test(c))).toBe(false);
   });
 
   it("a stale actor cannot create a family workspace after its staff grant and session revocation committed", async () => {
     const email = uniqueEmail("staff.hh");
     const { actor } = await verifiedAdult(h, email); // resolved BEFORE the grant
     await provisionStaff({ ...base(email), execute: true, confirm: email });
-    const r = await createInitialHousehold(h.db, actor, { displayName: "Trop tard" }, randomUUID(), "stale");
+    const r = await inCtx(h, actor, (tx) => createInitialHousehold(tx, actor, { displayName: "Trop tard" }, randomUUID(), "stale"));
     expect(r).toEqual({ kind: "denied", code: "unauthenticated" }); // its session row was deleted with the grant
-    const owner = t.migratorHandle();
-    expect(await owner.db.select().from(household).where(eq(household.createdByUserId, actor.userId))).toHaveLength(0);
+    // PRIVILEGED FIXTURE READ (ground truth): FORCE RLS hides household rows from the owner role.
+    const fx = t.fixtureHandle();
+    expect(await fx.db.select().from(household).where(eq(household.createdByUserId, actor.userId))).toHaveLength(0);
   });
 
   it("a stale actor whose session survived a directly inserted grant is refused inside the transaction too", async () => {
@@ -114,10 +116,12 @@ describe("staff access is disabled in Phase 3A (no MFA yet)", () => {
     const { actor } = await verifiedAdult(h, email);
     const owner = t.migratorHandle();
     await owner.db.insert(staffRoleGrant).values({ userId: actor.userId, role: "superadmin", grantedByOperator: "test", reason: "stale actor test" });
-    const r = await createInitialHousehold(h.db, actor, { displayName: "Trop tard" }, randomUUID(), "stale2");
+    const r = await inCtx(h, actor, (tx) => createInitialHousehold(tx, actor, { displayName: "Trop tard" }, randomUUID(), "stale2"));
     expect(r).toEqual({ kind: "denied", code: "staff_access_disabled" });
-    expect(await owner.db.select().from(household).where(eq(household.createdByUserId, actor.userId))).toHaveLength(0);
-    expect(await owner.db.select().from(householdMembership).where(eq(householdMembership.userId, actor.userId))).toHaveLength(0);
+    // PRIVILEGED FIXTURE READS (ground truth): FORCE RLS hides household rows from the owner role.
+    const fx = t.fixtureHandle();
+    expect(await fx.db.select().from(household).where(eq(household.createdByUserId, actor.userId))).toHaveLength(0);
+    expect(await fx.db.select().from(householdMembership).where(eq(householdMembership.userId, actor.userId))).toHaveLength(0);
   });
 
   it("a session that existed before a grant is refused by the actor gate (family routes too) and the admin area says mfa_required", async () => {

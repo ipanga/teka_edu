@@ -3,12 +3,13 @@ import Link from "next/link";
 import { LoginForm, type LoginNotice } from "@/components/forms/LoginForm";
 import { StateCard } from "@/components/ui/StateCard";
 import { messageFor } from "@/shared/i18n/fr";
+import { returnSuite } from "@/shared/links";
 
 export const metadata: Metadata = { title: "Se connecter" };
 
 const NOTICES: Record<string, LoginNotice> = {
   "connexion-requise": { tone: "ochre", text: "Connectez-vous pour accéder à cet espace." },
-  "session-expiree": { tone: "ochre", text: "Votre session a expiré. Reconnectez-vous pour continuer ; ce que vous aviez enregistré est conservé." },
+  "session-expiree": { tone: "ochre", text: "Votre session a expiré. Reconnectez-vous pour continuer ; ce que vous aviez enregistré est conservé." },
   "mot-de-passe-modifie": { tone: "ochre", text: "Votre mot de passe a été modifié et toutes vos sessions ont été fermées. Connectez-vous avec le nouveau mot de passe." },
   "non-verifie": { tone: "ochre", text: messageFor("email_unverified") },
   suspendu: { tone: "danger", text: messageFor("account_suspended") },
@@ -18,6 +19,8 @@ const NOTICES: Record<string, LoginNotice> = {
 export default async function LoginPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const sp = await searchParams;
   const etat = typeof sp.etat === "string" ? sp.etat : "";
+  // Fixed allowlist (src/shared/links.ts): only "invitation" is honoured.
+  const suite = returnSuite(sp.suite);
   if (etat === "deconnecte") {
     return (
       <StateCard
@@ -38,5 +41,8 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
       </StateCard>
     );
   }
-  return <LoginForm notice={NOTICES[etat] ?? null} />;
+  const notice: LoginNotice =
+    NOTICES[etat] ??
+    (suite === "invitation" ? { tone: "ochre", text: "Connectez-vous avec l’adresse e-mail qui a reçu l’invitation : vous reviendrez ensuite à l’invitation." } : null);
+  return <LoginForm notice={notice} suite={suite} />;
 }

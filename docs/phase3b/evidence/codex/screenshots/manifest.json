@@ -1,0 +1,178 @@
+[
+  {
+    "label": "household-owner",
+    "width": 360,
+    "height": 800,
+    "path": "/private/tmp/teka-phase3b-audit/browser-batch2/household-owner-360.png",
+    "at": "2026-10-26T16:20:24.624Z",
+    "sha256": "5366c04b95aa6147fb98193cfa32ae6db3037ac4e69476bf4fac55f449d94117",
+    "page": "http://localhost:3001/app/foyer?foyer=a4649cb3-b91b-4d92-9ddb-da6deeaf278d"
+  },
+  {
+    "label": "household-owner",
+    "width": 390,
+    "height": 844,
+    "path": "/private/tmp/teka-phase3b-audit/browser-batch2/household-owner-390.png",
+    "at": "2026-10-26T16:20:25.935Z",
+    "sha256": "9206c6ac29c3cf4baaacd97220d1becee2a6664cd7be98f88a905dca6709dce4",
+    "page": "http://localhost:3001/app/foyer?foyer=a4649cb3-b91b-4d92-9ddb-da6deeaf278d"
+  },
+  {
+    "label": "household-owner",
+    "width": 768,
+    "height": 1024,
+    "path": "/private/tmp/teka-phase3b-audit/browser-batch2/household-owner-768.png",
+    "at": "2026-10-26T16:20:37.020Z",
+    "sha256": "e086c068407b0f3ad6a6044f18880c81a00c66963c1941d2bc42fc0d4a04d6cb",
+    "page": "http://localhost:3001/app/foyer?foyer=a4649cb3-b91b-4d92-9ddb-da6deeaf278d"
+  },
+  {
+    "label": "household-owner",
+    "width": 1440,
+    "height": 900,
+    "path": "/private/tmp/teka-phase3b-audit/browser-batch2/household-owner-1440.png",
+    "at": "2026-10-26T16:20:38.266Z",
+    "sha256": "ba1907804133a260842c9b56123bdb58fa6c5d863d3d2afbf56b0ab4d5397b2f",
+    "page": "http://localhost:3001/app/foyer?foyer=a4649cb3-b91b-4d92-9ddb-da6deeaf278d"
+  },
+  {
+    "label": "grants-dialog",
+    "width": 360,
+    "height": 800,
+    "path": "/private/tmp/teka-phase3b-audit/browser-batch2/grants-dialog-360.png",
+    "fullPage": false,
+    "at": "2026-10-26T16:21:29.216Z",
+    "sha256": "e2df753e724e6c996b7ba6f397c8855d94ba48a82bf76a21e3e076cb6373868e",
+    "page": "http://localhost:3001/app/foyer?foyer=a4649cb3-b91b-4d92-9ddb-da6deeaf278d"
+  },
+  {
+    "label": "grants-dialog",
+    "width": 390,
+    "height": 844,
+    "path": "/private/tmp/teka-phase3b-audit/browser-batch2/grants-dialog-390.png",
+    "fullPage": false,
+    "at": "2026-10-26T16:21:29.320Z",
+    "sha256": "5d04852828c237033b12f150f9683dcef98cf77be6a00253f3a1bb8060e9b693",
+    "page": "http://localhost:3001/app/foyer?foyer=a4649cb3-b91b-4d92-9ddb-da6deeaf278d"
+  },
+  {
+    "label": "grants-dialog",
+    "width": 768,
+    "height": 1024,
+    "path": "/private/tmp/teka-phase3b-audit/browser-batch2/grants-dialog-768.png",
+    "fullPage": false,
+    "at": "2026-10-26T16:21:41.425Z",
+    "sha256": "68bd23bb1fb467f1a5b57c3aa584fdcc9dba786ce5c67b103faa8abe9dee6900",
+    "page": "http://localhost:3001/app/foyer?foyer=a4649cb3-b91b-4d92-9ddb-da6deeaf278d"
+  },
+  {
+    "label": "grants-dialog",
+    "width": 1440,
+    "height": 900,
+    "path": "/private/tmp/teka-phase3b-audit/browser-batch2/grants-dialog-1440.png",
+    "fullPage": false,
+    "at": "2026-10-26T16:21:41.651Z",
+    "sha256": "31ad085f220d6b7bc10616dffb4ef2339d105142e637893c0136e33c2a50617c",
+    "page": "http://localhost:3001/app/foyer?foyer=a4649cb3-b91b-4d92-9ddb-da6deeaf278d"
+  },
+  {
+    "label": "invitation-validation",
+    "width": 390,
+    "height": 844,
+    "path": "/private/tmp/teka-phase3b-audit/browser-batch2/invitation-validation-390.png",
+    "fullPage": false,
+    "at": "2026-10-26T16:22:36.542Z",
+    "sha256": "002475555272f744ce9d025ed817c74cc6a3f2b4f080854ea551afbb7b35a094",
+    "page": "http://localhost:3001/app/foyer?foyer=a4649cb3-b91b-4d92-9ddb-da6deeaf278d"
+  },
+  {
+    "label": "invitation-validation-field-focus",
+    "width": 390,
+    "height": 844,
+    "path": "/private/tmp/teka-phase3b-audit/browser-batch2/invitation-validation-field-focus-390.png",
+    "fullPage": false,
+    "at": "2026-10-26T16:22:50.100Z",
+    "sha256": "b83dcc111626be1740274fdeee1fad5c1250875215bb39e96a9e63f41a4b4ee6",
+    "page": "http://localhost:3001/app/foyer?foyer=a4649cb3-b91b-4d92-9ddb-da6deeaf278d"
+  },
+  {
+    "label": "household-caregiver",
+    "width": 360,
+    "height": 800,
+    "path": "/private/tmp/teka-phase3b-audit/browser-batch2/household-caregiver-360.png",
+    "fullPage": true,
+    "at": "2026-10-26T16:25:08.373Z",
+    "sha256": "11e1d1066eddc5fa6cc97ab1b07f87961a2b5453ba8e34f8f3afaae4cf67cf40",
+    "page": "http://localhost:3001/app/foyer?foyer=a8d22a82-7783-42bf-b11a-d3e3fa3ede0d"
+  },
+  {
+    "label": "household-caregiver",
+    "width": 390,
+    "height": 844,
+    "path": "/private/tmp/teka-phase3b-audit/browser-batch2/household-caregiver-390.png",
+    "fullPage": true,
+    "at": "2026-10-26T16:25:09.474Z",
+    "sha256": "120c96757e7ebcffe1f383bd12b41a57c0843371dd7b75c0ed7391d581e0b3b0",
+    "page": "http://localhost:3001/app/foyer?foyer=a8d22a82-7783-42bf-b11a-d3e3fa3ede0d"
+  },
+  {
+    "label": "household-caregiver",
+    "width": 768,
+    "height": 1024,
+    "path": "/private/tmp/teka-phase3b-audit/browser-batch2/household-caregiver-768.png",
+    "fullPage": true,
+    "at": "2026-10-26T16:25:19.867Z",
+    "sha256": "818a74373046d98332c55127d73a1653368de2ff1185aed6848c9a12bbd8c946",
+    "page": "http://localhost:3001/app/foyer?foyer=a8d22a82-7783-42bf-b11a-d3e3fa3ede0d"
+  },
+  {
+    "label": "household-caregiver",
+    "width": 1440,
+    "height": 900,
+    "path": "/private/tmp/teka-phase3b-audit/browser-batch2/household-caregiver-1440.png",
+    "fullPage": true,
+    "at": "2026-10-26T16:25:21.165Z",
+    "sha256": "a40575f8a366d653088ce0923580690534f77a06614264f6d4921b82d60b696a",
+    "page": "http://localhost:3001/app/foyer?foyer=a8d22a82-7783-42bf-b11a-d3e3fa3ede0d"
+  },
+  {
+    "label": "confirmation-centered",
+    "width": 360,
+    "height": 800,
+    "path": "/private/tmp/teka-phase3b-audit/browser-batch2/confirmation-centered-360.png",
+    "fullPage": false,
+    "at": "2026-10-26T16:52:38.745Z",
+    "sha256": "99d5ecc7c21e7b44dc4fff45c9b5316803e987b0083ea6efabee3693b9c61d49",
+    "page": "http://localhost:3001/app/foyer?foyer=a8d22a82-7783-42bf-b11a-d3e3fa3ede0d"
+  },
+  {
+    "label": "confirmation-centered",
+    "width": 390,
+    "height": 844,
+    "path": "/private/tmp/teka-phase3b-audit/browser-batch2/confirmation-centered-390.png",
+    "fullPage": false,
+    "at": "2026-10-26T16:52:38.913Z",
+    "sha256": "6815935e975c0aacc87cfed26e254729284a62974731a96a06a3b3a0cbe59c36",
+    "page": "http://localhost:3001/app/foyer?foyer=a8d22a82-7783-42bf-b11a-d3e3fa3ede0d"
+  },
+  {
+    "label": "confirmation-centered",
+    "width": 768,
+    "height": 1024,
+    "path": "/private/tmp/teka-phase3b-audit/browser-batch2/confirmation-centered-768.png",
+    "fullPage": false,
+    "at": "2026-10-26T16:52:52.138Z",
+    "sha256": "b3928385a707cf74da395fae278735c40e6149c8082fc4a6c31e644b80756d5e",
+    "page": "http://localhost:3001/app/foyer?foyer=a8d22a82-7783-42bf-b11a-d3e3fa3ede0d"
+  },
+  {
+    "label": "confirmation-centered",
+    "width": 1440,
+    "height": 900,
+    "path": "/private/tmp/teka-phase3b-audit/browser-batch2/confirmation-centered-1440.png",
+    "fullPage": false,
+    "at": "2026-10-26T16:52:52.280Z",
+    "sha256": "f68fd635c6ac5759cb1bfd1adb9ce26f8a1fd0a1dbbc88323f5644f7ea6352a0",
+    "page": "http://localhost:3001/app/foyer?foyer=a8d22a82-7783-42bf-b11a-d3e3fa3ede0d"
+  }
+]

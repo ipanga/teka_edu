@@ -22,7 +22,35 @@ const MESSAGES: Partial<Record<ProblemCode, string>> = {
   unauthenticated: "Votre session a expiré. Reconnectez-vous pour continuer.",
   origin_required: "La demande n’a pas pu être vérifiée. Rechargez la page puis réessayez.",
   origin_mismatch: "La demande n’a pas pu être vérifiée. Rechargez la page puis réessayez.",
+  // Phase 3B.1: child profiles.
+  version_conflict:
+    "Ce profil a été modifié entre-temps, par un autre adulte ou dans un autre onglet. Rien n’a été écrasé : rechargez la page pour partir de la version actuelle.",
+  child_archived: "Ce profil est archivé : il est en lecture seule. Restaurez-le d’abord.",
+  child_not_archived: "Ce profil n’est pas archivé.",
+  same_level: "L’enfant est déjà inscrit à ce niveau pour cette année scolaire.",
+  invalid_name: "Ce prénom ne peut pas être utilisé : pas d’adresse e-mail, ni de date ou de numéro (deux chiffres ou plus).",
+  date_outside_year: "Choisissez une date de l’année scolaire 2026-2027, du 1er septembre 2026 au 2 juillet 2027.",
+  forbidden: "Seul le propriétaire du foyer peut faire cette modification.",
+  not_found: "Ce profil n’existe pas ou ne vous est pas accessible.",
+  // Phase 3B.2: invitations, members and caregiver grants.
+  self_invitation: "Vous ne pouvez pas vous inviter vous-même.",
+  already_member: "Cette personne est déjà membre de ce foyer.",
+  invitation_pending: "Une invitation est déjà en attente pour cette adresse. Annulez-la avant d’en envoyer une nouvelle.",
+  invitation_not_pending: "Cette invitation n’est plus en attente : elle a déjà été acceptée, annulée ou elle a expiré. Rechargez la page.",
+  invitation_invalid: "Ce lien d’invitation est incomplet, déjà utilisé ou n’existe pas.",
+  invitation_wrong_account: "Cette invitation ne correspond pas à ce compte.",
+  invitation_expired: "Cette invitation a expiré. Demandez à la personne qui vous a invité·e d’en envoyer une nouvelle.",
+  invitation_revoked: "Cette invitation a été annulée. Aucun accès n’a été accordé.",
+  invitation_used: "Cette invitation a déjà été utilisée.",
+  invitation_grants_stale: "Un profil proposé dans cette invitation n’est plus disponible. Demandez une nouvelle invitation.",
+  last_owner: "Le propriétaire du foyer ne peut pas être retiré, ni quitter le foyer.",
+  not_caregiver: "Les accès se règlent seulement pour un aidant ; le propriétaire voit déjà tous les profils.",
+  member_not_active: "Cette personne ne fait plus partie du foyer. Rechargez la page.",
 };
+
+/** Version conflicts on household members (not child profiles). */
+export const MEMBER_VERSION_CONFLICT =
+  "Les accès de cette personne ont été modifiés entre-temps, dans un autre onglet ou par une autre action. Rien n’a été écrasé : rechargez la page.";
 
 export const NETWORK_ERROR = "Connexion impossible pour le moment. Vérifiez votre réseau puis réessayez ; rien de ce que vous avez saisi n’a été perdu.";
 export const GENERIC_ERROR = "Un problème est survenu. Réessayez dans un instant ; rien de ce que vous avez saisi n’a été perdu.";

@@ -1,0 +1,51 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-26T12:26:35.241Z",
+  "scope": "Actual localHTTP transport fixture exercising exported client helper; no appauthorization/membershipmutation or actualbrowserclaim",
+  "sourceSha256": "3ed3026805abc74e3e621a873e7b6633e55480549ff626e7cce06d4cb5a0cae6",
+  "cases": [
+    {
+      "case": "valid",
+      "status": 200,
+      "reportedSuccess": true,
+      "dataNull": false,
+      "acceptanceOperatorThrows": false
+    },
+    {
+      "case": "no-content",
+      "status": 204,
+      "reportedSuccess": true,
+      "dataNull": true,
+      "acceptanceOperatorThrows": true
+    },
+    {
+      "case": "empty-success",
+      "status": 201,
+      "reportedSuccess": true,
+      "dataNull": true,
+      "acceptanceOperatorThrows": true
+    },
+    {
+      "case": "malformed-success",
+      "status": 201,
+      "reportedSuccess": true,
+      "dataNull": true,
+      "acceptanceOperatorThrows": true
+    },
+    {
+      "case": "null-success",
+      "status": 200,
+      "reportedSuccess": true,
+      "dataNull": true,
+      "acceptanceOperatorThrows": true
+    },
+    {
+      "case": "truncated-success",
+      "status": 201,
+      "reportedSuccess": true,
+      "dataNull": true,
+      "acceptanceOperatorThrows": true
+    }
+  ],
+  "status": "FINDING_REPRODUCED"
+}

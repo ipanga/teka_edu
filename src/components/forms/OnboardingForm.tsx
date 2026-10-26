@@ -103,7 +103,7 @@ export function OnboardingForm() {
         Créer mon foyer
       </Button>
       <p className="small muted">
-        <Icon name="info" /> L’ajout des profils d’enfants arrive dans une prochaine étape.
+        <Icon name="info" /> Vous ajouterez ensuite les profils de vos enfants, depuis « Mes enfants ».
       </p>
     </form>
   );

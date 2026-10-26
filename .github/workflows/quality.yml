@@ -1,6 +1,11 @@
-# Teka Edu - Phase 3A quality workflow. Quality checks ONLY: no deployment, no SSH,
-# no VPS or production secret, no registry push. Ephemeral PostgreSQL 17 and Mailpit
-# services inside the runner; credentials are generated per run and masked.
+# Teka Edu - quality workflow (Phase 3A, extended for Phase 3B). Quality checks ONLY: no
+# deployment, no SSH, no VPS or production secret, no registry push. Ephemeral
+# PostgreSQL 17 and Mailpit services inside the runner; credentials are generated per run
+# and masked. Phase 3B.1 adds: the codex/phase3b* branches, the row-level-security,
+# children and migration-safety integration suites (picked up by the integration project)
+# and the children E2E spec (real server, PostgreSQL under FORCE RLS, Mailpit, Chromium).
+# Phase 3B.2 adds the invitation/member suites (integration: picked up automatically) and
+# the invitations E2E spec (real Mailpit invitation flow, R44 multi-household display).
 name: quality
 
 on:
@@ -8,6 +13,7 @@ on:
   push:
     branches:
       - "codex/phase3a*"
+      - "codex/phase3b*"
 
 permissions:
   contents: read
@@ -96,7 +102,11 @@ jobs:
           npm run db:migrate
           npm run db:migrate
 
-      - name: Integration tests (real PostgreSQL 17)
+      # Includes tests/integration/rls/* (the 12 mandatory tenant-isolation negatives as the
+      # restricted runtime role, invitation RLS/constraints), children and invitations (real
+      # route handlers) and migrations (0002 -> latest and 0004 -> latest upgrades with data,
+      # failed-migration atomicity).
+      - name: Integration tests (real PostgreSQL 17, row-level security as teka_app)
         run: npm run test:integration
 
       - name: Production build
@@ -105,7 +115,7 @@ jobs:
       - name: End-to-end tests (real Next server, PostgreSQL, Mailpit, Chromium)
         run: |
           npx playwright install --with-deps chromium
-          npm run test:e2e -- tests/e2e/journey.spec.ts tests/e2e/security.spec.ts tests/e2e/feedback-states.spec.ts
+          npm run test:e2e -- tests/e2e/journey.spec.ts tests/e2e/security.spec.ts tests/e2e/feedback-states.spec.ts tests/e2e/children.spec.ts tests/e2e/invitations.spec.ts
 
       - name: Keep test result summaries
         if: always()

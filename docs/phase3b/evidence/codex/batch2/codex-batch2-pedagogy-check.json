@@ -1,0 +1,13 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-26T16:58:44.154371+00:00",
+  "status": "PASS",
+  "command": "python3 tools/pedagogy/pedagogy.py check --require-sources",
+  "accepted_files_identical": "19/19",
+  "phase1_report_manifest": "18/18",
+  "pinned_source_PDF_hashes": "3/3",
+  "claude_validator": "57/57",
+  "codex_checker": "35/35,0skipped",
+  "old_evidence_unchanged": true,
+  "scope_note": "Existing checker adapts scope.no_app_git_or_dependencies to scope.pedagogy_baseline_documentation_only for implementedapp; allother34checksidentical."
+}

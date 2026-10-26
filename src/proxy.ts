@@ -1,19 +1,22 @@
 /**
  * Next.js proxy (Node.js runtime), for page requests only (API routes excluded):
  * 1. a per-request CSP nonce (no 'unsafe-inline' scripts or styles);
- * 2. on protected pages (/app, /bienvenue, /admin, /pedagogie): server-side session
+ * 2. on protected pages (/app, /bienvenue, /admin, /pedagogie): server-side session (identity)
  *    resolution with sliding refresh (Set-Cookie is possible here, not in RSC), a
  *    redirect to /connexion when there is no usable session, and the HTTP status of the
  *    staff-area decision (403). Pages repeat the full actor check themselves: the proxy
  *    is not the authorisation boundary.
  */
 import { NextResponse, type NextRequest } from "next/server";
-import { resolveActor } from "@/server/actor/actor";
+import { resolveIdentity } from "@/server/actor/actor";
 import { getAuth } from "@/server/auth/instance";
 import { decideStaffArea, type StaffArea } from "@/server/authz/policy";
 import { getEnv } from "@/server/config/env";
 import { getDb } from "@/server/db/client";
+import { DISPLAY_HINT_HEADER } from "@/server/pages/display";
+import { DISPLAY_PARAM } from "@/shared/links";
 
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const FAMILY_PREFIXES = ["/app", "/bienvenue"];
 const STAFF_PREFIXES: [string, StaffArea][] = [
   ["/admin", "admin"],
@@ -49,6 +52,12 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
   const forwarded = new Headers(request.headers);
   forwarded.set("x-nonce", nonce);
   forwarded.set("Content-Security-Policy", csp);
+  // Display hint of family links (?foyer=, correction R44): forwarded to the page and its
+  // not-found boundary as a header only the proxy sets (a client-sent one is replaced or
+  // removed). A hint, never an authorisation: pages re-validate it against memberships.
+  const hint = request.nextUrl.searchParams.get(DISPLAY_PARAM);
+  if (hint === null) forwarded.delete(DISPLAY_HINT_HEADER);
+  else forwarded.set(DISPLAY_HINT_HEADER, UUID.test(hint) ? hint.toLowerCase() : "invalid");
 
   const path = request.nextUrl.pathname;
   const family = FAMILY_PREFIXES.some((p) => under(path, p));
@@ -57,7 +66,9 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
   let setCookies: string[] = [];
   let status: number | undefined;
   if (family || staffArea) {
-    const r = await resolveActor(getAuth(), getDb(), request.headers, { refresh: true });
+    // Identity only (identity tables): household data is read by the page itself, inside
+    // its own request-context transaction.
+    const r = await resolveIdentity(getAuth(), getDb(), request.headers, { refresh: true });
     setCookies = r.setCookies;
     if (r.resolution.kind === "denied" && r.resolution.code === "unauthenticated") {
       const res = NextResponse.redirect(new URL("/connexion?etat=connexion-requise", env.appOrigin), 303);

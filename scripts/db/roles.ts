@@ -8,6 +8,8 @@ import { assertLocalAdminUrl, LocalGuardError } from "../../src/server/config/lo
 
 export const MIGRATOR_ROLE = "teka_migrator";
 export const APP_ROLE = "teka_app";
+/** NOLOGIN owner of the reviewed SECURITY DEFINER helpers (Phase 3B.1, migration 0004). */
+export const AUTHZ_ROLE = "teka_authz";
 const DB_NAME = /^teka_(dev|ci|test_[a-z0-9_]{6,48}|e2e_[a-z0-9_]{6,48})$/;
 
 export type RolePasswords = { migrator: string; app: string };
@@ -35,7 +37,13 @@ async function withAdmin<T>(adminUrl: string, fn: (c: pg.Client) => Promise<T>):
   }
 }
 
-/** Creates or realigns the two Teka roles. Attributes are always (re)asserted. */
+/**
+ * Creates or realigns the three Teka roles. Attributes are always (re)asserted.
+ * - teka_migrator, teka_app: LOGIN roles (Phase 3A, unchanged attributes).
+ * - teka_authz: NOLOGIN, cannot bypass RLS, owns only the reviewed helper functions. The
+ *   migrator may SET ROLE to it (needed to hand those functions over in a migration) but
+ *   does NOT inherit its privileges; the runtime role is never a member of it.
+ */
 export async function ensureRoles(adminUrl: string, passwords: RolePasswords): Promise<void> {
   await withAdmin(adminUrl, async (c) => {
     const attrs = "LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS";
@@ -46,6 +54,19 @@ export async function ensureRoles(adminUrl: string, passwords: RolePasswords): P
       const exists = await c.query("select 1 from pg_roles where rolname = $1", [role]);
       const verb = exists.rowCount ? "ALTER" : "CREATE";
       await c.query(`${verb} ROLE ${role} WITH ${attrs} ${extra} PASSWORD ${c.escapeLiteral(password)}`);
+    }
+    const authz = await c.query("select 1 from pg_roles where rolname = $1", [AUTHZ_ROLE]);
+    await c.query(
+      `${authz.rowCount ? "ALTER" : "CREATE"} ROLE ${AUTHZ_ROLE} WITH NOLOGIN NOINHERIT NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS PASSWORD NULL`,
+    );
+    await c.query(`GRANT ${AUTHZ_ROLE} TO ${MIGRATOR_ROLE} WITH INHERIT FALSE, SET TRUE, ADMIN FALSE`);
+    // Defensive realignment: the runtime role is never a member of a privileged role.
+    for (const role of [AUTHZ_ROLE, MIGRATOR_ROLE]) {
+      const m = await c.query("select 1 from pg_auth_members am join pg_roles r on r.oid = am.roleid join pg_roles u on u.oid = am.member where r.rolname = $1 and u.rolname = $2", [
+        role,
+        APP_ROLE,
+      ]);
+      if (m.rowCount) await c.query(`REVOKE ${role} FROM ${APP_ROLE}`);
     }
   });
 }

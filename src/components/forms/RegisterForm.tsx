@@ -12,10 +12,13 @@ import { CheckboxChoice, PasswordField, TextField } from "@/components/ui/Field"
 import { Icon } from "@/components/ui/Icon";
 import { checkPassword } from "@/shared/password-policy";
 import { maskEmail, messageFor, NETWORK_ERROR, PASSWORD_MESSAGES } from "@/shared/i18n/fr";
+import type { ReturnSuite } from "@/shared/links";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export function RegisterForm() {
+/** `suite`: a fixed, allow-listed return target carried to the sign-in links. */
+export function RegisterForm({ suite = null }: { suite?: ReturnSuite | null }) {
+  const login = suite ? `/connexion?suite=${suite}` : "/connexion";
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [adult, setAdult] = useState(false);
@@ -68,8 +71,14 @@ export function RegisterForm() {
             expire dans 24 heures et ne sert qu’une fois.
           </p>
           <p className="muted small">
-            Vous avez déjà un compte avec cette adresse ? <Link href="/connexion">Se connecter</Link>
+            Vous avez déjà un compte avec cette adresse ? <Link href={login}>Se connecter</Link>
           </p>
+          {suite === "invitation" ? (
+            <p className="small">
+              Après avoir confirmé votre adresse, <Link href={login}>connectez-vous</Link> : l’invitation reçue s’ouvrira. Si elle ne s’ouvre plus,
+              cliquez de nouveau sur le lien de l’e-mail d’invitation.
+            </p>
+          ) : null}
           <p className="muted small">Dans cette version locale, les e-mails arrivent dans la boîte de test locale, jamais dans une vraie messagerie.</p>
           <div className="row">
             <ResendVerification email={sentTo} />
@@ -137,7 +146,7 @@ export function RegisterForm() {
         </form>
       </div>
       <p className="small form-foot">
-        Déjà inscrit·e ? <Link href="/connexion">Se connecter</Link>
+        Déjà inscrit·e ? <Link href={login}>Se connecter</Link>
       </p>
     </div>
   );

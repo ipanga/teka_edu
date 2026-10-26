@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { adultWithHousehold, dbQuery, fictionalEmail, linkFromInbox, login, PASSWORD, register, resetRateLimits } from "./support";
+import { adultWithHousehold, dbQuery, fictionalEmail, fixtureQuery, linkFromInbox, login, PASSWORD, register, resetRateLimits } from "./support";
 
 test.beforeEach(async () => {
   await resetRateLimits();
@@ -12,9 +12,15 @@ test("registration → verification (real inbox) → login → household → emp
   await expect(page).toHaveURL(/\/app$/);
   await expect(page.getByRole("heading", { level: 1, name: "Mes enfants" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Aucun profil d’enfant pour l’instant" })).toBeVisible();
-  // No fake child operation is offered.
+  // Phase 3B.1: the only child operation offered is the REAL add form (database-backed,
+  // tests/e2e/children.spec.ts); still no fictional progress or statistics.
   await expect(page.getByRole("button", { name: /ajouter/i })).toHaveCount(0);
-  await expect(page.getByRole("link", { name: /ajouter un enfant/i })).toHaveCount(0);
+  // Phase 3B.2 (correction R44): family links name the displayed household (?foyer=).
+  const me = (await (await page.request.get("/api/v1/me")).json()) as { memberships: { householdId: string }[] };
+  for (const link of await page.getByRole("link", { name: /ajouter un enfant/i }).all()) {
+    await expect(link).toHaveAttribute("href", `/app/enfants/ajouter?foyer=${me.memberships[0]!.householdId}`);
+  }
+  await expect(page.getByText(/séances? (terminée|faite)|minutes|statistique/i)).toHaveCount(0);
 
   // Reload keeps the database-backed state.
   await page.reload();
@@ -24,7 +30,8 @@ test("registration → verification (real inbox) → login → household → emp
   await page.getByRole("link", { name: "Mon foyer" }).first().click();
   await expect(page.locator("dd", { hasText: "Propriétaire" })).toBeVisible();
 
-  const rows = await dbQuery<{ n: number }>(
+  // PRIVILEGED FIXTURE READ (ground truth): FORCE RLS hides household rows from the migrator.
+  const rows = await fixtureQuery<{ n: number }>(
     "select count(*)::int as n from household_membership m join auth_user u on u.id = m.user_id where u.email = $1 and m.role = 'owner' and m.status = 'active'",
     [email],
   );

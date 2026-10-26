@@ -1,0 +1,39 @@
+/**
+ * Cookie namespace of this application build (Phase 3B). Cookies are scoped by host and
+ * path, NOT by port: the accepted Phase 3A stack on localhost:3000 uses the "teka"
+ * prefix, so Phase 3B (localhost:3001) uses "teka3b" for EVERY cookie it sets, including
+ * the display cookie below, and the two local stacks can never overwrite or read each
+ * other's cookies. Attributes are unchanged (HttpOnly, SameSite=Lax, host-only, Secure
+ * on HTTPS origins).
+ */
+export const COOKIE_PREFIX = "teka3b";
+export const SESSION_COOKIE = `${COOKIE_PREFIX}.session_token`;
+
+/**
+ * Which of the adult's households the family pages DISPLAY when the page itself does not
+ * name a resource. Non-authoritative: it is re-validated against the adult's current
+ * memberships on every request, never used to authorise anything, and child pages always
+ * display the household of the child row instead. Written only by the same-origin
+ * POST /api/v1/display-household route after a membership check (never by an RSC render).
+ */
+export const DISPLAY_HOUSEHOLD_COOKIE = `${COOKIE_PREFIX}.display_household`;
+export const DISPLAY_HOUSEHOLD_MAX_AGE_SECONDS = 30 * 24 * 60 * 60;
+
+/**
+ * Invitation handoff (Phase 3B.2). The e-mailed link carries the token in the URL
+ * FRAGMENT only; the page /invitation/ouvrir reads it once, removes it from the address
+ * bar and posts it to POST /api/v1/invitations/handoff, which stores it in this cookie:
+ * HttpOnly, SameSite=Lax, host-only, Secure on HTTPS origins, and scoped to EXACTLY ONE
+ * path, the invitation API (a cookie cannot carry two paths). The browser therefore sends
+ * it only to /api/v1/invitations/* (preview, accept, clear): never to pages, never to
+ * any other API. It survives sign-in, sign-up and e-mail verification (those flows never
+ * touch it) and is cleared on acceptance, on a wrong account, on an expired, revoked,
+ * used or unknown invitation, and on cancel. Short-lived: the anonymous, format-only
+ * handoff (no database lookup) sets 30 minutes; an authenticated preview then shortens it
+ * to the invitation's remaining validity when that comes first. The server's expiry check
+ * stays authoritative on every preview and accept. Apart from that fragment and the
+ * handoff POST body, the token is never put in a URL, a log, web storage or evidence.
+ */
+export const INVITATION_COOKIE = `${COOKIE_PREFIX}.invitation`;
+export const INVITATION_COOKIE_PATH = "/api/v1/invitations";
+export const INVITATION_COOKIE_MAX_AGE_SECONDS = 30 * 60;

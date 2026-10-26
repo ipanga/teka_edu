@@ -1,0 +1,51 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-26T06:38:04.043762+00:00",
+  "scope": "Actual local Phase3B HTTP+Mailpit+PostgreSQL concurrency, own fictional fixture only",
+  "cases": [
+    {
+      "operation": "patch",
+      "positive_control_succeeded": true,
+      "request_observed_waiting_in_lockChild": true,
+      "only_own_fictional_session_deleted": true,
+      "http_status": 200,
+      "returned_body": {
+        "version": 5
+      },
+      "actual_version_before": 4,
+      "actual_version_after": 4,
+      "actual_archived_before": false,
+      "actual_archived_after": false,
+      "actual_name_unchanged": true,
+      "old_cookie_me_status": 401,
+      "false_success": true
+    },
+    {
+      "operation": "archive",
+      "positive_control_succeeded": true,
+      "request_observed_waiting_in_lockChild": true,
+      "only_own_fictional_session_deleted": true,
+      "http_status": 200,
+      "returned_body": {
+        "version": 5,
+        "archivedAt": "2026-10-26T06:38:05.575Z"
+      },
+      "actual_version_before": 4,
+      "actual_version_after": 4,
+      "actual_archived_before": false,
+      "actual_archived_after": false,
+      "actual_name_unchanged": true,
+      "old_cookie_me_status": 401,
+      "false_success": true
+    }
+  ],
+  "status": "FINDING_REPRODUCED",
+  "fixture": {
+    "private_credentials_path": "/private/tmp/teka-phase3b-audit/codex-mutation-race-credentials.json",
+    "user_id": "ae925856-6009-48fc-acc8-6705919300ee",
+    "household_id": "26dc3ebe-ef8a-4212-a6d9-6864d55bba4c",
+    "child_id": "633b0161-d437-40fc-ad5d-be40687d441f",
+    "production_touched": false
+  },
+  "completed_at": "2026-10-26T06:38:05.640616+00:00"
+}

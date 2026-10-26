@@ -1,5 +1,5 @@
 import type { z } from "zod";
-import type { FieldError } from "@/shared/contracts/problem";
+import type { FieldError, ProblemCode } from "@/shared/contracts/problem";
 import { problem } from "./problem";
 
 export const MAX_JSON_BYTES = 16 * 1024;
@@ -74,11 +74,17 @@ export async function readJson(req: Request, requestId?: string): Promise<{ ok: 
   }
 }
 
-/** Validates with a strict Zod schema; unknown keys become 422 unknown_field. */
+/**
+ * Validates with a strict Zod schema; unknown keys become 422 unknown_field. When every
+ * field error carries the same code listed in `promote` (e.g. "invalid_name"), that code
+ * is also the problem code (documented contract `422 invalid_name`); otherwise 422
+ * validation_failed with per-field codes.
+ */
 export function validate<S extends z.ZodType>(
   schema: S,
   value: unknown,
   requestId?: string,
+  promote: readonly ProblemCode[] = [],
 ): { ok: true; data: z.output<S> } | { ok: false; response: Response } {
   const parsed = schema.safeParse(value);
   if (parsed.success) return { ok: true, data: parsed.data };
@@ -92,9 +98,12 @@ export function validate<S extends z.ZodType>(
       errors.push({ field: issue.path.join(".") || "body", code: issue.message && /^[a-z_]+$/.test(issue.message) ? issue.message : issue.code });
     }
   }
+  const codes = new Set(errors.map((e) => e.code));
+  const only = codes.size === 1 ? [...codes][0] : undefined;
+  const promoted = !unknown && only && (promote as readonly string[]).includes(only) ? (only as ProblemCode) : null;
   return {
     ok: false,
-    response: problem(422, unknown ? "unknown_field" : "validation_failed", { errors, requestId }),
+    response: problem(422, unknown ? "unknown_field" : (promoted ?? "validation_failed"), { errors, requestId }),
   };
 }
 

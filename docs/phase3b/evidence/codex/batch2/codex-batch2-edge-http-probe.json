@@ -1,0 +1,199 @@
+{
+  "reviewer": "Codex",
+  "started_at": "2026-10-26T16:17:58.158691+00:00",
+  "scope": "Actual local HTTP/Mailpit/PostgreSQL; own fictional fixtures only; time-only expiry arrangement and session deletion explicitly privileged fixture actions",
+  "cases": [
+    {
+      "case": "owner creates reinvite_for_leave",
+      "actual_status": 201
+    },
+    {
+      "case": "private-cookie handoff",
+      "actual_status": 204
+    },
+    {
+      "case": "fresh reinvitation creates new membership",
+      "actual_status": 201
+    },
+    {
+      "case": "new membership supported child read",
+      "actual_status": 200
+    },
+    {
+      "case": "caregiver leaves through actual endpoint",
+      "actual_status": 204
+    },
+    {
+      "case": "no access to removed household",
+      "actual_status": 404
+    },
+    {
+      "case": "private-cookie handoff",
+      "actual_status": 204
+    },
+    {
+      "case": "accepted replay after leave never reactivates",
+      "actual_status": 200
+    },
+    {
+      "case": "no access to removed household",
+      "actual_status": 404
+    },
+    {
+      "case": "owner creates revoked",
+      "actual_status": 201
+    },
+    {
+      "case": "owner revokes actual pending invitation",
+      "actual_status": 200
+    },
+    {
+      "case": "private-cookie handoff",
+      "actual_status": 204
+    },
+    {
+      "case": "revoked token denied",
+      "actual_status": 410
+    },
+    {
+      "case": "owner creates expired",
+      "actual_status": 201
+    },
+    {
+      "case": "private-cookie handoff",
+      "actual_status": 204
+    },
+    {
+      "case": "expired token denied by server clock",
+      "actual_status": 410
+    },
+    {
+      "case": "owner lists explicit retired and single pending",
+      "actual_status": 200
+    },
+    {
+      "case": "private-cookie handoff",
+      "actual_status": 204
+    },
+    {
+      "case": "retired old token still unusable after resend",
+      "actual_status": 410
+    },
+    {
+      "case": "concurrent resend one creation one pending conflict",
+      "statuses": [
+        201,
+        409
+      ],
+      "old_row_retired": true,
+      "pending_count": 1
+    },
+    {
+      "case": "owner creates race_before",
+      "actual_status": 201
+    },
+    {
+      "case": "private-cookie handoff",
+      "actual_status": 204
+    },
+    {
+      "case": "race pending preview",
+      "actual_status": 200
+    },
+    {
+      "case": "session revoked before first acceptance write",
+      "actual_http_status": 401,
+      "observed_teka_app_lock": true,
+      "wait_stage": "invitation FOR UPDATE before membership insert",
+      "before": {
+        "status": "pending",
+        "accepted_membership": null,
+        "memberships": 0,
+        "grants": 0,
+        "success_audits": 0
+      },
+      "after": {
+        "status": "pending",
+        "accepted_membership": null,
+        "memberships": 0,
+        "grants": 0,
+        "success_audits": 0
+      },
+      "all_changes_rolled_back": true,
+      "only_own_fictional_session_deleted": true
+    },
+    {
+      "case": "owner revokes still-pending race fixture",
+      "actual_status": 200
+    },
+    {
+      "case": "owner creates race_after",
+      "actual_status": 201
+    },
+    {
+      "case": "private-cookie handoff",
+      "actual_status": 204
+    },
+    {
+      "case": "race pending preview",
+      "actual_status": 200
+    },
+    {
+      "case": "session revoked after membership INSERT before grant FK resumes",
+      "actual_http_status": 401,
+      "observed_teka_app_lock": true,
+      "wait_stage": "child grant INSERT FK after membership insert",
+      "before": {
+        "status": "pending",
+        "accepted_membership": null,
+        "memberships": 0,
+        "grants": 0,
+        "success_audits": 0
+      },
+      "after": {
+        "status": "pending",
+        "accepted_membership": null,
+        "memberships": 0,
+        "grants": 0,
+        "success_audits": 0
+      },
+      "all_changes_rolled_back": true,
+      "only_own_fictional_session_deleted": true
+    },
+    {
+      "case": "owner revokes still-pending race fixture",
+      "actual_status": 200
+    },
+    {
+      "case": "owner creates final_active",
+      "actual_status": 201
+    },
+    {
+      "case": "private-cookie handoff",
+      "actual_status": 204
+    },
+    {
+      "case": "final legitimate caregiver access for GUI",
+      "actual_status": 201
+    },
+    {
+      "case": "final caregiver selected child read",
+      "actual_status": 200
+    },
+    {
+      "case": "final other sibling remains denied",
+      "actual_status": 404
+    },
+    {
+      "case": "final own separate household read",
+      "actual_status": 200
+    }
+  ],
+  "expiry_fixture": {
+    "scope": "Only own new fictional invitation timestamp pair; CHECK constraints retained; triggers bypassed for this transaction via session_replication_role=replica; no global trigger/schema change",
+    "rows_changed": 1
+  },
+  "status": "PASS",
+  "production_touched": false,
+  "completed_at": "2026-10-26T16:18:00.162373+00:00"
+}

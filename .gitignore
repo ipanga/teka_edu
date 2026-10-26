@@ -38,6 +38,8 @@ next-env.d.ts
 /coverage/
 # Redundant local screenshots of the Phase 3A self-QA (only curated evidence is committed)
 /docs/phase3a/evidence/local/
+# Same rule for the Phase 3B self-QA screenshots
+/docs/phase3b/evidence/local/
 
 # Local, never-committed archives (full Phase 2/2B evidence + source-PDF cache):
 # see docs/preservation/PHASE2_2B_ACCEPTED_BASELINE.md

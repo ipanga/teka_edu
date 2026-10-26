@@ -1,0 +1,30 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-26T16:28:30.416Z",
+  "scope": "Actual localHTTP transport fixture with exportedhelper+actualinvitationacceptschema. Not actualapplicationacceptance; appendpointcurrentlyreturns201/200. This probes optionalshape contract on unexpected204.",
+  "helperSha256": "e2f4c3292641fe1ffbba88805b3d7dcecd64bb631d86b55bd2c5dc780dc0cd65",
+  "cases": [
+    {
+      "case": "expected204withoutshape",
+      "status": 204,
+      "reportedSuccess": true,
+      "operatorThrows": false,
+      "unusable": false
+    },
+    {
+      "case": "expected201withactualshape",
+      "status": 201,
+      "reportedSuccess": true,
+      "operatorThrows": false,
+      "unusable": false
+    },
+    {
+      "case": "unexpected204withactualshape",
+      "status": 204,
+      "reportedSuccess": true,
+      "operatorThrows": true,
+      "unusable": false
+    }
+  ],
+  "status": "OPTIONAL_RESPONSE_SHAPE_BYPASSED_ON_204"
+}
