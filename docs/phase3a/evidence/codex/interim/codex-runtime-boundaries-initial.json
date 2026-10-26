@@ -1,0 +1,22 @@
+{
+  "reviewer": "Codex",
+  "checked_at": "2026-10-25T23:59:33.738444+00:00",
+  "container": "teka-edu-phase3a-app-1",
+  "postgres": "17.11",
+  "current_user": "teka_app",
+  "rolsuper": false,
+  "rolcreatedb": false,
+  "rolcreaterole": false,
+  "rolbypassrls": false,
+  "owned_app_tables": 0,
+  "can_grant_staff": false,
+  "can_rewrite_audit": false,
+  "database_env_keys": [
+    "DATABASE_URL"
+  ],
+  "root_env_file_present": false,
+  "esbuild_installed": false,
+  "drizzle_kit_installed": false,
+  "rate_limit_id_default": null,
+  "note": "Independent runtime query. Auth flow currently fails at rate-limit INSERT; this is not an acceptance pass."
+}

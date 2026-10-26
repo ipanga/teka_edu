@@ -1,0 +1,31 @@
+{
+  "reviewer": "Codex",
+  "checked_at": "2026-10-26T01:10:00.148960+00:00",
+  "fixture": "Fictional codex-api account created in earlier independent probe",
+  "cases": [
+    {
+      "state": "suspended",
+      "signin_status": 403,
+      "signin_status_label": 403,
+      "signin_problem_code": "account_suspended",
+      "issued_session_cookie": false,
+      "session_count_before": 3,
+      "session_count_after": 3,
+      "private_me_status": 401,
+      "private_me_problem_code": "unauthenticated",
+      "expected_no_new_session": true
+    },
+    {
+      "state": "deletion_requested",
+      "signin_status": 403,
+      "signin_status_label": 403,
+      "signin_problem_code": "account_deletion_requested",
+      "issued_session_cookie": false,
+      "session_count_before": 3,
+      "session_count_after": 3,
+      "private_me_status": 401,
+      "private_me_problem_code": "unauthenticated",
+      "expected_no_new_session": true
+    }
+  ]
+}

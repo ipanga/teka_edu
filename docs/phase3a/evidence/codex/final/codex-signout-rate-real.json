@@ -1,0 +1,30 @@
+{
+  "reviewer": "Codex",
+  "checked_at": "2026-10-26T01:39:37.317419+00:00",
+  "scope": "Real unauthenticated sign-out requests only; no browser session cookie sent, so current browser session is not revoked",
+  "statuses": [
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    429
+  ],
+  "retry_after": "60",
+  "rate_limited": true
+}

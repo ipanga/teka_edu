@@ -1,0 +1,64 @@
+import { PROBLEM_TYPE_BASE, type FieldError, type Problem, type ProblemCode } from "@/shared/contracts/problem";
+
+/** Headers on every private / API response: never cached, never referenced. */
+export const PRIVATE_HEADERS: Record<string, string> = {
+  "Cache-Control": "no-store, max-age=0",
+  Pragma: "no-cache",
+  "Referrer-Policy": "no-referrer",
+  "X-Content-Type-Options": "nosniff",
+};
+
+const TITLES: Record<ProblemCode, string> = {
+  invalid_json: "Requête illisible",
+  unsupported_media_type: "Format de requête non pris en charge",
+  origin_required: "Origine de la requête manquante",
+  origin_mismatch: "Origine de la requête refusée",
+  unknown_field: "Champ non autorisé",
+  validation_failed: "Données invalides",
+  password_too_short: "Mot de passe trop court",
+  password_too_long: "Mot de passe trop long",
+  password_blank: "Mot de passe vide",
+  password_blocklisted: "Mot de passe trop courant",
+  unauthenticated: "Connexion requise",
+  invalid_credentials: "Identifiants incorrects",
+  email_unverified: "Adresse e-mail non confirmée",
+  account_suspended: "Compte suspendu",
+  account_deletion_requested: "Suppression du compte demandée",
+  staff_access_disabled: "Accès du personnel désactivé",
+  mfa_required: "Vérification en deux étapes requise",
+  forbidden: "Accès refusé",
+  not_found: "Introuvable",
+  method_not_allowed: "Méthode non autorisée",
+  reset_token_invalid: "Lien de réinitialisation non valable",
+  idempotency_key_required: "Clé d’idempotence requise",
+  idempotency_key_reused: "Clé d’idempotence déjà utilisée",
+  initial_household_exists: "Foyer déjà créé",
+  rate_limited: "Trop de tentatives",
+  payload_too_large: "Requête trop volumineuse",
+  internal_error: "Erreur interne",
+};
+
+export function problemBody(status: number, code: ProblemCode, extra: Partial<Problem> = {}): Problem {
+  return { type: PROBLEM_TYPE_BASE + code, title: TITLES[code], status, code, ...extra };
+}
+
+export function problem(
+  status: number,
+  code: ProblemCode,
+  extra: { detail?: string; errors?: FieldError[]; requestId?: string; retryAfterSeconds?: number; headers?: HeadersInit } = {},
+): Response {
+  const { headers: extraHeaders, ...rest } = extra;
+  const headers = new Headers(PRIVATE_HEADERS);
+  headers.set("Content-Type", "application/problem+json; charset=utf-8");
+  if (rest.retryAfterSeconds !== undefined) headers.set("Retry-After", String(rest.retryAfterSeconds));
+  if (rest.requestId) headers.set("X-Request-Id", rest.requestId);
+  new Headers(extraHeaders).forEach((v, k) => headers.append(k, v));
+  return new Response(JSON.stringify(problemBody(status, code, rest)), { status, headers });
+}
+
+export function json(status: number, body: unknown, extraHeaders?: HeadersInit): Response {
+  const headers = new Headers(PRIVATE_HEADERS);
+  headers.set("Content-Type", "application/json; charset=utf-8");
+  new Headers(extraHeaders).forEach((v, k) => headers.append(k, v));
+  return new Response(JSON.stringify(body), { status, headers });
+}

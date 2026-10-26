@@ -1,0 +1,59 @@
+{
+  "reviewer": "Codex",
+  "reviewed_at": "2026-10-26T01:50:19.608755+00:00",
+  "status": "APPROVED_FOR_DOCUMENTATION_CURATING_AND_STAGING",
+  "local_scope_verdict": "PASS WITH BLOCKERS for pre-production requirements; local Phase3A functional criteria verified",
+  "not_owner_acceptance": true,
+  "application_source_sha256": "93a3d98aebe53282644a0625462f7423bd75d3d3a0b7d77ef522ddfc958473c4",
+  "runtime_image": "sha256:bd4cb2dd202c930e5e11e08efba2f5b2ed828b44f6d14cfb9e41bdd45ccbeb70",
+  "results": {
+    "clean_install": "280 locked packages, exit0, no invalid peers; lockfile verified",
+    "typecheck": true,
+    "lint": true,
+    "unit": "115/115",
+    "integration_real_pg17": "93/93",
+    "e2e_real_next_mailpit_chromium": "26/26, no skips/flakes",
+    "build": true,
+    "npm_ls_all_problems": [],
+    "audit_full_and_omit_dev": {
+      "high": 0,
+      "critical": 0,
+      "moderate": 4,
+      "tooling_reachability": "esbuild and drizzle-kit recursively absent from runtime image"
+    },
+    "independent_http": "32/32",
+    "inactive_session_states": "2/2 corrected403/no newcookie/no newrow",
+    "core_guard_password_body_probes": "19/19",
+    "browser_required_matrix": "16/16 core screenshots +11 states, all exact dimensions/no overflow",
+    "pedagogy": "19/19 unchanged,57/57self,35/35independent with all3PDFs required",
+    "preservation": "263/271 baseline files unchanged;8expected living/tooling changes only; all original reports/designs/curriculum preserved; both local archive hashes match"
+  },
+  "closed_interim_findings": [
+    "LOCAL-DESTINATION-01",
+    "PASSWORD-POLICY-01",
+    "REQUEST-BODY-01",
+    "AUTH-ACCOUNT-STATE-01",
+    "LOGOUT-UI-01",
+    "AUTH-RATE-SCHEMA-01",
+    "FOCUS-STATE-01",
+    "VERIFICATION-STATE-01"
+  ],
+  "additional_corrections": [
+    "Stale actor session/staff eligibility re-read under household transaction lock; real-PG coverage",
+    "R32 authorized app-root scope adaptation preserves all34educational checks and19data files",
+    "Reset initial URL read guarded per mount; source review + actual production-reset E2E; no claim of dev StrictMode runtime test"
+  ],
+  "remaining_before_task_delivery": [
+    "Claude curate sanitized Codex evidence/report updates and stage only",
+    "Codex staged secret/content/index integrity review",
+    "Native Claude normal implementation commit/push",
+    "Actual remote quality CI and final report/Git closure"
+  ],
+  "deferred_boundaries": [
+    "Staff functionality stays disabled until MFA",
+    "RLS/composite child FKs with later child-data scope; only application isolation claimed",
+    "Trusted-proxy/deployment security, legal/consent/retention, real-device/browser/accessibility reviews",
+    "4moderate tooling advisories; no high/critical dependency audit findings",
+    "Production and3B not started"
+  ]
+}

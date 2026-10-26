@@ -1,0 +1,26 @@
+{
+  "reviewer": "Codex",
+  "checked_at": "2026-10-26T00:25:21.392500+00:00",
+  "method": "Read-only SQL migration journal compared to raw SQL file SHA256",
+  "checks": [
+    {
+      "file": "src/server/db/migrations/0000_foundation_schema.sql",
+      "file_sha256": "f81434e452b1c1f17df12b2d8bd2cb27ae119a13d3bd09086939a0eb7f467498",
+      "applied_sha256": "f81434e452b1c1f17df12b2d8bd2cb27ae119a13d3bd09086939a0eb7f467498",
+      "matches": true
+    },
+    {
+      "file": "src/server/db/migrations/0001_security_invariants_and_grants.sql",
+      "file_sha256": "c9db79bbfe8b87d7a5929018363f990cdde5f2432c1f92affefbe1a7eb41502e",
+      "applied_sha256": "c9db79bbfe8b87d7a5929018363f990cdde5f2432c1f92affefbe1a7eb41502e",
+      "matches": true
+    },
+    {
+      "file": "src/server/db/migrations/0002_auth_id_defaults_and_insert_guard.sql",
+      "file_sha256": "c212bcfaf24de47be997207a95ef2aba3ab690c15ecc331ccf9fff16d4494c32",
+      "applied_sha256": "c212bcfaf24de47be997207a95ef2aba3ab690c15ecc331ccf9fff16d4494c32",
+      "matches": true
+    }
+  ],
+  "all_match": true
+}

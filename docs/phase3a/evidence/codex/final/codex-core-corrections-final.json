@@ -1,0 +1,95 @@
+{
+  "reviewer": "Codex",
+  "runtime": "Node24.22.1; no network; read-only source",
+  "checkedAt": "2026-10-26T01:41:09.266Z",
+  "passed": 19,
+  "total": 19,
+  "checks": [
+    {
+      "name": "runtime-host-override-rejected",
+      "pass": true
+    },
+    {
+      "name": "runtime-database-override-rejected",
+      "pass": true
+    },
+    {
+      "name": "runtime-options-override-rejected",
+      "pass": true
+    },
+    {
+      "name": "runtime-fragment-rejected",
+      "pass": true
+    },
+    {
+      "name": "runtime-wrong-protocol-rejected",
+      "pass": true
+    },
+    {
+      "name": "runtime-normal-local-effective-target",
+      "pass": true
+    },
+    {
+      "name": "admin-host-override-rejected",
+      "pass": true
+    },
+    {
+      "name": "admin-database-override-rejected",
+      "pass": true
+    },
+    {
+      "name": "admin-options-override-rejected",
+      "pass": true
+    },
+    {
+      "name": "admin-fragment-rejected",
+      "pass": true
+    },
+    {
+      "name": "admin-wrong-protocol-rejected",
+      "pass": true
+    },
+    {
+      "name": "admin-normal-local-effective-target",
+      "pass": true
+    },
+    {
+      "name": "varied-numeric",
+      "pass": true,
+      "accepted": true
+    },
+    {
+      "name": "varied-mixed",
+      "pass": true,
+      "accepted": true
+    },
+    {
+      "name": "varied-symbols",
+      "pass": true,
+      "accepted": true
+    },
+    {
+      "name": "symbol-repetition",
+      "pass": true,
+      "accepted": false
+    },
+    {
+      "name": "emoji-repetition",
+      "pass": true,
+      "accepted": false
+    },
+    {
+      "name": "nonperiodic-binary",
+      "pass": true,
+      "accepted": true
+    },
+    {
+      "name": "body-cap-cancels-early",
+      "pass": true,
+      "deliveredBytes": 17408,
+      "capBytes": 16384,
+      "cancelled": true,
+      "status": 413
+    }
+  ]
+}

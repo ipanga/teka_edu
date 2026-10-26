@@ -1,0 +1,70 @@
+{
+  "reviewer": "Codex",
+  "started_at": "2026-10-26T00:14:56.439345+00:00",
+  "scope": "Independent real HTTP + Mailpit + real development PostgreSQL, fictional accounts only",
+  "checks": [
+    {
+      "name": "registration-real-http",
+      "pass": true,
+      "status": 200
+    },
+    {
+      "name": "verification-resend-real-mailpit",
+      "pass": true,
+      "status": 200
+    },
+    {
+      "name": "two-distinct-pending-verification-links",
+      "pass": true
+    },
+    {
+      "name": "first-verification-no-session",
+      "pass": true,
+      "status": 302
+    },
+    {
+      "name": "second-pending-link-state",
+      "pass": false,
+      "status": 302,
+      "observed_state": "confirme",
+      "security_note": "Email verification grants no session; this checks claimed single-use state semantics."
+    },
+    {
+      "name": "repeated-second-link-state",
+      "pass": false,
+      "status": 302,
+      "observed_state": "confirme"
+    },
+    {
+      "name": "verified-signin-real-http",
+      "pass": true,
+      "status": 200
+    },
+    {
+      "name": "cookie-flags-local-http",
+      "pass": true,
+      "httpOnly": true,
+      "sameSiteLax": true,
+      "hostOnly": true,
+      "pathRoot": true,
+      "secure": false
+    },
+    {
+      "name": "private-me-no-store",
+      "pass": true,
+      "status": 200
+    },
+    {
+      "name": "parallel-household-different-keys",
+      "pass": false,
+      "created": 0,
+      "conflicts": 0
+    }
+  ],
+  "fictional_fixture_file": "/private/tmp/teka-phase3a-audit/codex-api-20261026001456-credentials.json",
+  "error": "Check failed: parallel-household-different-keys",
+  "completed_at": "2026-10-26T00:14:58.695367+00:00",
+  "passed": 7,
+  "total": 10,
+  "verdict": "FINDINGS"
+}

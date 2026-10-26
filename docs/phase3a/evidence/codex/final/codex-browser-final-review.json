@@ -1,0 +1,42 @@
+{
+  "reviewer": "Codex",
+  "completed_at": "2026-10-26T01:50:19.608755+00:00",
+  "status": "PASS within local desktop Chromium / viewport scope",
+  "app_url": "http://localhost:3000",
+  "core_capture_count": 16,
+  "all_capture_count": 27,
+  "viewport_matrix": [
+    "360x800",
+    "390x844",
+    "768x1024",
+    "1440x900"
+  ],
+  "all_capture_dimensions_checked": true,
+  "horizontal_overflow_cases": [],
+  "source_and_image_receipt": "browser-final/build-after-and-capture-verification.json",
+  "manifest": "browser-final/manifest.json",
+  "app_source_sha256": "93a3d98aebe53282644a0625462f7423bd75d3d3a0b7d77ef522ddfc958473c4",
+  "runtime_image": "sha256:bd4cb2dd202c930e5e11e08efba2f5b2ed828b44f6d14cfb9e41bdd45ccbeb70",
+  "manual_passes": [
+    "Direction A palette/serif/system-sans/reused approved family illustration",
+    "All four mandatory core views at every required width",
+    "First keyboard Tab exposes solid-outline skip link; Enter targets main",
+    "Four-error registration summary focused; linked email error moves focus to outlined input",
+    "Draft privacy modal opens; Escape closes; focus returns to opener",
+    "Real fictional registration: disabled creation loading state; committed H1 focused with scrollY0",
+    "Actual Mailpit captured verification link opens token-free confirmation and no automatic login",
+    "Real keyboard login: disabled Connexion… state observed; protected onboarding follows",
+    "Real household creation: committed H2 focused and visible; keyboard next action works",
+    "Saved household name and owner role persist after reload",
+    "Mobile bottom navigation and desktop sidebar selection",
+    "Ordinary parent denied both admin and pedagogy pages",
+    "Reset request generic confirmation focused DIV; safe invalid-reset page focused H1",
+    "REAL sign-out429: user remains on account page, busy clears, truthful error, reload still authenticated",
+    "After actual retry window normal logout succeeds; browser Back redirects to connexion-requise"
+  ],
+  "not_claimed": [
+    "Real mobile devices, Safari/Firefox, assistive technology certification or native zoom",
+    "Manual browser password change; actual reset was verified via real HTTP/Mailpit and independently executed real E2E",
+    "Full MFA, RLS, child features, PWA/offline or production readiness"
+  ]
+}

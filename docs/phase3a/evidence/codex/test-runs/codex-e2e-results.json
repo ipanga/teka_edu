@@ -1,0 +1,1065 @@
+{
+ "config": {
+  "argv": [
+   "/usr/local/bin/node",
+   "/work/node_modules/.bin/playwright",
+   "test"
+  ],
+  "configFile": "/work/playwright.config.ts",
+  "rootDir": "/work/tests/e2e",
+  "failOnFlakyTests": false,
+  "forbidOnly": false,
+  "fullyParallel": false,
+  "globalSetup": null,
+  "globalTeardown": null,
+  "globalTimeout": 0,
+  "grep": {},
+  "grepInvert": null,
+  "maxFailures": 0,
+  "metadata": {
+   "actualWorkers": 1
+  },
+  "preserveOutput": "always",
+  "projects": [
+   {
+    "outputDir": "/work/test-results/artifacts",
+    "repeatEach": 1,
+    "retries": 0,
+    "metadata": {
+     "actualWorkers": 1
+    },
+    "id": "chromium",
+    "name": "chromium",
+    "testDir": "/work/tests/e2e",
+    "testIgnore": [],
+    "testMatch": [
+     "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+    ],
+    "timeout": 90000
+   }
+  ],
+  "filteredProjects": [
+   {
+    "grep": {},
+    "grepInvert": null,
+    "outputDir": "/work/test-results/artifacts",
+    "repeatEach": 1,
+    "retries": 0,
+    "metadata": {
+     "actualWorkers": 1
+    },
+    "name": "chromium",
+    "testDir": "/work/tests/e2e",
+    "snapshotDir": "/work/tests/e2e",
+    "testIgnore": [],
+    "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+    "timeout": 90000,
+    "use": {
+     "baseURL": "http://localhost:3100",
+     "locale": "fr-FR",
+     "timezoneId": "Africa/Kinshasa",
+     "trace": "off",
+     "screenshot": "only-on-failure",
+     "video": "off",
+     "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36",
+     "viewport": {
+      "width": 1440,
+      "height": 900
+     },
+     "screen": {
+      "width": 1920,
+      "height": 1080
+     },
+     "deviceScaleFactor": 1,
+     "isMobile": false,
+     "hasTouch": false,
+     "defaultBrowserType": "chromium"
+    },
+    "dependencies": [],
+    "ignoreSnapshots": false,
+    "__projectId": "chromium"
+   }
+  ],
+  "quiet": false,
+  "reporter": [
+   [
+    "list",
+    null
+   ],
+   [
+    "json",
+    {
+     "outputFile": "test-results/e2e-results.json"
+    }
+   ]
+  ],
+  "reportSlowTests": {
+   "max": 5,
+   "threshold": 300000
+  },
+  "shard": null,
+  "tags": [],
+  "updateSnapshots": "default",
+  "updateSourceMethod": "patch",
+  "version": "1.64.1",
+  "workers": 1,
+  "webServer": {
+   "command": "node .next/standalone/server.js",
+   "url": "http://localhost:3100/connexion",
+   "reuseExistingServer": false,
+   "timeout": 60000,
+   "stdout": "ignore",
+   "stderr": "pipe",
+   "env": {
+    "NODE_ENV": "<redacted>",
+    "PORT": "<redacted>",
+    "HOSTNAME": "<redacted>",
+    "TEKA_ENV": "<redacted>",
+    "APP_ORIGIN": "<redacted>",
+    "BETTER_AUTH_SECRET": "<redacted>",
+    "DATABASE_URL": "<redacted>",
+    "SMTP_HOST": "<redacted>",
+    "SMTP_PORT": "<redacted>",
+    "MAIL_FROM": "<redacted>",
+    "NEXT_TELEMETRY_DISABLED": "<redacted>"
+   }
+  }
+ },
+ "suites": [
+  {
+   "title": "feedback-states.spec.ts",
+   "file": "feedback-states.spec.ts",
+   "column": 0,
+   "line": 0,
+   "specs": [
+    {
+     "title": "registration success: focus moves to the confirmation heading at the top, then the keyboard continues from there",
+     "ok": true,
+     "tags": [],
+     "tests": [
+      {
+       "timeout": 90000,
+       "annotations": [],
+       "expectedStatus": "passed",
+       "projectId": "chromium",
+       "projectName": "chromium",
+       "results": [
+        {
+         "workerIndex": 0,
+         "parallelIndex": 0,
+         "status": "passed",
+         "duration": 2823,
+         "errors": [],
+         "stdout": [],
+         "stderr": [],
+         "retry": 0,
+         "startTime": "2026-10-26T01:33:51.558Z",
+         "annotations": [],
+         "attachments": []
+        }
+       ],
+       "status": "expected"
+      }
+     ],
+     "id": "d94417a0d3e24e170916-0a41dda2c646e2f5eb16",
+     "file": "feedback-states.spec.ts",
+     "line": 26,
+     "column": 1
+    },
+    {
+     "title": "household success: focus moves to the confirmation heading, visible on mobile, then to the next action",
+     "ok": true,
+     "tags": [],
+     "tests": [
+      {
+       "timeout": 90000,
+       "annotations": [],
+       "expectedStatus": "passed",
+       "projectId": "chromium",
+       "projectName": "chromium",
+       "results": [
+        {
+         "workerIndex": 0,
+         "parallelIndex": 0,
+         "status": "passed",
+         "duration": 1478,
+         "errors": [],
+         "stdout": [],
+         "stderr": [],
+         "retry": 0,
+         "startTime": "2026-10-26T01:33:54.537Z",
+         "annotations": [],
+         "attachments": []
+        }
+       ],
+       "status": "expected"
+      }
+     ],
+     "id": "d94417a0d3e24e170916-b07c0556b6981cd298b1",
+     "file": "feedback-states.spec.ts",
+     "line": 58,
+     "column": 1
+    },
+    {
+     "title": "e-mail request confirmation receives focus after it is rendered",
+     "ok": true,
+     "tags": [],
+     "tests": [
+      {
+       "timeout": 90000,
+       "annotations": [],
+       "expectedStatus": "passed",
+       "projectId": "chromium",
+       "projectName": "chromium",
+       "results": [
+        {
+         "workerIndex": 0,
+         "parallelIndex": 0,
+         "status": "passed",
+         "duration": 176,
+         "errors": [],
+         "stdout": [],
+         "stderr": [],
+         "retry": 0,
+         "startTime": "2026-10-26T01:33:56.026Z",
+         "annotations": [],
+         "attachments": []
+        }
+       ],
+       "status": "expected"
+      }
+     ],
+     "id": "d94417a0d3e24e170916-1e138b577653f972d453",
+     "file": "feedback-states.spec.ts",
+     "line": 79,
+     "column": 1
+    },
+    {
+     "title": "sign-out: HTTP 500 and 429 keep the page and say the session may still be open; the real sign-out then closes it",
+     "ok": true,
+     "tags": [],
+     "tests": [
+      {
+       "timeout": 90000,
+       "annotations": [],
+       "expectedStatus": "passed",
+       "projectId": "chromium",
+       "projectName": "chromium",
+       "results": [
+        {
+         "workerIndex": 0,
+         "parallelIndex": 0,
+         "status": "passed",
+         "duration": 1785,
+         "errors": [],
+         "stdout": [],
+         "stderr": [],
+         "retry": 0,
+         "startTime": "2026-10-26T01:33:56.208Z",
+         "annotations": [],
+         "attachments": []
+        }
+       ],
+       "status": "expected"
+      }
+     ],
+     "id": "d94417a0d3e24e170916-76b785fc11e7d32bbc1a",
+     "file": "feedback-states.spec.ts",
+     "line": 89,
+     "column": 1
+    }
+   ]
+  },
+  {
+   "title": "journey.spec.ts",
+   "file": "journey.spec.ts",
+   "column": 0,
+   "line": 0,
+   "specs": [
+    {
+     "title": "registration \u2192 verification (real inbox) \u2192 login \u2192 household \u2192 empty children \u2192 reload \u2192 logout",
+     "ok": true,
+     "tags": [],
+     "tests": [
+      {
+       "timeout": 90000,
+       "annotations": [],
+       "expectedStatus": "passed",
+       "projectId": "chromium",
+       "projectName": "chromium",
+       "results": [
+        {
+         "workerIndex": 0,
+         "parallelIndex": 0,
+         "status": "passed",
+         "duration": 1882,
+         "errors": [],
+         "stdout": [],
+         "stderr": [],
+         "retry": 0,
+         "startTime": "2026-10-26T01:33:58.005Z",
+         "annotations": [],
+         "attachments": []
+        }
+       ],
+       "status": "expected"
+      }
+     ],
+     "id": "bf222bad70f76648f722-ae213ad2daf15c529a6e",
+     "file": "journey.spec.ts",
+     "line": 8,
+     "column": 1
+    },
+    {
+     "title": "an unverified adult cannot sign in and can resend the link",
+     "ok": true,
+     "tags": [],
+     "tests": [
+      {
+       "timeout": 90000,
+       "annotations": [],
+       "expectedStatus": "passed",
+       "projectId": "chromium",
+       "projectName": "chromium",
+       "results": [
+        {
+         "workerIndex": 0,
+         "parallelIndex": 0,
+         "status": "passed",
+         "duration": 1184,
+         "errors": [],
+         "stdout": [],
+         "stderr": [],
+         "retry": 0,
+         "startTime": "2026-10-26T01:33:59.895Z",
+         "annotations": [],
+         "attachments": []
+        }
+       ],
+       "status": "expected"
+      }
+     ],
+     "id": "bf222bad70f76648f722-d55bdff00810ebdf98b7",
+     "file": "journey.spec.ts",
+     "line": 43,
+     "column": 1
+    },
+    {
+     "title": "used and invalid verification links show safe states and never sign in",
+     "ok": true,
+     "tags": [],
+     "tests": [
+      {
+       "timeout": 90000,
+       "annotations": [],
+       "expectedStatus": "passed",
+       "projectId": "chromium",
+       "projectName": "chromium",
+       "results": [
+        {
+         "workerIndex": 0,
+         "parallelIndex": 0,
+         "status": "passed",
+         "duration": 930,
+         "errors": [],
+         "stdout": [],
+         "stderr": [],
+         "retry": 0,
+         "startTime": "2026-10-26T01:34:01.086Z",
+         "annotations": [],
+         "attachments": []
+        }
+       ],
+       "status": "expected"
+      }
+     ],
+     "id": "bf222bad70f76648f722-ae1a060aaa70d64771b9",
+     "file": "journey.spec.ts",
+     "line": 52,
+     "column": 1
+    },
+    {
+     "title": "password recovery through the real inbox: token removed from the address bar, sessions revoked, old password refused",
+     "ok": true,
+     "tags": [],
+     "tests": [
+      {
+       "timeout": 90000,
+       "annotations": [],
+       "expectedStatus": "passed",
+       "projectId": "chromium",
+       "projectName": "chromium",
+       "results": [
+        {
+         "workerIndex": 0,
+         "parallelIndex": 0,
+         "status": "passed",
+         "duration": 4190,
+         "errors": [],
+         "stdout": [],
+         "stderr": [],
+         "retry": 0,
+         "startTime": "2026-10-26T01:34:02.023Z",
+         "annotations": [],
+         "attachments": []
+        }
+       ],
+       "status": "expected"
+      }
+     ],
+     "id": "bf222bad70f76648f722-1255b25e3f5bd612775d",
+     "file": "journey.spec.ts",
+     "line": 69,
+     "column": 1
+    }
+   ]
+  },
+  {
+   "title": "security.spec.ts",
+   "file": "security.spec.ts",
+   "column": 0,
+   "line": 0,
+   "specs": [
+    {
+     "title": "two unrelated adults: separate households; identifiers of the other household answer 404",
+     "ok": true,
+     "tags": [],
+     "tests": [
+      {
+       "timeout": 90000,
+       "annotations": [],
+       "expectedStatus": "passed",
+       "projectId": "chromium",
+       "projectName": "chromium",
+       "results": [
+        {
+         "workerIndex": 0,
+         "parallelIndex": 0,
+         "status": "passed",
+         "duration": 2892,
+         "errors": [],
+         "stdout": [],
+         "stderr": [],
+         "retry": 0,
+         "startTime": "2026-10-26T01:34:06.225Z",
+         "annotations": [],
+         "attachments": []
+        }
+       ],
+       "status": "expected"
+      }
+     ],
+     "id": "a7e9410bcc1ef00e9656-3f63775a1a2ed9ad1d95",
+     "file": "security.spec.ts",
+     "line": 18,
+     "column": 1
+    },
+    {
+     "title": "household creation requires an Idempotency-Key, the exact Origin and JSON",
+     "ok": true,
+     "tags": [],
+     "tests": [
+      {
+       "timeout": 90000,
+       "annotations": [],
+       "expectedStatus": "passed",
+       "projectId": "chromium",
+       "projectName": "chromium",
+       "results": [
+        {
+         "workerIndex": 0,
+         "parallelIndex": 0,
+         "status": "passed",
+         "duration": 1647,
+         "errors": [],
+         "stdout": [],
+         "stderr": [],
+         "retry": 0,
+         "startTime": "2026-10-26T01:34:09.122Z",
+         "annotations": [],
+         "attachments": []
+        }
+       ],
+       "status": "expected"
+      }
+     ],
+     "id": "a7e9410bcc1ef00e9656-4e2228d4647a903914e3",
+     "file": "security.spec.ts",
+     "line": 67,
+     "column": 1
+    },
+    {
+     "title": "staff areas: anonymous 401 / redirect, parents 403, nothing rendered",
+     "ok": true,
+     "tags": [],
+     "tests": [
+      {
+       "timeout": 90000,
+       "annotations": [],
+       "expectedStatus": "passed",
+       "projectId": "chromium",
+       "projectName": "chromium",
+       "results": [
+        {
+         "workerIndex": 0,
+         "parallelIndex": 0,
+         "status": "passed",
+         "duration": 1557,
+         "errors": [],
+         "stdout": [],
+         "stderr": [],
+         "retry": 0,
+         "startTime": "2026-10-26T01:34:10.774Z",
+         "annotations": [],
+         "attachments": []
+        }
+       ],
+       "status": "expected"
+      }
+     ],
+     "id": "a7e9410bcc1ef00e9656-098fbe491a6faea904e5",
+     "file": "security.spec.ts",
+     "line": 82,
+     "column": 1
+    },
+    {
+     "title": "native auth endpoints outside the allowlist are 404 over HTTP",
+     "ok": true,
+     "tags": [],
+     "tests": [
+      {
+       "timeout": 90000,
+       "annotations": [],
+       "expectedStatus": "passed",
+       "projectId": "chromium",
+       "projectName": "chromium",
+       "results": [
+        {
+         "workerIndex": 0,
+         "parallelIndex": 0,
+         "status": "passed",
+         "duration": 26,
+         "errors": [],
+         "stdout": [],
+         "stderr": [],
+         "retry": 0,
+         "startTime": "2026-10-26T01:34:12.338Z",
+         "annotations": [],
+         "attachments": []
+        }
+       ],
+       "status": "expected"
+      }
+     ],
+     "id": "a7e9410bcc1ef00e9656-dfc0ce16456fa37a0e54",
+     "file": "security.spec.ts",
+     "line": 111,
+     "column": 1
+    },
+    {
+     "title": "sign-in over HTTP: minimal JSON, HttpOnly SameSite=Lax host-only cookie, no-store; nothing in web storage",
+     "ok": true,
+     "tags": [],
+     "tests": [
+      {
+       "timeout": 90000,
+       "annotations": [],
+       "expectedStatus": "passed",
+       "projectId": "chromium",
+       "projectName": "chromium",
+       "results": [
+        {
+         "workerIndex": 0,
+         "parallelIndex": 0,
+         "status": "passed",
+         "duration": 1748,
+         "errors": [],
+         "stdout": [],
+         "stderr": [],
+         "retry": 0,
+         "startTime": "2026-10-26T01:34:12.369Z",
+         "annotations": [],
+         "attachments": []
+        }
+       ],
+       "status": "expected"
+      }
+     ],
+     "id": "a7e9410bcc1ef00e9656-eb8dfbd1c32fa6add393",
+     "file": "security.spec.ts",
+     "line": 133,
+     "column": 1
+    },
+    {
+     "title": "unknown API paths answer JSON 404",
+     "ok": true,
+     "tags": [],
+     "tests": [
+      {
+       "timeout": 90000,
+       "annotations": [],
+       "expectedStatus": "passed",
+       "projectId": "chromium",
+       "projectName": "chromium",
+       "results": [
+        {
+         "workerIndex": 0,
+         "parallelIndex": 0,
+         "status": "passed",
+         "duration": 10,
+         "errors": [],
+         "stdout": [],
+         "stderr": [],
+         "retry": 0,
+         "startTime": "2026-10-26T01:34:14.123Z",
+         "annotations": [],
+         "attachments": []
+        }
+       ],
+       "status": "expected"
+      }
+     ],
+     "id": "a7e9410bcc1ef00e9656-cdbbf3c16ce4b160a242",
+     "file": "security.spec.ts",
+     "line": 168,
+     "column": 1
+    }
+   ]
+  },
+  {
+   "title": "visual-a11y.spec.ts",
+   "file": "visual-a11y.spec.ts",
+   "column": 0,
+   "line": 0,
+   "specs": [
+    {
+     "title": "parent shell (empty children, household, account, onboarding) at 4 viewports",
+     "ok": true,
+     "tags": [],
+     "tests": [
+      {
+       "timeout": 90000,
+       "annotations": [],
+       "expectedStatus": "passed",
+       "projectId": "chromium",
+       "projectName": "chromium",
+       "results": [
+        {
+         "workerIndex": 0,
+         "parallelIndex": 0,
+         "status": "passed",
+         "duration": 6225,
+         "errors": [],
+         "stdout": [],
+         "stderr": [],
+         "retry": 0,
+         "startTime": "2026-10-26T01:34:24.988Z",
+         "annotations": [],
+         "attachments": []
+        }
+       ],
+       "status": "expected"
+      }
+     ],
+     "id": "83521dd0232004bf657f-39cf13cf3b10e67268ed",
+     "file": "visual-a11y.spec.ts",
+     "line": 72,
+     "column": 1
+    },
+    {
+     "title": "onboarding form at 4 viewports",
+     "ok": true,
+     "tags": [],
+     "tests": [
+      {
+       "timeout": 90000,
+       "annotations": [],
+       "expectedStatus": "passed",
+       "projectId": "chromium",
+       "projectName": "chromium",
+       "results": [
+        {
+         "workerIndex": 0,
+         "parallelIndex": 0,
+         "status": "passed",
+         "duration": 2924,
+         "errors": [],
+         "stdout": [],
+         "stderr": [],
+         "retry": 0,
+         "startTime": "2026-10-26T01:34:31.218Z",
+         "annotations": [],
+         "attachments": []
+        }
+       ],
+       "status": "expected"
+      }
+     ],
+     "id": "83521dd0232004bf657f-aef6f93f511d7fd1db7c",
+     "file": "visual-a11y.spec.ts",
+     "line": 85,
+     "column": 1
+    },
+    {
+     "title": "keyboard: skip link first, visible focus, error summary focused and linked",
+     "ok": true,
+     "tags": [],
+     "tests": [
+      {
+       "timeout": 90000,
+       "annotations": [],
+       "expectedStatus": "passed",
+       "projectId": "chromium",
+       "projectName": "chromium",
+       "results": [
+        {
+         "workerIndex": 0,
+         "parallelIndex": 0,
+         "status": "passed",
+         "duration": 604,
+         "errors": [],
+         "stdout": [],
+         "stderr": [],
+         "retry": 0,
+         "startTime": "2026-10-26T01:34:34.151Z",
+         "annotations": [],
+         "attachments": []
+        }
+       ],
+       "status": "expected"
+      }
+     ],
+     "id": "83521dd0232004bf657f-2c1f0787e8593659d6e3",
+     "file": "visual-a11y.spec.ts",
+     "line": 95,
+     "column": 1
+    },
+    {
+     "title": "loading state: the submit button is disabled and busy while the request runs",
+     "ok": true,
+     "tags": [],
+     "tests": [
+      {
+       "timeout": 90000,
+       "annotations": [],
+       "expectedStatus": "passed",
+       "projectId": "chromium",
+       "projectName": "chromium",
+       "results": [
+        {
+         "workerIndex": 0,
+         "parallelIndex": 0,
+         "status": "passed",
+         "duration": 1213,
+         "errors": [],
+         "stdout": [],
+         "stderr": [],
+         "retry": 0,
+         "startTime": "2026-10-26T01:34:34.762Z",
+         "annotations": [],
+         "attachments": []
+        }
+       ],
+       "status": "expected"
+      }
+     ],
+     "id": "83521dd0232004bf657f-8c43e196f1e511ea7c6c",
+     "file": "visual-a11y.spec.ts",
+     "line": 136,
+     "column": 1
+    },
+    {
+     "title": "reduced motion removes the page transition",
+     "ok": true,
+     "tags": [],
+     "tests": [
+      {
+       "timeout": 90000,
+       "annotations": [],
+       "expectedStatus": "passed",
+       "projectId": "chromium",
+       "projectName": "chromium",
+       "results": [
+        {
+         "workerIndex": 0,
+         "parallelIndex": 0,
+         "status": "passed",
+         "duration": 157,
+         "errors": [],
+         "stdout": [],
+         "stderr": [],
+         "retry": 0,
+         "startTime": "2026-10-26T01:34:35.983Z",
+         "annotations": [],
+         "attachments": []
+        }
+       ],
+       "status": "expected"
+      }
+     ],
+     "id": "83521dd0232004bf657f-7c08a03fe406e759807d",
+     "file": "visual-a11y.spec.ts",
+     "line": 152,
+     "column": 1
+    },
+    {
+     "title": "mobile navigation: bottom tab bar with the current section marked",
+     "ok": true,
+     "tags": [],
+     "tests": [
+      {
+       "timeout": 90000,
+       "annotations": [],
+       "expectedStatus": "passed",
+       "projectId": "chromium",
+       "projectName": "chromium",
+       "results": [
+        {
+         "workerIndex": 0,
+         "parallelIndex": 0,
+         "status": "passed",
+         "duration": 1759,
+         "errors": [],
+         "stdout": [],
+         "stderr": [],
+         "retry": 0,
+         "startTime": "2026-10-26T01:34:36.146Z",
+         "annotations": [],
+         "attachments": []
+        }
+       ],
+       "status": "expected"
+      }
+     ],
+     "id": "83521dd0232004bf657f-b994a304b45d1804dd32",
+     "file": "visual-a11y.spec.ts",
+     "line": 159,
+     "column": 1
+    }
+   ],
+   "suites": [
+    {
+     "title": "public pages",
+     "file": "visual-a11y.spec.ts",
+     "line": 56,
+     "column": 6,
+     "specs": [
+      {
+       "title": "landing at 4 viewports",
+       "ok": true,
+       "tags": [],
+       "tests": [
+        {
+         "timeout": 90000,
+         "annotations": [],
+         "expectedStatus": "passed",
+         "projectId": "chromium",
+         "projectName": "chromium",
+         "results": [
+          {
+           "workerIndex": 0,
+           "parallelIndex": 0,
+           "status": "passed",
+           "duration": 1942,
+           "errors": [],
+           "stdout": [],
+           "stderr": [],
+           "retry": 0,
+           "startTime": "2026-10-26T01:34:14.176Z",
+           "annotations": [],
+           "attachments": []
+          }
+         ],
+         "status": "expected"
+        }
+       ],
+       "id": "83521dd0232004bf657f-5b1c58c2f32a8d520f0e",
+       "file": "visual-a11y.spec.ts",
+       "line": 65,
+       "column": 5
+      },
+      {
+       "title": "register at 4 viewports",
+       "ok": true,
+       "tags": [],
+       "tests": [
+        {
+         "timeout": 90000,
+         "annotations": [],
+         "expectedStatus": "passed",
+         "projectId": "chromium",
+         "projectName": "chromium",
+         "results": [
+          {
+           "workerIndex": 0,
+           "parallelIndex": 0,
+           "status": "passed",
+           "duration": 1918,
+           "errors": [],
+           "stdout": [],
+           "stderr": [],
+           "retry": 0,
+           "startTime": "2026-10-26T01:34:16.130Z",
+           "annotations": [],
+           "attachments": []
+          }
+         ],
+         "status": "expected"
+        }
+       ],
+       "id": "83521dd0232004bf657f-c5001b1635c62ed85c31",
+       "file": "visual-a11y.spec.ts",
+       "line": 65,
+       "column": 5
+      },
+      {
+       "title": "login at 4 viewports",
+       "ok": true,
+       "tags": [],
+       "tests": [
+        {
+         "timeout": 90000,
+         "annotations": [],
+         "expectedStatus": "passed",
+         "projectId": "chromium",
+         "projectName": "chromium",
+         "results": [
+          {
+           "workerIndex": 0,
+           "parallelIndex": 0,
+           "status": "passed",
+           "duration": 1740,
+           "errors": [],
+           "stdout": [],
+           "stderr": [],
+           "retry": 0,
+           "startTime": "2026-10-26T01:34:18.053Z",
+           "annotations": [],
+           "attachments": []
+          }
+         ],
+         "status": "expected"
+        }
+       ],
+       "id": "83521dd0232004bf657f-d912fbcbd4f8114086e7",
+       "file": "visual-a11y.spec.ts",
+       "line": 65,
+       "column": 5
+      },
+      {
+       "title": "forgot at 4 viewports",
+       "ok": true,
+       "tags": [],
+       "tests": [
+        {
+         "timeout": 90000,
+         "annotations": [],
+         "expectedStatus": "passed",
+         "projectId": "chromium",
+         "projectName": "chromium",
+         "results": [
+          {
+           "workerIndex": 0,
+           "parallelIndex": 0,
+           "status": "passed",
+           "duration": 1712,
+           "errors": [],
+           "stdout": [],
+           "stderr": [],
+           "retry": 0,
+           "startTime": "2026-10-26T01:34:19.797Z",
+           "annotations": [],
+           "attachments": []
+          }
+         ],
+         "status": "expected"
+        }
+       ],
+       "id": "83521dd0232004bf657f-e76497c68fd14da3bc20",
+       "file": "visual-a11y.spec.ts",
+       "line": 65,
+       "column": 5
+      },
+      {
+       "title": "verification-waiting at 4 viewports",
+       "ok": true,
+       "tags": [],
+       "tests": [
+        {
+         "timeout": 90000,
+         "annotations": [],
+         "expectedStatus": "passed",
+         "projectId": "chromium",
+         "projectName": "chromium",
+         "results": [
+          {
+           "workerIndex": 0,
+           "parallelIndex": 0,
+           "status": "passed",
+           "duration": 1711,
+           "errors": [],
+           "stdout": [],
+           "stderr": [],
+           "retry": 0,
+           "startTime": "2026-10-26T01:34:21.514Z",
+           "annotations": [],
+           "attachments": []
+          }
+         ],
+         "status": "expected"
+        }
+       ],
+       "id": "83521dd0232004bf657f-e62dd2be463c6b5fc35c",
+       "file": "visual-a11y.spec.ts",
+       "line": 65,
+       "column": 5
+      },
+      {
+       "title": "privacy-draft at 4 viewports",
+       "ok": true,
+       "tags": [],
+       "tests": [
+        {
+         "timeout": 90000,
+         "annotations": [],
+         "expectedStatus": "passed",
+         "projectId": "chromium",
+         "projectName": "chromium",
+         "results": [
+          {
+           "workerIndex": 0,
+           "parallelIndex": 0,
+           "status": "passed",
+           "duration": 1751,
+           "errors": [],
+           "stdout": [],
+           "stderr": [],
+           "retry": 0,
+           "startTime": "2026-10-26T01:34:23.230Z",
+           "annotations": [],
+           "attachments": []
+          }
+         ],
+         "status": "expected"
+        }
+       ],
+       "id": "83521dd0232004bf657f-17172f3c8cc3be2080a2",
+       "file": "visual-a11y.spec.ts",
+       "line": 65,
+       "column": 5
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "errors": [],
+ "stats": {
+  "startTime": "2026-10-26T01:33:50.557Z",
+  "duration": 47420.886999999995,
+  "expected": 26,
+  "skipped": 0,
+  "unexpected": 0,
+  "flaky": 0
+ }
+}

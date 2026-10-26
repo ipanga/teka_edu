@@ -1,0 +1,16 @@
+{
+  "reviewer": "Codex",
+  "assessed_at": "2026-10-26T00:18:42.012480+00:00",
+  "raw_receipt": "codex-live-flows-initial.json",
+  "raw_checks": 32,
+  "raw_passed": 30,
+  "corrected_assessment_passed": 31,
+  "actual_open_failures": [
+    "repeated-second-link-state"
+  ],
+  "harness_corrections": [
+    "First attempt used 32-hex keys; API correctly requires UUID. Corrected to UUID and actual 5 concurrent requests produced one201 and four409.",
+    "First use of second pending verification link is allowed to confirm. Only repeated use remaining unconsumed is a defect. Original raw receipt retained."
+  ],
+  "other_live_checks": "All registration/cookie/no-store/HH isolation/concurrency/idempotency/staff denial/reset/revocation/logout checks passed. Actual sign-in limiter respected with 55+5 second waits."
+}

@@ -1,0 +1,174 @@
+import { describe, expect, it } from "vitest";
+import type { Actor } from "@/server/actor/actor";
+import { ALLOWED_AUTH_ROUTES } from "@/server/auth/http";
+import { DISABLED_NATIVE_PATHS } from "@/server/auth/auth";
+import { decideHouseholdRead, decideInitialHousehold, decideStaffArea, roleCoversArea, STAFF_FUNCTIONS_AVAILABLE } from "@/server/authz/policy";
+import { checkSameOriginJson, MAX_JSON_BYTES, readBoundedBytes, readJson } from "@/server/http/request";
+
+const actor = (memberships: Actor["memberships"] = []): Actor => ({
+  userId: "00000000-0000-4000-8000-000000000001",
+  email: "a.parent@exemple.test",
+  emailVerified: true,
+  status: "active",
+  sessionId: "s",
+  sessionExpiresAt: new Date(),
+  memberships,
+});
+
+describe("staff areas (Phase 3A: always closed)", () => {
+  it("answers 401 to anonymous, 403 forbidden to parents, 403 mfa_required to staff", () => {
+    expect(decideStaffArea({ kind: "denied", code: "unauthenticated" }, "admin")).toMatchObject({ allow: false, status: 401 });
+    expect(decideStaffArea({ kind: "actor", actor: actor() }, "admin")).toMatchObject({ allow: false, status: 403, code: "forbidden" });
+    expect(decideStaffArea({ kind: "denied", code: "staff_access_disabled", staffRoles: ["superadmin"] }, "admin")).toMatchObject({
+      allow: false,
+      status: 403,
+      code: "mfa_required",
+    });
+    expect(decideStaffArea({ kind: "denied", code: "staff_access_disabled", staffRoles: ["superadmin"] }, "pedagogie")).toMatchObject({ allow: false });
+  });
+
+  it("has no switch that enables staff functions without MFA", () => {
+    expect(STAFF_FUNCTIONS_AVAILABLE).toBe(false);
+  });
+
+  it("never lets the Superadmin role cover the editorial-owner capability", () => {
+    expect(roleCoversArea("superadmin", "admin")).toBe(true);
+    expect(roleCoversArea("superadmin", "pedagogie")).toBe(false);
+    expect(roleCoversArea("superadmin", "editorial_decision")).toBe(false);
+    expect(roleCoversArea("pedagogical_admin", "editorial_decision")).toBe(false);
+    expect(roleCoversArea("editorial_owner", "editorial_decision")).toBe(true);
+  });
+});
+
+describe("household decisions", () => {
+  const hid = "11111111-1111-4111-8111-111111111111";
+  it("read requires an active membership of that household", () => {
+    expect(decideHouseholdRead(actor([{ householdId: hid, role: "owner" }]), hid)).toEqual({ allow: true });
+    expect(decideHouseholdRead(actor(), hid)).toMatchObject({ allow: false, status: 404 });
+  });
+  it("one initial household per adult in the onboarding scope", () => {
+    expect(decideInitialHousehold(actor())).toEqual({ allow: true });
+    expect(decideInitialHousehold(actor([{ householdId: hid, role: "owner" }]))).toMatchObject({ status: 409, code: "initial_household_exists" });
+  });
+});
+
+describe("same-origin JSON guard", () => {
+  const origin = "http://localhost:3000";
+  const req = (headers: Record<string, string>) => new Request(`${origin}/api/v1/households`, { method: "POST", headers });
+  it("accepts a same-origin JSON request", () => {
+    expect(checkSameOriginJson(req({ origin, "content-type": "application/json; charset=utf-8" }), origin)).toBeNull();
+  });
+  it.each([
+    [{ "content-type": "application/json" }, 403],
+    [{ origin: "null", "content-type": "application/json" }, 403],
+    [{ origin: "http://evil.example", "content-type": "application/json" }, 403],
+    [{ origin: "http://127.0.0.1:3000", "content-type": "application/json" }, 403],
+    [{ origin, "sec-fetch-site": "cross-site", "content-type": "application/json" }, 403],
+    [{ origin, "content-type": "text/plain" }, 415],
+    [{ origin, "content-type": "application/x-www-form-urlencoded" }, 415],
+  ])("refuses %o", (headers, status) => {
+    expect(checkSameOriginJson(req(headers), origin)?.status).toBe(status);
+  });
+});
+
+describe("restricted native auth surface", () => {
+  it("is exactly the eight implemented routes", () => {
+    expect([...ALLOWED_AUTH_ROUTES].sort()).toEqual(
+      [
+        "GET /reset-password/:token",
+        "GET /verify-email",
+        "POST /request-password-reset",
+        "POST /reset-password",
+        "POST /send-verification-email",
+        "POST /sign-in/email",
+        "POST /sign-out",
+        "POST /sign-up/email",
+      ].sort(),
+    );
+  });
+  it("also disables the dangerous native paths inside the library", () => {
+    for (const p of ["/delete-user", "/change-email", "/change-password", "/set-password", "/update-user", "/get-session", "/list-sessions"]) {
+      expect(DISABLED_NATIVE_PATHS).toContain(p);
+    }
+  });
+});
+
+describe("bounded JSON body reader", () => {
+  /** A counting stream: 1 KiB per pull, up to `chunks` pulls; records cancellation. */
+  const countingStream = (chunks: number, fill = 0x20) => {
+    const state = { pulls: 0, cancelled: false };
+    const stream = new ReadableStream<Uint8Array>(
+      {
+        pull(c) {
+          if (state.pulls === chunks) return c.close();
+          state.pulls++;
+          c.enqueue(new Uint8Array(1024).fill(fill));
+        },
+        cancel() {
+          state.cancelled = true;
+        },
+      },
+      { highWaterMark: 0 },
+    );
+    return { stream, state };
+  };
+  const post = (body: BodyInit, headers: Record<string, string> = {}) =>
+    new Request("http://localhost:3000/api/v1/households", {
+      method: "POST",
+      body,
+      headers: { "content-type": "application/json", ...headers },
+      duplex: "half",
+    } as RequestInit);
+
+  it("cancels an oversized stream without a Content-Length right after the cap, not after the whole body", async () => {
+    const { stream, state } = countingStream(1024); // would be 1 MiB
+    const r = await readJson(post(stream));
+    expect(r.ok ? 200 : r.response.status).toBe(413);
+    expect(state.cancelled).toBe(true);
+    // The cap is 16 KiB: the 17th chunk crosses it; allow one read-ahead pull at most.
+    expect(state.pulls).toBeLessThanOrEqual(MAX_JSON_BYTES / 1024 + 2);
+  });
+
+  it("does not trust an understated Content-Length", async () => {
+    const { stream, state } = countingStream(64);
+    const r = await readJson(post(stream, { "content-length": "10" }));
+    expect(r.ok ? 200 : r.response.status).toBe(413);
+    expect(state.cancelled).toBe(true);
+    expect(state.pulls).toBeLessThanOrEqual(MAX_JSON_BYTES / 1024 + 2);
+  });
+
+  it("refuses a declared oversized Content-Length before reading anything", async () => {
+    const { stream, state } = countingStream(64);
+    const r = await readJson(post(stream, { "content-length": String(MAX_JSON_BYTES + 1) }));
+    expect(r.ok ? 200 : r.response.status).toBe(413);
+    expect(state.pulls).toBe(0);
+  });
+
+  it("reads a body of exactly the cap, an empty body, and refuses invalid JSON or UTF-8", async () => {
+    const exact = countingStream(MAX_JSON_BYTES / 1024); // 16 KiB of spaces = empty body
+    expect(await readJson(post(exact.stream))).toEqual({ ok: true, value: {} });
+    expect(exact.state.cancelled).toBe(false);
+    expect(await readJson(post(""))).toEqual({ ok: true, value: {} });
+    const bad = await readJson(post("{not json"));
+    expect(bad.ok ? 200 : bad.response.status).toBe(400);
+    const badUtf8 = await readJson(post(new Uint8Array([0x7b, 0xff, 0x7d])));
+    expect(badUtf8.ok ? 200 : badUtf8.response.status).toBe(400);
+  });
+
+  it("parses a valid JSON body delivered in several chunks", async () => {
+    const enc = new TextEncoder();
+    const parts = ['{"displayName":', '"Foyer ', 'Test"}'].map((p) => enc.encode(p));
+    const stream = new ReadableStream<Uint8Array>({
+      start(c) {
+        for (const p of parts) c.enqueue(p);
+        c.close();
+      },
+    });
+    expect(await readJson(post(stream))).toEqual({ ok: true, value: { displayName: "Foyer Test" } });
+  });
+
+  it("readBoundedBytes returns null past the cap and the exact bytes within it", async () => {
+    expect(await readBoundedBytes(post(countingStream(3).stream), 2048)).toBeNull();
+    expect((await readBoundedBytes(post(countingStream(2).stream), 2048))?.byteLength).toBe(2048);
+  });
+});

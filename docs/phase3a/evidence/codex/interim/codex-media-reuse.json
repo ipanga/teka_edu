@@ -1,0 +1,21 @@
+{
+  "reviewer": "Codex",
+  "time": "2026-10-25T23:49:31.800587+00:00",
+  "checks": [
+    {
+      "file": "public/media/family-play-480.webp",
+      "sha256": "9837fee27d310471b6027bb7ade2985861fe5778dae61a18be141976a60adfd0",
+      "approved_source": "prototypes/phase2/assets/web/family-play-480.webp"
+    },
+    {
+      "file": "public/media/family-play-1200.webp",
+      "sha256": "e0975a4766399f0301815f85bfffd6abe1af86d7ff147ce60471656c7bf7a4f9",
+      "approved_source": "prototypes/phase2/assets/web/family-play-1200.webp"
+    },
+    {
+      "file": "public/media/family-play-800.webp",
+      "sha256": "969829ef6774721781f2adae4bfea4f917a6b17feb75d12db406c742e4c40354",
+      "approved_source": "prototypes/phase2/assets/web/family-play-800.webp"
+    }
+  ]
+}

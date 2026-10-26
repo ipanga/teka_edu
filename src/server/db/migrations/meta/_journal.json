@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1792970591053,
+      "tag": "0000_foundation_schema",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1792970635058,
+      "tag": "0001_security_invariants_and_grants",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1792972863522,
+      "tag": "0002_auth_id_defaults_and_insert_guard",
+      "breakpoints": true
+    }
+  ]
+}

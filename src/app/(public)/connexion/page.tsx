@@ -1,0 +1,42 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { LoginForm, type LoginNotice } from "@/components/forms/LoginForm";
+import { StateCard } from "@/components/ui/StateCard";
+import { messageFor } from "@/shared/i18n/fr";
+
+export const metadata: Metadata = { title: "Se connecter" };
+
+const NOTICES: Record<string, LoginNotice> = {
+  "connexion-requise": { tone: "ochre", text: "Connectez-vous pour accéder à cet espace." },
+  "session-expiree": { tone: "ochre", text: "Votre session a expiré. Reconnectez-vous pour continuer ; ce que vous aviez enregistré est conservé." },
+  "mot-de-passe-modifie": { tone: "ochre", text: "Votre mot de passe a été modifié et toutes vos sessions ont été fermées. Connectez-vous avec le nouveau mot de passe." },
+  "non-verifie": { tone: "ochre", text: messageFor("email_unverified") },
+  suspendu: { tone: "danger", text: messageFor("account_suspended") },
+  "acces-personnel": { tone: "ochre", text: messageFor("staff_access_disabled") },
+};
+
+export default async function LoginPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const sp = await searchParams;
+  const etat = typeof sp.etat === "string" ? sp.etat : "";
+  if (etat === "deconnecte") {
+    return (
+      <StateCard
+        icon="logout"
+        title="Vous êtes déconnecté·e"
+        actions={
+          <>
+            <Link className="btn btn-primary" href="/connexion">
+              Se reconnecter
+            </Link>
+            <Link className="btn btn-quiet" href="/">
+              Accueil
+            </Link>
+          </>
+        }
+      >
+        <p>Votre session est fermée et les informations de votre foyer ont été retirées de cet onglet. Sur un appareil partagé, fermez aussi le navigateur.</p>
+      </StateCard>
+    );
+  }
+  return <LoginForm notice={NOTICES[etat] ?? null} />;
+}

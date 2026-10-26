@@ -1,0 +1,117 @@
+# Teka Edu - Phase 3A quality workflow. Quality checks ONLY: no deployment, no SSH,
+# no VPS or production secret, no registry push. Ephemeral PostgreSQL 17 and Mailpit
+# services inside the runner; credentials are generated per run and masked.
+name: quality
+
+on:
+  pull_request:
+  push:
+    branches:
+      - "codex/phase3a*"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:17.11-bookworm@sha256:858bb5e98eed02eb8cafbcdc007f9a65d1b613972028944a8ec2133ccaf80d27
+        env:
+          POSTGRES_USER: teka_admin
+          POSTGRES_PASSWORD: ci-${{ github.run_id }}-${{ github.run_attempt }}-ephemeral
+          POSTGRES_DB: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U teka_admin -d postgres"
+          --health-interval 3s --health-timeout 3s --health-retries 30
+      mailpit:
+        image: axllent/mailpit:v1.32.0@sha256:0790692be935ea4420d085694f7985b1f692ca6a8771ab0e0bd8ba75ac180498
+        env:
+          MP_DISABLE_VERSION_CHECK: "true"
+        ports:
+          - 1025:1025
+          - 8025:8025
+    env:
+      TEKA_ENV: ci
+      TEKA_DB_NAME: teka_ci
+      NEXT_TELEMETRY_DISABLED: "1"
+      BETTER_AUTH_TELEMETRY: "0"
+      NPM_CONFIG_UPDATE_NOTIFIER: "false"
+      DATABASE_ADMIN_URL: postgres://teka_admin:ci-${{ github.run_id }}-${{ github.run_attempt }}-ephemeral@localhost:5432/postgres
+      SMTP_HOST: localhost
+      SMTP_PORT: "1025"
+      MAILPIT_API: http://localhost:8025
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Python standard library only (runner python3). The official source PDFs are git-ignored and never fetched
+      # here, so the pinned-PDF hash check is reported as SKIPPED; it is verified locally with --require-sources.
+      - name: Pedagogy baseline check (accepted files, both validators; pinned-PDF hashes SKIPPED)
+        run: python3 tools/pedagogy/pedagogy.py check
+
+      - name: Set up Node.js 24.22.1
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24.22.1
+          cache: npm
+
+      - name: Generate ephemeral secrets (masked)
+        run: |
+          for name in TEKA_DB_MIGRATOR_PASSWORD TEKA_DB_APP_PASSWORD BETTER_AUTH_SECRET; do
+            value="$(openssl rand -base64 48 | tr -d '\n=+/' | cut -c1-48)"
+            echo "::add-mask::${value}"
+            echo "${name}=${value}" >> "$GITHUB_ENV"
+          done
+
+      - name: Install dependencies from the lockfile
+        run: npm ci --engine-strict
+
+      - name: Security audit (production dependency tree, fails on high or critical)
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Unit tests
+        run: npm run test:unit
+
+      - name: Migrations on a clean database (and idempotent re-run)
+        run: |
+          npm run db:bootstrap
+          export DATABASE_MIGRATOR_URL="postgres://teka_migrator:${TEKA_DB_MIGRATOR_PASSWORD}@localhost:5432/teka_ci"
+          npm run db:migrate
+          npm run db:migrate
+
+      - name: Integration tests (real PostgreSQL 17)
+        run: npm run test:integration
+
+      - name: Production build
+        run: npm run build
+
+      - name: End-to-end tests (real Next server, PostgreSQL, Mailpit, Chromium)
+        run: |
+          npx playwright install --with-deps chromium
+          npm run test:e2e -- tests/e2e/journey.spec.ts tests/e2e/security.spec.ts tests/e2e/feedback-states.spec.ts
+
+      - name: Keep test result summaries
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: test-results
+          path: test-results/*.json
+          if-no-files-found: ignore
+          retention-days: 7

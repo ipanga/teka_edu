@@ -1,0 +1,26 @@
+# Never send secrets, history, archives or heavy design artefacts to the build context.
+.env
+.env.*
+!.env.example
+.git
+.github
+.local-archives
+node_modules
+.next
+out
+coverage
+playwright-report
+test-results
+blob-report
+*.pem
+*.key
+*.p12
+# Accepted design baseline, prototypes, evidence and pedagogy: not part of the app image.
+prototypes
+tools
+docs
+*.md
+!README.md
+# Scratch
+scratch
+.DS_Store

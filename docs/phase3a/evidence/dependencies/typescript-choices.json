@@ -1,0 +1,39 @@
+{
+  "typescript@6.0.2": {
+    "name": "typescript",
+    "version": "6.0.2",
+    "engines": {
+      "node": ">=14.17"
+    },
+    "bin": {
+      "tsc": "bin/tsc",
+      "tsserver": "bin/tsserver"
+    },
+    "main": "./lib/typescript.js",
+    "exports": null,
+    "peerDependencies": null
+  },
+  "typescript@5.9.3": {
+    "name": "typescript",
+    "version": "5.9.3",
+    "engines": {
+      "node": ">=14.17"
+    },
+    "bin": {
+      "tsc": "bin/tsc",
+      "tsserver": "bin/tsserver"
+    },
+    "main": "./lib/typescript.js",
+    "exports": null,
+    "peerDependencies": null
+  },
+  "@types/node@24": {
+    "name": "@types/node",
+    "version": "24.19.2",
+    "engines": null,
+    "bin": null,
+    "main": "",
+    "exports": null,
+    "peerDependencies": {}
+  }
+}

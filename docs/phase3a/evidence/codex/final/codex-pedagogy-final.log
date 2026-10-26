@@ -1,0 +1,10 @@
+[baseline] 19/19 accepted files byte-identical; Phase 1 report manifest 18/18 entries match (PROJECT_CONTEXT.md excluded)
+[sources] SRC-CUR-2026: ok (fr-curriculum-2026.pdf)
+[sources] SRC-EVAR-2025: ok (evar.pdf)
+[sources] RDC-CALENDAR-2026-2027: ok (drc-calendar-2026-2027.pdf)
+[self-validation] Claude validate.py: 57/57 passed, failed=[]; output byte-identical to accepted QA_EVIDENCE_PHASE1.json: True
+[review] Codex independent checker: 35/35 passed, failed=[], skipped=[]; audited data hashes equal accepted: True; other 34 checks identical to the accepted run (pass and detail)
+[review]   vs accepted: scope.no_app_git_or_dependencies -> scope.pedagogy_baseline_documentation_only: adapted scope check, pass=True
+[check] outputs kept in /private/tmp/teka-phase3a-audit/codex-pedagogy-final
+[check] RESULT: PASS 
+

@@ -1,0 +1,25 @@
+{
+  "reviewer": "Codex",
+  "recorded_at": "2026-10-26T00:17:40.849281+00:00",
+  "browser": "Actual IAB Chromium browser, actual Docker Next.js app at localhost:3000",
+  "completed": [
+    "Registration form validation: four errors and focused summary",
+    "Login validation: focused two-error summary",
+    "Privacy dialog: heading focus, Escape, focus restored to opener",
+    "Real fictional registration after migration 0002",
+    "Actual Mailpit email verification, token-free confirmation route",
+    "Real keyboard login and observed disabled Connexion… loading state",
+    "Transactional household creation and owner confirmation",
+    "Household name/owner persisted after reload",
+    "Parent empty workspace inspected at dimension-checked 360/390/768/1440 widths",
+    "Both admin and pedagogical areas visibly denied to ordinary parent",
+    "Normal logout and browser Back redirect to connexion-requise"
+  ],
+  "open_findings": [
+    "Registration/onboarding success focus lost to BODY",
+    "Separate HTTP failure path in logout still needs correction"
+  ],
+  "fixture_credentials_file": "/private/tmp/teka-phase3a-audit/codex-ui-credentials.json",
+  "screens": "/private/tmp/teka-phase3a-audit/browser-initial",
+  "note": "Initial review only; repeat relevant checks after correction and record final source/build identity. Exclude three invalid viewport captures listed in that directory."
+}

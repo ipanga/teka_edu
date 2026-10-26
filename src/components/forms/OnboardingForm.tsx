@@ -1,0 +1,110 @@
+"use client";
+
+import Link from "next/link";
+import { useState, type FormEvent } from "react";
+import { postJson } from "./api";
+import { useFocusOnReveal } from "./useFocusOnReveal";
+import { Button } from "@/components/ui/Button";
+import { ErrorSummary, fieldError, type FormError } from "@/components/ui/ErrorSummary";
+import { TextField } from "@/components/ui/Field";
+import { Icon } from "@/components/ui/Icon";
+import { HOUSEHOLD_NAME_MAX, type HouseholdCreated } from "@/shared/contracts/households";
+import { messageFor, NETWORK_ERROR } from "@/shared/i18n/fr";
+
+/**
+ * Creates the initial household (POST /api/v1/households). One Idempotency-Key per form
+ * instance: a retry after a network error replays the same creation instead of
+ * creating a second household. The key lives in memory only.
+ */
+export function OnboardingForm() {
+  const [name, setName] = useState("");
+  const [errors, setErrors] = useState<FormError[]>([]);
+  const [attempt, setAttempt] = useState(0);
+  const [busy, setBusy] = useState(false);
+  const [done, setDone] = useState(false);
+  const [key] = useState(() => crypto.randomUUID());
+  const headingRef = useFocusOnReveal<HTMLHeadingElement>(done, true);
+
+  async function onSubmit(e: FormEvent) {
+    e.preventDefault();
+    setAttempt((a) => a + 1);
+    if (Array.from(name.trim()).length > HOUSEHOLD_NAME_MAX) {
+      setErrors([{ field: "onb-hh", message: `Le nom du foyer ne doit pas dépasser ${HOUSEHOLD_NAME_MAX} caractères.` }]);
+      return;
+    }
+    setErrors([]);
+    setBusy(true);
+    const r = await postJson<HouseholdCreated>("/api/v1/households", { displayName: name.trim() || null }, { "Idempotency-Key": key });
+    if (r.ok) {
+      setBusy(false);
+      setDone(true);
+      return;
+    }
+    if (r.problem?.code === "initial_household_exists") {
+      window.location.assign("/app");
+      return;
+    }
+    setBusy(false);
+    if (r.status === 401) {
+      window.location.assign("/connexion?etat=session-expiree");
+      return;
+    }
+    const code = r.problem?.code;
+    const message = r.network
+      ? NETWORK_ERROR
+      : code === "validation_failed"
+        ? "Ce nom ne peut pas être utilisé. Choisissez un nom plus court, sans caractères spéciaux invisibles."
+        : messageFor(code);
+    setErrors([{ field: "onb-hh", message }]);
+  }
+
+  const steps = (
+    <ol className="steps-nav onboarding-steps" aria-label="Étapes">
+      <li aria-current={done ? undefined : "step"}>Votre foyer</li>
+      <li aria-current={done ? "step" : undefined}>C’est prêt</li>
+    </ol>
+  );
+
+  if (done) {
+    return (
+      <div className="card stack">
+        {steps}
+        <h2 ref={headingRef} tabIndex={-1}>
+          Votre foyer est prêt
+        </h2>
+        <p className="muted">Vous en êtes propriétaire. Il est privé : personne d’autre ne peut le voir.</p>
+        <div className="row">
+          <Link className="btn btn-primary btn-lg" href="/app">
+            Aller à Mes enfants
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <form className="card stack" noValidate onSubmit={(e) => void onSubmit(e)}>
+      {steps}
+      <ErrorSummary id="onb-sum" errors={errors} attempt={attempt} />
+      <h2>Créer l’espace de votre famille</h2>
+      <p className="muted">Votre foyer est privé. Vous en êtes propriétaire : vous gérerez les profils des enfants et, plus tard, les adultes invités.</p>
+      <TextField
+        id="onb-hh"
+        label="Nom du foyer (facultatif)"
+        hint="Visible seulement par les membres. Exemple : « Notre famille »."
+        maxLength={80}
+        value={name}
+        onChange={(e) => setName(e.target.value)}
+        error={fieldError(errors, "onb-hh")}
+        disabled={busy}
+        autoComplete="off"
+      />
+      <Button type="submit" size="lg" loading={busy} loadingLabel="Création du foyer…">
+        Créer mon foyer
+      </Button>
+      <p className="small muted">
+        <Icon name="info" /> L’ajout des profils d’enfants arrive dans une prochaine étape.
+      </p>
+    </form>
+  );
+}

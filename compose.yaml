@@ -1,0 +1,120 @@
+# Teka Edu - Phase 3A local stack (isolated project "teka-edu-phase3a").
+# Every published port is bound to 127.0.0.1 only. No external SMTP relay, no
+# production resource. Secrets come from the git-ignored .env (scripts/setup-env.mjs).
+#
+#   docker compose up -d --build          # db + mailpit + one-shot migrate + app
+#   docker compose run --rm tools <cmd>   # tests and tooling (profile "tools")
+name: teka-edu-phase3a
+
+x-db-urls: &db-urls
+  DATABASE_ADMIN_URL: postgres://teka_admin:${POSTGRES_PASSWORD:?run scripts/setup-env.mjs}@db:5432/postgres
+  DATABASE_MIGRATOR_URL: postgres://teka_migrator:${TEKA_DB_MIGRATOR_PASSWORD:?}@db:5432/${TEKA_DB_NAME:-teka_dev}
+  DATABASE_URL: postgres://teka_app:${TEKA_DB_APP_PASSWORD:?}@db:5432/${TEKA_DB_NAME:-teka_dev}
+
+services:
+  db:
+    image: postgres:17.11-bookworm@sha256:858bb5e98eed02eb8cafbcdc007f9a65d1b613972028944a8ec2133ccaf80d27
+    environment:
+      POSTGRES_USER: teka_admin
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run scripts/setup-env.mjs}
+      POSTGRES_DB: postgres
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256 --encoding=UTF8
+      POSTGRES_HOST_AUTH_METHOD: scram-sha-256
+    ports:
+      - "127.0.0.1:${DB_PORT:-5433}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U teka_admin -d postgres"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  mailpit:
+    image: axllent/mailpit:v1.32.0@sha256:0790692be935ea4420d085694f7985b1f692ca6a8771ab0e0bd8ba75ac180498
+    environment:
+      MP_MAX_MESSAGES: "2000"
+      MP_DISABLE_VERSION_CHECK: "true"
+      MP_SMTP_DISABLE_RDNS: "true"
+    ports:
+      - "127.0.0.1:${MAILPIT_UI_PORT:-8025}:8025"
+      - "127.0.0.1:${MAILPIT_SMTP_PORT:-1025}:1025"
+    restart: unless-stopped
+
+  migrate:
+    build:
+      context: .
+      target: migrator
+    environment:
+      <<: *db-urls
+      TEKA_DB_NAME: ${TEKA_DB_NAME:-teka_dev}
+      TEKA_DB_MIGRATOR_PASSWORD: ${TEKA_DB_MIGRATOR_PASSWORD:?}
+      TEKA_DB_APP_PASSWORD: ${TEKA_DB_APP_PASSWORD:?}
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+
+  app:
+    build:
+      context: .
+      target: runtime
+    environment:
+      TEKA_ENV: ${TEKA_ENV:-local}
+      APP_ORIGIN: ${APP_ORIGIN:-http://localhost:3000}
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?run scripts/setup-env.mjs}
+      DATABASE_URL: postgres://teka_app:${TEKA_DB_APP_PASSWORD:?}@db:5432/${TEKA_DB_NAME:-teka_dev}
+      SMTP_HOST: mailpit
+      SMTP_PORT: "1025"
+      MAIL_FROM: ${MAIL_FROM:-Teka Edu (local) <ne-pas-repondre@teka-local.test>}
+    ports:
+      - "127.0.0.1:${APP_PORT:-3000}:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+      mailpit:
+        condition: service_started
+      migrate:
+        condition: service_completed_successfully
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+
+  tools:
+    profiles: ["tools"]
+    build:
+      context: .
+      target: tooling
+    working_dir: /work
+    environment:
+      <<: *db-urls
+      TEKA_ENV: test
+      TEKA_DB_NAME: ${TEKA_DB_NAME:-teka_dev}
+      TEKA_DB_MIGRATOR_PASSWORD: ${TEKA_DB_MIGRATOR_PASSWORD:?}
+      TEKA_DB_APP_PASSWORD: ${TEKA_DB_APP_PASSWORD:?}
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?}
+      SMTP_HOST: mailpit
+      SMTP_PORT: "1025"
+      MAILPIT_API: http://mailpit:8025
+      MAIL_FROM: Teka Edu (test) <ne-pas-repondre@teka-local.test>
+      NEXT_TELEMETRY_DISABLED: "1"
+      BETTER_AUTH_TELEMETRY: "0"
+      NPM_CONFIG_UPDATE_NOTIFIER: "false"
+    volumes:
+      - .:/work
+      - node_modules:/work/node_modules
+    depends_on:
+      db:
+        condition: service_healthy
+      mailpit:
+        condition: service_started
+
+volumes:
+  pgdata:
+    name: teka-edu-phase3a-pgdata
+  node_modules:
+    name: teka-edu-phase3a-node-modules

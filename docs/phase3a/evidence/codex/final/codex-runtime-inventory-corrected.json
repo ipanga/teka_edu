@@ -1,0 +1,24 @@
+{
+  "reviewer": "Codex",
+  "checkedAt": "2026-10-26T01:08:41.172Z",
+  "database": {
+    "current_user": "teka_app",
+    "version": "17.11 (Debian 17.11-1.pgdg12+2)",
+    "rolsuper": false,
+    "rolcreatedb": false,
+    "rolcreaterole": false,
+    "rolbypassrls": false,
+    "owned_app_tables": 0,
+    "public_table_count": 12,
+    "can_grant_staff": false,
+    "can_rewrite_audit": false,
+    "rate_limit_id_default": "gen_random_uuid()"
+  },
+  "uid": 1000,
+  "databaseEnvKeys": [
+    "DATABASE_URL"
+  ],
+  "rootEnvPresent": false,
+  "runtimeModuleEntries": 1413,
+  "excludedToolingPaths": []
+}

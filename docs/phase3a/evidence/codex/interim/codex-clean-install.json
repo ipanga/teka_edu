@@ -1,0 +1,27 @@
+{
+  "reviewer": "Codex",
+  "started_at": "2026-10-25T23:52:22.934048+00:00",
+  "runtime": "node:24.22.1-bookworm-slim",
+  "npm": "11.19.1",
+  "session": 62486,
+  "lock_sha256": "5707ac087f2dcc03a878b4aa8b4fb3cb24d930dbe6f513d9ea0822a7215bb1f5",
+  "package_sha256": "a028511a224f9c744c68fbadee61505d4a0cf6663885833c6372ef408b7624eb",
+  "status": "PASS",
+  "command": "npm ci --engine-strict --no-audit --no-fund; npm ls --depth=0",
+  "isolation": "fresh tmpfs work and npm cache, read-only package/lock, no project writes",
+  "first_attempt": {
+    "status": "harness_error",
+    "exit_code": 1,
+    "reason": "esbuild postinstall spawn EACCES on default temporary filesystem; rerun with executable work tmpfs"
+  },
+  "completed_at": "2026-10-25T23:55:22.202122+00:00",
+  "raw_exit_code": 0,
+  "installed_packages": 280,
+  "npm_ls_exit_code": 0,
+  "peer_conflicts": 0,
+  "warnings": [
+    "Deprecated @esbuild-kit packages in Drizzle Kit tooling graph",
+    "npm install-scripts reports three esbuild versions without allowScripts coverage"
+  ],
+  "lock_unchanged": true
+}

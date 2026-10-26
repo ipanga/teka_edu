@@ -1,0 +1,18 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-25T23:18:35.504042+00:00",
+  "status": "Review questions for actual implementation; not a finding verdict",
+  "questions": [
+    "Confirm drizzleAdapter transaction:true. Installed adapter defaults false; library resetCredentialPassword groups token consume/revocation/password write via runWithTransaction.",
+    "Confirm Unicode codepoint15..128 gate and librarymax adjustment: installed assertPasswordNotTooShort/Long use JS UTF16 string.length.",
+    "Confirm native JWT verification one-use gate and autoSignInAfterVerification:false; do not claim intrinsic library JWT single-use.",
+    "Confirm native HTTPmethod/path allowlist, cookie-preserving sensitive JSON scrubbing, strict publicfield schemas, staffpending global/familyaccess denial and safe provisioning.",
+    "Confirm runtime DB cannot assign staff/rewrite audit/create schema, ownerconstraint prevents orphanHH, household scope comes from current membership, initialHH retry/concurrency/idempotency semantics.",
+    "Confirm spoofed clientIPheaders cannot evaderatelimits, statePOSTOrigin/content-type checks, callbacks fixed/local, responseerror/tokens/logs/privatecache policy.",
+    "Run actual npmci/npm ls checks with direct exitcode: the scratch npm-install.sh pipes npm through tail without pipefail; its own0exit is not sufficient proof.",
+    "Auditinitial lock has4moderate esbuild/esbuild-kit/drizzle-kit reports even underomitdev (peergraph). Inspectbuild/runtime imports and no esbuildserve invocation; do not downgrade DrizzleKit to0.18.1 becauseBetterAuthrequires>=0.31.4.",
+    "Use actual timestamps from reviewerclock/Git; baseline02 written_at01:05+02wasguessed later than its00:52stream event. codex-baseline-remote-final.json records verifiedcommit00:50:21+02.",
+    "Final code/browser/database review must use stable final source hash after Claude hands off; intermediate findings/screens labeled as such. All projectchanges throughClaudeonly; own probes/evidence in scratch.",
+    "Email verification consumption currently readsused before nativecall and insertsONCONFLICTDONOTHING onlyafter nativeDBupdate. Test simultaneoususe (and multiplependinglinks/afteralreadyverified); do not claim strictone-use if bothconcurrentrequests succeed. NoautoSignin means this is not a session takeover; preserve librarycrypto and consider clearly documented idempotent verification if safer than adding a custom token system."
+  ]
+}

@@ -1,0 +1,596 @@
+[
+  {
+    "name": "login-360x800",
+    "path": "/private/tmp/teka-phase3a-audit/browser-final/login-360x800.jpg",
+    "url": "http://localhost:3000/connexion",
+    "capturedAt": "2026-10-26T01:27:50.810Z",
+    "pixels": {
+      "width": 360,
+      "height": 800
+    },
+    "metrics": {
+      "focusedId": "",
+      "focusedTag": "A",
+      "h1": 1,
+      "height": 800,
+      "lang": "fr",
+      "main": 1,
+      "scrollWidth": 360,
+      "scrollY": 0,
+      "width": 360
+    },
+    "sha256": "f25fe7398411b30424d7b595c59e38524ec59699cb93154c00cbc56f7e40163a"
+  },
+  {
+    "name": "login-390x844",
+    "path": "/private/tmp/teka-phase3a-audit/browser-final/login-390x844.jpg",
+    "url": "http://localhost:3000/connexion",
+    "capturedAt": "2026-10-26T01:27:51.059Z",
+    "pixels": {
+      "width": 390,
+      "height": 844
+    },
+    "metrics": {
+      "focusedId": "",
+      "focusedTag": "A",
+      "h1": 1,
+      "height": 844,
+      "lang": "fr",
+      "main": 1,
+      "scrollWidth": 390,
+      "scrollY": 0,
+      "width": 390
+    },
+    "sha256": "7d66e84950b3a7754b5a09558d411f93031b11467d50b75f0c00f4e552fa29a0"
+  },
+  {
+    "name": "login-768x1024",
+    "path": "/private/tmp/teka-phase3a-audit/browser-final/login-768x1024.jpg",
+    "url": "http://localhost:3000/connexion",
+    "capturedAt": "2026-10-26T01:27:51.323Z",
+    "pixels": {
+      "width": 768,
+      "height": 1024
+    },
+    "metrics": {
+      "focusedId": "",
+      "focusedTag": "A",
+      "h1": 1,
+      "height": 1024,
+      "lang": "fr",
+      "main": 1,
+      "scrollWidth": 768,
+      "scrollY": 0,
+      "width": 768
+    },
+    "sha256": "5fc7d80504d92f2c8adb2cb35f0213049e773559275ca5e15e1d2b749244066f"
+  },
+  {
+    "name": "login-1440x900",
+    "path": "/private/tmp/teka-phase3a-audit/browser-final/login-1440x900.jpg",
+    "url": "http://localhost:3000/connexion",
+    "capturedAt": "2026-10-26T01:27:51.577Z",
+    "pixels": {
+      "width": 1440,
+      "height": 900
+    },
+    "metrics": {
+      "focusedId": "",
+      "focusedTag": "A",
+      "h1": 1,
+      "height": 900,
+      "lang": "fr",
+      "main": 1,
+      "scrollWidth": 1440,
+      "scrollY": 0,
+      "width": 1440
+    },
+    "sha256": "3ddf5432949d5b2a888866f8d430a7f6215c7ee38d4816feeaa4d367abf1a146"
+  },
+  {
+    "name": "public-360x800",
+    "path": "/private/tmp/teka-phase3a-audit/browser-final/public-360x800.jpg",
+    "url": "http://localhost:3000/",
+    "capturedAt": "2026-10-26T01:28:01.047Z",
+    "pixels": {
+      "width": 360,
+      "height": 800
+    },
+    "metrics": {
+      "focusedId": "",
+      "focusedTag": "A",
+      "h1": 1,
+      "height": 800,
+      "lang": "fr",
+      "main": 1,
+      "scrollWidth": 360,
+      "scrollY": 0,
+      "width": 360
+    },
+    "sha256": "44740bc1a1c6fac7751df951c9e82b77489f35f495c84d286c9b62fa28e507ed"
+  },
+  {
+    "name": "public-390x844",
+    "path": "/private/tmp/teka-phase3a-audit/browser-final/public-390x844.jpg",
+    "url": "http://localhost:3000/",
+    "capturedAt": "2026-10-26T01:28:01.112Z",
+    "pixels": {
+      "width": 390,
+      "height": 844
+    },
+    "metrics": {
+      "focusedId": "",
+      "focusedTag": "A",
+      "h1": 1,
+      "height": 844,
+      "lang": "fr",
+      "main": 1,
+      "scrollWidth": 390,
+      "scrollY": 0,
+      "width": 390
+    },
+    "sha256": "09d7d0b3195aee4c8204d5e11b9205a2189b64cd79e7044acd081d2c5e39e495"
+  },
+  {
+    "name": "public-768x1024",
+    "path": "/private/tmp/teka-phase3a-audit/browser-final/public-768x1024.jpg",
+    "url": "http://localhost:3000/",
+    "capturedAt": "2026-10-26T01:28:01.308Z",
+    "pixels": {
+      "width": 768,
+      "height": 1024
+    },
+    "metrics": {
+      "focusedId": "",
+      "focusedTag": "A",
+      "h1": 1,
+      "height": 1024,
+      "lang": "fr",
+      "main": 1,
+      "scrollWidth": 768,
+      "scrollY": 0,
+      "width": 768
+    },
+    "sha256": "204ab91cb481d7811d1bfa423c455f00d34bb6cd4964abea39117ba2224e0de8"
+  },
+  {
+    "name": "public-1440x900",
+    "path": "/private/tmp/teka-phase3a-audit/browser-final/public-1440x900.jpg",
+    "url": "http://localhost:3000/",
+    "capturedAt": "2026-10-26T01:28:01.528Z",
+    "pixels": {
+      "width": 1440,
+      "height": 900
+    },
+    "metrics": {
+      "focusedId": "",
+      "focusedTag": "A",
+      "h1": 1,
+      "height": 900,
+      "lang": "fr",
+      "main": 1,
+      "scrollWidth": 1440,
+      "scrollY": 0,
+      "width": 1440
+    },
+    "sha256": "b746f752e9f22facd27457e2e9b6e5ff3ec30187f90d7e00077c34f1f8f1784e"
+  },
+  {
+    "name": "registration-360x800",
+    "path": "/private/tmp/teka-phase3a-audit/browser-final/registration-360x800.jpg",
+    "url": "http://localhost:3000/inscription",
+    "capturedAt": "2026-10-26T01:28:16.681Z",
+    "pixels": {
+      "width": 360,
+      "height": 800
+    },
+    "metrics": {
+      "focusedId": "",
+      "focusedTag": "BODY",
+      "h1": 1,
+      "height": 800,
+      "lang": "fr",
+      "main": 1,
+      "scrollWidth": 360,
+      "scrollY": 0,
+      "width": 360
+    },
+    "sha256": "18c076daa06a84923e148104f634c2befa3284f0dbc270a09e2179d55af09615"
+  },
+  {
+    "name": "registration-390x844",
+    "path": "/private/tmp/teka-phase3a-audit/browser-final/registration-390x844.jpg",
+    "url": "http://localhost:3000/inscription",
+    "capturedAt": "2026-10-26T01:28:16.748Z",
+    "pixels": {
+      "width": 390,
+      "height": 844
+    },
+    "metrics": {
+      "focusedId": "",
+      "focusedTag": "BODY",
+      "h1": 1,
+      "height": 844,
+      "lang": "fr",
+      "main": 1,
+      "scrollWidth": 390,
+      "scrollY": 0,
+      "width": 390
+    },
+    "sha256": "3b9ce4c149d73e43d9fc85ea829de336e1672dffd4c1ef7912672247cfacbbaa"
+  },
+  {
+    "name": "registration-768x1024",
+    "path": "/private/tmp/teka-phase3a-audit/browser-final/registration-768x1024.jpg",
+    "url": "http://localhost:3000/inscription",
+    "capturedAt": "2026-10-26T01:28:16.923Z",
+    "pixels": {
+      "width": 768,
+      "height": 1024
+    },
+    "metrics": {
+      "focusedId": "",
+      "focusedTag": "BODY",
+      "h1": 1,
+      "height": 1024,
+      "lang": "fr",
+      "main": 1,
+      "scrollWidth": 768,
+      "scrollY": 0,
+      "width": 768
+    },
+    "sha256": "d845c73581dab96ac2b5ca518a945a798ea541dc3647b1da084ab3863d4ab6fd"
+  },
+  {
+    "name": "registration-1440x900",
+    "path": "/private/tmp/teka-phase3a-audit/browser-final/registration-1440x900.jpg",
+    "url": "http://localhost:3000/inscription",
+    "capturedAt": "2026-10-26T01:28:17.068Z",
+    "pixels": {
+      "width": 1440,
+      "height": 900
+    },
+    "metrics": {
+      "focusedId": "",
+      "focusedTag": "BODY",
+      "h1": 1,
+      "height": 900,
+      "lang": "fr",
+      "main": 1,
+      "scrollWidth": 1440,
+      "scrollY": 0,
+      "width": 1440
+    },
+    "sha256": "851ed292b18a7614ccaa87b2b844ee18cb7d5307b2197d911a358c3c09ca51ea"
+  },
+  {
+    "name": "keyboard-skip-link-390x844",
+    "path": "/private/tmp/teka-phase3a-audit/browser-final/keyboard-skip-link-390x844.jpg",
+    "url": "http://localhost:3000/inscription",
+    "capturedAt": "2026-10-26T01:28:52.856Z",
+    "pixels": {
+      "width": 390,
+      "height": 844
+    },
+    "metrics": {
+      "focusedId": "",
+      "focusedTag": "A",
+      "h1": 1,
+      "height": 844,
+      "lang": "fr",
+      "main": 1,
+      "scrollWidth": 390,
+      "scrollY": 0,
+      "width": 390
+    },
+    "sha256": "c4abe87e7126e3118f03731ef973deddc2925951ee1fc7b4f3ceedf0856c7db6"
+  },
+  {
+    "name": "registration-errors-390x844",
+    "path": "/private/tmp/teka-phase3a-audit/browser-final/registration-errors-390x844.jpg",
+    "url": "http://localhost:3000/inscription#main",
+    "capturedAt": "2026-10-26T01:28:53.525Z",
+    "pixels": {
+      "width": 390,
+      "height": 844
+    },
+    "metrics": {
+      "focusedId": "reg-sum",
+      "focusedTag": "DIV",
+      "h1": 1,
+      "height": 844,
+      "lang": "fr",
+      "main": 1,
+      "scrollWidth": 390,
+      "scrollY": 269.5,
+      "width": 390
+    },
+    "sha256": "3332bcc3fcfc75f6e58d62a524eb5c15d521ac6a7dcf14d8df0b2eeaa437685f"
+  },
+  {
+    "name": "privacy-dialog-390x844",
+    "path": "/private/tmp/teka-phase3a-audit/browser-final/privacy-dialog-390x844.jpg",
+    "url": "http://localhost:3000/inscription#main",
+    "capturedAt": "2026-10-26T01:29:28.684Z",
+    "pixels": {
+      "width": 390,
+      "height": 844
+    },
+    "metrics": {
+      "focusedId": "dlg-confidentialite-title",
+      "focusedTag": "H2",
+      "h1": 1,
+      "height": 844,
+      "lang": "fr",
+      "main": 1,
+      "scrollWidth": 390,
+      "scrollY": 1044.5,
+      "width": 390
+    },
+    "sha256": "a1a6396948e23a933427d12b04ee4f6b2d58c4245a523c442cf03d00dabd25bd"
+  },
+  {
+    "name": "registration-success-focus-390x844",
+    "path": "/private/tmp/teka-phase3a-audit/browser-final/registration-success-focus-390x844.jpg",
+    "url": "http://localhost:3000/inscription#main",
+    "capturedAt": "2026-10-26T01:29:54.177Z",
+    "pixels": {
+      "width": 390,
+      "height": 844
+    },
+    "metrics": {
+      "focusedId": "",
+      "focusedTag": "H1",
+      "h1": 1,
+      "height": 844,
+      "lang": "fr",
+      "main": 1,
+      "scrollWidth": 390,
+      "scrollY": 0,
+      "width": 390
+    },
+    "sha256": "ba919dc794baa1db5428eeb628f4e63d988e4b2c3bd74bb226032cc963732b4e"
+  },
+  {
+    "name": "verification-confirmed-390x844",
+    "path": "/private/tmp/teka-phase3a-audit/browser-final/verification-confirmed-390x844.jpg",
+    "url": "http://localhost:3000/verification?etat=confirme",
+    "capturedAt": "2026-10-26T01:31:22.087Z",
+    "pixels": {
+      "width": 390,
+      "height": 844
+    },
+    "metrics": {
+      "focusedId": "",
+      "focusedTag": "BODY",
+      "h1": 1,
+      "height": 844,
+      "lang": "fr",
+      "main": 1,
+      "scrollWidth": 390,
+      "scrollY": 0,
+      "width": 390
+    },
+    "sha256": "b0ff3d66d9e2dd4bc093e6ee37f682ac514bc5bcaae46a4322e6c0c1483abe9f"
+  },
+  {
+    "name": "household-success-focus-390x844",
+    "path": "/private/tmp/teka-phase3a-audit/browser-final/household-success-focus-390x844.jpg",
+    "url": "http://localhost:3000/bienvenue",
+    "capturedAt": "2026-10-26T01:31:47.961Z",
+    "pixels": {
+      "width": 390,
+      "height": 844
+    },
+    "metrics": {
+      "focusedId": "",
+      "focusedTag": "H2",
+      "h1": 1,
+      "height": 844,
+      "lang": "fr",
+      "main": 1,
+      "scrollWidth": 390,
+      "scrollY": 0,
+      "width": 390
+    },
+    "sha256": "ee44016036d035c75ac7e6086c59b8ba6d6bb41f5349a476e100383300426506"
+  },
+  {
+    "name": "parent-360x800",
+    "path": "/private/tmp/teka-phase3a-audit/browser-final/parent-360x800.jpg",
+    "url": "http://localhost:3000/app",
+    "capturedAt": "2026-10-26T01:31:57.656Z",
+    "pixels": {
+      "width": 360,
+      "height": 800
+    },
+    "metrics": {
+      "focusedId": "",
+      "focusedTag": "BODY",
+      "h1": 1,
+      "height": 800,
+      "lang": "fr",
+      "main": 1,
+      "scrollWidth": 360,
+      "scrollY": 0,
+      "width": 360
+    },
+    "sha256": "11ce8325d53506e06dcb31a2b0279109239f13ea2a6d7e779f391c08b2516eea"
+  },
+  {
+    "name": "parent-390x844",
+    "path": "/private/tmp/teka-phase3a-audit/browser-final/parent-390x844.jpg",
+    "url": "http://localhost:3000/app",
+    "capturedAt": "2026-10-26T01:31:57.878Z",
+    "pixels": {
+      "width": 390,
+      "height": 844
+    },
+    "metrics": {
+      "focusedId": "",
+      "focusedTag": "BODY",
+      "h1": 1,
+      "height": 844,
+      "lang": "fr",
+      "main": 1,
+      "scrollWidth": 390,
+      "scrollY": 0,
+      "width": 390
+    },
+    "sha256": "5dbe1f81b466e6210c91272f0c530df1b2509849304d647bae7cb9cf02ea228f"
+  },
+  {
+    "name": "parent-768x1024",
+    "path": "/private/tmp/teka-phase3a-audit/browser-final/parent-768x1024.jpg",
+    "url": "http://localhost:3000/app",
+    "capturedAt": "2026-10-26T01:31:58.189Z",
+    "pixels": {
+      "width": 768,
+      "height": 1024
+    },
+    "metrics": {
+      "focusedId": "",
+      "focusedTag": "BODY",
+      "h1": 1,
+      "height": 1024,
+      "lang": "fr",
+      "main": 1,
+      "scrollWidth": 768,
+      "scrollY": 0,
+      "width": 768
+    },
+    "sha256": "b925a8b05d62d3ace6b0302a43f608fced9ad5a8c51e939933cba3e85f05594e"
+  },
+  {
+    "name": "parent-1440x900",
+    "path": "/private/tmp/teka-phase3a-audit/browser-final/parent-1440x900.jpg",
+    "url": "http://localhost:3000/app",
+    "capturedAt": "2026-10-26T01:31:58.394Z",
+    "pixels": {
+      "width": 1440,
+      "height": 900
+    },
+    "metrics": {
+      "focusedId": "",
+      "focusedTag": "BODY",
+      "h1": 1,
+      "height": 900,
+      "lang": "fr",
+      "main": 1,
+      "scrollWidth": 1440,
+      "scrollY": 0,
+      "width": 1440
+    },
+    "sha256": "2db869f24a8e647f4355628382b877915bca2ba292a184f33f4fe3383b86e07b"
+  },
+  {
+    "name": "reset-request-focus-390x844",
+    "path": "/private/tmp/teka-phase3a-audit/browser-final/reset-request-focus-390x844.jpg",
+    "url": "http://localhost:3000/mot-de-passe-oublie",
+    "capturedAt": "2026-10-26T01:34:52.424Z",
+    "pixels": {
+      "width": 390,
+      "height": 844
+    },
+    "metrics": {
+      "focusedId": "",
+      "focusedTag": "DIV",
+      "h1": 1,
+      "height": 844,
+      "lang": "fr",
+      "main": 1,
+      "scrollWidth": 390,
+      "scrollY": 0,
+      "width": 390
+    },
+    "sha256": "f5aa3064d376184126123858f9d3dbde074bfeb4d51be8dbf25506a9adfdf49b"
+  },
+  {
+    "name": "parent-denied-admin-390x844",
+    "path": "/private/tmp/teka-phase3a-audit/browser-final/parent-denied-admin-390x844.jpg",
+    "url": "http://localhost:3000/admin",
+    "capturedAt": "2026-10-26T01:38:50.633Z",
+    "pixels": {
+      "width": 390,
+      "height": 844
+    },
+    "metrics": {
+      "focusedId": "",
+      "focusedTag": "BODY",
+      "h1": 1,
+      "height": 844,
+      "lang": "fr",
+      "main": 1,
+      "scrollWidth": 390,
+      "scrollY": 0,
+      "width": 390
+    },
+    "sha256": "29949ff9d322ee04afd3fcfcdb51d96be3498d7f2992995573e1397fea91735e"
+  },
+  {
+    "name": "reset-invalid-390x844",
+    "path": "/private/tmp/teka-phase3a-audit/browser-final/reset-invalid-390x844.jpg",
+    "url": "http://localhost:3000/reinitialisation",
+    "capturedAt": "2026-10-26T01:38:51.216Z",
+    "pixels": {
+      "width": 390,
+      "height": 844
+    },
+    "metrics": {
+      "focusedId": "",
+      "focusedTag": "H1",
+      "h1": 1,
+      "height": 844,
+      "lang": "fr",
+      "main": 1,
+      "scrollWidth": 390,
+      "scrollY": 0,
+      "width": 390
+    },
+    "sha256": "d6ecda150d679323986bc2314a34087e88902e112d0877026dbc8b195bfeb6f5"
+  },
+  {
+    "name": "logout-real-429-390x844",
+    "path": "/private/tmp/teka-phase3a-audit/browser-final/logout-real-429-390x844.jpg",
+    "url": "http://localhost:3000/app/compte",
+    "capturedAt": "2026-10-26T01:39:44.142Z",
+    "pixels": {
+      "width": 390,
+      "height": 844
+    },
+    "metrics": {
+      "focusedId": "",
+      "focusedTag": "BODY",
+      "h1": 1,
+      "height": 844,
+      "lang": "fr",
+      "main": 1,
+      "scrollWidth": 390,
+      "scrollY": 78.5,
+      "width": 390
+    },
+    "sha256": "46c50d7fe6bf32b0e67532cd832eda20e024382bbe1a753b744f93382f786c4d"
+  },
+  {
+    "name": "logout-success-390x844",
+    "path": "/private/tmp/teka-phase3a-audit/browser-final/logout-success-390x844.jpg",
+    "url": "http://localhost:3000/connexion?etat=deconnecte",
+    "capturedAt": "2026-10-26T01:43:35.350Z",
+    "pixels": {
+      "width": 390,
+      "height": 844
+    },
+    "metrics": {
+      "focusedId": "",
+      "focusedTag": "BODY",
+      "h1": 1,
+      "height": 844,
+      "lang": "fr",
+      "main": 1,
+      "scrollWidth": 390,
+      "scrollY": 0,
+      "width": 390
+    },
+    "sha256": "e268fbeab358db3bad14a7397da5faa616b26a9b38caa018f2ce0720a055fd87"
+  }
+]

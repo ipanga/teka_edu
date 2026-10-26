@@ -1,0 +1,186 @@
+{
+  "reviewer": "Codex",
+  "started_at": "2026-10-26T01:10:22.011252+00:00",
+  "scope": "Independent real HTTP + Mailpit + real development PostgreSQL, fictional accounts only",
+  "checks": [
+    {
+      "name": "registration-real-http",
+      "pass": true,
+      "status": 200
+    },
+    {
+      "name": "verification-resend-real-mailpit",
+      "pass": true,
+      "status": 200
+    },
+    {
+      "name": "two-distinct-pending-verification-links",
+      "pass": true
+    },
+    {
+      "name": "first-verification-no-session",
+      "pass": true,
+      "status": 302
+    },
+    {
+      "name": "second-pending-link-state",
+      "pass": true,
+      "status": 302,
+      "observed_state": "confirme",
+      "security_note": "Email verification grants no session; this checks claimed single-use state semantics."
+    },
+    {
+      "name": "repeated-second-link-state",
+      "pass": true,
+      "status": 302,
+      "observed_state": "utilise"
+    },
+    {
+      "name": "verified-signin-real-http",
+      "pass": true,
+      "status": 200
+    },
+    {
+      "name": "cookie-flags-local-http",
+      "pass": true,
+      "httpOnly": true,
+      "sameSiteLax": true,
+      "hostOnly": true,
+      "pathRoot": true,
+      "secure": false
+    },
+    {
+      "name": "private-me-no-store",
+      "pass": true,
+      "status": 200
+    },
+    {
+      "name": "parallel-household-different-keys",
+      "pass": true,
+      "created": 1,
+      "conflicts": 4,
+      "statuses": [
+        201,
+        409,
+        409,
+        409,
+        409
+      ]
+    },
+    {
+      "name": "same-key-replay",
+      "pass": true,
+      "status": 201
+    },
+    {
+      "name": "changed-body-same-key-conflict",
+      "pass": true,
+      "status": 409
+    },
+    {
+      "name": "second-unrelated-adult-signin",
+      "pass": true,
+      "status": 200
+    },
+    {
+      "name": "actor-a-own-household-only",
+      "pass": true,
+      "status": 200
+    },
+    {
+      "name": "adult-a-cross-household-denied",
+      "pass": true,
+      "status": 404
+    },
+    {
+      "name": "adult-b-cross-household-denied",
+      "pass": true,
+      "status": 404
+    },
+    {
+      "name": "parent-denied-/admin",
+      "pass": true,
+      "status": 403
+    },
+    {
+      "name": "parent-denied-/pedagogie",
+      "pass": true,
+      "status": 403
+    },
+    {
+      "name": "parent-denied-/api/v1/admin",
+      "pass": true,
+      "status": 403
+    },
+    {
+      "name": "parent-denied-/api/v1/editorial",
+      "pass": true,
+      "status": 403
+    },
+    {
+      "name": "second-device-session",
+      "pass": true,
+      "status": 200
+    },
+    {
+      "name": "reset-request",
+      "pass": true,
+      "status": 200
+    },
+    {
+      "name": "reset-link-real-mailpit",
+      "pass": true,
+      "status": 302
+    },
+    {
+      "name": "password-reset-real-http",
+      "pass": true,
+      "status": 200
+    },
+    {
+      "name": "old-session-one-revoked",
+      "pass": true,
+      "status": 401
+    },
+    {
+      "name": "old-session-two-revoked",
+      "pass": true,
+      "status": 401
+    },
+    {
+      "name": "reset-token-single-use",
+      "pass": true,
+      "status": 400
+    },
+    {
+      "name": "old-password-refused",
+      "pass": true,
+      "status": 401
+    },
+    {
+      "name": "new-password-accepted",
+      "pass": true,
+      "status": 200
+    },
+    {
+      "name": "logout-real-http",
+      "pass": true,
+      "status": 200
+    },
+    {
+      "name": "logged-out-session-denied",
+      "pass": true,
+      "status": 401
+    },
+    {
+      "name": "unrelated-adult-unaffected-by-reset",
+      "pass": true,
+      "status": 200
+    }
+  ],
+  "fictional_fixture_file": "/private/tmp/teka-phase3a-audit/codex-api-20261026011022-credentials.json",
+  "completed_at": "2026-10-26T01:11:25.477504+00:00",
+  "passed": 32,
+  "total": 32,
+  "verdict": "PASS"
+}

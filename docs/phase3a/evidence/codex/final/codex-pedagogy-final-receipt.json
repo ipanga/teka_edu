@@ -1,0 +1,16 @@
+{
+  "reviewer": "Codex",
+  "started_at": "2026-10-26T01:41:06.726496+00:00",
+  "completed_at": "2026-10-26T01:41:07.008132+00:00",
+  "command": [
+    "python3",
+    "tools/pedagogy/pedagogy.py",
+    "check",
+    "--require-sources",
+    "--keep",
+    "/private/tmp/teka-phase3a-audit/codex-pedagogy-final"
+  ],
+  "exit_code": 0,
+  "log": "/private/tmp/teka-phase3a-audit/codex-pedagogy-final.log",
+  "note": "Original educational criteria retained; only authorized app-root phase-scope condition adapted by Claude. Cached PDF hashes required."
+}

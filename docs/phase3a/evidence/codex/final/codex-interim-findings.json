@@ -1,0 +1,238 @@
+{
+  "reviewer": "Codex",
+  "issued_at": "2026-10-25T23:23:54.221464+00:00",
+  "scope": "Interim independent findings; source still under implementation. No final verdict.",
+  "findings": [
+    {
+      "id": "LOCAL-DESTINATION-01",
+      "severity": "P1 before Phase3A delivery (operational local-only boundary)",
+      "file": "src/server/config/local-guards.ts",
+      "source_sha256": "a1da1cf54f906670cd5ee0d01418a2c20a445eebb63ec34bac6ee748e04d01fd",
+      "status": "OPEN",
+      "title": "PostgreSQL query parameters bypass both local destination guards",
+      "proof": [
+        {
+          "kind": "runtime",
+          "uri": "postgresql://dummy:fixture@localhost/teka_dev?host=192.0.2.55",
+          "guardAllowed": true,
+          "driverHost": "192.0.2.55"
+        },
+        {
+          "kind": "admin",
+          "uri": "postgresql://dummy:fixture@localhost/postgres?host=192.0.2.55",
+          "guardAllowed": true,
+          "driverHost": "192.0.2.55"
+        }
+      ],
+      "execution": "Codex executed Node24.22.1 read-only container with --network none, mounted current guard source and installed pg8.23.1. Called guards and constructed new pg.Client ONLY, never connect(). No network connection attempted. 192.0.2.55 is a documentation address.",
+      "impact": "Local bootstrap/migration/test guards inspect URL.hostname but pg honors query host overrides. The same configuration could be accepted as local while targeting a non-local server; violates Phase3A operational boundary. This is not a public-request attack.",
+      "correction": "Reject query strings/fragments for these narrow local database URLs (or permit only a deliberately safe reviewed allowlist that cannot change effective destination/DB/user/options). Require postgres/postgresql protocol on admin URLs too. Validate the effective PG destination in tests. Keep production entirely untouched. Add meaningful regression cases for runtime and admin URI host overrides and valid normal local URLs; also inspect database/port/options overrides. Source changes by Claude only.",
+      "correction_probe": "19/19 combined core checks pass; see codex-core-corrections.json; final source stability/full regression review pending.",
+      "final_review": {
+        "status": "FIXED_AND_VERIFIED",
+        "verified_at": "2026-10-26T01:50:19.608755+00:00",
+        "evidence": [
+          "codex-core-corrections-final.json",
+          "codex-independent-suite.json"
+        ]
+      }
+    },
+    {
+      "id": "PASSWORD-POLICY-01",
+      "severity": "P2",
+      "status": "OPEN",
+      "file": "src/shared/password-policy.ts",
+      "source_sha256": "23411738c23ca8e8524fb7c60fc1b745195151dae460e7927a7d1220013035d5",
+      "title": "Service-name heuristic rejects unrelated passwords and repeated-symbol passwords bypass repetition rule",
+      "proof": [
+        {
+          "case": "ordinary_passphrase",
+          "value": "Mon jardin tranquille ce soir",
+          "issues": [],
+          "expected": "allowed positive control"
+        },
+        {
+          "case": "unrelated_random_numeric",
+          "value": "58301729465082741639",
+          "issues": [
+            "blocklisted"
+          ],
+          "expected": "allowed: not a known value, service/email context, sequence or repetition"
+        },
+        {
+          "case": "unrelated_mixed",
+          "value": "7x4M9p2Q8r5T6v3",
+          "issues": [
+            "blocklisted"
+          ],
+          "expected": "allowed: no service/email context"
+        },
+        {
+          "case": "repeated_symbol",
+          "value_description": "15 exclamation marks",
+          "issues": [],
+          "expected": "blocked repeated-character value"
+        },
+        {
+          "case": "varied_symbols",
+          "value": "@%?!#~&*()_+=[]{}",
+          "issues": [],
+          "expected": "allowed positive control"
+        }
+      ],
+      "execution": "Codex ran the current actual TypeScript function in Node24.22.1, read-only mount, --network none. Synthetic candidate strings only, not used as real credentials.",
+      "cause": "mostlyServiceName removes all digits and returns rest.length<8 without first requiring a service-name match. compactForm removes all symbols, and compact.length0 bypasses repetition detection.",
+      "correction": "Require actual service-name context before applying a service-derived heuristic. Keep curated common/context/sequence/repetition blocking without imposing digit or letter composition constraints. Detect trivial repetitions on normalized original characters, while retaining support for varied symbol-only/numeric passphrases that are not blocklisted. Keep minimum15 and maximum128 codepoints and library crypto unchanged. Add these meaningful regression cases.",
+      "later_source_review": "Claude independently added an actual teka match guard at 2026-10-25T23:57:25Z, fixing the numeric/mixed false positives after the original Codex probe. Recheck those positives; repeated symbol/emoji characters still bypass compactForm. Avoid new composition minima: isRepetition currently treats every <=2-distinct-character input as repetition, even nonperiodic long inputs.",
+      "correction_probe": "19/19 combined core checks pass; see codex-core-corrections.json; final source stability/full regression review pending.",
+      "final_review": {
+        "status": "FIXED_AND_VERIFIED",
+        "verified_at": "2026-10-26T01:50:19.608755+00:00",
+        "evidence": [
+          "codex-core-corrections-final.json",
+          "codex-independent-suite.json"
+        ]
+      }
+    },
+    {
+      "id": "REQUEST-BODY-01",
+      "severity": "P2",
+      "status": "OPEN (code review; not a network exploit test)",
+      "file": "src/server/http/request.ts",
+      "title": "readJson accepts a size limit only after consuming an undeclared/chunked body in full",
+      "proof": "MAX_JSON_BYTES is checked against Content-Length, then await req.text() reads the entire body, and only then encoded byte length is checked. Missing/false Content-Length causes an unbounded allocation; the comment says bounded reading.",
+      "correction": "Read/cap the request stream incrementally in bytes, stop/cancel as soon as the cap is exceeded, return413. Keep handling valid JSON, emptybody and invalidJSON; do not rely solely on a client length header. Add a no-Content-Length/chunked regression that proves oversized bodies are rejected without consuming an arbitrarily large stream. This is request-resource handling, not a demand for a general rate-limit framework.",
+      "independent_probe": {
+        "runtime": "Node 24.22.1, tsx, project read-only, network none",
+        "deliveredBytes": 65536,
+        "capBytes": 16384,
+        "cancelled": false,
+        "responseStatus": 413,
+        "script": "/private/tmp/teka-phase3a-audit/probe-body-cap.mjs"
+      },
+      "correction_probe": "19/19 combined core checks pass; see codex-core-corrections.json; final source stability/full regression review pending.",
+      "final_review": {
+        "status": "FIXED_AND_VERIFIED",
+        "verified_at": "2026-10-26T01:50:19.608755+00:00",
+        "evidence": [
+          "codex-core-corrections-final.json",
+          "codex-independent-suite.json"
+        ]
+      }
+    },
+    {
+      "id": "AUTH-ACCOUNT-STATE-01",
+      "severity": "P2",
+      "status": "OPEN (source review; live PG regression pending)",
+      "files": [
+        "src/server/auth/auth.ts",
+        "src/server/auth/http.ts"
+      ],
+      "title": "Password sign-in can issue a session to a suspended or deletion-requested adult",
+      "proof": "The pinned BetterAuth library does not know Teka status. createAuth databaseHooks.session.create.before checks staff_role_grant only, not auth_user.status. handleAuthRequest sign-in returns200 signed_in and forwards cookies for every res.ok. resolveActor correctly denies inactive adults on protected requests, so private data is blocked, but sign-in itself still creates a usable library session row and reports success contrary to the account-state contract.",
+      "correction": "Gate new session creation on current active/verified account state after library credential validation; preserve generic errors for invalid credentials. Return appropriate status for a correctly authenticated inactive adult without issuing a new session/cookie. Do not map every FAILED_TO_CREATE_SESSION (including real DB failures) blindly to staff_access_disabled. Test real PG suspended/deletion-requested users via exposed HTTP handler and ensure no new session is created, while old sessions remain denied.",
+      "independent_real_http_evidence": "codex-account-state-initial.json: suspended sign-in200+new cookie and sessions1→2, private me403; deletion_requested sign-in200+new cookie and sessions2→3, private me403. Fictional codex-api-20261026001456 account only.",
+      "final_review": {
+        "status": "FIXED_AND_VERIFIED",
+        "verified_at": "2026-10-26T01:50:19.608755+00:00",
+        "evidence": [
+          "codex-account-state-corrected.json",
+          "codex-independent-suite.json"
+        ]
+      }
+    },
+    {
+      "id": "LOGOUT-UI-01",
+      "priority": "P2",
+      "status": "open_source_review",
+      "file": "src/components/shell/SignOutButton.tsx",
+      "finding": "signOut redirects to /connexion?etat=deconnecte for every non-network HTTP failure. HTTP 429/500 can leave the database session and cookie active, yet the page claims successful disconnection.",
+      "requested_fix": "Only display successful logout after an ok response. For HTTP failures retain the current page, clear busy state, show safe French error/retry guidance; a generic failure must not claim session revocation. Add meaningful UI regression including rate-limit/server-error responses.",
+      "final_review": {
+        "status": "FIXED_AND_VERIFIED",
+        "verified_at": "2026-10-26T01:50:19.608755+00:00",
+        "evidence": [
+          "codex-signout-rate-real.json",
+          "codex-browser-final-review.json",
+          "codex-independent-suite.json"
+        ]
+      }
+    },
+    {
+      "id": "AUTH-RATE-SCHEMA-01",
+      "priority": "P1",
+      "status": "open_reproduced",
+      "file": "src/server/db/schema/auth.ts",
+      "finding": "Actual browser registration returns generic 500. Independent direct Better Auth diagnostic against the same local runtime role fails inserting auth_rate_limit: INSERT id=DEFAULT, while the UUID id column has no database default. Rate-limit persistence blocks the real auth surface before registration. The root cause must be confirmed from PG cause/schema, not guessed away or by disabling rate limiting.",
+      "independent_evidence": "Browser fictional registration at /inscription; sanitized native diagnostic in /private/tmp/teka-phase3a-audit/probe-native-registration.mjs against runtime-only env; no raw token or credential output.",
+      "requested_fix": "Align the real pinned Better Auth rate-limit schema/id generation with PostgreSQL and actual adapter behavior via reviewed new migration (the current migrations have already executed). Keep database rate limiting enabled. Test fresh migration, upgrade existing local DB, rate-limit inserts/429, and actual browser registration.",
+      "final_review": {
+        "status": "FIXED_AND_VERIFIED",
+        "verified_at": "2026-10-26T01:50:19.608755+00:00",
+        "evidence": [
+          "codex-runtime-inventory-corrected.json",
+          "codex-live-flows-corrected.json",
+          "codex-migration-hashes-initial.json"
+        ]
+      }
+    },
+    {
+      "id": "FOCUS-STATE-01",
+      "priority": "P2",
+      "status": "open_browser_reproduced",
+      "files": [
+        "src/components/forms/RegisterForm.tsx",
+        "src/components/forms/OnboardingForm.tsx",
+        "src/components/forms/EmailRequestForm.tsx"
+      ],
+      "finding": "Successful registration and successful household creation unmount the submitted button, then leave document.activeElement at BODY. The setTimeout(0) heading focus races React commit. The browser remained at the previous scroll position, with the top of the confirmation clipped on mobile. Error summaries and privacy-dialog return focus worked.",
+      "requested_fix": "Move focus in an effect after the confirmation state has committed (ref attached), for both success states. Verify actual activeElement and appropriate scroll position with keyboard-only real UI. Do not force focus merely on every page re-render.",
+      "additional_source_case": "EmailRequestForm has the same setTimeout(0) focus race on its committed confirmation. Correct that same pattern as well.",
+      "final_review": {
+        "status": "FIXED_AND_VERIFIED",
+        "verified_at": "2026-10-26T01:50:19.608755+00:00",
+        "evidence": [
+          "codex-browser-final-review.json",
+          "codex-independent-suite.json"
+        ]
+      }
+    },
+    {
+      "id": "VERIFICATION-STATE-01",
+      "priority": "P2",
+      "status": "open_real_http_reproduced",
+      "file": "src/server/auth/auth.ts",
+      "finding": "Two distinct verification links were obtained through real registration + resend (different JWT issuance second). Link A confirms the address. Link B then repeatedly redirects to etat=confirme, never the claimed already-used state, because the native library returns early for an already verified user and the afterEmailVerification ledger is skipped. Current copy says each link serves once; the read-then-insert gate is also not atomic for simultaneous uses. No session was granted by verification.",
+      "requested_fix": "Keep native signature/expiry verification and autoSignInAfterVerification=false. Correct replay handling for multiple pending links and concurrency with a minimal library-compatible atomic consumption workflow; add real-PG regression cases. Any retained idempotent native behavior must be described truthfully in UI/docs rather than claimed strict single-use. No custom token crypto.",
+      "clarification": "Link B first use may validly confirm an already-verified address: this is not itself a defect. The confirmed defect is that repeated B use is never consumed/marked because the native afterEmailVerification callback is skipped. Do not infer that all outstanding links must be invalidated when one is used. Same-token concurrency also needs a real regression.",
+      "independent_evidence": "/private/tmp/teka-phase3a-audit/codex-live-flows-initial.json; first-B expected-state assertion was overstrict, recorded separately in codex-live-flows-initial-assessment.json.",
+      "final_review": {
+        "status": "FIXED_AND_VERIFIED",
+        "verified_at": "2026-10-26T01:50:19.608755+00:00",
+        "evidence": [
+          "codex-live-flows-corrected.json",
+          "codex-independent-suite.json"
+        ]
+      }
+    },
+    {
+      "id": "VERIFICATION-STATE-01",
+      "priority": "P2",
+      "status": "open_real_http_reproduced",
+      "file": "src/server/auth/auth.ts",
+      "finding": "Two distinct verification links were obtained through real registration + resend (different JWT issuance second). Link A confirms the address. Link B then repeatedly redirects to etat=confirme, never the claimed already-used state, because the native library returns early for an already verified user and the afterEmailVerification ledger is skipped. Current copy says each link serves once; the read-then-insert gate is also not atomic for simultaneous uses. No session was granted by verification.",
+      "requested_fix": "Keep native signature/expiry verification and autoSignInAfterVerification=false. Correct replay handling for multiple pending links and concurrency with a minimal library-compatible atomic consumption workflow; add real-PG regression cases. Any retained idempotent native behavior must be described truthfully in UI/docs rather than claimed strict single-use. No custom token crypto.",
+      "clarification": "Link B first use may validly confirm an already-verified address: this is not itself a defect. The confirmed defect is that repeated B use is never consumed/marked because the native afterEmailVerification callback is skipped. Do not infer that all outstanding links must be invalidated when one is used. Same-token concurrency also needs a real regression.",
+      "independent_evidence": "/private/tmp/teka-phase3a-audit/codex-live-flows-initial.json; first-B expected-state assertion was overstrict, recorded separately in codex-live-flows-initial-assessment.json.",
+      "final_review": {
+        "status": "FIXED_AND_VERIFIED",
+        "verified_at": "2026-10-26T01:50:19.608755+00:00",
+        "evidence": [
+          "codex-live-flows-corrected.json",
+          "codex-independent-suite.json"
+        ]
+      }
+    }
+  ],
+  "updated_at": "2026-10-26T01:50:19.608755+00:00"
+}

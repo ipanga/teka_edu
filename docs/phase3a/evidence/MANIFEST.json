@@ -1,0 +1,126 @@
+{
+ "generated": "2026-10-26",
+ "files": [
+  {
+   "path": "docs/phase3a/evidence/screens/onboarding_390x844.png",
+   "author": "claude-self-qa",
+   "bytes": 52736,
+   "sha256": "55f3976f22207375f2ec8e1ca9ab99977237ef99ec2badba6fdf5ffc703588a0",
+   "source_sha256_equal": true
+  },
+  {
+   "path": "docs/phase3a/evidence/screens/onboarding_1440x900.png",
+   "author": "claude-self-qa",
+   "bytes": 71858,
+   "sha256": "0f68b02767c9b63137967a66fe779e529eccca7a6cc363983c82677cf3e74a69",
+   "source_sha256_equal": true
+  },
+  {
+   "path": "docs/phase3a/evidence/screens/parent-household_1440x900.png",
+   "author": "claude-self-qa",
+   "bytes": 67447,
+   "sha256": "ae8503262777e29592b0ef71ca07b43b6957d7fb146fe7faa760b88f0a1c1f8c",
+   "source_sha256_equal": true
+  },
+  {
+   "path": "docs/phase3a/evidence/screens/parent-account_390x844.png",
+   "author": "claude-self-qa",
+   "bytes": 62242,
+   "sha256": "baebd1caa60929aaadc5a2428868aacb7d3f0235194e9bf372ff2f1b423a54e2",
+   "source_sha256_equal": true
+  },
+  {
+   "path": "docs/phase3a/evidence/screens/forgot-loading_390x844.png",
+   "author": "claude-self-qa",
+   "bytes": 44348,
+   "sha256": "8bdd95f156121ec96468974a49f1f25f130c2043e934ffa58c8113116687f813",
+   "source_sha256_equal": true
+  },
+  {
+   "path": "docs/phase3a/evidence/screens/privacy-draft_390x844.png",
+   "author": "claude-self-qa",
+   "bytes": 66558,
+   "sha256": "9a7ed2d5ceccc42e483d2b36f8fe2d57c3e625d73e6233bf02c92e30533eb4e6",
+   "source_sha256_equal": true
+  },
+  {
+   "path": "docs/phase3a/evidence/results/vitest-unit.json",
+   "author": "claude-test-run",
+   "bytes": 38355,
+   "sha256": "5edb3ec567d9ab7ca436b685c0c2b654fe61f1d56344c23f8b046affe13d4dd4",
+   "source_sha256_equal": true
+  },
+  {
+   "path": "docs/phase3a/evidence/results/vitest-integration.json",
+   "author": "claude-test-run",
+   "bytes": 33918,
+   "sha256": "38db4fc4d1fd9f07ac5396840b4b5c3c0577897aef383ec79b0a518686c5e0a4",
+   "source_sha256_equal": true
+  },
+  {
+   "path": "docs/phase3a/evidence/results/e2e-results.json",
+   "author": "claude-test-run",
+   "bytes": 25724,
+   "sha256": "2641324c30648c1b9a532e71612dbf31a86454004f3fb023a222184d76ed2604",
+   "source_sha256_equal": true
+  },
+  {
+   "path": "docs/phase3a/evidence/results/visual-a11y-results.json",
+   "author": "claude-test-run",
+   "bytes": 10082,
+   "sha256": "bae8aac414e51c6b484fade149e3c94910b8bc29c2d8560be7e661d4c500bb82",
+   "source_sha256_equal": true
+  },
+  {
+   "path": "docs/phase3a/evidence/results/npm-audit-all.json",
+   "author": "claude-test-run",
+   "bytes": 2690,
+   "sha256": "c59aae303f630090447967ae448d279014a05822c8e6bc99cb56c25f6719ce27",
+   "source_sha256_equal": true
+  },
+  {
+   "path": "docs/phase3a/evidence/results/npm-audit-prod.json",
+   "author": "claude-test-run",
+   "bytes": 2690,
+   "sha256": "c59aae303f630090447967ae448d279014a05822c8e6bc99cb56c25f6719ce27",
+   "source_sha256_equal": true
+  },
+  {
+   "path": "docs/phase3a/evidence/dependencies/codex-dependency-research.json",
+   "author": "codex (byte-exact copy)",
+   "bytes": 6903,
+   "sha256": "9f26ce3cf6f26ab1d7ada49fc35c32ad2d84aa56b53d538af4d7c4d4c99ef01d",
+   "source_sha256_equal": true
+  },
+  {
+   "path": "docs/phase3a/evidence/dependencies/typescript-choices.json",
+   "author": "codex (byte-exact copy)",
+   "bytes": 762,
+   "sha256": "c4aa7b2829d31450466b701556374bb2ac7451e3b371f7113059f9cc42fed125",
+   "source_sha256_equal": true
+  },
+  {
+   "path": "docs/phase3a/evidence/dependencies/claude-dependency-recheck.json",
+   "author": "claude",
+   "bytes": 50965,
+   "sha256": "af8afb5b65e8c6ff4357268c0dcfbd613ef8b312bf43e80a1df502cec98004bd",
+   "source_sha256_equal": true
+  }
+ ],
+ "package_05_note": "Reduced by Claude in package-05 (2026-10-26): 13 self-check screenshots duplicating Codex core captures removed from screens/ (kept locally in the git-ignored local/ folder). Codex copies are listed in codex/COPY_MANIFEST.json.",
+ "package_05_removed_from_screens": [
+  "docs/phase3a/evidence/screens/landing_360x800.png",
+  "docs/phase3a/evidence/screens/landing_390x844.png",
+  "docs/phase3a/evidence/screens/landing_768x1024.png",
+  "docs/phase3a/evidence/screens/landing_1440x900.png",
+  "docs/phase3a/evidence/screens/register_390x844.png",
+  "docs/phase3a/evidence/screens/register_1440x900.png",
+  "docs/phase3a/evidence/screens/register-errors_390x844.png",
+  "docs/phase3a/evidence/screens/login_360x800.png",
+  "docs/phase3a/evidence/screens/login_1440x900.png",
+  "docs/phase3a/evidence/screens/parent-children-empty_360x800.png",
+  "docs/phase3a/evidence/screens/parent-children-empty_390x844.png",
+  "docs/phase3a/evidence/screens/parent-children-empty_768x1024.png",
+  "docs/phase3a/evidence/screens/parent-children-empty_1440x900.png"
+ ]
+}

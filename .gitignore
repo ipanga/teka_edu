@@ -18,12 +18,26 @@ tools/pedagogy/source-cache/
 # Secrets and local environment: never commit
 .env
 .env.*
+# Explicit exception: the safe template with placeholders only (Phase 3A).
+!.env.example
 *.pem
 *.key
 *.p12
 
-# Dependencies (future phases)
+# Dependencies
 node_modules/
+
+# Phase 3A application build and test outputs
+/.next/
+/out-next/
+next-env.d.ts
+*.tsbuildinfo
+/test-results/
+/playwright-report/
+/blob-report/
+/coverage/
+# Redundant local screenshots of the Phase 3A self-QA (only curated evidence is committed)
+/docs/phase3a/evidence/local/
 
 # Local, never-committed archives (full Phase 2/2B evidence + source-PDF cache):
 # see docs/preservation/PHASE2_2B_ACCEPTED_BASELINE.md

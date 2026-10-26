@@ -1,0 +1,129 @@
+{
+  "reviewer": "Codex",
+  "checked_at": "2026-10-25T22:43:44.679210+00:00",
+  "scope": "Read-only primary-source and registry research, before installation. Not installed compatibility or audit clearance.",
+  "registry_files": [
+    "package-metadata.json",
+    "package-metadata-extended.json",
+    "typescript-choices.json"
+  ],
+  "selection": {
+    "node": "24.22.1",
+    "next": "16.4.3",
+    "react": "19.3.1",
+    "typescript": "6.0.2",
+    "tailwindcss": "4.3.3",
+    "better-auth": "1.7.13",
+    "@better-auth/drizzle-adapter": "1.7.13",
+    "drizzle-orm": "0.45.4",
+    "drizzle-kit": "0.31.11",
+    "pg": "8.23.1",
+    "zod": "4.6.7",
+    "vitest": "5.0.5",
+    "vite": "8.3.5",
+    "@playwright/test": "1.64.1",
+    "axe-core": "4.14.0",
+    "@axe-core/playwright": "4.14.0",
+    "@radix-ui/react-dialog": "1.3.1",
+    "eslint": "10.13.0",
+    "eslint-config-next": "16.4.3",
+    "@types/node": "24.19.2",
+    "nodemailer": "10.2.1"
+  },
+  "typescript_reason": "Current typescript-eslint8.72.0 declares TypeScript>=4.8.4<6.1.0. Canonicaltypescript6.0.2 package exposeslib/typescript.js and tsc, fits that range; preferthissimple supportedtoolchain, verifyinstall/lint/typecheck/build. Do not force7 or useresolution/legacy-peer-deps to hide conflicts.",
+  "sources": [
+    {
+      "title": "Node24 LTS release",
+      "url": "https://github.com/nodejs/node/releases/tag/v24.22.1",
+      "finding": "24.22.1 LTS candidate; use Docker exact tag and record digest/runtime."
+    },
+    {
+      "title": "Node release schedule",
+      "url": "https://github.com/nodejs/Release",
+      "finding": "24 LTS on current date; do not rely on Active/Maintenance label inconsistencies."
+    },
+    {
+      "title": "Next installation",
+      "url": "https://nextjs.org/docs/app/getting-started/installation",
+      "finding": "Next16.4.3 latest; AppRouter; Node>=20.9."
+    },
+    {
+      "title": "Next16.3 TypeScript",
+      "url": "https://nextjs.org/blog/next-16-3",
+      "finding": "Official Next release describes TS7 CLI support, but full toolchain still constrained by typescript-eslint<6.1."
+    },
+    {
+      "title": "BetterAuth options",
+      "url": "https://better-auth.com/docs/reference/options",
+      "finding": "1.7.13; basePath, explicitbaseURL, trustedOrigins, disablePaths, hooks, telemetryfalse."
+    },
+    {
+      "title": "BetterAuth Drizzle adapter",
+      "url": "https://better-auth.com/docs/adapters/drizzle",
+      "finding": "Separate @better-auth/drizzle-adapter1.7.13, providerpg, exact schema generation to verify."
+    },
+    {
+      "title": "BetterAuth Next integration",
+      "url": "https://better-auth.com/docs/integrations/next",
+      "finding": "Catchallhandler supports configuredpath; server auth.api calls not automatically HTTPmiddleware."
+    },
+    {
+      "title": "BetterAuth email/password",
+      "url": "https://better-auth.com/docs/authentication/email-password",
+      "finding": "requireEmailVerification prevents login before verification and normalizes existing signup responses; reset revocation must optinrevokeSessionsOnPasswordResettrue."
+    },
+    {
+      "title": "BetterAuth sessions",
+      "url": "https://better-auth.com/docs/concepts/session-management",
+      "finding": "DBsessions; disablecookieCache; expiry/updateAge; HTTPno-store and currentactorchecks."
+    },
+    {
+      "title": "BetterAuth rate limits",
+      "url": "https://better-auth.com/docs/concepts/rate-limit",
+      "finding": "Enabletrue evenlocal; DBstorage; auth.api servercalls bypassHTTP ratelimiting; do not trust arbitraryforwardedheaders."
+    },
+    {
+      "title": "Drizzle rate-limit advisory",
+      "url": "https://github.com/better-auth/better-auth/security/advisories/GHSA-44jh-23m7-hpcf",
+      "finding": "Fixed1.7.7; candidates1.7.13pastfloor; mustauditresolvedtree."
+    },
+    {
+      "title": "BetterAuth OAuthstate advisory",
+      "url": "https://github.com/better-auth/better-auth/security/advisories/GHSA-965c-763c-88jm",
+      "finding": "Critical disclosedSep30; noOAuth/Magiclinkpluginin3A; verifyfixedrangeonlockfile."
+    },
+    {
+      "title": "Next sharp advisory",
+      "url": "https://github.com/vercel/next.js/security/advisories/GHSA-2464-fhr4-w9xw",
+      "finding": "Nextpatched16.4.1; sharp>=0.35.5 floor; auditresolvedtree."
+    },
+    {
+      "title": "PostgreSQL17 privileges",
+      "url": "https://www.postgresql.org/docs/17/ddl-priv.html",
+      "finding": "Separateowner/migrator and runtimegrants; do not callsuperuserlimited."
+    },
+    {
+      "title": "Mailpit1.32.0 release",
+      "url": "https://github.com/axllent/mailpit/releases/tag/v1.32.0",
+      "finding": "Current securityfixrelease; localtestinboxonly,no relay."
+    }
+  ],
+  "independent_pinned_source_review": {
+    "integrity_receipt": "codex-auth-source-integrity.json",
+    "source_directory": "/private/tmp/teka-phase3a-audit/better-auth-source",
+    "facts": [
+      "In integrity-verified better-auth1.7.13 dist/api/routes/email-verification.mjs, email verification uses library JWT validation; if user already verified it returns a redirect/success with user:null. There is NO built-in consumption record in that route. Set autoSignInAfterVerification:false so replay never issues an authenticated session. Do not claim JWT links are intrinsically single-use.",
+      "For the approved one-use public verification behavior, consider a minimal native-token digest + atomic claim metadata row recorded by the library sendVerificationEmail callback, checked only on the exposed verify route; token creation/signature validation must remain library-owned. Do not reinvent crypto. Test concurrent/replayed/expired/unknown tokens. A fail-closed pre-consume may require requesting a new email after an internal failure; document that behavior. Never reset a used digest on resend conflicts.",
+      "The pinned password-reset route uses consumeVerificationValue through resetCredentialPassword; inspect adapter transaction support and configure real transactions so concurrent reset attempts cannot both update credentials. Default session revocation is opt-in: revokeSessionsOnPasswordReset:true.",
+      "Native public /get-session and signin JSON may expose raw session-token fields by default. The exposed cookie-only auth wrapper may minimize/scrub these while preserving library Set-Cookie headers; /api/v1/me is the supported domain actor response. Do not serialize raw sessions or secrets in RSC."
+    ]
+  },
+  "mailpit_independent_api_review": {
+    "checked_at": "2026-10-25T23:53:20.047706+00:00",
+    "sources": [
+      "https://mailpit.axllent.org/docs/api-v1/",
+      "https://raw.githubusercontent.com/axllent/mailpit/master/server/ui/api/v1/swagger.json"
+    ],
+    "notes": "Use local message listing/search and individual message read only to verify captured test e-mails. Never invoke release or configure a relay."
+  }
+}

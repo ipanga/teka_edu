@@ -1,0 +1,65 @@
+import { z } from "zod";
+import { assertAppOrigin, assertLocalDatabaseUrl, assertLocalSmtp } from "./local-guards";
+
+/**
+ * Runtime configuration of the web application, validated lazily (at first use, not
+ * at build time) so that `next build` never needs secrets. Values are never logged.
+ *
+ * Phase 3A accepts only local environments. A `production` value is refused: no
+ * production configuration is authorised in this phase.
+ */
+const schema = z.object({
+  TEKA_ENV: z.enum(["local", "test", "ci"]),
+  APP_ORIGIN: z.string().min(1),
+  BETTER_AUTH_SECRET: z.string().min(32, "BETTER_AUTH_SECRET must be at least 32 characters"),
+  DATABASE_URL: z.string().min(1),
+  SMTP_HOST: z.string().min(1),
+  SMTP_PORT: z.coerce.number().int(),
+  MAIL_FROM: z.string().min(3),
+});
+
+export type AppEnv = {
+  tekaEnv: "local" | "test" | "ci";
+  appOrigin: string;
+  appUrl: URL;
+  secureCookies: boolean;
+  authSecret: string;
+  databaseUrl: string;
+  smtpHost: string;
+  smtpPort: number;
+  mailFrom: string;
+};
+
+let cached: AppEnv | undefined;
+
+export function getEnv(): AppEnv {
+  if (cached) return cached;
+  const parsed = schema.safeParse(process.env);
+  if (!parsed.success) {
+    const fields = parsed.error.issues.map((i) => i.path.join(".")).join(", ");
+    throw new Error(`Invalid or missing environment configuration: ${fields}`);
+  }
+  const e = parsed.data;
+  const appUrl = assertAppOrigin(e.APP_ORIGIN, e.TEKA_ENV);
+  assertLocalDatabaseUrl(e.DATABASE_URL);
+  assertLocalSmtp(e.SMTP_HOST, e.SMTP_PORT);
+  cached = {
+    tekaEnv: e.TEKA_ENV,
+    appOrigin: appUrl.origin,
+    appUrl,
+    // Secure cookies whenever the origin is HTTPS. Plain HTTP is only accepted on a
+    // loopback origin (assertAppOrigin), which is the single explicit local exception.
+    secureCookies: appUrl.protocol === "https:",
+    authSecret: e.BETTER_AUTH_SECRET,
+    databaseUrl: e.DATABASE_URL,
+    smtpHost: e.SMTP_HOST,
+    smtpPort: e.SMTP_PORT,
+    mailFrom: e.MAIL_FROM,
+  };
+  return cached;
+}
+
+/** Test helper: forget the cached configuration. */
+export function resetEnvCacheForTests(): void {
+  cached = undefined;
+}

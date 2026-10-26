@@ -1,0 +1,193 @@
+{
+  "reviewer": "Codex",
+  "checked_at": "2026-10-26T00:00:07.736859+00:00",
+  "scope": "Negative unauthenticated HTTP boundaries only; real registration currently blocked by rate-limit schema",
+  "checks": [
+    {
+      "name": "anonymous-parent",
+      "path": "/app",
+      "status": 303,
+      "expected": 303,
+      "pass": true,
+      "problem_code": null,
+      "cache_control": "no-store",
+      "content_type": null,
+      "redirect_path": "/connexion"
+    },
+    {
+      "name": "anonymous-welcome",
+      "path": "/bienvenue",
+      "status": 303,
+      "expected": 303,
+      "pass": true,
+      "problem_code": null,
+      "cache_control": "no-store",
+      "content_type": null,
+      "redirect_path": "/connexion"
+    },
+    {
+      "name": "anonymous-admin",
+      "path": "/admin",
+      "status": 303,
+      "expected": 303,
+      "pass": true,
+      "problem_code": null,
+      "cache_control": "no-store",
+      "content_type": null,
+      "redirect_path": "/connexion"
+    },
+    {
+      "name": "anonymous-pedagogy",
+      "path": "/pedagogie",
+      "status": 303,
+      "expected": 303,
+      "pass": true,
+      "problem_code": null,
+      "cache_control": "no-store",
+      "content_type": null,
+      "redirect_path": "/connexion"
+    },
+    {
+      "name": "anonymous-me",
+      "path": "/api/v1/me",
+      "status": 401,
+      "expected": 401,
+      "pass": true,
+      "problem_code": "unauthenticated",
+      "cache_control": "no-store, max-age=0",
+      "content_type": "application/problem+json; charset=utf-8"
+    },
+    {
+      "name": "anonymous-households",
+      "path": "/api/v1/households",
+      "status": 401,
+      "expected": 401,
+      "pass": true,
+      "problem_code": "unauthenticated",
+      "cache_control": "no-store, max-age=0",
+      "content_type": "application/problem+json; charset=utf-8"
+    },
+    {
+      "name": "anonymous-admin-api",
+      "path": "/api/v1/admin",
+      "status": 401,
+      "expected": 401,
+      "pass": true,
+      "problem_code": "unauthenticated",
+      "cache_control": "no-store, max-age=0",
+      "content_type": "application/problem+json; charset=utf-8"
+    },
+    {
+      "name": "anonymous-editorial-api",
+      "path": "/api/v1/editorial",
+      "status": 401,
+      "expected": 401,
+      "pass": true,
+      "problem_code": "unauthenticated",
+      "cache_control": "no-store, max-age=0",
+      "content_type": "application/problem+json; charset=utf-8"
+    },
+    {
+      "name": "native-session-surface-disabled",
+      "path": "/api/v1/auth/get-session",
+      "status": 404,
+      "expected": 404,
+      "pass": true,
+      "problem_code": "not_found",
+      "cache_control": "no-store, max-age=0",
+      "content_type": "application/problem+json; charset=utf-8"
+    },
+    {
+      "name": "native-admin-surface-disabled",
+      "path": "/api/v1/auth/admin/list-users",
+      "status": 404,
+      "expected": 404,
+      "pass": true,
+      "problem_code": "not_found",
+      "cache_control": "no-store, max-age=0",
+      "content_type": "application/problem+json; charset=utf-8"
+    },
+    {
+      "name": "missing-origin",
+      "path": "/api/v1/auth/sign-up/email",
+      "status": 403,
+      "expected": 403,
+      "pass": true,
+      "problem_code": "origin_required",
+      "cache_control": "no-store, max-age=0",
+      "content_type": "application/problem+json; charset=utf-8"
+    },
+    {
+      "name": "wrong-origin",
+      "path": "/api/v1/auth/sign-up/email",
+      "status": 403,
+      "expected": 403,
+      "pass": true,
+      "problem_code": "origin_mismatch",
+      "cache_control": "no-store, max-age=0",
+      "content_type": "application/problem+json; charset=utf-8"
+    },
+    {
+      "name": "crosssite-fetch-metadata",
+      "path": "/api/v1/auth/sign-up/email",
+      "status": 403,
+      "expected": 403,
+      "pass": true,
+      "problem_code": "origin_mismatch",
+      "cache_control": "no-store, max-age=0",
+      "content_type": "application/problem+json; charset=utf-8"
+    },
+    {
+      "name": "wrong-content-type",
+      "path": "/api/v1/auth/sign-up/email",
+      "status": 415,
+      "expected": 415,
+      "pass": true,
+      "problem_code": "unsupported_media_type",
+      "cache_control": "no-store, max-age=0",
+      "content_type": "application/problem+json; charset=utf-8"
+    },
+    {
+      "name": "invalid-json",
+      "path": "/api/v1/auth/sign-up/email",
+      "status": 400,
+      "expected": 400,
+      "pass": true,
+      "problem_code": "invalid_json",
+      "cache_control": "no-store, max-age=0",
+      "content_type": "application/problem+json; charset=utf-8"
+    },
+    {
+      "name": "oversize-json",
+      "path": "/api/v1/auth/sign-up/email",
+      "status": 413,
+      "expected": 413,
+      "pass": true,
+      "problem_code": "payload_too_large",
+      "cache_control": "no-store, max-age=0",
+      "content_type": "application/problem+json; charset=utf-8"
+    },
+    {
+      "name": "role-injection",
+      "path": "/api/v1/auth/sign-up/email",
+      "status": 422,
+      "expected": 422,
+      "pass": true,
+      "problem_code": "unknown_field",
+      "cache_control": "no-store, max-age=0",
+      "content_type": "application/problem+json; charset=utf-8"
+    },
+    {
+      "name": "callback-injection",
+      "path": "/api/v1/auth/request-password-reset",
+      "status": 422,
+      "expected": 422,
+      "pass": true,
+      "problem_code": "unknown_field",
+      "cache_control": "no-store, max-age=0",
+      "content_type": "application/problem+json; charset=utf-8"
+    }
+  ],
+  "passed": 18,
+  "total": 18
+}

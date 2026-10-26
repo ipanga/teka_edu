@@ -1,0 +1,168 @@
+{
+  "reviewer": "Codex",
+  "checked_at": "2026-10-26T01:43:00.746136+00:00",
+  "app_source_unchanged": true,
+  "changed_source_paths": [],
+  "image_unchanged": true,
+  "image": "sha256:bd4cb2dd202c930e5e11e08efba2f5b2ed828b44f6d14cfb9e41bdd45ccbeb70",
+  "app_source_sha256": "93a3d98aebe53282644a0625462f7423bd75d3d3a0b7d77ef522ddfc958473c4",
+  "captures": [
+    {
+      "name": "login-360x800",
+      "hash_match": true,
+      "dimensions_match": true,
+      "no_overflow": true
+    },
+    {
+      "name": "login-390x844",
+      "hash_match": true,
+      "dimensions_match": true,
+      "no_overflow": true
+    },
+    {
+      "name": "login-768x1024",
+      "hash_match": true,
+      "dimensions_match": true,
+      "no_overflow": true
+    },
+    {
+      "name": "login-1440x900",
+      "hash_match": true,
+      "dimensions_match": true,
+      "no_overflow": true
+    },
+    {
+      "name": "public-360x800",
+      "hash_match": true,
+      "dimensions_match": true,
+      "no_overflow": true
+    },
+    {
+      "name": "public-390x844",
+      "hash_match": true,
+      "dimensions_match": true,
+      "no_overflow": true
+    },
+    {
+      "name": "public-768x1024",
+      "hash_match": true,
+      "dimensions_match": true,
+      "no_overflow": true
+    },
+    {
+      "name": "public-1440x900",
+      "hash_match": true,
+      "dimensions_match": true,
+      "no_overflow": true
+    },
+    {
+      "name": "registration-360x800",
+      "hash_match": true,
+      "dimensions_match": true,
+      "no_overflow": true
+    },
+    {
+      "name": "registration-390x844",
+      "hash_match": true,
+      "dimensions_match": true,
+      "no_overflow": true
+    },
+    {
+      "name": "registration-768x1024",
+      "hash_match": true,
+      "dimensions_match": true,
+      "no_overflow": true
+    },
+    {
+      "name": "registration-1440x900",
+      "hash_match": true,
+      "dimensions_match": true,
+      "no_overflow": true
+    },
+    {
+      "name": "keyboard-skip-link-390x844",
+      "hash_match": true,
+      "dimensions_match": true,
+      "no_overflow": true
+    },
+    {
+      "name": "registration-errors-390x844",
+      "hash_match": true,
+      "dimensions_match": true,
+      "no_overflow": true
+    },
+    {
+      "name": "privacy-dialog-390x844",
+      "hash_match": true,
+      "dimensions_match": true,
+      "no_overflow": true
+    },
+    {
+      "name": "registration-success-focus-390x844",
+      "hash_match": true,
+      "dimensions_match": true,
+      "no_overflow": true
+    },
+    {
+      "name": "verification-confirmed-390x844",
+      "hash_match": true,
+      "dimensions_match": true,
+      "no_overflow": true
+    },
+    {
+      "name": "household-success-focus-390x844",
+      "hash_match": true,
+      "dimensions_match": true,
+      "no_overflow": true
+    },
+    {
+      "name": "parent-360x800",
+      "hash_match": true,
+      "dimensions_match": true,
+      "no_overflow": true
+    },
+    {
+      "name": "parent-390x844",
+      "hash_match": true,
+      "dimensions_match": true,
+      "no_overflow": true
+    },
+    {
+      "name": "parent-768x1024",
+      "hash_match": true,
+      "dimensions_match": true,
+      "no_overflow": true
+    },
+    {
+      "name": "parent-1440x900",
+      "hash_match": true,
+      "dimensions_match": true,
+      "no_overflow": true
+    },
+    {
+      "name": "reset-request-focus-390x844",
+      "hash_match": true,
+      "dimensions_match": true,
+      "no_overflow": true
+    },
+    {
+      "name": "parent-denied-admin-390x844",
+      "hash_match": true,
+      "dimensions_match": true,
+      "no_overflow": true
+    },
+    {
+      "name": "reset-invalid-390x844",
+      "hash_match": true,
+      "dimensions_match": true,
+      "no_overflow": true
+    },
+    {
+      "name": "logout-real-429-390x844",
+      "hash_match": true,
+      "dimensions_match": true,
+      "no_overflow": true
+    }
+  ],
+  "all_capture_checks_pass": true
+}

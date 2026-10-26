@@ -1,0 +1,46 @@
+{
+  "status": "APPROVED",
+  "reviewer": "Codex",
+  "at": "2026-10-25T22:48:39.647215+00:00",
+  "scope": "Accepted design baseline commit and normal push only; implementation of authorized Phase3A proceeds on new branch afterwards. No owner acceptance of3A or production authorization.",
+  "staged_index_sha256": "db1e993a38725a5ab7612fef073e847ca894b87c85b31c40d3495eeb3856efbc",
+  "digest_rule": "sha256 of raw git ls-files --stage -z bytes",
+  "staged_files": 226,
+  "bytes": 16786769,
+  "preservation": {
+    "reviewer": "Codex",
+    "snapshot_files": 670,
+    "byte_identical_except_living": 662,
+    "changed_living": [
+      ".gitignore",
+      "PROJECT_CONTEXT.md",
+      "README.md",
+      "docs/DECISIONS.md",
+      "docs/PHASE_STATUS.md",
+      "docs/RISKS.md",
+      "docs/architecture/README.md",
+      "docs/design/README.md"
+    ],
+    "unexpected_changes": [],
+    "archives": [
+      {
+        "archive": "phase1-official-source-pdf-cache.tar.gz",
+        "files": 3,
+        "sha256": "df999356ba659586048d176ba5ee1488eb610445e1dba10b6e367ae0e73ee836",
+        "failures": []
+      },
+      {
+        "archive": "phase2-2b-design-evidence-full.tar.gz",
+        "files": 535,
+        "sha256": "1423c5d1f2724b6ff3789afb02d3b8c9b0dd7669466cb9460fd4d5a7dfb1deec",
+        "failures": []
+      }
+    ]
+  },
+  "secret_scan": {
+    "receipt": "codex-staged-secret-review.json",
+    "hits": 0,
+    "limits": "Bounded staged-path and known secret-signature scan; no content printed, not a guarantee of absence."
+  },
+  "commit_instruction": "Use one cohesive normal accepted Phase2/2B design and preservation commit so all reports/image selections/ignore rules enter together. No amend/reset/rewrite."
+}

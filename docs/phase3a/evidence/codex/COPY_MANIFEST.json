@@ -1,0 +1,815 @@
+{
+ "authored_by": "Claude Code CLI (package-05). This mapping file is NOT a Codex receipt; every other file in this folder is a byte-exact copy of a Codex-authored scratch file and was not modified.",
+ "copied_at": "2026-10-26T01:55:54.574400+00:00",
+ "original_scratch_root": "/private/tmp/teka-phase3a-audit",
+ "originals_left_unchanged": true,
+ "not_copied": [
+  "browser-initial/ (pre-correction captures; three mis-sized captures excluded by Codex)",
+  "*credentials*.json, *.env (private fictional fixtures / local env)",
+  "*.events.jsonl, CLI transcripts, codex-verification-logs/*.log (raw CLI output)",
+  "probe scripts and codex-pedagogy-final/ (regenerated pedagogy outputs equal to accepted files)"
+ ],
+ "files": [
+  {
+   "original_scratch_path": "/private/tmp/teka-phase3a-audit/codex-local-review.json",
+   "repository_path": "docs/phase3a/evidence/codex/final/codex-local-review.json",
+   "bytes": 2830,
+   "sha256": "21f461e67ef4c0e62d81b9483a9ce8009bf1f07496b1597d4804c179d2f51703",
+   "byte_identical_to_original": true
+  },
+  {
+   "original_scratch_path": "/private/tmp/teka-phase3a-audit/codex-browser-final-review.json",
+   "repository_path": "docs/phase3a/evidence/codex/final/codex-browser-final-review.json",
+   "bytes": 2336,
+   "sha256": "9fdd088942bdaed6f3ab75fb56a570af79a2e204dd99315e19b1f0cddbeddc18",
+   "byte_identical_to_original": true
+  },
+  {
+   "original_scratch_path": "/private/tmp/teka-phase3a-audit/codex-independent-suite.json",
+   "repository_path": "docs/phase3a/evidence/codex/final/codex-independent-suite.json",
+   "bytes": 5470,
+   "sha256": "a52ef1f9a2504d90a80d04d7cf77e0fe7c264427b169f311ac4b64ffa06f0b75",
+   "byte_identical_to_original": true
+  },
+  {
+   "original_scratch_path": "/private/tmp/teka-phase3a-audit/codex-preservation-final.json",
+   "repository_path": "docs/phase3a/evidence/codex/final/codex-preservation-final.json",
+   "bytes": 1842,
+   "sha256": "900e020995a2ac709e3bf5a2ee309f0fe9d8017b9df0376b0c0c2e379b388944",
+   "byte_identical_to_original": true
+  },
+  {
+   "original_scratch_path": "/private/tmp/teka-phase3a-audit/codex-pedagogy-final-receipt.json",
+   "repository_path": "docs/phase3a/evidence/codex/final/codex-pedagogy-final-receipt.json",
+   "bytes": 546,
+   "sha256": "20e8e94bc5cd21078c7ea0e47ca72b426c43fd3b905db2bf27901be6d84807e5",
+   "byte_identical_to_original": true
+  },
+  {
+   "original_scratch_path": "/private/tmp/teka-phase3a-audit/codex-pedagogy-final.log",
+   "repository_path": "docs/phase3a/evidence/codex/final/codex-pedagogy-final.log",
+   "bytes": 820,
+   "sha256": "e7ecda25d7829983db2b11e632bd9e9f970127353fc8330d0bd8b3baf113ab4d",
+   "byte_identical_to_original": true
+  },
+  {
+   "original_scratch_path": "/private/tmp/teka-phase3a-audit/codex-core-corrections-final.json",
+   "repository_path": "docs/phase3a/evidence/codex/final/codex-core-corrections-final.json",
+   "bytes": 1855,
+   "sha256": "40579d28ed4da61e6c59d14bc3831d74806f3c2c48d00ad45183c17588ec0bdf",
+   "byte_identical_to_original": true
+  },
+  {
+   "original_scratch_path": "/private/tmp/teka-phase3a-audit/codex-live-flows-corrected.json",
+   "repository_path": "docs/phase3a/evidence/codex/final/codex-live-flows-corrected.json",
+   "bytes": 3858,
+   "sha256": "b1cba50e0a8b292f8db2ba8842da91a260de56d11f6b8989cbd85d9dd290038e",
+   "byte_identical_to_original": true
+  },
+  {
+   "original_scratch_path": "/private/tmp/teka-phase3a-audit/codex-account-state-corrected.json",
+   "repository_path": "docs/phase3a/evidence/codex/final/codex-account-state-corrected.json",
+   "bytes": 950,
+   "sha256": "3e477c215efa68919dcf2d6b90cec7c8378b39bf373686963abde9d1f4fe88ca",
+   "byte_identical_to_original": true
+  },
+  {
+   "original_scratch_path": "/private/tmp/teka-phase3a-audit/codex-runtime-inventory-corrected.json",
+   "repository_path": "docs/phase3a/evidence/codex/final/codex-runtime-inventory-corrected.json",
+   "bytes": 595,
+   "sha256": "9d04c8ebb70e719d1fd63bfb5c0a4eea4451d084dce974115069a4744c875771",
+   "byte_identical_to_original": true
+  },
+  {
+   "original_scratch_path": "/private/tmp/teka-phase3a-audit/codex-signout-rate-real.json",
+   "repository_path": "docs/phase3a/evidence/codex/final/codex-signout-rate-real.json",
+   "bytes": 467,
+   "sha256": "fdae7b62852e7a64efb2afbbc9a0f53e2110c7df11ffb7a78db6f7ac9a225024",
+   "byte_identical_to_original": true
+  },
+  {
+   "original_scratch_path": "/private/tmp/teka-phase3a-audit/codex-private-cache-and-prefetch.json",
+   "repository_path": "docs/phase3a/evidence/codex/final/codex-private-cache-and-prefetch.json",
+   "bytes": 1341,
+   "sha256": "8ce44b46b4d1234b4d6d1bac615dc71d1b47048ad8871e25ed85aceb8e44d6d9",
+   "byte_identical_to_original": true
+  },
+  {
+   "original_scratch_path": "/private/tmp/teka-phase3a-audit/codex-private-cache-before-canonical-follow.json",
+   "repository_path": "docs/phase3a/evidence/codex/final/codex-private-cache-before-canonical-follow.json",
+   "bytes": 883,
+   "sha256": "47666fb89f06ad32c2fe40b0b0b76862ca73c885a64e9b424c8e07777daa1801",
+   "byte_identical_to_original": true
+  },
+  {
+   "original_scratch_path": "/private/tmp/teka-phase3a-audit/codex-interim-findings.json",
+   "repository_path": "docs/phase3a/evidence/codex/final/codex-interim-findings.json",
+   "bytes": 16831,
+   "sha256": "b0c65c2f318184f5aa599148d2256679b45e072f080ba9d9343a23a92e8c9221",
+   "byte_identical_to_original": true
+  },
+  {
+   "original_scratch_path": "/private/tmp/teka-phase3a-audit/codex-unit-results.json",
+   "repository_path": "docs/phase3a/evidence/codex/test-runs/codex-unit-results.json",
+   "bytes": 38333,
+   "sha256": "c15aae917703096bf599f6d1d72813b5261d2ed0e53c9aee27bf78265d4ef5ea",
+   "byte_identical_to_original": true
+  },
+  {
+   "original_scratch_path": "/private/tmp/teka-phase3a-audit/codex-integration-results.json",
+   "repository_path": "docs/phase3a/evidence/codex/test-runs/codex-integration-results.json",
+   "bytes": 33933,
+   "sha256": "ed9d7fb23ed0804fe5b9e5446f7d05b4f36b92d413ead3914545bd8fec9fc2a2",
+   "byte_identical_to_original": true
+  },
+  {
+   "original_scratch_path": "/private/tmp/teka-phase3a-audit/codex-e2e-results.json",
+   "repository_path": "docs/phase3a/evidence/codex/test-runs/codex-e2e-results.json",
+   "bytes": 25752,
+   "sha256": "3f4fbedb05075f06837625a3b76667943e9df75d27bedef875a5b58b5c0fd8cb",
+   "byte_identical_to_original": true
+  },
+  {
+   "original_scratch_path": "/private/tmp/teka-phase3a-audit/codex-audit-all.json",
+   "repository_path": "docs/phase3a/evidence/codex/test-runs/codex-audit-all.json",
+   "bytes": 2315,
+   "sha256": "d56c09b675c3f4f7c5d33c8589ac40f249f5dc9a45ddeeb6f9cf493ca1747fa9",
+   "byte_identical_to_original": true
+  },
+  {
+   "original_scratch_path": "/private/tmp/teka-phase3a-audit/codex-audit-production.json",
+   "repository_path": "docs/phase3a/evidence/codex/test-runs/codex-audit-production.json",
+   "bytes": 2315,
+   "sha256": "d56c09b675c3f4f7c5d33c8589ac40f249f5dc9a45ddeeb6f9cf493ca1747fa9",
+   "byte_identical_to_original": true
+  },
+  {
+   "original_scratch_path": "/private/tmp/teka-phase3a-audit/codex-baseline-review.json",
+   "repository_path": "docs/phase3a/evidence/codex/interim/codex-baseline-review.json",
+   "bytes": 1712,
+   "sha256": "d25d9473388ec2c4740e72a894484060fad268eb8f7b42505f1bc086792a0425",
+   "byte_identical_to_original": true
+  },
+  {
+   "original_scratch_path": "/private/tmp/teka-phase3a-audit/codex-staged-secret-review.json",
+   "repository_path": "docs/phase3a/evidence/codex/interim/codex-staged-secret-review.json",
+   "bytes": 344,
+   "sha256": "0197fd0d69f1e81f702f60ef56411ce5e4251f8fd5fedfdb64f11c5cff0f4cf5",
+   "byte_identical_to_original": true
+  },
+  {
+   "original_scratch_path": "/private/tmp/teka-phase3a-audit/codex-review-questions.json",
+   "repository_path": "docs/phase3a/evidence/codex/interim/codex-review-questions.json",
+   "bytes": 2455,
+   "sha256": "9733ef16adfc7a019fc9955e0a3ca3efc7346161899990d26e702ba0dc9db24e",
+   "byte_identical_to_original": true
+  },
+  {
+   "original_scratch_path": "/private/tmp/teka-phase3a-audit/codex-clean-install.json",
+   "repository_path": "docs/phase3a/evidence/codex/interim/codex-clean-install.json",
+   "bytes": 1072,
+   "sha256": "be8ef4d7871f8eb3ad6e22186bcf38edf854ac5c85d72f1ce8494826e1d59274",
+   "byte_identical_to_original": true
+  },
+  {
+   "original_scratch_path": "/private/tmp/teka-phase3a-audit/codex-actions-pins.json",
+   "repository_path": "docs/phase3a/evidence/codex/interim/codex-actions-pins.json",
+   "bytes": 697,
+   "sha256": "d3f3f335646fc0606936eb502e72eafe63618bf23ba60d786cfa0970227f0ca6",
+   "byte_identical_to_original": true
+  },
+  {
+   "original_scratch_path": "/private/tmp/teka-phase3a-audit/codex-media-reuse.json",
+   "repository_path": "docs/phase3a/evidence/codex/interim/codex-media-reuse.json",
+   "bytes": 767,
+   "sha256": "5ec67e67328beed3dc34921398eaedacf16997ae8af66050086d5e89d1d2cb61",
+   "byte_identical_to_original": true
+  },
+  {
+   "original_scratch_path": "/private/tmp/teka-phase3a-audit/codex-migration-hashes-initial.json",
+   "repository_path": "docs/phase3a/evidence/codex/interim/codex-migration-hashes-initial.json",
+   "bytes": 1080,
+   "sha256": "27fc9bc3b400460390854c66df8487ead0412dbb25cd74631bc04ce920da8449",
+   "byte_identical_to_original": true
+  },
+  {
+   "original_scratch_path": "/private/tmp/teka-phase3a-audit/codex-runtime-boundaries-initial.json",
+   "repository_path": "docs/phase3a/evidence/codex/interim/codex-runtime-boundaries-initial.json",
+   "bytes": 651,
+   "sha256": "7695fccc04349df83e8dce4e3af7b3397cb67ea308dd63f60c5808c0b1de393c",
+   "byte_identical_to_original": true
+  },
+  {
+   "original_scratch_path": "/private/tmp/teka-phase3a-audit/codex-http-negative-initial.json",
+   "repository_path": "docs/phase3a/evidence/codex/interim/codex-http-negative-initial.json",
+   "bytes": 5574,
+   "sha256": "88693cb6ee70316e64cc5e8343c4d786c35d23c7ae9061b5ec83fb90688b56ab",
+   "byte_identical_to_original": true
+  },
+  {
+   "original_scratch_path": "/private/tmp/teka-phase3a-audit/codex-account-state-initial.json",
+   "repository_path": "docs/phase3a/evidence/codex/interim/codex-account-state-initial.json",
+   "bytes": 870,
+   "sha256": "f55fa8d58a937606f80026104372e99ee735c1086599dc8550a47bfc461422e1",
+   "byte_identical_to_original": true
+  },
+  {
+   "original_scratch_path": "/private/tmp/teka-phase3a-audit/codex-live-flows-initial.json",
+   "repository_path": "docs/phase3a/evidence/codex/interim/codex-live-flows-initial.json",
+   "bytes": 3865,
+   "sha256": "0b408b8e937efe7400f99274a3271d3589d4b509e9af0b521c321c19ba274530",
+   "byte_identical_to_original": true
+  },
+  {
+   "original_scratch_path": "/private/tmp/teka-phase3a-audit/codex-live-flows-initial-assessment.json",
+   "repository_path": "docs/phase3a/evidence/codex/interim/codex-live-flows-initial-assessment.json",
+   "bytes": 815,
+   "sha256": "b56df810135f273d6f99b8ca0cb201f03cad5d226d0b0dad60f93bdeafed0935",
+   "byte_identical_to_original": true
+  },
+  {
+   "original_scratch_path": "/private/tmp/teka-phase3a-audit/codex-live-flows-before-uuid-correction.json",
+   "repository_path": "docs/phase3a/evidence/codex/interim/codex-live-flows-before-uuid-correction.json",
+   "bytes": 1744,
+   "sha256": "d0603a30ad3af54361a23376daf07be2d97e2d92ffc93a1b1e4659f2db88fb10",
+   "byte_identical_to_original": true
+  },
+  {
+   "original_scratch_path": "/private/tmp/teka-phase3a-audit/codex-browser-journey-initial.json",
+   "repository_path": "docs/phase3a/evidence/codex/interim/codex-browser-journey-initial.json",
+   "bytes": 1410,
+   "sha256": "1b85ed30ad042bd09e178ed334eabff642ea44a6b36445a9c441e570827c4e21",
+   "byte_identical_to_original": true
+  },
+  {
+   "original_scratch_path": "/private/tmp/teka-phase3a-audit/browser-final/build-after-and-capture-verification.json",
+   "repository_path": "docs/phase3a/evidence/codex/browser-final/build-after-and-capture-verification.json",
+   "bytes": 3909,
+   "sha256": "b364eff19ee8143c0ff5193c306bd920c100833eec3d0a498a17d5ff0519a354",
+   "byte_identical_to_original": true
+  },
+  {
+   "original_scratch_path": "/private/tmp/teka-phase3a-audit/browser-final/build-before.json",
+   "repository_path": "docs/phase3a/evidence/codex/browser-final/build-before.json",
+   "bytes": 10950,
+   "sha256": "9e9957bc6f0147363ec03d4ac2ada167e1acd635e220def4a4d6737bf9284d49",
+   "byte_identical_to_original": true
+  },
+  {
+   "original_scratch_path": "/private/tmp/teka-phase3a-audit/browser-final/household-success-focus-390x844.jpg",
+   "repository_path": "docs/phase3a/evidence/codex/browser-final/household-success-focus-390x844.jpg",
+   "bytes": 29319,
+   "sha256": "ee44016036d035c75ac7e6086c59b8ba6d6bb41f5349a476e100383300426506",
+   "byte_identical_to_original": true
+  },
+  {
+   "original_scratch_path": "/private/tmp/teka-phase3a-audit/browser-final/keyboard-skip-link-390x844.jpg",
+   "repository_path": "docs/phase3a/evidence/codex/browser-final/keyboard-skip-link-390x844.jpg",
+   "bytes": 47340,
+   "sha256": "c4abe87e7126e3118f03731ef973deddc2925951ee1fc7b4f3ceedf0856c7db6",
+   "byte_identical_to_original": true
+  },
+  {
+   "original_scratch_path": "/private/tmp/teka-phase3a-audit/browser-final/login-1440x900.jpg",
+   "repository_path": "docs/phase3a/evidence/codex/browser-final/login-1440x900.jpg",
+   "bytes": 46220,
+   "sha256": "3ddf5432949d5b2a888866f8d430a7f6215c7ee38d4816feeaa4d367abf1a146",
+   "byte_identical_to_original": true
+  },
+  {
+   "original_scratch_path": "/private/tmp/teka-phase3a-audit/browser-final/login-360x800.jpg",
+   "repository_path": "docs/phase3a/evidence/codex/browser-final/login-360x800.jpg",
+   "bytes": 29919,
+   "sha256": "f25fe7398411b30424d7b595c59e38524ec59699cb93154c00cbc56f7e40163a",
+   "byte_identical_to_original": true
+  },
+  {
+   "original_scratch_path": "/private/tmp/teka-phase3a-audit/browser-final/login-390x844.jpg",
+   "repository_path": "docs/phase3a/evidence/codex/browser-final/login-390x844.jpg",
+   "bytes": 31953,
+   "sha256": "7d66e84950b3a7754b5a09558d411f93031b11467d50b75f0c00f4e552fa29a0",
+   "byte_identical_to_original": true
+  },
+  {
+   "original_scratch_path": "/private/tmp/teka-phase3a-audit/browser-final/login-768x1024.jpg",
+   "repository_path": "docs/phase3a/evidence/codex/browser-final/login-768x1024.jpg",
+   "bytes": 41185,
+   "sha256": "5fc7d80504d92f2c8adb2cb35f0213049e773559275ca5e15e1d2b749244066f",
+   "byte_identical_to_original": true
+  },
+  {
+   "original_scratch_path": "/private/tmp/teka-phase3a-audit/browser-final/logout-real-429-390x844.jpg",
+   "repository_path": "docs/phase3a/evidence/codex/browser-final/logout-real-429-390x844.jpg",
+   "bytes": 49531,
+   "sha256": "46c50d7fe6bf32b0e67532cd832eda20e024382bbe1a753b744f93382f786c4d",
+   "byte_identical_to_original": true
+  },
+  {
+   "original_scratch_path": "/private/tmp/teka-phase3a-audit/browser-final/logout-success-390x844.jpg",
+   "repository_path": "docs/phase3a/evidence/codex/browser-final/logout-success-390x844.jpg",
+   "bytes": 32386,
+   "sha256": "e268fbeab358db3bad14a7397da5faa616b26a9b38caa018f2ce0720a055fd87",
+   "byte_identical_to_original": true
+  },
+  {
+   "original_scratch_path": "/private/tmp/teka-phase3a-audit/browser-final/manifest.json",
+   "repository_path": "docs/phase3a/evidence/codex/browser-final/manifest.json",
+   "bytes": 15711,
+   "sha256": "fbd1fa82f8e7641aaae87d418931adad9d062e68c03b73da6b1c1de801c8519d",
+   "byte_identical_to_original": true
+  },
+  {
+   "original_scratch_path": "/private/tmp/teka-phase3a-audit/browser-final/parent-1440x900.jpg",
+   "repository_path": "docs/phase3a/evidence/codex/browser-final/parent-1440x900.jpg",
+   "bytes": 55465,
+   "sha256": "2db869f24a8e647f4355628382b877915bca2ba292a184f33f4fe3383b86e07b",
+   "byte_identical_to_original": true
+  },
+  {
+   "original_scratch_path": "/private/tmp/teka-phase3a-audit/browser-final/parent-360x800.jpg",
+   "repository_path": "docs/phase3a/evidence/codex/browser-final/parent-360x800.jpg",
+   "bytes": 31208,
+   "sha256": "11ce8325d53506e06dcb31a2b0279109239f13ea2a6d7e779f391c08b2516eea",
+   "byte_identical_to_original": true
+  },
+  {
+   "original_scratch_path": "/private/tmp/teka-phase3a-audit/browser-final/parent-390x844.jpg",
+   "repository_path": "docs/phase3a/evidence/codex/browser-final/parent-390x844.jpg",
+   "bytes": 32865,
+   "sha256": "5dbe1f81b466e6210c91272f0c530df1b2509849304d647bae7cb9cf02ea228f",
+   "byte_identical_to_original": true
+  },
+  {
+   "original_scratch_path": "/private/tmp/teka-phase3a-audit/browser-final/parent-768x1024.jpg",
+   "repository_path": "docs/phase3a/evidence/codex/browser-final/parent-768x1024.jpg",
+   "bytes": 41413,
+   "sha256": "b925a8b05d62d3ace6b0302a43f608fced9ad5a8c51e939933cba3e85f05594e",
+   "byte_identical_to_original": true
+  },
+  {
+   "original_scratch_path": "/private/tmp/teka-phase3a-audit/browser-final/parent-denied-admin-390x844.jpg",
+   "repository_path": "docs/phase3a/evidence/codex/browser-final/parent-denied-admin-390x844.jpg",
+   "bytes": 25098,
+   "sha256": "29949ff9d322ee04afd3fcfcdb51d96be3498d7f2992995573e1397fea91735e",
+   "byte_identical_to_original": true
+  },
+  {
+   "original_scratch_path": "/private/tmp/teka-phase3a-audit/browser-final/privacy-dialog-390x844.jpg",
+   "repository_path": "docs/phase3a/evidence/codex/browser-final/privacy-dialog-390x844.jpg",
+   "bytes": 59127,
+   "sha256": "a1a6396948e23a933427d12b04ee4f6b2d58c4245a523c442cf03d00dabd25bd",
+   "byte_identical_to_original": true
+  },
+  {
+   "original_scratch_path": "/private/tmp/teka-phase3a-audit/browser-final/public-1440x900.jpg",
+   "repository_path": "docs/phase3a/evidence/codex/browser-final/public-1440x900.jpg",
+   "bytes": 118871,
+   "sha256": "b746f752e9f22facd27457e2e9b6e5ff3ec30187f90d7e00077c34f1f8f1784e",
+   "byte_identical_to_original": true
+  },
+  {
+   "original_scratch_path": "/private/tmp/teka-phase3a-audit/browser-final/public-360x800.jpg",
+   "repository_path": "docs/phase3a/evidence/codex/browser-final/public-360x800.jpg",
+   "bytes": 49706,
+   "sha256": "44740bc1a1c6fac7751df951c9e82b77489f35f495c84d286c9b62fa28e507ed",
+   "byte_identical_to_original": true
+  },
+  {
+   "original_scratch_path": "/private/tmp/teka-phase3a-audit/browser-final/public-390x844.jpg",
+   "repository_path": "docs/phase3a/evidence/codex/browser-final/public-390x844.jpg",
+   "bytes": 58164,
+   "sha256": "09d7d0b3195aee4c8204d5e11b9205a2189b64cd79e7044acd081d2c5e39e495",
+   "byte_identical_to_original": true
+  },
+  {
+   "original_scratch_path": "/private/tmp/teka-phase3a-audit/browser-final/public-768x1024.jpg",
+   "repository_path": "docs/phase3a/evidence/codex/browser-final/public-768x1024.jpg",
+   "bytes": 97478,
+   "sha256": "204ab91cb481d7811d1bfa423c455f00d34bb6cd4964abea39117ba2224e0de8",
+   "byte_identical_to_original": true
+  },
+  {
+   "original_scratch_path": "/private/tmp/teka-phase3a-audit/browser-final/registration-1440x900.jpg",
+   "repository_path": "docs/phase3a/evidence/codex/browser-final/registration-1440x900.jpg",
+   "bytes": 74263,
+   "sha256": "851ed292b18a7614ccaa87b2b844ee18cb7d5307b2197d911a358c3c09ca51ea",
+   "byte_identical_to_original": true
+  },
+  {
+   "original_scratch_path": "/private/tmp/teka-phase3a-audit/browser-final/registration-360x800.jpg",
+   "repository_path": "docs/phase3a/evidence/codex/browser-final/registration-360x800.jpg",
+   "bytes": 43180,
+   "sha256": "18c076daa06a84923e148104f634c2befa3284f0dbc270a09e2179d55af09615",
+   "byte_identical_to_original": true
+  },
+  {
+   "original_scratch_path": "/private/tmp/teka-phase3a-audit/browser-final/registration-390x844.jpg",
+   "repository_path": "docs/phase3a/evidence/codex/browser-final/registration-390x844.jpg",
+   "bytes": 48034,
+   "sha256": "3b9ce4c149d73e43d9fc85ea829de336e1672dffd4c1ef7912672247cfacbbaa",
+   "byte_identical_to_original": true
+  },
+  {
+   "original_scratch_path": "/private/tmp/teka-phase3a-audit/browser-final/registration-768x1024.jpg",
+   "repository_path": "docs/phase3a/evidence/codex/browser-final/registration-768x1024.jpg",
+   "bytes": 74114,
+   "sha256": "d845c73581dab96ac2b5ca518a945a798ea541dc3647b1da084ab3863d4ab6fd",
+   "byte_identical_to_original": true
+  },
+  {
+   "original_scratch_path": "/private/tmp/teka-phase3a-audit/browser-final/registration-errors-390x844.jpg",
+   "repository_path": "docs/phase3a/evidence/codex/browser-final/registration-errors-390x844.jpg",
+   "bytes": 54554,
+   "sha256": "3332bcc3fcfc75f6e58d62a524eb5c15d521ac6a7dcf14d8df0b2eeaa437685f",
+   "byte_identical_to_original": true
+  },
+  {
+   "original_scratch_path": "/private/tmp/teka-phase3a-audit/browser-final/registration-success-focus-390x844.jpg",
+   "repository_path": "docs/phase3a/evidence/codex/browser-final/registration-success-focus-390x844.jpg",
+   "bytes": 39760,
+   "sha256": "ba919dc794baa1db5428eeb628f4e63d988e4b2c3bd74bb226032cc963732b4e",
+   "byte_identical_to_original": true
+  },
+  {
+   "original_scratch_path": "/private/tmp/teka-phase3a-audit/browser-final/reset-invalid-390x844.jpg",
+   "repository_path": "docs/phase3a/evidence/codex/browser-final/reset-invalid-390x844.jpg",
+   "bytes": 34223,
+   "sha256": "d6ecda150d679323986bc2314a34087e88902e112d0877026dbc8b195bfeb6f5",
+   "byte_identical_to_original": true
+  },
+  {
+   "original_scratch_path": "/private/tmp/teka-phase3a-audit/browser-final/reset-request-focus-390x844.jpg",
+   "repository_path": "docs/phase3a/evidence/codex/browser-final/reset-request-focus-390x844.jpg",
+   "bytes": 38539,
+   "sha256": "f5aa3064d376184126123858f9d3dbde074bfeb4d51be8dbf25506a9adfdf49b",
+   "byte_identical_to_original": true
+  },
+  {
+   "original_scratch_path": "/private/tmp/teka-phase3a-audit/browser-final/verification-confirmed-390x844.jpg",
+   "repository_path": "docs/phase3a/evidence/codex/browser-final/verification-confirmed-390x844.jpg",
+   "bytes": 27446,
+   "sha256": "b0ff3d66d9e2dd4bc093e6ee37f682ac514bc5bcaae46a4322e6c0c1483abe9f",
+   "byte_identical_to_original": true
+  }
+ ],
+ "screenshot_verification": {
+  "codex_manifest_entries": 27,
+  "jpg_files_copied": 27,
+  "all_hashes_match_codex_manifest": true,
+  "all_no_horizontal_overflow_per_codex_metrics": true,
+  "entries": [
+   {
+    "name": "login-360x800",
+    "codex_manifest_path": "/private/tmp/teka-phase3a-audit/browser-final/login-360x800.jpg",
+    "repository_path": "docs/phase3a/evidence/codex/browser-final/login-360x800.jpg",
+    "codex_manifest_sha256": "f25fe7398411b30424d7b595c59e38524ec59699cb93154c00cbc56f7e40163a",
+    "copied_sha256": "f25fe7398411b30424d7b595c59e38524ec59699cb93154c00cbc56f7e40163a",
+    "match": true,
+    "pixels": {
+     "width": 360,
+     "height": 800
+    },
+    "scrollWidth_equals_width": true
+   },
+   {
+    "name": "login-390x844",
+    "codex_manifest_path": "/private/tmp/teka-phase3a-audit/browser-final/login-390x844.jpg",
+    "repository_path": "docs/phase3a/evidence/codex/browser-final/login-390x844.jpg",
+    "codex_manifest_sha256": "7d66e84950b3a7754b5a09558d411f93031b11467d50b75f0c00f4e552fa29a0",
+    "copied_sha256": "7d66e84950b3a7754b5a09558d411f93031b11467d50b75f0c00f4e552fa29a0",
+    "match": true,
+    "pixels": {
+     "width": 390,
+     "height": 844
+    },
+    "scrollWidth_equals_width": true
+   },
+   {
+    "name": "login-768x1024",
+    "codex_manifest_path": "/private/tmp/teka-phase3a-audit/browser-final/login-768x1024.jpg",
+    "repository_path": "docs/phase3a/evidence/codex/browser-final/login-768x1024.jpg",
+    "codex_manifest_sha256": "5fc7d80504d92f2c8adb2cb35f0213049e773559275ca5e15e1d2b749244066f",
+    "copied_sha256": "5fc7d80504d92f2c8adb2cb35f0213049e773559275ca5e15e1d2b749244066f",
+    "match": true,
+    "pixels": {
+     "width": 768,
+     "height": 1024
+    },
+    "scrollWidth_equals_width": true
+   },
+   {
+    "name": "login-1440x900",
+    "codex_manifest_path": "/private/tmp/teka-phase3a-audit/browser-final/login-1440x900.jpg",
+    "repository_path": "docs/phase3a/evidence/codex/browser-final/login-1440x900.jpg",
+    "codex_manifest_sha256": "3ddf5432949d5b2a888866f8d430a7f6215c7ee38d4816feeaa4d367abf1a146",
+    "copied_sha256": "3ddf5432949d5b2a888866f8d430a7f6215c7ee38d4816feeaa4d367abf1a146",
+    "match": true,
+    "pixels": {
+     "width": 1440,
+     "height": 900
+    },
+    "scrollWidth_equals_width": true
+   },
+   {
+    "name": "public-360x800",
+    "codex_manifest_path": "/private/tmp/teka-phase3a-audit/browser-final/public-360x800.jpg",
+    "repository_path": "docs/phase3a/evidence/codex/browser-final/public-360x800.jpg",
+    "codex_manifest_sha256": "44740bc1a1c6fac7751df951c9e82b77489f35f495c84d286c9b62fa28e507ed",
+    "copied_sha256": "44740bc1a1c6fac7751df951c9e82b77489f35f495c84d286c9b62fa28e507ed",
+    "match": true,
+    "pixels": {
+     "width": 360,
+     "height": 800
+    },
+    "scrollWidth_equals_width": true
+   },
+   {
+    "name": "public-390x844",
+    "codex_manifest_path": "/private/tmp/teka-phase3a-audit/browser-final/public-390x844.jpg",
+    "repository_path": "docs/phase3a/evidence/codex/browser-final/public-390x844.jpg",
+    "codex_manifest_sha256": "09d7d0b3195aee4c8204d5e11b9205a2189b64cd79e7044acd081d2c5e39e495",
+    "copied_sha256": "09d7d0b3195aee4c8204d5e11b9205a2189b64cd79e7044acd081d2c5e39e495",
+    "match": true,
+    "pixels": {
+     "width": 390,
+     "height": 844
+    },
+    "scrollWidth_equals_width": true
+   },
+   {
+    "name": "public-768x1024",
+    "codex_manifest_path": "/private/tmp/teka-phase3a-audit/browser-final/public-768x1024.jpg",
+    "repository_path": "docs/phase3a/evidence/codex/browser-final/public-768x1024.jpg",
+    "codex_manifest_sha256": "204ab91cb481d7811d1bfa423c455f00d34bb6cd4964abea39117ba2224e0de8",
+    "copied_sha256": "204ab91cb481d7811d1bfa423c455f00d34bb6cd4964abea39117ba2224e0de8",
+    "match": true,
+    "pixels": {
+     "width": 768,
+     "height": 1024
+    },
+    "scrollWidth_equals_width": true
+   },
+   {
+    "name": "public-1440x900",
+    "codex_manifest_path": "/private/tmp/teka-phase3a-audit/browser-final/public-1440x900.jpg",
+    "repository_path": "docs/phase3a/evidence/codex/browser-final/public-1440x900.jpg",
+    "codex_manifest_sha256": "b746f752e9f22facd27457e2e9b6e5ff3ec30187f90d7e00077c34f1f8f1784e",
+    "copied_sha256": "b746f752e9f22facd27457e2e9b6e5ff3ec30187f90d7e00077c34f1f8f1784e",
+    "match": true,
+    "pixels": {
+     "width": 1440,
+     "height": 900
+    },
+    "scrollWidth_equals_width": true
+   },
+   {
+    "name": "registration-360x800",
+    "codex_manifest_path": "/private/tmp/teka-phase3a-audit/browser-final/registration-360x800.jpg",
+    "repository_path": "docs/phase3a/evidence/codex/browser-final/registration-360x800.jpg",
+    "codex_manifest_sha256": "18c076daa06a84923e148104f634c2befa3284f0dbc270a09e2179d55af09615",
+    "copied_sha256": "18c076daa06a84923e148104f634c2befa3284f0dbc270a09e2179d55af09615",
+    "match": true,
+    "pixels": {
+     "width": 360,
+     "height": 800
+    },
+    "scrollWidth_equals_width": true
+   },
+   {
+    "name": "registration-390x844",
+    "codex_manifest_path": "/private/tmp/teka-phase3a-audit/browser-final/registration-390x844.jpg",
+    "repository_path": "docs/phase3a/evidence/codex/browser-final/registration-390x844.jpg",
+    "codex_manifest_sha256": "3b9ce4c149d73e43d9fc85ea829de336e1672dffd4c1ef7912672247cfacbbaa",
+    "copied_sha256": "3b9ce4c149d73e43d9fc85ea829de336e1672dffd4c1ef7912672247cfacbbaa",
+    "match": true,
+    "pixels": {
+     "width": 390,
+     "height": 844
+    },
+    "scrollWidth_equals_width": true
+   },
+   {
+    "name": "registration-768x1024",
+    "codex_manifest_path": "/private/tmp/teka-phase3a-audit/browser-final/registration-768x1024.jpg",
+    "repository_path": "docs/phase3a/evidence/codex/browser-final/registration-768x1024.jpg",
+    "codex_manifest_sha256": "d845c73581dab96ac2b5ca518a945a798ea541dc3647b1da084ab3863d4ab6fd",
+    "copied_sha256": "d845c73581dab96ac2b5ca518a945a798ea541dc3647b1da084ab3863d4ab6fd",
+    "match": true,
+    "pixels": {
+     "width": 768,
+     "height": 1024
+    },
+    "scrollWidth_equals_width": true
+   },
+   {
+    "name": "registration-1440x900",
+    "codex_manifest_path": "/private/tmp/teka-phase3a-audit/browser-final/registration-1440x900.jpg",
+    "repository_path": "docs/phase3a/evidence/codex/browser-final/registration-1440x900.jpg",
+    "codex_manifest_sha256": "851ed292b18a7614ccaa87b2b844ee18cb7d5307b2197d911a358c3c09ca51ea",
+    "copied_sha256": "851ed292b18a7614ccaa87b2b844ee18cb7d5307b2197d911a358c3c09ca51ea",
+    "match": true,
+    "pixels": {
+     "width": 1440,
+     "height": 900
+    },
+    "scrollWidth_equals_width": true
+   },
+   {
+    "name": "keyboard-skip-link-390x844",
+    "codex_manifest_path": "/private/tmp/teka-phase3a-audit/browser-final/keyboard-skip-link-390x844.jpg",
+    "repository_path": "docs/phase3a/evidence/codex/browser-final/keyboard-skip-link-390x844.jpg",
+    "codex_manifest_sha256": "c4abe87e7126e3118f03731ef973deddc2925951ee1fc7b4f3ceedf0856c7db6",
+    "copied_sha256": "c4abe87e7126e3118f03731ef973deddc2925951ee1fc7b4f3ceedf0856c7db6",
+    "match": true,
+    "pixels": {
+     "width": 390,
+     "height": 844
+    },
+    "scrollWidth_equals_width": true
+   },
+   {
+    "name": "registration-errors-390x844",
+    "codex_manifest_path": "/private/tmp/teka-phase3a-audit/browser-final/registration-errors-390x844.jpg",
+    "repository_path": "docs/phase3a/evidence/codex/browser-final/registration-errors-390x844.jpg",
+    "codex_manifest_sha256": "3332bcc3fcfc75f6e58d62a524eb5c15d521ac6a7dcf14d8df0b2eeaa437685f",
+    "copied_sha256": "3332bcc3fcfc75f6e58d62a524eb5c15d521ac6a7dcf14d8df0b2eeaa437685f",
+    "match": true,
+    "pixels": {
+     "width": 390,
+     "height": 844
+    },
+    "scrollWidth_equals_width": true
+   },
+   {
+    "name": "privacy-dialog-390x844",
+    "codex_manifest_path": "/private/tmp/teka-phase3a-audit/browser-final/privacy-dialog-390x844.jpg",
+    "repository_path": "docs/phase3a/evidence/codex/browser-final/privacy-dialog-390x844.jpg",
+    "codex_manifest_sha256": "a1a6396948e23a933427d12b04ee4f6b2d58c4245a523c442cf03d00dabd25bd",
+    "copied_sha256": "a1a6396948e23a933427d12b04ee4f6b2d58c4245a523c442cf03d00dabd25bd",
+    "match": true,
+    "pixels": {
+     "width": 390,
+     "height": 844
+    },
+    "scrollWidth_equals_width": true
+   },
+   {
+    "name": "registration-success-focus-390x844",
+    "codex_manifest_path": "/private/tmp/teka-phase3a-audit/browser-final/registration-success-focus-390x844.jpg",
+    "repository_path": "docs/phase3a/evidence/codex/browser-final/registration-success-focus-390x844.jpg",
+    "codex_manifest_sha256": "ba919dc794baa1db5428eeb628f4e63d988e4b2c3bd74bb226032cc963732b4e",
+    "copied_sha256": "ba919dc794baa1db5428eeb628f4e63d988e4b2c3bd74bb226032cc963732b4e",
+    "match": true,
+    "pixels": {
+     "width": 390,
+     "height": 844
+    },
+    "scrollWidth_equals_width": true
+   },
+   {
+    "name": "verification-confirmed-390x844",
+    "codex_manifest_path": "/private/tmp/teka-phase3a-audit/browser-final/verification-confirmed-390x844.jpg",
+    "repository_path": "docs/phase3a/evidence/codex/browser-final/verification-confirmed-390x844.jpg",
+    "codex_manifest_sha256": "b0ff3d66d9e2dd4bc093e6ee37f682ac514bc5bcaae46a4322e6c0c1483abe9f",
+    "copied_sha256": "b0ff3d66d9e2dd4bc093e6ee37f682ac514bc5bcaae46a4322e6c0c1483abe9f",
+    "match": true,
+    "pixels": {
+     "width": 390,
+     "height": 844
+    },
+    "scrollWidth_equals_width": true
+   },
+   {
+    "name": "household-success-focus-390x844",
+    "codex_manifest_path": "/private/tmp/teka-phase3a-audit/browser-final/household-success-focus-390x844.jpg",
+    "repository_path": "docs/phase3a/evidence/codex/browser-final/household-success-focus-390x844.jpg",
+    "codex_manifest_sha256": "ee44016036d035c75ac7e6086c59b8ba6d6bb41f5349a476e100383300426506",
+    "copied_sha256": "ee44016036d035c75ac7e6086c59b8ba6d6bb41f5349a476e100383300426506",
+    "match": true,
+    "pixels": {
+     "width": 390,
+     "height": 844
+    },
+    "scrollWidth_equals_width": true
+   },
+   {
+    "name": "parent-360x800",
+    "codex_manifest_path": "/private/tmp/teka-phase3a-audit/browser-final/parent-360x800.jpg",
+    "repository_path": "docs/phase3a/evidence/codex/browser-final/parent-360x800.jpg",
+    "codex_manifest_sha256": "11ce8325d53506e06dcb31a2b0279109239f13ea2a6d7e779f391c08b2516eea",
+    "copied_sha256": "11ce8325d53506e06dcb31a2b0279109239f13ea2a6d7e779f391c08b2516eea",
+    "match": true,
+    "pixels": {
+     "width": 360,
+     "height": 800
+    },
+    "scrollWidth_equals_width": true
+   },
+   {
+    "name": "parent-390x844",
+    "codex_manifest_path": "/private/tmp/teka-phase3a-audit/browser-final/parent-390x844.jpg",
+    "repository_path": "docs/phase3a/evidence/codex/browser-final/parent-390x844.jpg",
+    "codex_manifest_sha256": "5dbe1f81b466e6210c91272f0c530df1b2509849304d647bae7cb9cf02ea228f",
+    "copied_sha256": "5dbe1f81b466e6210c91272f0c530df1b2509849304d647bae7cb9cf02ea228f",
+    "match": true,
+    "pixels": {
+     "width": 390,
+     "height": 844
+    },
+    "scrollWidth_equals_width": true
+   },
+   {
+    "name": "parent-768x1024",
+    "codex_manifest_path": "/private/tmp/teka-phase3a-audit/browser-final/parent-768x1024.jpg",
+    "repository_path": "docs/phase3a/evidence/codex/browser-final/parent-768x1024.jpg",
+    "codex_manifest_sha256": "b925a8b05d62d3ace6b0302a43f608fced9ad5a8c51e939933cba3e85f05594e",
+    "copied_sha256": "b925a8b05d62d3ace6b0302a43f608fced9ad5a8c51e939933cba3e85f05594e",
+    "match": true,
+    "pixels": {
+     "width": 768,
+     "height": 1024
+    },
+    "scrollWidth_equals_width": true
+   },
+   {
+    "name": "parent-1440x900",
+    "codex_manifest_path": "/private/tmp/teka-phase3a-audit/browser-final/parent-1440x900.jpg",
+    "repository_path": "docs/phase3a/evidence/codex/browser-final/parent-1440x900.jpg",
+    "codex_manifest_sha256": "2db869f24a8e647f4355628382b877915bca2ba292a184f33f4fe3383b86e07b",
+    "copied_sha256": "2db869f24a8e647f4355628382b877915bca2ba292a184f33f4fe3383b86e07b",
+    "match": true,
+    "pixels": {
+     "width": 1440,
+     "height": 900
+    },
+    "scrollWidth_equals_width": true
+   },
+   {
+    "name": "reset-request-focus-390x844",
+    "codex_manifest_path": "/private/tmp/teka-phase3a-audit/browser-final/reset-request-focus-390x844.jpg",
+    "repository_path": "docs/phase3a/evidence/codex/browser-final/reset-request-focus-390x844.jpg",
+    "codex_manifest_sha256": "f5aa3064d376184126123858f9d3dbde074bfeb4d51be8dbf25506a9adfdf49b",
+    "copied_sha256": "f5aa3064d376184126123858f9d3dbde074bfeb4d51be8dbf25506a9adfdf49b",
+    "match": true,
+    "pixels": {
+     "width": 390,
+     "height": 844
+    },
+    "scrollWidth_equals_width": true
+   },
+   {
+    "name": "parent-denied-admin-390x844",
+    "codex_manifest_path": "/private/tmp/teka-phase3a-audit/browser-final/parent-denied-admin-390x844.jpg",
+    "repository_path": "docs/phase3a/evidence/codex/browser-final/parent-denied-admin-390x844.jpg",
+    "codex_manifest_sha256": "29949ff9d322ee04afd3fcfcdb51d96be3498d7f2992995573e1397fea91735e",
+    "copied_sha256": "29949ff9d322ee04afd3fcfcdb51d96be3498d7f2992995573e1397fea91735e",
+    "match": true,
+    "pixels": {
+     "width": 390,
+     "height": 844
+    },
+    "scrollWidth_equals_width": true
+   },
+   {
+    "name": "reset-invalid-390x844",
+    "codex_manifest_path": "/private/tmp/teka-phase3a-audit/browser-final/reset-invalid-390x844.jpg",
+    "repository_path": "docs/phase3a/evidence/codex/browser-final/reset-invalid-390x844.jpg",
+    "codex_manifest_sha256": "d6ecda150d679323986bc2314a34087e88902e112d0877026dbc8b195bfeb6f5",
+    "copied_sha256": "d6ecda150d679323986bc2314a34087e88902e112d0877026dbc8b195bfeb6f5",
+    "match": true,
+    "pixels": {
+     "width": 390,
+     "height": 844
+    },
+    "scrollWidth_equals_width": true
+   },
+   {
+    "name": "logout-real-429-390x844",
+    "codex_manifest_path": "/private/tmp/teka-phase3a-audit/browser-final/logout-real-429-390x844.jpg",
+    "repository_path": "docs/phase3a/evidence/codex/browser-final/logout-real-429-390x844.jpg",
+    "codex_manifest_sha256": "46c50d7fe6bf32b0e67532cd832eda20e024382bbe1a753b744f93382f786c4d",
+    "copied_sha256": "46c50d7fe6bf32b0e67532cd832eda20e024382bbe1a753b744f93382f786c4d",
+    "match": true,
+    "pixels": {
+     "width": 390,
+     "height": 844
+    },
+    "scrollWidth_equals_width": true
+   },
+   {
+    "name": "logout-success-390x844",
+    "codex_manifest_path": "/private/tmp/teka-phase3a-audit/browser-final/logout-success-390x844.jpg",
+    "repository_path": "docs/phase3a/evidence/codex/browser-final/logout-success-390x844.jpg",
+    "codex_manifest_sha256": "e268fbeab358db3bad14a7397da5faa616b26a9b38caa018f2ce0720a055fd87",
+    "copied_sha256": "e268fbeab358db3bad14a7397da5faa616b26a9b38caa018f2ce0720a055fd87",
+    "match": true,
+    "pixels": {
+     "width": 390,
+     "height": 844
+    },
+    "scrollWidth_equals_width": true
+   }
+  ]
+ },
+ "copy_failures": []
+}

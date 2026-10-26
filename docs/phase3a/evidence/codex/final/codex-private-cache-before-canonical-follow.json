@@ -1,0 +1,37 @@
+{
+  "reviewer": "Codex",
+  "checked_at": "2026-10-26T01:16:11.201695+00:00",
+  "checks": [
+    {
+      "name": "private-html",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "no_store": true,
+      "nonce_csp": true,
+      "no_unsafe_inline": true
+    },
+    {
+      "name": "private-prefetch-rsc",
+      "status": 307,
+      "content_type": null,
+      "cache_control": null,
+      "no_store": false,
+      "nonce_csp": false,
+      "no_unsafe_inline": true
+    },
+    {
+      "name": "real-logout-before-replay",
+      "status": 200,
+      "pass": true
+    },
+    {
+      "name": "prefetch-after-logout",
+      "status": 307,
+      "cache_control": null,
+      "no_store": false,
+      "private_household_name_present": false,
+      "redirect_signal": true
+    }
+  ]
+}
