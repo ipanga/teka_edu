@@ -1,0 +1,47 @@
+{
+  "reviewer": "Codex",
+  "reviewed_at": "2026-10-26T02:18:43.907462+00:00",
+  "status": "PASS",
+  "repository": "ipanga/teka_edu",
+  "branch": "codex/phase3a-foundation-auth",
+  "head_sha": "1fea46df25eadb0d4c9ba2043a0ca656cb067cda",
+  "run_id": 40258019495,
+  "url": "https://github.com/ipanga/teka_edu/actions/runs/40258019495",
+  "conclusion": "success",
+  "job_id": 121363978771,
+  "started_at": "2026-10-26T02:13:21Z",
+  "completed_at": "2026-10-26T02:16:07Z",
+  "all_steps_success": true,
+  "observed_results": {
+    "unit_passed": 115,
+    "integration_passed": 93,
+    "remote_e2e_passed": 14,
+    "local_e2e_passed_separately": 26,
+    "migration_clean_and_idempotent": "PASS",
+    "typecheck": "PASS",
+    "lint": "PASS",
+    "production_build": "PASS",
+    "audit_gate_high_critical": "PASS",
+    "audit_moderate_count": 4,
+    "pedagogy_baseline": "PASS; 19/19 unchanged, 57/57 self-validation, 34/35 independent with official PDF check explicitly SKIPPED in CI; locally 35/35 with require-sources"
+  },
+  "remote_e2e_scope": [
+    "journey.spec.ts",
+    "security.spec.ts",
+    "feedback-states.spec.ts"
+  ],
+  "excluded_from_remote_e2e": "visual-a11y spec; tested locally within 26/26 and independent native browser captures",
+  "remote_refs_verified": {
+    "codex/phase3a-foundation-auth": "1fea46df25eadb0d4c9ba2043a0ca656cb067cda",
+    "codex/phase2-design": "3382cca56c14307114545b8c1893c2bd8ecf8238",
+    "codex/approved-pedagogy": "d2c3d5a673eb1e50e37e66757e3c936aeeb8ace8"
+  },
+  "evidence": "Actual GitHub job metadata and completed logs read via authenticated gh; YAML alone was not used as proof",
+  "review_harness_note": "Initial ANSI-removal missed GitHub literal caret escape notation, assertion failed before receipt was written; corrected text parser, result verified directly from completed step metadata and logs. No app or CI failure.",
+  "limits": [
+    "Chromium only, no real-device or assistive-technology certification",
+    "No deployment, production changes or owner acceptance",
+    "No operating-system image security scan",
+    "Documentation closure still to be reviewed and committed"
+  ]
+}

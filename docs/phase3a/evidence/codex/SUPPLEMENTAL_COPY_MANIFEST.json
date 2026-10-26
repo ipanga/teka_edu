@@ -1,0 +1,45 @@
+{
+  "written_by": "Claude Code CLI (closure-07b documentation task), not by Codex",
+  "written_at_utc": "2026-10-26T02:20:55Z",
+  "relation_to_COPY_MANIFEST": "Separate supplement. COPY_MANIFEST.json (package-05) is unchanged and covers only its original 63 copies; it does not cover the files listed here.",
+  "copy_rule": "Byte-exact copies (cp) from /private/tmp/teka-phase3a-audit/; SHA-256 of original and copy compared after copying",
+  "files": [
+    {
+      "original": "/private/tmp/teka-phase3a-audit/codex-remote-ci-review.json",
+      "repository_path": "docs/phase3a/evidence/codex/final/codex-remote-ci-review.json",
+      "author": "Codex",
+      "content": "Codex review of the first remote CI run: status PASS, head_sha 1fea46df25eadb0d4c9ba2043a0ca656cb067cda, run 40258019495, observed counts and limits",
+      "sha256": "b058778ec4413b3a2242da77e8f33571af872908b6b24f0f61187de30ec7ac4f",
+      "bytes": 2139,
+      "original_equals_copy": true
+    },
+    {
+      "original": "/private/tmp/teka-phase3a-audit/github-run-40258019495.json",
+      "repository_path": "docs/phase3a/evidence/codex/final/github-run-40258019495.json",
+      "author": "GitHub Actions run and job metadata (step names, conclusions, times) retrieved and saved by Codex with authenticated gh",
+      "content": "Run 40258019495, job 121363978771 'quality', conclusion success, all steps success",
+      "sha256": "4946564c8c068db829a849c7861d0ce32efe7968dd09e11dab1de91d8897041a",
+      "bytes": 5836,
+      "original_equals_copy": true
+    },
+    {
+      "original": "/private/tmp/teka-phase3a-audit/codex-implementation-index-review.json",
+      "repository_path": "docs/phase3a/evidence/codex/final/codex-implementation-index-review.json",
+      "author": "Codex",
+      "content": "Staged-index review before the implementation commit: APPROVED_FOR_COMMIT_AND_NORMAL_BRANCH_PUSH, index digest fc78ac5e..., 225 changed paths, 0 findings. Lists secret variable names only, no values",
+      "sha256": "bd9b74a6462006cebae650bf63ed48cacbdfe78e787fa87bf8c5630f5e52e503",
+      "bytes": 12352,
+      "original_equals_copy": true
+    },
+    {
+      "original": "/private/tmp/teka-phase3a-audit/codex-packaging-copy-review.json",
+      "repository_path": "docs/phase3a/evidence/codex/final/codex-packaging-copy-review.json",
+      "author": "Codex",
+      "content": "Codex comparison of the 63 package-05 copies with their originals: 0 mismatches, 27 screenshots included",
+      "sha256": "846723c94fd197a5d7ca652c450dd9cc2746fbef3e0e0291d2f6d336d9c64410",
+      "bytes": 148,
+      "original_equals_copy": true
+    }
+  ],
+  "not_copied": "Full GitHub Actions log (github-run-40258019495.log), CLI transcripts (*.events.jsonl), private fictional credential files, probe env files and .env stay scratch-only"
+}

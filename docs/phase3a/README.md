@@ -1,6 +1,6 @@
 # Phase 3A — local foundation, database and authentication (runbook)
 
-> Status: **implemented locally; Codex's independent final local review: PASS WITH BLOCKERS for pre-production requirements** ([`evidence/codex/`](evidence/codex/README.md)); staged on `codex/phase3a-foundation-auth`, not yet committed or pushed, remote CI not yet run; not accepted by the owner. Local only: no deployment, no production resource, no real user or child data. Report: [`../../TEKA_EDU_PHASE3A_FOUNDATION_AND_AUTH_REPORT.md`](../../TEKA_EDU_PHASE3A_FOUNDATION_AND_AUTH_REPORT.md).
+> Status: **implemented locally; Codex's independent final local review: PASS WITH BLOCKERS for pre-production requirements** ([`evidence/codex/`](evidence/codex/README.md)); committed as `1fea46df25eadb0d4c9ba2043a0ca656cb067cda` on `codex/phase3a-foundation-auth` and pushed normally; first remote CI run [40258019495](https://github.com/ipanga/teka_edu/actions/runs/40258019495) succeeded (Codex review PASS); ready for owner review, not accepted by the owner. Local only: no deployment, no production resource, no real user or child data. Report: [`../../TEKA_EDU_PHASE3A_FOUNDATION_AND_AUTH_REPORT.md`](../../TEKA_EDU_PHASE3A_FOUNDATION_AND_AUTH_REPORT.md).
 
 Related: [DEPENDENCIES.md](DEPENDENCIES.md) · [SECURITY.md](SECURITY.md) · [DATABASE.md](DATABASE.md) · [evidence/README.md](evidence/README.md)
 

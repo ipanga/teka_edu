@@ -10,7 +10,7 @@
 | `0001_security_invariants_and_grants.sql` | Hand-written: schema hygiene, immutable identity columns, deferred "at least one active owner" constraint trigger, immutable membership keys, append-only audit (UPDATE/DELETE/TRUNCATE rejected for everyone), staff-grant guard (no delete, one-time revocation only), `staff_guard` seed row, least-privilege grants for `teka_app` |
 | `0002_auth_id_defaults_and_insert_guard.sql` | `gen_random_uuid()` defaults on Better Auth tables (with `generateId: "uuid"` the adapter lets PostgreSQL generate ids — found by the integration tests); replaces the column-level INSERT grant on `auth_user` (incompatible with Drizzle, which names every column) by a table-level grant plus a trigger rejecting any runtime insert that sets status, origin, version, status date or `email_verified` |
 
-Applied on a clean database and re-run as a no-op in tests (`tests/integration/database.test.ts`), in the local stack, and in the CI configuration. History is recorded in `drizzle.__drizzle_migrations` (not readable by the runtime role).
+Applied on a clean database and re-run as a no-op in tests (`tests/integration/database.test.ts`), in the local stack, and in CI (the step "Migrations on a clean database (and idempotent re-run)" passed in remote run 40258019495). History is recorded in `drizzle.__drizzle_migrations` (not readable by the runtime role).
 
 ## 2. Tables (Phase 3A only)
 

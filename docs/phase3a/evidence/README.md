@@ -8,9 +8,9 @@ Two kinds of evidence live here; their authorship is kept separate.
 | `results/`, `screens/` | Claude Code self-checks | Claude's own test runs and a small set of self-check screenshots not covered by Codex's captures |
 | `dependencies/` | Codex research + Claude re-check | Dependency selection evidence |
 
-Per-file hashes: Claude self-check files and dependencies in [`MANIFEST.json`](MANIFEST.json); Codex copies in [`codex/COPY_MANIFEST.json`](codex/COPY_MANIFEST.json) (original scratch path, repository path, SHA-256, and a cross-check of every screenshot against Codex's own manifest). Neither set is a WCAG certification.
+Per-file hashes: Claude self-check files and dependencies in [`MANIFEST.json`](MANIFEST.json); Codex copies in [`codex/COPY_MANIFEST.json`](codex/COPY_MANIFEST.json) (original scratch path, repository path, SHA-256, and a cross-check of every screenshot against Codex's own manifest); the four closure-07b supplements (remote CI review, GitHub run metadata, staged-index review, copy review) in the separate [`codex/SUPPLEMENTAL_COPY_MANIFEST.json`](codex/SUPPLEMENTAL_COPY_MANIFEST.json). Neither set is a WCAG certification.
 
-Codex's final local verdict: **PASS WITH BLOCKERS for pre-production requirements** (`codex/final/codex-local-review.json`); not owner acceptance. Frozen application source digest `93a3d98a…` and image `sha256:bd4cb2dd…` (full values in [`codex/README.md`](codex/README.md)).
+Codex's final local verdict: **PASS WITH BLOCKERS for pre-production requirements** (`codex/final/codex-local-review.json`); not owner acceptance. Frozen application source digest `93a3d98a…` and image `sha256:bd4cb2dd…` (full values in [`codex/README.md`](codex/README.md)). The implementation was committed as `1fea46df25eadb0d4c9ba2043a0ca656cb067cda` and its first remote CI run, [40258019495](https://github.com/ipanga/teka_edu/actions/runs/40258019495), succeeded; Codex reviewed it as PASS (`codex/final/codex-remote-ci-review.json`).
 
 ## results/ (Claude runs, correction-03)
 Claude's own runs of its suites on the correction-03 source. The same suites were later **executed independently by Codex** on the frozen source with the same counts and no skips or flakes (`codex/test-runs/`, `codex/final/codex-independent-suite.json`).

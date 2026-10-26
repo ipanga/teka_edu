@@ -53,7 +53,7 @@ Resolved transitive versions that matter: `sharp` **0.35.5** (Next optional depe
 | Better Auth 1.7.13 peers | next ^14\|\|^15\|\|^16, react ^18\|\|^19, drizzle-orm ^0.45.2, drizzle-kit >=0.31.4, pg ^8, vitest ^2..^5 (optional) | All satisfied; integration tests run the real library against PostgreSQL 17 |
 | Vitest 5.0.5 engines | node ^22.12 \|\| ^24 \|\| >=26; @types/node ^22 \|\| >=24 (optional) | Runs on Node 24.22.1 |
 | Next 16.4.3 engines | node >= 20.9.0 | Builds and runs on Node 24.22.1 (Turbopack production build) |
-| Node engine strictness | `engines.node >=24.22.1 <25` in package.json | `npm ci --engine-strict` passes in Docker and in CI config |
+| Node engine strictness | `engines.node >=24.22.1 <25` in package.json | `npm ci --engine-strict` passes in Docker and in the remote CI run 40258019495 (Node 24.22.1) |
 
 Install scripts: npm 11.19 reports `esbuild` postinstall scripts "not yet covered by allowScripts"; they were not run. esbuild resolves its platform binary through optional packages and `tsx`/`drizzle-kit` work in the containers.
 
