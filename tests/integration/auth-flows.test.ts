@@ -166,7 +166,13 @@ describe("e-mail verification", () => {
     return Number((r.rows[0] as { n: number }).n);
   };
   const verifyLink = (token: string) => `/api/v1/auth/verify-email?token=${token}`;
-  const stateOf = (r: Response) => new URL(r.headers.get("location") ?? "").searchParams.get("etat");
+  // A response without Location (e.g. a 500) yields null instead of a URL parse error.
+  const stateOf = (r: Response) => {
+    const loc = r.headers.get("location");
+    return loc ? new URL(loc).searchParams.get("etat") : null;
+  };
+  // Statuses are asserted BEFORE any state is read (counts only in a failure message).
+  const statusTally = (rs: Response[]) => rs.reduce<Record<number, number>>((m, r) => ({ ...m, [r.status]: (m[r.status] ?? 0) + 1 }), {});
 
   it("two distinct pending links: A confirms, B confirms once (already verified, no change), then every reuse is 'already used'", async () => {
     const email = uniqueEmail("twolinks");
@@ -199,6 +205,7 @@ describe("e-mail verification", () => {
     const link = linkPath(h.mailer.last("verification", email)?.url);
     const token = new URL(ORIGIN + link).searchParams.get("token") ?? "";
     const results = await Promise.all(Array.from({ length: 6 }, () => h.call("GET", link)));
+    expect(statusTally(results)).toEqual({ 302: 6 });
     const states = results.map(stateOf);
     expect(states.filter((s) => s === "confirme")).toHaveLength(1);
     expect(states.filter((s) => s === "utilise")).toHaveLength(5);
@@ -214,7 +221,9 @@ describe("e-mail verification", () => {
     await signUp(h, email);
     await verifyFromMail(h, email);
     const tokenB = await createEmailVerificationToken(requireEnv("BETTER_AUTH_SECRET"), email, undefined, 5400);
-    const states = (await Promise.all(Array.from({ length: 5 }, () => h.call("GET", verifyLink(tokenB))))).map(stateOf);
+    const results = await Promise.all(Array.from({ length: 5 }, () => h.call("GET", verifyLink(tokenB))));
+    expect(statusTally(results)).toEqual({ 302: 5 });
+    const states = results.map(stateOf);
     expect(states.filter((s) => s === "confirme")).toHaveLength(1);
     expect(states.filter((s) => s === "utilise")).toHaveLength(4);
     expect(await ledgerRowsFor(tokenB)).toBe(1);

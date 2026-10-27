@@ -39,6 +39,7 @@ import { recordAudit } from "../services/audit";
 import { LIBRARY_MAX_PASSWORD_LENGTH, LIBRARY_MIN_PASSWORD_LENGTH } from "@/shared/password-policy";
 import { accountUsable, lockAdult, mfaRequired, rereadLockedAdult, type AdultState } from "./adult-lock";
 import type { Mailer } from "./mailer";
+import { nativeRateStorage } from "./rate-storage";
 import type { AuthScope, AuthTestHooks } from "./scope";
 
 export const AUTH_BASE_PATH = "/api/v1/auth";
@@ -454,7 +455,10 @@ export function createAuth(deps: AuthDeps) {
     verification: { storeIdentifier: "hashed" },
     rateLimit: {
       enabled: true,
+      // The rateLimit model stays in the schema; customStorage takes precedence over
+      // `storage` (opaque keys, target row only, no table-wide pruning: rate-storage.ts).
       storage: "database",
+      customStorage: nativeRateStorage(db),
       window: 60,
       max: 60,
       customRules: {

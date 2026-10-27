@@ -1,6 +1,8 @@
+import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import type { Actor } from "@/server/actor/actor";
-import { ALLOWED_AUTH_ROUTES } from "@/server/auth/http";
+import { ALLOWED_AUTH_ROUTES, RATE_BUCKET_FAMILY, rateBucketLockLabel } from "@/server/auth/http";
+import { nativeRateKey } from "@/server/auth/rate-storage";
 import { DISABLED_NATIVE_PATHS } from "@/server/auth/auth";
 import { decideHouseholdRead, decideInitialHousehold, decideStaffArea, roleCoversArea, STAFF_FUNCTIONS_AVAILABLE } from "@/server/authz/policy";
 import { checkSameOriginJson, MAX_JSON_BYTES, readBoundedBytes, readJson } from "@/server/http/request";
@@ -114,6 +116,26 @@ describe("restricted native auth surface", () => {
       ].sort(),
     );
     expect(ALLOWED_AUTH_ROUTES.some((r) => r.includes("/two-factor/") || r.includes("teka"))).toBe(false);
+  });
+  it("maps every route to the constant library rate-limit family its bucket lock covers (B3-RATE-LIMIT-FIRST-INSERT-RACE)", () => {
+    expect(Object.keys(RATE_BUCKET_FAMILY).sort()).toEqual([...ALLOWED_AUTH_ROUTES].sort());
+    for (const [route, family] of Object.entries(RATE_BUCKET_FAMILY)) {
+      const path = route.split(" ")[1]!;
+      expect([route, family]).toEqual([route, path.endsWith("/:token") ? path.replace("/:token", "/*") : path]);
+      expect(rateBucketLockLabel(family)).toBe(`teka.auth-rate:127.0.0.1|${family}`);
+    }
+  });
+  it("stores native rate-limit keys as an opaque, stable, domain-separated SHA-256 of the whole library key (B3-NATIVE-RATE-KEY-SECRET)", () => {
+    const raw = "127.0.0.1|/reset-password/NONSECRETMARKER0000000001";
+    const k = nativeRateKey(raw);
+    expect(k).toBe(`native:v1:${createHash("sha256").update(`teka.auth-rate.native.v1\n${raw}`, "utf8").digest("hex")}`);
+    expect(/^native:v1:[0-9a-f]{64}$/.test(k)).toBe(true);
+    expect(k.includes("NONSECRETMARKER") || k.includes("reset-password") || k.includes("127.0.0.1")).toBe(false);
+    expect(nativeRateKey(raw)).toBe(k);
+    expect(nativeRateKey(`${raw}2`)).not.toBe(k);
+    expect(nativeRateKey("127.0.0.1|/verify-email")).not.toBe(nativeRateKey("127.0.0.2|/verify-email"));
+    // Never inside the "teka:" domain-limit namespace, never a plain library key.
+    expect(k.startsWith("teka:") || k.includes("|")).toBe(false);
   });
   it("also disables the dangerous native paths inside the library (all two-factor endpoints included)", () => {
     for (const p of [

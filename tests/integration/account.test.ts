@@ -13,6 +13,7 @@
 import { sql } from "drizzle-orm";
 import pg from "pg";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { nativeRateKey } from "@/server/auth/rate-storage";
 import type { Tx } from "@/server/db/client";
 import { cookieJar, createHarness, GOOD_PASSWORD, uniqueEmail, type Harness } from "./helpers/auth-harness";
 import { resetRateLimits, resolutionFor, signIn, verifiedAdult } from "./helpers/flows";
@@ -345,7 +346,7 @@ describe("password change (wrapped native /change-password)", () => {
     expect(r.headers.getSetCookie().length).toBe(0);
     expect((await t.migratorHandle().db.execute<{ p: string }>(sql`select password as p from auth_account where user_id = ${actor.userId}`)).rows[0]!.p === hash).toBe(true);
     expect((await resolutionFor(h, cookie)).kind).toBe("actor");
-    const rl = await q<{ n: number }>(sql`select count(*)::int as n from auth_rate_limit where key like '%/change-password'`);
+    const rl = await q<{ n: number }>(sql`select count(*)::int as n from auth_rate_limit where key = ${nativeRateKey("127.0.0.1|/change-password")}`);
     expect(rl[0]!.n).toBeGreaterThan(0); // the handled refusal committed its rate-limit increment
   });
 });

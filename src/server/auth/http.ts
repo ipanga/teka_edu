@@ -28,7 +28,12 @@
  *
  * Rate limiting: the app is reached directly on loopback in Phase 3A, so all clients
  * share one bucket per path ("local-direct"). A trusted proxy configuration must
- * replace this before any deployment (docs/phase3a/SECURITY.md).
+ * replace this before any deployment (docs/phase3a/SECURITY.md). The FIRST statement of
+ * every request transaction is a transaction-scoped advisory lock on that library bucket
+ * family (L0, B3-RATE-LIMIT-FIRST-INSERT-RACE): same-family requests consume their bucket
+ * one at a time, before any session, per-adult or proof lock. The bucket row itself is
+ * written by the Teka storage (rate-storage.ts: opaque key, one atomic statement on that
+ * row only), so a wrapped request never waits on a bucket row held by another one.
  */
 import { sql } from "drizzle-orm";
 import { CLIENT_IP_HEADER, AUTH_BASE_PATH, claimEmailVerificationToken, MFA_HOOK_CODES, SESSION_REFUSAL_CODES, type TekaAuth } from "./auth";
@@ -52,7 +57,32 @@ export const CONSTANT_USER_NAME = "Parent";
 
 const RESET_TOKEN = /^[A-Za-z0-9_-]{8,256}$/;
 
-type Ctx = { req: Request; base: AuthBase; appOrigin: string; requestId: string };
+/**
+ * Library rate-limit path family of each wrapped route. Better Auth 1.7.13 keys its
+ * bucket "<client ip>|<path>" (method ignored; stored only as a digest, rate-storage.ts)
+ * and the wrapper always sends LOCAL_CLIENT_BUCKET, so two requests share a bucket only
+ * if they share a family here. GET /reset-password/:token has one bucket per token: the
+ * "/reset-password/*" family covers all of them (coarser, and it keeps the token out of
+ * the lock label).
+ */
+export const RATE_BUCKET_FAMILY = {
+  "POST /sign-up/email": "/sign-up/email",
+  "POST /sign-in/email": "/sign-in/email",
+  "POST /sign-out": "/sign-out",
+  "GET /verify-email": "/verify-email",
+  "POST /send-verification-email": "/send-verification-email",
+  "POST /request-password-reset": "/request-password-reset",
+  "GET /reset-password/:token": "/reset-password/*",
+  "POST /reset-password": "/reset-password",
+  "POST /change-password": "/change-password",
+} as const;
+
+type RouteKey = keyof typeof RATE_BUCKET_FAMILY;
+
+/** Constant advisory-lock label of a bucket (no token, e-mail or password ever enters it). */
+export const rateBucketLockLabel = (family: string) => `teka.auth-rate:${LOCAL_CLIENT_BUCKET}|${family}`;
+
+type Ctx = { req: Request; base: AuthBase; appOrigin: string; requestId: string; rateFamily: string };
 
 const SESSION_REFUSAL_PROBLEM: Record<string, ProblemCode> = {
   [SESSION_REFUSAL_CODES.suspended]: "account_suspended",
@@ -152,12 +182,20 @@ function passwordProblem(ctx: Ctx, issues: PasswordIssue[], field: string): Resp
   return problem(422, PASSWORD_PROBLEM[first], { requestId: ctx.requestId, errors: issues.map((i) => ({ field, code: PASSWORD_PROBLEM[i] })) });
 }
 
-/** One request transaction (handled outcomes commit; thrown errors roll back). */
+/**
+ * One request transaction (handled outcomes commit; thrown errors roll back). Its first
+ * statement takes the L0 bucket lock, held until COMMIT or ROLLBACK (released with the
+ * transaction, never left on the pooled connection), before any session, per-adult or
+ * proof lock and before the library's own rate-limit read.
+ */
 function inTx(ctx: Ctx, fn: (t: AuthTx) => Promise<Response>): Promise<Response> {
-  return runAuthTransaction(ctx.base, fn);
+  return runAuthTransaction(ctx.base, async (t) => {
+    await t.tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${rateBucketLockLabel(ctx.rateFamily)}, 0))`);
+    return fn(t);
+  });
 }
 
-const handlers: Record<string, (ctx: Ctx, sub: string) => Promise<Response>> = {
+const handlers: Record<RouteKey, (ctx: Ctx, sub: string) => Promise<Response>> = {
   "POST /sign-up/email": async (ctx) => {
     const v = await jsonBody(ctx, signUpBody);
     if (!v.ok) return v.response;
@@ -351,8 +389,8 @@ const handlers: Record<string, (ctx: Ctx, sub: string) => Promise<Response>> = {
         current = null;
       }
       if (!current) return problem(401, "unauthenticated", { requestId: ctx.requestId });
-      // Canonical order: the per-adult lock (L2) BEFORE any session-row write (the staff
-      // idle touch of evaluateSession, L5).
+      // Canonical order: the bucket lock (L0, taken by inTx) BEFORE the per-adult lock (L2),
+      // itself BEFORE any session-row write (the staff idle touch of evaluateSession, L5).
       const state = await lockAdult(tx, current.userId);
       if (!state) return problem(401, "unauthenticated", { requestId: ctx.requestId });
       const evaluation = await evaluateSession(tx, current);
@@ -410,10 +448,10 @@ const handlers: Record<string, (ctx: Ctx, sub: string) => Promise<Response>> = {
   },
 };
 
-function routeKey(method: string, sub: string): string | null {
+function routeKey(method: string, sub: string): RouteKey | null {
   if (method === "GET" && /^\/reset-password\/[^/]+$/.test(sub)) return "GET /reset-password/:token";
   const key = `${method} ${sub}`;
-  return key in handlers ? key : null;
+  return key in handlers ? (key as RouteKey) : null;
 }
 
 /** Entry point used by src/app/api/v1/auth/[...all]/route.ts. */
@@ -427,7 +465,7 @@ export async function handleAuthRequest(req: Request, deps: { base: AuthBase; on
   const handler = handlers[key];
   if (!handler) return problem(404, "not_found", { requestId });
   try {
-    return await handler({ req, base: deps.base, appOrigin: deps.base.appOrigin, requestId }, sub);
+    return await handler({ req, base: deps.base, appOrigin: deps.base.appOrigin, requestId, rateFamily: RATE_BUCKET_FAMILY[key] }, sub);
   } catch (error) {
     // The request transaction has rolled back (or its COMMIT failed: outcome unknown): no
     // cookie, no mail, no success. Only the route and request id are logged (driver
