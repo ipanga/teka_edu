@@ -1,0 +1,19 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-26T22:37:04.429442+00:00",
+  "status": "PASS_ACCOUNT_PARENT_AND_STAFF_MFA_ACTUAL_HTTP",
+  "checks_executed_across_honest_resume": 58,
+  "initial_parent_and_registration_passes": 24,
+  "resumed_staff_and_control_passes": 34,
+  "actual_receipt": "codex-batch3-account-mfa-http-probe.json",
+  "prior_attempt": "codex-batch3-account-mfa-http-probe-attempt1.json",
+  "prior_setup_error": "Root chose pedagogical_admin for the deliberatelySuperadmin-only CLI; correctrole_not_provisionable refusal, no grantwritten. Supportedroleusedonresume, prior24PASSretained; notproductfinding.",
+  "covered": "NoHHparentprofileversion/conflict; twoOLDcookiespositivelyvalidbeforepasswordchangebothdead401after; newlibrarycookie200andonecurrentrow; parentstepup/revokeall. NativeSAdryrun/executeguardedgrant; sessionrevocation; limitedbootstrapnogeneralcontext; wrongfirstOTP/replaynegative; independentRFCmanual-keyOTPactivation+signin; actualSA8h/password_totp; actor-inferredstaffstepup; revokeothersanchorunchanged/oldchallengeepochdead; recoveryalone409/noSession;5nativepluginroutes404.",
+  "runtime": {
+    "Id": "58c811ca7066db9f8ba98270a08ec275276bab53b3bb6dd5a1b7f8c0df89fbe2",
+    "Image": "sha256:691eea5e7bd5c40f824f10641c58852a0e1bde0e1b6d9791abdab84009548c49",
+    "Created": "2026-10-26T22:27:09.690635127Z"
+  },
+  "private_values_not_published": true,
+  "limitations": "ActualChromiumUI/E2Epending; furtherI4I5I6criticalHTTPextensionsbeingprepared. Nooverall3Bacceptance."
+}

@@ -1,6 +1,59 @@
-# Phase 3B — runbook (batches 3B.1 and 3B.2)
+# Phase 3B — runbook (batches 3B.1, 3B.2 and 3B.3)
 
-> **Status (2026-10-26): batches 3B.1 (`BATCH_3B1_PASS_TO_PROCEED_3B2`) and 3B.2 (`BATCH_3B2_PASS_TO_PROCEED_3B3`, source `aaee38d4…`) independently verified by Codex after corrections (batch1-fix-02, batch2-fix-02/03/04). Evidence: [`evidence/INDEX.md`](evidence/INDEX.md); batch record: [`CURRENT_BATCH.md`](CURRENT_BATCH.md).** Codex PASS is an internal review, not owner acceptance. Phase 3B is **not** complete: 3B.3 (account settings, staff MFA, comprehensive regression; it starts with the pinned Better Auth source-note gate) is pending. The change set is staged for Codex's index review; nothing is committed or pushed yet; no remote CI run exists for 3B. The consolidated Phase 3B report is written only after the three batches.
+> **Status (2026-10-27, batch3-final-docs-stage-01): source CI run 40471883176 on `ae5fce2` SUCCEEDED. Final verdict PASS WITH BLOCKERS (local development); not owner-accepted.**
+>
+> - **Source CI:** run [40471883176](https://github.com/ipanga/teka_edu/actions/runs/40471883176) (job 122080695898) on exact `ae5fce2` completed with `success`, all 21 steps: unit 278, real-PG integration 388 (3420 registered, 0 hits), integration privacy gate 36 (18 + 18), build, remote E2E 60 (1922 registered, 0 hits) ([Root receipt](evidence/codex/batch3-rate-storage/codex-batch3-rate-storage-source-ci-review.json)). The CI E2E list excludes the 12 global visual cases and the pinned-PDF hashes are skipped; run `npm run test:e2e` locally for the full 72.
+> - All authorised 3B local features and QA are complete. Mandatory pre-production gates remain; staff functions stay disabled.
+> - **Next:** Root's review of the staged documentation index, the documentation commit and its CI (verified by Root), owner review. Phase 3C and production are not authorised.
+>
+> **Earlier status (2026-10-27, batch3-rate-storage-final-package-00; history): repair-head CI FAILED; rate-limit storage corrected, locally QA-passed, committed and pushed as `ae5fce2`. Final verdict then PENDING the actual source CI result (since succeeded, above).**
+>
+> - **Failed repair-head run.** Run [40459158973](https://github.com/ipanga/teka_edu/actions/runs/40459158973) on `5173dbc` (job 122039407453) completed with `failure`. Unit 276 passed. Integration ran 370 passed / 1 failed of 371: concurrent verification got five 500s after 23505 → 25P02 on `auth_rate_limit`. Build, privacy gate and E2E were skipped. Not rerun.
+> - **Findings (all P2):**
+>   - B3-RATE-LIMIT-FIRST-INSERT-RACE (the cause);
+>   - B3-NATIVE-RATE-KEY-SECRET (raw reset bearer in the rate key);
+>   - B3-NATIVE-RATE-CLEANUP (table-wide prune erased domain counters and could deadlock).
+> - **Correction:** current source **`7eb0fffc…`**, 298 files. It changes `src/server/auth/{auth,http}.ts`, adds the new `src/server/auth/rate-storage.ts` and the new `tests/integration/auth-rate-limit-race.test.ts` (17), and updates `account.test.ts`, `auth-flows.test.ts` and `policy-and-http.test.ts`. There is no schema, migration, dependency or env change. **Committed as `ae5fce2`** (parent `5173dbc`, tree `89f34270…`, exactly these 7 paths) after Root's actual-index review, and pushed normally; Root verified the GitHub head and an empty index.
+> - **Root's final local QA on `7eb0fffc…`: PASS:** type, lint, build, unit 278, real-PG 388, privacy gate 36, a single full E2E run of 72 (0 skipped / flaky / unexpected; 1929 registered, 0 hits), 216 fresh a11y audits, storage and race probes, cleanup and preservation.
+> - **Source CI (then):** run [40471883176](https://github.com/ipanga/teka_edu/actions/runs/40471883176) on `ae5fce2` was in progress at Root's last read; no pass was inferred then (since succeeded, above).
+> - **Runtime.** The published B app is now image `f51c6832…` / container `4bd0ded2…`, built from `7eb0fffc…`: app recreated only, B tables unchanged. Root's runtime check 10/10, actual HTTP 8/8 and account review PASS. The 2 legacy raw-key `auth_rate_limit` dev rows remain **inert and unpurged** (R31).
+> - **Inspecting rate rows.** Native bucket keys are now opaque (`native:v1:<64 hex>`), so rows cannot be read by path in SQL. Compare against `nativeRateKey('<ip>|<path>')` from `src/server/auth/rate-storage.ts`. `teka:` domain keys are unchanged.
+> - **Evidence:** [`evidence/codex/batch3-rate-storage/`](evidence/codex/batch3-rate-storage/) with [`evidence/B3_RATE_STORAGE_COPY_MANIFEST.json`](evidence/B3_RATE_STORAGE_COPY_MANIFEST.json).
+> - **Pending then:**
+>   1. the actual result of CI run 40471883176 on `ae5fce2` (Root's receipt; since received: success);
+>   2. Root's review of the documentation index;
+>   3. the documentation commit and its CI;
+>   4. owner review.
+>
+>   **Not owner-accepted.** Phase 3C and production are not authorised.
+>
+> **Earlier status (2026-10-27, batch3-package-final-docs-02; history):** the 3B.3 correction passed Root's fresh full QA and was committed as `5173dbc`; its CI run was then in progress (it later FAILED, see above).
+>
+> - **Failed run (history).** Run [40453505332](https://github.com/ipanga/teka_edu/actions/runs/40453505332) on `e1808ea` completed with `failure`. Unit 268, integration 371 and build passed; the integration privacy gate failed 13 of 14 checks; E2E did not run. It is not rerun, and no pass is claimed.
+> - **Finding** B3-CI-GITHUB-ANNOTATION-REDACTION (P2, test privacy / CI blocker). The observed exposure was a NONSECRET sentinel only; the gap could have affected credential-bearing failed assertions. No real credential leak was observed or is claimed.
+> - **Correction:** `scripts/e2e/redaction.ts`, `scripts/test/integration-privacy-gate.ts` and `tests/unit/redaction.test.ts` only. Then-current source: 296 files, `151ee638…`.
+> - **Root's fresh full QA on `151ee638…`: PASS (history).** Typecheck, lint and build; unit 276; real-PG 371; single full E2E 72 (0 skipped / flaky / unexpected); 216 a11y; NONSECRET privacy controls; preservation; cleanup.
+> - **Repair commit** `5173dbc9d1fe85b049e3ea428062adfb52a506ae`, pushed normally. CI run 40459158973 was then in progress (superseded: FAILED).
+> - **Evidence:** [`evidence/codex/batch3-correction/`](evidence/codex/batch3-correction/) with [`evidence/B3_CORRECTION_COPY_MANIFEST.json`](evidence/B3_CORRECTION_COPY_MANIFEST.json).
+> - **Runtime (then).** The B app `d95ad370…` / `984d31f4…` (built from `2ab86882…`) was kept for `151ee638…`, because the runtime was identical (superseded: replaced by `f51c6832…`).
+> - **Test commands.** `npm run test:privacy-gate:integration` now runs both reporter environments itself. The Playwright gate is unchanged.
+>
+> **Earlier status (2026-10-27, batch3-docs-ci-history-00):** run 40453505332 had failed. The correction was not yet committed, and Root's full regression, the repair commit and its CI were pending; all were later done, and the repair-head CI FAILED, as above.
+>
+> The status note below is earlier history; its "in progress" CI wording is superseded (that run failed).
+>
+> **Earlier status (2026-10-27, batch3-package-final-docs-01): Root's final source/UI QA is complete, and the local Phase 3B implementation passes it.** The 3B.3 implementation is committed as `e1808ea4fb07b1bc6b6669ecf5b8fdcfdcd815e8` (parent `4fa3755`) and pushed normally. Its exact-head CI run [40453505332](https://github.com/ipanga/teka_edu/actions/runs/40453505332) was **IN PROGRESS** when this was written; no result is claimed.
+>
+> - Final source: 296 files, `2ab86882…`.
+> - Final B app: image `d95ad370…`, container `984d31f4…`.
+> - Root's results: one full E2E run of 72 tests with 0 skipped/flaky/failed; unit 268; real-PG 371 (from the `86ec` snapshot, reused by hash identity); 216 a11y audits; manual review at four widths.
+> - Evidence: the [3B.3 section of `evidence/INDEX.md`](evidence/INDEX.md#batch-3b3-final-root-qa-source-2ab86882).
+>
+> The documentation commit and its own CI follow, then owner review. **Not owner-accepted.** Phase 3C and production are not authorised. The status note below is earlier history.
+>
+> **Earlier status (2026-10-27): Phase 3B is in final verification — not complete, not owner-accepted.** 3B.1 + 3B.2 are committed as `4fa3755` and pushed (remote CI run 40368130811 `success`). 3B.3 (account settings, staff MFA; migrations 0007 + 0008) is implemented and uncommitted: Codex verified the backend and its isolated publication and ran actual HTTP probes I1–I6 (PASS); UI built; final source frozen (296 files, `54ec4e80…`). Pending: Codex's full 72-case E2E and browser QA, the reviewed commit, push and exact-head CI. Batch record: [`CURRENT_BATCH.md`](CURRENT_BATCH.md); MFA design and as-built: [`BETTER_AUTH_2FA_REVIEW.md`](BETTER_AUTH_2FA_REVIEW.md); draft report: [`../../TEKA_EDU_PHASE3B_CHILDREN_HOUSEHOLDS_AND_SECURITY_REPORT.md`](../../TEKA_EDU_PHASE3B_CHILDREN_HOUSEHOLDS_AND_SECURITY_REPORT.md). In addition to the commands below, `npm run test:privacy-gate` and `npm run test:privacy-gate:integration` run the test-artifact privacy gates (the Playwright gate also runs first inside `npm run test:e2e`).
+>
+> **Earlier status (2026-10-26): batches 3B.1 (`BATCH_3B1_PASS_TO_PROCEED_3B2`) and 3B.2 (`BATCH_3B2_PASS_TO_PROCEED_3B3`, source `aaee38d4…`) independently verified by Codex after corrections (batch1-fix-02, batch2-fix-02/03/04). Evidence: [`evidence/INDEX.md`](evidence/INDEX.md); batch record: [`CURRENT_BATCH.md`](CURRENT_BATCH.md).** Codex PASS is an internal review, not owner acceptance. Phase 3B is **not** complete: 3B.3 (account settings, staff MFA, comprehensive regression; it starts with the pinned Better Auth source-note gate) is pending. The change set is staged for Codex's index review; nothing is committed or pushed yet; no remote CI run exists for 3B. The consolidated Phase 3B report is written only after the three batches.
 
 | Document | Content |
 |---|---|
@@ -9,7 +62,8 @@
 | [`DATABASE.md`](DATABASE.md) | Migrations 0003–0006, tables, composite tenant keys, invariants, roles, row-level security, request and invitation contexts |
 | [`SECURITY.md`](SECURITY.md) | Threat model and trust boundary of RLS and the request context, cookies (incl. the invitation handoff), display household, invitations, test fixtures |
 | [`API.md`](API.md) | `/api/v1` child, enrollment, display-household, invitation, member and grant contracts |
-| [`evidence/INDEX.md`](evidence/INDEX.md) | Codex's 3B.1/3B.2 receipts and actual browser captures (byte-exact copies, dated provenance) |
+| [`evidence/INDEX.md`](evidence/INDEX.md) | Codex's 3B.1/3B.2 receipts and actual browser captures (byte-exact copies, dated provenance); since 2026-10-27 also the 3B.3 final Root QA receipts, a11y results and 19 manual screenshots ([`evidence/B3_COPY_MANIFEST.json`](evidence/B3_COPY_MANIFEST.json)) |
+| [`BETTER_AUTH_2FA_REVIEW.md`](BETTER_AUTH_2FA_REVIEW.md) | Pinned Better Auth 1.7.13 two-factor source note, the Codex-gated 3B.3 design and its as-built record (§13) |
 
 ## Isolated local stack (`teka-edu-phase3b`)
 

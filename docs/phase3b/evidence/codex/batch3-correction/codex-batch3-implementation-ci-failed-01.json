@@ -1,0 +1,173 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-27T05:14:11.952Z",
+  "status": "FAIL_ACTUAL_REMOTE_CI",
+  "commit": "e1808ea4fb07b1bc6b6669ecf5b8fdcfdcd815e8",
+  "branch": "codex/phase3b-family-security",
+  "run_id": 40453505332,
+  "job_id": 122021402043,
+  "url": "https://github.com/ipanga/teka_edu/actions/runs/40453505332",
+  "workflow": "quality",
+  "run_status": "completed",
+  "conclusion": "failure",
+  "source": "Actual GitHub connector workflow-run, job and decoded job-log reads; only safe gate booleans and test counts retained.",
+  "steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1
+    },
+    {
+      "name": "Initialize containers",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2
+    },
+    {
+      "name": "Check out",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3
+    },
+    {
+      "name": "Pedagogy baseline check (accepted files, both validators; pinned-PDF hashes SKIPPED)",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 4
+    },
+    {
+      "name": "Set up Node.js 24.22.1",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 5
+    },
+    {
+      "name": "Generate ephemeral secrets (masked)",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 6
+    },
+    {
+      "name": "Install dependencies from the lockfile",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 7
+    },
+    {
+      "name": "Security audit (production dependency tree, fails on high or critical)",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 8
+    },
+    {
+      "name": "Typecheck",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 9
+    },
+    {
+      "name": "Lint",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 10
+    },
+    {
+      "name": "Unit tests",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 11
+    },
+    {
+      "name": "Migrations on a clean database (and idempotent re-run)",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 12
+    },
+    {
+      "name": "Integration tests (real PostgreSQL 17, row-level security as teka_app)",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 13
+    },
+    {
+      "name": "Production build",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 14
+    },
+    {
+      "name": "Integration privacy gate (non-secret sentinels, deliberate failures)",
+      "status": "completed",
+      "conclusion": "failure",
+      "number": 15
+    },
+    {
+      "name": "End-to-end tests (real Next server, PostgreSQL, Mailpit, Chromium)",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 16
+    },
+    {
+      "name": "Keep test result summaries",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 17
+    },
+    {
+      "name": "Post Set up Node.js 24.22.1",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 32
+    },
+    {
+      "name": "Post Check out",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 33
+    },
+    {
+      "name": "Stop containers",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 34
+    },
+    {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 35
+    }
+  ],
+  "unit": 268,
+  "integration": 371,
+  "integration_registered": 3368,
+  "integration_artifact_hits": 0,
+  "integration_privacy_gate": {
+    "gate": "integration-privacy",
+    "ok": false,
+    "checks": {
+      "guarded_child_failed_nonzero": true,
+      "guarded_emission_has_no_sentinel": false,
+      "guarded_emission_has_no_escape_codes": true,
+      "guarded_failed_count_expected": true,
+      "guarded_passed_count_expected": true,
+      "guarded_failure_locations_kept": true,
+      "guarded_redaction_mark_present": true,
+      "guarded_registry_reported_values": true,
+      "registry_deleted": true,
+      "artifacts_have_no_sentinel": true,
+      "in_run_artifact_found_and_redacted": true,
+      "stale_artifact_untouched": true,
+      "control_child_failed_nonzero": true,
+      "control_raw_output_leaks_sentinel": true
+    },
+    "counts": {
+      "guardedStatus": 1,
+      "controlStatus": 1,
+      "failureLocations": 5
+    }
+  },
+  "e2e": "NOT_RUN due preceding privacy gate failure",
+  "note": "NONSECRET gate emitted sentinel in guarded GitHub reporter environment. Root reproduction in progress; no claim that live MFA secrets leaked. CI success not claimed. Correction and reviewed normal commit required."
+}

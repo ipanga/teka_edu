@@ -1,0 +1,62 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-27T07:44:23.922134+00:00",
+  "status": "PASS",
+  "checks": {
+    "reset_redirect": true,
+    "six_verification_redirects": true,
+    "no_auth_cookies": true,
+    "all_have_location": true,
+    "no_raw_marker": true,
+    "reset_digest_present": true,
+    "one_verification_digest_bucket": true,
+    "all_six_counted": true
+  },
+  "source_digest": "7eb0fffc3a4664527b3f9efc74cf9bd36035272163492d8ebd58b8c4f4823b0c",
+  "landing": {
+    "status": 302,
+    "cookies": 0,
+    "has_location": true
+  },
+  "verification_responses": [
+    {
+      "status": 302,
+      "cookies": 0,
+      "has_location": true
+    },
+    {
+      "status": 302,
+      "cookies": 0,
+      "has_location": true
+    },
+    {
+      "status": 302,
+      "cookies": 0,
+      "has_location": true
+    },
+    {
+      "status": 302,
+      "cookies": 0,
+      "has_location": true
+    },
+    {
+      "status": 302,
+      "cookies": 0,
+      "has_location": true
+    },
+    {
+      "status": 302,
+      "cookies": 0,
+      "has_location": true
+    }
+  ],
+  "database_counts_only": {
+    "raw_marker_rows": 0,
+    "new_reset_digest_rows": 1,
+    "verification_digest_rows": 1,
+    "verification_count": 6,
+    "legacy_raw_native_rows": 1,
+    "legacy_raw_reset_rows": 0
+  },
+  "scope": "Independent actual HTTP on newly published isolated B app. Non-secret invalid-token markers only; read-only database counts. Legacy raw rows are counted, never exposed or purged. Stronger quota/deadlock/real issued-token assertions use disposable PostgreSQL tests."
+}

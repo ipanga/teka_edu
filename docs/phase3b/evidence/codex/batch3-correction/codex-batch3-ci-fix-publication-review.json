@@ -1,0 +1,26 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-27T06:09:53.788385+00:00",
+  "status": "PASS_PUBLICATION_CI_PENDING",
+  "checks": {
+    "head_exact": true,
+    "parent_e180": true,
+    "tree_reviewed": true,
+    "index_empty": true,
+    "origin_matches": true,
+    "only3_expected_changes": true
+  },
+  "commit": "5173dbc9d1fe85b049e3ea428062adfb52a506ae",
+  "tree": "dd4aeb3d45766f47975ca57ad9f9a42312e7b1f6",
+  "source_digest": "151ee6380fd9afcc834e1eaa20c6ed93b66892404bd416338a566beada3c7ac0",
+  "github_branch_exact_confirmed": true,
+  "source": "Actual GitHub connector branch and push-run collection reads plus local read-only commit/tree/index verification",
+  "ci": {
+    "run_id": 40459158973,
+    "url": "https://github.com/ipanga/teka_edu/actions/runs/40459158973",
+    "status": "in_progress",
+    "conclusion": null,
+    "head_sha": "5173dbc9d1fe85b049e3ea428062adfb52a506ae"
+  },
+  "scope": "Actual ordinary repair publication verified; no remote CI pass yet; old run40453505332 remainsfailed. Notowneracceptance."
+}

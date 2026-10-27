@@ -1,0 +1,22 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-26T23:30:27.345118+00:00",
+  "scope": "Actual local Mailpit security notices for ONLY4ownedfictionalHTTP-QArecipients. Intendedverification/resetlinkmailsnotpartofnoticecount. Envelope/body values and credentials only in process memory; no rawemailbody/address/secret saved. This verifies localinboxreceipt, not productionemaildeliverability.",
+  "notice_counts": {
+    "password_changed": 3,
+    "sessions_revoked": 1,
+    "mfa_enrolled": 2,
+    "mfa_replaced": 1,
+    "recovery_code_used": 2,
+    "recovery_codes_regenerated": 2,
+    "mfa_recovery_requested": 1,
+    "mfa_replacement_authorized": 1
+  },
+  "messages_scanned": 13,
+  "own_messages_found": 18,
+  "prior_attempt_note": "RootinitiallyreadonlydefaultfirstMailpitpage;olderownnoticescouldbeoffpage. Actualrecipientsearchnowused, priorinconclusivereceiptretained.",
+  "private_values_compared": 46,
+  "private_secret_matches": 0,
+  "all_eight_notice_kinds_received": true,
+  "status": "PASS_LOCAL_SECURITY_NOTIFICATIONS_AND_NO_KNOWN_MFA_PASSWORD_MATERIAL"
+}

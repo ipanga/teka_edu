@@ -1,0 +1,117 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-27T06:02:28.464454+00:00",
+  "status": "PASS",
+  "verdict": "SOURCE_CORRECTION_PASS_TO_REPAIR_INDEX_REVIEW",
+  "not_owner_acceptance": true,
+  "not_phase3c_production_authorization": true,
+  "source_digest": "151ee6380fd9afcc834e1eaa20c6ed93b66892404bd416338a566beada3c7ac0",
+  "source_files": 296,
+  "checks": {
+    "frozen296_before_after": true,
+    "exact_expected151_digest": true,
+    "only3_testinfra_delta_vs2ab": true,
+    "all_fresh_checks_exit0": true,
+    "single72_zero_skip_flaky_fail": true,
+    "e2e_privacy1922_values0hits": true,
+    "real371_pg_current_source": true,
+    "current216_axe_layout": true,
+    "protected367_14sql_journal": true,
+    "preflight04_independent_source_controls": true,
+    "cleanup_complete": true
+  },
+  "source_before": "codex-batch3-ci-fix-before/source-snapshot.json",
+  "source_after": "codex-batch3-ci-fix-after/source-snapshot.json",
+  "source_delta_vs_2ab": [
+    "scripts/e2e/redaction.ts",
+    "scripts/test/integration-privacy-gate.ts",
+    "tests/unit/redaction.test.ts"
+  ],
+  "fresh_tests": {
+    "unit": 276,
+    "unit_files": 13,
+    "integration": 371,
+    "integration_files": 23,
+    "e2e": 72,
+    "skipped": 0,
+    "flaky": 0,
+    "integration_registered_values": 3368,
+    "e2e_registered_values": 1922,
+    "artifact_hits": 0,
+    "type_lint_build": "PASS"
+  },
+  "qa_receipt_dir": "codex-batch3-ci-fix-independent-01",
+  "a11y_layout": [
+    {
+      "file": "test-results/children-a11y-results.json",
+      "entries": 40,
+      "status": "PASS",
+      "sha256": "29ceea8a6f5ea4f9d4ad222ca4ebd0828b707c943a8116f422185d0bbacb799a",
+      "no_media": false
+    },
+    {
+      "file": "test-results/invitations-a11y-results.json",
+      "entries": 60,
+      "status": "PASS",
+      "sha256": "6dab9985fee46e8c933954f5efb60308dee906bd632e4b513068fada1703ca10",
+      "no_media": false
+    },
+    {
+      "file": "test-results/visual-a11y-results.json",
+      "entries": 40,
+      "status": "PASS",
+      "sha256": "bae8aac414e51c6b484fade149e3c94910b8bc29c2d8560be7e661d4c500bb82",
+      "no_media": false
+    },
+    {
+      "file": "test-results/account-a11y-results.json",
+      "entries": 64,
+      "status": "PASS",
+      "sha256": "a1751617330b0814170529af868d7d7c5e84f4a046037d2dd4c4465c1e553a0e",
+      "no_media": false
+    },
+    {
+      "file": "test-results/mfa-live-a11y-results.json",
+      "entries": 12,
+      "status": "PASS",
+      "sha256": "96d4e206ef61550650602a24bf0589c74498aefe89ca9e643167b26d36dacc92",
+      "no_media": true
+    }
+  ],
+  "preflight": "codex-batch3-ui-privacy-preflight-04-review.json",
+  "privacy_proofs": [
+    "codex-batch3-ci-integration-privacy-postfix.json",
+    "codex-batch3-ci-integration-prefix-postfix.json",
+    "codex-batch3-ci-fix-parser-probe.json"
+  ],
+  "finding": {
+    "id": "B3-CI-GITHUB-ANNOTATION-REDACTION",
+    "severity": "P2 testprivacy",
+    "status": "LOCALLY_CLOSED_AFTER_INDEPENDENT_SOURCE_CONTROLS_AND_FULL_REGRESSION; actualnewheadCIstillrequired",
+    "observed": "NONSECRETsentinel exposure only; no realcredential leak observed. Mechanism could affect credential-bearing failed assertions.",
+    "closure": "Atmost7 wholeforms, credential-shapedprefix6+ ellipsis recognition; no weakenedgates/reporters; default+GitHub18checks/mode forced; prefix26/39->0; rawunsafecontrols/failurelocations/counts kept."
+  },
+  "retained_runtime_manual_evidence": {
+    "runtime_image": "sha256:d95ad3702612b6480b2ad7116407d1640f4b29e097b45e63b0920b1fc78d3b94",
+    "built_from_source": "2ab868822c6e97baef5e23587d4b3551e4408d1896d5057ce3a998c3a2d54738",
+    "runtime_all_src_public_config_deps_workflow_migrations_identical": true,
+    "manual_receipt": "codex-batch3-final-manual-browser-review.json",
+    "manual_eligible_images": 19,
+    "required_widths": [
+      360,
+      390,
+      768,
+      1440
+    ],
+    "runtime_hardening": "codex-batch3-final-runtime-after-mobile-fix.json",
+    "source_provenance_not_relabelled": true
+  },
+  "dependency_audit_retention": "No dependency/lockfile change: retain Rootfinal02npmLS30clean/audits0HC4moderate(04:38UTC). NewremoteCIwillrun freshproductionaudit.",
+  "failed_remote_ci": "codex-batch3-implementation-ci-failed-01.json actual40453505332/e180FAILED, not rerun/passed",
+  "remaining": [
+    "Native3fileonlystage,Rootactualindexreview,nativenormalrepaircommitpush",
+    "ACTUALexactrepairheadCI success",
+    "Nativefinalreport17/evidence/livingledgersfinalization,Rootactualindexreview,nativenormaldocscommitpush",
+    "ACTUALFINALdocsHEADCI success,cleanworktree/default/3Apreservation,ownerhandoffSTOP3Cprod"
+  ]
+}

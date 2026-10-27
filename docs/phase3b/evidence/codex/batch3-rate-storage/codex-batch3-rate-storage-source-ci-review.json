@@ -1,0 +1,255 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-27T08:36:59.705Z",
+  "status": "PASS_SOURCE_HEAD_CI",
+  "checks": {
+    "actual_exact_source_head": true,
+    "workflow_completed_success": true,
+    "all_jobs_completed_success": true,
+    "all_21_steps_success": true,
+    "actual_unit278": true,
+    "actual_PG388": true,
+    "actual_remote_browser60": true,
+    "privacy36_both_modes": true,
+    "browser_privacy_gate_pass": true,
+    "registered_browser_artifact_hits_zero": true
+  },
+  "head": "ae5fce2c21c25fe48e62b2de36c5ad301b639b93",
+  "head_sha": "ae5fce2c21c25fe48e62b2de36c5ad301b639b93",
+  "source_digest": "7eb0fffc3a4664527b3f9efc74cf9bd36035272163492d8ebd58b8c4f4823b0c",
+  "run_id": 40471883176,
+  "job_id": 122080695898,
+  "url": "https://github.com/ipanga/teka_edu/actions/runs/40471883176",
+  "workflow": {
+    "name": "quality",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "attempt": 1
+  },
+  "jobs": [
+    {
+      "id": 122080695898,
+      "name": "quality",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 2,
+          "name": "Initialize containers",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 3,
+          "name": "Check out",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 4,
+          "name": "Pedagogy baseline check (accepted files, both validators; pinned-PDF hashes SKIPPED)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 5,
+          "name": "Set up Node.js 24.22.1",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 6,
+          "name": "Generate ephemeral secrets (masked)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 7,
+          "name": "Install dependencies from the lockfile",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 8,
+          "name": "Security audit (production dependency tree, fails on high or critical)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 9,
+          "name": "Typecheck",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 10,
+          "name": "Lint",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 11,
+          "name": "Unit tests",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 12,
+          "name": "Migrations on a clean database (and idempotent re-run)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 13,
+          "name": "Integration tests (real PostgreSQL 17, row-level security as teka_app)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 14,
+          "name": "Production build",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 15,
+          "name": "Integration privacy gate (non-secret sentinels, deliberate failures)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 16,
+          "name": "End-to-end tests (real Next server, PostgreSQL, Mailpit, Chromium)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 17,
+          "name": "Keep test result summaries",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 32,
+          "name": "Post Set up Node.js 24.22.1",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 33,
+          "name": "Post Check out",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 34,
+          "name": "Stop containers",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 35,
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "unit": 278,
+    "unit_files": 13,
+    "integration": 388,
+    "integration_files": 24,
+    "integration_registered": 3420,
+    "integration_artifact_hits": 0,
+    "integration_privacy_checks": 36,
+    "remote_e2e": 60,
+    "remote_e2e_duration_reported": "15.2m",
+    "browser_registered_values": 1922,
+    "browser_artifact_hits": 0
+  },
+  "integration_privacy_gate": {
+    "gate": "integration-privacy",
+    "ok": true,
+    "modes": {
+      "default": {
+        "ok": true,
+        "checks": {
+          "guarded_child_failed_nonzero": true,
+          "guarded_emission_has_no_sentinel": true,
+          "guarded_emission_has_no_escape_codes": true,
+          "guarded_failed_count_expected": true,
+          "guarded_passed_count_expected": true,
+          "guarded_failure_locations_kept": true,
+          "guarded_redaction_mark_present": true,
+          "guarded_registry_reported_values": true,
+          "registry_deleted": true,
+          "artifacts_have_no_sentinel": true,
+          "in_run_artifact_found_and_redacted": true,
+          "stale_artifact_untouched": true,
+          "control_child_failed_nonzero": true,
+          "control_raw_output_leaks_sentinel": true,
+          "guarded_emission_has_no_sentinel_fragment": true,
+          "control_raw_output_has_abbreviated_prefix": true,
+          "guarded_default_has_no_annotation": true,
+          "control_raw_output_has_encoded_signature_unescaped": true
+        },
+        "counts": {
+          "guardedStatus": 1,
+          "controlStatus": 1,
+          "failureLocations": 5,
+          "annotations": 0
+        }
+      },
+      "github": {
+        "ok": true,
+        "checks": {
+          "guarded_child_failed_nonzero": true,
+          "guarded_emission_has_no_sentinel": true,
+          "guarded_emission_has_no_escape_codes": true,
+          "guarded_failed_count_expected": true,
+          "guarded_passed_count_expected": true,
+          "guarded_failure_locations_kept": true,
+          "guarded_redaction_mark_present": true,
+          "guarded_registry_reported_values": true,
+          "registry_deleted": true,
+          "artifacts_have_no_sentinel": true,
+          "in_run_artifact_found_and_redacted": true,
+          "stale_artifact_untouched": true,
+          "control_child_failed_nonzero": true,
+          "control_raw_output_leaks_sentinel": true,
+          "guarded_emission_has_no_sentinel_fragment": true,
+          "control_raw_output_has_abbreviated_prefix": true,
+          "guarded_github_annotation_per_failure": true,
+          "control_raw_output_has_github_escaped_signature": true
+        },
+        "counts": {
+          "guardedStatus": 1,
+          "controlStatus": 1,
+          "failureLocations": 5,
+          "annotations": 5
+        }
+      }
+    }
+  },
+  "safe_summary_lines": [
+    "Test Files  13 passed (13)",
+    "Tests  278 passed (278)",
+    "Test Files  24 passed (24)",
+    "Tests  388 passed (388)",
+    "[integration] output redaction: 3420 registered value(s); artifact scan: 0 hit(s)",
+    "60 passed (15.2m)",
+    "[e2e] artifact scan: 1922 registered value(s), 0 hit(s)"
+  ],
+  "raw_log_bytes_not_saved": 256551,
+  "read_via": "GitHub connector actual workflow run, job/steps and decoded final job logs; raw logs parsed only in memory and never saved or printed.",
+  "limits": "Remote browser selection excludes visual-a11y.spec.ts (12 local cases); Root independently passed full72 and all216a11y. CI pinned-PDF hashes are explicitly skipped; Root local pinned3 PDFs and both pedagogy validators passed under unchanged protected baseline. This is source-head CI; final documentation-head CI remains to be verified after its reviewed normal push. Owner acceptance PENDING, no3C/production authorization."
+}

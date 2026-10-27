@@ -1,0 +1,74 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-27T05:13:47.691665+00:00",
+  "scope": "Independent NONSECRET CI reporter reproduction; raw child output retained only in memory, printed only boolean gates and sentinel-masked excerpts.",
+  "cases": [
+    {
+      "github_actions": "false",
+      "exit": 0,
+      "gate": {
+        "gate": "integration-privacy",
+        "ok": true,
+        "checks": {
+          "guarded_child_failed_nonzero": true,
+          "guarded_emission_has_no_sentinel": true,
+          "guarded_emission_has_no_escape_codes": true,
+          "guarded_failed_count_expected": true,
+          "guarded_passed_count_expected": true,
+          "guarded_failure_locations_kept": true,
+          "guarded_redaction_mark_present": true,
+          "guarded_registry_reported_values": true,
+          "registry_deleted": true,
+          "artifacts_have_no_sentinel": true,
+          "in_run_artifact_found_and_redacted": true,
+          "stale_artifact_untouched": true,
+          "control_child_failed_nonzero": true,
+          "control_raw_output_leaks_sentinel": true
+        },
+        "counts": {
+          "guardedStatus": 1,
+          "controlStatus": 1,
+          "failureLocations": 5
+        }
+      }
+    },
+    {
+      "github_actions": "true",
+      "exit": 1,
+      "gate": {
+        "gate": "integration-privacy",
+        "ok": false,
+        "checks": {
+          "guarded_child_failed_nonzero": true,
+          "guarded_emission_has_no_sentinel": false,
+          "guarded_emission_has_no_escape_codes": true,
+          "guarded_failed_count_expected": true,
+          "guarded_passed_count_expected": true,
+          "guarded_failure_locations_kept": true,
+          "guarded_redaction_mark_present": true,
+          "guarded_registry_reported_values": true,
+          "registry_deleted": true,
+          "artifacts_have_no_sentinel": true,
+          "in_run_artifact_found_and_redacted": true,
+          "stale_artifact_untouched": true,
+          "control_child_failed_nonzero": true,
+          "control_raw_output_leaks_sentinel": true
+        },
+        "counts": {
+          "guardedStatus": 1,
+          "controlStatus": 1,
+          "failureLocations": 5
+        }
+      }
+    }
+  ],
+  "guarded_github_direct": {
+    "exit": 1,
+    "sentinel_present": true,
+    "matching_lines_sentinel_masked": [
+      "::error file=/work/tests/privacy-sentinel/adapted-spec.sentinel.ts,title=[privacy-sentinel] tests/privacy-sentinel/adapted-spec.sentinel.ts > adapted-spec assertion styles on registered harness values (expected failures) > cookie jar equality prints the decoded session value,line=39,column=49::AssertionError: expected 'teka3b.mfa=TEKAINTG_CODEX_NON_SECRET_\u2026' to be 'teka3b.session_token=never' // Object.is equality%0A%0AExpected: \"teka3b.session_token=never\"%0AReceived: \"teka3b.mfa=[secret]; teka3b.session_token=[secret].<NONSECRET-SENTINEL>g%252F%252B%253D\"%0A%0A \u276f tests/privacy-sentinel/adapted-spec.sentinel.ts:39:49%0A%0A",
+      "::error file=/work/tests/privacy-sentinel/adapted-spec.sentinel.ts,title=[privacy-sentinel] tests/privacy-sentinel/adapted-spec.sentinel.ts > adapted-spec assertion styles on registered harness values (expected failures) > a thrown error message carries the values,line=44,column=11::Error: unexpected cookies: teka3b.mfa=[secret]; Path=/api/v1/mfa; Max-Age=600; HttpOnly; SameSite=Strict | teka3b.session_token=[secret].<NONSECRET-SENTINEL>g%252F%252B%253D; Path=/; Max-Age=1209600; HttpOnly; SameSite=Lax%0A \u276f tests/privacy-sentinel/adapted-spec.sentinel.ts:44:11%0A%0A"
+    ],
+    "raw_bytes_not_saved": 8369
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-27T01:08:57.233746+00:00",
+  "status": "PASS_REVISED_CORE03_LIVE_MFA_PRECONDITION",
+  "native_checkpoint": "batch3-ui-01/privacy-ready-03.json",
+  "changed_core_file": "tests/e2e/support/live.ts",
+  "changed_core_hash": "374474f7040fa10641c0703f7d86da2e0e84fa2cf1c127d3f0a64de7d3655646",
+  "other16_core_hashes_unchanged": true,
+  "reviewed_sha256": {
+    "tests/e2e/support/live.ts": "374474f7040fa10641c0703f7d86da2e0e84fa2cf1c127d3f0a64de7d3655646",
+    "tests/e2e/support/secrets.ts": "e4e7fa6b3602c09678c62444d9c202f291fc204df5543cf14142843ffa6fb755",
+    "tests/e2e/support/mfa.ts": "34db62550f933e4047775d4952baf4af9111e84a1cfa21564f4706554dd43d67",
+    "tests/e2e/support.ts": "47191fe396d48b798ee8132994d1a16b2a3701779c08ea8d16f98ba97530a674",
+    "scripts/e2e/privacy-gate.ts": "55dce664b1c5fe03fa4d1d6dc9e263f6a0673c73c694013ab1928ad95f2f8e66",
+    "tests/e2e/audit.ts": "60be14a5ddd1324e2778ebc06f8a9b24e017fb59c1b60633e30703787a7e5209",
+    "scripts/e2e/redaction.ts": "c220366ced5a150f9f49b900b15eee2b71c48e5a1c1d62d72960b10e78516418",
+    "scripts/e2e/run.ts": "1d6808660b3ca7d5531f385ab94515531ff5e5b2e4d32f279d89b5ea90a0e13f",
+    "tests/e2e-privacy-gate/playwright.config.ts": "f7d49f6c876cb64dcb62a974df98a7d1e35e49894ec3ae4c19484093b8bc4be3",
+    "tests/e2e-privacy-gate/guarded.spec.ts": "240fdf7f3b7942058461f4b3d99e6b3f66e6220bfd2b5adebb1f7b64310b3948",
+    "tests/e2e-privacy-gate/baseline.spec.ts": "fdfb5cb1a1ee2925c07d197310f5b6e92aa87b63932924b38ff8703568626cd3",
+    "tests/e2e-privacy-gate/live-guarded.spec.ts": "cf7542a2730cfdc541bf602aca3156d8ef763c13e5d65de2dc5570c618bd796a",
+    "tests/e2e-privacy-gate/live-unsafe.spec.ts": "a9e55ff3dd6add67cf56964d62f0d0b10ce8554e2b79e339301f3b6a9e50c2d5",
+    "tests/e2e-privacy-gate/live-server.mjs": "28103ff41c549d43fd26be72d300e98683b25afd48987a7ec8386f2d339c2374",
+    "tests/e2e/mfa.spec.ts": "634de114405550e9c41c0345f8dbe7a2e8bd20f61233fca7840d36577b63012f",
+    "tests/e2e/account.spec.ts": "2a1e1df6edb39d4a3e41ffbbc3e44ce2e5f18a30856e90c8f8f1110f36534b1f",
+    "tests/e2e/account-a11y.spec.ts": "c51ddf9850d3066da44e2f76c2b749ac8ae91c51fee8f195bc00f895a4cefa53",
+    "playwright.config.ts": "049560a1a089f928dd8689cf9d3d5385598794dd42779ffc0a9b6ea8ad90193b",
+    ".github/workflows/quality.yml": "f9e8af479396c5991c01a5c58b1786a68aafc685124320142c9e28df4eeffb6d",
+    "scripts/test/integration-privacy-gate.ts": "b24668c4a6fa566b8b69fd1e1b6106fe2dbf38c3cf0771aed60253e165239beb",
+    "scripts/test/run-redacted.ts": "d57764f521d2e3dd817478df236b9735abdc4ccff383863f978b1848fe6008fd"
+  },
+  "independent_actual_PW_gate": {
+    "checks": 31,
+    "all_true": true,
+    "exit": 0,
+    "summary": "codex-batch3-ui-privacy-preflight-03/actual-gate-summary.json"
+  },
+  "independent_parser_probe": {
+    "checks": 11,
+    "all_true": true,
+    "receipt": "codex-batch3-ui-privacy-03-parser-probe-v2.json"
+  },
+  "root_probe_attempt_history": "Attempt1 childexit0 but outerreader didnot recognize its own NONSECRET marker afterthehelperredacted aQRfragmentfromit; resultnullretainedincodex-batch3-ui-privacy-03-parser-probe.json. Rootreader changedtoaccepttypedbooleanchecks; v2 actualPASS11. No project change or appfinding.",
+  "source_review": "Known keys and whole code values are always registered; unexpected embedded code-shaped strings withdigits/base32/SVGregistered; malformed bodies stillunanchoredscanned. Ordinary hyphenated French word in sentence no longer causes falsepositive. Request-cookiebeforethrowandmatchedplanfailurewaiterssettlementindependentlychecked. DOMclearancechecksincludehiddennonscripttext+attrs+URL; fullworker/parentredactionandartifactscanunchanged.",
+  "limits": [
+    "All-letter5-5 code embeddedinsidealongJSONsentenceunderanunexpectedkeyisnotshape-registered. ActualserverstrictDTO alwaysdeliversrecoverycodesaswholevaluesunderrecoveryCodes; thoseareprovedregistered, regardlessletters/digits. Futurecontractchangesmustextendguard.",
+    "Nativecheckpoint3.8percentrefers36alphabet; actualserveruses62(a-z0-9A-Z), all-letterprobabilityabout17.2percent. Omitpercentagefromfinalreportorqualifyactualalphabet. Noapplicationdeliverygap because knownfieldwholecodesalwaysregistered.",
+    "Integrationprivacygate14previouslypassed; itscode/sharedredactorunchanged. Onlybrowserliveguardchanged; no unnecessaryintegrationgatererun.",
+    "No liveMFAmaterialusedinintentionalfailures. Not fullUI/Phase3B/owner/productionacceptance."
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-27T01:39:36.671423+00:00",
+  "scope": "Actual B HTTP/Mailpit/PostgreSQL; own new fictional verified parent; own auth_user FOR UPDATE is the only privileged fixture mutation; adaptive early serialization or stale INSERT refusal accepted; no source/schema/role changes",
+  "private_credentials_not_published": true,
+  "head_at_probe": "4fa37554691b5c8547be1a9cf9568e97987d8173",
+  "initial_me": 200,
+  "initial_sessions": 1,
+  "actual_login_lock_wait_observed": true,
+  "login_block_phase": "earlier_serialization",
+  "reset_completed_before_unlock": false,
+  "reset_status_before_unlock": null,
+  "reset": {
+    "status": 200,
+    "code": null,
+    "has_set_cookie": false
+  },
+  "inflight_old_password_login": {
+    "status": 200,
+    "code": null,
+    "has_set_cookie": true
+  },
+  "racer_cookie_me_after_completed_reset": 401,
+  "original_cookie_me_after_completed_reset": 401,
+  "sessions_after_reset_before_controls": 0,
+  "fresh_old_password_status": 401,
+  "fresh_new_password_status": 200,
+  "new_password_control_me": 200,
+  "status": "PASS_B3_LOGIN_RESET_RACE_CLOSED_FOR_ACTUAL_PARENT_HTTP_PATH",
+  "completed_at": "2026-10-27T01:39:39.562590+00:00"
+}

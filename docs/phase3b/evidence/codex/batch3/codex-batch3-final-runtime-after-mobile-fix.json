@@ -1,0 +1,79 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-27T04:49:45.389398+00:00",
+  "status": "PASS",
+  "checks": {
+    "nonroot": true,
+    "project_B_only": true,
+    "port_localhost3001_only": true,
+    "runtime_db_role_only": true,
+    "read_only_root": true,
+    "drop_all_capabilities": true,
+    "no_new_privileges": true,
+    "no_admin_migrator_env": true,
+    "no_env_build_tool_source_files": true,
+    "healthy": true
+  },
+  "container": {
+    "container": "984d31f4d3449a0e0b32bf925417802e90a97d5a1dda4503890e39cbe2e513cb",
+    "image": "sha256:d95ad3702612b6480b2ad7116407d1640f4b29e097b45e63b0920b1fc78d3b94",
+    "project": "teka-edu-phase3b",
+    "ports": {
+      "3000/tcp": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "3001"
+        }
+      ]
+    },
+    "readonly_rootfs": true,
+    "cap_drop": [
+      "ALL"
+    ],
+    "security_options": [
+      "no-new-privileges:true"
+    ],
+    "configured_user": "node",
+    "health": "healthy"
+  },
+  "runtime": {
+    "uid": 1000,
+    "databaseRoleIsRuntime": true,
+    "environmentNames": [
+      "APP_ORIGIN",
+      "BETTER_AUTH_SECRET",
+      "BETTER_AUTH_TELEMETRY",
+      "DATABASE_URL",
+      "HOME",
+      "HOSTNAME",
+      "MAIL_FROM",
+      "NEXT_TELEMETRY_DISABLED",
+      "NODE_ENV",
+      "NODE_VERSION",
+      "NPM_CONFIG_AUDIT",
+      "NPM_CONFIG_FUND",
+      "NPM_CONFIG_UPDATE_NOTIFIER",
+      "PATH",
+      "PORT",
+      "SMTP_HOST",
+      "SMTP_PORT",
+      "TEKA_ENV",
+      "YARN_VERSION"
+    ],
+    "forbiddenAdminMigratorEnv": [],
+    "adminOrMigratorRoleMentionedInEnvValue": false,
+    "files": {
+      ".env": false,
+      ".env.phase3b": false,
+      ".env.local": false,
+      "node_modules/esbuild": false,
+      "node_modules/drizzle-kit": false,
+      "node_modules/typescript": false,
+      "node_modules/tsx": false,
+      "src": false,
+      "scripts": false,
+      "tests": false
+    }
+  },
+  "scope": "Independentread-onlyactualfinalBappidentity/roleboolean/hardening/files/envNAMESonly; no secretvalueprinted/saved. Not OSvulnerabilityscan."
+}

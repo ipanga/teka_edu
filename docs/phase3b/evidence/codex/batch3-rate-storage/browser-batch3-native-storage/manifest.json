@@ -1,0 +1,117 @@
+{
+  "reviewer": "Codex",
+  "entries": [
+    {
+      "name": "account-360",
+      "view": "Existing fictional parent without a household; account access after native-storage publication; password inputs blank",
+      "viewport": {
+        "w": 360,
+        "h": 1000
+      },
+      "physical": {
+        "width": 720,
+        "height": 2000
+      },
+      "metrics": {
+        "deviceTextOverflow": 0,
+        "h1": 1,
+        "height": 1000,
+        "main": 1,
+        "nonemptyCredentials": 0,
+        "oneTimeMaterial": 0,
+        "scrollWidth": 360,
+        "width": 360
+      },
+      "file": "/private/tmp/teka-phase3b-audit/browser-batch3-native-storage/account-360.png",
+      "sha256": "814b541352ec951416cef874c0a95a056860bfbfb4bc2b97e85546719fbce0da",
+      "captured_at": "2026-10-27T07:45:09.434Z",
+      "runtime_image": "sha256:f51c6832e3ff233caa9fef8b1833e9e44bee7126c18140312cd0093a9e132df6",
+      "source_digest": "7eb0fffc3a4664527b3f9efc74cf9bd36035272163492d8ebd58b8c4f4823b0c",
+      "capture": "CDP explicit full viewport DPR2, no secret material"
+    },
+    {
+      "name": "account-390",
+      "view": "Existing fictional parent without a household; account access after native-storage publication; password inputs blank",
+      "viewport": {
+        "w": 390,
+        "h": 1000
+      },
+      "physical": {
+        "width": 780,
+        "height": 2000
+      },
+      "metrics": {
+        "deviceTextOverflow": 0,
+        "h1": 1,
+        "height": 1000,
+        "main": 1,
+        "nonemptyCredentials": 0,
+        "oneTimeMaterial": 0,
+        "scrollWidth": 390,
+        "width": 390
+      },
+      "file": "/private/tmp/teka-phase3b-audit/browser-batch3-native-storage/account-390.png",
+      "sha256": "b1c0f39afa3487b45ce65dcbdbd847993063a1d149cb8b3504847f5f06b044f1",
+      "captured_at": "2026-10-27T07:45:16.457Z",
+      "runtime_image": "sha256:f51c6832e3ff233caa9fef8b1833e9e44bee7126c18140312cd0093a9e132df6",
+      "source_digest": "7eb0fffc3a4664527b3f9efc74cf9bd36035272163492d8ebd58b8c4f4823b0c",
+      "capture": "CDP explicit full viewport DPR2, no secret material"
+    },
+    {
+      "name": "account-768",
+      "view": "Existing fictional parent without a household; account access after native-storage publication; password inputs blank",
+      "viewport": {
+        "w": 768,
+        "h": 1000
+      },
+      "physical": {
+        "width": 1536,
+        "height": 2000
+      },
+      "metrics": {
+        "deviceTextOverflow": 0,
+        "h1": 1,
+        "height": 1000,
+        "main": 1,
+        "nonemptyCredentials": 0,
+        "oneTimeMaterial": 0,
+        "scrollWidth": 768,
+        "width": 768
+      },
+      "file": "/private/tmp/teka-phase3b-audit/browser-batch3-native-storage/account-768.png",
+      "sha256": "05fff25d0b88a507c4e663e2515821faeda49f83e18b93a1191480bbe2f68b8b",
+      "captured_at": "2026-10-27T07:45:21.261Z",
+      "runtime_image": "sha256:f51c6832e3ff233caa9fef8b1833e9e44bee7126c18140312cd0093a9e132df6",
+      "source_digest": "7eb0fffc3a4664527b3f9efc74cf9bd36035272163492d8ebd58b8c4f4823b0c",
+      "capture": "CDP explicit full viewport DPR2, no secret material"
+    },
+    {
+      "name": "account-1440",
+      "view": "Existing fictional parent without a household; account access after native-storage publication; password inputs blank",
+      "viewport": {
+        "w": 1440,
+        "h": 1000
+      },
+      "physical": {
+        "width": 2880,
+        "height": 2000
+      },
+      "metrics": {
+        "deviceTextOverflow": 0,
+        "h1": 1,
+        "height": 1000,
+        "main": 1,
+        "nonemptyCredentials": 0,
+        "oneTimeMaterial": 0,
+        "scrollWidth": 1440,
+        "width": 1440
+      },
+      "file": "/private/tmp/teka-phase3b-audit/browser-batch3-native-storage/account-1440.png",
+      "sha256": "05f9f269b31a6d6592986d470cc0fac039b2063c0bd40101f7f02f24da48f196",
+      "captured_at": "2026-10-27T07:45:26.205Z",
+      "runtime_image": "sha256:f51c6832e3ff233caa9fef8b1833e9e44bee7126c18140312cd0093a9e132df6",
+      "source_digest": "7eb0fffc3a4664527b3f9efc74cf9bd36035272163492d8ebd58b8c4f4823b0c",
+      "capture": "CDP explicit full viewport DPR2, no secret material"
+    }
+  ]
+}

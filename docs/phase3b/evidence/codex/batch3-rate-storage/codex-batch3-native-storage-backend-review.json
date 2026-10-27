@@ -1,0 +1,71 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-27T07:39:02.997441+00:00",
+  "status": "PASS_TO_PUBLISH_ISOLATED_B",
+  "checks": {
+    "source298_matches_native_freeze": true,
+    "all_five_independent_checks_pass": true,
+    "both_counterexample_probes_pass": true,
+    "all_UI_public_hashes_unchanged": true,
+    "pending_docs99_unchanged": true,
+    "protected_preserved": true,
+    "3A_preserved": true
+  },
+  "source_count": 298,
+  "source_digest": "7eb0fffc3a4664527b3f9efc74cf9bd36035272163492d8ebd58b8c4f4823b0c",
+  "head": "5173dbc9d1fe85b049e3ea428062adfb52a506ae",
+  "changed_source_paths": [
+    "src/server/auth/auth.ts",
+    "src/server/auth/http.ts",
+    "src/server/auth/rate-storage.ts",
+    "tests/integration/account.test.ts",
+    "tests/integration/auth-flows.test.ts",
+    "tests/integration/auth-rate-limit-race.test.ts",
+    "tests/unit/policy-and-http.test.ts"
+  ],
+  "ui_public_files_compared": 128,
+  "independent_qa": {
+    "type": {
+      "status": "PASS",
+      "summary": []
+    },
+    "lint": {
+      "status": "PASS",
+      "summary": []
+    },
+    "unit": {
+      "status": "PASS",
+      "summary": [
+        "Test Files  13 passed (13)",
+        "Tests  278 passed (278)",
+        "Start at  07:35:07"
+      ]
+    },
+    "integration": {
+      "status": "PASS",
+      "summary": [
+        "Test Files  24 passed (24)",
+        "Tests  388 passed (388)",
+        "Start at  07:35:41",
+        "[integration] output redaction: 3420 registered value(s); artifact scan: 0 hit(s)"
+      ]
+    },
+    "build": {
+      "status": "PASS",
+      "summary": []
+    }
+  },
+  "independent_probes": [
+    "codex-batch3-native-rate-storage-postfix.json",
+    "codex-batch3-rate-limit-storage-concurrency-postfix.json"
+  ],
+  "source_review": [
+    "Reviewed complete new rate-storage.ts, auth.ts wiring, http.ts L0 ordering, all 17 real-PG cases and updated account/auth/unit assertions.",
+    "Native library still chooses rules/keys/429. SHA-256 domain-separated whole-key digest only in SQL; no new raw reset bearer in counter columns/lock labels.",
+    "PostgreSQL ON CONFLICT with locked latest-row WHERE enforces max; accepted hits update rolling clock, denied hits preserve counters.",
+    "No global GC or cross-row access. Same wrapper transaction; L0 before adult/session/proofs; no extra pool acquisition or in-memory mutex.",
+    "Negative controls construct vendor storage only in tests; no production bypass/env flag/library patch/schema/dependency change.",
+    "Known retention and legacy one-time counter window reset disclosed. Existing dev raw keys remain inert and unpurged. No production-grade proxy/abuse prevention claim."
+  ],
+  "scope": "Backend review only; isolated B publication authorized. Actual runtime HTTP/browser, full E2E, source-only index review/normal commit/push, actual successful source-head CI, final report/docs and final-head CI remain. Owner acceptance PENDING; 3C and production not authorized."
+}

@@ -1,0 +1,10 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-27T07:37:02.842308+00:00",
+  "status": "PASS",
+  "pending_document_count": 99,
+  "all_99_bytes_preserved": true,
+  "changed_paths": [],
+  "source_freeze": "7eb0fffc3a4664527b3f9efc74cf9bd36035272163492d8ebd58b8c4f4823b0c",
+  "scope": "Independent pending-document preservation following source-only rate-limit corrections; the draft CI wording remains stale pending final documentation."
+}

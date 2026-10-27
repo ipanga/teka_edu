@@ -1,0 +1,18 @@
+{
+  "reviewer": "Codex",
+  "tag": "lint",
+  "command": [
+    "npm",
+    "run",
+    "lint"
+  ],
+  "started_at": "2026-10-27T04:38:34.249984+00:00",
+  "completed_at": "2026-10-27T04:38:53.054273+00:00",
+  "exit_code": 0,
+  "status": "PASS",
+  "safe_summary_lines": [],
+  "source_locations": [],
+  "raw_output_bytes_not_saved": 354,
+  "privacy": "Raw output captured only in memory; only whitelisted counts, booleans and validated source locations saved/emitted.",
+  "scope": "Independent execution of native-authored final UI checks. Exact frozen source mapped in separate review. Not owner acceptance or production authorization."
+}

@@ -1,0 +1,54 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-27T07:56:16.190965+00:00",
+  "status": "PASS_TO_SOURCE_ONLY_INDEX_REVIEW",
+  "checks": {
+    "all298_source_hashes_identical_before_after": true,
+    "all_source_and_backend_checks_pass": true,
+    "full72_pass_no_skip_flaky_unexpected": true,
+    "privacy_gate_reported_pass_and_zero_artifacts": true,
+    "fresh216_a11y_pass": true,
+    "runtime": true,
+    "published_HTTP": true,
+    "manual4widths": true,
+    "accepted3A_preserved": true,
+    "dependencies_mapped_exactly": true,
+    "cleanup": true,
+    "protected367_old14SQL_journal7plus2": true
+  },
+  "head": "5173dbc9d1fe85b049e3ea428062adfb52a506ae",
+  "source_count": 298,
+  "source_digest": "7eb0fffc3a4664527b3f9efc74cf9bd36035272163492d8ebd58b8c4f4823b0c",
+  "independent_tests": {
+    "unit": 278,
+    "unit_files": 13,
+    "integration": 388,
+    "integration_files": 24,
+    "browser": 72,
+    "skipped_flaky_unexpected": 0,
+    "integration_privacy": 36,
+    "a11y_entries": 216,
+    "artifact_registered_values": 1929,
+    "artifact_hits": 0,
+    "type_lint_build": "PASS"
+  },
+  "receipts": {
+    "backend": "codex-batch3-native-storage-backend-review.json",
+    "e2e": "codex-batch3-native-storage-independent-01/e2e.json",
+    "a11y": "codex-batch3-native-storage-a11y-review.json",
+    "runtime": "codex-batch3-native-storage-runtime.json",
+    "HTTP": "codex-batch3-native-storage-published-http.json",
+    "manual": "codex-batch3-native-storage-manual-browser-review.json",
+    "preservation": "codex-batch3-native-storage-after/preservation.json",
+    "3A": "codex-3a-preservation-native-storage-after-comparison.json",
+    "dependency_mapping": "codex-batch3-native-storage-dependency-preservation.json",
+    "cleanup": "codex-batch3-native-storage-cleanup.json"
+  },
+  "review_limit": "Pool-only refused retryAfter uses a second read; timestamp may change between statements. Do not repeat native handoff claim it can ONLY shorten: no such one-direction bound established. Supported HTTP wrapper holds same transaction/L0; quotas/counters verified. Legacy raw counters unpurged; inactive opaque counters retention/purge R31; local proxy R48 and preproduction legal/device/AT/operational gates remain.",
+  "remaining": [
+    "Review actual staged source-only7path index, native normal source commit/push",
+    "Actual SUCCESS source-head CI (both earlier failed runs retained)",
+    "Final17sectionreport/evidence/livingdocs actualindex review, native normaldocscommit/push",
+    "Actual SUCCESS finaldocsHEAD CI; owneracceptancePENDING; STOP before3C/production"
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-27T04:58:17.136981+00:00",
+  "verdict": "SOURCE_UI_PASS_TO_IMPLEMENTATION_INDEX_REVIEW",
+  "not_owner_acceptance": true,
+  "not_phase3c_or_production_authorization": true,
+  "source_files": 296,
+  "source_digest": "2ab868822c6e97baef5e23587d4b3551e4408d1896d5057ce3a998c3a2d54738",
+  "source_before": "codex-batch3-final-fix03-before/source-snapshot.json",
+  "source_after": "codex-batch3-final-verification-after/source-snapshot.json",
+  "checks": {
+    "source296_unchanged_before_after": true,
+    "frozen_digest_matches": true,
+    "real371_pg_backend_contracts_integration_unit_deps_unchanged": true,
+    "all216_a11y_layout_checks": true,
+    "all_eligible_image_hashes_exact": true,
+    "accepted3a_preservation": true,
+    "type": true,
+    "lint": true,
+    "unit": true,
+    "build": true,
+    "npm-ls": true,
+    "audit": true,
+    "audit-prod": true,
+    "e2e": true,
+    "single_full72_zero_skip_flaky_and_privacy_clear": true
+  },
+  "pg_evidence_reuse": {
+    "receipt": "codex-batch3-ui-independent-db-review.json",
+    "passed": 371,
+    "files": 23,
+    "skipped": 0,
+    "source_digest": "86ec8e7e40c53baae04cb2f871812b3fa3bf3ca84187aa59bb80207eaf8dc163",
+    "changed_since_pg_snapshot": [
+      "src/app/globals.css",
+      "src/components/account/AccountSettings.tsx",
+      "src/components/account/PasswordSection.tsx",
+      "tests/e2e/account-a11y.spec.ts",
+      "tests/e2e/account.spec.ts",
+      "tests/e2e/mfa.spec.ts",
+      "tests/e2e/support/live.ts"
+    ],
+    "protected_server_api_contracts_integration_unit_dependency_delta": [],
+    "note": "Real PG suite executed on86ec snapshot, retained with exact file hashes; no claim of reexecution on2ab."
+  },
+  "final_frozen_suite": "codex-batch3-final-independent-02/",
+  "a11y_layout": [
+    {
+      "file": "test-results/children-a11y-results.json",
+      "entries": 40,
+      "status": "PASS",
+      "sha256": "29ceea8a6f5ea4f9d4ad222ca4ebd0828b707c943a8116f422185d0bbacb799a",
+      "no_media": false
+    },
+    {
+      "file": "test-results/invitations-a11y-results.json",
+      "entries": 60,
+      "status": "PASS",
+      "sha256": "6dab9985fee46e8c933954f5efb60308dee906bd632e4b513068fada1703ca10",
+      "no_media": false
+    },
+    {
+      "file": "test-results/visual-a11y-results.json",
+      "entries": 40,
+      "status": "PASS",
+      "sha256": "bae8aac414e51c6b484fade149e3c94910b8bc29c2d8560be7e661d4c500bb82",
+      "no_media": false
+    },
+    {
+      "file": "test-results/account-a11y-results.json",
+      "entries": 64,
+      "status": "PASS",
+      "sha256": "a1751617330b0814170529af868d7d7c5e84f4a046037d2dd4c4465c1e553a0e",
+      "no_media": false
+    },
+    {
+      "file": "test-results/mfa-live-a11y-results.json",
+      "entries": 12,
+      "status": "PASS",
+      "sha256": "96d4e206ef61550650602a24bf0589c74498aefe89ca9e643167b26d36dacc92",
+      "no_media": true
+    }
+  ],
+  "manual_receipt": "codex-batch3-final-manual-browser-review.json",
+  "runtime_receipt": "codex-batch3-final-runtime-after-mobile-fix.json",
+  "preservation_receipt": "codex-batch3-final-verification-after/preservation.json",
+  "accepted3a_receipt": "codex-3a-preservation-final-mobile-comparison.json",
+  "security_http": "codex-batch3-independent-verification-matrix.json",
+  "login_reset_reconfirmation": "codex-batch3-login-reset-final-runtime-probe.json (40c image; identical backend files on final d95; CSS-only runtime delta)",
+  "remaining": [
+    "Native implementation staging and actual-index review",
+    "Reviewed normal implementation commit/push and actual exact-head CI success",
+    "Native final report/evidence/living-ledger staging, actual-index review, normal docs commit/push",
+    "Actual final docs-head remote CI success; owner handover pending"
+  ],
+  "final_cleanup_receipt": "codex-batch3-final-e2e-cleanup-v2.json",
+  "test_environment_clarification": "Automated full72 runs a separate real Next server3100 with disposable E2E DB; manual CUA and actual HTTP probes target published Bdev3001.",
+  "migration_sha256": {
+    "src/server/db/migrations/0007_account_and_staff_mfa.sql": "b4911e4fc2db4f75957efa014c45cd81cad1ca79af5f68963894dc5642811404",
+    "src/server/db/migrations/0008_mfa_invariants_and_grants.sql": "b954a50cc9706d85ae0f15fe6531795a28ebdb0664c9471199d8b415f33fb7ae"
+  }
+}

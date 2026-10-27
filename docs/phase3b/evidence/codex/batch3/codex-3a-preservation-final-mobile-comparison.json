@@ -1,0 +1,14 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-27T04:58:17.136981+00:00",
+  "status": "PASS",
+  "checks": {
+    "env_sha_equal": true,
+    "env_mode_0600": true,
+    "containers_exact": true,
+    "all12_data_fingerprints_exact": true
+  },
+  "before": "codex-3a-preservation-before.json",
+  "after": "codex-3a-preservation-after-mobile-final.json",
+  "scope": "Read-only comparison after final mobile-fix B image publication. No raw row or credential values saved."
+}

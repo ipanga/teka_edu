@@ -1,0 +1,3575 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-27T06:06:04.900662+00:00",
+  "status": "PASS",
+  "head": "e1808ea4fb07b1bc6b6669ecf5b8fdcfdcd815e8",
+  "branch": "codex/phase3b-family-security",
+  "freeze": "/private/tmp/teka-phase3b-audit/codex-batch3-ci-fix-after/source-snapshot.json",
+  "source_digest": "151ee6380fd9afcc834e1eaa20c6ed93b66892404bd416338a566beada3c7ac0",
+  "checks": {
+    "source_matches_reviewed_freeze": true,
+    "protected367_exact": true,
+    "old14_sql_snapshots_exact": true,
+    "journal7_identical2appended": true,
+    "no_forbidden_staged_paths": true,
+    "known_private_value_scan_clear": true,
+    "no_unmerged_index_entries": true
+  },
+  "staged_changed_files": 3,
+  "source_files_checked": 296,
+  "private_values_compared": 68,
+  "private_json_fixtures_read": 6,
+  "known_private_value_hits": [],
+  "source_mismatches": [],
+  "protected_changes": [],
+  "old_sql_changes": [],
+  "forbidden_paths": [],
+  "actual_index": {
+    ".dockerignore": {
+      "mode": "100644",
+      "blob": "ecd0107dfab412e8c5e694f954f57864c5e1f517",
+      "stage": 0
+    },
+    ".env.example": {
+      "mode": "100644",
+      "blob": "a71bdd102bfa6bc8b703b5f9d5bff023b775d975",
+      "stage": 0
+    },
+    ".github/workflows/quality.yml": {
+      "mode": "100644",
+      "blob": "6a5abf055df901ab327da39afcd1e66f90dfb89b",
+      "stage": 0
+    },
+    ".gitignore": {
+      "mode": "100644",
+      "blob": "dc8cb47fa41b091b6a104f4b88a597e0a9eab10f",
+      "stage": 0
+    },
+    "CODEX_KICKOFF_PROMPT.md": {
+      "mode": "100644",
+      "blob": "3cd6ea1fe94a1f4b9b136e92174c340cfbfbc6f3",
+      "stage": 0
+    },
+    "Dockerfile": {
+      "mode": "100644",
+      "blob": "072ed97cf2ed54f70e5378d55dbe29f8be459da8",
+      "stage": 0
+    },
+    "PROJECT_CONTEXT.md": {
+      "mode": "100644",
+      "blob": "5d3b78f8ef7bfed5aafee340df9df463de684fc3",
+      "stage": 0
+    },
+    "README.md": {
+      "mode": "100644",
+      "blob": "4f972002415dd060ee90e06fc4b478286191d29b",
+      "stage": 0
+    },
+    "TEKA_EDU_PHASE1_PEDAGOGICAL_BLUEPRINT_REPORT.md": {
+      "mode": "100644",
+      "blob": "79a0ac02e593a5ed593ded572dad594a69db3251",
+      "stage": 0
+    },
+    "TEKA_EDU_PHASE2B_FAMILY_AND_SUPERADMIN_REPORT.md": {
+      "mode": "100644",
+      "blob": "2a12c34d1444384f0b05f734528eab701a148d36",
+      "stage": 0
+    },
+    "TEKA_EDU_PHASE2_PRODUCT_DESIGN_REPORT.md": {
+      "mode": "100644",
+      "blob": "661857f8074751b678e1c6065309bee812cb0150",
+      "stage": 0
+    },
+    "TEKA_EDU_PHASE3A_FOUNDATION_AND_AUTH_REPORT.md": {
+      "mode": "100644",
+      "blob": "a6423afaebc106cfeabbe9652b6a9fd7483636f3",
+      "stage": 0
+    },
+    "compose.phase3b.yaml": {
+      "mode": "100644",
+      "blob": "e7187b60d3105d49864a3310a533ca4cf2628fe2",
+      "stage": 0
+    },
+    "compose.yaml": {
+      "mode": "100644",
+      "blob": "4cee0ea4b0c27a90519f3a46cdaa0275e0078db8",
+      "stage": 0
+    },
+    "docker/tooling-fonts.conf": {
+      "mode": "100644",
+      "blob": "601346d64000930fd47787e664ca78164b56d660",
+      "stage": 0
+    },
+    "docs/CURRICULUM_SOURCES.md": {
+      "mode": "100644",
+      "blob": "0e7e8f6dba037c65973495cd37dc7c9060e1ea2b",
+      "stage": 0
+    },
+    "docs/DECISIONS.md": {
+      "mode": "100644",
+      "blob": "1136b66ce047cc591cac6632132f67be34bca397",
+      "stage": 0
+    },
+    "docs/PHASE_STATUS.md": {
+      "mode": "100644",
+      "blob": "d64b85ffe9ccf021c9871830a791f991d5aef971",
+      "stage": 0
+    },
+    "docs/RISKS.md": {
+      "mode": "100644",
+      "blob": "93d7d2d94e5b2062d087b64d5fcabf5d9422e35c",
+      "stage": 0
+    },
+    "docs/architecture/ADMIN_API_CONTRACTS.md": {
+      "mode": "100644",
+      "blob": "8a8d58ba408ab61f4f9208aa38639eb8555e839e",
+      "stage": 0
+    },
+    "docs/architecture/API_FIRST_AND_PWA_STRATEGY.md": {
+      "mode": "100644",
+      "blob": "21bafb633162a38ba76304f3d0234e6d5b0d410b",
+      "stage": 0
+    },
+    "docs/architecture/APPLICATION_ARCHITECTURE.md": {
+      "mode": "100644",
+      "blob": "22a9ead580226123c05cf4d34b2a1e41f8b7839a",
+      "stage": 0
+    },
+    "docs/architecture/AUTHENTICATION_SECURITY.md": {
+      "mode": "100644",
+      "blob": "716ee059804fdcb926546af7d592b6d418972a3e",
+      "stage": 0
+    },
+    "docs/architecture/DATABASE_CONCEPTUAL_MODEL.md": {
+      "mode": "100644",
+      "blob": "98551d8ceb270ae51bba394623a4c34a9c2225fc",
+      "stage": 0
+    },
+    "docs/architecture/MULTI_TENANT_DATA_ISOLATION.md": {
+      "mode": "100644",
+      "blob": "dc91932059a583752e8113dc742fd93449a7a624",
+      "stage": 0
+    },
+    "docs/architecture/PHASE3_IMPLEMENTATION_HANDOFF.md": {
+      "mode": "100644",
+      "blob": "151327392e23b2008cdcedb0cca28c3c740426f3",
+      "stage": 0
+    },
+    "docs/architecture/RBAC_AND_PERMISSION_MATRIX.md": {
+      "mode": "100644",
+      "blob": "163bcc7f7557ed3918271b753cae42651fee7aa3",
+      "stage": 0
+    },
+    "docs/architecture/README.md": {
+      "mode": "100644",
+      "blob": "ac19a6326e31f6e47abb63e60110deb6d70fb83d",
+      "stage": 0
+    },
+    "docs/design/ACCESSIBILITY_REQUIREMENTS.md": {
+      "mode": "100644",
+      "blob": "8b34b4c692a0f3ba4d02205d3e693d108c044e60",
+      "stage": 0
+    },
+    "docs/design/ADMINISTRATION_UX.md": {
+      "mode": "100644",
+      "blob": "b2a412634ad482ef08a768dfea0d36699e745d94",
+      "stage": 0
+    },
+    "docs/design/AUTHENTICATION_AND_ONBOARDING_UX.md": {
+      "mode": "100644",
+      "blob": "2ddcc6167bc219ce04f8916c90312b338f1c8d32",
+      "stage": 0
+    },
+    "docs/design/DESIGN_DIRECTIONS.md": {
+      "mode": "100644",
+      "blob": "1ccee857afe59d210767121f05dde3b43d6a8f3b",
+      "stage": 0
+    },
+    "docs/design/DESIGN_SYSTEM.md": {
+      "mode": "100644",
+      "blob": "7eeb03a4a2a24dd091a50a6ad34f7df19334e8fa",
+      "stage": 0
+    },
+    "docs/design/DESIGN_TO_IMPLEMENTATION_HANDOFF.md": {
+      "mode": "100644",
+      "blob": "9c6830e085fdbd3835e1208a4fec8d6ca597ff22",
+      "stage": 0
+    },
+    "docs/design/FAMILY_ACCOUNTS_PRODUCT_REQUIREMENTS.md": {
+      "mode": "100644",
+      "blob": "ab9bf6d7bd72378593375c55c06fdae89fc640da",
+      "stage": 0
+    },
+    "docs/design/HOUSEHOLD_AND_CHILD_PROFILES.md": {
+      "mode": "100644",
+      "blob": "00b8be50dd042ba86bf577b36490c045f4786cb9",
+      "stage": 0
+    },
+    "docs/design/ILLUSTRATION_GUIDELINES.md": {
+      "mode": "100644",
+      "blob": "6614926b30eadb4461f18ac70442a0717a036506",
+      "stage": 0
+    },
+    "docs/design/INDIVIDUAL_PROGRESS_AND_STATISTICS.md": {
+      "mode": "100644",
+      "blob": "c5d6fa54cbfc99331d1c9dfd9bf2ca492ee25db4",
+      "stage": 0
+    },
+    "docs/design/INFORMATION_ARCHITECTURE.md": {
+      "mode": "100644",
+      "blob": "18847293061e4c110cfde1ce44a0c7377dad7aa4",
+      "stage": 0
+    },
+    "docs/design/PAGE_SPECIFICATIONS.md": {
+      "mode": "100644",
+      "blob": "7e93ffd1daa0ecd957237500f4003d92cca7ab9c",
+      "stage": 0
+    },
+    "docs/design/PRODUCT_VISION.md": {
+      "mode": "100644",
+      "blob": "468ef15c5678dd915cbaaeac9336d88681cd7ea5",
+      "stage": 0
+    },
+    "docs/design/README.md": {
+      "mode": "100644",
+      "blob": "b00079bfedd62b8ba88e1651091700f01193531d",
+      "stage": 0
+    },
+    "docs/design/RESPONSIVE_DESIGN.md": {
+      "mode": "100644",
+      "blob": "e84ee46ca27e88d05e963d31281e2c3cc18a983f",
+      "stage": 0
+    },
+    "docs/design/SUPERADMIN_DASHBOARD_AND_ANALYTICS.md": {
+      "mode": "100644",
+      "blob": "fd45ae5a0e51e775fb2163468fe61487137fac77",
+      "stage": 0
+    },
+    "docs/design/SUPERADMIN_PRODUCT_REQUIREMENTS.md": {
+      "mode": "100644",
+      "blob": "68bf6677a1ca809a8acaf94fab16b0e9b02b1d52",
+      "stage": 0
+    },
+    "docs/design/USER_JOURNEYS.md": {
+      "mode": "100644",
+      "blob": "e041ec8ef207c801cb36b1e2fd5302635c119a04",
+      "stage": 0
+    },
+    "docs/design/evidence/codex/README.md": {
+      "mode": "100644",
+      "blob": "50ac2855c7ef44ef9c345944a12a3a1d89879592",
+      "stage": 0
+    },
+    "docs/design/evidence/codex/checks/codex-asset-check.json": {
+      "mode": "100644",
+      "blob": "1e147e2b36cf274f0c9295fa7330db80070bdd54",
+      "stage": 0
+    },
+    "docs/design/evidence/codex/checks/codex-evidence-method-check.json": {
+      "mode": "100644",
+      "blob": "23c7ea1a9711864194ef8907226f2ce58a61ad32",
+      "stage": 0
+    },
+    "docs/design/evidence/codex/checks/codex-final-review.json": {
+      "mode": "100644",
+      "blob": "1d577b1f9d7718952874de4b4c6f24c089bde74d",
+      "stage": 0
+    },
+    "docs/design/evidence/codex/checks/codex-print-check.json": {
+      "mode": "100644",
+      "blob": "62a50a547a9e777083d6450bc4234076a50dbbc8",
+      "stage": 0
+    },
+    "docs/design/evidence/codex/checks/codex-projection-check.json": {
+      "mode": "100644",
+      "blob": "9c2574e2e6e7331dab6a0c588d27c943e830571d",
+      "stage": 0
+    },
+    "docs/design/evidence/codex/final/final-a-active-360.jpg": {
+      "mode": "100644",
+      "blob": "af2df72b72c993e9c2a5c3b5e61eb01fc0f468b1",
+      "stage": 0
+    },
+    "docs/design/evidence/codex/final/final-a-dashboard-1440.jpg": {
+      "mode": "100644",
+      "blob": "c79784f7d8f3775bba0d875fcb206e06ca86e8e7",
+      "stage": 0
+    },
+    "docs/design/evidence/codex/final/final-a-dashboard-360.jpg": {
+      "mode": "100644",
+      "blob": "d784b470efcda722f9befe49e18b98516da10729",
+      "stage": 0
+    },
+    "docs/design/evidence/codex/final/final-a-dashboard-390.jpg": {
+      "mode": "100644",
+      "blob": "b277c8609e44d0587765840ac6d99b7290fdfe46",
+      "stage": 0
+    },
+    "docs/design/evidence/codex/final/final-a-dashboard-768.jpg": {
+      "mode": "100644",
+      "blob": "15128e56ebe9dcf4f9a9b1f4fbc30ddb71c5444b",
+      "stage": 0
+    },
+    "docs/design/evidence/codex/final/final-active-measurements.json": {
+      "mode": "100644",
+      "blob": "9f2dfaddbf7e4c189123e0658e045cbaeadb416b",
+      "stage": 0
+    },
+    "docs/design/evidence/codex/final/final-admin-correction-desktop.jpg": {
+      "mode": "100644",
+      "blob": "ece0c269346278dd5c773fefb2513529632ab802",
+      "stage": 0
+    },
+    "docs/design/evidence/codex/final/final-b-desktop.jpg": {
+      "mode": "100644",
+      "blob": "c0446244f9a6ef919c13f2df2cd7df2a550a809d",
+      "stage": 0
+    },
+    "docs/design/evidence/codex/final/final-b-mobile-360.jpg": {
+      "mode": "100644",
+      "blob": "338a2bf19943485cdeeedbe419a5a290457e8dce",
+      "stage": 0
+    },
+    "docs/design/evidence/codex/final/final-completion-390.jpg": {
+      "mode": "100644",
+      "blob": "ca67e39b338aaf6a0ad0b2c8f72de277f7f7254f",
+      "stage": 0
+    },
+    "docs/design/evidence/codex/final/final-evar-gs.json": {
+      "mode": "100644",
+      "blob": "deb0948def39a4d8cd59c41c57d1af8f45274f5c",
+      "stage": 0
+    },
+    "docs/design/evidence/codex/final/final-evar-programme-gs.jpg": {
+      "mode": "100644",
+      "blob": "c61a5c5d5a656d0ca23614a855cced8e8ebb011e",
+      "stage": 0
+    },
+    "docs/design/evidence/codex/final/final-evar-programme-gs.txt": {
+      "mode": "100644",
+      "blob": "07618fcee78b359ef5655b83dc52c6383a95ee64",
+      "stage": 0
+    },
+    "docs/design/evidence/codex/final/final-fold-measurements.json": {
+      "mode": "100644",
+      "blob": "d42e938bde5628efd7eeb32a42df60b0a0bd06ad",
+      "stage": 0
+    },
+    "docs/design/evidence/codex/final/final-gs-catchup-record-390.jpg": {
+      "mode": "100644",
+      "blob": "8d83561fc41ab4b08cd087fe35b2aad2264c529c",
+      "stage": 0
+    },
+    "docs/design/evidence/codex/final/final-loading-390.jpg": {
+      "mode": "100644",
+      "blob": "f4d6b42486373f2a8eb0c79d7114dd3da188006a",
+      "stage": 0
+    },
+    "docs/design/evidence/codex/final/final-long-reduced-motion-390.jpg": {
+      "mode": "100644",
+      "blob": "6fc576ea9de9c6d44b41321469901a893ce6aff7",
+      "stage": 0
+    },
+    "docs/design/evidence/codex/final/final-print-gs.png": {
+      "mode": "100644",
+      "blob": "be3253f4e65538d49e84b538bb881eeb21893aef",
+      "stage": 0
+    },
+    "docs/design/evidence/codex/final/final-print-ps.png": {
+      "mode": "100644",
+      "blob": "f7800a8b4720e7735d15fe0d8ad65043dc5d03d3",
+      "stage": 0
+    },
+    "docs/design/evidence/codex/final/final-profiles-390.jpg": {
+      "mode": "100644",
+      "blob": "5db45883a4f63c4c6cf56818ce4e131c770f12d2",
+      "stage": 0
+    },
+    "docs/design/evidence/codex/initial/initial-fold-measurements.json": {
+      "mode": "100644",
+      "blob": "42800809e31827f85f98643f89a46160f1466e0d",
+      "stage": 0
+    },
+    "docs/design/evidence/codex/manifest.json": {
+      "mode": "100644",
+      "blob": "7ec48f96b797872653427adafd75764554377fad",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/RESEARCH_SOURCES.md": {
+      "mode": "100644",
+      "blob": "d4f29694ead36fcb0cf126bd8575256f3c5479f4",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/codex/MANIFEST.json": {
+      "mode": "100644",
+      "blob": "a1c5faa19e03af258664d26031a9cbbfaae95ec3",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/codex/README.md": {
+      "mode": "100644",
+      "blob": "4973a8efe6ac106840842d0645230fd6250fee69",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/codex/receipts/codex-baseline-final.json": {
+      "mode": "100644",
+      "blob": "606137446ce9b77643e273dc9ee8f95f5342429d",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/codex/receipts/codex-c3-late-recording.json": {
+      "mode": "100644",
+      "blob": "38fe2740290bc92ab47b5413cb8b5088282be54d",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/codex/receipts/codex-cross-grain-3month.json": {
+      "mode": "100644",
+      "blob": "154aebef9d3a271861f2976b8e567d86ad0f09f7",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/codex/receipts/codex-csv-final.json": {
+      "mode": "100644",
+      "blob": "d83b1e828a7522477833010c50546325c3e94502",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/codex/receipts/codex-csv-preview-final.csv": {
+      "mode": "100644",
+      "blob": "4b39810d76de36122dc6a4757a1487b3f8cabfc0",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/codex/receipts/codex-final-authorization.json": {
+      "mode": "100644",
+      "blob": "d7f8b8f7051e96ddabd9b621ca325e59fe92d778",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/codex/receipts/codex-final-doc-clarifications.json": {
+      "mode": "100644",
+      "blob": "266c94e0743b4549ba4c749e6214e56744da4d67",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/codex/receipts/codex-final-review.json": {
+      "mode": "100644",
+      "blob": "f9a07ff6a84e81f0b834c07a4853432c48bff542",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/codex/receipts/codex-invitation-final.json": {
+      "mode": "100644",
+      "blob": "a53822b2874c432735880eb68b59e9b227a67c76",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/codex/receipts/codex-links-final.json": {
+      "mode": "100644",
+      "blob": "4cdb8edba148383eaae5339128146f530c1082e5",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/codex/receipts/codex-model-final.json": {
+      "mode": "100644",
+      "blob": "83c75f6b086055d03681c66c42885a5a72640bfb",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/codex/receipts/codex-model-initial.json": {
+      "mode": "100644",
+      "blob": "9d044548fdb73b8b179d1c88240212017a0b3326",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/codex/receipts/codex-model-intermediate.json": {
+      "mode": "100644",
+      "blob": "558433ea01bcf1cb0e3047c4d5ce92f16c5ebd55",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/codex/receipts/codex-model-pre-final.json": {
+      "mode": "100644",
+      "blob": "993c7a65d3da70bdaa425539a9436a2b99dedf17",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/codex/receipts/codex-observation-final.json": {
+      "mode": "100644",
+      "blob": "66ad29a8ba4cfdf9d99079d6d1406a0cd05afa53",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/codex/receipts/codex-old-flow-review.json": {
+      "mode": "100644",
+      "blob": "ed6216ac1c48dc1489c65bcf00910b592b6b0316",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/codex/receipts/codex-package-compatibility.json": {
+      "mode": "100644",
+      "blob": "2191b7ae2b2ab60eff0664a279f2bb10c5308893",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/codex/receipts/codex-preservation-final.json": {
+      "mode": "100644",
+      "blob": "599248c90c242aa031bd9c35cdfdb396397a571d",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/codex/receipts/codex-preservation-initial.json": {
+      "mode": "100644",
+      "blob": "c2a0e2e751bdcb4dff3aea04886c8aa338c9de3c",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/codex/receipts/codex-release-final.json": {
+      "mode": "100644",
+      "blob": "7e26d189656730e1c25590b38deafc52d99070ca",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/codex/receipts/codex-research-final.json": {
+      "mode": "100644",
+      "blob": "df30c1018a456ddd67698b46dce12059ed949948",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/codex/receipts/codex-research-initial.json": {
+      "mode": "100644",
+      "blob": "523c35b55f27e53914c2fd44b63e182ce77263ed",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/codex/receipts/codex-review-draft.json": {
+      "mode": "100644",
+      "blob": "91f4a0e3ae999a4e8ddc122f0d1414ffadba7ef0",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/codex/receipts/codex-review-initial.json": {
+      "mode": "100644",
+      "blob": "01249d2bad31a8f773b5dbf8ebf2969a958dd461",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/codex/receipts/codex-scope-final.json": {
+      "mode": "100644",
+      "blob": "8d1cc284194ee8d4a0dd209825e7fab35078ce6a",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/codex/receipts/codex-slot-final.json": {
+      "mode": "100644",
+      "blob": "7229708c87c8dc292db1a42b810a59acb46dafb8",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/codex/receipts/codex-ui-initial.json": {
+      "mode": "100644",
+      "blob": "4864fc5be4b7474c59ef166c1204c000d9c2b36a",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/codex/receipts/package-metadata-extended.json": {
+      "mode": "100644",
+      "blob": "23500de7cdf162a68811298bc3884888b87fdb6a",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/codex/receipts/package-metadata.json": {
+      "mode": "100644",
+      "blob": "b7a756d0ab3052e0fcfa7e242f42b4b769e2362a",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/codex/screenshots/admin-dashboard-1440-final.jpg": {
+      "mode": "100644",
+      "blob": "cc62d3d95469baab69d8c77abeff126c059e630a",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/codex/screenshots/captures-new.json": {
+      "mode": "100644",
+      "blob": "327e725e39b0b557a523ba69f40aa7a74da35d75",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/codex/screenshots/denial-results-final.json": {
+      "mode": "100644",
+      "blob": "d8873db62c71906247bfeaece0efa5342037b5c0",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/codex/screenshots/denial-results.json": {
+      "mode": "100644",
+      "blob": "a5757c53b95fc2ac0bd7511f76f7170780ddf32c",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/codex/screenshots/family-today-360-final.jpg": {
+      "mode": "100644",
+      "blob": "ac8649559d548e9da781d57577ad0f548d829e82",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/codex/screenshots/image-manifest-final.json": {
+      "mode": "100644",
+      "blob": "c561a30be77d4ccfc1beeb00838771b52aea6f59",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/codex/screenshots/invitation-final-browser.json": {
+      "mode": "100644",
+      "blob": "ae5658dfc6b01a42a8e53214fb51d4840aedd7a1",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/codex/screenshots/parent-admin-denied-768-final.jpg": {
+      "mode": "100644",
+      "blob": "aa0abc8316e03b3079d78df5ee3c3149c7edeca9",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/codex/screenshots/parent-b-other-household-denied-768-final.jpg": {
+      "mode": "100644",
+      "blob": "96861a9631a6a4dfcfb45c15a3625021fa4795a9",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/codex/screenshots/pedagogue-admin-denied-768-final.jpg": {
+      "mode": "100644",
+      "blob": "fbddb219875af469b45f9e6f310bcf5f8d4e4b30",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/codex/screenshots/staff-family-route-mfa-360-final.jpg": {
+      "mode": "100644",
+      "blob": "75545ec60c036baa8cef2f88b966f249cfdd1d8a",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/codex/screenshots/superadmin-no-mfa-768-final.jpg": {
+      "mode": "100644",
+      "blob": "adab072dc03092cd8498f9cea2b302dbc2f08753",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/codex/screenshots/superadmin-pedagogy-denied-768-final.jpg": {
+      "mode": "100644",
+      "blob": "0280296aba357fe16b2e9c1a1dfed79356559656",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/codex/scripts/cross_grain_review.cjs": {
+      "mode": "100644",
+      "blob": "ab4f18d31301e083299be34a1a21cb8b8467a1e6",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/codex/scripts/independent_invitation_review.cjs": {
+      "mode": "100644",
+      "blob": "8836f044e049af03351cd0c06fdc00f06c033edd",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/codex/scripts/independent_model_review.cjs": {
+      "mode": "100644",
+      "blob": "c43f8e106161cc19aab53168e6e8ad6398a8ee1b",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/codex/scripts/independent_observation_review.cjs": {
+      "mode": "100644",
+      "blob": "5515099e49b5510000c8dc3bb0889543a4c45d00",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/codex/scripts/independent_preservation_review.py": {
+      "mode": "100644",
+      "blob": "f136dc2b0eded5e394317f837ef1db119cbdc67a",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/codex/scripts/independent_release_review.cjs": {
+      "mode": "100644",
+      "blob": "2f137400d87b4c44ce91ed020b160594f3ee653a",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/codex/scripts/independent_slot_review.cjs": {
+      "mode": "100644",
+      "blob": "684be45db3ab4346bf57aa6adb8bd7896f07a6fd",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/self/downloads/teka-agregats-fictifs_rel-2026-S43-v1_GS_cohorte-2026-10_8-semaines.csv": {
+      "mode": "100644",
+      "blob": "a9aa8c8d86ac81a846819d1e108e3f74c53fa9d3",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/self/model-check.json": {
+      "mode": "100644",
+      "blob": "9b5cd308c7d3130b995488a5298936e84b529425",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/self/phase2-regression/qa-results.json": {
+      "mode": "100644",
+      "blob": "df5ebcc3384e88c690bfd801a015c6b44564bc7e",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/self/qa-results.json": {
+      "mode": "100644",
+      "blob": "1d4cd025569490f4d85fcf54aeb7c8f5718a1f6c",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/self/screens/V02-registration_1440x900.png": {
+      "mode": "100644",
+      "blob": "535b96a747d922ecad06dc3dbbe685222c8f6cae",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/self/screens/V02-registration_390x844.png": {
+      "mode": "100644",
+      "blob": "d7d4f2789b07b0d7697839ebc3f7f3011a65e545",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/self/screens/V03-email-verification_1440x900.png": {
+      "mode": "100644",
+      "blob": "94f8f12b2a13638a8f31e65ee439cbc2cc662b4c",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/self/screens/V03-email-verification_390x844.png": {
+      "mode": "100644",
+      "blob": "dfa572e3235bad51e733bd52ad110e5155004e6e",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/self/screens/V04-login-recovery_1440x900.png": {
+      "mode": "100644",
+      "blob": "ab80815cfd93a2b9fd8422c08969ea6dfc7e5ffa",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/self/screens/V04-login-recovery_390x844.png": {
+      "mode": "100644",
+      "blob": "a55d547964d8109447d48998823741a6dcbbba8c",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/self/screens/V05-household-onboarding_1440x900.png": {
+      "mode": "100644",
+      "blob": "7be5e131cbd4055290ecf43791365d98eacf25fd",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/self/screens/V05-household-onboarding_390x844.png": {
+      "mode": "100644",
+      "blob": "ce3a2d36135d06090ea5700f622de1ccf023c89f",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/self/screens/V07-same-level-siblings_1440x900.png": {
+      "mode": "100644",
+      "blob": "e2a5b20de652c23103d75e6bcca5ef3b02979978",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/self/screens/V07-same-level-siblings_390x844.png": {
+      "mode": "100644",
+      "blob": "9babf19f85ce6aca1036f31a82e9ff493c8d0665",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/self/screens/V08-individual-progress_1440x900.png": {
+      "mode": "100644",
+      "blob": "8c58e11186640a99a4128fd2d69d1284b6a419cc",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/self/screens/V08-individual-progress_390x844.png": {
+      "mode": "100644",
+      "blob": "a81aa775b23b0670473192695a6c5f564a020261",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/self/screens/V10-caregiver-invitations_1440x900.png": {
+      "mode": "100644",
+      "blob": "bcfd0bd5397be987c4af5dd9a496e535cc6628f0",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/self/screens/V10-caregiver-invitations_390x844.png": {
+      "mode": "100644",
+      "blob": "1dc21ab333b2e7f1a4f9911e9398247a076de434",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/self/screens/V11-superadmin-dashboard_1440x900.png": {
+      "mode": "100644",
+      "blob": "63c0017d52ae911a8bb72551c25af8634c1f4d87",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/self/screens/V11-superadmin-dashboard_390x844.png": {
+      "mode": "100644",
+      "blob": "6b2590d9e032a65a402e8edaf3c922977192d410",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/self/screens/V12-users-list_1440x900.png": {
+      "mode": "100644",
+      "blob": "b4adbdf725175bc45e7e866debe1ce17d2f3ea4e",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/self/screens/V12-users-list_390x844.png": {
+      "mode": "100644",
+      "blob": "55ff5a01ddb04472f6f7c54a342df41a4a9ac268",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/self/screens/V15-global-analytics_1440x900.png": {
+      "mode": "100644",
+      "blob": "ce44adecf95af72b6617a0a531a56e7460ced78c",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/self/screens/V15-global-analytics_390x844.png": {
+      "mode": "100644",
+      "blob": "fcb8c77156c5532b21012c59fd3580817651088e",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/self/screens/V18-pedagogical-administration_1440x900.png": {
+      "mode": "100644",
+      "blob": "9e12696afe64ad038fb000225bf0f6746309f229",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/self/screens/V18-pedagogical-administration_390x844.png": {
+      "mode": "100644",
+      "blob": "0051eec90986c6db8a983013ab47bfac705d9548",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/self/states/S04-parentB-denied-mila_1440x900.png": {
+      "mode": "100644",
+      "blob": "38ecf886f42e63380ff339e81cc36445a68d0ea0",
+      "stage": 0
+    },
+    "docs/design/evidence/phase2b/self/states/S09-pedagogue-denied-admin_1440x900.png": {
+      "mode": "100644",
+      "blob": "ca4a9903bb180dc5ab27aa69bf215b787730d547",
+      "stage": 0
+    },
+    "docs/design/evidence/self/qa-results.json": {
+      "mode": "100644",
+      "blob": "4cae5cc9d7acde60242028e6d085923687d65573",
+      "stage": 0
+    },
+    "docs/design/evidence/self/screens/A01-dashboard_1440x900.png": {
+      "mode": "100644",
+      "blob": "c06e3dd036424f76ad6a5796af34082fe56bed70",
+      "stage": 0
+    },
+    "docs/design/evidence/self/screens/A01-dashboard_390x844.png": {
+      "mode": "100644",
+      "blob": "66cdfadf92f62478ad5fc855fef377cc8530240c",
+      "stage": 0
+    },
+    "docs/design/evidence/self/screens/A02-profiles_1440x900.png": {
+      "mode": "100644",
+      "blob": "355a2f1d1f661465104d5718e86700c4574710fc",
+      "stage": 0
+    },
+    "docs/design/evidence/self/screens/A02-profiles_390x844.png": {
+      "mode": "100644",
+      "blob": "ac8a4c9a7424618705d8a9e4678719e7d1522bd6",
+      "stage": 0
+    },
+    "docs/design/evidence/self/screens/A03-lesson-overview_1440x900.png": {
+      "mode": "100644",
+      "blob": "46170e80e4f94e0a57b6681f272166d0a8008494",
+      "stage": 0
+    },
+    "docs/design/evidence/self/screens/A03-lesson-overview_390x844.png": {
+      "mode": "100644",
+      "blob": "9d1244fcc60672f3a7039ff9c623180275e95b14",
+      "stage": 0
+    },
+    "docs/design/evidence/self/screens/A04-lesson-active_1440x900.png": {
+      "mode": "100644",
+      "blob": "47a2280fa60c6c2761316930c4c84cad0c1e2b63",
+      "stage": 0
+    },
+    "docs/design/evidence/self/screens/A04-lesson-active_390x844.png": {
+      "mode": "100644",
+      "blob": "cae29e79737fc0bc3de0dcfbc4a8559050b71ba3",
+      "stage": 0
+    },
+    "docs/design/evidence/self/screens/A05-completion-observation_1440x900.png": {
+      "mode": "100644",
+      "blob": "cc892e97be97ec8101bef966eef1cfaf5dc0634e",
+      "stage": 0
+    },
+    "docs/design/evidence/self/screens/A05-completion-observation_390x844.png": {
+      "mode": "100644",
+      "blob": "fb1e90d5f3b16d6f63ad26e172148e4ac2d45c2c",
+      "stage": 0
+    },
+    "docs/design/evidence/self/screens/A06-calendar_1440x900.png": {
+      "mode": "100644",
+      "blob": "3f069f504b6a713b9ae49f4adacbcd9e1e3b51e4",
+      "stage": 0
+    },
+    "docs/design/evidence/self/screens/A06-calendar_390x844.png": {
+      "mode": "100644",
+      "blob": "d512a1a650ec3352d29ffc8cb70058344a387b0a",
+      "stage": 0
+    },
+    "docs/design/evidence/self/screens/A07-annual-programme_1440x900.png": {
+      "mode": "100644",
+      "blob": "7165d9f725af882c458baadbea19831a1bc3861a",
+      "stage": 0
+    },
+    "docs/design/evidence/self/screens/A07-annual-programme_390x844.png": {
+      "mode": "100644",
+      "blob": "b2d1a38b36f16fd6cff6ae0047e37f08148328aa",
+      "stage": 0
+    },
+    "docs/design/evidence/self/screens/A08-competency-progress_1440x900.png": {
+      "mode": "100644",
+      "blob": "957fcbd4803127cc2a55b408b7405eab6f1f1aae",
+      "stage": 0
+    },
+    "docs/design/evidence/self/screens/A08-competency-progress_390x844.png": {
+      "mode": "100644",
+      "blob": "6ab7687054ad1b223e52dec92fa94d13afd34b36",
+      "stage": 0
+    },
+    "docs/design/evidence/self/screens/A09-resource-library_1440x900.png": {
+      "mode": "100644",
+      "blob": "9ab7c31b9c4a4645481ba8cc0e8cb9f1aa5b5a06",
+      "stage": 0
+    },
+    "docs/design/evidence/self/screens/A09-resource-library_390x844.png": {
+      "mode": "100644",
+      "blob": "b5b6b9704b4a0793bdf9ad53837f0b3a3832a33b",
+      "stage": 0
+    },
+    "docs/design/evidence/self/screens/A10-admin-monthly-approval_1440x900.png": {
+      "mode": "100644",
+      "blob": "08b0d45ce83ac4674cd222d44a99e5140a2e7af0",
+      "stage": 0
+    },
+    "docs/design/evidence/self/screens/A10-admin-monthly-approval_390x844.png": {
+      "mode": "100644",
+      "blob": "c95f9e834a351c1eb9f1601c1ab8984fa1b729dd",
+      "stage": 0
+    },
+    "docs/design/evidence/self/screens/A11-a4-printable_1440x900.png": {
+      "mode": "100644",
+      "blob": "df44998e7cc78f0d413f2254cd4a91f303e80c55",
+      "stage": 0
+    },
+    "docs/design/evidence/self/screens/A11-a4-printable_390x844.png": {
+      "mode": "100644",
+      "blob": "88231ca955e4569a1aa11cb01a04fb835fbee763",
+      "stage": 0
+    },
+    "docs/design/evidence/self/screens/B01-dashboard_1440x900.png": {
+      "mode": "100644",
+      "blob": "07c0fa4616214daceab6e2da44ad7d7a754c1d37",
+      "stage": 0
+    },
+    "docs/design/evidence/self/screens/B01-dashboard_390x844.png": {
+      "mode": "100644",
+      "blob": "46dd7fdbf1952c5cd4d37fcde193b712fad81fde",
+      "stage": 0
+    },
+    "docs/design/evidence/self/screens/B02-lesson-overview_1440x900.png": {
+      "mode": "100644",
+      "blob": "f2661ed9fba62c88a0e8dce73cf1933971f087d0",
+      "stage": 0
+    },
+    "docs/design/evidence/self/screens/B02-lesson-overview_390x844.png": {
+      "mode": "100644",
+      "blob": "3e90dba59f2d06f5849dbfe87349fcd13c5c3196",
+      "stage": 0
+    },
+    "docs/design/evidence/self/screens/B03-lesson-active_1440x900.png": {
+      "mode": "100644",
+      "blob": "f03beaeee193d59ab42a3a44dacd7468cbf0aedf",
+      "stage": 0
+    },
+    "docs/design/evidence/self/screens/B03-lesson-active_390x844.png": {
+      "mode": "100644",
+      "blob": "14a160395bd4348b6b9f41dadcb1fdb0a716f9b5",
+      "stage": 0
+    },
+    "docs/pedagogy/ANNUAL_PROGRESSION_2026_2027.md": {
+      "mode": "100644",
+      "blob": "d638a401710bf39cf1b5cf6ebff9f01fc0597e6e",
+      "stage": 0
+    },
+    "docs/pedagogy/CODEX_INDEPENDENT_REVIEW.json": {
+      "mode": "100644",
+      "blob": "e786a93f633f6ed9960b2b5877f109bea319340b",
+      "stage": 0
+    },
+    "docs/pedagogy/CODEX_INDEPENDENT_REVIEW_PROVENANCE.md": {
+      "mode": "100644",
+      "blob": "9f0c5fa50c10033517bdbf34e59d4e4da5e9b6f4",
+      "stage": 0
+    },
+    "docs/pedagogy/COVERAGE_MATRIX_2026_2027.csv": {
+      "mode": "100644",
+      "blob": "f023ef2d292f6b24bef8d08f4a9a035d5ba864d1",
+      "stage": 0
+    },
+    "docs/pedagogy/DAILY_LESSON_SPECIFICATION.md": {
+      "mode": "100644",
+      "blob": "7b9f276bbc53747ee146ffce6b531039285092b1",
+      "stage": 0
+    },
+    "docs/pedagogy/GS_COMPETENCY_FRAMEWORK.md": {
+      "mode": "100644",
+      "blob": "2626e5073e7dd1987f5b5663282268a271943fe0",
+      "stage": 0
+    },
+    "docs/pedagogy/GS_READINESS_BRIDGE.md": {
+      "mode": "100644",
+      "blob": "53ec4ddfa6b41fe17281fcb190b88b37ebeb8dea",
+      "stage": 0
+    },
+    "docs/pedagogy/LANGUAGE_TRANSITION.md": {
+      "mode": "100644",
+      "blob": "e9a2ce74dead0666ebb9e5eca9c52f4e82aa8584",
+      "stage": 0
+    },
+    "docs/pedagogy/LATE_START_CATCH_UP.md": {
+      "mode": "100644",
+      "blob": "6a5ba7173d6166625e8884683af40791daff05ac",
+      "stage": 0
+    },
+    "docs/pedagogy/MONTHLY_APPROVAL_PROTOCOL.md": {
+      "mode": "100644",
+      "blob": "ddfca33341c5f3a62b2c44ffcf63261e64534a33",
+      "stage": 0
+    },
+    "docs/pedagogy/PS_COMPETENCY_FRAMEWORK.md": {
+      "mode": "100644",
+      "blob": "78a549cef5c7fd45b26603d409bcd6f9a2cf7eef",
+      "stage": 0
+    },
+    "docs/pedagogy/QA_EVIDENCE_PHASE1.json": {
+      "mode": "100644",
+      "blob": "bdb36442830bf9e1d1adb81294e9e25ac0d9890c",
+      "stage": 0
+    },
+    "docs/pedagogy/README.md": {
+      "mode": "100644",
+      "blob": "903deea5327e95e37edd429ab4820d7b78c0aae5",
+      "stage": 0
+    },
+    "docs/pedagogy/SOURCES.md": {
+      "mode": "100644",
+      "blob": "51867dd6f0fb8855920f83a792394da7d361dc16",
+      "stage": 0
+    },
+    "docs/pedagogy/SOURCE_OBJECTIVE_INVENTORY.md": {
+      "mode": "100644",
+      "blob": "2f5c35e6804513a30ba0abcfac53582593a6a6c2",
+      "stage": 0
+    },
+    "docs/pedagogy/calendar_2026_2027.csv": {
+      "mode": "100644",
+      "blob": "9577134a08e05c612df41518abcfa915b1f32e3d",
+      "stage": 0
+    },
+    "docs/pedagogy/competencies.json": {
+      "mode": "100644",
+      "blob": "3794bf885030ec4d179e1fcd924700fb1bd2f31c",
+      "stage": 0
+    },
+    "docs/phase3a/DATABASE.md": {
+      "mode": "100644",
+      "blob": "1e302517f169208b51eafe4da0089f8620d4fa56",
+      "stage": 0
+    },
+    "docs/phase3a/DEPENDENCIES.md": {
+      "mode": "100644",
+      "blob": "700125b56b068dfc50a4bc0e4d56095a5c1a82c6",
+      "stage": 0
+    },
+    "docs/phase3a/README.md": {
+      "mode": "100644",
+      "blob": "62583d6063ef4b7a8009398532d9db4a557109c0",
+      "stage": 0
+    },
+    "docs/phase3a/SECURITY.md": {
+      "mode": "100644",
+      "blob": "f5760e26315ebc3bc5f30465bf533260a4dd9fe5",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/MANIFEST.json": {
+      "mode": "100644",
+      "blob": "c75f1633cd5ce98fb4faf292b31436236ee5fcd1",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/README.md": {
+      "mode": "100644",
+      "blob": "a242943e8f484cd43145dae47f8cbe071fa7cae9",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/codex/COPY_MANIFEST.json": {
+      "mode": "100644",
+      "blob": "74820d4b0facd6acabc56e708245307c67e1c30c",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/codex/README.md": {
+      "mode": "100644",
+      "blob": "8dc7a250699c66a53d781e00b678f2f922a0c54d",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/codex/SUPPLEMENTAL_COPY_MANIFEST.json": {
+      "mode": "100644",
+      "blob": "fa5468d180fabb837e65ad015f6292297cdd7b01",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/codex/browser-final/build-after-and-capture-verification.json": {
+      "mode": "100644",
+      "blob": "62965127e257e5ec6b21e196136b5724ed3b8ecd",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/codex/browser-final/build-before.json": {
+      "mode": "100644",
+      "blob": "70cd1820f52621aaba274d1b37b73dd79bafaab7",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/codex/browser-final/household-success-focus-390x844.jpg": {
+      "mode": "100644",
+      "blob": "5f4d19e320a978e34ebbf5a6fa343c9e5aaa262f",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/codex/browser-final/keyboard-skip-link-390x844.jpg": {
+      "mode": "100644",
+      "blob": "924092fb5e420752db597cd04e218ec055ec3ca2",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/codex/browser-final/login-1440x900.jpg": {
+      "mode": "100644",
+      "blob": "ec25e0d4e64b72fbceacd333ccaddbbeff56067f",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/codex/browser-final/login-360x800.jpg": {
+      "mode": "100644",
+      "blob": "95f3ad937eb8684cd8921f99b14fc4dd83cf38b3",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/codex/browser-final/login-390x844.jpg": {
+      "mode": "100644",
+      "blob": "5c2a3acc0f3cbe942b56280d8128e11b1517ffc9",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/codex/browser-final/login-768x1024.jpg": {
+      "mode": "100644",
+      "blob": "8c5f2b303972dd008201213974d328f9c01e4753",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/codex/browser-final/logout-real-429-390x844.jpg": {
+      "mode": "100644",
+      "blob": "e3a9defcce4eadba8d51ceb9b05126c922dc7a7f",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/codex/browser-final/logout-success-390x844.jpg": {
+      "mode": "100644",
+      "blob": "157e9a8512502e8d1be6c5a877462d09e06e569a",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/codex/browser-final/manifest.json": {
+      "mode": "100644",
+      "blob": "0c78dcc9314f73a285ac1ccc89604919617fa412",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/codex/browser-final/parent-1440x900.jpg": {
+      "mode": "100644",
+      "blob": "08da9e4703cf8f06e29ed514e56e07437ac73740",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/codex/browser-final/parent-360x800.jpg": {
+      "mode": "100644",
+      "blob": "364f843f0b85600a17c3e6b67232abae23f99a14",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/codex/browser-final/parent-390x844.jpg": {
+      "mode": "100644",
+      "blob": "ead1f8812bc7736bbcf7aceac674ccbbdede7cc9",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/codex/browser-final/parent-768x1024.jpg": {
+      "mode": "100644",
+      "blob": "13429370411a7d0415a81dbfc83a3b5214676ef5",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/codex/browser-final/parent-denied-admin-390x844.jpg": {
+      "mode": "100644",
+      "blob": "3f7daac6ffa749f27b1369c7605b1d2c2eda1488",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/codex/browser-final/privacy-dialog-390x844.jpg": {
+      "mode": "100644",
+      "blob": "22af5d6b91b2101c0b697dbbde00f4984eeb4b4c",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/codex/browser-final/public-1440x900.jpg": {
+      "mode": "100644",
+      "blob": "34fe95deca2a01da45f047c2e446a96d220c3b54",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/codex/browser-final/public-360x800.jpg": {
+      "mode": "100644",
+      "blob": "e2c11e384c3e1b7bec55418a831efbb72105793a",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/codex/browser-final/public-390x844.jpg": {
+      "mode": "100644",
+      "blob": "d5d3266d40558f8699844798ac532b76d8eeb362",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/codex/browser-final/public-768x1024.jpg": {
+      "mode": "100644",
+      "blob": "ce9860a282d72a30bba1e0dc088ddc911286214e",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/codex/browser-final/registration-1440x900.jpg": {
+      "mode": "100644",
+      "blob": "e6a20fd1a221f0ef3a329125bd39f19db4f4e938",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/codex/browser-final/registration-360x800.jpg": {
+      "mode": "100644",
+      "blob": "76ec1955f087de8157bb50ec70a05a6f8fb9d987",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/codex/browser-final/registration-390x844.jpg": {
+      "mode": "100644",
+      "blob": "0c57a1434049f52373927dee4faf0a6f162a1f89",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/codex/browser-final/registration-768x1024.jpg": {
+      "mode": "100644",
+      "blob": "e6a6974adfc22e7c9d13127773b162836963e7df",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/codex/browser-final/registration-errors-390x844.jpg": {
+      "mode": "100644",
+      "blob": "d9998d898a351356e817fb26c5c0bb8d666be522",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/codex/browser-final/registration-success-focus-390x844.jpg": {
+      "mode": "100644",
+      "blob": "e92f833029798c1b6e99879c0083439e434e3cf6",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/codex/browser-final/reset-invalid-390x844.jpg": {
+      "mode": "100644",
+      "blob": "2b708f9cc9cbc36ac55a98c8efd56e27752f4138",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/codex/browser-final/reset-request-focus-390x844.jpg": {
+      "mode": "100644",
+      "blob": "a428b13fc50f739e8c04db8c0bad864975e09fa1",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/codex/browser-final/verification-confirmed-390x844.jpg": {
+      "mode": "100644",
+      "blob": "45b4734fceeac4592811925d055cbe25bcd623ed",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/codex/final/codex-account-state-corrected.json": {
+      "mode": "100644",
+      "blob": "bbf25f7759293768d5cdb062fa2eb47284db0872",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/codex/final/codex-browser-final-review.json": {
+      "mode": "100644",
+      "blob": "1df8aa2acc65d5114c6b781a0e42620226fa2760",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/codex/final/codex-core-corrections-final.json": {
+      "mode": "100644",
+      "blob": "705ce6f56c908d12cf01244c0248e7b66eed24b4",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/codex/final/codex-implementation-index-review.json": {
+      "mode": "100644",
+      "blob": "4f1217e595f22224ff641078711f7257b54509af",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/codex/final/codex-independent-suite.json": {
+      "mode": "100644",
+      "blob": "7d745c415117e482f9538a6fd4021e9c37187192",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/codex/final/codex-interim-findings.json": {
+      "mode": "100644",
+      "blob": "0fecda734fe96a70ec31cad6687b86185e9ddfea",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/codex/final/codex-live-flows-corrected.json": {
+      "mode": "100644",
+      "blob": "fadc5ed6020efe2de287e415a53a512c84e7e2d4",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/codex/final/codex-local-review.json": {
+      "mode": "100644",
+      "blob": "76374909ffc4f657a3d7287a8f9164cfbacedff5",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/codex/final/codex-packaging-copy-review.json": {
+      "mode": "100644",
+      "blob": "42b034559c025de34b073595254ab867bee85e4e",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/codex/final/codex-pedagogy-final-receipt.json": {
+      "mode": "100644",
+      "blob": "d9d13e2a0c2d7b7c351c04b6eb9858cb3e97e51f",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/codex/final/codex-pedagogy-final.log": {
+      "mode": "100644",
+      "blob": "439f09657d6f985fdd25ea260c8aa6d533bec3dd",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/codex/final/codex-preservation-final.json": {
+      "mode": "100644",
+      "blob": "136d50260d8fb4ea15c8323808fa8a3cc526e3a4",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/codex/final/codex-private-cache-and-prefetch.json": {
+      "mode": "100644",
+      "blob": "75abfac1bc08ccd085400bf49bb7919a24218deb",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/codex/final/codex-private-cache-before-canonical-follow.json": {
+      "mode": "100644",
+      "blob": "3b223c4464c87f50d082ee894e963d9db92eb3db",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/codex/final/codex-remote-ci-review.json": {
+      "mode": "100644",
+      "blob": "405bafd26b5476afe23e2b7d7923bb0626e4cae4",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/codex/final/codex-runtime-inventory-corrected.json": {
+      "mode": "100644",
+      "blob": "31c9c3d3ef622c944d71fc66751be285b4d46e3b",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/codex/final/codex-signout-rate-real.json": {
+      "mode": "100644",
+      "blob": "b1fa6a1f51cef2e55e5487f27a3548d0d921e364",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/codex/final/github-run-40258019495.json": {
+      "mode": "100644",
+      "blob": "167f8f87a0b57acdcfb808c45c313df2b7f0432e",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/codex/interim/codex-account-state-initial.json": {
+      "mode": "100644",
+      "blob": "9c963f538b7c07598686fdf0ad053e3fd5cbe9a0",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/codex/interim/codex-actions-pins.json": {
+      "mode": "100644",
+      "blob": "23152f616ee3c1368d91643ca30864aced8dd571",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/codex/interim/codex-baseline-review.json": {
+      "mode": "100644",
+      "blob": "5c95376ca352721be6674af96d612ee4d25e681f",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/codex/interim/codex-browser-journey-initial.json": {
+      "mode": "100644",
+      "blob": "d7fb3ee678c439f2d94a731893bffdfa6c5e06d5",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/codex/interim/codex-clean-install.json": {
+      "mode": "100644",
+      "blob": "508d25c991b5f8bcd4a9abefd6c4b6569d2abde2",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/codex/interim/codex-http-negative-initial.json": {
+      "mode": "100644",
+      "blob": "63bcc8dabac1b98436285b067c9282829c030a92",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/codex/interim/codex-live-flows-before-uuid-correction.json": {
+      "mode": "100644",
+      "blob": "bbf93b4aa0e6e2f4f6d11ff223ea59b6ece40b0f",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/codex/interim/codex-live-flows-initial-assessment.json": {
+      "mode": "100644",
+      "blob": "0f97c3b679039f7f3f23532520634c38c689e0a8",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/codex/interim/codex-live-flows-initial.json": {
+      "mode": "100644",
+      "blob": "7c1a8c3e565ac64075cb782355ca032e78340b57",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/codex/interim/codex-media-reuse.json": {
+      "mode": "100644",
+      "blob": "9fb2a6791cca471a02f0e2eaf8cb7e350b9d4054",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/codex/interim/codex-migration-hashes-initial.json": {
+      "mode": "100644",
+      "blob": "f4077fe62974718d0e211cbae9510b50be52dd10",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/codex/interim/codex-review-questions.json": {
+      "mode": "100644",
+      "blob": "56274823c7f12eb447b853e627ee1310ce27a4c2",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/codex/interim/codex-runtime-boundaries-initial.json": {
+      "mode": "100644",
+      "blob": "18bba4fecdbdf3855efd2bc571b424cbcbd3c78f",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/codex/interim/codex-staged-secret-review.json": {
+      "mode": "100644",
+      "blob": "9214c9e953c4e0899e3474db93a4fae907eabe6e",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/codex/test-runs/codex-audit-all.json": {
+      "mode": "100644",
+      "blob": "26c9c08388b15ee2dc259b1c3277b0a658e60e3a",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/codex/test-runs/codex-audit-production.json": {
+      "mode": "100644",
+      "blob": "26c9c08388b15ee2dc259b1c3277b0a658e60e3a",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/codex/test-runs/codex-e2e-results.json": {
+      "mode": "100644",
+      "blob": "db1caca5446a43a63d656e461c2643735e3dd77c",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/codex/test-runs/codex-integration-results.json": {
+      "mode": "100644",
+      "blob": "2033c090a2a1358468f175a7b9f1b02cdcccbaee",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/codex/test-runs/codex-unit-results.json": {
+      "mode": "100644",
+      "blob": "f8945d286a595baede919883e46f8bc42b6e018b",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/dependencies/claude-dependency-recheck.json": {
+      "mode": "100644",
+      "blob": "90c1780eeb624bb8346561229a886ac5faa1ea4f",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/dependencies/codex-dependency-research.json": {
+      "mode": "100644",
+      "blob": "ba69fbdc401bcc90f0165706e650b85dc26e6411",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/dependencies/typescript-choices.json": {
+      "mode": "100644",
+      "blob": "bd91bceb1cd98f74868ec3d85782a3fd9e87e252",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/results/e2e-results.json": {
+      "mode": "100644",
+      "blob": "373887ab138ba5ededc49cb6d7a06b822efc8540",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/results/npm-audit-all.json": {
+      "mode": "100644",
+      "blob": "2d163137e0a08e0308e1930576aba5b3ea76dfcd",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/results/npm-audit-prod.json": {
+      "mode": "100644",
+      "blob": "2d163137e0a08e0308e1930576aba5b3ea76dfcd",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/results/visual-a11y-results.json": {
+      "mode": "100644",
+      "blob": "94155706d5ead2f957d7f330da226831eae5d597",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/results/vitest-integration.json": {
+      "mode": "100644",
+      "blob": "83b02992e1fed11f3bd94bd3daa764e8d2a2d18b",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/results/vitest-unit.json": {
+      "mode": "100644",
+      "blob": "cf06010eb3818a85f1469047ef5f411d5417f335",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/screens/forgot-loading_390x844.png": {
+      "mode": "100644",
+      "blob": "b8db19b7e9c59c1fe653a75fbac2754d8d233bce",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/screens/onboarding_1440x900.png": {
+      "mode": "100644",
+      "blob": "1b59bc193a78ab9b947fa4b58bf4525db69ef106",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/screens/onboarding_390x844.png": {
+      "mode": "100644",
+      "blob": "cfe0fc137153b83478874089809cbe60bdc10eb9",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/screens/parent-account_390x844.png": {
+      "mode": "100644",
+      "blob": "1ae0e26e897114ed4ec7fa1268774b47bc0279fa",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/screens/parent-household_1440x900.png": {
+      "mode": "100644",
+      "blob": "316b07bbe6662cf4bc0cf1f566a7833e6f6cb086",
+      "stage": 0
+    },
+    "docs/phase3a/evidence/screens/privacy-draft_390x844.png": {
+      "mode": "100644",
+      "blob": "264fa0dc930f20cf8e537ee824685cb7a4091ee6",
+      "stage": 0
+    },
+    "docs/phase3b/API.md": {
+      "mode": "100644",
+      "blob": "a9d6eed4d265134ffaafbe6b7a3b3cbe0ff66e43",
+      "stage": 0
+    },
+    "docs/phase3b/BETTER_AUTH_2FA_REVIEW.md": {
+      "mode": "100644",
+      "blob": "2ffdbaa2d336e6dbb2cfeea465046f9763bf4f95",
+      "stage": 0
+    },
+    "docs/phase3b/CURRENT_BATCH.md": {
+      "mode": "100644",
+      "blob": "df513082298502dfa32b05ef8d90c3978b68ea3a",
+      "stage": 0
+    },
+    "docs/phase3b/DATABASE.md": {
+      "mode": "100644",
+      "blob": "685ac03d576c37941bb4f28d581145b048400906",
+      "stage": 0
+    },
+    "docs/phase3b/IMPLEMENTATION_PLAN.md": {
+      "mode": "100644",
+      "blob": "7147ce1c38d67051ce18f7de740e10fa69976857",
+      "stage": 0
+    },
+    "docs/phase3b/README.md": {
+      "mode": "100644",
+      "blob": "2604e0cc491e4ddaabaa770203ff12dc99815f8a",
+      "stage": 0
+    },
+    "docs/phase3b/SECURITY.md": {
+      "mode": "100644",
+      "blob": "effb0fee3829c172120f39199e6bbee8bf5f37c6",
+      "stage": 0
+    },
+    "docs/phase3b/evidence/COPY_MANIFEST.json": {
+      "mode": "100644",
+      "blob": "a7e8cebad32ad532d0fd7938660dee24f2f2e452",
+      "stage": 0
+    },
+    "docs/phase3b/evidence/INDEX.md": {
+      "mode": "100644",
+      "blob": "a3ed47737e0d2174f23e0c522521b926c46e36f2",
+      "stage": 0
+    },
+    "docs/phase3b/evidence/claude/batch2-fix-04-source-digest.json": {
+      "mode": "100644",
+      "blob": "4a2b849c4dd45e36cb432d20951c61ca080e2b99",
+      "stage": 0
+    },
+    "docs/phase3b/evidence/codex/batch1/codex-batch1-final-review.json": {
+      "mode": "100644",
+      "blob": "b90c7edb8044be7842560140eb4c8068ba57815d",
+      "stage": 0
+    },
+    "docs/phase3b/evidence/codex/batch1/codex-independent-suite.json": {
+      "mode": "100644",
+      "blob": "b20703dd3c742340e1c77debe7c1495a5ed5aeb0",
+      "stage": 0
+    },
+    "docs/phase3b/evidence/codex/batch1/codex-mutation-revocation-fixed-probe.json": {
+      "mode": "100644",
+      "blob": "7366d9d82707d78f403cfc94ce1d287fe6804112",
+      "stage": 0
+    },
+    "docs/phase3b/evidence/codex/batch1/codex-mutation-revocation-probe.json": {
+      "mode": "100644",
+      "blob": "5cd6e9db5f947acd1d0b75d1996788092006c59c",
+      "stage": 0
+    },
+    "docs/phase3b/evidence/codex/batch2/codex-batch2-browser-review.json": {
+      "mode": "100644",
+      "blob": "7df0af88a193e1e30dbad189cc547cbcc7c766fb",
+      "stage": 0
+    },
+    "docs/phase3b/evidence/codex/batch2/codex-batch2-core-http-probe.json": {
+      "mode": "100644",
+      "blob": "6a75af8bcdb459fb66441d3c6470dba76d338f38",
+      "stage": 0
+    },
+    "docs/phase3b/evidence/codex/batch2/codex-batch2-db-catalog-and-migrations.json": {
+      "mode": "100644",
+      "blob": "39b7faf5bbc520c4da2542404bf2f4f9e9d2acaf",
+      "stage": 0
+    },
+    "docs/phase3b/evidence/codex/batch2/codex-batch2-edge-http-probe.json": {
+      "mode": "100644",
+      "blob": "f2bb30027049cbd6b8811bb3f0b6b89a62058228",
+      "stage": 0
+    },
+    "docs/phase3b/evidence/codex/batch2/codex-batch2-final-preservation.json": {
+      "mode": "100644",
+      "blob": "78d554ace318c89fa6b027bea6c7e8f4cdf62d99",
+      "stage": 0
+    },
+    "docs/phase3b/evidence/codex/batch2/codex-batch2-final-review.json": {
+      "mode": "100644",
+      "blob": "d6bb87246a020130dd0401c0dfe0bf16186440a9",
+      "stage": 0
+    },
+    "docs/phase3b/evidence/codex/batch2/codex-batch2-pedagogy-check.json": {
+      "mode": "100644",
+      "blob": "32f2d34ced3bb430111ee0305a906c319b238dd0",
+      "stage": 0
+    },
+    "docs/phase3b/evidence/codex/batch2/codex-batch2-runtime-hardening.json": {
+      "mode": "100644",
+      "blob": "2ef0d2ac071998ffbaa8b2aa35bc810b4ac854eb",
+      "stage": 0
+    },
+    "docs/phase3b/evidence/codex/batch2/codex-children-a11y-results.json": {
+      "mode": "100644",
+      "blob": "d40a94bcf2ab91bbff7c9994128c159daef16cf8",
+      "stage": 0
+    },
+    "docs/phase3b/evidence/codex/batch2/codex-client-protocol-fixed-probe.json": {
+      "mode": "100644",
+      "blob": "1d727a21aac7edc95f2acea275f140889db0e5cc",
+      "stage": 0
+    },
+    "docs/phase3b/evidence/codex/batch2/codex-client-protocol-probe.json": {
+      "mode": "100644",
+      "blob": "71204266f90c7625b1134116362364468320df4c",
+      "stage": 0
+    },
+    "docs/phase3b/evidence/codex/batch2/codex-client-protocol-shape204-probe.json": {
+      "mode": "100644",
+      "blob": "2952265fc15c7766a73b8e88eb3c1e79d2c60c86",
+      "stage": 0
+    },
+    "docs/phase3b/evidence/codex/batch2/codex-independent-suite.json": {
+      "mode": "100644",
+      "blob": "61c4b7528bbbf73b538c1f1060ff7b9a89aac259",
+      "stage": 0
+    },
+    "docs/phase3b/evidence/codex/batch2/codex-invitations-a11y-results.json": {
+      "mode": "100644",
+      "blob": "fdee249ad24773489d187823a651806f0be17343",
+      "stage": 0
+    },
+    "docs/phase3b/evidence/codex/batch2/codex-visual-a11y-results.json": {
+      "mode": "100644",
+      "blob": "94155706d5ead2f957d7f330da226831eae5d597",
+      "stage": 0
+    },
+    "docs/phase3b/evidence/codex/batch2/codex-wrapper-pool-probe.json": {
+      "mode": "100644",
+      "blob": "7cce719f7dc9fef1ea0bd8afb2742aa938e579c8",
+      "stage": 0
+    },
+    "docs/phase3b/evidence/codex/screenshots/confirmation-centered-1440.png": {
+      "mode": "100644",
+      "blob": "0c6e98822745267777db1733c6bb26d896b8aa65",
+      "stage": 0
+    },
+    "docs/phase3b/evidence/codex/screenshots/confirmation-centered-360.png": {
+      "mode": "100644",
+      "blob": "8e9a54a86a16c46ba4767a595e37e456ffc55c2f",
+      "stage": 0
+    },
+    "docs/phase3b/evidence/codex/screenshots/confirmation-centered-390.png": {
+      "mode": "100644",
+      "blob": "58dd42eb22be4508a308a25e5e1422c7b26a7ee3",
+      "stage": 0
+    },
+    "docs/phase3b/evidence/codex/screenshots/confirmation-centered-768.png": {
+      "mode": "100644",
+      "blob": "a94aa25baceb440958ced249d4b2b38523b7dba9",
+      "stage": 0
+    },
+    "docs/phase3b/evidence/codex/screenshots/dialog-geometry.json": {
+      "mode": "100644",
+      "blob": "40ade106616d534071e6dc8a4547d3d1b7e25914",
+      "stage": 0
+    },
+    "docs/phase3b/evidence/codex/screenshots/grants-dialog-1440.png": {
+      "mode": "100644",
+      "blob": "b9a39cd6179c9d8a8ca24b5e6b13b4d17533de2f",
+      "stage": 0
+    },
+    "docs/phase3b/evidence/codex/screenshots/grants-dialog-360.png": {
+      "mode": "100644",
+      "blob": "0a6c8457465139bda597346ef60e85653986e040",
+      "stage": 0
+    },
+    "docs/phase3b/evidence/codex/screenshots/grants-dialog-390.png": {
+      "mode": "100644",
+      "blob": "432f3136761454f5f3a7a19d9e20e741c8e97ec7",
+      "stage": 0
+    },
+    "docs/phase3b/evidence/codex/screenshots/grants-dialog-768.png": {
+      "mode": "100644",
+      "blob": "1f6bf59c77e2af46dcc42a0b7fc81de9e00729f6",
+      "stage": 0
+    },
+    "docs/phase3b/evidence/codex/screenshots/household-caregiver-1440.png": {
+      "mode": "100644",
+      "blob": "0666d881dfd54fc597a4524cbfd1892858212c0a",
+      "stage": 0
+    },
+    "docs/phase3b/evidence/codex/screenshots/household-caregiver-360.png": {
+      "mode": "100644",
+      "blob": "22d635ed17b8764b6637b5ac6b2047e9c7e3ec10",
+      "stage": 0
+    },
+    "docs/phase3b/evidence/codex/screenshots/household-caregiver-390.png": {
+      "mode": "100644",
+      "blob": "a9e15971fad3cb12b57db72f428322b1ea49c5b9",
+      "stage": 0
+    },
+    "docs/phase3b/evidence/codex/screenshots/household-caregiver-768.png": {
+      "mode": "100644",
+      "blob": "9994521b16b557e150c149d9e2009e4378011074",
+      "stage": 0
+    },
+    "docs/phase3b/evidence/codex/screenshots/household-owner-1440.png": {
+      "mode": "100644",
+      "blob": "e1dfb34e2160ca9c4dc6165a478a1ea9d3bba07c",
+      "stage": 0
+    },
+    "docs/phase3b/evidence/codex/screenshots/household-owner-360.png": {
+      "mode": "100644",
+      "blob": "5f665184a9db9048843ab81a44271b776ed3031d",
+      "stage": 0
+    },
+    "docs/phase3b/evidence/codex/screenshots/household-owner-390.png": {
+      "mode": "100644",
+      "blob": "d98e41679ad0ec1a564d2889ab5bd4be2c7e3582",
+      "stage": 0
+    },
+    "docs/phase3b/evidence/codex/screenshots/household-owner-768.png": {
+      "mode": "100644",
+      "blob": "3d29bb3db591dfce0ffb40642b2dd71bb1503464",
+      "stage": 0
+    },
+    "docs/phase3b/evidence/codex/screenshots/invitation-validation-field-focus-390.png": {
+      "mode": "100644",
+      "blob": "113a94ee6940bc53f6bb6cb0dc2ebb499b84ad50",
+      "stage": 0
+    },
+    "docs/phase3b/evidence/codex/screenshots/manifest.json": {
+      "mode": "100644",
+      "blob": "b0dd65a998d57bb44fa1939a8e236beb546e1999",
+      "stage": 0
+    },
+    "docs/preservation/BASELINE_PRESERVATION.md": {
+      "mode": "100644",
+      "blob": "d01c95348fff07d722a86d99991dd5860c605932",
+      "stage": 0
+    },
+    "docs/preservation/PHASE2_2B_ACCEPTED_BASELINE.md": {
+      "mode": "100644",
+      "blob": "91c5b84bf9b6d6f1ebda8ce06502d4702e15ea01",
+      "stage": 0
+    },
+    "docs/preservation/phase2-2b-evidence-selection.json": {
+      "mode": "100644",
+      "blob": "7388ac6bbf20292dd86b905e35a02ceb043172c7",
+      "stage": 0
+    },
+    "drizzle.config.ts": {
+      "mode": "100644",
+      "blob": "01321ed362360fe0b9fe93d19453e5e6f2b2eac3",
+      "stage": 0
+    },
+    "eslint.config.mjs": {
+      "mode": "100644",
+      "blob": "50f35349be0898c381e74fa1b700df40a8ef0823",
+      "stage": 0
+    },
+    "next.config.ts": {
+      "mode": "100644",
+      "blob": "0af440e057cdc0c34999df751e3904a050a121e6",
+      "stage": 0
+    },
+    "package-lock.json": {
+      "mode": "100644",
+      "blob": "01a7258a6fd4d82cb698c372f8d8a47fa4dc9f33",
+      "stage": 0
+    },
+    "package.json": {
+      "mode": "100644",
+      "blob": "9c69b0857391f8972c98d891bee3a7f94d40f393",
+      "stage": 0
+    },
+    "playwright.config.ts": {
+      "mode": "100644",
+      "blob": "3b7640ececc48f11f41e8441bb061d7fa03b6cfe",
+      "stage": 0
+    },
+    "postcss.config.mjs": {
+      "mode": "100644",
+      "blob": "61e36849cf7cfa9f1f71b4a3964a4953e3e243d3",
+      "stage": 0
+    },
+    "prototypes/phase2/a/app.css": {
+      "mode": "100644",
+      "blob": "6359bcde3a93251dc1101f0537a28fc4e07e2374",
+      "stage": 0
+    },
+    "prototypes/phase2/a/app.js": {
+      "mode": "100644",
+      "blob": "fba61661c24a4495d6b9b33e697f05d099348a6d",
+      "stage": 0
+    },
+    "prototypes/phase2/a/index.html": {
+      "mode": "100644",
+      "blob": "347909a4a5300e2ded480de656014abccde719ba",
+      "stage": 0
+    },
+    "prototypes/phase2/a/tokens.css": {
+      "mode": "100644",
+      "blob": "3645134b490eb4701adb8c8f52159aaec1819edf",
+      "stage": 0
+    },
+    "prototypes/phase2/assets/manifest.json": {
+      "mode": "100644",
+      "blob": "c3f87bb743a5a04c5384296b6414cf3ed1bb82d3",
+      "stage": 0
+    },
+    "prototypes/phase2/assets/source/family-play.png": {
+      "mode": "100644",
+      "blob": "3a2b31c7fb827f6e66641cbd2a934ad124711d45",
+      "stage": 0
+    },
+    "prototypes/phase2/assets/source/seedling-care.png": {
+      "mode": "100644",
+      "blob": "dc21804bd5e22dabcb7f515e4ba93f3bf7ca7a43",
+      "stage": 0
+    },
+    "prototypes/phase2/assets/source/three-cubes.png": {
+      "mode": "100644",
+      "blob": "6415a6e105d014e66758efd7fefba2344c24971f",
+      "stage": 0
+    },
+    "prototypes/phase2/assets/web/family-play-1200.webp": {
+      "mode": "100644",
+      "blob": "7fab6d6e0e93a2be3e0a8a48c256493777d32e0a",
+      "stage": 0
+    },
+    "prototypes/phase2/assets/web/family-play-480.webp": {
+      "mode": "100644",
+      "blob": "cd512de1c0e86994eafd975052fd1fcaeb35c733",
+      "stage": 0
+    },
+    "prototypes/phase2/assets/web/family-play-800.webp": {
+      "mode": "100644",
+      "blob": "acd7acba876137a43bdbb87615223e4680ca7729",
+      "stage": 0
+    },
+    "prototypes/phase2/assets/web/seedling-care-320.webp": {
+      "mode": "100644",
+      "blob": "236fab9ca23dd3b52c8115fde52f465b84b396e1",
+      "stage": 0
+    },
+    "prototypes/phase2/assets/web/seedling-care-640.webp": {
+      "mode": "100644",
+      "blob": "34f064aebbd34813436383e7f9679d29b6ae45f9",
+      "stage": 0
+    },
+    "prototypes/phase2/assets/web/seedling-care-960.webp": {
+      "mode": "100644",
+      "blob": "72c905c47ec04d6caa0a737870e7819c7ad688bf",
+      "stage": 0
+    },
+    "prototypes/phase2/assets/web/three-cubes-320.webp": {
+      "mode": "100644",
+      "blob": "6a767a79a438c02bdf47438cb6aac453a8317e4c",
+      "stage": 0
+    },
+    "prototypes/phase2/assets/web/three-cubes-640.webp": {
+      "mode": "100644",
+      "blob": "199e4bf41c508ae9e69c4113378a624ff98ac7b0",
+      "stage": 0
+    },
+    "prototypes/phase2/assets/web/three-cubes-960.webp": {
+      "mode": "100644",
+      "blob": "adb8301d26a7cd51b35973e29382b112a46a5bdf",
+      "stage": 0
+    },
+    "prototypes/phase2/b/app.css": {
+      "mode": "100644",
+      "blob": "430a59d2750a1c6f538f91d074e6d20c078ada91",
+      "stage": 0
+    },
+    "prototypes/phase2/b/app.js": {
+      "mode": "100644",
+      "blob": "2a0079220bbd9587ffc1b711f26b0b84c42016e9",
+      "stage": 0
+    },
+    "prototypes/phase2/b/index.html": {
+      "mode": "100644",
+      "blob": "fd552bd20d92a765dd9406e85ecfc05cc1636cc4",
+      "stage": 0
+    },
+    "prototypes/phase2/b/tokens.css": {
+      "mode": "100644",
+      "blob": "1a43bdbf2e309fca75551eaac37f4b2024edaf88",
+      "stage": 0
+    },
+    "prototypes/phase2/index.html": {
+      "mode": "100644",
+      "blob": "98fad7eff74e8c3a12dfd2efb332db7bb10147cd",
+      "stage": 0
+    },
+    "prototypes/phase2/shared/data/calendar.js": {
+      "mode": "100644",
+      "blob": "bd4b29c69c66b43ac1ed313aa9aa11f6a4b2ad23",
+      "stage": 0
+    },
+    "prototypes/phase2/shared/data/demo.js": {
+      "mode": "100644",
+      "blob": "9ae9beb3d2e0ac0f81845f5abf958e0a47087b7f",
+      "stage": 0
+    },
+    "prototypes/phase2/shared/data/media.js": {
+      "mode": "100644",
+      "blob": "ad73952afba79dec3c7937ce660e74c4bc1eb23c",
+      "stage": 0
+    },
+    "prototypes/phase2/shared/data/programme.js": {
+      "mode": "100644",
+      "blob": "95cefdea58189d4156f5108cdb951d3ab9f03472",
+      "stage": 0
+    },
+    "prototypes/phase2/shared/icons.js": {
+      "mode": "100644",
+      "blob": "c43757af89b4363489bc59798aa8fe327ee2e530",
+      "stage": 0
+    },
+    "prototypes/phase2b/admin/app.js": {
+      "mode": "100644",
+      "blob": "aef63297e25989ec07ec08635c6d2dd0df9b8def",
+      "stage": 0
+    },
+    "prototypes/phase2b/admin/index.html": {
+      "mode": "100644",
+      "blob": "d92124065930b853b10f599b1c95c0bfa7ba8bb9",
+      "stage": 0
+    },
+    "prototypes/phase2b/famille/app.js": {
+      "mode": "100644",
+      "blob": "7b97e8d22e6c7fa2686d5cb1ee23d6681518fb72",
+      "stage": 0
+    },
+    "prototypes/phase2b/famille/index.html": {
+      "mode": "100644",
+      "blob": "2c3990e78062d0aeda70466aa4892c5b376a5a27",
+      "stage": 0
+    },
+    "prototypes/phase2b/index.html": {
+      "mode": "100644",
+      "blob": "221f78d3a37249516820cba60595d9c4aa86cf50",
+      "stage": 0
+    },
+    "prototypes/phase2b/pedagogie/app.js": {
+      "mode": "100644",
+      "blob": "3d53033bee7399756585a3117a69d4f12755722a",
+      "stage": 0
+    },
+    "prototypes/phase2b/pedagogie/index.html": {
+      "mode": "100644",
+      "blob": "eb8736585b5f5b269d0d3875f76e07929cff07b3",
+      "stage": 0
+    },
+    "prototypes/phase2b/shared/core.js": {
+      "mode": "100644",
+      "blob": "d0da8a030de90e81e8a1881cb34f83ccb4f6d8ba",
+      "stage": 0
+    },
+    "prototypes/phase2b/shared/fixtures.js": {
+      "mode": "100644",
+      "blob": "eaddc0092df398da6c1473069a5286f0e7fe6faa",
+      "stage": 0
+    },
+    "prototypes/phase2b/shared/hub.js": {
+      "mode": "100644",
+      "blob": "652a9d1709bb7225d831fdbcba8f3189f66fd6df",
+      "stage": 0
+    },
+    "prototypes/phase2b/shared/icons-2b.js": {
+      "mode": "100644",
+      "blob": "baba338707b573d810aff406209673ec8c62aef6",
+      "stage": 0
+    },
+    "prototypes/phase2b/shared/model.js": {
+      "mode": "100644",
+      "blob": "0668902767be31f70c4b323c7c813363abbed1ae",
+      "stage": 0
+    },
+    "prototypes/phase2b/shared/phase2b.css": {
+      "mode": "100644",
+      "blob": "5cbba26fc9420eb2994d66529ce318a437cb5ba8",
+      "stage": 0
+    },
+    "public/media/family-play-1200.webp": {
+      "mode": "100644",
+      "blob": "7fab6d6e0e93a2be3e0a8a48c256493777d32e0a",
+      "stage": 0
+    },
+    "public/media/family-play-480.webp": {
+      "mode": "100644",
+      "blob": "cd512de1c0e86994eafd975052fd1fcaeb35c733",
+      "stage": 0
+    },
+    "public/media/family-play-800.webp": {
+      "mode": "100644",
+      "blob": "acd7acba876137a43bdbb87615223e4680ca7729",
+      "stage": 0
+    },
+    "scripts/db/bootstrap.ts": {
+      "mode": "100644",
+      "blob": "016d12987ddbccf7ef00e93ea53b71ccbf3a96e8",
+      "stage": 0
+    },
+    "scripts/db/migrate-lib.ts": {
+      "mode": "100644",
+      "blob": "bd182b6d0037370e50f009df0fe8f2eb58313509",
+      "stage": 0
+    },
+    "scripts/db/migrate.ts": {
+      "mode": "100644",
+      "blob": "0fddfbc848d727e45af64d57bdb341c5cd845fd9",
+      "stage": 0
+    },
+    "scripts/db/roles.ts": {
+      "mode": "100644",
+      "blob": "8277f91258862a750ce4e99f9d39cd55ef33a7c1",
+      "stage": 0
+    },
+    "scripts/e2e/privacy-gate.ts": {
+      "mode": "100644",
+      "blob": "f077ac920435b683ebc3925c5de0eff7d3e5ca60",
+      "stage": 0
+    },
+    "scripts/e2e/redaction.ts": {
+      "mode": "100644",
+      "blob": "d262f7fe5d4b7ca1442623a98082e8651e016c28",
+      "stage": 0
+    },
+    "scripts/e2e/run.ts": {
+      "mode": "100644",
+      "blob": "f4cb6cf0bd2fc406c9c97169c9ebcee41fde23f1",
+      "stage": 0
+    },
+    "scripts/operator/authorize-mfa-lib.ts": {
+      "mode": "100644",
+      "blob": "458e6e31b1ec51f765d672bc93fcc794306a3860",
+      "stage": 0
+    },
+    "scripts/operator/authorize-mfa-replacement.ts": {
+      "mode": "100644",
+      "blob": "6783a31167dcf972521674a2930a171026e7957f",
+      "stage": 0
+    },
+    "scripts/operator/provision-lib.ts": {
+      "mode": "100644",
+      "blob": "57af04b306d052f434f678d306de429777337f63",
+      "stage": 0
+    },
+    "scripts/operator/provision-staff.ts": {
+      "mode": "100644",
+      "blob": "cd65877f8fc4a64134aa59db39119e1c9829e341",
+      "stage": 0
+    },
+    "scripts/setup-env.mjs": {
+      "mode": "100644",
+      "blob": "2b5ca1a476001e041fed2232f15d5e7b477207d7",
+      "stage": 0
+    },
+    "scripts/test/integration-privacy-gate.ts": {
+      "mode": "100644",
+      "blob": "8aa2318c9c4d1c44318bb58d5f7909c83f7fd5aa",
+      "stage": 0
+    },
+    "scripts/test/run-redacted.ts": {
+      "mode": "100644",
+      "blob": "d1d294c048db3edc34db21ecbe9f10e8b3a565e4",
+      "stage": 0
+    },
+    "src/app/(public)/conditions/page.tsx": {
+      "mode": "100644",
+      "blob": "0bf0fc1ec71a5132e9a107ffe3301fc84e465f3e",
+      "stage": 0
+    },
+    "src/app/(public)/confidentialite/page.tsx": {
+      "mode": "100644",
+      "blob": "e2ac1ac183dc67dfcbeaff7937910478e74557b9",
+      "stage": 0
+    },
+    "src/app/(public)/connexion/deux-etapes/page.tsx": {
+      "mode": "100644",
+      "blob": "1a6181bc1aeb59fae00eb307c064e4115a7382e8",
+      "stage": 0
+    },
+    "src/app/(public)/connexion/page.tsx": {
+      "mode": "100644",
+      "blob": "76eb66f0f6926129188cebdbcd22ccb134331852",
+      "stage": 0
+    },
+    "src/app/(public)/inscription/page.tsx": {
+      "mode": "100644",
+      "blob": "351f28e1b0625f967bc20cd5cdd17593ffd78402",
+      "stage": 0
+    },
+    "src/app/(public)/invitation/ouvrir/page.tsx": {
+      "mode": "100644",
+      "blob": "d3c43d03a92e7b885be871875631fe700f891de1",
+      "stage": 0
+    },
+    "src/app/(public)/invitation/page.tsx": {
+      "mode": "100644",
+      "blob": "8cfbeb0198fc0c8daf63ef8433c6966976fd8f38",
+      "stage": 0
+    },
+    "src/app/(public)/layout.tsx": {
+      "mode": "100644",
+      "blob": "5f38f483423e23735763e75c765f95c32702d3a4",
+      "stage": 0
+    },
+    "src/app/(public)/mot-de-passe-oublie/page.tsx": {
+      "mode": "100644",
+      "blob": "52e998f921a1aad2fd321628a8191584852613de",
+      "stage": 0
+    },
+    "src/app/(public)/page.tsx": {
+      "mode": "100644",
+      "blob": "ce5b174aa14855a743933b6263244a74e8eb9959",
+      "stage": 0
+    },
+    "src/app/(public)/reinitialisation/page.tsx": {
+      "mode": "100644",
+      "blob": "08adbba2fd4d8b8f8355e139afe760c5d2b472ee",
+      "stage": 0
+    },
+    "src/app/(public)/verification/page.tsx": {
+      "mode": "100644",
+      "blob": "1ea48f15b1b8abbd3cfe0448d1123f68841ce377",
+      "stage": 0
+    },
+    "src/app/admin/[[...path]]/page.tsx": {
+      "mode": "100644",
+      "blob": "392afbb4203c4942478b9492dfa8716970b940d5",
+      "stage": 0
+    },
+    "src/app/api/v1/[...unknown]/route.ts": {
+      "mode": "100644",
+      "blob": "c9f00c6b42a979bdf7f15c2020a7928661094445",
+      "stage": 0
+    },
+    "src/app/api/v1/account/mfa/recovery-codes/route.ts": {
+      "mode": "100644",
+      "blob": "c5eff2790cde18e35c82cce6e0da2a13636eb4f6",
+      "stage": 0
+    },
+    "src/app/api/v1/account/route.ts": {
+      "mode": "100644",
+      "blob": "57213a2dae684d719af58e4333448a6ca5d261d1",
+      "stage": 0
+    },
+    "src/app/api/v1/account/security/route.ts": {
+      "mode": "100644",
+      "blob": "e7a4d3f2a71fee9d8f420c65f37c00afb595f6ef",
+      "stage": 0
+    },
+    "src/app/api/v1/account/sessions/[sessionId]/route.ts": {
+      "mode": "100644",
+      "blob": "e1caede7a55958b8c1d8184f79b1547b587f3351",
+      "stage": 0
+    },
+    "src/app/api/v1/account/sessions/revoke-all/route.ts": {
+      "mode": "100644",
+      "blob": "22d7d30f7ebb9ff4813035ef51f12cd329df9dc0",
+      "stage": 0
+    },
+    "src/app/api/v1/account/sessions/revoke-others/route.ts": {
+      "mode": "100644",
+      "blob": "c0e360270493c2d64b4e5bf00782f280be647cae",
+      "stage": 0
+    },
+    "src/app/api/v1/account/sessions/route.ts": {
+      "mode": "100644",
+      "blob": "24ef7a9b4317f12e90e3d78d34ecf8db27b2ce38",
+      "stage": 0
+    },
+    "src/app/api/v1/account/step-up/route.ts": {
+      "mode": "100644",
+      "blob": "e65de8db4edbfe595d79a7d2fa8339bb2d00373e",
+      "stage": 0
+    },
+    "src/app/api/v1/admin/[[...path]]/route.ts": {
+      "mode": "100644",
+      "blob": "cb9470e323099a430405481c68151770c891c2fc",
+      "stage": 0
+    },
+    "src/app/api/v1/auth/[...all]/route.ts": {
+      "mode": "100644",
+      "blob": "47cfc53e342d745be8f5263a221d100de59c2c7b",
+      "stage": 0
+    },
+    "src/app/api/v1/children/[childId]/archive/route.ts": {
+      "mode": "100644",
+      "blob": "ce8629b42b716ac3611dd8aa093081bdd36d7626",
+      "stage": 0
+    },
+    "src/app/api/v1/children/[childId]/enrollments/route.ts": {
+      "mode": "100644",
+      "blob": "0a2bbd222bdabe7af1c325eb2c80f1485e2aa9e5",
+      "stage": 0
+    },
+    "src/app/api/v1/children/[childId]/restore/route.ts": {
+      "mode": "100644",
+      "blob": "8df6d4bae4011eb57fc8dbe4cda015263e876683",
+      "stage": 0
+    },
+    "src/app/api/v1/children/[childId]/route.ts": {
+      "mode": "100644",
+      "blob": "9071c4552cef4c4f8972120298bee0277b73a049",
+      "stage": 0
+    },
+    "src/app/api/v1/display-household/route.ts": {
+      "mode": "100644",
+      "blob": "5a956531316dd85c36bfd8c3aef5613b194bf7b2",
+      "stage": 0
+    },
+    "src/app/api/v1/editorial/[[...path]]/route.ts": {
+      "mode": "100644",
+      "blob": "9198545ae58fcbaf6c92a5510683e56aac10cddd",
+      "stage": 0
+    },
+    "src/app/api/v1/households/[householdId]/children/[childId]/route.ts": {
+      "mode": "100644",
+      "blob": "1fcb6f49ee870b84ed276b39cf4c158eca5f2ba2",
+      "stage": 0
+    },
+    "src/app/api/v1/households/[householdId]/children/route.ts": {
+      "mode": "100644",
+      "blob": "f93a96674d108ab8ca500961abed2f44a298d197",
+      "stage": 0
+    },
+    "src/app/api/v1/households/[householdId]/invitations/[invitationId]/revoke/route.ts": {
+      "mode": "100644",
+      "blob": "e6811683ef1c2573036db99684b9abfb67987afb",
+      "stage": 0
+    },
+    "src/app/api/v1/households/[householdId]/invitations/route.ts": {
+      "mode": "100644",
+      "blob": "960d79bd606bedb6433e624cfa7d00a35bf5b331",
+      "stage": 0
+    },
+    "src/app/api/v1/households/[householdId]/members/[membershipId]/grants/route.ts": {
+      "mode": "100644",
+      "blob": "f712d41b9f4f581795564c2f90989b0b8abc0102",
+      "stage": 0
+    },
+    "src/app/api/v1/households/[householdId]/members/[membershipId]/route.ts": {
+      "mode": "100644",
+      "blob": "b75bf318b1685cd6453fe3c8978365d0423dafba",
+      "stage": 0
+    },
+    "src/app/api/v1/households/[householdId]/members/me/leave/route.ts": {
+      "mode": "100644",
+      "blob": "2f3bfd32371524697268cf3b58830f7a31110a5c",
+      "stage": 0
+    },
+    "src/app/api/v1/households/[householdId]/members/route.ts": {
+      "mode": "100644",
+      "blob": "d7a7b9a6f251c0b2ae677dc76bdbf98a070cf503",
+      "stage": 0
+    },
+    "src/app/api/v1/households/[householdId]/route.ts": {
+      "mode": "100644",
+      "blob": "e98423f0f3f202f9c240a603b1a0dd78d1bf656c",
+      "stage": 0
+    },
+    "src/app/api/v1/households/route.ts": {
+      "mode": "100644",
+      "blob": "31f46422e5321613b6aab3beb27dfab8f2667ff1",
+      "stage": 0
+    },
+    "src/app/api/v1/invitations/accept/route.ts": {
+      "mode": "100644",
+      "blob": "27695c64f37dfd5a972905607684ef72ee150638",
+      "stage": 0
+    },
+    "src/app/api/v1/invitations/handoff/clear/route.ts": {
+      "mode": "100644",
+      "blob": "d902b336db68e9bfc987add1139d7da6dc49b3c9",
+      "stage": 0
+    },
+    "src/app/api/v1/invitations/handoff/route.ts": {
+      "mode": "100644",
+      "blob": "cce6edfe9ce0bcb70203de27a4e23a10ee4059f0",
+      "stage": 0
+    },
+    "src/app/api/v1/invitations/preview/route.ts": {
+      "mode": "100644",
+      "blob": "754332c9276bfeace978de7bbcd52be978a2ade8",
+      "stage": 0
+    },
+    "src/app/api/v1/me/route.ts": {
+      "mode": "100644",
+      "blob": "dfe5fa1f720e35717e2973a25e98ab79e6f7b019",
+      "stage": 0
+    },
+    "src/app/api/v1/mfa/cancel/route.ts": {
+      "mode": "100644",
+      "blob": "878f92054ac453af4005cd1898be6ca122712839",
+      "stage": 0
+    },
+    "src/app/api/v1/mfa/enrollment/start/route.ts": {
+      "mode": "100644",
+      "blob": "e2d051e43b24773b890c048f331392896d5482e7",
+      "stage": 0
+    },
+    "src/app/api/v1/mfa/enrollment/verify/route.ts": {
+      "mode": "100644",
+      "blob": "69713ec89872c79a7bcfd6283ec97ccc6733737b",
+      "stage": 0
+    },
+    "src/app/api/v1/mfa/recovery/route.ts": {
+      "mode": "100644",
+      "blob": "acac6f4ed5ad547868378e113a5dfdfd332718ce",
+      "stage": 0
+    },
+    "src/app/api/v1/mfa/replacement/start/route.ts": {
+      "mode": "100644",
+      "blob": "6bd26c563a6536ccc17102b0747c4d4bff79f8ea",
+      "stage": 0
+    },
+    "src/app/api/v1/mfa/state/route.ts": {
+      "mode": "100644",
+      "blob": "50098f5c9ca44f704fa837dc30588d31663e1fb4",
+      "stage": 0
+    },
+    "src/app/api/v1/mfa/totp/route.ts": {
+      "mode": "100644",
+      "blob": "37f291636206cf700bdb9bd80a45e2cadaf6c3a4",
+      "stage": 0
+    },
+    "src/app/app/compte/page.tsx": {
+      "mode": "100644",
+      "blob": "cb27c8fbb3d3d8e18b8949f48a85dbca1b1cd3b5",
+      "stage": 0
+    },
+    "src/app/app/enfants/[childId]/modifier/page.tsx": {
+      "mode": "100644",
+      "blob": "d4e432125c453e545a7116db5b5f2dc19ef99e26",
+      "stage": 0
+    },
+    "src/app/app/enfants/[childId]/not-found.tsx": {
+      "mode": "100644",
+      "blob": "303a47bcf1d337ba337f4947a4c657b0280d8e2e",
+      "stage": 0
+    },
+    "src/app/app/enfants/[childId]/page.tsx": {
+      "mode": "100644",
+      "blob": "eba56b9b1484539fed6348150eb666bb378c94fb",
+      "stage": 0
+    },
+    "src/app/app/enfants/ajouter/page.tsx": {
+      "mode": "100644",
+      "blob": "ab02b7a23a3c494f3232bf9c6fcd79f49936e4b6",
+      "stage": 0
+    },
+    "src/app/app/enfants/archives/page.tsx": {
+      "mode": "100644",
+      "blob": "0627d264c3622f11c67014cb76c4d777bdc6f0dd",
+      "stage": 0
+    },
+    "src/app/app/enfants/page.tsx": {
+      "mode": "100644",
+      "blob": "b787f2e9e90b08c90811f4b490efa0af1f4796f4",
+      "stage": 0
+    },
+    "src/app/app/foyer/page.tsx": {
+      "mode": "100644",
+      "blob": "1a067297debea4164b6eb34175f07c74e9cb5cc7",
+      "stage": 0
+    },
+    "src/app/app/page.tsx": {
+      "mode": "100644",
+      "blob": "79af54bc9678bbd0e87bad52c3e87c2534fec324",
+      "stage": 0
+    },
+    "src/app/bienvenue/page.tsx": {
+      "mode": "100644",
+      "blob": "85dcc9bb63ff1223060d6c5fec55f6243c881197",
+      "stage": 0
+    },
+    "src/app/error.tsx": {
+      "mode": "100644",
+      "blob": "a3d507c379f0d542099ba72ac706ea1c5107af4f",
+      "stage": 0
+    },
+    "src/app/globals.css": {
+      "mode": "100644",
+      "blob": "cd638091a02da138c1987acff2918603cf72aab6",
+      "stage": 0
+    },
+    "src/app/icon.svg": {
+      "mode": "100644",
+      "blob": "948d63a4f684377e1a992bf58d39cb8cd76da7da",
+      "stage": 0
+    },
+    "src/app/layout.tsx": {
+      "mode": "100644",
+      "blob": "af0d0b14740726927a775fa8aa246a59a89db8df",
+      "stage": 0
+    },
+    "src/app/not-found.tsx": {
+      "mode": "100644",
+      "blob": "e976d30eca99c545a0b8de0c02a37d7b30f45482",
+      "stage": 0
+    },
+    "src/app/pedagogie/[[...path]]/page.tsx": {
+      "mode": "100644",
+      "blob": "533a0eba30281c04fabcacfaccdf0d56a37f2032",
+      "stage": 0
+    },
+    "src/app/styles/tokens.css": {
+      "mode": "100644",
+      "blob": "a0430c3b75cf0ce94dbd1187e3c17b545581a2dc",
+      "stage": 0
+    },
+    "src/components/account/AccountSettings.tsx": {
+      "mode": "100644",
+      "blob": "3737e3f24678dd01964be76e8f4af7cf0e090720",
+      "stage": 0
+    },
+    "src/components/account/MfaSection.tsx": {
+      "mode": "100644",
+      "blob": "349df46e596b5cd3b91a21f60860ee8bb290a0dd",
+      "stage": 0
+    },
+    "src/components/account/PasswordSection.tsx": {
+      "mode": "100644",
+      "blob": "a86442636ca7182f868955f2bc6a825c6eec41b7",
+      "stage": 0
+    },
+    "src/components/account/SessionsSection.tsx": {
+      "mode": "100644",
+      "blob": "a34993e33f7592a0f18c0d2234527815f369e71e",
+      "stage": 0
+    },
+    "src/components/account/StepUp.tsx": {
+      "mode": "100644",
+      "blob": "df37d389f37515d5a509167ba2bc09e14264000b",
+      "stage": 0
+    },
+    "src/components/account/format.ts": {
+      "mode": "100644",
+      "blob": "5fac4d6359937b2e27fafcd2696d8519f2fac4b9",
+      "stage": 0
+    },
+    "src/components/account/load.ts": {
+      "mode": "100644",
+      "blob": "791e37af96f52da9b5c99305749f0a9802d00f0c",
+      "stage": 0
+    },
+    "src/components/children/AddChildForm.tsx": {
+      "mode": "100644",
+      "blob": "5a793bf3ad3efd0e816244e153e8c4d35f8fd51e",
+      "stage": 0
+    },
+    "src/components/children/ChildAvatar.tsx": {
+      "mode": "100644",
+      "blob": "a51bbf215aead259b625a5fc835bc2c1a1e8fe3c",
+      "stage": 0
+    },
+    "src/components/children/ChildCards.tsx": {
+      "mode": "100644",
+      "blob": "a055358bf88923dc54d5449c95b45c4b53634152",
+      "stage": 0
+    },
+    "src/components/children/ManageChild.tsx": {
+      "mode": "100644",
+      "blob": "0c2d22244bb0974659fdce99685c1dd9f23b56dc",
+      "stage": 0
+    },
+    "src/components/children/RestoreChildButton.tsx": {
+      "mode": "100644",
+      "blob": "fbac8bf6a40855aa709194c2eacdd4cf8b99d20f",
+      "stage": 0
+    },
+    "src/components/forms/EmailRequestForm.tsx": {
+      "mode": "100644",
+      "blob": "2e12c33075dfbe78e1ee7ce6ef26588a98572539",
+      "stage": 0
+    },
+    "src/components/forms/LoginForm.tsx": {
+      "mode": "100644",
+      "blob": "7c4c1713a1970a18d45e3a11ddb5e3b4186af3c2",
+      "stage": 0
+    },
+    "src/components/forms/OnboardingForm.tsx": {
+      "mode": "100644",
+      "blob": "82f82f9ca9c5a9630b5822e21e5325dade9a0210",
+      "stage": 0
+    },
+    "src/components/forms/RegisterForm.tsx": {
+      "mode": "100644",
+      "blob": "a23589edfd500c9f16163a4fd0eb0feb888ae8a7",
+      "stage": 0
+    },
+    "src/components/forms/ResendVerification.tsx": {
+      "mode": "100644",
+      "blob": "8861f4a546a0a8c07bddbc2b8fff5bc969253a20",
+      "stage": 0
+    },
+    "src/components/forms/ResetPasswordForm.tsx": {
+      "mode": "100644",
+      "blob": "c30eff3e112ec3fdeb546a6f897119a1c7f16d55",
+      "stage": 0
+    },
+    "src/components/forms/api.ts": {
+      "mode": "100644",
+      "blob": "b0bae0113c6fa90695feafe2eeb0056e64dc1ac2",
+      "stage": 0
+    },
+    "src/components/forms/useFocusOnReveal.ts": {
+      "mode": "100644",
+      "blob": "e017d0f93300fb1588c0ed1753b854d520569724",
+      "stage": 0
+    },
+    "src/components/household/InvitationList.tsx": {
+      "mode": "100644",
+      "blob": "253fd2c7567280309185d61847c0ef7964704283",
+      "stage": 0
+    },
+    "src/components/household/InviteForm.tsx": {
+      "mode": "100644",
+      "blob": "e5f403bc4b5f55d0c39afc91646259783fd188ea",
+      "stage": 0
+    },
+    "src/components/household/Members.tsx": {
+      "mode": "100644",
+      "blob": "025f19f0ffe88fce3eedcd7649b18130203510bb",
+      "stage": 0
+    },
+    "src/components/household/types.ts": {
+      "mode": "100644",
+      "blob": "e28fabe2f3f8f79f5ac008305d6be907e650e04b",
+      "stage": 0
+    },
+    "src/components/invitations/InvitationLanding.tsx": {
+      "mode": "100644",
+      "blob": "3016a0eca319674690c36b65a4e4f8d1b0731c88",
+      "stage": 0
+    },
+    "src/components/invitations/InvitationOpener.tsx": {
+      "mode": "100644",
+      "blob": "ad66c785ba53ff7043fc631c816fb7d7ac78081b",
+      "stage": 0
+    },
+    "src/components/legal/LegalContent.tsx": {
+      "mode": "100644",
+      "blob": "a4aa63df37719b07ab8610bfac8be8b7fdfa5129",
+      "stage": 0
+    },
+    "src/components/legal/LegalDialogButton.tsx": {
+      "mode": "100644",
+      "blob": "7850034d8786b3359f221677f4f46eb195957637",
+      "stage": 0
+    },
+    "src/components/legal/LegalPage.tsx": {
+      "mode": "100644",
+      "blob": "3ac2b52ea004b22ec083cd506c76f9bca59caa21",
+      "stage": 0
+    },
+    "src/components/mfa/MfaFlow.tsx": {
+      "mode": "100644",
+      "blob": "8b95d895ffe1bd22fba839e6f8f128617e5b7663",
+      "stage": 0
+    },
+    "src/components/mfa/OneTimeCodes.tsx": {
+      "mode": "100644",
+      "blob": "d2a1d294a8b0abae96d2c2d1947b630c2d7e3947",
+      "stage": 0
+    },
+    "src/components/mfa/secret-lifetime.ts": {
+      "mode": "100644",
+      "blob": "fb4684c52130b45495fd12de07ad839ef270408b",
+      "stage": 0
+    },
+    "src/components/shell/AppShell.tsx": {
+      "mode": "100644",
+      "blob": "5ec9ea3b36373ddc570da7661b6bab9c8ee1b8b7",
+      "stage": 0
+    },
+    "src/components/shell/HouseholdSwitcher.tsx": {
+      "mode": "100644",
+      "blob": "85b1df9338ddc062bfbf388eb485aaa2f5a87e2e",
+      "stage": 0
+    },
+    "src/components/shell/LocalStrip.tsx": {
+      "mode": "100644",
+      "blob": "e82db085adc7274340513815b44e8ced38f40662",
+      "stage": 0
+    },
+    "src/components/shell/PublicShell.tsx": {
+      "mode": "100644",
+      "blob": "7a38b7de6667f730c7b3fd154df5616b763334fd",
+      "stage": 0
+    },
+    "src/components/shell/SignOutButton.tsx": {
+      "mode": "100644",
+      "blob": "5ec7ba2b8eb4d3e26210b30bbb75590de95a8e39",
+      "stage": 0
+    },
+    "src/components/shell/StaffAreaDenied.tsx": {
+      "mode": "100644",
+      "blob": "3109d8de524b8f3bc74926e213a4024da1ba6c12",
+      "stage": 0
+    },
+    "src/components/ui/Brand.tsx": {
+      "mode": "100644",
+      "blob": "2dc8ea3f5dfd5bf7cc3125fd753441dea6c886ed",
+      "stage": 0
+    },
+    "src/components/ui/Button.tsx": {
+      "mode": "100644",
+      "blob": "769d90ba02409be248cebc94c03802c25ee77f5f",
+      "stage": 0
+    },
+    "src/components/ui/ConfirmDialog.tsx": {
+      "mode": "100644",
+      "blob": "442c9acdea52854df72bfd11426e491e3eda6c5a",
+      "stage": 0
+    },
+    "src/components/ui/ErrorSummary.tsx": {
+      "mode": "100644",
+      "blob": "999314ae6084d6dacb647dd2a9f7495a330bde8c",
+      "stage": 0
+    },
+    "src/components/ui/Field.tsx": {
+      "mode": "100644",
+      "blob": "a482c1e143b5d619107a38bf69a30580f1b88c58",
+      "stage": 0
+    },
+    "src/components/ui/Icon.tsx": {
+      "mode": "100644",
+      "blob": "23301db9f2a1cb7ea33b786b95d699d583fb07b5",
+      "stage": 0
+    },
+    "src/components/ui/Notice.tsx": {
+      "mode": "100644",
+      "blob": "ea7f0e8ab5eaeac6de7db21b9e147011db17511d",
+      "stage": 0
+    },
+    "src/components/ui/StateCard.tsx": {
+      "mode": "100644",
+      "blob": "4afeea0abcce35a94b51b58134e58d45f26fc5ea",
+      "stage": 0
+    },
+    "src/proxy.ts": {
+      "mode": "100644",
+      "blob": "25fdc3bacddb4706f00cfdbebe0d9cef4974eded",
+      "stage": 0
+    },
+    "src/server/account/device.ts": {
+      "mode": "100644",
+      "blob": "b50b76e2fd1febdd9105245a4152f0bda95c6c81",
+      "stage": 0
+    },
+    "src/server/account/http.ts": {
+      "mode": "100644",
+      "blob": "54aa46e047494f25a29a0e745e8d03d3eebf74e3",
+      "stage": 0
+    },
+    "src/server/account/routes.ts": {
+      "mode": "100644",
+      "blob": "2e69732fccf6dcfafd09ee70aa751c16e4d18b74",
+      "stage": 0
+    },
+    "src/server/account/service.ts": {
+      "mode": "100644",
+      "blob": "0518838e1523ded5eee4ec7b1e2e09a46481c313",
+      "stage": 0
+    },
+    "src/server/account/step-up.ts": {
+      "mode": "100644",
+      "blob": "e9fd78db6a0388d3fb57256f4a1bb57878cb3946",
+      "stage": 0
+    },
+    "src/server/actor/actor.ts": {
+      "mode": "100644",
+      "blob": "cc097dabe182e6b0c23dd1ff36249948ab465f3a",
+      "stage": 0
+    },
+    "src/server/auth/adult-lock.ts": {
+      "mode": "100644",
+      "blob": "03e16ff6bb2a7fc2f53d466cdf63ebe82d2a7abb",
+      "stage": 0
+    },
+    "src/server/auth/auth.ts": {
+      "mode": "100644",
+      "blob": "e9364b8b975158cc0d940bd0da248ed672768e7f",
+      "stage": 0
+    },
+    "src/server/auth/http.ts": {
+      "mode": "100644",
+      "blob": "39f9d40b54a5d02efd47930a771f04f979428bc4",
+      "stage": 0
+    },
+    "src/server/auth/instance.ts": {
+      "mode": "100644",
+      "blob": "33b33bf58ef5b6e364d1209c49c54b72c9a8b7b6",
+      "stage": 0
+    },
+    "src/server/auth/mailer.ts": {
+      "mode": "100644",
+      "blob": "9a40697a54b6a8692d60f104e4ea0c010598937c",
+      "stage": 0
+    },
+    "src/server/auth/scope.ts": {
+      "mode": "100644",
+      "blob": "eda02620a4d53e530f5feadc613e5c1a7dae02b4",
+      "stage": 0
+    },
+    "src/server/auth/transaction.ts": {
+      "mode": "100644",
+      "blob": "41db7095ab6ec0362c1470f3c7c486e5f70c9eea",
+      "stage": 0
+    },
+    "src/server/authz/policy.ts": {
+      "mode": "100644",
+      "blob": "743ecc0e4e6baad937849544ad47eb45bf610629",
+      "stage": 0
+    },
+    "src/server/config/cookies.ts": {
+      "mode": "100644",
+      "blob": "ee3f961b1585068ca920222602141eeea8848747",
+      "stage": 0
+    },
+    "src/server/config/env.ts": {
+      "mode": "100644",
+      "blob": "aa70ea05d9dcd328d64c0f96b347a7e3611fc72b",
+      "stage": 0
+    },
+    "src/server/config/local-guards.ts": {
+      "mode": "100644",
+      "blob": "58d986605a2808bfdb28dc7c6cf6ca5b764ab851",
+      "stage": 0
+    },
+    "src/server/db/client.ts": {
+      "mode": "100644",
+      "blob": "8a309f00edba64f4624c4a6befed6cefbe32f257",
+      "stage": 0
+    },
+    "src/server/db/context.ts": {
+      "mode": "100644",
+      "blob": "bda35a7291f4c62356e68a799075d926dcf37e19",
+      "stage": 0
+    },
+    "src/server/db/migrations/0000_foundation_schema.sql": {
+      "mode": "100644",
+      "blob": "06324bf3786ef1fb451af20826d74e686a67699d",
+      "stage": 0
+    },
+    "src/server/db/migrations/0001_security_invariants_and_grants.sql": {
+      "mode": "100644",
+      "blob": "e279f2341c85009ed38ae17716209825bcb05904",
+      "stage": 0
+    },
+    "src/server/db/migrations/0002_auth_id_defaults_and_insert_guard.sql": {
+      "mode": "100644",
+      "blob": "6e0b75a46a17df770798555a4c366b258f1a6f5e",
+      "stage": 0
+    },
+    "src/server/db/migrations/0003_children_enrollments_grants.sql": {
+      "mode": "100644",
+      "blob": "ad9615b17ed418a3e269be4cfb39afbd626d472e",
+      "stage": 0
+    },
+    "src/server/db/migrations/0004_rls_context_and_policies.sql": {
+      "mode": "100644",
+      "blob": "25c246b2d6d27096e35e8f77635ab8a8ddee20c4",
+      "stage": 0
+    },
+    "src/server/db/migrations/0005_invitations_and_membership_links.sql": {
+      "mode": "100644",
+      "blob": "18ffda0451f0a854a0f6fa3a0e734fd1ff200061",
+      "stage": 0
+    },
+    "src/server/db/migrations/0006_invitation_rls_context_and_grants.sql": {
+      "mode": "100644",
+      "blob": "67d7e2846349f90176a641a92e5d7a7aef5905d9",
+      "stage": 0
+    },
+    "src/server/db/migrations/0007_account_and_staff_mfa.sql": {
+      "mode": "100644",
+      "blob": "cb1144e40144e77746bdc06e313ecd4648658855",
+      "stage": 0
+    },
+    "src/server/db/migrations/0008_mfa_invariants_and_grants.sql": {
+      "mode": "100644",
+      "blob": "0d54a4e388dee7fb444a579e81b3d897df4b11ea",
+      "stage": 0
+    },
+    "src/server/db/migrations/meta/0000_snapshot.json": {
+      "mode": "100644",
+      "blob": "b6e5811c34cc73e1b7bd0d6c52d1f95ae846cbb2",
+      "stage": 0
+    },
+    "src/server/db/migrations/meta/0001_snapshot.json": {
+      "mode": "100644",
+      "blob": "1f6dd30d054cd873147b987c6f1e97cc5b8f322f",
+      "stage": 0
+    },
+    "src/server/db/migrations/meta/0002_snapshot.json": {
+      "mode": "100644",
+      "blob": "94c6a85df6e57f8afe41805a6f63b1fc6d821804",
+      "stage": 0
+    },
+    "src/server/db/migrations/meta/0003_snapshot.json": {
+      "mode": "100644",
+      "blob": "0e59f257b8d8e062336320a61d8447de8578438f",
+      "stage": 0
+    },
+    "src/server/db/migrations/meta/0004_snapshot.json": {
+      "mode": "100644",
+      "blob": "2614daa9aa5361b3f942ad313b431b83150426d1",
+      "stage": 0
+    },
+    "src/server/db/migrations/meta/0005_snapshot.json": {
+      "mode": "100644",
+      "blob": "f4987a0e59a9c2631bc8675adf53e81e65e0574c",
+      "stage": 0
+    },
+    "src/server/db/migrations/meta/0006_snapshot.json": {
+      "mode": "100644",
+      "blob": "8788d5961f9c541424c2c9ba60cc817347b3dfd5",
+      "stage": 0
+    },
+    "src/server/db/migrations/meta/0007_snapshot.json": {
+      "mode": "100644",
+      "blob": "c9558ce900e6f5ca3eeb9534b77c867707ddff59",
+      "stage": 0
+    },
+    "src/server/db/migrations/meta/0008_snapshot.json": {
+      "mode": "100644",
+      "blob": "b9d0e48e013b95986b579e7d7aad751cadcaa967",
+      "stage": 0
+    },
+    "src/server/db/migrations/meta/_journal.json": {
+      "mode": "100644",
+      "blob": "8f10245b67225647b12b5dde14f6604dd81a999f",
+      "stage": 0
+    },
+    "src/server/db/schema/auth.ts": {
+      "mode": "100644",
+      "blob": "a4faffc79d045511bab10ed44015c55fba4380ba",
+      "stage": 0
+    },
+    "src/server/db/schema/children.ts": {
+      "mode": "100644",
+      "blob": "521a2e2bcd60e015dd0693beba452768ba4972a4",
+      "stage": 0
+    },
+    "src/server/db/schema/household.ts": {
+      "mode": "100644",
+      "blob": "a240e086f1ec09ff2e95d58102de5f2da68b4f45",
+      "stage": 0
+    },
+    "src/server/db/schema/index.ts": {
+      "mode": "100644",
+      "blob": "830d41882c5f03a4cad480cc6b97be044b13c17c",
+      "stage": 0
+    },
+    "src/server/db/schema/invitations.ts": {
+      "mode": "100644",
+      "blob": "d4bbbbd2128c732d73a9c884bdd8c4b7c73f8a4d",
+      "stage": 0
+    },
+    "src/server/db/schema/mfa.ts": {
+      "mode": "100644",
+      "blob": "81a5c6565f602cbd1960fbcc7a9141ea8fbb381d",
+      "stage": 0
+    },
+    "src/server/db/schema/platform.ts": {
+      "mode": "100644",
+      "blob": "d4d1732d1737585e7e34e7986bb5bdff3ea5651f",
+      "stage": 0
+    },
+    "src/server/http/problem.ts": {
+      "mode": "100644",
+      "blob": "da559a7dcdfcbf6c73f86c11b577460eee927d36",
+      "stage": 0
+    },
+    "src/server/http/request.ts": {
+      "mode": "100644",
+      "blob": "ee0e96a8b8c64975470bc8ce9f085b8f73f87b35",
+      "stage": 0
+    },
+    "src/server/http/results.ts": {
+      "mode": "100644",
+      "blob": "0c6c3008987e1acc60ec793f209b2627383f71ba",
+      "stage": 0
+    },
+    "src/server/http/route.ts": {
+      "mode": "100644",
+      "blob": "37e4c81cf157e903df52c74176cc8b71414bc549",
+      "stage": 0
+    },
+    "src/server/http/staff-api.ts": {
+      "mode": "100644",
+      "blob": "43ed0d6bc7d011f2c4353537258e019658ebdee2",
+      "stage": 0
+    },
+    "src/server/invitations/http.ts": {
+      "mode": "100644",
+      "blob": "5be0758c16f1b2645a8bb357f561b37cf70aecd6",
+      "stage": 0
+    },
+    "src/server/invitations/token.ts": {
+      "mode": "100644",
+      "blob": "7efdd3569f374a01be3eeefec574ad15aceb5d15",
+      "stage": 0
+    },
+    "src/server/mfa/challenge.ts": {
+      "mode": "100644",
+      "blob": "d114efc27e7d272964d1f24d7a1d21270eefee98",
+      "stage": 0
+    },
+    "src/server/mfa/http.ts": {
+      "mode": "100644",
+      "blob": "5a465ba11a9a01bb1c2dc819a8bd7daf0521369c",
+      "stage": 0
+    },
+    "src/server/mfa/qr.ts": {
+      "mode": "100644",
+      "blob": "72404f7ca7db3e87ef74153535aa4adccbd04e0b",
+      "stage": 0
+    },
+    "src/server/mfa/routes.ts": {
+      "mode": "100644",
+      "blob": "426e760e56c150cffd803a11a0e28a0eb66fcc3b",
+      "stage": 0
+    },
+    "src/server/mfa/service.ts": {
+      "mode": "100644",
+      "blob": "0db3add339a23fcc8a9938205b1234511de0df45",
+      "stage": 0
+    },
+    "src/server/mfa/totp.ts": {
+      "mode": "100644",
+      "blob": "d03561b8c0284dd53dcbf28a849d04a5314fbce6",
+      "stage": 0
+    },
+    "src/server/pages/actor.ts": {
+      "mode": "100644",
+      "blob": "abfb59dca37a7186ada355de73148dc310ab0f60",
+      "stage": 0
+    },
+    "src/server/pages/children.ts": {
+      "mode": "100644",
+      "blob": "233b593491db7a62e344369f70a04d93bc5da341",
+      "stage": 0
+    },
+    "src/server/pages/display.ts": {
+      "mode": "100644",
+      "blob": "4765047130150c5e77a8cc03f16a24f25a5a81f5",
+      "stage": 0
+    },
+    "src/server/pages/family.ts": {
+      "mode": "100644",
+      "blob": "414a80f3b3ebe3511b75256ce56fe5321b50db92",
+      "stage": 0
+    },
+    "src/server/services/audit.ts": {
+      "mode": "100644",
+      "blob": "4bf12f2500eaaad8b194a370b06adc5ecf228ba6",
+      "stage": 0
+    },
+    "src/server/services/children.ts": {
+      "mode": "100644",
+      "blob": "5bd39a73f5832be790c87aa9b44e19d279f45de5",
+      "stage": 0
+    },
+    "src/server/services/households.ts": {
+      "mode": "100644",
+      "blob": "fd48296b8f4beab7c3316a46741949d799d6552c",
+      "stage": 0
+    },
+    "src/server/services/idempotency.ts": {
+      "mode": "100644",
+      "blob": "495b62cc93d790cefce0d3492cb2eda50a62de1e",
+      "stage": 0
+    },
+    "src/server/services/ids.ts": {
+      "mode": "100644",
+      "blob": "01d3bd5a5c5e672c6ece9de33155f484fdb7a305",
+      "stage": 0
+    },
+    "src/server/services/invitations.ts": {
+      "mode": "100644",
+      "blob": "0ab2c0bd90b458531c79e192d29b8093d919f1dc",
+      "stage": 0
+    },
+    "src/server/services/members.ts": {
+      "mode": "100644",
+      "blob": "fa01c6f7d51efcc77f012a144925ce0e34e278ce",
+      "stage": 0
+    },
+    "src/server/services/mutation.ts": {
+      "mode": "100644",
+      "blob": "1d2ad59f1d160de28c1df4df37f97d55866b95ff",
+      "stage": 0
+    },
+    "src/server/services/rate-limit.ts": {
+      "mode": "100644",
+      "blob": "4f568501cb208ca9dda42e149b1992022292ca86",
+      "stage": 0
+    },
+    "src/shared/contracts/account.ts": {
+      "mode": "100644",
+      "blob": "9fb765e139e86726c573252cfcff6ab7fd5db300",
+      "stage": 0
+    },
+    "src/shared/contracts/auth.ts": {
+      "mode": "100644",
+      "blob": "e43a3f043d1744fb82ef27050f496e5d17622ac7",
+      "stage": 0
+    },
+    "src/shared/contracts/children.ts": {
+      "mode": "100644",
+      "blob": "d73415b130e1af01d5f3e7fcfd004004d343863a",
+      "stage": 0
+    },
+    "src/shared/contracts/households.ts": {
+      "mode": "100644",
+      "blob": "dda953a25e2fe3ba1bc9033b08cfcec0a2468ea7",
+      "stage": 0
+    },
+    "src/shared/contracts/invitations.ts": {
+      "mode": "100644",
+      "blob": "c948d96f65b548bda4924ec0a75478a590abcff9",
+      "stage": 0
+    },
+    "src/shared/contracts/mfa.ts": {
+      "mode": "100644",
+      "blob": "55c82cb31d39fa7207a2812acfaf85a92c9e98ee",
+      "stage": 0
+    },
+    "src/shared/contracts/problem.ts": {
+      "mode": "100644",
+      "blob": "c08239969bc955e8e615096a71f1fd6cf907f083",
+      "stage": 0
+    },
+    "src/shared/i18n/fr.ts": {
+      "mode": "100644",
+      "blob": "f3146a4087f9001f0d60a5e01cd9ce86a697027f",
+      "stage": 0
+    },
+    "src/shared/links.ts": {
+      "mode": "100644",
+      "blob": "35106005371b879ae3a3b1af6775ff1ffd5292ca",
+      "stage": 0
+    },
+    "src/shared/password-policy.ts": {
+      "mode": "100644",
+      "blob": "bf94c69c2faa248698c3fee064841131e043e975",
+      "stage": 0
+    },
+    "tests/e2e-privacy-gate/baseline.spec.ts": {
+      "mode": "100644",
+      "blob": "6f7c80696109fd97e17e021f74f2aee86b5e19aa",
+      "stage": 0
+    },
+    "tests/e2e-privacy-gate/guarded.spec.ts": {
+      "mode": "100644",
+      "blob": "2aa7c249f3e2584f566ee611eec2d3478c6074cd",
+      "stage": 0
+    },
+    "tests/e2e-privacy-gate/live-guarded.spec.ts": {
+      "mode": "100644",
+      "blob": "0fbf5e626e002fede5300c7ad81d549463e7b5d9",
+      "stage": 0
+    },
+    "tests/e2e-privacy-gate/live-server.mjs": {
+      "mode": "100644",
+      "blob": "a6bbb73c0d57a7b5848ee72b83788dd9bf31b7a0",
+      "stage": 0
+    },
+    "tests/e2e-privacy-gate/live-unsafe.spec.ts": {
+      "mode": "100644",
+      "blob": "2f0f3a10674ca582fc882e9bfe69a315eae5cdad",
+      "stage": 0
+    },
+    "tests/e2e-privacy-gate/playwright.config.ts": {
+      "mode": "100644",
+      "blob": "7d990e1855c2e8ac0df072ff98dd2e28375686aa",
+      "stage": 0
+    },
+    "tests/e2e/account-a11y.spec.ts": {
+      "mode": "100644",
+      "blob": "4bdb6dc6a4625dfc7465d5df5b55484f811c780b",
+      "stage": 0
+    },
+    "tests/e2e/account.spec.ts": {
+      "mode": "100644",
+      "blob": "983b54543620913e95cab6e3763e3bafe0251be9",
+      "stage": 0
+    },
+    "tests/e2e/audit.ts": {
+      "mode": "100644",
+      "blob": "2bc8196112233baf8bbf776366a6eb9cf09a3ce9",
+      "stage": 0
+    },
+    "tests/e2e/children.spec.ts": {
+      "mode": "100644",
+      "blob": "32044af7a2d8e2ef2fda860eb7b8ae60d9095043",
+      "stage": 0
+    },
+    "tests/e2e/feedback-states.spec.ts": {
+      "mode": "100644",
+      "blob": "fc9c7f853619199dd36c766f06ab740dfefd38bd",
+      "stage": 0
+    },
+    "tests/e2e/invitations.spec.ts": {
+      "mode": "100644",
+      "blob": "6eafc649d7a3982d2e3e71a23d399089a0a3d1bc",
+      "stage": 0
+    },
+    "tests/e2e/journey.spec.ts": {
+      "mode": "100644",
+      "blob": "1563de1c0fbe2bf11dbdd934369bbdacc51d46e3",
+      "stage": 0
+    },
+    "tests/e2e/mfa.spec.ts": {
+      "mode": "100644",
+      "blob": "0c3ff3abe4f13cd5cf1f8607a2827acc8aa3e95d",
+      "stage": 0
+    },
+    "tests/e2e/security.spec.ts": {
+      "mode": "100644",
+      "blob": "6fe7f7a1abb44f7b4807307bac3ab5ed3fb9cccd",
+      "stage": 0
+    },
+    "tests/e2e/support.ts": {
+      "mode": "100644",
+      "blob": "946a3cd0b9275e6035d650b4f9cecdcda9ae9e30",
+      "stage": 0
+    },
+    "tests/e2e/support/live.ts": {
+      "mode": "100644",
+      "blob": "54d642facf8bff0afa5cafc621a659f4934bf437",
+      "stage": 0
+    },
+    "tests/e2e/support/mfa.ts": {
+      "mode": "100644",
+      "blob": "b42c06232fe193e9bb0ba4948e2226e26425e55a",
+      "stage": 0
+    },
+    "tests/e2e/support/secrets.ts": {
+      "mode": "100644",
+      "blob": "2a6225ad9ffae222cdeee6116f6723e703a0ccb8",
+      "stage": 0
+    },
+    "tests/e2e/visual-a11y.spec.ts": {
+      "mode": "100644",
+      "blob": "41ce11cbb8831317f779bb2fcb10de8d3d8eadd3",
+      "stage": 0
+    },
+    "tests/integration/account.test.ts": {
+      "mode": "100644",
+      "blob": "bc4c10c1caf6847981992656568a371d85c75db0",
+      "stage": 0
+    },
+    "tests/integration/auth-flows.test.ts": {
+      "mode": "100644",
+      "blob": "8c4a2010e598d019d87ce48864b0d83874845e5b",
+      "stage": 0
+    },
+    "tests/integration/auth-lock-order.test.ts": {
+      "mode": "100644",
+      "blob": "1f7e8e91945a9bc756f6de0e574a83e6b4576fae",
+      "stage": 0
+    },
+    "tests/integration/auth-schema.test.ts": {
+      "mode": "100644",
+      "blob": "ccda951c1cb39da0656219cea95c4f12080842d5",
+      "stage": 0
+    },
+    "tests/integration/children.test.ts": {
+      "mode": "100644",
+      "blob": "0f6606c629814d61381bec9299db89195eda233b",
+      "stage": 0
+    },
+    "tests/integration/database.test.ts": {
+      "mode": "100644",
+      "blob": "b4332c662e39890fc6db87d164b9095253c2d8f7",
+      "stage": 0
+    },
+    "tests/integration/helpers/auth-harness.ts": {
+      "mode": "100644",
+      "blob": "a36bb1f5d9e66fd8cb862f65d739f8f2a1576b54",
+      "stage": 0
+    },
+    "tests/integration/helpers/flows.ts": {
+      "mode": "100644",
+      "blob": "69053a6d1717bbf84d9aafb2d9242f14c422bb2a",
+      "stage": 0
+    },
+    "tests/integration/helpers/mfa.ts": {
+      "mode": "100644",
+      "blob": "76c1f5712162ac0432407be8220284f96a909a07",
+      "stage": 0
+    },
+    "tests/integration/helpers/race.ts": {
+      "mode": "100644",
+      "blob": "5eacfdb58760a0ea93e8725e383a0f8d67332a3e",
+      "stage": 0
+    },
+    "tests/integration/helpers/rls.ts": {
+      "mode": "100644",
+      "blob": "377370cfa83610a45387e99b0fc3beae771779f8",
+      "stage": 0
+    },
+    "tests/integration/helpers/scenario.ts": {
+      "mode": "100644",
+      "blob": "2440acc76c8d32135655cfbe34d7f58391738c6c",
+      "stage": 0
+    },
+    "tests/integration/helpers/secrets.ts": {
+      "mode": "100644",
+      "blob": "479e62f60af9a0138290e811881b70ab63f4bfa0",
+      "stage": 0
+    },
+    "tests/integration/helpers/test-db.ts": {
+      "mode": "100644",
+      "blob": "3a66a8107b8284c097acd623f2093752534da146",
+      "stage": 0
+    },
+    "tests/integration/households.test.ts": {
+      "mode": "100644",
+      "blob": "e0c1c3a12f6ce145f9fa3bbc83f867283e4a62ba",
+      "stage": 0
+    },
+    "tests/integration/invitations.test.ts": {
+      "mode": "100644",
+      "blob": "3d1d662ce3ba102166e832928ad562e71530fd41",
+      "stage": 0
+    },
+    "tests/integration/login-reset-race.test.ts": {
+      "mode": "100644",
+      "blob": "61c66a8a40bd067ae3c122cd234f7b4cd8fbbf39",
+      "stage": 0
+    },
+    "tests/integration/mfa-flows.test.ts": {
+      "mode": "100644",
+      "blob": "ba489aec92134706e2cb68f5c4feef05f1b767e9",
+      "stage": 0
+    },
+    "tests/integration/mfa-native-surface.test.ts": {
+      "mode": "100644",
+      "blob": "6b7073516f0cd110a27997afdf368b552457efe1",
+      "stage": 0
+    },
+    "tests/integration/mfa-recovery.test.ts": {
+      "mode": "100644",
+      "blob": "e360f5c021fe3a60abe253e9a0887c3ae529304b",
+      "stage": 0
+    },
+    "tests/integration/mfa-schema.test.ts": {
+      "mode": "100644",
+      "blob": "73022e8e8267ff310e705d49ab945c33d31ca167",
+      "stage": 0
+    },
+    "tests/integration/migrations.test.ts": {
+      "mode": "100644",
+      "blob": "c1ed0fd5d60b4fc28a27bcafd0d686b1f7fddd37",
+      "stage": 0
+    },
+    "tests/integration/mutation-revocation.test.ts": {
+      "mode": "100644",
+      "blob": "b3c0b852b85ceb60470a97c960b0f4269046873e",
+      "stage": 0
+    },
+    "tests/integration/rls/context.test.ts": {
+      "mode": "100644",
+      "blob": "95d842d433053d815c417e471d470fa09a851fa2",
+      "stage": 0
+    },
+    "tests/integration/rls/invitations.test.ts": {
+      "mode": "100644",
+      "blob": "be4c68141a894936f5cfa41c16ccb458109ff954",
+      "stage": 0
+    },
+    "tests/integration/rls/isolation.test.ts": {
+      "mode": "100644",
+      "blob": "b45a6e88410cd5607159cdcd23023ee21adbbb2c",
+      "stage": 0
+    },
+    "tests/integration/rls/roles.test.ts": {
+      "mode": "100644",
+      "blob": "edd510a189e2ce923ec0380b462d387cecf4ba1b",
+      "stage": 0
+    },
+    "tests/integration/security-epoch.test.ts": {
+      "mode": "100644",
+      "blob": "9b9e41846c21fb66590ac7ebeb002f8576896e06",
+      "stage": 0
+    },
+    "tests/integration/session-cascade-lock.test.ts": {
+      "mode": "100644",
+      "blob": "2df712ea7135263e7e5dcd451bfd19c994b286bd",
+      "stage": 0
+    },
+    "tests/integration/staff-provisioning.test.ts": {
+      "mode": "100644",
+      "blob": "8677398f84ad760e889929edcf7ab33b12291318",
+      "stage": 0
+    },
+    "tests/integration/staff-session.test.ts": {
+      "mode": "100644",
+      "blob": "8ecf4c0db7698abc21098be9a39b8f86ce7f3e38",
+      "stage": 0
+    },
+    "tests/privacy-sentinel/adapted-spec.sentinel.ts": {
+      "mode": "100644",
+      "blob": "a9939ede97986e7c84e8f73c93278f9448fb52a4",
+      "stage": 0
+    },
+    "tests/privacy-sentinel/vitest.config.ts": {
+      "mode": "100644",
+      "blob": "19aa50d67b360513d5f8c4a2a8d8ad6ee6db8a4f",
+      "stage": 0
+    },
+    "tests/unit/account.test.ts": {
+      "mode": "100644",
+      "blob": "b5076bef28e0e623dfe146130699a62e8e104640",
+      "stage": 0
+    },
+    "tests/unit/api-client.test.ts": {
+      "mode": "100644",
+      "blob": "3b85f555c3843c42d2aecc0e229652e5f8a7439e",
+      "stage": 0
+    },
+    "tests/unit/children.test.ts": {
+      "mode": "100644",
+      "blob": "369dc116ff276aed447d2b2b9336786b16327b5d",
+      "stage": 0
+    },
+    "tests/unit/contracts.test.ts": {
+      "mode": "100644",
+      "blob": "acdd74e97e92f9a8d61a05f2ed029b3921670dab",
+      "stage": 0
+    },
+    "tests/unit/invitations.test.ts": {
+      "mode": "100644",
+      "blob": "2c554668ce10407b6db8e44fcc8544b5c2026e6e",
+      "stage": 0
+    },
+    "tests/unit/local-guards.test.ts": {
+      "mode": "100644",
+      "blob": "3694903f59fc64f0e21869cb19466b72950a9142",
+      "stage": 0
+    },
+    "tests/unit/lock-inventory.test.ts": {
+      "mode": "100644",
+      "blob": "d4b003228da34f8b013fdf7bc69d2c4012f6a712",
+      "stage": 0
+    },
+    "tests/unit/mfa.test.ts": {
+      "mode": "100644",
+      "blob": "21f590311b420455414299a60304c0dcff491a91",
+      "stage": 0
+    },
+    "tests/unit/mutation-guard.test.ts": {
+      "mode": "100644",
+      "blob": "3ef1a234c7f0f776fbb8264d530963f7c1055347",
+      "stage": 0
+    },
+    "tests/unit/password-policy.test.ts": {
+      "mode": "100644",
+      "blob": "9ddadd67f74734120a9402785da907f333e4da35",
+      "stage": 0
+    },
+    "tests/unit/policy-and-http.test.ts": {
+      "mode": "100644",
+      "blob": "b2859ae11538ef392ee019a801313186c979e259",
+      "stage": 0
+    },
+    "tests/unit/redaction.test.ts": {
+      "mode": "100644",
+      "blob": "d0158f84a493945a3092277130f1a764247ab0d3",
+      "stage": 0
+    },
+    "tests/unit/tokens.test.ts": {
+      "mode": "100644",
+      "blob": "30bc2db641633743c2cd193a2dab56ae96b6d5b1",
+      "stage": 0
+    },
+    "tools/design/build_prototype_data.py": {
+      "mode": "100644",
+      "blob": "e8395bb5ba4f5492dea10e641adedb464520231f",
+      "stage": 0
+    },
+    "tools/design/check_contrast.py": {
+      "mode": "100644",
+      "blob": "ed2d4be22a2f1e4b07a31147fdcf1fe8eaea4fbc",
+      "stage": 0
+    },
+    "tools/design/lib/audit.mjs": {
+      "mode": "100644",
+      "blob": "1c09f6da2ba51b8200ea4e26cbf7860e4baa1a6c",
+      "stage": 0
+    },
+    "tools/design/lib/browser.mjs": {
+      "mode": "100644",
+      "blob": "e517b9bc25b0d9bdc38ef9135c122bbaaa3b3903",
+      "stage": 0
+    },
+    "tools/design/optimize_assets.py": {
+      "mode": "100644",
+      "blob": "3dec2c97f52993501c3d24d3d56b6c12a819b443",
+      "stage": 0
+    },
+    "tools/design/qa.mjs": {
+      "mode": "100644",
+      "blob": "4b7ed0cfeb2d1e53ec713f25cc15c326a6865fbc",
+      "stage": 0
+    },
+    "tools/design/serve.py": {
+      "mode": "100644",
+      "blob": "3622a9b1ca0293bab0503bc17fb8352c66cc7cfc",
+      "stage": 0
+    },
+    "tools/design2b/README.md": {
+      "mode": "100644",
+      "blob": "7ea6de4a10af2a76b3a808c66196a21d769a6c92",
+      "stage": 0
+    },
+    "tools/design2b/model_check.mjs": {
+      "mode": "100644",
+      "blob": "02b5c6b267507ebfb0bc29a2c9683e3a36bd0634",
+      "stage": 0
+    },
+    "tools/design2b/phase2_regression.mjs": {
+      "mode": "100644",
+      "blob": "0b0b97a05a7d3dc65f629a2d965964980a58aa0b",
+      "stage": 0
+    },
+    "tools/design2b/qa.mjs": {
+      "mode": "100644",
+      "blob": "a3690014f2514fdc77c64aca644bbe2fd63784e9",
+      "stage": 0
+    },
+    "tools/design2b/serve.py": {
+      "mode": "100644",
+      "blob": "887ea4f87578e84b73e7d65f938efea1d85555c8",
+      "stage": 0
+    },
+    "tools/pedagogy/README.md": {
+      "mode": "100644",
+      "blob": "cc47f9882aac51bd0a39e3cb35c557c712bb098d",
+      "stage": 0
+    },
+    "tools/pedagogy/fixtures/accepted_phase1_baseline.json": {
+      "mode": "100644",
+      "blob": "c1e202b7fbd0ab87bc1501fe3297f62c0ed23098",
+      "stage": 0
+    },
+    "tools/pedagogy/fixtures/codex-expected-source-pages.json": {
+      "mode": "100644",
+      "blob": "bb339b520672dad84203814d1114e1bf5fd629a5",
+      "stage": 0
+    },
+    "tools/pedagogy/fixtures/codex-independent-row-counts.json": {
+      "mode": "100644",
+      "blob": "b6cee6db5b829697bd25b2d18b24e11e631dc92a",
+      "stage": 0
+    },
+    "tools/pedagogy/fixtures/official_sources.json": {
+      "mode": "100644",
+      "blob": "5c5476247919f1b8b64a38329048eb01d0c4b0e7",
+      "stage": 0
+    },
+    "tools/pedagogy/generator/build.py": {
+      "mode": "100644",
+      "blob": "2e46c1cd8a774af28a762b726a504f3acb7d2385",
+      "stage": 0
+    },
+    "tools/pedagogy/generator/cal.py": {
+      "mode": "100644",
+      "blob": "cea90ae2347de555c044792bbf001599b1f6e9b7",
+      "stage": 0
+    },
+    "tools/pedagogy/generator/catchup_tables.py": {
+      "mode": "100644",
+      "blob": "587077778e9ebd5d9168bb9aa44fbb00530878dc",
+      "stage": 0
+    },
+    "tools/pedagogy/generator/common.py": {
+      "mode": "100644",
+      "blob": "1687e175681a1d5e7ee8df3eab031b71d85b0ec9",
+      "stage": 0
+    },
+    "tools/pedagogy/generator/data_gs.py": {
+      "mode": "100644",
+      "blob": "6fbf01c69c3d4525001e0efdf5e28b42affda6f7",
+      "stage": 0
+    },
+    "tools/pedagogy/generator/data_gsb.py": {
+      "mode": "100644",
+      "blob": "eedfef821d41ba144f2c6132a05a0bfc7d3df41a",
+      "stage": 0
+    },
+    "tools/pedagogy/generator/data_ps.py": {
+      "mode": "100644",
+      "blob": "2432cec183882b7312e66f0ecb852b71e467b770",
+      "stage": 0
+    },
+    "tools/pedagogy/generator/enrich.py": {
+      "mode": "100644",
+      "blob": "70d2aa1a7f64d753b6b5a96b605c5780c29aba34",
+      "stage": 0
+    },
+    "tools/pedagogy/generator/enrich_stage.py": {
+      "mode": "100644",
+      "blob": "f21cbcd58054643f6f18d89dec64add822c25943",
+      "stage": 0
+    },
+    "tools/pedagogy/generator/gen_md.py": {
+      "mode": "100644",
+      "blob": "053081bafd7947833e114e3845db5cd5249c4296",
+      "stage": 0
+    },
+    "tools/pedagogy/generator/insert_generated.py": {
+      "mode": "100644",
+      "blob": "8e7e90dadf6755ae1526e34e7d77944ee31e109a",
+      "stage": 0
+    },
+    "tools/pedagogy/generator/pages_fix.py": {
+      "mode": "100644",
+      "blob": "c0d3c7592e940bd1fe4356d4c0b669af346d4b93",
+      "stage": 0
+    },
+    "tools/pedagogy/generator/paths.py": {
+      "mode": "100644",
+      "blob": "bd9895c2f2412b7dadcdfe7892c66bffb4ad33e7",
+      "stage": 0
+    },
+    "tools/pedagogy/generator/templates/annual_head.md": {
+      "mode": "100644",
+      "blob": "1035dcd70387b7937ea6df5f957825d4b776fd16",
+      "stage": 0
+    },
+    "tools/pedagogy/generator/templates/late_start_head.md": {
+      "mode": "100644",
+      "blob": "3ada770407c723077d68a57481846b8bb9037195",
+      "stage": 0
+    },
+    "tools/pedagogy/generator/validate.py": {
+      "mode": "100644",
+      "blob": "3896f62cf17a970e0d38f3bde6e5c305ac784963",
+      "stage": 0
+    },
+    "tools/pedagogy/independent_review/ADAPTATIONS.md": {
+      "mode": "100644",
+      "blob": "922d2c61e157ef3d335764e1d7726f5799aede6a",
+      "stage": 0
+    },
+    "tools/pedagogy/independent_review/independent_review.py": {
+      "mode": "100644",
+      "blob": "eb363a475e5bfa0a32b8ee7b7c755ef86600c263",
+      "stage": 0
+    },
+    "tools/pedagogy/pedagogy.py": {
+      "mode": "100644",
+      "blob": "be262cfe1f25f651d29fb8e386eeaf43be188f56",
+      "stage": 0
+    },
+    "tsconfig.json": {
+      "mode": "100644",
+      "blob": "f77d19a4fbc4bba74479a58e69198ab793e2cbd5",
+      "stage": 0
+    },
+    "vitest.config.ts": {
+      "mode": "100644",
+      "blob": "b56377a942a56371928284c70cf101a69950b59a",
+      "stage": 0
+    }
+  },
+  "staged_changes": [
+    "scripts/e2e/redaction.ts",
+    "scripts/test/integration-privacy-gate.ts",
+    "tests/unit/redaction.test.ts"
+  ],
+  "scope": "Actual staged blob review; read-only Git operations. Known-value scan over changed blobs only, no OCR or universal secrecy claim. Image provenance/visual safety and documentation content reviewed separately. No stage/commit/push by Codex."
+}

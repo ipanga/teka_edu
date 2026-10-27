@@ -1,0 +1,98 @@
+{
+  "checker_correction": "Initial Root scratch checker expected boolean language on every file. Actual unchanged non-MFA artifacts store literal fr, MFA stores a boolean exact-fr check. Original failed-reader receipt preserved as attempt01; no product/test change or regression rerun.",
+  "reviewer": "Codex",
+  "at": "2026-10-27T07:55:37.801772+00:00",
+  "status": "PASS",
+  "source_digest": "7eb0fffc3a4664527b3f9efc74cf9bd36035272163492d8ebd58b8c4f4823b0c",
+  "total_entries": 216,
+  "files": [
+    {
+      "file": "test-results/children-a11y-results.json",
+      "entries": 40,
+      "sha256": "29ceea8a6f5ea4f9d4ad222ca4ebd0828b707c943a8116f422185d0bbacb799a",
+      "status": "PASS",
+      "checks": {
+        "fresh_this_run": true,
+        "expected_count": true,
+        "no_overflow": true,
+        "landmarks": true,
+        "french": true,
+        "named_controls": true,
+        "targets": true,
+        "image_alt": true,
+        "axe_zero": true
+      }
+    },
+    {
+      "file": "test-results/invitations-a11y-results.json",
+      "entries": 60,
+      "sha256": "6dab9985fee46e8c933954f5efb60308dee906bd632e4b513068fada1703ca10",
+      "status": "PASS",
+      "checks": {
+        "fresh_this_run": true,
+        "expected_count": true,
+        "no_overflow": true,
+        "landmarks": true,
+        "french": true,
+        "named_controls": true,
+        "targets": true,
+        "image_alt": true,
+        "axe_zero": true
+      }
+    },
+    {
+      "file": "test-results/visual-a11y-results.json",
+      "entries": 40,
+      "sha256": "bae8aac414e51c6b484fade149e3c94910b8bc29c2d8560be7e661d4c500bb82",
+      "status": "PASS",
+      "checks": {
+        "fresh_this_run": true,
+        "expected_count": true,
+        "no_overflow": true,
+        "landmarks": true,
+        "french": true,
+        "named_controls": true,
+        "targets": true,
+        "image_alt": true,
+        "axe_zero": true
+      }
+    },
+    {
+      "file": "test-results/account-a11y-results.json",
+      "entries": 64,
+      "sha256": "a1751617330b0814170529af868d7d7c5e84f4a046037d2dd4c4465c1e553a0e",
+      "status": "PASS",
+      "checks": {
+        "fresh_this_run": true,
+        "expected_count": true,
+        "no_overflow": true,
+        "landmarks": true,
+        "french": true,
+        "named_controls": true,
+        "targets": true,
+        "image_alt": true,
+        "axe_zero": true
+      }
+    },
+    {
+      "file": "test-results/mfa-live-a11y-results.json",
+      "entries": 12,
+      "sha256": "96d4e206ef61550650602a24bf0589c74498aefe89ca9e643167b26d36dacc92",
+      "status": "PASS",
+      "checks": {
+        "fresh_this_run": true,
+        "expected_count": true,
+        "no_overflow": true,
+        "landmarks": true,
+        "french": true,
+        "named_controls": true,
+        "targets": true,
+        "image_alt": true,
+        "axe_zero": true,
+        "no_media": true,
+        "secrets_fit": true
+      }
+    }
+  ],
+  "scope": "Fresh current full browser-run accessibility/layout artifacts; MFA key/QR/recovery views audited without media. No real device or assistive technology certification."
+}

@@ -1,0 +1,21 @@
+{
+  "reviewer": "Codex",
+  "tag": "npm-ls",
+  "command": [
+    "npm",
+    "ls",
+    "--depth=0",
+    "--json"
+  ],
+  "started_at": "2026-10-27T04:38:30.944535+00:00",
+  "completed_at": "2026-10-27T04:38:32.613711+00:00",
+  "exit_code": 0,
+  "status": "PASS",
+  "safe_summary_lines": [],
+  "source_locations": [],
+  "raw_output_bytes_not_saved": 5311,
+  "privacy": "Raw output captured only in memory; only whitelisted counts, booleans and validated source locations saved/emitted.",
+  "scope": "Independent execution of native-authored final UI checks. Exact frozen source mapped in separate review. Not owner acceptance or production authorization.",
+  "top_level_dependencies": 30,
+  "problem_count": 0
+}

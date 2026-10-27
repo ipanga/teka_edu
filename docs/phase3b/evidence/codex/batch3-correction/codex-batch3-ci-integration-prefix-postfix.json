@@ -1,0 +1,27 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-27T05:38:45.952517+00:00",
+  "scope": "Independent fixed NONSECRET sentinel through actual guarded runner; no raw lines or values saved. Existing gate detects full sentinel only; abbreviated-prefix output is checked separately here.",
+  "cases": [
+    {
+      "github_actions": "false",
+      "exit": 1,
+      "full_sentinel_present": false,
+      "max_visible_prefix_characters": 0,
+      "prefix_line_count": 0,
+      "github_annotation_lines_with_prefix": 0,
+      "abbreviated_prefix_with_ellipsis_present": false,
+      "raw_bytes_not_saved": 5386
+    },
+    {
+      "github_actions": "true",
+      "exit": 1,
+      "full_sentinel_present": false,
+      "max_visible_prefix_characters": 0,
+      "prefix_line_count": 0,
+      "github_annotation_lines_with_prefix": 0,
+      "abbreviated_prefix_with_ellipsis_present": false,
+      "raw_bytes_not_saved": 8184
+    }
+  ]
+}

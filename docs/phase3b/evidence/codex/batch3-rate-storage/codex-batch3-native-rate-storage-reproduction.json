@@ -1,0 +1,43 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-27T07:03:28.927046+00:00",
+  "exit_code": 0,
+  "result": {
+    "codex_probe": "native_rate_storage",
+    "reviewer": "Codex",
+    "scope": "Actual restricted-role wrapper + real PostgreSQL on a new name-guarded disposable DB. NONSECRET marker and labelled fixture rows/barriers only; no dev/3A/production writes, no raw keys/tokens printed.",
+    "checks": {
+      "reset_marker": {
+        "response_status": 302,
+        "rate_rows": 1,
+        "raw_marker_persisted": true
+      },
+      "domain_window": {
+        "domain_window_seconds": 600,
+        "domain_age_seconds": 500,
+        "native_longest_window_seconds": 300,
+        "before_native_reset_allowed": false,
+        "native_status": 302,
+        "domain_row_survived": false,
+        "after_native_reset_allowed": true,
+        "quota_weakened": true
+      },
+      "cross_family_expired_reset": {
+        "labelled_row_update_waiters": 2,
+        "statuses": [
+          302,
+          500
+        ],
+        "response_cookies": 0,
+        "database_deadlocks": 1,
+        "any_server_error": true
+      }
+    },
+    "error_codes": [
+      "25P02"
+    ],
+    "disposable_db_dropped": true
+  },
+  "raw_output_bytes_not_saved": 1241,
+  "source_digest": "8b7a45584c10150e89096230859659f984be603f7652b98ec08a2aa4e75d1a4f"
+}

@@ -1,0 +1,149 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-27T05:38:09.827997+00:00",
+  "scope": "Independent NONSECRET CI reporter reproduction; raw child output retained only in memory, printed only boolean gates and sentinel-masked excerpts.",
+  "cases": [
+    {
+      "github_actions": "false",
+      "exit": 0,
+      "gate": {
+        "gate": "integration-privacy",
+        "ok": true,
+        "modes": {
+          "default": {
+            "ok": true,
+            "checks": {
+              "guarded_child_failed_nonzero": true,
+              "guarded_emission_has_no_sentinel": true,
+              "guarded_emission_has_no_escape_codes": true,
+              "guarded_failed_count_expected": true,
+              "guarded_passed_count_expected": true,
+              "guarded_failure_locations_kept": true,
+              "guarded_redaction_mark_present": true,
+              "guarded_registry_reported_values": true,
+              "registry_deleted": true,
+              "artifacts_have_no_sentinel": true,
+              "in_run_artifact_found_and_redacted": true,
+              "stale_artifact_untouched": true,
+              "control_child_failed_nonzero": true,
+              "control_raw_output_leaks_sentinel": true,
+              "guarded_emission_has_no_sentinel_fragment": true,
+              "control_raw_output_has_abbreviated_prefix": true,
+              "guarded_default_has_no_annotation": true,
+              "control_raw_output_has_encoded_signature_unescaped": true
+            },
+            "counts": {
+              "guardedStatus": 1,
+              "controlStatus": 1,
+              "failureLocations": 5,
+              "annotations": 0
+            }
+          },
+          "github": {
+            "ok": true,
+            "checks": {
+              "guarded_child_failed_nonzero": true,
+              "guarded_emission_has_no_sentinel": true,
+              "guarded_emission_has_no_escape_codes": true,
+              "guarded_failed_count_expected": true,
+              "guarded_passed_count_expected": true,
+              "guarded_failure_locations_kept": true,
+              "guarded_redaction_mark_present": true,
+              "guarded_registry_reported_values": true,
+              "registry_deleted": true,
+              "artifacts_have_no_sentinel": true,
+              "in_run_artifact_found_and_redacted": true,
+              "stale_artifact_untouched": true,
+              "control_child_failed_nonzero": true,
+              "control_raw_output_leaks_sentinel": true,
+              "guarded_emission_has_no_sentinel_fragment": true,
+              "control_raw_output_has_abbreviated_prefix": true,
+              "guarded_github_annotation_per_failure": true,
+              "control_raw_output_has_github_escaped_signature": true
+            },
+            "counts": {
+              "guardedStatus": 1,
+              "controlStatus": 1,
+              "failureLocations": 5,
+              "annotations": 5
+            }
+          }
+        }
+      }
+    },
+    {
+      "github_actions": "true",
+      "exit": 0,
+      "gate": {
+        "gate": "integration-privacy",
+        "ok": true,
+        "modes": {
+          "default": {
+            "ok": true,
+            "checks": {
+              "guarded_child_failed_nonzero": true,
+              "guarded_emission_has_no_sentinel": true,
+              "guarded_emission_has_no_escape_codes": true,
+              "guarded_failed_count_expected": true,
+              "guarded_passed_count_expected": true,
+              "guarded_failure_locations_kept": true,
+              "guarded_redaction_mark_present": true,
+              "guarded_registry_reported_values": true,
+              "registry_deleted": true,
+              "artifacts_have_no_sentinel": true,
+              "in_run_artifact_found_and_redacted": true,
+              "stale_artifact_untouched": true,
+              "control_child_failed_nonzero": true,
+              "control_raw_output_leaks_sentinel": true,
+              "guarded_emission_has_no_sentinel_fragment": true,
+              "control_raw_output_has_abbreviated_prefix": true,
+              "guarded_default_has_no_annotation": true,
+              "control_raw_output_has_encoded_signature_unescaped": true
+            },
+            "counts": {
+              "guardedStatus": 1,
+              "controlStatus": 1,
+              "failureLocations": 5,
+              "annotations": 0
+            }
+          },
+          "github": {
+            "ok": true,
+            "checks": {
+              "guarded_child_failed_nonzero": true,
+              "guarded_emission_has_no_sentinel": true,
+              "guarded_emission_has_no_escape_codes": true,
+              "guarded_failed_count_expected": true,
+              "guarded_passed_count_expected": true,
+              "guarded_failure_locations_kept": true,
+              "guarded_redaction_mark_present": true,
+              "guarded_registry_reported_values": true,
+              "registry_deleted": true,
+              "artifacts_have_no_sentinel": true,
+              "in_run_artifact_found_and_redacted": true,
+              "stale_artifact_untouched": true,
+              "control_child_failed_nonzero": true,
+              "control_raw_output_leaks_sentinel": true,
+              "guarded_emission_has_no_sentinel_fragment": true,
+              "control_raw_output_has_abbreviated_prefix": true,
+              "guarded_github_annotation_per_failure": true,
+              "control_raw_output_has_github_escaped_signature": true
+            },
+            "counts": {
+              "guardedStatus": 1,
+              "controlStatus": 1,
+              "failureLocations": 5,
+              "annotations": 5
+            }
+          }
+        }
+      }
+    }
+  ],
+  "guarded_github_direct": {
+    "exit": 1,
+    "sentinel_present": false,
+    "matching_lines_sentinel_masked": [],
+    "raw_bytes_not_saved": 8185
+  }
+}

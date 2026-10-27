@@ -1,0 +1,60 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-27T05:41:42.349960+00:00",
+  "status": "PASS_REVISED_CORE04_LIVE_MFA_PRECONDITION",
+  "source_digest": "151ee6380fd9afcc834e1eaa20c6ed93b66892404bd416338a566beada3c7ac0",
+  "source_files": 296,
+  "changed_source_since_2ab": [
+    "scripts/e2e/redaction.ts",
+    "scripts/test/integration-privacy-gate.ts",
+    "tests/unit/redaction.test.ts"
+  ],
+  "reviewed_sha256": {
+    "tests/e2e/support/live.ts": "374474f7040fa10641c0703f7d86da2e0e84fa2cf1c127d3f0a64de7d3655646",
+    "tests/e2e/support/secrets.ts": "e4e7fa6b3602c09678c62444d9c202f291fc204df5543cf14142843ffa6fb755",
+    "tests/e2e/support/mfa.ts": "34db62550f933e4047775d4952baf4af9111e84a1cfa21564f4706554dd43d67",
+    "tests/e2e/support.ts": "47191fe396d48b798ee8132994d1a16b2a3701779c08ea8d16f98ba97530a674",
+    "scripts/e2e/privacy-gate.ts": "55dce664b1c5fe03fa4d1d6dc9e263f6a0673c73c694013ab1928ad95f2f8e66",
+    "tests/e2e/audit.ts": "60be14a5ddd1324e2778ebc06f8a9b24e017fb59c1b60633e30703787a7e5209",
+    "scripts/e2e/redaction.ts": "895b764b7a869cfd65a2e5c27d7bb9d838275a6fc219960b8e0d7924c1242ea9",
+    "scripts/e2e/run.ts": "1d6808660b3ca7d5531f385ab94515531ff5e5b2e4d32f279d89b5ea90a0e13f",
+    "tests/e2e-privacy-gate/playwright.config.ts": "f7d49f6c876cb64dcb62a974df98a7d1e35e49894ec3ae4c19484093b8bc4be3",
+    "tests/e2e-privacy-gate/guarded.spec.ts": "240fdf7f3b7942058461f4b3d99e6b3f66e6220bfd2b5adebb1f7b64310b3948",
+    "tests/e2e-privacy-gate/baseline.spec.ts": "fdfb5cb1a1ee2925c07d197310f5b6e92aa87b63932924b38ff8703568626cd3",
+    "tests/e2e-privacy-gate/live-guarded.spec.ts": "cf7542a2730cfdc541bf602aca3156d8ef763c13e5d65de2dc5570c618bd796a",
+    "tests/e2e-privacy-gate/live-unsafe.spec.ts": "a9e55ff3dd6add67cf56964d62f0d0b10ce8554e2b79e339301f3b6a9e50c2d5",
+    "tests/e2e-privacy-gate/live-server.mjs": "28103ff41c549d43fd26be72d300e98683b25afd48987a7ec8386f2d339c2374",
+    "tests/e2e/mfa.spec.ts": "634de114405550e9c41c0345f8dbe7a2e8bd20f61233fca7840d36577b63012f",
+    "tests/e2e/account.spec.ts": "add3148b25119af5d8e6c01d19feb408605088d218a48f893866c97436ecfae3",
+    "tests/e2e/account-a11y.spec.ts": "adbafcfc4848e3745cf9a1c21300127e0aef2fdf88b652f4b5bb9cc1edb7bed5",
+    "playwright.config.ts": "049560a1a089f928dd8689cf9d3d5385598794dd42779ffc0a9b6ea8ad90193b",
+    ".github/workflows/quality.yml": "f9e8af479396c5991c01a5c58b1786a68aafc685124320142c9e28df4eeffb6d",
+    "scripts/test/integration-privacy-gate.ts": "ba03f15a28c9ba8ab8dc82bad3a22bb3b534932d2db23bdf6aee702385965de9",
+    "scripts/test/run-redacted.ts": "d57764f521d2e3dd817478df236b9735abdc4ccff383863f978b1848fe6008fd"
+  },
+  "changed_since_core03_hash_map": [
+    "scripts/e2e/redaction.ts",
+    "tests/e2e/account.spec.ts",
+    "tests/e2e/account-a11y.spec.ts",
+    "scripts/test/integration-privacy-gate.ts"
+  ],
+  "source_review": "Actual 3-file diff reviewed: at most7 cached whole reporter forms/value, credential-shaped prefixes6+ ending at known ellipsis tails using sorted lookup; no fragment-table expansion. Same normalization used by text-artifact scan; registry before-delivery/DTO/parser untouched. Gate preserves14oldchecks and adds4/mode, alwaysdefault+GitHub; actual unsafecontrols and5failureannotations/locations retained.8newNONSECRETunitregressions. All runtime/UI/server/API/schema/migrations/workflow/deps identical to2ab. No reporter disabled, no gate weakened.",
+  "independent_checks": {
+    "playwright_gate31": true,
+    "parser11": true,
+    "dual_mode_gate36_in_each_outer_environment": true,
+    "original_encoded_leak_cleared": true,
+    "original_abbreviation_prefix26_39_to0": true
+  },
+  "receipts": [
+    "codex-batch3-ci-fix-independent-01/privacy-browser.json",
+    "codex-batch3-ci-fix-parser-probe.json",
+    "codex-batch3-ci-integration-privacy-postfix.json",
+    "codex-batch3-ci-integration-prefix-postfix.json"
+  ],
+  "limits": [
+    "Abbreviated prefixes shorter than6 not matched; structured value public prefixes not abbreviated; whole forms retained, tokenparts registered separately.",
+    "Known whole forms and observed reporter formats covered, no universal secrecy guarantee. Existingunexpected embeddedallletterJSONsentence registrationlimit retained.",
+    "ActualfailedremoteCI40453505332 remainsfailed. Full371/72 independentfreshregressionsandnewreviewedcommit/actualcorrectedheadCIstillrequired."
+  ]
+}

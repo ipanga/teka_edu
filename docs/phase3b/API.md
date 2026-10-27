@@ -1,6 +1,21 @@
 # Phase 3B — `/api/v1` child profiles, enrollments, display household, invitations, members and grants
 
-> **Final QA (2026-10-27):** Codex's final source/UI review passed (`codex-batch3-final-source-ui-review.json`) on the frozen 296-file source `2ab86882…`, including one full E2E run 72/72 (0 skipped, 0 flaky) against a separate real Next server on port 3100 and its disposable E2E database; Codex's manual browser review used the published B dev app on port 3001. The real-PostgreSQL suite (371 tests) ran on the earlier snapshot `86ec8e7e…`; route, contract and backend files are hash-identical since. Source complete; implementation commit, remote CI and owner acceptance pending. The "awaiting Codex review" notes below are history.
+> **Current status (2026-10-27, batch3-final-docs-stage-01):** routes, request/response contracts and status codes are unchanged. Independent review is **complete** for every section, including « Account and MFA » (Codex's backend review, actual HTTP probes I1–I6, Root's final source/UI QA). The source CI run [40471883176](https://github.com/ipanga/teka_edu/actions/runs/40471883176) on exact `ae5fce2` **succeeded**, all 21 steps (unit 278, real-PG 388, privacy gate 36, remote E2E 60; [Root receipt](evidence/codex/batch3-rate-storage/codex-batch3-rate-storage-source-ci-review.json)). The failed runs 40453505332 and 40459158973 stay FAILED and not rerun. Final verdict PASS WITH BLOCKERS (local development); not owner-accepted.
+>
+> **Earlier status (2026-10-27, batch3-rate-storage-final-package-00; history):** routes, request/response contracts and status codes are unchanged.
+> - **CI.** The repair-head CI run 40459158973 on `5173dbc` **FAILED** (integration 370 / 1 / 371). The concurrent single-use verification answered 500 because of a rate-limit storage race (B3-RATE-LIMIT-FIRST-INSERT-RACE). Build, privacy gate and E2E were skipped. Not rerun.
+> - **Correction.** It is fixed in source `7eb0fffc…`, committed and pushed as `ae5fce2` after Root's actual-index review (server-side rate-limit storage only; see [`SECURITY.md`](SECURITY.md) §12). Native auth limits, `429 rate_limited` and `Retry-After` are unchanged, and concurrent first uses no longer produce 500.
+> - **Verified:** Root's final local QA passes: unit 278, real-PG 388, a single full E2E run of 72 (0 skipped / flaky / unexpected), 216 fresh a11y audits, and actual HTTP 8/8 on the B app `f51c6832…`. The actual result of CI run 40471883176 on `ae5fce2` was then pending, with no pass inferred (since succeeded, see above).
+> - **Acceptance.** Not owner-accepted.
+>
+> **Earlier status (2026-10-27, batch3-package-final-docs-02; history):** this API is unchanged since `2ab86882…`.
+> - **Commits.** The 3B.3 implementation is committed as `e1808ea`; its CI run 40453505332 **failed** at the integration privacy gate, a test-output redaction issue, not an API defect. The test-infrastructure repair (three files, no route, contract or server change) is committed as `5173dbc`, giving source `151ee638…`.
+> - **QA.** Root's fresh full QA on `151ee638…` passed (history): unit 276, real-PG integration 371, a single full E2E run of 72, and 216 a11y audits.
+> - **CI.** The repair-head CI run 40459158973 was then in progress (superseded: FAILED, see above).
+>
+> The "Final QA" note below is earlier history: its "implementation commit, remote CI pending" wording is superseded by this note. Report: [`../../TEKA_EDU_PHASE3B_CHILDREN_HOUSEHOLDS_AND_SECURITY_REPORT.md`](../../TEKA_EDU_PHASE3B_CHILDREN_HOUSEHOLDS_AND_SECURITY_REPORT.md).
+>
+> **Final QA (2026-10-27; history):** Codex's final source/UI review passed (`codex-batch3-final-source-ui-review.json`) on the frozen 296-file source `2ab86882…`, including one full E2E run 72/72 (0 skipped, 0 flaky) against a separate real Next server on port 3100 and its disposable E2E database; Codex's manual browser review used the published B dev app on port 3001. The real-PostgreSQL suite (371 tests) ran on the earlier snapshot `86ec8e7e…`; route, contract and backend files are hash-identical since. Source complete; implementation commit, remote CI and owner acceptance pending. The "awaiting Codex review" notes below are history.
 
 > Batch 3B.1 verified by Codex; batch 3B.2 (section « Invitations, members, grants » below) self-verified, **awaiting Codex review**. Conventions unchanged from Phase 3A: JSON only; RFC 9457 `application/problem+json` errors with a stable `code` (French copy chosen by the client); `Cache-Control: no-store`; state-changing requests need the exact `Origin`, `Sec-Fetch-Site: same-origin` when present and `Content-Type: application/json` (else 403/415); strict bodies (any unknown field → `422 unknown_field`); bounded bodies (16 KiB). Authentication: the `teka3b.session_token` cookie (401 `unauthenticated` otherwise; 403 for suspended, unverified or staff-grant accounts).
 
@@ -56,9 +71,11 @@ Same conventions. Path ids are canonicalised (lower-case uuid; anything else is 
 
 **Display hint (R44):** family pages accept `?foyer=<household id>` (links carry it); it only chooses which of the adult's CURRENT households a page displays (re-validated; a non-member value is a 404) and never authorises anything. `POST /api/v1/display-household` (unchanged) is called only by the acknowledged switcher.
 
-## Account and MFA (batch 3B.3, backend; awaiting Codex review)
+## Account and MFA (batch 3B.3, backend; awaiting Codex review — history: review completed)
 
-> *Later (2026-10-26/27):* contracts verified by Codex's backend review and its actual HTTP probes I1–I6 on the published B app (PASS); uncommitted; final E2E and exact-head CI pending.
+> *Review status (current):* completed. Codex's backend review and actual HTTP probes I1–I6 (all PASS), Root's final source/UI QA, and on the current source Root's single full E2E 72 and the successful exact-head CI run 40471883176 on `ae5fce2`, whose remote E2E 60 ran the account and MFA specs for the first time. Owner acceptance is pending.
+
+> *Later (2026-10-26/27; history):* contracts verified by Codex's backend review and its actual HTTP probes I1–I6 on the published B app (PASS); uncommitted at that time, with final E2E and exact-head CI then pending (superseded by the current status at the top).
 
 Same conventions. Every answer `no-store`; never a session token, IP address, raw user agent, password, hash, TOTP secret, QR or recovery code, except the intended one-time answers marked **once**. Strict bodies: no method, assurance, purpose, `trustDevice`, admin flag or user id can be chosen by the client. Each route is ONE database transaction (handled outcomes commit; anything unexpected rolls back → `500 internal_error`; a failed COMMIT → `500 unknown_outcome`, never a success, cookie or mail). Mail is sent only after COMMIT. Design and lock order: [`BETTER_AUTH_2FA_REVIEW.md`](BETTER_AUTH_2FA_REVIEW.md) §13.
 

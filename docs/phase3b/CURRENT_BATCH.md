@@ -1,5 +1,198 @@
-# Current batch: 3B.2 — invitations, members, per-child caregiver grants, multi-household display
+# Current batch: 3B.3 — account settings and staff MFA (UI and browser E2E: batch3-ui-00, resumed as batch3-ui-01)
 
+> **Current state (2026-10-27, batch3-final-docs-stage-01).** The notes below are history.
+>
+> **Source CI run [40471883176](https://github.com/ipanga/teka_edu/actions/runs/40471883176) on exact `ae5fce2` SUCCEEDED** (workflow `quality`, push, attempt 1; job 122080695898; [Root receipt](evidence/codex/batch3-rate-storage/codex-batch3-rate-storage-source-ci-review.json), `PASS_SOURCE_HEAD_CI`).
+> - All 21 steps successful: unit 278 (13 files); real-PG integration 388 (24 files; 3420 registered, 0 artifact hits); integration privacy gate 36 (default 18 + GitHub 18); production build; remote E2E 60 (15.2 min; 1922 registered, 0 browser artifact hits; Playwright privacy gate PASS).
+> - The CI E2E list excludes `visual-a11y.spec.ts` (12 global visual cases) and the CI pedagogy step skips the 3 pinned-PDF hashes. Root's local full 72 / 216 a11y and the 3 pinned PDFs with both validators passed separately; the counts are not merged.
+> - Failed runs 40453505332 and 40459158973 stay FAILED and not rerun. This success closes the remote-CI gate of R56–R59.
+>
+> **Final verdict: PASS WITH BLOCKERS (local development).** All authorised 3B local features and QA are complete. Mandatory pre-production gates remain (R31, R48, security, legal/privacy, device/AT, SMTP, operational). `STAFF_FUNCTIONS_AVAILABLE=false`. Not owner-accepted; Phase 3C and production are not authorised.
+>
+> **Next:** Root's review of the staged documentation index; the documentation commit (no `--no-verify`) and normal push after Root's acknowledgement; Root's verification of its CI; owner review.
+>
+> **Earlier state (2026-10-27, batch3-rate-storage-final-package-00; history: its "Pending" item 1 has since succeeded, see above).**
+>
+> **CI run [40459158973](https://github.com/ipanga/teka_edu/actions/runs/40459158973) on `5173dbc` FAILED** (job 122039407453; [receipt](evidence/codex/batch3-rate-storage/codex-batch3-repair-ci-failed-02.json)).
+> - Unit 276 passed.
+> - Integration ran 370 passed / 1 failed of 371 (22 + 1 files; 3368 registered, 0 hits). The failure is `auth-flows.test.ts:202`: five 500s without `Location` → `TypeError: Invalid URL`, after PostgreSQL 23505 → 25P02 on the `auth_rate_limit` key.
+> - Build, privacy gate and E2E were skipped.
+> - The job-log deadlock is the intentional session-cascade negative control.
+> - Not rerun; no pass claimed.
+>
+> **Rate-limit storage corrections (source `7eb0fffc…`, 298 files; commit `ae5fce2`):**
+> - **batch3-rate-limit-fix-00:** B3-RATE-LIMIT-FIRST-INSERT-RACE (P2) is fixed by an L0 `pg_advisory_xact_lock` on one of 9 constant route families, as the first statement of each wrapped auth transaction. The 99 staged package02 paths were unstaged first (index only, byte-exact).
+> - **batch3-native-rate-storage-01:** B3-NATIVE-RATE-KEY-SECRET and B3-NATIVE-RATE-CLEANUP (P2) are fixed by the new `rate-storage.ts`. It provides the documented `customStorage.consume`: `native:v1:` SHA-256 of the whole library key, and a target-row-only `INSERT … ON CONFLICT DO UPDATE … WHERE … RETURNING` with no DELETE.
+> - Tests: race file 17 (with four vendor negative controls, a real issued reset token, two-pool stability, controlled clock, cross-family expiry, coverage, lock order and release). Writer: unit 278, integration 388. Old-auth overlay: 4 specific failures / 13 passed.
+> - **Root independent:** type, lint, build, unit 278, real-PG 388 (3420 registered, 0 hits), privacy gate 36; storage probe 3 cases and race replay 2 cases PASS ([backend review](evidence/codex/batch3-rate-storage/codex-batch3-native-storage-backend-review.json)).
+> - **B app** `f51c6832…` / `4bd0ded2…` (built from `7eb0fffc…`): runtime 10/10, actual HTTP 8/8, a four-width account review with 4 new images.
+> - **Root's final local QA: PASS** ([final review](evidence/codex/batch3-rate-storage/codex-batch3-native-storage-final-review.json)): a single full E2E run of 72 (0 skipped / flaky / unexpected; 1929 registered, 0 hits; runner-owned Next server on port 3100 and a disposable database) and 216 fresh a11y audits, all PASS; cleanup 0 / 0 / 0; 298 source hashes identical before and after; preservation 367 / 14 / 7 + 2; accepted 3A exact.
+> - **Commit:** batch3-rate-storage-stage-00 staged exactly the 7 paths; after Root's actual-index review, batch3-rate-storage-commit-00 committed `ae5fce2` (tree `89f34270…`) and pushed normally. That commit used `--no-verify`; Root found no configured hooks path and no active executable hook, so no active hook was skipped. Its message mislabels L0 as "single-row"; L0 is the family advisory lock.
+> - **Limits:** inactive opaque rows accumulate (R31 purge reviewed, not implemented); legacy raw-key dev rows are inert and unpurged; the fixed local client bucket stays (R48); the singleton pool's refusal `retryAfter` read may observe a changed timestamp (no one-direction bound; SECURITY.md §12).
+>
+> **Pending:**
+> 1. the actual result of CI run [40471883176](https://github.com/ipanga/teka_edu/actions/runs/40471883176) on `ae5fce2` (in progress at Root's last read; not inferred);
+> 2. Root's review of the documentation index;
+> 3. the documentation commit and its CI;
+> 4. owner review.
+>
+> Final verdict PENDING the actual source CI result; not owner-accepted. Phase 3C and production are not authorised. **Evidence:** [`evidence/codex/batch3-rate-storage/`](evidence/codex/batch3-rate-storage/).
+>
+> **Earlier state (2026-10-27, batch3-package-final-docs-02; history).**
+>
+> **Root's fresh full QA on the then-current frozen source `151ee638…` (296 files, hashes identical before and after): PASS** ([final review](evidence/codex/batch3-correction/codex-batch3-ci-fix-final-review.json), `SOURCE_CORRECTION_PASS_TO_REPAIR_INDEX_REVIEW`):
+> - typecheck, lint and build PASS; unit 276 (13 files);
+> - real-PG integration 371 (23 files, 0 skipped; 3368 registered, 0 hits), tied to `151ee638…` by before/after hashes; the stale ignored `vitest-integration.json` was not used;
+> - **one full E2E invocation: 72 expected, 0 skipped / flaky / unexpected**; 1922 registered values, 0 hits;
+> - 216 current a11y/layout audits PASS, byte-identical to the earlier `2ab86882…` copies;
+> - NONSECRET privacy controls: gate 36, prefix 26 / 39 → 0, Playwright 31, parser 11;
+> - preservation 367 / 14 / 7 + 2; cleanup 0 / 0 / 0.
+>
+> **Repair commit** `5173dbc9d1fe85b049e3ea428062adfb52a506ae` « Fix credential redaction in CI test reports » (parent `e1808ea`, tree `dd4aeb3d…`, exactly the three files). Pushed normally after Root's actual-index review (68 known private values, 0 hits).
+>
+> CI run 40459158973 on `5173dbc` was then in progress (superseded: it FAILED, see above).
+>
+> **Exposure wording (corrected).** The **observed** exposure involved only the NONSECRET gate sentinel. The underlying gap could have affected credential-bearing values in failed test assertions. No real credential leak was observed or is claimed.
+>
+> **Retained with their own provenance, not relabelled:**
+> - manual review and 19 images, and runtime hardening, from the B app built from `2ab86882…`;
+> - HTTP probes I1–I6 (fictional fixtures; operator identity verification simulated locally; notices in local Mailpit only);
+> - `npm ls` / audits from the unchanged lockfile (4 moderate, 0 high/critical; the count is not zero).
+>
+> **Evidence:** [`evidence/codex/batch3-correction/`](evidence/codex/batch3-correction/).
+>
+> Then next: the repair-head CI result, which FAILED (see above).
+>
+> **CI failure and correction (2026-10-27, batch3-ci-privacy-fix-00 and batch3-docs-ci-history-00; history).** The "IN PROGRESS" CI line in the next note is superseded.
+>
+> **Failed run 40453505332** on `e1808ea` (job 122021402043): conclusion `failure`. It is not rerun, and no pass is claimed.
+> - Passed: audit, typecheck, lint, unit 268, migrations, integration 371 (3368 / 0 hits) and build.
+> - Failed: the integration privacy gate, 13 of 14 checks; `guarded_emission_has_no_sentinel` was false.
+> - Skipped: E2E (not run).
+>
+> **Finding B3-CI-GITHUB-ANNOTATION-REDACTION (P2, test privacy / CI blocker).**
+> - Vitest's `github-actions` annotation escaping left the encoded signature half of a guarded value visible.
+> - Chai/loupe truncation left an abbreviated prefix visible, which the old gate did not check: 26 characters in the default reporter, 39 in the GitHub reporter.
+> - The observed exposure involved only the NONSECRET gate sentinel; the gap could have affected credential-bearing failed assertions. No real credential leak was observed or is claimed.
+>
+> **Correction** (three test-infrastructure files; then-current source `151ee638…`, 296 files):
+> - `scripts/e2e/redaction.ts`: at most 7 cached whole forms per value, plus abbreviated prefixes of 6 or more characters of credential-shaped values, found by binary search in the sorted forms.
+> - `scripts/test/integration-privacy-gate.ts`: both reporter environments always; the 14 old checks plus 4 new ones per mode, 36 in total.
+> - `tests/unit/redaction.test.ts`: 8 new NONSECRET tests.
+>
+> **Verification so far:**
+> - Writer: unit 276, gate 36 under both outer environments (red against the `e1808ea` redaction), Playwright gate 31, parser 11, real-PG 371.
+> - Root independently: preservation PASS; gate 36 PASS; prefix 26 / 39 → 0; Playwright 31; parser 11; typecheck, lint, unit 276, build; core-04 hash map approved. A real-PG receipt shows 371 PASS, with its hash mapping pending (since confirmed).
+>
+> **Limits:** prefixes shorter than 6 characters are not matched; prefix redaction covers credential-shaped values only; only known formats are covered, not every reporter (`docs/RISKS.md` R56).
+>
+> **Runtime:** unchanged (B app `d95ad370…` from `2ab86882…`). The 3B.3 evidence below keeps its `2ab86882…` provenance.
+>
+> **Pending at that time:** Root's full 72 E2E (with regenerated a11y results), the reviewed repair commit, its normal push and its exact-head CI, then final evidence curation. All were later done, except that the CI (run 40459158973) FAILED (see the current state above).
+>
+> **Final state (2026-10-27, batch3-package-final-docs-01).** The notes below are history. Root's final source/UI QA is complete: `SOURCE_UI_PASS_TO_IMPLEMENTATION_INDEX_REVIEW` on the final source, 296 files `2ab86882…`, unchanged before and after.
+>
+> **Root's final checks:**
+> - typecheck, lint and build PASS; unit 268 (13 files); `npm ls` 30, 0 problems;
+> - audits: 4 moderate, 0 high/critical (exit 1, threshold PASS);
+> - **one full E2E invocation: 72 expected, 0 skipped/flaky/failed**, artifact scan 1929 registered values with 0 hits. It ran on the runner's own Next server (port 3100) and a disposable database, not the published B app;
+> - real-PG 371/371 (23 files) executed on `86ec8e7e…`, reused by hash identity for the unchanged server/API/contracts/tests/dependencies;
+> - 216 a11y/layout audits;
+> - manual CUA review of the published B app at four widths: 19 eligible screenshots, 3 diagnostic captures excluded.
+>
+> **Runtime and preservation:**
+> - final B app image `d95ad370…`, container `984d31f4…`, runtime hardening PASS;
+> - preservation PASS: 367 protected files, 14 old SQL/snapshots, journal 7 + 2; accepted 3A unchanged.
+>
+> **Corrections and history:**
+> - Root's first full run on `54ec4e80…` was 71 passed / 1 failed. The failure was the stale assertion at `account.spec.ts:203`; manual review found B3-UI-LONG-ACCOUNT-TEXT at the same time. Both were fixed in batch3-ui-final-fix-03 (CSS, that assertion and the long-email fixture only).
+>
+> **Git and CI:**
+> - Implementation commit `e1808ea4fb07b1bc6b6669ecf5b8fdcfdcd815e8` (parent `4fa3755`, tree `7216987b…`, 143 paths), pushed normally after Root's actual-index review.
+> - **Exact-head CI run 40453505332 was IN PROGRESS when this was written.** No result is claimed. (Superseded: it later completed with `failure`; see above.)
+>
+> **Still to follow:** the documentation commit, its own CI run and owner review. Evidence: the [3B.3 section of `evidence/INDEX.md`](evidence/INDEX.md#batch-3b3-final-root-qa-source-2ab86882). Report: [`../../TEKA_EDU_PHASE3B_CHILDREN_HOUSEHOLDS_AND_SECURITY_REPORT.md`](../../TEKA_EDU_PHASE3B_CHILDREN_HOUSEHOLDS_AND_SECURITY_REPORT.md).
+
+> **UI implemented by Claude Code CLI (batch3-ui-00, interrupted by Codex at 23:14:20Z for a test-privacy precondition; resumed as batch3-ui-01, 2026-10-26/27).** The backend below was reviewed by Codex (`codex-batch3-backend-final-review.json`) and published to the isolated B dev stack. Not committed or pushed; not owner-accepted; Phase 3B not complete. Results of this UI batch are recorded only from actual runs in the handoff receipt `/private/tmp/teka-phase3b-audit/batch3-ui-01-result.json`.
+>
+> **batch3-final-docs-00 (2026-10-27).** One existing E2E assertion still targeted the phrase that copy02 removed. Only its `hasText` value now uses the corrected phrase (`tests/e2e/account.spec.ts:158`; the role/visibility assertion and the real-server lost-answer test are unchanged). Final source frozen: 296 files, digest `54ec4e80…` (`/private/tmp/teka-phase3b-audit/batch3-final-docs-00/source-ready.json`). Codex built copy02's `6bb2f06e…` (production build PASS, 01:35Z; preservation PASS). Pending: Codex's type/lint/unit runs and its single full 72-case E2E on the frozen source, manual browser QA, the reviewed commit, push and exact-head CI. Draft report: [`../../TEKA_EDU_PHASE3B_CHILDREN_HOUSEHOLDS_AND_SECURITY_REPORT.md`](../../TEKA_EDU_PHASE3B_CHILDREN_HOUSEHOLDS_AND_SECURITY_REPORT.md).
+>
+> **batch3-ui-copy-02 (2026-10-27, copy only).** Two French strings corrected (B3-UI-NOTIFICATION-TRUTH): account recovery help (requesting a reset link does not close sessions; a successful reset does) and the unknown password-change outcome (no longer claims this device is still signed in). No behaviour, test, backend or dependency change. Receipt: `/private/tmp/teka-phase3b-audit/batch3-ui-copy-02-result.json`.
+
+> **batch3-ui-final-fix-03 (2026-10-27, final-QA corrections).** `tests/e2e/account.spec.ts` held-request assertion updated to the copy-02 wording. B3-UI-LONG-ACCOUNT-TEXT (P3): long account values now wrap inside the account card (`.account-col .kv-table dd`), and on mobile the session opener button spans the row (the closed `<dialog>` after it is the row's last child, so the button had widened the icon column). `account-a11y.spec.ts` now uses a 60-character unbroken local part. Account + account-a11y: 11/11 passed. Receipt: `/private/tmp/teka-phase3b-audit/batch3-ui-final-fix-03-result.json`.
+
+### UI delivered (French, existing shell and components, no redesign)
+
+- `/app/compte` for every verified adult, with or without a household and for staff without a family: display name with version conflict, read-only e-mail, password change (current password; staff/factor: password + code step-up), active sessions with coarse labels and revocation (one / others / all), MFA enrolment vs session assurance shown separately, recovery-code regeneration, recovery help, deferred controls explained without dead buttons.
+- `/connexion/deux-etapes`: enrolment (QR + manual key, first code, recovery codes once), MFA sign-in, recovery code, lost factor / guarded replacement, expired / locked / authorisation-needed states; invitation return preserved; no session from enrolment or replacement.
+- Codex UI findings resolved in batch3-ui-01: **B3-UI-LATE-SECRET-RESPONSE** (one-time answers are bound to a *secret lifetime* — `src/components/mfa/secret-lifetime.ts` — ended by pagehide, persisted pageshow, unmount and abandonment; a late key/codes answer is never shown; an already activated codes view clears to an activated state, never « cancelled »), **B3-UI-INFLIGHT-RECONCILIATION** (lost answers stay unknown: no « not used » / « nothing activated » inferred from a state read that may run while the request is pending; only a positive recovery-challenge observation is reported), **B3-UI-NOTIFICATION-TRUTH** (no « alert sent » claim after password change/reset, revocation, regeneration or MFA), **B3-UI-STAFF-RECOVERY-GUIDANCE** (staff: owner-verified authorisation even with a recovery code; a code never opens a session, it opens the replacement/recovery set-up; former staff self-service unchanged), and Root's progress note (uncertain MFA sign-in offers a fresh sign-in only, never « continue » into whatever session the browser holds).
+- Test privacy (**B3-E2E-EARLY-SECRET-ASSERTION**): `tests/e2e/support/live.ts` guards every live context — request Cookie, Set-Cookie and every one-time body value with its display variants are registered BEFORE the browser receives the answer; whole live test bodies run in one redacting step; the privacy gate gained live-path variants (guarded vs late-registration control against a local fake server) and a static rule refusing live specs that bypass the guard. Root approved this preflight independently (`root_privacy02_execution`, inbox). A later guard refinement (well-formed JSON: shape registration limited to whole code-shaped values / code pieces with a digit; failed plans no longer hang) was re-approved by Root (`root_privacy03_execution`). Its cause: the `version_conflict` problem title « Modifié entre-temps » (`src/server/http/problem.ts`), received by the display-name conflict test earlier in the same worker, had been registered by the former whole-text shape scan, so the MFA page's own « … entre-temps … » note counted as a rendered secret.
+- No-media 4-width audits of the actual key/QR, enrolment-codes and regenerated-codes views (`tests/e2e/audit.ts` `auditNoMedia`: counts, geometry booleans and axe rule ids only, never a screenshot or node HTML).
+
+### UI self-verification (3B tools container; actual runs, not one single green invocation)
+
+| Check | Result |
+|---|---|
+| TypeScript, ESLint | pass, pass |
+| Unit | 268/268 (13 files) |
+| Integration (real PostgreSQL) | 371/371 (23 files), 0 skipped, artifact scan 0 hits |
+| Production build | pass |
+| Privacy gates | Playwright 31/31 checks (19 earlier + 12 live-path/static); integration gate pass |
+| E2E, non-live (6 specs) | 47/47 |
+| E2E, live (with Root-approved helpers) | account 8/8; MFA 10/14 first run, the 4 test defects fixed then 4/4; account a11y 3/3; every run's artifact scan 0 hits |
+| E2E, full suite (one invocation) | 71 passed, 1 failed (late one-time answers: over-registered word, see above) |
+| E2E, the 3 live specs together on the final, Root-re-approved helpers | 25/25, artifact scan 0 hits (with the 47 non-live cases above: all 72 cases covered, but not as one single green invocation; Root runs the single full run) |
+| Dependencies | `npm ls` clean; audits 0 high / 0 critical / 4 moderate (all and prod, unchanged) |
+
+Bapp-only publication (UI source, 2026-10-27 01:03Z): app container `51c2e311` / image `c26b5e77` (previously `58c811ca` / `691eea5e`), healthy, uid 1000, read-only root, all capabilities dropped, no admin/migrator environment; B dev data identical before/after (26 tables, 9 ledger entries); accepted 3A environment, containers and 12 table fingerprints unchanged.
+
+---
+
+# Batch 3B.3 backend record (reviewed by Codex: `codex-batch3-backend-final-review.json`)
+
+> **Later (2026-10-26, after this record):** Codex's backend verdict `BACKEND_PASS_TO_ISOLATED_B_PUBLICATION_AND_FULL_UI_WITH_REQUIRED_BROWSER_PRIVACY_PREFLIGHT` (277 files `57c6b77c…`; independent unit 260, integration 371). batch3-backend-publish-00 then applied 0007 + 0008 forward to the isolated B dev database (old data byte-identical over old columns, second run a no-op) and published the backend B app (image `691eea5e…`, runtime hardening PASS). Codex's actual HTTP probes I1–I6 all PASS. **B3-LOGIN-RESET-RACE is CLOSED on that rebuilt backend** (`codex-batch3-login-reset-closure-review.json`); the fix belongs to the uncommitted 3B.3 source, not to `4fa3755`. The "not applied" and "stays open" statements below are this record's history.
+>
+> **Implemented and self-verified by Claude Code CLI (batch3-implement-00, stopped by the session limit before its handoff; continued by batch3-implement-01, 2026-10-26/27).** Backend only: the French UI and browser E2E are the next internal task. Not committed or pushed; no migration applied to `teka_dev`; the published B app is still the reviewed 3B.2 container (`62e16a7a`), so Codex's B3-LOGIN-RESET-RACE stays open on it until Codex probes a rebuilt app. Not owner-accepted; Phase 3B not complete. Handoff receipt: `/private/tmp/teka-phase3b-audit/batch3-implement-01-result.json`.
+
+## 1. Delivered (backend)
+
+- Migrations 0007 (generated) + 0008 (hand-written): security state and epoch, verified-factor table constraints, MFA state, limited challenges and pending factors, issuance permits, step-ups, operator authorisations, session assurance columns, guards, epoch triggers, the qualification guard and least-privilege grants — [`DATABASE.md`](DATABASE.md) §7.
+- One request = one transaction for every native auth, MFA and account route; per-adult lock; verified-hash binding (B3-LOGIN-RESET-RACE fixed in the source); session row before step-up proofs (B3-SESSION-CASCADE-LOCK); post-wait clock (R2) — [`SECURITY.md`](SECURITY.md) §10, note [`BETTER_AUTH_2FA_REVIEW.md`](BETTER_AUTH_2FA_REVIEW.md) §13.
+- Staff MFA: enrolment (QR + manual key once, first code before activation, recovery codes once), MFA sign-in (8 h absolute / 30 min idle), recovery codes, lost-factor replacement (staff: guarded operator authorisation `npm run operator:authorize-mfa-replacement`; former staff/parents with a factor: recovery code), account-global TOTP replay counter and lock-out.
+- Account settings API: profile (display name, version conflict), security view, step-up, own sessions (coarse labels), revoke one/others/all, password change with current-bearer rotation, recovery-code regeneration — [`API.md`](API.md) « Account and MFA ».
+- Test-artifact privacy for the integration suites (central registration, ANSI-stripped redaction, run-scoped artifact scan, sentinel gate).
+
+## 2. Self-verification (3B tools container, Node 24.22.1, PostgreSQL 17.11)
+
+| Check | Result |
+|---|---|
+| TypeScript, ESLint (`--max-warnings=0`) | pass, pass |
+| Unit | **260/260** (13 files) |
+| Integration (real PostgreSQL, `teka_app`, disposable databases) | **371/371** (23 files), 0 skipped, 0 flaky in the final run; artifact scan 0 hits |
+| Production build | pass |
+| Privacy gates | Playwright `test:privacy-gate` 12/12; integration `test:privacy-gate:integration` 14/14 |
+| Dependencies | exactly `uqr@0.1.3` (integrity = Codex receipt) and a direct pin of the already-transitive `@better-auth/utils@0.5.1`; `npm ls` clean; audits unchanged (4 moderate, 0 high/critical, prod and all) |
+| Preservation | 0000–0006 SQL and snapshots byte-identical; journal append-only; 493-file accepted baseline: every difference is 3B source/tests/config or a living ledger, all already in reviewed 3B commits except this batch's source and `package.json`/lock |
+
+## 3. Codex findings addressed in batch3-implement-01
+
+- **B3-SESSION-CASCADE-LOCK (P2):** `consumeStepUp` locks the session row before its proofs; labelled SQL control reproduces the pre-fix `40P01`; fixed function and seven real-handler races (revoke-all, current-session revoke, staff and former-staff MFA password rotation vs sign-out; sign-out first; library expired cleanup; staff request) pass without deadlock.
+- **B3-PRIVACY-ADAPTED-SPECS:** every harness response, parsed cookie, direct route helper and mailed link is registered before assertions; adapted specs assert booleans/lengths; sentinel gate on the real runner.
+- **B3-LIVE-SESSION-LIST (P3, inbox update during the batch):** the session list shows only sessions a request would accept now (staff 30 min idle / 8 h absolute applied; parents unchanged).
+- **R2 post-wait clock:** locking statements carry no clock; real lock-wait tests across the adult-lock, idle, step-up, challenge and authorisation boundaries with in-window controls; factor replacement under ±1 skew keeps the counter maximum.
+- Root's stopped-snapshot items: the two unit expectations now pin the nine wrapped routes (with `/change-password` wrapped and every other dangerous path disabled); the five lint findings fixed.
+- Found and fixed during the batch: test-clock helpers that used the frozen `Date` (now monotonic); child colouring (`FORCE_COLOR=0` forces colour) and escape codes inside values (now stripped before redaction); a full-tree artifact scan that rewrote four timestamp digits of an older unrelated gitignored report (`test-results/vitest-integration.json`; no secret) — the scan is now run-scoped.
+
+## 4. Remaining (next internal task, after Codex's backend review)
+
+French responsive account and MFA pages, browser E2E (with the Playwright privacy guard), the consolidated 17-section 3B report, reviewed commits, push and exact-head CI; then Codex's fixed-app probe of B3-LOGIN-RESET-RACE after an authorised B dev migration/rebuild.
+
+---
+
+# Batch 3B.2 record — invitations, members, per-child caregiver grants, multi-household display
+
+> **Later:** committed as `4fa3755`, pushed; remote CI run 40368130811 `success` (unit 222, integration 252, remote E2E 35).
+>
 > **Verified by Codex (2026-10-26T17:05Z): `BATCH_3B2_PASS_TO_PROCEED_3B3`** on the frozen source `aaee38d4…` (213 files). Codex ran Claude's suites itself (unit 222, integration 252, full local E2E 47, 0 skipped/flaky, 140 axe/layout audits with 0 violations) plus its own HTTP (31 + 36), transport (9), catalog, runtime-hardening, preservation and browser checks. Its edge probe includes two lock-stage 401 rollbacks of acceptances whose session was revoked while waiting, with nothing written, and a controlled time-only expiry fixture on one fictional row (no real 7-day wait). Evidence: [`evidence/INDEX.md`](evidence/INDEX.md). Internal review, not owner acceptance; 3B.3 pending; staged for index review, not committed or pushed, no remote CI. The "self-verified, pending" notes below are the batch history.
 >
 > **Implemented and self-verified by Claude Code CLI (batch2-01, 2026-10-26); pending Codex independent review.** Not owner-accepted; Phase 3B not complete (3B.3 not started); not committed or pushed; no remote CI run for 3B (the workflow change is only a file until an actual run on a pushed commit). Handoff receipt: `/private/tmp/teka-phase3b-audit/batch2-01-result.json`. Batch 3B.1 was verified by Codex before this batch started (record below).

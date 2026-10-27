@@ -1,0 +1,61 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-27T08:14:06.463396+00:00",
+  "status": "PASS_PUBLICATION_ACTUAL_CI_PENDING",
+  "checks": {
+    "local_remote_tracking_GitHub_head_equal": true,
+    "single_expected_parent": true,
+    "exact_reviewed_tree": true,
+    "only_7_reviewed_paths": true,
+    "index_empty": true,
+    "actual_push_CI_exact_head": true
+  },
+  "head": "ae5fce2c21c25fe48e62b2de36c5ad301b639b93",
+  "parent": "5173dbc9d1fe85b049e3ea428062adfb52a506ae",
+  "tree": "89f34270de0e39e491f018c8a072b55be91df719",
+  "branch": "codex/phase3b-family-security",
+  "changed_paths": [
+    "src/server/auth/auth.ts",
+    "src/server/auth/http.ts",
+    "src/server/auth/rate-storage.ts",
+    "tests/integration/account.test.ts",
+    "tests/integration/auth-flows.test.ts",
+    "tests/integration/auth-rate-limit-race.test.ts",
+    "tests/unit/policy-and-http.test.ts"
+  ],
+  "source_digest": "7eb0fffc3a4664527b3f9efc74cf9bd36035272163492d8ebd58b8c4f4823b0c",
+  "actual_ci": {
+    "id": 40471883176,
+    "head_sha": "ae5fce2c21c25fe48e62b2de36c5ad301b639b93",
+    "name": "quality",
+    "status": "in_progress",
+    "conclusion": null,
+    "html_url": "https://github.com/ipanga/teka_edu/actions/runs/40471883176"
+  },
+  "git_hook_disclosure": {
+    "native_commit_used_no_verify": true,
+    "Root_read_only_hook_inspection": {
+      "configured_hooks_path": false,
+      "hook_directory": "/Users/Apple/Documents/AppDev/Flutter/teka_edu/.git/hooks",
+      "active_executable_hooks": [],
+      "sample_hooks": [
+        "commit-msg.sample",
+        "pre-rebase.sample",
+        "sendemail-validate.sample",
+        "pre-commit.sample",
+        "applypatch-msg.sample",
+        "fsmonitor-watchman.sample",
+        "pre-receive.sample",
+        "prepare-commit-msg.sample",
+        "post-update.sample",
+        "pre-merge-commit.sample",
+        "pre-applypatch.sample",
+        "pre-push.sample",
+        "update.sample",
+        "push-to-checkout.sample"
+      ]
+    },
+    "result": "No configured custom path and zero active executable hooks; no active hook was skipped. Do not use no-verify on final docs commit."
+  },
+  "scope": "Independent read-only actual local/index/tracking/GitHub verification; normal branch push, exacthead CI in progress, NO pass claim. Final documentation/evidence commit and its own successful CI remain."
+}

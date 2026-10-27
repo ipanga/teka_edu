@@ -1,0 +1,322 @@
+[
+ {
+  "name": "mfa-key-view",
+  "viewport": "360x800",
+  "overflow": 0,
+  "h1": 1,
+  "main": 1,
+  "lang": true,
+  "unnamedControls": 0,
+  "smallTargets": 0,
+  "imagesWithoutAlt": 0,
+  "secretFit": [
+   {
+    "present": true,
+    "clipped": 0,
+    "outside": 0
+   },
+   {
+    "present": true,
+    "clipped": 0,
+    "outside": 0
+   },
+   {
+    "present": true,
+    "clipped": 0,
+    "outside": 0
+   }
+  ],
+  "axeViolations": [],
+  "screenshot": null
+ },
+ {
+  "name": "mfa-key-view",
+  "viewport": "390x844",
+  "overflow": 0,
+  "h1": 1,
+  "main": 1,
+  "lang": true,
+  "unnamedControls": 0,
+  "smallTargets": 0,
+  "imagesWithoutAlt": 0,
+  "secretFit": [
+   {
+    "present": true,
+    "clipped": 0,
+    "outside": 0
+   },
+   {
+    "present": true,
+    "clipped": 0,
+    "outside": 0
+   },
+   {
+    "present": true,
+    "clipped": 0,
+    "outside": 0
+   }
+  ],
+  "axeViolations": [],
+  "screenshot": null
+ },
+ {
+  "name": "mfa-key-view",
+  "viewport": "768x1024",
+  "overflow": 0,
+  "h1": 1,
+  "main": 1,
+  "lang": true,
+  "unnamedControls": 0,
+  "smallTargets": 0,
+  "imagesWithoutAlt": 0,
+  "secretFit": [
+   {
+    "present": true,
+    "clipped": 0,
+    "outside": 0
+   },
+   {
+    "present": true,
+    "clipped": 0,
+    "outside": 0
+   },
+   {
+    "present": true,
+    "clipped": 0,
+    "outside": 0
+   }
+  ],
+  "axeViolations": [],
+  "screenshot": null
+ },
+ {
+  "name": "mfa-key-view",
+  "viewport": "1440x900",
+  "overflow": 0,
+  "h1": 1,
+  "main": 1,
+  "lang": true,
+  "unnamedControls": 0,
+  "smallTargets": 0,
+  "imagesWithoutAlt": 0,
+  "secretFit": [
+   {
+    "present": true,
+    "clipped": 0,
+    "outside": 0
+   },
+   {
+    "present": true,
+    "clipped": 0,
+    "outside": 0
+   },
+   {
+    "present": true,
+    "clipped": 0,
+    "outside": 0
+   }
+  ],
+  "axeViolations": [],
+  "screenshot": null
+ },
+ {
+  "name": "mfa-codes-view",
+  "viewport": "360x800",
+  "overflow": 0,
+  "h1": 1,
+  "main": 1,
+  "lang": true,
+  "unnamedControls": 0,
+  "smallTargets": 0,
+  "imagesWithoutAlt": 0,
+  "secretFit": [
+   {
+    "present": true,
+    "clipped": 0,
+    "outside": 0
+   },
+   {
+    "present": true,
+    "clipped": 0,
+    "outside": 0
+   }
+  ],
+  "axeViolations": [],
+  "screenshot": null
+ },
+ {
+  "name": "mfa-codes-view",
+  "viewport": "390x844",
+  "overflow": 0,
+  "h1": 1,
+  "main": 1,
+  "lang": true,
+  "unnamedControls": 0,
+  "smallTargets": 0,
+  "imagesWithoutAlt": 0,
+  "secretFit": [
+   {
+    "present": true,
+    "clipped": 0,
+    "outside": 0
+   },
+   {
+    "present": true,
+    "clipped": 0,
+    "outside": 0
+   }
+  ],
+  "axeViolations": [],
+  "screenshot": null
+ },
+ {
+  "name": "mfa-codes-view",
+  "viewport": "768x1024",
+  "overflow": 0,
+  "h1": 1,
+  "main": 1,
+  "lang": true,
+  "unnamedControls": 0,
+  "smallTargets": 0,
+  "imagesWithoutAlt": 0,
+  "secretFit": [
+   {
+    "present": true,
+    "clipped": 0,
+    "outside": 0
+   },
+   {
+    "present": true,
+    "clipped": 0,
+    "outside": 0
+   }
+  ],
+  "axeViolations": [],
+  "screenshot": null
+ },
+ {
+  "name": "mfa-codes-view",
+  "viewport": "1440x900",
+  "overflow": 0,
+  "h1": 1,
+  "main": 1,
+  "lang": true,
+  "unnamedControls": 0,
+  "smallTargets": 0,
+  "imagesWithoutAlt": 0,
+  "secretFit": [
+   {
+    "present": true,
+    "clipped": 0,
+    "outside": 0
+   },
+   {
+    "present": true,
+    "clipped": 0,
+    "outside": 0
+   }
+  ],
+  "axeViolations": [],
+  "screenshot": null
+ },
+ {
+  "name": "account-regenerated-codes-view",
+  "viewport": "360x800",
+  "overflow": 0,
+  "h1": 1,
+  "main": 1,
+  "lang": true,
+  "unnamedControls": 0,
+  "smallTargets": 0,
+  "imagesWithoutAlt": 0,
+  "secretFit": [
+   {
+    "present": true,
+    "clipped": 0,
+    "outside": 0
+   },
+   {
+    "present": true,
+    "clipped": 0,
+    "outside": 0
+   }
+  ],
+  "axeViolations": [],
+  "screenshot": null
+ },
+ {
+  "name": "account-regenerated-codes-view",
+  "viewport": "390x844",
+  "overflow": 0,
+  "h1": 1,
+  "main": 1,
+  "lang": true,
+  "unnamedControls": 0,
+  "smallTargets": 0,
+  "imagesWithoutAlt": 0,
+  "secretFit": [
+   {
+    "present": true,
+    "clipped": 0,
+    "outside": 0
+   },
+   {
+    "present": true,
+    "clipped": 0,
+    "outside": 0
+   }
+  ],
+  "axeViolations": [],
+  "screenshot": null
+ },
+ {
+  "name": "account-regenerated-codes-view",
+  "viewport": "768x1024",
+  "overflow": 0,
+  "h1": 1,
+  "main": 1,
+  "lang": true,
+  "unnamedControls": 0,
+  "smallTargets": 0,
+  "imagesWithoutAlt": 0,
+  "secretFit": [
+   {
+    "present": true,
+    "clipped": 0,
+    "outside": 0
+   },
+   {
+    "present": true,
+    "clipped": 0,
+    "outside": 0
+   }
+  ],
+  "axeViolations": [],
+  "screenshot": null
+ },
+ {
+  "name": "account-regenerated-codes-view",
+  "viewport": "1440x900",
+  "overflow": 0,
+  "h1": 1,
+  "main": 1,
+  "lang": true,
+  "unnamedControls": 0,
+  "smallTargets": 0,
+  "imagesWithoutAlt": 0,
+  "secretFit": [
+   {
+    "present": true,
+    "clipped": 0,
+    "outside": 0
+   },
+   {
+    "present": true,
+    "clipped": 0,
+    "outside": 0
+   }
+  ],
+  "axeViolations": [],
+  "screenshot": null
+ }
+]

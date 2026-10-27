@@ -1,0 +1,24 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-27T05:40:48.615572+00:00",
+  "exit_code": 0,
+  "result": {
+    "pass": true,
+    "checks": {
+      "ordinary_not_pre_registered": true,
+      "ordinary_word_inside_sentence_not_registered": true,
+      "known_field_all_letter_code_registered": true,
+      "unexpected_whole_value_all_letter_code_registered": true,
+      "embedded_code_with_digit_registered": true,
+      "malformed_body_all_letter_code_registered": true,
+      "manual_key_and_grouped_variant_registered": true,
+      "embedded_base32_under_other_key_registered": true,
+      "svg_and_data_uri_registered": true,
+      "failed_plan_settles_waiters_and_aborts": true,
+      "failed_request_cookie_registered_before_throw": true
+    },
+    "checks_total": 11
+  },
+  "raw_output_bytes_not_saved": 889,
+  "scope": "ExactprojectregisterSecretBody/Guardclass with random NONSECRET values; no application/DB/network. Plan I/O is mocked solely to trigger realcatch settlement; actualbrowsernetworkprivacycoveredseparatelybyprojectPWgate."
+}

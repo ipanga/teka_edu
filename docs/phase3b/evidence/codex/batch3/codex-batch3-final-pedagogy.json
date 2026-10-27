@@ -1,0 +1,15 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-27T00:38:48.418429+00:00",
+  "command": [
+    "python3",
+    "tools/pedagogy/pedagogy.py",
+    "check",
+    "--require-sources"
+  ],
+  "exit_code": 0,
+  "status": "PASS",
+  "stdout": "[baseline] 19/19 accepted files byte-identical; Phase 1 report manifest 18/18 entries match (PROJECT_CONTEXT.md excluded)\n[sources] SRC-CUR-2026: ok (fr-curriculum-2026.pdf)\n[sources] SRC-EVAR-2025: ok (evar.pdf)\n[sources] RDC-CALENDAR-2026-2027: ok (drc-calendar-2026-2027.pdf)\n[self-validation] Claude validate.py: 57/57 passed, failed=[]; output byte-identical to accepted QA_EVIDENCE_PHASE1.json: True\n[review] Codex independent checker: 35/35 passed, failed=[], skipped=[]; audited data hashes equal accepted: True; other 34 checks identical to the accepted run (pass and detail)\n[review]   vs accepted: scope.no_app_git_or_dependencies -> scope.pedagogy_baseline_documentation_only: adapted scope check, pass=True\n[check] RESULT: PASS \n",
+  "stderr": "",
+  "scope": "Actualread-onlypedagogypreservationcheck, cachedpinnedPDFsourcesREQUIRED. Not reportofCIwhichskipsignoredPDFhashes."
+}

@@ -1,0 +1,28 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-27T08:10:44.610451+00:00",
+  "status": "APPROVED_NORMAL_SOURCE_COMMIT_AND_PUSH",
+  "checks": {
+    "root_actual_index_pass": true,
+    "native_tree_matches_entire_reviewed_index": true,
+    "exact_7_expected_paths": true,
+    "all_source_hashes_bound_to_tests": true,
+    "head_bound": true
+  },
+  "parent": "5173dbc9d1fe85b049e3ea428062adfb52a506ae",
+  "branch": "codex/phase3b-family-security",
+  "reviewed_tree": "89f34270de0e39e491f018c8a072b55be91df719",
+  "source_digest": "7eb0fffc3a4664527b3f9efc74cf9bd36035272163492d8ebd58b8c4f4823b0c",
+  "allowed_changed_paths": [
+    "src/server/auth/auth.ts",
+    "src/server/auth/http.ts",
+    "src/server/auth/rate-storage.ts",
+    "tests/integration/account.test.ts",
+    "tests/integration/auth-flows.test.ts",
+    "tests/integration/auth-rate-limit-race.test.ts",
+    "tests/unit/policy-and-http.test.ts"
+  ],
+  "known_private_values_compared": 68,
+  "known_private_hits": 0,
+  "scope": "Native may create one normal source correction commit and push current branch. No docs/source changes, no amend/force/merge/default change. Actual CI and final docs remain pending."
+}

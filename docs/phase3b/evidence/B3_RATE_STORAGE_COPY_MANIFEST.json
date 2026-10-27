@@ -1,0 +1,438 @@
+{
+ "written_by": "Claude Code CLI (batch3-rate-storage-docs-draft-00, 25 entries; extended by batch3-rate-storage-final-package-00 to 42 entries; extended by batch3-final-docs-stage-01 to 43 entries), 2026-10-27",
+ "purpose": "Byte-exact copies of Root's (Codex's) allowlisted files for the actual failed CI of repair head 5173dbc, the rate-limit storage findings (B3-RATE-LIMIT-FIRST-INSERT-RACE, B3-NATIVE-RATE-KEY-SECRET, B3-NATIVE-RATE-CLEANUP), Root's QA of source 7eb0fffc, the isolated B publication f51c6832 / 4bd0ded2, the four new safe account viewport captures (entries 1-25), and Root's final local QA (full E2E 72, 216 fresh a11y with the 5 current result files), the source index review, commit acknowledgement and publication review of commit ae5fce2 (entries 26-42), and Root's receipt of the actual successful source-head CI run 40471883176 on ae5fce2 (entry 43). Every listed file is unmodified; only this manifest is Claude-authored. Linked from B3_COPY_MANIFEST.json, whose 53 earlier entries are unchanged.",
+ "allowlist_source": "/private/tmp/teka-phase3b-audit/codex-native-storage-docs-allowlist-01.json (Root, 25 entries: 1-25); /private/tmp/teka-phase3b-audit/codex-native-storage-final-docs-allowlist-02.json (Root, 17 entries: 26-42); /private/tmp/teka-phase3b-audit/codex-batch3-rate-storage-source-ci-review.json (Root CI receipt, copied byte-exact as instructed: entry 43)",
+ "current_source_digest": "7eb0fffc3a4664527b3f9efc74cf9bd36035272163492d8ebd58b8c4f4823b0c",
+ "current_source_state": "COMMITTED as ae5fce2c21c25fe48e62b2de36c5ad301b639b93 (parent 5173dbc9d1fe85b049e3ea428062adfb52a506ae, tree 89f34270de0e39e491f018c8a072b55be91df719, exactly 7 source/test paths) after Root's actual-index review, pushed normally and verified on GitHub (index empty). 298 source files = 7eb0fffc in the working tree, the index and HEAD. CI run 40471883176 (job 122080695898) on the exact head COMPLETED with conclusion success, all 21 steps success (Root receipt PASS_SOURCE_HEAD_CI, entry 43): unit 278, integration 388 (3420 registered, 0 hits), privacy gate 36 (18 + 18), remote E2E 60 (1922 registered, 0 hits). This is source-head CI only; the final documentation commit and its CI are verified by Root after the push. Earlier runs 40453505332 (e1808ea) and 40459158973 (5173dbc) remain FAILED and not rerun",
+ "b_app": {
+  "image": "sha256:f51c6832e3ff233caa9fef8b1833e9e44bee7126c18140312cd0093a9e132df6",
+  "container": "4bd0ded2cfe2e90d1690cde187812160904241e866a88db3b630edeabab2d1dd",
+  "created_utc": "2026-10-27T07:41:50.862725709Z",
+  "built_from": "7eb0fffc"
+ },
+ "copied_files": 43,
+ "receipts_and_probes": 33,
+ "screenshots": 4,
+ "screenshot_note": "Four NEW top-of-account viewport captures on f51c6832 / 7eb0fffc. They are not full-page and do not re-certify MFA, keyboard or dialog behaviour. The 19 earlier images in codex/batch3-screenshots/ keep their 2ab86882 / d95ad370 provenance and are not relabelled.",
+ "not_copied": [
+  "Root's failed first a11y reading (codex-batch3-native-storage-a11y-review-attempt01.json): kept in Root's scratch as the scratch-checker record, not allowlisted",
+  "The documentation commit and its CI: do not exist yet at this writing; Root verifies them after the push",
+  "Raw CI job logs: Root parsed them in memory only (256551 bytes, not saved); only Root's receipt (entry 43) is copied",
+  "Writer scratch outputs, native event logs, raw test logs, private fixtures, secret registries, .env, stale test-results/vitest JSON, keys, QR, recovery codes and secret media"
+ ],
+ "known_pattern_scan": {
+  "patterns": [
+   "any_teka_cookie_value",
+   "base32_run_32plus",
+   "bearer_header",
+   "data_uri_image",
+   "dotenv_assignment",
+   "nonsecret_sentinel_marker",
+   "otpauth_uri",
+   "pem_block",
+   "set_cookie_value",
+   "token_query"
+  ],
+  "files_scanned": 39,
+  "hits": {
+   "codex-batch3-native-rate-storage-reproduction.json": {
+    "nonsecret_sentinel_marker": 1
+   },
+   "codex-batch3-native-rate-storage-postfix.json": {
+    "nonsecret_sentinel_marker": 1
+   }
+  },
+  "note": "Shape scan over the copied JSON only (no OCR of images). Hits are listed for review; see the draft result for the review. Entries 26-42 (17 JSON files) scanned by batch3-rate-storage-final-package-00 with the same patterns. Entry 43 (the CI receipt) scanned by batch3-final-docs-stage-01 with the same patterns; its hits, if any, are recorded in that task's result file."
+ },
+ "files": [
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch3-repair-ci-failed-02.json",
+   "destination": "docs/phase3b/evidence/codex/batch3-rate-storage/codex-batch3-repair-ci-failed-02.json",
+   "sha256": "a6c797e91d7473aa2fb15cefa2372d081e485e58931c3b25f22ab62591576b8b",
+   "bytes": 4762,
+   "author": "Codex (Root)",
+   "kind": "receipt",
+   "scope": "ACTUAL remote CI FAILED on repair head 5173dbc: run 40459158973 job 122039407453; unit 276 passed; integration 370 passed / 1 failed / 371 (auth-flows concurrent verification; five 500s without Location, duplicate auth_rate_limit key 23505 then 25P02); 3368 registered, 0 artifact hits; build, integration privacy gate and E2E SKIPPED. Session-cascade deadlock in the job log is the intentional negative control, not the cause. Finding B3-RATE-LIMIT-FIRST-INSERT-RACE"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch3-rate-limit-concurrency-reproduction.json",
+   "destination": "docs/phase3b/evidence/codex/batch3-rate-storage/codex-batch3-rate-limit-concurrency-reproduction.json",
+   "sha256": "bce7b10bc1c55d7a119aed6571f9eec671989b4b8d89f19174030946d6d4466a",
+   "bytes": 1696,
+   "author": "Codex (Root)",
+   "kind": "probe",
+   "scope": "Root reproduction on 151ee638 (disposable DB, actual handler, teka_app): six first-insert requests at the INSERT barrier -> 302x1 + 500x5 (25P02); existing bucket 9 of 10 control -> 1 allowed, 5 rate-limited, count 10 (no lost update)"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch3-rate-limit-concurrency-postfix.json",
+   "destination": "docs/phase3b/evidence/codex/batch3-rate-storage/codex-batch3-rate-limit-concurrency-postfix.json",
+   "sha256": "0c7a050a36307a95211c28c60fef4d336627eaa27a47835bc6739505b215fd9e",
+   "bytes": 1542,
+   "author": "Codex (Root)",
+   "kind": "probe",
+   "scope": "Root postfix after the L0 family lock (source 8b7a4558): six first verifications -> 302x6 (confirme 1, utilise 5), no PostgreSQL error; existing-bucket control unchanged (1 allowed, 5 limited, count 10)"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch3-native-rate-storage-reproduction.json",
+   "destination": "docs/phase3b/evidence/codex/batch3-rate-storage/codex-batch3-native-rate-storage-reproduction.json",
+   "sha256": "46bef23617789d3c5da1f9677662f9be84f3439d9c477c390dbcf31f896639bc",
+   "bytes": 1330,
+   "author": "Codex (Root)",
+   "kind": "probe",
+   "scope": "Root reproduction on 8b7a4558 (library database storage): NONSECRET reset marker persisted raw in auth_rate_limit.key; native window reset deleted a valid 600 s domain counter (quota weakened); two expired different-family requests -> 302/500 with one deadlock"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch3-native-rate-storage-postfix.json",
+   "destination": "docs/phase3b/evidence/codex/batch3-rate-storage/codex-batch3-native-rate-storage-postfix.json",
+   "sha256": "70f201267c3a861ca1f04cb670addec1cc38e89378c2cd8e4d5512d9ffc23edb",
+   "bytes": 1381,
+   "author": "Codex (Root)",
+   "kind": "probe",
+   "scope": "Root postfix on 7eb0fffc (customStorage): marker not persisted, all keys opaque, expected digest found; domain row survives and stays denied; two expired different-family requests -> 302/200, 0 deadlocks, no server error"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch3-rate-limit-storage-concurrency-postfix.json",
+   "destination": "docs/phase3b/evidence/codex/batch3-rate-storage/codex-batch3-rate-limit-storage-concurrency-postfix.json",
+   "sha256": "395d6da0b1fb71907d1eb717872bf2cedf2f5c4a6cdd17dced0361b491fc0c25",
+   "bytes": 1560,
+   "author": "Codex (Root)",
+   "kind": "probe",
+   "scope": "Root replay of the original concurrency probe on 7eb0fffc: first-insert 302x6 (confirme 1, utilise 5), no PostgreSQL error; existing 9 of 10 control 1 allowed / 5 limited / count 10"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch3-native-storage-backend-review.json",
+   "destination": "docs/phase3b/evidence/codex/batch3-rate-storage/codex-batch3-native-storage-backend-review.json",
+   "sha256": "ad9648ceddd518ff2cbabcc9b11d8cc7200f420a059bd6e0168bb74f834aab83",
+   "bytes": 2957,
+   "author": "Codex (Root)",
+   "kind": "receipt",
+   "scope": "Root backend review PASS_TO_PUBLISH_ISOLATED_B on 298 files 7eb0fffc: independent type, lint, unit 278, integration 388 (3420 registered, 0 hits), build; both probes PASS; 128 UI/public hashes unchanged; 99 pending docs, protected and 3A preserved; retention/legacy disclosure reviewed"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch3-native-storage-runtime.json",
+   "destination": "docs/phase3b/evidence/codex/batch3-rate-storage/codex-batch3-native-storage-runtime.json",
+   "sha256": "f6294d24e46b2ccf95a6285e0646634d88c39c2207d1a950d1ec816ff932bb21",
+   "bytes": 2049,
+   "author": "Codex (Root)",
+   "kind": "receipt",
+   "scope": "Root read-only runtime check of the published B app container 4bd0ded2 / image f51c6832: non-root, B project only, 127.0.0.1:3001, runtime DB role, read-only root, cap_drop ALL, no-new-privileges, no admin/migrator env, no env/build-tool/source files, healthy (10/10)"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch3-native-storage-published-http.json",
+   "destination": "docs/phase3b/evidence/codex/batch3-rate-storage/codex-batch3-native-storage-published-http.json",
+   "sha256": "5cf8abdbbf5f16464198be9d0be8e25a23831c88fbf375fe171fd905c9fe7240",
+   "bytes": 1557,
+   "author": "Codex (Root)",
+   "kind": "probe",
+   "scope": "Root actual HTTP against the published B app (7eb0fffc): reset landing 302 and six verification 302 with Location, 0 cookies, no raw marker, reset digest row present, one verification bucket counted 6 (8/8); read-only counts include legacy raw native rows 1, raw reset rows 0"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch3-native-storage-manual-browser-review.json",
+   "destination": "docs/phase3b/evidence/codex/batch3-rate-storage/codex-batch3-native-storage-manual-browser-review.json",
+   "sha256": "f89d5be24e81efd4147f1d18dca24f4e2182bbe27663d4fa9c41c2412ae134d6",
+   "bytes": 1483,
+   "author": "Codex (Root)",
+   "kind": "receipt",
+   "scope": "Root manual four-width account review on the published B app f51c6832 (7eb0fffc): images byte-exact, DPR2, no overflow, no credential/one-time material; UI/public 128 identical; earlier 19 images keep 2ab/d95 provenance; full72/216 pending at this receipt"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch3-rate-storage-pending-docs-preservation.json",
+   "destination": "docs/phase3b/evidence/codex/batch3-rate-storage/codex-batch3-rate-storage-pending-docs-preservation.json",
+   "sha256": "86331aeaa64a6fc8122793b55533ee45d84cdba628b50afb126bcc056eda92e5",
+   "bytes": 432,
+   "author": "Codex (Root)",
+   "kind": "receipt",
+   "scope": "Root: the 99 pending documentation paths byte-identical across the source-only rate-limit corrections (source 7eb0fffc)"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-3a-preservation-native-storage-before-comparison.json",
+   "destination": "docs/phase3b/evidence/codex/batch3-rate-storage/codex-3a-preservation-native-storage-before-comparison.json",
+   "sha256": "6b2cde332d62a63d1f712a1f582937b8c1896db4a96cdeaf342080434e4c7abc",
+   "bytes": 463,
+   "author": "Codex (Root)",
+   "kind": "receipt",
+   "scope": "Root read-only accepted 3A preservation comparison before the rate-storage B publication: env hash and mode 0600, containers, 12 table fingerprints exact"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch3-native-storage-frozen/source-snapshot.json",
+   "destination": "docs/phase3b/evidence/codex/batch3-rate-storage/codex-batch3-native-storage-frozen/source-snapshot.json",
+   "sha256": "9d7bc3b875d7c8ffeb330da760547f3d7ec183f981e35782f497444b91041970",
+   "bytes": 33336,
+   "author": "Codex (Root)",
+   "kind": "source_snapshot",
+   "scope": "Root frozen source snapshot: 298 files, digest 7eb0fffc (head 5173dbc, index empty)"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch3-native-storage-frozen/preservation.json",
+   "destination": "docs/phase3b/evidence/codex/batch3-rate-storage/codex-batch3-native-storage-frozen/preservation.json",
+   "sha256": "1d85be80545981f5011cfbde6f4f8a207a59b0657083734cda96b7bc187a6bbb",
+   "bytes": 378,
+   "author": "Codex (Root)",
+   "kind": "receipt",
+   "scope": "Root preservation on 7eb0fffc: 367 protected, 14 old SQL/snapshot files, journal 7 identical + 2 appended"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch3-native-storage-independent-01/type.json",
+   "destination": "docs/phase3b/evidence/codex/batch3-rate-storage/codex-batch3-native-storage-independent-01/type.json",
+   "sha256": "35acf207744c2d045e06f04ee7c38160cb19dd6b58c9639923a74ddd55326ef8",
+   "bytes": 637,
+   "author": "Codex (Root)",
+   "kind": "qa",
+   "scope": "Root independent typecheck PASS on 7eb0fffc"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch3-native-storage-independent-01/lint.json",
+   "destination": "docs/phase3b/evidence/codex/batch3-rate-storage/codex-batch3-native-storage-independent-01/lint.json",
+   "sha256": "0cd110ddc8b65b542eb4fdb22a4ac0e94913a49af33d4ea580e8c66483fc0503",
+   "bytes": 632,
+   "author": "Codex (Root)",
+   "kind": "qa",
+   "scope": "Root independent lint PASS on 7eb0fffc"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch3-native-storage-independent-01/unit.json",
+   "destination": "docs/phase3b/evidence/codex/batch3-rate-storage/codex-batch3-native-storage-independent-01/unit.json",
+   "sha256": "050f3a85d850e580a17c00e515eec9ca032a9e148484a2a86e06f55c4e629895",
+   "bytes": 731,
+   "author": "Codex (Root)",
+   "kind": "qa",
+   "scope": "Root independent unit 278/278 (13 files) on 7eb0fffc"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch3-native-storage-independent-01/integration.json",
+   "destination": "docs/phase3b/evidence/codex/batch3-rate-storage/codex-batch3-native-storage-independent-01/integration.json",
+   "sha256": "5d416e8627ff0066a038474c6e6e61194f63d4e59d0c1d1e0686555e569f256c",
+   "bytes": 835,
+   "author": "Codex (Root)",
+   "kind": "qa",
+   "scope": "Root independent real-PG integration 388/388 (24 files), 3420 registered, 0 artifact hits on 7eb0fffc"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch3-native-storage-independent-01/build.json",
+   "destination": "docs/phase3b/evidence/codex/batch3-rate-storage/codex-batch3-native-storage-independent-01/build.json",
+   "sha256": "d2ab0f8272acc4bda94fb73bf388a48fe1f24b6ccf10bc704b8de7b050630b3a",
+   "bytes": 635,
+   "author": "Codex (Root)",
+   "kind": "qa",
+   "scope": "Root independent production build PASS on 7eb0fffc"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch3-native-storage-independent-01/privacy-integration.json",
+   "destination": "docs/phase3b/evidence/codex/batch3-rate-storage/codex-batch3-native-storage-independent-01/privacy-integration.json",
+   "sha256": "5d86bb12b7ec6c518b0e548b48578fa9f34a3a7e63baf0b275b8e0226006c64b",
+   "bytes": 2965,
+   "author": "Codex (Root)",
+   "kind": "qa",
+   "scope": "Root independent integration privacy gate PASS in both reporter modes (36 checks) on 7eb0fffc"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/browser-batch3-native-storage/manifest.json",
+   "destination": "docs/phase3b/evidence/codex/batch3-rate-storage/browser-batch3-native-storage/manifest.json",
+   "sha256": "8626d9b28a0895ebbbf015844b228ddbd3ab782d5c2f96b88ea26a382eaa2145",
+   "bytes": 4203,
+   "author": "Codex (Root)",
+   "kind": "screenshot_manifest",
+   "scope": "Root manifest of the four new top-of-account viewport captures (360/390/768/1440, DPR2) on image f51c6832 / source 7eb0fffc"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/browser-batch3-native-storage/account-360.png",
+   "destination": "docs/phase3b/evidence/codex/batch3-rate-storage/browser-batch3-native-storage/account-360.png",
+   "sha256": "814b541352ec951416cef874c0a95a056860bfbfb4bc2b97e85546719fbce0da",
+   "bytes": 152074,
+   "author": "Codex (Root)",
+   "kind": "screenshot",
+   "scope": "Existing fictional parent without household, account top viewport 360x1000 DPR2, password inputs blank; image f51c6832 / source 7eb0fffc"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/browser-batch3-native-storage/account-390.png",
+   "destination": "docs/phase3b/evidence/codex/batch3-rate-storage/browser-batch3-native-storage/account-390.png",
+   "sha256": "b1c0f39afa3487b45ce65dcbdbd847993063a1d149cb8b3504847f5f06b044f1",
+   "bytes": 157598,
+   "author": "Codex (Root)",
+   "kind": "screenshot",
+   "scope": "Existing fictional parent without household, account top viewport 390x1000 DPR2, password inputs blank; image f51c6832 / source 7eb0fffc"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/browser-batch3-native-storage/account-768.png",
+   "destination": "docs/phase3b/evidence/codex/batch3-rate-storage/browser-batch3-native-storage/account-768.png",
+   "sha256": "05fff25d0b88a507c4e663e2515821faeda49f83e18b93a1191480bbe2f68b8b",
+   "bytes": 193920,
+   "author": "Codex (Root)",
+   "kind": "screenshot",
+   "scope": "Existing fictional parent without household, account top viewport 768x1000 DPR2, password inputs blank; image f51c6832 / source 7eb0fffc"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/browser-batch3-native-storage/account-1440.png",
+   "destination": "docs/phase3b/evidence/codex/batch3-rate-storage/browser-batch3-native-storage/account-1440.png",
+   "sha256": "05f9f269b31a6d6592986d470cc0fac039b2063c0bd40101f7f02f24da48f196",
+   "bytes": 268016,
+   "author": "Codex (Root)",
+   "kind": "screenshot",
+   "scope": "Existing fictional parent without household, account top viewport 1440x1000 DPR2, password inputs blank; image f51c6832 / source 7eb0fffc"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch3-native-storage-final-review.json",
+   "destination": "docs/phase3b/evidence/codex/batch3-rate-storage/codex-batch3-native-storage-final-review.json",
+   "sha256": "95a634a1353a663a9691fb935dfb44c794bf122bcf19d429fb4789ffc80d846f",
+   "bytes": 2592,
+   "author": "Codex (Root)",
+   "kind": "review",
+   "scope": "Root final local QA review of source 7eb0fffc: PASS_TO_SOURCE_ONLY_INDEX_REVIEW. All 298 source hashes identical before/after; unit 278 (13 files), integration 388 (24 files), full E2E 72 with 0 skipped/flaky/unexpected, integration privacy gate 36, 216 fresh a11y, 1929 registered artifact values 0 hits, type/lint/build PASS; runtime, published HTTP, four widths, accepted 3A, dependency mapping, cleanup, 367/14/7+2. States the refusal retryAfter limit (no one-direction bound) and remaining gates"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch3-native-storage-independent-01/e2e.json",
+   "destination": "docs/phase3b/evidence/codex/batch3-rate-storage/codex-batch3-native-storage-independent-01/e2e.json",
+   "sha256": "f7bec0b3c4aba3c17a5c1283e3faceffe1f92c8c5657f21385645c01ca6ec9e9",
+   "bytes": 2843,
+   "author": "Codex (Root)",
+   "kind": "receipt",
+   "scope": "Root single full E2E run on 7eb0fffc (npm run test:e2e, exit 0, 07:40-07:54Z): 72 expected, 0 skipped, 0 unexpected, 0 flaky; privacy gate reported PASS; report env all redacted; artifact scan 1929 registered values, 0 hits. Runner-owned Next server (port 3100) and disposable DB, not the published B app"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch3-native-storage-a11y-review.json",
+   "destination": "docs/phase3b/evidence/codex/batch3-rate-storage/codex-batch3-native-storage-a11y-review.json",
+   "sha256": "4f664da5f199e919794278ebaa40f386d2a2f9a884426bff82e6fb3eeee0d694",
+   "bytes": 3129,
+   "author": "Codex (Root)",
+   "kind": "review",
+   "scope": "Root review of the 5 fresh a11y/layout result files from that run: 216 entries (children 40, invitations 60, visual 40, account 64, MFA no-media 12), all PASS. Records Root's scratch-checker correction: the first reader expected a boolean language field everywhere, while non-MFA files store literal fr; no product/test change and no rerun; the failed first reading stays in Root's scratch as attempt01 (not copied)"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch3-native-storage-after/source-snapshot.json",
+   "destination": "docs/phase3b/evidence/codex/batch3-rate-storage/codex-batch3-native-storage-after/source-snapshot.json",
+   "sha256": "838734e09daf5b20c748d48961c60c6c93ea141a897ed5747ace91bc4f49ecee",
+   "bytes": 33336,
+   "author": "Codex (Root)",
+   "kind": "snapshot",
+   "scope": "Root source snapshot after the final QA: 298 files, digest 7eb0fffc (identical to the frozen snapshot before the QA)"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch3-native-storage-after/preservation.json",
+   "destination": "docs/phase3b/evidence/codex/batch3-rate-storage/codex-batch3-native-storage-after/preservation.json",
+   "sha256": "65651fddf1bf34b500b8b9e763ee592a99de5988406dc78d3f5c0b1f355196af",
+   "bytes": 378,
+   "author": "Codex (Root)",
+   "kind": "receipt",
+   "scope": "Root preservation after the final QA: 367 protected unchanged, 14 old SQL/snapshots unchanged, journal 7 identical + 2 appended; source 7eb0fffc"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch3-native-storage-cleanup.json",
+   "destination": "docs/phase3b/evidence/codex/batch3-rate-storage/codex-batch3-native-storage-cleanup.json",
+   "sha256": "dad2442e7343db3f47818699df253b869180be29e1713a86e50fd266b9c00829",
+   "bytes": 351,
+   "author": "Codex (Root)",
+   "kind": "receipt",
+   "scope": "Root final test cleanup check (isolated B environment only): 0 disposable E2E databases, 0 run secret registry files, 0 tools run containers"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-3a-preservation-native-storage-after-comparison.json",
+   "destination": "docs/phase3b/evidence/codex/batch3-rate-storage/codex-3a-preservation-native-storage-after-comparison.json",
+   "sha256": "440209687f13d77f6fe4e9f4f7984b5dbc2d920dbb1136688d69cb7a17c1be00",
+   "bytes": 498,
+   "author": "Codex (Root)",
+   "kind": "receipt",
+   "scope": "Root accepted-3A comparison after the rate-storage B publication and four-width review: .env hash equal, mode 0600, containers exact, all 12 data fingerprints exact"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch3-native-storage-dependency-preservation.json",
+   "destination": "docs/phase3b/evidence/codex/batch3-rate-storage/codex-batch3-native-storage-dependency-preservation.json",
+   "sha256": "8adf78f0293afe171511459db5b2958e3a032f2d3df0fa9a095c28eddec80146",
+   "bytes": 3247,
+   "author": "Codex (Root)",
+   "kind": "receipt",
+   "scope": "Root dependency mapping for 7eb0fffc: package.json and package-lock.json byte-unchanged, mapped to the earlier actual npm ls (30 direct, 0 problems) and full/production audits (0 high, 0 critical, 4 moderate). No rerun claimed"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch3-native-storage-remote-before.json",
+   "destination": "docs/phase3b/evidence/codex/batch3-rate-storage/codex-batch3-native-storage-remote-before.json",
+   "sha256": "5ea154a59182d7d563057295a26d4ff53e2d11b8ede29b078ac169cdffff756b",
+   "bytes": 650,
+   "author": "Codex (Root)",
+   "kind": "receipt",
+   "scope": "Root read-only GitHub read before the source commit: repository private, default codex/approved-pedagogy d2c3d5a, codex/phase3a-foundation-auth a6dbcf7, codex/phase3b-family-security 5173dbc"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch3-rate-storage-index-review-00.json",
+   "destination": "docs/phase3b/evidence/codex/batch3-rate-storage/codex-batch3-rate-storage-index-review-00.json",
+   "sha256": "647fa6cc8632ba04d5199269f94aa7258133dd3f54fdc21140f6af0d754028f6",
+   "bytes": 116923,
+   "author": "Codex (Root)",
+   "kind": "review",
+   "scope": "Root actual-index review of the source-only staging: exactly the 7 source/test paths, index blobs equal the frozen hashes, all 298 source index blobs = 7eb0fffc, tree 89f34270, known private value scan of the changed blobs"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch3-rate-storage-publication-review.json",
+   "destination": "docs/phase3b/evidence/codex/batch3-rate-storage/codex-batch3-rate-storage-publication-review.json",
+   "sha256": "7d2157f0445221ca2e004f7dc1023b9b306784e91724074cae285eab3e211321",
+   "bytes": 2342,
+   "author": "Codex (Root)",
+   "kind": "review",
+   "scope": "Root publication review of commit ae5fce2 (parent 5173dbc, tree 89f34270, 7 paths): local, remote-tracking and GitHub heads equal, index empty, CI run 40471883176 on the exact head IN PROGRESS at reading (no pass claimed). Hook disclosure: the native commit used --no-verify; no configured hooks path and zero active executable hooks, so no active hook was skipped"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch3-rate-storage-commit-ack.json",
+   "destination": "docs/phase3b/evidence/codex/batch3-rate-storage/codex-batch3-rate-storage-commit-ack.json",
+   "sha256": "6e5fa5609fb7dd7604ec87d6859af187e3a53398f38113a5dbb813d7129a4102",
+   "bytes": 1166,
+   "author": "Codex (Root)",
+   "kind": "review",
+   "scope": "Root acknowledgement APPROVED_NORMAL_SOURCE_COMMIT_AND_PUSH for reviewed tree 89f34270 on parent 5173dbc: 7 allowed paths, 68 known private values compared, 0 hits"
+  },
+  {
+   "source": "/Users/Apple/Documents/AppDev/Flutter/teka_edu/test-results/children-a11y-results.json",
+   "destination": "docs/phase3b/evidence/codex/batch3-rate-storage/a11y-current/children-a11y-results.json",
+   "sha256": "29ceea8a6f5ea4f9d4ad222ca4ebd0828b707c943a8116f422185d0bbacb799a",
+   "bytes": 10354,
+   "author": "Codex (Root)",
+   "kind": "a11y-result",
+   "scope": "Fresh children a11y/layout results (40) from Root's full E2E run on 7eb0fffc; byte-identical to the earlier 151ee638 and 2ab86882 copies (deterministic output, unchanged UI); bound to this run by codex-batch3-native-storage-a11y-review.json"
+  },
+  {
+   "source": "/Users/Apple/Documents/AppDev/Flutter/teka_edu/test-results/invitations-a11y-results.json",
+   "destination": "docs/phase3b/evidence/codex/batch3-rate-storage/a11y-current/invitations-a11y-results.json",
+   "sha256": "6dab9985fee46e8c933954f5efb60308dee906bd632e4b513068fada1703ca10",
+   "bytes": 16066,
+   "author": "Codex (Root)",
+   "kind": "a11y-result",
+   "scope": "Fresh invitations a11y/layout results (60) from Root's full E2E run on 7eb0fffc; byte-identical to the earlier copies; bound to this run by the a11y review"
+  },
+  {
+   "source": "/Users/Apple/Documents/AppDev/Flutter/teka_edu/test-results/visual-a11y-results.json",
+   "destination": "docs/phase3b/evidence/codex/batch3-rate-storage/a11y-current/visual-a11y-results.json",
+   "sha256": "bae8aac414e51c6b484fade149e3c94910b8bc29c2d8560be7e661d4c500bb82",
+   "bytes": 10082,
+   "author": "Codex (Root)",
+   "kind": "a11y-result",
+   "scope": "Fresh global visual a11y/layout results (40) from Root's full E2E run on 7eb0fffc; byte-identical to the earlier copies; bound to this run by the a11y review"
+  },
+  {
+   "source": "/Users/Apple/Documents/AppDev/Flutter/teka_edu/test-results/account-a11y-results.json",
+   "destination": "docs/phase3b/evidence/codex/batch3-rate-storage/a11y-current/account-a11y-results.json",
+   "sha256": "a1751617330b0814170529af868d7d7c5e84f4a046037d2dd4c4465c1e553a0e",
+   "bytes": 17010,
+   "author": "Codex (Root)",
+   "kind": "a11y-result",
+   "scope": "Fresh account/MFA screen a11y/layout results (64) from Root's full E2E run on 7eb0fffc; byte-identical to the earlier copies; bound to this run by the a11y review"
+  },
+  {
+   "source": "/Users/Apple/Documents/AppDev/Flutter/teka_edu/test-results/mfa-live-a11y-results.json",
+   "destination": "docs/phase3b/evidence/codex/batch3-rate-storage/a11y-current/mfa-live-a11y-results.json",
+   "sha256": "96d4e206ef61550650602a24bf0589c74498aefe89ca9e643167b26d36dacc92",
+   "bytes": 4964,
+   "author": "Codex (Root)",
+   "kind": "a11y-result",
+   "scope": "Fresh no-media audits (12) of the key/QR and recovery-code views from Root's full E2E run on 7eb0fffc: counts, geometry booleans and axe rule ids only, no screenshot or node HTML; byte-identical to the earlier copies; bound to this run by the a11y review"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch3-rate-storage-source-ci-review.json",
+   "destination": "docs/phase3b/evidence/codex/batch3-rate-storage/codex-batch3-rate-storage-source-ci-review.json",
+   "sha256": "382bbb5b01af6801e22554db3dc0eddfb38fdafe80f0bb364685e68c740c4c79",
+   "bytes": 8343,
+   "author": "Codex (Root)",
+   "kind": "review",
+   "scope": "Root receipt PASS_SOURCE_HEAD_CI of the ACTUAL remote CI on exact source head ae5fce2 (source 7eb0fffc): workflow quality, push, attempt 1, run 40471883176 job 122080695898 completed success, all 21 steps success. Unit 278 (13 files); real-PG integration 388 (24 files; 3420 registered, 0 artifact hits); integration privacy gate 36 checks (default 18 + github 18) ok; remote E2E 60 passed (15.2m); browser artifact scan 1922 registered, 0 hits. Limits: the CI browser list excludes visual-a11y.spec.ts (12 global visual cases) and the CI pedagogy step skips the 3 pinned-PDF hashes; Root's local full 72 / 216 a11y and pinned 3 PDFs / both validators passed separately. Source-head CI only; the final documentation-head CI is verified later by Root. Raw logs read in memory only, not saved"
+  }
+ ],
+ "a11y_results": 5,
+ "a11y_note": "The 5 a11y-current/ files are byte-identical to the earlier copies in codex/batch3/a11y/ (2ab86882) and codex/batch3-correction/a11y/ (151ee638); Root's codex-batch3-native-storage-a11y-review.json binds them to the fresh 7eb0fffc run. The earlier copies keep their own provenance and are not relabelled."
+}

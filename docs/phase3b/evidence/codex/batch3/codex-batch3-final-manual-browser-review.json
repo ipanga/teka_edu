@@ -1,0 +1,38 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-27T04:58:17.136981+00:00",
+  "status": "PASS_WITH_STATED_LIMITS",
+  "source_digest": "2ab868822c6e97baef5e23587d4b3551e4408d1896d5057ce3a998c3a2d54738",
+  "runtime_image": "sha256:d95ad3702612b6480b2ad7116407d1640f4b29e097b45e63b0920b1fc78d3b94",
+  "manifest": "browser-batch3-final/manifest.json",
+  "manifest_sha256": "7118ba22976c89163dfd30bd356b00a7517c3f2836561ab85d9046a4e707021a",
+  "eligible_screenshots": 19,
+  "excluded_diagnostic_captures": 3,
+  "eligible_image_hashes_exact": true,
+  "required_widths": [
+    360,
+    390,
+    768,
+    1440
+  ],
+  "verified": [
+    "Caregiver account and existing parent without a household at all four widths; long email wraps, full document fits",
+    "Own two-device list at390: coarse labels and full row action fit",
+    "Blank profile validation focuses summary; Tab to error link, Enter to field; visible focus outline",
+    "Revoke dialog centered at390; Escape closes and returns focus to opener; no revocation submitted",
+    "Staff password-only sign-in reaches limited MFA challenge; blank code screen reviewed at four widths",
+    "Blank code validation focuses summary; Tab to error link then Enter to code; visible outline; no OTP submitted for validation",
+    "Lost-factor guidance requires operator identity verification; no factor replaced",
+    "Existing fictional Superadmin TOTP sign-in reaches account, MFA enabled,8h absolute30min idle,10 codes remaining count only",
+    "Administration displays Espace en pr\u00e9paration; pedagogical area rejects this role; no staff functions available",
+    "Fictional caregiver/no-household parent/staff sessions signed out through UI, viewport override cleared"
+  ],
+  "limits": [
+    "Chromium virtual CSS viewports in in-app browser, DPR2; no real device, Safari, Firefox or assistive technology certification",
+    "One-time MFA key/QR/recovery-code screens covered by automated no-media checks; never captured manually",
+    "No password or factor changes through CUA",
+    "Initial DPR1 captures and three final painting/clip diagnostics excluded; corrected DPR2 viewport images reviewed",
+    "A multi-capture browser call stalled earlier; resumed with one capture per call; no runtime source or backend fault inferred"
+  ],
+  "scope": "Independent actual rendered application review using fictional local accounts; not owner acceptance or production authorization."
+}

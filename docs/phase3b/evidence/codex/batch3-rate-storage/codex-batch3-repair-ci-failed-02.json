@@ -1,0 +1,164 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-27T06:25:51.017Z",
+  "status": "FAIL_ACTUAL_REMOTE_CI",
+  "commit": "5173dbc9d1fe85b049e3ea428062adfb52a506ae",
+  "branch": "codex/phase3b-family-security",
+  "run_id": 40459158973,
+  "job_id": 122039407453,
+  "url": "https://github.com/ipanga/teka_edu/actions/runs/40459158973",
+  "workflow": "quality",
+  "run_status": "completed",
+  "conclusion": "failure",
+  "steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1
+    },
+    {
+      "name": "Initialize containers",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2
+    },
+    {
+      "name": "Check out",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3
+    },
+    {
+      "name": "Pedagogy baseline check (accepted files, both validators; pinned-PDF hashes SKIPPED)",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 4
+    },
+    {
+      "name": "Set up Node.js 24.22.1",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 5
+    },
+    {
+      "name": "Generate ephemeral secrets (masked)",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 6
+    },
+    {
+      "name": "Install dependencies from the lockfile",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 7
+    },
+    {
+      "name": "Security audit (production dependency tree, fails on high or critical)",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 8
+    },
+    {
+      "name": "Typecheck",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 9
+    },
+    {
+      "name": "Lint",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 10
+    },
+    {
+      "name": "Unit tests",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 11
+    },
+    {
+      "name": "Migrations on a clean database (and idempotent re-run)",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 12
+    },
+    {
+      "name": "Integration tests (real PostgreSQL 17, row-level security as teka_app)",
+      "status": "completed",
+      "conclusion": "failure",
+      "number": 13
+    },
+    {
+      "name": "Production build",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 14
+    },
+    {
+      "name": "Integration privacy gate (non-secret sentinels, deliberate failures)",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 15
+    },
+    {
+      "name": "End-to-end tests (real Next server, PostgreSQL, Mailpit, Chromium)",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 16
+    },
+    {
+      "name": "Keep test result summaries",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 17
+    },
+    {
+      "name": "Post Set up Node.js 24.22.1",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 32
+    },
+    {
+      "name": "Post Check out",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 33
+    },
+    {
+      "name": "Stop containers",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 34
+    },
+    {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 35
+    }
+  ],
+  "unit": 276,
+  "integration": {
+    "passed": 370,
+    "failed": 1,
+    "total": 371,
+    "files_passed": 22,
+    "files_failed": 1,
+    "registered_values": 3368,
+    "artifact_hits": 0,
+    "failed_file": "tests/integration/auth-flows.test.ts",
+    "failed_line": 202,
+    "failed_case": "the same link used concurrently is reported as confirmed exactly once (atomic claim)",
+    "error": "TypeError Invalid URL: no Location in five500 responses; actual PostgreSQL duplicate auth_rate_limit_key_key errors"
+  },
+  "later_steps": "Production build, integration privacy gate and E2E skipped after integration failure",
+  "root_reproduction": "codex-batch3-rate-limit-concurrency-reproduction.json",
+  "finding": {
+    "id": "B3-RATE-LIMIT-FIRST-INSERT-RACE",
+    "severity": "P2 runtime concurrency/CI blocker",
+    "proof": "Labelled disposableDB barrier: all6pendingINSERTs,1redirect+5HTTP500, originalCI23505 then abortedTx25P02. Existingbucket9of10control:1allowed+5rate-limited,count10. No lost-update defect claimed.",
+    "not_cause": "The deadlock in the job Postgres log is the deliberately expected session-cascade negative control, not this failure."
+  },
+  "scope": "Actual CIfailure and independent restricted-role real-handler reproduction; no real secrets/log excerpts retained. Newsourcefix/independentQA/actualCI required. No blind retry."
+}

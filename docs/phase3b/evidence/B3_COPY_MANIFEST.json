@@ -1,0 +1,540 @@
+{
+ "written_by": "Claude Code CLI (batch3-package-final-docs-01), 2026-10-27",
+ "purpose": "Byte-exact copies of Root's (Codex's) allowlisted Phase 3B.3 receipts, the five a11y/layout result files of Root's single full run, and the 19 eligible manual screenshots. Every listed file is unmodified; only this manifest, curated-manifest.json and the index text are Claude-authored.",
+ "allowlist_source": "batch3-package-final-docs-01 instruction (Root)",
+ "correction_manifest": {
+  "path": "docs/phase3b/evidence/B3_CORRECTION_COPY_MANIFEST.json",
+  "added_by": "Claude Code CLI (batch3-package-final-docs-02), 2026-10-27",
+  "copied_files": 28,
+  "note": "CI-failure, CI-correction and current-source (151ee638) Root receipts and the five current a11y files, under docs/phase3b/evidence/codex/batch3-correction/. This key is the only change to this manifest; the 53 entries below are unchanged."
+ },
+ "rate_storage_manifest": {
+  "path": "docs/phase3b/evidence/B3_RATE_STORAGE_COPY_MANIFEST.json",
+  "added_by": "Claude Code CLI (batch3-rate-storage-docs-draft-00), 2026-10-27; updated by batch3-rate-storage-final-package-00 and batch3-final-docs-stage-01",
+  "copied_files": 43,
+  "note": "Actual failed CI of 5173dbc, rate-limit storage findings and probes, Root's QA of source 7eb0fffc, the B publication f51c6832, four new account viewport captures, Root's final local QA (full E2E 72, 216 fresh a11y), the index review, acknowledgement and publication review of source commit ae5fce2, and Root's receipt of its actual successful CI run 40471883176, under docs/phase3b/evidence/codex/batch3-rate-storage/. This key and correction_manifest are the only changes to this manifest; the 53 entries below are unchanged."
+ },
+ "copied_files": 53,
+ "receipts": 29,
+ "a11y_files": 5,
+ "a11y_entries": 216,
+ "screenshots": 19,
+ "claude_authored_files": [
+  "docs/phase3b/evidence/codex/batch3-screenshots/curated-manifest.json",
+  "docs/phase3b/evidence/B3_COPY_MANIFEST.json",
+  "docs/phase3b/evidence/INDEX.md (3B.3 section)",
+  "docs/phase3b/evidence/B3_EVIDENCE_PLAN.md"
+ ],
+ "curated_manifest": {
+  "path": "docs/phase3b/evidence/codex/batch3-screenshots/curated-manifest.json",
+  "sha256": "3ef3724ee1aa4d55a9d6e4247a925c9038c7c35b1fcbdb3a31d5fa008959e867"
+ },
+ "not_copied": [
+  "codex-batch3-final-e2e-cleanup.json (v1: wrong registry glob; superseded by v2)",
+  "codex-batch3-ui-privacy-03-parser-probe.json (attempt 1, inconclusive outer reader)",
+  "*-attempt1.json probe receipts, *-private/ folders, private fixture/credential files, secret registries",
+  "native *.events.jsonl, CLI transcripts, raw test logs, Playwright reports, .env*",
+  "browser-batch3/ initial DPR1 images and the 3 diagnostic_only + 1 unlisted diagnostic captures",
+  "actual implementation CI review receipt: not yet supplied by Root (run 40453505332 was IN PROGRESS)"
+ ],
+ "known_pattern_scan": {
+  "patterns": [
+   "base32_run_32plus",
+   "bearer_header",
+   "data_uri_image",
+   "dotenv_assignment",
+   "otpauth_uri",
+   "pem_block",
+   "session_cookie_value",
+   "set_cookie_value",
+   "token_query"
+  ],
+  "files_scanned": 34,
+  "hits": {},
+  "limit": "Shape scan of the copied JSON text only; no private values were loaded, no OCR of images. Not a universal secrecy proof. Root's index review performs the known-value scan."
+ },
+ "files": [
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch3-final-source-ui-review.json",
+   "destination": "docs/phase3b/evidence/codex/batch3/codex-batch3-final-source-ui-review.json",
+   "sha256": "4ac311b7b72411a814f2a1b9de204309c9efe9cb9b86f59cd23ab9e712810681",
+   "bytes": 4348,
+   "author": "Codex (Root)",
+   "kind": "receipt",
+   "scope": "Final source/UI verdict SOURCE_UI_PASS_TO_IMPLEMENTATION_INDEX_REVIEW on 296 files 2ab86882; maps the 7 paths changed since the 86ec real-PG snapshot"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch3-final-manual-browser-review.json",
+   "destination": "docs/phase3b/evidence/codex/batch3/codex-batch3-final-manual-browser-review.json",
+   "sha256": "57c2e6129aa094f100cbd738a8473c9cd2a7b9b99f4b8281f8d54416202dfd42",
+   "bytes": 2427,
+   "author": "Codex (Root)",
+   "kind": "receipt",
+   "scope": "Manual CUA review of the published B app (localhost:3001, image d95ad370) at 360/390/768/1440, Chromium virtual CSS viewports DPR2; 19 eligible, 3 diagnostic excluded"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch3-final-verification-after/preservation.json",
+   "destination": "docs/phase3b/evidence/codex/batch3/codex-batch3-final-verification-after/preservation.json",
+   "sha256": "d5d8b2806d13e4ee8b3a768e9ce916ab58e250fcfac68b2f140e2f79795dea46",
+   "bytes": 378,
+   "author": "Codex (Root)",
+   "kind": "receipt",
+   "scope": "367 protected + 14 old SQL/snapshots unchanged, journal 7 identical + 2 appended, on 2ab86882"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch3-final-verification-after/source-snapshot.json",
+   "destination": "docs/phase3b/evidence/codex/batch3/codex-batch3-final-verification-after/source-snapshot.json",
+   "sha256": "8fc8a8175a98dc4ed604b08b70e7a1eb5e70ae8a41a5ed2290a45f7de9d7b2f0",
+   "bytes": 33107,
+   "author": "Codex (Root)",
+   "kind": "receipt",
+   "scope": "Root per-file SHA-256 snapshot of the 296 frozen source files (digest 2ab86882)"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch3-final-independent-02/type.json",
+   "destination": "docs/phase3b/evidence/codex/batch3/codex-batch3-final-independent-02/type.json",
+   "sha256": "4ecb8c6638d72b8c676d49e23769215beb752260373c20566f26274b71564523",
+   "bytes": 637,
+   "author": "Codex (Root)",
+   "kind": "receipt",
+   "scope": "Root execution: typecheck PASS"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch3-final-independent-02/lint.json",
+   "destination": "docs/phase3b/evidence/codex/batch3/codex-batch3-final-independent-02/lint.json",
+   "sha256": "467b6092b6f2e6d610170747d7ee607c7ae83c107d3f309d1b7081b8ff57910c",
+   "bytes": 632,
+   "author": "Codex (Root)",
+   "kind": "receipt",
+   "scope": "Root execution: lint PASS"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch3-final-independent-02/unit.json",
+   "destination": "docs/phase3b/evidence/codex/batch3/codex-batch3-final-independent-02/unit.json",
+   "sha256": "e4f60b433d47de96e965a3308e722aabc1cade60c1cedc171fc081a2574a216a",
+   "bytes": 731,
+   "author": "Codex (Root)",
+   "kind": "receipt",
+   "scope": "Root execution: unit 268/268, 13 files"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch3-final-independent-02/build.json",
+   "destination": "docs/phase3b/evidence/codex/batch3/codex-batch3-final-independent-02/build.json",
+   "sha256": "a99afca1ca9ae2fbf9a31325285c90b51140c9a34da90639042ac161b3d13ad4",
+   "bytes": 635,
+   "author": "Codex (Root)",
+   "kind": "receipt",
+   "scope": "Root execution: production build PASS"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch3-final-independent-02/npm-ls.json",
+   "destination": "docs/phase3b/evidence/codex/batch3/codex-batch3-final-independent-02/npm-ls.json",
+   "sha256": "298ac5e81e8717a6ca1c5aa3d78afabb3e76fbff73a258159fc66962d35e2abf",
+   "bytes": 707,
+   "author": "Codex (Root)",
+   "kind": "receipt",
+   "scope": "Root execution: npm ls 30 top-level, 0 problems"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch3-final-independent-02/audit.json",
+   "destination": "docs/phase3b/evidence/codex/batch3/codex-batch3-final-independent-02/audit.json",
+   "sha256": "93d27f45288c6bf3070d95eead2bdf827d0006d32397ebdf52856e5367ef4bfa",
+   "bytes": 813,
+   "author": "Codex (Root)",
+   "kind": "receipt",
+   "scope": "Root execution: npm audit exit 1, 4 moderate, 0 high/critical (threshold PASS, not zero)"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch3-final-independent-02/audit-prod.json",
+   "destination": "docs/phase3b/evidence/codex/batch3/codex-batch3-final-independent-02/audit-prod.json",
+   "sha256": "f452ea48b7f354c144c40b007efe291e8594ef22e428ad57d656327caebb4997",
+   "bytes": 836,
+   "author": "Codex (Root)",
+   "kind": "receipt",
+   "scope": "Root execution: npm audit --omit=dev exit 1, 4 moderate, 0 high/critical"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch3-final-independent-02/e2e.json",
+   "destination": "docs/phase3b/evidence/codex/batch3/codex-batch3-final-independent-02/e2e.json",
+   "sha256": "59aa490caa566be0e1bbfe2aeda78b07ad7bb6160957df47f3c1c2d266647f9e",
+   "bytes": 2836,
+   "author": "Codex (Root)",
+   "kind": "receipt",
+   "scope": "Root single full E2E: 72 expected, 0 skipped/unexpected/flaky; artifact scan 1929 registered values, 0 hits. Own disposable DB + Next server on 3100, not the published B app"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch3-ui-independent-db-review.json",
+   "destination": "docs/phase3b/evidence/codex/batch3/codex-batch3-ui-independent-db-review.json",
+   "sha256": "57223c6574d4ddc77cc1db4286551d848bf30ec520d0b0d86b2620a10c5dc07a",
+   "bytes": 569,
+   "author": "Codex (Root)",
+   "kind": "receipt",
+   "scope": "Real-PG integration review on the 86ec8e7e UI snapshot (371/23 files/0 skipped); reused for 2ab86882 by exact server/API/contracts/integration/unit/deps hash identity, not re-executed"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch3-ui-independent-db-01/integration.json",
+   "destination": "docs/phase3b/evidence/codex/batch3/codex-batch3-ui-independent-db-01/integration.json",
+   "sha256": "99775c287f081026556a6e4db00602a7a820ee6692a87598c3cfba598ad8c4a5",
+   "bytes": 835,
+   "author": "Codex (Root)",
+   "kind": "receipt",
+   "scope": "Root execution on 86ec8e7e: integration 371/371, 23 files, 3368 registered values, 0 artifact hits"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch3-backend-final-review.json",
+   "destination": "docs/phase3b/evidence/codex/batch3/codex-batch3-backend-final-review.json",
+   "sha256": "b76f0ce2c36595c25a8f907bc626e5f9b4f3f61422ebcc8047c22e3f12fe9ca5",
+   "bytes": 4331,
+   "author": "Codex (Root)",
+   "kind": "receipt",
+   "scope": "Backend verdict on 277 files 57c6b77c (unit 260, integration 371); includes Root's own receipt-path erratum"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch3-independent-verification-matrix.json",
+   "destination": "docs/phase3b/evidence/codex/batch3/codex-batch3-independent-verification-matrix.json",
+   "sha256": "e44275bcf99e8cad8434a273ab7139af9b7b5f2ac65bcaa3da68fa94bce22d5f",
+   "bytes": 6298,
+   "author": "Codex (Root)",
+   "kind": "receipt",
+   "scope": "Root I1-I6 actual HTTP matrix and completion pointers (published backend image 691eea5e)"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch3-account-mfa-http-review.json",
+   "destination": "docs/phase3b/evidence/codex/batch3/codex-batch3-account-mfa-http-review.json",
+   "sha256": "0412c3121fa632c156f436695ac783f21459293f291c32104e1f141295d1a0cb",
+   "bytes": 1516,
+   "author": "Codex (Root)",
+   "kind": "receipt",
+   "scope": "I2/I3 actual HTTP, 58 checks across an honest resume; Root setup error recorded"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch3-mfa-rotation-recovery-http-review.json",
+   "destination": "docs/phase3b/evidence/codex/batch3/codex-batch3-mfa-rotation-recovery-http-review.json",
+   "sha256": "bf8b12395419c2e7deaac1624419576efdb19b47b84985f00d4e6adadac44dfb",
+   "bytes": 1690,
+   "author": "Codex (Root)",
+   "kind": "receipt",
+   "scope": "I4 actual HTTP, 43 checks; operator identity verification SIMULATED for fictional fixtures"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch3-epoch-expiry-http-review.json",
+   "destination": "docs/phase3b/evidence/codex/batch3/codex-batch3-epoch-expiry-http-review.json",
+   "sha256": "c420457e462689f3e50a4ea4f7970af35236cb6ef54e0b752ab5a0fcdf0d772f",
+   "bytes": 1634,
+   "author": "Codex (Root)",
+   "kind": "receipt",
+   "scope": "I5/I6 actual HTTP, 57 checks; Root harness path error recorded; labelled time-only fixtures"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch3-security-notifications-review.json",
+   "destination": "docs/phase3b/evidence/codex/batch3/codex-batch3-security-notifications-review.json",
+   "sha256": "e50c2f1d08bc80d58df3df514d4accb6cf83625ebb8961261f03f8bf2f5fa08a",
+   "bytes": 1061,
+   "author": "Codex (Root)",
+   "kind": "receipt",
+   "scope": "Local Mailpit security notices: 8 kinds, 13 messages scanned, 46 known private values compared, 0 matches; not production deliverability"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch3-login-reset-final-runtime-probe.json",
+   "destination": "docs/phase3b/evidence/codex/batch3/codex-batch3-login-reset-final-runtime-probe.json",
+   "sha256": "63fc4b43ff78ecbbb2399b4388aa49c999960cba2510bc207fffdaefabbc01c0",
+   "bytes": 1203,
+   "author": "Codex (Root)",
+   "kind": "receipt",
+   "scope": "Login/reset race re-confirmation on the 40c0173f image (backend files identical to final d95ad370; CSS-only runtime delta). Not a probe of d95ad370"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch3-final-runtime-after-mobile-fix.json",
+   "destination": "docs/phase3b/evidence/codex/batch3/codex-batch3-final-runtime-after-mobile-fix.json",
+   "sha256": "270bdd16049f9cf50f9e85426059b5d01af6e13f03b9af524ab46c6eff8718a6",
+   "bytes": 2049,
+   "author": "Codex (Root)",
+   "kind": "receipt",
+   "scope": "Final B app runtime hardening: container 984d31f4, image d95ad370 (env names only)"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-3a-preservation-final-mobile-comparison.json",
+   "destination": "docs/phase3b/evidence/codex/batch3/codex-3a-preservation-final-mobile-comparison.json",
+   "sha256": "42f6998eee4e6d1c02390074a7697661bcd314bb9bd86a9e983c4d4419d2853e",
+   "bytes": 462,
+   "author": "Codex (Root)",
+   "kind": "receipt",
+   "scope": "Accepted 3A env 0600/sha, 3 containers, 12 table fingerprints unchanged after the final B publication"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch3-final-pedagogy.json",
+   "destination": "docs/phase3b/evidence/codex/batch3/codex-batch3-final-pedagogy.json",
+   "sha256": "5e9ca341b90ed171fdfba9a70c2884e3bc0c36f9e101d6199d8ba53ffdd148a7",
+   "bytes": 1126,
+   "author": "Codex (Root)",
+   "kind": "receipt",
+   "scope": "pedagogy.py check --require-sources PASS (19/19, 18/18, 3 PDFs, 57/57, 35/35)"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch3-ui-privacy-preflight-03-review.json",
+   "destination": "docs/phase3b/evidence/codex/batch3/codex-batch3-ui-privacy-preflight-03-review.json",
+   "sha256": "30167835e890b9b760697cf17ae3a1e4f9f05c8c4666e5b91a1bd3bf9e60b81c",
+   "bytes": 4490,
+   "author": "Codex (Root)",
+   "kind": "receipt",
+   "scope": "Privacy gate core-03: 31 actual Playwright checks + 11 parser checks; guard limits stated (its 3.8 percent native figure is corrected inside the receipt itself: actual alphabet 62)"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch3-ui-privacy-03-parser-probe-v2.json",
+   "destination": "docs/phase3b/evidence/codex/batch3/codex-batch3-ui-privacy-03-parser-probe-v2.json",
+   "sha256": "59a06859f1917de6a03835bc1f3d52a374a2adb118ba08d5ef80fb9a15a325fc",
+   "bytes": 1043,
+   "author": "Codex (Root)",
+   "kind": "receipt",
+   "scope": "Parser/guard probe v2: 11/11 with random NONSECRET values; attempt 1 inconclusive (not copied)"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch3-final-e2e-cleanup-v2.json",
+   "destination": "docs/phase3b/evidence/codex/batch3/codex-batch3-final-e2e-cleanup-v2.json",
+   "sha256": "63149eb83498fa2739572624ede1e44e8f180d687c0bd7de4afe0f01e206b0de",
+   "bytes": 351,
+   "author": "Codex (Root)",
+   "kind": "receipt",
+   "scope": "Final cleanup: 0 disposable E2E DBs, 0 run secret registries, 0 tools containers remaining (v1 used a wrong registry glob and is not copied)"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch3-implementation-index-review-01.json",
+   "destination": "docs/phase3b/evidence/codex/batch3/codex-batch3-implementation-index-review-01.json",
+   "sha256": "5ece1373c64cb5f4dcf9fe6df83b985e48fe363e06ba7aba5ee6ed8e6f4816ea",
+   "bytes": 122195,
+   "author": "Codex (Root)",
+   "kind": "receipt",
+   "scope": "Root actual staged-index review of the 143-path implementation change set (known-value scan of changed blobs only)"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/codex-batch3-implementation-publication-review.json",
+   "destination": "docs/phase3b/evidence/codex/batch3/codex-batch3-implementation-publication-review.json",
+   "sha256": "cbb99adf505ddd0e9d26828f9896d54debe808f75c58b75c105a5f9f06fcbe89",
+   "bytes": 960,
+   "author": "Codex (Root)",
+   "kind": "receipt",
+   "scope": "Root commit/tree/parent/push verification of e1808ea; CI run 40453505332 recorded IN PROGRESS (not success)"
+  },
+  {
+   "source": "/Users/Apple/Documents/AppDev/Flutter/teka_edu/test-results/children-a11y-results.json (git-ignored output of Root's final full run)",
+   "destination": "docs/phase3b/evidence/codex/batch3/a11y/children-a11y-results.json",
+   "sha256": "29ceea8a6f5ea4f9d4ad222ca4ebd0828b707c943a8116f422185d0bbacb799a",
+   "bytes": 10354,
+   "author": "Playwright audit helper written by Claude, executed by Codex (Root) in the single full 72-case run",
+   "kind": "a11y-layout-results",
+   "entries": 40,
+   "scope": "counts, booleans, view names and axe rule ids; the screenshot file names they cite are ignored E2E outputs, not copied"
+  },
+  {
+   "source": "/Users/Apple/Documents/AppDev/Flutter/teka_edu/test-results/invitations-a11y-results.json (git-ignored output of Root's final full run)",
+   "destination": "docs/phase3b/evidence/codex/batch3/a11y/invitations-a11y-results.json",
+   "sha256": "6dab9985fee46e8c933954f5efb60308dee906bd632e4b513068fada1703ca10",
+   "bytes": 16066,
+   "author": "Playwright audit helper written by Claude, executed by Codex (Root) in the single full 72-case run",
+   "kind": "a11y-layout-results",
+   "entries": 60,
+   "scope": "counts, booleans, view names and axe rule ids; the screenshot file names they cite are ignored E2E outputs, not copied"
+  },
+  {
+   "source": "/Users/Apple/Documents/AppDev/Flutter/teka_edu/test-results/visual-a11y-results.json (git-ignored output of Root's final full run)",
+   "destination": "docs/phase3b/evidence/codex/batch3/a11y/visual-a11y-results.json",
+   "sha256": "bae8aac414e51c6b484fade149e3c94910b8bc29c2d8560be7e661d4c500bb82",
+   "bytes": 10082,
+   "author": "Playwright audit helper written by Claude, executed by Codex (Root) in the single full 72-case run",
+   "kind": "a11y-layout-results",
+   "entries": 40,
+   "scope": "counts, booleans, view names and axe rule ids; the screenshot file names they cite are ignored E2E outputs, not copied"
+  },
+  {
+   "source": "/Users/Apple/Documents/AppDev/Flutter/teka_edu/test-results/account-a11y-results.json (git-ignored output of Root's final full run)",
+   "destination": "docs/phase3b/evidence/codex/batch3/a11y/account-a11y-results.json",
+   "sha256": "a1751617330b0814170529af868d7d7c5e84f4a046037d2dd4c4465c1e553a0e",
+   "bytes": 17010,
+   "author": "Playwright audit helper written by Claude, executed by Codex (Root) in the single full 72-case run",
+   "kind": "a11y-layout-results",
+   "entries": 64,
+   "scope": "counts, booleans, view names and axe rule ids; the screenshot file names they cite are ignored E2E outputs, not copied"
+  },
+  {
+   "source": "/Users/Apple/Documents/AppDev/Flutter/teka_edu/test-results/mfa-live-a11y-results.json (git-ignored output of Root's final full run)",
+   "destination": "docs/phase3b/evidence/codex/batch3/a11y/mfa-live-a11y-results.json",
+   "sha256": "96d4e206ef61550650602a24bf0589c74498aefe89ca9e643167b26d36dacc92",
+   "bytes": 4964,
+   "author": "Playwright audit helper written by Claude, executed by Codex (Root) in the single full 72-case run",
+   "kind": "a11y-layout-results",
+   "entries": 12,
+   "scope": "counts, booleans, view names and axe rule ids; no-media (screenshot null) for one-time key/QR/codes views"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/browser-batch3-final/account-caregiver-360.png",
+   "destination": "docs/phase3b/evidence/codex/batch3-screenshots/account-caregiver-360.png",
+   "sha256": "f6d5d90c6df6936e2a2eaecf479a2af47c90b6482e4c2df8b14e74f2c04158b9",
+   "bytes": 138064,
+   "author": "Codex (Root), manual CUA capture",
+   "kind": "screenshot",
+   "scope": "Account profile, fictional caregiver, long email wraps after fix; credential fields blank"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/browser-batch3-final/account-caregiver-390.png",
+   "destination": "docs/phase3b/evidence/codex/batch3-screenshots/account-caregiver-390.png",
+   "sha256": "d635697352e0eb71dd3352867f7c13985d0988f56012f54f84d95bf44dd4caa3",
+   "bytes": 148873,
+   "author": "Codex (Root), manual CUA capture",
+   "kind": "screenshot",
+   "scope": "Account profile, fictional caregiver, long verified email, empty credential fields"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/browser-batch3-final/account-caregiver-768-full.png",
+   "destination": "docs/phase3b/evidence/codex/batch3-screenshots/account-caregiver-768-full.png",
+   "sha256": "049b3b8e7c9fc57542e6ecfc0c915d4b9f1b480127c107cefcf874675d899010",
+   "bytes": 216048,
+   "author": "Codex (Root), manual CUA capture",
+   "kind": "screenshot",
+   "scope": "Full tablet account viewport after correction; no overflow or credential values"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/browser-batch3-final/account-caregiver-1440.png",
+   "destination": "docs/phase3b/evidence/codex/batch3-screenshots/account-caregiver-1440.png",
+   "sha256": "1e553b5c7cf541f487fa20ca3f5d525ed50a07a72e28c81ec240dfe855459fd5",
+   "bytes": 241179,
+   "author": "Codex (Root), manual CUA capture",
+   "kind": "screenshot",
+   "scope": "Full desktop account, selected authorized household, empty credential fields"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/browser-batch3-final/account-profile-validation-390.png",
+   "destination": "docs/phase3b/evidence/codex/batch3-screenshots/account-profile-validation-390.png",
+   "sha256": "31cd333fa9fc9f1bab70e9a33d3dbe7c0dce4aa4101a65d09aef2c8c3c0895b2",
+   "bytes": 146275,
+   "author": "Codex (Root), manual CUA capture",
+   "kind": "screenshot",
+   "scope": "Empty optional-name submission, error summary linked to focused field, keyboard outline visible; no write"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/browser-batch3-final/account-devices-390.png",
+   "destination": "docs/phase3b/evidence/codex/batch3-screenshots/account-devices-390.png",
+   "sha256": "18600866d9fd14d1dbdd208d838a47e6ee025750e58b97bd6aa064a39a0200be",
+   "bytes": 174551,
+   "author": "Codex (Root), manual CUA capture",
+   "kind": "screenshot",
+   "scope": "Own active sessions on mobile; icon, text and full-row actions fit after the grid fix"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/browser-batch3-final/account-revoke-dialog-390-viewport.png",
+   "destination": "docs/phase3b/evidence/codex/batch3-screenshots/account-revoke-dialog-390-viewport.png",
+   "sha256": "dd250f7f0fa51b3fde247a8b6f67e7be3b9ad65540cedea3cebfa12ff8e810b0",
+   "bytes": 189495,
+   "author": "Codex (Root), manual CUA capture",
+   "kind": "screenshot",
+   "scope": "Actual top-layer recent-auth revocation dialog; empty password, no action submitted; centred 19px side gaps"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/browser-batch3-final/account-no-household-1440.png",
+   "destination": "docs/phase3b/evidence/codex/batch3-screenshots/account-no-household-1440.png",
+   "sha256": "f6aa65bc9dc86961b38d41c229ac15a51bcd356b683b56b0c20adf8956401932",
+   "bytes": 234864,
+   "author": "Codex (Root), manual CUA capture",
+   "kind": "screenshot",
+   "scope": "Verified fictional parent without any household reaches account settings without creating a household"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/browser-batch3-final/account-no-household-360.png",
+   "destination": "docs/phase3b/evidence/codex/batch3-screenshots/account-no-household-360.png",
+   "sha256": "8a5e13d53f4cffe0bfc8dfcd60a4581301a5d8d2c4ba7b4a6e6d3d73b770569e",
+   "bytes": 128427,
+   "author": "Codex (Root), manual CUA capture",
+   "kind": "screenshot",
+   "scope": "Account without household on narrow mobile; long verified email wraps and credential fields are empty"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/browser-batch3-final/account-no-household-390.png",
+   "destination": "docs/phase3b/evidence/codex/batch3-screenshots/account-no-household-390.png",
+   "sha256": "e461ddbb0e546fb49f084f19da6efefb6f1883e3ba80b144afa2a71dbfb0a699",
+   "bytes": 137439,
+   "author": "Codex (Root), manual CUA capture",
+   "kind": "screenshot",
+   "scope": "No-household account at390, verified adult and deferred settings correctly shown"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/browser-batch3-final/account-no-household-768.png",
+   "destination": "docs/phase3b/evidence/codex/batch3-screenshots/account-no-household-768.png",
+   "sha256": "a8a531f5126230d206d36741cb254838afaf4865453b3c2f5f2193e1c5609aac",
+   "bytes": 199983,
+   "author": "Codex (Root), manual CUA capture",
+   "kind": "screenshot",
+   "scope": "Account without household at tablet width, no onboarding forced"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/browser-batch3-final/mfa-code-1440.png",
+   "destination": "docs/phase3b/evidence/codex/batch3-screenshots/mfa-code-1440.png",
+   "sha256": "97d282da5b3c238ea25fc43212d8dbedef39af1f2058c36181d38b7a1ae8309c",
+   "bytes": 185938,
+   "author": "Codex (Root), manual CUA capture",
+   "kind": "screenshot",
+   "scope": "Staff password sign-in stops at MFA; code input empty, no general staff session inferred"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/browser-batch3-final/mfa-code-768.png",
+   "destination": "docs/phase3b/evidence/codex/batch3-screenshots/mfa-code-768.png",
+   "sha256": "baa460cc0e76b1e9145681b894681ed30cbaac7ae93a02bbde98e9688a790750",
+   "bytes": 169147,
+   "author": "Codex (Root), manual CUA capture",
+   "kind": "screenshot",
+   "scope": "MFA code blank; limited challenge view"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/browser-batch3-final/mfa-code-390.png",
+   "destination": "docs/phase3b/evidence/codex/batch3-screenshots/mfa-code-390.png",
+   "sha256": "8cc3417bec4f0ff9c8f2806292795b43ede4d32644cf8d77b4968bc8da439753",
+   "bytes": 137468,
+   "author": "Codex (Root), manual CUA capture",
+   "kind": "screenshot",
+   "scope": "MFA code blank; limited challenge view"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/browser-batch3-final/mfa-code-360.png",
+   "destination": "docs/phase3b/evidence/codex/batch3-screenshots/mfa-code-360.png",
+   "sha256": "be7a208b0d6b64486bac5e37a72aaeb6c2001a84f6b986a34c2f697303381339",
+   "bytes": 132775,
+   "author": "Codex (Root), manual CUA capture",
+   "kind": "screenshot",
+   "scope": "MFA code blank; limited challenge view"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/browser-batch3-final/mfa-validation-360.png",
+   "destination": "docs/phase3b/evidence/codex/batch3-screenshots/mfa-validation-360.png",
+   "sha256": "4ac5bf39b3d8dc73013241c888e7dad650f837a679b6218347f9fc626194977a",
+   "bytes": 143735,
+   "author": "Codex (Root), manual CUA capture",
+   "kind": "screenshot",
+   "scope": "Blank code validation, keyboard summary link to code; no code submitted"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/browser-batch3-final/mfa-recovery-guidance-360-viewport.png",
+   "destination": "docs/phase3b/evidence/codex/batch3-screenshots/mfa-recovery-guidance-360-viewport.png",
+   "sha256": "14e3ed876fcdb5e720acd254c2384db770637f810fc14a0f32da1306534f6862",
+   "bytes": 156757,
+   "author": "Codex (Root), manual CUA capture",
+   "kind": "screenshot",
+   "scope": "Lost factor guidance, no replacement submitted"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/browser-batch3-final/account-staff-360.png",
+   "destination": "docs/phase3b/evidence/codex/batch3-screenshots/account-staff-360.png",
+   "sha256": "c004fb24a984ebe4f70a84abe9040fb00684779660a3bb5d373475c27c16c776",
+   "bytes": 129173,
+   "author": "Codex (Root), manual CUA capture",
+   "kind": "screenshot",
+   "scope": "Fictional Superadmin account after existing TOTP login; security controls blank"
+  },
+  {
+   "source": "/private/tmp/teka-phase3b-audit/browser-batch3-final/staff-denied-1440.png",
+   "destination": "docs/phase3b/evidence/codex/batch3-screenshots/staff-denied-1440.png",
+   "sha256": "ff3207eca8cb7d28024f0d43a89a77b42ae4096feb78d9a499113c89781d074c",
+   "bytes": 116165,
+   "author": "Codex (Root), manual CUA capture",
+   "kind": "screenshot",
+   "scope": "Staff MFA valid, administration remains unavailable, no data or actions"
+  }
+ ]
+}

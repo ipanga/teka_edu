@@ -1,0 +1,18 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-26T22:45:59.499117+00:00",
+  "status": "PASS_I4_ACTUAL_HTTP_MFA_ROTATION_REGENERATION_GUARDED_RECOVERY",
+  "executed_pass_checks_across_honest_resume": 43,
+  "actual_receipt": "codex-batch3-mfa-rotation-recovery-http-probe.json",
+  "prior_attempt": "codex-batch3-mfa-rotation-recovery-http-probe-attempt1.json",
+  "prior_scope": "16PASSincludingMFApasswordrotationbeforeRoot17thassertionwasoverstrictaboutlegitimate429. Firstone-timecodepayloadlostbyRootassertionwasnotrolledback; resumedbyexplicitnewregeneration.",
+  "fixture_disclosure": "ResumepreparedONLYownedfictionalUUIDteka:step-up+teka:mfa ratelimiterrows; nootherusers/noMFAfailure/replay/proof/state/role/schemareset. Bothraceattemptsactuallybelowlimiter(count3inclstepup), statuses200/403(step_up_required).",
+  "covered": "Oldcurrent+otherstaffbearerspositivebeforeMFApasswordrotationthen401; newbearerMFAandoriginal8hanchor; oldchallenge410; concurrentregenerationonewinnerbelowlimiter; oldcodes401/newcodeconvertsauthorizedreplacementwithoutsession; oldchallengereplay410; nativeoperatorSArecoverydryrun/execute/sessionsrevoke; owneridentityverificationSIMULATEDforfictionaltestonly; verifiedreplacementkeepsqualification+nogeneralSession; oldfactorfreshslot401/newfactorsameslot200; SAenrolledMFA/functionsfalse.",
+  "runtime": {
+    "Id": "58c811ca7066db9f8ba98270a08ec275276bab53b3bb6dd5a1b7f8c0df89fbe2",
+    "Image": "sha256:691eea5e7bd5c40f824f10641c58852a0e1bde0e1b6d9791abdab84009548c49",
+    "Created": "2026-10-26T22:27:09.690635127Z"
+  },
+  "private_values_not_published": true,
+  "scope_limit": "NoactualrealpersonidentityverificationorfullUI/Phase3Bcompletionclaim."
+}

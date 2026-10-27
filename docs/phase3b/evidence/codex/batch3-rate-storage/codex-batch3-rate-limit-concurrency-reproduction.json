@@ -1,0 +1,62 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-27T06:21:53.455015+00:00",
+  "exit_code": 0,
+  "result": {
+    "codex_probe": "rate_limit_concurrency",
+    "reviewer": "Codex",
+    "scope": "Actual auth HTTP handler + real PostgreSQL restricted app role; fresh disposable database. Labelled privileged barriers only; no development/3A/production data. Counts/booleans only, no tokens, URLs or SQL parameters emitted.",
+    "cases": [
+      {
+        "name": "first_insert_race",
+        "barrier_waiters": 6,
+        "statuses": {
+          "302": 1,
+          "500": 5
+        },
+        "states": {
+          "confirme": 1,
+          "null": 5
+        },
+        "codes": {
+          "null": 1,
+          "internal_error": 5
+        },
+        "response_cookies": 0,
+        "postgres_error_codes": [
+          "25P02",
+          "25P02",
+          "25P02",
+          "25P02",
+          "25P02"
+        ],
+        "runtime_failure_reproduced": true
+      },
+      {
+        "name": "existing_bucket_quota_lost_update",
+        "row_lock_waiters": 6,
+        "initial_count": 9,
+        "maximum": 10,
+        "concurrent_requests": 6,
+        "statuses": {
+          "302": 6
+        },
+        "states": {
+          "utilise": 1,
+          "trop-de-tentatives": 5
+        },
+        "too_many_attempts": 5,
+        "accepted_past_rate_limit": 1,
+        "final_counts": [
+          10
+        ],
+        "expected_maximum_allowed": 1
+      }
+    ],
+    "disposable_db_dropped": true,
+    "duration_ms": 596
+  },
+  "raw_output_bytes_not_saved": 1604,
+  "source_head": "5173dbc9d1fe85b049e3ea428062adfb52a506ae",
+  "source_digest": "151ee6380fd9afcc834e1eaa20c6ed93b66892404bd416338a566beada3c7ac0"
+}

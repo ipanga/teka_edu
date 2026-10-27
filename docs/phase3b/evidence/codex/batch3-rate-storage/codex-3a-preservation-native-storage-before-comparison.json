@@ -1,0 +1,14 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-27T07:30:53.601902+00:00",
+  "status": "PASS",
+  "checks": {
+    "env_sha_equal": true,
+    "env_mode_0600": true,
+    "containers_exact": true,
+    "all12_data_fingerprints_exact": true
+  },
+  "before": "codex-3a-preservation-before.json",
+  "after": "codex-3a-preservation-native-storage-before.json",
+  "scope": "Read-only accepted 3A preservation comparison before rate-storage B publication; no raw rows printed."
+}

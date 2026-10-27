@@ -1,0 +1,18 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-26T22:50:49.063128+00:00",
+  "status": "PASS_I5_I6_ACTUAL_HTTP_EPOCH_ROLE_AND_POST_WAIT_EXPIRY",
+  "pass_checks_across_honest_resume": 57,
+  "actual_receipt": "codex-batch3-epoch-expiry-http-probe.json",
+  "prior_attempt": "codex-batch3-epoch-expiry-http-probe-attempt1.json",
+  "prior_harness_error": "Rootusednonexistent/api/v1/pedagogie404insteadofactual/api/v1/editorial403. Prior24realI5checksretained; resumedactualeditorialdenial+I6, notanappfinding.",
+  "fixture_scope": "ONLYnewownedfictionalpedagogicaladult; realregistration/Mailpitverification/first-codeenrollment. Privilegedownrole/status/emailflipbackrowslabelledfixtures(migratorrole,canonicalguard/userlocks), noSQLACL/schema/sourcechange. ExpirytimestampfixturesSETLOCALreplicaonownchallengeonly; allheldlockscommitted/released. Otherusers/qualifiedSA/3A/produntouched.",
+  "covered": "Status/verification/revoke-regrantflipbackspermanentlyinvalidateearlierchallenge; formerstafffactorMFAfamilyloginwithzeroRoles/parentSliding/admin+actualeditorial403; regrantrevokesformerparentsession. ActualMFAHTTPwaitsonownUandownCobservedinpg_stat_activity: expirein2s/hold3.5s=>410/noadditionalSession/nogeneralcookie; matchingunexpiredcontrols=>200/ownsessionthenactualsignoutcleanup. Realclock+RFCOTP,noJSfakeclock.",
+  "runtime": {
+    "Id": "58c811ca7066db9f8ba98270a08ec275276bab53b3bb6dd5a1b7f8c0df89fbe2",
+    "Image": "sha256:691eea5e7bd5c40f824f10641c58852a0e1bde0e1b6d9791abdab84009548c49",
+    "Created": "2026-10-26T22:27:09.690635127Z"
+  },
+  "private_values_not_published": true,
+  "not_full_phase3b_completion": true
+}

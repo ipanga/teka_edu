@@ -1,0 +1,22 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-27T07:46:37.025185+00:00",
+  "status": "PASS",
+  "checks": {
+    "four_required_widths": true,
+    "all_images_byte_exact": true,
+    "all_physical_DPR2_correct": true,
+    "all_screens_no_overflow": true,
+    "all_screens_no_credentials_or_one_time_material": true,
+    "UI_public128_identical_to_prior_manual_review": true
+  },
+  "source_digest": "7eb0fffc3a4664527b3f9efc74cf9bd36035272163492d8ebd58b8c4f4823b0c",
+  "runtime_image": "sha256:f51c6832e3ff233caa9fef8b1833e9e44bee7126c18140312cd0093a9e132df6",
+  "manifest": "browser-batch3-native-storage/manifest.json",
+  "manual_observations": [
+    "Existing fictional parent signed in through the UI on newly published B and reached account settings without creating a household.",
+    "Visually inspected all four emitted top-of-account viewport captures: readable long email wrapping, layout and bottom/mobile or side/desktop navigation. No credential entry screenshot; password-change fields blank.",
+    "Signed out through the UI; observed deconnected page; temporary metrics override cleared. No profile, password, MFA, household or permission change."
+  ],
+  "limits": "Fresh captures are account viewport checks, not full-page or new MFA/keyboard/device certification. Earlier 19 safe screenshots and broader manual keyboard/dialog/staff review retain original 2ab/d95 provenance; all128 UI/public files identical. Automated full72/current216 audits pending at this receipt."
+}

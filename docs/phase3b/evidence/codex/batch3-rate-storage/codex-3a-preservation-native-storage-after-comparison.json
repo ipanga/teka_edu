@@ -1,0 +1,14 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-27T07:52:42.752667+00:00",
+  "status": "PASS",
+  "checks": {
+    "env_sha_equal": true,
+    "env_mode_0600": true,
+    "containers_exact": true,
+    "all12_data_fingerprints_exact": true
+  },
+  "before": "codex-3a-preservation-before.json",
+  "after": "codex-3a-preservation-native-storage-after.json",
+  "scope": "Independent read-only comparison after rate-storage B publication and four-width safe browser review; no raw data or credentials printed."
+}

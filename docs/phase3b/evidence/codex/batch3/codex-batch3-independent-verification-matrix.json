@@ -1,0 +1,69 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-26T18:40:12.845164+00:00",
+  "scope": "Full authorized Phase3B.3 independent verification, after native backend/UI implementation and reviewed B-only runtime publication; no source writes by Codex",
+  "source_gate": "codex-batch3-source-final-review.json",
+  "actual_app_tests_pending": false,
+  "critical_actual_http": [
+    {
+      "id": "I1",
+      "test": "probe-login-reset-fixed.py: ownuser FORUPDATE; observe actualwait; concurrent realMailpit reset; allowearlyserialization/refusal; aftercompletedreset oldinflight+originalcookies401, zerooldsessions; oldpwd401/newpwd200.",
+      "status": "COMPLETED_PASS; see exactscopesintheI1-I6reviewreceipts; actualparent/factor/HTTPandlabelledPGfixturesdistinguished"
+    },
+    {
+      "id": "I2",
+      "test": "Realparentaccount with two owned browser/device cookies; current-password change invalidates BOTH oldcookiecopies including current, newlibrarycookieworks; noHH accountpage/APIworks; selected foreignsession404 identical random; revokeotherskeepscurrent/allendscurrent.",
+      "status": "COMPLETED_PASS; see exactscopesintheI1-I6reviewreceipts; actualparent/factor/HTTPandlabelledPGfixturesdistinguished"
+    },
+    {
+      "id": "I3",
+      "test": "Realfictionalstaff signup/verify and narrowlycontrolled provision then passwordonly yields limitedenrollment, no general session/family/account/admin; OTPfirstverification, one-timecodes, freshMFAlogin, serveractorassurance/lifetime; passwordreset alone neverMFA.",
+      "status": "COMPLETED_PASS; see exactscopesintheI1-I6reviewreceipts; actualparent/factor/HTTPandlabelledPGfixturesdistinguished"
+    },
+    {
+      "id": "I4",
+      "test": "ActualMFApasswordrotation retains original authenticatedAt/8hanchor, rotates oldcurrent+othercookies, requires actor-inferred recentTOTP; stepup cannot reuseclaimedcode; code regenerationsinglewinner/oldcodesdead, one-code recovery no session, staff recoveryrequiresguardedoperator and completespositive replacement.",
+      "status": "COMPLETED_PASS; see exactscopesintheI1-I6reviewreceipts; actualparent/factor/HTTPandlabelledPGfixturesdistinguished"
+    },
+    {
+      "id": "I5",
+      "test": "Staff role/status/email flipback permanentlyinvalidatesoldchallenge/permit/session; formerlystafffactor loginstillfamilyonly; crossadultcookie/purposeconfusionnegative andpositivecontrols.",
+      "status": "COMPLETED_PASS; see exactscopesintheI1-I6reviewreceipts; actualparent/factor/HTTPandlabelledPGfixturesdistinguished"
+    },
+    {
+      "id": "I6",
+      "test": "After backendfreeze/publishedimage: actualMFAchallenge deadline after row-lock waits. Acquire own user lock thenexpirechallengebeforeunlock =>410; separately own challengeFORUPDATE held beyondshorttime-onlyfixtureexpiry whilemfaTotp waits =>no session/cookie fromexpiredproof. Positivecontrol actualvalid code/route, label privilegedtimeonlyfixtures; do notclaimsecure from failedsetup/inconclusivewait.",
+      "status": "COMPLETED_PASS; see exactscopesintheI1-I6reviewreceipts; actualparent/factor/HTTPandlabelledPGfixturesdistinguished"
+    }
+  ],
+  "critical_actual_pg": [
+    "Exact runtime role/ACL: trigger INSERTstate privilege real registration; read-onlyteka_authz and no secrets; role/guard writesstilldenied",
+    "Migration fresh/0006upgrade seededchild-familyidentity preservation/failureatomicity, oldSQL+snapshotsunchanged andjournaloldentriespreserved; RLS/tenant tests allstillpass",
+    "MFA counter samecode across flows/parallel requests singlewinner; failedattempts persist; lockout/timeboundaries; absolute8h andidle30m checkedbeforetouch usingstatementtime afterwait; recent0..10m rejects future",
+    "All pendingproofkind epoch flipback matrix, externalchangeconcurrency andowntransition positives; rotationpermit notcascadedeleted by native sessiondelete",
+    "Last-qualified SA guards one transaction removing2qualifyingconditions + concurrentdistinctadult/path removals under earlysharedguard; pending unqualified removal allowed; no SAimplieseditorialowner",
+    "Oneconnectionmax1 tests everyauthfamily; actualnewwrapper native+domain lockpair tests no40P01; commitfailure/TK001 no cookies/mail/success, handledAPIError onlyintendedcounter/proof writespersist"
+  ],
+  "privacy": [
+    "Independently run PROJECT privacy gate BEFORE fullE2E andanyliveMFAmaterial; previous scratchproofisnot enough",
+    "Root manuallyinspectonlysafeinitial/postsecretsCua4widths3603907681440, keyboardvalidation/focus/loading; no enrollmentsecret/QR/codesscreenshots",
+    "Run native-authored fullunit/integration/E2E/a11y type/lint/build/npmLS full-prod audits oncefrozen, no broadrepeatwithoutreason; compareallresults sourcehashes",
+    "Strong private-secret scan actualGitindex/artifacts with values onlyinmemory; no rawCLIthinking/events/logs/credentialfiles in evidence. Beforeemission/inside-step safeguards preservefailures"
+  ],
+  "finalization": [
+    "Native fullresponsiveUI/E2E and17sectionconsolidatedreport/livingcontext-ledgers truthfulasbuilt; sourcegate remainsreviewhistory",
+    "Root preservation367baseline/currentSQL0..6/snapshots/accepted3Aenvcontainer12tableFP; currentBhardeningUID1000readonly/capdrop/noNewPriv/noadminenv/notooling",
+    "Root indexreview actualblobbytes/sourcehashes/safecopySHA before nativeclearcommitnormalpush; actualfinalexactHEAD GitHubCI completedSUCCESS inspectsteps/counts withremote/localvisualdistinction",
+    "StopPhase3Bpendingowneracceptance; no3C/prod/broadadmin/editorial/Flutter/offline/learningrecords orfakeprogress"
+  ],
+  "critical_actual_http_completed_at": "2026-10-26T22:50:49.063128+00:00",
+  "completed_http_review_receipts": {
+    "I1": "codex-batch3-login-reset-closure-review.json",
+    "I2_I3": "codex-batch3-account-mfa-http-review.json",
+    "I4": "codex-batch3-mfa-rotation-recovery-http-review.json",
+    "I5_I6": "codex-batch3-epoch-expiry-http-review.json",
+    "source_digest": "57c6b77c27dc692f485778fd8728b6e6d699a2990f0bd52eb57897c9ff65a9cf",
+    "runtime_image": "sha256:691eea5e7bd5c40f824f10641c58852a0e1bde0e1b6d9791abdab84009548c49",
+    "note": "AllcompiledbackendHTTPcriticalcasescompleteonreviewed691eea5eimage; nooverallPhase3Bacceptance. Rootsetupmistakes+ownfixtureshonestlypreserved, notproductfindings."
+  }
+}

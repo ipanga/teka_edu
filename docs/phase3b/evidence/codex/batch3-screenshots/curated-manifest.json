@@ -1,0 +1,622 @@
+{
+ "written_by": "Claude Code CLI (batch3-package-final-docs-01), 2026-10-27; curated subset of Codex's capture manifest",
+ "source_manifest": "/private/tmp/teka-phase3b-audit/browser-batch3-final/manifest.json",
+ "source_manifest_sha256": "7118ba22976c89163dfd30bd356b00a7517c3f2836561ab85d9046a4e707021a",
+ "source_manifest_entries": 22,
+ "eligible_entries_copied": 19,
+ "excluded_diagnostic_only_entries_not_copied": [
+  "account-caregiver-768",
+  "account-revoke-dialog-390",
+  "mfa-recovery-guidance-360"
+ ],
+ "also_not_copied": [
+  "browser-batch3-final/account-caregiver-768-beyond-diagnostic.png (not a manifest entry; diagnostic)",
+  "browser-batch3/ (initial DPR1 captures and diagnostics, retained by Root as diagnostic only)"
+ ],
+ "capture_conditions": "Chromium in Codex's in-app browser, CDP virtual CSS viewports at deviceScaleFactor 2, published B app http://localhost:3001 (image sha256:d95ad370..., source 2ab86882...), fictional local adults. Not a real device, Safari, Firefox or assistive-technology test; no WCAG certification.",
+ "never_captured": "One-time MFA key/QR/recovery-code screens (covered only by the no-media audit in codex/batch3/a11y/mfa-live-a11y-results.json)",
+ "source_entry_note": "Each source_entry is Codex's manifest entry unchanged (its 'file' is the scratch path at capture time; one entry, mfa-recovery-guidance-360-viewport, records a bare file name, viewport in width/height/deviceScaleFactor form and no captured_at/runtime_image, exactly as Codex wrote it).",
+ "entries": [
+  {
+   "repository_path": "docs/phase3b/evidence/codex/batch3-screenshots/account-caregiver-360.png",
+   "source_entry": {
+    "name": "account-caregiver-360",
+    "view": "Account profile, fictional caregiver, long email wraps after fix; credential fields blank",
+    "viewport": {
+     "w": 360,
+     "h": 800
+    },
+    "physical": {
+     "width": 720,
+     "height": 1600
+    },
+    "metrics": {
+     "deviceTextOverflow": 0,
+     "focusId": "",
+     "h1": 1,
+     "height": 800,
+     "main": 1,
+     "nonemptyCredentials": 0,
+     "oneTimeMaterial": 0,
+     "scrollWidth": 360,
+     "url": "http://localhost:3001/app/compte?foyer=a8d22a82-7783-42bf-b11a-d3e3fa3ede0d",
+     "width": 360
+    },
+    "file": "/private/tmp/teka-phase3b-audit/browser-batch3-final/account-caregiver-360.png",
+    "sha256": "f6d5d90c6df6936e2a2eaecf479a2af47c90b6482e4c2df8b14e74f2c04158b9",
+    "captured_at": "2026-10-27T04:39:44.540Z",
+    "runtime_image": "sha256:d95ad3702612b6480b2ad7116407d1640f4b29e097b45e63b0920b1fc78d3b94",
+    "source_digest": "2ab868822c6e97baef5e23587d4b3551e4408d1896d5057ce3a998c3a2d54738"
+   }
+  },
+  {
+   "repository_path": "docs/phase3b/evidence/codex/batch3-screenshots/account-caregiver-390.png",
+   "source_entry": {
+    "name": "account-caregiver-390",
+    "view": "Account profile, fictional caregiver, long verified email, empty credential fields",
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "physical": {
+     "width": 780,
+     "height": 1688
+    },
+    "metrics": {
+     "deviceTextOverflow": 0,
+     "focusId": "",
+     "h1": 1,
+     "height": 844,
+     "main": 1,
+     "nonemptyCredentials": 0,
+     "oneTimeMaterial": 0,
+     "scrollWidth": 390,
+     "url": "http://localhost:3001/app/compte?foyer=a8d22a82-7783-42bf-b11a-d3e3fa3ede0d",
+     "width": 390
+    },
+    "file": "/private/tmp/teka-phase3b-audit/browser-batch3-final/account-caregiver-390.png",
+    "sha256": "d635697352e0eb71dd3352867f7c13985d0988f56012f54f84d95bf44dd4caa3",
+    "captured_at": "2026-10-27T04:40:05.731Z",
+    "runtime_image": "sha256:d95ad3702612b6480b2ad7116407d1640f4b29e097b45e63b0920b1fc78d3b94",
+    "source_digest": "2ab868822c6e97baef5e23587d4b3551e4408d1896d5057ce3a998c3a2d54738"
+   }
+  },
+  {
+   "repository_path": "docs/phase3b/evidence/codex/batch3-screenshots/account-caregiver-768-full.png",
+   "source_entry": {
+    "name": "account-caregiver-768-full",
+    "view": "Full tablet account viewport after correction; no overflow or credential values",
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "physical": {
+     "width": 1536,
+     "height": 2048
+    },
+    "metrics": {
+     "deviceTextOverflow": 0,
+     "focusId": "",
+     "h1": 1,
+     "height": 1024,
+     "main": 1,
+     "nonemptyCredentials": 0,
+     "oneTimeMaterial": 0,
+     "scrollWidth": 768,
+     "url": "http://localhost:3001/app/compte?foyer=a8d22a82-7783-42bf-b11a-d3e3fa3ede0d",
+     "width": 768
+    },
+    "file": "/private/tmp/teka-phase3b-audit/browser-batch3-final/account-caregiver-768-full.png",
+    "sha256": "049b3b8e7c9fc57542e6ecfc0c915d4b9f1b480127c107cefcf874675d899010",
+    "captured_at": "2026-10-27T04:42:31.017Z",
+    "runtime_image": "sha256:d95ad3702612b6480b2ad7116407d1640f4b29e097b45e63b0920b1fc78d3b94",
+    "source_digest": "2ab868822c6e97baef5e23587d4b3551e4408d1896d5057ce3a998c3a2d54738",
+    "capture": "CDP full explicit viewport, DPR2, captureBeyondViewport:true"
+   }
+  },
+  {
+   "repository_path": "docs/phase3b/evidence/codex/batch3-screenshots/account-caregiver-1440.png",
+   "source_entry": {
+    "name": "account-caregiver-1440",
+    "view": "Full desktop account, selected authorized household, empty credential fields",
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "physical": {
+     "width": 2880,
+     "height": 1800
+    },
+    "metrics": {
+     "deviceTextOverflow": 0,
+     "focusId": "",
+     "h1": 1,
+     "height": 900,
+     "main": 1,
+     "nonemptyCredentials": 0,
+     "oneTimeMaterial": 0,
+     "scrollWidth": 1440,
+     "url": "http://localhost:3001/app/compte?foyer=a8d22a82-7783-42bf-b11a-d3e3fa3ede0d",
+     "width": 1440
+    },
+    "file": "/private/tmp/teka-phase3b-audit/browser-batch3-final/account-caregiver-1440.png",
+    "sha256": "1e553b5c7cf541f487fa20ca3f5d525ed50a07a72e28c81ec240dfe855459fd5",
+    "captured_at": "2026-10-27T04:42:37.505Z",
+    "runtime_image": "sha256:d95ad3702612b6480b2ad7116407d1640f4b29e097b45e63b0920b1fc78d3b94",
+    "source_digest": "2ab868822c6e97baef5e23587d4b3551e4408d1896d5057ce3a998c3a2d54738",
+    "capture": "CDP full explicit viewport, DPR2, captureBeyondViewport:true"
+   }
+  },
+  {
+   "repository_path": "docs/phase3b/evidence/codex/batch3-screenshots/account-profile-validation-390.png",
+   "source_entry": {
+    "name": "account-profile-validation-390",
+    "view": "Empty optional-name submission, error summary linked to focused field, keyboard outline visible; no write",
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "physical": {
+     "width": 780,
+     "height": 1688
+    },
+    "metrics": {
+     "deviceTextOverflow": 0,
+     "focusId": "acc-name",
+     "h1": 1,
+     "height": 844,
+     "main": 1,
+     "nonemptyCredentials": 0,
+     "oneTimeMaterial": 0,
+     "scrollWidth": 390,
+     "url": "http://localhost:3001/app/compte?foyer=a8d22a82-7783-42bf-b11a-d3e3fa3ede0d",
+     "width": 390
+    },
+    "file": "/private/tmp/teka-phase3b-audit/browser-batch3-final/account-profile-validation-390.png",
+    "sha256": "31cd333fa9fc9f1bab70e9a33d3dbe7c0dce4aa4101a65d09aef2c8c3c0895b2",
+    "captured_at": "2026-10-27T04:43:14.534Z",
+    "runtime_image": "sha256:d95ad3702612b6480b2ad7116407d1640f4b29e097b45e63b0920b1fc78d3b94",
+    "source_digest": "2ab868822c6e97baef5e23587d4b3551e4408d1896d5057ce3a998c3a2d54738",
+    "capture": "CDP full explicit viewport, DPR2, captureBeyondViewport:true"
+   }
+  },
+  {
+   "repository_path": "docs/phase3b/evidence/codex/batch3-screenshots/account-devices-390.png",
+   "source_entry": {
+    "name": "account-devices-390",
+    "view": "Own active sessions on mobile; icon, text and full-row actions fit after the grid fix",
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "physical": {
+     "width": 780,
+     "height": 1688
+    },
+    "metrics": {
+     "deviceTextOverflow": 0,
+     "focusId": "",
+     "h1": 1,
+     "height": 844,
+     "main": 1,
+     "nonemptyCredentials": 0,
+     "oneTimeMaterial": 0,
+     "scrollWidth": 390,
+     "url": "http://localhost:3001/app/compte?foyer=a8d22a82-7783-42bf-b11a-d3e3fa3ede0d#sec-dev",
+     "width": 390
+    },
+    "file": "/private/tmp/teka-phase3b-audit/browser-batch3-final/account-devices-390.png",
+    "sha256": "18600866d9fd14d1dbdd208d838a47e6ee025750e58b97bd6aa064a39a0200be",
+    "captured_at": "2026-10-27T04:44:30.897Z",
+    "runtime_image": "sha256:d95ad3702612b6480b2ad7116407d1640f4b29e097b45e63b0920b1fc78d3b94",
+    "source_digest": "2ab868822c6e97baef5e23587d4b3551e4408d1896d5057ce3a998c3a2d54738",
+    "capture": "CDP full explicit viewport, DPR2, captureBeyondViewport:true"
+   }
+  },
+  {
+   "repository_path": "docs/phase3b/evidence/codex/batch3-screenshots/account-revoke-dialog-390-viewport.png",
+   "source_entry": {
+    "name": "account-revoke-dialog-390-viewport",
+    "view": "Actual top-layer recent-auth revocation dialog; empty password, no action submitted; centred 19px side gaps",
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "physical": {
+     "width": 780,
+     "height": 1688
+    },
+    "file": "/private/tmp/teka-phase3b-audit/browser-batch3-final/account-revoke-dialog-390-viewport.png",
+    "sha256": "dd250f7f0fa51b3fde247a8b6f67e7be3b9ad65540cedea3cebfa12ff8e810b0",
+    "captured_at": "2026-10-27T04:46:53.732Z",
+    "runtime_image": "sha256:d95ad3702612b6480b2ad7116407d1640f4b29e097b45e63b0920b1fc78d3b94",
+    "source_digest": "2ab868822c6e97baef5e23587d4b3551e4408d1896d5057ce3a998c3a2d54738",
+    "capture": "CDP actual viewport captureBeyondViewport:false for top layer, DPR2"
+   }
+  },
+  {
+   "repository_path": "docs/phase3b/evidence/codex/batch3-screenshots/account-no-household-1440.png",
+   "source_entry": {
+    "name": "account-no-household-1440",
+    "view": "Verified fictional parent without any household reaches account settings without creating a household",
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "physical": {
+     "width": 2880,
+     "height": 1800
+    },
+    "metrics": {
+     "deviceTextOverflow": 0,
+     "focusId": "",
+     "h1": 1,
+     "height": 900,
+     "main": 1,
+     "nonemptyCredentials": 0,
+     "oneTimeMaterial": 0,
+     "scrollWidth": 1440,
+     "url": "http://localhost:3001/app/compte",
+     "width": 1440
+    },
+    "file": "/private/tmp/teka-phase3b-audit/browser-batch3-final/account-no-household-1440.png",
+    "sha256": "f6aa65bc9dc86961b38d41c229ac15a51bcd356b683b56b0c20adf8956401932",
+    "captured_at": "2026-10-27T04:48:03.219Z",
+    "runtime_image": "sha256:d95ad3702612b6480b2ad7116407d1640f4b29e097b45e63b0920b1fc78d3b94",
+    "source_digest": "2ab868822c6e97baef5e23587d4b3551e4408d1896d5057ce3a998c3a2d54738",
+    "capture": "CDP full explicit viewport, DPR2, captureBeyondViewport:true"
+   }
+  },
+  {
+   "repository_path": "docs/phase3b/evidence/codex/batch3-screenshots/account-no-household-360.png",
+   "source_entry": {
+    "name": "account-no-household-360",
+    "view": "Account without household on narrow mobile; long verified email wraps and credential fields are empty",
+    "viewport": {
+     "w": 360,
+     "h": 800
+    },
+    "physical": {
+     "width": 720,
+     "height": 1600
+    },
+    "metrics": {
+     "deviceTextOverflow": 0,
+     "focusId": "",
+     "h1": 1,
+     "height": 800,
+     "main": 1,
+     "nonemptyCredentials": 0,
+     "oneTimeMaterial": 0,
+     "scrollWidth": 360,
+     "url": "http://localhost:3001/app/compte",
+     "width": 360
+    },
+    "file": "/private/tmp/teka-phase3b-audit/browser-batch3-final/account-no-household-360.png",
+    "sha256": "8a5e13d53f4cffe0bfc8dfcd60a4581301a5d8d2c4ba7b4a6e6d3d73b770569e",
+    "captured_at": "2026-10-27T04:48:19.128Z",
+    "runtime_image": "sha256:d95ad3702612b6480b2ad7116407d1640f4b29e097b45e63b0920b1fc78d3b94",
+    "source_digest": "2ab868822c6e97baef5e23587d4b3551e4408d1896d5057ce3a998c3a2d54738",
+    "capture": "CDP full explicit viewport, DPR2, captureBeyondViewport:true"
+   }
+  },
+  {
+   "repository_path": "docs/phase3b/evidence/codex/batch3-screenshots/account-no-household-390.png",
+   "source_entry": {
+    "name": "account-no-household-390",
+    "view": "No-household account at390, verified adult and deferred settings correctly shown",
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "physical": {
+     "width": 780,
+     "height": 1688
+    },
+    "metrics": {
+     "deviceTextOverflow": 0,
+     "focusId": "",
+     "h1": 1,
+     "height": 844,
+     "main": 1,
+     "nonemptyCredentials": 0,
+     "oneTimeMaterial": 0,
+     "scrollWidth": 390,
+     "url": "http://localhost:3001/app/compte",
+     "width": 390
+    },
+    "file": "/private/tmp/teka-phase3b-audit/browser-batch3-final/account-no-household-390.png",
+    "sha256": "e461ddbb0e546fb49f084f19da6efefb6f1883e3ba80b144afa2a71dbfb0a699",
+    "captured_at": "2026-10-27T04:48:24.525Z",
+    "runtime_image": "sha256:d95ad3702612b6480b2ad7116407d1640f4b29e097b45e63b0920b1fc78d3b94",
+    "source_digest": "2ab868822c6e97baef5e23587d4b3551e4408d1896d5057ce3a998c3a2d54738",
+    "capture": "CDP full explicit viewport, DPR2, captureBeyondViewport:true"
+   }
+  },
+  {
+   "repository_path": "docs/phase3b/evidence/codex/batch3-screenshots/account-no-household-768.png",
+   "source_entry": {
+    "name": "account-no-household-768",
+    "view": "Account without household at tablet width, no onboarding forced",
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "physical": {
+     "width": 1536,
+     "height": 2048
+    },
+    "metrics": {
+     "deviceTextOverflow": 0,
+     "focusId": "",
+     "h1": 1,
+     "height": 1024,
+     "main": 1,
+     "nonemptyCredentials": 0,
+     "oneTimeMaterial": 0,
+     "scrollWidth": 768,
+     "url": "http://localhost:3001/app/compte",
+     "width": 768
+    },
+    "file": "/private/tmp/teka-phase3b-audit/browser-batch3-final/account-no-household-768.png",
+    "sha256": "a8a531f5126230d206d36741cb254838afaf4865453b3c2f5f2193e1c5609aac",
+    "captured_at": "2026-10-27T04:48:30.412Z",
+    "runtime_image": "sha256:d95ad3702612b6480b2ad7116407d1640f4b29e097b45e63b0920b1fc78d3b94",
+    "source_digest": "2ab868822c6e97baef5e23587d4b3551e4408d1896d5057ce3a998c3a2d54738",
+    "capture": "CDP full explicit viewport, DPR2, captureBeyondViewport:true"
+   }
+  },
+  {
+   "repository_path": "docs/phase3b/evidence/codex/batch3-screenshots/mfa-code-1440.png",
+   "source_entry": {
+    "name": "mfa-code-1440",
+    "view": "Staff password sign-in stops at MFA; code input empty, no general staff session inferred",
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "physical": {
+     "width": 2880,
+     "height": 1800
+    },
+    "metrics": {
+     "deviceTextOverflow": 0,
+     "focusId": "",
+     "h1": 1,
+     "height": 900,
+     "main": 1,
+     "nonemptyCredentials": 0,
+     "oneTimeMaterial": 0,
+     "scrollWidth": 1440,
+     "url": "http://localhost:3001/connexion/deux-etapes",
+     "width": 1440
+    },
+    "file": "/private/tmp/teka-phase3b-audit/browser-batch3-final/mfa-code-1440.png",
+    "sha256": "97d282da5b3c238ea25fc43212d8dbedef39af1f2058c36181d38b7a1ae8309c",
+    "captured_at": "2026-10-27T04:52:07.635Z",
+    "runtime_image": "sha256:d95ad3702612b6480b2ad7116407d1640f4b29e097b45e63b0920b1fc78d3b94",
+    "source_digest": "2ab868822c6e97baef5e23587d4b3551e4408d1896d5057ce3a998c3a2d54738",
+    "capture": "CDP full explicit viewport, DPR2, captureBeyondViewport:true"
+   }
+  },
+  {
+   "repository_path": "docs/phase3b/evidence/codex/batch3-screenshots/mfa-code-768.png",
+   "source_entry": {
+    "name": "mfa-code-768",
+    "view": "MFA code blank; limited challenge view",
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "physical": {
+     "width": 1536,
+     "height": 2048
+    },
+    "metrics": {
+     "deviceTextOverflow": 0,
+     "focusId": "",
+     "h1": 1,
+     "height": 1024,
+     "main": 1,
+     "nonemptyCredentials": 0,
+     "oneTimeMaterial": 0,
+     "scrollWidth": 768,
+     "url": "http://localhost:3001/connexion/deux-etapes",
+     "width": 768
+    },
+    "file": "/private/tmp/teka-phase3b-audit/browser-batch3-final/mfa-code-768.png",
+    "sha256": "baa460cc0e76b1e9145681b894681ed30cbaac7ae93a02bbde98e9688a790750",
+    "captured_at": "2026-10-27T04:55:27.596Z",
+    "runtime_image": "sha256:d95ad3702612b6480b2ad7116407d1640f4b29e097b45e63b0920b1fc78d3b94",
+    "source_digest": "2ab868822c6e97baef5e23587d4b3551e4408d1896d5057ce3a998c3a2d54738",
+    "capture": "CDP full explicit viewport, DPR2, captureBeyondViewport:true"
+   }
+  },
+  {
+   "repository_path": "docs/phase3b/evidence/codex/batch3-screenshots/mfa-code-390.png",
+   "source_entry": {
+    "name": "mfa-code-390",
+    "view": "MFA code blank; limited challenge view",
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "physical": {
+     "width": 780,
+     "height": 1688
+    },
+    "metrics": {
+     "deviceTextOverflow": 0,
+     "focusId": "",
+     "h1": 1,
+     "height": 844,
+     "main": 1,
+     "nonemptyCredentials": 0,
+     "oneTimeMaterial": 0,
+     "scrollWidth": 390,
+     "url": "http://localhost:3001/connexion/deux-etapes",
+     "width": 390
+    },
+    "file": "/private/tmp/teka-phase3b-audit/browser-batch3-final/mfa-code-390.png",
+    "sha256": "8cc3417bec4f0ff9c8f2806292795b43ede4d32644cf8d77b4968bc8da439753",
+    "captured_at": "2026-10-27T04:55:31.432Z",
+    "runtime_image": "sha256:d95ad3702612b6480b2ad7116407d1640f4b29e097b45e63b0920b1fc78d3b94",
+    "source_digest": "2ab868822c6e97baef5e23587d4b3551e4408d1896d5057ce3a998c3a2d54738",
+    "capture": "CDP full explicit viewport, DPR2, captureBeyondViewport:true"
+   }
+  },
+  {
+   "repository_path": "docs/phase3b/evidence/codex/batch3-screenshots/mfa-code-360.png",
+   "source_entry": {
+    "name": "mfa-code-360",
+    "view": "MFA code blank; limited challenge view",
+    "viewport": {
+     "w": 360,
+     "h": 800
+    },
+    "physical": {
+     "width": 720,
+     "height": 1600
+    },
+    "metrics": {
+     "deviceTextOverflow": 0,
+     "focusId": "",
+     "h1": 1,
+     "height": 800,
+     "main": 1,
+     "nonemptyCredentials": 0,
+     "oneTimeMaterial": 0,
+     "scrollWidth": 360,
+     "url": "http://localhost:3001/connexion/deux-etapes",
+     "width": 360
+    },
+    "file": "/private/tmp/teka-phase3b-audit/browser-batch3-final/mfa-code-360.png",
+    "sha256": "be7a208b0d6b64486bac5e37a72aaeb6c2001a84f6b986a34c2f697303381339",
+    "captured_at": "2026-10-27T04:55:35.156Z",
+    "runtime_image": "sha256:d95ad3702612b6480b2ad7116407d1640f4b29e097b45e63b0920b1fc78d3b94",
+    "source_digest": "2ab868822c6e97baef5e23587d4b3551e4408d1896d5057ce3a998c3a2d54738",
+    "capture": "CDP full explicit viewport, DPR2, captureBeyondViewport:true"
+   }
+  },
+  {
+   "repository_path": "docs/phase3b/evidence/codex/batch3-screenshots/mfa-validation-360.png",
+   "source_entry": {
+    "name": "mfa-validation-360",
+    "view": "Blank code validation, keyboard summary link to code; no code submitted",
+    "viewport": {
+     "w": 360,
+     "h": 800
+    },
+    "physical": {
+     "width": 720,
+     "height": 1600
+    },
+    "metrics": {
+     "deviceTextOverflow": 0,
+     "focusId": "mfa-code",
+     "h1": 1,
+     "height": 800,
+     "main": 1,
+     "nonemptyCredentials": 0,
+     "oneTimeMaterial": 0,
+     "scrollWidth": 360,
+     "url": "http://localhost:3001/connexion/deux-etapes",
+     "width": 360
+    },
+    "file": "/private/tmp/teka-phase3b-audit/browser-batch3-final/mfa-validation-360.png",
+    "sha256": "4ac5bf39b3d8dc73013241c888e7dad650f837a679b6218347f9fc626194977a",
+    "captured_at": "2026-10-27T04:55:48.716Z",
+    "runtime_image": "sha256:d95ad3702612b6480b2ad7116407d1640f4b29e097b45e63b0920b1fc78d3b94",
+    "source_digest": "2ab868822c6e97baef5e23587d4b3551e4408d1896d5057ce3a998c3a2d54738",
+    "capture": "CDP full explicit viewport, DPR2, captureBeyondViewport:true"
+   }
+  },
+  {
+   "repository_path": "docs/phase3b/evidence/codex/batch3-screenshots/mfa-recovery-guidance-360-viewport.png",
+   "source_entry": {
+    "name": "mfa-recovery-guidance-360-viewport",
+    "file": "mfa-recovery-guidance-360-viewport.png",
+    "sha256": "14e3ed876fcdb5e720acd254c2384db770637f810fc14a0f32da1306534f6862",
+    "source_digest": "2ab868822c6e97baef5e23587d4b3551e4408d1896d5057ce3a998c3a2d54738",
+    "view": "Lost factor guidance, no replacement submitted",
+    "viewport": {
+     "width": 360,
+     "height": 800,
+     "deviceScaleFactor": 2
+    },
+    "physical": {
+     "width": 720,
+     "height": 1600
+    },
+    "method": "CDP viewport capture, no clip, beyond false",
+    "no_credentials_or_one_time_material": true
+   }
+  },
+  {
+   "repository_path": "docs/phase3b/evidence/codex/batch3-screenshots/account-staff-360.png",
+   "source_entry": {
+    "name": "account-staff-360",
+    "view": "Fictional Superadmin account after existing TOTP login; security controls blank",
+    "viewport": {
+     "w": 360,
+     "h": 800
+    },
+    "physical": {
+     "width": 720,
+     "height": 1600
+    },
+    "metrics": {
+     "deviceTextOverflow": 0,
+     "focusId": "",
+     "h1": 1,
+     "height": 800,
+     "main": 1,
+     "nonemptyCredentials": 0,
+     "oneTimeMaterial": 0,
+     "scrollWidth": 360,
+     "url": "http://localhost:3001/app/compte",
+     "width": 360
+    },
+    "file": "/private/tmp/teka-phase3b-audit/browser-batch3-final/account-staff-360.png",
+    "sha256": "c004fb24a984ebe4f70a84abe9040fb00684779660a3bb5d373475c27c16c776",
+    "captured_at": "2026-10-27T04:56:39.649Z",
+    "runtime_image": "sha256:d95ad3702612b6480b2ad7116407d1640f4b29e097b45e63b0920b1fc78d3b94",
+    "source_digest": "2ab868822c6e97baef5e23587d4b3551e4408d1896d5057ce3a998c3a2d54738",
+    "capture": "CDP full explicit viewport, DPR2, captureBeyondViewport:true"
+   }
+  },
+  {
+   "repository_path": "docs/phase3b/evidence/codex/batch3-screenshots/staff-denied-1440.png",
+   "source_entry": {
+    "name": "staff-denied-1440",
+    "view": "Staff MFA valid, administration remains unavailable, no data or actions",
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "physical": {
+     "width": 2880,
+     "height": 1800
+    },
+    "metrics": {
+     "deviceTextOverflow": 0,
+     "focusId": "",
+     "h1": 1,
+     "height": 900,
+     "main": 1,
+     "nonemptyCredentials": 0,
+     "oneTimeMaterial": 0,
+     "scrollWidth": 1440,
+     "url": "http://localhost:3001/admin",
+     "width": 1440
+    },
+    "file": "/private/tmp/teka-phase3b-audit/browser-batch3-final/staff-denied-1440.png",
+    "sha256": "ff3207eca8cb7d28024f0d43a89a77b42ae4096feb78d9a499113c89781d074c",
+    "captured_at": "2026-10-27T04:56:55.419Z",
+    "runtime_image": "sha256:d95ad3702612b6480b2ad7116407d1640f4b29e097b45e63b0920b1fc78d3b94",
+    "source_digest": "2ab868822c6e97baef5e23587d4b3551e4408d1896d5057ce3a998c3a2d54738",
+    "capture": "CDP full explicit viewport, DPR2, captureBeyondViewport:true"
+   }
+  }
+ ]
+}

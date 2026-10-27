@@ -1,0 +1,15 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-27T00:11:28.705277+00:00",
+  "status": "PASS_REAL_PG_UI_SNAPSHOT",
+  "source_files": 296,
+  "source_digest": "86ec8e7e40c53baae04cb2f871812b3fa3bf3ca84187aa59bb80207eaf8dc163",
+  "files_unchanged_before_after": true,
+  "passed": 371,
+  "test_files": 23,
+  "skipped": 0,
+  "artifact_registered_values": 3368,
+  "artifact_hits": 0,
+  "receipt": "codex-batch3-ui-independent-db-01/integration.json",
+  "scope": "IndependentPGregression oncurrentstableUI, sameasstatic86ec. Finalbuild/E2E/CUA/freeze/report/Git/CI stillpending."
+}
