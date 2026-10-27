@@ -69,10 +69,11 @@ describe("migrations", () => {
   it("apply on a clean database and are a no-op when re-run", async () => {
     const applied = await owner.query<{ n: number }>("select count(*)::int as n from drizzle.__drizzle_migrations");
     // 0000-0002 (Phase 3A), 0003-0004 (3B.1), 0005-0006 (3B.2), 0007-0008 (3B.3), 0009-0010 (3C.1 curriculum
-    // projection), 0011-0012 (3C.2 publication contracts, learning sessions, day bindings, events).
-    expect(applied.rows[0]!.n).toBe(13);
+    // projection), 0011-0012 (3C.2 publication contracts, learning sessions, day bindings, events),
+    // 0013-0015 (3C.3 observations; C3-R41 reference guards).
+    expect(applied.rows[0]!.n).toBe(16);
     const again = await runMigrations(t.migratorUrl);
-    expect(again).toEqual({ applied: 0, total: 13 });
+    expect(again).toEqual({ applied: 0, total: 16 });
     const tables = await owner.query<{ tablename: string; tableowner: string }>("select tablename, tableowner from pg_tables where schemaname = 'public' order by 1");
     expect(tables.rows.map((r) => r.tablename).sort()).toEqual([
       "academic_year",
@@ -113,6 +114,7 @@ describe("migrations", () => {
       "lesson_slot",
       "lesson_slot_tag",
       "monthly_package",
+      "observation",
       "owner_decision",
       "package_revision",
       "published_lesson",

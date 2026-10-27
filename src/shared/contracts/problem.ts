@@ -77,6 +77,17 @@ export const PROBLEM_CODES = [
   "catch_up_invalid",
   "catch_up_already_used",
   "enrollment_closed",
+  // Phase 3C.3: observations and corrections.
+  "all_not_observed",
+  "language_objective_needs_french_answer",
+  "context_limited_needs_authentic_setting",
+  "observed_on_in_future",
+  "observed_on_out_of_window",
+  "competency_not_available",
+  "observation_session_invalid",
+  "correction_other_child",
+  "correction_other_competency",
+  "correction_target_already_superseded",
 ] as const;
 
 export type ProblemCode = (typeof PROBLEM_CODES)[number];

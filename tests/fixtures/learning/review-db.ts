@@ -7,6 +7,9 @@
  *   npx tsx tests/fixtures/learning/review-db.ts prepare [YYYY-MM-DD]
  *       create (if absent) + migrate + import the accepted curriculum + seed the six
  *       fictional lessons (once) + fixed learning date (default 2026-10-22)
+ *   npx tsx tests/fixtures/learning/review-db.ts migrate
+ *       forward reviewed migrations + curriculum verification on the EXISTING database only
+ *       (no create, no seed, no clock change: existing review data is kept as it is)
  *   npx tsx tests/fixtures/learning/review-db.ts backdate <childId> [openedAt]
  *       privileged historical arrangement of a fictional child's open enrollment
  *       (default 2026-10-19T08:00:00+01:00), see seed.ts
@@ -54,6 +57,16 @@ async function main(argv: string[]): Promise<number> {
     console.info(JSON.stringify({ database: REVIEW_DB, created, migrations: m, curriculum: i.status, seededRevision: s?.revisionNo ?? "already seeded", fixedToday: day }));
     return 0;
   }
+  if (cmd === "migrate") {
+    // Forward reviewed migrations only on the EXISTING review database (never created here),
+    // then the curriculum verification (idempotent). No seed, no clock change, no other write.
+    const passwords = readRolePasswords();
+    const migratorUrl = roleUrl(adminUrl, MIGRATOR_ROLE, passwords.migrator, REVIEW_DB);
+    const m = await runMigrations(migratorUrl);
+    const i = await importCurriculum(migratorUrl);
+    console.info(JSON.stringify({ database: REVIEW_DB, migrations: m, curriculum: i.status }));
+    return 0;
+  }
   if (cmd === "backdate") {
     if (!a || !/^[0-9a-f-]{36}$/.test(a)) throw new Error("usage: backdate <childId> [openedAt]");
     await backdateOpenEnrollment(fixtureUrl(adminUrl), a, b ?? "2026-10-19T08:00:00+01:00");
@@ -65,7 +78,7 @@ async function main(argv: string[]): Promise<number> {
     console.info(JSON.stringify({ database: REVIEW_DB, dropped: true }));
     return 0;
   }
-  console.error("usage: review-db.ts prepare [YYYY-MM-DD] | backdate <childId> [openedAt] | drop");
+  console.error("usage: review-db.ts prepare [YYYY-MM-DD] | migrate | backdate <childId> [openedAt] | drop");
   return 2;
 }
 

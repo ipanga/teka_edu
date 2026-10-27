@@ -60,7 +60,7 @@ The 3A and 3B stacks, their volumes, env files and data are never stopped, recre
 
 ### 3C.3 — Observations and corrections
 
-- **Schema:** `0013_observations.sql` (generated) + `0014_observation_rls_and_invariants.sql` (hand-written): `observation` (append-only, composite FKs incl. copied competency guard flags, correction self-FK, partial UNIQUE on the target, server-only ids).
+- **Schema:** `0013_observations.sql` (generated) + `0014_observation_rls_and_invariants.sql` (hand-written): `observation` (append-only, composite FKs incl. copied competency guard flags, correction self-FK, partial UNIQUE on the target scoped to household/child/revision/competency, server-only ids, reference policies). Forward `0015_learning_reference_guards.sql`: Root's C3-R41 constraint-order correction for the 3C.2 tables (reference policies before keys, no runtime INSERT on private ids). Implemented: [BATCH_3C3.md](BATCH_3C3.md).
 - **API:** `POST /children/{cid}/observations`, `GET /children/{cid}/observations` (complete history with `supersedes` / `supersededBy`).
 - **Tests:** owner items 15–18 and 24, correction chains (fork, cross-child, cross-competency, concurrent corrections), guards, spontaneous observation the same or next day.
 

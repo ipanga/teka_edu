@@ -6,7 +6,7 @@
  */
 import { json, problem } from "../http/problem";
 import { LearningRefusal, type LearningResult } from "../services/learning";
-import { isCalendarDay } from "@/shared/contracts/children";
+import { isLearningDay } from "@/shared/contracts/learning-dates";
 
 export function learningAbort(e: unknown, requestId: string): Response | null {
   if (!(e instanceof LearningRefusal)) return null;
@@ -17,9 +17,23 @@ export function learningResponse<T>(r: LearningResult<T>): Response {
   return r.kind === "ok" ? json(r.status, r.body) : json(r.status, r.body, { "Idempotent-Replay": "true" });
 }
 
-/** Optional `from` / `to` business-day query parameters; null = absent, undefined = invalid. */
+/** Optional `from` / `to` business-day query parameters; null = absent, undefined = invalid (incl. year 0000, which PostgreSQL rejects). */
 export function dayParam(url: URL, name: string): string | null | undefined {
   const v = url.searchParams.get(name);
   if (v === null) return null;
-  return isCalendarDay(v) ? v : undefined;
+  return isLearningDay(v) ? v : undefined;
+}
+
+/**
+ * The `from` / `to` pair of a history read, validated before any SQL: 422 validation_failed
+ * (invalid_date, or invalid_range when from > to); otherwise the bounds.
+ */
+export function dayRange(url: URL, requestId: string): { from: string | null; to: string | null } | Response {
+  const from = dayParam(url, "from");
+  const to = dayParam(url, "to");
+  const invalid = (field: string, code: string) => problem(422, "validation_failed", { requestId, errors: [{ field, code }] });
+  if (from === undefined) return invalid("from", "invalid_date");
+  if (to === undefined) return invalid("to", "invalid_date");
+  if (from !== null && to !== null && from > to) return invalid("to", "invalid_range");
+  return { from, to };
 }

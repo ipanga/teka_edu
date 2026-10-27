@@ -375,6 +375,30 @@ describe("private learning values of any characters (C2-PRIVATE-UNICODE-TRUNCATI
     );
   });
 
+  it("Phase 3C.3: selects observation ids (named fields, correction links, ids inside observation containers), notes and the history cursor; never public competency or revision ids", () => {
+    const recorded = { observationId: "obs-0001-fictif", childId: "child-0003-fictif", competencyId: "TK-PS-MTH-QTY-03", curriculumRevisionId: "rev-public-2026", recordedAt: "2026-10-27T10:00:00.000Z", supersedesObservationId: "obs-0000-fictif" };
+    const history = {
+      childId: "child-0003-fictif",
+      observations: [
+        {
+          observationId: "obs-0002-fictif",
+          competencyId: "TK-PS-LNG-ORL-01",
+          sessionId: "sess-0009-fictif",
+          note: "Réponse « matondo » fictive",
+          supersedes: { supersedesObservationId: "obs-0003-fictif", observedOn: "2026-10-20" },
+          supersededBy: { supersededByObservationId: "obs-0004-fictif", id: "obs-0005-fictif" },
+        },
+      ],
+      observation: { id: "obs-0006-fictif" },
+      nextCursor: "WyIyMDI2LTEwLTIwIiwieCJd",
+      totalRecords: 4,
+    };
+    expect(privateJsonValues(recorded).sort()).toEqual(["obs-0001-fictif", "child-0003-fictif", "obs-0000-fictif"].sort());
+    expect(privateJsonValues(history).sort()).toEqual(
+      ["child-0003-fictif", "obs-0002-fictif", "sess-0009-fictif", "Réponse « matondo » fictive", "obs-0003-fictif", "obs-0004-fictif", "obs-0005-fictif", "obs-0006-fictif", "WyIyMDI2LTEwLTIwIiwieCJd"].sort(),
+    );
+  });
+
   it("stays linear with long multi-line private notes and many ellipses", () => {
     const notes = Array.from({ length: 200 }, (_, i) => `Note fictive ${i} ${SENTINEL} — l'élève «\u202f${"très ".repeat(100)}\u202f»\nligne ${i} : d'accord.`);
     const values = withPrivate([], notes);

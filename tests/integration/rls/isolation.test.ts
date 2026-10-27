@@ -166,7 +166,8 @@ describe("5. a read-only caregiver cannot modify a child or record restricted da
     // table is named explicitly: nothing is excluded by pattern.
     const curriculum = ["calendar_day", "competency", "competency_prerequisite", "competency_shared_rule", "curriculum_revision", "lesson_slot", "lesson_slot_tag", "shared_rule"];
     const publication = ["lesson_activity", "lesson_activity_competency", "lesson_revision", "monthly_package", "owner_decision", "package_revision", "published_lesson"];
-    const privateLearning = ["activity_event", "learning_session", "session_day_binding"];
+    // Phase 3C.3 adds observation (same zone rules).
+    const privateLearning = ["activity_event", "learning_session", "observation", "session_day_binding"];
     const learning = await rows<{ t: string }>(
       app,
       null,

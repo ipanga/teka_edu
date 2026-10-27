@@ -34,7 +34,6 @@
  * Reads (today, calendar, lesson, sessions, session detail) authorise child:read on current
  * facts and never write.
  */
-import { randomUUID } from "node:crypto";
 import { sql } from "drizzle-orm";
 import type { Identity } from "../actor/actor";
 import { decideChildAction, type ChildAction, type ChildFacts } from "../authz/policy";
@@ -63,7 +62,7 @@ import type {
   StartSessionBody,
   TodayView,
 } from "@/shared/contracts/learning";
-import { isCalendarDay } from "@/shared/contracts/children";
+import { isLearningDay } from "@/shared/contracts/learning-dates";
 import type { ProblemCode } from "@/shared/contracts/problem";
 
 export const OP_START = "learning.session.start";
@@ -71,7 +70,7 @@ export const OP_EVENT = "learning.session.event";
 export const OP_RESUME = "learning.session.resume";
 export const OP_COMPLETE = "learning.session.complete";
 
-type RefusalStatus = 401 | 403 | 404 | 409 | 422;
+export type RefusalStatus = 401 | 403 | 404 | 409 | 422;
 type RefusalExtra = { existingSessionId?: string; existingEventId?: string; currentVersion?: number };
 
 /** A refusal decided on current facts, thrown so that the request transaction rolls back. */
@@ -86,7 +85,7 @@ export class LearningRefusal extends Error {
   }
 }
 
-function refuse(status: RefusalStatus, code: ProblemCode, extra?: RefusalExtra): never {
+export function refuse(status: RefusalStatus, code: ProblemCode, extra?: RefusalExtra): never {
   throw new LearningRefusal(status, code, extra);
 }
 
@@ -108,7 +107,7 @@ export async function learningToday(tx: ContextTx): Promise<string> {
 }
 
 /** RFC 3339 UTC from a driver value ("2026-10-27 13:35:34.123456+00" text or a Date). */
-function iso(v: string | Date): string {
+export function iso(v: string | Date): string {
   if (v instanceof Date) return v.toISOString();
   const m = /^(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2}:\d{2})(?:\.(\d+))?([+-]\d{2})(?::?(\d{2}))?$/.exec(v);
   const d = m ? new Date(`${m[1]}T${m[2]}.${(m[3] ?? "0").padEnd(3, "0").slice(0, 3)}${m[4]}:${m[5] ?? "00"}`) : new Date(Number.NaN);
@@ -116,15 +115,15 @@ function iso(v: string | Date): string {
   return d.toISOString();
 }
 
-function addDays(day: string, n: number): string {
+export function addDays(day: string, n: number): string {
   const d = new Date(`${day}T00:00:00Z`);
   d.setUTCDate(d.getUTCDate() + n);
   return d.toISOString().slice(0, 10);
 }
 
 /* --------------------------------------------------------------------------- facts */
-type Enrollment = { id: string; level: "PS" | "GS"; academicYearId: string; yearStart: string; yearEnd: string; lowerBound: string };
-type Facts = ChildFacts & {
+export type Enrollment = { id: string; level: "PS" | "GS"; academicYearId: string; yearStart: string; yearEnd: string; lowerBound: string };
+export type Facts = ChildFacts & {
   childId: string;
   householdId: string | null;
   archived: boolean;
@@ -178,21 +177,21 @@ function decideOrThrow(action: ChildAction, f: Facts): void {
 }
 
 /** The request's own authentication session, live on a fresh statement; else 401 (R1). */
-async function requireLiveContext(tx: ContextTx): Promise<void> {
+export async function requireLiveContext(tx: ContextTx): Promise<void> {
   if (!(await contextUser(tx))) refuse(401, "unauthenticated");
 }
 
 /** Why a write did not happen, on current facts (context first). Never returns. */
-async function diagnose(tx: ContextTx, actor: Identity, childId: string): Promise<never> {
+export async function diagnose(tx: ContextTx, actor: Identity, childId: string): Promise<never> {
   await requireLiveContext(tx);
   decideOrThrow("child:record", await loadFacts(tx, actor, childId));
   throw new Error("learning write refused without a diagnosable cause");
 }
 
-type Authorized = Facts & { householdId: string };
+export type Authorized = Facts & { householdId: string };
 
 /** child:record decided on facts read NOW, context first: a revoked request is 401, never a domain answer. */
-async function recordFactsNow(tx: ContextTx, actor: Identity, childId: string): Promise<Authorized> {
+export async function recordFactsNow(tx: ContextTx, actor: Identity, childId: string): Promise<Authorized> {
   await requireLiveContext(tx);
   const f = await loadFacts(tx, actor, childId);
   if (!decideChildAction("child:record", f).allow) {
@@ -203,7 +202,7 @@ async function recordFactsNow(tx: ContextTx, actor: Identity, childId: string): 
   return f as Authorized;
 }
 
-async function authorizeRead(tx: ContextTx, actor: Identity, childId: string): Promise<Authorized> {
+export async function authorizeRead(tx: ContextTx, actor: Identity, childId: string): Promise<Authorized> {
   const f = await loadFacts(tx, actor, childId);
   decideOrThrow("child:read", f);
   return f as Authorized;
@@ -213,7 +212,7 @@ async function authorizeRead(tx: ContextTx, actor: Identity, childId: string): P
  * child:record on current facts, the locks (membership -> grant -> child), then the facts
  * re-read and re-decided AFTER any wait. Returns the fresh facts.
  */
-async function authorizeRecord(tx: ContextTx, actor: Identity, childId: string): Promise<Authorized> {
+export async function authorizeRecord(tx: ContextTx, actor: Identity, childId: string): Promise<Authorized> {
   const first = await recordFactsNow(tx, actor, childId);
   const hid = first.householdId;
   if (first.membership?.role === "caregiver") {
@@ -235,7 +234,7 @@ async function authorizeRecord(tx: ContextTx, actor: Identity, childId: string):
 
 /* --------------------------------------------------------------------- SQL plumbing */
 type PgError = { code?: string; constraint?: string };
-function pgError(e: unknown): PgError | null {
+export function pgError(e: unknown): PgError | null {
   for (let cur: unknown = e, depth = 0; cur && typeof cur === "object" && depth < 5; cur = (cur as { cause?: unknown }).cause, depth++) {
     const c = cur as PgError;
     if (typeof c.code === "string" && /^[0-9A-Z]{5}$/.test(c.code)) return c;
@@ -274,15 +273,15 @@ async function guarded<T>(tx: ContextTx, actor: Identity, childId: string, write
   }
 }
 
-function rowCount(r: unknown): number {
+export function rowCount(r: unknown): number {
   return (r as { rowCount?: number | null }).rowCount ?? 0;
 }
 
-async function idempotencyLock(tx: ContextTx, actor: Identity, operation: string, resource: string, key: string): Promise<void> {
+export async function idempotencyLock(tx: ContextTx, actor: Identity, operation: string, resource: string, key: string): Promise<void> {
   await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${`teka.idem.v1:${actor.userId}:${operation}:${resource}:${key}`}, 0))`);
 }
 
-async function storedReplay(tx: ContextTx, scope: Scope, fp: string): Promise<LearningResult<never> | null> {
+export async function storedReplay(tx: ContextTx, scope: Scope, fp: string): Promise<LearningResult<never> | null> {
   const stored = await findLiveRecord(tx, scope);
   if (!stored) return null;
   if (stored.fingerprint !== fp) refuse(409, "idempotency_key_reused");
@@ -332,7 +331,6 @@ async function bindDay(tx: ContextTx, actor: Identity, s: { id: string; childId:
 }
 
 type EventInsert = {
-  id: string;
   session: SessionRow;
   kind: SessionEventView["kind"];
   activityIndex: number | null;
@@ -341,20 +339,23 @@ type EventInsert = {
   key: string;
 };
 
-async function insertEvent(tx: ContextTx, actor: Identity, e: EventInsert, onUnique?: (constraint: string) => Promise<never>): Promise<void> {
+/** Inserts one event; its id is issued by the database (C3-R41: no runtime INSERT on "id"). */
+async function insertEvent(tx: ContextTx, actor: Identity, e: EventInsert, onUnique?: (constraint: string) => Promise<never>): Promise<string> {
   const r = await guarded(
     tx,
     actor,
     e.session.childId,
     (sp) =>
-      sp.execute(sql`insert into activity_event (id, household_id, child_id, session_id, planned_lesson_revision_id, kind, activity_index,
+      sp.execute<{ id: string }>(sql`insert into activity_event (household_id, child_id, session_id, planned_lesson_revision_id, kind, activity_index,
                                                  source_lesson_revision_id, source_activity_index, actual_local_date, recorded_by_user_id, idempotency_key)
-                     values (${e.id}::uuid, ${e.session.householdId}::uuid, ${e.session.childId}::uuid, ${e.session.id}::uuid, ${e.session.lessonRevisionId}::uuid,
+                     values (${e.session.householdId}::uuid, ${e.session.childId}::uuid, ${e.session.id}::uuid, ${e.session.lessonRevisionId}::uuid,
                              ${e.kind}, ${e.activityIndex}, ${e.source?.lessonRevisionId ?? null}::uuid, ${e.source?.activityIndex ?? null},
-                             ${e.actualDate}::date, ${actor.userId}::uuid, ${e.key}::uuid)`),
+                             ${e.actualDate}::date, ${actor.userId}::uuid, ${e.key}::uuid)
+                     returning id::text as id`),
     onUnique,
   );
-  if (rowCount(r) !== 1) await diagnose(tx, actor, e.session.childId);
+  if (r.rows.length !== 1) await diagnose(tx, actor, e.session.childId);
+  return r.rows[0]!.id;
 }
 
 /** Version + 1 (and the given state), exactly one row, or the diagnosed refusal. */
@@ -526,18 +527,20 @@ export async function startSession(tx: ContextTx, actor: Identity, childId: stri
   const owner = await bindingOf(tx, cid, input.actualDate);
   if (owner) refuse(409, "day_already_bound", { existingSessionId: owner });
 
-  const sid = randomUUID();
-  const s = { id: sid, childId: cid, householdId: f.householdId };
+  // The session id is issued by the database (C3-R41: no runtime INSERT on "id").
   const ins = await guarded(tx, actor, cid, (sp) =>
-    sp.execute(sql`insert into learning_session (id, household_id, child_id, enrollment_id, level, academic_year_id, planned_lesson_revision_id, planned_date,
+    sp.execute<{ id: string }>(sql`insert into learning_session (household_id, child_id, enrollment_id, level, academic_year_id, planned_lesson_revision_id, planned_date,
                                                  content_origin, started_on, activity_count, created_by_user_id)
-                   values (${sid}::uuid, ${f.householdId}::uuid, ${cid}::uuid, ${enr.id}::uuid, ${enr.level}, ${enr.academicYearId}, ${lesson.id}::uuid,
-                           ${input.plannedLesson.date}::date, ${lesson.contentOrigin}, ${input.actualDate}::date, ${lesson.activityCount}, ${actor.userId}::uuid)`),
+                   values (${f.householdId}::uuid, ${cid}::uuid, ${enr.id}::uuid, ${enr.level}, ${enr.academicYearId}, ${lesson.id}::uuid,
+                           ${input.plannedLesson.date}::date, ${lesson.contentOrigin}, ${input.actualDate}::date, ${lesson.activityCount}, ${actor.userId}::uuid)
+                   returning id::text as id`),
   );
-  if (rowCount(ins) !== 1) await diagnose(tx, actor, cid);
+  if (ins.rows.length !== 1) await diagnose(tx, actor, cid);
+  const sid = ins.rows[0]!.id;
+  const s = { id: sid, childId: cid, householdId: f.householdId };
   await bindDay(tx, actor, s, input.actualDate);
   const row = (await readSession(tx, sid, false)) ?? (await diagnose(tx, actor, cid));
-  await insertEvent(tx, actor, { id: randomUUID(), session: row, kind: "session_started", activityIndex: null, source: null, actualDate: input.actualDate, key });
+  await insertEvent(tx, actor, { session: row, kind: "session_started", activityIndex: null, source: null, actualDate: input.actualDate, key });
   const used = await tx.execute<{ u: string | null }>(sql`select used_instead_of_date::text as u from learning_session where id = ${sid}::uuid`);
   const body: SessionStarted = {
     sessionId: sid,
@@ -624,8 +627,7 @@ export async function recordEvent(tx: ContextTx, actor: Identity, sessionId: str
   }
 
   await bindDay(tx, actor, s, input.actualDate);
-  const eventId = randomUUID();
-  await insertEvent(tx, actor, { id: eventId, session: s, kind: input.kind, activityIndex: slot, source, actualDate: input.actualDate, key }, () =>
+  const eventId = await insertEvent(tx, actor, { session: s, kind: input.kind, activityIndex: slot, source, actualDate: input.actualDate, key }, () =>
     // Backstop of the partial UNIQUE (the session row lock makes it unreachable in practice).
     Promise.reject(new LearningRefusal(409, "activity_slot_conflict")),
   );
@@ -657,7 +659,7 @@ export async function resumeSession(tx: ContextTx, actor: Identity, sessionId: s
   if (isClosed(s.status)) refuse(409, "session_closed");
   checkWindow(input.actualDate, await learningToday(tx), f.enrollment, s.startedOn);
   await bindDay(tx, actor, s, input.actualDate);
-  await insertEvent(tx, actor, { id: randomUUID(), session: s, kind: "session_resumed", activityIndex: null, source: null, actualDate: input.actualDate, key });
+  await insertEvent(tx, actor, { session: s, kind: "session_resumed", activityIndex: null, source: null, actualDate: input.actualDate, key });
   const v = await bumpSession(tx, actor, s, { status: "in_progress" });
   const body: SessionResumed = { sessionId: s.id, status: v.status, version: v.version, boundDates: await boundDates(tx, s.id) };
   await audit(tx, actor, "learning.session_resumed", s, requestId);
@@ -679,7 +681,7 @@ export async function completeSession(tx: ContextTx, actor: Identity, sessionId:
        and not exists (select 1 from activity_event e where e.session_id = ${s.id}::uuid and e.kind = 'activity_done' and e.activity_index = a.activity_index)`);
   const status = missing.rows.length === 0 ? "completed" : "ended_partial";
   await bindDay(tx, actor, s, input.actualDate);
-  await insertEvent(tx, actor, { id: randomUUID(), session: s, kind: "session_closed", activityIndex: null, source: null, actualDate: input.actualDate, key });
+  await insertEvent(tx, actor, { session: s, kind: "session_closed", activityIndex: null, source: null, actualDate: input.actualDate, key });
   const v = await bumpSession(tx, actor, s, { status, closedOn: input.actualDate, minutes: input.selfReportedMinutes });
   // Closing never creates or changes an observation (owner item 24; observations: 3C.3).
   const body: SessionClosed = { sessionId: s.id, status, version: v.version, closedOn: input.actualDate, observationsCreated: 0 };
@@ -802,8 +804,8 @@ function lessonView(x: LessonRow): LessonView {
 
 /** GET /lessons/{level}/{date}: the CURRENT published revision only; otherwise 404 lesson_not_available. */
 export async function publishedLesson(tx: ContextTx, level: string, date: string): Promise<LessonView> {
-  // A real calendar day before any SQL (2026-02-30 is not a lesson, nor a cast error).
-  if ((level !== "PS" && level !== "GS") || !isCalendarDay(date)) refuse(404, "lesson_not_available");
+  // A real PostgreSQL calendar day before any SQL (2026-02-30 or 0000-01-01 is not a lesson, nor a cast error).
+  if ((level !== "PS" && level !== "GS") || !isLearningDay(date)) refuse(404, "lesson_not_available");
   const r = await tx.execute<LessonRow>(sql`
     select l.id::text as id, l.level, l.lesson_date::text as date, l.content_sha256, l.content_origin, l.content
       from lesson_revision l where l.id = public.teka_current_lesson('2026-2027', ${level}, ${date}::date)`);

@@ -69,6 +69,32 @@ describe("adapted-spec assertion styles on registered harness values (expected f
     expect(body.session.note).toBe("never");
   });
 
+  // Phase 3C.3: an observation-shaped response (named ids, correction links, a Unicode note,
+  // the opaque cursor) registered by the shared harness path, then printed by a failed equality.
+  it("body equality prints observation ids, correction links, a note and the history cursor", async () => {
+    const headers = new Headers({ "content-type": "application/json" });
+    const res = await registerResponseSecrets(
+      new Response(
+        JSON.stringify({
+          childId: `${S}c`,
+          observations: [
+            {
+              observationId: `${S}o1`,
+              competencyId: "TK-PS-LNG-ORL-01",
+              note: NOTE,
+              supersedes: { supersedesObservationId: `${S}o0`, observedOn: "2026-10-20" },
+              supersededBy: { supersededByObservationId: `${S}o2`, observedOn: "2026-10-22" },
+            },
+          ],
+          nextCursor: `${S}cur`,
+          totalRecords: 3,
+        }),
+        { status: 200, headers },
+      ),
+    );
+    expect(await res.json()).toEqual({ observations: [] });
+  });
+
   it("object equality prints a private name and note created directly before the assertion", () => {
     registerPrivate(NAME);
     registerPrivate(NOTE);

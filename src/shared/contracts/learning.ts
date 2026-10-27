@@ -12,9 +12,9 @@
  * competency) are not private.
  */
 import { z } from "zod";
-import { isCalendarDay } from "./children";
+import { isLearningDay } from "./learning-dates";
 
-const businessDay = z.string().refine(isCalendarDay, { message: "invalid_date" });
+const businessDay = z.string().refine(isLearningDay, { message: "invalid_date" });
 const level = z.enum(["PS", "GS"]);
 const plannedLesson = z.strictObject({ level, date: businessDay });
 

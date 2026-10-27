@@ -26,6 +26,8 @@ const ZONE = [
   "learning_session",
   "session_day_binding",
   "activity_event",
+  // Phase 3C.3.
+  "observation",
 ];
 
 beforeAll(async () => {
@@ -163,22 +165,33 @@ describe("ownership, row-level security flags and privileges", () => {
     }
     // The runtime role reads every invitation column except the token hash.
     // Phase 3C.2 learning tables: SELECT + INSERT; UPDATE only of the session's state columns;
-    // no UPDATE or DELETE at all on day bindings and events (append-only).
+    // no UPDATE or DELETE at all on day bindings, events and observations (append-only).
+    // Phase 3C.3 (C3-R41, migrations 0014/0015): the INSERT on sessions, events and
+    // observations is column-level and never includes "id" (database-issued private ids).
     const lg = await app.query<{ table_name: string; privilege_type: string }>(
       `select table_name, privilege_type from information_schema.role_table_grants
-        where grantee = 'teka_app' and table_name in ('learning_session', 'session_day_binding', 'activity_event') order by 1, 2`,
+        where grantee = 'teka_app' and table_name in ('learning_session', 'session_day_binding', 'activity_event', 'observation') order by 1, 2`,
     );
     expect(lg.rows.map((x) => `${x.table_name}:${x.privilege_type}`)).toEqual([
-      "activity_event:INSERT",
       "activity_event:SELECT",
-      "learning_session:INSERT",
       "learning_session:SELECT",
+      "observation:SELECT",
       "session_day_binding:INSERT",
       "session_day_binding:SELECT",
     ]);
+    const ids = await app.query<{ t: string; id_insert: boolean; other_insert: boolean }>(
+      `select t, has_column_privilege('teka_app', 'public.' || t, 'id', 'INSERT') as id_insert, has_column_privilege('teka_app', 'public.' || t, 'child_id', 'INSERT') as other_insert
+         from unnest(array['activity_event', 'learning_session', 'observation']) as t order by 1`,
+    );
+    expect(ids.rows).toEqual([
+      { t: "activity_event", id_insert: false, other_insert: true },
+      { t: "learning_session", id_insert: false, other_insert: true },
+      { t: "observation", id_insert: false, other_insert: true },
+    ]);
+    expect((await app.query("select has_column_privilege('teka_app', 'public.observation', 'recorded_at', 'INSERT') as r")).rows).toEqual([{ r: false }]);
     const lu = await app.query<{ c: string }>(
       `select table_name || '.' || column_name as c from information_schema.column_privileges
-        where grantee = 'teka_app' and privilege_type = 'UPDATE' and table_name in ('learning_session', 'session_day_binding', 'activity_event') order by 1`,
+        where grantee = 'teka_app' and privilege_type = 'UPDATE' and table_name in ('learning_session', 'session_day_binding', 'activity_event', 'observation') order by 1`,
     );
     expect(lu.rows.map((x) => x.c)).toEqual([
       "learning_session.closed_local_date",
@@ -322,6 +335,17 @@ describe("ownership, row-level security flags and privileges", () => {
         "activity_event.kind",
         "activity_event.activity_index",
         "activity_event.actual_local_date",
+        // Phase 3C.3 (migration 0014): the open enrollment's level and year (new-observation
+        // check) and the keys of a correction target (reference helper); never a dimension,
+        // a note or an adult.
+        "child_enrollment.level",
+        "child_enrollment.academic_year_id",
+        "observation.id",
+        "observation.household_id",
+        "observation.child_id",
+        "observation.curriculum_revision_id",
+        "observation.competency_id",
+        "observation.recorded_at",
       ].sort(),
     );
     // Phase 3C.2 (R65): the ONLY write-shaped privilege of the helper owner is one column of
@@ -413,6 +437,13 @@ describe("SECURITY DEFINER inventory and policies", () => {
         "teka_learning_session_after()",
         "teka_learning_binding_after()",
         "teka_learning_event_after()",
+        // Phase 3C.3 (migrations 0014/0015): observation re-validation trigger and the C3-R41
+        // reference helpers of the learning INSERT policies.
+        "teka_observation_after()",
+        "teka_rls_observation_session_ref(sid uuid, hid uuid, cid uuid, lvl text)",
+        "teka_rls_observation_target_ref(obs uuid, hid uuid, cid uuid, crev text, comp text)",
+        "teka_rls_learning_enrollment_ref(eid uuid, hid uuid, cid uuid, lvl text, yr text)",
+        "teka_rls_learning_session_ref(sid uuid, hid uuid, cid uuid, rev uuid)",
       ].sort(),
     );
     for (const f of r.rows) {
@@ -422,8 +453,11 @@ describe("SECURITY DEFINER inventory and policies", () => {
       // Arguments are row keys of the row being checked (household, child, membership,
       // invitation, the row's permission and its granter): never "which adult may" - every
       // helper answers for the CURRENT validated context only.
+      // Phase 3C.3: the reference helpers also take the referenced row's keys (session,
+      // enrollment, observation) and the scope columns of the row being checked (level,
+      // year, lesson revision, curriculum revision, competency) - still never an adult.
       const names = f.args ? f.args.split(", ").map((x) => x.split(" ")[0]) : [];
-      for (const n of names) expect([f.sig, n]).toEqual([f.sig, expect.stringMatching(/^(hid|cid|mid|iid|perm|gby)$/)]);
+      for (const n of names) expect([f.sig, n]).toEqual([f.sig, expect.stringMatching(/^(hid|cid|mid|iid|perm|gby|sid|eid|obs|lvl|yr|rev|crev|comp)$/)]);
     }
     // Policy predicates and the two invitee functions are executable by the runtime role;
     // the trigger functions and the token/e-mail context helpers are not.
@@ -455,9 +489,16 @@ describe("SECURITY DEFINER inventory and policies", () => {
       teka_learning_session_after: false,
       teka_learning_binding_after: false,
       teka_learning_event_after: false,
+      teka_observation_after: false,
+      teka_rls_observation_session_ref: true,
+      teka_rls_observation_target_ref: true,
+      teka_rls_learning_enrollment_ref: true,
+      teka_rls_learning_session_ref: true,
     });
     // The predicates are STABLE; the trigger functions VOLATILE (they see earlier rows of the same transaction).
     expect(Object.fromEntries(r.rows.map((x) => [x.sig.split("(")[0], x.vol]))).toMatchObject({
+      teka_rls_learning_session_ref: "s",
+      teka_rls_observation_target_ref: "s",
       teka_ctx_user: "s",
       teka_rls_can_read_child: "s",
       teka_household_requires_owner: "v",

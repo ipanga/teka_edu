@@ -1,6 +1,6 @@
 # Batch 3C.2 — publication contracts, learning sessions and activity events (current batch note)
 
-> Claude Code CLI. Latest task `phase3c-batch2-fix-04` (2026-10-27). Batch 3C.2 is **implemented, NOT committed and NOT pushed**. It awaits Root's independent corrected-source review. C1 is committed locally as `8108b1f7` (not pushed). No phase or batch PASS and no owner acceptance is claimed. Private evidence: `/private/tmp/teka-phase3c-audit/` (receipt `phase3c-batch2-fix-04-result.json`).
+> Claude Code CLI. Latest task `phase3c-batch2-fix-04` (2026-10-27). After Root's index review, batch 3C.2 was **committed locally** as `2f31ff61bff9c5f853f92c0a6a30aabd5037048a` « Implement publication contracts and child learning sessions » (tree `e8de76fc`, parent `8108b1f7`; task `phase3c-batch3-01`), **not pushed**. Later forward-only change to its tables: C3-R41 reference guards and server-issued ids in migration 0015 ([BATCH_3C3.md](BATCH_3C3.md)). No phase or batch PASS and no owner acceptance is claimed. Private evidence: `/private/tmp/teka-phase3c-audit/` (receipt `phase3c-batch2-fix-04-result.json`).
 
 ## What was built
 

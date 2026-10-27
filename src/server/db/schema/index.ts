@@ -5,4 +5,5 @@ export * from "./household";
 export * from "./invitations";
 export * from "./learning";
 export * from "./mfa";
+export * from "./observation";
 export * from "./platform";

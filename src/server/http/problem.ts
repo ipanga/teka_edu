@@ -79,6 +79,16 @@ const TITLES: Record<ProblemCode, string> = {
   catch_up_invalid: "Rattrapage non valable",
   catch_up_already_used: "Rattrapage déjà fait ce jour-là",
   enrollment_closed: "Inscription clôturée",
+  all_not_observed: "Aucune dimension observée",
+  language_objective_needs_french_answer: "Réponse en français nécessaire",
+  context_limited_needs_authentic_setting: "Situation authentique nécessaire",
+  observed_on_in_future: "Date d’observation dans le futur",
+  observed_on_out_of_window: "Date d’observation trop ancienne",
+  competency_not_available: "Compétence non disponible pour ce niveau",
+  observation_session_invalid: "Séance non valable pour cette observation",
+  correction_other_child: "Observation à corriger introuvable pour cet enfant",
+  correction_other_competency: "Correction d’une autre compétence",
+  correction_target_already_superseded: "Observation déjà corrigée",
 };
 
 export function problemBody(status: number, code: ProblemCode, extra: Partial<Problem> = {}): Problem {

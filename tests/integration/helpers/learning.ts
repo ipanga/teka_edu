@@ -19,6 +19,7 @@ import { expect } from "vitest";
 import * as calendarRoute from "@/app/api/v1/children/[childId]/calendar/route";
 import * as archiveRoute from "@/app/api/v1/children/[childId]/archive/route";
 import * as enrollRoute from "@/app/api/v1/children/[childId]/enrollments/route";
+import * as observationsRoute from "@/app/api/v1/children/[childId]/observations/route";
 import * as restoreRoute from "@/app/api/v1/children/[childId]/restore/route";
 import * as sessionsRoute from "@/app/api/v1/children/[childId]/sessions/route";
 import * as todayRoute from "@/app/api/v1/children/[childId]/today/route";
@@ -74,6 +75,10 @@ export const api = registeredApi({
   archive: (a: Adult, cid: string, v: number) => archiveRoute.POST(req("POST", `/api/v1/children/${cid}/archive`, { cookie: a.cookie, body: { expectedVersion: v } }), P({ childId: cid })),
   restore: (a: Adult, cid: string, v: number) => restoreRoute.POST(req("POST", `/api/v1/children/${cid}/restore`, { cookie: a.cookie, body: { expectedVersion: v } }), P({ childId: cid })),
   enroll: (a: Adult, cid: string, b: unknown) => enrollRoute.POST(req("POST", `/api/v1/children/${cid}/enrollments`, { cookie: a.cookie, body: b }), P({ childId: cid })),
+  // Phase 3C.3: observations (responses registered first: observationId, links, note, cursor).
+  observe: (a: Adult, cid: string, b: unknown, key: string | null = randomUUID()) =>
+    observationsRoute.POST(req("POST", `/api/v1/children/${cid}/observations`, { cookie: a.cookie, body: b, headers: idem(key) }), P({ childId: cid })),
+  observations: (a: Adult, cid: string, q = "") => observationsRoute.GET(req("GET", `/api/v1/children/${cid}/observations${q}`, { cookie: a.cookie }), P({ childId: cid })),
 });
 
 export type World = {
@@ -192,7 +197,18 @@ export async function fx<T extends pg.QueryResultRow = Record<string, unknown>>(
  * telemetry (auth_session last activity) is deliberately NOT included: a genuine request
  * may advance it (evaluateSession), which is inherited 3B behaviour, not a learning write.
  */
-export const LEARNING_ZONE = ["learning_session", "session_day_binding", "activity_event", "idempotency_record", "audit_event", "child_profile", "child_enrollment", "child_grant", "household_membership"] as const;
+export const LEARNING_ZONE = [
+  "learning_session",
+  "session_day_binding",
+  "activity_event",
+  "observation",
+  "idempotency_record",
+  "audit_event",
+  "child_profile",
+  "child_enrollment",
+  "child_grant",
+  "household_membership",
+] as const;
 
 export async function fingerprint(t: TestDb): Promise<Record<string, string>> {
   const out: Record<string, string> = {};

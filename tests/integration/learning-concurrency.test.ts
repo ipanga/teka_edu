@@ -283,24 +283,32 @@ describe("row-level security of the new tables (owner items 5, 9, 21, 22)", () =
 
   it("9: composite keys: an event of one child cannot reference a sibling's session; a session cannot use another household's enrollment", async () => {
     const s = (await fx<{ rev: string; enr: string }>(w.t, "select planned_lesson_revision_id::text as rev, enrollment_id::text as enr from learning_session where id = $1", [psBSession]))[0]!;
-    // psB's session claimed for another child (sibling): composite FK (session, child, household).
-    expect(
-      await failsWith(
-        app,
-        ids(w.ownerA),
-        "insert into activity_event (household_id, child_id, session_id, planned_lesson_revision_id, kind, actual_local_date, recorded_by_user_id) values ($1, $2, $3, $4, 'session_paused', '2026-10-21', $5)",
-        [w.hidA, w.psA, psBSession, s.rev, w.ownerA.actor.userId],
-      ),
-    ).toBe("23503");
+    const event = "insert into activity_event (household_id, child_id, session_id, planned_lesson_revision_id, kind, actual_local_date, recorded_by_user_id) values ($1, $2, $3, $4, 'session_paused', '2026-10-21', $5)";
+    const session =
+      "insert into learning_session (household_id, child_id, enrollment_id, level, academic_year_id, planned_lesson_revision_id, planned_date, content_origin, started_on, activity_count, created_by_user_id) values ($1, $2, $3, 'PS', '2026-2027', $4, '2026-10-21', 'fictional_fixture', '2026-10-22', 4, $5)";
     const otherEnr = (await fx<{ id: string }>(w.t, "select id::text from child_enrollment where child_id = $1 and closed_at is null", [w.psOther]))[0]!.id;
-    expect(
-      await failsWith(
-        app,
-        ids(w.ownerA),
-        "insert into learning_session (household_id, child_id, enrollment_id, level, academic_year_id, planned_lesson_revision_id, planned_date, content_origin, started_on, activity_count, created_by_user_id) values ($1, $2, $3, 'PS', '2026-2027', $4, '2026-10-21', 'fictional_fixture', '2026-10-22', 4, $5)",
-        [w.hidA, w.psB, otherEnr, s.rev, w.ownerA.actor.userId],
-      ),
-    ).toBe("23503");
+    // Runtime role: C3-R41 (migration 0015) refuses the mismatched private reference with the
+    // restrictive INSERT policy (42501) BEFORE any key; until 0015 the composite FK answered 23503.
+    expect(await failsWith(app, ids(w.ownerA), event, [w.hidA, w.psA, psBSession, s.rev, w.ownerA.actor.userId])).toBe("42501");
+    expect(await failsWith(app, ids(w.ownerA), session, [w.hidA, w.psB, otherEnr, s.rev, w.ownerA.actor.userId])).toBe("42501");
+    // The composite foreign keys remain the backstop: the same rows through the labelled
+    // privileged fixture connection (no policy at all) are still refused by the keys.
+    const fixtureFails = async (statement: string, params: unknown[]) => {
+      const c = new pg.Client({ connectionString: w.t.fixtureUrl });
+      await c.connect();
+      try {
+        await c.query("begin");
+        await c.query(statement, params);
+        return "inserted";
+      } catch (e) {
+        return `${(e as { code?: string }).code}:${(e as { constraint?: string }).constraint}`;
+      } finally {
+        await c.query("rollback").catch(() => undefined);
+        await c.end();
+      }
+    };
+    expect(await fixtureFails(event, [w.hidA, w.psA, psBSession, s.rev, w.ownerA.actor.userId])).toBe("23503:activity_event_session_fk");
+    expect(await fixtureFails(session, [w.hidA, w.psB, otherEnr, s.rev, w.ownerA.actor.userId])).toBe("23503:learning_session_enrollment_fk");
   });
 
   it("22: a pool of ONE connection: after a commit and after a rollback, the same backend sees no learning row without a context", async () => {

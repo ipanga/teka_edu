@@ -445,13 +445,20 @@ describe("row invariants that hold for EVERY role (privileged fixture, RLS bypas
     // Phase 3B asserted that no learning table existed. Phase 3C.2 adds learning_session,
     // session_day_binding and activity_event (observation arrives in 3C.3); their INSERT /
     // UPDATE policies call exactly this record predicate, and a read grant writes nothing.
+    // Phase 3C.3 adds observation, written under the same record predicate.
     expect(
       (await fxq<{ t: string }>("select tablename as t from pg_tables where schemaname = 'public' and tablename in ('learning_session', 'session_day_binding', 'activity_event', 'observation') order by 1")).map((x) => x.t),
-    ).toEqual(["activity_event", "learning_session", "session_day_binding"]);
+    ).toEqual(["activity_event", "learning_session", "observation", "session_day_binding"]);
     const recordPolicies = await fxq<{ p: string; expr: string }>(
-      "select policyname as p, coalesce(qual, '') || ' ' || coalesce(with_check, '') as expr from pg_policies where tablename in ('learning_session', 'session_day_binding', 'activity_event') and cmd in ('INSERT', 'UPDATE') order by 1",
+      "select policyname as p, coalesce(qual, '') || ' ' || coalesce(with_check, '') as expr from pg_policies where tablename in ('learning_session', 'session_day_binding', 'activity_event', 'observation') and cmd in ('INSERT', 'UPDATE') order by 1",
     );
-    expect(recordPolicies.map((x) => x.p)).toEqual(["activity_event_record_insert", "learning_session_record_insert", "learning_session_record_update", "session_day_binding_record_insert"]);
+    expect(recordPolicies.map((x) => x.p)).toEqual([
+      "activity_event_record_insert",
+      "learning_session_record_insert",
+      "learning_session_record_update",
+      "observation_record_insert",
+      "session_day_binding_record_insert",
+    ]);
     for (const x of recordPolicies) expect([x.p, x.expr.includes("teka_rls_can_record_child(household_id, child_id)")]).toEqual([x.p, true]);
     expect(await failsWith(app, r.ids, "insert into session_day_binding (child_id, actual_local_date, session_id, household_id) values ($1, '2026-10-21', gen_random_uuid(), $2)", [mila, hidA])).toBe("42501");
   });

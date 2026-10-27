@@ -42,7 +42,7 @@ const ROOT = path.resolve(import.meta.dirname, "../..");
 const SPEC = "tests/privacy-sentinel/adapted-spec.sentinel.ts";
 // Phase 3C.2 adds one learning-shaped failure (private ids, child name, note): 5 -> 6;
 // C2-PRIVATE-UNICODE-TRUNCATION adds two (accented multi-line note, non-Latin name): 6 -> 8.
-const EXPECTED_FAILED = 8;
+const EXPECTED_FAILED = 9;
 const EXPECTED_PASSED = 2;
 const SENTINEL_OUT = path.join(ROOT, "test-results/privacy-sentinel");
 const FRAGMENT = 8;
@@ -153,6 +153,8 @@ async function runMode(mode: Mode) {
     control_raw_output_has_private_name: raw.includes(priv.name),
     // Vitest prints the multi-line note only line by line (never as one whole value).
     control_raw_output_has_private_note_lines_apart: priv.lines.every((l) => raw.includes(l)) && !raw.includes(priv.note),
+    // Phase 3C.3: the observation-shaped failure really prints a correction link id and the cursor unguarded.
+    control_raw_output_has_observation_link_and_cursor: raw.includes(`${sentinel}o2`) && raw.includes(`${sentinel}cur`),
     ...(mode === "github"
       ? {
           guarded_github_annotation_per_failure: annotations === EXPECTED_FAILED,

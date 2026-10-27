@@ -1,6 +1,6 @@
-import { json, problem } from "@/server/http/problem";
+import { json } from "@/server/http/problem";
 import { withActor } from "@/server/http/route";
-import { dayParam, learningAbort, learningResponse } from "@/server/learning/http";
+import { dayRange, learningAbort, learningResponse } from "@/server/learning/http";
 import { listSessions, startSession } from "@/server/services/learning";
 import { startSessionBody } from "@/shared/contracts/learning";
 
@@ -15,12 +15,9 @@ export async function GET(req: Request, { params }: Params): Promise<Response> {
     req,
     async (actor, ctx) => {
       const url = new URL(req.url);
-      const from = dayParam(url, "from");
-      const to = dayParam(url, "to");
-      if (from === undefined || to === undefined) {
-        return problem(422, "validation_failed", { requestId: ctx.requestId, errors: [{ field: from === undefined ? "from" : "to", code: "invalid_date" }] });
-      }
-      return json(200, await listSessions(ctx.tx, actor, childId, from, to));
+      const range = dayRange(url, ctx.requestId);
+      if (range instanceof Response) return range;
+      return json(200, await listSessions(ctx.tx, actor, childId, range.from, range.to));
     },
     { abort: learningAbort },
   );

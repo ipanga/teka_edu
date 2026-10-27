@@ -20,6 +20,10 @@
  *   then 0011 + 0012 -> data intact (the new enrollment candidate key accepts it), the
  *   publication tables empty, the learning tables under FORCE RLS; a broken migration after
  *   0011/0012 leaves the 0010 state;
+ * - upgrade (Phase 3C.3): a database at 0012 holding learning records (session, binding,
+ *   event), then 0013-0015 -> every existing learning row byte-identical, the observation
+ *   table under FORCE RLS, no runtime INSERT on private ids; a broken migration after
+ *   0013-0015 leaves the 0012 state;
  * - clean apply and idempotent re-run are in database.test.ts.
  * The repository migrations are only read (copied to a temporary folder), never changed.
  */
@@ -34,6 +38,7 @@ import { createChild, listChildren } from "@/server/services/children";
 import { listMyHouseholds } from "@/server/services/households";
 import { importCurriculum } from "../../scripts/curriculum/import-lib";
 import { MIGRATIONS_FOLDER, runMigrations } from "../../scripts/db/migrate-lib";
+import { backdateOpenEnrollment, seedFictionalLessons, setLearningClock } from "../fixtures/learning/seed";
 import { fictional, inTx, rawAdult, rows, type Ids } from "./helpers/rls";
 import { createTestDb, type TestDb } from "./helpers/test-db";
 
@@ -76,7 +81,7 @@ afterAll(() => {
 });
 
 describe("the reviewed journal", () => {
-  it("keeps the Phase 3A and 3B entries unchanged and appends 0009 and 0010 (Phase 3C.1), then 0011 and 0012 (Phase 3C.2)", () => {
+  it("keeps the Phase 3A and 3B entries unchanged and appends 0009 and 0010 (Phase 3C.1), 0011 and 0012 (Phase 3C.2), then 0013-0015 (Phase 3C.3)", () => {
     expect(journal.entries.map((e) => [e.idx, e.tag, e.when])).toEqual([
       [0, "0000_foundation_schema", 1792970591053],
       [1, "0001_security_invariants_and_grants", 1792970635058],
@@ -91,8 +96,11 @@ describe("the reviewed journal", () => {
       [10, "0010_curriculum_invariants_and_grants", journal.entries[10]!.when],
       [11, "0011_publication_and_sessions", journal.entries[11]!.when],
       [12, "0012_learning_rls_and_invariants", journal.entries[12]!.when],
+      [13, "0013_observations", journal.entries[13]!.when],
+      [14, "0014_observation_rls_and_invariants", journal.entries[14]!.when],
+      [15, "0015_learning_reference_guards", journal.entries[15]!.when],
     ]);
-    expect(ALL).toBe(13);
+    expect(ALL).toBe(16);
     for (let i = 1; i < ALL; i++) expect(journal.entries[i]!.when).toBeGreaterThan(journal.entries[i - 1]!.when);
   });
 });
@@ -371,8 +379,8 @@ describe("upgrade from a Phase 3C.1 database (0010, sealed curriculum) holding f
     await t?.drop();
   });
 
-  it("applies 0011 + 0012 on top, then is a no-op; family data intact, publication tables empty, learning tables FORCE RLS; the curriculum re-verifies unchanged", async () => {
-    expect(await runMigrations(t.migratorUrl)).toEqual({ applied: 2, total: ALL });
+  it("applies 0011 + 0012 (and the later 0013-0015) on top, then is a no-op; family data intact, publication tables empty, learning tables FORCE RLS; the curriculum re-verifies unchanged", async () => {
+    expect(await runMigrations(t.migratorUrl)).toEqual({ applied: ALL - 11, total: ALL });
     expect(await runMigrations(t.migratorUrl)).toEqual({ applied: 0, total: ALL });
     expect(await importCurriculum(t.migratorUrl)).toMatchObject({ status: "unchanged" });
     expect((await rows<{ id: string; level: string }>(app, owner, "select child_id as id, level from child_enrollment")).map((r) => [r.id, r.level])).toEqual([[child, "PS"]]);
@@ -385,7 +393,103 @@ describe("upgrade from a Phase 3C.1 database (0010, sealed curriculum) holding f
   });
 });
 
+describe("upgrade from a Phase 3C.2 database (0012) holding learning records (Phase 3C.3)", () => {
+  let t: TestDb;
+  let app: pg.Client;
+  let owner: Ids;
+  let hid: string;
+  let child: string;
+  let session: string;
+  const zone = async () =>
+    (
+      await t.fixtureHandle().pool.query<{ s: string; b: string; e: string }>(
+        "select (select md5(string_agg(x::text, '|' order by x::text)) from learning_session x) as s, (select md5(string_agg(x::text, '|' order by x::text)) from session_day_binding x) as b, (select md5(string_agg(x::text, '|' order by x::text)) from activity_event x) as e",
+      )
+    ).rows[0];
+
+  beforeAll(async () => {
+    t = await createTestDb("upgrade3c2", { migrate: false });
+    expect(await runMigrations(t.migratorUrl, folderWith(13))).toEqual({ applied: 13, total: 13 });
+    await importCurriculum(t.migratorUrl);
+    const seeded = await seedFictionalLessons(t.fixtureUrl);
+    await setLearningClock(t.fixtureUrl, "2026-10-21");
+    app = new pg.Client({ connectionString: t.appUrl });
+    await app.connect();
+    owner = await rawAdult(app, fictional("p3c2.owner"));
+    hid = crypto.randomUUID();
+    child = crypto.randomUUID();
+    const rev = seeded.lessonRevisionIds["PS:2026-10-21"]!;
+    const enrollment = await inTx(app, owner, async () => {
+      await app.query("insert into household (id, display_name, created_by_user_id) values ($1, 'Foyer 3C2', $2)", [hid, owner.userId]);
+      await app.query("insert into household_membership (household_id, user_id, role) values ($1, $2, 'owner')", [hid, owner.userId]);
+      await app.query("insert into child_profile (id, household_id, preferred_name, created_by_user_id) values ($1, $2, 'Maëlys', $3)", [child, hid, owner.userId]);
+      const e = await app.query<{ id: string }>(
+        "insert into child_enrollment (household_id, child_id, academic_year_id, year_start, year_end, level, created_by_user_id) values ($1, $2, '2026-2027', '2026-09-01', '2027-07-02', 'PS', $3) returning id",
+        [hid, child, owner.userId],
+      );
+      return e.rows[0]!.id;
+    });
+    await backdateOpenEnrollment(t.fixtureUrl, child, "2026-10-12T08:00:00+01:00");
+    session = await inTx(app, owner, async () => {
+      // A 0012-era runtime writer could still name the session id (revoked by 0015).
+      const sid = crypto.randomUUID();
+      await app.query(
+        "insert into learning_session (id, household_id, child_id, enrollment_id, level, academic_year_id, planned_lesson_revision_id, planned_date, content_origin, started_on, activity_count, created_by_user_id) select $1, $2, $3, $4, 'PS', '2026-2027', $5, '2026-10-21', 'fictional_fixture', '2026-10-21', l.activity_count, $6 from lesson_revision l where l.id = $5",
+        [sid, hid, child, enrollment, rev, owner.userId],
+      );
+      await app.query("insert into session_day_binding (child_id, actual_local_date, session_id, household_id) values ($1, '2026-10-21', $2, $3)", [child, sid, hid]);
+      await app.query(
+        "insert into activity_event (household_id, child_id, session_id, planned_lesson_revision_id, kind, actual_local_date, recorded_by_user_id) values ($1, $2, $3, $4, 'session_started', '2026-10-21', $5)",
+        [hid, child, sid, rev, owner.userId],
+      );
+      return sid;
+    });
+  });
+  afterAll(async () => {
+    await app?.end();
+    await t?.drop();
+  });
+
+  it("applies 0013-0015 on top, then is a no-op; every existing learning row is byte-identical; the reference guards and the id privilege apply to NEW writes only", async () => {
+    const before = await zone();
+    expect(await runMigrations(t.migratorUrl)).toEqual({ applied: ALL - 13, total: ALL });
+    expect(await runMigrations(t.migratorUrl)).toEqual({ applied: 0, total: ALL });
+    expect(await zone()).toEqual(before);
+    expect((await rows<{ n: number }>(app, owner, "select count(*)::int as n from activity_event where session_id = $1", [session]))[0]!.n).toBe(1);
+    expect((await app.query("select relforcerowsecurity as f from pg_class where relname = 'observation'")).rows).toEqual([{ f: true }]);
+    expect(
+      (
+        await app.query(
+          "select has_column_privilege('teka_app', 'public.learning_session', 'id', 'INSERT') as s, has_column_privilege('teka_app', 'public.activity_event', 'id', 'INSERT') as e, has_column_privilege('teka_app', 'public.observation', 'id', 'INSERT') as o",
+        )
+      ).rows[0],
+    ).toEqual({ s: false, e: false, o: false });
+  });
+});
+
 describe("failed-migration atomicity", () => {
+  it("Phase 3C.2 database: a failure after 0013-0015 leaves the 0012 state (no observation table, reference policy or id revocation)", async () => {
+    const t = await createTestDb("atomic3c2", { migrate: false });
+    await runMigrations(t.migratorUrl, folderWith(13));
+    await importCurriculum(t.migratorUrl);
+    const c = new pg.Client({ connectionString: t.migratorUrl });
+    await c.connect();
+    try {
+      await expect(runMigrations(t.migratorUrl, folderWith(ALL, BROKEN))).rejects.toThrow();
+      expect((await c.query("select count(*)::int as n from drizzle.__drizzle_migrations")).rows[0]).toEqual({ n: 13 });
+      expect(
+        (
+          await c.query(
+            "select to_regclass('public.observation') as o, to_regclass('public.teka_should_not_exist') as x, (select count(*)::int from pg_policies where policyname like '%\\_ref') as p, has_column_privilege('teka_app', 'public.learning_session', 'id', 'INSERT') as sid, (select count(*)::int from pg_constraint where conname = 'learning_session_level_key') as k",
+          )
+        ).rows[0],
+      ).toEqual({ o: null, x: null, p: 0, sid: true, k: 0 });
+    } finally {
+      await c.end();
+      await t.drop();
+    }
+  });
+
   it("Phase 3C.1 database: a failure after 0011/0012 leaves the 0010 state (no learning table, function or policy) and the data exactly as before", async () => {
     const t = await createTestDb("atomic3c1", { migrate: false });
     await runMigrations(t.migratorUrl, folderWith(11));

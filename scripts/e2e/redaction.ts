@@ -80,9 +80,41 @@ export function loadRegistry(file: string): RegisteredValues {
  * child names and (3C.3) observation notes; `id` only inside a private record container.
  * Shared by the integration harness (tests/integration/helpers/secrets.ts) and the E2E
  * guard (tests/e2e/support/live.ts), so both register the same values as private.
+ * Phase 3C.3: observation DTOs carry their ids in NAMED fields (observationId,
+ * supersedesObservationId, supersededByObservationId, never a bare top-level `id`), the
+ * opaque history cursor (it encodes an id) and the note; an `id` inside an observation or a
+ * correction-link container is private too.
  */
-const PRIVATE_FIELDS = new Set(["sessionId", "eventId", "existingSessionId", "existingEventId", "childId", "enrollmentId", "preferredName", "note", "notes"]);
-const PRIVATE_ID_CONTAINERS = new Set(["session", "sessions", "existingSession", "event", "events", "existingEvent", "child", "children", "enrollment"]);
+const PRIVATE_FIELDS = new Set([
+  "sessionId",
+  "eventId",
+  "existingSessionId",
+  "existingEventId",
+  "childId",
+  "enrollmentId",
+  "preferredName",
+  "note",
+  "notes",
+  "observationId",
+  "supersedesObservationId",
+  "supersededByObservationId",
+  "nextCursor",
+]);
+const PRIVATE_ID_CONTAINERS = new Set([
+  "session",
+  "sessions",
+  "existingSession",
+  "event",
+  "events",
+  "existingEvent",
+  "child",
+  "children",
+  "enrollment",
+  "observation",
+  "observations",
+  "supersedes",
+  "supersededBy",
+]);
 
 export function privateJsonValues(body: unknown): string[] {
   const out: string[] = [];

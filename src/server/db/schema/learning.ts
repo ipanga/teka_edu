@@ -331,6 +331,8 @@ export const learningSession = pgTable(
       .onUpdate("restrict"),
     unique("learning_session_id_child_household_key").on(t.id, t.childId, t.householdId),
     unique("learning_session_event_key").on(t.id, t.childId, t.householdId, t.plannedLessonRevisionId),
+    // Phase 3C.3: target of the observation session FK (same child, household and level).
+    unique("learning_session_level_key").on(t.id, t.childId, t.householdId, t.level),
     check("learning_session_status_check", sql`${t.status} in ('in_progress', 'paused', 'completed', 'ended_partial')`),
     check("learning_session_version_positive", sql`${t.version} >= 1`),
     check("learning_session_activity_count", sql`${t.activityCount} between 3 and 4`),
