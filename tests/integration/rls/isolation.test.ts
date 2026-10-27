@@ -159,12 +159,22 @@ describe("5. a read-only caregiver cannot modify a child or record restricted da
     expect(await rows(app, null, q, [s.hidA, s.mila])).toEqual([{ r: false }]);
     // No learning-record table exists in Phase 3B: "record" grants no write path yet.
     // (Phase 3B.2 adds only invitation_child_grant, the proposed grants of an invitation.)
+    // Phase 3C.1 adds only the eight GLOBAL curriculum projection tables (reference data,
+    // no child data): they are named explicitly, and the runtime role can write none of them.
+    const curriculum = ["calendar_day", "competency", "competency_prerequisite", "competency_shared_rule", "curriculum_revision", "lesson_slot", "lesson_slot_tag", "shared_rule"];
     const learning = await rows<{ t: string }>(
       app,
       null,
-      "select tablename as t from pg_tables where schemaname = 'public' and tablename !~ '^(auth_|audit_event$|household|academic_year$|child_(profile|enrollment|grant)$|idempotency_record$|staff_|invitation_child_grant$)'",
+      "select tablename as t from pg_tables where schemaname = 'public' and tablename !~ '^(auth_|audit_event$|household|academic_year$|child_(profile|enrollment|grant)$|idempotency_record$|staff_|invitation_child_grant$)' order by 1",
     );
-    expect(learning).toEqual([]);
+    expect(learning.map((r) => r.t)).toEqual(curriculum);
+    const writable = await rows<{ t: string }>(
+      app,
+      null,
+      "select t from unnest($1::text[]) as t where has_table_privilege('teka_app', 'public.' || t, 'INSERT') or has_table_privilege('teka_app', 'public.' || t, 'UPDATE') or has_table_privilege('teka_app', 'public.' || t, 'DELETE')",
+      [curriculum],
+    );
+    expect(writable).toEqual([]);
   });
 
   it("a record caregiver is still not an owner: no profile, enrollment or archive change", async () => {

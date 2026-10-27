@@ -64,6 +64,20 @@
       "when": 1793040651476,
       "tag": "0008_mfa_invariants_and_grants",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1793100667778,
+      "tag": "0009_curriculum_projection",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1793100669227,
+      "tag": "0010_curriculum_invariants_and_grants",
+      "breakpoints": true
     }
   ]
 }

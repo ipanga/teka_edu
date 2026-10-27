@@ -20,14 +20,19 @@ FROM deps AS build
 COPY . .
 RUN npm run build
 
-# Database tooling (bootstrap roles, reviewed migrations). Secrets come from the
-# environment at run time only.
+# Database tooling (bootstrap roles, reviewed migrations, Phase 3C.1 curriculum import).
+# Secrets come from the environment at run time only. The importer reads ONLY the accepted
+# pedagogy files named below (pinned SHA-256, verified at import) and the pinned baseline
+# manifest; no other document, tool or design source enters this image or the runtime.
 FROM deps AS migrator
 COPY tsconfig.json drizzle.config.ts ./
 COPY scripts ./scripts
 COPY src ./src
+COPY docs/pedagogy/competencies.json docs/pedagogy/calendar_2026_2027.csv docs/pedagogy/COVERAGE_MATRIX_2026_2027.csv \
+     docs/pedagogy/ANNUAL_PROGRESSION_2026_2027.md docs/pedagogy/SOURCES.md ./docs/pedagogy/
+COPY tools/pedagogy/fixtures/accepted_phase1_baseline.json ./tools/pedagogy/fixtures/
 USER node
-CMD ["sh", "-c", "npm run db:bootstrap && npm run db:migrate"]
+CMD ["sh", "-c", "npm run db:bootstrap && npm run db:migrate && npm run db:curriculum"]
 
 # Runtime: Next standalone server, non-root, no dev dependencies, no build tools.
 # HOSTNAME=0.0.0.0 is the documented exception: inside the container the server must

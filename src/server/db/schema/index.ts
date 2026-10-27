@@ -1,5 +1,6 @@
 export * from "./auth";
 export * from "./children";
+export * from "./curriculum";
 export * from "./household";
 export * from "./invitations";
 export * from "./mfa";

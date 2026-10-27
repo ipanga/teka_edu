@@ -9,6 +9,8 @@
 # Phase 3B.3 adds the account / staff MFA E2E specs (fictional accounts on the runner's
 # disposable database only; live MFA material registered and redacted before any output,
 # no failure media) and the integration privacy gate.
+# Phase 3C.1 adds the codex/phase3c* branches and the curriculum import (accepted pedagogy
+# files, pinned SHA-256) after the migrations, run twice (the second run is a verified no-op).
 name: quality
 
 on:
@@ -17,6 +19,7 @@ on:
     branches:
       - "codex/phase3a*"
       - "codex/phase3b*"
+      - "codex/phase3c*"
 
 permissions:
   contents: read
@@ -105,6 +108,12 @@ jobs:
           export DATABASE_MIGRATOR_URL="postgres://teka_migrator:${TEKA_DB_MIGRATOR_PASSWORD}@localhost:5432/teka_ci"
           npm run db:migrate
           npm run db:migrate
+
+      - name: Curriculum import on the clean database (and verified idempotent re-run)
+        run: |
+          export DATABASE_MIGRATOR_URL="postgres://teka_migrator:${TEKA_DB_MIGRATOR_PASSWORD}@localhost:5432/teka_ci"
+          npm run db:curriculum
+          npm run db:curriculum
 
       # Includes tests/integration/rls/* (the 12 mandatory tenant-isolation negatives as the
       # restricted runtime role, invitation RLS/constraints), children and invitations (real

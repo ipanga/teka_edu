@@ -6,6 +6,7 @@
 import { randomBytes } from "node:crypto";
 import { assertDisposableDatabaseName, assertLocalAdminUrl } from "@/server/config/local-guards";
 import { createDbHandle } from "@/server/db/client";
+import { importCurriculum } from "../../../scripts/curriculum/import-lib";
 import { runMigrations } from "../../../scripts/db/migrate-lib";
 import { APP_ROLE, dropDisposableDatabase, ensureDatabase, ensureRoles, MIGRATOR_ROLE, readRolePasswords, roleUrl } from "../../../scripts/db/roles";
 
@@ -47,7 +48,13 @@ export function requireEnv(name: string): string {
   return v;
 }
 
-export async function createTestDb(label: string, opts: { migrate?: boolean } = {}): Promise<TestDb> {
+/**
+ * `migrate` (default true) applies every reviewed migration; `curriculum` (default: same as
+ * `migrate`) then imports the accepted curriculum projection exactly as the migrate service
+ * and CI do (Phase 3C.1), so every test database holds the canonical sealed revision and
+ * zero lessons.
+ */
+export async function createTestDb(label: string, opts: { migrate?: boolean; curriculum?: boolean } = {}): Promise<TestDb> {
   const adminUrl = requireEnv("DATABASE_ADMIN_URL");
   const passwords = readRolePasswords();
   const name = `teka_test_${label.replace(/[^a-z0-9]/g, "").slice(0, 16)}_${randomBytes(4).toString("hex")}`;
@@ -57,6 +64,7 @@ export async function createTestDb(label: string, opts: { migrate?: boolean } = 
   const migratorUrl = roleUrl(adminUrl, MIGRATOR_ROLE, passwords.migrator, name);
   const appUrl = roleUrl(adminUrl, APP_ROLE, passwords.app, name);
   if (opts.migrate !== false) await runMigrations(migratorUrl);
+  if (opts.curriculum ?? opts.migrate !== false) await importCurriculum(migratorUrl);
   const handle = createDbHandle(appUrl, 8);
   const extra: ReturnType<typeof createDbHandle>[] = [];
   const fixtureUrl = disposableFixtureUrl(adminUrl, name);

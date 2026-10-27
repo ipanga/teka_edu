@@ -12,6 +12,9 @@
  *   trigger checks run through the labelled privileged fixture (superuser, disposable
  *   database only), and the owner's blindness is asserted explicitly;
  * - the expected migration count and table list include 0003/0004 and the new tables.
+ * Phase 3C.1: the count and table list also include 0009/0010 and the eight global
+ * curriculum projection tables (no RLS: reference data, runtime SELECT only; their
+ * invariants are in curriculum.test.ts).
  * Every Phase 3A assertion is kept.
  */
 import { sql } from "drizzle-orm";
@@ -62,10 +65,10 @@ async function newUser(client: pg.Client, email: string): Promise<string> {
 describe("migrations", () => {
   it("apply on a clean database and are a no-op when re-run", async () => {
     const applied = await owner.query<{ n: number }>("select count(*)::int as n from drizzle.__drizzle_migrations");
-    // 0000-0002 (Phase 3A), 0003-0004 (3B.1), 0005-0006 (3B.2), 0007-0008 (3B.3).
-    expect(applied.rows[0]!.n).toBe(9);
+    // 0000-0002 (Phase 3A), 0003-0004 (3B.1), 0005-0006 (3B.2), 0007-0008 (3B.3), 0009-0010 (3C.1 curriculum projection).
+    expect(applied.rows[0]!.n).toBe(11);
     const again = await runMigrations(t.migratorUrl);
-    expect(again).toEqual({ applied: 0, total: 9 });
+    expect(again).toEqual({ applied: 0, total: 11 });
     const tables = await owner.query<{ tablename: string; tableowner: string }>("select tablename, tableowner from pg_tables where schemaname = 'public' order by 1");
     expect(tables.rows.map((r) => r.tablename)).toEqual([
       "academic_year",
@@ -84,14 +87,22 @@ describe("migrations", () => {
       "auth_two_factor",
       "auth_user",
       "auth_verification",
+      "calendar_day",
       "child_enrollment",
       "child_grant",
       "child_profile",
+      "competency",
+      "competency_prerequisite",
+      "competency_shared_rule",
+      "curriculum_revision",
       "household",
       "household_invitation",
       "household_membership",
       "idempotency_record",
       "invitation_child_grant",
+      "lesson_slot",
+      "lesson_slot_tag",
+      "shared_rule",
       "staff_guard",
       "staff_role_grant",
     ]);

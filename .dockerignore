@@ -21,6 +21,13 @@ tools
 docs
 *.md
 !README.md
+# Phase 3C.1: the accepted curriculum sources read by the migrator's importer (exactly these files).
+!docs/pedagogy/competencies.json
+!docs/pedagogy/calendar_2026_2027.csv
+!docs/pedagogy/COVERAGE_MATRIX_2026_2027.csv
+!docs/pedagogy/ANNUAL_PROGRESSION_2026_2027.md
+!docs/pedagogy/SOURCES.md
+!tools/pedagogy/fixtures/accepted_phase1_baseline.json
 # Scratch
 scratch
 .DS_Store

@@ -2,7 +2,8 @@
  * `npm run test:e2e` (inside the compose "tools" service):
  * 0. runs the must-pass test-artifact privacy gate (scripts/e2e/privacy-gate.ts) BEFORE
  *    building or starting anything; a gate failure aborts the run non-zero;
- * 1. creates a disposable database teka_e2e_<random> and applies the reviewed migrations;
+ * 1. creates a disposable database teka_e2e_<random>, applies the reviewed migrations and
+ *    imports the accepted curriculum projection (Phase 3C.1);
  * 2. prepares the production standalone build (run `npm run build` first);
  * 3. runs Playwright, whose webServer starts the real Next server on port 3100 against
  *    that database and the local Mailpit inbox. Phase 3B.3: the child's output is PIPED
@@ -19,6 +20,7 @@ import { randomBytes } from "node:crypto";
 import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { assertDisposableDatabaseName } from "../../src/server/config/local-guards";
+import { importCurriculum } from "../curriculum/import-lib";
 import { runMigrations } from "../db/migrate-lib";
 import { APP_ROLE, dropDisposableDatabase, ensureDatabase, ensureRoles, MIGRATOR_ROLE, readRolePasswords, roleUrl } from "../db/roles";
 import { runPrivacyGate } from "./privacy-gate";
@@ -57,6 +59,7 @@ async function main(): Promise<number> {
   try {
     const migratorUrl = roleUrl(adminUrl, MIGRATOR_ROLE, passwords.migrator, name);
     await runMigrations(migratorUrl);
+    await importCurriculum(migratorUrl); // Phase 3C.1: the canonical projection, as the migrate service does
     const env = noColorEnv({
       ...process.env,
       E2E_DATABASE_URL: roleUrl(adminUrl, APP_ROLE, passwords.app, name),

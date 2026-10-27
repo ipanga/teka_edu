@@ -13,6 +13,9 @@
  *   reviewed ones (temporary copy outside the repository) aborts the WHOLE run: nothing
  *   of the pending migrations (or of the broken file) remains, on a clean database, on a
  *   0002 database and on a 0004 database;
+ * - upgrade (Phase 3C.1): a database at 0008 holding family data, then 0009 + 0010 and the
+ *   curriculum import -> data intact, the canonical revision sealed on the existing
+ *   academic year; a broken migration after 0009/0010 leaves the 0008 state;
  * - clean apply and idempotent re-run are in database.test.ts.
  * The repository migrations are only read (copied to a temporary folder), never changed.
  */
@@ -25,6 +28,7 @@ import { createDbHandle } from "@/server/db/client";
 import { withRequestContext } from "@/server/db/context";
 import { createChild, listChildren } from "@/server/services/children";
 import { listMyHouseholds } from "@/server/services/households";
+import { importCurriculum } from "../../scripts/curriculum/import-lib";
 import { MIGRATIONS_FOLDER, runMigrations } from "../../scripts/db/migrate-lib";
 import { fictional, inTx, rawAdult, rows, type Ids } from "./helpers/rls";
 import { createTestDb, type TestDb } from "./helpers/test-db";
@@ -68,7 +72,7 @@ afterAll(() => {
 });
 
 describe("the reviewed journal", () => {
-  it("keeps the Phase 3A, 3B.1 and 3B.2 entries unchanged and appends 0007 and 0008", () => {
+  it("keeps the Phase 3A and 3B entries unchanged and appends 0009 and 0010 (Phase 3C.1)", () => {
     expect(journal.entries.map((e) => [e.idx, e.tag, e.when])).toEqual([
       [0, "0000_foundation_schema", 1792970591053],
       [1, "0001_security_invariants_and_grants", 1792970635058],
@@ -77,10 +81,12 @@ describe("the reviewed journal", () => {
       [4, "0004_rls_context_and_policies", 1792992008009],
       [5, "0005_invitations_and_membership_links", 1793011066410],
       [6, "0006_invitation_rls_context_and_grants", 1793011089296],
-      [7, "0007_account_and_staff_mfa", journal.entries[7]!.when],
-      [8, "0008_mfa_invariants_and_grants", journal.entries[8]!.when],
+      [7, "0007_account_and_staff_mfa", 1793040650787],
+      [8, "0008_mfa_invariants_and_grants", 1793040651476],
+      [9, "0009_curriculum_projection", journal.entries[9]!.when],
+      [10, "0010_curriculum_invariants_and_grants", journal.entries[10]!.when],
     ]);
-    expect(ALL).toBe(9);
+    expect(ALL).toBe(11);
     for (let i = 1; i < ALL; i++) expect(journal.entries[i]!.when).toBeGreaterThan(journal.entries[i - 1]!.when);
   });
 });
@@ -114,7 +120,7 @@ describe("upgrade from a Phase 3A database (0002) holding data", () => {
     await t?.drop();
   });
 
-  it("applies every later migration (0003-0006) on top, atomically, and is then a no-op", async () => {
+  it("applies every later migration (0003-0010) on top, atomically, and is then a no-op", async () => {
     expect(await runMigrations(t.migratorUrl)).toEqual({ applied: ALL - 3, total: ALL });
     expect(await runMigrations(t.migratorUrl)).toEqual({ applied: 0, total: ALL });
   });
@@ -194,7 +200,7 @@ describe("upgrade from a Phase 3B.1 database (0004) holding data", () => {
     await t?.drop();
   });
 
-  it("applies 0005 + 0006 on top, atomically, and is then a no-op", async () => {
+  it("applies 0005-0010 on top, atomically, and is then a no-op", async () => {
     expect(await runMigrations(t.migratorUrl)).toEqual({ applied: ALL - 5, total: ALL });
     expect(await runMigrations(t.migratorUrl)).toEqual({ applied: 0, total: ALL });
   });
@@ -259,7 +265,7 @@ describe("upgrade from a Phase 3B.2 database (0006) holding data and LIVE parent
     await t?.drop();
   });
 
-  it("applies 0007 + 0008 on top, atomically, and is then a no-op", async () => {
+  it("applies 0007-0010 on top, atomically, and is then a no-op", async () => {
     expect(await runMigrations(t.migratorUrl)).toEqual({ applied: ALL - 7, total: ALL });
     expect(await runMigrations(t.migratorUrl)).toEqual({ applied: 0, total: ALL });
   });
@@ -284,7 +290,77 @@ describe("upgrade from a Phase 3B.2 database (0006) holding data and LIVE parent
   });
 });
 
+describe("upgrade from a Phase 3B.3 database (0008) holding family data, then the curriculum import (Phase 3C.1)", () => {
+  let t: TestDb;
+  let app: pg.Client;
+  let owner: Ids;
+  let hid: string;
+  let child: string;
+
+  beforeAll(async () => {
+    t = await createTestDb("upgrade3b3", { migrate: false });
+    expect(await runMigrations(t.migratorUrl, folderWith(9))).toEqual({ applied: 9, total: 9 });
+    app = new pg.Client({ connectionString: t.appUrl });
+    await app.connect();
+    owner = await rawAdult(app, fictional("p3b3.owner"));
+    hid = crypto.randomUUID();
+    child = crypto.randomUUID();
+    await inTx(app, owner, async () => {
+      await app.query("insert into household (id, display_name, created_by_user_id) values ($1, 'Foyer 3B3', $2)", [hid, owner.userId]);
+      await app.query("insert into household_membership (household_id, user_id, role) values ($1, $2, 'owner')", [hid, owner.userId]);
+      await app.query("insert into child_profile (id, household_id, preferred_name, created_by_user_id) values ($1, $2, 'Lina', $3)", [child, hid, owner.userId]);
+      await app.query(
+        "insert into child_enrollment (household_id, child_id, academic_year_id, year_start, year_end, level, created_by_user_id) values ($1, $2, '2026-2027', '2026-09-01', '2027-07-02', 'GS', $3)",
+        [hid, child, owner.userId],
+      );
+    });
+  });
+  afterAll(async () => {
+    await app?.end();
+    await t?.drop();
+  });
+
+  it("applies 0009 + 0010 on top, atomically, and is then a no-op; the import then seals the canonical revision on the existing academic year", async () => {
+    expect(await runMigrations(t.migratorUrl)).toEqual({ applied: ALL - 9, total: ALL });
+    expect(await runMigrations(t.migratorUrl)).toEqual({ applied: 0, total: ALL });
+    expect(await importCurriculum(t.migratorUrl)).toMatchObject({ status: "imported", revisionId: "curriculum-2026-2027-6137ecf47a6c" });
+    expect(await importCurriculum(t.migratorUrl)).toMatchObject({ status: "unchanged" });
+  });
+
+  it("keeps the 3B family data and its enrollment on the same academic year row; the owner still reads it only with a valid context", async () => {
+    expect((await rows<{ id: string; level: string }>(app, owner, "select child_id as id, level from child_enrollment")).map((r) => [r.id, r.level])).toEqual([[child, "GS"]]);
+    expect(await rows(app, null, "select id from child_profile")).toEqual([]);
+    expect((await app.query("select count(*)::int as n from academic_year")).rows[0]).toEqual({ n: 1 });
+    expect((await app.query("select count(*)::int as n from lesson_slot where level = 'GS'")).rows[0]).toEqual({ n: 213 });
+  });
+});
+
 describe("failed-migration atomicity", () => {
+  it("Phase 3B.3 database: a failure after 0009/0010 leaves the 0008 state (no curriculum table or function) and the data exactly as before", async () => {
+    const t = await createTestDb("atomic3b3", { migrate: false });
+    await runMigrations(t.migratorUrl, folderWith(9));
+    const app = new pg.Client({ connectionString: t.appUrl });
+    const c = new pg.Client({ connectionString: t.migratorUrl });
+    await Promise.all([app.connect(), c.connect()]);
+    try {
+      const o = await rawAdult(app, fictional("atomic3b3.owner"));
+      const hid = crypto.randomUUID();
+      await inTx(app, o, async () => {
+        await app.query("insert into household (id, created_by_user_id) values ($1, $2)", [hid, o.userId]);
+        await app.query("insert into household_membership (household_id, user_id, role) values ($1, $2, 'owner')", [hid, o.userId]);
+      });
+      await expect(runMigrations(t.migratorUrl, folderWith(ALL, BROKEN))).rejects.toThrow();
+      expect((await c.query("select count(*)::int as n from drizzle.__drizzle_migrations")).rows[0]).toEqual({ n: 9 });
+      expect(
+        (await c.query("select to_regclass('public.curriculum_revision') as a, to_regclass('public.lesson_slot_tag') as b, to_regprocedure('public.teka_curriculum_validate(text)') as f, to_regclass('public.teka_should_not_exist') as x")).rows[0],
+      ).toEqual({ a: null, b: null, f: null, x: null });
+      expect((await rows<{ id: string }>(app, o, "select id from household")).map((r) => r.id)).toEqual([hid]);
+    } finally {
+      await Promise.all([app.end(), c.end()]);
+      await t.drop();
+    }
+  });
+
   it("Phase 3B.2 database: a failure after 0007/0008 leaves the 0006 state, data and live sessions exactly as before", async () => {
     const t = await createTestDb("atomic3b2", { migrate: false });
     await runMigrations(t.migratorUrl, folderWith(7));
