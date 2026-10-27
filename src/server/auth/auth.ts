@@ -1,24 +1,45 @@
 /**
- * Better Auth 1.7.13 configuration (e-mail + password only; no plugins).
+ * Better Auth 1.7.13 configuration (e-mail + password; Phase 3B.3: the pinned two-factor
+ * plugin is registered for its schema and storage format ONLY, none of its endpoints is
+ * served or called).
  *
- * The library AUTHENTICATES (password hashing, sessions, verification and reset
- * tokens, rate limiting, origin/CSRF checks). Teka AUTHORISES (src/server/actor,
- * src/server/authz). Browser traffic never reaches the library directly: the route
- * handler /api/v1/auth/[...all] goes through src/server/auth/http.ts, which exposes an
- * explicit allowlist of native endpoints, validates bodies strictly and minimises
- * responses.
+ * The library AUTHENTICATES (password hashing, sessions, verification and reset tokens,
+ * rate limiting, origin/CSRF checks). Teka AUTHORISES (src/server/actor, src/server/authz).
+ * Browser traffic never reaches the library directly: /api/v1/auth/[...all] goes through
+ * src/server/auth/http.ts (explicit allowlist, strict bodies, minimal responses).
+ *
+ * Phase 3B.3 (note docs/phase3b/BETTER_AUTH_2FA_REVIEW.md §5.4):
+ * - ONE auth request = ONE PostgreSQL transaction. The wrapper builds this configuration
+ *   ON that transaction (deps.db is the transaction, deps.scope its per-request scope), so
+ *   the adapter, the hooks, the verify delegate and every Teka statement share it; library
+ *   transactions become savepoints. The process-wide instance (scope null) only reads
+ *   sessions: its session hook refuses every creation and its mail callbacks refuse to send.
+ * - Verified-hash binding: emailAndPassword.password.verify delegates to the library's own
+ *   better-auth/crypto verifyPassword and records the EXACT stored hash it accepted. The
+ *   session hook compares it with the current hash under the per-adult lock (sign-in), or
+ *   with the hash read under the lock taken before the library ran (change-password).
+ * - databaseHooks.session.create.before is the single classifier of EVERY library session
+ *   creation (allowlist; anything else throws) and sets the assurance columns in the same
+ *   INSERT; the session trigger (migration 0008) then checks the proof epoch.
  */
 import { createHash } from "node:crypto";
 import { drizzleAdapter } from "@better-auth/drizzle-adapter";
 import { betterAuth } from "better-auth";
-import { APIError, createAuthMiddleware } from "better-auth/api";
-import { and, eq, isNull, sql } from "drizzle-orm";
+import { APIError, createAuthEndpoint, createAuthMiddleware } from "better-auth/api";
+import { setSessionCookie } from "better-auth/cookies";
+import { verifyPassword } from "better-auth/crypto";
+import { twoFactor } from "better-auth/plugins/two-factor";
+import { eq, sql } from "drizzle-orm";
+import * as z from "zod";
 import { COOKIE_PREFIX } from "../config/cookies";
-import type { Db } from "../db/client";
-import { authEmailVerificationUse, authUser, betterAuthSchema, staffRoleGrant } from "../db/schema";
+import type { Db, Tx } from "../db/client";
+import { authEmailVerificationUse, betterAuthSchema } from "../db/schema";
+import { createChallenge } from "../mfa/challenge";
 import { recordAudit } from "../services/audit";
 import { LIBRARY_MAX_PASSWORD_LENGTH, LIBRARY_MIN_PASSWORD_LENGTH } from "@/shared/password-policy";
+import { accountUsable, lockAdult, mfaRequired, rereadLockedAdult, type AdultState } from "./adult-lock";
 import type { Mailer } from "./mailer";
+import type { AuthScope, AuthTestHooks } from "./scope";
 
 export const AUTH_BASE_PATH = "/api/v1/auth";
 /** Header set by the HTTP wrapper; caller-supplied forwarding headers are discarded. */
@@ -28,14 +49,20 @@ export const SESSION_EXPIRES_IN_SECONDS = 14 * 24 * 60 * 60; // parent sessions:
 export const SESSION_UPDATE_AGE_SECONDS = 24 * 60 * 60; // extended at most once a day
 export const VERIFICATION_EXPIRES_IN_SECONDS = 24 * 60 * 60; // e-mail verification: 24 h
 export const RESET_EXPIRES_IN_SECONDS = 30 * 60; // password reset: 30 min, single use
+/** Staff sessions: 8 h absolute from the original authentication (note §5.6). */
+export const STAFF_SESSION_ABSOLUTE_MS = 8 * 60 * 60 * 1000;
 
-/** Native endpoints that must never be served (defence in depth behind the HTTP allowlist). */
+/**
+ * Native endpoints that must never be served (defence in depth behind the HTTP allowlist).
+ * Phase 3B.3: every two-factor plugin endpoint is added; /change-password is REMOVED
+ * because the wrapper forwards it through the router (origin check, rate limit), and
+ * disabledPaths would block that forward. The wrapper allowlist + strict body is its gate.
+ */
 export const DISABLED_NATIVE_PATHS = [
   "/sign-in/social",
   "/get-session",
   "/verify-password",
   "/change-email",
-  "/change-password",
   "/set-password",
   "/update-session",
   "/update-user",
@@ -53,14 +80,26 @@ export const DISABLED_NATIVE_PATHS = [
   "/account-info",
   "/ok",
   "/error",
+  "/two-factor/enable",
+  "/two-factor/disable",
+  "/two-factor/get-totp-uri",
+  "/two-factor/verify-totp",
+  "/two-factor/send-otp",
+  "/two-factor/verify-otp",
+  "/two-factor/verify-backup-code",
+  "/two-factor/generate-backup-codes",
 ];
 
 export type AuthDeps = {
-  db: Db;
+  /** The request transaction (wrapper) or the pool (process-wide, session reads only). */
+  db: Db | Tx;
   mailer: Mailer;
   appOrigin: string;
   secret: string;
   secureCookies: boolean;
+  /** Per-request scope; null for the process-wide instance. */
+  scope: AuthScope | null;
+  testHooks?: AuthTestHooks;
 };
 
 export function sha256Hex(value: string): string {
@@ -96,7 +135,7 @@ function jwtPayloadHasEmailChange(token: string): boolean {
  * Returns true for exactly one caller per token: the primary key makes concurrent or
  * later uses of the same token lose (INSERT ... ON CONFLICT DO NOTHING RETURNING).
  */
-export async function claimEmailVerificationToken(db: Db, token: string): Promise<boolean> {
+export async function claimEmailVerificationToken(db: Db | Tx, token: string): Promise<boolean> {
   const email = jwtPayload(token)?.email;
   if (typeof email !== "string" || email.length === 0) return false;
   const rows = await db.execute<{ token_hash: string }>(sql`
@@ -107,7 +146,7 @@ export async function claimEmailVerificationToken(db: Db, token: string): Promis
   return rows.rows.length === 1;
 }
 
-/** Thrown from the session hook: a correct password, but the account may not open a session. */
+/** Thrown from the session hook: the account may not open a session (no row, no cookie). */
 export const SESSION_REFUSAL_CODES = {
   suspended: "TEKA_ACCOUNT_SUSPENDED",
   deletion_requested: "TEKA_ACCOUNT_DELETION_REQUESTED",
@@ -115,9 +154,208 @@ export const SESSION_REFUSAL_CODES = {
   staff: "TEKA_STAFF_ACCESS_DISABLED",
 } as const;
 
+/**
+ * Phase 3B.3 session-hook outcomes. MFA_REQUIRED / STAFF_ENROLLMENT_REQUIRED are reachable
+ * only after a correct, still-current password: the hook has inserted a limited challenge
+ * (no session). CREDENTIAL_CHANGED: the verified hash is no longer the stored one (a reset
+ * or change committed in between: stale proof refused). NO_PASSWORD_PROOF: a session
+ * creation without the wrapper's scope or outside the allowlist (fail closed).
+ */
+export const MFA_HOOK_CODES = {
+  mfaRequired: "TEKA_MFA_REQUIRED",
+  enrollmentRequired: "TEKA_STAFF_ENROLLMENT_REQUIRED",
+  credentialChanged: "TEKA_CREDENTIAL_CHANGED",
+  noProof: "TEKA_NO_PASSWORD_PROOF",
+  issueRefused: "TEKA_SESSION_ISSUE_REFUSED",
+} as const;
+
+function refuse(code: string, message: string, status: "FORBIDDEN" | "UNAUTHORIZED" = "FORBIDDEN"): never {
+  throw new APIError(status, { code, message });
+}
+
+function stateRefusal(s: AdultState): string | null {
+  if (s.status === "deletion_requested") return SESSION_REFUSAL_CODES.deletion_requested;
+  if (s.status !== "active") return SESSION_REFUSAL_CODES.suspended;
+  if (!s.emailVerified) return SESSION_REFUSAL_CODES.unverified;
+  return null;
+}
+
+type SessionData = {
+  tekaAssurance: "password" | "password_totp";
+  tekaLifetime: "parent_sliding" | "staff_absolute";
+  tekaAuthenticatedAt: Date;
+  tekaLastActivityAt: Date;
+  tekaCredentialVersion: number;
+  tekaProofSecurityEpoch: number;
+  expiresAt?: Date;
+};
+
+function lifetimeData(lifetime: SessionData["tekaLifetime"], authenticatedAt: Date): Pick<SessionData, "tekaLifetime" | "expiresAt"> {
+  return lifetime === "staff_absolute" ? { tekaLifetime: lifetime, expiresAt: new Date(authenticatedAt.getTime() + STAFF_SESSION_ABSOLUTE_MS) } : { tekaLifetime: lifetime };
+}
+
 export function createAuth(deps: AuthDeps) {
-  const { db, mailer, appOrigin } = deps;
+  const { db, mailer, appOrigin, scope, testHooks } = deps;
+  // One BETTER_AUTH_SECRET only: a keyring from BETTER_AUTH_SECRETS would change the
+  // ciphertext format of TOTP secrets and recovery codes (note §1.3).
+  if (process.env.BETTER_AUTH_SECRETS !== undefined) throw new Error("BETTER_AUTH_SECRETS is not supported");
   const verificationPage = `${appOrigin}/verification`;
+
+  /** Mail is an after-commit effect of a request transaction; never sent otherwise. */
+  const afterCommit = (job: () => Promise<void>) => {
+    if (!scope) throw new Error("mail outside an auth request transaction");
+    scope.afterCommit.push(job);
+  };
+
+  /** /sign-in/email: verified-hash binding under the per-adult lock, then classification. */
+  async function classifySignIn(userId: string): Promise<{ data: SessionData }> {
+    if (!scope || scope.passwordPath !== "/sign-in/email" || scope.verifiedHashes.length !== 1) refuse(MFA_HOOK_CODES.noProof, "No password proof");
+    const state = await lockAdult(scope.tx, userId);
+    await testHooks?.afterAdultLock?.("/sign-in/email", scope.tx);
+    if (!state) refuse(MFA_HOOK_CODES.credentialChanged, "Unknown adult", "UNAUTHORIZED");
+    // The proof binds to the exact stored hash the library verified. A reset or change
+    // committed since (before this lock) makes them differ: the stale proof is refused.
+    if (state.passwordHash === null || state.passwordHash !== scope.verifiedHashes[0]) {
+      refuse(MFA_HOOK_CODES.credentialChanged, "Credential changed", "UNAUTHORIZED");
+    }
+    const refusal = stateRefusal(state);
+    if (refusal) refuse(refusal, "Session refused by account state");
+    if (mfaRequired(state)) {
+      // Staff without a factor -> enrolment; any verified factor (staff or former staff) -> sign-in.
+      const purpose = state.hasVerifiedFactor ? "sign_in" : "enrollment";
+      const challenge = await createChallenge(scope.tx, { userId, purpose, securityEpoch: state.securityEpoch });
+      scope.issuedChallenge = { token: challenge.token, purpose, expiresAt: challenge.expiresAt };
+      await recordAudit(scope.tx, { actorType: "adult", actorUserId: userId, action: "auth.mfa.challenge_issued", outcome: "success", metadata: { purpose } });
+      refuse(purpose === "sign_in" ? MFA_HOOK_CODES.mfaRequired : MFA_HOOK_CODES.enrollmentRequired, "Second factor required");
+    }
+    return {
+      data: {
+        tekaAssurance: "password",
+        tekaAuthenticatedAt: state.now,
+        tekaLastActivityAt: state.now,
+        tekaCredentialVersion: state.credentialVersion,
+        tekaProofSecurityEpoch: state.securityEpoch,
+        ...lifetimeData("parent_sliding", state.now),
+      },
+    };
+  }
+
+  /**
+   * /change-password: the wrapper took the per-adult lock and read the hash BEFORE the
+   * library verified the current password; this hook runs inside the library savepoint
+   * after its session deletion and password write. Exactly ONE own transition is accepted.
+   */
+  async function classifyChangePassword(userId: string): Promise<{ data: SessionData }> {
+    const locked = scope?.locked;
+    if (!scope || scope.passwordPath !== "/change-password" || !locked || locked.userId !== userId) refuse(MFA_HOOK_CODES.noProof, "No password proof");
+    if (scope.verifiedHashes.length !== 1 || locked.hashAtLock === null || scope.verifiedHashes[0] !== locked.hashAtLock) {
+      refuse(MFA_HOOK_CODES.credentialChanged, "Credential changed", "UNAUTHORIZED");
+    }
+    await testHooks?.afterAdultLock?.("/change-password", scope.tx);
+    const state = await rereadLockedAdult(scope.tx, userId);
+    if (!state || !accountUsable(state)) refuse(MFA_HOOK_CODES.issueRefused, "Session refused by account state");
+    // Own transition only: this transaction's password write, nothing else in between
+    // (the lock has been held continuously since the values were recorded).
+    if (state.credentialVersion !== locked.credentialVersionAtLock + 1 || state.securityEpoch !== locked.securityEpochAtLock + 1) {
+      refuse(MFA_HOOK_CODES.issueRefused, "Unexpected security transition");
+    }
+    if (mfaRequired(state) !== locked.mfaRequired) refuse(MFA_HOOK_CODES.issueRefused, "Assurance requirement changed");
+    if (!locked.mfaRequired) {
+      return {
+        data: {
+          tekaAssurance: "password",
+          tekaAuthenticatedAt: state.now,
+          tekaLastActivityAt: state.now,
+          tekaCredentialVersion: state.credentialVersion,
+          tekaProofSecurityEpoch: state.securityEpoch,
+          ...lifetimeData("parent_sliding", state.now),
+        },
+      };
+    }
+    // MFA-required adult: the rotation permit created by THIS request's wrapper (id known
+    // only in memory), bound to the rotated session and to the epoch read under the lock.
+    const rotation = scope.rotation;
+    if (!rotation) refuse(MFA_HOOK_CODES.issueRefused, "No rotation permit");
+    // The permit was inserted by THIS still-uncommitted transaction: no other transaction
+    // can see or lock it, so this DELETE never waits and its statement_timestamp() is the
+    // current clock (R2).
+    const r = await scope.tx.execute<{ assurance: SessionData["tekaAssurance"]; lifetime: SessionData["tekaLifetime"]; authenticated_at: Date }>(sql`
+      delete from auth_session_permit
+      where id = ${rotation.permitId} and user_id = ${userId} and purpose = 'password_change_rotation'
+        and source_session_id = ${rotation.sessionId} and security_epoch = ${locked.securityEpochAtLock}
+        and expires_at > statement_timestamp()
+      returning assurance, lifetime, authenticated_at`);
+    const permit = r.rows[0];
+    if (!permit) refuse(MFA_HOOK_CODES.issueRefused, "Rotation permit invalid");
+    const lifetime = state.staffRoles.length > 0 ? "staff_absolute" : "parent_sliding";
+    if (permit.lifetime !== lifetime || permit.assurance !== "password_totp") refuse(MFA_HOOK_CODES.issueRefused, "Rotation permit mismatch");
+    const authenticatedAt = new Date(permit.authenticated_at);
+    return {
+      data: {
+        tekaAssurance: "password_totp",
+        tekaAuthenticatedAt: authenticatedAt,
+        tekaLastActivityAt: state.now,
+        tekaCredentialVersion: state.credentialVersion,
+        tekaProofSecurityEpoch: state.securityEpoch,
+        ...lifetimeData(lifetime, authenticatedAt),
+      },
+    };
+  }
+
+  /** Server-only tekaIssueSession: consumes the one permit this request created. */
+  async function classifyIssue(userId: string, body: unknown): Promise<{ data: SessionData }> {
+    const permitId = (body as { permitId?: unknown } | null)?.permitId;
+    if (!scope || !scope.issuePermitId || permitId !== scope.issuePermitId) refuse(MFA_HOOK_CODES.noProof, "No session permit");
+    await testHooks?.afterAdultLock?.("virtual:", scope.tx);
+    const state = await rereadLockedAdult(scope.tx, userId);
+    if (!state || !accountUsable(state) || !state.hasVerifiedFactor) refuse(MFA_HOOK_CODES.issueRefused, "Session refused by account state");
+    // Inserted by this uncommitted transaction (invisible to all others): never waits (R2).
+    const r = await scope.tx.execute<{ lifetime: SessionData["tekaLifetime"]; authenticated_at: Date; security_epoch: string }>(sql`
+      delete from auth_session_permit
+      where id = ${scope.issuePermitId} and user_id = ${userId} and purpose = 'mfa_sign_in' and assurance = 'password_totp'
+        and expires_at > statement_timestamp()
+      returning lifetime, authenticated_at, security_epoch::text`);
+    const permit = r.rows[0];
+    scope.issuePermitId = null;
+    if (!permit || Number(permit.security_epoch) !== state.securityEpoch) refuse(MFA_HOOK_CODES.issueRefused, "Session permit invalid");
+    // Lifetime from the CURRENT grants (a grant gained or lost since the permit refuses).
+    const lifetime = state.staffRoles.length > 0 ? "staff_absolute" : "parent_sliding";
+    if (permit.lifetime !== lifetime) refuse(MFA_HOOK_CODES.issueRefused, "Session permit lifetime mismatch");
+    const authenticatedAt = new Date(permit.authenticated_at);
+    return {
+      data: {
+        tekaAssurance: "password_totp",
+        tekaAuthenticatedAt: authenticatedAt,
+        tekaLastActivityAt: state.now,
+        tekaCredentialVersion: state.credentialVersion,
+        tekaProofSecurityEpoch: state.securityEpoch,
+        ...lifetimeData(lifetime, authenticatedAt),
+      },
+    };
+  }
+
+  /**
+   * The ONLY way a library session is created through Teka: an MFA permit issued in this
+   * request transaction (server-only; never reachable over HTTP, never given the request's
+   * Cookie header by the caller).
+   */
+  const tekaSessionPlugin = {
+    id: "teka-session",
+    endpoints: {
+      tekaIssueSession: createAuthEndpoint.serverOnly({ method: "POST", body: z.object({ permitId: z.uuid() }) }, async (ctx) => {
+        if (!scope || scope.issuePermitId !== ctx.body.permitId) refuse(MFA_HOOK_CODES.noProof, "No session permit");
+        const r = await scope.tx.execute<{ user_id: string }>(sql`select user_id from auth_session_permit where id = ${ctx.body.permitId}`);
+        const userId = r.rows[0]?.user_id;
+        if (!userId) refuse(MFA_HOOK_CODES.issueRefused, "Session permit invalid");
+        const user = await ctx.context.internalAdapter.findUserById(userId);
+        if (!user) refuse(MFA_HOOK_CODES.issueRefused, "Unknown adult");
+        const session = await ctx.context.internalAdapter.createSession(userId);
+        if (!session) refuse(MFA_HOOK_CODES.issueRefused, "Session not created");
+        await setSessionCookie(ctx, { session, user });
+        return ctx.json({ status: "signed_in" as const });
+      }),
+    },
+  };
 
   return betterAuth({
     appName: "Teka Edu",
@@ -125,7 +363,7 @@ export function createAuth(deps: AuthDeps) {
     basePath: AUTH_BASE_PATH,
     secret: deps.secret,
     trustedOrigins: [appOrigin],
-    database: drizzleAdapter(db, { provider: "pg", schema: betterAuthSchema, transaction: true }),
+    database: drizzleAdapter(db as Db, { provider: "pg", schema: betterAuthSchema, transaction: true }),
     telemetry: { enabled: false },
     logger: {
       level: "error",
@@ -136,10 +374,16 @@ export function createAuth(deps: AuthDeps) {
       },
     },
     // Unexpected (non-API) errors are rethrown to the Teka HTTP wrapper, which logs only
-    // the route and a request id. Otherwise the router prints the raw error to stderr,
-    // and driver errors carry SQL parameters (session tokens, e-mail addresses).
+    // the route and a request id, and ROLLS BACK the request transaction.
     onAPIError: { throw: true },
     disabledPaths: DISABLED_NATIVE_PATHS,
+    plugins: [
+      // Registered for the schema (user.twoFactorEnabled, the twoFactor model) and the
+      // storage format only. Its endpoints are disabled over HTTP (disabledPaths + the
+      // wrapper allowlist) and never called; its sign-in after-hook stays as a second net.
+      twoFactor({ issuer: "Teka Edu", skipVerificationOnEnable: false, backupCodeOptions: { storeBackupCodes: "encrypted" } }),
+      tekaSessionPlugin,
+    ],
     emailAndPassword: {
       enabled: true,
       disableSignUp: false,
@@ -149,14 +393,23 @@ export function createAuth(deps: AuthDeps) {
       maxPasswordLength: LIBRARY_MAX_PASSWORD_LENGTH,
       resetPasswordTokenExpiresIn: RESET_EXPIRES_IN_SECONDS,
       revokeSessionsOnPasswordReset: true,
+      password: {
+        // The library's own primitive, unchanged; Teka only records WHICH stored hash it
+        // accepted (memory of this request; never logged, persisted or emitted).
+        verify: async ({ hash, password }) => {
+          const ok = await verifyPassword({ hash, password });
+          if (ok && scope) scope.verifiedHashes.push(hash);
+          await testHooks?.afterPasswordVerified?.(ok);
+          return ok;
+        },
+      },
       sendResetPassword: ({ user, url }) => {
-        // Not awaited: keeps the response time independent of the account's existence.
-        void mailer.sendPasswordReset(user.email, url).catch(() => undefined);
+        afterCommit(() => mailer.sendPasswordReset(user.email, url));
         return Promise.resolve();
       },
       onPasswordReset: async ({ user }) => {
         await recordAudit(db, { actorType: "adult", actorUserId: user.id, action: "auth.password.reset", outcome: "success", targetType: "adult", targetId: user.id });
-        void mailer.sendPasswordChanged(user.email).catch(() => undefined);
+        afterCommit(() => mailer.sendPasswordChanged(user.email));
       },
     },
     emailVerification: {
@@ -165,7 +418,7 @@ export function createAuth(deps: AuthDeps) {
       autoSignInAfterVerification: false,
       expiresIn: VERIFICATION_EXPIRES_IN_SECONDS,
       sendVerificationEmail: ({ user, url }) => {
-        void mailer.sendVerification(user.email, url).catch(() => undefined);
+        afterCommit(() => mailer.sendVerification(user.email, url));
         return Promise.resolve();
       },
       // Runs only when the address actually changes to verified. The link itself is
@@ -178,6 +431,16 @@ export function createAuth(deps: AuthDeps) {
       expiresIn: SESSION_EXPIRES_IN_SECONDS,
       updateAge: SESSION_UPDATE_AGE_SECONDS,
       cookieCache: { enabled: false },
+      // Set ONLY by the session hook, in the same INSERT (no default: a rotation through
+      // createSession can never reset them; a missing value fails the NOT NULL column).
+      additionalFields: {
+        tekaAssurance: { type: "string", required: true, input: false, returned: false },
+        tekaLifetime: { type: "string", required: true, input: false, returned: false },
+        tekaAuthenticatedAt: { type: "date", required: true, input: false, returned: false },
+        tekaLastActivityAt: { type: "date", required: true, input: false, returned: false },
+        tekaCredentialVersion: { type: "number", required: true, input: false, returned: false },
+        tekaProofSecurityEpoch: { type: "number", required: true, input: false, returned: false },
+      },
     },
     user: {
       changeEmail: { enabled: false },
@@ -203,6 +466,7 @@ export function createAuth(deps: AuthDeps) {
         "/reset-password/*": { window: 60, max: 10 },
         "/verify-email": { window: 60, max: 10 },
         "/sign-out": { window: 60, max: 20 },
+        "/change-password": { window: 300, max: 5 },
       },
     },
     advanced: {
@@ -215,18 +479,30 @@ export function createAuth(deps: AuthDeps) {
     },
     hooks: {
       before: createAuthMiddleware(async (ctx) => {
-        if (ctx.path !== "/verify-email") return;
-        const token = typeof ctx.query?.token === "string" ? ctx.query.token : "";
-        // E-mail change is disabled: tokens of that kind would create sessions. Refuse them.
-        if (!token || jwtPayloadHasEmailChange(token)) {
-          throw ctx.redirect(`${verificationPage}?etat=invalide`);
+        if (ctx.path === "/verify-email") {
+          const token = typeof ctx.query?.token === "string" ? ctx.query.token : "";
+          // E-mail change is disabled: tokens of that kind would create sessions. Refuse them.
+          if (!token || jwtPayloadHasEmailChange(token)) {
+            throw ctx.redirect(`${verificationPage}?etat=invalide`);
+          }
+          const used = await db
+            .select({ h: authEmailVerificationUse.tokenHash })
+            .from(authEmailVerificationUse)
+            .where(eq(authEmailVerificationUse.tokenHash, sha256Hex(token)))
+            .limit(1);
+          if (used.length > 0) throw ctx.redirect(`${verificationPage}?etat=utilise`);
+          return;
         }
-        const used = await db
-          .select({ h: authEmailVerificationUse.tokenHash })
-          .from(authEmailVerificationUse)
-          .where(eq(authEmailVerificationUse.tokenHash, sha256Hex(token)))
-          .limit(1);
-        if (used.length > 0) throw ctx.redirect(`${verificationPage}?etat=utilise`);
+        if (ctx.path === "/reset-password") {
+          // The library learns the adult only from the token: look it up (read only) and
+          // take the per-adult lock BEFORE the library touches verification, session or
+          // account rows (note §5.4.3). An unknown token takes no lock (INVALID_TOKEN).
+          if (!scope) throw new APIError("FORBIDDEN", { code: MFA_HOOK_CODES.noProof, message: "No request transaction" });
+          const token = typeof (ctx.body as { token?: unknown } | undefined)?.token === "string" ? (ctx.body as { token: string }).token : "";
+          if (!token) return;
+          const v = await ctx.context.internalAdapter.findVerificationValue(`reset-password:${token}`);
+          if (v && typeof v.value === "string") await lockAdult(scope.tx, v.value);
+        }
       }),
     },
     databaseHooks: {
@@ -239,38 +515,14 @@ export function createAuth(deps: AuthDeps) {
       },
       session: {
         create: {
-          // Every new session (only password sign-in creates one in Phase 3A) is gated
-          // on the CURRENT account state, read after the library validated the password.
-          // Refusals are thrown with Teka-specific codes so the HTTP wrapper can tell
-          // them apart from a genuine failure to create a session.
-          // Staff functions are disabled in Phase 3A (no MFA yet): an adult holding any
-          // staff grant cannot open a password-only session at all.
-          before: async (session) => {
-            const users = await db
-              .select({ status: authUser.status, emailVerified: authUser.emailVerified })
-              .from(authUser)
-              .where(eq(authUser.id, session.userId))
-              .limit(1);
-            const user = users[0];
-            // Same decision order as resolveActor: status, then verification, then staff.
-            const refusal =
-              user?.status === "deletion_requested"
-                ? SESSION_REFUSAL_CODES.deletion_requested
-                : user?.status !== "active"
-                  ? SESSION_REFUSAL_CODES.suspended
-                  : !user.emailVerified
-                    ? SESSION_REFUSAL_CODES.unverified
-                    : null;
-            if (refusal) throw new APIError("FORBIDDEN", { code: refusal, message: "Session refused by account state" });
-            const grants = await db
-              .select({ id: staffRoleGrant.id })
-              .from(staffRoleGrant)
-              .where(and(eq(staffRoleGrant.userId, session.userId), isNull(staffRoleGrant.revokedAt)))
-              .limit(1);
-            if (grants.length > 0) {
-              throw new APIError("FORBIDDEN", { code: SESSION_REFUSAL_CODES.staff, message: "Staff access disabled" });
-            }
-            return undefined;
+          // The single classifier of EVERY library session creation (note §5.2). An
+          // allowlist: anything else throws (no row is created when the hook throws).
+          before: async (session, context) => {
+            const path = context?.path ?? "";
+            if (path === "/sign-in/email") return classifySignIn(session.userId);
+            if (path === "/change-password") return classifyChangePassword(session.userId);
+            if (path === "virtual:" && scope?.issuePermitId) return classifyIssue(session.userId, context?.body);
+            return refuse(MFA_HOOK_CODES.noProof, "Session creation not allowed on this path");
           },
         },
       },

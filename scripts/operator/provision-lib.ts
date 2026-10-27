@@ -82,12 +82,16 @@ export async function provisionStaff(input: ProvisionInput): Promise<ProvisionOu
       if (existing[0]) return { status: "already_granted", grantId: existing[0].id, userId: user.id } as const;
       if (!input.execute) return { status: "dry_run", wouldGrant: "superadmin", userId: user.id } as const;
 
+      // Phase 3B.3: sessions are revoked BEFORE the grant insert so that the count reported
+      // is the real one (the grant's security-epoch trigger, migration 0008, would otherwise
+      // delete them first); the trigger still bumps the epoch, so every pending proof of the
+      // adult is permanently invalid, and the adult must enrol a factor at the next sign-in.
+      const revoked = await tx.delete(schema.authSession).where(eq(schema.authSession.userId, user.id)).returning({ id: schema.authSession.id });
       const [grant] = await tx
         .insert(schema.staffRoleGrant)
         .values({ userId: user.id, role: "superadmin", grantedByOperator: operator, reason })
         .returning({ id: schema.staffRoleGrant.id });
       if (!grant) throw new Error("grant insert returned no row");
-      const revoked = await tx.delete(schema.authSession).where(eq(schema.authSession.userId, user.id)).returning({ id: schema.authSession.id });
       await tx.insert(schema.auditEvent).values({
         actorType: "operator",
         actorLabel: operator,

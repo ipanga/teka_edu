@@ -104,7 +104,7 @@ export function ResetPasswordForm() {
         kind: "",
         icon: "checkCircle" as const,
         title: "Mot de passe modifié",
-        text: "Toutes vos sessions ont été fermées, y compris sur vos autres appareils. Une alerte a été envoyée à votre adresse.",
+        text: "Toutes vos sessions ont été fermées, y compris sur vos autres appareils.",
         href: "/connexion",
         label: "Se connecter",
       },

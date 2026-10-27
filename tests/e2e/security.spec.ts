@@ -113,7 +113,6 @@ test("native auth endpoints outside the allowlist are 404 over HTTP", async ({ r
     ["GET", "/api/v1/auth/get-session"],
     ["POST", "/api/v1/auth/delete-user"],
     ["POST", "/api/v1/auth/update-user"],
-    ["POST", "/api/v1/auth/change-password"],
     ["POST", "/api/v1/auth/change-email"],
     ["POST", "/api/v1/auth/set-password"],
     ["GET", "/api/v1/auth/list-sessions"],
@@ -128,6 +127,12 @@ test("native auth endpoints outside the allowlist are 404 over HTTP", async ({ r
     const r = method === "GET" ? await request.get(path) : await request.post(path, { headers: { origin: BASE, "content-type": "application/json" }, data: {} });
     expect(r.status(), `${method} ${path}`).toBe(404);
   }
+  // Phase 3B.3: change-password is a WRAPPED route (account page): a session is required.
+  const cp = await request.post("/api/v1/auth/change-password", {
+    headers: { origin: BASE, "content-type": "application/json" },
+    data: { currentPassword: "Une phrase locale assez longue pour les essais", newPassword: "Une autre phrase locale assez longue ici" },
+  });
+  expect(cp.status()).toBe(401);
 });
 
 test("sign-in over HTTP: minimal JSON, HttpOnly SameSite=Lax host-only cookie, no-store; nothing in web storage", async ({ page, request, context }) => {

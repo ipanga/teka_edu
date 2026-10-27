@@ -20,11 +20,36 @@ export type ApiResult<T> =
     };
 
 /**
+ * The answer never arrived, came from something other than the server's decision (network
+ * failure, gateway 5xx, an error status without a readable problem, 500 unknown_outcome),
+ * or arrived with a success status but no usable body: a state-changing request may have
+ * committed. Callers reconcile with a fresh read, never by re-sending automatically.
+ */
+export function outcomeUnknown(r: Extract<ApiResult<unknown>, { ok: false }>): boolean {
+  return r.network === true || r.unusable === true || r.status >= 500 || r.problem === null;
+}
+
+/**
  * Same-origin JSON POST (the browser adds the Origin header). Cookies are HttpOnly and
  * handled by the browser; nothing is written to localStorage, IndexedDB or caches.
  */
 export async function postJson<T>(path: string, body: unknown, headers: Record<string, string> = {}, shape?: ZodType<T>): Promise<ApiResult<T>> {
   return sendJson<T>("POST", path, body, headers, shape);
+}
+
+/**
+ * Same-origin JSON GET (Phase 3B.3 account pages) with the same rules as sendJson: a
+ * success must carry a JSON object matching `shape`, otherwise the result is `unusable`.
+ * No body, no cache, cookies handled by the browser. Never throws.
+ */
+export async function getJson<T>(path: string, shape: ZodType<T>): Promise<ApiResult<T>> {
+  let res: Response;
+  try {
+    res = await fetch(path, { method: "GET", credentials: "same-origin", cache: "no-store", headers: { Accept: "application/json" } });
+  } catch {
+    return { ok: false, status: 0, problem: null, network: true };
+  }
+  return readResult(res, shape);
 }
 
 /**
@@ -53,6 +78,10 @@ export async function sendJson<T>(
   } catch {
     return { ok: false, status: 0, problem: null, network: true };
   }
+  return readResult(res, shape);
+}
+
+async function readResult<T>(res: Response, shape?: ZodType<T>): Promise<ApiResult<T>> {
   if (res.status === 204) {
     // No body: a caller that expects a shape gets null checked against it like any body.
     if (!shape) return { ok: true, status: 204, data: null as T };

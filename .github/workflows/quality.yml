@@ -6,6 +6,9 @@
 # and the children E2E spec (real server, PostgreSQL under FORCE RLS, Mailpit, Chromium).
 # Phase 3B.2 adds the invitation/member suites (integration: picked up automatically) and
 # the invitations E2E spec (real Mailpit invitation flow, R44 multi-household display).
+# Phase 3B.3 adds the account / staff MFA E2E specs (fictional accounts on the runner's
+# disposable database only; live MFA material registered and redacted before any output,
+# no failure media) and the integration privacy gate.
 name: quality
 
 on:
@@ -25,7 +28,8 @@ concurrency:
 jobs:
   quality:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    # Phase 3B.3: the MFA specs use real 30-second TOTP periods.
+    timeout-minutes: 50
     services:
       postgres:
         image: postgres:17.11-bookworm@sha256:858bb5e98eed02eb8cafbcdc007f9a65d1b613972028944a8ec2133ccaf80d27
@@ -112,10 +116,15 @@ jobs:
       - name: Production build
         run: npm run build
 
+      # Phase 3B.3: the integration-suite counterpart of the test-artifact privacy gate (the
+      # Playwright gate runs first inside test:e2e and aborts it on failure).
+      - name: Integration privacy gate (non-secret sentinels, deliberate failures)
+        run: npm run test:privacy-gate:integration
+
       - name: End-to-end tests (real Next server, PostgreSQL, Mailpit, Chromium)
         run: |
           npx playwright install --with-deps chromium
-          npm run test:e2e -- tests/e2e/journey.spec.ts tests/e2e/security.spec.ts tests/e2e/feedback-states.spec.ts tests/e2e/children.spec.ts tests/e2e/invitations.spec.ts
+          npm run test:e2e -- tests/e2e/journey.spec.ts tests/e2e/security.spec.ts tests/e2e/feedback-states.spec.ts tests/e2e/children.spec.ts tests/e2e/invitations.spec.ts tests/e2e/account.spec.ts tests/e2e/mfa.spec.ts tests/e2e/account-a11y.spec.ts
 
       - name: Keep test result summaries
         if: always()

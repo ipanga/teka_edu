@@ -40,6 +40,7 @@ import type { Mailer } from "@/server/auth/mailer";
 import { INVITATION_COOKIE } from "@/server/config/cookies";
 import { resetEnvCacheForTests } from "@/server/config/env";
 import { createHarness, GOOD_PASSWORD, ORIGIN, uniqueEmail, type Harness } from "./helpers/auth-harness";
+import { registeredApi } from "./helpers/secrets";
 import { resetRateLimits, signIn, signUp, verifiedAdult, verifyFromMail } from "./helpers/flows";
 import { fixtureExec } from "./helpers/scenario";
 import { createTestDb, type TestDb } from "./helpers/test-db";
@@ -71,7 +72,7 @@ const body = async <T = Record<string, unknown>>(r: Response) => (await r.json()
 const code = async (r: Response) => [r.status, ((await r.clone().json()) as { code?: string }).code];
 
 type Grant = { childId: string; permission: "read" | "record" };
-const api = {
+const api = registeredApi({
   createChild: (a: Adult, hid: string, name: string, level = "PS") =>
     hhChildrenRoute.POST(
       req("POST", `/api/v1/households/${hid}/children`, { cookie: a.cookie, body: { preferredName: name, level, academicYear: "2026-2027" }, headers: { "idempotency-key": randomUUID() } }),
@@ -98,7 +99,7 @@ const api = {
   child: (a: Adult, cid: string) => childRoute.GET(req("GET", `/api/v1/children/${cid}`, { cookie: a.cookie }), P({ childId: cid })),
   children: (a: Adult, hid: string) => hhChildrenRoute.GET(req("GET", `/api/v1/households/${hid}/children`, { cookie: a.cookie }), P({ householdId: hid })),
   archive: (a: Adult, cid: string, v: number) => archiveRoute.POST(req("POST", `/api/v1/children/${cid}/archive`, { cookie: a.cookie, body: { expectedVersion: v } }), P({ childId: cid })),
-};
+});
 
 async function adult(label: string): Promise<Adult> {
   await resetRateLimits(h);
@@ -584,7 +585,7 @@ describe("preview and accept (addressee only)", () => {
     expect(early.res.status).toBe(403);
     const anon = await api.preview(invCookie);
     expect(await code(anon)).toEqual([401, "unauthenticated"]);
-    expect(anon.headers.getSetCookie()).toEqual([]);
+    expect(anon.headers.getSetCookie().length).toBe(0);
     expect((await verifyFromMail(h, email)).status).toBe(302);
     const { res, cookie } = await signIn(h, email, GOOD_PASSWORD);
     expect(res.status).toBe(200);
@@ -592,21 +593,29 @@ describe("preview and accept (addressee only)", () => {
     expect((await api.accept(`${cookie}; ${invCookie}`)).status).toBe(201);
   });
 
-  it("a session whose adult became unverified: 403 email_unverified and the cookie is KEPT (nothing written)", async () => {
+  // Phase 3B.3 (intentional adaptation): a verification change now also DELETES the adult's
+  // sessions (security-epoch trigger), so the old session is unauthenticated (401) rather
+  // than 403 email_unverified, and it is NOT revived when the address is verified again.
+  it("a session whose adult became unverified: 401 (session revoked) and the cookie is KEPT (nothing written)", async () => {
     const care = await adult("inv.care.unverified");
     const inv = await invite(ownerA, hidA, care.email, []);
-    const cookie = `${care.cookie}; ${await handoffCookie(inv.token)}`;
+    const handoff = await handoffCookie(inv.token);
+    const cookie = `${care.cookie}; ${handoff}`;
     await fx("update auth_user set email_verified = false where id = $1", [care.actor.userId]); // PRIVILEGED FIXTURE
     try {
       const r = await api.preview(cookie);
-      expect(await code(r)).toEqual([403, "email_unverified"]);
+      expect(await code(r)).toEqual([401, "unauthenticated"]);
       expect(r.headers.getSetCookie().join()).not.toMatch(/teka3b\.invitation=;/);
-      expect(await code(await api.accept(cookie))).toEqual([403, "email_unverified"]);
+      expect(await code(await api.accept(cookie))).toEqual([401, "unauthenticated"]);
       expect(await fx("select id from household_membership where user_id = $1", [care.actor.userId])).toEqual([]);
     } finally {
       await fx("update auth_user set email_verified = true where id = $1", [care.actor.userId]);
     }
-    expect((await api.accept(cookie)).status).toBe(201); // positive control once verified again
+    expect(await code(await api.accept(cookie))).toEqual([401, "unauthenticated"]); // flip-back: the old session stays revoked
+    await resetRateLimits(h);
+    const fresh = await signIn(h, care.email, GOOD_PASSWORD);
+    expect(fresh.res.status).toBe(200);
+    expect((await api.accept(`${fresh.cookie}; ${handoff}`)).status).toBe(201); // positive control: a new sign-in once verified again
   });
 
   it("preview/accept attempts are rate limited per adult (429 Retry-After)", async () => {

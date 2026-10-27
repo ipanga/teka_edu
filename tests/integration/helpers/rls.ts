@@ -22,13 +22,38 @@ export async function rawAdult(app: Queryable, email: string, opts: { sessionTtl
   return { userId, sessionId };
 }
 
-export async function rawSession(app: Queryable, userId: string, ttl = "1 hour"): Promise<string> {
-  const s = await app.query<{ id: string }>("insert into auth_session (token, user_id, expires_at) values ($1, $2, now() + $3::interval) returning id", [
-    randomBytes(24).toString("base64url"),
-    userId,
-    ttl,
-  ]);
-  return s.rows[0]!.id;
+/**
+ * Phase 3B.3: a session row carries its assurance (NOT NULL, no default) and must present
+ * the adult's CURRENT security epoch (BEFORE INSERT trigger, migration 0008); the
+ * credential version is stamped by the trigger. A parent password session by default.
+ */
+export async function rawSession(
+  app: Queryable,
+  userId: string,
+  ttl = "1 hour",
+  opts: { assurance?: "password" | "password_totp"; lifetime?: "parent_sliding" | "staff_absolute" } = {},
+): Promise<string> {
+  // Databases at an older migration (upgrade tests: 0002, 0004, 0006) have no security
+  // state and no assurance columns yet: the session is then inserted exactly as before.
+  const modern = (await app.query<{ t: string | null }>("select to_regclass('public.auth_security_state')::text as t")).rows[0]?.t;
+  if (!modern) {
+    const legacy = await app.query<{ id: string }>("insert into auth_session (token, user_id, expires_at) values ($1, $2, now() + $3::interval) returning id", [
+      randomBytes(24).toString("base64url"),
+      userId,
+      ttl,
+    ]);
+    return legacy.rows[0]!.id;
+  }
+  const s = await app.query<{ id: string }>(
+    `insert into auth_session (token, user_id, expires_at, teka_assurance, teka_lifetime, teka_authenticated_at, teka_last_activity_at, teka_credential_version, teka_proof_security_epoch)
+     select $1, $2, now() + $3::interval, $4, $5, statement_timestamp(), statement_timestamp(), st.credential_version, st.security_epoch
+     from auth_security_state st where st.user_id = $2
+     returning id`,
+    [randomBytes(24).toString("base64url"), userId, ttl, opts.assurance ?? "password", opts.lifetime ?? "parent_sliding"],
+  );
+  const id = s.rows[0]?.id;
+  if (!id) throw new Error("no security state for this adult");
+  return id;
 }
 
 /** The same three transaction-local settings src/server/db/context.ts installs. */

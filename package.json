@@ -16,17 +16,21 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint --max-warnings=0 .",
     "test:unit": "vitest run --project unit",
-    "test:integration": "vitest run --project integration",
+    "test:integration": "tsx scripts/test/run-redacted.ts",
     "test:e2e": "tsx scripts/e2e/run.ts",
+    "test:privacy-gate": "tsx scripts/e2e/privacy-gate.ts",
+    "test:privacy-gate:integration": "tsx scripts/test/integration-privacy-gate.ts",
     "db:bootstrap": "tsx scripts/db/bootstrap.ts",
     "db:migrate": "tsx scripts/db/migrate.ts",
     "db:generate": "drizzle-kit generate",
     "operator:provision-staff": "tsx scripts/operator/provision-staff.ts",
+    "operator:authorize-mfa-replacement": "tsx scripts/operator/authorize-mfa-replacement.ts",
     "audit:prod": "npm audit --omit=dev",
     "audit:all": "npm audit"
   },
   "dependencies": {
     "@better-auth/drizzle-adapter": "1.7.13",
+    "@better-auth/utils": "0.5.1",
     "better-auth": "1.7.13",
     "drizzle-orm": "0.45.4",
     "next": "16.4.3",
@@ -34,6 +38,7 @@
     "pg": "8.23.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "uqr": "0.1.3",
     "zod": "4.6.7"
   },
   "devDependencies": {

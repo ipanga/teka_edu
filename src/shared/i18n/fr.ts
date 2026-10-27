@@ -13,8 +13,8 @@ const MESSAGES: Partial<Record<ProblemCode, string>> = {
   invalid_credentials: "Adresse ou mot de passe incorrect. Vérifiez la saisie ou réinitialisez votre mot de passe.",
   email_unverified: "Confirmez d’abord votre adresse e-mail. Nous pouvons renvoyer le lien.",
   account_suspended: "Ce compte est suspendu. Les données de votre foyer sont conservées.",
-  staff_access_disabled:
-    "Ce compte a un rôle d’administration. La vérification en deux étapes n’est pas encore disponible : l’accès est désactivé pour le moment.",
+  mfa_required: "Ce compte doit se connecter avec la vérification en deux étapes. Reconnectez-vous avec votre mot de passe puis un code.",
+  staff_access_disabled: "Ce compte doit se connecter avec la vérification en deux étapes. Reconnectez-vous avec votre mot de passe puis un code.",
   rate_limited: "Trop de tentatives. Pour protéger le compte, patientez un moment avant de réessayer.",
   reset_token_invalid: "Ce lien de réinitialisation n’est plus valable. Demandez-en un nouveau.",
   initial_household_exists: "Votre foyer existe déjà.",
@@ -46,7 +46,26 @@ const MESSAGES: Partial<Record<ProblemCode, string>> = {
   last_owner: "Le propriétaire du foyer ne peut pas être retiré, ni quitter le foyer.",
   not_caregiver: "Les accès se règlent seulement pour un aidant ; le propriétaire voit déjà tous les profils.",
   member_not_active: "Cette personne ne fait plus partie du foyer. Rechargez la page.",
+  // Phase 3B.3: account settings, recent authentication and the second factor.
+  session_expired: "Votre session a expiré. Reconnectez-vous pour continuer.",
+  account_deletion_requested: "Une suppression de ce compte est en cours : l’accès est fermé.",
+  step_up_required: "Pour cette action, confirmez d’abord votre identité.",
+  step_up_failed: "Mot de passe ou code incorrect. Rien n’a été modifié.",
+  current_password_invalid: "Le mot de passe actuel est incorrect. Rien n’a été modifié.",
+  password_change_conflict: "Votre compte a changé pendant l’opération, dans un autre onglet ou sur un autre appareil. Rien n’a été modifié : rechargez la page puis réessayez.",
+  mfa_challenge_invalid: "Cette vérification n’est plus valable : elle a expiré, a déjà servi ou a été remplacée. Reconnectez-vous avec votre mot de passe.",
+  mfa_code_invalid: "Code incorrect, expiré ou déjà utilisé. Attendez le code suivant de votre application, puis réessayez.",
+  mfa_locked: "Trop de codes incorrects : la vérification en deux étapes de ce compte est bloquée pendant 15 minutes.",
+  mfa_enrollment_restart_limit: "Le nombre maximal de nouvelles clés est atteint pour cette demande. Reconnectez-vous pour recommencer.",
+  mfa_not_enrolled: "La vérification en deux étapes n’est pas activée pour ce compte.",
+  mfa_replacement_requires_authorization:
+    "Le remplacement de la vérification en deux étapes de ce compte doit d’abord être autorisé par l’équipe Teka, après vérification de votre identité.",
+  staff_functions_unavailable: "Les fonctions d’administration ne sont pas encore disponibles.",
+  unknown_outcome: "La réponse n’a pas pu être confirmée : l’opération a peut-être abouti.",
 };
+
+/** Answer lost or unreadable after a request that may have changed something. */
+export const UNKNOWN_OUTCOME = "La réponse n’est pas arrivée ou n’a pas pu être lue : l’opération a peut-être abouti, ou pas.";
 
 /** Version conflicts on household members (not child profiles). */
 export const MEMBER_VERSION_CONFLICT =

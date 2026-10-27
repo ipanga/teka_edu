@@ -12,8 +12,8 @@ export function GET(req: Request): Promise<Response> {
       email: actor.email,
       emailVerified: true,
       status: "active",
-      globalRoles: [],
-      session: { mfa: false, expiresAt: actor.sessionExpiresAt.toISOString() },
+      globalRoles: actor.staffRoles,
+      session: { mfa: actor.assurance === "password_totp", expiresAt: actor.sessionExpiresAt.toISOString() },
       memberships: actor.memberships,
     };
     return Promise.resolve(json(200, body));

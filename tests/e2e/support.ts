@@ -2,6 +2,7 @@
  * E2E helpers: real Mailpit inbox (HTTP API on the compose network), disposable-database
  * maintenance (rate-limit windows only), and fictional test identities.
  */
+import { registerSecret } from "./support/secrets";
 import { expect, type APIRequestContext, type Page } from "@playwright/test";
 import pg from "pg";
 
@@ -74,6 +75,20 @@ export async function fixtureHoldLock(statement: string, params: unknown[]): Pro
   };
 }
 
+/** PRIVILEGED E2E FIXTURE: one superuser transaction on the disposable database (committed). */
+export async function fixtureTransaction<T>(run: (q: (text: string, params?: unknown[]) => Promise<pg.QueryResult>) => Promise<T>): Promise<T> {
+  const c = new pg.Client({ connectionString: fixtureUrl() });
+  await c.connect();
+  try {
+    await c.query("begin");
+    const out = await run((text, params = []) => c.query(text, params));
+    await c.query("commit");
+    return out;
+  } finally {
+    await c.end();
+  }
+}
+
 /** PRIVILEGED E2E FIXTURE: an active caregiver membership + grants (pre-3B.2). */
 export async function fixtureCaregiverGrant(email: string, householdId: string, grants: { childId: string; permission: "read" | "record" }[]): Promise<void> {
   const [u] = await fixtureQuery<{ id: string }>("select id from auth_user where email = $1", [email]);
@@ -110,12 +125,29 @@ export async function linkFromInbox(request: APIRequestContext, to: string, subj
         if (!msg) return null;
         const full = (await (await request.get(`${MAILPIT}/api/v1/message/${msg.ID}`)).json()) as { Text: string };
         found = full.Text.match(new RegExp(`${BASE.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}/api/v1/auth/[^\\s]+`))?.[0] ?? null;
-        return found;
+        if (found) registerMailLink(found);
+        return found !== null;
       },
       { timeout: 20_000, intervals: [250, 500, 1000] },
     )
-    .not.toBeNull();
+    .toBe(true);
   return found!;
+}
+
+/**
+ * A mailed link and its bearer parts (token query value, fragment value), registered with
+ * the private registry BEFORE any navigation or assertion can expose them.
+ */
+export function registerMailLink(link: string): void {
+  registerSecret(link);
+  const u = new URL(link);
+  for (const [k, v] of u.searchParams) if (/token|jeton/i.test(k) && v.length >= 6) registerSecret(v);
+  const path = /\/(?:reset-password|verify-email)\/([^/?#]{6,})/.exec(u.pathname)?.[1];
+  if (path) registerSecret(path);
+  const frag = u.hash.replace(/^#/, "");
+  if (frag.length >= 6) registerSecret(frag);
+  const eq = frag.indexOf("=");
+  if (eq >= 0 && frag.length - eq - 1 >= 6) registerSecret(frag.slice(eq + 1));
 }
 
 /**
@@ -138,6 +170,8 @@ export async function invitationMail(request: APIRequestContext, to: string, aft
         const full = (await (await request.get(`${MAILPIT}/api/v1/message/${msg.ID}`)).json()) as { Text: string; HTML: string; Subject: string };
         const link = pattern.exec(full.Text)?.[0];
         if (!link) return false;
+        // Registered BEFORE the caller can navigate to it or assert anything (B3-E2E).
+        registerMailLink(link);
         found = { link, text: full.Text, html: full.HTML, subject: full.Subject };
         return true;
       },

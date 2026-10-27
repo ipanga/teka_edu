@@ -51,6 +51,20 @@ export const PROBLEM_CODES = [
   "rate_limited",
   "payload_too_large",
   "internal_error",
+  // Phase 3B.3: account settings, recent authentication and staff MFA.
+  "session_expired",
+  "staff_functions_unavailable",
+  "step_up_required",
+  "step_up_failed",
+  "current_password_invalid",
+  "password_change_conflict",
+  "mfa_challenge_invalid",
+  "mfa_code_invalid",
+  "mfa_locked",
+  "mfa_replacement_requires_authorization",
+  "mfa_enrollment_restart_limit",
+  "mfa_not_enrolled",
+  "unknown_outcome",
 ] as const;
 
 export type ProblemCode = (typeof PROBLEM_CODES)[number];

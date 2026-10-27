@@ -70,7 +70,7 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
     // its own request-context transaction.
     const r = await resolveIdentity(getAuth(), getDb(), request.headers, { refresh: true });
     setCookies = r.setCookies;
-    if (r.resolution.kind === "denied" && r.resolution.code === "unauthenticated") {
+    if (r.resolution.kind === "denied" && (r.resolution.code === "unauthenticated" || r.resolution.code === "session_expired")) {
       const res = NextResponse.redirect(new URL("/connexion?etat=connexion-requise", env.appOrigin), 303);
       for (const c of setCookies) res.headers.append("Set-Cookie", c);
       res.headers.set("Cache-Control", "no-store");

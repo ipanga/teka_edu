@@ -62,18 +62,26 @@ async function newUser(client: pg.Client, email: string): Promise<string> {
 describe("migrations", () => {
   it("apply on a clean database and are a no-op when re-run", async () => {
     const applied = await owner.query<{ n: number }>("select count(*)::int as n from drizzle.__drizzle_migrations");
-    // 0000-0002 (Phase 3A), 0003-0004 (3B.1), 0005-0006 (3B.2).
-    expect(applied.rows[0]!.n).toBe(7);
+    // 0000-0002 (Phase 3A), 0003-0004 (3B.1), 0005-0006 (3B.2), 0007-0008 (3B.3).
+    expect(applied.rows[0]!.n).toBe(9);
     const again = await runMigrations(t.migratorUrl);
-    expect(again).toEqual({ applied: 0, total: 7 });
+    expect(again).toEqual({ applied: 0, total: 9 });
     const tables = await owner.query<{ tablename: string; tableowner: string }>("select tablename, tableowner from pg_tables where schemaname = 'public' order by 1");
     expect(tables.rows.map((r) => r.tablename)).toEqual([
       "academic_year",
       "audit_event",
       "auth_account",
       "auth_email_verification_use",
+      "auth_mfa_challenge",
+      "auth_mfa_operator_authorization",
+      "auth_mfa_pending_factor",
+      "auth_mfa_state",
       "auth_rate_limit",
+      "auth_security_state",
       "auth_session",
+      "auth_session_permit",
+      "auth_step_up",
+      "auth_two_factor",
       "auth_user",
       "auth_verification",
       "child_enrollment",

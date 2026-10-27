@@ -154,21 +154,37 @@ describe("8. missing, malformed, stale or expired context fails closed", () => {
     expect(out).toEqual({ before: a.ids.userId, after: null, seen: 0 });
   });
 
-  it("an adult suspended, unverified or given a staff grant meanwhile is refused (and accepted again when restored)", async () => {
+  // Phase 3B.3 (intentional adaptation): the same refusals, plus the flip-back rule: a
+  // status, verification or grant change now also DELETES the adult's sessions, so the
+  // restored adult is accepted again only with a NEW session (the old one never revives).
+  // teka_ctx_user()'s own state checks are still proven on session rows created while the
+  // state is bad (labelled direct inserts, as the library would create them).
+  it("an adult suspended, unverified or given a staff grant meanwhile is refused; restored, only a NEW session is accepted", async () => {
     const c = await ownerWithHousehold(app, "ctx.state", "Foyer C");
     expect(await inTx(app, c.ids, () => ctxUser(app))).toBe(c.ids.userId);
     await migrator.query("update auth_user set status = 'suspended' where id = $1", [c.ids.userId]);
     expect(await inTx(app, c.ids, () => ctxUser(app))).toBeNull();
     expect(await visibleHouseholds(c.ids)).toEqual([]);
+    const whileSuspended = { userId: c.ids.userId, sessionId: await rawSession(app, c.ids.userId) };
+    expect(await inTx(app, whileSuspended, () => ctxUser(app))).toBeNull(); // status check itself
     await migrator.query("update auth_user set status = 'active' where id = $1", [c.ids.userId]);
-    expect((await visibleHouseholds(c.ids)).map((r) => r.id)).toEqual([c.hid]);
+    expect(await inTx(app, c.ids, () => ctxUser(app))).toBeNull(); // flip-back: never revived
+    expect(await inTx(app, whileSuspended, () => ctxUser(app))).toBeNull(); // deleted by the reactivation too
+    const fresh = { userId: c.ids.userId, sessionId: await rawSession(app, c.ids.userId) };
+    expect((await visibleHouseholds(fresh)).map((r) => r.id)).toEqual([c.hid]);
     await app.query("update auth_user set email_verified = false where id = $1", [c.ids.userId]);
-    expect(await inTx(app, c.ids, () => ctxUser(app))).toBeNull();
+    expect(await inTx(app, fresh, () => ctxUser(app))).toBeNull();
+    const whileUnverified = { userId: c.ids.userId, sessionId: await rawSession(app, c.ids.userId) };
+    expect(await inTx(app, whileUnverified, () => ctxUser(app))).toBeNull(); // verification check itself
     await app.query("update auth_user set email_verified = true where id = $1", [c.ids.userId]);
-    expect(await inTx(app, c.ids, () => ctxUser(app))).toBe(c.ids.userId);
+    expect(await inTx(app, fresh, () => ctxUser(app))).toBeNull();
+    const again = { userId: c.ids.userId, sessionId: await rawSession(app, c.ids.userId) };
+    expect(await inTx(app, again, () => ctxUser(app))).toBe(c.ids.userId);
     await migrator.query("insert into staff_role_grant (user_id, role, granted_by_operator, reason) values ($1, 'superadmin', 'test', 'context staff rule')", [c.ids.userId]);
-    expect(await inTx(app, c.ids, () => ctxUser(app))).toBeNull();
-    expect(await visibleHouseholds(c.ids)).toEqual([]);
+    expect(await inTx(app, again, () => ctxUser(app))).toBeNull();
+    expect(await visibleHouseholds(again)).toEqual([]);
+    const passwordOnly = { userId: c.ids.userId, sessionId: await rawSession(app, c.ids.userId) };
+    expect(await inTx(app, passwordOnly, () => ctxUser(app))).toBeNull(); // assurance rule itself
   });
 
   it("the server setter refuses a malformed identity before any SQL", async () => {

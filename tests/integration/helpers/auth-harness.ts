@@ -1,21 +1,37 @@
 /**
  * Integration harness: the real Better Auth instance (pinned 1.7.13) and the real Teka
  * HTTP wrapper on a disposable PostgreSQL database. Requests are WHATWG Request objects
- * handed to the same handler the Next route uses (no network hop in this layer; the
+ * handed to the same handlers the Next routes use (no network hop in this layer; the
  * Playwright suite covers real HTTP).
+ *
+ * Phase 3B.3: native auth requests run through the real request-transaction wrapper
+ * (handleAuthRequest with an AuthBase), and /api/v1/mfa/* and /api/v1/account/* through
+ * the SAME handler definitions as the route files (mfaHandlers, accountHandlers). `db` can
+ * be a pool of max 1 connection (capacity tests); `testHooks` are the labelled test-only
+ * synchronisation points of the race tests.
+ *
+ * Privacy (B3-PRIVACY-ADAPTED-SPECS): every response of `call` and every cookie parsed by
+ * `cookieJar` is registered (helpers/secrets.ts) before the test can assert on it, and so
+ * is every e-mailed link of the recording mailer.
  *
  * E-mail: a RECORDING mailer is used here so tests can read links deterministically.
  * It is labelled as such; the E2E suite uses the real local Mailpit inbox.
  */
+import { accountHandlers } from "@/server/account/routes";
 import { createAuth, type TekaAuth } from "@/server/auth/auth";
 import { handleAuthRequest } from "@/server/auth/http";
-import type { Mailer } from "@/server/auth/mailer";
+import type { Mailer, SecurityNoticeKind } from "@/server/auth/mailer";
+import type { AuthTestHooks } from "@/server/auth/scope";
+import type { AuthBase } from "@/server/auth/transaction";
 import type { Db } from "@/server/db/client";
+import { problem } from "@/server/http/problem";
+import { mfaHandlers } from "@/server/mfa/routes";
+import { registerLink, registerResponseSecrets, registerSetCookies } from "./secrets";
 import { requireEnv, type TestDb } from "./test-db";
 
 export const ORIGIN = "http://localhost:3000";
 
-export type SentMail = { kind: "verification" | "reset" | "changed" | "invitation"; to: string; url?: string };
+export type SentMail = { kind: "verification" | "reset" | "changed" | "invitation" | "notice"; to: string; url?: string; notice?: SecurityNoticeKind };
 
 export function recordingMailer(): Mailer & { sent: SentMail[]; last(kind: SentMail["kind"], to: string): SentMail | undefined } {
   const sent: SentMail[] = [];
@@ -25,10 +41,12 @@ export function recordingMailer(): Mailer & { sent: SentMail[]; last(kind: SentM
       return [...sent].reverse().find((m) => m.kind === kind && m.to === to);
     },
     sendVerification: (to, url) => {
+      registerLink(url);
       sent.push({ kind: "verification", to, url });
       return Promise.resolve();
     },
     sendPasswordReset: (to, url) => {
+      registerLink(url);
       sent.push({ kind: "reset", to, url });
       return Promise.resolve();
     },
@@ -37,7 +55,12 @@ export function recordingMailer(): Mailer & { sent: SentMail[]; last(kind: SentM
       return Promise.resolve();
     },
     sendInvitation: (to, url) => {
+      registerLink(url);
       sent.push({ kind: "invitation", to, url });
+      return Promise.resolve();
+    },
+    sendSecurityNotice: (to, notice) => {
+      sent.push({ kind: "notice", to, notice });
       return Promise.resolve();
     },
   };
@@ -45,32 +68,63 @@ export function recordingMailer(): Mailer & { sent: SentMail[]; last(kind: SentM
 
 export type Harness = {
   db: Db;
+  /** Process-wide-like instance (no request scope): session reads only. */
   auth: TekaAuth;
+  base: AuthBase;
   mailer: ReturnType<typeof recordingMailer>;
-  /** Calls the restricted auth HTTP surface. */
+  /** Calls the restricted auth HTTP surface, the MFA routes or the account routes. */
   call: (method: string, path: string, opts?: { body?: unknown; cookie?: string; headers?: Record<string, string>; rawBody?: string }) => Promise<Response>;
 };
 
-export function createHarness(t: TestDb): Harness {
+export function createHarness(t: TestDb, opts: { db?: Db; testHooks?: AuthTestHooks } = {}): Harness {
   const mailer = recordingMailer();
-  const auth = createAuth({ db: t.handle.db, mailer, appOrigin: ORIGIN, secret: requireEnv("BETTER_AUTH_SECRET"), secureCookies: false });
-  const call: Harness["call"] = async (method, path, opts = {}) => {
-    const headers = new Headers(opts.headers ?? {});
-    if (method !== "GET" && !headers.has("origin") && !("origin" in (opts.headers ?? {}))) headers.set("origin", ORIGIN);
-    if ((opts.body !== undefined || opts.rawBody !== undefined) && !headers.has("content-type")) headers.set("content-type", "application/json");
-    if (opts.cookie) headers.set("cookie", opts.cookie);
-    const req = new Request(ORIGIN + path, {
-      method,
-      headers,
-      body: opts.rawBody ?? (opts.body !== undefined ? JSON.stringify(opts.body) : undefined),
-    });
-    return handleAuthRequest(req, { auth, db: t.handle.db, appOrigin: ORIGIN });
+  const db = opts.db ?? t.handle.db;
+  const secret = requireEnv("BETTER_AUTH_SECRET");
+  const base: AuthBase = { db, mailer, appOrigin: ORIGIN, secret, secureCookies: false, testHooks: opts.testHooks };
+  const auth = createAuth({ db, mailer, appOrigin: ORIGIN, secret, secureCookies: false, scope: null });
+  const mfa = mfaHandlers(base);
+  const account = accountHandlers({ base, auth });
+  // Every response is registered (cookies, secret JSON fields) BEFORE a test sees it.
+  const call: Harness["call"] = async (method, path, o = {}) => registerResponseSecrets(await dispatch(method, path, o));
+  const dispatch: Harness["call"] = async (method, path, o = {}) => {
+    const headers = new Headers(o.headers ?? {});
+    if (method !== "GET" && !headers.has("origin") && !("origin" in (o.headers ?? {}))) headers.set("origin", ORIGIN);
+    if ((o.body !== undefined || o.rawBody !== undefined) && !headers.has("content-type")) headers.set("content-type", "application/json");
+    if (o.cookie) headers.set("cookie", o.cookie);
+    const req = new Request(ORIGIN + path, { method, headers, body: o.rawBody ?? (o.body !== undefined ? JSON.stringify(o.body) : undefined) });
+    const p = new URL(req.url).pathname;
+    if (p.startsWith("/api/v1/auth/")) return handleAuthRequest(req, { base });
+    if (p.startsWith("/api/v1/mfa/")) {
+      if (method !== "POST") return problem(405, "method_not_allowed");
+      const route = p.slice("/api/v1/mfa/".length);
+      const map: Record<string, (r: Request) => Promise<Response>> = {
+        state: mfa.state,
+        totp: mfa.totp,
+        recovery: mfa.recovery,
+        "replacement/start": mfa.replacementStart,
+        "enrollment/start": mfa.enrollmentStart,
+        "enrollment/verify": mfa.enrollmentVerify,
+        cancel: mfa.cancel,
+      };
+      return map[route] ? map[route](req) : problem(404, "not_found");
+    }
+    if (p === "/api/v1/account") return method === "GET" ? account.getAccount(req) : method === "PATCH" ? account.patchAccount(req) : problem(405, "method_not_allowed");
+    if (p === "/api/v1/account/security" && method === "GET") return account.getSecurity(req);
+    if (p === "/api/v1/account/step-up" && method === "POST") return account.stepUp(req);
+    if (p === "/api/v1/account/sessions" && method === "GET") return account.listSessions(req);
+    if (p === "/api/v1/account/sessions/revoke-others" && method === "POST") return account.revokeOthers(req);
+    if (p === "/api/v1/account/sessions/revoke-all" && method === "POST") return account.revokeAll(req);
+    if (p === "/api/v1/account/mfa/recovery-codes" && method === "POST") return account.recoveryCodes(req);
+    const m = /^\/api\/v1\/account\/sessions\/([^/]+)$/.exec(p);
+    if (m && method === "DELETE") return account.revokeSession(req, m[1]!);
+    return problem(404, "not_found");
   };
-  return { db: t.handle.db, auth, mailer, call };
+  return { db, auth, base, mailer, call };
 }
 
 /** Extracts "name=value" pairs from Set-Cookie headers, for the next request's Cookie. */
 export function cookieJar(res: Response, previous = ""): string {
+  registerSetCookies(res.headers.getSetCookie());
   const map = new Map<string, string>();
   for (const part of previous.split(/;\s*/).filter(Boolean)) {
     const [k, ...v] = part.split("=");

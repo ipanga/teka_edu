@@ -85,6 +85,28 @@ export async function loadFamilyContext<T = null>(
   return { actor, households: data.households, household: data.pick.household, aligned: data.pick.aligned, data: data.d };
 }
 
+/**
+ * The account page (Phase 3B.3): the same actor and display rule as loadFamilyContext, but
+ * an adult WITHOUT any household (a parent before onboarding, staff without a family) is
+ * served too, with no household in the shell - never redirected to household creation. A
+ * hint that names no current household is still a 404 when the adult has households.
+ */
+export async function loadAccountShell(searchParams: Record<string, string | string[] | undefined>): Promise<{ actor: Actor; households: HouseholdView[]; household: HouseholdView | null }> {
+  const cookie = (await cookies()).get(DISPLAY_HOUSEHOLD_COOKIE)?.value ?? null;
+  const rawHint = normalizeHint(searchParams[DISPLAY_PARAM]);
+  const { actor, data } = await withPageContext(async (a, tx) => {
+    let households = await listMyHouseholds(tx, a);
+    let base = pickBaseHousehold(households, rawHint, cookie);
+    if (base.kind === "missing") {
+      households = await listMyHouseholds(tx, a);
+      base = pickBaseHousehold(households, rawHint, cookie);
+    }
+    return { households, base };
+  });
+  if (data.base.kind === "missing") notFound();
+  return { actor, households: data.households, household: data.base.kind === "ok" ? data.base.household : null };
+}
+
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 /** Same normalisation as the proxy: absent -> null, malformed or repeated -> "invalid". */

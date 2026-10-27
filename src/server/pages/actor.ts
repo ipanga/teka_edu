@@ -21,7 +21,8 @@ export async function getPageResolution(): Promise<IdentityResolution> {
 
 function redirectFor(code: string): never {
   if (code === "unauthenticated") redirect("/connexion?etat=connexion-requise");
-  if (code === "staff_access_disabled") redirect("/connexion?etat=acces-personnel");
+  if (code === "session_expired") redirect("/connexion?etat=session-expiree");
+  if (code === "staff_access_disabled" || code === "mfa_required") redirect("/connexion?etat=acces-personnel");
   if (code === "email_unverified") redirect("/connexion?etat=non-verifie");
   redirect("/connexion?etat=suspendu");
 }

@@ -50,6 +50,16 @@ function folderWith(count: number, broken?: string): string {
 }
 
 const BROKEN = "CREATE TABLE public.teka_should_not_exist (id int);\n--> statement-breakpoint\nSELECT 1 / 0;";
+/** The identity facts of an ordinary parent password session (Phase 3B.3 Identity shape). */
+const parentSession = {
+  email: "",
+  sessionExpiresAt: new Date(),
+  assurance: "password" as const,
+  lifetime: "parent_sliding" as const,
+  authenticatedAt: new Date(),
+  staffRoles: [],
+  mfaEnrolled: false,
+};
 /** Every reviewed migration of the repository (0000-0006 in Phase 3B.2). */
 const ALL = journal.entries.length;
 
@@ -58,17 +68,19 @@ afterAll(() => {
 });
 
 describe("the reviewed journal", () => {
-  it("keeps the Phase 3A and 3B.1 entries unchanged and appends 0005 and 0006", () => {
+  it("keeps the Phase 3A, 3B.1 and 3B.2 entries unchanged and appends 0007 and 0008", () => {
     expect(journal.entries.map((e) => [e.idx, e.tag, e.when])).toEqual([
       [0, "0000_foundation_schema", 1792970591053],
       [1, "0001_security_invariants_and_grants", 1792970635058],
       [2, "0002_auth_id_defaults_and_insert_guard", 1792972863522],
       [3, "0003_children_enrollments_grants", 1792991970390],
       [4, "0004_rls_context_and_policies", 1792992008009],
-      [5, "0005_invitations_and_membership_links", journal.entries[5]!.when],
-      [6, "0006_invitation_rls_context_and_grants", journal.entries[6]!.when],
+      [5, "0005_invitations_and_membership_links", 1793011066410],
+      [6, "0006_invitation_rls_context_and_grants", 1793011089296],
+      [7, "0007_account_and_staff_mfa", journal.entries[7]!.when],
+      [8, "0008_mfa_invariants_and_grants", journal.entries[8]!.when],
     ]);
-    expect(ALL).toBe(7);
+    expect(ALL).toBe(9);
     for (let i = 1; i < ALL; i++) expect(journal.entries[i]!.when).toBeGreaterThan(journal.entries[i - 1]!.when);
   });
 });
@@ -127,9 +139,9 @@ describe("upgrade from a Phase 3A database (0002) holding data", () => {
     const handle = createDbHandle(t.appUrl, 2);
     try {
       const out = await withRequestContext(handle.db, owner, async (tx) => {
-        const hh = await listMyHouseholds(tx, { ...owner, email: "", sessionExpiresAt: new Date() });
-        const created = await createChild(tx, { ...owner, email: "", sessionExpiresAt: new Date() }, hid, { preferredName: "Ama", level: "PS", academicYear: "2026-2027", startDate: null }, crypto.randomUUID(), "req_upgrade");
-        const list = await listChildren(tx, { ...owner, email: "", sessionExpiresAt: new Date() }, hid);
+        const hh = await listMyHouseholds(tx, { ...owner, ...parentSession });
+        const created = await createChild(tx, { ...owner, ...parentSession }, hid, { preferredName: "Ama", level: "PS", academicYear: "2026-2027", startDate: null }, crypto.randomUUID(), "req_upgrade");
+        const list = await listChildren(tx, { ...owner, ...parentSession }, hid);
         return { hh: hh.map((h) => h.id), created: created.kind, names: list?.children.map((c) => c.preferredName) };
       });
       expect(out).toEqual({ hh: [hid], created: "ok", names: ["Ama"] });
@@ -224,7 +236,75 @@ describe("upgrade from a Phase 3B.1 database (0004) holding data", () => {
   });
 });
 
+describe("upgrade from a Phase 3B.2 database (0006) holding data and LIVE parent sessions", () => {
+  let t: TestDb;
+  let app: pg.Client;
+  let owner: Ids;
+  let hid: string;
+
+  beforeAll(async () => {
+    t = await createTestDb("upgrade3b2", { migrate: false });
+    expect(await runMigrations(t.migratorUrl, folderWith(7))).toEqual({ applied: 7, total: 7 });
+    app = new pg.Client({ connectionString: t.appUrl });
+    await app.connect();
+    owner = await rawAdult(app, fictional("p3b2.owner")); // a live 3B.2 session (no assurance columns yet)
+    hid = crypto.randomUUID();
+    await inTx(app, owner, async () => {
+      await app.query("insert into household (id, display_name, created_by_user_id) values ($1, 'Foyer 3B2', $2)", [hid, owner.userId]);
+      await app.query("insert into household_membership (household_id, user_id, role) values ($1, $2, 'owner')", [hid, owner.userId]);
+    });
+  });
+  afterAll(async () => {
+    await app?.end();
+    await t?.drop();
+  });
+
+  it("applies 0007 + 0008 on top, atomically, and is then a no-op", async () => {
+    expect(await runMigrations(t.migratorUrl)).toEqual({ applied: ALL - 7, total: ALL });
+    expect(await runMigrations(t.migratorUrl)).toEqual({ applied: 0, total: ALL });
+  });
+
+  it("back-fills a security state per adult and every live session as a parent password session (defaults then dropped); the session stays valid", async () => {
+    const fx = new pg.Client({ connectionString: t.fixtureUrl });
+    await fx.connect();
+    try {
+      expect((await fx.query("select credential_version::int as cv, security_epoch::int as ep from auth_security_state where user_id = $1", [owner.userId])).rows).toEqual([{ cv: 1, ep: 1 }]);
+      expect(
+        (await fx.query("select teka_assurance as a, teka_lifetime as l, teka_credential_version::int as cv, teka_proof_security_epoch::int as ep, teka_authenticated_at = created_at as at from auth_session where id = $1", [owner.sessionId])).rows,
+      ).toEqual([{ a: "password", l: "parent_sliding", cv: 1, ep: 1, at: true }]);
+      const defaults = await fx.query<{ c: string }>(
+        "select column_name as c from information_schema.columns where table_name = 'auth_session' and column_name like 'teka\\_%' and column_default is not null",
+      );
+      expect(defaults.rows).toEqual([]);
+    } finally {
+      await fx.end();
+    }
+    // The 3B.2 owner keeps working through the runtime role with the SAME session.
+    expect((await rows<{ id: string }>(app, owner, "select id from household")).map((r) => r.id)).toEqual([hid]);
+  });
+});
+
 describe("failed-migration atomicity", () => {
+  it("Phase 3B.2 database: a failure after 0007/0008 leaves the 0006 state, data and live sessions exactly as before", async () => {
+    const t = await createTestDb("atomic3b2", { migrate: false });
+    await runMigrations(t.migratorUrl, folderWith(7));
+    const app = new pg.Client({ connectionString: t.appUrl });
+    const c = new pg.Client({ connectionString: t.migratorUrl });
+    await Promise.all([app.connect(), c.connect()]);
+    try {
+      const o = await rawAdult(app, fictional("atomic3b2.owner"));
+      await expect(runMigrations(t.migratorUrl, folderWith(ALL, BROKEN))).rejects.toThrow();
+      expect((await c.query("select count(*)::int as n from drizzle.__drizzle_migrations")).rows[0]).toEqual({ n: 7 });
+      expect((await c.query("select to_regclass('public.auth_two_factor') as a, to_regclass('public.auth_security_state') as b, to_regclass('public.teka_should_not_exist') as x")).rows[0]).toEqual({ a: null, b: null, x: null });
+      expect((await c.query("select count(*)::int as n from information_schema.columns where table_name = 'auth_session' and column_name like 'teka\\_%'")).rows[0]).toEqual({ n: 0 });
+      // 3B.2 behaviour intact: the 0004 teka_ctx_user() still accepts the live session.
+      expect(await inTx(app, o, async () => (await app.query<{ u: string | null }>("select teka_ctx_user()::text as u")).rows[0]!.u)).toBe(o.userId);
+    } finally {
+      await Promise.all([app.end(), c.end()]);
+      await t.drop();
+    }
+  });
+
   it("clean database: a failure after 0000-0006 leaves NOTHING (no table, no migration record)", async () => {
     const t = await createTestDb("atomic", { migrate: false });
     const c = new pg.Client({ connectionString: t.migratorUrl });

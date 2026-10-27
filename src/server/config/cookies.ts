@@ -37,3 +37,13 @@ export const DISPLAY_HOUSEHOLD_MAX_AGE_SECONDS = 30 * 24 * 60 * 60;
 export const INVITATION_COOKIE = `${COOKIE_PREFIX}.invitation`;
 export const INVITATION_COOKIE_PATH = "/api/v1/invitations";
 export const INVITATION_COOKIE_MAX_AGE_SECONDS = 30 * 60;
+
+/**
+ * Limited MFA challenge (Phase 3B.3, note §3): an opaque 32-byte token whose SHA-256 is
+ * stored in auth_mfa_challenge. HttpOnly, SameSite=Strict, Secure on HTTPS, ONE path:
+ * the browser sends it only to /api/v1/mfa/*, which never reads the session cookie, and
+ * no other route reads it. It is not a session: no family, account, admin or native route
+ * accepts it, and teka_ctx_user() cannot see it. Max-Age = the challenge's remaining TTL.
+ */
+export const MFA_COOKIE = `${COOKIE_PREFIX}.mfa`;
+export const MFA_COOKIE_PATH = "/api/v1/mfa";

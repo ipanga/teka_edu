@@ -24,12 +24,26 @@ export const resetPasswordBody = z.strictObject({
   token: z.string().min(8).max(256).regex(/^[A-Za-z0-9_-]+$/),
 });
 export const emptyBody = z.strictObject({});
+/**
+ * Phase 3B.3 wrapped native change-password. revokeOtherSessions is NOT accepted from the
+ * client (forced true by the server); any other field is 422 unknown_field.
+ */
+export const changePasswordBody = z.strictObject({ currentPassword: passwordField, newPassword: passwordField });
 
 export type SignUpBody = z.infer<typeof signUpBody>;
 export type SignInBody = z.infer<typeof signInBody>;
 
 /** Minimal JSON responses of the auth surface: never tokens, hashes or user rows. */
 export type AuthAccepted = { status: "accepted" };
-export type AuthSignedIn = { status: "signed_in" };
+/**
+ * Sign-in outcomes. "mfa_required" / "mfa_enrollment_required" come with the limited
+ * teka3b.mfa challenge cookie only (Path=/api/v1/mfa): NO session exists yet.
+ */
+export type AuthSignedIn = { status: "signed_in" } | { status: "mfa_required" } | { status: "mfa_enrollment_required" };
 export type AuthSignedOut = { status: "signed_out" };
 export type AuthPasswordReset = { status: "password_reset" };
+export type AuthPasswordChanged = { status: "password_changed" };
+
+/** Success shapes the browser dereferences (anything else is unusable, never a success). */
+export const signInResponse: z.ZodType<AuthSignedIn> = z.object({ status: z.enum(["signed_in", "mfa_required", "mfa_enrollment_required"]) });
+export const passwordChangedResponse: z.ZodType<AuthPasswordChanged> = z.object({ status: z.literal("password_changed") });

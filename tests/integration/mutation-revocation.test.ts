@@ -37,6 +37,7 @@ import type { Actor } from "@/server/actor/actor";
 import { resetEnvCacheForTests } from "@/server/config/env";
 import { auditEvent, childEnrollment, childProfile, idempotencyRecord } from "@/server/db/schema";
 import { createHarness, ORIGIN, uniqueEmail, type Harness } from "./helpers/auth-harness";
+import { registeredApi } from "./helpers/secrets";
 import { resetRateLimits, verifiedAdult } from "./helpers/flows";
 import { fixtureExec } from "./helpers/scenario";
 import { createTestDb, type TestDb } from "./helpers/test-db";
@@ -57,7 +58,7 @@ function req(method: string, path: string, cookie: string, payload?: unknown, he
 }
 const json = async <T = Record<string, unknown>>(r: Response) => (await r.json()) as T;
 
-const api = {
+const api = registeredApi({
   create: (o: Owner, name: string, key = randomUUID()) =>
     hhChildrenRoute.POST(req("POST", `/api/v1/households/${o.hid}/children`, o.cookie, { preferredName: name, level: "PS", academicYear: "2026-2027" }, { "idempotency-key": key }), P({ householdId: o.hid })),
   get: (o: Owner, cid: string) => childRoute.GET(req("GET", `/api/v1/children/${cid}`, o.cookie), P({ childId: cid })),
@@ -65,7 +66,7 @@ const api = {
   enroll: (o: Owner, cid: string, b: unknown) => enrollRoute.POST(req("POST", `/api/v1/children/${cid}/enrollments`, o.cookie, b), P({ childId: cid })),
   archive: (o: Owner, cid: string, v: number) => archiveRoute.POST(req("POST", `/api/v1/children/${cid}/archive`, o.cookie, { expectedVersion: v }), P({ childId: cid })),
   restore: (o: Owner, cid: string, v: number) => restoreRoute.POST(req("POST", `/api/v1/children/${cid}/restore`, o.cookie, { expectedVersion: v }), P({ childId: cid })),
-};
+});
 
 /** A fresh verified owner with a household and one PS child, all through the real routes. */
 async function ownerWithChild(label: string): Promise<Owner & { cid: string }> {

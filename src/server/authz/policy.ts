@@ -7,9 +7,10 @@
 import type { Actor, ActorResolution, IdentityResolution } from "../actor/actor";
 
 /**
- * Staff (Superadmin, pedagogical administration, editorial owner) functions require a
- * second factor in the session, which does not exist in Phase 3A. This is a constant,
- * not configuration: no environment variable can enable staff areas without MFA.
+ * Staff (Superadmin, pedagogical administration, editorial owner) functions. Phase 3B.3
+ * delivers the staff MFA FOUNDATION only: a staff member can now hold a second-factor
+ * session (8 h absolute / 30 min idle), but no administrative or editorial function exists
+ * yet. This is a constant, not configuration: no environment variable can enable them.
  */
 export const STAFF_FUNCTIONS_AVAILABLE = false as const;
 
@@ -24,6 +25,7 @@ export type Decision =
         | "mfa_required"
         | "not_found"
         | "staff_access_disabled"
+        | "staff_functions_unavailable"
         | "email_unverified"
         | "account_suspended"
         | "account_deletion_requested"
@@ -38,17 +40,25 @@ const ALLOW: Decision = { allow: true };
 export type StaffArea = "admin" | "pedagogie";
 
 /**
- * Guard for /admin, /pedagogie and their reserved API roots. Anonymous: 401. Parents: 403
- * forbidden. Staff-role holders: 403 mfa_required (no MFA yet). Nobody is allowed in 3A,
- * and the Superadmin role would never imply the editorial-owner capability.
+ * Guard for /admin, /pedagogie and their reserved API roots. Anonymous or expired: 401.
+ * A staff-role holder without a second-factor session: 403 mfa_required. A staff member
+ * WITH a verified second-factor session whose role covers the area: 403
+ * staff_functions_unavailable (the MFA-verified safe state: STAFF_FUNCTIONS_AVAILABLE is
+ * false in Phase 3B). Any other adult (parents, a role that does not cover the area):
+ * 403 forbidden. Nobody is allowed, and the Superadmin role never implies the
+ * editorial-owner capability (roleCoversArea).
  */
-export function decideStaffArea(resolution: ActorResolution | IdentityResolution, _area: StaffArea): Decision {
+export function decideStaffArea(resolution: ActorResolution | IdentityResolution, area: StaffArea): Decision {
   if (resolution.kind === "denied") {
-    if (resolution.code === "unauthenticated") return { allow: false, status: 401, code: "unauthenticated" };
-    if (resolution.code === "staff_access_disabled") return { allow: false, status: 403, code: "mfa_required" };
+    if (resolution.code === "unauthenticated" || resolution.code === "session_expired") return { allow: false, status: 401, code: "unauthenticated" };
+    if (resolution.code === "staff_access_disabled" || resolution.code === "mfa_required") return { allow: false, status: 403, code: "mfa_required" };
     return { allow: false, status: 403, code: resolution.code };
   }
-  // An ordinary adult (no staff grant at all).
+  const roles = resolution.kind === "identity" ? resolution.identity.staffRoles : resolution.actor.staffRoles;
+  if (roles.some((r) => roleCoversArea(r, area))) {
+    // MFA-verified staff session; the functions themselves do not exist yet.
+    if (!STAFF_FUNCTIONS_AVAILABLE) return { allow: false, status: 403, code: "staff_functions_unavailable" };
+  }
   return { allow: false, status: 403, code: "forbidden" };
 }
 

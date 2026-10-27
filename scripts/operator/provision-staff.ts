@@ -35,7 +35,7 @@ async function main(): Promise<void> {
   });
   console.info(`[provision] ${JSON.stringify(outcome)}`);
   if (outcome.status === "dry_run") console.info("[provision] dry run: nothing changed. Add --execute --confirm <email> to apply.");
-  console.info("[provision] note: staff functions stay disabled until staff MFA exists; the grant is pending_mfa_enrollment.");
+  console.info("[provision] note: the adult must enrol a second factor at the next sign-in (the grant stays pending_mfa_enrollment; qualification is derived); staff functions stay unavailable in Phase 3B.");
 }
 
 main().catch((e: unknown) => {

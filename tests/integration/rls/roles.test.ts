@@ -172,6 +172,18 @@ describe("ownership, row-level security flags and privileges", () => {
     );
     expect(cols.rows.map((x) => x.c).sort()).toEqual(
       [
+        // Phase 3B.3 (migration 0008): the assurance-aware teka_ctx_user() reads the
+        // session's assurance/lifetime/times/credential version, the adult's current
+        // credential version and whether a VERIFIED factor exists (never a secret or code).
+        "auth_security_state.credential_version",
+        "auth_security_state.user_id",
+        "auth_session.teka_assurance",
+        "auth_session.teka_authenticated_at",
+        "auth_session.teka_credential_version",
+        "auth_session.teka_last_activity_at",
+        "auth_session.teka_lifetime",
+        "auth_two_factor.user_id",
+        "auth_two_factor.verified",
         "auth_session.expires_at",
         "auth_session.id",
         "auth_session.user_id",
@@ -219,6 +231,10 @@ describe("ownership, row-level security flags and privileges", () => {
       ["auth_account", "password"],
       ["auth_user", "name"],
       ["audit_event", "metadata"],
+      ["auth_two_factor", "secret"],
+      ["auth_two_factor", "backup_codes"],
+      ["auth_mfa_pending_factor", "secret_ciphertext"],
+      ["auth_mfa_challenge", "token_hash"],
     ]) {
       const s = await app.query<{ s: boolean }>("select has_column_privilege('teka_authz', $1, $2, 'SELECT') as s", [table, column]);
       expect([table, column, s.rows[0]!.s]).toEqual([table, column, false]);

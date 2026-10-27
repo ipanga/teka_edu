@@ -16,6 +16,53 @@ export type Mailer = {
    * intercepted address learns nothing about the family.
    */
   sendInvitation(to: string, url: string): Promise<void>;
+  /**
+   * Phase 3B.3 account-security notifications, sent only AFTER the change committed. They
+   * carry no link, code, key, token or device detail.
+   */
+  sendSecurityNotice(to: string, kind: SecurityNoticeKind): Promise<void>;
+};
+
+export const SECURITY_NOTICE_KINDS = [
+  "sessions_revoked",
+  "mfa_enrolled",
+  "mfa_replaced",
+  "recovery_code_used",
+  "recovery_codes_regenerated",
+  "mfa_recovery_requested",
+  "mfa_replacement_authorized",
+] as const;
+export type SecurityNoticeKind = (typeof SECURITY_NOTICE_KINDS)[number];
+
+const NOTICES: Record<SecurityNoticeKind, { subject: string; paragraphs: string[] }> = {
+  sessions_revoked: {
+    subject: "Des sessions de votre compte ont été fermées",
+    paragraphs: ["Une ou plusieurs sessions de votre compte Teka Edu viennent d’être fermées depuis la page « Mon compte ».", "Si vous n’êtes pas à l’origine de cette action, changez votre mot de passe."],
+  },
+  mfa_enrolled: {
+    subject: "Vérification en deux étapes activée",
+    paragraphs: ["La vérification en deux étapes est maintenant activée sur votre compte Teka Edu. Toutes vos sessions ont été fermées.", "Si vous n’êtes pas à l’origine de ce changement, contactez immédiatement le responsable du projet."],
+  },
+  mfa_replaced: {
+    subject: "Application d’authentification remplacée",
+    paragraphs: ["L’application d’authentification de votre compte Teka Edu a été remplacée et de nouveaux codes de récupération ont été créés. Toutes vos sessions ont été fermées.", "Si vous n’êtes pas à l’origine de ce changement, contactez immédiatement le responsable du projet."],
+  },
+  recovery_code_used: {
+    subject: "Un code de récupération a été utilisé",
+    paragraphs: ["Un code de récupération de votre compte Teka Edu vient d’être utilisé. Il n’est plus valable.", "Si vous n’êtes pas à l’origine de cette action, contactez immédiatement le responsable du projet."],
+  },
+  recovery_codes_regenerated: {
+    subject: "Nouveaux codes de récupération",
+    paragraphs: ["De nouveaux codes de récupération ont été créés pour votre compte Teka Edu. Les anciens codes ne sont plus valables.", "Si vous n’êtes pas à l’origine de ce changement, changez votre mot de passe et contactez le responsable du projet."],
+  },
+  mfa_recovery_requested: {
+    subject: "Demande d’accès sans application d’authentification",
+    paragraphs: ["Une connexion à votre compte Teka Edu a demandé un accès sans l’application d’authentification. Pour un compte du personnel, le remplacement exige une vérification d’identité par le responsable du projet.", "Si vous n’êtes pas à l’origine de cette demande, changez votre mot de passe."],
+  },
+  mfa_replacement_authorized: {
+    subject: "Remplacement du second facteur autorisé",
+    paragraphs: ["Le responsable du projet a autorisé le remplacement de l’application d’authentification de votre compte Teka Edu, pour une durée limitée. Toutes vos sessions ont été fermées.", "Si vous n’avez rien demandé, contactez immédiatement le responsable du projet."],
+  },
 };
 
 type MailerConfig = { host: string; port: number; from: string; appOrigin: string };
@@ -117,6 +164,10 @@ export function createMailer(cfg: MailerConfig): Mailer {
           { label: "Ouvrir l’invitation", url },
         ),
       );
+    },
+    async sendSecurityNotice(to, kind) {
+      const n = NOTICES[kind];
+      await send(to, n.subject, layout(n.subject, n.paragraphs));
     },
   };
 }

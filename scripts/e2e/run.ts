@@ -1,9 +1,16 @@
 /**
  * `npm run test:e2e` (inside the compose "tools" service):
+ * 0. runs the must-pass test-artifact privacy gate (scripts/e2e/privacy-gate.ts) BEFORE
+ *    building or starting anything; a gate failure aborts the run non-zero;
  * 1. creates a disposable database teka_e2e_<random> and applies the reviewed migrations;
  * 2. prepares the production standalone build (run `npm run build` first);
  * 3. runs Playwright, whose webServer starts the real Next server on port 3100 against
- *    that database and the local Mailpit inbox;
+ *    that database and the local Mailpit inbox. Phase 3B.3: the child's output is PIPED
+ *    (never inherited), buffered, redacted with the run's private secret registry and only
+ *    then printed; PLAYWRIGHT_NO_COPY_PROMPT=1 and NO_COLOR=1 (FORCE_COLOR removed) for
+ *    every run; the files of test-results/ written by THIS run are scanned afterwards,
+ *    escape sequences removed (a hit is overwritten, reported by path and fails the run);
+ *    the registry is deleted in `finally`;
  * 4. drops the disposable database (name-guarded), whatever the outcome.
  * The dev database and any other database are never touched.
  */
@@ -14,11 +21,18 @@ import path from "node:path";
 import { assertDisposableDatabaseName } from "../../src/server/config/local-guards";
 import { runMigrations } from "../db/migrate-lib";
 import { APP_ROLE, dropDisposableDatabase, ensureDatabase, ensureRoles, MIGRATOR_ROLE, readRolePasswords, roleUrl } from "../db/roles";
+import { runPrivacyGate } from "./privacy-gate";
+import { createRegistry, deleteRegistry, emitRedacted, loadRegistry, noColorEnv, runCaptured, scanTree } from "./redaction";
 
 async function main(): Promise<number> {
   const adminUrl = process.env.DATABASE_ADMIN_URL;
   if (!adminUrl) throw new Error("DATABASE_ADMIN_URL is required (run through the compose tools service)");
   const root = path.resolve(import.meta.dirname, "../..");
+
+  const gate = await runPrivacyGate();
+  process.stdout.write(`[e2e] privacy gate: ${gate.pass ? "PASS" : "FAIL"} (test-results/privacy-gate/summary.json)\n`);
+  if (!gate.pass) return 1;
+
   const standalone = path.join(root, ".next/standalone");
   if (!existsSync(path.join(standalone, "server.js"))) throw new Error("Run `npm run build` before the E2E suite");
   // A local build copies the developer .env into the standalone folder: remove it so the
@@ -39,22 +53,34 @@ async function main(): Promise<number> {
   assertDisposableDatabaseName(name);
   await ensureRoles(adminUrl, passwords);
   await ensureDatabase(adminUrl, name);
+  const registry = createRegistry(root, "e2e");
   try {
     const migratorUrl = roleUrl(adminUrl, MIGRATOR_ROLE, passwords.migrator, name);
     await runMigrations(migratorUrl);
-    const env = {
+    const env = noColorEnv({
       ...process.env,
       E2E_DATABASE_URL: roleUrl(adminUrl, APP_ROLE, passwords.app, name),
       E2E_MIGRATOR_URL: migratorUrl,
       E2E_BASE_URL: "http://localhost:3100",
       // Per-run secret for the E2E server: the developer's secret is never used here.
       E2E_AUTH_SECRET: randomBytes(48).toString("base64url"),
-    };
+      TEKA_SECRET_REGISTRY: registry.file,
+      PLAYWRIGHT_NO_COPY_PROMPT: "1",
+    });
     const args = ["playwright", "test", ...process.argv.slice(2)];
-    const r = spawnSync("npx", args, { cwd: root, env, stdio: "inherit" });
+    // Run-scoped artifact scan (scanTree `since`): files older than this run are left alone.
+    const startedAt = Date.now() - 1000;
+    const child = await runCaptured("npx", args, { cwd: root, env });
+    const values = loadRegistry(registry.file);
+    emitRedacted(child, values);
     redactReport(path.join(root, "test-results/e2e-results.json"));
-    return r.status ?? 1;
+    const hits = scanTree(path.join(root, "test-results"), values, { skip: (p) => p === registry.dir, since: startedAt });
+    for (const h of hits) process.stderr.write(`[e2e] registered secret found and overwritten: ${h.kind} ${h.path}\n`);
+    process.stdout.write(`[e2e] artifact scan: ${values.length} registered value(s), ${hits.length} hit(s)\n`);
+    if (hits.length > 0) return 1;
+    return child.status;
   } finally {
+    deleteRegistry(registry);
     await dropDisposableDatabase(adminUrl, name);
   }
 }

@@ -12,8 +12,29 @@ import http from "node:http";
 import type { AddressInfo } from "node:net";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { z } from "zod";
-import { postJson, sendJson } from "@/components/forms/api";
+import { getJson, outcomeUnknown, postJson, sendJson } from "@/components/forms/api";
+import { totpQrSvg } from "@/server/mfa/qr";
+import { newRecoveryCodes, newTotpSecret, provisioningUri } from "@/server/mfa/totp";
+import {
+  accountSecurityResponse,
+  accountViewResponse,
+  profileUpdatedResponse,
+  recoveryCodesResponse,
+  revokeResponse,
+  sessionListResponse,
+  stepUpResponse,
+} from "@/shared/contracts/account";
+import { passwordChangedResponse, signInResponse } from "@/shared/contracts/auth";
 import { childCreatedResponse } from "@/shared/contracts/children";
+import {
+  mfaCancelledResponse,
+  mfaEnrolledResponse,
+  mfaEnrollmentStartedResponse,
+  mfaRecoveryResponse,
+  mfaReplacementResponse,
+  mfaSignedInResponse,
+  mfaStateResponse,
+} from "@/shared/contracts/mfa";
 import { invitationAcceptResponse, invitationCreatedResponse, invitationPreviewResponse } from "@/shared/contracts/invitations";
 
 const JSON_HEADERS = { "Content-Type": "application/json" };
@@ -114,6 +135,85 @@ describe("postJson/sendJson over a real HTTP transport", () => {
     expect(await postJson(`${base}/empty-503`, {})).toEqual({ ok: false, status: 503, problem: null });
     expect(await postJson(`${base}/truncated-500`, {})).toEqual({ ok: false, status: 500, problem: null });
     expect(await postJson(`http://127.0.0.1:${closedPort}/x`, {})).toEqual({ ok: false, status: 0, problem: null, network: true });
+  });
+});
+
+describe("getJson (Phase 3B.3 account page reads) over a real HTTP transport", () => {
+  const anyObject = z.object({ status: z.string() });
+  it("same rules as the state-changing helper: only a matching object is usable", async () => {
+    expect(await getJson(`${base}/object-200`, anyObject)).toEqual({ ok: true, status: 200, data: { status: "accepted" } });
+    for (const path of ["null-200", "array-200", "html-200", "wrong-shape-201", "truncated-201", "empty-201"]) {
+      const r = await getJson(`${base}/${path}`, anyObject);
+      expect([path, r.ok, !r.ok && r.unusable]).toEqual([path, false, true]);
+    }
+    expect(await getJson(`${base}/no-content-204`, anyObject)).toEqual({ ok: false, status: 204, problem: null, unusable: true });
+    expect(await getJson(`${base}/problem-409`, anyObject)).toEqual({ ok: false, status: 409, problem: { status: 409, code: "version_conflict" } });
+    expect(await getJson(`http://127.0.0.1:${closedPort}/x`, anyObject)).toEqual({ ok: false, status: 0, problem: null, network: true });
+  });
+
+  it("outcomeUnknown: network, unusable, 5xx and problem-less errors may have committed; a readable refusal did not", () => {
+    expect(outcomeUnknown({ ok: false, status: 0, problem: null, network: true })).toBe(true);
+    expect(outcomeUnknown({ ok: false, status: 200, problem: null, unusable: true })).toBe(true);
+    expect(outcomeUnknown({ ok: false, status: 500, problem: { type: "", title: "", status: 500, code: "unknown_outcome" } })).toBe(true);
+    expect(outcomeUnknown({ ok: false, status: 502, problem: null })).toBe(true);
+    expect(outcomeUnknown({ ok: false, status: 409, problem: { type: "", title: "", status: 409, code: "version_conflict" } })).toBe(false);
+  });
+});
+
+describe("Phase 3B.3 account / MFA / sign-in answers", () => {
+  const ok = (s: { safeParse(v: unknown): { success: boolean } }, v: unknown) => s.safeParse(v).success;
+  const instant = "2026-10-27T10:00:00.000Z";
+
+  it("sign-in: exactly the three documented outcomes", () => {
+    for (const status of ["signed_in", "mfa_required", "mfa_enrollment_required"]) expect(ok(signInResponse, { status })).toBe(true);
+    for (const bad of [null, {}, { status: "accepted" }, { status: "two_factor_redirect" }, { twoFactorRedirect: true }]) expect([bad, ok(signInResponse, bad)]).toEqual([bad, false]);
+    expect(ok(passwordChangedResponse, { status: "password_changed" })).toBe(true);
+    expect(ok(passwordChangedResponse, { status: "signed_in" })).toBe(false);
+  });
+
+  it("account, security and sessions views; staffFunctionsAvailable must stay false", () => {
+    const account = { email: "a@exemple.test", emailVerified: true, displayName: null, profileVersion: 1, deferred: { emailChange: "deferred", export: "deferred", deletion: "deferred", ownershipTransfer: "deferred", parentMfa: "deferred" } };
+    expect(ok(accountViewResponse, account)).toBe(true);
+    expect(ok(accountViewResponse, { ...account, deferred: { ...account.deferred, export: "available" } })).toBe(false);
+    expect(ok(accountViewResponse, { ...account, emailVerified: false })).toBe(false);
+    const security = {
+      mfa: { enrolled: true, required: true, staffRoles: ["superadmin"], recoveryCodesRemaining: 10 },
+      session: { assurance: "password_totp", lifetime: "staff_absolute", expiresAt: instant, authenticatedAt: instant },
+      stepUp: { required: "password_totp", validUntil: null },
+      staffFunctionsAvailable: false,
+    };
+    expect(ok(accountSecurityResponse, security)).toBe(true);
+    expect(ok(accountSecurityResponse, { ...security, staffFunctionsAvailable: true })).toBe(false);
+    expect(ok(accountSecurityResponse, { ...security, mfa: { ...security.mfa, staffRoles: ["admin"] } })).toBe(false);
+    expect(ok(sessionListResponse, { sessions: [{ id: "s1", browser: "Chrome", os: "Linux", lastActiveDay: "2026-10-27", current: true }] })).toBe(true);
+    expect(ok(sessionListResponse, { sessions: [{ id: "s1", browser: "Chrome", os: "Linux", lastActiveDay: instant, current: true }] })).toBe(false);
+    expect(ok(revokeResponse, { status: "revoked", revoked: 2, currentRevoked: false })).toBe(true);
+    expect(ok(revokeResponse, { status: "revoked" })).toBe(false);
+    expect(ok(stepUpResponse, { status: "verified", method: "password", validUntil: instant })).toBe(true);
+    expect(ok(stepUpResponse, { status: "verified", method: "trusted_device", validUntil: instant })).toBe(false);
+    expect(ok(profileUpdatedResponse, { displayName: "Ama", profileVersion: 2 })).toBe(true);
+    expect(ok(profileUpdatedResponse, {})).toBe(false);
+  });
+
+  it("MFA answers: the REAL server QR, manual key and recovery codes match; anything else is unusable", () => {
+    const { uri, manualKey } = provisioningUri(newTotpSecret(), "a@exemple.test");
+    const started = { status: "enrollment_started", qrSvg: totpQrSvg(uri), manualKey, issuer: "Teka Edu", digits: 6, period: 30, restartsLeft: 2 };
+    expect(ok(mfaEnrollmentStartedResponse, started)).toBe(true);
+    expect(ok(mfaEnrollmentStartedResponse, { ...started, qrSvg: "<img src=x>" })).toBe(false);
+    expect(ok(mfaEnrollmentStartedResponse, { ...started, manualKey: "not base32!" })).toBe(false);
+    expect(ok(mfaEnrollmentStartedResponse, { ...started, digits: 8 })).toBe(false);
+    expect(ok(mfaEnrolledResponse, { status: "enrolled", recoveryCodes: newRecoveryCodes() })).toBe(true);
+    expect(ok(recoveryCodesResponse, { status: "regenerated", recoveryCodes: newRecoveryCodes() })).toBe(true);
+    for (const bad of [{ status: "enrolled", recoveryCodes: [] }, { status: "enrolled" }, { status: "enrolled", recoveryCodes: ["<script>"] }, { status: "signed_in", recoveryCodes: newRecoveryCodes() }]) {
+      expect(ok(mfaEnrolledResponse, bad)).toBe(false);
+    }
+    expect(ok(mfaStateResponse, { purpose: "sign_in", step: "code", expiresAt: instant, staff: true })).toBe(true);
+    expect(ok(mfaStateResponse, { purpose: "admin", step: "code", expiresAt: instant, staff: true })).toBe(false);
+    expect(ok(mfaSignedInResponse, { status: "signed_in" })).toBe(true);
+    expect(ok(mfaRecoveryResponse, { status: "recovery_accepted", next: "replacement", remainingRecoveryCodes: 9 })).toBe(true);
+    expect(ok(mfaRecoveryResponse, { status: "recovery_accepted", next: "session", remainingRecoveryCodes: 9 })).toBe(false);
+    expect(ok(mfaReplacementResponse, { status: "replacement_ready" })).toBe(true);
+    expect(ok(mfaCancelledResponse, { status: "cancelled" })).toBe(true);
   });
 });
 

@@ -8,8 +8,12 @@ import { Button } from "@/components/ui/Button";
 import { ErrorSummary, fieldError, type FormError } from "@/components/ui/ErrorSummary";
 import { PasswordField, TextField } from "@/components/ui/Field";
 import { Notice } from "@/components/ui/Notice";
+import { signInResponse } from "@/shared/contracts/auth";
 import { messageFor, NETWORK_ERROR } from "@/shared/i18n/fr";
 import { RETURN_SUITES, type ReturnSuite } from "@/shared/links";
+
+const UNREADABLE_SIGN_IN =
+  "La réponse du serveur n’a pas pu être lue : la connexion a peut-être abouti. Rechargez la page ; si vous n’êtes pas connecté·e, saisissez de nouveau votre mot de passe.";
 
 export type LoginNotice = { tone: "ochre" | "danger"; text: string } | null;
 
@@ -36,15 +40,23 @@ export function LoginForm({ notice, suite = null }: { notice: LoginNotice; suite
     if (errs.length) return;
 
     setBusy(true);
-    const r = await postJson<{ status: "signed_in" }>("/api/v1/auth/sign-in/email", { email: cleanEmail, password });
+    const r = await postJson("/api/v1/auth/sign-in/email", { email: cleanEmail, password }, {}, signInResponse);
+    setPassword("");
     if (r.ok) {
-      setPassword("");
-      // Full navigation: the server resolves the session and the household again.
-      window.location.assign(suite ? RETURN_SUITES[suite] : "/app");
+      // Full navigation: the server resolves the session and the household again. With a
+      // second factor, NO session exists yet: only the limited challenge cookie, read by the
+      // MFA page (the fixed return target travels with it, never a URL from the request).
+      if (r.data.status === "signed_in") window.location.assign(suite ? RETURN_SUITES[suite] : "/app");
+      else window.location.assign(suite ? `/connexion/deux-etapes?suite=${suite}` : "/connexion/deux-etapes");
       return;
     }
     setBusy(false);
-    setPassword("");
+    if (r.unusable) {
+      // A success status without a usable answer: a session or a challenge may exist.
+      setErrors([{ field: "login-email", message: UNREADABLE_SIGN_IN }]);
+      setAttempt((a) => a + 1);
+      return;
+    }
     const code = r.problem?.code;
     if (code === "email_unverified") {
       setUnverifiedEmail(cleanEmail);

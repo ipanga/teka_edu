@@ -29,6 +29,7 @@ import { auditEvent, childEnrollment, childProfile, idempotencyRecord } from "@/
 import { createChild } from "@/server/services/children";
 import type { ChildDetail } from "@/shared/contracts/children";
 import { createHarness, ORIGIN, uniqueEmail, type Harness } from "./helpers/auth-harness";
+import { registeredApi } from "./helpers/secrets";
 import { actorFor, inCtx, resetRateLimits, verifiedAdult } from "./helpers/flows";
 import { fixtureCaregiver, fixtureExec, fixtureGrant } from "./helpers/scenario";
 import { createTestDb, type TestDb } from "./helpers/test-db";
@@ -59,7 +60,7 @@ function req(method: string, path: string, opts: { cookie?: string; body?: unkno
 }
 const body = async <T = Record<string, unknown>>(r: Response) => (await r.json()) as T;
 
-const api = {
+const api = registeredApi({
   list: (a: Adult, hid: string, q = "") => hhChildrenRoute.GET(req("GET", `/api/v1/households/${hid}/children${q}`, { cookie: a.cookie }), P({ householdId: hid })),
   create: (a: Adult, hid: string, b: unknown, key: string | null = randomUUID(), headers: Record<string, string> = {}) =>
     hhChildrenRoute.POST(req("POST", `/api/v1/households/${hid}/children`, { cookie: a.cookie, body: b, headers: key ? { "idempotency-key": key, ...headers } : headers }), P({ householdId: hid })),
@@ -70,7 +71,7 @@ const api = {
   archive: (a: Adult, cid: string, v: number) => archiveRoute.POST(req("POST", `/api/v1/children/${cid}/archive`, { cookie: a.cookie, body: { expectedVersion: v } }), P({ childId: cid })),
   restore: (a: Adult, cid: string, v: number) => restoreRoute.POST(req("POST", `/api/v1/children/${cid}/restore`, { cookie: a.cookie, body: { expectedVersion: v } }), P({ childId: cid })),
   display: (a: Adult, b: unknown, headers: Record<string, string> = {}) => displayRoute.POST(req("POST", "/api/v1/display-household", { cookie: a.cookie, body: b, headers })),
-};
+});
 
 const child = (name: string, level = "PS", startDate: string | null = null) => ({ preferredName: name, level, academicYear: "2026-2027", startDate });
 

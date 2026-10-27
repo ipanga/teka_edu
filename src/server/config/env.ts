@@ -40,6 +40,11 @@ export function getEnv(): AppEnv {
     throw new Error(`Invalid or missing environment configuration: ${fields}`);
   }
   const e = parsed.data;
+  // Phase 3B.3: a stray BETTER_AUTH_SECRETS would silently switch the library to a
+  // versioned keyring and change the TOTP / recovery-code ciphertext format (note §1.3).
+  if (process.env.BETTER_AUTH_SECRETS !== undefined) {
+    throw new Error("Invalid environment configuration: BETTER_AUTH_SECRETS is not supported (one BETTER_AUTH_SECRET only)");
+  }
   const appUrl = assertAppOrigin(e.APP_ORIGIN, e.TEKA_ENV);
   assertLocalDatabaseUrl(e.DATABASE_URL);
   assertLocalSmtp(e.SMTP_HOST, e.SMTP_PORT);

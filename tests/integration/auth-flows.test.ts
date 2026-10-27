@@ -6,11 +6,14 @@
 import { createEmailVerificationToken } from "better-auth/api";
 import { eq, sql } from "drizzle-orm";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { evaluateSession } from "@/server/actor/actor";
 import { sha256Hex } from "@/server/auth/auth";
 import { SESSION_COOKIE } from "@/server/config/cookies";
 import { authSession, authUser, authVerification } from "@/server/db/schema";
 import { cookieJar, createHarness, GOOD_PASSWORD, ORIGIN, uniqueEmail, type Harness } from "./helpers/auth-harness";
+import { registerResponseSecrets } from "./helpers/secrets";
 import { actorFor, linkPath, resetRateLimits, resolutionFor, signIn, signUp, verifiedAdult, verifyFromMail } from "./helpers/flows";
+import { rawSession } from "./helpers/rls";
 import { createTestDb, requireEnv, type TestDb } from "./helpers/test-db";
 
 let t: TestDb;
@@ -40,7 +43,7 @@ describe("registration", () => {
     expect(b.status).toBe(200);
     expect(await json(a)).toEqual({ status: "accepted" });
     expect(await json(b)).toEqual({ status: "accepted" });
-    expect(a.headers.getSetCookie()).toEqual([]);
+    expect(a.headers.getSetCookie().length).toBe(0);
     const users = await h.db.select().from(authUser).where(eq(authUser.email, email));
     expect(users).toHaveLength(1);
     expect(h.mailer.sent.filter((m) => m.to === email && m.kind === "verification")).toHaveLength(1);
@@ -141,7 +144,7 @@ describe("e-mail verification", () => {
     const loc = new URL(r.headers.get("location") ?? "");
     expect(loc.origin).toBe(ORIGIN);
     expect(loc.pathname + loc.search).toBe("/verification?etat=confirme");
-    expect(r.headers.getSetCookie()).toEqual([]);
+    expect(r.headers.getSetCookie().length).toBe(0);
     const [u] = await h.db.select().from(authUser).where(eq(authUser.email, email));
     expect(u?.emailVerified).toBe(true);
     expect(await sessionsOf(email)).toBe(0);
@@ -154,7 +157,7 @@ describe("e-mail verification", () => {
     expect((await h.call("GET", link)).status).toBe(302);
     const again = await h.call("GET", link);
     expect(again.headers.get("location")).toBe(`${ORIGIN}/verification?etat=utilise`);
-    expect(again.headers.getSetCookie()).toEqual([]);
+    expect(again.headers.getSetCookie().length).toBe(0);
     expect(await sessionsOf(email)).toBe(0);
   });
 
@@ -184,7 +187,7 @@ describe("e-mail verification", () => {
     for (const token of [tokenB, tokenB, tokenA]) {
       const again = await h.call("GET", verifyLink(token));
       expect(stateOf(again)).toBe("utilise");
-      expect(again.headers.getSetCookie()).toEqual([]);
+      expect(again.headers.getSetCookie().length).toBe(0);
     }
     expect(await ledgerRowsFor(tokenA)).toBe(1);
     expect(await sessionsOf(email)).toBe(0);
@@ -228,7 +231,7 @@ describe("e-mail verification", () => {
     const changeToken = await createEmailVerificationToken(requireEnv("BETTER_AUTH_SECRET"), email, "attacker@exemple.test", 3600, { requestType: "change-email-verification" });
     const change = await h.call("GET", `/api/v1/auth/verify-email?token=${changeToken}`);
     expect(change.headers.get("location")).toBe(`${ORIGIN}/verification?etat=invalide`);
-    expect(change.headers.getSetCookie()).toEqual([]);
+    expect(change.headers.getSetCookie().length).toBe(0);
     expect(await sessionsOf(email)).toBe(0);
     const [row] = await h.db.select().from(authUser).where(eq(authUser.email, email));
     expect(row?.emailVerified).toBe(false);
@@ -286,15 +289,12 @@ describe("sign-in, sessions and sign-out", () => {
     expect(SESSION_COOKIE).toBe("teka3b.session_token");
     const cookie = res.headers.getSetCookie().find((c) => c.startsWith(`${SESSION_COOKIE}=`));
     expect(res.headers.getSetCookie().some((c) => c.startsWith("teka.session_token="))).toBe(false);
-    expect(cookie).toBeDefined();
-    expect(cookie).toMatch(/HttpOnly/i);
-    expect(cookie).toMatch(/SameSite=Lax/i);
-    expect(cookie).toMatch(/Path=\//);
-    expect(cookie).not.toMatch(/Domain=/i);
-    expect(cookie).toMatch(/Max-Age=1209600/);
-    expect(cookie).not.toMatch(/;\s*Secure/i); // plain-HTTP loopback exception only
+    // Attribute checks as booleans: the cookie carries the live session token.
+    const has = (re: RegExp) => re.test(cookie ?? "");
+    expect(cookie !== undefined).toBe(true);
+    expect([has(/HttpOnly/i), has(/SameSite=Lax/i), has(/Path=\//), has(/Domain=/i), has(/Max-Age=1209600/), has(/;\s*Secure/i)]).toEqual([true, true, true, false, true, false]); // Secure: plain-HTTP loopback exception only
     const value = decodeURIComponent((cookie ?? "").split(";")[0]!.split("=")[1]!);
-    expect(text).not.toContain(value.split(".")[0]!);
+    expect(text.includes(value.split(".")[0]!)).toBe(false);
     expect(res.headers.get("cache-control")).toContain("no-store");
   });
 
@@ -341,13 +341,25 @@ describe("sign-in, sessions and sign-out", () => {
     expect((await resolutionFor(h, cookie)).kind).toBe("denied");
   });
 
+  // Phase 3B.3 (intentional adaptation): a status change now also DELETES the adult's
+  // sessions in the same transaction (security-epoch trigger, migration 0008), so the
+  // cookie is simply unauthenticated. The per-request re-read of the account state is still
+  // proven on a session row that survives (inserted directly as a labelled fixture).
   it("re-reads the account state on every request (a suspended account is refused with a live session)", async () => {
     const email = uniqueEmail("susp");
     const { cookie, actor } = await verifiedAdult(h, email);
     const owner = t.migratorHandle();
     await owner.db.update(authUser).set({ status: "suspended" }).where(eq(authUser.id, actor.userId));
-    const r = await resolutionFor(h, cookie);
-    expect(r).toMatchObject({ kind: "denied", code: "account_suspended" });
+    expect(await sessionsOf(email)).toBe(0);
+    expect(await resolutionFor(h, cookie)).toMatchObject({ kind: "denied", code: "unauthenticated" });
+    // LABELLED FIXTURE: a session row of the suspended adult inserted after the change.
+    const c = await owner.pool.connect();
+    try {
+      const sid = await rawSession(c, actor.userId);
+      expect(await evaluateSession(h.db, { id: sid, userId: actor.userId })).toEqual({ ok: false, code: "account_suspended" });
+    } finally {
+      c.release();
+    }
   });
 
   it.each([
@@ -357,28 +369,32 @@ describe("sign-in, sessions and sign-out", () => {
     const email = uniqueEmail(`st${status.slice(0, 3)}`);
     const { cookie, actor } = await verifiedAdult(h, email);
     await t.migratorHandle().db.update(authUser).set({ status }).where(eq(authUser.id, actor.userId));
-    expect(await sessionsOf(email)).toBe(1);
+    // Phase 3B.3: the status change deleted the session (it never comes back, even after
+    // reactivation: flip-back).
+    expect(await sessionsOf(email)).toBe(0);
     await resetRateLimits(h);
 
     const ok = await signIn(h, email);
     expect(ok.res.status).toBe(403);
     expect(await json(ok.res)).toMatchObject({ code });
-    expect(ok.res.headers.getSetCookie()).toEqual([]);
-    expect(await sessionsOf(email)).toBe(1);
+    expect(ok.res.headers.getSetCookie().length).toBe(0);
+    expect(await sessionsOf(email)).toBe(0);
 
     // A wrong password stays generic: the account state is not revealed without it.
     const wrong = await signIn(h, email, "ceci nest pas le bon mot de passe");
     expect(wrong.res.status).toBe(401);
     expect((await json(wrong.res)).code).toBe("invalid_credentials");
-    expect(await sessionsOf(email)).toBe(1);
+    expect(await sessionsOf(email)).toBe(0);
 
     // The pre-existing session stays unusable.
-    expect(await resolutionFor(h, cookie)).toMatchObject({ kind: "denied", code });
+    expect(await resolutionFor(h, cookie)).toMatchObject({ kind: "denied", code: "unauthenticated" });
 
-    // Reactivation restores normal sign-in (state is read at session creation).
+    // Reactivation restores normal sign-in (state is read at session creation); the old
+    // session is NOT revived.
     await t.migratorHandle().db.update(authUser).set({ status: "active" }).where(eq(authUser.id, actor.userId));
+    expect(await resolutionFor(h, cookie)).toMatchObject({ kind: "denied", code: "unauthenticated" });
     expect((await signIn(h, email)).res.status).toBe(200);
-    expect(await sessionsOf(email)).toBe(2);
+    expect(await sessionsOf(email)).toBe(1);
   });
 
   it("a database failure while creating a session is an internal error, never an account-state answer", async () => {
@@ -404,7 +420,7 @@ describe("sign-in, sessions and sign-out", () => {
       const r = await signIn(h, email);
       expect(r.res.status).toBe(500);
       expect((await json(r.res)).code).toBe("internal_error");
-      expect(r.res.headers.getSetCookie()).toEqual([]);
+      expect(r.res.headers.getSetCookie().length).toBe(0);
     } finally {
       spy.mockRestore();
       await owner.db.execute(sql`grant insert on auth_session to teka_app`);
@@ -443,7 +459,7 @@ describe("password reset", () => {
     const loc = new URL(landing.headers.get("location") ?? "");
     expect(loc.origin + loc.pathname).toBe(`${ORIGIN}/reinitialisation`);
     const token = loc.searchParams.get("token") ?? "";
-    expect(token).toMatch(/^[A-Za-z0-9]{24}$/);
+    expect(/^[A-Za-z0-9]{24}$/.test(token)).toBe(true);
     // Stored hashed: the raw token never appears in the verification table.
     const rows = await h.db.select({ identifier: authVerification.identifier }).from(authVerification);
     expect(rows.some((r) => r.identifier.includes(token))).toBe(false);
@@ -490,7 +506,9 @@ describe("restricted native surface, origin and abuse protection", () => {
   it("serves no native endpoint outside the allowlist", async () => {
     const paths = new Set<string>();
     for (const ep of Object.values(h.auth.api) as { path?: string }[]) if (typeof ep?.path === "string") paths.add(ep.path);
-    const allowed = new Set(["/sign-up/email", "/sign-in/email", "/sign-out", "/verify-email", "/send-verification-email", "/request-password-reset", "/reset-password/:token", "/reset-password"]);
+    // Phase 3B.3: /change-password joins the allowlist (wrapped, strict body); every
+    // two-factor plugin endpoint and the server-only Teka issuance endpoint stay unserved.
+    const allowed = new Set(["/sign-up/email", "/sign-in/email", "/sign-out", "/verify-email", "/send-verification-email", "/request-password-reset", "/reset-password/:token", "/reset-password", "/change-password"]);
     const forbidden = [...paths].filter((p) => !allowed.has(p));
     expect(forbidden.length).toBeGreaterThan(15);
     for (const p of forbidden) {
@@ -504,9 +522,14 @@ describe("restricted native surface, origin and abuse protection", () => {
     expect((await h.call("GET", "/api/v1/auth/sign-in/email")).status).toBe(404);
   });
 
+  // Phase 3B.3 (intentional adaptation): /change-password left the library's disabledPaths
+  // (the wrapper forwards it through the router, which disabledPaths would block); without
+  // the wrapper's request scope the session hook refuses its session creation and the
+  // password is unchanged (tests/integration/mfa-native-surface.test.ts). Every two-factor
+  // plugin endpoint is disabled here instead.
   it("keeps dangerous native paths disabled inside the library router too", async () => {
-    for (const p of ["/delete-user", "/update-user", "/change-password", "/change-email", "/set-password", "/get-session", "/list-sessions", "/revoke-sessions"]) {
-      const r = await h.auth.handler(new Request(`${ORIGIN}/api/v1/auth${p}`, { method: p === "/get-session" || p === "/list-sessions" ? "GET" : "POST", headers: { origin: ORIGIN, "content-type": "application/json" }, body: p === "/get-session" || p === "/list-sessions" ? undefined : "{}" }));
+    for (const p of ["/delete-user", "/update-user", "/change-email", "/set-password", "/get-session", "/list-sessions", "/revoke-sessions", "/two-factor/enable", "/two-factor/verify-totp", "/two-factor/generate-backup-codes"]) {
+      const r = await registerResponseSecrets(await h.auth.handler(new Request(`${ORIGIN}/api/v1/auth${p}`, { method: p === "/get-session" || p === "/list-sessions" ? "GET" : "POST", headers: { origin: ORIGIN, "content-type": "application/json" }, body: p === "/get-session" || p === "/list-sessions" ? undefined : "{}" })));
       expect(r.status, p).toBe(404);
     }
   });
@@ -523,7 +546,7 @@ describe("restricted native surface, origin and abuse protection", () => {
     if (hdrs.origin === "") delete hdrs.origin;
     const req = new Request(`${ORIGIN}/api/v1/auth/sign-in/email`, { method: "POST", headers: hdrs, body: JSON.stringify({ email: "x@exemple.test", password: GOOD_PASSWORD }) });
     const { handleAuthRequest } = await import("@/server/auth/http");
-    const r = await handleAuthRequest(req, { auth: h.auth, db: h.db, appOrigin: ORIGIN });
+    const r = await registerResponseSecrets(await handleAuthRequest(req, { base: h.base }));
     expect(r.status).toBe(status);
     expect((await json(r)).code).toBe(code);
   });
@@ -572,6 +595,6 @@ describe("cookies across the wrapper", () => {
     const email = uniqueEmail("jar");
     const { cookie } = await verifiedAdult(h, email);
     const out = await h.call("POST", "/api/v1/auth/sign-out", { body: {}, cookie });
-    expect(cookieJar(out, cookie)).not.toContain(`${SESSION_COOKIE}=`);
+    expect(cookieJar(out, cookie).includes(`${SESSION_COOKIE}=`)).toBe(false);
   });
 });

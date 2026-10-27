@@ -33,6 +33,13 @@ export const authUser = pgTable(
     statusChangedAt: ts("status_changed_at"),
     registrationOrigin: text("registration_origin", { enum: REGISTRATION_ORIGINS }).notNull().default("public_signup"),
     version: integer("version").notNull().default(1),
+    // Phase 3B.3. twoFactorEnabled is the pinned two-factor plugin's user field; Teka keeps
+    // it equal to "has a verified factor row" (deferred constraint trigger, 0008) and never
+    // reads it as assurance. displayName: optional account profile name (1-40 code points),
+    // versioned by profileVersion (+1 per change; the 3A `version` column stays protected).
+    twoFactorEnabled: boolean("two_factor_enabled").notNull().default(false),
+    displayName: text("display_name"),
+    profileVersion: integer("profile_version").notNull().default(1),
   },
   (t) => [
     check("auth_user_email_lowercase", sql`${t.email} = lower(${t.email})`),
@@ -43,6 +50,7 @@ export const authUser = pgTable(
       sql`${t.registrationOrigin} in ('public_signup', 'invitation_signup', 'staff_provisioning')`,
     ),
     check("auth_user_version_positive", sql`${t.version} >= 1`),
+    check("auth_user_profile_version_positive", sql`${t.profileVersion} >= 1`),
     index("auth_user_created_at_idx").on(t.createdAt),
   ],
 );
@@ -60,8 +68,23 @@ export const authSession = pgTable(
     userId: uuid("user_id")
       .notNull()
       .references(() => authUser.id, { onDelete: "cascade" }),
+    // Phase 3B.3 session assurance (note §5.1): declared to the library as additionalFields
+    // without defaultValue (input/returned false); set ONLY by the session hook in the same
+    // INSERT; NOT NULL without database default, so no session row can exist without them.
+    tekaAssurance: text("teka_assurance", { enum: ["password", "password_totp"] }).notNull(),
+    tekaLifetime: text("teka_lifetime", { enum: ["parent_sliding", "staff_absolute"] }).notNull(),
+    tekaAuthenticatedAt: ts("teka_authenticated_at").notNull(),
+    tekaLastActivityAt: ts("teka_last_activity_at").notNull(),
+    // Stamped by the BEFORE INSERT trigger from auth_security_state (0008).
+    tekaCredentialVersion: bigint("teka_credential_version", { mode: "number" }).notNull(),
+    tekaProofSecurityEpoch: bigint("teka_proof_security_epoch", { mode: "number" }).notNull(),
   },
-  (t) => [index("auth_session_user_id_idx").on(t.userId), index("auth_session_expires_at_idx").on(t.expiresAt)],
+  (t) => [
+    index("auth_session_user_id_idx").on(t.userId),
+    index("auth_session_expires_at_idx").on(t.expiresAt),
+    check("auth_session_teka_assurance_check", sql`${t.tekaAssurance} in ('password', 'password_totp')`),
+    check("auth_session_teka_lifetime_check", sql`${t.tekaLifetime} in ('parent_sliding', 'staff_absolute')`),
+  ],
 );
 
 export const authAccount = pgTable(
@@ -131,6 +154,33 @@ export const authEmailVerificationUse = pgTable(
   (t) => [check("auth_email_verification_use_hash_check", sql`${t.tokenHash} ~ '^[0-9a-f]{64}$'`)],
 );
 
+/**
+ * The pinned two-factor plugin's table (Phase 3B.3, note §1.2), field for field as
+ * getAuthTables() reports it with the plugin registered. Teka rules on top:
+ * - UNIQUE (user_id): the plugin reads with findOne({ userId });
+ * - verified NOT NULL WITHOUT default and CHECK (verified): the table holds only VERIFIED
+ *   factors (pending enrolment material lives in auth_mfa_pending_factor);
+ * - secret and backup_codes are ciphertexts in the library's own format
+ *   (symmetricEncrypt with the auth secret config); never readable by teka_authz.
+ * The plugin's index on the secret ciphertext is not created (useless on ciphertext; Q6).
+ */
+export const authTwoFactor = pgTable(
+  "auth_two_factor",
+  {
+    id: uuid("id").primaryKey().default(sql`gen_random_uuid()`),
+    secret: text("secret").notNull(),
+    backupCodes: text("backup_codes").notNull(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => authUser.id, { onDelete: "cascade" })
+      .unique("auth_two_factor_user_id_key"),
+    verified: boolean("verified").notNull(),
+    failedVerificationCount: integer("failed_verification_count").notNull().default(0),
+    lockedUntil: ts("locked_until"),
+  },
+  (t) => [check("auth_two_factor_verified_check", sql`${t.verified}`)],
+);
+
 /** Map passed to the Better Auth Drizzle adapter (keys = library model names). */
 export const betterAuthSchema = {
   user: authUser,
@@ -138,4 +188,5 @@ export const betterAuthSchema = {
   account: authAccount,
   verification: authVerification,
   rateLimit: authRateLimit,
+  twoFactor: authTwoFactor,
 };

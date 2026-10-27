@@ -55,6 +55,19 @@ const TITLES: Record<ProblemCode, string> = {
   rate_limited: "Trop de tentatives",
   payload_too_large: "Requête trop volumineuse",
   internal_error: "Erreur interne",
+  session_expired: "Session expirée",
+  staff_functions_unavailable: "Fonctions d’administration indisponibles",
+  step_up_required: "Confirmation d’identité requise",
+  step_up_failed: "Confirmation d’identité refusée",
+  current_password_invalid: "Mot de passe actuel incorrect",
+  password_change_conflict: "Changement de mot de passe interrompu",
+  mfa_challenge_invalid: "Vérification expirée ou non valable",
+  mfa_code_invalid: "Code incorrect",
+  mfa_locked: "Vérification temporairement bloquée",
+  mfa_replacement_requires_authorization: "Autorisation de remplacement requise",
+  mfa_enrollment_restart_limit: "Trop de nouvelles clés",
+  mfa_not_enrolled: "Aucun second facteur",
+  unknown_outcome: "Résultat inconnu",
 };
 
 export function problemBody(status: number, code: ProblemCode, extra: Partial<Problem> = {}): Problem {

@@ -2,6 +2,7 @@ import { getEnv } from "../config/env";
 import { getDb } from "../db/client";
 import { createAuth, type TekaAuth } from "./auth";
 import { createMailer, type Mailer } from "./mailer";
+import type { AuthBase } from "./transaction";
 
 const key = Symbol.for("teka.auth");
 const mailerKey = Symbol.for("teka.mailer");
@@ -21,7 +22,12 @@ export function getMailer(): Mailer {
   return g[mailerKey];
 }
 
-/** Process-wide Better Auth instance for the web application (lazy). */
+/**
+ * Process-wide Better Auth instance (lazy), used ONLY to read sessions (getSession in
+ * resolveIdentity, two-phase refresh) and cookie names. It has no request scope: its
+ * session hook refuses every creation and its mail callbacks refuse to send. Every native
+ * write goes through a request-transaction instance (src/server/auth/transaction.ts).
+ */
 export function getAuth(): TekaAuth {
   const g = globalThis as G;
   if (!g[key]) {
@@ -32,7 +38,14 @@ export function getAuth(): TekaAuth {
       appOrigin: env.appOrigin,
       secret: env.authSecret,
       secureCookies: env.secureCookies,
+      scope: null,
     });
   }
   return g[key];
+}
+
+/** Dependencies of the per-request transaction-scoped instances of the web application. */
+export function getAuthBase(): AuthBase {
+  const env = getEnv();
+  return { db: getDb(), mailer: getMailer(), appOrigin: env.appOrigin, secret: env.authSecret, secureCookies: env.secureCookies };
 }

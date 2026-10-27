@@ -18,6 +18,7 @@ export function ConfirmDialog({
   busyLabel,
   busy,
   onConfirm,
+  onClosed,
   danger = false,
 }: {
   id: string;
@@ -29,6 +30,8 @@ export function ConfirmDialog({
   busyLabel: string;
   busy: boolean;
   onConfirm: (close: () => void) => void;
+  /** Called whenever the dialog closes (confirm, cancel or Escape), e.g. to clear typed secrets. */
+  onClosed?: () => void;
   danger?: boolean;
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -38,7 +41,11 @@ export function ConfirmDialog({
       <button ref={openerRef} type="button" className={openerClassName} onClick={() => dialogRef.current?.showModal()}>
         {openerLabel}
       </button>
-      <dialog ref={dialogRef} className="dialog" aria-labelledby={`${id}-title`} onClose={() => openerRef.current?.focus()}>
+      <dialog ref={dialogRef} className="dialog" aria-labelledby={`${id}-title`} onClose={() => {
+          onClosed?.();
+          openerRef.current?.focus();
+        }}
+      >
         <div className="dialog-body">
           <h2 id={`${id}-title`} tabIndex={-1} autoFocus>
             {title}

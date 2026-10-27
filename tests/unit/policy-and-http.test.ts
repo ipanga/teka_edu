@@ -5,14 +5,36 @@ import { DISABLED_NATIVE_PATHS } from "@/server/auth/auth";
 import { decideHouseholdRead, decideInitialHousehold, decideStaffArea, roleCoversArea, STAFF_FUNCTIONS_AVAILABLE } from "@/server/authz/policy";
 import { checkSameOriginJson, MAX_JSON_BYTES, readBoundedBytes, readJson } from "@/server/http/request";
 
-const actor = (memberships: Actor["memberships"] = []): Actor => ({
+const actor = (memberships: Actor["memberships"] = [], extra: Partial<Actor> = {}): Actor => ({
   userId: "00000000-0000-4000-8000-000000000001",
   email: "a.parent@exemple.test",
   emailVerified: true,
   status: "active",
   sessionId: "s",
   sessionExpiresAt: new Date(),
+  assurance: "password",
+  lifetime: "parent_sliding",
+  authenticatedAt: new Date(),
+  staffRoles: [],
+  mfaEnrolled: false,
   memberships,
+  ...extra,
+});
+
+describe("staff areas (Phase 3B.3: MFA foundation, functions still closed)", () => {
+  it("an MFA-verified staff session whose role covers the area gets the safe state, never access; the Superadmin is not the editorial owner", () => {
+    const sa = actor([], { assurance: "password_totp", lifetime: "staff_absolute", staffRoles: ["superadmin"], mfaEnrolled: true });
+    expect(decideStaffArea({ kind: "identity", identity: sa }, "admin")).toEqual({ allow: false, status: 403, code: "staff_functions_unavailable" });
+    expect(decideStaffArea({ kind: "identity", identity: sa }, "pedagogie")).toEqual({ allow: false, status: 403, code: "forbidden" });
+    const ed = actor([], { assurance: "password_totp", lifetime: "staff_absolute", staffRoles: ["editorial_owner"], mfaEnrolled: true });
+    expect(decideStaffArea({ kind: "actor", actor: ed }, "pedagogie")).toEqual({ allow: false, status: 403, code: "staff_functions_unavailable" });
+    expect(decideStaffArea({ kind: "actor", actor: ed }, "admin")).toEqual({ allow: false, status: 403, code: "forbidden" });
+    expect(decideStaffArea({ kind: "denied", code: "mfa_required", staffRoles: ["superadmin"] }, "admin")).toEqual({ allow: false, status: 403, code: "mfa_required" });
+    expect(decideStaffArea({ kind: "denied", code: "session_expired" }, "admin")).toEqual({ allow: false, status: 401, code: "unauthenticated" });
+    // A former staff member with a factor (no grant) is an ordinary adult here.
+    const former = actor([], { assurance: "password_totp", mfaEnrolled: true });
+    expect(decideStaffArea({ kind: "identity", identity: former }, "admin")).toEqual({ allow: false, status: 403, code: "forbidden" });
+  });
 });
 
 describe("staff areas (Phase 3A: always closed)", () => {
@@ -74,11 +96,15 @@ describe("same-origin JSON guard", () => {
 });
 
 describe("restricted native auth surface", () => {
-  it("is exactly the eight implemented routes", () => {
+  // Phase 3B.3: the nine wrapped routes. POST /change-password is now served by the strict
+  // wrapper (per-adult lock, step-up for MFA-required adults, verified-hash binding, one
+  // rotated session); every other dangerous native path stays disabled.
+  it("is exactly the nine implemented routes", () => {
     expect([...ALLOWED_AUTH_ROUTES].sort()).toEqual(
       [
         "GET /reset-password/:token",
         "GET /verify-email",
+        "POST /change-password",
         "POST /request-password-reset",
         "POST /reset-password",
         "POST /send-verification-email",
@@ -87,11 +113,33 @@ describe("restricted native auth surface", () => {
         "POST /sign-up/email",
       ].sort(),
     );
+    expect(ALLOWED_AUTH_ROUTES.some((r) => r.includes("/two-factor/") || r.includes("teka"))).toBe(false);
   });
-  it("also disables the dangerous native paths inside the library", () => {
-    for (const p of ["/delete-user", "/change-email", "/change-password", "/set-password", "/update-user", "/get-session", "/list-sessions"]) {
+  it("also disables the dangerous native paths inside the library (all two-factor endpoints included)", () => {
+    for (const p of [
+      "/delete-user",
+      "/change-email",
+      "/set-password",
+      "/update-user",
+      "/get-session",
+      "/list-sessions",
+      "/revoke-session",
+      "/revoke-sessions",
+      "/revoke-other-sessions",
+      "/verify-password",
+      "/two-factor/enable",
+      "/two-factor/disable",
+      "/two-factor/get-totp-uri",
+      "/two-factor/verify-totp",
+      "/two-factor/send-otp",
+      "/two-factor/verify-otp",
+      "/two-factor/verify-backup-code",
+      "/two-factor/generate-backup-codes",
+    ]) {
       expect(DISABLED_NATIVE_PATHS).toContain(p);
     }
+    // Deliberately reachable, and only through its wrapper.
+    expect(DISABLED_NATIVE_PATHS).not.toContain("/change-password");
   });
 });
 

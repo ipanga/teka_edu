@@ -41,8 +41,12 @@ export type MeView = {
   email: string;
   emailVerified: boolean;
   status: "active";
-  /** Staff functions are disabled in Phase 3A; this list is always empty for a usable session. */
-  globalRoles: [];
-  session: { mfa: false; expiresAt: string };
+  /**
+   * Phase 3B.3: the adult's unrevoked global roles. Non-empty only for a second-factor
+   * session (8 h absolute); staff FUNCTIONS stay unavailable, and a role gives no household.
+   */
+  globalRoles: ("superadmin" | "pedagogical_admin" | "editorial_owner")[];
+  /** mfa: THIS session was established with the second factor (assurance, not enrolment). */
+  session: { mfa: boolean; expiresAt: string };
   memberships: { householdId: string; role: HouseholdRole }[];
 };

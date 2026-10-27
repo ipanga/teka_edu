@@ -186,10 +186,12 @@ describe("request context identity and cookie namespace", () => {
         sendPasswordReset: () => Promise.resolve(),
         sendPasswordChanged: () => Promise.resolve(),
         sendInvitation: () => Promise.resolve(),
+        sendSecurityNotice: () => Promise.resolve(),
       },
       appOrigin: "http://localhost:3001",
       secret: "x".repeat(48),
       secureCookies: false,
+      scope: null,
     });
     expect(auth.options.advanced?.cookiePrefix).toBe("teka3b");
     expect(auth.options.advanced?.defaultCookieAttributes).toEqual({ httpOnly: true, sameSite: "lax", path: "/" });

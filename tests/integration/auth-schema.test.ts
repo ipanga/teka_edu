@@ -21,7 +21,20 @@ describe("Better Auth schema conformance", () => {
   it("every library field exists with the expected nullability; no unexpected issuer column", () => {
     const h = createHarness(t);
     const tables = getAuthTables(h.auth.options);
-    expect(Object.keys(tables).sort()).toEqual(["account", "rateLimit", "session", "user", "verification"]);
+    // Phase 3B.3: the pinned two-factor plugin is registered (schema and format only).
+    expect(Object.keys(tables).sort()).toEqual(["account", "rateLimit", "session", "twoFactor", "user", "verification"]);
+    expect(Object.keys(tables.twoFactor!.fields).sort()).toEqual(["backupCodes", "failedVerificationCount", "lockedUntil", "secret", "userId", "verified"]);
+    expect(Object.keys(tables.user!.fields)).toContain("twoFactorEnabled");
+    // Teka is STRICTER than the plugin: verified NOT NULL without default (a row inserted
+    // without it is refused) and only verified factors (CHECK), one per adult (UNIQUE).
+    expect(getTableColumns(betterAuthSchema.twoFactor).verified.notNull).toBe(true);
+    expect(getTableColumns(betterAuthSchema.twoFactor).verified.hasDefault).toBe(false);
+    // Session assurance columns: declared to the library without defaultValue, NOT NULL.
+    for (const k of ["tekaAssurance", "tekaLifetime", "tekaAuthenticatedAt", "tekaLastActivityAt", "tekaCredentialVersion", "tekaProofSecurityEpoch"]) {
+      expect(tables.session!.fields[k]?.defaultValue, k).toBeUndefined();
+      expect(tables.session!.fields[k]?.input, k).toBe(false);
+      expect(tables.session!.fields[k]?.returned, k).toBe(false);
+    }
     for (const [model, def] of Object.entries(tables)) {
       const table = (betterAuthSchema as Record<string, PgTable>)[model];
       expect(table, model).toBeDefined();

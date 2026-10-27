@@ -1,0 +1,128 @@
+/**
+ * Controlled LOCAL operator authorisation of a lost-factor REPLACEMENT (Phase 3B.3, note
+ * §6.1; accepted AUTHENTICATION_SECURITY §5: "identity check by the project owner, a session
+ * revoke, and re-enrolment"). This command is the recorded step that follows the project
+ * owner's identity verification, which happens OUTSIDE the system and is not automated.
+ *
+ * - Runs with the migrator connection only, never through a web route; refused in
+ *   production; fictional .test addresses only.
+ * - Requires --reason, --operator, --execute and --confirm <email>; otherwise a dry run.
+ * - One transaction in the canonical order (note §5.4.5): the adult's row (per-adult lock,
+ *   FOR NO KEY UPDATE) -> security_epoch + 1 (RETURNING) -> ONE authorisation bound to that
+ *   NEW epoch, valid at most 24 h -> every challenge, permit and session of the adult
+ *   revoked -> audit. After COMMIT: a notification e-mail (local inbox only).
+ * - The authorisation is valid only while the adult's epoch still equals its own: any later
+ *   reset, status change, grant change, factor change or second authorisation ends it.
+ * - It never touches grants, status, the password or the factor: the adult re-enrols
+ *   through the normal sign-in (password + recovery code, or password + "lost factor"),
+ *   and the factor is replaced atomically, keeping qualification.
+ */
+import { sql } from "drizzle-orm";
+import { drizzle } from "drizzle-orm/node-postgres";
+import pg from "pg";
+import { assertLocalDatabaseUrl, describeDatabaseUrl, LocalGuardError } from "../../src/server/config/local-guards";
+import * as schema from "../../src/server/db/schema";
+
+export const MAX_AUTHORIZATION_HOURS = 24;
+
+export type AuthorizeInput = {
+  migratorUrl: string;
+  email: string;
+  reason: string;
+  operator: string;
+  execute: boolean;
+  confirm?: string;
+  hours?: number;
+  /** After-commit notification (the CLI passes the local mailer; tests a recorder). */
+  notify?: (email: string) => Promise<void>;
+};
+
+export type AuthorizeOutcome =
+  | { status: "dry_run"; userId: string; wouldInvalidateSessions: number }
+  | { status: "authorized"; userId: string; authorizationId: string; expiresAt: string; securityEpoch: number; sessionsRevoked: number; notified: boolean };
+
+export class AuthorizeRefused extends Error {
+  constructor(readonly code: string, message: string) {
+    super(message);
+    this.name = "AuthorizeRefused";
+  }
+}
+
+export async function authorizeMfaReplacement(input: AuthorizeInput): Promise<AuthorizeOutcome> {
+  assertLocalDatabaseUrl(input.migratorUrl, "DATABASE_MIGRATOR_URL");
+  if (describeDatabaseUrl(input.migratorUrl).user !== "teka_migrator") throw new LocalGuardError("The operator command runs as the local teka_migrator role only");
+  if (process.env.NODE_ENV === "production") throw new LocalGuardError("The operator command is local-only in Phase 3B");
+  const email = input.email.trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.test$/.test(email)) throw new AuthorizeRefused("not_fictional", "Only fictional .test addresses are accepted in Phase 3B");
+  const reason = input.reason.trim();
+  const operator = input.operator.trim();
+  if (reason.length < 1 || reason.length > 300) throw new AuthorizeRefused("reason_required", "A reason of 1 to 300 characters is required");
+  if (operator.length < 1 || operator.length > 120) throw new AuthorizeRefused("operator_required", "An operator label of 1 to 120 characters is required");
+  const hours = input.hours ?? MAX_AUTHORIZATION_HOURS;
+  if (!Number.isInteger(hours) || hours < 1 || hours > MAX_AUTHORIZATION_HOURS) throw new AuthorizeRefused("invalid_duration", "--hours must be an integer from 1 to 24");
+  if (input.execute && (input.confirm ?? "").trim().toLowerCase() !== email) {
+    throw new AuthorizeRefused("confirmation_mismatch", "--confirm must repeat the target e-mail address exactly");
+  }
+
+  const client = new pg.Client({ connectionString: input.migratorUrl, application_name: "teka-operator" });
+  await client.connect();
+  let outcome: AuthorizeOutcome;
+  try {
+    const db = drizzle(client, { schema });
+    outcome = await db.transaction(async (tx) => {
+      const u = await tx.execute<{ id: string; status: string; email_verified: boolean }>(sql`
+        select id, status, email_verified from auth_user where email = ${email} for no key update`);
+      const user = u.rows[0];
+      if (!user) throw new AuthorizeRefused("adult_not_found", "No existing adult account has this address");
+      if (user.status !== "active") throw new AuthorizeRefused("adult_not_active", "The adult account is not active");
+      if (!user.email_verified) throw new AuthorizeRefused("adult_not_verified", "The adult's e-mail address is not verified");
+      const f = await tx.execute<{ n: number }>(sql`select count(*)::int as n from auth_two_factor where user_id = ${user.id} and verified`);
+      if ((f.rows[0]?.n ?? 0) !== 1) throw new AuthorizeRefused("no_factor", "The adult has no verified factor to replace (enrolment needs no authorisation)");
+      const live = await tx.execute<{ n: number }>(sql`select count(*)::int as n from auth_session where user_id = ${user.id}`);
+      if (!input.execute) return { status: "dry_run", userId: user.id, wouldInvalidateSessions: live.rows[0]?.n ?? 0 } as const;
+      const st = await tx.execute<{ e: string }>(sql`
+        update auth_security_state set security_epoch = security_epoch + 1 where user_id = ${user.id} returning security_epoch::text as e`);
+      const epoch = Number(st.rows[0]?.e);
+      if (!Number.isFinite(epoch) || epoch < 1) throw new Error("security state missing");
+      const a = await tx.execute<{ id: string; expires_at: Date }>(sql`
+        insert into auth_mfa_operator_authorization (user_id, kind, security_epoch, operator_label, reason, expires_at)
+        values (${user.id}, 'factor_replacement', ${epoch}, ${operator}, ${reason}, statement_timestamp() + make_interval(hours => ${hours}))
+        returning id, expires_at`);
+      const auth = a.rows[0];
+      if (!auth) throw new Error("authorisation not created");
+      await tx.execute(sql`delete from auth_mfa_challenge where user_id = ${user.id}`);
+      await tx.execute(sql`delete from auth_session_permit where user_id = ${user.id}`);
+      const revoked = await tx.execute(sql`delete from auth_session where user_id = ${user.id} returning id`);
+      await tx.insert(schema.auditEvent).values({
+        actorType: "operator",
+        actorLabel: operator,
+        action: "staff.mfa.replacement_authorized",
+        outcome: "success",
+        targetType: "adult",
+        targetId: user.id,
+        reason,
+        metadata: { hours, sessionsRevoked: revoked.rows.length },
+      });
+      return {
+        status: "authorized",
+        userId: user.id,
+        authorizationId: auth.id,
+        expiresAt: new Date(auth.expires_at).toISOString(),
+        securityEpoch: epoch,
+        sessionsRevoked: revoked.rows.length,
+        notified: false,
+      } as const;
+    });
+  } finally {
+    await client.end();
+  }
+  if (outcome.status === "authorized" && input.notify) {
+    try {
+      await input.notify(email);
+      outcome = { ...outcome, notified: true };
+    } catch {
+      outcome = { ...outcome, notified: false };
+    }
+  }
+  return outcome;
+}
