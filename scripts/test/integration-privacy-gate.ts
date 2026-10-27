@@ -15,6 +15,15 @@
  * untouched (run-scoped scan), and no other file of test-results/ holds the sentinel; the
  * control's raw output DOES contain the sentinel (the specs really leak). The planted and
  * written artifacts are deleted at the end.
+ *
+ * B3-CI-GITHUB-ANNOTATION-REDACTION: everything above runs in BOTH reporter environments,
+ * whatever the gate's own environment: `default` (GITHUB_ACTIONS removed) and `github`
+ * (GITHUB_ACTIONS=true, Vitest adds its workflow-command annotations). The guarded emission
+ * and the files of test-results/ must also hold no FRAGMENT of the sentinel (any FRAGMENT-character piece, so an
+ * abbreviated "prefix…" counts) and, in `github`, keep one annotation per failure. Unsafe
+ * controls prove both representations are real: the control's raw output holds an
+ * abbreviated sentinel prefix followed by "…", and in `github` the double-escaped encoded
+ * signature ("%252F%252B%253D") while `default` prints no annotation.
  * Child output is captured, never printed; only booleans and counts are.
  */
 import { randomBytes } from "node:crypto";
@@ -27,6 +36,9 @@ const SPEC = "tests/privacy-sentinel/adapted-spec.sentinel.ts";
 const EXPECTED_FAILED = 5;
 const EXPECTED_PASSED = 2;
 const SENTINEL_OUT = path.join(ROOT, "test-results/privacy-sentinel");
+const FRAGMENT = 8;
+const MODES = ["default", "github"] as const;
+type Mode = (typeof MODES)[number];
 
 function files(dir: string): string[] {
   if (!existsSync(dir)) return [];
@@ -39,10 +51,19 @@ function files(dir: string): string[] {
   return out;
 }
 
-async function main(): Promise<number> {
+/** Every FRAGMENT-character piece of a value (never printed). */
+function fragments(value: string): string[] {
+  const out: string[] = [];
+  for (let i = 0; i + FRAGMENT <= value.length; i++) out.push(value.slice(i, i + FRAGMENT));
+  return out;
+}
+
+async function runMode(mode: Mode) {
   const sentinel = `TEKAINTG${randomBytes(10).toString("hex")}`;
   const base: NodeJS.ProcessEnv = noColorEnv({ ...process.env, TEKA_PRIVACY_SENTINEL: sentinel, CI: "1" });
   delete base.TEKA_SECRET_REGISTRY;
+  if (mode === "github") base.GITHUB_ACTIONS = "true";
+  else delete base.GITHUB_ACTIONS;
 
   // A stale artifact (older than the run) holding the sentinel: the run-scoped scan must
   // leave it untouched; an artifact the specs write DURING the run must be found.
@@ -60,7 +81,9 @@ async function main(): Promise<number> {
   const plain = stripAnsi(emitted);
   const privateDir = path.join(ROOT, "test-results/.private");
   const leftovers = files(privateDir).filter((f) => path.basename(f).startsWith("integration-secrets-"));
-  const artifactHits = files(path.join(ROOT, "test-results")).filter((f) => f !== stale && !/\.(png|jpe?g|webm|zip)$/i.test(f) && readFileSync(f, "utf8").includes(sentinel));
+  const pieces = fragments(sentinel);
+  // Any piece of the sentinel counts (an abbreviated or escaped value, not only the whole one).
+  const artifactHits = files(path.join(ROOT, "test-results")).filter((f) => f !== stale && !/\.(png|jpe?g|webm|zip)$/i.test(f) && pieces.some((p) => readFileSync(f, "utf8").includes(p)));
   const inRunWritten = existsSync(inRun);
   const inRunRedacted = inRunWritten && readFileSync(inRun, "utf8").includes("[secret]");
   const staleUntouched = existsSync(stale) && readFileSync(stale, "utf8") === `${sentinel}\n`;
@@ -68,6 +91,12 @@ async function main(): Promise<number> {
 
   const control = await runCaptured("npx", ["vitest", "run", "--config", "tests/privacy-sentinel/vitest.config.ts"], { cwd: ROOT, env: base });
   const raw = stripAnsi(control.stdout + control.stderr);
+  const annotations = (plain.match(/^::error /gm) ?? []).length;
+  // The specs' signed cookie signature `${sentinel}g/+=`, URL-encoded, then GitHub-escaped.
+  const encodedSignature = `${sentinel}g%2F%2B%3D`;
+  const githubSignature = `${sentinel}g%252F%252B%253D`;
+  let abbreviated = false;
+  for (let k = FRAGMENT; k < sentinel.length; k++) if (raw.includes(`${sentinel.slice(0, k)}…`)) abbreviated = true;
 
   const checks = {
     guarded_child_failed_nonzero: guarded.status !== 0,
@@ -84,10 +113,29 @@ async function main(): Promise<number> {
     stale_artifact_untouched: staleUntouched,
     control_child_failed_nonzero: control.status !== 0,
     control_raw_output_leaks_sentinel: raw.includes(sentinel),
+    // B3-CI-GITHUB-ANNOTATION-REDACTION.
+    guarded_emission_has_no_sentinel_fragment: !pieces.some((p) => emitted.includes(p) || plain.includes(p)),
+    control_raw_output_has_abbreviated_prefix: abbreviated,
+    ...(mode === "github"
+      ? {
+          guarded_github_annotation_per_failure: annotations === EXPECTED_FAILED,
+          control_raw_output_has_github_escaped_signature: raw.includes(githubSignature),
+        }
+      : {
+          guarded_default_has_no_annotation: annotations === 0,
+          control_raw_output_has_encoded_signature_unescaped: raw.includes(encodedSignature) && !raw.includes(githubSignature),
+        }),
   };
   rmSync(SENTINEL_OUT, { recursive: true, force: true });
   const ok = Object.values(checks).every(Boolean);
-  process.stdout.write(`${JSON.stringify({ gate: "integration-privacy", ok, checks, counts: { guardedStatus: guarded.status, controlStatus: control.status, failureLocations: locations.size } }, null, 2)}\n`);
+  return { ok, checks, counts: { guardedStatus: guarded.status, controlStatus: control.status, failureLocations: locations.size, annotations } };
+}
+
+async function main(): Promise<number> {
+  const modes: Record<string, Awaited<ReturnType<typeof runMode>>> = {};
+  for (const mode of MODES) modes[mode] = await runMode(mode);
+  const ok = Object.values(modes).every((m) => m.ok);
+  process.stdout.write(`${JSON.stringify({ gate: "integration-privacy", ok, modes }, null, 2)}\n`);
   return ok ? 0 : 1;
 }
 

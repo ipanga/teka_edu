@@ -93,9 +93,88 @@ export function stripAnsi(text: string): string {
   return text.replace(ANSI, "").replace(ESCAPED_ANSI, "");
 }
 
-/** Redaction for anything emitted or written: escape sequences removed FIRST, then every registered value. */
+/**
+ * B3-CI-GITHUB-ANNOTATION-REDACTION: forms a registered value takes in reporter output.
+ * Under GITHUB_ACTIONS the Vitest reporter prints each failure as a workflow command whose
+ * message is escaped ("%" -> "%25", CR -> "%0D", LF -> "%0A"; properties also ":" -> "%3A",
+ * "," -> "%2C"), so an encoded cookie signature "%2F%2B%3D" is printed "%252F%252B%253D".
+ * Each value is matched raw, URL-encoded, both GitHub-escaped, and JSON-escaped: a fixed
+ * number of whole forms per value, never fragments.
+ */
+const ghData = (s: string) => s.replace(/%/g, "%25").replace(/\r/g, "%0D").replace(/\n/g, "%0A");
+const ghProperty = (s: string) => ghData(s).replace(/:/g, "%3A").replace(/,/g, "%2C");
+const formsCache = new Map<string, readonly string[]>();
+
+export function valueForms(value: string): readonly string[] {
+  const cached = formsCache.get(value);
+  if (cached) return cached;
+  const bases = [value];
+  try {
+    bases.push(encodeURIComponent(value));
+  } catch {
+    /* lone surrogate: raw forms only */
+  }
+  const forms = new Set<string>();
+  for (const b of bases) for (const f of [b, ghData(b), ghProperty(b)]) forms.add(f);
+  forms.add(JSON.stringify(value).slice(1, -1));
+  const out = [...forms];
+  formsCache.set(value, out);
+  return out;
+}
+
+/**
+ * Reporters ABBREVIATE long strings: chai/loupe prints the first characters of a string and
+ * "…" (truncateThreshold 40), Vitest's diff appends "...". Text that ends right before such
+ * a tail and is a prefix (of at least ABBREVIATED_MIN characters) of a form of a
+ * credential-shaped value (token characters, optionally space-grouped) is replaced. Values
+ * with structure characters (SVG, data URI, URL) are matched whole only, so their fixed
+ * non-secret prefixes and ordinary text before an ellipsis stay readable. Each candidate
+ * start is checked by binary search in the sorted forms (no fragment table).
+ */
+const ABBREVIATED_MIN = 6;
+const CREDENTIAL_SHAPED = /^[A-Za-z0-9._~+/=%-]+(?: [A-Za-z0-9._~+/=%-]+)*$/;
+const TAIL = /…|\.\.\.|\\u2026/g;
+
+function redactAbbreviated(values: readonly string[], text: string): string {
+  if (!/…|\.\.\.|\\u2026/.test(text)) return text;
+  const forms = [...new Set(values.filter((v) => CREDENTIAL_SHAPED.test(v)).flatMap((v) => valueForms(v)))].filter((f) => f.length >= ABBREVIATED_MIN).sort();
+  if (forms.length === 0) return text;
+  const longest = forms.reduce((n, f) => Math.max(n, f.length), 0);
+  const startsAForm = (seen: string) => {
+    let lo = 0;
+    let hi = forms.length;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if (forms[mid]! < seen) lo = mid + 1;
+      else hi = mid;
+    }
+    return lo < forms.length && forms[lo]!.startsWith(seen);
+  };
+  let out = "";
+  let last = 0;
+  for (const m of text.matchAll(TAIL)) {
+    const end = m.index;
+    // Leftmost start first: the longest abbreviated value is replaced.
+    for (let start = Math.max(last, end - longest); start <= end - ABBREVIATED_MIN; start++) {
+      if (startsAForm(text.slice(start, end))) {
+        out += text.slice(last, start) + MARK;
+        last = end;
+        break;
+      }
+    }
+  }
+  return out + text.slice(last);
+}
+
+/** Redaction of text without escape sequences: abbreviated values, then every form of every registered value. */
+function redactPlain(values: readonly string[], plain: string): string {
+  const forms = [...new Set(values.flatMap((v) => valueForms(v)))].sort((a, b) => b.length - a.length);
+  return redactWith(forms, redactAbbreviated(values, plain));
+}
+
+/** Redaction for anything emitted or written: escape sequences removed FIRST, then every registered value (all its forms, abbreviated too). */
 export function redactOutput(values: readonly string[], text: string): string {
-  return redactWith(values, stripAnsi(text));
+  return redactPlain(values, stripAnsi(text));
 }
 
 /** Child environment without colours (some colour libraries treat FORCE_COLOR=0 as "force"). */
@@ -122,6 +201,7 @@ export type ScanHit = { path: string; kind: "content" | "name" };
  * privacy gate asserts that no media file is written for them.
  * Matching is done on the text WITHOUT escape sequences (raw or JSON-escaped), so a value
  * split by a colour code is found; a hit is rewritten in that normalised, redacted form.
+ * Content matching uses the same forms and abbreviated prefixes as redactOutput.
  * `since` (epoch ms) limits the scan to files modified by the current run: older files
  * (other runs, other tools) cannot hold this run's random values, and short numeric values
  * (6-digit codes) would otherwise match unrelated digits there, such as timestamps.
@@ -148,8 +228,9 @@ export function scanTree(root: string, values: readonly string[], opts: { skip?:
       }
       if (BINARY.test(p)) continue;
       const text = stripAnsi(readFileSync(p, "utf8"));
-      if (values.some((v) => text.includes(v))) {
-        writeFileSync(p, redactWith(values, text));
+      const redacted = redactPlain(values, text);
+      if (redacted !== text) {
+        writeFileSync(p, redacted);
         hits.push({ path: path.relative(root, p), kind: "content" });
       }
     }
