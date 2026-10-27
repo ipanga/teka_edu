@@ -15,6 +15,9 @@
  * Phase 3C.1: the count and table list also include 0009/0010 and the eight global
  * curriculum projection tables (no RLS: reference data, runtime SELECT only; their
  * invariants are in curriculum.test.ts).
+ * Phase 3C.2: 0011/0012, the seven global publication-contract tables (runtime SELECT
+ * only), the disposable-only test clock and the three private learning tables (FORCE RLS;
+ * invariants in learning-*.test.ts).
  * Every Phase 3A assertion is kept.
  */
 import { sql } from "drizzle-orm";
@@ -65,13 +68,15 @@ async function newUser(client: pg.Client, email: string): Promise<string> {
 describe("migrations", () => {
   it("apply on a clean database and are a no-op when re-run", async () => {
     const applied = await owner.query<{ n: number }>("select count(*)::int as n from drizzle.__drizzle_migrations");
-    // 0000-0002 (Phase 3A), 0003-0004 (3B.1), 0005-0006 (3B.2), 0007-0008 (3B.3), 0009-0010 (3C.1 curriculum projection).
-    expect(applied.rows[0]!.n).toBe(11);
+    // 0000-0002 (Phase 3A), 0003-0004 (3B.1), 0005-0006 (3B.2), 0007-0008 (3B.3), 0009-0010 (3C.1 curriculum
+    // projection), 0011-0012 (3C.2 publication contracts, learning sessions, day bindings, events).
+    expect(applied.rows[0]!.n).toBe(13);
     const again = await runMigrations(t.migratorUrl);
-    expect(again).toEqual({ applied: 0, total: 11 });
+    expect(again).toEqual({ applied: 0, total: 13 });
     const tables = await owner.query<{ tablename: string; tableowner: string }>("select tablename, tableowner from pg_tables where schemaname = 'public' order by 1");
-    expect(tables.rows.map((r) => r.tablename)).toEqual([
+    expect(tables.rows.map((r) => r.tablename).sort()).toEqual([
       "academic_year",
+      "activity_event",
       "audit_event",
       "auth_account",
       "auth_email_verification_use",
@@ -100,12 +105,22 @@ describe("migrations", () => {
       "household_membership",
       "idempotency_record",
       "invitation_child_grant",
+      "learning_session",
+      "learning_test_clock",
+      "lesson_activity",
+      "lesson_activity_competency",
+      "lesson_revision",
       "lesson_slot",
       "lesson_slot_tag",
+      "monthly_package",
+      "owner_decision",
+      "package_revision",
+      "published_lesson",
+      "session_day_binding",
       "shared_rule",
       "staff_guard",
       "staff_role_grant",
-    ]);
+    ].sort());
     expect(new Set(tables.rows.map((r) => r.tableowner))).toEqual(new Set(["teka_migrator"]));
   });
 });

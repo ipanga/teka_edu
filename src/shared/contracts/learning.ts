@@ -1,0 +1,149 @@
+/**
+ * Phase 3C.2 learning API contracts (docs/architecture/ADMIN_API_CONTRACTS.md §5-6, deltas in
+ * docs/phase3c/LEARNING_CONTRACT_REVIEW.md §5): strict request bodies and the response
+ * shapes. Dates are Africa/Kinshasa business days "YYYY-MM-DD"; `ingestedAt` is an RFC 3339
+ * UTC instant from the database clock.
+ *
+ * Privacy (R10): every private record id in a response is carried by a NAMED field
+ * (`childId`, `sessionId`, `eventId`, `enrollmentId`, `existingSessionId`,
+ * `existingEventId`), never by a bare `id` or a generic `items` list, so the test privacy
+ * registry (scripts/e2e/redaction.ts privateJsonValues) registers every one of them.
+ * Household ids are not part of any learning response. Public content ids (lesson revision,
+ * competency) are not private.
+ */
+import { z } from "zod";
+import { isCalendarDay } from "./children";
+
+const businessDay = z.string().refine(isCalendarDay, { message: "invalid_date" });
+const level = z.enum(["PS", "GS"]);
+const plannedLesson = z.strictObject({ level, date: businessDay });
+
+export const startSessionBody = z.strictObject({ plannedLesson, actualDate: businessDay });
+export type StartSessionBody = z.infer<typeof startSessionBody>;
+
+export const LEARNING_EVENT_KINDS = ["activity_done", "activity_skipped", "session_paused"] as const;
+export const recordEventBody = z.strictObject({
+  kind: z.enum(LEARNING_EVENT_KINDS),
+  activityIndex: z.number().int().min(1).max(4).optional(),
+  actualDate: businessDay,
+  /** Catch-up replacement block (activity_done only): the earlier lesson's activity actually done. */
+  catchUp: z.strictObject({ plannedLesson, activityIndex: z.number().int().min(1).max(4) }).optional(),
+});
+export type RecordEventBody = z.infer<typeof recordEventBody>;
+
+export const resumeSessionBody = z.strictObject({ actualDate: businessDay });
+export type ResumeSessionBody = z.infer<typeof resumeSessionBody>;
+
+export const completeSessionBody = z.strictObject({
+  actualDate: businessDay,
+  selfReportedMinutes: z.number({ message: "minutes_range" }).int({ message: "minutes_range" }).min(1, { message: "minutes_range" }).max(180, { message: "minutes_range" }).nullable(),
+  expectedVersion: z.number().int().min(1),
+});
+export type CompleteSessionBody = z.infer<typeof completeSessionBody>;
+
+export const MONTH = /^\d{4}-(0[1-9]|1[0-2])$/;
+
+export type CalendarFacet = "eligible" | "excluded_weekend" | "excluded_legal_holiday";
+/** In Phase 3C only not_authored and (fixtures, disposable databases) available occur. */
+export type AvailabilityFacet = "not_authored" | "available";
+export type ContentOrigin = "canonical" | "fictional_fixture";
+export type SessionStatus = "in_progress" | "paused" | "completed" | "ended_partial";
+
+export type LessonRef = { level: "PS" | "GS"; date: string };
+
+export type TodayView = {
+  childId: string;
+  enrollmentId: string | null;
+  date: string;
+  timeZone: "Africa/Kinshasa";
+  calendar: CalendarFacet | null;
+  plannedLesson: (LessonRef & { availability: AvailabilityFacet; contentOrigin: ContentOrigin | null; title: string | null }) | null;
+  binding: { sessionId: string; status: SessionStatus } | null;
+  canRecord: boolean;
+  startable: boolean;
+  /** Why a start is not offered (stable code; the UI words it in French). */
+  reason: "content_not_available" | "day_already_bound" | "read_only" | "child_archived" | "not_a_lesson_day" | "no_open_enrollment" | null;
+  /** Earlier available lessons of the window (LATE_START §2 rule 4b), oldest first; a suggestion, never a debt. */
+  catchUp: (LessonRef & { contentOrigin: ContentOrigin; title: string })[];
+  openSessions: { sessionId: string; plannedDate: string; status: SessionStatus }[];
+};
+
+export type CalendarDayView = {
+  date: string;
+  calendar: CalendarFacet;
+  availability: AvailabilityFacet | null;
+  contentOrigin: ContentOrigin | null;
+  binding: { sessionId: string; status: SessionStatus; startDay: boolean } | null;
+};
+export type CalendarView = { childId: string; level: "PS" | "GS" | null; month: string; timeZone: "Africa/Kinshasa"; days: CalendarDayView[] };
+
+export type LessonView = {
+  lessonRevisionId: string;
+  level: "PS" | "GS";
+  date: string;
+  contentSha256: string;
+  contentOrigin: ContentOrigin;
+  /** Data-derived provenance notice for the future UI banner (fixtures only). */
+  fixtureNotice: string | null;
+  content: unknown;
+};
+
+export type SessionStarted = {
+  sessionId: string;
+  childId: string;
+  status: SessionStatus;
+  version: number;
+  plannedLesson: LessonRef;
+  startedOn: string;
+  usedInsteadOf: string | null;
+  contentOrigin: ContentOrigin;
+};
+
+export type EventRecorded = {
+  eventId: string;
+  sessionId: string;
+  kind: (typeof LEARNING_EVENT_KINDS)[number];
+  actualDate: string;
+  ingestedAt: string;
+  sessionStatus: SessionStatus;
+  version: number;
+  replayed?: true;
+};
+
+export type SessionResumed = { sessionId: string; status: SessionStatus; version: number; boundDates: string[] };
+export type SessionClosed = { sessionId: string; status: "completed" | "ended_partial"; version: number; closedOn: string; observationsCreated: 0 };
+
+export type SessionSummary = {
+  sessionId: string;
+  enrollmentId: string;
+  level: "PS" | "GS";
+  plannedDate: string;
+  startedOn: string;
+  usedInsteadOf: string | null;
+  status: SessionStatus;
+  version: number;
+  contentOrigin: ContentOrigin;
+  actualDates: string[];
+  done: number[];
+  skipped: number[];
+  closedOn: string | null;
+  selfReportedMinutes: number | null;
+  ingestedFrom: string | null;
+  ingestedTo: string | null;
+};
+export type SessionList = { childId: string; sessions: SessionSummary[] };
+
+export type SessionEventView = {
+  eventId: string;
+  kind: "session_started" | "activity_done" | "activity_skipped" | "session_paused" | "session_resumed" | "session_closed";
+  activityIndex: number | null;
+  actualDate: string;
+  ingestedAt: string;
+  catchUp: { lessonRevisionId: string; plannedLesson: LessonRef; activityIndex: number } | null;
+};
+export type SessionDetail = SessionSummary & {
+  childId: string;
+  /** The PINNED revision of this session (never rewritten by a newer revision). */
+  lesson: LessonView;
+  events: SessionEventView[];
+};

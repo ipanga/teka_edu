@@ -135,7 +135,7 @@ describe("challenge token and cookie", () => {
     const req = (cookie: string) => new Request("http://localhost:3000/api/v1/mfa/totp", { headers: { cookie } });
     expect(challengeTokenFromRequest(req(`a=b; ${MFA_COOKIE}=${token}`))).toBe(token);
     expect(challengeTokenFromRequest(req(`${MFA_COOKIE}=${token}; ${MFA_COOKIE}=${token}`))).toBeNull();
-    expect(challengeTokenFromRequest(req("teka3b.session_token=abc"))).toBeNull();
+    expect(challengeTokenFromRequest(req("teka3c.session_token=abc"))).toBeNull();
     const now = new Date();
     const c = mfaCookie(token, new Date(now.getTime() + 600_000), now, true);
     expect(c).toBe(`${MFA_COOKIE}=${token}; Path=/api/v1/mfa; Max-Age=600; HttpOnly; SameSite=Strict; Secure`);

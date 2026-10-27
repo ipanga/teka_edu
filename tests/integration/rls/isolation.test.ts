@@ -157,24 +157,42 @@ describe("5. a read-only caregiver cannot modify a child or record restricted da
     expect(await rows(app, s.ownerA, q, [s.hidA, s.mila])).toEqual([{ r: true }]);
     expect(await rows(app, s.ownerB, q, [s.hidA, s.mila])).toEqual([{ r: false }]);
     expect(await rows(app, null, q, [s.hidA, s.mila])).toEqual([{ r: false }]);
-    // No learning-record table exists in Phase 3B: "record" grants no write path yet.
-    // (Phase 3B.2 adds only invitation_child_grant, the proposed grants of an invitation.)
-    // Phase 3C.1 adds only the eight GLOBAL curriculum projection tables (reference data,
-    // no child data): they are named explicitly, and the runtime role can write none of them.
+    // Phase 3B had no learning-record table. Phase 3C.1 added the eight GLOBAL curriculum
+    // projection tables, and Phase 3C.2 the seven GLOBAL publication-contract tables (both
+    // reference data, no child data, runtime SELECT only), the strictly-disposable test clock
+    // (no runtime access at all) and exactly THREE private learning tables, which the record
+    // predicate above now guards (their own read/record refusals as teka_app are proven in
+    // tests/integration/learning-concurrency.test.ts and learning-sessions.test.ts). Every
+    // table is named explicitly: nothing is excluded by pattern.
     const curriculum = ["calendar_day", "competency", "competency_prerequisite", "competency_shared_rule", "curriculum_revision", "lesson_slot", "lesson_slot_tag", "shared_rule"];
+    const publication = ["lesson_activity", "lesson_activity_competency", "lesson_revision", "monthly_package", "owner_decision", "package_revision", "published_lesson"];
+    const privateLearning = ["activity_event", "learning_session", "session_day_binding"];
     const learning = await rows<{ t: string }>(
       app,
       null,
       "select tablename as t from pg_tables where schemaname = 'public' and tablename !~ '^(auth_|audit_event$|household|academic_year$|child_(profile|enrollment|grant)$|idempotency_record$|staff_|invitation_child_grant$)' order by 1",
     );
-    expect(learning.map((r) => r.t)).toEqual(curriculum);
+    expect(learning.map((r) => r.t).sort()).toEqual([...curriculum, ...publication, ...privateLearning, "learning_test_clock"].sort());
     const writable = await rows<{ t: string }>(
       app,
       null,
-      "select t from unnest($1::text[]) as t where has_table_privilege('teka_app', 'public.' || t, 'INSERT') or has_table_privilege('teka_app', 'public.' || t, 'UPDATE') or has_table_privilege('teka_app', 'public.' || t, 'DELETE')",
-      [curriculum],
+      "select t from unnest($1::text[]) as t where has_table_privilege('teka_app', 'public.' || t, 'INSERT') or has_table_privilege('teka_app', 'public.' || t, 'UPDATE') or has_table_privilege('teka_app', 'public.' || t, 'DELETE') or has_any_column_privilege('teka_app', 'public.' || t, 'UPDATE')",
+      [[...curriculum, ...publication, "learning_test_clock"]],
     );
     expect(writable).toEqual([]);
+    // The private learning tables: FORCE row-level security, and the read-only caregiver's
+    // context sees its child's records but can write none (no row exists yet here: the
+    // INSERT is refused by the record policy, 42501).
+    const flags = await rows<{ t: string; rls: boolean; force: boolean }>(
+      app,
+      null,
+      "select relname as t, relrowsecurity as rls, relforcerowsecurity as force from pg_class where relname = any($1::text[]) order by 1",
+      [privateLearning],
+    );
+    expect(flags).toEqual(privateLearning.map((t) => ({ t, rls: true, force: true })));
+    expect(
+      await failsWith(app, s.careRead, "insert into session_day_binding (child_id, actual_local_date, session_id, household_id) values ($1, '2026-10-21', gen_random_uuid(), $2)", [s.mila, s.hidA]),
+    ).toBe("42501");
   });
 
   it("a record caregiver is still not an owner: no profile, enrollment or archive change", async () => {

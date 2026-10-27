@@ -52,7 +52,7 @@ const server = createServer((req, res) => {
     res.writeHead(200, {
       "content-type": "application/json",
       "cache-control": "no-store",
-      "set-cookie": `teka3b.mfa=${cookie}; Path=/; HttpOnly; SameSite=Strict`,
+      "set-cookie": `teka3c.mfa=${cookie}; Path=/; HttpOnly; SameSite=Strict`,
     });
     res.end(JSON.stringify({ status: "enrollment_started", qrSvg: svg, manualKey: key, issuer: "Teka Edu", digits: 6, period: 30, restartsLeft: 2, recoveryCodes: codes }));
     return;

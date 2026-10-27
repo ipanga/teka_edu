@@ -70,6 +70,12 @@ type Options<S extends z.ZodType | undefined> = {
    * transaction opens (an attempt counts even if the request is refused later).
    */
   limit?: { key: (userId: string) => string; windowSeconds: number; max: number };
+  /**
+   * Phase 3C.2: maps a typed refusal THROWN by the handler (the request transaction has
+   * already rolled back, so nothing of the request was kept) to its response; null = not
+   * a refusal of this domain (the error stays a 500). Learning routes only.
+   */
+  abort?: (e: unknown, requestId: string) => Response | null;
 };
 
 /** Runs `fn` for an authenticated, active, verified, non-staff adult; otherwise a problem. */
@@ -121,6 +127,8 @@ export async function withActor<S extends z.ZodType | undefined = undefined>(
   } catch (e) {
     // The transaction has already rolled back when the error reaches this point.
     if (e instanceof MutationAborted) return appendCookies(refusalResponse(e.refusal, requestId ?? newRequestId()), setCookies);
+    const mapped = opts.abort?.(e, requestId ?? newRequestId());
+    if (mapped) return appendCookies(mapped, setCookies);
     return problem(500, "internal_error");
   }
 }

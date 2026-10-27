@@ -10,15 +10,17 @@ import { mkdirSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { cookieJar } from "../integration/helpers/auth-harness";
-import { registerResponseSecrets } from "../integration/helpers/secrets";
+import { registerPrivate, registerResponseSecrets } from "../integration/helpers/secrets";
 
 const S = process.env.TEKA_PRIVACY_SENTINEL ?? "";
+const NOTE = process.env.TEKA_PRIVACY_PRIVATE_NOTE ?? "";
+const NAME = process.env.TEKA_PRIVACY_PRIVATE_NAME ?? "";
 
 /** A harness-like response carrying sentinel-derived cookies and one-time JSON fields. */
 async function sentinelResponse(): Promise<Response> {
   const headers = new Headers({ "content-type": "application/json" });
-  headers.append("Set-Cookie", `teka3b.mfa=${S}m; Path=/api/v1/mfa; Max-Age=600; HttpOnly; SameSite=Strict`);
-  headers.append("Set-Cookie", `teka3b.session_token=${encodeURIComponent(`${S}t.${S}g/+=`)}; Path=/; Max-Age=1209600; HttpOnly; SameSite=Lax`);
+  headers.append("Set-Cookie", `teka3c.mfa=${S}m; Path=/api/v1/mfa; Max-Age=600; HttpOnly; SameSite=Strict`);
+  headers.append("Set-Cookie", `teka3c.session_token=${encodeURIComponent(`${S}t.${S}g/+=`)}; Path=/; Max-Age=1209600; HttpOnly; SameSite=Lax`);
   const res = new Response(JSON.stringify({ status: "enrolled", manualKey: `${S}k`, recoveryCodes: [`${S}r1`, `${S}r2`] }), { status: 200, headers });
   return registerResponseSecrets(res);
 }
@@ -32,11 +34,11 @@ describe("adapted-spec assertion styles on registered harness values (expected f
 
   it("regex assertion prints the cookie string", async () => {
     const cookies = (await sentinelResponse()).headers.getSetCookie();
-    expect(cookies[0]).toMatch(/^teka3b\.mfa=never$/);
+    expect(cookies[0]).toMatch(/^teka3c\.mfa=never$/);
   });
 
   it("cookie jar equality prints the decoded session value", async () => {
-    expect(cookieJar(await sentinelResponse())).toBe("teka3b.session_token=never");
+    expect(cookieJar(await sentinelResponse())).toBe("teka3c.session_token=never");
   });
 
   it("a thrown error message carries the values", async () => {
@@ -46,6 +48,31 @@ describe("adapted-spec assertion styles on registered harness values (expected f
 
   it("body equality prints the one-time JSON fields", async () => {
     expect(await (await sentinelResponse()).json()).toEqual({ status: "enrolled" });
+  });
+
+  // Phase 3C.2 (R10): private learning identifiers, a child name and a note registered from a
+  // learning-shaped response body (no Set-Cookie at all), then printed by a failed equality.
+  it("body equality prints private learning ids, a child name and a note", async () => {
+    const headers = new Headers({ "content-type": "application/json" });
+    const res = await registerResponseSecrets(
+      new Response(JSON.stringify({ sessionId: `${S}s`, eventId: `${S}e`, childId: `${S}c`, existingSessionId: `${S}x`, preferredName: `${S}n`, note: `${S}o` }), { status: 201, headers }),
+    );
+    expect(await res.json()).toEqual({ sessionId: "never" });
+  });
+
+  // C2-PRIVATE-UNICODE-TRUNCATION: fictional NONSECRET private values with accents,
+  // punctuation, a newline and non-Latin letters (given by the gate, never in this file).
+  it("string equality prints a private note of a learning response, abbreviated and as a diff", async () => {
+    const headers = new Headers({ "content-type": "application/json" });
+    const res = await registerResponseSecrets(new Response(JSON.stringify({ session: { id: `${S}i`, note: NOTE } }), { status: 200, headers }));
+    const body = (await res.json()) as { session: { note: string } };
+    expect(body.session.note).toBe("never");
+  });
+
+  it("object equality prints a private name and note created directly before the assertion", () => {
+    registerPrivate(NAME);
+    registerPrivate(NOTE);
+    expect({ preferredName: NAME, note: NOTE }).toEqual({ preferredName: "never" });
   });
 });
 

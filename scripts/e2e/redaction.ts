@@ -31,20 +31,69 @@ export function createRegistry(root: string, label: string): Registry {
   return { file, dir };
 }
 
+/**
+ * C2-PRIVATE-UNICODE-TRUNCATION (Phase 3C.2): registered values are of two kinds.
+ * - secret (credential, cookie, QR SVG...): one JSON string per line, as in Phase 3B.
+ * - PRIVATE (learning ids, child names, notes): one {"private": value} object per line.
+ * A private value gets abbreviated-prefix protection WHATEVER its characters (accents,
+ * punctuation, non-Latin script, spaces, newlines), see redactAbbreviated; its shape can
+ * never make it public. The kind travels with the loaded list (`privateValues`, not
+ * enumerable, so existing callers keep a plain string array).
+ */
+export type RegisteredValues = readonly string[] & { readonly privateValues?: ReadonlySet<string> };
+
+export function registryLine(value: string, kind: "secret" | "private" = "secret"): string {
+  return `${JSON.stringify(kind === "private" ? { private: value } : value)}\n`;
+}
+
+/** All values (longest first) carrying the private subset; private values are included in the list. */
+export function withPrivate(values: Iterable<string>, privateValues: Iterable<string>): RegisteredValues {
+  const priv = new Set(privateValues);
+  const all = [...new Set([...values, ...priv])].sort((a, b) => b.length - a.length);
+  Object.defineProperty(all, "privateValues", { value: priv, enumerable: false });
+  return all;
+}
+
 /** Values registered so far (malformed lines are ignored; never printed). */
-export function loadRegistry(file: string): string[] {
+export function loadRegistry(file: string): RegisteredValues {
   if (!existsSync(file)) return [];
   const values = new Set<string>();
+  const priv = new Set<string>();
   for (const line of readFileSync(file, "utf8").split("\n")) {
     if (!line.trim()) continue;
     try {
       const v = JSON.parse(line) as unknown;
       if (typeof v === "string" && v.length >= 6) values.add(v);
+      else if (v && typeof v === "object" && typeof (v as { private?: unknown }).private === "string") {
+        const p = (v as { private: string }).private;
+        if (p.length >= 6) priv.add(p);
+      }
     } catch {
       /* ignore */
     }
   }
-  return [...values].sort((a, b) => b.length - a.length);
+  return withPrivate(values, priv);
+}
+
+/**
+ * Response fields whose string values are PRIVATE learning data (Phase 3C.2, R10): ids,
+ * child names and (3C.3) observation notes; `id` only inside a private record container.
+ * Shared by the integration harness (tests/integration/helpers/secrets.ts) and the E2E
+ * guard (tests/e2e/support/live.ts), so both register the same values as private.
+ */
+const PRIVATE_FIELDS = new Set(["sessionId", "eventId", "existingSessionId", "existingEventId", "childId", "enrollmentId", "preferredName", "note", "notes"]);
+const PRIVATE_ID_CONTAINERS = new Set(["session", "sessions", "existingSession", "event", "events", "existingEvent", "child", "children", "enrollment"]);
+
+export function privateJsonValues(body: unknown): string[] {
+  const out: string[] = [];
+  const visit = (v: unknown, key: string | null, parent: string | null) => {
+    if (typeof v === "string") {
+      if (key !== null && (PRIVATE_FIELDS.has(key) || (key === "id" && parent !== null && PRIVATE_ID_CONTAINERS.has(parent)))) out.push(v);
+    } else if (Array.isArray(v)) for (const x of v) visit(x, key, parent);
+    else if (v && typeof v === "object") for (const [k, x] of Object.entries(v)) visit(x, k, key);
+  };
+  visit(body, null, null);
+  return out;
 }
 
 export function redactWith(values: readonly string[], text: string): string {
@@ -98,11 +147,44 @@ export function stripAnsi(text: string): string {
  * Under GITHUB_ACTIONS the Vitest reporter prints each failure as a workflow command whose
  * message is escaped ("%" -> "%25", CR -> "%0D", LF -> "%0A"; properties also ":" -> "%3A",
  * "," -> "%2C"), so an encoded cookie signature "%2F%2B%3D" is printed "%252F%252B%253D".
- * Each value is matched raw, URL-encoded, both GitHub-escaped, and JSON-escaped: a fixed
- * number of whole forms per value, never fragments.
+ * Each value is matched raw, URL-encoded, JSON-escaped, as chai/loupe prints a string
+ * (C2-PRIVATE-UNICODE-TRUNCATION: "'" -> "\'", control and format characters such as the
+ * French narrow no-break space U+202F -> "\uXXXX"), as pretty-format escapes one ('"' and
+ * "\"), and a JSON report of a chai message; each base also GitHub data/property-escaped.
+ * A fixed number of whole forms per value, never fragments; for token-shaped values most
+ * coincide (deduplicated).
  */
 const ghData = (s: string) => s.replace(/%/g, "%25").replace(/\r/g, "%0D").replace(/\n/g, "%0A");
 const ghProperty = (s: string) => ghData(s).replace(/:/g, "%3A").replace(/,/g, "%2C");
+/**
+ * The string escaping of the loupe bundled in chai 6.3.0 (stringEscapeChars, matched per
+ * UTF-16 code unit, and escapeCharacters): "'" and these code-unit ranges.
+ */
+const LOUPE_RANGES: readonly (readonly [number, number])[] = [
+  [0x0000, 0x001f],
+  [0x007f, 0x009f],
+  [0x00ad, 0x00ad],
+  [0x0600, 0x0604],
+  [0x070f, 0x070f],
+  [0x17b4, 0x17b5],
+  [0x200c, 0x200f],
+  [0x2028, 0x202f],
+  [0x2060, 0x206f],
+  [0xfeff, 0xfeff],
+  [0xfff0, 0xffff],
+];
+const LOUPE_NAMED: Record<string, string> = { "\b": "\\b", "\t": "\\t", "\n": "\\n", "\f": "\\f", "\r": "\\r", "'": "\\'" };
+function loupeEscaped(s: string): string {
+  let out = "";
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i]!;
+    const code = s.charCodeAt(i);
+    if (c === "'" || LOUPE_RANGES.some(([lo, hi]) => code >= lo && code <= hi)) out += LOUPE_NAMED[c] ?? `\\u${code.toString(16).padStart(4, "0")}`;
+    else out += c;
+  }
+  return out;
+}
+const jsonEscaped = (s: string) => JSON.stringify(s).slice(1, -1);
 const formsCache = new Map<string, readonly string[]>();
 
 export function valueForms(value: string): readonly string[] {
@@ -114,31 +196,52 @@ export function valueForms(value: string): readonly string[] {
   } catch {
     /* lone surrogate: raw forms only */
   }
+  bases.push(jsonEscaped(value), loupeEscaped(value), value.replace(/["\\]/g, "\\$&"), jsonEscaped(loupeEscaped(value)));
   const forms = new Set<string>();
   for (const b of bases) for (const f of [b, ghData(b), ghProperty(b)]) forms.add(f);
-  forms.add(JSON.stringify(value).slice(1, -1));
   const out = [...forms];
   formsCache.set(value, out);
   return out;
 }
 
 /**
+ * C2-PRIVATE-UNICODE-TRUNCATION: a diff prints a multi-line string one line at a time, each
+ * behind a "+ "/"- " marker, so the whole value never appears in one piece. Each line of a
+ * PRIVATE value (trimmed, at least ABBREVIATED_MIN characters) is therefore one more private
+ * value: a bounded number of pieces per value (its line count), never sliding fragments.
+ * Shorter lines stay visible (documented bound, as for values shorter than 6 characters).
+ */
+function privateLines(value: string): string[] {
+  if (!/[\r\n]/.test(value)) return [];
+  return value
+    .split(/\r\n|\r|\n/)
+    .map((l) => l.trim())
+    .filter((l) => l.length >= ABBREVIATED_MIN && l !== value);
+}
+
+/**
  * Reporters ABBREVIATE long strings: chai/loupe prints the first characters of a string and
  * "…" (truncateThreshold 40), Vitest's diff appends "...". Text that ends right before such
  * a tail and is a prefix (of at least ABBREVIATED_MIN characters) of a form of a
- * credential-shaped value (token characters, optionally space-grouped) is replaced. Values
- * with structure characters (SVG, data URI, URL) are matched whole only, so their fixed
+ * credential-shaped value (token characters, optionally space-grouped) or of a PRIVATE value
+ * (any characters, C2-PRIVATE-UNICODE-TRUNCATION) is replaced. Other secret values with
+ * structure characters (SVG, data URI, URL) are matched whole only, so their fixed
  * non-secret prefixes and ordinary text before an ellipsis stay readable. Each candidate
- * start is checked by binary search in the sorted forms (no fragment table).
+ * start is checked by binary search in the sorted forms (no fragment table), only when its
+ * first ABBREVIATED_MIN characters start some form (set lookup). A replacement character or
+ * a lone high surrogate (raw or JSON-escaped) left by a cut just before the tail is skipped.
+ * Bound: a prefix shorter than ABBREVIATED_MIN characters stays visible.
  */
 const ABBREVIATED_MIN = 6;
 const CREDENTIAL_SHAPED = /^[A-Za-z0-9._~+/=%-]+(?: [A-Za-z0-9._~+/=%-]+)*$/;
-const TAIL = /…|\.\.\.|\\u2026/g;
+const TAIL = /(?:\uFFFD|[\uD800-\uDBFF]|\\u[dD][89abAB][0-9a-fA-F]{2})?(?:…|\.\.\.|\\u2026)/g;
 
-function redactAbbreviated(values: readonly string[], text: string): string {
+function redactAbbreviated(values: readonly string[], privateValues: ReadonlySet<string>, text: string): string {
   if (!/…|\.\.\.|\\u2026/.test(text)) return text;
-  const forms = [...new Set(values.filter((v) => CREDENTIAL_SHAPED.test(v)).flatMap((v) => valueForms(v)))].filter((f) => f.length >= ABBREVIATED_MIN).sort();
+  const eligible = values.filter((v) => privateValues.has(v) || CREDENTIAL_SHAPED.test(v));
+  const forms = [...new Set(eligible.flatMap((v) => valueForms(v)))].filter((f) => f.length >= ABBREVIATED_MIN).sort();
   if (forms.length === 0) return text;
+  const heads = new Set(forms.map((f) => f.slice(0, ABBREVIATED_MIN)));
   const longest = forms.reduce((n, f) => Math.max(n, f.length), 0);
   const startsAForm = (seen: string) => {
     let lo = 0;
@@ -156,7 +259,7 @@ function redactAbbreviated(values: readonly string[], text: string): string {
     const end = m.index;
     // Leftmost start first: the longest abbreviated value is replaced.
     for (let start = Math.max(last, end - longest); start <= end - ABBREVIATED_MIN; start++) {
-      if (startsAForm(text.slice(start, end))) {
+      if (heads.has(text.slice(start, start + ABBREVIATED_MIN)) && startsAForm(text.slice(start, end))) {
         out += text.slice(last, start) + MARK;
         last = end;
         break;
@@ -166,14 +269,22 @@ function redactAbbreviated(values: readonly string[], text: string): string {
   return out + text.slice(last);
 }
 
-/** Redaction of text without escape sequences: abbreviated values, then every form of every registered value. */
-function redactPlain(values: readonly string[], plain: string): string {
-  const forms = [...new Set(values.flatMap((v) => valueForms(v)))].sort((a, b) => b.length - a.length);
-  return redactWith(forms, redactAbbreviated(values, plain));
+/**
+ * Redaction of text without escape sequences: abbreviated values, then every form of every
+ * registered value. The private subset (and each line of a multi-line private value) is
+ * read from `values.privateValues` (loadRegistry / withPrivate).
+ */
+function redactPlain(values: RegisteredValues, plain: string): string {
+  const declared = values.privateValues ?? new Set<string>();
+  const lines = [...declared].flatMap(privateLines);
+  const priv = lines.length ? new Set([...declared, ...lines]) : declared;
+  const all = lines.length ? [...new Set([...values, ...lines])] : values;
+  const forms = [...new Set(all.flatMap((v) => valueForms(v)))].sort((a, b) => b.length - a.length);
+  return redactWith(forms, redactAbbreviated(all, priv, plain));
 }
 
 /** Redaction for anything emitted or written: escape sequences removed FIRST, then every registered value (all its forms, abbreviated too). */
-export function redactOutput(values: readonly string[], text: string): string {
+export function redactOutput(values: RegisteredValues, text: string): string {
   return redactPlain(values, stripAnsi(text));
 }
 
@@ -185,7 +296,7 @@ export function noColorEnv(env: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
 }
 
 /** Prints captured output AFTER ANSI removal and redaction (the only place child output is emitted). */
-export function emitRedacted(captured: Captured, values: readonly string[]): void {
+export function emitRedacted(captured: Captured, values: RegisteredValues): void {
   if (captured.stdout) process.stdout.write(redactOutput(values, captured.stdout));
   if (captured.stderr) process.stderr.write(redactOutput(values, captured.stderr));
 }
@@ -206,7 +317,7 @@ export type ScanHit = { path: string; kind: "content" | "name" };
  * (other runs, other tools) cannot hold this run's random values, and short numeric values
  * (6-digit codes) would otherwise match unrelated digits there, such as timestamps.
  */
-export function scanTree(root: string, values: readonly string[], opts: { skip?: (p: string) => boolean; since?: number } = {}): ScanHit[] {
+export function scanTree(root: string, values: RegisteredValues, opts: { skip?: (p: string) => boolean; since?: number } = {}): ScanHit[] {
   const hits: ScanHit[] = [];
   if (!existsSync(root) || values.length === 0) return hits;
   const walk = (dir: string) => {

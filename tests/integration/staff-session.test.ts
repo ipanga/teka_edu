@@ -69,7 +69,7 @@ describe("staff: 8 h absolute and 30 min idle, checked before the touch", () => 
     await age(a.userId, "1 hour", "30 minutes 1 second");
     const expired = await resolve(cookie);
     expect(expired.resolution).toEqual({ kind: "denied", code: "session_expired" });
-    expect(expired.setCookies.some((c) => c.startsWith("teka3b.session_token=;") && /Max-Age=0/.test(c))).toBe(true);
+    expect(expired.setCookies.some((c) => c.startsWith("teka3c.session_token=;") && /Max-Age=0/.test(c))).toBe(true);
     expect(await row(a.userId)).toBeUndefined();
     // Not resurrected: the same cookie stays unusable.
     expect((await resolve(cookie)).resolution.kind).toBe("denied");

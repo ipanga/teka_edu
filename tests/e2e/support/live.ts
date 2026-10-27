@@ -19,7 +19,8 @@
  *   every Set-Cookie and one-time value of the answer before returning.
  * Import "./secrets" FIRST in every spec (worker output wrapper).
  */
-import { registerSecret, secretStep } from "./secrets";
+import { registerPrivate, registerSecret, secretStep } from "./secrets";
+import { privateJsonValues } from "../../../scripts/e2e/redaction";
 import {
   test as base,
   request as playwrightRequest,
@@ -147,6 +148,8 @@ const SVG = /<svg[\s>][\s\S]*?<\/svg>/;
  *   base32 run and an SVG are registered, so a value under an unexpected key is still
  *   covered. Ordinary hyphenated words of a sentence (« entre-temps » has the 5-5 shape)
  *   are not registered.
+ *   Private learning fields (ids, child names, notes) are registered as private values
+ *   (privateJsonValues, shared with the integration harness).
  * - Any other body (truncated, malformed, not JSON) is scanned by shape over its whole
  *   text, since no structure can be trusted there.
  */
@@ -176,6 +179,8 @@ export function registerSecretBody(text: string): void {
       else if (v && typeof v === "object") for (const [k, x] of Object.entries(v)) visit(x, k);
     };
     visit(parsed, null);
+    // Phase 3C.2 (R10): private learning ids, child names and notes, private kind.
+    for (const p of privateJsonValues(parsed)) registerPrivate(p);
     return;
   }
   for (const m of text.match(RECOVERY) ?? []) loose(m);

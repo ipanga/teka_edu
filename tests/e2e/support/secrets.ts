@@ -27,19 +27,21 @@
  */
 import { closeSync, openSync, writeSync } from "node:fs";
 import { test } from "@playwright/test";
-import { redactOutput, stripAnsi } from "../../../scripts/e2e/redaction";
+import { redactOutput, registryLine, stripAnsi, withPrivate } from "../../../scripts/e2e/redaction";
 
 const registry = new Set<string>();
+const privateRegistry = new Set<string>();
 
 /** Shortest value accepted: a 6-digit TOTP code. */
 const MIN_SECRET_LENGTH = 6;
 
-/** Removes escape sequences, then replaces every registered value (longest first) by a fixed marker. */
+/**
+ * Removes escape sequences, then replaces every registered value (longest first) by a fixed
+ * marker; private values (registerPrivate) keep their private kind (abbreviated prefixes of
+ * any characters, C2-PRIVATE-UNICODE-TRUNCATION), as in the parent runner.
+ */
 export function redact(text: unknown): string {
-  return redactOutput(
-    [...registry].sort((a, b) => b.length - a.length),
-    typeof text === "string" ? text : String(text),
-  );
+  return redactOutput(withPrivate(registry, privateRegistry), typeof text === "string" ? text : String(text));
 }
 
 /** True when `text` contains no registered value (the only allowed assertion on secret-bearing text). */
@@ -59,17 +61,32 @@ export function registerSecret(value: string): string {
   if (typeof value !== "string" || value.length < MIN_SECRET_LENGTH) throw new Error("refusing to register a value shorter than 6 characters");
   if (registry.has(value)) return value;
   registry.add(value);
-  const file = process.env.TEKA_SECRET_REGISTRY;
-  if (file) {
-    // 0600 on creation; append-only; the runner deletes the file in `finally`.
-    const fd = openSync(file, "a", 0o600);
-    try {
-      writeSync(fd, `${JSON.stringify(value)}\n`);
-    } finally {
-      closeSync(fd);
-    }
-  }
+  appendLine(registryLine(value, "secret"));
   return value;
+}
+
+/**
+ * Registers a PRIVATE (fictional) learning value: id, child name, note (Phase 3C.2, R10).
+ * Values shorter than 6 characters are not registered (never throws). The guard registers
+ * the private fields of every JSON answer (support/live.ts, privateJsonValues).
+ */
+export function registerPrivate(value: string | null | undefined): void {
+  if (typeof value !== "string" || value.length < MIN_SECRET_LENGTH || privateRegistry.has(value)) return;
+  registry.add(value);
+  privateRegistry.add(value);
+  appendLine(registryLine(value, "private"));
+}
+
+function appendLine(line: string): void {
+  const file = process.env.TEKA_SECRET_REGISTRY;
+  if (!file) return;
+  // 0600 on creation; append-only; the runner deletes the file in `finally`.
+  const fd = openSync(file, "a", 0o600);
+  try {
+    writeSync(fd, line);
+  } finally {
+    closeSync(fd);
+  }
 }
 
 function redactChunk(chunk: unknown): unknown {

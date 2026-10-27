@@ -432,7 +432,7 @@ describe("row invariants that hold for EVERY role (privileged fixture, RLS bypas
     expect(await fxFails("update invitation_child_grant set permission = 'record' where invitation_id = $1", [inv.id])).toBe("42501");
   });
 
-  it("the record permission is a database predicate only in Phase 3B (no learning-record table or endpoint): true for record and owner, false for read", async () => {
+  it("the record permission predicate: true for record and owner, false for read (Phase 3C.2: it now guards exactly the three learning-record tables)", async () => {
     const r = await person("pred.read");
     const w = await person("pred.record");
     await acceptAs(r.ids, await ownerInvites(ownerA, hidA, ownerMidA, r.email, [[mila, "read"]]), hidA, [[mila, "read"]], ownerA.userId);
@@ -442,8 +442,17 @@ describe("row invariants that hold for EVERY role (privileged fixture, RLS bypas
     expect(await rows(app, w.ids, q, [hidA, mila])).toEqual([{ can_read: true, can_record: true }]);
     expect(await rows(app, ownerA, q, [hidA, mila])).toEqual([{ can_read: true, can_record: true }]);
     expect(await rows(app, w.ids, q, [hidA, noe])).toEqual([{ can_read: false, can_record: false }]);
+    // Phase 3B asserted that no learning table existed. Phase 3C.2 adds learning_session,
+    // session_day_binding and activity_event (observation arrives in 3C.3); their INSERT /
+    // UPDATE policies call exactly this record predicate, and a read grant writes nothing.
     expect(
-      (await fxq<{ n: number }>("select count(*)::int as n from pg_tables where schemaname = 'public' and tablename in ('learning_session', 'session_day_binding', 'activity_event', 'observation')"))[0]!.n,
-    ).toBe(0);
+      (await fxq<{ t: string }>("select tablename as t from pg_tables where schemaname = 'public' and tablename in ('learning_session', 'session_day_binding', 'activity_event', 'observation') order by 1")).map((x) => x.t),
+    ).toEqual(["activity_event", "learning_session", "session_day_binding"]);
+    const recordPolicies = await fxq<{ p: string; expr: string }>(
+      "select policyname as p, coalesce(qual, '') || ' ' || coalesce(with_check, '') as expr from pg_policies where tablename in ('learning_session', 'session_day_binding', 'activity_event') and cmd in ('INSERT', 'UPDATE') order by 1",
+    );
+    expect(recordPolicies.map((x) => x.p)).toEqual(["activity_event_record_insert", "learning_session_record_insert", "learning_session_record_update", "session_day_binding_record_insert"]);
+    for (const x of recordPolicies) expect([x.p, x.expr.includes("teka_rls_can_record_child(household_id, child_id)")]).toEqual([x.p, true]);
+    expect(await failsWith(app, r.ids, "insert into session_day_binding (child_id, actual_local_date, session_id, household_id) values ($1, '2026-10-21', gen_random_uuid(), $2)", [mila, hidA])).toBe("42501");
   });
 });

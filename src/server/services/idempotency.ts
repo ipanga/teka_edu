@@ -49,6 +49,44 @@ export async function findRecord(tx: Tx, s: Scope): Promise<{ fingerprint: strin
   return { fingerprint: row.requestFingerprint, response: { status: row.responseStatus, body: row.responseBody } };
 }
 
+/**
+ * Phase 3C.2 (learning writes): READ-ONLY lookup of a LIVE record of exactly this scope.
+ * Unlike findRecord it never deletes: a replay, a refusal or any other path that writes
+ * nothing leaves the database byte-identical (expired rows are neither returned nor
+ * removed here; see storeRecordReplacingExpired).
+ */
+export async function findLiveRecord(tx: Tx, s: Scope): Promise<{ fingerprint: string; response: StoredResponse } | null> {
+  const rows = await tx
+    .select()
+    .from(idempotencyRecord)
+    .where(and(scopeWhere(s), sql`${idempotencyRecord.expiresAt} > now()`))
+    .limit(1);
+  const row = rows[0];
+  if (!row) return null;
+  return { fingerprint: row.requestFingerprint, response: { status: row.responseStatus, body: row.responseBody } };
+}
+
+/**
+ * Phase 3C.2: stores the response of a genuinely NEW successful write. Only an EXPIRED record
+ * of exactly this scope (same actor, household, operation, resource and key) is removed
+ * first, inside the caller's successful transaction (never a table-wide purge); a refusal
+ * thrown later rolls the removal back with everything else. Returns the rows written (1).
+ */
+export async function storeRecordReplacingExpired(tx: Tx, s: Scope, fp: string, response: StoredResponse): Promise<number> {
+  await tx.delete(idempotencyRecord).where(and(scopeWhere(s), lte(idempotencyRecord.expiresAt, sql`now()`)));
+  return storeRecord(tx, s, fp, response);
+}
+
+function scopeWhere(s: Scope) {
+  return and(
+    eq(idempotencyRecord.actorUserId, s.actorUserId),
+    s.householdId === null ? isNull(idempotencyRecord.householdId) : eq(idempotencyRecord.householdId, s.householdId),
+    eq(idempotencyRecord.operation, s.operation),
+    eq(idempotencyRecord.resourceKey, s.resourceKey),
+    eq(idempotencyRecord.idempotencyKey, s.key),
+  );
+}
+
 /** Stores the response of a completed creation; returns the number of rows written (1). */
 export async function storeRecord(tx: Tx, s: Scope, fp: string, response: StoredResponse): Promise<number> {
   const r = await tx.insert(idempotencyRecord).values({

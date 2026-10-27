@@ -24,16 +24,25 @@
  * controls prove both representations are real: the control's raw output holds an
  * abbreviated sentinel prefix followed by "…", and in `github` the double-escaped encoded
  * signature ("%252F%252B%253D") while `default` prints no annotation.
+ *
+ * C2-PRIVATE-UNICODE-TRUNCATION (Phase 3C.2): two more failures carry fictional NONSECRET
+ * PRIVATE values generated here (an accented, punctuated multi-line French note and a
+ * Lingala name), registered by the shared harness (response body) and by registerPrivate.
+ * The guarded emission and test-results/ must hold no FRAGMENT of any form or line of them;
+ * controls prove the raw output shows the note abbreviated, its lines apart (diff), the
+ * name, and in `github` the GitHub-escaped note line.
  * Child output is captured, never printed; only booleans and counts are.
  */
 import { randomBytes } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, utimesSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { noColorEnv, runCaptured, stripAnsi } from "../e2e/redaction";
+import { noColorEnv, runCaptured, stripAnsi, valueForms } from "../e2e/redaction";
 
 const ROOT = path.resolve(import.meta.dirname, "../..");
 const SPEC = "tests/privacy-sentinel/adapted-spec.sentinel.ts";
-const EXPECTED_FAILED = 5;
+// Phase 3C.2 adds one learning-shaped failure (private ids, child name, note): 5 -> 6;
+// C2-PRIVATE-UNICODE-TRUNCATION adds two (accented multi-line note, non-Latin name): 6 -> 8.
+const EXPECTED_FAILED = 8;
 const EXPECTED_PASSED = 2;
 const SENTINEL_OUT = path.join(ROOT, "test-results/privacy-sentinel");
 const FRAGMENT = 8;
@@ -58,9 +67,25 @@ function fragments(value: string): string[] {
   return out;
 }
 
+/**
+ * C2-PRIVATE-UNICODE-TRUNCATION: fictional NONSECRET private values (a French multi-line
+ * note with accents, apostrophes, narrow no-break spaces, guillemets and "%"; a Lingala name
+ * with tones), each with a random part. Every FRAGMENT-character piece of every whole form
+ * (raw, escaped, GitHub-escaped) and of every line is searched for.
+ */
+function privateValues() {
+  const n = randomBytes(6).toString("hex");
+  const note = `Zoé ${n} hésite\u202f: «\u202fl'élève répond\u202f», réussi à 80\u202f%, d'accord\u202f?\nDeuxième ligne fictive\u202f: très bien.`;
+  const name = `Ngɔ́lɔ Mbuyí-Kalala Ndjɔ́li ${n} (fictif)`;
+  const lines = note.split("\n");
+  const pieces = [...new Set([note, name, ...lines].flatMap((v) => valueForms(v)).flatMap(fragments))];
+  return { note, name, lines, pieces };
+}
+
 async function runMode(mode: Mode) {
   const sentinel = `TEKAINTG${randomBytes(10).toString("hex")}`;
-  const base: NodeJS.ProcessEnv = noColorEnv({ ...process.env, TEKA_PRIVACY_SENTINEL: sentinel, CI: "1" });
+  const priv = privateValues();
+  const base: NodeJS.ProcessEnv = noColorEnv({ ...process.env, TEKA_PRIVACY_SENTINEL: sentinel, TEKA_PRIVACY_PRIVATE_NOTE: priv.note, TEKA_PRIVACY_PRIVATE_NAME: priv.name, CI: "1" });
   delete base.TEKA_SECRET_REGISTRY;
   if (mode === "github") base.GITHUB_ACTIONS = "true";
   else delete base.GITHUB_ACTIONS;
@@ -83,7 +108,9 @@ async function runMode(mode: Mode) {
   const leftovers = files(privateDir).filter((f) => path.basename(f).startsWith("integration-secrets-"));
   const pieces = fragments(sentinel);
   // Any piece of the sentinel counts (an abbreviated or escaped value, not only the whole one).
-  const artifactHits = files(path.join(ROOT, "test-results")).filter((f) => f !== stale && !/\.(png|jpe?g|webm|zip)$/i.test(f) && pieces.some((p) => readFileSync(f, "utf8").includes(p)));
+  const artifactHits = files(path.join(ROOT, "test-results")).filter(
+    (f) => f !== stale && !/\.(png|jpe?g|webm|zip)$/i.test(f) && [...pieces, ...priv.pieces].some((p) => readFileSync(f, "utf8").includes(p)),
+  );
   const inRunWritten = existsSync(inRun);
   const inRunRedacted = inRunWritten && readFileSync(inRun, "utf8").includes("[secret]");
   const staleUntouched = existsSync(stale) && readFileSync(stale, "utf8") === `${sentinel}\n`;
@@ -97,6 +124,9 @@ async function runMode(mode: Mode) {
   const githubSignature = `${sentinel}g%252F%252B%253D`;
   let abbreviated = false;
   for (let k = FRAGMENT; k < sentinel.length; k++) if (raw.includes(`${sentinel.slice(0, k)}…`)) abbreviated = true;
+  // Unsafe control for the private note: an abbreviated prefix (8+ characters of a form, then "…").
+  const abbreviatedPrivate = (v: string) => valueForms(v).some((f) => Array.from({ length: f.length - FRAGMENT }, (_, i) => f.slice(0, FRAGMENT + i)).some((p) => raw.includes(`${p}…`)));
+  const ghData = (s: string) => s.replace(/%/g, "%25").replace(/\r/g, "%0D").replace(/\n/g, "%0A");
 
   const checks = {
     guarded_child_failed_nonzero: guarded.status !== 0,
@@ -116,10 +146,18 @@ async function runMode(mode: Mode) {
     // B3-CI-GITHUB-ANNOTATION-REDACTION.
     guarded_emission_has_no_sentinel_fragment: !pieces.some((p) => emitted.includes(p) || plain.includes(p)),
     control_raw_output_has_abbreviated_prefix: abbreviated,
+    // C2-PRIVATE-UNICODE-TRUNCATION.
+    guarded_emission_has_no_private_fragment: !priv.pieces.some((p) => emitted.includes(p) || plain.includes(p)),
+    control_raw_output_has_abbreviated_private_note: abbreviatedPrivate(priv.note),
+    // The name is printed whole in the object diff (its chai message abbreviates the object).
+    control_raw_output_has_private_name: raw.includes(priv.name),
+    // Vitest prints the multi-line note only line by line (never as one whole value).
+    control_raw_output_has_private_note_lines_apart: priv.lines.every((l) => raw.includes(l)) && !raw.includes(priv.note),
     ...(mode === "github"
       ? {
           guarded_github_annotation_per_failure: annotations === EXPECTED_FAILED,
           control_raw_output_has_github_escaped_signature: raw.includes(githubSignature),
+          control_raw_output_has_github_escaped_private_note: raw.includes(ghData(priv.lines[0]!)),
         }
       : {
           guarded_default_has_no_annotation: annotations === 0,
@@ -128,7 +166,7 @@ async function runMode(mode: Mode) {
   };
   rmSync(SENTINEL_OUT, { recursive: true, force: true });
   const ok = Object.values(checks).every(Boolean);
-  return { ok, checks, counts: { guardedStatus: guarded.status, controlStatus: control.status, failureLocations: locations.size, annotations } };
+  return { ok, checks, counts: { guardedStatus: guarded.status, controlStatus: control.status, failureLocations: locations.size, annotations, controlPrintsWholeNote: raw.includes(priv.note), controlPrintsNoteLineBehindDiffMarker: raw.includes(`+ ${priv.lines[1]}`) } };
 }
 
 async function main(): Promise<number> {

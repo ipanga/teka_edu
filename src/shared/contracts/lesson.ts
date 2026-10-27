@@ -1,0 +1,145 @@
+/**
+ * Phase 3C.2 lesson document contract (docs/pedagogy/DAILY_LESSON_SPECIFICATION.md §2, §3,
+ * §4, §11): the shape of `lesson_revision.content`, used by the test-only fictional fixture
+ * seeder (tests/fixtures/learning/) and by any future reviewed importer. There is NO
+ * canonical lesson importer, editorial endpoint or publish path in Phase 3C; this file only
+ * defines and validates the document.
+ *
+ * `validateLesson` adds the cross-field rules a schema cannot express: exact matrix tags,
+ * PS adult-guided time 10-15 min (rituals and story guidance included, inside the nominal
+ * 45 min), GS 3-4 blocks with an optional Block 4 that REPLACES time, 1-2 observation
+ * priorities, one embedded revisit per review id, and the fixture labelling (R9).
+ */
+import { z } from "zod";
+
+export const LESSON_SCHEMA = "teka-lesson/1" as const;
+export const FIXTURE_TITLE_PREFIX = "[FICTIF] ";
+export const FIXTURE_NOTICE = "Leçon fictive de test — environnement local isolé, non approuvée par la propriétaire du contenu.";
+
+const day = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
+const text = (max: number) => z.string().trim().min(1).max(max);
+const competencyId = z.string().regex(/^TK-(PS|GS|GSB)-[A-Z]{3}-[A-Z]{3}-[0-9]{2}$/);
+const tagKind = z.enum(["focus", "review", "observe"]);
+
+const dialogue = z.strictObject({ parentFr: text(300), expectedChild: text(300), recastFr: text(300) });
+
+export const lessonActivity = z.strictObject({
+  index: z.number().int().min(1).max(4),
+  /** PS: micro_block (x2), play, story. GS: block (1-3, optional 4). */
+  kind: z.enum(["micro_block", "play", "story", "block"]),
+  title: text(120),
+  minutes: z.number().int().min(1).max(45),
+  optional: z.boolean(),
+  adultGuided: z.boolean(),
+  steps: z.array(text(400)).min(1).max(8),
+  expectedChildAction: text(300),
+  dialogue: z.array(dialogue).min(1).max(6),
+  /** The planned tags this activity serves (one activity usually serves several). */
+  competencies: z.array(z.strictObject({ tagKind, competencyId })).min(1).max(8),
+});
+
+/** Rituals, free play, movement breaks, rest and transitions: part of the 45 min, never a recordable activity. */
+export const lessonSegment = z.strictObject({
+  name: text(80),
+  kind: z.enum(["ritual", "free_play", "movement", "rest", "transition"]),
+  minutes: z.number().int().min(1).max(15),
+  adultGuided: z.boolean(),
+});
+
+export const lessonContent = z.strictObject({
+  schema: z.literal(LESSON_SCHEMA),
+  lessonId: z.string().regex(/^TK-LSN-(PS|GS)-\d{4}-\d{2}-\d{2}$/),
+  academicYear: z.literal("2026-2027"),
+  level: z.enum(["PS", "GS"]),
+  date: day,
+  contentOrigin: z.enum(["canonical", "fictional_fixture"]),
+  /** Required for (and only for) fictional fixtures: drives the future UI banner. */
+  fixtureNotice: text(300).optional(),
+  title: text(120),
+  goals: z.array(z.strictObject({ fr: text(200), enParentNote: text(200).optional() })).min(1).max(3),
+  childSentence: text(200),
+  competencyLinks: z.strictObject({
+    focus: z.array(competencyId),
+    review: z.array(competencyId),
+    observe: z.array(competencyId),
+    readinessChecks: z.array(z.strictObject({ competencyId, ifNotYetSeen: text(300) })),
+  }),
+  entryCheck: text(300),
+  successIndicators: z.array(z.strictObject({ competencyId, indicators: z.array(text(200)).min(2).max(3) })),
+  materials: z.array(z.strictObject({ item: text(120), qty: text(40), safety: text(200) })).min(1).max(12),
+  preparation: z.strictObject({ minutes: z.number().int().min(0).max(10), steps: z.array(text(300)).min(1).max(6) }),
+  segments: z.array(lessonSegment).min(2).max(8),
+  activities: z.array(lessonActivity).min(3).max(4),
+  /** Optional, flagged parent-only English help (LANGUAGE_TRANSITION). */
+  englishParentBridge: z.strictObject({ flagged: z.literal(true), text: text(400) }).nullable(),
+  practice: text(300),
+  embeddedRevision: z.array(z.strictObject({ competencyId, minutes: z.number().int().min(1).max(3), how: text(300) })),
+  observation: z.array(z.strictObject({ competencyId, watchFor: text(300), evidenceScope: z.enum(["home", "home_preparatory", "authentic"]) })).min(1).max(2),
+  difficultyVariants: z.strictObject({ easier: text(300), harder: text(300) }),
+  printerFreeVariant: text(300),
+  safety: z.array(text(300)).min(1).max(8),
+  fatigueAndStop: text(400),
+  screenUse: text(200),
+  /** The screen guides the parent; the child is away from it. */
+  screenAway: text(200),
+  limitations: text(300),
+});
+export type LessonContent = z.infer<typeof lessonContent>;
+
+export type SlotTag = { kind: "focus" | "review" | "observe"; competencyId: string; readinessCheck: boolean };
+
+const key = (k: string, id: string) => `${k}:${id}`;
+
+/** Cross-field rules of DAILY_LESSON_SPECIFICATION (returns stable issue codes; [] = valid). */
+export function validateLesson(content: LessonContent, slotTags: readonly SlotTag[]): string[] {
+  const issues: string[] = [];
+  const acts = content.activities;
+  // Matrix fidelity (§1 rule 2): the links are EXACTLY the slot's tags.
+  const tags = new Set(slotTags.map((t) => key(t.kind, t.competencyId)));
+  const linked = new Set([
+    ...content.competencyLinks.focus.map((id) => key("focus", id)),
+    ...content.competencyLinks.review.map((id) => key("review", id)),
+    ...content.competencyLinks.observe.map((id) => key("observe", id)),
+  ]);
+  const served = new Set(acts.flatMap((a) => a.competencies.map((c) => key(c.tagKind, c.competencyId))));
+  const same = (a: Set<string>, b: Set<string>) => a.size === b.size && [...a].every((x) => b.has(x));
+  if (!same(tags, linked)) issues.push("matrix_links_not_exact");
+  if (!same(tags, served)) issues.push("matrix_tags_not_served_exactly");
+  const readiness = slotTags.filter((t) => t.readinessCheck).map((t) => t.competencyId);
+  if (!same(new Set(readiness), new Set(content.competencyLinks.readinessChecks.map((r) => r.competencyId)))) issues.push("readiness_checks_not_exact");
+  if (!same(new Set(content.competencyLinks.review), new Set(content.embeddedRevision.map((r) => r.competencyId)))) issues.push("embedded_revision_not_one_per_review");
+  if (!same(new Set(content.competencyLinks.focus), new Set(content.successIndicators.map((s) => s.competencyId)))) issues.push("success_indicators_not_one_per_focus");
+  const observable = new Set([...content.competencyLinks.observe, ...content.competencyLinks.focus]);
+  if (!content.observation.every((o) => observable.has(o.competencyId))) issues.push("observation_not_planned");
+  // Activities: 1..n in order, level shape.
+  if (!acts.every((a, i) => a.index === i + 1)) issues.push("activity_order");
+  const total = content.segments.reduce((s, x) => s + x.minutes, 0) + acts.reduce((s, a) => s + a.minutes, 0);
+  if (total > 45 || total < 40) issues.push("nominal_budget_not_about_45");
+  if (content.level === "PS") {
+    const kinds = acts.map((a) => a.kind).join(",");
+    if (kinds !== "micro_block,micro_block,play,story") issues.push("ps_activity_shape");
+    if (acts.some((a) => a.optional)) issues.push("ps_no_optional_activity");
+    // §2: ALL adult guidance (rituals + micro-blocks + story) totals 10-15 min.
+    const guided = content.segments.filter((s) => s.adultGuided).reduce((s, x) => s + x.minutes, 0) + acts.filter((a) => a.adultGuided).reduce((s, a) => s + a.minutes, 0);
+    if (guided < 10 || guided > 15) issues.push("ps_guided_time_10_15");
+    if (acts.some((a) => (a.kind === "micro_block" || a.kind === "story") && (a.minutes < 3 || a.minutes > 4))) issues.push("ps_guided_block_3_4");
+    if (acts.some((a) => a.kind === "play" && (a.minutes < 8 || a.minutes > 14))) issues.push("ps_play_8_14");
+  } else {
+    if (acts.some((a) => a.kind !== "block")) issues.push("gs_activity_shape");
+    if (acts.slice(0, 3).some((a) => a.optional)) issues.push("gs_blocks_1_3_required");
+    const b4 = acts[3];
+    if (b4 && (!b4.optional || b4.minutes < 5 || b4.minutes > 6)) issues.push("gs_block4_optional_5_6");
+    // Block 4 replaces time: the four blocks together stay within ~28 min.
+    if (acts.reduce((s, a) => s + a.minutes, 0) > 28) issues.push("gs_blocks_budget_28");
+    if (acts.slice(0, 3).some((a) => a.minutes < 5 || a.minutes > 10)) issues.push("gs_block_5_10");
+  }
+  // Provenance (R9): data-level fixture label.
+  if (content.contentOrigin === "fictional_fixture") {
+    if (!content.title.startsWith(FIXTURE_TITLE_PREFIX)) issues.push("fixture_title_label");
+    if (!content.fixtureNotice) issues.push("fixture_notice_missing");
+  } else if (content.title.includes("FICTIF") || content.fixtureNotice !== undefined) {
+    issues.push("canonical_fixture_label");
+  }
+  if (content.lessonId !== `TK-LSN-${content.level}-${content.date}`) issues.push("lesson_id");
+  return issues;
+}

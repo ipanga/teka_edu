@@ -68,6 +68,17 @@ const TITLES: Record<ProblemCode, string> = {
   mfa_enrollment_restart_limit: "Trop de nouvelles clés",
   mfa_not_enrolled: "Aucun second facteur",
   unknown_outcome: "Résultat inconnu",
+  lesson_not_available: "Leçon pas encore disponible",
+  day_already_bound: "Une seule séance par jour",
+  actual_date_out_of_window: "Date hors de la période d’enregistrement",
+  activity_slot_conflict: "Activité déjà enregistrée autrement",
+  session_closed: "Séance terminée",
+  activity_index: "Activité inconnue",
+  activity_not_optional: "Activité non facultative",
+  minutes_range: "Durée hors limites",
+  catch_up_invalid: "Rattrapage non valable",
+  catch_up_already_used: "Rattrapage déjà fait ce jour-là",
+  enrollment_closed: "Inscription clôturée",
 };
 
 export function problemBody(status: number, code: ProblemCode, extra: Partial<Problem> = {}): Problem {
@@ -77,7 +88,16 @@ export function problemBody(status: number, code: ProblemCode, extra: Partial<Pr
 export function problem(
   status: number,
   code: ProblemCode,
-  extra: { detail?: string; errors?: FieldError[]; requestId?: string; retryAfterSeconds?: number; currentVersion?: number; headers?: HeadersInit } = {},
+  extra: {
+    detail?: string;
+    errors?: FieldError[];
+    requestId?: string;
+    retryAfterSeconds?: number;
+    currentVersion?: number;
+    existingSessionId?: string;
+    existingEventId?: string;
+    headers?: HeadersInit;
+  } = {},
 ): Response {
   const { headers: extraHeaders, ...rest } = extra;
   const headers = new Headers(PRIVATE_HEADERS);

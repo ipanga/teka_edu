@@ -233,7 +233,7 @@ test("isolation over real HTTP: other owner and ungranted caregiver get 404; rea
   // navigating on from the profile keeps displaying it. (Was: a poll that the background
   // request had written the cookie - the behaviour R44 removed.)
   await pr.waitForLoadState("networkidle");
-  expect((await cr.cookies()).find((c) => c.name === "teka3b.display_household")).toBeUndefined();
+  expect((await cr.cookies()).find((c) => c.name === "teka3c.display_household")).toBeUndefined();
   await pr.locator(".back-link").click();
   await expect(pr).toHaveURL(new RegExp(`/app\\?foyer=${hidA}$`));
   await expect(pr.getByRole("heading", { level: 2, name: "Mila" })).toBeVisible();
@@ -258,7 +258,7 @@ test("isolation over real HTTP: other owner and ungranted caregiver get 404; rea
   await expect(pr.getByLabel("Foyer affiché")).toHaveValue(await householdOf(pr));
   // Forged display cookie for B's household: not a membership, so it is ignored (fallback:
   // R's own Foyer C); nothing of B is shown.
-  await cr.addCookies([{ name: "teka3b.display_household", value: await householdOf(pb), url: BASE }]);
+  await cr.addCookies([{ name: "teka3c.display_household", value: await householdOf(pb), url: BASE }]);
   await pr.goto("/app");
   await expect(pr.getByText("Sami")).toHaveCount(0);
   await expect(pr.getByLabel("Foyer affiché")).toHaveValue(await householdOf(pr));
@@ -268,7 +268,7 @@ test("isolation over real HTTP: other owner and ungranted caregiver get 404; rea
   await expect(pr.getByRole("heading", { level: 2, name: "Mila" })).toBeVisible();
   await expect(pr.getByLabel("Foyer affiché")).toHaveValue(hidA);
   // The acknowledged switch (only) wrote the validated display cookie.
-  const display = (await cr.cookies()).find((c) => c.name === "teka3b.display_household")!;
+  const display = (await cr.cookies()).find((c) => c.name === "teka3c.display_household")!;
   expect([display.value, display.httpOnly, display.sameSite]).toEqual([hidA, true, "Lax"]);
 
   // Revoking the grant while R's session stays open: the next request is a 404.

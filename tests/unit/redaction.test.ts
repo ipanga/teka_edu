@@ -7,8 +7,23 @@
 import { mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync, appendFileSync, mkdirSync, existsSync, utimesSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { afterEach, describe, expect, it } from "vitest";
-import { createRegistry, deleteRegistry, loadRegistry, noColorEnv, redactOutput, redactWith, runCaptured, scanTree, stripAnsi, valueForms } from "../../scripts/e2e/redaction";
+import { randomBytes } from "node:crypto";
+import { afterEach, chai, describe, expect, it } from "vitest";
+import {
+  createRegistry,
+  deleteRegistry,
+  loadRegistry,
+  noColorEnv,
+  privateJsonValues,
+  redactOutput,
+  redactWith,
+  registryLine,
+  runCaptured,
+  scanTree,
+  stripAnsi,
+  valueForms,
+  withPrivate,
+} from "../../scripts/e2e/redaction";
 
 const dirs: string[] = [];
 afterEach(() => {
@@ -93,7 +108,7 @@ describe("reporter representations of registered values (B3-CI-GITHUB-ANNOTATION
 
   it("redacts a GitHub annotation that double-escapes the encoded signature; the former literal matching leaves it visible", () => {
     const { raw, registered } = signedCookie(`${S}t`, `${S}g/+=`);
-    const message = `AssertionError: expected 'x' to be 'y'\n\nReceived: "teka3b.session_token=${raw}"\n\n ❯ tests/privacy-sentinel/adapted-spec.sentinel.ts:39:49\n`;
+    const message = `AssertionError: expected 'x' to be 'y'\n\nReceived: "teka3c.session_token=${raw}"\n\n ❯ tests/privacy-sentinel/adapted-spec.sentinel.ts:39:49\n`;
     const annotation = `::error file=/work/tests/a.ts,title=${ghProperty("suite > a: b, c")},line=39,column=49::${ghData(message)}`;
     expect(annotation.includes(`${S}g%252F%252B%253D`)).toBe(true); // the CI representation
     // Unsafe control: the former redaction leaves the signature half visible.
@@ -137,18 +152,18 @@ describe("reporter representations of registered values (B3-CI-GITHUB-ANNOTATION
     const value = `${S}m`;
     let message = "";
     try {
-      expect(`teka3b.mfa=${value}; Path=/api/v1/mfa; HttpOnly`).toMatch(/^never$/);
+      expect(`teka3c.mfa=${value}; Path=/api/v1/mfa; HttpOnly`).toMatch(/^never$/);
     } catch (e) {
       message = e instanceof Error ? e.message : "";
     }
-    const visible = /teka3b\.mfa=([^'…]*)…/.exec(message)?.[1] ?? "";
+    const visible = /teka3c\.mfa=([^'…]*)…/.exec(message)?.[1] ?? "";
     // The representation is real: a long prefix of the value, cut by "…", full value absent.
     expect(visible.length).toBeGreaterThanOrEqual(8);
     expect(value.startsWith(visible) && !message.includes(value)).toBe(true);
     expect(redactWith([value], message).includes(visible)).toBe(true); // former redaction misses it
     const out = redactOutput([value], message);
     expect(out.includes(visible.slice(0, 8))).toBe(false);
-    expect(out.includes("teka3b.mfa=[secret]…")).toBe(true);
+    expect(out.includes("teka3c.mfa=[secret]…")).toBe(true);
     // The same prefix inside a GitHub annotation.
     expect(redactOutput([value], `::error file=a.ts,line=1,column=1::${ghData(message)}`).includes(visible.slice(0, 8))).toBe(false);
   });
@@ -192,6 +207,181 @@ describe("reporter representations of registered values (B3-CI-GITHUB-ANNOTATION
     const out = redactOutput(values, text);
     expect(out.includes(S.slice(0, 8))).toBe(false);
     expect(out.split("[secret]…").length - 1).toBe(2000);
+    expect(out.split("Chargement…").length - 1).toBe(2000);
+  });
+});
+
+/**
+ * C2-PRIVATE-UNICODE-TRUNCATION (Phase 3C.2). Private learning values (ids, child names,
+ * notes) are registered with the PRIVATE kind: their abbreviated prefixes are redacted
+ * whatever their characters. Fictional NONSECRET values only (French accents, apostrophe,
+ * narrow no-break spaces, guillemets, "%", newline, Lingala tones, an emoji, Cyrillic),
+ * each with a random part; the messages are real chai/loupe messages.
+ */
+function fictional() {
+  const n = randomBytes(6).toString("hex");
+  return {
+    frNote: `Zoé ${n} hésite\u202f: «\u202fl'élève répond\u202f», réussi à 80\u202f%, d'accord\u202f?\nDeuxième ligne fictive\u202f: très bien.`,
+    lnNote: `Ngɔ́lɔ ${n} ayebi kotánga 🙂 malámu.\nAzalí na esengo mingi.`,
+    ruName: `Светлана Александровна Иванова-${n}`,
+  };
+}
+
+/** The value and, for a multi-line value, each line (what a diff prints). */
+const pieces = (v: string) => [v, ...v.split("\n").map((l) => l.trim())];
+
+/** Longest prefix (8 characters or more) of any form of the value or of one of its lines visible in the text; 0 if none. */
+function visiblePrefix(value: string, text: string): number {
+  let n = 0;
+  for (const p of pieces(value))
+    for (const f of valueForms(p))
+      for (let i = 8; i <= f.length && text.includes(f.slice(0, i)); i++) n = Math.max(n, i);
+  return n;
+}
+
+function chaiMessage(run: () => void): string {
+  try {
+    run();
+  } catch (e) {
+    return e instanceof Error ? e.message : "";
+  }
+  return "";
+}
+
+describe("private learning values of any characters (C2-PRIVATE-UNICODE-TRUNCATION)", () => {
+  it("registry lines keep the private kind (not enumerable on the loaded list); shorter or malformed private lines are ignored", () => {
+    const { frNote } = fictional();
+    const reg = createRegistry(tmp(), "unit");
+    appendFileSync(reg.file, `${registryLine(SENTINEL)}${registryLine(frNote, "private")}${registryLine("Zoé", "private")}{"private":3}\n`);
+    const values = loadRegistry(reg.file);
+    expect([...values].sort()).toEqual([SENTINEL, frNote].sort());
+    expect([...(values.privateValues ?? [])]).toEqual([frNote]);
+    expect(Object.keys(values)).toEqual(["0", "1"]);
+    deleteRegistry(reg);
+  });
+
+  it("real chai truncation: the secret kind leaves the accented prefix (unsafe control); the private kind leaves no 8-character prefix in default, GitHub, JSON and ANSI forms", () => {
+    const esc = String.fromCharCode(27);
+    for (const value of Object.values(fictional())) {
+      const message = chaiMessage(() => chai.expect(value).to.equal("never"));
+      const objMessage = chaiMessage(() => chai.expect({ note: value }).to.deep.equal({ note: "never" }));
+      // The representation is real: an abbreviated prefix, the whole value absent.
+      expect(message.includes("…") && !message.includes(value)).toBe(true);
+      expect(visiblePrefix(value, message)).toBeGreaterThanOrEqual(8);
+      // Unsafe control: the same value registered as a (non credential-shaped) secret.
+      expect(visiblePrefix(value, redactOutput([value], message))).toBeGreaterThanOrEqual(8);
+      const priv = withPrivate([], [value]);
+      const shapes = [
+        message,
+        objMessage,
+        `::error file=a.ts,title=${ghProperty("suite > a: b, c")},line=1,column=1::${ghData(message)}`,
+        `::error line=1::${ghData(objMessage)}`,
+        JSON.stringify({ message }),
+        JSON.stringify({ objMessage }),
+        message.replace("'", `'${esc}[31m`),
+        JSON.stringify({ m: message.replace("'", `'${esc}[31m`) }),
+      ];
+      let truncatedShapes = 0;
+      for (const text of shapes) {
+        const out = redactOutput(priv, text);
+        expect(visiblePrefix(value, out)).toBe(0);
+        // A shape that showed a prefix now shows the mark (an object message may omit the value).
+        if (visiblePrefix(value, text) >= 8) {
+          truncatedShapes++;
+          expect(out.includes("[secret]")).toBe(true);
+        }
+      }
+      // The message, GitHub, JSON and both ANSI shapes of the string message at least.
+      expect(truncatedShapes).toBeGreaterThanOrEqual(5);
+    }
+  });
+
+  it("whole strings and multi-line diff lines of a private value are redacted in every form; whole-only matching misses the diff lines (control)", () => {
+    const { frNote, lnNote } = fictional();
+    const priv = withPrivate([], [frNote, lnNote]);
+    const threshold = chai.config.truncateThreshold;
+    for (const v of [frNote, lnNote]) {
+      // Whole loupe form (no truncation); chaiMessage never throws, the threshold is restored.
+      chai.config.truncateThreshold = 0;
+      const full = chaiMessage(() => chai.expect(v).to.equal("never"));
+      chai.config.truncateThreshold = threshold;
+      // The whole real loupe representation (escaped apostrophes, \n, U+202F) is one of the forms.
+      expect(full.includes(`'${v}'`)).toBe(false);
+      expect(valueForms(v).some((f) => full.includes(`'${f}'`))).toBe(true);
+      const [l1, l2] = v.split("\n") as [string, string];
+      // Vitest's diff prints a multi-line string one line at a time behind "+ " markers.
+      const diff = `- Expected\n+ Received\n\n  {\n-   "note": "never",\n+   "note": "${l1}\n+ ${l2}",\n  }`;
+      expect(redactOutput([v], diff).includes(l2)).toBe(true); // control: no whole value in the diff
+      const shapes = [full, `Received: "${v}"`, diff, ghData(diff), JSON.stringify({ diff }), `::error line=1::${ghData(full)}`, JSON.stringify({ full })];
+      for (const text of shapes) {
+        const out = redactOutput(priv, text);
+        expect(visiblePrefix(v, out)).toBe(0);
+        expect(out.includes("[secret]")).toBe(true);
+      }
+    }
+  });
+
+  it("a private value shaped like a URL is still prefix-protected; the fixed public SVG/data URI prefixes of secrets and ordinary French text stay readable", () => {
+    const n = randomBytes(6).toString("hex");
+    const privUrl = `https://exemple.invalid/élève/${n}?note=très-bien`;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg"><text>${SENTINEL}</text></svg>`;
+    const values = withPrivate([svg, `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`, `${SENTINEL}m`], [privUrl]);
+    expect(redactOutput(values, `x ${privUrl.slice(0, 30)}… y`)).toBe("x [secret]… y");
+    expect(redactOutput(withPrivate([privUrl], []), `x ${privUrl.slice(0, 30)}… y`)).toBe(`x ${privUrl.slice(0, 30)}… y`); // secret kind: whole only
+    const ordinary = [
+      "Chargement…",
+      "Vos droits ont été modifiés entre-temps… Réessayez.",
+      'src="data:image/svg+xml;charset=utf-8,…"',
+      '<svg xmlns="http://www.w3.org/2000/svg"…',
+      "Veuillez patienter...",
+    ];
+    for (const text of ordinary) expect(redactOutput(values, text)).toBe(text);
+  });
+
+  it("documented bounds: a private prefix shorter than 6 characters stays visible, 6 or more is redacted", () => {
+    const name = `Zoé-${randomBytes(6).toString("hex")}`;
+    const values = withPrivate([], [name]);
+    expect(redactOutput(values, `x '${name.slice(0, 5)}…' y`)).toBe(`x '${name.slice(0, 5)}…' y`);
+    expect(redactOutput(values, `x '${name.slice(0, 6)}…' y`)).toBe("x '[secret]…' y");
+  });
+
+  it("a cut leaving a replacement character or a lone high surrogate (raw or JSON-escaped) before the tail is still redacted", () => {
+    const note = `Mwana ${randomBytes(6).toString("hex")} 🙂🙂 malámu`;
+    const cut = note.slice(0, note.indexOf("🙂") + 1); // ends with a lone high surrogate
+    const values = withPrivate([], [note]);
+    for (const text of [`'${cut}…'`, `'${cut.slice(0, -1)}\uFFFD…'`, JSON.stringify(`'${cut}…'`)]) {
+      expect(visiblePrefix(note, text)).toBeGreaterThanOrEqual(8);
+      expect(visiblePrefix(note, redactOutput(values, text))).toBe(0);
+    }
+  });
+
+  it("private forms stay bounded per value (no fragment expansion)", () => {
+    const { frNote } = fictional();
+    expect(valueForms(frNote).length).toBeLessThanOrEqual(18);
+    expect(valueForms(frNote).every((f) => f.length >= frNote.length)).toBe(true);
+  });
+
+  it("selects private learning fields and record ids, never public content ids", () => {
+    const body = {
+      session: { id: "sess-0001-fictif", plannedLessonRevisionId: "rev-public-0001", childId: "child-0001-fictif", events: [{ id: "event-0001-fictif", kind: "activity_done" }] },
+      lesson: { id: "lesson-public-0001" },
+      children: [{ id: "child-0002-fictif", preferredName: "Amélie-Rose" }],
+      existingEventId: "event-0002-fictif",
+      note: "Très bien, fictif",
+      notes: ["Première note fictive"],
+    };
+    expect(privateJsonValues(body).sort()).toEqual(
+      ["sess-0001-fictif", "child-0001-fictif", "event-0001-fictif", "child-0002-fictif", "Amélie-Rose", "event-0002-fictif", "Très bien, fictif", "Première note fictive"].sort(),
+    );
+  });
+
+  it("stays linear with long multi-line private notes and many ellipses", () => {
+    const notes = Array.from({ length: 200 }, (_, i) => `Note fictive ${i} ${SENTINEL} — l'élève «\u202f${"très ".repeat(100)}\u202f»\nligne ${i} : d'accord.`);
+    const values = withPrivate([], notes);
+    const text = Array.from({ length: 2000 }, (_, i) => `line ${i} '${notes[i % 200]!.slice(0, 37)}…' Chargement…`).join("\n");
+    const out = redactOutput(values, text);
+    expect(out.includes(SENTINEL.slice(0, 8))).toBe(false);
+    expect(out.split("'[secret]…'").length - 1).toBe(2000);
     expect(out.split("Chargement…").length - 1).toBe(2000);
   });
 });

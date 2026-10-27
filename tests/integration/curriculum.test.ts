@@ -12,7 +12,8 @@
  * - a failure at any step rolls everything back; a tampered stored projection (arranged
  *   through the labelled PRIVILEGED FIXTURE on a disposable database only) is detected and
  *   nothing is written; a different revision for the year is refused;
- * - planning is not content: no lesson table exists and no lesson row is created;
+ * - planning is not content: no lesson, package, decision or publication row is created
+ *   (Phase 3C.2: those tables now exist; the canonical count is asserted to be zero);
  * - the test-only write hooks (build override, direct insertion) work on disposable
  *   databases only and are refused on the canonical database, which stays unchanged.
  */
@@ -190,9 +191,22 @@ describe("canonical import (createTestDb runs it exactly as the migrate service 
     expect((await app.query("select source_id, count(*)::int as n from competency where source_printed_page is null group by 1")).rows).toEqual([{ source_id: "SRC-EVAR-2025", n: 29 }]);
   });
 
-  it("planning is not content: no lesson table exists, so the canonical lesson count is zero", async () => {
-    const r = await app.query<{ t: string }>("select tablename as t from pg_tables where schemaname = 'public' and tablename ~ '(lesson_revision|lesson_activity|published_lesson|monthly_package|package_revision|owner_decision)'");
-    expect(r.rows).toEqual([]);
+  it("planning is not content: the publication tables exist (Phase 3C.2) and the canonical import writes ZERO packages, lessons, decisions or publications", async () => {
+    // Phase 3C.1 asserted that no lesson table existed; since 3C.2 they exist, so the claim is
+    // now the actual canonical row count, read by the runtime role (SELECT only).
+    const r = await app.query<{ t: string; n: number }>(
+      `select t, (xpath('/row/n/text()', query_to_xml(format('select count(*) as n from public.%I', t), false, true, '')))[1]::text::int as n
+         from unnest(array['monthly_package', 'package_revision', 'lesson_revision', 'lesson_activity', 'lesson_activity_competency', 'owner_decision', 'published_lesson']) as t order by 1`,
+    );
+    expect(r.rows.map((x) => [x.t, x.n])).toEqual([
+      ["lesson_activity", 0],
+      ["lesson_activity_competency", 0],
+      ["lesson_revision", 0],
+      ["monthly_package", 0],
+      ["owner_decision", 0],
+      ["package_revision", 0],
+      ["published_lesson", 0],
+    ]);
   });
 
   it("an idempotent re-run re-verifies everything and writes nothing", async () => {
@@ -229,7 +243,10 @@ describe("canonical import (createTestDb runs it exactly as the migrate service 
     for (const stmt of [
       "update competency set objective_fr = 'x' where id = 'TK-PS-LNG-VOC-01'",
       "delete from lesson_slot_tag where position = 1",
-      "truncate lesson_slot_tag",
+      // Phase 3C.2: lesson_activity_competency references lesson_slot_tag, so a plain
+      // TRUNCATE is now refused by PostgreSQL itself (0A000, below) before the trigger; with
+      // the referencing table included, the 0010 truncate guard still answers 42501.
+      "truncate lesson_slot_tag, lesson_activity_competency",
       "update curriculum_revision set importer_version = 'x'",
       "update curriculum_revision set sealed = false, projection_sha256 = null, sealed_at = null",
       "delete from curriculum_revision",
@@ -238,6 +255,7 @@ describe("canonical import (createTestDb runs it exactly as the migrate service 
     ]) {
       expect([stmt.slice(0, 40), await sqlState(owner, stmt)]).toEqual([stmt.slice(0, 40), "42501"]);
     }
+    expect(await sqlState(owner, "truncate lesson_slot_tag")).toBe("0A000");
     expect(await counts(app)).toEqual(FULL);
   });
 

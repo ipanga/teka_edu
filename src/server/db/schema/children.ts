@@ -113,6 +113,8 @@ export const childEnrollment = pgTable(
       .onDelete("restrict")
       .onUpdate("restrict"),
     unique("child_enrollment_id_child_household_key").on(t.id, t.childId, t.householdId),
+    // Phase 3C.2: target of the learning-session FK (a session has its enrollment's level and year).
+    unique("child_enrollment_level_key").on(t.id, t.childId, t.householdId, t.level, t.academicYearId),
     check("child_enrollment_level_check", sql`${t.level} in ('PS', 'GS')`),
     check("child_enrollment_start_within_year", sql`${t.startDate} is null or (${t.startDate} >= ${t.yearStart} and ${t.startDate} <= ${t.yearEnd})`),
     check("child_enrollment_close_consistency", sql`(${t.closedAt} is null) = (${t.closeReason} is null)`),

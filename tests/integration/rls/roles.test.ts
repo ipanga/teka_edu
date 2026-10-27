@@ -13,7 +13,20 @@ let app: pg.Client;
 let migrator: pg.Client;
 
 // Phase 3B.2 adds household_invitation and invitation_child_grant to the household zone.
-const ZONE = ["household", "household_membership", "child_profile", "child_enrollment", "child_grant", "idempotency_record", "household_invitation", "invitation_child_grant"];
+const ZONE = [
+  "household",
+  "household_membership",
+  "child_profile",
+  "child_enrollment",
+  "child_grant",
+  "idempotency_record",
+  "household_invitation",
+  "invitation_child_grant",
+  // Phase 3C.2: the private learning tables.
+  "learning_session",
+  "session_day_binding",
+  "activity_event",
+];
 
 beforeAll(async () => {
   t = await createTestDb("roles");
@@ -149,6 +162,31 @@ describe("ownership, row-level security flags and privileges", () => {
       expect([table, column, u.rows[0]!.u]).toEqual([table, column, false]);
     }
     // The runtime role reads every invitation column except the token hash.
+    // Phase 3C.2 learning tables: SELECT + INSERT; UPDATE only of the session's state columns;
+    // no UPDATE or DELETE at all on day bindings and events (append-only).
+    const lg = await app.query<{ table_name: string; privilege_type: string }>(
+      `select table_name, privilege_type from information_schema.role_table_grants
+        where grantee = 'teka_app' and table_name in ('learning_session', 'session_day_binding', 'activity_event') order by 1, 2`,
+    );
+    expect(lg.rows.map((x) => `${x.table_name}:${x.privilege_type}`)).toEqual([
+      "activity_event:INSERT",
+      "activity_event:SELECT",
+      "learning_session:INSERT",
+      "learning_session:SELECT",
+      "session_day_binding:INSERT",
+      "session_day_binding:SELECT",
+    ]);
+    const lu = await app.query<{ c: string }>(
+      `select table_name || '.' || column_name as c from information_schema.column_privileges
+        where grantee = 'teka_app' and privilege_type = 'UPDATE' and table_name in ('learning_session', 'session_day_binding', 'activity_event') order by 1`,
+    );
+    expect(lu.rows.map((x) => x.c)).toEqual([
+      "learning_session.closed_local_date",
+      "learning_session.self_reported_minutes",
+      "learning_session.status",
+      "learning_session.updated_at",
+      "learning_session.version",
+    ]);
     const inv = await app.query<{ c: string; s: boolean }>(
       `select a.attname as c, has_column_privilege('teka_app', c.oid, a.attnum, 'SELECT') as s from pg_attribute a join pg_class c on c.oid = a.attrelid
         where c.relname = 'household_invitation' and a.attnum > 0 and not a.attisdropped order by 1`,
@@ -223,8 +261,78 @@ describe("ownership, row-level security flags and privileges", () => {
         "invitation_child_grant.permission",
         "staff_role_grant.revoked_at",
         "staff_role_grant.user_id",
+        // Phase 3C.2 (migration 0012): the learning definer helpers read dates, states, keys and
+        // the hash-bound content they verify; never a child name, a note or an adult's account.
+        "learning_test_clock.id",
+        "learning_test_clock.today",
+        "child_enrollment.id",
+        "child_enrollment.household_id",
+        "child_enrollment.child_id",
+        "child_enrollment.opened_at",
+        "child_enrollment.closed_at",
+        "child_enrollment.year_start",
+        "child_enrollment.year_end",
+        "curriculum_revision.id",
+        "curriculum_revision.academic_year_id",
+        "curriculum_revision.sealed",
+        "package_revision.id",
+        "package_revision.package_id",
+        "package_revision.revision_no",
+        "package_revision.manifest",
+        "package_revision.manifest_sha256",
+        "lesson_revision.id",
+        "lesson_revision.package_revision_id",
+        "lesson_revision.curriculum_revision_id",
+        "lesson_revision.academic_year_id",
+        "lesson_revision.level",
+        "lesson_revision.lesson_date",
+        "lesson_revision.content_origin",
+        "lesson_revision.content",
+        "lesson_revision.content_sha256",
+        "lesson_activity.lesson_revision_id",
+        "lesson_activity.activity_index",
+        "lesson_activity.optional",
+        "lesson_activity.minutes",
+        "lesson_activity_competency.lesson_revision_id",
+        "lesson_activity_competency.activity_index",
+        "lesson_activity_competency.tag_kind",
+        "lesson_activity_competency.competency_id",
+        "owner_decision.id",
+        "owner_decision.package_revision_id",
+        "owner_decision.decision_kind",
+        "owner_decision.decision",
+        "owner_decision.accepted_scope",
+        "owner_decision.bound_manifest_sha256",
+        "owner_decision.visibility_scope",
+        "published_lesson.academic_year_id",
+        "published_lesson.level",
+        "published_lesson.lesson_date",
+        "published_lesson.lesson_revision_id",
+        "learning_session.id",
+        "learning_session.household_id",
+        "learning_session.child_id",
+        "learning_session.enrollment_id",
+        "learning_session.level",
+        "learning_session.academic_year_id",
+        "learning_session.planned_lesson_revision_id",
+        "learning_session.planned_date",
+        "learning_session.started_on",
+        "learning_session.status",
+        "activity_event.session_id",
+        "activity_event.kind",
+        "activity_event.activity_index",
+        "activity_event.actual_local_date",
       ].sort(),
     );
+    // Phase 3C.2 (R65): the ONLY write-shaped privilege of the helper owner is one column of
+    // child_profile, needed by teka_learning_lock_child() to take SELECT ... FOR SHARE; the
+    // purpose-specific policy below makes every actual UPDATE fail (WITH CHECK false).
+    const authzUpdate = await app.query<{ c: string }>(
+      `select c.relname || '.' || a.attname as c from pg_attribute a join pg_class c on c.oid = a.attrelid join pg_namespace n on n.oid = c.relnamespace
+        where n.nspname = 'public' and c.relkind = 'r' and a.attnum > 0 and not a.attisdropped
+          and (has_column_privilege('teka_authz', c.oid, a.attnum, 'UPDATE') or has_column_privilege('teka_authz', c.oid, a.attnum, 'INSERT')) order by 1`,
+    );
+    expect(authzUpdate.rows.map((x) => x.c)).toEqual(["child_profile.updated_at"]);
     // Never a session token, a password, a name or status of an account, an audit row.
     for (const [table, column] of [
       ["auth_session", "token"],
@@ -298,6 +406,13 @@ describe("SECURITY DEFINER inventory and policies", () => {
         "teka_rls_invitation_is_mine(iid uuid)",
         "teka_rls_invitation_membership_matches(mid uuid, iid uuid, hid uuid)",
         "teka_rls_owner_can_grant(hid uuid, mid uuid, cid uuid)",
+        // Phase 3C.2 (migration 0012): learning clock, child row lock, dated-write re-validation triggers.
+        "teka_learning_today()",
+        "teka_learning_clock_is_fixed()",
+        "teka_learning_lock_child(hid uuid, cid uuid)",
+        "teka_learning_session_after()",
+        "teka_learning_binding_after()",
+        "teka_learning_event_after()",
       ].sort(),
     );
     for (const f of r.rows) {
@@ -334,6 +449,12 @@ describe("SECURITY DEFINER inventory and policies", () => {
       teka_rls_invitation_is_mine: true,
       teka_rls_invitation_membership_matches: true,
       teka_rls_owner_can_grant: true,
+      teka_learning_today: true,
+      teka_learning_clock_is_fixed: true,
+      teka_learning_lock_child: true,
+      teka_learning_session_after: false,
+      teka_learning_binding_after: false,
+      teka_learning_event_after: false,
     });
     // The predicates are STABLE; the trigger functions VOLATILE (they see earlier rows of the same transaction).
     expect(Object.fromEntries(r.rows.map((x) => [x.sig.split("(")[0], x.vol]))).toMatchObject({
@@ -344,6 +465,9 @@ describe("SECURITY DEFINER inventory and policies", () => {
       teka_invitation_preview: "s",
       teka_rls_invitation_acceptable: "s",
       teka_invitation_accept_exact: "v",
+      teka_learning_today: "s",
+      teka_learning_lock_child: "v",
+      teka_learning_event_after: "v",
     });
   });
 
@@ -363,8 +487,14 @@ describe("SECURITY DEFINER inventory and policies", () => {
     const restrictive = r.rows.filter((p) => p.permissive === "RESTRICTIVE");
     expect(restrictive.map((p) => p.tablename).sort()).toEqual([...ZONE].sort());
     for (const p of restrictive) expect([p.cmd, p.roles]).toEqual(["ALL", ["teka_app"]]);
-    // The helper owner only ever gets SELECT USING (true).
-    for (const p of r.rows.filter((x) => x.roles.includes("teka_authz"))) expect([p.cmd, p.qual, p.with_check]).toEqual(["SELECT", "true", null]);
+    // The helper owner only ever gets SELECT USING (true), except ONE purpose-specific lock
+    // policy (Phase 3C.2, R65): UPDATE on child_profile whose WITH CHECK is false, so the
+    // helper can lock (FOR SHARE) a child the CURRENT context may record for and never write it.
+    const authzPolicies = r.rows.filter((x) => x.roles.includes("teka_authz"));
+    for (const p of authzPolicies.filter((x) => x.policyname !== "child_profile_authz_learning_lock")) expect([p.policyname, p.cmd, p.qual, p.with_check]).toEqual([p.policyname, "SELECT", "true", null]);
+    expect(authzPolicies.filter((x) => x.policyname === "child_profile_authz_learning_lock").map((p) => [p.tablename, p.cmd, p.qual, p.with_check])).toEqual([
+      ["child_profile", "UPDATE", "teka_rls_can_record_child(household_id, id)", "false"],
+    ]);
     // No DELETE policy anywhere in the household zone except the actor's own idempotency records.
     expect(r.rows.filter((p) => p.tablename !== "idempotency_record" && p.cmd === "DELETE")).toEqual([]);
     // Phase 3B.2: grants are written by the owner or by the invitee's acceptance and only

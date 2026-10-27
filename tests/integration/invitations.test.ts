@@ -389,7 +389,7 @@ describe("handoff (POST /api/v1/invitations/handoff) and the private cookie", ()
     // Clearing route: same single path, Max-Age=0.
     const c = await api.clear("x=y");
     expect(c.status).toBe(204);
-    expect(c.headers.getSetCookie()).toEqual([expect.stringMatching(/^teka3b\.invitation=; Path=\/api\/v1\/invitations; Max-Age=0; HttpOnly; SameSite=Lax$/)]);
+    expect(c.headers.getSetCookie()).toEqual([expect.stringMatching(/^teka3c\.invitation=; Path=\/api\/v1\/invitations; Max-Age=0; HttpOnly; SameSite=Lax$/)]);
   });
 });
 
@@ -401,7 +401,7 @@ describe("preview and accept (addressee only)", () => {
     const cookie = await handoffCookie(inv.token);
     const anon = await api.preview(cookie);
     expect(await code(anon)).toEqual([401, "unauthenticated"]);
-    expect(anon.headers.getSetCookie().join()).not.toMatch(/teka3b\.invitation=;/);
+    expect(anon.headers.getSetCookie().join()).not.toMatch(/teka3c\.invitation=;/);
     expect(await code(await api.accept(cookie))).toEqual([401, "unauthenticated"]);
 
     const stranger = await adult("inv.stranger");
@@ -409,7 +409,7 @@ describe("preview and accept (addressee only)", () => {
     expect(await code(wrong)).toEqual([403, "invitation_wrong_account"]);
     const wb = await body(wrong);
     expect(JSON.stringify(wb)).not.toMatch(/Mila|Foyer|exemple|@/);
-    expect(wrong.headers.getSetCookie().join()).toMatch(/teka3b\.invitation=; Path=\/api\/v1\/invitations; Max-Age=0/);
+    expect(wrong.headers.getSetCookie().join()).toMatch(/teka3c\.invitation=; Path=\/api\/v1\/invitations; Max-Age=0/);
     expect(await code(await api.accept(`${stranger.cookie}; ${cookie}`))).toEqual([403, "invitation_wrong_account"]);
     expect(await fx("select id from household_membership where user_id = $1", [stranger.actor.userId])).toEqual([]);
     expect(await fx<{ status: string }>("select status from household_invitation where id = $1", [inv.id])).toEqual([{ status: "pending" }]);
@@ -439,7 +439,7 @@ describe("preview and accept (addressee only)", () => {
     const ab = await body<{ householdId: string; membershipId: string; grants: Grant[] }>(a);
     expect(Object.keys(ab).sort()).toEqual(["grants", "householdId", "membershipId"]);
     expect([ab.householdId, ab.grants, typeof ab.membershipId]).toEqual([hidA, [{ childId: mila, permission: "read" }], "string"]);
-    expect(a.headers.getSetCookie().join()).toMatch(/teka3b\.invitation=; Path=\/api\/v1\/invitations; Max-Age=0/);
+    expect(a.headers.getSetCookie().join()).toMatch(/teka3c\.invitation=; Path=\/api\/v1\/invitations; Max-Age=0/);
     expect(await fx("select role, status, invitation_id, version from household_membership where id = $1", [ab.membershipId])).toEqual([
       { role: "caregiver", status: "active", invitation_id: inv.id, version: 1 },
     ]);
@@ -605,7 +605,7 @@ describe("preview and accept (addressee only)", () => {
     try {
       const r = await api.preview(cookie);
       expect(await code(r)).toEqual([401, "unauthenticated"]);
-      expect(r.headers.getSetCookie().join()).not.toMatch(/teka3b\.invitation=;/);
+      expect(r.headers.getSetCookie().join()).not.toMatch(/teka3c\.invitation=;/);
       expect(await code(await api.accept(cookie))).toEqual([401, "unauthenticated"]);
       expect(await fx("select id from household_membership where user_id = $1", [care.actor.userId])).toEqual([]);
     } finally {

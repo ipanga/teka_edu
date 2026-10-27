@@ -33,7 +33,7 @@ export async function staffAdult(h: Harness, t: TestDb, label: string, role: Sta
   return { email, userId: actor.userId };
 }
 
-/** The teka3b.mfa cookie of a response ("" when absent); its token is registered. */
+/** The teka3c.mfa cookie of a response ("" when absent); its token is registered. */
 export function mfaCookieOf(res: Response): string {
   for (const c of res.headers.getSetCookie()) {
     const m = new RegExp(`^${MFA_COOKIE.replace(".", "\\.")}=([A-Za-z0-9_-]{43});`).exec(c);

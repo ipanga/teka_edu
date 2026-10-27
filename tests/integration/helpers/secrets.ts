@@ -15,18 +15,21 @@
  * spec. Parsing is deliberately loose: a malformed header is still registered.
  */
 import { closeSync, openSync, writeSync } from "node:fs";
-import { stripAnsi } from "../../../scripts/e2e/redaction";
+import { privateJsonValues, registryLine, stripAnsi } from "../../../scripts/e2e/redaction";
 
 const registry = new Set<string>();
+const privateRegistry = new Set<string>();
 
-function append(value: string): void {
-  if (registry.has(value)) return;
+/** A private value is (re)written with the private kind even if it was first registered as a secret. */
+function append(value: string, kind: "secret" | "private" = "secret"): void {
+  if (kind === "private" ? privateRegistry.has(value) : registry.has(value)) return;
   registry.add(value);
+  if (kind === "private") privateRegistry.add(value);
   const file = process.env.TEKA_SECRET_REGISTRY;
   if (file) {
     const fd = openSync(file, "a", 0o600);
     try {
-      writeSync(fd, `${JSON.stringify(value)}\n`);
+      writeSync(fd, registryLine(value, kind));
     } finally {
       closeSync(fd);
     }
@@ -77,6 +80,22 @@ export function registerSetCookies(headers: readonly string[]): void {
 /** JSON fields that carry one-time secrets or bearer tokens in any Teka or library response. */
 const SECRET_FIELDS = new Set(["manualKey", "qrSvg", "recoveryCodes", "backupCodes", "totpURI", "secret", "token", "permitId"]);
 
+/**
+ * Phase 3C.2 (R10): private learning identifiers, child names and (3C.3) observation notes
+ * are registered as PRIVATE values (scripts/e2e/redaction.ts privateJsonValues: the same
+ * fields for this harness and the E2E guard), so a failed assertion never prints them
+ * under either Vitest reporter, abbreviated included, whatever their characters
+ * (C2-PRIVATE-UNICODE-TRUNCATION). They are fictional in every suite; registering them
+ * keeps the same discipline as for real data. Values shorter than 6 characters are not
+ * registered (they would redact ordinary words); learning fixtures therefore use longer
+ * fictional names.
+ */
+
+/** Registers a private (fictional) value a test created itself (ids, names, notes). Never throws. */
+export function registerPrivate(value: string | null | undefined): void {
+  if (typeof value === "string" && value.length >= 6) append(value, "private");
+}
+
 function registerJsonSecrets(value: unknown, key: string | null): void {
   if (typeof value === "string") {
     if (key !== null && SECRET_FIELDS.has(key)) registerLoose(value);
@@ -91,14 +110,17 @@ function registerJsonSecrets(value: unknown, key: string | null): void {
 
 /**
  * Registers the bearer values of a response BEFORE the caller can assert on it: all
- * Set-Cookie values, then (JSON bodies, read from a clone) the secret fields. Returns the
+ * Set-Cookie values, then (JSON bodies, read from a clone) the secret fields and the
+ * private learning fields (private kind). Returns the
  * same, unconsumed response.
  */
 export async function registerResponseSecrets(res: Response): Promise<Response> {
   registerSetCookies(res.headers.getSetCookie());
   if ((res.headers.get("content-type") ?? "").includes("json")) {
     try {
-      registerJsonSecrets(JSON.parse(await res.clone().text()) as unknown, null);
+      const body = JSON.parse(await res.clone().text()) as unknown;
+      registerJsonSecrets(body, null);
+      for (const v of privateJsonValues(body)) registerPrivate(v);
     } catch {
       /* not JSON: nothing to register */
     }

@@ -11,6 +11,9 @@
 # no failure media) and the integration privacy gate.
 # Phase 3C.1 adds the codex/phase3c* branches and the curriculum import (accepted pedagogy
 # files, pinned SHA-256) after the migrations, run twice (the second run is a verified no-op).
+# Phase 3C.2 adds the PostgreSQL error-log privacy settings before any test runs; the
+# learning integration suites (sessions, day bindings, events, fictional fixtures on
+# disposable databases only) are picked up by the integration project.
 name: quality
 
 on:
@@ -89,6 +92,13 @@ jobs:
 
       - name: Install dependencies from the lockfile
         run: npm ci --engine-strict
+
+      # Phase 3C.2: BEFORE any test writes private (fictional) learning rows, the ephemeral
+      # PostgreSQL server stops logging failing statements, bind parameters and DETAIL /
+      # CONTEXT row values; error category and SQLSTATE stay in the server log (same
+      # settings as the isolated C stack, compose.phase3c.yaml).
+      - name: PostgreSQL error-log privacy (no statement, parameter or row values)
+        run: npm run db:log-privacy
 
       - name: Security audit (production dependency tree, fails on high or critical)
         run: npm audit --omit=dev --audit-level=high

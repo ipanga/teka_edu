@@ -23,6 +23,7 @@
     "db:bootstrap": "tsx scripts/db/bootstrap.ts",
     "db:migrate": "tsx scripts/db/migrate.ts",
     "db:curriculum": "tsx scripts/curriculum/import.ts",
+    "db:log-privacy": "tsx scripts/db/log-privacy.ts",
     "db:generate": "drizzle-kit generate",
     "operator:provision-staff": "tsx scripts/operator/provision-staff.ts",
     "operator:authorize-mfa-replacement": "tsx scripts/operator/authorize-mfa-replacement.ts",

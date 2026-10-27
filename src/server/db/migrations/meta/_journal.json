@@ -78,6 +78,20 @@
       "when": 1793100669227,
       "tag": "0010_curriculum_invariants_and_grants",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1793104426978,
+      "tag": "0011_publication_and_sessions",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1793104470462,
+      "tag": "0012_learning_rls_and_invariants",
+      "breakpoints": true
     }
   ]
 }

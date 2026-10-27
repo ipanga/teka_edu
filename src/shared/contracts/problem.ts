@@ -65,6 +65,18 @@ export const PROBLEM_CODES = [
   "mfa_enrollment_restart_limit",
   "mfa_not_enrolled",
   "unknown_outcome",
+  // Phase 3C.2: learning sessions, day bindings and activity events.
+  "lesson_not_available",
+  "day_already_bound",
+  "actual_date_out_of_window",
+  "activity_slot_conflict",
+  "session_closed",
+  "activity_index",
+  "activity_not_optional",
+  "minutes_range",
+  "catch_up_invalid",
+  "catch_up_already_used",
+  "enrollment_closed",
 ] as const;
 
 export type ProblemCode = (typeof PROBLEM_CODES)[number];
@@ -82,6 +94,10 @@ export type Problem = {
   retryAfterSeconds?: number;
   /** 409 version_conflict: the version currently stored (nothing was overwritten). */
   currentVersion?: number;
+  /** Phase 3C.2 409 day_already_bound: the session that owns that actual day. */
+  existingSessionId?: string;
+  /** Phase 3C.2 409 activity_slot_conflict: the authoritative activity_done of that slot. */
+  existingEventId?: string;
 };
 
 export const PROBLEM_TYPE_BASE = "https://teka.invalid/problems/";
