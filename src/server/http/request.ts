@@ -53,12 +53,15 @@ export async function readBoundedBytes(req: Request, maxBytes: number): Promise<
   return bytes;
 }
 
-/** Reads a bounded JSON body. Never logs the body. */
-export async function readJson(req: Request, requestId?: string): Promise<{ ok: true; value: unknown } | { ok: false; response: Response }> {
+/**
+ * Reads a bounded JSON body (default 16 KiB; Phase 3D.2: the editorial import route alone
+ * passes its own larger, still bounded cap). Never logs the body.
+ */
+export async function readJson(req: Request, requestId?: string, maxBytes: number = MAX_JSON_BYTES): Promise<{ ok: true; value: unknown } | { ok: false; response: Response }> {
   const tooLarge = () => ({ ok: false as const, response: problem(413, "payload_too_large", { requestId }) });
   const declared = Number(req.headers.get("content-length") ?? "0");
-  if (declared > MAX_JSON_BYTES) return tooLarge();
-  const bytes = await readBoundedBytes(req, MAX_JSON_BYTES);
+  if (declared > maxBytes) return tooLarge();
+  const bytes = await readBoundedBytes(req, maxBytes);
   if (bytes === null) return tooLarge();
   let text: string;
   try {

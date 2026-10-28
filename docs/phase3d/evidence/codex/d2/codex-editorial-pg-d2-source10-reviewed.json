@@ -1,0 +1,41 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-28T17:14:53.050707+00:00",
+  "source_count": 431,
+  "source_sha256": "56157f01e325e1720095b8e075d3a1331e39bce0ffcc1367a9aa0eb9103bd4d0",
+  "exact_implementation_bytes_before_and_after": true,
+  "additional_independent_qa_only_sha256": "9d396dd71d1667c05fc6d692ba01285b98a7b71eca2c6102db5981c36b89005b",
+  "additional_qa_is_private_mount_not_repository_change": true,
+  "exit_code": 0,
+  "summaries": [
+    "Test Files  1 passed (1)",
+    "Tests  7 passed (7)",
+    "Duration  5.25s (tests 80%, import 14%, transform 6%)"
+  ],
+  "redaction": [
+    "output redaction: 144 registered value(s); artifact scan: 0 hit(s)"
+  ],
+  "private_log": "codex-editorial-pg-d2-source10-reviewed.private.txt",
+  "canonical_not_migrated": true,
+  "scope": "Restricted runtime real routes and actual PostgreSQL; 7 independent composite checks; native fixture helpers arrange clearly fictional disposable actors/content, onlyfixture_authorization; catalogue queries privileged read-only truth.",
+  "actual_independent_database_journal_assertion": {
+    "reviewer": "Codex",
+    "database": "teka_test_codexindependent_951b9be2",
+    "count": 20,
+    "tail": [
+      {
+        "id": 18,
+        "hash": "992cd3a340852d6aaba9de8153a84b7c4baf3db43bdc31d6f2dd9f926cd74f6e"
+      },
+      {
+        "id": 19,
+        "hash": "abf1bfee1fa4726afc775ea0e3677aea36143599569aca558e3ddcaf86d8117c"
+      },
+      {
+        "id": 20,
+        "hash": "ad3fd91507fe60b8b2870649136e90195cab1cb5f540c1b8e42c712ffbfa35ec"
+      }
+    ]
+  },
+  "private_empty_mount_placeholder_removed": true
+}

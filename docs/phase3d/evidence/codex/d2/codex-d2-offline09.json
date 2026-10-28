@@ -1,0 +1,46 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-28T17:01:52.078037+00:00",
+  "source_count": 431,
+  "source_sha256": "b286b674226e7e0b65c946e40c91aab942d7fcdcefbe2959b770228b0ce5860a",
+  "method": "Independent actual commands on exact native source snapshot; isolated Docker networknone and D dependenciesreadonly, no env/private files/DB/migrations; source unchanged afterchecks",
+  "results": [
+    {
+      "check": "typecheck",
+      "exit_code": 0,
+      "private_log": "codex-d2-offline09-typecheck.private.txt",
+      "summary": []
+    },
+    {
+      "check": "lint",
+      "exit_code": 0,
+      "private_log": "codex-d2-offline09-lint.private.txt",
+      "summary": []
+    },
+    {
+      "check": "unit",
+      "exit_code": 0,
+      "private_log": "codex-d2-offline09-unit.private.txt",
+      "summary": [
+        "Test Files  26 passed (26)",
+        "Tests  571 passed (571)",
+        "Duration  4.36s (import 52%, tests 29%, transform 17%, setup 2%)"
+      ]
+    },
+    {
+      "check": "build",
+      "exit_code": 0,
+      "private_log": "codex-d2-offline09-build.private.txt",
+      "summary": []
+    },
+    {
+      "check": "bundle",
+      "exit_code": 0,
+      "private_log": "codex-d2-offline09-bundle.private.txt",
+      "summary": []
+    }
+  ],
+  "all_implementation_bytes_unchanged": true,
+  "all_pass": true,
+  "limit": "NewNULLupgradefixturecorrection in10 affects onlyintegrationtestsetup/SQLcomments; this proof binds reviewed09 source, must rebind actualchangedpaths and finalchecks."
+}

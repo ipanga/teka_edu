@@ -1,0 +1,21 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-28T17:49:27.142790+00:00",
+  "status": "PASS_SOURCE_DELTA_REVIEW_NOT_FINAL_D2_GATE",
+  "source_count": 431,
+  "source_sha256": "8beea8347a65a685bd7b7277418f9205ee77c30dfb6dc6ad0805e57e23b7adc2",
+  "root_offline09_source": "b286b674226e7e0b65c946e40c91aab942d7fcdcefbe2959b770228b0ce5860a",
+  "only_changed_since_independent_offline_build": [
+    "src/server/db/migrations/0019_editorial_withdraw_record_variable.sql",
+    "tests/integration/editorial-sql.test.ts",
+    "tests/integration/migrations.test.ts",
+    "tests/integration/rls/isolation.test.ts"
+  ],
+  "delta_review": "0019 only historical header comments (entire noncomment SQL already reviewed/frozen); migration upgrade fixture negative/positive scopes; replay test exact unauthenticated with SQL wait witnesses; exact literal global inventory plus strengthened direct-write denial. No runtime application/module/schema/dependency change since independent offline09.",
+  "inventory_exact_reconstruction": true,
+  "all_previous_isolation_queries_assertions_unchanged": true,
+  "new_direct_write_denial_includes_all11": true,
+  "protected591_and_frozen_migrations_preserved": true,
+  "old_seven_composite_root_review_binds_unchanged_product_code": true,
+  "full_current_source_execution_pending": true
+}

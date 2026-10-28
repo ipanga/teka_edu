@@ -63,6 +63,8 @@ type Options<S extends z.ZodType | undefined> = {
   idempotent?: boolean;
   /** Strict request body schema (mutating routes). */
   body?: S;
+  /** Phase 3D.2: body cap in bytes (default MAX_JSON_BYTES, 16 KiB). */
+  maxBodyBytes?: number;
   /** Field error codes promoted to the problem code (see validate()). */
   promote?: readonly ProblemCode[];
   /**
@@ -105,7 +107,7 @@ export async function withActor<S extends z.ZodType | undefined = undefined>(
     }
     let body: unknown = undefined;
     if (opts.body) {
-      const raw = await readJson(req, ctx.requestId);
+      const raw = await readJson(req, ctx.requestId, opts.maxBodyBytes);
       if (!raw.ok) return appendCookies(raw.response, setCookies);
       const v = validate(opts.body, raw.value, ctx.requestId, opts.promote);
       if (!v.ok) return appendCookies(v.response, setCookies);

@@ -1,0 +1,57 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-28T16:12:47.515654+00:00",
+  "evidence_provenance": "Root inspected actual native-authored read-only separate-session journal observer code and its completed witness. Root later attempted its own live observation after cleanup and captured none; that failed private probe is NOT a contradictory no-commit claim and is not used as evidence.",
+  "native_witness_sha256": "f99fd1c8a0b7c4ee477328a00cec5168ebaa8c38733999b031448a3e2132ee27",
+  "actual_committed_witness": {
+    "database": "teka_test_upgrade3b3_6401edb5",
+    "observed_at": "2026-10-28T16:11:00.681183+00:00",
+    "journal_rows": 19,
+    "tail": [
+      {
+        "id": 17,
+        "hash": "ef2257687d11c1a15cc12e1333b70d7e634872def7e18a6e9eb6cc993e8bff3f",
+        "created_at": 1793163213793
+      },
+      {
+        "id": 18,
+        "hash": "992cd3a340852d6aaba9de8153a84b7c4baf3db43bdc31d6f2dd9f926cd74f6e",
+        "created_at": 1793187941412
+      },
+      {
+        "id": 19,
+        "hash": "abf1bfee1fa4726afc775ea0e3677aea36143599569aca558e3ddcaf86d8117c",
+        "created_at": 1793187942766
+      }
+    ],
+    "all_hashes": [
+      "f81434e452b1c1f17df12b2d8bd2cb27ae119a13d3bd09086939a0eb7f467498",
+      "c9db79bbfe8b87d7a5929018363f990cdde5f2432c1f92affefbe1a7eb41502e",
+      "c212bcfaf24de47be997207a95ef2aba3ab690c15ecc331ccf9fff16d4494c32",
+      "3b6902fca4a88afa929b6dc3a464528862bc5385b9c2ba3c91579525e29b026d",
+      "704c844b11054f7ca8b8e1202b17ffd73a58c7dcd98360e744ef4b77cf05cd46",
+      "e136ae38fc43a856cb5df4cb1940195902d16db1e93b9b4fb3de7eead121fcc1",
+      "cb74e159e7d335101deb45f6615390e1585514e161dec75fd7dd31f768187037",
+      "b4911e4fc2db4f75957efa014c45cd81cad1ca79af5f68963894dc5642811404",
+      "b954a50cc9706d85ae0f15fe6531795a28ebdb0664c9471199d8b415f33fb7ae",
+      "90d6c83e68f9fce677496bd51976da4999c03ab65565a96b2af4c039a8c26853",
+      "2377443c1bb7f6449067a10e25a751a455d0689cad6a1f302ad92b6ea2544fae",
+      "fc0a8a2521e12222498903d61bd7783e4b80157aa83eb368ce18eebddf2068c8",
+      "2c31ae48467a250590871e6dce3918ee10ea03e1960b6f14ee95571ed94447cd",
+      "a4761cad60c4e08edf0425e4b715c6ef0703e42a80132b5650f91e049f23f478",
+      "cf2f02b3fffd492ce6619d4fae8b19b9ebaafc86ec5d13f19d59c49a620e7a8c",
+      "d7b0e9b10b96ab7ef21442dd7a215908d32756d6446c6cca64a3a4c39ff93c3b",
+      "ef2257687d11c1a15cc12e1333b70d7e634872def7e18a6e9eb6cc993e8bff3f",
+      "992cd3a340852d6aaba9de8153a84b7c4baf3db43bdc31d6f2dd9f926cd74f6e",
+      "abf1bfee1fa4726afc775ea0e3677aea36143599569aca558e3ddcaf86d8117c"
+    ]
+  },
+  "frozen_sql_and_snapshots": {
+    "0017_editorial_workflow.sql": "992cd3a340852d6aaba9de8153a84b7c4baf3db43bdc31d6f2dd9f926cd74f6e",
+    "0018_editorial_roles_and_functions.sql": "abf1bfee1fa4726afc775ea0e3677aea36143599569aca558e3ddcaf86d8117c",
+    "meta/0017_snapshot.json": "13d679f6e816071283362f0ae375271640f9090f855d88a7208ec7286d7d0e0f",
+    "meta/0018_snapshot.json": "9b1d438da87ebdaccfcfea2c301c1db717eee295c20b5f5aa2f75bdc74b0aaeb"
+  },
+  "rule": "Applied anywhere including disposable = permanently FROZEN. Any correction NEW forward migration Root-reviewed BEFORE execution, never edit these SQL or snapshots.",
+  "canonical_d2_migration_authorized": false
+}

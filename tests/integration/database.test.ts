@@ -72,10 +72,12 @@ describe("migrations", () => {
     const applied = await owner.query<{ n: number }>("select count(*)::int as n from drizzle.__drizzle_migrations");
     // 0000-0002 (Phase 3A), 0003-0004 (3B.1), 0005-0006 (3B.2), 0007-0008 (3B.3), 0009-0010 (3C.1 curriculum
     // projection), 0011-0012 (3C.2 publication contracts, learning sessions, day bindings, events),
-    // 0013-0015 (3C.3 observations; C3-R41 reference guards), 0016 (3D.1 mail outbox / ledger).
-    expect(applied.rows[0]!.n).toBe(17);
+    // 0013-0015 (3C.3 observations; C3-R41 reference guards), 0016 (3D.1 mail outbox / ledger),
+    // 0017-0018 (3D.2 editorial workflow records; teka_editor functions and grants), 0019 (3D.2 forward
+    // correction of the safety withdrawal, R86).
+    expect(applied.rows[0]!.n).toBe(20);
     const again = await runMigrations(t.migratorUrl);
-    expect(again).toEqual({ applied: 0, total: 17 });
+    expect(again).toEqual({ applied: 0, total: 20 });
     const tables = await owner.query<{ tablename: string; tableowner: string }>("select tablename, tableowner from pg_tables where schemaname = 'public' order by 1");
     expect(tables.rows.map((r) => r.tablename).sort()).toEqual([
       "academic_year",
@@ -103,6 +105,18 @@ describe("migrations", () => {
       "competency_prerequisite",
       "competency_shared_rule",
       "curriculum_revision",
+      // Phase 3D.2 (0017): global editorial records, immutable / append-only.
+      "editorial_asset_descriptor",
+      "editorial_finding",
+      "editorial_finding_resolution",
+      "editorial_media",
+      "editorial_presentation",
+      "editorial_publication_event",
+      "editorial_qa_gate",
+      "editorial_revision_asset",
+      "editorial_workflow_event",
+      "owner_decision_attestation",
+      "owner_visibility_change",
       "household",
       "household_invitation",
       "household_membership",

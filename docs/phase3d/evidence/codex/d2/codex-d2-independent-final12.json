@@ -1,0 +1,38 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-28T18:00:14.401230+00:00",
+  "verdict": "PASS_INDEPENDENT_FINAL_D2_SOURCE_UNIT_FULL_PG_PRIVACY",
+  "source_count": 431,
+  "source_sha256": "8beea8347a65a685bd7b7277418f9205ee77c30dfb6dc6ad0805e57e23b7adc2",
+  "unit": {
+    "passed": 571,
+    "files": 26,
+    "exit": 0
+  },
+  "integration": {
+    "passed": 627,
+    "files": 34,
+    "skipped": 0,
+    "unhandled_errors": 0,
+    "exit": 0,
+    "registered": 7780,
+    "artifact_hits": 0
+  },
+  "privacy": {
+    "default_checks": 24,
+    "github_checks": 25,
+    "all_pass": true,
+    "exit": 0
+  },
+  "actual_current_repository_source_matches_executed_snapshot": true,
+  "all_applied_sql_snapshots_and_protected_files_exact": true,
+  "source_delta_review": "codex-d2-final-source-delta.json",
+  "independent_7_composites": "codex-editorial-pg-d2-source10-reviewed.json (same runtime code)",
+  "independent_type_lint_build_bundle": "codex-d2-offline09.json (same runtime inputs; later SQL comments/test-only changes reviewed separately; final571 rerun here)",
+  "validation_method": "Separate post-run numeric/privacy/log/source validation. The running full12 Python script had already loaded before additional guards were authored; no claim that those appended guards executed in that process.",
+  "not_final_phase_qa": true,
+  "canonical_apply_still_separate": true,
+  "owner_acceptance": false,
+  "production_authorized": false,
+  "real_resend_send": false
+}

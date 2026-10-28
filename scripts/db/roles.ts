@@ -10,6 +10,11 @@ export const MIGRATOR_ROLE = "teka_migrator";
 export const APP_ROLE = "teka_app";
 /** NOLOGIN owner of the reviewed SECURITY DEFINER helpers (Phase 3B.1, migration 0004). */
 export const AUTHZ_ROLE = "teka_authz";
+/**
+ * NOLOGIN owner of the authoritative editorial SECURITY DEFINER functions (Phase 3D.2, migration
+ * 0018): no BYPASSRLS, member of no role, the runtime role never a member of it.
+ */
+export const EDITOR_ROLE = "teka_editor";
 const DB_NAME = /^teka_(dev|ci|test_[a-z0-9_]{6,48}|e2e_[a-z0-9_]{6,48})$/;
 
 export type RolePasswords = { migrator: string; app: string };
@@ -38,11 +43,13 @@ async function withAdmin<T>(adminUrl: string, fn: (c: pg.Client) => Promise<T>):
 }
 
 /**
- * Creates or realigns the three Teka roles. Attributes are always (re)asserted.
+ * Creates or realigns the four Teka roles. Attributes are always (re)asserted.
  * - teka_migrator, teka_app: LOGIN roles (Phase 3A, unchanged attributes).
  * - teka_authz: NOLOGIN, cannot bypass RLS, owns only the reviewed helper functions. The
  *   migrator may SET ROLE to it (needed to hand those functions over in a migration) but
  *   does NOT inherit its privileges; the runtime role is never a member of it.
+ * - teka_editor (Phase 3D.2): the same shape as teka_authz, owner of the editorial definer
+ *   functions only (migration 0018). It is a member of NO role (0018 refuses otherwise).
  */
 export async function ensureRoles(adminUrl: string, passwords: RolePasswords): Promise<void> {
   await withAdmin(adminUrl, async (c) => {
@@ -55,13 +62,15 @@ export async function ensureRoles(adminUrl: string, passwords: RolePasswords): P
       const verb = exists.rowCount ? "ALTER" : "CREATE";
       await c.query(`${verb} ROLE ${role} WITH ${attrs} ${extra} PASSWORD ${c.escapeLiteral(password)}`);
     }
-    const authz = await c.query("select 1 from pg_roles where rolname = $1", [AUTHZ_ROLE]);
-    await c.query(
-      `${authz.rowCount ? "ALTER" : "CREATE"} ROLE ${AUTHZ_ROLE} WITH NOLOGIN NOINHERIT NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS PASSWORD NULL`,
-    );
-    await c.query(`GRANT ${AUTHZ_ROLE} TO ${MIGRATOR_ROLE} WITH INHERIT FALSE, SET TRUE, ADMIN FALSE`);
+    for (const role of [AUTHZ_ROLE, EDITOR_ROLE]) {
+      const exists = await c.query("select 1 from pg_roles where rolname = $1", [role]);
+      await c.query(
+        `${exists.rowCount ? "ALTER" : "CREATE"} ROLE ${role} WITH NOLOGIN NOINHERIT NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS PASSWORD NULL`,
+      );
+      await c.query(`GRANT ${role} TO ${MIGRATOR_ROLE} WITH INHERIT FALSE, SET TRUE, ADMIN FALSE`);
+    }
     // Defensive realignment: the runtime role is never a member of a privileged role.
-    for (const role of [AUTHZ_ROLE, MIGRATOR_ROLE]) {
+    for (const role of [AUTHZ_ROLE, EDITOR_ROLE, MIGRATOR_ROLE]) {
       const m = await c.query("select 1 from pg_auth_members am join pg_roles r on r.oid = am.roleid join pg_roles u on u.oid = am.member where r.rolname = $1 and u.rolname = $2", [
         role,
         APP_ROLE,

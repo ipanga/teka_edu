@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { parseEditorialMode } from "../editorial/config";
 import { assertLocalMailSelection } from "../mail/config";
 import { assertAppOrigin, assertLocalDatabaseUrl, assertLocalSmtp } from "./local-guards";
 
@@ -12,6 +13,8 @@ import { assertAppOrigin, assertLocalDatabaseUrl, assertLocalSmtp } from "./loca
  * "mailpit"; a Resend key, a Resend SDK override (RESEND_BASE_URL, RESEND_USER_AGENT,
  * RESEND_DEBUG) or MAIL_REPLY_TO is refused (src/server/mail/config.ts). The production mail
  * checklist (validateProductionMailConfig) is pure and is not called here.
+ * Phase 3D.2: TEKA_EDITORIAL_FEATURE is optional (disabled when absent); "fixture" is accepted
+ * only in test/ci with a strictly disposable database (src/server/editorial/config.ts).
  */
 const schema = z.object({
   TEKA_ENV: z.enum(["local", "test", "ci"]),
@@ -54,6 +57,8 @@ export function getEnv(): AppEnv {
   assertLocalDatabaseUrl(e.DATABASE_URL);
   assertLocalSmtp(e.SMTP_HOST, e.SMTP_PORT);
   assertLocalMailSelection(process.env);
+  // Phase 3D.2: the editorial feature gate is validated with the rest (disabled by default).
+  parseEditorialMode(process.env);
   cached = {
     tekaEnv: e.TEKA_ENV,
     appOrigin: appUrl.origin,

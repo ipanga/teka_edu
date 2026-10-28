@@ -42,32 +42,38 @@ afterAll(async () => {
 });
 
 describe("role attributes", () => {
-  it("teka_app, teka_migrator and teka_authz: no superuser, no BYPASSRLS, no CREATEROLE/CREATEDB/replication; teka_authz cannot log in", async () => {
+  it("teka_app, teka_migrator, teka_authz and teka_editor: no superuser, no BYPASSRLS, no CREATEROLE/CREATEDB/replication; teka_authz and teka_editor cannot log in", async () => {
     const r = await app.query<{ rolname: string; rolsuper: boolean; rolbypassrls: boolean; rolcreaterole: boolean; rolcreatedb: boolean; rolreplication: boolean; rolcanlogin: boolean; rolinherit: boolean }>(
-      "select rolname, rolsuper, rolbypassrls, rolcreaterole, rolcreatedb, rolreplication, rolcanlogin, rolinherit from pg_roles where rolname in ('teka_app', 'teka_migrator', 'teka_authz') order by rolname",
+      "select rolname, rolsuper, rolbypassrls, rolcreaterole, rolcreatedb, rolreplication, rolcanlogin, rolinherit from pg_roles where rolname in ('teka_app', 'teka_migrator', 'teka_authz', 'teka_editor') order by rolname",
     );
     expect(r.rows).toEqual([
       { rolname: "teka_app", rolsuper: false, rolbypassrls: false, rolcreaterole: false, rolcreatedb: false, rolreplication: false, rolcanlogin: true, rolinherit: false },
       { rolname: "teka_authz", rolsuper: false, rolbypassrls: false, rolcreaterole: false, rolcreatedb: false, rolreplication: false, rolcanlogin: false, rolinherit: false },
+      // Phase 3D.2 (scripts/db/roles.ts, migration 0018): owner of the editorial definers only.
+      { rolname: "teka_editor", rolsuper: false, rolbypassrls: false, rolcreaterole: false, rolcreatedb: false, rolreplication: false, rolcanlogin: false, rolinherit: false },
       { rolname: "teka_migrator", rolsuper: false, rolbypassrls: false, rolcreaterole: false, rolcreatedb: false, rolreplication: false, rolcanlogin: true, rolinherit: true },
     ]);
   });
 
-  it("memberships: the runtime role belongs to no role; the migrator may SET ROLE teka_authz but does not inherit it and cannot administer it", async () => {
+  it("memberships: the runtime role belongs to no role; the migrator may SET ROLE teka_authz / teka_editor but inherits and administers neither; teka_editor is a member of nothing", async () => {
     const m = await app.query<{ role: string; member: string; admin_option: boolean; inherit_option: boolean; set_option: boolean }>(
       `select r.rolname as role, u.rolname as member, am.admin_option, am.inherit_option, am.set_option
          from pg_auth_members am join pg_roles r on r.oid = am.roleid join pg_roles u on u.oid = am.member
         where r.rolname like 'teka%' or u.rolname like 'teka%' order by 1, 2`,
     );
-    expect(m.rows).toEqual([{ role: "teka_authz", member: "teka_migrator", admin_option: false, inherit_option: false, set_option: true }]);
-    const has = await app.query<{ a: boolean; m: boolean; p: boolean }>(
-      "select pg_has_role('teka_app', 'teka_authz', 'MEMBER') as a, pg_has_role('teka_app', 'teka_migrator', 'MEMBER') as m, pg_has_role('teka_migrator', 'teka_authz', 'USAGE') as p",
+    expect(m.rows).toEqual([
+      { role: "teka_authz", member: "teka_migrator", admin_option: false, inherit_option: false, set_option: true },
+      { role: "teka_editor", member: "teka_migrator", admin_option: false, inherit_option: false, set_option: true },
+    ]);
+    const has = await app.query<{ a: boolean; m: boolean; p: boolean; e: boolean; pe: boolean }>(
+      `select pg_has_role('teka_app', 'teka_authz', 'MEMBER') as a, pg_has_role('teka_app', 'teka_migrator', 'MEMBER') as m, pg_has_role('teka_migrator', 'teka_authz', 'USAGE') as p,
+              pg_has_role('teka_app', 'teka_editor', 'MEMBER') as e, pg_has_role('teka_migrator', 'teka_editor', 'USAGE') as pe`,
     );
-    expect(has.rows[0]).toEqual({ a: false, m: false, p: false });
+    expect(has.rows[0]).toEqual({ a: false, m: false, p: false, e: false, pe: false });
   });
 
-  it("the runtime role cannot SET ROLE to the helper owner, the migrator or the superuser", async () => {
-    for (const role of ["teka_authz", "teka_migrator", "teka_admin"]) {
+  it("the runtime role cannot SET ROLE to the helper owner, the editorial function owner, the migrator or the superuser", async () => {
+    for (const role of ["teka_authz", "teka_editor", "teka_migrator", "teka_admin"]) {
       expect(await failsWith(app, null, `set role ${role}`), role).toBe("42501");
     }
     expect(await failsWith(app, null, "set session authorization teka_admin")).toBe("42501");
@@ -89,7 +95,7 @@ describe("ownership, row-level security flags and privileges", () => {
   });
 
   it("the runtime role owns nothing and has no TRUNCATE, REFERENCES, TRIGGER or child-zone DELETE privilege", async () => {
-    const owned = await app.query("select count(*)::int as n from pg_class c where pg_get_userbyid(c.relowner) in ('teka_app', 'teka_authz')");
+    const owned = await app.query("select count(*)::int as n from pg_class c where pg_get_userbyid(c.relowner) in ('teka_app', 'teka_authz', 'teka_editor')");
     expect(owned.rows[0]).toEqual({ n: 0 });
     const priv = await app.query<{ relname: string; p: string }>(
       `select c.relname, p.p from pg_class c join pg_namespace n on n.oid = c.relnamespace
@@ -346,6 +352,14 @@ describe("ownership, row-level security flags and privileges", () => {
         "observation.curriculum_revision_id",
         "observation.competency_id",
         "observation.recorded_at",
+        // Phase 3D.2 (migration 0018): the extended availability helper, run inside the learning
+        // definer triggers, reads the visibility change and the withdrawn / restored events.
+        "owner_visibility_change.owner_decision_id",
+        "owner_visibility_change.package_revision_id",
+        "owner_visibility_change.to_scope",
+        "editorial_publication_event.id",
+        "editorial_publication_event.kind",
+        "editorial_publication_event.lesson_revision_id",
       ].sort(),
     );
     // Phase 3C.2 (R65): the ONLY write-shaped privilege of the helper owner is one column of
@@ -401,12 +415,15 @@ describe("ownership, row-level security flags and privileges", () => {
 
 describe("SECURITY DEFINER inventory and policies", () => {
   it("every SECURITY DEFINER function is a reviewed helper: owner teka_authz, pinned search_path, no PUBLIC execute, no user-id argument", async () => {
-    const r = await app.query<{ sig: string; owner: string; config: string[] | null; vol: string; public_exec: boolean; app_exec: boolean; args: string }>(
+    const all = await app.query<{ sig: string; owner: string; config: string[] | null; vol: string; public_exec: boolean; app_exec: boolean; args: string }>(
       `select p.proname || '(' || pg_get_function_identity_arguments(p.oid) || ')' as sig, pg_get_userbyid(p.proowner) as owner,
               p.proconfig as config, p.provolatile as vol, has_function_privilege('public', p.oid, 'EXECUTE') as public_exec,
               has_function_privilege('teka_app', p.oid, 'EXECUTE') as app_exec, pg_get_function_identity_arguments(p.oid) as args
          from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.prosecdef order by 1`,
     );
+    // Phase 3D.2: the only other definer owner is teka_editor (its exact inventory: next test).
+    expect(new Set(all.rows.map((x) => x.owner))).toEqual(new Set(["teka_authz", "teka_editor"]));
+    const r = { rows: all.rows.filter((x) => x.owner === "teka_authz") };
     expect(r.rows.map((x) => x.sig).sort()).toEqual(
       [
         "teka_ctx_user()",
@@ -510,6 +527,99 @@ describe("SECURITY DEFINER inventory and policies", () => {
       teka_learning_lock_child: "v",
       teka_learning_event_after: "v",
     });
+  });
+
+  it("Phase 3D.2: teka_editor owns exactly the thirteen reviewed editorial definers (pinned search_path, no PUBLIC execute, teka_app EXECUTE, VOLATILE, no actor / role / proof argument) and no other object", async () => {
+    const r = await app.query<{ sig: string; definer: boolean; config: string[] | null; vol: string; public_exec: boolean; app_exec: boolean; args: string }>(
+      `select p.proname || '(' || pg_get_function_identity_arguments(p.oid) || ')' as sig, p.prosecdef as definer, p.proconfig as config, p.provolatile as vol,
+              has_function_privilege('public', p.oid, 'EXECUTE') as public_exec, has_function_privilege('teka_app', p.oid, 'EXECUTE') as app_exec,
+              pg_get_function_identity_arguments(p.oid) as args
+         from pg_proc p where pg_get_userbyid(p.proowner) = 'teka_editor' order by 1`,
+    );
+    expect(r.rows.map((x) => x.sig.split("(")[0]).sort()).toEqual(
+      [
+        "teka_editorial_roles",
+        "teka_editorial_authorize",
+        "teka_editorial_create_package",
+        "teka_editorial_import_revision",
+        "teka_editorial_transition",
+        "teka_editorial_record_finding",
+        "teka_editorial_resolve_finding",
+        "teka_editorial_declare_gate",
+        "teka_editorial_present",
+        "teka_editorial_decide",
+        "teka_editorial_make_visible",
+        "teka_editorial_withdraw",
+        "teka_editorial_restore",
+      ].sort(),
+    );
+    expect(r.rows).toHaveLength(13);
+    for (const f of r.rows) {
+      expect([f.sig, f.definer, f.config, f.vol, f.public_exec, f.app_exec]).toEqual([f.sig, true, ["search_path=pg_catalog, pg_temp"], "v", false, true]);
+      // The actor, its role, session and proof are re-derived by SQL: never an argument.
+      expect([f.sig, /\b(p_)?(user|actor|role|session|proof|step_up|epoch)\w*\s/.test(f.args)]).toEqual([f.sig, false]);
+    }
+    const owned = await app.query("select count(*)::int as n from pg_class c where pg_get_userbyid(c.relowner) = 'teka_editor'");
+    expect(owned.rows[0]).toEqual({ n: 0 });
+    // Internal helpers: executable by the function owner only, never by the runtime role.
+    const helpers = await app.query<{ n: string; app: boolean; editor: boolean; pub: boolean }>(
+      `select p.proname as n, has_function_privilege('teka_app', p.oid, 'EXECUTE') as app, has_function_privilege('teka_editor', p.oid, 'EXECUTE') as editor,
+              has_function_privilege('public', p.oid, 'EXECUTE') as pub
+         from pg_proc p join pg_namespace s on s.oid = p.pronamespace
+        where s.nspname = 'public' and p.proname like 'teka\\_editorial\\_%' and not p.prosecdef and p.prorettype <> 'trigger'::regtype order by 1`,
+    );
+    expect(helpers.rows.length).toBeGreaterThanOrEqual(15);
+    for (const h of helpers.rows) expect([h.n, h.app, h.editor, h.pub]).toEqual([h.n, false, true, false]);
+    // The corrected-source helpers (lock order, capability map, finding lineage) are among them.
+    for (const n of ["teka_editorial_lock_actor", "teka_editorial_lock_media", "teka_editorial_operation_roles", "teka_editorial_lineage_findings", "teka_editorial_review_evidence"]) {
+      expect([n, helpers.rows.some((h) => h.n === n)]).toEqual([n, true]);
+    }
+  });
+
+  it("Phase 3D.2: teka_editor reads only identity FACTS (never a token, password, secret, code, address or name), locks its own adult and session rows, consumes a proof, appends content; never deletes; no household zone", async () => {
+    const cols = async (priv: string) =>
+      (
+        await app.query<{ c: string }>(
+          `select c.relname || '.' || a.attname as c from pg_attribute a join pg_class c on c.oid = a.attrelid join pg_namespace n on n.oid = c.relnamespace
+            where n.nspname = 'public' and c.relkind = 'r' and a.attnum > 0 and not a.attisdropped and has_column_privilege('teka_editor', c.oid, a.attnum, $1) order by 1`,
+          [priv],
+        )
+      ).rows.map((x) => x.c);
+    const updates = await cols("UPDATE");
+    expect(updates.sort()).toEqual(
+      [
+        "auth_session.teka_last_activity_at", // lock-only (SELECT ... FOR UPDATE)
+        "auth_step_up.consumed_at",
+        "auth_user.updated_at", // lock-only (the per-adult SELECT ... FOR NO KEY UPDATE, lock order step 1)
+        "published_lesson.content_origin",
+        "published_lesson.lesson_revision_id",
+        "published_lesson.owner_decision_id",
+        "published_lesson.package_revision_id",
+        "published_lesson.published_at",
+      ].sort(),
+    );
+    const selects = new Set(await cols("SELECT"));
+    for (const secret of ["auth_session.token", "auth_account.password", "auth_two_factor.secret", "auth_two_factor.backup_codes", "auth_user.email", "auth_user.name", "auth_mfa_challenge.token_hash"]) {
+      expect([secret, selects.has(secret)]).toEqual([secret, false]);
+    }
+    for (const fact of ["auth_session.teka_assurance", "auth_user.status", "auth_security_state.security_epoch", "auth_two_factor.verified", "staff_role_grant.role", "auth_step_up.verified_at"]) {
+      expect([fact, selects.has(fact)]).toEqual([fact, true]);
+    }
+    const zone = [...ZONE, "audit_event", "mail_outbox", "learning_test_clock", "staff_guard"];
+    for (const tbl of zone) {
+      const any = await app.query<{ s: boolean; i: boolean; u: boolean }>(
+        "select has_any_column_privilege('teka_editor', $1, 'SELECT') as s, has_any_column_privilege('teka_editor', $1, 'INSERT') as i, has_any_column_privilege('teka_editor', $1, 'UPDATE') as u",
+        [`public.${tbl}`],
+      );
+      expect([tbl, any.rows[0]]).toEqual([tbl, { s: false, i: false, u: false }]);
+    }
+    const destructive = await app.query<{ relname: string; p: string }>(
+      `select c.relname, p.p from pg_class c join pg_namespace n on n.oid = c.relnamespace cross join (values ('DELETE'), ('TRUNCATE'), ('REFERENCES'), ('TRIGGER')) as p(p)
+        where n.nspname = 'public' and c.relkind = 'r' and has_table_privilege('teka_editor', c.oid, p.p)`,
+    );
+    expect(destructive.rows).toEqual([]);
+    const schema = await app.query<{ c: boolean; u: boolean }>("select has_schema_privilege('teka_editor', 'public', 'CREATE') as c, has_schema_privilege('teka_editor', 'public', 'USAGE') as u");
+    expect(schema.rows[0]).toEqual({ c: false, u: true });
   });
 
   it("no policy expression reads a table directly (no recursion): only columns and the reviewed helpers", async () => {

@@ -1,0 +1,465 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-28T18:06:16.151429+00:00",
+  "scope": "Read-only D canonical; raw rows stay in RAM; hashes only persisted",
+  "tables": {
+    "drizzle.__drizzle_migrations": {
+      "rows": 20,
+      "sha256": "00ccf880fc6a3d8257aba5cb903527ead7bd650402662baa399b646c28b724da"
+    },
+    "public.academic_year": {
+      "rows": 1,
+      "sha256": "ea6a006354664aaa6d163dc1bb42b6d30167b8170bd752b2d2d9bdc2fb3201d5"
+    },
+    "public.activity_event": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "public.audit_event": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "public.auth_account": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "public.auth_email_verification_use": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "public.auth_mfa_challenge": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "public.auth_mfa_operator_authorization": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "public.auth_mfa_pending_factor": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "public.auth_mfa_state": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "public.auth_rate_limit": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "public.auth_security_state": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "public.auth_session": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "public.auth_session_permit": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "public.auth_step_up": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "public.auth_two_factor": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "public.auth_user": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "public.auth_verification": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "public.calendar_day": {
+      "rows": 305,
+      "sha256": "34607c38d68a7dd7211ca5882982286a2074c28f504a9b1af416423c9fa66f71"
+    },
+    "public.child_enrollment": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "public.child_grant": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "public.child_profile": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "public.competency": {
+      "rows": 446,
+      "sha256": "0996b68a957dd71a9a5401f99ce9c43746f7ff6894f86599231ce1695705f66f"
+    },
+    "public.competency_prerequisite": {
+      "rows": 623,
+      "sha256": "ae36295ef0282e977b9df25bf59575da955f6506b957152122300e997a424fda"
+    },
+    "public.competency_shared_rule": {
+      "rows": 1690,
+      "sha256": "9acee00669f6be861c9ac59ba431e52213687a02030bed95a2ccfba9ef6b7775"
+    },
+    "public.curriculum_revision": {
+      "rows": 1,
+      "sha256": "8db58ab0f579d99bafa240fa27d5a6107587a743f882c8d94f7b44e16788d3e9"
+    },
+    "public.editorial_asset_descriptor": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "public.editorial_finding": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "public.editorial_finding_resolution": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "public.editorial_media": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "public.editorial_presentation": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "public.editorial_publication_event": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "public.editorial_qa_gate": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "public.editorial_revision_asset": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "public.editorial_workflow_event": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "public.household": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "public.household_invitation": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "public.household_membership": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "public.idempotency_record": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "public.invitation_child_grant": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "public.learning_session": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "public.learning_test_clock": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "public.lesson_activity": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "public.lesson_activity_competency": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "public.lesson_revision": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "public.lesson_slot": {
+      "rows": 426,
+      "sha256": "ec176d2de602bdd83be502b7a7c3891c42599a4a7fb9e6312e87075126166df2"
+    },
+    "public.lesson_slot_tag": {
+      "rows": 2110,
+      "sha256": "5ad8498e754114f6a50ff06f8a36bcc75df7d6f065a0f5e38f611cadaa115c11"
+    },
+    "public.mail_outbox": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "public.monthly_package": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "public.observation": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "public.owner_decision": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "public.owner_decision_attestation": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "public.owner_visibility_change": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "public.package_revision": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "public.published_lesson": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "public.session_day_binding": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "public.shared_rule": {
+      "rows": 18,
+      "sha256": "1671bf6722477595f66135fe95ffac79c378d912fdf8edc80616316eb06fdd26"
+    },
+    "public.staff_guard": {
+      "rows": 1,
+      "sha256": "41944dbc445d0a7cf804d419b2455edd21912568aef59cd1772b2b4e50128c0a"
+    },
+    "public.staff_role_grant": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  },
+  "projection": {
+    "revision_count": 1,
+    "all_sealed": true,
+    "all_hashes_verify": true,
+    "source_manifest_sha256": "6137ecf47a6c37b59c146f61fd4b998484b607496fbf148a39ecd8986bea34e3",
+    "projection_sha256": "c610003504dea10fdee4b36109c9e61e20fc7dea1ca6d523e50c5471955b5d1d",
+    "source_git_witness": "afa3cdbe74d73d2611c92bf2096393f837170354"
+  },
+  "applied_migration_count": 20,
+  "exact_ordered_journal": true,
+  "empty_tables": [
+    "monthly_package",
+    "package_revision",
+    "lesson_revision",
+    "lesson_activity",
+    "lesson_activity_competency",
+    "owner_decision",
+    "published_lesson",
+    "auth_user",
+    "staff_role_grant",
+    "mail_outbox",
+    "editorial_media",
+    "editorial_asset_descriptor",
+    "editorial_revision_asset",
+    "editorial_workflow_event",
+    "editorial_finding",
+    "editorial_finding_resolution",
+    "editorial_qa_gate",
+    "editorial_presentation",
+    "owner_decision_attestation",
+    "owner_visibility_change",
+    "editorial_publication_event"
+  ],
+  "editorial_definers": [
+    {
+      "name": "teka_editorial_authorize",
+      "owner": "teka_editor",
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "public_execute": false,
+      "app_execute": true
+    },
+    {
+      "name": "teka_editorial_create_package",
+      "owner": "teka_editor",
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "public_execute": false,
+      "app_execute": true
+    },
+    {
+      "name": "teka_editorial_decide",
+      "owner": "teka_editor",
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "public_execute": false,
+      "app_execute": true
+    },
+    {
+      "name": "teka_editorial_declare_gate",
+      "owner": "teka_editor",
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "public_execute": false,
+      "app_execute": true
+    },
+    {
+      "name": "teka_editorial_import_revision",
+      "owner": "teka_editor",
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "public_execute": false,
+      "app_execute": true
+    },
+    {
+      "name": "teka_editorial_make_visible",
+      "owner": "teka_editor",
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "public_execute": false,
+      "app_execute": true
+    },
+    {
+      "name": "teka_editorial_present",
+      "owner": "teka_editor",
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "public_execute": false,
+      "app_execute": true
+    },
+    {
+      "name": "teka_editorial_record_finding",
+      "owner": "teka_editor",
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "public_execute": false,
+      "app_execute": true
+    },
+    {
+      "name": "teka_editorial_resolve_finding",
+      "owner": "teka_editor",
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "public_execute": false,
+      "app_execute": true
+    },
+    {
+      "name": "teka_editorial_restore",
+      "owner": "teka_editor",
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "public_execute": false,
+      "app_execute": true
+    },
+    {
+      "name": "teka_editorial_roles",
+      "owner": "teka_editor",
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "public_execute": false,
+      "app_execute": true
+    },
+    {
+      "name": "teka_editorial_transition",
+      "owner": "teka_editor",
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "public_execute": false,
+      "app_execute": true
+    },
+    {
+      "name": "teka_editorial_withdraw",
+      "owner": "teka_editor",
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "public_execute": false,
+      "app_execute": true
+    }
+  ],
+  "restricted_editor_role": {
+    "login": false,
+    "super": false,
+    "inherit": false,
+    "bypass": false,
+    "createdb": false,
+    "createrole": false,
+    "runtime_member": false,
+    "schema_create": false
+  },
+  "containers": {
+    "teka-edu-phase3d-app-1": {
+      "id": "495d1c677f91c31bd684e7f4248aedae10ffc1c96437b178b1dd12b17b7dd022",
+      "image": "sha256:45a6660d318a1fb89663a14059e852c0424b5040a15e3da15026bd46bb243a5c",
+      "status": "running",
+      "ports": {
+        "3000/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "3004"
+          }
+        ]
+      },
+      "mounts": []
+    },
+    "teka-edu-phase3d-db-1": {
+      "id": "2bfa29da0b0157cb83d7d035502df58ac45e278376b20f1e2701c6c532f6f22b",
+      "image": "sha256:858bb5e98eed02eb8cafbcdc007f9a65d1b613972028944a8ec2133ccaf80d27",
+      "status": "running",
+      "ports": {
+        "5432/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "5436"
+          }
+        ]
+      },
+      "mounts": [
+        {
+          "type": "volume",
+          "name": "teka-edu-phase3d-pgdata",
+          "destination": "/var/lib/postgresql/data"
+        }
+      ]
+    },
+    "teka-edu-phase3d-mailpit-1": {
+      "id": "c468d98857af1832a66050d8f9522f3180b630f4845fb1546f0681199e338784",
+      "image": "sha256:0790692be935ea4420d085694f7985b1f692ca6a8771ab0e0bd8ba75ac180498",
+      "status": "running",
+      "ports": {
+        "1025/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "1028"
+          }
+        ],
+        "8025/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "8028"
+          }
+        ]
+      },
+      "mounts": []
+    }
+  },
+  "env_mode": "0o600",
+  "env_sha256": "1dc01cbc7a9045031a1be2ca12a3aa59002070f2f714a4e3b0ce8c8b6cd2e4be",
+  "no_resend_configuration": true,
+  "all_old_rows_and_projection_env_containers_exact": true
+}

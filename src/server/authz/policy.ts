@@ -72,6 +72,52 @@ export function roleCoversArea(role: "superadmin" | "pedagogical_admin" | "edito
   return role === "editorial_owner";
 }
 
+/* ---------------------------------------------------------------- editorial (3D.2) */
+/**
+ * Phase 3D.2 editorial capabilities, used ONLY when the separate editorial feature gate is in
+ * fixture mode (src/server/editorial/config.ts); STAFF_FUNCTIONS_AVAILABLE and decideStaffArea
+ * above are unchanged and keep /admin closed. `roles` are the editorial roles validated by SQL
+ * for THIS request (public.teka_editorial_roles(): MFA staff session, fresh clock), never the
+ * client's. This is a fast pre-check: the authoritative SQL function of each operation re-derives
+ * the actor and refuses on its own, and SQL's capability map (0018 teka_editorial_operation_roles,
+ * also used to re-authorise a replay after the idempotency wait) is the authority; a unit test
+ * pins that both agree. Superadmin, household owner, caregiver and parent hold no
+ * editorial role; the pedagogical administrator never decides for the owner.
+ */
+export type EditorialRoleName = "pedagogical_admin" | "editorial_owner";
+export type EditorialAction =
+  | "editorial:read"
+  | "editorial:create_package"
+  | "editorial:import"
+  | "editorial:transition"
+  | "editorial:request_changes"
+  | "editorial:finding"
+  | "editorial:declare_gate"
+  | "editorial:present"
+  | "editorial:decide"
+  | "editorial:make_visible"
+  | "editorial:withdraw"
+  | "editorial:restore";
+
+export const EDITORIAL_ACTION_ROLES: Record<EditorialAction, readonly EditorialRoleName[]> = {
+  "editorial:read": ["pedagogical_admin", "editorial_owner"],
+  "editorial:create_package": ["pedagogical_admin"],
+  "editorial:import": ["pedagogical_admin"],
+  "editorial:transition": ["pedagogical_admin"],
+  "editorial:request_changes": ["pedagogical_admin", "editorial_owner"],
+  "editorial:finding": ["pedagogical_admin", "editorial_owner"],
+  "editorial:declare_gate": ["pedagogical_admin"],
+  "editorial:present": ["editorial_owner"],
+  "editorial:decide": ["editorial_owner"],
+  "editorial:make_visible": ["editorial_owner"],
+  "editorial:withdraw": ["pedagogical_admin", "editorial_owner"],
+  "editorial:restore": ["editorial_owner"],
+};
+
+export function decideEditorialAction(roles: readonly string[], action: EditorialAction): Decision {
+  return EDITORIAL_ACTION_ROLES[action].some((r) => roles.includes(r)) ? ALLOW : { allow: false, status: 403, code: "forbidden" };
+}
+
 /** Household read: only through an active membership of an active household. */
 export function decideHouseholdRead(actor: Actor, householdId: string): Decision {
   return actor.memberships.some((m) => m.householdId === householdId) ? ALLOW : { allow: false, status: 404, code: "not_found" };

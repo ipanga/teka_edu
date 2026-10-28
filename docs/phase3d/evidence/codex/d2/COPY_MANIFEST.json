@@ -1,0 +1,74 @@
+{
+  "scope": "Phase 3D D2 curated evidence copies (Root local D2 backend gate PASS WITH BLOCKERS only; not Phase 3D completion, owner acceptance or production approval)",
+  "reviewer": "Codex (Root): authored the private receipts and selected the 10 copies in its D2 stage allowlist",
+  "copier": "Claude Code CLI (Native): byte-for-byte copies; receipts not edited; SHA256 verified after copy",
+  "baseline_head": "179c19128bd82fa501ab8fdef41e1c47f3c97aba",
+  "source_count": 431,
+  "source_sha256": "8beea8347a65a685bd7b7277418f9205ee77c30dfb6dc6ad0805e57e23b7adc2",
+  "failed_receipt_kept": "codex-editorial-pg-d2-case08.json is a FAILED Root run (exit 1; 1 failed / 5 passed of 6, source 429 9794b4dc...). It is kept as failed, never relabelled",
+  "excluded": "Raw logs, private logs, env files, registries, cookies, credentials and raw CI artifacts are not copied",
+  "manifest_self_hash": "Not listed; this manifest does not hash itself",
+  "copy_count": 10,
+  "copies": [
+    {
+      "source_private_basename": "codex-d2-independent-final12.json",
+      "destination": "docs/phase3d/evidence/codex/d2/codex-d2-independent-final12.json",
+      "sha256": "3e663418aa9e9236b8096cc9b093a781c324b14c8509bf1bd3936ce26f0ea359",
+      "bytes": 1452
+    },
+    {
+      "source_private_basename": "codex-d2-final-source-delta.json",
+      "destination": "docs/phase3d/evidence/codex/d2/codex-d2-final-source-delta.json",
+      "sha256": "9d43dbda6c1722d3fe91f11394c48ccfb7e720746c3c6480dce3a1291af1dc80",
+      "bytes": 1307
+    },
+    {
+      "source_private_basename": "codex-editorial-pg-d2-case08.json",
+      "destination": "docs/phase3d/evidence/codex/d2/codex-editorial-pg-d2-case08.json",
+      "sha256": "0cb8cb330eea9342ad9f7372e044a71b837125e0e93ce1b8f9c760b47d03ee1b",
+      "bytes": 1046
+    },
+    {
+      "source_private_basename": "codex-editorial-pg-d2-source10-reviewed.json",
+      "destination": "docs/phase3d/evidence/codex/d2/codex-editorial-pg-d2-source10-reviewed.json",
+      "sha256": "921e12d62b047b309d99dbe4f3b1900ddf48ac23f85762f1921fa2970a0c83d5",
+      "bytes": 1598
+    },
+    {
+      "source_private_basename": "codex-d2-offline09.json",
+      "destination": "docs/phase3d/evidence/codex/d2/codex-d2-offline09.json",
+      "sha256": "6116d932b8da0e01d3565b4c17f64fad6c9270aadbab25886971b8d007b6ecc6",
+      "bytes": 1504
+    },
+    {
+      "source_private_basename": "codex-d2-preservation12.json",
+      "destination": "docs/phase3d/evidence/codex/d2/codex-d2-preservation12.json",
+      "sha256": "bc623f56b8ed9cd081df5356190536704ed2bd58ed2070679d2fa9b13ae3fba0",
+      "bytes": 325
+    },
+    {
+      "source_private_basename": "codex-d2-canonical-post-apply.json",
+      "destination": "docs/phase3d/evidence/codex/d2/codex-d2-canonical-post-apply.json",
+      "sha256": "4d6d69b5fb4d8310ac70a05dc032724dab2cd60f60af84bcafb8ab2e28a75d9f",
+      "bytes": 14270
+    },
+    {
+      "source_private_basename": "codex-d2-frozen-0017-0018.json",
+      "destination": "docs/phase3d/evidence/codex/d2/codex-d2-frozen-0017-0018.json",
+      "sha256": "fe4c282b86414ea99b3fe22a54602c043a0bf9b14b1217bbcdfea53e02b09730",
+      "bytes": 3235
+    },
+    {
+      "source_private_basename": "codex-d2-frozen-0019.json",
+      "destination": "docs/phase3d/evidence/codex/d2/codex-d2-frozen-0019.json",
+      "sha256": "6de09d97b04681ea0840d3d982e7bd511892485708f854bdd6340e19c2d572f9",
+      "bytes": 6272
+    },
+    {
+      "source_private_basename": "codex-d2-local-backend-gate.json",
+      "destination": "docs/phase3d/evidence/codex/d2/codex-d2-local-backend-gate.json",
+      "sha256": "0c6fcff875c21323c8278a72b3e5b8dcb294dd83d15320297fb3687bce345a39",
+      "bytes": 1777
+    }
+  ]
+}

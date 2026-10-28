@@ -1,0 +1,27 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-28T18:06:35.938897+00:00",
+  "verdict": "PASS_WITH_BLOCKERS_LOCAL_D2_BACKEND_ONLY_READY_FOR_REVIEWED_COMMIT",
+  "source_count": 431,
+  "source_sha256": "8beea8347a65a685bd7b7277418f9205ee77c30dfb6dc6ad0805e57e23b7adc2",
+  "independent_unit": 571,
+  "independent_pg": 627,
+  "independent_extra_pg_http_composites": 7,
+  "privacy_all49_checks_pass": true,
+  "canonical_migrations": 20,
+  "canonical_content_users_staff_outbox": 0,
+  "old_rows_projection_env_containers_preserved": true,
+  "source_delta_binding": "Root independent build/type/lint/bundle on b286; all later runtime/dependency bytes identical, SQL header comments and3integrationtests reviewed; final source unit571/fullPG627/privacy independently rerun",
+  "findings": "Six original source findings, R86 withdrawal record collision, R87 impossible date, and two harness corrections reviewed/fixed with actual regressions; all failed runs retained",
+  "limitations": [
+    "D3 French editorial UI and parent historical descriptor rendering NOT yet implemented",
+    "Actual canonical positive owner_acceptance never manufactured/tested; fixture_authorization only",
+    "R81 consolidation policy reconciliation is a PRE-AUTHORING gate before real monthly lessons",
+    "R28 audit4moderate0highcritical, appears in omitdev too; not dev-only or zero production findings",
+    "RealResend key scope/domain restriction/send/webhook/delivery and production release separately gated"
+  ],
+  "owner_acceptance": false,
+  "real_Resend_send": false,
+  "production_authorized": false,
+  "remaining": "Curate exact proofs/update livingdocs/stage allowed paths, Root actual index review, Native normal commit/push, actual D2 exact-head CI; ALL D3/final18report/final exact-head CI"
+}

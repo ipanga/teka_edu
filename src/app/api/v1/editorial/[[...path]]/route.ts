@@ -1,10 +1,13 @@
-import { staffApiHandler } from "@/server/http/staff-api";
+import { editorialHandler } from "@/server/editorial/routes";
 
 export const dynamic = "force-dynamic";
 
-const handler = staffApiHandler("pedagogie");
-export const GET = handler;
-export const POST = handler;
-export const PUT = handler;
-export const PATCH = handler;
-export const DELETE = handler;
+/**
+ * Phase 3D.2: the editorial API. Disabled by default (the Phase 3B reserved staff-area answers,
+ * unchanged); real routes only in the explicit fixture mode (src/server/editorial/config.ts).
+ */
+export const GET = editorialHandler;
+export const POST = editorialHandler;
+export const PUT = editorialHandler;
+export const PATCH = editorialHandler;
+export const DELETE = editorialHandler;

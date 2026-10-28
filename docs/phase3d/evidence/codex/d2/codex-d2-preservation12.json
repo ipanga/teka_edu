@@ -1,0 +1,10 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-28T17:51:08.261430+00:00",
+  "abc_all_stack_hashes_env_containers_identical": true,
+  "c_fixture_all_tables_identical": true,
+  "d_canonical_all_tables_identical_before_authorized_apply": true,
+  "d_projection_identical": true,
+  "d_containers_env_identical": true,
+  "pass": true
+}

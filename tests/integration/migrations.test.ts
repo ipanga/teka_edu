@@ -27,6 +27,20 @@
  * - upgrade (Phase 3D.1): a database at 0015 holding identity, household, audit and curriculum
  *   rows, then 0016 -> every row of every existing table byte-identical, the mail outbox empty
  *   and without RLS; a broken migration after 0016 leaves the 0015 state;
+ * - upgrade (Phase 3D.2): a database at 0016 holding published 3C fixture lessons and a pinned
+ *   learning session, then 0017-0019 -> every existing row byte-identical, the availability of
+ *   every existing lesson exactly as before (the narrow helper delta changes nothing without
+ *   editorial events), no editorial row, no owner acceptance, the pinned session still writable;
+ *   a broken migration after 0017-0019 leaves the 0016 state (helper body included);
+ * - upgrade (Phase 3D.2, forward 0019 / R86): a database at the FROZEN 0018 holding a real
+ *   fictional editorial history (reviewed, fixture-authorised and published September, a pinned
+ *   session; no withdrawal, since every 0018 withdrawal fails) -> the old body refuses a NULL AND
+ *   an explicit list with 55000, writing nothing and consuming no proof; a broken migration after
+ *   0019 leaves the exact 0018 state (the old withdraw body, ACL and owner); then 0019 alone
+ *   applies, is a no-op on re-run, keeps every row and the availability byte-identical, replaces
+ *   ONLY the withdraw body (owner, ACL, definer, search_path and the other twelve definers
+ *   unchanged), and an explicit-list then a whole-revision withdrawal, and explicit then whole
+ *   restores, work on the upgraded database while the pinned session continues;
  * - clean apply and idempotent re-run are in database.test.ts.
  * The repository migrations are only read (copied to a temporary folder), never changed.
  */
@@ -34,7 +48,7 @@ import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSy
 import { tmpdir } from "node:os";
 import path from "node:path";
 import pg from "pg";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { createDbHandle } from "@/server/db/client";
 import { withRequestContext } from "@/server/db/context";
 import { createChild, listChildren } from "@/server/services/children";
@@ -42,7 +56,9 @@ import { listMyHouseholds } from "@/server/services/households";
 import { importCurriculum } from "../../scripts/curriculum/import-lib";
 import { MIGRATIONS_FOLDER, runMigrations } from "../../scripts/db/migrate-lib";
 import { backdateOpenEnrollment, seedFictionalLessons, setLearningClock } from "../fixtures/learning/seed";
-import { fictional, inTx, rawAdult, rows, type Ids } from "./helpers/rls";
+import { acceptedMonth, buildEditorialWorld, dropEditorialWorld, ed, editorialFingerprint, json, stepUp, type EdWorld, type Revision } from "./helpers/editorial";
+import { api } from "./helpers/learning";
+import { fictional, inTx, rawAdult, rows, setContext, type Ids } from "./helpers/rls";
 import { createTestDb, type TestDb } from "./helpers/test-db";
 
 type Journal = { version: string; dialect: string; entries: { idx: number; version: string; when: number; tag: string; breakpoints: boolean }[] };
@@ -84,7 +100,7 @@ afterAll(() => {
 });
 
 describe("the reviewed journal", () => {
-  it("keeps the Phase 3A and 3B entries unchanged and appends 0009 and 0010 (Phase 3C.1), 0011 and 0012 (Phase 3C.2), 0013-0015 (Phase 3C.3), then 0016 (Phase 3D.1)", () => {
+  it("keeps the Phase 3A and 3B entries unchanged and appends 0009 and 0010 (Phase 3C.1), 0011 and 0012 (Phase 3C.2), 0013-0015 (Phase 3C.3), 0016 (Phase 3D.1), then 0017, 0018 and the forward 0019 (Phase 3D.2)", () => {
     expect(journal.entries.map((e) => [e.idx, e.tag, e.when])).toEqual([
       [0, "0000_foundation_schema", 1792970591053],
       [1, "0001_security_invariants_and_grants", 1792970635058],
@@ -103,8 +119,11 @@ describe("the reviewed journal", () => {
       [14, "0014_observation_rls_and_invariants", journal.entries[14]!.when],
       [15, "0015_learning_reference_guards", journal.entries[15]!.when],
       [16, "0016_mail_outbox", journal.entries[16]!.when],
+      [17, "0017_editorial_workflow", journal.entries[17]!.when],
+      [18, "0018_editorial_roles_and_functions", 1793187942766],
+      [19, "0019_editorial_withdraw_record_variable", journal.entries[19]!.when],
     ]);
-    expect(ALL).toBe(17);
+    expect(ALL).toBe(20);
     for (let i = 1; i < ALL; i++) expect(journal.entries[i]!.when).toBeGreaterThan(journal.entries[i - 1]!.when);
   });
 });
@@ -505,11 +524,11 @@ describe("upgrade from a Phase 3C database (0015) holding identity, audit and cu
     await t?.drop();
   });
 
-  it("applies 0016 only, then is a no-op; every row of every existing table is byte-identical; the outbox starts empty", async () => {
+  it("applies 0016 (and the later 3D.2 migrations), then is a no-op; every row of every existing table is byte-identical; the outbox starts empty", async () => {
     const tables = (await t.fixtureHandle().pool.query<{ t: string }>("select tablename as t from pg_tables where schemaname = 'public' order by 1")).rows.map((r) => r.t);
     expect(tables).not.toContain("mail_outbox");
     const before = await fingerprint(tables);
-    expect(await runMigrations(t.migratorUrl)).toEqual({ applied: 1, total: ALL });
+    expect(await runMigrations(t.migratorUrl)).toEqual({ applied: ALL - 16, total: ALL });
     expect(await runMigrations(t.migratorUrl)).toEqual({ applied: 0, total: ALL });
     expect(await fingerprint(tables)).toEqual(before);
     expect((await t.fixtureHandle().pool.query("select count(*)::int as n from mail_outbox")).rows[0]).toEqual({ n: 0 });
@@ -517,7 +536,266 @@ describe("upgrade from a Phase 3C database (0015) holding identity, audit and cu
   });
 });
 
+describe("upgrade from a Phase 3D.1 database (0016) holding published 3C fixture lessons and a pinned learning session (Phase 3D.2)", () => {
+  let t: TestDb;
+  let app: pg.Client;
+  let owner: Ids;
+  let seeded: Awaited<ReturnType<typeof seedFictionalLessons>>;
+  const fingerprint = async (tables: string[]) => {
+    const out: Record<string, string> = {};
+    for (const name of tables) {
+      if (!/^[a-z_]+$/.test(name)) throw new Error("unexpected table name");
+      out[name] = (await t.fixtureHandle().pool.query<{ h: string }>(`select coalesce(md5(string_agg(x::text, '|' order by x::text)), '') as h from public.${name} x`)).rows[0]!.h;
+    }
+    return out;
+  };
+  const availability = async () =>
+    (
+      await t.fixtureHandle().pool.query<{ k: string; p: boolean; c: string | null }>(
+        "select l.level || ':' || l.lesson_date::text as k, public.teka_lesson_revision_is_publishable(l.id) as p, public.teka_current_lesson(l.academic_year_id, l.level, l.lesson_date)::text as c from lesson_revision l order by 1",
+      )
+    ).rows;
+
+  beforeAll(async () => {
+    t = await createTestDb("upgrade3d2", { migrate: false });
+    expect(await runMigrations(t.migratorUrl, folderWith(17))).toEqual({ applied: 17, total: 17 });
+    await importCurriculum(t.migratorUrl);
+    seeded = await seedFictionalLessons(t.fixtureUrl);
+    await setLearningClock(t.fixtureUrl, "2026-10-21");
+    app = new pg.Client({ connectionString: t.appUrl });
+    await app.connect();
+    owner = await rawAdult(app, fictional("p3d2.owner"));
+    const hid = crypto.randomUUID();
+    const child = crypto.randomUUID();
+    const rev = seeded.lessonRevisionIds["PS:2026-10-21"]!;
+    await inTx(app, owner, async () => {
+      await app.query("insert into household (id, display_name, created_by_user_id) values ($1, 'Foyer 3D2', $2)", [hid, owner.userId]);
+      await app.query("insert into household_membership (household_id, user_id, role) values ($1, $2, 'owner')", [hid, owner.userId]);
+      await app.query("insert into child_profile (id, household_id, preferred_name, created_by_user_id) values ($1, $2, 'Maëlys', $3)", [child, hid, owner.userId]);
+      await app.query(
+        "insert into child_enrollment (household_id, child_id, academic_year_id, year_start, year_end, level, created_by_user_id) values ($1, $2, '2026-2027', '2026-09-01', '2027-07-02', 'PS', $3)",
+        [hid, child, owner.userId],
+      );
+    });
+    await backdateOpenEnrollment(t.fixtureUrl, child, "2026-10-12T08:00:00+01:00");
+    await inTx(app, owner, async () => {
+      const s = await app.query<{ id: string }>(
+        "insert into learning_session (household_id, child_id, enrollment_id, level, academic_year_id, planned_lesson_revision_id, planned_date, content_origin, started_on, activity_count, created_by_user_id) select $1, $2, e.id, 'PS', '2026-2027', $3, '2026-10-21', 'fictional_fixture', '2026-10-21', l.activity_count, $4 from lesson_revision l, child_enrollment e where l.id = $3 and e.child_id = $2 and e.closed_at is null returning id",
+        [hid, child, rev, owner.userId],
+      );
+      await app.query("insert into session_day_binding (child_id, actual_local_date, session_id, household_id) values ($1, '2026-10-21', $2, $3)", [child, s.rows[0]!.id, hid]);
+    });
+  });
+  afterAll(async () => {
+    await app?.end();
+    await t?.drop();
+  });
+
+  it("applies 0017, 0018 and the forward 0019 only, then is a no-op; every existing row is byte-identical; availability of the existing publications is unchanged; no editorial row exists", async () => {
+    const tables = (await t.fixtureHandle().pool.query<{ t: string }>("select tablename as t from pg_tables where schemaname = 'public' order by 1")).rows.map((r) => r.t);
+    expect(tables).not.toContain("editorial_workflow_event");
+    const before = await fingerprint(tables);
+    const availBefore = await availability();
+    expect(availBefore.filter((x) => x.p).length).toBeGreaterThan(0);
+    expect(await runMigrations(t.migratorUrl)).toEqual({ applied: 3, total: ALL });
+    expect(await runMigrations(t.migratorUrl)).toEqual({ applied: 0, total: ALL });
+    expect(await fingerprint(tables)).toEqual(before);
+    // The narrow helper delta: with no visibility change and no withdrawal, exactly the 0012 answers.
+    expect(await availability()).toEqual(availBefore);
+    for (const e of ["editorial_media", "editorial_workflow_event", "editorial_publication_event", "owner_decision_attestation", "owner_visibility_change"]) {
+      expect([e, (await t.fixtureHandle().pool.query(`select count(*)::int as n from public.${e}`)).rows[0]]).toEqual([e, { n: 0 }]);
+    }
+    expect((await t.fixtureHandle().pool.query("select count(*)::int as n from owner_decision where decision_kind = 'owner_acceptance'")).rows[0]).toEqual({ n: 0 });
+    expect((await t.fixtureHandle().pool.query("select count(*)::int as n from pg_proc where pg_get_userbyid(proowner) = 'teka_editor'")).rows[0]).toEqual({ n: 13 });
+    // The pinned session keeps working after the upgrade (an event on its own day).
+    expect(
+      await inTx(app, owner, async () =>
+        (
+          await app.query(
+            "insert into activity_event (household_id, child_id, session_id, planned_lesson_revision_id, kind, activity_index, actual_local_date, recorded_by_user_id) select s.household_id, s.child_id, s.id, s.planned_lesson_revision_id, 'activity_done', 1, '2026-10-21', $1 from learning_session s returning id",
+            [owner.userId],
+          )
+        ).rowCount,
+      ),
+    ).toBe(1);
+  });
+});
+
+describe("upgrade from a Phase 3D.2 database at the FROZEN 0018 holding a fictional editorial history (forward 0019, R86)", () => {
+  let ew: EdWorld;
+  let sept: Revision;
+  const START = { plannedLesson: { level: "PS", date: "2026-09-03" }, actualDate: "2026-09-03" };
+  const q = async <T extends pg.QueryResultRow>(statement: string, params: unknown[] = []) => (await ew.t.fixtureHandle().pool.query<T>(statement, params)).rows;
+  /** Every row of every public table (md5 per table) and the journal length. */
+  const state = async () => {
+    const out: Record<string, string> = {};
+    for (const { t: name } of await q<{ t: string }>("select tablename as t from pg_tables where schemaname = 'public' order by 1")) {
+      if (!/^[a-z_]+$/.test(name)) throw new Error("unexpected table name");
+      out[name] = (await q<{ h: string }>(`select coalesce(md5(string_agg(x::text, '|' order by x::text)), '') as h from public.${name} x`))[0]!.h;
+    }
+    out["journal"] = String((await q<{ n: number }>("select count(*)::int as n from drizzle.__drizzle_migrations"))[0]!.n);
+    out["availability"] = JSON.stringify(
+      await q("select l.level || ':' || l.lesson_date::text as k, public.teka_lesson_revision_is_publishable(l.id) as p, public.teka_current_lesson(l.academic_year_id, l.level, l.lesson_date)::text as c from lesson_revision l order by 1"),
+    );
+    return out;
+  };
+  type Def = { name: string; d: string; acl: string; owner: string; sd: boolean; cfg: string };
+  const definers = () =>
+    q<Def>(
+      "select p.proname as name, pg_get_functiondef(p.oid) as d, p.proacl::text as acl, pg_get_userbyid(p.proowner) as owner, p.prosecdef as sd, p.proconfig::text as cfg from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname like 'teka\\_editorial\\_%' order by p.proname, p.oid",
+    );
+  const withdrawOf = (defs: Def[]) => defs.find((x) => x.name === "teka_editorial_withdraw")!;
+  const GS_0903 = [{ level: "GS", date: "2026-09-03" }];
+  /**
+   * A withdrawal called directly as teka_app with the pedagogical admin's context (`lessons` null =
+   * the whole revision). Answers "ok" after a commit, or the SQLSTATE after an always-run rollback.
+   */
+  const withdrawAs = async (lessons: { level: string; date: string }[] | null, reason: string): Promise<string> => {
+    const c = new pg.Client({ connectionString: ew.t.appUrl });
+    await c.connect();
+    try {
+      await c.query("begin");
+      await setContext(c, ew.ped);
+      await c.query("select public.teka_editorial_withdraw($1::uuid, $2, $3::jsonb, $4)", [sept.revisionId, sept.sha, lessons === null ? null : JSON.stringify(lessons), reason]);
+      await c.query("commit");
+      return "ok";
+    } catch (e) {
+      await c.query("rollback").catch(() => undefined);
+      return (e as { code?: string }).code ?? "error";
+    } finally {
+      await c.end();
+    }
+  };
+  const unconsumed = async () => (await q<{ n: number }>("select count(*)::int as n from auth_step_up where session_id = $1 and consumed_at is null and method = 'password_totp'", [ew.ped.sessionId]))[0]!.n;
+  const history = () =>
+    q("select kind, count(*)::int as n from editorial_publication_event where package_revision_id = $1 and kind in ('withdrawn', 'restored') group by 1 order by 1", [sept.revisionId]);
+  const current = async (level: string, date: string) => (await q<{ c: string | null }>("select public.teka_current_lesson('2026-2027', $1, $2::date)::text as c", [level, date]))[0]!.c;
+  const lessonId = async (level: string, date: string) =>
+    (await q<{ id: string }>("select id::text from lesson_revision where package_revision_id = $1 and level = $2 and lesson_date = $3::date", [sept.revisionId, level, date]))[0]!.id;
+
+  beforeAll(async () => {
+    ew = await buildEditorialWorld("upgrade3d2f", { migrationsFolder: folderWith(19) });
+    expect((await q<{ n: number }>("select count(*)::int as n from drizzle.__drizzle_migrations"))[0]!.n).toBe(19);
+    // The real 0018 history: September imported, reviewed, fixture-authorised (never an owner acceptance) and published; a pinned session.
+    sept = await acceptedMonth(ew, "2026-09", { illustrate: true });
+    expect((await api.start(ew.parentA, ew.psA, START)).status).toBe(201);
+    expect(await q("select decision_kind from owner_decision where package_revision_id = $1", [sept.revisionId])).toEqual([{ decision_kind: "fixture_authorization" }]);
+    expect((await q("select count(*)::int as n from published_lesson where package_revision_id = $1", [sept.revisionId]))[0]).toEqual({ n: 44 });
+    // No withdrawal exists before the upgrade: every 0018 withdrawal fails (R86; negative control below).
+    expect(await history()).toEqual([]);
+  }, 600_000);
+  afterEach(() => vi.useRealTimers());
+  afterAll(async () => {
+    vi.useRealTimers();
+    await dropEditorialWorld(ew);
+  });
+
+  it("negative controls on the FROZEN 0018 body: a whole-revision (NULL) AND an explicit-list withdrawal both fail with 55000 (record l not assigned), write nothing and consume no proof", async () => {
+    expect(withdrawOf(await definers()).d).toContain("\n  l record;\n");
+    await stepUp(ew, ew.ped);
+    expect(await unconsumed()).toBe(1);
+    const before = await editorialFingerprint(ew.t);
+    const avail = (await state()).availability;
+    expect(await withdrawAs(null, "[FICTIF] Retrait complet (corps 0018)")).toBe("55000");
+    expect(await editorialFingerprint(ew.t)).toEqual(before);
+    expect(await unconsumed()).toBe(1);
+    expect(await withdrawAs(GS_0903, "[FICTIF] Retrait ciblé (corps 0018)")).toBe("55000");
+    expect(await editorialFingerprint(ew.t)).toEqual(before);
+    expect(await unconsumed()).toBe(1);
+    expect((await state()).availability).toBe(avail);
+    expect(await history()).toEqual([]);
+  });
+
+  it("a broken migration after 0019 leaves the exact 0018 state: rows, availability, journal, the old withdraw body, its owner and ACL; no schema CREATE kept", async () => {
+    const before = await state();
+    const defs = await definers();
+    expect(before.journal).toBe("19");
+    await expect(runMigrations(ew.t.migratorUrl, folderWith(ALL, BROKEN))).rejects.toThrow();
+    expect(await state()).toEqual(before);
+    expect(await definers()).toEqual(defs);
+    expect((await q("select to_regclass('public.teka_should_not_exist') as x, has_schema_privilege('teka_editor', 'public', 'CREATE') as c"))[0]).toEqual({ x: null, c: false });
+  });
+
+  it("0019 alone applies, then is a no-op; every row and the availability are byte-identical; ONLY the withdraw body changes (l -> wl); owner, ACL, definer, search_path and the twelve other definers unchanged; explicit-list and whole-revision withdrawals and restores then work", async () => {
+    const before = await state();
+    const defs = await definers();
+    expect(await runMigrations(ew.t.migratorUrl)).toEqual({ applied: 1, total: ALL });
+    expect(await runMigrations(ew.t.migratorUrl)).toEqual({ applied: 0, total: ALL });
+    expect(await state()).toEqual({ ...before, journal: "20" });
+    const after = await definers();
+    expect(after.map((x) => x.name)).toEqual(defs.map((x) => x.name));
+    for (const x of after.filter((y) => y.name !== "teka_editorial_withdraw")) expect(x).toEqual(defs.find((y) => y.name === x.name));
+    const [old, now] = [withdrawOf(defs), withdrawOf(after)];
+    expect({ ...now, d: null }).toEqual({ ...old, d: null });
+    expect(now.d).toBe(
+      old.d
+        .replace("\n  l record;\n", "\n  wl record;\n")
+        .replace("\n  FOR l IN\n", "\n  FOR wl IN\n")
+        .replace("dec_id, l.id, l.academic_year_id, l.level, l.lesson_date,", "dec_id, wl.id, wl.academic_year_id, wl.level, wl.lesson_date,"),
+    );
+    expect(now.d).not.toBe(old.d);
+    expect((await q("select (select count(*)::int from pg_proc where pg_get_userbyid(proowner) = 'teka_editor') as n, has_schema_privilege('teka_editor', 'public', 'CREATE') as c, has_function_privilege('public', 'public.teka_editorial_withdraw(uuid, text, jsonb, text)', 'EXECUTE') as pub"))[0]).toEqual({
+      n: 13,
+      c: false,
+      pub: false,
+    });
+    // The pinned session keeps working on the upgraded database.
+    const open = (await q<{ id: string }>("select id::text from learning_session where child_id = $1 and status = 'in_progress'", [ew.psA]))[0]!;
+    expect((await api.event(ew.parentA, open.id, { kind: "activity_done", activityIndex: 1, actualDate: "2026-09-03" })).status).toBeLessThan(300);
+    // The explicit list (the R86 path) now withdraws exactly the listed lesson, once.
+    await stepUp(ew, ew.ped);
+    expect(await withdrawAs(GS_0903, "[FICTIF] Retrait ciblé (mise à niveau)")).toBe("ok");
+    expect(await q("select level || ':' || lesson_date::text as k from editorial_publication_event where package_revision_id = $1 and kind = 'withdrawn'", [sept.revisionId])).toEqual([{ k: "GS:2026-09-03" }]);
+    expect([await current("GS", "2026-09-03"), await current("PS", "2026-09-03")]).toEqual([null, await lessonId("PS", "2026-09-03")]);
+    // The whole revision (NULL list, real route) withdraws the 43 lessons still published, the pinned session's own lesson included.
+    await stepUp(ew, ew.ped);
+    const whole = await ed.post(ew.ped, `/revisions/${sept.revisionId}/withdrawals`, { manifestSha256: sept.sha, lessons: null, reason: "[FICTIF] Retrait complet après mise à niveau" });
+    expect([whole.status, (await json<{ withdrawnLessons: number }>(whole)).withdrawnLessons]).toEqual([200, 43]);
+    expect(await current("PS", "2026-09-03")).toBeNull();
+    expect((await api.event(ew.parentA, open.id, { kind: "activity_done", activityIndex: 2, actualDate: "2026-09-03" })).status).toBeLessThan(300);
+    // The owner restores one lesson explicitly, then the rest of the revision.
+    await stepUp(ew, ew.owner);
+    const one = await ed.post(ew.owner, `/revisions/${sept.revisionId}/restorations`, { manifestSha256: sept.sha, lessons: GS_0903 });
+    expect([one.status, (await json<{ restoredLessons: number }>(one)).restoredLessons]).toEqual([200, 1]);
+    expect(await current("GS", "2026-09-03")).toBe(await lessonId("GS", "2026-09-03"));
+    await stepUp(ew, ew.owner);
+    const rest = await ed.post(ew.owner, `/revisions/${sept.revisionId}/restorations`, { manifestSha256: sept.sha, lessons: null });
+    expect([rest.status, (await json<{ restoredLessons: number }>(rest)).restoredLessons]).toEqual([200, 43]);
+    // Append-only history: every withdrawal and restoration is kept; the availability is back to the pre-upgrade answers.
+    expect(await history()).toEqual([
+      { kind: "restored", n: 44 },
+      { kind: "withdrawn", n: 44 },
+    ]);
+    expect((await state()).availability).toBe(before.availability);
+    expect((await api.event(ew.parentA, open.id, { kind: "activity_done", activityIndex: 3, actualDate: "2026-09-03" })).status).toBeLessThan(300);
+  });
+});
+
 describe("failed-migration atomicity", () => {
+  it("Phase 3D.1 database: a failure after 0017-0019 leaves the 0016 state (no editorial table, function, trigger or grant; the 0012 availability helper body unchanged)", async () => {
+    const t = await createTestDb("atomic3d2", { migrate: false });
+    await runMigrations(t.migratorUrl, folderWith(17));
+    const c = new pg.Client({ connectionString: t.migratorUrl });
+    await c.connect();
+    try {
+      const helper = async () => (await c.query<{ d: string }>("select pg_get_functiondef('public.teka_lesson_revision_is_publishable(uuid)'::regprocedure) as d")).rows[0]!.d;
+      const before = await helper();
+      await expect(runMigrations(t.migratorUrl, folderWith(ALL, BROKEN))).rejects.toThrow();
+      expect((await c.query("select count(*)::int as n from drizzle.__drizzle_migrations")).rows[0]).toEqual({ n: 17 });
+      expect(
+        (
+          await c.query(
+            "select to_regclass('public.editorial_workflow_event') as e, to_regclass('public.teka_should_not_exist') as x, (select count(*)::int from pg_proc where proname like 'teka\\_editorial\\_%') as f, (select count(*)::int from pg_trigger where tgname in ('owner_decision_attested_at_commit', 'package_revision_assets_at_commit')) as g, has_schema_privilege('teka_editor', 'public', 'USAGE') as u",
+          )
+        ).rows[0],
+      ).toEqual({ e: null, x: null, f: 0, g: 0, u: false });
+      expect(await helper()).toBe(before);
+    } finally {
+      await c.end();
+      await t.drop();
+    }
+  });
+
   it("Phase 3C.3 database: a failure after 0016 leaves the 0015 state (no mail_outbox table or mail function)", async () => {
     const t = await createTestDb("atomic3d1", { migrate: false });
     await runMigrations(t.migratorUrl, folderWith(16));
@@ -529,10 +807,10 @@ describe("failed-migration atomicity", () => {
       expect(
         (
           await c.query(
-            "select to_regclass('public.mail_outbox') as o, to_regclass('public.teka_should_not_exist') as x, (select count(*)::int from pg_proc where proname like 'teka\\_mail\\_%') as f",
+            "select to_regclass('public.mail_outbox') as o, to_regclass('public.teka_should_not_exist') as x, (select count(*)::int from pg_proc where proname like 'teka\\_mail\\_%') as f, to_regclass('public.editorial_workflow_event') as e, (select count(*)::int from pg_proc where proname like 'teka\\_editorial\\_%') as ef",
           )
         ).rows[0],
-      ).toEqual({ o: null, x: null, f: 0 });
+      ).toEqual({ o: null, x: null, f: 0, e: null, ef: 0 });
     } finally {
       await c.end();
       await t.drop();

@@ -171,17 +171,33 @@ describe("5. a read-only caregiver cannot modify a child or record restricted da
     // Phase 3D.1 adds the mail outbox / ledger: no child, household, address or content column
     // (privileges, guards and behaviour in tests/integration/mail-outbox.test.ts).
     const mail = ["mail_outbox"];
+    // Phase 3D.2 (migration 0017) adds eleven GLOBAL editorial record tables: no child or
+    // household column, runtime SELECT only (0018 §8b); every write goes through the reviewed
+    // teka_editor SECURITY DEFINER functions (tests/integration/editorial-sql.test.ts).
+    const editorial = [
+      "editorial_asset_descriptor",
+      "editorial_finding",
+      "editorial_finding_resolution",
+      "editorial_media",
+      "editorial_presentation",
+      "editorial_publication_event",
+      "editorial_qa_gate",
+      "editorial_revision_asset",
+      "editorial_workflow_event",
+      "owner_decision_attestation",
+      "owner_visibility_change",
+    ];
     const learning = await rows<{ t: string }>(
       app,
       null,
       "select tablename as t from pg_tables where schemaname = 'public' and tablename !~ '^(auth_|audit_event$|household|academic_year$|child_(profile|enrollment|grant)$|idempotency_record$|staff_|invitation_child_grant$)' order by 1",
     );
-    expect(learning.map((r) => r.t).sort()).toEqual([...curriculum, ...publication, ...privateLearning, ...mail, "learning_test_clock"].sort());
+    expect(learning.map((r) => r.t).sort()).toEqual([...curriculum, ...publication, ...privateLearning, ...mail, ...editorial, "learning_test_clock"].sort());
     const writable = await rows<{ t: string }>(
       app,
       null,
       "select t from unnest($1::text[]) as t where has_table_privilege('teka_app', 'public.' || t, 'INSERT') or has_table_privilege('teka_app', 'public.' || t, 'UPDATE') or has_table_privilege('teka_app', 'public.' || t, 'DELETE') or has_any_column_privilege('teka_app', 'public.' || t, 'UPDATE')",
-      [[...curriculum, ...publication, "learning_test_clock"]],
+      [[...curriculum, ...publication, ...editorial, "learning_test_clock"]],
     );
     expect(writable).toEqual([]);
     // The private learning tables: FORCE row-level security, and the read-only caregiver's

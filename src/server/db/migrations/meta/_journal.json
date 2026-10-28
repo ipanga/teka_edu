@@ -120,6 +120,27 @@
       "when": 1793163213793,
       "tag": "0016_mail_outbox",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1793187941412,
+      "tag": "0017_editorial_workflow",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1793187942766,
+      "tag": "0018_editorial_roles_and_functions",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1793204840000,
+      "tag": "0019_editorial_withdraw_record_variable",
+      "breakpoints": true
     }
   ]
 }

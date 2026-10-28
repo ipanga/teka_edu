@@ -73,6 +73,10 @@ services:
       SMTP_PORT: "1025"
       MAIL_PROVIDER: mailpit
       MAIL_FROM: Teka Edu (fixture review) <ne-pas-repondre@teka-local.test>
+      # Phase 3D.2: the editorial API in its explicit FIXTURE mode (accepted only with TEKA_ENV
+      # test/ci AND this strictly disposable database; re-checked in SQL on every request). The
+      # canonical "app" service never sets it: its editorial area stays closed.
+      TEKA_EDITORIAL_FEATURE: fixture
     ports:
       - "127.0.0.1:3005:3000"
     depends_on:

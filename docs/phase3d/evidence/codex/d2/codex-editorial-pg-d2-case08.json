@@ -1,0 +1,21 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-28T16:17:07.482853+00:00",
+  "source_count": 429,
+  "source_sha256": "9794b4dc1d93452c6c66554c772b8082d2d71375f9075f2cdd7b1a086eb01546",
+  "exact_implementation_bytes_before_and_after": true,
+  "additional_independent_qa_only_sha256": "305075c3bd4ad616c49352f279e7227168b895800274900bb24163c4e1636a77",
+  "additional_qa_is_private_mount_not_repository_change": true,
+  "exit_code": 1,
+  "summaries": [
+    "Tests  1 failed | 5 passed (6)",
+    "Duration  5.68s (tests 75%, transform 14%, import 11%)",
+    "Tests 1 \u23af\u23af\u23af\u23af\u23af\u23af\u23af"
+  ],
+  "redaction": [
+    "output redaction: 143 registered value(s); artifact scan: 0 hit(s)"
+  ],
+  "private_log": "codex-editorial-pg-d2-case08.private.txt",
+  "canonical_not_migrated": true,
+  "scope": "Restricted runtime real routes and actual PostgreSQL; 6 independent composite checks; native fixture helpers arrange clearly fictional disposable actors/content, onlyfixture_authorization; catalogue queries privileged read-only truth."
+}

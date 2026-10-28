@@ -1,0 +1,198 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-28T17:13:53.276113+00:00",
+  "evidence_provenance": "Root reviewed actual Native10 separate-session committed journal witness/code and independently rechecked source/normalizedSQL minimalbody/ACL mechanism. Root external latejournalprobe again missed cleaned DB, no independentlivecaptureclaimed. NextindependentQA assertsjournalinsideitsownDB.",
+  "native_witness_sha256": "2113a9ab6ad3d9c9a69678b73a5af24cfe2a8610e7724e070d4da73241020209",
+  "committed_witness": {
+    "database": "teka_test_edsqlactor_9e03fab4",
+    "observed_at": "2026-10-28T17:05:57.544316+00:00",
+    "journal_rows": 20,
+    "tail": [
+      {
+        "id": 18,
+        "hash": "992cd3a340852d6aaba9de8153a84b7c4baf3db43bdc31d6f2dd9f926cd74f6e",
+        "created_at": 1793187941412
+      },
+      {
+        "id": 19,
+        "hash": "abf1bfee1fa4726afc775ea0e3677aea36143599569aca558e3ddcaf86d8117c",
+        "created_at": 1793187942766
+      },
+      {
+        "id": 20,
+        "hash": "ad3fd91507fe60b8b2870649136e90195cab1cb5f540c1b8e42c712ffbfa35ec",
+        "created_at": 1793204840000
+      }
+    ],
+    "all_hashes": [
+      "f81434e452b1c1f17df12b2d8bd2cb27ae119a13d3bd09086939a0eb7f467498",
+      "c9db79bbfe8b87d7a5929018363f990cdde5f2432c1f92affefbe1a7eb41502e",
+      "c212bcfaf24de47be997207a95ef2aba3ab690c15ecc331ccf9fff16d4494c32",
+      "3b6902fca4a88afa929b6dc3a464528862bc5385b9c2ba3c91579525e29b026d",
+      "704c844b11054f7ca8b8e1202b17ffd73a58c7dcd98360e744ef4b77cf05cd46",
+      "e136ae38fc43a856cb5df4cb1940195902d16db1e93b9b4fb3de7eead121fcc1",
+      "cb74e159e7d335101deb45f6615390e1585514e161dec75fd7dd31f768187037",
+      "b4911e4fc2db4f75957efa014c45cd81cad1ca79af5f68963894dc5642811404",
+      "b954a50cc9706d85ae0f15fe6531795a28ebdb0664c9471199d8b415f33fb7ae",
+      "90d6c83e68f9fce677496bd51976da4999c03ab65565a96b2af4c039a8c26853",
+      "2377443c1bb7f6449067a10e25a751a455d0689cad6a1f302ad92b6ea2544fae",
+      "fc0a8a2521e12222498903d61bd7783e4b80157aa83eb368ce18eebddf2068c8",
+      "2c31ae48467a250590871e6dce3918ee10ea03e1960b6f14ee95571ed94447cd",
+      "a4761cad60c4e08edf0425e4b715c6ef0703e42a80132b5650f91e049f23f478",
+      "cf2f02b3fffd492ce6619d4fae8b19b9ebaafc86ec5d13f19d59c49a620e7a8c",
+      "d7b0e9b10b96ab7ef21442dd7a215908d32756d6446c6cca64a3a4c39ff93c3b",
+      "ef2257687d11c1a15cc12e1333b70d7e634872def7e18a6e9eb6cc993e8bff3f",
+      "992cd3a340852d6aaba9de8153a84b7c4baf3db43bdc31d6f2dd9f926cd74f6e",
+      "abf1bfee1fa4726afc775ea0e3677aea36143599569aca558e3ddcaf86d8117c",
+      "ad3fd91507fe60b8b2870649136e90195cab1cb5f540c1b8e42c712ffbfa35ec"
+    ],
+    "all_20_equal_repo_journal_order": true
+  },
+  "frozen_sql_and_snapshots": {
+    "0019_editorial_withdraw_record_variable.sql": "ad3fd91507fe60b8b2870649136e90195cab1cb5f540c1b8e42c712ffbfa35ec",
+    "meta/0019_snapshot.json": "0e26bfdb6ba33ceba1028ba9d868b33bc7677713807f3c495e804a855b8e29e9"
+  },
+  "frozen_journal_prefix20": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1792970591053,
+      "tag": "0000_foundation_schema",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1792970635058,
+      "tag": "0001_security_invariants_and_grants",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1792972863522,
+      "tag": "0002_auth_id_defaults_and_insert_guard",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1792991970390,
+      "tag": "0003_children_enrollments_grants",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1792992008009,
+      "tag": "0004_rls_context_and_policies",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1793011066410,
+      "tag": "0005_invitations_and_membership_links",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1793011089296,
+      "tag": "0006_invitation_rls_context_and_grants",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1793040650787,
+      "tag": "0007_account_and_staff_mfa",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1793040651476,
+      "tag": "0008_mfa_invariants_and_grants",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1793100667778,
+      "tag": "0009_curriculum_projection",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1793100669227,
+      "tag": "0010_curriculum_invariants_and_grants",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1793104426978,
+      "tag": "0011_publication_and_sessions",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1793104470462,
+      "tag": "0012_learning_rls_and_invariants",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1793118963047,
+      "tag": "0013_observations",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1793118991827,
+      "tag": "0014_observation_rls_and_invariants",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "7",
+      "when": 1793119628433,
+      "tag": "0015_learning_reference_guards",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1793163213793,
+      "tag": "0016_mail_outbox",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1793187941412,
+      "tag": "0017_editorial_workflow",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1793187942766,
+      "tag": "0018_editorial_roles_and_functions",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1793204840000,
+      "tag": "0019_editorial_withdraw_record_variable",
+      "breakpoints": true
+    }
+  ],
+  "rule": "FROZENANYWHERE, includingheadercomments. Neveredit0019SQL/snapshot. FutureSQLcorrectionNEWforwardRootgated. Authoring-timeheader remainshistorical; currentstatusdocs authoritative. CanonicalD2applystillnotauthorized."
+}

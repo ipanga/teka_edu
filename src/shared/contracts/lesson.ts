@@ -1,9 +1,9 @@
 /**
  * Phase 3C.2 lesson document contract (docs/pedagogy/DAILY_LESSON_SPECIFICATION.md §2, §3,
  * §4, §11): the shape of `lesson_revision.content`, used by the test-only fictional fixture
- * seeder (tests/fixtures/learning/) and by any future reviewed importer. There is NO
- * canonical lesson importer, editorial endpoint or publish path in Phase 3C; this file only
- * defines and validates the document.
+ * seeder (tests/fixtures/learning/) and by the Phase 3D.2 editorial import (src/server/editorial,
+ * which also re-checks the same rules in SQL: migration 0018 teka_editorial_lesson_issues). The
+ * editorial import accepts FICTIONAL fixtures only in Phase 3D (canonical imports are refused).
  *
  * `validateLesson` adds the cross-field rules a schema cannot express: exact matrix tags,
  * PS adult-guided time 10-15 min (rituals and story guidance included, inside the nominal
@@ -83,6 +83,15 @@ export const lessonContent = z.strictObject({
   /** The screen guides the parent; the child is away from it. */
   screenAway: text(200),
   limitations: text(300),
+  /**
+   * Phase 3D.2 (optional): illustrations named by the SHA-256 of their raster bytes. Each one is
+   * an asset of the same package revision (its immutable descriptor carries the French alt text
+   * and the provenance; the manifest binds it); activityIndex null = the lesson as a whole.
+   */
+  illustrations: z
+    .array(z.strictObject({ mediaSha256: z.string().regex(/^[0-9a-f]{64}$/), activityIndex: z.number().int().min(1).max(4).nullable() }))
+    .max(4)
+    .optional(),
 });
 export type LessonContent = z.infer<typeof lessonContent>;
 
@@ -90,8 +99,21 @@ export type SlotTag = { kind: "focus" | "review" | "observe"; competencyId: stri
 
 const key = (k: string, id: string) => `${k}:${id}`;
 
+export type ValidateLessonOptions = {
+  /**
+   * Phase 3D.2, Root decision on finding D2-F1 (D2-CONSOLIDATION-CANONICAL-SCOPE): FICTIONAL
+   * fixture content in the strictly disposable editorial fixture mode ONLY. A review-only
+   * consolidation slot (19 of the 426 accepted matrix rows, 6 in 2026-09) may then observe one of
+   * its review ids. It never applies to canonical content, and it is off by default: the
+   * accepted §3 rule stays strict for real content. The actual policy of those slots is a
+   * pre-authoring gate of the separately authorised real monthly lessons; this is no owner
+   * decision and no pedagogical change. Mirrored in SQL (0018 teka_editorial_lesson_issues).
+   */
+  fixtureConsolidationFallback?: boolean;
+};
+
 /** Cross-field rules of DAILY_LESSON_SPECIFICATION (returns stable issue codes; [] = valid). */
-export function validateLesson(content: LessonContent, slotTags: readonly SlotTag[]): string[] {
+export function validateLesson(content: LessonContent, slotTags: readonly SlotTag[], opts: ValidateLessonOptions = {}): string[] {
   const issues: string[] = [];
   const acts = content.activities;
   // Matrix fidelity (§1 rule 2): the links are EXACTLY the slot's tags.
@@ -109,7 +131,11 @@ export function validateLesson(content: LessonContent, slotTags: readonly SlotTa
   if (!same(new Set(readiness), new Set(content.competencyLinks.readinessChecks.map((r) => r.competencyId)))) issues.push("readiness_checks_not_exact");
   if (!same(new Set(content.competencyLinks.review), new Set(content.embeddedRevision.map((r) => r.competencyId)))) issues.push("embedded_revision_not_one_per_review");
   if (!same(new Set(content.competencyLinks.focus), new Set(content.successIndicators.map((s) => s.competencyId)))) issues.push("success_indicators_not_one_per_focus");
-  const observable = new Set([...content.competencyLinks.observe, ...content.competencyLinks.focus]);
+  // §3 (accepted, strict): 1-2 observation priorities among the observe ids or a focus id. The
+  // fixture-only consolidation fallback: see ValidateLessonOptions.
+  const fallback =
+    opts.fixtureConsolidationFallback === true && content.contentOrigin === "fictional_fixture" && slotTags.length > 0 && slotTags.every((t) => t.kind === "review");
+  const observable = new Set(fallback ? content.competencyLinks.review : [...content.competencyLinks.observe, ...content.competencyLinks.focus]);
   if (!content.observation.every((o) => observable.has(o.competencyId))) issues.push("observation_not_planned");
   // Activities: 1..n in order, level shape.
   if (!acts.every((a, i) => a.index === i + 1)) issues.push("activity_order");
@@ -141,5 +167,8 @@ export function validateLesson(content: LessonContent, slotTags: readonly SlotTa
     issues.push("canonical_fixture_label");
   }
   if (content.lessonId !== `TK-LSN-${content.level}-${content.date}`) issues.push("lesson_id");
+  // Phase 3D.2: an illustration targets an existing activity at most once per (media, place).
+  const ill = content.illustrations ?? [];
+  if (ill.some((x) => x.activityIndex !== null && x.activityIndex > acts.length) || new Set(ill.map((x) => `${x.mediaSha256}:${x.activityIndex ?? 0}`)).size !== ill.length) issues.push("illustrations");
   return issues;
 }
