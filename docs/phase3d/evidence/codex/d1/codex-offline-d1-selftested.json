@@ -1,0 +1,45 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-28T09:35:21.679223+00:00",
+  "source_count": 412,
+  "source_sha256": "f52106531c3c20bde4fe4ee5ab9c423fe277e9ce5f49902d814e95219c1764a3",
+  "method": "Execute unchanged native-authored exact byte source snapshot, Docker pinned accepted tooling image, isolated D dependency volume, network none, no env files, no DB/migration/services, no project writes",
+  "checks": [
+    {
+      "check": "typecheck",
+      "exit_code": 0,
+      "summaries": [],
+      "private_log": "codex-offline04-typecheck.private.txt"
+    },
+    {
+      "check": "lint",
+      "exit_code": 0,
+      "summaries": [],
+      "private_log": "codex-offline04-lint.private.txt"
+    },
+    {
+      "check": "unit",
+      "exit_code": 0,
+      "summaries": [
+        "Test Files  25 passed (25)",
+        "Tests  529 passed (529)",
+        "Duration  6.95s (transform 54%, import 30%, tests 14%, setup 2%)"
+      ],
+      "private_log": "codex-offline04-unit.private.txt"
+    },
+    {
+      "check": "build",
+      "exit_code": 0,
+      "summaries": [],
+      "private_log": "codex-offline04-build.private.txt"
+    },
+    {
+      "check": "bundle",
+      "exit_code": 0,
+      "summaries": [],
+      "private_log": "codex-offline04-bundle.private.txt"
+    }
+  ],
+  "all_pass": true,
+  "status": "PASS_OFFLINE_SOURCE_REQUIRES_FINAL_HASH_BINDING"
+}

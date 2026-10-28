@@ -1,5 +1,6 @@
 import { getEnv } from "../config/env";
 import { getDb } from "../db/client";
+import { createMailLedger } from "../mail/ledger";
 import { createAuth, type TekaAuth } from "./auth";
 import { createMailer, type Mailer } from "./mailer";
 import type { AuthBase } from "./transaction";
@@ -12,12 +13,13 @@ type G = typeof globalThis & { [key]?: TekaAuth; [mailerKey]?: Mailer };
  * Process-wide mailer (local test inbox only, see mailer.ts). Shared by the
  * authentication library and the invitation routes. Integration tests may place a
  * labelled recording mailer under the same global key before the first use.
+ * Phase 3D.1: token-bearing messages leave a best-effort metadata trace (mail/ledger.ts).
  */
 export function getMailer(): Mailer {
   const g = globalThis as G;
   if (!g[mailerKey]) {
     const env = getEnv();
-    g[mailerKey] = createMailer({ host: env.smtpHost, port: env.smtpPort, from: env.mailFrom, appOrigin: env.appOrigin });
+    g[mailerKey] = createMailer({ host: env.smtpHost, port: env.smtpPort, from: env.mailFrom, appOrigin: env.appOrigin, ledger: createMailLedger(getDb()) });
   }
   return g[mailerKey];
 }

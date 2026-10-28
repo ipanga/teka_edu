@@ -457,11 +457,11 @@ describe("authorisation changes take effect on the next request (negative 7), se
 });
 
 describe("display household (POST /api/v1/display-household): non-authoritative, validated", () => {
-  it("sets the teka3c display cookie for one of MY households; refuses others (404), malformed (422) and cross-origin (403)", async () => {
+  it("sets the teka3d display cookie for one of MY households; refuses others (404), malformed (422) and cross-origin (403)", async () => {
     const ok = await api.display(ownerA, { householdId: hidA });
     expect(ok.status).toBe(200);
     const cookie = ok.headers.getSetCookie().find((c) => c.startsWith(`${DISPLAY_HOUSEHOLD_COOKIE}=`));
-    expect(DISPLAY_HOUSEHOLD_COOKIE).toBe("teka3c.display_household");
+    expect(DISPLAY_HOUSEHOLD_COOKIE).toBe("teka3d.display_household");
     expect(cookie).toMatch(/HttpOnly/i);
     expect(cookie).toMatch(/SameSite=Lax/i);
     expect(cookie).toMatch(/Path=\//);

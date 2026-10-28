@@ -29,6 +29,7 @@ import { CLIENT_IP_HEADER } from "../auth/auth";
 import { accountUsable, lockAdult, type AdultState } from "../auth/adult-lock";
 import { LOCAL_CLIENT_BUCKET } from "../auth/http";
 import type { Mailer } from "../auth/mailer";
+import { stageNotice } from "../auth/scope";
 import { UnexpectedAuthOutcome, type AuthTx } from "../auth/transaction";
 import type { Tx } from "../db/client";
 import type { MfaChallengePurpose } from "../db/schema";
@@ -311,8 +312,8 @@ export async function mfaRecovery(t: AuthTx, c: MfaCtx, body: { code: string }):
   await t.tx.execute(sql`update auth_mfa_challenge set consumed_at = statement_timestamp() where id = ${challenge.id}`);
   const next = await createChallenge(t.tx, { userId: state.userId, purpose: staff ? "replacement" : "recovery", securityEpoch: state.securityEpoch, operatorAuthorizationId: authorizationId });
   await recordAudit(t.tx, { actorType: "adult", actorUserId: state.userId, action: "auth.mfa.recovery_code_used", outcome: "success", requestId: c.requestId, metadata: { remaining: remaining.length, staff } });
-  const email = state.email;
-  t.scope.afterCommit.push(() => c.mailer.sendSecurityNotice(email, "recovery_code_used"));
+  // Phase 3D.1: token-free notices are staged in this transaction, dispatched after COMMIT.
+  await stageNotice(t.scope, { userId: state.userId, email: state.email, kind: "security_notice", notice: "recovery_code_used" });
   const res = json(200, { status: "recovery_accepted", next: staff ? "replacement" : "recovery", remainingRecoveryCodes: remaining.length } satisfies MfaRecoveryAccepted);
   res.headers.append("Set-Cookie", mfaCookie(next.token, next.expiresAt, next.now, c.secureCookies));
   return res;
@@ -320,8 +321,7 @@ export async function mfaRecovery(t: AuthTx, c: MfaCtx, body: { code: string }):
 
 async function replacementNeedsAuthorization(t: AuthTx, c: MfaCtx, state: AdultState): Promise<Response> {
   await recordAudit(t.tx, { actorType: "adult", actorUserId: state.userId, action: "auth.mfa.recovery_requested", outcome: "denied", requestId: c.requestId, metadata: { staff: state.staffRoles.length > 0 } });
-  const email = state.email;
-  t.scope.afterCommit.push(() => c.mailer.sendSecurityNotice(email, "mfa_recovery_requested"));
+  await stageNotice(t.scope, { userId: state.userId, email: state.email, kind: "security_notice", notice: "mfa_recovery_requested" });
   return problem(409, "mfa_replacement_requires_authorization", { requestId: c.requestId });
 }
 
@@ -432,8 +432,7 @@ export async function mfaEnrollmentVerify(t: AuthTx, c: MfaCtx, body: { code: st
     requestId: c.requestId,
     metadata: { purpose: challenge.purpose, staff: state.staffRoles.length > 0 },
   });
-  const email = state.email;
-  t.scope.afterCommit.push(() => c.mailer.sendSecurityNotice(email, enrolled ? "mfa_enrolled" : "mfa_replaced"));
+  await stageNotice(t.scope, { userId: state.userId, email: state.email, kind: "security_notice", notice: enrolled ? "mfa_enrolled" : "mfa_replaced" });
   return withClearedCookie(json(200, { status: enrolled ? "enrolled" : "replaced", recoveryCodes: codes } satisfies MfaEnrolled), c);
 }
 

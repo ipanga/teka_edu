@@ -24,6 +24,9 @@
  *   event), then 0013-0015 -> every existing learning row byte-identical, the observation
  *   table under FORCE RLS, no runtime INSERT on private ids; a broken migration after
  *   0013-0015 leaves the 0012 state;
+ * - upgrade (Phase 3D.1): a database at 0015 holding identity, household, audit and curriculum
+ *   rows, then 0016 -> every row of every existing table byte-identical, the mail outbox empty
+ *   and without RLS; a broken migration after 0016 leaves the 0015 state;
  * - clean apply and idempotent re-run are in database.test.ts.
  * The repository migrations are only read (copied to a temporary folder), never changed.
  */
@@ -81,7 +84,7 @@ afterAll(() => {
 });
 
 describe("the reviewed journal", () => {
-  it("keeps the Phase 3A and 3B entries unchanged and appends 0009 and 0010 (Phase 3C.1), 0011 and 0012 (Phase 3C.2), then 0013-0015 (Phase 3C.3)", () => {
+  it("keeps the Phase 3A and 3B entries unchanged and appends 0009 and 0010 (Phase 3C.1), 0011 and 0012 (Phase 3C.2), 0013-0015 (Phase 3C.3), then 0016 (Phase 3D.1)", () => {
     expect(journal.entries.map((e) => [e.idx, e.tag, e.when])).toEqual([
       [0, "0000_foundation_schema", 1792970591053],
       [1, "0001_security_invariants_and_grants", 1792970635058],
@@ -99,8 +102,9 @@ describe("the reviewed journal", () => {
       [13, "0013_observations", journal.entries[13]!.when],
       [14, "0014_observation_rls_and_invariants", journal.entries[14]!.when],
       [15, "0015_learning_reference_guards", journal.entries[15]!.when],
+      [16, "0016_mail_outbox", journal.entries[16]!.when],
     ]);
-    expect(ALL).toBe(16);
+    expect(ALL).toBe(17);
     for (let i = 1; i < ALL; i++) expect(journal.entries[i]!.when).toBeGreaterThan(journal.entries[i - 1]!.when);
   });
 });
@@ -467,7 +471,74 @@ describe("upgrade from a Phase 3C.2 database (0012) holding learning records (Ph
   });
 });
 
+describe("upgrade from a Phase 3C database (0015) holding identity, audit and curriculum rows (Phase 3D.1)", () => {
+  let t: TestDb;
+  /** md5 of every row of every pre-existing public table (labelled superuser fixture: sees through RLS). */
+  const fingerprint = async (tables: string[]) => {
+    const out: Record<string, string> = {};
+    for (const name of tables) {
+      if (!/^[a-z_]+$/.test(name)) throw new Error("unexpected table name");
+      out[name] = (await t.fixtureHandle().pool.query<{ h: string }>(`select coalesce(md5(string_agg(x::text, '|' order by x::text)), '') as h from public.${name} x`)).rows[0]!.h;
+    }
+    return out;
+  };
+
+  beforeAll(async () => {
+    t = await createTestDb("upgrade3d1", { migrate: false });
+    expect(await runMigrations(t.migratorUrl, folderWith(16))).toEqual({ applied: 16, total: 16 });
+    await importCurriculum(t.migratorUrl);
+    const app = new pg.Client({ connectionString: t.appUrl });
+    await app.connect();
+    try {
+      const o = await rawAdult(app, fictional("p3d1.owner"));
+      const hid = crypto.randomUUID();
+      await inTx(app, o, async () => {
+        await app.query("insert into household (id, created_by_user_id) values ($1, $2)", [hid, o.userId]);
+        await app.query("insert into household_membership (household_id, user_id, role) values ($1, $2, 'owner')", [hid, o.userId]);
+      });
+      await app.query("insert into audit_event (actor_type, action, outcome) values ('system', 'test.before_mail_outbox', 'success')");
+    } finally {
+      await app.end();
+    }
+  });
+  afterAll(async () => {
+    await t?.drop();
+  });
+
+  it("applies 0016 only, then is a no-op; every row of every existing table is byte-identical; the outbox starts empty", async () => {
+    const tables = (await t.fixtureHandle().pool.query<{ t: string }>("select tablename as t from pg_tables where schemaname = 'public' order by 1")).rows.map((r) => r.t);
+    expect(tables).not.toContain("mail_outbox");
+    const before = await fingerprint(tables);
+    expect(await runMigrations(t.migratorUrl)).toEqual({ applied: 1, total: ALL });
+    expect(await runMigrations(t.migratorUrl)).toEqual({ applied: 0, total: ALL });
+    expect(await fingerprint(tables)).toEqual(before);
+    expect((await t.fixtureHandle().pool.query("select count(*)::int as n from mail_outbox")).rows[0]).toEqual({ n: 0 });
+    expect((await t.fixtureHandle().pool.query("select relrowsecurity as r, relforcerowsecurity as f from pg_class where relname = 'mail_outbox'")).rows[0]).toEqual({ r: false, f: false });
+  });
+});
+
 describe("failed-migration atomicity", () => {
+  it("Phase 3C.3 database: a failure after 0016 leaves the 0015 state (no mail_outbox table or mail function)", async () => {
+    const t = await createTestDb("atomic3d1", { migrate: false });
+    await runMigrations(t.migratorUrl, folderWith(16));
+    const c = new pg.Client({ connectionString: t.migratorUrl });
+    await c.connect();
+    try {
+      await expect(runMigrations(t.migratorUrl, folderWith(ALL, BROKEN))).rejects.toThrow();
+      expect((await c.query("select count(*)::int as n from drizzle.__drizzle_migrations")).rows[0]).toEqual({ n: 16 });
+      expect(
+        (
+          await c.query(
+            "select to_regclass('public.mail_outbox') as o, to_regclass('public.teka_should_not_exist') as x, (select count(*)::int from pg_proc where proname like 'teka\\_mail\\_%') as f",
+          )
+        ).rows[0],
+      ).toEqual({ o: null, x: null, f: 0 });
+    } finally {
+      await c.end();
+      await t.drop();
+    }
+  });
+
   it("Phase 3C.2 database: a failure after 0013-0015 leaves the 0012 state (no observation table, reference policy or id revocation)", async () => {
     const t = await createTestDb("atomic3c2", { migrate: false });
     await runMigrations(t.migratorUrl, folderWith(13));

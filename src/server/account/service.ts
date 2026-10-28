@@ -16,6 +16,7 @@ import { verifyPassword } from "better-auth/crypto";
 import { sql } from "drizzle-orm";
 import { clearedSessionCookies, type Identity } from "../actor/actor";
 import { mfaRequired, type AdultState } from "../auth/adult-lock";
+import { stageNotice } from "../auth/scope";
 import type { AuthTx } from "../auth/transaction";
 import { json, problem } from "../http/problem";
 import { mfaLockedOut, recordMfaFailure, recordMfaSuccess, verifyFactorTotp } from "../mfa/service";
@@ -188,9 +189,8 @@ async function afterRevocation(c: AccountCtx<unknown>, action: string, revoked: 
   const state = c.state!;
   await recordAudit(c.t.tx, { actorType: "adult", actorUserId: state.userId, action, outcome: "success", requestId: c.requestId, metadata: { revoked, currentRevoked } });
   if (revoked > 0) {
-    const email = state.email;
-    const mailer = c.base.mailer;
-    c.t.scope.afterCommit.push(() => mailer.sendSecurityNotice(email, "sessions_revoked"));
+    // Phase 3D.1: staged in this transaction, dispatched after COMMIT.
+    await stageNotice(c.t.scope, { userId: state.userId, email: state.email, kind: "security_notice", notice: "sessions_revoked" });
   }
   const res = json(200, { status: "revoked", revoked, currentRevoked } satisfies RevokeResult);
   if (currentRevoked) for (const k of await clearedSessionCookies(c.t.auth)) res.headers.append("Set-Cookie", k);
@@ -262,8 +262,6 @@ export async function regenerateRecoveryCodes(c: AccountCtx<{ totpCode: string }
   await c.t.tx.execute(sql`delete from auth_mfa_challenge where user_id = ${state.userId}`);
   await c.t.tx.execute(sql`delete from auth_session_permit where user_id = ${state.userId}`);
   await recordAudit(c.t.tx, { actorType: "adult", actorUserId: state.userId, action: "auth.mfa.recovery_codes_regenerated", outcome: "success", requestId: c.requestId });
-  const email = state.email;
-  const mailer = c.base.mailer;
-  c.t.scope.afterCommit.push(() => mailer.sendSecurityNotice(email, "recovery_codes_regenerated"));
+  await stageNotice(c.t.scope, { userId: state.userId, email: state.email, kind: "security_notice", notice: "recovery_codes_regenerated" });
   return json(200, { status: "regenerated", recoveryCodes: codes } satisfies RecoveryCodesResult);
 }

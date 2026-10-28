@@ -92,7 +92,7 @@ describe("operator provisioning", () => {
 
 // Phase 3B.3 (intentional adaptation): staff MFA now exists. A staff-role holder still never
 // gets a password-only session: the correct password yields only a limited enrolment
-// challenge (cookie teka3c.mfa, Path=/api/v1/mfa), and any grant change deletes the adult's
+// challenge (cookie teka3d.mfa, Path=/api/v1/mfa), and any grant change deletes the adult's
 // sessions in the same transaction (security-epoch trigger).
 describe("staff access without a second factor (Phase 3A rule, kept in 3B.3)", () => {
   it("a staff-role holder cannot open a password-only session, on any route: only a limited enrolment challenge", async () => {
@@ -107,7 +107,7 @@ describe("staff access without a second factor (Phase 3A rule, kept in 3B.3)", (
     const cookies = res.headers.getSetCookie();
     expect(cookies.some((c) => c.startsWith(`${SESSION_COOKIE}=`) && !/Max-Age=0/i.test(c))).toBe(false);
     expect(cookies.length).toBe(1);
-    expect(cookies.map((c) => /^teka3c\.mfa=[A-Za-z0-9_-]{43}; Path=\/api\/v1\/mfa; Max-Age=\d+; HttpOnly; SameSite=Strict$/.test(c))).toEqual([true]);
+    expect(cookies.map((c) => /^teka3d\.mfa=[A-Za-z0-9_-]{43}; Path=\/api\/v1\/mfa; Max-Age=\d+; HttpOnly; SameSite=Strict$/.test(c))).toEqual([true]);
     const rows = await h.db.execute<{ n: number }>(sql`select count(*)::int as n from auth_session s join auth_user u on u.id = s.user_id where u.email = ${email}`);
     expect(rows.rows[0]!.n).toBe(0);
   });

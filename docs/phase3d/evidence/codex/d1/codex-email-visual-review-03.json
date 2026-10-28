@@ -1,0 +1,38 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-28T09:21:13.795780+00:00",
+  "status": "PASS_OFFLINE_EMAIL_VISUAL_AND_A11Y_REVIEW",
+  "template_sha256": "ade1c04349078893000ac6629c8a293f6562aacc6c1cb27bc574f99e542cbdd8",
+  "automated_receipt": "codex-email-visual-03.json",
+  "actual_browser": "PinnedChromium1248 inDockerNode24, --networknone; actualrenderer outputs; no transport/credentials",
+  "automated_rows": 12,
+  "widths": [
+    360,
+    390,
+    768,
+    1440
+  ],
+  "axe_A_AA_tags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa",
+    "wcag22aa"
+  ],
+  "violations": 0,
+  "horizontal_overflow_rows": 0,
+  "visually_inspected": [
+    "password-changed-production_360.png",
+    "verification-production-fictif_390.png"
+  ],
+  "observations": [
+    "Readable French hierarchy and body at mobile width, clear Teka Edu branding and restrained Direction A colours",
+    "Verification action is visible; long deliberately unusable FICTIF link wraps inside its card; footer remains readable",
+    "Production previews contain no local Mailpit disclaimer or local URLs; neutral project-support wording, no invented address"
+  ],
+  "limits": [
+    "ChromiumHTMLpreview, not verified Gmail/Outlook rendering or actualResenddelivery",
+    "Static fictional nonfunctional verification token only; never a real account token or owner acceptance"
+  ],
+  "curation": "Prefer token-free password-change/security-notice images for committed evidence. HTMLandfakeverificationimage can remain private."
+}

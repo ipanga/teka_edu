@@ -1,0 +1,116 @@
+{
+  "reviewer": "Codex",
+  "purpose": "Actual renderer HTML in real pinned Chromium, no transport/send/credential; only clearly unusable fictional verification token",
+  "templateSha256": "ade1c04349078893000ac6629c8a293f6562aacc6c1cb27bc574f99e542cbdd8",
+  "rows": [
+    {
+      "name": "password-changed-production",
+      "viewport": 360,
+      "overflow": 0,
+      "lang": "fr",
+      "violations": [],
+      "links": 0,
+      "image": "password-changed-production_360.png"
+    },
+    {
+      "name": "password-changed-production",
+      "viewport": 390,
+      "overflow": 0,
+      "lang": "fr",
+      "violations": [],
+      "links": 0,
+      "image": "password-changed-production_390.png"
+    },
+    {
+      "name": "password-changed-production",
+      "viewport": 768,
+      "overflow": 0,
+      "lang": "fr",
+      "violations": [],
+      "links": 0,
+      "image": "password-changed-production_768.png"
+    },
+    {
+      "name": "password-changed-production",
+      "viewport": 1440,
+      "overflow": 0,
+      "lang": "fr",
+      "violations": [],
+      "links": 0,
+      "image": "password-changed-production_1440.png"
+    },
+    {
+      "name": "mfa-enrolled-production",
+      "viewport": 360,
+      "overflow": 0,
+      "lang": "fr",
+      "violations": [],
+      "links": 0,
+      "image": "mfa-enrolled-production_360.png"
+    },
+    {
+      "name": "mfa-enrolled-production",
+      "viewport": 390,
+      "overflow": 0,
+      "lang": "fr",
+      "violations": [],
+      "links": 0,
+      "image": "mfa-enrolled-production_390.png"
+    },
+    {
+      "name": "mfa-enrolled-production",
+      "viewport": 768,
+      "overflow": 0,
+      "lang": "fr",
+      "violations": [],
+      "links": 0,
+      "image": "mfa-enrolled-production_768.png"
+    },
+    {
+      "name": "mfa-enrolled-production",
+      "viewport": 1440,
+      "overflow": 0,
+      "lang": "fr",
+      "violations": [],
+      "links": 0,
+      "image": "mfa-enrolled-production_1440.png"
+    },
+    {
+      "name": "verification-production-fictif",
+      "viewport": 360,
+      "overflow": 0,
+      "lang": "fr",
+      "violations": [],
+      "links": 2,
+      "image": "verification-production-fictif_360.png"
+    },
+    {
+      "name": "verification-production-fictif",
+      "viewport": 390,
+      "overflow": 0,
+      "lang": "fr",
+      "violations": [],
+      "links": 2,
+      "image": "verification-production-fictif_390.png"
+    },
+    {
+      "name": "verification-production-fictif",
+      "viewport": 768,
+      "overflow": 0,
+      "lang": "fr",
+      "violations": [],
+      "links": 2,
+      "image": "verification-production-fictif_768.png"
+    },
+    {
+      "name": "verification-production-fictif",
+      "viewport": 1440,
+      "overflow": 0,
+      "lang": "fr",
+      "violations": [],
+      "links": 2,
+      "image": "verification-production-fictif_1440.png"
+    }
+  ],
+  "allPass": true
+}

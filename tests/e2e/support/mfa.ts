@@ -19,8 +19,8 @@ import { registerSecret, secretStep } from "./secrets";
 
 export { http } from "./live";
 
-export const SESSION_COOKIE = "teka3c.session_token";
-export const MFA_COOKIE = "teka3c.mfa";
+export const SESSION_COOKIE = "teka3d.session_token";
+export const MFA_COOKIE = "teka3d.mfa";
 
 function migratorUrl(): string {
   const url = process.env.E2E_MIGRATOR_URL;

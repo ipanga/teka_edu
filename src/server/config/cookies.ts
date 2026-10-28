@@ -1,13 +1,14 @@
 /**
  * Cookie namespace of this application build. Cookies are scoped by host and path, NOT by
- * port: the accepted Phase 3A stack on localhost:3000 uses the "teka" prefix and the
- * accepted Phase 3B stack on localhost:3001 uses "teka3b", so this Phase 3C build
- * (localhost:3002, fixture app 127.0.0.1:3003) uses "teka3c" for EVERY cookie it sets,
+ * port: the accepted Phase 3A stack on localhost:3000 uses the "teka" prefix, the
+ * accepted Phase 3B stack on localhost:3001 uses "teka3b" and the accepted Phase 3C stack
+ * (localhost:3002, fixture app 127.0.0.1:3003) uses "teka3c", so this Phase 3D build
+ * (localhost:3004, fixture app 127.0.0.1:3005) uses "teka3d" for EVERY cookie it sets,
  * including the display cookie below, and the local stacks can never overwrite or read
- * each other's cookies (Root Q5: the prefix value only; no authentication logic changed).
+ * each other's cookies (the prefix value only; no authentication logic changed).
  * Attributes are unchanged (HttpOnly, SameSite=Lax, host-only, Secure on HTTPS origins).
  */
-export const COOKIE_PREFIX = "teka3c";
+export const COOKIE_PREFIX = "teka3d";
 export const SESSION_COOKIE = `${COOKIE_PREFIX}.session_token`;
 
 /**

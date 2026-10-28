@@ -1,0 +1,108 @@
+{
+  "scope": "Phase 3D D1 curated evidence copies (local gate only; not Phase 3D completion or owner acceptance)",
+  "reviewer": "Codex (Root): authored the private receipts and selected the 19 copies in its D1 stage allowlist",
+  "copier": "Claude Code CLI (Native): byte-for-byte copies; receipts not edited; SHA256 verified after copy",
+  "baseline_head": "de339f71f73e454d1b61b1cc5913ec5d22b6ae8c",
+  "source_count": 412,
+  "source_sha256": "ef2cdd9c5542db4a20b42376deb2253a06f9d4c8b5bbe23239ffc25f09c9eda7",
+  "excluded": "Raw logs, HTML, E2E reports, env files, registries, cookies, verification-link images and credentials are not copied",
+  "manifest_self_hash": "Not listed; this manifest does not hash itself",
+  "copy_count": 19,
+  "copies": [
+    {
+      "source_private_basename": "codex-d1-independent-review.json",
+      "destination": "docs/phase3d/evidence/codex/d1/codex-d1-independent-review.json",
+      "sha256": "cf5e2ed6eb358799964da670082d6d1b3e8dc04a350c3e214697aa98d8c837f6"
+    },
+    {
+      "source_private_basename": "codex-d1-browser-review.json",
+      "destination": "docs/phase3d/evidence/codex/d1/codex-d1-browser-review.json",
+      "sha256": "6a18c25a9f8bd1170847424c638c83edd912b97ef72d590286837cfdf2eeeab2"
+    },
+    {
+      "source_private_basename": "codex-offline-d1-qa04.json",
+      "destination": "docs/phase3d/evidence/codex/d1/codex-offline-d1-qa04.json",
+      "sha256": "ee72bd5d5a38df93d4340b24d2753ab13abe9e59ba0780f83732b2697e1d62b2"
+    },
+    {
+      "source_private_basename": "codex-offline-d1-selftested.json",
+      "destination": "docs/phase3d/evidence/codex/d1/codex-offline-d1-selftested.json",
+      "sha256": "9c905730bef8857dd204d207a6c535e5a4743090011328eebc60f5985226c4c5"
+    },
+    {
+      "source_private_basename": "codex-d1-qa04-source-binding.json",
+      "destination": "docs/phase3d/evidence/codex/d1/codex-d1-qa04-source-binding.json",
+      "sha256": "c19854cba7c6df00ce4adb404ee40f99a484a334ac69adde16c7a91657dc6ade"
+    },
+    {
+      "source_private_basename": "codex-d1-full-pg-01.json",
+      "destination": "docs/phase3d/evidence/codex/d1/codex-d1-full-pg-01.json",
+      "sha256": "192d8a45480f7e4beac4287a077bc6038f75ca5ae7c5d13124f811baaf18a99e"
+    },
+    {
+      "source_private_basename": "codex-d1-full-pg-02.json",
+      "destination": "docs/phase3d/evidence/codex/d1/codex-d1-full-pg-02.json",
+      "sha256": "c26d61ea2ece5fa19ceb929b49565057dde174c427449ef2ff1e81d4253a17e9"
+    },
+    {
+      "source_private_basename": "codex-d1-integration-privacy-01.json",
+      "destination": "docs/phase3d/evidence/codex/d1/codex-d1-integration-privacy-01.json",
+      "sha256": "b7f2cfa8db9734bcebc2df25c3cb6f89bc3375f9920d822f0092448bd91649a7"
+    },
+    {
+      "source_private_basename": "codex-d1-network-guard-probe-03.json",
+      "destination": "docs/phase3d/evidence/codex/d1/codex-d1-network-guard-probe-03.json",
+      "sha256": "ea0cc1924c2569696469b28587f3acbcc978deb689a8ec6c485afc488d1027f3"
+    },
+    {
+      "source_private_basename": "codex-d1-snapshot-sql-consistency-03.json",
+      "destination": "docs/phase3d/evidence/codex/d1/codex-d1-snapshot-sql-consistency-03.json",
+      "sha256": "aea162d65ee83e3fdbca8eae13322a06eb7789dcb1cde12c2ff5c59d77f9689e"
+    },
+    {
+      "source_private_basename": "codex-d1-dependency-review.json",
+      "destination": "docs/phase3d/evidence/codex/d1/codex-d1-dependency-review.json",
+      "sha256": "db34cff20657f578064b29431afdd824947020c4c37b9a45ec2582f97ab4dc04"
+    },
+    {
+      "source_private_basename": "codex-d1-dependency-audit-final.json",
+      "destination": "docs/phase3d/evidence/codex/d1/codex-d1-dependency-audit-final.json",
+      "sha256": "27cdc196e946bc77cd65f394ef102c125cba7911de30cd9229c4005581210d6c"
+    },
+    {
+      "source_private_basename": "codex-email-visual-03.json",
+      "destination": "docs/phase3d/evidence/codex/d1/codex-email-visual-03.json",
+      "sha256": "95fd36b1f1b1535816dca0a4f68255d40157de4a20d97df74cbf24846c93aa62"
+    },
+    {
+      "source_private_basename": "codex-email-visual-review-03.json",
+      "destination": "docs/phase3d/evidence/codex/d1/codex-email-visual-review-03.json",
+      "sha256": "ba3813bf6ddcc7e7d904ca4bcc57200f14e08894d87ee6e5a4e80a901a0675f3"
+    },
+    {
+      "source_private_basename": "codex-email-desktop-review-05.json",
+      "destination": "docs/phase3d/evidence/codex/d1/codex-email-desktop-review-05.json",
+      "sha256": "63e73da821888c6e2de6f4165eb20ccb2d1513f0208bfdc19120a12fd98ebce1"
+    },
+    {
+      "source_private_basename": "codex-d1-final-physical-preservation.json",
+      "destination": "docs/phase3d/evidence/codex/d1/codex-d1-final-physical-preservation.json",
+      "sha256": "f4e83cdc37889a1689461decfd9a155c81a0721558c0dcdc45f51d5d803fc582"
+    },
+    {
+      "source_private_basename": "codex-d1-projection-regression.json",
+      "destination": "docs/phase3d/evidence/codex/d1/codex-d1-projection-regression.json",
+      "sha256": "b750b5f2e5a6c49b4a405fb214f01a3afa9d39ee85288b689bb0e2dfb6499e24"
+    },
+    {
+      "source_private_basename": "password-changed-production_360.png",
+      "destination": "docs/phase3d/evidence/codex/d1/password-changed-production_360.png",
+      "sha256": "039f1fbbd4cb0879d52fe3b7bcfbbfeba668cd0ad22cd3ca114d851f5723f86f"
+    },
+    {
+      "source_private_basename": "password-changed-production_1440.png",
+      "destination": "docs/phase3d/evidence/codex/d1/password-changed-production_1440.png",
+      "sha256": "2e1c62d07824ec21b7c7429ac62b9616b47583bf5d7f53daf61acde62c66714d"
+    }
+  ]
+}

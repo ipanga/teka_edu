@@ -1,0 +1,12 @@
+{
+  "reviewer": "Codex",
+  "scope": "D1 corrected source SQL/snapshot consistency; not actual PostgreSQL insertion verification or final apply gate",
+  "sql_sha256": "ef2257687d11c1a15cc12e1333b70d7e634872def7e18a6e9eb6cc993e8bff3f",
+  "snapshot_sha256": "b5946386a338922dc5678b951cb7b8317ed6c93e30a5271bfb59ff94c065ae12",
+  "old_table_snapshots_exact": 45,
+  "only_new_table": "public.mail_outbox",
+  "check_count": 18,
+  "all_snapshot_checks_verbatim_in_sql": true,
+  "prior_snapshot_chain_valid": true,
+  "other_prior_snapshot_sections_unchanged": true
+}

@@ -64,7 +64,7 @@ describe("the private handoff cookie", () => {
     expect(invitationCookie(token, 120.7, false)).toContain("Max-Age=120;"); // shortened to the invitation's own expiry
     expect(invitationCookie(token, -5, false)).toContain("Max-Age=1;");
     expect(clearedInvitationCookie(false)).toBe(`${INVITATION_COOKIE}=; Path=/api/v1/invitations; Max-Age=0; HttpOnly; SameSite=Lax`);
-    expect(INVITATION_COOKIE).toBe("teka3c.invitation");
+    expect(INVITATION_COOKIE).toBe("teka3d.invitation");
     expect(INVITATION_COOKIE_PATH).toBe("/api/v1/invitations");
   });
 

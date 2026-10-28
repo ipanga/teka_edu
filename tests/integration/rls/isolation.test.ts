@@ -168,12 +168,15 @@ describe("5. a read-only caregiver cannot modify a child or record restricted da
     const publication = ["lesson_activity", "lesson_activity_competency", "lesson_revision", "monthly_package", "owner_decision", "package_revision", "published_lesson"];
     // Phase 3C.3 adds observation (same zone rules).
     const privateLearning = ["activity_event", "learning_session", "observation", "session_day_binding"];
+    // Phase 3D.1 adds the mail outbox / ledger: no child, household, address or content column
+    // (privileges, guards and behaviour in tests/integration/mail-outbox.test.ts).
+    const mail = ["mail_outbox"];
     const learning = await rows<{ t: string }>(
       app,
       null,
       "select tablename as t from pg_tables where schemaname = 'public' and tablename !~ '^(auth_|audit_event$|household|academic_year$|child_(profile|enrollment|grant)$|idempotency_record$|staff_|invitation_child_grant$)' order by 1",
     );
-    expect(learning.map((r) => r.t).sort()).toEqual([...curriculum, ...publication, ...privateLearning, "learning_test_clock"].sort());
+    expect(learning.map((r) => r.t).sort()).toEqual([...curriculum, ...publication, ...privateLearning, ...mail, "learning_test_clock"].sort());
     const writable = await rows<{ t: string }>(
       app,
       null,

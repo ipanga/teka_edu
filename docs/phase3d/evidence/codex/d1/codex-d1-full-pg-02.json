@@ -1,0 +1,14 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-28T10:05:50.526825+00:00",
+  "label": "codex-d1-full-pg-02",
+  "exit_code": 0,
+  "receipt": "codex-d1-full-pg-02.txt",
+  "test_summaries": [
+    "Test Files  32 passed (32)",
+    "Tests  568 passed (568)",
+    "Duration  280.13s (tests 94%, import 6%)"
+  ],
+  "private_stdout_not_printed": true,
+  "source_not_written_by_reviewer": true
+}

@@ -137,6 +137,15 @@ export function registeredApi<T extends Record<string, (...args: never[]) => Pro
   return out as T;
 }
 
+/**
+ * Phase 3D.1: a mail RECIPIENT (fictional address) is personal data, registered as PRIVATE
+ * before any recording mailer, capture transport or test can store or assert on it. Shared by
+ * the recording mailer of the harness and the mail suites' capture transports.
+ */
+export function registerMailRecipient(address: string | null | undefined): void {
+  registerPrivate(address);
+}
+
 /** Registers an e-mailed link: the URL, its path+query, query values and fragment. */
 export function registerLink(url: string | undefined): void {
   if (!url) return;

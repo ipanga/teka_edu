@@ -1,0 +1,59 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-28T09:40:04.715674+00:00",
+  "registry": "https://registry.npmjs.org",
+  "no_application_env_or_key_supplied": true,
+  "lock_sha256": "96a08a9f2857d05189b3966a1654f7893a8d1a69ecc09841119fab86aa847626",
+  "results": [
+    {
+      "check": "production",
+      "actual_exit_code": 1,
+      "vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 4,
+        "high": 0,
+        "critical": 0,
+        "total": 4
+      },
+      "packages": [
+        "@esbuild-kit/core-utils",
+        "@esbuild-kit/esm-loader",
+        "drizzle-kit",
+        "esbuild"
+      ]
+    },
+    {
+      "check": "all",
+      "actual_exit_code": 1,
+      "vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 4,
+        "high": 0,
+        "critical": 0,
+        "total": 4
+      },
+      "packages": [
+        "@esbuild-kit/core-utils",
+        "@esbuild-kit/esm-loader",
+        "drizzle-kit",
+        "esbuild"
+      ]
+    }
+  ],
+  "status": "PASS_LOCAL_SCOPE_WITH_PREEXISTING_MODERATES_NO_HIGH_OR_CRITICAL",
+  "reviewed_at": "2026-10-28T09:49:10.493168+00:00",
+  "actual_results_unchanged": true,
+  "preexisting_vulnerable_lock_entries_exact_accepted_C": true,
+  "not_zero_findings": true,
+  "classification": "Four moderate findings in BOTH --omit=dev and full audits; no high/critical, no new Resend advisory. devOptional entries arise through Better Auth optional drizzle-kit peer. Do not label exclusively dev-only or report zero production findings.",
+  "primary_advisory": {
+    "url": "https://github.com/advisories/GHSA-67mh-4wv8-2f99",
+    "affected": "esbuild<=0.24.2",
+    "patched": "0.25.0",
+    "condition": "The advisory concerns the esbuild development-serving feature. No exploit PoC was executed."
+  },
+  "runtime_probe": "Exact audited package.json paths absent from local standalone image; this alone is not proof that all bundled vulnerable code is absent or unexploitable.",
+  "remediation": "Track as unresolved pre-production dependency review. Do not force the npm-suggested drizzle-kit downgrade or change pinned schema tooling in this narrow email/test correction. Existing production remains untouched and unapproved."
+}

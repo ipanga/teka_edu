@@ -48,6 +48,7 @@ import { consumeStepUp } from "../account/step-up";
 import { mfaCookie } from "../mfa/challenge";
 import { recordAudit } from "../services/audit";
 import { lockAdult, mfaRequired } from "./adult-lock";
+import { stageNotice } from "./scope";
 import { CommitOutcomeUnknown, runAuthTransaction, UnexpectedAuthOutcome, type AuthBase, type AuthTx } from "./transaction";
 
 /** Fixed rate-limit bucket for the local, proxy-less deployment (must be a valid IP). */
@@ -432,8 +433,8 @@ const handlers: Record<RouteKey, (ctx: Ctx, sub: string) => Promise<Response>> =
       if (res.status === 429) return rateLimited(ctx, tx, res);
       if (res.ok) {
         await recordAudit(tx, { actorType: "adult", actorUserId: state.userId, action: "account.password_changed", outcome: "success", requestId: ctx.requestId, metadata: { assurance: needsMfa ? "password_totp" : "password" } });
-        const mailer = ctx.base.mailer;
-        scope.afterCommit.push(() => mailer.sendPasswordChanged(state.email));
+        // Phase 3D.1: staged in this transaction, dispatched after COMMIT.
+        await stageNotice(scope, { userId: state.userId, email: state.email, kind: "password_changed" });
         return withCookies(json(200, { status: "password_changed" }), res);
       }
       if (code === "INVALID_PASSWORD") return problem(422, "current_password_invalid", { requestId: ctx.requestId, errors: [{ field: "currentPassword", code: "current_password_invalid" }] });

@@ -1,0 +1,37 @@
+{
+  "reviewer": "Codex",
+  "status": "PASS_EXACT_ACCEPTED_AND_D_CANONICAL_PRESERVATION",
+  "comparisons": [
+    {
+      "before": "codex-accepted-stacks-initial.json",
+      "after": "codex-accepted-stacks-after-d1-root-qa.json",
+      "checks": {
+        "stacks": true
+      }
+    },
+    {
+      "before": "codex-c-fixture-initial.json",
+      "after": "codex-c-fixture-after-d1-root-qa.json",
+      "checks": {
+        "tables": true,
+        "fixture_app": true
+      }
+    },
+    {
+      "before": "codex-d-stack-initial-after-0016.json",
+      "after": "codex-d-stack-after-d1-root-qa.json",
+      "checks": {
+        "tables": true,
+        "canonical_content_counts": true,
+        "projection": true,
+        "runtime_role_restrictions": true,
+        "outbox_table_privileges": true,
+        "mail_functions": true,
+        "containers": true,
+        "env_sha256": true,
+        "applied_migration_count": true
+      }
+    }
+  ],
+  "private_row_values_persisted": false
+}

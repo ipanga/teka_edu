@@ -294,8 +294,8 @@ describe("sign-in, sessions and sign-out", () => {
     expect(res.status).toBe(200);
     const text = await res.text();
     expect(JSON.parse(text)).toEqual({ status: "signed_in" });
-    // Phase 3C cookie namespace (src/server/config/cookies.ts): "teka3c.", attributes unchanged.
-    expect(SESSION_COOKIE).toBe("teka3c.session_token");
+    // Phase 3D cookie namespace (src/server/config/cookies.ts): "teka3d.", attributes unchanged.
+    expect(SESSION_COOKIE).toBe("teka3d.session_token");
     const cookie = res.headers.getSetCookie().find((c) => c.startsWith(`${SESSION_COOKIE}=`));
     expect(res.headers.getSetCookie().some((c) => c.startsWith("teka.session_token="))).toBe(false);
     // Attribute checks as booleans: the cookie carries the live session token.

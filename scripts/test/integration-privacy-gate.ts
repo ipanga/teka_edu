@@ -31,6 +31,10 @@
  * The guarded emission and test-results/ must hold no FRAGMENT of any form or line of them;
  * controls prove the raw output shows the note abbreviated, its lines apart (diff), the
  * name, and in `github` the GitHub-escaped note line.
+ * Phase 3D.1: one more failure prints a MAIL capture (a recipient address, a one-time reset link
+ * and a provider text embedding the recipient) registered through the shared mail helpers
+ * (registerMailRecipient, registerLink); controls prove the raw output really shows the
+ * recipient and the link token, the guarded emission none of their pieces (both reporters).
  * Child output is captured, never printed; only booleans and counts are.
  */
 import { randomBytes } from "node:crypto";
@@ -42,7 +46,8 @@ const ROOT = path.resolve(import.meta.dirname, "../..");
 const SPEC = "tests/privacy-sentinel/adapted-spec.sentinel.ts";
 // Phase 3C.2 adds one learning-shaped failure (private ids, child name, note): 5 -> 6;
 // C2-PRIVATE-UNICODE-TRUNCATION adds two (accented multi-line note, non-Latin name): 6 -> 8.
-const EXPECTED_FAILED = 9;
+// Phase 3D.1 adds the mail capture failure: 9 -> 10.
+const EXPECTED_FAILED = 10;
 const EXPECTED_PASSED = 2;
 const SENTINEL_OUT = path.join(ROOT, "test-results/privacy-sentinel");
 const FRAGMENT = 8;
@@ -155,6 +160,8 @@ async function runMode(mode: Mode) {
     control_raw_output_has_private_note_lines_apart: priv.lines.every((l) => raw.includes(l)) && !raw.includes(priv.note),
     // Phase 3C.3: the observation-shaped failure really prints a correction link id and the cursor unguarded.
     control_raw_output_has_observation_link_and_cursor: raw.includes(`${sentinel}o2`) && raw.includes(`${sentinel}cur`),
+    // Phase 3D.1: the mail-shaped failure really prints the recipient and the link token unguarded.
+    control_raw_output_has_mail_recipient_and_link: raw.includes(`${sentinel}m@exemple.test`) && raw.includes(`reset-password/${sentinel}t`),
     ...(mode === "github"
       ? {
           guarded_github_annotation_per_failure: annotations === EXPECTED_FAILED,

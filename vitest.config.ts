@@ -13,6 +13,8 @@ export default defineConfig({
           name: "unit",
           include: ["tests/unit/**/*.test.ts"],
           environment: "node",
+          // Phase 3D.1: no test may reach the Resend API or any non-local host.
+          setupFiles: ["tests/support/network-guard.ts"],
         },
       },
       {
@@ -21,6 +23,7 @@ export default defineConfig({
           name: "integration",
           include: ["tests/integration/**/*.test.ts"],
           environment: "node",
+          setupFiles: ["tests/support/network-guard.ts"],
           // Each file creates its own disposable PostgreSQL database; run files one by one
           // so connection counts and rate-limit windows stay predictable.
           fileParallelism: false,

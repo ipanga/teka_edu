@@ -11,6 +11,10 @@
  *   FOR NO KEY UPDATE) -> security_epoch + 1 (RETURNING) -> ONE authorisation bound to that
  *   NEW epoch, valid at most 24 h -> every challenge, permit and session of the adult
  *   revoked -> audit. After COMMIT: a notification e-mail (local inbox only).
+ * - Phase 3D.1: with `outbox` (the CLI), the token-free notice is STAGED in that same
+ *   transaction (mail_outbox, migration 0016) and dispatched after COMMIT, so a crash after
+ *   COMMIT leaves a durable job; `notify` (the older after-commit callback) is used only
+ *   without an outbox.
  * - The authorisation is valid only while the adult's epoch still equals its own: any later
  *   reset, status change, grant change, factor change or second authorisation ends it.
  * - It never touches grants, status, the password or the factor: the adult re-enrols
@@ -22,6 +26,7 @@ import { drizzle } from "drizzle-orm/node-postgres";
 import pg from "pg";
 import { assertLocalDatabaseUrl, describeDatabaseUrl, LocalGuardError } from "../../src/server/config/local-guards";
 import * as schema from "../../src/server/db/schema";
+import type { NoticeOutbox, StagedNotice } from "../../src/server/mail/outbox";
 
 export const MAX_AUTHORIZATION_HOURS = 24;
 
@@ -33,8 +38,10 @@ export type AuthorizeInput = {
   execute: boolean;
   confirm?: string;
   hours?: number;
-  /** After-commit notification (the CLI passes the local mailer; tests a recorder). */
+  /** After-commit notification without an outbox (older tests pass a recorder). */
   notify?: (email: string) => Promise<void>;
+  /** Phase 3D.1: stage the notice in the authorisation transaction, dispatch after COMMIT. */
+  outbox?: NoticeOutbox;
 };
 
 export type AuthorizeOutcome =
@@ -67,6 +74,7 @@ export async function authorizeMfaReplacement(input: AuthorizeInput): Promise<Au
   const client = new pg.Client({ connectionString: input.migratorUrl, application_name: "teka-operator" });
   await client.connect();
   let outcome: AuthorizeOutcome;
+  const notice: { staged: StagedNotice | null } = { staged: null };
   try {
     const db = drizzle(client, { schema });
     outcome = await db.transaction(async (tx) => {
@@ -103,6 +111,7 @@ export async function authorizeMfaReplacement(input: AuthorizeInput): Promise<Au
         reason,
         metadata: { hours, sessionsRevoked: revoked.rows.length },
       });
+      if (input.outbox) notice.staged = await input.outbox.stage(tx, { userId: user.id, email, kind: "security_notice", notice: "mfa_replacement_authorized" });
       return {
         status: "authorized",
         userId: user.id,
@@ -115,6 +124,10 @@ export async function authorizeMfaReplacement(input: AuthorizeInput): Promise<Au
     });
   } finally {
     await client.end();
+  }
+  if (outcome.status === "authorized" && input.outbox && notice.staged) {
+    const sent = await input.outbox.dispatch(notice.staged).catch(() => "not_claimed" as const);
+    return { ...outcome, notified: sent === "accepted" };
   }
   if (outcome.status === "authorized" && input.notify) {
     try {

@@ -1,0 +1,11 @@
+{
+  "reviewer": "Codex",
+  "status": "PASS_ACTUAL_RENDERED_DESKTOP_IMAGE_REVIEW",
+  "image": "password-changed-production_1440.png",
+  "template_sha256": "ade1c04349078893000ac6629c8a293f6562aacc6c1cb27bc574f99e542cbdd8",
+  "observations": [
+    "Readable centered narrow card at desktop width with consistent Direction A colors and typography",
+    "French security guidance and neutral support footer readable; no child information, token, address or local disclaimer"
+  ],
+  "limits": "Screenshot of browser-rendered actual HTML, not real email delivery or email-client compatibility"
+}

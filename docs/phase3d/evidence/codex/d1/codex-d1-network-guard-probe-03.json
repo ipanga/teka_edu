@@ -1,0 +1,48 @@
+{
+  "reviewer": "Codex",
+  "node": "v24.22.1",
+  "no_nonlocal_io_possible": true,
+  "cases": {
+    "socket_direct": {
+      "guard_prevented_underlying_nonlocal_io": true,
+      "refused": true,
+      "underlying_calls": 0
+    },
+    "net_createConnection": {
+      "guard_prevented_underlying_nonlocal_io": true,
+      "refused": true,
+      "underlying_calls": 0
+    },
+    "net_connect": {
+      "guard_prevented_underlying_nonlocal_io": true,
+      "refused": true,
+      "underlying_calls": 0
+    },
+    "tls_connect": {
+      "guard_prevented_underlying_nonlocal_io": true,
+      "refused": true,
+      "underlying_calls": 0
+    },
+    "http_request": {
+      "guard_prevented_underlying_nonlocal_io": true,
+      "refused": true,
+      "underlying_calls": 0
+    },
+    "https_request": {
+      "guard_prevented_underlying_nonlocal_io": true,
+      "refused": true,
+      "underlying_calls": 0
+    },
+    "fetch_redirect": {
+      "guard_prevented_underlying_nonlocal_io": true,
+      "refused": true,
+      "underlying_calls": 0
+    }
+  },
+  "positive_local_control": true,
+  "local_redirect_handler_reached": true,
+  "all_pass": true,
+  "source_sha256": "5ce15b28b7e58c54d935a2b28717d8911bb1f14e92b702b5b60ad1f83bc7b55b",
+  "actual_exit_code": 0,
+  "scope": "Independent actual-node guard regression with positive local control; no full D1 gate"
+}

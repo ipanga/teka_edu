@@ -1,0 +1,35 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-28T10:01:12.767485+00:00",
+  "source_count": 412,
+  "source_sha256": "ef2cdd9c5542db4a20b42376deb2253a06f9d4c8b5bbe23239ffc25f09c9eda7",
+  "method": "Execute unchanged native-authored exact byte source snapshot, Docker pinned accepted tooling image, isolated D dependency volume, network none, no env files, no DB/migration/services, no project writes",
+  "checks": [
+    {
+      "check": "typecheck",
+      "exit_code": 0,
+      "summaries": [],
+      "private_log": "codex-offline05-typecheck.private.txt"
+    },
+    {
+      "check": "lint",
+      "exit_code": 0,
+      "summaries": [],
+      "private_log": "codex-offline05-lint.private.txt"
+    },
+    {
+      "check": "build",
+      "exit_code": 0,
+      "summaries": [],
+      "private_log": "codex-offline05-build.private.txt"
+    },
+    {
+      "check": "bundle",
+      "exit_code": 0,
+      "summaries": [],
+      "private_log": "codex-offline05-bundle.private.txt"
+    }
+  ],
+  "all_pass": true,
+  "status": "PASS_OFFLINE_SOURCE_REQUIRES_FINAL_HASH_BINDING"
+}

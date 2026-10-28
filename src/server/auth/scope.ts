@@ -14,10 +14,13 @@
  * - the server-only permit id this request created (rotation / MFA issuance): it is
  *   never taken from a body, a cookie or a header;
  * - the challenge token created by the sign-in hook (sent as a cookie after COMMIT);
- * - mail and other effects to run only AFTER a successful COMMIT.
+ * - mail and other effects to run only AFTER a successful COMMIT;
+ * - Phase 3D.1: the notice outbox of this request, so token-free security notices are STAGED
+ *   in this very transaction (stageNotice) and dispatched after COMMIT.
  */
 import type { Tx } from "../db/client";
 import type { MfaChallengePurpose } from "../db/schema";
+import type { NoticeIntent, NoticeOutbox } from "../mail/outbox";
 
 export type LockedPasswordState = {
   userId: string;
@@ -43,10 +46,26 @@ export type AuthScope = {
   issuedChallenge: { token: string; purpose: MfaChallengePurpose; expiresAt: Date } | null;
   /** Effects (mail) run only after COMMIT; never on rollback. */
   afterCommit: (() => Promise<void>)[];
+  /** Phase 3D.1: where token-free notices of this request are staged (null: none possible). */
+  notices: NoticeOutbox | null;
 };
 
-export function newAuthScope(tx: Tx): AuthScope {
-  return { tx, passwordPath: null, verifiedHashes: [], locked: null, rotation: null, issuePermitId: null, issuedChallenge: null, afterCommit: [] };
+export function newAuthScope(tx: Tx, notices: NoticeOutbox | null = null): AuthScope {
+  return { tx, passwordPath: null, verifiedHashes: [], locked: null, rotation: null, issuePermitId: null, issuedChallenge: null, afterCommit: [], notices };
+}
+
+/**
+ * Phase 3D.1: stages a token-free notice IN this request transaction (a rollback leaves no job
+ * and sends nothing) and dispatches it only after COMMIT. Replaces the former after-commit-only
+ * `mailer.sendSecurityNotice` / `sendPasswordChanged` calls of the auth, account and MFA flows.
+ */
+export async function stageNotice(scope: AuthScope, intent: NoticeIntent): Promise<void> {
+  const outbox = scope.notices;
+  if (!outbox) throw new Error("notice outside an auth request transaction");
+  const staged = await outbox.stage(scope.tx, intent);
+  scope.afterCommit.push(async () => {
+    await outbox.dispatch(staged);
+  });
 }
 
 /**
@@ -69,4 +88,10 @@ export type AuthTestHooks = {
   afterStepUpConsumed?: (where: string) => Promise<void>;
   /** At the end of the request transaction, just before COMMIT. */
   beforeCommit?: (tx: Tx) => Promise<void>;
+  /**
+   * Phase 3D.1: receives each after-commit effect's promise (notice dispatches and the outbox
+   * recovery sweep started after every COMMIT; still never awaited by the response), so the
+   * integration harness can let them settle before a test reads its recording mailer.
+   */
+  afterCommitEffect?: (effect: Promise<void>) => void;
 };

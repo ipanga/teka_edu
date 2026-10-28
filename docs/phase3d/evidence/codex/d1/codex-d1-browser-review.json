@@ -1,0 +1,44 @@
+{
+  "reviewer": "Codex",
+  "status": "PASS_ACTUAL_D1_RELEVANT_MAILPIT_BROWSER_REGRESSION",
+  "source_sha256": "ef2cdd9c5542db4a20b42376deb2253a06f9d4c8b5bbe23239ffc25f09c9eda7",
+  "stats": {
+    "startTime": "2026-10-28T10:55:45.486Z",
+    "duration": 735375.42,
+    "expected": 46,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "specs": [
+    "account.spec.ts",
+    "invitations.spec.ts",
+    "journey.spec.ts",
+    "mfa.spec.ts",
+    "security.spec.ts"
+  ],
+  "privacy_gate_pass": true,
+  "privacy_gate_checks": 47,
+  "registered_values": 1868,
+  "artifact_hits": 0,
+  "report_environment_values_redacted": true,
+  "a11y": [
+    {
+      "file": "invitations-a11y-results.json",
+      "rows": 60,
+      "axe_violations": 0,
+      "overflow_rows": 0,
+      "unnamed_controls": 0
+    },
+    {
+      "file": "mfa-live-a11y-results.json",
+      "rows": 12,
+      "axe_violations": 0,
+      "overflow_rows": 0,
+      "unnamed_controls": 0
+    }
+  ],
+  "a11y_rows": 72,
+  "production_or_Resend_send": false,
+  "limits": "Root ran these five relevant specs; Native separately ran all80 tests. Full final Phase3D browser regression remains required."
+}

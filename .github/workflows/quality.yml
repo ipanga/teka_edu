@@ -18,6 +18,11 @@
 # faults after a real commit through the guarded single interception; axe at four widths with
 # no media; fictional lessons and the fixed learning date on the run's disposable database
 # only). Its results file holds numbers, booleans and axe rule ids only.
+# Phase 3D.1 adds the codex/phase3d* branches and migration 0016 (mail outbox; applied by the
+# existing migration steps). Mail stays on the runner's Mailpit service: no Resend key, Resend
+# SDK override or production credential exists in this workflow, and the new unit suites
+# (templates, configuration, Resend transport over fake clients and a fake fetch, delivery
+# policy) and integration suites (outbox, ledger, notice staging) are picked up automatically.
 name: quality
 
 on:
@@ -27,6 +32,7 @@ on:
       - "codex/phase3a*"
       - "codex/phase3b*"
       - "codex/phase3c*"
+      - "codex/phase3d*"
 
 permissions:
   contents: read
@@ -138,6 +144,10 @@ jobs:
 
       - name: Production build
         run: npm run build
+
+      # Phase 3D.1: no Resend SDK, credential name or server mail module in the client bundle.
+      - name: Mail provider bundle scan (client chunks)
+        run: npm run test:mail-bundle
 
       # Phase 3B.3: the integration-suite counterpart of the test-artifact privacy gate (the
       # Playwright gate runs first inside test:e2e and aborts it on failure).

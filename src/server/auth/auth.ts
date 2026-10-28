@@ -40,7 +40,7 @@ import { LIBRARY_MAX_PASSWORD_LENGTH, LIBRARY_MIN_PASSWORD_LENGTH } from "@/shar
 import { accountUsable, lockAdult, mfaRequired, rereadLockedAdult, type AdultState } from "./adult-lock";
 import type { Mailer } from "./mailer";
 import { nativeRateStorage } from "./rate-storage";
-import type { AuthScope, AuthTestHooks } from "./scope";
+import { stageNotice, type AuthScope, type AuthTestHooks } from "./scope";
 
 export const AUTH_BASE_PATH = "/api/v1/auth";
 /** Header set by the HTTP wrapper; caller-supplied forwarding headers are discarded. */
@@ -410,7 +410,9 @@ export function createAuth(deps: AuthDeps) {
       },
       onPasswordReset: async ({ user }) => {
         await recordAudit(db, { actorType: "adult", actorUserId: user.id, action: "auth.password.reset", outcome: "success", targetType: "adult", targetId: user.id });
-        afterCommit(() => mailer.sendPasswordChanged(user.email));
+        // Phase 3D.1: token-free notice staged in THIS transaction, dispatched after COMMIT.
+        if (!scope) throw new Error("mail outside an auth request transaction");
+        await stageNotice(scope, { userId: user.id, email: user.email, kind: "password_changed" });
       },
     },
     emailVerification: {

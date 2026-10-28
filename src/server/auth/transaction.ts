@@ -17,10 +17,15 @@
  *   COMMIT succeeded; a failed COMMIT rejects, so no cookie, success or mail is emitted.
  * - After-commit effects (mail) run only after COMMIT, never awaited by the response (the
  *   answer's timing does not depend on them) and never able to change it.
+ * - Phase 3D.1: the scope carries this request's notice outbox; token-free notices are staged
+ *   in the transaction (a row that commits or rolls back with it) and their after-commit
+ *   effect only dispatches the committed job. After every COMMIT (with or without a notice)
+ *   the outbox's throttled, bounded recovery sweep is started the same way (never on rollback).
  * No code inside the transaction may use the pool (closures receive the transaction only);
  * tests run every route family with a pool of max 1 connection.
  */
 import type { Db, Tx } from "../db/client";
+import { createNoticeOutbox } from "../mail/outbox";
 import { createAuth, type TekaAuth } from "./auth";
 import type { Mailer } from "./mailer";
 import { newAuthScope, type AuthScope, type AuthTestHooks } from "./scope";
@@ -52,9 +57,10 @@ export async function runAuthTransaction<T>(base: AuthBase, fn: (t: AuthTx) => P
   let scope: AuthScope | null = null;
   let completed = false;
   let out: T;
+  const notices = createNoticeOutbox({ db: base.db, mailer: base.mailer, secret: base.secret, appOrigin: base.appOrigin });
   try {
     out = await base.db.transaction(async (tx) => {
-      scope = newAuthScope(tx);
+      scope = newAuthScope(tx, notices);
       const auth = createAuth({ db: tx, mailer: base.mailer, appOrigin: base.appOrigin, secret: base.secret, secureCookies: base.secureCookies, scope, testHooks: base.testHooks });
       const value = await fn({ tx, auth, scope });
       // Test-only: lets a real-PG test make COMMIT itself fail (a deferred constraint).
@@ -69,7 +75,16 @@ export async function runAuthTransaction<T>(base: AuthBase, fn: (t: AuthTx) => P
   // COMMITTED.
   const jobs = (scope as AuthScope | null)?.afterCommit ?? [];
   for (const job of jobs) {
-    void job().catch(() => console.error("[auth] after-commit effect failed"));
+    const effect = job().catch(() => console.error("[auth] after-commit effect failed"));
+    base.testHooks?.afterCommitEffect?.(effect);
   }
+  // Phase 3D.1 recovery: EVERY committed auth request, with or without a notice of its own, offers
+  // the outbox's bounded, throttled sweep (at most once a minute per process) a chance to recover
+  // orphaned or capacity-deferred notices. Never awaited by the response, no connection held.
+  const recovery = notices.sweep().then(
+    () => undefined,
+    () => console.error("[auth] after-commit effect failed"),
+  );
+  base.testHooks?.afterCommitEffect?.(recovery);
   return out;
 }

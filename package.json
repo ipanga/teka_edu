@@ -20,6 +20,7 @@
     "test:e2e": "tsx scripts/e2e/run.ts",
     "test:privacy-gate": "tsx scripts/e2e/privacy-gate.ts",
     "test:privacy-gate:integration": "tsx scripts/test/integration-privacy-gate.ts",
+    "test:mail-bundle": "tsx scripts/test/mail-bundle-scan.ts",
     "db:bootstrap": "tsx scripts/db/bootstrap.ts",
     "db:migrate": "tsx scripts/db/migrate.ts",
     "db:curriculum": "tsx scripts/curriculum/import.ts",
@@ -40,6 +41,7 @@
     "pg": "8.23.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "resend": "6.35.0",
     "uqr": "0.1.3",
     "zod": "4.6.7"
   },

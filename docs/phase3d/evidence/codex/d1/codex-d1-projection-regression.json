@@ -1,0 +1,23 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-28T09:03:47.357579+00:00",
+  "status": "PASS_D_PROJECTION_EXACT_ACCEPTED_C_METADATA",
+  "accepted_C_projection": {
+    "revision_count": 1,
+    "all_sealed": true,
+    "all_hashes_verify": true,
+    "source_manifest_sha256": "6137ecf47a6c37b59c146f61fd4b998484b607496fbf148a39ecd8986bea34e3",
+    "projection_sha256": "c610003504dea10fdee4b36109c9e61e20fc7dea1ca6d523e50c5471955b5d1d",
+    "source_git_witness": "afa3cdbe74d73d2611c92bf2096393f837170354"
+  },
+  "isolated_D_projection": {
+    "revision_count": 1,
+    "all_sealed": true,
+    "all_hashes_verify": true,
+    "source_manifest_sha256": "6137ecf47a6c37b59c146f61fd4b998484b607496fbf148a39ecd8986bea34e3",
+    "projection_sha256": "c610003504dea10fdee4b36109c9e61e20fc7dea1ca6d523e50c5471955b5d1d",
+    "source_git_witness": "afa3cdbe74d73d2611c92bf2096393f837170354"
+  },
+  "exact_equal": true,
+  "method": "Read-only sealed projection checksum recomputation/source-manifest/witness comparison; no rows changed and no private child data queried"
+}

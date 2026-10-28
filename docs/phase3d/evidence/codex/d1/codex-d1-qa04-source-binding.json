@@ -1,0 +1,13 @@
+{
+  "reviewer": "Codex",
+  "status": "TEST_ORDER_FIX_ACCEPTED_SOURCE_REQUIRES_FULL_PG_REVERIFY",
+  "actual_native_exit": 0,
+  "source_count": 412,
+  "source_sha256": "ef2cdd9c5542db4a20b42376deb2253a06f9d4c8b5bbe23239ffc25f09c9eda7",
+  "changed_since_f521": [
+    "tests/integration/mail-outbox.test.ts"
+  ],
+  "runtime_and_unit_source_graph_unchanged": true,
+  "unit529_result_reused_from_f521": "codex-offline-d1-selftested.json, all unit/product inputs byte-identical",
+  "frozen_applied_SQL_snapshot_exact": true
+}

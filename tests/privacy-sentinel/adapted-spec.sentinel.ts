@@ -10,7 +10,7 @@ import { mkdirSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { cookieJar } from "../integration/helpers/auth-harness";
-import { registerPrivate, registerResponseSecrets } from "../integration/helpers/secrets";
+import { registerLink, registerMailRecipient, registerPrivate, registerResponseSecrets } from "../integration/helpers/secrets";
 
 const S = process.env.TEKA_PRIVACY_SENTINEL ?? "";
 const NOTE = process.env.TEKA_PRIVACY_PRIVATE_NOTE ?? "";
@@ -99,6 +99,17 @@ describe("adapted-spec assertion styles on registered harness values (expected f
     registerPrivate(NAME);
     registerPrivate(NOTE);
     expect({ preferredName: NAME, note: NOTE }).toEqual({ preferredName: "never" });
+  });
+
+  // Phase 3D.1: a mail capture (recipient address, one-time reset link, provider error text
+  // embedding the recipient) registered through the SHARED mail helpers of the recording
+  // mailer / capture transports, then printed by a failed equality.
+  it("mail capture equality prints the recipient, the one-time link and a vendor text embedding the recipient", () => {
+    const to = `${S}m@exemple.test`;
+    const url = `http://localhost:3000/api/v1/auth/reset-password/${S}t?callbackURL=%2Fmot-de-passe`;
+    registerMailRecipient(to);
+    registerLink(url);
+    expect({ to, url, vendor: `The ${to} recipient is not allowed` }).toEqual({ to: "never" });
   });
 });
 

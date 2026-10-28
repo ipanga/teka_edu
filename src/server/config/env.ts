@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { assertLocalMailSelection } from "../mail/config";
 import { assertAppOrigin, assertLocalDatabaseUrl, assertLocalSmtp } from "./local-guards";
 
 /**
@@ -7,6 +8,10 @@ import { assertAppOrigin, assertLocalDatabaseUrl, assertLocalSmtp } from "./loca
  *
  * Phase 3A accepts only local environments. A `production` value is refused: no
  * production configuration is authorised in this phase.
+ * Phase 3D.1: still local-only. Mail goes to Mailpit; MAIL_PROVIDER may be absent or
+ * "mailpit"; a Resend key, a Resend SDK override (RESEND_BASE_URL, RESEND_USER_AGENT,
+ * RESEND_DEBUG) or MAIL_REPLY_TO is refused (src/server/mail/config.ts). The production mail
+ * checklist (validateProductionMailConfig) is pure and is not called here.
  */
 const schema = z.object({
   TEKA_ENV: z.enum(["local", "test", "ci"]),
@@ -48,6 +53,7 @@ export function getEnv(): AppEnv {
   const appUrl = assertAppOrigin(e.APP_ORIGIN, e.TEKA_ENV);
   assertLocalDatabaseUrl(e.DATABASE_URL);
   assertLocalSmtp(e.SMTP_HOST, e.SMTP_PORT);
+  assertLocalMailSelection(process.env);
   cached = {
     tekaEnv: e.TEKA_ENV,
     appOrigin: appUrl.origin,

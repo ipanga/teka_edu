@@ -18,6 +18,8 @@
  * Phase 3C.2: 0011/0012, the seven global publication-contract tables (runtime SELECT
  * only), the disposable-only test clock and the three private learning tables (FORCE RLS;
  * invariants in learning-*.test.ts).
+ * Phase 3D.1: 0016 and the mail_outbox table (token-free outbox + metadata ledger; its
+ * invariants, privileges and behaviour are in mail-outbox.test.ts).
  * Every Phase 3A assertion is kept.
  */
 import { sql } from "drizzle-orm";
@@ -70,10 +72,10 @@ describe("migrations", () => {
     const applied = await owner.query<{ n: number }>("select count(*)::int as n from drizzle.__drizzle_migrations");
     // 0000-0002 (Phase 3A), 0003-0004 (3B.1), 0005-0006 (3B.2), 0007-0008 (3B.3), 0009-0010 (3C.1 curriculum
     // projection), 0011-0012 (3C.2 publication contracts, learning sessions, day bindings, events),
-    // 0013-0015 (3C.3 observations; C3-R41 reference guards).
-    expect(applied.rows[0]!.n).toBe(16);
+    // 0013-0015 (3C.3 observations; C3-R41 reference guards), 0016 (3D.1 mail outbox / ledger).
+    expect(applied.rows[0]!.n).toBe(17);
     const again = await runMigrations(t.migratorUrl);
-    expect(again).toEqual({ applied: 0, total: 16 });
+    expect(again).toEqual({ applied: 0, total: 17 });
     const tables = await owner.query<{ tablename: string; tableowner: string }>("select tablename, tableowner from pg_tables where schemaname = 'public' order by 1");
     expect(tables.rows.map((r) => r.tablename).sort()).toEqual([
       "academic_year",
@@ -113,6 +115,7 @@ describe("migrations", () => {
       "lesson_revision",
       "lesson_slot",
       "lesson_slot_tag",
+      "mail_outbox",
       "monthly_package",
       "observation",
       "owner_decision",

@@ -16,6 +16,12 @@
  *
  * E-mail: a RECORDING mailer is used here so tests can read links deterministically.
  * It is labelled as such; the E2E suite uses the real local Mailpit inbox.
+ *
+ * Phase 3D.1: token-free notices are staged in the outbox inside the request transaction and
+ * dispatched after COMMIT (claim -> the recording mailer's method -> release). `call` waits
+ * for those after-commit effects (labelled test hook afterCommitEffect; the web application
+ * still never awaits them) before returning, so a test reads the recording mailer exactly as
+ * before. Recipients are registered as PRIVATE values before anything is recorded.
  */
 import { accountHandlers } from "@/server/account/routes";
 import { createAuth, type TekaAuth } from "@/server/auth/auth";
@@ -26,7 +32,7 @@ import type { AuthBase } from "@/server/auth/transaction";
 import type { Db } from "@/server/db/client";
 import { problem } from "@/server/http/problem";
 import { mfaHandlers } from "@/server/mfa/routes";
-import { registerLink, registerResponseSecrets, registerSetCookies } from "./secrets";
+import { registerLink, registerMailRecipient, registerResponseSecrets, registerSetCookies } from "./secrets";
 import { requireEnv, type TestDb } from "./test-db";
 
 export const ORIGIN = "http://localhost:3000";
@@ -41,25 +47,30 @@ export function recordingMailer(): Mailer & { sent: SentMail[]; last(kind: SentM
       return [...sent].reverse().find((m) => m.kind === kind && m.to === to);
     },
     sendVerification: (to, url) => {
+      registerMailRecipient(to);
       registerLink(url);
       sent.push({ kind: "verification", to, url });
       return Promise.resolve();
     },
     sendPasswordReset: (to, url) => {
+      registerMailRecipient(to);
       registerLink(url);
       sent.push({ kind: "reset", to, url });
       return Promise.resolve();
     },
     sendPasswordChanged: (to) => {
+      registerMailRecipient(to);
       sent.push({ kind: "changed", to });
       return Promise.resolve();
     },
     sendInvitation: (to, url) => {
+      registerMailRecipient(to);
       registerLink(url);
       sent.push({ kind: "invitation", to, url });
       return Promise.resolve();
     },
     sendSecurityNotice: (to, notice) => {
+      registerMailRecipient(to);
       sent.push({ kind: "notice", to, notice });
       return Promise.resolve();
     },
@@ -80,12 +91,26 @@ export function createHarness(t: TestDb, opts: { db?: Db; testHooks?: AuthTestHo
   const mailer = recordingMailer();
   const db = opts.db ?? t.handle.db;
   const secret = requireEnv("BETTER_AUTH_SECRET");
-  const base: AuthBase = { db, mailer, appOrigin: ORIGIN, secret, secureCookies: false, testHooks: opts.testHooks };
+  const effects = new Set<Promise<void>>();
+  const testHooks: AuthTestHooks = {
+    ...opts.testHooks,
+    afterCommitEffect: (effect) => {
+      const tracked = effect.finally(() => effects.delete(tracked));
+      effects.add(tracked);
+      opts.testHooks?.afterCommitEffect?.(effect);
+    },
+  };
+  const base: AuthBase = { db, mailer, appOrigin: ORIGIN, secret, secureCookies: false, testHooks };
   const auth = createAuth({ db, mailer, appOrigin: ORIGIN, secret, secureCookies: false, scope: null });
   const mfa = mfaHandlers(base);
   const account = accountHandlers({ base, auth });
-  // Every response is registered (cookies, secret JSON fields) BEFORE a test sees it.
-  const call: Harness["call"] = async (method, path, o = {}) => registerResponseSecrets(await dispatch(method, path, o));
+  // Every response is registered (cookies, secret JSON fields) BEFORE a test sees it, and the
+  // request's after-commit effects (notice dispatch) have settled.
+  const call: Harness["call"] = async (method, path, o = {}) => {
+    const res = await dispatch(method, path, o);
+    while (effects.size) await Promise.all([...effects]);
+    return registerResponseSecrets(res);
+  };
   const dispatch: Harness["call"] = async (method, path, o = {}) => {
     const headers = new Headers(o.headers ?? {});
     if (method !== "GET" && !headers.has("origin") && !("origin" in (o.headers ?? {}))) headers.set("origin", ORIGIN);

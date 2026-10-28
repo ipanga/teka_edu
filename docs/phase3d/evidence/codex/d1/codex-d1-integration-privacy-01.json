@@ -1,0 +1,10 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-28T10:09:38.867705+00:00",
+  "label": "codex-d1-integration-privacy-01",
+  "exit_code": 0,
+  "receipt": "codex-d1-integration-privacy-01.txt",
+  "test_summaries": [],
+  "private_stdout_not_printed": true,
+  "source_not_written_by_reviewer": true
+}
