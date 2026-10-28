@@ -14,6 +14,10 @@
 # Phase 3C.2 adds the PostgreSQL error-log privacy settings before any test runs; the
 # learning integration suites (sessions, day bindings, events, fictional fixtures on
 # disposable databases only) are picked up by the integration project.
+# Phase 3C.4 adds the learning E2E spec (Today, Calendar, guide, session, Progress; real-backend
+# faults after a real commit through the guarded single interception; axe at four widths with
+# no media; fictional lessons and the fixed learning date on the run's disposable database
+# only). Its results file holds numbers, booleans and axe rule ids only.
 name: quality
 
 on:
@@ -143,7 +147,7 @@ jobs:
       - name: End-to-end tests (real Next server, PostgreSQL, Mailpit, Chromium)
         run: |
           npx playwright install --with-deps chromium
-          npm run test:e2e -- tests/e2e/journey.spec.ts tests/e2e/security.spec.ts tests/e2e/feedback-states.spec.ts tests/e2e/children.spec.ts tests/e2e/invitations.spec.ts tests/e2e/account.spec.ts tests/e2e/mfa.spec.ts tests/e2e/account-a11y.spec.ts
+          npm run test:e2e -- tests/e2e/journey.spec.ts tests/e2e/security.spec.ts tests/e2e/feedback-states.spec.ts tests/e2e/children.spec.ts tests/e2e/invitations.spec.ts tests/e2e/account.spec.ts tests/e2e/mfa.spec.ts tests/e2e/account-a11y.spec.ts tests/e2e/learning.spec.ts
 
       - name: Keep test result summaries
         if: always()

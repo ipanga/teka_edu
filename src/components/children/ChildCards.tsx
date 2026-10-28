@@ -62,12 +62,18 @@ export function ChildCards({ cards, canManage, householdId }: { cards: ChildCard
                 </>
               ) : null}
             </dl>
-            <p className="small muted">
-              <Icon name="info" /> Aucune séance enregistrée pour l’instant.
-            </p>
             <div className="row">
               <Link className="btn btn-secondary" href={familyHref(`/app/enfants/${c.id}`, householdId)}>
                 Voir le profil<span className="sr-only"> de {c.name}</span>
+              </Link>
+              {c.archivedLabel ? null : (
+                <Link className="btn btn-quiet" href={familyHref(`/app/aujourdhui?enfant=${c.id}`, householdId)}>
+                  <Icon name="sun" />
+                  Séance du jour<span className="sr-only"> de {c.name}</span>
+                </Link>
+              )}
+              <Link className="btn btn-quiet" href={familyHref(`/app/enfants/${c.id}/progression`, householdId)}>
+                Progression<span className="sr-only"> de {c.name}</span>
               </Link>
               {canManage ? (
                 <Link className="btn btn-quiet" href={familyHref(`/app/enfants/${c.id}/modifier`, householdId)}>

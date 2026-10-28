@@ -1,6 +1,8 @@
 # Batch 3C.3 — observations, corrections and the C3-R41 reference guards (current batch note)
 
-> Claude Code CLI. Latest task `phase3c-batch3-fix-03` (2026-10-27), after `phase3c-batch3-resume-02`. Batch 3C.3 is **implemented and corrected, NOT staged, NOT committed and NOT pushed**; it awaits Root's review of the corrections. Migrations 0013–0015 are **applied** to canonical C `teka_dev` and to Root's fixture database and are frozen (forward-only; any later SQL change is a new migration). C2 is committed locally as `2f31ff61` (not pushed). No phase or batch PASS and no owner acceptance is claimed. Private evidence: `/private/tmp/teka-phase3c-audit/` (receipts `phase3c-batch3-resume-02-result.json`, `phase3c-batch3-fix-03-result.json`).
+> **Current status (updated in 3C.4, 2026-10-27):** after Root's final C3 gate (`codex-c3-final-gate.json`, technical PASS, no owner acceptance) and index review, batch 3C.3 was **committed locally** as `4081d54c7636db868e86577f72a65af0f5e61c1f` « Implement immutable observations and private reference guards » (tree `1ba6f0eb`, parent `2f31ff61`), **not pushed**. The rest of this note keeps the wording of its time.
+>
+> Claude Code CLI. Latest task `phase3c-batch3-fix-03` (2026-10-27), after `phase3c-batch3-resume-02`. Batch 3C.3 was at that time **implemented and corrected, NOT staged, NOT committed and NOT pushed**, awaiting Root's review of the corrections. Migrations 0013–0015 are **applied** to canonical C `teka_dev` and to Root's fixture database and are frozen (forward-only; any later SQL change is a new migration). C2 is committed locally as `2f31ff61` (not pushed). No phase or batch PASS and no owner acceptance is claimed. Private evidence: `/private/tmp/teka-phase3c-audit/` (receipts `phase3c-batch3-resume-02-result.json`, `phase3c-batch3-fix-03-result.json`).
 
 ## What was built
 

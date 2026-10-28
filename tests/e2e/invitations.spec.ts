@@ -261,9 +261,9 @@ test("owner manages access per child (read vs read+record, effective on the care
   await expect(o.page.getByRole("status").filter({ hasText: `Accès de ${one.email} mis à jour` })).toBeVisible();
   const noeAsOne = await one.page.request.get(`/api/v1/children/${noe}`);
   expect([noeAsOne.status(), ((await noeAsOne.json()) as { access: string }).access]).toEqual([200, "record"]);
-  // Honest UI for "record": no learning write exists yet.
+  // Honest UI for "record" (Phase 3C.4: learning writes exist; the server checks each one).
   await one.page.goto(`/app/enfants/${noe}`);
-  await expect(one.page.getByText("L’enregistrement des séances et des observations arrivera")).toBeVisible();
+  await expect(one.page.getByText("Vous pouvez enregistrer ses séances et ses observations")).toBeVisible();
 
   // Version conflict: a second owner tab still holds the old version.
   const tab2 = await o.context.newPage();

@@ -135,12 +135,25 @@ export default async function ChildProfilePage({
             <p className="muted">Aucune inscription précédente. Un changement de niveau gardera ici l’inscription close.</p>
           )}
         </section>
-        <section className="empty" aria-labelledby="sessions-h">
-          <span className="empty-icon">
-            <Icon name="sprout" />
-          </span>
-          <h2 id="sessions-h">Aucune séance enregistrée pour l’instant</h2>
-          <p>Les séances du jour et le suivi de {child.preferredName} arrivent dans une prochaine version de Teka Edu. Aucun progrès n’est affiché avant.</p>
+        <section className="card stack" aria-labelledby="sessions-h">
+          <h2 id="sessions-h">Séances et suivi</h2>
+          <p className="muted">
+            La séance du jour, le calendrier de son niveau et la progression de {child.preferredName} : séances, activités faites et observations datées, avec leur historique complet.
+          </p>
+          <div className="row">
+            <Link className="btn btn-primary" href={familyHref(`/app/aujourdhui?enfant=${child.id}`, hid)}>
+              <Icon name="sun" />
+              Aujourd’hui
+            </Link>
+            <Link className="btn btn-secondary" href={familyHref(`/app/enfants/${child.id}/progression`, hid)}>
+              <Icon name="sprout" />
+              Progression
+            </Link>
+            <Link className="btn btn-secondary" href={familyHref(`/app/calendrier?enfant=${child.id}`, hid)}>
+              <Icon name="calendar" />
+              Calendrier
+            </Link>
+          </div>
         </section>
         {owner ? (
           !child.archivedAt ? (
@@ -157,8 +170,8 @@ export default async function ChildProfilePage({
               Ce profil vous a été confié en {child.access === "record" ? "lecture et enregistrement" : "lecture seule"}. Seul le propriétaire du
               foyer peut le modifier, changer son niveau ou l’archiver.
               {child.access === "record"
-                ? " L’enregistrement des séances et des observations arrivera avec les séances du jour, dans une prochaine version : pour l’instant, vous pouvez consulter ce profil."
-                : null}
+                ? " Vous pouvez enregistrer ses séances et ses observations ; le serveur vérifie votre accès à chaque enregistrement."
+                : " Vous voyez ses séances et sa progression, sans pouvoir rien enregistrer."}
             </p>
           </Notice>
         )}

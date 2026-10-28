@@ -357,8 +357,28 @@ describe("private learning values of any characters (C2-PRIVATE-UNICODE-TRUNCATI
 
   it("private forms stay bounded per value (no fragment expansion)", () => {
     const { frNote } = fictional();
-    expect(valueForms(frNote).length).toBeLessThanOrEqual(18);
+    // Phase 3C.4: two bases (raw and Playwright-whitespace-normalised) x seven escapings x three GitHub variants at most.
+    expect(valueForms(frNote).length).toBeLessThanOrEqual(42);
     expect(valueForms(frNote).every((f) => f.length >= frNote.length)).toBe(true);
+  });
+
+  it("Phase 3C.4: the forms Playwright prints are redacted: a whitespace-normalised received text (LF and U+202F -> space) and a locator-quoted text ('\\'' escaped)", () => {
+    const { frNote } = fictional();
+    const values = withPrivate([], [frNote]);
+    const normalised = frNote.replace(/\s+/g, " ");
+    const received = `Error: expect(locator).toHaveText(expected) failed\nExpected: "aucune note"\nReceived: "${normalised}"`;
+    const line = frNote.split("\n")[0]!;
+    const quoted = JSON.stringify(line).slice(1, -1).replace(/'/g, "\\'");
+    const locator = `waiting for getByText('${quoted}', { exact: true }).nth(3)`;
+    // Controls: the former forms did not include these representations.
+    expect(received.includes(frNote)).toBe(false);
+    expect(locator.includes(line)).toBe(false);
+    for (const text of [received, locator]) {
+      const out = redactOutput(values, text);
+      expect(out).toContain("[secret]");
+      expect(out.includes(frNote.slice(4, 16))).toBe(false);
+      expect(out.includes("hésite")).toBe(false);
+    }
   });
 
   it("selects private learning fields and record ids, never public content ids", () => {

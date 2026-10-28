@@ -217,18 +217,31 @@ function loupeEscaped(s: string): string {
   return out;
 }
 const jsonEscaped = (s: string) => JSON.stringify(s).slice(1, -1);
+/**
+ * Phase 3C.4 (learning Playwright gate): Playwright prints a text expectation's received value
+ * WHITESPACE-NORMALISED (its normalizeWhiteSpace: zero-width spaces removed, trimmed, every
+ * whitespace run, LF and the French narrow no-break space U+202F included, collapsed to one
+ * space), and a locator's text the way its locator generator quotes it (JSON escaping, `\"`
+ * back to `"`, then `'` -> `\'`). Both are whole forms of a value too.
+ */
+const normalizedWhitespace = (s: string) => s.replace(/\u200b/g, "").trim().replace(/\s+/g, " ");
+const locatorQuoted = (s: string) => jsonEscaped(s).replace(/\\"/g, '"').replace(/'/g, "\\'");
 const formsCache = new Map<string, readonly string[]>();
 
 export function valueForms(value: string): readonly string[] {
   const cached = formsCache.get(value);
   if (cached) return cached;
-  const bases = [value];
-  try {
-    bases.push(encodeURIComponent(value));
-  } catch {
-    /* lone surrogate: raw forms only */
+  const bases: string[] = [];
+  const normalized = normalizedWhitespace(value);
+  for (const v of normalized && normalized !== value ? [value, normalized] : [value]) {
+    bases.push(v);
+    try {
+      bases.push(encodeURIComponent(v));
+    } catch {
+      /* lone surrogate: raw forms only */
+    }
+    bases.push(jsonEscaped(v), loupeEscaped(v), v.replace(/["\\]/g, "\\$&"), jsonEscaped(loupeEscaped(v)), locatorQuoted(v));
   }
-  bases.push(jsonEscaped(value), loupeEscaped(value), value.replace(/["\\]/g, "\\$&"), jsonEscaped(loupeEscaped(value)));
   const forms = new Set<string>();
   for (const b of bases) for (const f of [b, ghData(b), ghProperty(b)]) forms.add(f);
   const out = [...forms];

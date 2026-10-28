@@ -1,6 +1,8 @@
 # Batch 3C.1 — curriculum projection, calendar, competency references (handoff note)
 
-> Claude Code CLI, task `phase3c-batch1-01`, 2026-10-27. Self-verified, **not committed**, awaiting Codex's independent batch review. No phase or batch PASS is claimed here. Private evidence: `/private/tmp/teka-phase3c-audit/phase3c-batch1-01-result.json`.
+> **Current status (updated in 3C.4, 2026-10-27):** after Codex's independent review, batch 3C.1 (with its fix-02 correction below) was **committed locally** as `8108b1f76c2c038b25efdda427e9664452bd6772` « Integrate versioned curriculum and academic calendar », **not pushed**; migrations 0009–0010 are applied and frozen. The historical notes below keep the wording of their time. No phase PASS and no owner acceptance.
+>
+> Claude Code CLI, task `phase3c-batch1-01`, 2026-10-27. Self-verified, **not committed** at that time, awaiting Codex's independent batch review. No phase or batch PASS is claimed here. Private evidence: `/private/tmp/teka-phase3c-audit/phase3c-batch1-01-result.json`.
 
 ## What was built
 
@@ -39,7 +41,7 @@ Applied to [`IMPLEMENTATION_PLAN.md`](IMPLEMENTATION_PLAN.md) and [`LEARNING_CON
 
 ## Correction fix-02 — C1-TEST-BUILD-OVERRIDE (Codex P2, local importer/test boundary)
 
-> Task `phase3c-batch1-fix-02`; receipt `/private/tmp/teka-phase3c-audit/phase3c-batch1-fix-02-result.json`. Not committed; awaiting Codex review.
+> Task `phase3c-batch1-fix-02`; receipt `/private/tmp/teka-phase3c-audit/phase3c-batch1-fix-02-result.json`. (At that time not committed; since reviewed and included in commit `8108b1f7`.)
 
 - **Finding:** `importCurriculum(url, { built })` and the exported `insertUnsealedRevision` accepted a caller-built projection on any local database, so a forged, internally consistent build could be sealed on a fresh canonical `teka_dev`/`teka_ci` under the real source hashes and witness. Runtime has no curriculum write; no remote exploit.
 - **Correction (`scripts/curriculum/import-lib.ts` only):** a `built` override is refused (`LocalGuardError`, `assertDisposableDatabaseName` on the validated URL) **before any connection** unless the database is `teka_test_*`/`teka_e2e_*`, and re-checked against `current_database()` once connected; the insertion is private; the only exported hook, `testOnlyInsertUnsealedRevision`, checks `current_database()` with the same guard before any INSERT. The canonical import (pinned files, no override) is unchanged. No migration, schema, role, source field, hash, count or SQL invariant changed.

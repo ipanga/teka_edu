@@ -62,6 +62,28 @@ const MESSAGES: Partial<Record<ProblemCode, string>> = {
     "Le remplacement de la vérification en deux étapes de ce compte doit d’abord être autorisé par l’équipe Teka, après vérification de votre identité.",
   staff_functions_unavailable: "Les fonctions d’administration ne sont pas encore disponibles.",
   unknown_outcome: "La réponse n’a pas pu être confirmée : l’opération a peut-être abouti.",
+  // Phase 3C.4: sessions and observations (the server decides every one of them).
+  lesson_not_available: "Cette leçon n’est pas disponible : elle est encore en préparation ou n’est plus publiée. Rien n’a été enregistré.",
+  day_already_bound: "Une séance est déjà liée à ce jour pour cet enfant : une seule séance par jour. Ouvrez la séance existante.",
+  actual_date_out_of_window: "Cette date ne peut pas être enregistrée : choisissez un jour récent (14 jours au plus), pas dans le futur.",
+  activity_slot_conflict: "Cette activité est déjà enregistrée autrement (autre jour ou autre adulte). Rien n’a été modifié : rechargez la séance.",
+  session_closed: "Cette séance est déjà terminée. Rechargez la page pour voir son état actuel.",
+  activity_index: "Cette activité n’existe pas dans la leçon de cette séance.",
+  activity_not_optional: "Seul un bloc facultatif peut être passé.",
+  minutes_range: "Indiquez une durée entre 1 et 180 minutes, ou laissez le champ vide.",
+  catch_up_invalid: "Ce rattrapage n’est pas possible pour cette séance.",
+  catch_up_already_used: "Un rattrapage a déjà été fait ce jour-là.",
+  enrollment_closed: "L’inscription de cette séance est close (changement de niveau) : son historique reste consultable.",
+  all_not_observed: "Choisissez au moins une dimension observée.",
+  language_objective_needs_french_answer: "Objectif de langage : « Démontré » demande une réponse en français (mots ou phrase).",
+  context_limited_needs_authentic_setting: "« Démontré » n’est possible ici qu’en cadre authentique (objectif lié au contexte).",
+  observed_on_in_future: "La date d’observation ne peut pas être dans le futur.",
+  observed_on_out_of_window: "Une observation s’enregistre au plus 14 jours après le jour observé.",
+  competency_not_available: "Cette compétence n’est pas celle du niveau actuel de l’enfant.",
+  observation_session_invalid: "Cette séance ne correspond pas à cette observation.",
+  correction_other_child: "L’observation à corriger est introuvable pour cet enfant.",
+  correction_other_competency: "Une correction garde la compétence de l’observation corrigée.",
+  correction_target_already_superseded: "Cette observation a déjà été corrigée, par vous ou par un autre adulte. Rien n’a été écrasé : rechargez l’historique.",
 };
 
 /** Answer lost or unreadable after a request that may have changed something. */

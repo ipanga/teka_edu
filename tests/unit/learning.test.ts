@@ -110,13 +110,37 @@ describe("privacy mapping of the ACTUAL learning response shapes (R10)", () => {
   };
   const started: SessionStarted = { sessionId: ids.session, childId: ids.child, status: "in_progress", version: 1, plannedLesson: { level: "PS", date: "2026-10-21" }, startedOn: "2026-10-23", usedInsteadOf: "2026-10-23", contentOrigin: "fictional_fixture" };
   const event: EventRecorded = { eventId: ids.event, sessionId: ids.session, kind: "activity_done", actualDate: "2026-10-23", ingestedAt: "2026-10-27T10:00:00.000Z", sessionStatus: "in_progress", version: 2 };
-  const summary = { sessionId: ids.session, enrollmentId: ids.enrollment, level: "PS" as const, plannedDate: "2026-10-21", startedOn: "2026-10-23", usedInsteadOf: null, status: "paused" as const, version: 3, contentOrigin: "fictional_fixture" as const, actualDates: ["2026-10-23"], done: [1], skipped: [], closedOn: null, selfReportedMinutes: null, ingestedFrom: null, ingestedTo: null };
-  const list: SessionList = { childId: ids.child, sessions: [summary] };
+  const summary = {
+    sessionId: ids.session,
+    enrollmentId: ids.enrollment,
+    level: "PS" as const,
+    plannedDate: "2026-10-21",
+    startedOn: "2026-10-23",
+    usedInsteadOf: null,
+    status: "paused" as const,
+    version: 3,
+    contentOrigin: "fictional_fixture" as const,
+    actualDates: ["2026-10-23"],
+    done: [1],
+    skipped: [],
+    closedOn: null,
+    selfReportedMinutes: null,
+    activityCount: 4,
+    lessonTitle: "[FICTIF] Leçon",
+    lessonRevisionId: ids.lesson,
+    ingestedFrom: null,
+    ingestedTo: null,
+  };
+  // Phase 3C.4 (R68): the keyset cursor of the session history is private (it carries an id).
+  const cursor = "WyIyMDI2LTEwLTIzIiwiMjAyNi0xMC0yN1QxMDowMDowMC4xMjM0NTZaIiwiNWU1ZTVlNWUiXQ";
+  const list: SessionList = { childId: ids.child, sessions: [summary], nextCursor: cursor, totalRecords: 51 };
   const detail: SessionDetail = {
     ...summary,
     childId: ids.child,
     lesson: { lessonRevisionId: ids.lesson, level: "PS", date: "2026-10-21", contentSha256: "a".repeat(64), contentOrigin: "fictional_fixture", fixtureNotice: "x", content: {} },
     events: [{ eventId: ids.event, kind: "activity_done", activityIndex: 1, actualDate: "2026-10-23", ingestedAt: "2026-10-27T10:00:00.000Z", catchUp: { lessonRevisionId: ids.lesson, plannedLesson: { level: "PS", date: "2026-10-13" }, activityIndex: 2 } }],
+    // Phase 3C.4: the pinned catch-up source revision (public content, no private field).
+    catchUpSources: [{ lessonRevisionId: ids.lesson, level: "PS", date: "2026-10-13", contentSha256: "b".repeat(64), contentOrigin: "fictional_fixture", fixtureNotice: "x", content: {} }],
   };
   const today: TodayView = {
     childId: ids.child,
@@ -132,12 +156,12 @@ describe("privacy mapping of the ACTUAL learning response shapes (R10)", () => {
     catchUp: [],
     openSessions: [{ sessionId: ids.other, plannedDate: "2026-10-21", status: "paused" }],
   };
-  const calendar: CalendarView = { childId: ids.child, level: "PS", month: "2026-10", timeZone: "Africa/Kinshasa", days: [{ date: "2026-10-23", calendar: "eligible", availability: "available", contentOrigin: "fictional_fixture", binding: { sessionId: ids.session, status: "in_progress", startDay: true } }] };
+  const calendar: CalendarView = { childId: ids.child, level: "PS", month: "2026-10", timeZone: "Africa/Kinshasa", days: [{ date: "2026-10-23", calendar: "eligible", legalHoliday: null, schoolBreak: null, availability: "available", contentOrigin: "fictional_fixture", binding: { sessionId: ids.session, status: "in_progress", startDay: true } }] };
 
   it.each([
     ["session started", started, [ids.session, ids.child]],
     ["event recorded", event, [ids.event, ids.session]],
-    ["session list", list, [ids.child, ids.session, ids.enrollment]],
+    ["session list", list, [ids.child, ids.session, ids.enrollment, cursor]],
     ["session detail", detail, [ids.session, ids.enrollment, ids.child, ids.event]],
     ["today", today, [ids.child, ids.enrollment, ids.session, ids.other]],
     ["calendar", calendar, [ids.child, ids.session]],

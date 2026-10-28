@@ -37,3 +37,24 @@ export function dayRange(url: URL, requestId: string): { from: string | null; to
   if (from !== null && to !== null && from > to) return invalid("to", "invalid_range");
   return { from, to };
 }
+
+/** "YYYY-MM" of a real month PostgreSQL accepts (year 0001-9999). */
+export function isLearningMonth(v: string): boolean {
+  return /^\d{4}-(0[1-9]|1[0-2])$/.test(v) && isLearningDay(`${v}-01`);
+}
+
+/**
+ * The statistics period (Phase 3C.4): `from` / `to` as dayRange, OR one calendar `month`
+ * (never both: 422 conflicting_period, rather than silently preferring one).
+ */
+export function statsPeriod(url: URL, requestId: string): { from: string | null; to: string | null; month: string | null } | Response {
+  const month = url.searchParams.get("month");
+  const invalid = (field: string, code: string) => problem(422, "validation_failed", { requestId, errors: [{ field, code }] });
+  if (month !== null) {
+    if (!isLearningMonth(month)) return invalid("month", "invalid_month");
+    if (url.searchParams.has("from") || url.searchParams.has("to")) return invalid("month", "conflicting_period");
+    return { from: null, to: null, month };
+  }
+  const range = dayRange(url, requestId);
+  return range instanceof Response ? range : { ...range, month: null };
+}

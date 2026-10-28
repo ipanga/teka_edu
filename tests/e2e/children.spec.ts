@@ -43,7 +43,9 @@ test("owner: two same-level siblings (same-name notice), list and chooser, profi
   await expect(page.getByRole("heading", { level: 2, name: "Mila" })).toBeVisible();
   await expect(page.getByRole("heading", { level: 2, name: "Noé" })).toBeVisible();
   await expect(page.getByText("Deux enfants dans la même classe ?")).toBeVisible();
-  await expect(page.getByText("Aucune séance enregistrée pour l’instant.")).toHaveCount(2);
+  // Phase 3C.4: each card links to its own day and progression (no "coming later" copy any more).
+  await expect(page.getByRole("link", { name: /^Séance du jour de / })).toHaveCount(2);
+  await expect(page.getByRole("link", { name: /^Progression de / })).toHaveCount(2);
   // Phones: a chooser; only the chosen child's card.
   await page.setViewportSize({ width: 390, height: 844 });
   const chooser = page.getByRole("group", { name: "Enfant affiché" });
@@ -60,7 +62,7 @@ test("owner: two same-level siblings (same-name notice), list and chooser, profi
   await expect(page.getByRole("heading", { level: 1, name: "Mila" })).toBeVisible();
   await expect(page.locator("dd", { hasText: "Petite Section" })).toBeVisible();
   await expect(page.locator("dd", { hasText: "19 octobre 2026" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Aucune séance enregistrée pour l’instant" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Séances et suivi" })).toBeVisible();
   await expect(page.getByRole("navigation", { name: "Changer d’enfant" }).getByRole("link", { name: /Mila/ })).toHaveAttribute("aria-current", "page");
 
   // Edit (version 1 -> 2), then level change PS -> GS (history kept).

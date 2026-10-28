@@ -38,6 +38,7 @@ import { sql } from "drizzle-orm";
 import type { Identity } from "../actor/actor";
 import { decideChildAction, type ChildAction, type ChildFacts } from "../authz/policy";
 import { contextUser, type ContextTx } from "../db/context";
+import { encodeCursor, MICROS_FORMAT, type Cursor } from "../learning/cursor";
 import { recordAudit } from "./audit";
 import { findLiveRecord, fingerprint, storeRecordReplacingExpired, type Scope } from "./idempotency";
 import { normalizeUuid } from "./ids";
@@ -62,6 +63,7 @@ import type {
   StartSessionBody,
   TodayView,
 } from "@/shared/contracts/learning";
+import { SESSION_PAGE_MAX } from "@/shared/contracts/learning";
 import { isLearningDay } from "@/shared/contracts/learning-dates";
 import type { ProblemCode } from "@/shared/contracts/problem";
 
@@ -764,8 +766,16 @@ export async function calendarMonth(tx: ContextTx, actor: Identity, childId: str
   const enr = f.enrollment;
   const year = enr?.academicYearId ?? "2026-2027";
   const level = enr?.level ?? null;
-  const days = await tx.execute<{ date: string; eligible: boolean; weekday: string; lesson: string | null; content_origin: ContentOrigin | null }>(sql`
-    select d.date::text as date, d.eligible, d.weekday,
+  const days = await tx.execute<{
+    date: string;
+    eligible: boolean;
+    weekday: string;
+    legal_holiday_rule: string | null;
+    school_break: string | null;
+    lesson: string | null;
+    content_origin: ContentOrigin | null;
+  }>(sql`
+    select d.date::text as date, d.eligible, d.weekday, nullif(d.legal_holiday_rule, '') as legal_holiday_rule, nullif(d.school_break, '') as school_break,
            case when d.eligible and ${level}::text is not null then public.teka_current_lesson(${year}, ${level}::text, d.date)::text end as lesson,
            l.content_origin
       from calendar_day d
@@ -788,6 +798,8 @@ export async function calendarMonth(tx: ContextTx, actor: Identity, childId: str
       return {
         date: x.date,
         calendar: calendarFacet(x.eligible, x.weekday),
+        legalHoliday: x.legal_holiday_rule,
+        schoolBreak: x.school_break,
         availability: x.eligible && level ? (x.lesson ? "available" : "not_authored") : null,
         contentOrigin: x.lesson ? x.content_origin : null,
         binding: bd ? { sessionId: bd.session_id, status: bd.status, startDay: bd.start } : null,
@@ -815,6 +827,8 @@ export async function publishedLesson(tx: ContextTx, level: string, date: string
 const SUMMARY_COLUMNS = sql`
   s.id::text as session_id, s.enrollment_id::text as enrollment_id, s.level, s.planned_date::text as planned_date, s.started_on::text as started_on,
   s.used_instead_of_date::text as used_instead_of, s.status, s.version, s.content_origin, s.closed_local_date::text as closed_on, s.self_reported_minutes,
+  s.activity_count, (select l.content->>'title' from lesson_revision l where l.id = s.planned_lesson_revision_id) as lesson_title,
+  s.planned_lesson_revision_id::text as lesson_revision_id,
   coalesce((select array_agg(b.actual_local_date::text order by b.actual_local_date) from session_day_binding b where b.session_id = s.id), '{}') as actual_dates,
   coalesce((select array_agg(e.activity_index order by e.activity_index) from activity_event e where e.session_id = s.id and e.kind = 'activity_done'), '{}') as done,
   coalesce((select array_agg(distinct e.activity_index) from activity_event e where e.session_id = s.id and e.kind = 'activity_skipped'), '{}') as skipped,
@@ -833,6 +847,9 @@ type SummaryRow = {
   content_origin: ContentOrigin;
   closed_on: string | null;
   self_reported_minutes: number | null;
+  activity_count: number;
+  lesson_title: string | null;
+  lesson_revision_id: string;
   actual_dates: string[];
   done: number[];
   skipped: number[];
@@ -856,21 +873,43 @@ function summary(x: SummaryRow): SessionSummary {
     skipped: [...x.skipped].sort((a, b) => a - b),
     closedOn: x.closed_on,
     selfReportedMinutes: x.self_reported_minutes,
+    activityCount: x.activity_count,
+    lessonTitle: x.lesson_title,
+    lessonRevisionId: x.lesson_revision_id,
     ingestedFrom: x.ingested_from ? iso(x.ingested_from) : null,
     ingestedTo: x.ingested_to ? iso(x.ingested_to) : null,
   };
 }
 
-/** Sessions of a child (history of closed enrollments included), newest start first, at most 50. */
-export async function listSessions(tx: ContextTx, actor: Identity, childId: string, from: string | null, to: string | null): Promise<SessionList> {
+export type SessionPageQuery = { from: string | null; to: string | null; cursor: Cursor | null; limit: number };
+
+/**
+ * Sessions of a child (closed enrollments, their pinned revisions and open sessions without a
+ * current day binding included), newest start first, keyset-paginated (R68: never silently
+ * truncated; totalRecords counts every page). Keyset (started_on, created_at to the
+ * microsecond as text, id): stable under ties, no duplicate and no gap between pages.
+ */
+export async function listSessions(tx: ContextTx, actor: Identity, childId: string, q: SessionPageQuery): Promise<SessionList> {
   const cid = normalizeUuid(childId) ?? refuse(404, "not_found");
   const f = await authorizeRead(tx, actor, cid);
-  const r = await tx.execute<SummaryRow>(sql`
-    select ${SUMMARY_COLUMNS} from learning_session s
-     where s.child_id = ${cid}::uuid and s.household_id = ${f.householdId}::uuid
-       and (${from}::date is null or s.started_on >= ${from}::date) and (${to}::date is null or s.started_on <= ${to}::date)
-     order by s.started_on desc, s.created_at desc limit 50`);
-  return { childId: cid, sessions: r.rows.map(summary) };
+  const limit = Math.min(Math.max(q.limit, 1), SESSION_PAGE_MAX);
+  const filter = sql`s.child_id = ${cid}::uuid and s.household_id = ${f.householdId}::uuid
+       and (${q.from}::date is null or s.started_on >= ${q.from}::date) and (${q.to}::date is null or s.started_on <= ${q.to}::date)`;
+  const cur = q.cursor;
+  const after = cur ? sql`and (s.started_on, s.created_at, s.id) < (${cur.o}::date, ${cur.r}::timestamptz, ${cur.i}::uuid)` : sql``;
+  const r = await tx.execute<SummaryRow & { created_key: string }>(sql`
+    select ${SUMMARY_COLUMNS}, to_char(s.created_at at time zone 'UTC', ${MICROS_FORMAT}) as created_key from learning_session s
+     where ${filter} ${after}
+     order by s.started_on desc, s.created_at desc, s.id desc limit ${limit + 1}`);
+  const total = await tx.execute<{ n: number }>(sql`select count(*)::int as n from learning_session s where ${filter}`);
+  const page = r.rows.slice(0, limit);
+  const last = page.at(-1);
+  return {
+    childId: cid,
+    sessions: page.map(summary),
+    nextCursor: r.rows.length > limit && last ? encodeCursor({ o: last.started_on, r: last.created_key, i: last.session_id }) : null,
+    totalRecords: total.rows[0]!.n,
+  };
 }
 
 /** One session with its PINNED lesson revision (never the current pointer) and its events. */
@@ -901,10 +940,28 @@ export async function sessionDetail(tx: ContextTx, actor: Identity, sessionId: s
            e.source_lesson_revision_id::text as source_id, e.source_activity_index as source_index, src.level as source_level, src.lesson_date::text as source_date
       from activity_event e left join lesson_revision src on src.id = e.source_lesson_revision_id
      where e.session_id = ${sid}::uuid order by e.ingested_at, e.id`);
+  // Phase 3C.4 (C4-PINNED-REPLACEMENT-UI): the PINNED source revisions of this session's
+  // catch-up blocks, by the ids stored on the events (never the current publication), under
+  // the same fixture read guard; a revision the guard refuses is simply absent.
+  const sourceIds = [...new Set(ev.rows.map((x) => x.source_id).filter((x): x is string => x !== null))];
+  const sources =
+    sourceIds.length === 0
+      ? []
+      : (
+          await tx.execute<LessonRow>(sql`
+            select l.id::text as id, l.level, l.lesson_date::text as date, l.content_sha256, l.content_origin, l.content
+              from lesson_revision l
+             where l.id in (${sql.join(
+               sourceIds.map((x) => sql`${x}::uuid`),
+               sql`, `,
+             )}) and (l.content_origin = 'canonical' or public.teka_is_disposable_database())
+             order by l.lesson_date, l.id`)
+        ).rows.map(lessonView);
   return {
     ...summary(row),
     childId: seen.childId,
     lesson: lessonView(lesson),
+    catchUpSources: sources,
     events: ev.rows.map((x) => ({
       eventId: x.event_id,
       kind: x.kind,

@@ -94,6 +94,9 @@ export type ObservationView = {
   competencyId: string;
   curriculumRevisionId: string;
   competencyLevel: "PS" | "GS";
+  /** Phase 3C.4: the approved objective label (competency.objective_fr) and domain of that exact competency version. */
+  objectiveFr: string;
+  domain: string;
   guards: { language: boolean; context: boolean };
   kind: (typeof OBSERVATION_KINDS)[number];
   sessionId: string | null;
@@ -124,3 +127,13 @@ export type ObservationHistory = {
 };
 
 export const OBSERVATION_PAGE_MAX = 50;
+
+/**
+ * Effective AS OF a day (STATS §Corrections, the rule of effectiveObservationsAsOf and of the
+ * statistics SQL): observed on or before `asOf`, and not superseded by a correction DATED on or
+ * before `asOf` (a record is superseded at most once, so its one link decides). `current` is
+ * the global state; this is the state of the selected period's end, which may differ.
+ */
+export function isEffectiveAsOf(o: Pick<ObservationView, "observedOn" | "supersededBy">, asOf: string): boolean {
+  return o.observedOn <= asOf && !(o.supersededBy !== null && o.supersededBy.observedOn <= asOf);
+}

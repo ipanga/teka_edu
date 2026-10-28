@@ -43,6 +43,11 @@ export async function fixtureQuery<T extends pg.QueryResultRow>(text: string, pa
   return query<T>(fixtureUrl(), text, params);
 }
 
+/** PRIVILEGED E2E FIXTURE URL (Phase 3C.4 learning fixtures: fictional lessons, fixed clock) of this run's disposable database. */
+export function e2eFixtureUrl(): string {
+  return fixtureUrl();
+}
+
 function fixtureUrl(): string {
   const migrator = process.env.E2E_MIGRATOR_URL;
   const admin = process.env.DATABASE_ADMIN_URL;

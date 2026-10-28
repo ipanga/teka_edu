@@ -18,6 +18,8 @@ import pg from "pg";
 import { expect } from "vitest";
 import * as calendarRoute from "@/app/api/v1/children/[childId]/calendar/route";
 import * as archiveRoute from "@/app/api/v1/children/[childId]/archive/route";
+import * as competenciesRoute from "@/app/api/v1/children/[childId]/competencies/route";
+import * as statsRoute from "@/app/api/v1/children/[childId]/stats/route";
 import * as enrollRoute from "@/app/api/v1/children/[childId]/enrollments/route";
 import * as observationsRoute from "@/app/api/v1/children/[childId]/observations/route";
 import * as restoreRoute from "@/app/api/v1/children/[childId]/restore/route";
@@ -79,6 +81,9 @@ export const api = registeredApi({
   observe: (a: Adult, cid: string, b: unknown, key: string | null = randomUUID()) =>
     observationsRoute.POST(req("POST", `/api/v1/children/${cid}/observations`, { cookie: a.cookie, body: b, headers: idem(key) }), P({ childId: cid })),
   observations: (a: Adult, cid: string, q = "") => observationsRoute.GET(req("GET", `/api/v1/children/${cid}/observations${q}`, { cookie: a.cookie }), P({ childId: cid })),
+  // Phase 3C.4: statistics C1-C14 and the observation competency list.
+  stats: (a: Adult, cid: string, q = "") => statsRoute.GET(req("GET", `/api/v1/children/${cid}/stats${q}`, { cookie: a.cookie }), P({ childId: cid })),
+  competencies: (a: Adult, cid: string) => competenciesRoute.GET(req("GET", `/api/v1/children/${cid}/competencies`, { cookie: a.cookie }), P({ childId: cid })),
 });
 
 export type World = {

@@ -189,10 +189,46 @@ export function registerSecretBody(text: string): void {
   if (svg) registerQrSvg(svg[0]);
 }
 
-/** Registers the request side of a browser request (Cookie) before it is sent anywhere. */
+const UUID_PIECE = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi;
+
+/**
+ * Phase 3C.4: private learning values a REQUEST carries (registered before it is sent): ids in
+ * the API path (/children/{cid}/..., /sessions/{sid}/...) and query (cursor, ids), raw and
+ * decoded, and the private fields of a JSON body (a typed observation note, a correction
+ * target, a session id) through the shared privateJsonValues.
+ */
+export function registerRequestPrivate(url: string, postData: string | null | undefined): void {
+  let u: URL | null = null;
+  try {
+    u = new URL(url, BASE);
+  } catch {
+    /* not a URL */
+  }
+  if (u) {
+    for (const m of u.pathname.match(UUID_PIECE) ?? []) registerPrivate(m.toLowerCase());
+    for (const [k, v] of u.searchParams) {
+      if (k === "cursor") {
+        registerPrivate(v);
+        registerPrivate(encodeURIComponent(v));
+      }
+      for (const m of v.match(UUID_PIECE) ?? []) registerPrivate(m.toLowerCase());
+    }
+  }
+  if (postData) {
+    try {
+      for (const p of privateJsonValues(JSON.parse(postData))) registerPrivate(p);
+    } catch {
+      /* not JSON */
+    }
+  }
+}
+
+/** Registers the request side of a browser request (Cookie, private URL and body values) before it is sent anywhere. */
 async function registerRequest(route: Route): Promise<{ headers: Record<string, string> }> {
-  const headers = await route.request().allHeaders();
+  const req = route.request();
+  const headers = await req.allHeaders();
   registerCookieHeader(headers.cookie);
+  registerRequestPrivate(req.url(), req.postData());
   return { headers };
 }
 
@@ -231,26 +267,56 @@ async function isolatedFetch(
  *   while the server request is STILL pending (lost answer before commit);
  * - "late": the real answer is fetched for the browser context and registered, then kept
  *   until `release()`; delivered afterwards (a response arriving after pagehide/pageshow).
+ * - "after-replace" (Phase 3C.4 learning faults): delivered to the real server from an
+ *   isolated context (it really commits) and its real answer registered, then the browser
+ *   gets the plan's `reply` INSTEAD (a 2xx with `{}`, a wrong shape, a 204 without body, an
+ *   unreadable problem…), without the server's Set-Cookie. The reply is test-authored and
+ *   carries no private value.
+ * - "after-transform" (Phase 3C.4 read faults): the REAL read is done by the server from an
+ *   isolated context and its real body registered FIRST; the browser then gets the plan's
+ *   `transform` of that real body (e.g. one row with an impossible instant). Every private
+ *   value the transformed body still carries was registered with the real one.
+ * `delivered` (Phase 3C.4 fix 04, C4-E2E-READ-FAULT-ISOLATION) resolves true once the plan's
+ * outcome really reached the browser request (fulfilled or reset), false when it could not
+ * (e.g. the request was cancelled by a navigation): a test proves its fault reached the read
+ * of the document it asserts on. A plan only ever applies to its own context's requests.
  */
-export type PlanMode = "after-abort" | "after-garble" | "before" | "held" | "late";
-export type Plan = { server: Promise<number | null>; fetched: Promise<void>; release: () => void };
+export type PlanMode = "after-abort" | "after-garble" | "before" | "held" | "late" | "after-replace" | "after-transform";
+export type Plan = { server: Promise<number | null>; fetched: Promise<void>; delivered: Promise<boolean>; release: () => void };
+export type Reply = { status: number; body: string | null };
 
-type PendingPlan = { match: (url: URL) => boolean; mode: PlanMode; whenPending?: () => Promise<void>; resolveServer: (s: number | null) => void; resolveFetched: () => void; released: Promise<void> };
+type PendingPlan = {
+  match: (url: URL) => boolean;
+  mode: PlanMode;
+  whenPending?: () => Promise<void>;
+  reply?: Reply;
+  transform?: (realBody: string) => string;
+  method?: string;
+  resolveServer: (s: number | null) => void;
+  resolveFetched: () => void;
+  resolveDelivered: (ok: boolean) => void;
+  released: Promise<void>;
+};
 
 export class Guard {
   private plans: PendingPlan[] = [];
   private failures = 0;
 
-  plan(path: string | RegExp, mode: PlanMode, opts: { whenPending?: () => Promise<void> } = {}): Plan {
+  /** `method` restricts the plan to one HTTP method (a learning POST, not the GETs of the same path). */
+  plan(path: string | RegExp, mode: PlanMode, opts: { whenPending?: () => Promise<void>; reply?: Reply; transform?: (realBody: string) => string; method?: string } = {}): Plan {
+    if (mode === "after-replace" && !opts.reply) throw new Error("after-replace needs a reply");
+    if (mode === "after-transform" && !opts.transform) throw new Error("after-transform needs a transform");
     let resolveServer: (s: number | null) => void = () => {};
     let resolveFetched: () => void = () => {};
+    let resolveDelivered: (ok: boolean) => void = () => {};
     let release: () => void = () => {};
     const server = new Promise<number | null>((r) => (resolveServer = r));
     const fetched = new Promise<void>((r) => (resolveFetched = r));
+    const delivered = new Promise<boolean>((r) => (resolveDelivered = r));
     const released = new Promise<void>((r) => (release = r));
     const match = (u: URL) => (typeof path === "string" ? u.pathname === path : path.test(u.pathname));
-    this.plans.push({ match, mode, whenPending: opts.whenPending, resolveServer, resolveFetched, released });
-    return { server, fetched, release };
+    this.plans.push({ match, mode, whenPending: opts.whenPending, reply: opts.reply, transform: opts.transform, method: opts.method, resolveServer, resolveFetched, resolveDelivered, released });
+    return { server, fetched, delivered, release };
   }
 
   /** Handler failures (always redacted, never rethrown into the browser). */
@@ -264,13 +330,15 @@ export class Guard {
       const { headers } = await registerRequest(route);
       const req = route.request();
       const url = new URL(req.url());
-      const i = this.plans.findIndex((p) => p.match(url));
+      const i = this.plans.findIndex((p) => p.match(url) && (!p.method || p.method === req.method()));
       plan = i >= 0 ? this.plans.splice(i, 1)[0] : undefined;
       if (!plan) return await this.deliver(route);
       if (plan.mode === "before") {
         plan.resolveServer(null);
         plan.resolveFetched();
-        return await route.abort("connectionreset");
+        await route.abort("connectionreset");
+        plan.resolveDelivered(true);
+        return;
       }
       const forward = Object.fromEntries(Object.entries(headers).filter(([k]) => !["host", "content-length", "connection"].includes(k.toLowerCase())));
       if (plan.mode === "late") {
@@ -280,7 +348,11 @@ export class Guard {
         plan.resolveFetched();
         await plan.released;
         // The page may be gone by now (navigation): nothing to deliver then.
-        await route.fulfill({ response: res }).catch(() => undefined);
+        const ok = await route.fulfill({ response: res }).then(
+          () => true,
+          () => false,
+        );
+        plan.resolveDelivered(ok);
         return;
       }
       if (plan.mode === "held") {
@@ -293,19 +365,28 @@ export class Guard {
         await (plan.whenPending?.() ?? Promise.resolve());
         plan.resolveFetched();
         await route.abort("connectionreset");
+        plan.resolveDelivered(true);
         return;
       }
       const res = await isolatedFetch(req.method(), req.url(), forward, req.postData() ?? undefined);
       plan.resolveServer(res.status);
       plan.resolveFetched();
       if (plan.mode === "after-abort") await route.abort("connectionreset");
-      else await route.fulfill({ status: 200, contentType: "application/json", body: '{"status":' });
+      else if (plan.mode === "after-replace" && plan.reply) {
+        const r = plan.reply;
+        await route.fulfill(r.body === null ? { status: r.status } : { status: r.status, contentType: "application/json", body: r.body });
+      } else if (plan.mode === "after-transform" && plan.transform) {
+        await route.fulfill({ status: res.status, contentType: res.contentType || "application/json", body: plan.transform(res.text) });
+      } else await route.fulfill({ status: 200, contentType: "application/json", body: '{"status":' });
+      plan.resolveDelivered(true);
     } catch {
       this.failures++;
-      // A plan never leaves its waiter hanging: `fetched` resolves; `server` resolves null
-      // unless the server's answer already settled it (a promise resolves only once).
+      // A plan never leaves its waiter hanging: `fetched` resolves, `delivered` is false;
+      // `server` resolves null unless the server's answer already settled it (a promise
+      // resolves only once).
       plan?.resolveServer(null);
       plan?.resolveFetched();
+      plan?.resolveDelivered(false);
       await route.abort("failed").catch(() => undefined);
     }
   }
@@ -403,7 +484,9 @@ export async function http(
     headers.origin ??= BASE;
     headers["content-type"] ??= "application/json";
   }
-  const res = await isolatedFetch(method, url, headers, opts.json !== undefined ? JSON.stringify(opts.json) : opts.body);
+  const payload = opts.json !== undefined ? JSON.stringify(opts.json) : opts.body;
+  registerRequestPrivate(url, payload);
+  const res = await isolatedFetch(method, url, headers, payload);
   let code: string | null;
   try {
     code = ((JSON.parse(res.text) as { code?: unknown }).code as string | undefined) ?? null;

@@ -1,8 +1,10 @@
 import { json, problem } from "@/server/http/problem";
 import { withActor } from "@/server/http/route";
+import { pageLimit } from "@/server/learning/cursor";
 import { dayRange, learningAbort, learningResponse } from "@/server/learning/http";
 import { decodeCursor, observationHistory, recordObservation } from "@/server/services/observations";
 import { OBSERVATION_PAGE_MAX, recordObservationBody } from "@/shared/contracts/observation";
+import { isStatDomain } from "@/shared/contracts/statistics";
 
 export const dynamic = "force-dynamic";
 
@@ -11,7 +13,7 @@ type Params = { params: Promise<{ childId: string }> };
 const COMPETENCY = /^TK-[A-Z0-9-]{3,60}$/;
 
 /**
- * GET /api/v1/children/{cid}/observations?from&to&competencyId&cursor&limit
+ * GET /api/v1/children/{cid}/observations?from&to&competencyId&domain&cursor&limit
  * The complete immutable history (corrections and the records they replace, with their links),
  * newest observation date first, keyset-paginated (limit 1-50, default 50; totalRecords counts
  * every page). Readers of the child (owner, caregiver with any grant); 404 otherwise.
@@ -26,14 +28,15 @@ export async function GET(req: Request, { params }: Params): Promise<Response> {
       if (range instanceof Response) return range;
       const { from, to } = range;
       const competencyId = url.searchParams.get("competencyId");
+      const domain = url.searchParams.get("domain");
       const cursor = url.searchParams.get("cursor");
-      const limitRaw = url.searchParams.get("limit");
-      const limit = limitRaw === null ? OBSERVATION_PAGE_MAX : /^\d{1,3}$/.test(limitRaw) ? Number(limitRaw) : Number.NaN;
+      const limit = pageLimit(url.searchParams.get("limit"), OBSERVATION_PAGE_MAX);
       const invalid = (field: string, code: string) => problem(422, "validation_failed", { requestId: ctx.requestId, errors: [{ field, code }] });
       if (competencyId !== null && !COMPETENCY.test(competencyId)) return invalid("competencyId", "invalid_competency");
+      if (domain !== null && !isStatDomain(domain)) return invalid("domain", "invalid_domain");
       if (cursor !== null && !decodeCursor(cursor)) return invalid("cursor", "invalid_cursor");
       if (!(limit >= 1 && limit <= OBSERVATION_PAGE_MAX)) return invalid("limit", "invalid_limit");
-      return json(200, await observationHistory(ctx.tx, actor, childId, { from, to, competencyId, cursor, limit }));
+      return json(200, await observationHistory(ctx.tx, actor, childId, { from, to, competencyId, domain, cursor, limit }));
     },
     { abort: learningAbort },
   );

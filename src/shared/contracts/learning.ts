@@ -71,6 +71,9 @@ export type TodayView = {
 export type CalendarDayView = {
   date: string;
   calendar: CalendarFacet;
+  /** Phase 3C.4, from the imported calendar: the RDC legal holiday rule ("12-25") of that day, also on a weekend; the school break name (Teka continues on its eligible days). */
+  legalHoliday: string | null;
+  schoolBreak: string | null;
   availability: AvailabilityFacet | null;
   contentOrigin: ContentOrigin | null;
   binding: { sessionId: string; status: SessionStatus; startDay: boolean } | null;
@@ -128,10 +131,16 @@ export type SessionSummary = {
   skipped: number[];
   closedOn: string | null;
   selfReportedMinutes: number | null;
+  /** Phase 3C.4: the PINNED revision (its id, title and slot count), never the current publication. */
+  activityCount: number;
+  lessonTitle: string | null;
+  lessonRevisionId: string;
   ingestedFrom: string | null;
   ingestedTo: string | null;
 };
-export type SessionList = { childId: string; sessions: SessionSummary[] };
+/** Phase 3C.4 (R68): keyset pages, newest start first; `nextCursor` opaque and private, `totalRecords` over all pages. */
+export type SessionList = { childId: string; sessions: SessionSummary[]; nextCursor: string | null; totalRecords: number };
+export const SESSION_PAGE_MAX = 50;
 
 export type SessionEventView = {
   eventId: string;
@@ -146,4 +155,6 @@ export type SessionDetail = SessionSummary & {
   /** The PINNED revision of this session (never rewritten by a newer revision). */
   lesson: LessonView;
   events: SessionEventView[];
+  /** Phase 3C.4: the PINNED source revisions of this session's catch-up blocks (by the event's stored id, never the current publication). */
+  catchUpSources: LessonView[];
 };

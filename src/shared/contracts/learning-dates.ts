@@ -23,3 +23,20 @@ export function isLearningUtcMicros(value: string): boolean {
   if (!m) return false;
   return isLearningDay(m[1]!) && Number(m[2]) <= 23 && Number(m[3]) <= 59 && Number(m[4]) <= 59;
 }
+
+const INSTANT = /^(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2}):(\d{2})(?:\.\d{1,6})?(?:Z|[+-](\d{2}):(\d{2}))$/;
+
+/**
+ * An RFC 3339 instant of a learning ANSWER (Phase 3C.4 correction C4-RUNTIME-INVALID-INSTANT),
+ * checked before any formatter sees it: the API's UTC milliseconds ("…:00.123Z") and the
+ * allowed microsecond and offset forms, every field in range — a real calendar day of year
+ * 0001-9999, hour 00-23, minute and second 00-59 (no leap second: a JavaScript Date refuses
+ * it), offset hour 00-23 and minute 00-59 — and an instant the JavaScript Date parses.
+ */
+export function isLearningInstant(value: string): boolean {
+  const m = INSTANT.exec(value);
+  if (!m) return false;
+  const inRange = isLearningDay(m[1]!) && Number(m[2]) <= 23 && Number(m[3]) <= 59 && Number(m[4]) <= 59;
+  const offsetOk = m[5] === undefined || (Number(m[5]) <= 23 && Number(m[6]) <= 59);
+  return inRange && offsetOk && Number.isFinite(Date.parse(value));
+}

@@ -43,6 +43,7 @@
 import { sql } from "drizzle-orm";
 import type { Identity } from "../actor/actor";
 import { type ContextTx } from "../db/context";
+import { decodeCursor, encodeCursor, MICROS_FORMAT } from "../learning/cursor";
 import { recordAudit } from "./audit";
 import { fingerprint, storeRecordReplacingExpired, type Scope } from "./idempotency";
 import { normalizeUuid } from "./ids";
@@ -64,8 +65,11 @@ import {
 } from "./learning";
 import type { ObservationHistory, ObservationRecorded, ObservationView, RecordObservationBody } from "@/shared/contracts/observation";
 import { OBSERVATION_PAGE_MAX } from "@/shared/contracts/observation";
-import { isLearningDay, isLearningUtcMicros } from "@/shared/contracts/learning-dates";
+import { isLearningDay } from "@/shared/contracts/learning-dates";
 import type { ProblemCode } from "@/shared/contracts/problem";
+import type { StatDomain } from "@/shared/contracts/statistics";
+
+export { decodeCursor, encodeCursor };
 
 export const OP_OBSERVE = "learning.observation.record";
 /** STATS §1.6: an observation is recorded at most 14 days after the day it describes (inclusive). */
@@ -284,28 +288,8 @@ export async function recordObservation(
 }
 
 /* --------------------------------------------------------------------------- reads */
-export type HistoryQuery = { from: string | null; to: string | null; competencyId: string | null; cursor: string | null; limit: number };
-
-type Cursor = { o: string; r: string; i: string };
-
-/** Opaque keyset cursor (observed_on, recorded_at with microseconds, id); private (it carries an id). */
-export function encodeCursor(c: Cursor): string {
-  return Buffer.from(JSON.stringify([c.o, c.r, c.i]), "utf8").toString("base64url");
-}
-
-export function decodeCursor(s: string): Cursor | null {
-  try {
-    const v = JSON.parse(Buffer.from(s, "base64url").toString("utf8")) as unknown;
-    if (!Array.isArray(v) || v.length !== 3 || !v.every((x) => typeof x === "string")) return null;
-    const [o, r, i] = v as [string, string, string];
-    // Real PostgreSQL date / timestamp fields BEFORE any cast (2026-02-30, month 13, hour 25 or
-    // year 0000 are 422 invalid_cursor, never a 500); the six microsecond digits stay text.
-    if (!isLearningDay(o) || !isLearningUtcMicros(r) || !normalizeUuid(i)) return null;
-    return { o, r, i: normalizeUuid(i)! };
-  } catch {
-    return null;
-  }
-}
+/** Phase 3C.4: `domain` narrows the history to one approved competency domain (as the statistics C7-C14). */
+export type HistoryQuery = { from: string | null; to: string | null; competencyId: string | null; domain?: StatDomain | null; cursor: string | null; limit: number };
 
 type HistoryRow = {
   id: string;
@@ -314,6 +298,8 @@ type HistoryRow = {
   level: "PS" | "GS";
   language_guard: boolean;
   context_guard: boolean;
+  objective_fr: string;
+  domain: string;
   kind: ObservationView["kind"];
   session_id: string | null;
   observed_on: string;
@@ -345,18 +331,22 @@ export async function observationHistory(tx: ContextTx, actor: Identity, childId
   const f = await authorizeRead(tx, actor, cid);
   const cur = q.cursor ? decodeCursor(q.cursor) : null;
   const limit = Math.min(Math.max(q.limit, 1), OBSERVATION_PAGE_MAX);
+  const domain = q.domain ?? null;
   const filter = sql`o.child_id = ${cid}::uuid and o.household_id = ${f.householdId}::uuid
     and (${q.from}::date is null or o.observed_on >= ${q.from}::date) and (${q.to}::date is null or o.observed_on <= ${q.to}::date)
-    and (${q.competencyId}::text is null or o.competency_id = ${q.competencyId}::text)`;
+    and (${q.competencyId}::text is null or o.competency_id = ${q.competencyId}::text)
+    and (${domain}::text is null or exists (select 1 from competency k where k.curriculum_revision_id = o.curriculum_revision_id and k.id = o.competency_id and k.domain = ${domain}::text))`;
   const after = cur ? sql`and (o.observed_on, o.recorded_at, o.id) < (${cur.o}::date, ${cur.r}::timestamptz, ${cur.i}::uuid)` : sql``;
   const r = await tx.execute<HistoryRow>(sql`
-    select o.id::text as id, o.competency_id, o.curriculum_revision_id as rev, o.competency_level as level, o.language_guard, o.context_guard, o.kind,
+    select o.id::text as id, o.competency_id, o.curriculum_revision_id as rev, o.competency_level as level, o.language_guard, o.context_guard,
+           k.objective_fr, k.domain, o.kind,
            o.session_id::text as session_id, o.observed_on::text as observed_on, o.recorded_at,
-           to_char(o.recorded_at at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"') as recorded_key,
+           to_char(o.recorded_at at time zone 'UTC', ${MICROS_FORMAT}) as recorded_key,
            o.concept, o.comprehension, o.production, o.help, o.evidence_scope, o.note,
            t.id::text as sup_id, t.observed_on::text as sup_on, t.recorded_at as sup_at,
            c.id::text as by_id, c.observed_on::text as by_on, c.recorded_at as by_at
       from observation o
+      join competency k on k.curriculum_revision_id = o.curriculum_revision_id and k.id = o.competency_id
       left join observation t on t.id = o.supersedes_observation_id and t.household_id = o.household_id and t.child_id = o.child_id
       left join observation c on c.supersedes_observation_id = o.id and c.household_id = o.household_id and c.child_id = o.child_id
                              and c.curriculum_revision_id = o.curriculum_revision_id and c.competency_id = o.competency_id
@@ -374,6 +364,8 @@ export async function observationHistory(tx: ContextTx, actor: Identity, childId
         competencyId: x.competency_id,
         curriculumRevisionId: x.rev,
         competencyLevel: x.level,
+        objectiveFr: x.objective_fr,
+        domain: x.domain,
         guards: { language: x.language_guard, context: x.context_guard },
         kind: x.kind,
         sessionId: x.session_id,

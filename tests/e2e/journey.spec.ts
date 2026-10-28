@@ -20,7 +20,13 @@ test("registration → verification (real inbox) → login → household → emp
   for (const link of await page.getByRole("link", { name: /ajouter un enfant/i }).all()) {
     await expect(link).toHaveAttribute("href", `/app/enfants/ajouter?foyer=${me.memberships[0]!.householdId}`);
   }
-  await expect(page.getByText(/séances? (terminée|faite)|minutes|statistique/i)).toHaveCount(0);
+  // Phase 3C.4: the explanatory copy may now NAME sessions and observations (« seules les séances
+  // faites … sont comptées »), but an empty household still shows no figure, no history, no tile
+  // and no child link: nothing is invented before a child and its records exist.
+  await expect(page.locator(".stat, .stat-grid, .history, .data-table, .act-dots, .obs-row")).toHaveCount(0);
+  await expect(page.getByText(/\d+\s*(séances?|minutes?|min\b|activités?|observations?|journées?|compétences?)/i)).toHaveCount(0);
+  await expect(page.getByRole("link", { name: /^(Séance du jour|Progression|Voir le profil) de / })).toHaveCount(0);
+  await expect(page.getByText(/statistique|pourcentage|score/i)).toHaveCount(0);
 
   // Reload keeps the database-backed state.
   await page.reload();

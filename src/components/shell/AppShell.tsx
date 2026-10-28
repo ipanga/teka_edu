@@ -12,9 +12,12 @@ export function householdLabel(h: { displayName: string | null; myRole: "owner" 
   return h.displayName ?? (h.myRole === "owner" ? "Mon foyer" : "Foyer sans nom");
 }
 
-export type AppSection = "enfants" | "foyer" | "compte";
+export type AppSection = "aujourdhui" | "calendrier" | "enfants" | "foyer" | "compte";
 
+/** Phase 3C.4: « Aujourd’hui » and « Calendrier » join the three 3B sections (five tabs, verified at 360 px). */
 const NAV: { id: AppSection; label: string; tab: string; icon: IconName; href: string }[] = [
+  { id: "aujourdhui", label: "Aujourd’hui", tab: "Aujourd’hui", icon: "sun", href: "/app/aujourdhui" },
+  { id: "calendrier", label: "Calendrier", tab: "Calendrier", icon: "calendar", href: "/app/calendrier" },
   { id: "enfants", label: "Mes enfants", tab: "Enfants", icon: "users", href: "/app" },
   { id: "foyer", label: "Mon foyer", tab: "Foyer", icon: "home", href: "/app/foyer" },
   { id: "compte", label: "Mon compte", tab: "Compte", icon: "user", href: "/app/compte" },

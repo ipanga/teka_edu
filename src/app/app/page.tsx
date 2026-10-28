@@ -76,13 +76,15 @@ export default async function ChildrenPage({ searchParams }: { searchParams: Pro
         {hasSameLevelSiblings(active) ? (
           <Notice tone="sage" icon="users" role="note">
             <p>
-              <strong>Deux enfants dans la même classe ?</strong> Chacun a son propre profil, son historique et, plus tard, ses séances et
-              ses observations. Rien n’est partagé entre leurs profils, et Teka ne les compare jamais.
+              <strong>Deux enfants dans la même classe ?</strong> Chacun a son propre profil, son historique, ses séances et ses
+              observations. Rien n’est partagé entre leurs profils, et Teka ne les compare jamais.
             </p>
           </Notice>
         ) : null}
         <Notice tone="sage" role="note">
-          <p>Les séances du jour et le suivi de chaque enfant arrivent dans une prochaine version de Teka Edu : aucun progrès n’est affiché avant.</p>
+          <p>
+            La séance du jour est dans <Link href={familyHref("/app/aujourdhui", hid)}>Aujourd’hui</Link>, et le suivi de chaque enfant dans sa page « Progression ». Aucun progrès n’est déduit : seules les séances faites et les observations datées sont comptées.
+          </p>
         </Notice>
       </div>
     </AppShell>
