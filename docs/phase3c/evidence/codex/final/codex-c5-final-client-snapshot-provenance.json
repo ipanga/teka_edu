@@ -1,0 +1,12 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-27T23:44:25.591222+00:00",
+  "source_count": 384,
+  "source_sha256": "51dbbd38e91b9bf5e75d6514d072871b3037b23993a6f29a1447501748f6282f",
+  "exact_native_source_bytes": true,
+  "secret_env_or_git_copied": false,
+  "application267exact227": true,
+  "application_sha256": "798079a31b0fe21bf0d335aa84c335bad87c94e11d06fd63c176a06fad82b97f",
+  "snapshot": "/private/tmp/teka-phase3c-audit/qa-client-final",
+  "purpose": "Independent full corrected-source client regression; isolated artifacts; previous failed source227 snapshot and raw private logs preserved. Final native source continuity check required."
+}

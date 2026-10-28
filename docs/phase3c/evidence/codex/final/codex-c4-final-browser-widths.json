@@ -1,0 +1,250 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-27T23:03:54.424Z",
+  "method": "Actual newly rebuilt fixture runtime in IAB Chromium; six learning pages at each required viewport, read-only DOM layout checks and actual screenshots; no claimed real-device/Safari/Firefox/AT compliance",
+  "source_sha256": "227fb4c1aea20500f0fe749a70eb2a47f7d33ba326089132943cec258064eed6",
+  "fixtureImage": "sha256:9834c4ea24a99483bc6e6f0244fee690c21deeaee11f2c9b663f3c3da9c0b94f",
+  "rows": [
+    {
+      "page": "today-PS",
+      "viewport": 360,
+      "error": false,
+      "heading": true,
+      "main": true,
+      "scrollWidth": 360,
+      "width": 360,
+      "pass": true
+    },
+    {
+      "page": "calendar-GS",
+      "viewport": 360,
+      "error": false,
+      "heading": true,
+      "main": true,
+      "scrollWidth": 360,
+      "width": 360,
+      "pass": true
+    },
+    {
+      "page": "guide-GS",
+      "viewport": 360,
+      "error": false,
+      "heading": true,
+      "main": true,
+      "scrollWidth": 360,
+      "width": 360,
+      "pass": true
+    },
+    {
+      "page": "session-PS",
+      "viewport": 360,
+      "error": false,
+      "heading": true,
+      "main": true,
+      "scrollWidth": 360,
+      "width": 360,
+      "pass": true
+    },
+    {
+      "page": "session-GS-optional",
+      "viewport": 360,
+      "error": false,
+      "heading": true,
+      "main": true,
+      "scrollWidth": 360,
+      "width": 360,
+      "pass": true
+    },
+    {
+      "page": "progress",
+      "viewport": 360,
+      "error": false,
+      "heading": true,
+      "main": true,
+      "scrollWidth": 360,
+      "width": 360,
+      "pass": true
+    },
+    {
+      "page": "today-PS",
+      "viewport": 390,
+      "error": false,
+      "heading": true,
+      "main": true,
+      "scrollWidth": 390,
+      "width": 390,
+      "pass": true
+    },
+    {
+      "page": "calendar-GS",
+      "viewport": 390,
+      "error": false,
+      "heading": true,
+      "main": true,
+      "scrollWidth": 390,
+      "width": 390,
+      "pass": true
+    },
+    {
+      "page": "guide-GS",
+      "viewport": 390,
+      "error": false,
+      "heading": true,
+      "main": true,
+      "scrollWidth": 390,
+      "width": 390,
+      "pass": true
+    },
+    {
+      "page": "session-PS",
+      "viewport": 390,
+      "error": false,
+      "heading": true,
+      "main": true,
+      "scrollWidth": 390,
+      "width": 390,
+      "pass": true
+    },
+    {
+      "page": "session-GS-optional",
+      "viewport": 390,
+      "error": false,
+      "heading": true,
+      "main": true,
+      "scrollWidth": 390,
+      "width": 390,
+      "pass": true
+    },
+    {
+      "page": "progress",
+      "viewport": 390,
+      "error": false,
+      "heading": true,
+      "main": true,
+      "scrollWidth": 390,
+      "width": 390,
+      "pass": true
+    },
+    {
+      "page": "today-PS",
+      "viewport": 768,
+      "error": false,
+      "heading": true,
+      "main": true,
+      "scrollWidth": 768,
+      "width": 768,
+      "pass": true
+    },
+    {
+      "page": "calendar-GS",
+      "viewport": 768,
+      "error": false,
+      "heading": true,
+      "main": true,
+      "scrollWidth": 768,
+      "width": 768,
+      "pass": true
+    },
+    {
+      "page": "guide-GS",
+      "viewport": 768,
+      "error": false,
+      "heading": true,
+      "main": true,
+      "scrollWidth": 768,
+      "width": 768,
+      "pass": true
+    },
+    {
+      "page": "session-PS",
+      "viewport": 768,
+      "error": false,
+      "heading": true,
+      "main": true,
+      "scrollWidth": 768,
+      "width": 768,
+      "pass": true
+    },
+    {
+      "page": "session-GS-optional",
+      "viewport": 768,
+      "error": false,
+      "heading": true,
+      "main": true,
+      "scrollWidth": 768,
+      "width": 768,
+      "pass": true
+    },
+    {
+      "page": "progress",
+      "viewport": 768,
+      "error": false,
+      "heading": true,
+      "main": true,
+      "scrollWidth": 768,
+      "width": 768,
+      "pass": true
+    },
+    {
+      "page": "today-PS",
+      "viewport": 1440,
+      "error": false,
+      "heading": true,
+      "main": true,
+      "scrollWidth": 1440,
+      "width": 1440,
+      "pass": true
+    },
+    {
+      "page": "calendar-GS",
+      "viewport": 1440,
+      "error": false,
+      "heading": true,
+      "main": true,
+      "scrollWidth": 1440,
+      "width": 1440,
+      "pass": true
+    },
+    {
+      "page": "guide-GS",
+      "viewport": 1440,
+      "error": false,
+      "heading": true,
+      "main": true,
+      "scrollWidth": 1440,
+      "width": 1440,
+      "pass": true
+    },
+    {
+      "page": "session-PS",
+      "viewport": 1440,
+      "error": false,
+      "heading": true,
+      "main": true,
+      "scrollWidth": 1440,
+      "width": 1440,
+      "pass": true
+    },
+    {
+      "page": "session-GS-optional",
+      "viewport": 1440,
+      "error": false,
+      "heading": true,
+      "main": true,
+      "scrollWidth": 1440,
+      "width": 1440,
+      "pass": true
+    },
+    {
+      "page": "progress",
+      "viewport": 1440,
+      "error": false,
+      "heading": true,
+      "main": true,
+      "scrollWidth": 1440,
+      "width": 1440,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

@@ -1,0 +1,1249 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-27T23:17:28.850289+00:00",
+  "database": "teka_dev",
+  "scope": "Actual read-only C-only catalog, explicitly privileged maintenance fingerprints in memory (FORCE RLS owner cannot stand in for full row counts), restricted teka_app no-context reads; no runtime write tests yet",
+  "checks": {
+    "all_expected_tables": true,
+    "private_enable_force": true,
+    "runtime_not_table_owner": true,
+    "global_select_only": true,
+    "append_only_no_runtime_mutation_priv": true,
+    "no_context_reads_zero": true,
+    "non_privileged_app_authz": true,
+    "authz_no_login": true,
+    "canonical_zero_lessons_packages_decisions": true
+  },
+  "pass": true,
+  "tables": [
+    {
+      "table": "activity_event",
+      "rls": true,
+      "force": true,
+      "owner": "teka_migrator",
+      "privileges": {
+        "DELETE": false,
+        "INSERT": false,
+        "SELECT": true,
+        "UPDATE": false,
+        "TRIGGER": false,
+        "TRUNCATE": false,
+        "REFERENCES": false
+      }
+    },
+    {
+      "table": "learning_session",
+      "rls": true,
+      "force": true,
+      "owner": "teka_migrator",
+      "privileges": {
+        "DELETE": false,
+        "INSERT": false,
+        "SELECT": true,
+        "UPDATE": false,
+        "TRIGGER": false,
+        "TRUNCATE": false,
+        "REFERENCES": false
+      }
+    },
+    {
+      "table": "lesson_activity",
+      "rls": false,
+      "force": false,
+      "owner": "teka_migrator",
+      "privileges": {
+        "DELETE": false,
+        "INSERT": false,
+        "SELECT": true,
+        "UPDATE": false,
+        "TRIGGER": false,
+        "TRUNCATE": false,
+        "REFERENCES": false
+      }
+    },
+    {
+      "table": "lesson_activity_competency",
+      "rls": false,
+      "force": false,
+      "owner": "teka_migrator",
+      "privileges": {
+        "DELETE": false,
+        "INSERT": false,
+        "SELECT": true,
+        "UPDATE": false,
+        "TRIGGER": false,
+        "TRUNCATE": false,
+        "REFERENCES": false
+      }
+    },
+    {
+      "table": "lesson_revision",
+      "rls": false,
+      "force": false,
+      "owner": "teka_migrator",
+      "privileges": {
+        "DELETE": false,
+        "INSERT": false,
+        "SELECT": true,
+        "UPDATE": false,
+        "TRIGGER": false,
+        "TRUNCATE": false,
+        "REFERENCES": false
+      }
+    },
+    {
+      "table": "monthly_package",
+      "rls": false,
+      "force": false,
+      "owner": "teka_migrator",
+      "privileges": {
+        "DELETE": false,
+        "INSERT": false,
+        "SELECT": true,
+        "UPDATE": false,
+        "TRIGGER": false,
+        "TRUNCATE": false,
+        "REFERENCES": false
+      }
+    },
+    {
+      "table": "observation",
+      "rls": true,
+      "force": true,
+      "owner": "teka_migrator",
+      "privileges": {
+        "DELETE": false,
+        "INSERT": false,
+        "SELECT": true,
+        "UPDATE": false,
+        "TRIGGER": false,
+        "TRUNCATE": false,
+        "REFERENCES": false
+      }
+    },
+    {
+      "table": "owner_decision",
+      "rls": false,
+      "force": false,
+      "owner": "teka_migrator",
+      "privileges": {
+        "DELETE": false,
+        "INSERT": false,
+        "SELECT": true,
+        "UPDATE": false,
+        "TRIGGER": false,
+        "TRUNCATE": false,
+        "REFERENCES": false
+      }
+    },
+    {
+      "table": "package_revision",
+      "rls": false,
+      "force": false,
+      "owner": "teka_migrator",
+      "privileges": {
+        "DELETE": false,
+        "INSERT": false,
+        "SELECT": true,
+        "UPDATE": false,
+        "TRIGGER": false,
+        "TRUNCATE": false,
+        "REFERENCES": false
+      }
+    },
+    {
+      "table": "published_lesson",
+      "rls": false,
+      "force": false,
+      "owner": "teka_migrator",
+      "privileges": {
+        "DELETE": false,
+        "INSERT": false,
+        "SELECT": true,
+        "UPDATE": false,
+        "TRIGGER": false,
+        "TRUNCATE": false,
+        "REFERENCES": false
+      }
+    },
+    {
+      "table": "session_day_binding",
+      "rls": true,
+      "force": true,
+      "owner": "teka_migrator",
+      "privileges": {
+        "DELETE": false,
+        "INSERT": true,
+        "SELECT": true,
+        "UPDATE": false,
+        "TRIGGER": false,
+        "TRUNCATE": false,
+        "REFERENCES": false
+      }
+    }
+  ],
+  "roles": [
+    {
+      "role": "teka_app",
+      "login": true,
+      "super": false,
+      "bypass_rls": false,
+      "create_db": false,
+      "create_role": false
+    },
+    {
+      "role": "teka_authz",
+      "login": false,
+      "super": false,
+      "bypass_rls": false,
+      "create_db": false,
+      "create_role": false
+    }
+  ],
+  "policies": [
+    {
+      "table": "activity_event",
+      "name": "activity_event_authz_select",
+      "command": "SELECT",
+      "roles": [
+        "teka_authz"
+      ],
+      "qual": "true",
+      "check": null
+    },
+    {
+      "table": "activity_event",
+      "name": "activity_event_ctx_required",
+      "command": "ALL",
+      "roles": [
+        "teka_app"
+      ],
+      "qual": "(teka_ctx_user() IS NOT NULL)",
+      "check": "(teka_ctx_user() IS NOT NULL)"
+    },
+    {
+      "table": "activity_event",
+      "name": "activity_event_read",
+      "command": "SELECT",
+      "roles": [
+        "teka_app"
+      ],
+      "qual": "teka_rls_can_read_child(household_id, child_id)",
+      "check": null
+    },
+    {
+      "table": "activity_event",
+      "name": "activity_event_record_insert",
+      "command": "INSERT",
+      "roles": [
+        "teka_app"
+      ],
+      "qual": null,
+      "check": "(teka_rls_can_record_child(household_id, child_id) AND (recorded_by_user_id = teka_ctx_user()) AND teka_rls_learning_session_ref(session_id, household_id, child_id, planned_lesson_revision_id))"
+    },
+    {
+      "table": "child_enrollment",
+      "name": "child_enrollment_authz_select",
+      "command": "SELECT",
+      "roles": [
+        "teka_authz"
+      ],
+      "qual": "true",
+      "check": null
+    },
+    {
+      "table": "child_enrollment",
+      "name": "child_enrollment_ctx_required",
+      "command": "ALL",
+      "roles": [
+        "teka_app"
+      ],
+      "qual": "(teka_ctx_user() IS NOT NULL)",
+      "check": "(teka_ctx_user() IS NOT NULL)"
+    },
+    {
+      "table": "child_enrollment",
+      "name": "child_enrollment_owner_insert",
+      "command": "INSERT",
+      "roles": [
+        "teka_app"
+      ],
+      "qual": null,
+      "check": "(teka_rls_is_owner(household_id) AND (created_by_user_id = teka_ctx_user()))"
+    },
+    {
+      "table": "child_enrollment",
+      "name": "child_enrollment_owner_update",
+      "command": "UPDATE",
+      "roles": [
+        "teka_app"
+      ],
+      "qual": "teka_rls_is_owner(household_id)",
+      "check": "teka_rls_is_owner(household_id)"
+    },
+    {
+      "table": "child_enrollment",
+      "name": "child_enrollment_read",
+      "command": "SELECT",
+      "roles": [
+        "teka_app"
+      ],
+      "qual": "teka_rls_can_read_child(household_id, child_id)",
+      "check": null
+    },
+    {
+      "table": "child_profile",
+      "name": "child_profile_authz_learning_lock",
+      "command": "UPDATE",
+      "roles": [
+        "teka_authz"
+      ],
+      "qual": "teka_rls_can_record_child(household_id, id)",
+      "check": "false"
+    },
+    {
+      "table": "child_profile",
+      "name": "child_profile_authz_select",
+      "command": "SELECT",
+      "roles": [
+        "teka_authz"
+      ],
+      "qual": "true",
+      "check": null
+    },
+    {
+      "table": "child_profile",
+      "name": "child_profile_ctx_required",
+      "command": "ALL",
+      "roles": [
+        "teka_app"
+      ],
+      "qual": "(teka_ctx_user() IS NOT NULL)",
+      "check": "(teka_ctx_user() IS NOT NULL)"
+    },
+    {
+      "table": "child_profile",
+      "name": "child_profile_owner_insert",
+      "command": "INSERT",
+      "roles": [
+        "teka_app"
+      ],
+      "qual": null,
+      "check": "(teka_rls_is_owner(household_id) AND (created_by_user_id = teka_ctx_user()))"
+    },
+    {
+      "table": "child_profile",
+      "name": "child_profile_owner_update",
+      "command": "UPDATE",
+      "roles": [
+        "teka_app"
+      ],
+      "qual": "teka_rls_is_owner(household_id)",
+      "check": "teka_rls_is_owner(household_id)"
+    },
+    {
+      "table": "child_profile",
+      "name": "child_profile_read",
+      "command": "SELECT",
+      "roles": [
+        "teka_app"
+      ],
+      "qual": "teka_rls_can_read_child(household_id, id)",
+      "check": null
+    },
+    {
+      "table": "learning_session",
+      "name": "learning_session_authz_select",
+      "command": "SELECT",
+      "roles": [
+        "teka_authz"
+      ],
+      "qual": "true",
+      "check": null
+    },
+    {
+      "table": "learning_session",
+      "name": "learning_session_ctx_required",
+      "command": "ALL",
+      "roles": [
+        "teka_app"
+      ],
+      "qual": "(teka_ctx_user() IS NOT NULL)",
+      "check": "(teka_ctx_user() IS NOT NULL)"
+    },
+    {
+      "table": "learning_session",
+      "name": "learning_session_read",
+      "command": "SELECT",
+      "roles": [
+        "teka_app"
+      ],
+      "qual": "teka_rls_can_read_child(household_id, child_id)",
+      "check": null
+    },
+    {
+      "table": "learning_session",
+      "name": "learning_session_record_insert",
+      "command": "INSERT",
+      "roles": [
+        "teka_app"
+      ],
+      "qual": null,
+      "check": "(teka_rls_can_record_child(household_id, child_id) AND (created_by_user_id = teka_ctx_user()) AND teka_rls_learning_enrollment_ref(enrollment_id, household_id, child_id, level, academic_year_id))"
+    },
+    {
+      "table": "learning_session",
+      "name": "learning_session_record_update",
+      "command": "UPDATE",
+      "roles": [
+        "teka_app"
+      ],
+      "qual": "teka_rls_can_record_child(household_id, child_id)",
+      "check": "teka_rls_can_record_child(household_id, child_id)"
+    },
+    {
+      "table": "observation",
+      "name": "observation_authz_select",
+      "command": "SELECT",
+      "roles": [
+        "teka_authz"
+      ],
+      "qual": "true",
+      "check": null
+    },
+    {
+      "table": "observation",
+      "name": "observation_ctx_required",
+      "command": "ALL",
+      "roles": [
+        "teka_app"
+      ],
+      "qual": "(teka_ctx_user() IS NOT NULL)",
+      "check": "(teka_ctx_user() IS NOT NULL)"
+    },
+    {
+      "table": "observation",
+      "name": "observation_read",
+      "command": "SELECT",
+      "roles": [
+        "teka_app"
+      ],
+      "qual": "teka_rls_can_read_child(household_id, child_id)",
+      "check": null
+    },
+    {
+      "table": "observation",
+      "name": "observation_record_insert",
+      "command": "INSERT",
+      "roles": [
+        "teka_app"
+      ],
+      "qual": null,
+      "check": "(teka_rls_can_record_child(household_id, child_id) AND (recorded_by_user_id = teka_ctx_user()) AND ((session_id IS NULL) OR teka_rls_observation_session_ref(session_id, household_id, child_id, competency_level)) AND ((supersedes_observation_id IS NULL) OR teka_rls_observation_target_ref(supersedes_observation_id, household_id, child_id, curriculum_revision_id, competency_id)))"
+    },
+    {
+      "table": "session_day_binding",
+      "name": "session_day_binding_ctx_required",
+      "command": "ALL",
+      "roles": [
+        "teka_app"
+      ],
+      "qual": "(teka_ctx_user() IS NOT NULL)",
+      "check": "(teka_ctx_user() IS NOT NULL)"
+    },
+    {
+      "table": "session_day_binding",
+      "name": "session_day_binding_read",
+      "command": "SELECT",
+      "roles": [
+        "teka_app"
+      ],
+      "qual": "teka_rls_can_read_child(household_id, child_id)",
+      "check": null
+    },
+    {
+      "table": "session_day_binding",
+      "name": "session_day_binding_record_insert",
+      "command": "INSERT",
+      "roles": [
+        "teka_app"
+      ],
+      "qual": null,
+      "check": "(teka_rls_can_record_child(household_id, child_id) AND teka_rls_learning_session_ref(session_id, household_id, child_id, NULL::uuid))"
+    }
+  ],
+  "column_privileges": [
+    {
+      "table": "activity_event",
+      "column": "id",
+      "insert": false,
+      "update": false
+    },
+    {
+      "table": "activity_event",
+      "column": "household_id",
+      "insert": true,
+      "update": false
+    },
+    {
+      "table": "activity_event",
+      "column": "child_id",
+      "insert": true,
+      "update": false
+    },
+    {
+      "table": "activity_event",
+      "column": "session_id",
+      "insert": true,
+      "update": false
+    },
+    {
+      "table": "activity_event",
+      "column": "planned_lesson_revision_id",
+      "insert": true,
+      "update": false
+    },
+    {
+      "table": "activity_event",
+      "column": "kind",
+      "insert": true,
+      "update": false
+    },
+    {
+      "table": "activity_event",
+      "column": "activity_index",
+      "insert": true,
+      "update": false
+    },
+    {
+      "table": "activity_event",
+      "column": "source_lesson_revision_id",
+      "insert": true,
+      "update": false
+    },
+    {
+      "table": "activity_event",
+      "column": "source_activity_index",
+      "insert": true,
+      "update": false
+    },
+    {
+      "table": "activity_event",
+      "column": "actual_local_date",
+      "insert": true,
+      "update": false
+    },
+    {
+      "table": "activity_event",
+      "column": "ingested_at",
+      "insert": true,
+      "update": false
+    },
+    {
+      "table": "activity_event",
+      "column": "recorded_by_user_id",
+      "insert": true,
+      "update": false
+    },
+    {
+      "table": "activity_event",
+      "column": "idempotency_key",
+      "insert": true,
+      "update": false
+    },
+    {
+      "table": "learning_session",
+      "column": "id",
+      "insert": false,
+      "update": false
+    },
+    {
+      "table": "learning_session",
+      "column": "household_id",
+      "insert": true,
+      "update": false
+    },
+    {
+      "table": "learning_session",
+      "column": "child_id",
+      "insert": true,
+      "update": false
+    },
+    {
+      "table": "learning_session",
+      "column": "enrollment_id",
+      "insert": true,
+      "update": false
+    },
+    {
+      "table": "learning_session",
+      "column": "level",
+      "insert": true,
+      "update": false
+    },
+    {
+      "table": "learning_session",
+      "column": "academic_year_id",
+      "insert": true,
+      "update": false
+    },
+    {
+      "table": "learning_session",
+      "column": "planned_lesson_revision_id",
+      "insert": true,
+      "update": false
+    },
+    {
+      "table": "learning_session",
+      "column": "planned_date",
+      "insert": true,
+      "update": false
+    },
+    {
+      "table": "learning_session",
+      "column": "content_origin",
+      "insert": true,
+      "update": false
+    },
+    {
+      "table": "learning_session",
+      "column": "started_on",
+      "insert": true,
+      "update": false
+    },
+    {
+      "table": "learning_session",
+      "column": "used_instead_of_date",
+      "insert": true,
+      "update": false
+    },
+    {
+      "table": "learning_session",
+      "column": "status",
+      "insert": true,
+      "update": true
+    },
+    {
+      "table": "learning_session",
+      "column": "version",
+      "insert": true,
+      "update": true
+    },
+    {
+      "table": "learning_session",
+      "column": "activity_count",
+      "insert": true,
+      "update": false
+    },
+    {
+      "table": "learning_session",
+      "column": "closed_local_date",
+      "insert": true,
+      "update": true
+    },
+    {
+      "table": "learning_session",
+      "column": "self_reported_minutes",
+      "insert": true,
+      "update": true
+    },
+    {
+      "table": "learning_session",
+      "column": "created_by_user_id",
+      "insert": true,
+      "update": false
+    },
+    {
+      "table": "learning_session",
+      "column": "created_at",
+      "insert": true,
+      "update": false
+    },
+    {
+      "table": "learning_session",
+      "column": "updated_at",
+      "insert": true,
+      "update": true
+    },
+    {
+      "table": "lesson_activity",
+      "column": "lesson_revision_id",
+      "insert": false,
+      "update": false
+    },
+    {
+      "table": "lesson_activity",
+      "column": "activity_index",
+      "insert": false,
+      "update": false
+    },
+    {
+      "table": "lesson_activity",
+      "column": "kind",
+      "insert": false,
+      "update": false
+    },
+    {
+      "table": "lesson_activity",
+      "column": "optional",
+      "insert": false,
+      "update": false
+    },
+    {
+      "table": "lesson_activity",
+      "column": "minutes",
+      "insert": false,
+      "update": false
+    },
+    {
+      "table": "lesson_activity_competency",
+      "column": "lesson_revision_id",
+      "insert": false,
+      "update": false
+    },
+    {
+      "table": "lesson_activity_competency",
+      "column": "activity_index",
+      "insert": false,
+      "update": false
+    },
+    {
+      "table": "lesson_activity_competency",
+      "column": "curriculum_revision_id",
+      "insert": false,
+      "update": false
+    },
+    {
+      "table": "lesson_activity_competency",
+      "column": "level",
+      "insert": false,
+      "update": false
+    },
+    {
+      "table": "lesson_activity_competency",
+      "column": "lesson_date",
+      "insert": false,
+      "update": false
+    },
+    {
+      "table": "lesson_activity_competency",
+      "column": "tag_kind",
+      "insert": false,
+      "update": false
+    },
+    {
+      "table": "lesson_activity_competency",
+      "column": "competency_id",
+      "insert": false,
+      "update": false
+    },
+    {
+      "table": "lesson_revision",
+      "column": "id",
+      "insert": false,
+      "update": false
+    },
+    {
+      "table": "lesson_revision",
+      "column": "package_revision_id",
+      "insert": false,
+      "update": false
+    },
+    {
+      "table": "lesson_revision",
+      "column": "package_id",
+      "insert": false,
+      "update": false
+    },
+    {
+      "table": "lesson_revision",
+      "column": "content_origin",
+      "insert": false,
+      "update": false
+    },
+    {
+      "table": "lesson_revision",
+      "column": "curriculum_revision_id",
+      "insert": false,
+      "update": false
+    },
+    {
+      "table": "lesson_revision",
+      "column": "academic_year_id",
+      "insert": false,
+      "update": false
+    },
+    {
+      "table": "lesson_revision",
+      "column": "level",
+      "insert": false,
+      "update": false
+    },
+    {
+      "table": "lesson_revision",
+      "column": "lesson_date",
+      "insert": false,
+      "update": false
+    },
+    {
+      "table": "lesson_revision",
+      "column": "content",
+      "insert": false,
+      "update": false
+    },
+    {
+      "table": "lesson_revision",
+      "column": "content_sha256",
+      "insert": false,
+      "update": false
+    },
+    {
+      "table": "lesson_revision",
+      "column": "activity_count",
+      "insert": false,
+      "update": false
+    },
+    {
+      "table": "lesson_revision",
+      "column": "created_at",
+      "insert": false,
+      "update": false
+    },
+    {
+      "table": "monthly_package",
+      "column": "id",
+      "insert": false,
+      "update": false
+    },
+    {
+      "table": "monthly_package",
+      "column": "academic_year_id",
+      "insert": false,
+      "update": false
+    },
+    {
+      "table": "monthly_package",
+      "column": "curriculum_revision_id",
+      "insert": false,
+      "update": false
+    },
+    {
+      "table": "monthly_package",
+      "column": "month",
+      "insert": false,
+      "update": false
+    },
+    {
+      "table": "monthly_package",
+      "column": "levels",
+      "insert": false,
+      "update": false
+    },
+    {
+      "table": "monthly_package",
+      "column": "content_origin",
+      "insert": false,
+      "update": false
+    },
+    {
+      "table": "monthly_package",
+      "column": "created_at",
+      "insert": false,
+      "update": false
+    },
+    {
+      "table": "observation",
+      "column": "id",
+      "insert": false,
+      "update": false
+    },
+    {
+      "table": "observation",
+      "column": "household_id",
+      "insert": true,
+      "update": false
+    },
+    {
+      "table": "observation",
+      "column": "child_id",
+      "insert": true,
+      "update": false
+    },
+    {
+      "table": "observation",
+      "column": "curriculum_revision_id",
+      "insert": true,
+      "update": false
+    },
+    {
+      "table": "observation",
+      "column": "competency_id",
+      "insert": true,
+      "update": false
+    },
+    {
+      "table": "observation",
+      "column": "competency_level",
+      "insert": true,
+      "update": false
+    },
+    {
+      "table": "observation",
+      "column": "language_guard",
+      "insert": true,
+      "update": false
+    },
+    {
+      "table": "observation",
+      "column": "context_guard",
+      "insert": true,
+      "update": false
+    },
+    {
+      "table": "observation",
+      "column": "kind",
+      "insert": true,
+      "update": false
+    },
+    {
+      "table": "observation",
+      "column": "session_id",
+      "insert": true,
+      "update": false
+    },
+    {
+      "table": "observation",
+      "column": "observed_on",
+      "insert": true,
+      "update": false
+    },
+    {
+      "table": "observation",
+      "column": "concept",
+      "insert": true,
+      "update": false
+    },
+    {
+      "table": "observation",
+      "column": "comprehension",
+      "insert": true,
+      "update": false
+    },
+    {
+      "table": "observation",
+      "column": "production",
+      "insert": true,
+      "update": false
+    },
+    {
+      "table": "observation",
+      "column": "help",
+      "insert": true,
+      "update": false
+    },
+    {
+      "table": "observation",
+      "column": "evidence_scope",
+      "insert": true,
+      "update": false
+    },
+    {
+      "table": "observation",
+      "column": "note",
+      "insert": true,
+      "update": false
+    },
+    {
+      "table": "observation",
+      "column": "supersedes_observation_id",
+      "insert": true,
+      "update": false
+    },
+    {
+      "table": "observation",
+      "column": "recorded_by_user_id",
+      "insert": true,
+      "update": false
+    },
+    {
+      "table": "observation",
+      "column": "recorded_at",
+      "insert": false,
+      "update": false
+    },
+    {
+      "table": "owner_decision",
+      "column": "id",
+      "insert": false,
+      "update": false
+    },
+    {
+      "table": "owner_decision",
+      "column": "package_revision_id",
+      "insert": false,
+      "update": false
+    },
+    {
+      "table": "owner_decision",
+      "column": "package_id",
+      "insert": false,
+      "update": false
+    },
+    {
+      "table": "owner_decision",
+      "column": "content_origin",
+      "insert": false,
+      "update": false
+    },
+    {
+      "table": "owner_decision",
+      "column": "curriculum_revision_id",
+      "insert": false,
+      "update": false
+    },
+    {
+      "table": "owner_decision",
+      "column": "academic_year_id",
+      "insert": false,
+      "update": false
+    },
+    {
+      "table": "owner_decision",
+      "column": "decision_kind",
+      "insert": false,
+      "update": false
+    },
+    {
+      "table": "owner_decision",
+      "column": "decision",
+      "insert": false,
+      "update": false
+    },
+    {
+      "table": "owner_decision",
+      "column": "accepted_scope",
+      "insert": false,
+      "update": false
+    },
+    {
+      "table": "owner_decision",
+      "column": "owner_words",
+      "insert": false,
+      "update": false
+    },
+    {
+      "table": "owner_decision",
+      "column": "bound_manifest_sha256",
+      "insert": false,
+      "update": false
+    },
+    {
+      "table": "owner_decision",
+      "column": "visibility_scope",
+      "insert": false,
+      "update": false
+    },
+    {
+      "table": "owner_decision",
+      "column": "recorded_by_label",
+      "insert": false,
+      "update": false
+    },
+    {
+      "table": "owner_decision",
+      "column": "decided_on",
+      "insert": false,
+      "update": false
+    },
+    {
+      "table": "owner_decision",
+      "column": "recorded_at",
+      "insert": false,
+      "update": false
+    },
+    {
+      "table": "package_revision",
+      "column": "id",
+      "insert": false,
+      "update": false
+    },
+    {
+      "table": "package_revision",
+      "column": "package_id",
+      "insert": false,
+      "update": false
+    },
+    {
+      "table": "package_revision",
+      "column": "content_origin",
+      "insert": false,
+      "update": false
+    },
+    {
+      "table": "package_revision",
+      "column": "curriculum_revision_id",
+      "insert": false,
+      "update": false
+    },
+    {
+      "table": "package_revision",
+      "column": "academic_year_id",
+      "insert": false,
+      "update": false
+    },
+    {
+      "table": "package_revision",
+      "column": "revision_no",
+      "insert": false,
+      "update": false
+    },
+    {
+      "table": "package_revision",
+      "column": "manifest",
+      "insert": false,
+      "update": false
+    },
+    {
+      "table": "package_revision",
+      "column": "manifest_sha256",
+      "insert": false,
+      "update": false
+    },
+    {
+      "table": "package_revision",
+      "column": "created_at",
+      "insert": false,
+      "update": false
+    },
+    {
+      "table": "published_lesson",
+      "column": "academic_year_id",
+      "insert": false,
+      "update": false
+    },
+    {
+      "table": "published_lesson",
+      "column": "level",
+      "insert": false,
+      "update": false
+    },
+    {
+      "table": "published_lesson",
+      "column": "lesson_date",
+      "insert": false,
+      "update": false
+    },
+    {
+      "table": "published_lesson",
+      "column": "lesson_revision_id",
+      "insert": false,
+      "update": false
+    },
+    {
+      "table": "published_lesson",
+      "column": "content_origin",
+      "insert": false,
+      "update": false
+    },
+    {
+      "table": "published_lesson",
+      "column": "package_revision_id",
+      "insert": false,
+      "update": false
+    },
+    {
+      "table": "published_lesson",
+      "column": "owner_decision_id",
+      "insert": false,
+      "update": false
+    },
+    {
+      "table": "published_lesson",
+      "column": "published_at",
+      "insert": false,
+      "update": false
+    },
+    {
+      "table": "session_day_binding",
+      "column": "child_id",
+      "insert": true,
+      "update": false
+    },
+    {
+      "table": "session_day_binding",
+      "column": "actual_local_date",
+      "insert": true,
+      "update": false
+    },
+    {
+      "table": "session_day_binding",
+      "column": "session_id",
+      "insert": true,
+      "update": false
+    },
+    {
+      "table": "session_day_binding",
+      "column": "household_id",
+      "insert": true,
+      "update": false
+    },
+    {
+      "table": "session_day_binding",
+      "column": "bound_at",
+      "insert": true,
+      "update": false
+    }
+  ],
+  "fingerprints": {
+    "learning_session": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "session_day_binding": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "activity_event": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "observation": {
+      "count": 15,
+      "digest": "93018545dbb5c7e9c3f329e0386155e9"
+    },
+    "monthly_package": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "package_revision": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "lesson_revision": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "lesson_activity": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "lesson_activity_competency": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "owner_decision": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "published_lesson": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    }
+  },
+  "no_context_counts": {
+    "learning_session": 0,
+    "session_day_binding": 0,
+    "activity_event": 0,
+    "observation": 0
+  }
+}

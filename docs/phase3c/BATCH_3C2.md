@@ -1,5 +1,7 @@
 # Batch 3C.2 — publication contracts, learning sessions and activity events (current batch note)
 
+> **Current status (updated in C5, 2026-10-28):** commit `2f31ff6` was pushed on 2026-10-28 with the 3C branch (`origin/codex/phase3c-learning-engine`, head `de4fb7b`). The exact-head CI of `de4fb7b` (run 40607242298) succeeded. Final report (scoped local verdict PASS WITH BLOCKERS): [`../../TEKA_EDU_PHASE3C_LEARNING_SESSIONS_AND_PROGRESS_REPORT.md`](../../TEKA_EDU_PHASE3C_LEARNING_SESSIONS_AND_PROGRESS_REPORT.md). The "not pushed" wording below is history. No owner acceptance.
+
 > Claude Code CLI. Latest task `phase3c-batch2-fix-04` (2026-10-27). After Root's index review, batch 3C.2 was **committed locally** as `2f31ff61bff9c5f853f92c0a6a30aabd5037048a` « Implement publication contracts and child learning sessions » (tree `e8de76fc`, parent `8108b1f7`; task `phase3c-batch3-01`), **not pushed**. Later forward-only change to its tables: C3-R41 reference guards and server-issued ids in migration 0015 ([BATCH_3C3.md](BATCH_3C3.md)). No phase or batch PASS and no owner acceptance is claimed. Private evidence: `/private/tmp/teka-phase3c-audit/` (receipt `phase3c-batch2-fix-04-result.json`).
 
 ## What was built

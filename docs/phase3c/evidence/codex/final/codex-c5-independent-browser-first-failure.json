@@ -1,0 +1,45 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-27T23:11:33.288890+00:00",
+  "status": "REQUEST_CHANGES_TEST_STABILITY_AND_FAILURE_ARTIFACT_GUARD",
+  "source_sha256": "227fb4c1aea20500f0fe749a70eb2a47f7d33ba326089132943cec258064eed6",
+  "actual_independent_results": {
+    "typecheck": 0,
+    "lint": 0,
+    "unit": 419,
+    "unitFiles": 18,
+    "productionBuild": 0,
+    "browser": {
+      "expected": 77,
+      "failed": 1,
+      "skipped": 2,
+      "flaky": 0,
+      "total": 80,
+      "duration": "14.8m",
+      "failedLocation": "tests/e2e/learning.spec.ts:469:120",
+      "privacyGateChecks": 43,
+      "privacyGatePass": true,
+      "artifactRegistered": 2054,
+      "artifactHits": 2,
+      "actualExitCode": 1
+    }
+  },
+  "failure": "Malformed GET test expected local error but got no matching alert after its plan.server200. All previous correction-save assertions already passed; actual Root IAB manual badGET test passed separately on same runtime after skipping a canceled interception. Suspected test race with prior history reload/router.refresh; not yet a confirmed product failure. Native own full80passed same source.",
+  "artifact_paths": [
+    "content artifacts/learning-a-pending-correct-118eb--history-error-unknown-save-chromium/error-context.md",
+    "content e2e-results.json"
+  ],
+  "sanitized_report_marker_locations": [
+    "test error.snippet",
+    "test errors[0].message",
+    "step error.snippet"
+  ],
+  "source_frame_neighbor": "line471 has registered fictional child name literally next to the failing line469; Root inspected only scrubbed JSON paths/marker counts, no raw private context. Inference about exact matching value needs native verification; do not claim proven cause without evidence.",
+  "raw_private_output_not_printed": true,
+  "failed_run_preserved": true,
+  "manual_product_regressions_pass": [
+    "codex-c4-pending-correction-remount-after-fix.json",
+    "codex-c4-invalid-history-browser-after-fix.json"
+  ],
+  "no_application_source_change_by_reviewer": true
+}

@@ -1,0 +1,23 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-27T23:13:05.629637+00:00",
+  "method": "Actual final canonical unpublished Today -> spontaneous form -> real save, plus independent authenticated HTTP statistics before/after: exactly one observation, zero sessions/events/exposure, no auto-mastery. Actual Kinshasa date not fixed; no private notes or IDs retained",
+  "before": {
+    "beforeObservationCount": 0,
+    "beforeActivities": 0,
+    "beforeCompleted": 0,
+    "beforeWorked": 0,
+    "actualAsOf": "2026-10-28"
+  },
+  "after": {
+    "observationCount": 1,
+    "activities": 0,
+    "completed": 0,
+    "open": 0,
+    "endedPartial": 0,
+    "worked": 0,
+    "actualAsOf": "2026-10-28"
+  },
+  "browserReceipt": "codex-c4-canonical-standalone-browser.json",
+  "pass": true
+}

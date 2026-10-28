@@ -1,0 +1,46 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-27T23:17:32.653184+00:00",
+  "source_count": 382,
+  "source_sha256": "227fb4c1aea20500f0fe749a70eb2a47f7d33ba326089132943cec258064eed6",
+  "results": [
+    {
+      "container": "teka-edu-phase3c-app-1",
+      "id": "d3d0112458a7d154f5e04b37776a5c9b9ce6634accd7522ccb527c32393686c8",
+      "image": "sha256:a3bae1e15a6e243890ec47b6b0808b81dbeef96847d62b443f3b3d25d76ceafe",
+      "checks": {
+        "healthy": true,
+        "nonroot_uid_1000": true,
+        "read_only": true,
+        "cap_drop_all": true,
+        "no_new_privileges": true,
+        "exact_loopback_port": true,
+        "exact_app_origin": true,
+        "runtime_role_and_database": true,
+        "no_maintenance_variables": true,
+        "no_source_bind": true
+      },
+      "pass": true
+    },
+    {
+      "container": "teka-edu-phase3c-fixture-app-1",
+      "id": "44849c4f2e8645ce7ceba76046d41225578bb4d0bb8151ab761180db881767e2",
+      "image": "sha256:9834c4ea24a99483bc6e6f0244fee690c21deeaee11f2c9b663f3c3da9c0b94f",
+      "checks": {
+        "healthy": true,
+        "nonroot_uid_1000": true,
+        "read_only": true,
+        "cap_drop_all": true,
+        "no_new_privileges": true,
+        "exact_loopback_port": true,
+        "exact_app_origin": true,
+        "runtime_role_and_database": true,
+        "no_maintenance_variables": true,
+        "no_source_bind": true
+      },
+      "pass": true
+    }
+  ],
+  "pass": true,
+  "private_env_values_printed": false
+}

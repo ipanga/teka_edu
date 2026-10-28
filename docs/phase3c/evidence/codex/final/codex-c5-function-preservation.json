@@ -1,0 +1,24 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-27T22:23:30.221343+00:00",
+  "scope": "Read-only exact actual function SHA256, owner, SECURITY DEFINER and ACL versus C3 frozen84 inventory in BOTH local C databases; no raw definitions emitted",
+  "results": [
+    {
+      "database": "teka_dev",
+      "functions": 84,
+      "exact_C3_84_definitions_owners_ACL": true,
+      "definers": 31,
+      "unsafe_definers": [],
+      "pass": true
+    },
+    {
+      "database": "teka_e2e_fixture_review",
+      "functions": 84,
+      "exact_C3_84_definitions_owners_ACL": true,
+      "definers": 31,
+      "unsafe_definers": [],
+      "pass": true
+    }
+  ],
+  "pass": true
+}

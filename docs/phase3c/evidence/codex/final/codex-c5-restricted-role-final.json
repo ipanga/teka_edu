@@ -1,0 +1,30 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-27T22:48:30.831985+00:00",
+  "method": "Actual read-only role memberships, authz schema-create and direct test-clock privileges in both isolated C databases",
+  "results": [
+    {
+      "database": "teka_dev",
+      "facts": {
+        "runtime_authz_member": false,
+        "runtime_migrator_member": false,
+        "authz_schema_create": false,
+        "runtime_clock_select": false,
+        "runtime_clock_write": false
+      },
+      "pass": true
+    },
+    {
+      "database": "teka_e2e_fixture_review",
+      "facts": {
+        "runtime_authz_member": false,
+        "runtime_migrator_member": false,
+        "authz_schema_create": false,
+        "runtime_clock_select": false,
+        "runtime_clock_write": false
+      },
+      "pass": true
+    }
+  ],
+  "pass": true
+}

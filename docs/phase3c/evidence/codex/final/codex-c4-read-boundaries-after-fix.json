@@ -1,0 +1,318 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-27T22:44:15.907771+00:00",
+  "method": "Independent real authenticated GET scope and strict invalid-query boundaries, all four learning collections under current owner/caregiver grants (the historical gs_revoked alias currently has an active record grant), and C6 wide/ancient/explicit-empty bounds; no private payload retained. Same150 API/server/statistics/guide files as runtime source45404086; continuity recheck mandatory at final C4 handoff.",
+  "cases": [
+    {
+      "case": "owner_a_gs_alpha_stats",
+      "status": 200,
+      "expected": 200,
+      "privateNoStore": true,
+      "pass": true
+    },
+    {
+      "case": "owner_a_gs_alpha_competencies",
+      "status": 200,
+      "expected": 200,
+      "privateNoStore": true,
+      "pass": true
+    },
+    {
+      "case": "owner_a_gs_alpha_observations",
+      "status": 200,
+      "expected": 200,
+      "privateNoStore": true,
+      "pass": true
+    },
+    {
+      "case": "owner_a_gs_alpha_sessions",
+      "status": 200,
+      "expected": 200,
+      "privateNoStore": true,
+      "pass": true
+    },
+    {
+      "case": "owner_b_gs_alpha_stats",
+      "status": 404,
+      "expected": 404,
+      "privateNoStore": true,
+      "pass": true
+    },
+    {
+      "case": "owner_b_gs_alpha_competencies",
+      "status": 404,
+      "expected": 404,
+      "privateNoStore": true,
+      "pass": true
+    },
+    {
+      "case": "owner_b_gs_alpha_observations",
+      "status": 404,
+      "expected": 404,
+      "privateNoStore": true,
+      "pass": true
+    },
+    {
+      "case": "owner_b_gs_alpha_sessions",
+      "status": 404,
+      "expected": 404,
+      "privateNoStore": true,
+      "pass": true
+    },
+    {
+      "case": "caregiver_read_gs_alpha_stats",
+      "status": 200,
+      "expected": 200,
+      "privateNoStore": true,
+      "pass": true
+    },
+    {
+      "case": "caregiver_read_gs_alpha_competencies",
+      "status": 200,
+      "expected": 200,
+      "privateNoStore": true,
+      "pass": true
+    },
+    {
+      "case": "caregiver_read_gs_alpha_observations",
+      "status": 200,
+      "expected": 200,
+      "privateNoStore": true,
+      "pass": true
+    },
+    {
+      "case": "caregiver_read_gs_alpha_sessions",
+      "status": 200,
+      "expected": 200,
+      "privateNoStore": true,
+      "pass": true
+    },
+    {
+      "case": "caregiver_read_ps_ui_stats",
+      "status": 404,
+      "expected": 404,
+      "privateNoStore": true,
+      "pass": true
+    },
+    {
+      "case": "caregiver_read_ps_ui_competencies",
+      "status": 404,
+      "expected": 404,
+      "privateNoStore": true,
+      "pass": true
+    },
+    {
+      "case": "caregiver_read_ps_ui_observations",
+      "status": 404,
+      "expected": 404,
+      "privateNoStore": true,
+      "pass": true
+    },
+    {
+      "case": "caregiver_read_ps_ui_sessions",
+      "status": 404,
+      "expected": 404,
+      "privateNoStore": true,
+      "pass": true
+    },
+    {
+      "case": "caregiver_record_gs_alpha_stats",
+      "status": 200,
+      "expected": 200,
+      "privateNoStore": true,
+      "pass": true
+    },
+    {
+      "case": "caregiver_record_gs_alpha_competencies",
+      "status": 200,
+      "expected": 200,
+      "privateNoStore": true,
+      "pass": true
+    },
+    {
+      "case": "caregiver_record_gs_alpha_observations",
+      "status": 200,
+      "expected": 200,
+      "privateNoStore": true,
+      "pass": true
+    },
+    {
+      "case": "caregiver_record_gs_alpha_sessions",
+      "status": 200,
+      "expected": 200,
+      "privateNoStore": true,
+      "pass": true
+    },
+    {
+      "case": "caregiver_record_ps_partial_stats",
+      "status": 404,
+      "expected": 404,
+      "privateNoStore": true,
+      "pass": true
+    },
+    {
+      "case": "caregiver_record_ps_partial_competencies",
+      "status": 404,
+      "expected": 404,
+      "privateNoStore": true,
+      "pass": true
+    },
+    {
+      "case": "caregiver_record_ps_partial_observations",
+      "status": 404,
+      "expected": 404,
+      "privateNoStore": true,
+      "pass": true
+    },
+    {
+      "case": "caregiver_record_ps_partial_sessions",
+      "status": 404,
+      "expected": 404,
+      "privateNoStore": true,
+      "pass": true
+    },
+    {
+      "case": "caregiver_record_gs_revoked_stats",
+      "status": 200,
+      "expected": 200,
+      "privateNoStore": true,
+      "pass": true
+    },
+    {
+      "case": "caregiver_record_gs_revoked_competencies",
+      "status": 200,
+      "expected": 200,
+      "privateNoStore": true,
+      "pass": true
+    },
+    {
+      "case": "caregiver_record_gs_revoked_observations",
+      "status": 200,
+      "expected": 200,
+      "privateNoStore": true,
+      "pass": true
+    },
+    {
+      "case": "caregiver_record_gs_revoked_sessions",
+      "status": 200,
+      "expected": 200,
+      "privateNoStore": true,
+      "pass": true
+    },
+    {
+      "case": "year_zero",
+      "status": 422,
+      "expected": 422,
+      "privateNoStore": true,
+      "pass": true
+    },
+    {
+      "case": "month13",
+      "status": 422,
+      "expected": 422,
+      "privateNoStore": true,
+      "pass": true
+    },
+    {
+      "case": "month00",
+      "status": 422,
+      "expected": 422,
+      "privateNoStore": true,
+      "pass": true
+    },
+    {
+      "case": "bad_day",
+      "status": 422,
+      "expected": 422,
+      "privateNoStore": true,
+      "pass": true
+    },
+    {
+      "case": "bad_month_day",
+      "status": 422,
+      "expected": 422,
+      "privateNoStore": true,
+      "pass": true
+    },
+    {
+      "case": "inverted",
+      "status": 422,
+      "expected": 422,
+      "privateNoStore": true,
+      "pass": true
+    },
+    {
+      "case": "conflicting_period",
+      "status": 422,
+      "expected": 422,
+      "privateNoStore": true,
+      "pass": true
+    },
+    {
+      "case": "bad_domain",
+      "status": 422,
+      "expected": 422,
+      "privateNoStore": true,
+      "pass": true
+    },
+    {
+      "case": "wide_no_centuries",
+      "status": 200,
+      "expected": 200,
+      "privateNoStore": true,
+      "pass": true
+    },
+    {
+      "case": "wide_no_centuries_bounded_C6_rows",
+      "expected": 2,
+      "actual": 2,
+      "pass": true
+    },
+    {
+      "case": "wide_requested_period_preserved",
+      "pass": true
+    },
+    {
+      "case": "explicit_empty_month",
+      "status": 200,
+      "expected": 200,
+      "privateNoStore": true,
+      "pass": true
+    },
+    {
+      "case": "explicit_empty_month_bounded_C6_rows",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "case": "explicit_ancient_month",
+      "status": 200,
+      "expected": 200,
+      "privateNoStore": true,
+      "pass": true
+    },
+    {
+      "case": "explicit_ancient_month_bounded_C6_rows",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "case": "ancient_range_no_padding",
+      "status": 200,
+      "expected": 200,
+      "privateNoStore": true,
+      "pass": true
+    },
+    {
+      "case": "ancient_range_no_padding_bounded_C6_rows",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    }
+  ],
+  "passed": 45,
+  "total": 45,
+  "pass": true
+}

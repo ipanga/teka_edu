@@ -1,0 +1,12 @@
+{
+  "reviewer": "Codex",
+  "status": "HARNESS_EXPECTATION_WRONG_NOT_PRODUCT_FINDING",
+  "failedCase": "caregiver_record_gs_revoked_stats",
+  "incorrectExpectedStatus": 404,
+  "explanation": "The historical gs_revoked fixture alias currently has an active recording grant (preserved current C3 state); its name is not current grant authority. No database grant changed. Probe expectation corrected to match current facts.",
+  "originalTraceRetainedInToolOutput": true,
+  "noProductSourceChanges": true,
+  "actual_read_only_postgresque_fact": {
+    "active_record_grant": true
+  }
+}

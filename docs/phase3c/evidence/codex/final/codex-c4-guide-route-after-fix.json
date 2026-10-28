@@ -1,0 +1,73 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-27T22:42:29.810563+00:00",
+  "method": "Actual authenticated owner guide-page date/level boundaries plus validunpublished and actualfictional lesson controls; private bodies andidentifiers neverpersisted orprinted",
+  "cases": [
+    {
+      "level": "GS",
+      "dateInput": "2026-13-01",
+      "status": 404,
+      "expected": 404,
+      "pass": true,
+      "privateNoStore": true,
+      "availableFixtureLabel": false
+    },
+    {
+      "level": "GS",
+      "dateInput": "2026-00-01",
+      "status": 404,
+      "expected": 404,
+      "pass": true,
+      "privateNoStore": true,
+      "availableFixtureLabel": false
+    },
+    {
+      "level": "GS",
+      "dateInput": "2026-02-30",
+      "status": 404,
+      "expected": 404,
+      "pass": true,
+      "privateNoStore": true,
+      "availableFixtureLabel": false
+    },
+    {
+      "level": "GS",
+      "dateInput": "0000-01-01",
+      "status": 404,
+      "expected": 404,
+      "pass": true,
+      "privateNoStore": true,
+      "availableFixtureLabel": false
+    },
+    {
+      "level": "XX",
+      "dateInput": "2026-10-22",
+      "status": 404,
+      "expected": 404,
+      "pass": true,
+      "privateNoStore": true,
+      "availableFixtureLabel": false
+    },
+    {
+      "level": "GS",
+      "dateInput": "2026-01-01",
+      "status": 200,
+      "expected": 200,
+      "pass": true,
+      "privateNoStore": true,
+      "availableFixtureLabel": false
+    },
+    {
+      "level": "GS",
+      "dateInput": "2026-10-22",
+      "status": 200,
+      "expected": 200,
+      "pass": true,
+      "privateNoStore": true,
+      "availableFixtureLabel": true
+    }
+  ],
+  "completed": true,
+  "pass": true,
+  "sourceWrittenByReviewer": false
+}

@@ -1,0 +1,484 @@
+{
+  "writer": "Claude Code CLI (native Claude Max subscription), tasks phase3c-batch5-draft-01 (40 copies) and phase3c-batch5-finalize-02 (addenda)",
+  "date": "2026-10-28",
+  "purpose": "Byte-exact copies of Root (Codex) final Phase 3C evidence named in its exact copy allowlist. Copies only; Claude authored none of the copied files and changed no byte.",
+  "allowlist": {
+    "file": "codex-c5-approved-evidence-copy.json",
+    "sha256": "9302491a1048588bfab4851a5e56b7d3621d299207a19ad61de3195ee3dbc9f8",
+    "reviewer": "Codex",
+    "at": "2026-10-28T00:07:35.775975+00:00",
+    "fileCount": 40
+  },
+  "method": "For each allowlisted entry (the 40-file allowlist, then each Root addendum listed in `addenda`): SHA-256 of the private source compared with the approved value BEFORE copying; destination checked absent or identical; byte copy (shutil.copyfile); SHA-256 of the destination compared again. 43 / 43 equal, 0 mismatches. Every earlier entry was re-verified before each addendum. No other file of the private audit directory was copied.",
+  "counts": {
+    "total": 43,
+    "json": 38,
+    "python": 1,
+    "images": 4
+  },
+  "privacy": "Root text-scanned the copy set for 69 known A/B/C secret and own private fictional identifier/name values (whole and URI forms): 0 hits, and individually viewed the four cropped images (no e-mail, password, URL, id, note or MFA material). Claude added no private value. The images and receipts show fictional children and fictional [FICTIF] lessons only.",
+  "notCopied": "Raw logs, CLI event streams, cookies, storage states, env files, private registries, raw PostgreSQL payloads, failed-run contexts and any other media; the calendar 390 px capture (sticky element beyond the viewport, a capture artefact) is deliberately excluded.",
+  "limits": "Each receipt keeps its own source tag (227fb4c1..., 45404086... backend continuity, or 51dbbd38...); a receipt is not relabelled as a whole-51db execution. Screenshots are Chromium (IAB) virtual viewports only: no real device, Safari, Firefox or assistive-technology claim.",
+  "files": [
+    {
+      "path": "codex-c5-independent-final-local-review.json",
+      "bytes": 2426,
+      "sha256": "54df1e7d4937c68cee8df682ae683951c76476d5f3b765dc05b08e30790d8881",
+      "approvedSha256": "54df1e7d4937c68cee8df682ae683951c76476d5f3b765dc05b08e30790d8881",
+      "byteExact": true,
+      "kind": "sanitized_independent_QA_evidence_or_pure_oracle",
+      "author": "Root (Codex), independent reviewer",
+      "sourceFile": "codex-c5-independent-final-local-review.json"
+    },
+    {
+      "path": "codex-c4-final-gate.json",
+      "bytes": 3219,
+      "sha256": "27ec6af52ce87c7eb353c0dc4ff9beda9214cf3c0cf651bb53db42a047202346",
+      "approvedSha256": "27ec6af52ce87c7eb353c0dc4ff9beda9214cf3c0cf651bb53db42a047202346",
+      "byteExact": true,
+      "kind": "sanitized_independent_QA_evidence_or_pure_oracle",
+      "author": "Root (Codex), independent reviewer",
+      "sourceFile": "codex-c4-final-gate.json"
+    },
+    {
+      "path": "codex-c4-findings-closure.json",
+      "bytes": 1233,
+      "sha256": "6137cffe7bf45b91a357fbcd69e37f5f4b224e7f61677b693124bcd5de91d3de",
+      "approvedSha256": "6137cffe7bf45b91a357fbcd69e37f5f4b224e7f61677b693124bcd5de91d3de",
+      "byteExact": true,
+      "kind": "sanitized_independent_QA_evidence_or_pure_oracle",
+      "author": "Root (Codex), independent reviewer",
+      "sourceFile": "codex-c4-findings-closure.json"
+    },
+    {
+      "path": "codex-c5-final-client-snapshot-provenance.json",
+      "bytes": 647,
+      "sha256": "c661442ec8166b71463decb82f937903e82ee5524ec5bd4752f3fb0af07b4965",
+      "approvedSha256": "c661442ec8166b71463decb82f937903e82ee5524ec5bd4752f3fb0af07b4965",
+      "byteExact": true,
+      "kind": "sanitized_independent_QA_evidence_or_pure_oracle",
+      "author": "Root (Codex), independent reviewer",
+      "sourceFile": "codex-c5-final-client-snapshot-provenance.json"
+    },
+    {
+      "path": "codex-c5-independent-client-final-sanitized.json",
+      "bytes": 2309,
+      "sha256": "3e6cd5ec1ab726cc41c18190de9f1956dfef32daecef87191837d6451b16e382",
+      "approvedSha256": "3e6cd5ec1ab726cc41c18190de9f1956dfef32daecef87191837d6451b16e382",
+      "byteExact": true,
+      "kind": "sanitized_independent_QA_evidence_or_pure_oracle",
+      "author": "Root (Codex), independent reviewer",
+      "sourceFile": "codex-c5-independent-client-final-sanitized.json"
+    },
+    {
+      "path": "codex-c5-independent-pg.json",
+      "bytes": 388,
+      "sha256": "105eefa6eb5cba2eb278e068781de7f647acedb5581d14109f0432e6d2be7592",
+      "approvedSha256": "105eefa6eb5cba2eb278e068781de7f647acedb5581d14109f0432e6d2be7592",
+      "byteExact": true,
+      "kind": "sanitized_independent_QA_evidence_or_pure_oracle",
+      "author": "Root (Codex), independent reviewer",
+      "sourceFile": "codex-c5-independent-pg.json"
+    },
+    {
+      "path": "codex-c5-integration-privacy-summary.json",
+      "bytes": 2183,
+      "sha256": "ef26851a716ad7e350c21ba6e05a642d00d291c9d6a684ad6f4849edeaa5848b",
+      "approvedSha256": "ef26851a716ad7e350c21ba6e05a642d00d291c9d6a684ad6f4849edeaa5848b",
+      "byteExact": true,
+      "kind": "sanitized_independent_QA_evidence_or_pure_oracle",
+      "author": "Root (Codex), independent reviewer",
+      "sourceFile": "codex-c5-integration-privacy-summary.json"
+    },
+    {
+      "path": "codex-c5-server-gates.json",
+      "bytes": 1445,
+      "sha256": "c0f48823add6b38dd6532ccdec8ff2dd72073ad4fc933ce1006ea367a5fa0209",
+      "approvedSha256": "c0f48823add6b38dd6532ccdec8ff2dd72073ad4fc933ce1006ea367a5fa0209",
+      "byteExact": true,
+      "kind": "sanitized_independent_QA_evidence_or_pure_oracle",
+      "author": "Root (Codex), independent reviewer",
+      "sourceFile": "codex-c5-server-gates.json"
+    },
+    {
+      "path": "codex-c4-stats-http-after-fix.json",
+      "bytes": 296530,
+      "sha256": "60add0b2f404149d5fc03d302b0889c907c20753b19dba70b7a1a4f397e56389",
+      "approvedSha256": "60add0b2f404149d5fc03d302b0889c907c20753b19dba70b7a1a4f397e56389",
+      "byteExact": true,
+      "kind": "sanitized_independent_QA_evidence_or_pure_oracle",
+      "author": "Root (Codex), independent reviewer",
+      "sourceFile": "codex-c4-stats-http-after-fix.json"
+    },
+    {
+      "path": "codex-c4-read-boundaries-after-fix.json",
+      "bytes": 7169,
+      "sha256": "c6b57c4d8043786586fa44e7095600b60b78fd26ed7f5cad9028fba18f7838fb",
+      "approvedSha256": "c6b57c4d8043786586fa44e7095600b60b78fd26ed7f5cad9028fba18f7838fb",
+      "byteExact": true,
+      "kind": "sanitized_independent_QA_evidence_or_pure_oracle",
+      "author": "Root (Codex), independent reviewer",
+      "sourceFile": "codex-c4-read-boundaries-after-fix.json"
+    },
+    {
+      "path": "codex-c4-guide-route-after-fix.json",
+      "bytes": 1733,
+      "sha256": "9a657e73606027cb99756b818b79452845392cdd7d402587a2aa11c91e10d9a2",
+      "approvedSha256": "9a657e73606027cb99756b818b79452845392cdd7d402587a2aa11c91e10d9a2",
+      "byteExact": true,
+      "kind": "sanitized_independent_QA_evidence_or_pure_oracle",
+      "author": "Root (Codex), independent reviewer",
+      "sourceFile": "codex-c4-guide-route-after-fix.json"
+    },
+    {
+      "path": "codex-c4-pending-correction-remount-after-fix.json",
+      "bytes": 556,
+      "sha256": "d5912cda0c80448e30ce83e149751c7b8f8a36b39c88ac8e4b546065a8f4bd66",
+      "approvedSha256": "d5912cda0c80448e30ce83e149751c7b8f8a36b39c88ac8e4b546065a8f4bd66",
+      "byteExact": true,
+      "kind": "sanitized_independent_QA_evidence_or_pure_oracle",
+      "author": "Root (Codex), independent reviewer",
+      "sourceFile": "codex-c4-pending-correction-remount-after-fix.json"
+    },
+    {
+      "path": "codex-c4-invalid-history-browser-after-fix.json",
+      "bytes": 1045,
+      "sha256": "196de290acdf4fa8e305ed4499e3ebc7032e8dd60a201afa8e8e2f0fae00bc96",
+      "approvedSha256": "196de290acdf4fa8e305ed4499e3ebc7032e8dd60a201afa8e8e2f0fae00bc96",
+      "byteExact": true,
+      "kind": "sanitized_independent_QA_evidence_or_pure_oracle",
+      "author": "Root (Codex), independent reviewer",
+      "sourceFile": "codex-c4-invalid-history-browser-after-fix.json"
+    },
+    {
+      "path": "codex-c4-canonical-standalone-ui.json",
+      "bytes": 771,
+      "sha256": "ffaff113d9a3b6d4294c0a620cecefdb2140d6ab4566ee7a84e93955d5e7b42f",
+      "approvedSha256": "ffaff113d9a3b6d4294c0a620cecefdb2140d6ab4566ee7a84e93955d5e7b42f",
+      "byteExact": true,
+      "kind": "sanitized_independent_QA_evidence_or_pure_oracle",
+      "author": "Root (Codex), independent reviewer",
+      "sourceFile": "codex-c4-canonical-standalone-ui.json"
+    },
+    {
+      "path": "codex-c4-optional-completion-copy-after-fix.json",
+      "bytes": 460,
+      "sha256": "fe8c6b25ba9faf9848ed0d9b106125021237cea8ba73d77789dc4f0664a70aca",
+      "approvedSha256": "fe8c6b25ba9faf9848ed0d9b106125021237cea8ba73d77789dc4f0664a70aca",
+      "byteExact": true,
+      "kind": "sanitized_independent_QA_evidence_or_pure_oracle",
+      "author": "Root (Codex), independent reviewer",
+      "sourceFile": "codex-c4-optional-completion-copy-after-fix.json"
+    },
+    {
+      "path": "codex-c4-final-browser-widths.json",
+      "bytes": 5182,
+      "sha256": "6e8657dc61db1d5fbbf01e742adca8d9cebbc362c703a920ecef81fba9bc9b87",
+      "approvedSha256": "6e8657dc61db1d5fbbf01e742adca8d9cebbc362c703a920ecef81fba9bc9b87",
+      "byteExact": true,
+      "kind": "sanitized_independent_QA_evidence_or_pure_oracle",
+      "author": "Root (Codex), independent reviewer",
+      "sourceFile": "codex-c4-final-browser-widths.json"
+    },
+    {
+      "path": "codex-c4-final-runtime.json",
+      "bytes": 1485,
+      "sha256": "3300b516b90aa414b955e98e80dbd74c999a3820b1bb9f9f1402a2620875a566",
+      "approvedSha256": "3300b516b90aa414b955e98e80dbd74c999a3820b1bb9f9f1402a2620875a566",
+      "byteExact": true,
+      "kind": "sanitized_independent_QA_evidence_or_pure_oracle",
+      "author": "Root (Codex), independent reviewer",
+      "sourceFile": "codex-c4-final-runtime.json"
+    },
+    {
+      "path": "codex-c5-log-privacy.json",
+      "bytes": 1399,
+      "sha256": "7d0c69c9e7f666cf78830d3215cee6890546a81404bfa317247849e1d86b42c3",
+      "approvedSha256": "7d0c69c9e7f666cf78830d3215cee6890546a81404bfa317247849e1d86b42c3",
+      "byteExact": true,
+      "kind": "sanitized_independent_QA_evidence_or_pure_oracle",
+      "author": "Root (Codex), independent reviewer",
+      "sourceFile": "codex-c5-log-privacy.json"
+    },
+    {
+      "path": "codex-c5-actual-runtime-audit-packages.json",
+      "bytes": 778,
+      "sha256": "a2542e317c970389a8e1aa23b4307cf628d54b23f38f39555339684290fe4441",
+      "approvedSha256": "a2542e317c970389a8e1aa23b4307cf628d54b23f38f39555339684290fe4441",
+      "byteExact": true,
+      "kind": "sanitized_independent_QA_evidence_or_pure_oracle",
+      "author": "Root (Codex), independent reviewer",
+      "sourceFile": "codex-c5-actual-runtime-audit-packages.json"
+    },
+    {
+      "path": "codex-c5-learning-catalog-teka_dev.json",
+      "bytes": 28300,
+      "sha256": "3674c52e157ba2fb36dd4e32f4a72cff136eb1068954c93edc52695adab9e9f3",
+      "approvedSha256": "3674c52e157ba2fb36dd4e32f4a72cff136eb1068954c93edc52695adab9e9f3",
+      "byteExact": true,
+      "kind": "sanitized_independent_QA_evidence_or_pure_oracle",
+      "author": "Root (Codex), independent reviewer",
+      "sourceFile": "codex-c5-learning-catalog-teka_dev.json"
+    },
+    {
+      "path": "codex-c5-learning-catalog-teka_e2e_fixture_review.json",
+      "bytes": 28266,
+      "sha256": "84876e6fa3d44092b2b863da88f0a2d8dff3b02c1c470650dcdd582b3253a1f3",
+      "approvedSha256": "84876e6fa3d44092b2b863da88f0a2d8dff3b02c1c470650dcdd582b3253a1f3",
+      "byteExact": true,
+      "kind": "sanitized_independent_QA_evidence_or_pure_oracle",
+      "author": "Root (Codex), independent reviewer",
+      "sourceFile": "codex-c5-learning-catalog-teka_e2e_fixture_review.json"
+    },
+    {
+      "path": "codex-c5-function-preservation.json",
+      "bytes": 660,
+      "sha256": "3dc4ccb89c40b7c1bc7f04e5283af5d5bdaf7b573148bc4b0f7ddb394c2ca787",
+      "approvedSha256": "3dc4ccb89c40b7c1bc7f04e5283af5d5bdaf7b573148bc4b0f7ddb394c2ca787",
+      "byteExact": true,
+      "kind": "sanitized_independent_QA_evidence_or_pure_oracle",
+      "author": "Root (Codex), independent reviewer",
+      "sourceFile": "codex-c5-function-preservation.json"
+    },
+    {
+      "path": "codex-c5-migration-ledgers.json",
+      "bytes": 445,
+      "sha256": "f2b2118a8d5f63d5a0417ea9702e87b22084b5df487df39ce7687d8ebb4c19a5",
+      "approvedSha256": "f2b2118a8d5f63d5a0417ea9702e87b22084b5df487df39ce7687d8ebb4c19a5",
+      "byteExact": true,
+      "kind": "sanitized_independent_QA_evidence_or_pure_oracle",
+      "author": "Root (Codex), independent reviewer",
+      "sourceFile": "codex-c5-migration-ledgers.json"
+    },
+    {
+      "path": "codex-c5-restricted-role-final.json",
+      "bytes": 817,
+      "sha256": "1d8d8e635117f8d31caa9f3e79420f85aef172531907e4f3156fa5b8c56c3581",
+      "approvedSha256": "1d8d8e635117f8d31caa9f3e79420f85aef172531907e4f3156fa5b8c56c3581",
+      "byteExact": true,
+      "kind": "sanitized_independent_QA_evidence_or_pure_oracle",
+      "author": "Root (Codex), independent reviewer",
+      "sourceFile": "codex-c5-restricted-role-final.json"
+    },
+    {
+      "path": "codex-c5-accepted-stacks-comparison.json",
+      "bytes": 359,
+      "sha256": "408810d94949973762f85dc311f560adb96427c264d37e85ad2f5ed128653f87",
+      "approvedSha256": "408810d94949973762f85dc311f560adb96427c264d37e85ad2f5ed128653f87",
+      "byteExact": true,
+      "kind": "sanitized_independent_QA_evidence_or_pure_oracle",
+      "author": "Root (Codex), independent reviewer",
+      "sourceFile": "codex-c5-accepted-stacks-comparison.json"
+    },
+    {
+      "path": "codex-c5-pedagogy.json",
+      "bytes": 453,
+      "sha256": "2c866821fe5359d16f4959140bfb04e5d8da07784332ce67744461e744a1dcc7",
+      "approvedSha256": "2c866821fe5359d16f4959140bfb04e5d8da07784332ce67744461e744a1dcc7",
+      "byteExact": true,
+      "kind": "sanitized_independent_QA_evidence_or_pure_oracle",
+      "author": "Root (Codex), independent reviewer",
+      "sourceFile": "codex-c5-pedagogy.json"
+    },
+    {
+      "path": "codex-c4-index-review.json",
+      "bytes": 3771,
+      "sha256": "610092703e1d965b1a86baa2271cb9add32e011c01034d97ee3ec5e962002744",
+      "approvedSha256": "610092703e1d965b1a86baa2271cb9add32e011c01034d97ee3ec5e962002744",
+      "byteExact": true,
+      "kind": "sanitized_independent_QA_evidence_or_pure_oracle",
+      "author": "Root (Codex), independent reviewer",
+      "sourceFile": "codex-c4-index-review.json"
+    },
+    {
+      "path": "codex-c5-independent-browser-first-failure.json",
+      "bytes": 2012,
+      "sha256": "a0683dd1735a83517cda4161496bb1561286e1fc9905beb89f417a320f43e7e3",
+      "approvedSha256": "a0683dd1735a83517cda4161496bb1561286e1fc9905beb89f417a320f43e7e3",
+      "byteExact": true,
+      "kind": "sanitized_independent_QA_evidence_or_pure_oracle",
+      "author": "Root (Codex), independent reviewer",
+      "sourceFile": "codex-c5-independent-browser-first-failure.json"
+    },
+    {
+      "path": "codex-c4-read-boundaries-harness-assumption-failed.json",
+      "bytes": 580,
+      "sha256": "ecb934162f8f2e1661b30528c98c8b563a14c97ce62c254b4f27b34bb13f9339",
+      "approvedSha256": "ecb934162f8f2e1661b30528c98c8b563a14c97ce62c254b4f27b34bb13f9339",
+      "byteExact": true,
+      "kind": "sanitized_independent_QA_evidence_or_pure_oracle",
+      "author": "Root (Codex), independent reviewer",
+      "sourceFile": "codex-c4-read-boundaries-harness-assumption-failed.json"
+    },
+    {
+      "path": "codex-c1-final-gate.json",
+      "bytes": 1213,
+      "sha256": "d7af6084990ace02c946455a3de3a0f98eecdeeb7cf05c1b1a2d6261ae4f54d3",
+      "approvedSha256": "d7af6084990ace02c946455a3de3a0f98eecdeeb7cf05c1b1a2d6261ae4f54d3",
+      "byteExact": true,
+      "kind": "sanitized_independent_QA_evidence_or_pure_oracle",
+      "author": "Root (Codex), independent reviewer",
+      "sourceFile": "codex-c1-final-gate.json"
+    },
+    {
+      "path": "codex-c2-final-gate.json",
+      "bytes": 2927,
+      "sha256": "beee85041da4ac558c006a884b36bfbae42a693a7bc1d95d100c7370aca6c95a",
+      "approvedSha256": "beee85041da4ac558c006a884b36bfbae42a693a7bc1d95d100c7370aca6c95a",
+      "byteExact": true,
+      "kind": "sanitized_independent_QA_evidence_or_pure_oracle",
+      "author": "Root (Codex), independent reviewer",
+      "sourceFile": "codex-c2-final-gate.json"
+    },
+    {
+      "path": "codex-c3-final-gate.json",
+      "bytes": 2061,
+      "sha256": "197ff9c9437884c0465601a0a2091492a8e9cd57308554f228531c1b2650cc03",
+      "approvedSha256": "197ff9c9437884c0465601a0a2091492a8e9cd57308554f228531c1b2650cc03",
+      "byteExact": true,
+      "kind": "sanitized_independent_QA_evidence_or_pure_oracle",
+      "author": "Root (Codex), independent reviewer",
+      "sourceFile": "codex-c3-final-gate.json"
+    },
+    {
+      "path": "codex-c1-projection-comparison.json",
+      "bytes": 3313,
+      "sha256": "9899057c16851bc683e553d2e2137e6e175a0664507a91a06b9488f8ed5b7269",
+      "approvedSha256": "9899057c16851bc683e553d2e2137e6e175a0664507a91a06b9488f8ed5b7269",
+      "byteExact": true,
+      "kind": "sanitized_independent_QA_evidence_or_pure_oracle",
+      "author": "Root (Codex), independent reviewer",
+      "sourceFile": "codex-c1-projection-comparison.json"
+    },
+    {
+      "path": "codex-c1-sql-guards.json",
+      "bytes": 3645,
+      "sha256": "5f15ccfd547880be1be3d3604a80858a368c65fb2f4398016143aefb3b1370a5",
+      "approvedSha256": "5f15ccfd547880be1be3d3604a80858a368c65fb2f4398016143aefb3b1370a5",
+      "byteExact": true,
+      "kind": "sanitized_independent_QA_evidence_or_pure_oracle",
+      "author": "Root (Codex), independent reviewer",
+      "sourceFile": "codex-c1-sql-guards.json"
+    },
+    {
+      "path": "codex-c1-import-hook-probe.json",
+      "bytes": 909,
+      "sha256": "5d283af60ad260891b530e3f7ebe7d4aed8dcd610e3985082a90717d5c767eb3",
+      "approvedSha256": "5d283af60ad260891b530e3f7ebe7d4aed8dcd610e3985082a90717d5c767eb3",
+      "byteExact": true,
+      "kind": "sanitized_independent_QA_evidence_or_pure_oracle",
+      "author": "Root (Codex), independent reviewer",
+      "sourceFile": "codex-c1-import-hook-probe.json"
+    },
+    {
+      "path": "reference-progress.py",
+      "bytes": 4908,
+      "sha256": "986fdae542d61537cadb5bdcc5a15454dde6e044116160f8f4ef4f18d69cd777",
+      "approvedSha256": "986fdae542d61537cadb5bdcc5a15454dde6e044116160f8f4ef4f18d69cd777",
+      "byteExact": true,
+      "kind": "sanitized_independent_QA_evidence_or_pure_oracle",
+      "author": "Root (Codex), independent reviewer",
+      "sourceFile": "reference-progress.py",
+      "note": "Root-authored independent pure-Python C1-C14 oracle; evidence only, not application or test code. Preserved byte-exact with its authorship."
+    },
+    {
+      "path": "codex-c4-final-canonical-unpublished-360.jpg",
+      "bytes": 34586,
+      "sha256": "a1d08f8b91c1da0cffa41b6d93713c6f73c0b8d185a26d416045707ee0f812c6",
+      "approvedSha256": "a1d08f8b91c1da0cffa41b6d93713c6f73c0b8d185a26d416045707ee0f812c6",
+      "byteExact": true,
+      "kind": "actual_cropped_fictional_IAB_screenshot",
+      "author": "Root (Codex), independent reviewer",
+      "sourceFile": "codex-c4-final-canonical-unpublished-360.jpg",
+      "caption": "Actual Root IAB capture (cropped), canonical C app, 360 px: Today for the fictional child « Enfant fictif canonique » (PS), real Kinshasa date 28 October 2026, lesson « en préparation » (not published), « Commencer la séance » disabled, « Rien n’est en retard ». No canonical lesson exists.",
+      "fictionalOnly": true
+    },
+    {
+      "path": "codex-c4-final-guide-768.jpg",
+      "bytes": 71024,
+      "sha256": "f13b14dd12d7108a137a2e26d3ab2c5267595dfa903baec5238a65f02e1a09ef",
+      "approvedSha256": "f13b14dd12d7108a137a2e26d3ab2c5267595dfa903baec5238a65f02e1a09ef",
+      "byteExact": true,
+      "kind": "actual_cropped_fictional_IAB_screenshot",
+      "author": "Root (Codex), independent reviewer",
+      "sourceFile": "codex-c4-final-guide-768.jpg",
+      "caption": "Actual Root IAB capture (cropped), fixture C app, 768 px: guided lesson page for the fictional GS child « Enfant fictif Alpha », fictional lesson « [FICTIF] Rimes et voix de géant » planned 22 October 2026 offered on the fixture date 23 October 2026 as a choice (« jamais une dette »), with the « [FICTIF] exercice local de test » banner (not owner-approved).",
+      "fictionalOnly": true
+    },
+    {
+      "path": "codex-c4-final-ps-session-390.jpg",
+      "bytes": 43846,
+      "sha256": "4c966e7cd8806ecfe98f0255969cb3d20bdf3acc986ba7bc29d26b44426c740e",
+      "approvedSha256": "4c966e7cd8806ecfe98f0255969cb3d20bdf3acc986ba7bc29d26b44426c740e",
+      "byteExact": true,
+      "kind": "actual_cropped_fictional_IAB_screenshot",
+      "author": "Root (Codex), independent reviewer",
+      "sourceFile": "codex-c4-final-ps-session-390.jpg",
+      "caption": "Actual Root IAB capture (cropped), fixture C app, 390 px: completed session page for the fictional PS child « Enfant fictif Iris », fictional lesson « [FICTIF] Le livre à l’endroit »: planned date, session day, activities-done day and close day shown separately, with the fictional-fixture banner.",
+      "fictionalOnly": true
+    },
+    {
+      "path": "codex-c4-final-progress-gs-1440.jpg",
+      "bytes": 47869,
+      "sha256": "b2d0aff3215d8761c03bd8d7c8f3c98948a7edd3c3bbbc637fd9492302107135",
+      "approvedSha256": "b2d0aff3215d8761c03bd8d7c8f3c98948a7edd3c3bbbc637fd9492302107135",
+      "byteExact": true,
+      "kind": "actual_cropped_fictional_IAB_screenshot",
+      "author": "Root (Codex), independent reviewer",
+      "sourceFile": "codex-c4-final-progress-gs-1440.jpg",
+      "caption": "Actual Root IAB capture (cropped), fixture C app, 1440 px: Progress « Séances » cards (C1 1 day, C2 1 completed with the « activités obligatoires » caption, C3 0 · 0, C4 3 activities, C5 18 min declared for 1 of 1) and the monthly row (C6) « octobre 2026 (partiel) », for the fictional GS session with 3 required DONE and the optional block SKIPPED.",
+      "fictionalOnly": true
+    },
+    {
+      "path": "codex-c4-final-backend-continuity.json",
+      "bytes": 18106,
+      "sha256": "c20a1118b05d6f57e299f6a00d3640d14a7707f71baa0b0798d251e0bd5c9134",
+      "approvedSha256": "c20a1118b05d6f57e299f6a00d3640d14a7707f71baa0b0798d251e0bd5c9134",
+      "byteExact": true,
+      "kind": "json",
+      "author": "Root (Codex), independent reviewer",
+      "sourceFile": "codex-c4-final-backend-continuity.json",
+      "addendum": "codex-c5-approved-evidence-addendum.json"
+    },
+    {
+      "path": "codex-c5-frozen-reviewed-application-map.json",
+      "bytes": 30757,
+      "sha256": "7db893feff1b24ad3444874e21fcadfb077b7dc54257109da8ba9d89feef03d1",
+      "approvedSha256": "7db893feff1b24ad3444874e21fcadfb077b7dc54257109da8ba9d89feef03d1",
+      "byteExact": true,
+      "kind": "json",
+      "author": "Root (Codex), independent reviewer",
+      "sourceFile": "codex-c5-frozen-reviewed-application-map.json",
+      "addendum": "codex-c5-approved-evidence-addendum.json"
+    },
+    {
+      "path": "codex-c5-implementation-exact-head-ci.json",
+      "bytes": 6115,
+      "sha256": "4c45bc4f6f174d6fda789b6cdcc3b7413e4fbdaa3731f1336739eda1e4106311",
+      "approvedSha256": "4c45bc4f6f174d6fda789b6cdcc3b7413e4fbdaa3731f1336739eda1e4106311",
+      "byteExact": true,
+      "kind": "json",
+      "author": "Root (Codex), independent reviewer",
+      "sourceFile": "codex-c5-implementation-exact-head-ci.json",
+      "addendum": "codex-c5-implementation-exact-head-ci.json"
+    }
+  ],
+  "addenda": [
+    {
+      "file": "codex-c5-approved-evidence-addendum.json",
+      "sha256": "af0bfdcc5d55309b78c22b1cdd42041b4c090e6baa6c20668e55c3c662c8038c",
+      "reviewer": "Codex",
+      "at": "2026-10-28T00:25:59.167389+00:00",
+      "fileCount": 2,
+      "scope": "Additional exact byte-copy documentation evidence: hash maps only, no private row payloads; actual source continuity backing report claims"
+    },
+    {
+      "file": "codex-c5-implementation-exact-head-ci.json",
+      "sha256": "4c45bc4f6f174d6fda789b6cdcc3b7413e4fbdaa3731f1336739eda1e4106311",
+      "reviewer": "Codex",
+      "at": "2026-10-28T00:43:48.623Z",
+      "fileCount": 1,
+      "kind": "Root's authoritative actual exact-head CI receipt (metadata summary only; no raw job log or artifact)"
+    }
+  ]
+}

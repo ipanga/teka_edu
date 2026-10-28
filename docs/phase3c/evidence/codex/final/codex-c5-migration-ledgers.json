@@ -1,0 +1,18 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-27T22:31:23.233417+00:00",
+  "method": "Actual read-only ordered physical migration hash ledgers in both local C databases versus frozen C3 receipts",
+  "results": [
+    {
+      "database": "teka_dev",
+      "applied": 16,
+      "exact_frozen_C3_ledger": true
+    },
+    {
+      "database": "teka_e2e_fixture_review",
+      "applied": 16,
+      "exact_frozen_C3_ledger": true
+    }
+  ],
+  "pass": true
+}

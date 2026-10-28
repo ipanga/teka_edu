@@ -1,6 +1,8 @@
 # Batch 3C.1 — curriculum projection, calendar, competency references (handoff note)
 
-> **Current status (updated in 3C.4, 2026-10-27):** after Codex's independent review, batch 3C.1 (with its fix-02 correction below) was **committed locally** as `8108b1f76c2c038b25efdda427e9664452bd6772` « Integrate versioned curriculum and academic calendar », **not pushed**; migrations 0009–0010 are applied and frozen. The historical notes below keep the wording of their time. No phase PASS and no owner acceptance.
+> **Current status (updated in C5, 2026-10-28):** commit `8108b1f` was pushed on 2026-10-28 with the 3C branch (`origin/codex/phase3c-learning-engine`, head `de4fb7b`). The exact-head CI of `de4fb7b` (run 40607242298) succeeded. Final report (scoped local verdict PASS WITH BLOCKERS): [`../../TEKA_EDU_PHASE3C_LEARNING_SESSIONS_AND_PROGRESS_REPORT.md`](../../TEKA_EDU_PHASE3C_LEARNING_SESSIONS_AND_PROGRESS_REPORT.md). No owner acceptance.
+>
+> **Status as updated in 3C.4 (2026-10-27; history):** after Codex's independent review, batch 3C.1 (with its fix-02 correction below) was **committed locally** as `8108b1f76c2c038b25efdda427e9664452bd6772` « Integrate versioned curriculum and academic calendar », **not pushed**; migrations 0009–0010 are applied and frozen. The historical notes below keep the wording of their time. No phase PASS and no owner acceptance.
 >
 > Claude Code CLI, task `phase3c-batch1-01`, 2026-10-27. Self-verified, **not committed** at that time, awaiting Codex's independent batch review. No phase or batch PASS is claimed here. Private evidence: `/private/tmp/teka-phase3c-audit/phase3c-batch1-01-result.json`.
 

@@ -1,0 +1,158 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-27T11:56:16.317854+00:00",
+  "method": "Independent actual PostgreSQL DML under runtime and table-owner roles; all probes force rollback even on unexpected success. SQLSTATE only, no error detail persisted.",
+  "status": "PASS",
+  "cases": [
+    {
+      "case": "runtime_insert",
+      "role": "teka_app",
+      "sqlstate": "42501",
+      "refused": true,
+      "pass": true
+    },
+    {
+      "case": "runtime_update",
+      "role": "teka_app",
+      "sqlstate": "42501",
+      "refused": true,
+      "pass": true
+    },
+    {
+      "case": "runtime_delete",
+      "role": "teka_app",
+      "sqlstate": "42501",
+      "refused": true,
+      "pass": true
+    },
+    {
+      "case": "runtime_truncate",
+      "role": "teka_app",
+      "sqlstate": "42501",
+      "refused": true,
+      "pass": true
+    },
+    {
+      "case": "owner_update_immutable",
+      "role": "teka_migrator",
+      "sqlstate": "42501",
+      "refused": true,
+      "pass": true
+    },
+    {
+      "case": "owner_delete_immutable",
+      "role": "teka_migrator",
+      "sqlstate": "42501",
+      "refused": true,
+      "pass": true
+    },
+    {
+      "case": "owner_truncate_immutable",
+      "role": "teka_migrator",
+      "sqlstate": "42501",
+      "refused": true,
+      "pass": true
+    },
+    {
+      "case": "owner_extend_sealed",
+      "role": "teka_migrator",
+      "sqlstate": "42501",
+      "refused": true,
+      "pass": true
+    },
+    {
+      "case": "owner_unseal_refused",
+      "role": "teka_migrator",
+      "sqlstate": "42501",
+      "refused": true,
+      "pass": true
+    }
+  ],
+  "all_8_tables_byte_fingerprints_unchanged": true,
+  "migration_ledger_matches_all_sql_files": true,
+  "migration_count": 11,
+  "fingerprints_before": [
+    {
+      "table": "curriculum_revision",
+      "count": 1,
+      "md5": "2be3ccf946fb76849bd5f7bb6392a54a"
+    },
+    {
+      "table": "calendar_day",
+      "count": 305,
+      "md5": "28f6695ae363f4542f09ef71bc402c13"
+    },
+    {
+      "table": "competency",
+      "count": 446,
+      "md5": "9da122bd6d420e55d78830944c2869ba"
+    },
+    {
+      "table": "competency_prerequisite",
+      "count": 623,
+      "md5": "09044062fda8243026c22b6a5950aafa"
+    },
+    {
+      "table": "shared_rule",
+      "count": 18,
+      "md5": "9337426e87b6a3ae9b4deb24764f00f5"
+    },
+    {
+      "table": "competency_shared_rule",
+      "count": 1690,
+      "md5": "5f5aef50943ff6f2ae332e0dbb7d5c8a"
+    },
+    {
+      "table": "lesson_slot",
+      "count": 426,
+      "md5": "835612bf104023abf9622e6060daff70"
+    },
+    {
+      "table": "lesson_slot_tag",
+      "count": 2110,
+      "md5": "b867d3220b5b1c7ee60c31046fa850a6"
+    }
+  ],
+  "fingerprints_after": [
+    {
+      "table": "curriculum_revision",
+      "count": 1,
+      "md5": "2be3ccf946fb76849bd5f7bb6392a54a"
+    },
+    {
+      "table": "calendar_day",
+      "count": 305,
+      "md5": "28f6695ae363f4542f09ef71bc402c13"
+    },
+    {
+      "table": "competency",
+      "count": 446,
+      "md5": "9da122bd6d420e55d78830944c2869ba"
+    },
+    {
+      "table": "competency_prerequisite",
+      "count": 623,
+      "md5": "09044062fda8243026c22b6a5950aafa"
+    },
+    {
+      "table": "shared_rule",
+      "count": 18,
+      "md5": "9337426e87b6a3ae9b4deb24764f00f5"
+    },
+    {
+      "table": "competency_shared_rule",
+      "count": 1690,
+      "md5": "5f5aef50943ff6f2ae332e0dbb7d5c8a"
+    },
+    {
+      "table": "lesson_slot",
+      "count": 426,
+      "md5": "835612bf104023abf9622e6060daff70"
+    },
+    {
+      "table": "lesson_slot_tag",
+      "count": 2110,
+      "md5": "b867d3220b5b1c7ee60c31046fa850a6"
+    }
+  ]
+}

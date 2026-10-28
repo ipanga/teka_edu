@@ -1,0 +1,81 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-27T22:53:17.833525+00:00",
+  "source_sha256": "227fb4c1aea20500f0fe749a70eb2a47f7d33ba326089132943cec258064eed6",
+  "scope": "Actual existing integration privacy gate under both outer reporter environments; each gate itself exercises default and GitHub reporters with deliberately failing nonsecret controls",
+  "runs": [
+    {
+      "outer": "default",
+      "ok": true,
+      "modes": [
+        {
+          "reporter": "default",
+          "ok": true,
+          "checks": 23,
+          "passed": 23,
+          "counts": {
+            "guardedStatus": 1,
+            "controlStatus": 1,
+            "failureLocations": 9,
+            "annotations": 0,
+            "controlPrintsWholeNote": false,
+            "controlPrintsNoteLineBehindDiffMarker": true
+          }
+        },
+        {
+          "reporter": "github",
+          "ok": true,
+          "checks": 24,
+          "passed": 24,
+          "counts": {
+            "guardedStatus": 1,
+            "controlStatus": 1,
+            "failureLocations": 9,
+            "annotations": 9,
+            "controlPrintsWholeNote": false,
+            "controlPrintsNoteLineBehindDiffMarker": true
+          }
+        }
+      ],
+      "checks": 47,
+      "passed": 47
+    },
+    {
+      "outer": "github",
+      "ok": true,
+      "modes": [
+        {
+          "reporter": "default",
+          "ok": true,
+          "checks": 23,
+          "passed": 23,
+          "counts": {
+            "guardedStatus": 1,
+            "controlStatus": 1,
+            "failureLocations": 9,
+            "annotations": 0,
+            "controlPrintsWholeNote": false,
+            "controlPrintsNoteLineBehindDiffMarker": true
+          }
+        },
+        {
+          "reporter": "github",
+          "ok": true,
+          "checks": 24,
+          "passed": 24,
+          "counts": {
+            "guardedStatus": 1,
+            "controlStatus": 1,
+            "failureLocations": 9,
+            "annotations": 9,
+            "controlPrintsWholeNote": false,
+            "controlPrintsNoteLineBehindDiffMarker": true
+          }
+        }
+      ],
+      "checks": 47,
+      "passed": 47
+    }
+  ],
+  "pass": true
+}

@@ -1,0 +1,93 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-28T00:04:36.475533+00:00",
+  "method": "Independent execution of unmodified native-authored final-source checks in private exact-byte snapshot, pinned C Docker tools/Chromium1248, separate artifact directories; full real backend/PG/Mailpit, no test retry. First failed source227 run preserved separately.",
+  "sourceCount": 384,
+  "sourceSHA256": "51dbbd38e91b9bf5e75d6514d072871b3037b23993a6f29a1447501748f6282f",
+  "application267SHA256": "798079a31b0fe21bf0d335aa84c335bad87c94e11d06fd63c176a06fad82b97f",
+  "stepExitCodes": {
+    "typecheck": 0,
+    "lint": 0,
+    "test:unit": 0,
+    "build": 0,
+    "test:e2e": 0
+  },
+  "unit": {
+    "files": 18,
+    "passed": 419,
+    "failed": 0
+  },
+  "browser": {
+    "startTime": "2026-10-27T23:47:23.199Z",
+    "duration": 848022.416,
+    "expected": 80,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "privacyGate": {
+    "pass": true,
+    "checks": 47,
+    "passed": 47,
+    "defaultAndGithubReporters": true
+  },
+  "artifacts": {
+    "registeredValues": 2101,
+    "hits": 0,
+    "rawPrivateOutputPrinted": false
+  },
+  "a11y": [
+    {
+      "file": "account-a11y-results.json",
+      "rows": 64,
+      "axeViolations": 0,
+      "overflowRows": 0,
+      "unnamedControls": 0,
+      "mediaScreenshots": 64
+    },
+    {
+      "file": "children-a11y-results.json",
+      "rows": 40,
+      "axeViolations": 0,
+      "overflowRows": 0,
+      "unnamedControls": 0,
+      "mediaScreenshots": 40
+    },
+    {
+      "file": "invitations-a11y-results.json",
+      "rows": 60,
+      "axeViolations": 0,
+      "overflowRows": 0,
+      "unnamedControls": 0,
+      "mediaScreenshots": 60
+    },
+    {
+      "file": "learning-a11y-results.json",
+      "rows": 32,
+      "axeViolations": 0,
+      "overflowRows": 0,
+      "unnamedControls": 0,
+      "mediaScreenshots": 0
+    },
+    {
+      "file": "mfa-live-a11y-results.json",
+      "rows": 12,
+      "axeViolations": 0,
+      "overflowRows": 0,
+      "unnamedControls": 0,
+      "mediaScreenshots": 0
+    },
+    {
+      "file": "visual-a11y-results.json",
+      "rows": 40,
+      "axeViolations": 0,
+      "overflowRows": 0,
+      "unnamedControls": 0,
+      "mediaScreenshots": 40
+    }
+  ],
+  "a11yTotal": 248,
+  "axeTotal": 0,
+  "overflowTotal": 0,
+  "pass": true
+}

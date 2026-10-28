@@ -1,0 +1,30 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-27T12:04:25.948Z",
+  "status": "PASS",
+  "method": "Independent actual C migrator-role calls; canonical override refusals and normal verified import, every table fingerprint before/after; direct hook probe always rolled back",
+  "cases": [
+    {
+      "case": "teka_dev_build_override_refused",
+      "pass": true,
+      "errorName": "LocalGuardError"
+    },
+    {
+      "case": "teka_ci_build_override_refused",
+      "pass": true,
+      "errorName": "LocalGuardError"
+    },
+    {
+      "case": "connected_canonical_direct_hook_refused",
+      "pass": true,
+      "errorName": "LocalGuardError"
+    },
+    {
+      "case": "normal_pinned_canonical_import_unchanged",
+      "pass": true
+    }
+  ],
+  "all_eight_table_fingerprints_unchanged": true,
+  "projection_sha256": "c610003504dea10fdee4b36109c9e61e20fc7dea1ca6d523e50c5471955b5d1d",
+  "values_printed": false
+}

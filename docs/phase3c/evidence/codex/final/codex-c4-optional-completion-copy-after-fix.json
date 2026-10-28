@@ -1,0 +1,10 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-27T23:13:37.322Z",
+  "method": "Actual final rebuilt Julia GS progress after the independently recorded 3-required-DONE/optional4-SKIP/18-minute complete session. Final copy qualifies required activities; original actual UI+PG numeric proof retained in codex-c4-gs-optional-ui-initial.json.",
+  "requiredCaption": true,
+  "falseAllPlannedCaption": false,
+  "noGlobalError": true,
+  "noOverflow": true,
+  "pass": true
+}

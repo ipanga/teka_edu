@@ -1,0 +1,67 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-27T22:51:07.483Z",
+  "source_sha256": "227fb4c1aea20500f0fe749a70eb2a47f7d33ba326089132943cec258064eed6",
+  "method": "Independent existing project commands in exact private native-source snapshot; raw child output stays in memory/private scratch; no project source or authentication change",
+  "integrationPrivacy": [
+    {
+      "outer": "default",
+      "exitCode": 0,
+      "ok": true,
+      "checks": null
+    },
+    {
+      "outer": "github",
+      "exitCode": 0,
+      "ok": true,
+      "checks": null
+    }
+  ],
+  "audits": [
+    {
+      "scope": "all",
+      "exitCode": 1,
+      "severityCounts": {
+        "info": 0,
+        "low": 0,
+        "moderate": 4,
+        "high": 0,
+        "critical": 0,
+        "total": 4
+      },
+      "packages": [
+        "@esbuild-kit/core-utils",
+        "@esbuild-kit/esm-loader",
+        "drizzle-kit",
+        "esbuild"
+      ],
+      "pass": true
+    },
+    {
+      "scope": "omit-dev",
+      "exitCode": 1,
+      "severityCounts": {
+        "info": 0,
+        "low": 0,
+        "moderate": 4,
+        "high": 0,
+        "critical": 0,
+        "total": 4
+      },
+      "packages": [
+        "@esbuild-kit/core-utils",
+        "@esbuild-kit/esm-loader",
+        "drizzle-kit",
+        "esbuild"
+      ],
+      "pass": true
+    }
+  ],
+  "dependencyTree": {
+    "exitCode": 0,
+    "topLevel": 30,
+    "problems": 0,
+    "pass": true
+  },
+  "pass": true
+}

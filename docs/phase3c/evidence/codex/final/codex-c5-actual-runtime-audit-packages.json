@@ -1,0 +1,22 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-27T23:18:23.082096+00:00",
+  "scope": "Actual runtime filesystem package manifests only; confirms absence of four accepted tooling advisory-chain packages, does NOT change npm audit counts or constitute an OS-image/security scan",
+  "results": [
+    {
+      "container": "teka-edu-phase3c-app-1",
+      "image": "sha256:a3bae1e15a6e243890ec47b6b0808b81dbeef96847d62b443f3b3d25d76ceafe",
+      "packageManifests": 82,
+      "toolingPackagesFound": [],
+      "pass": true
+    },
+    {
+      "container": "teka-edu-phase3c-fixture-app-1",
+      "image": "sha256:9834c4ea24a99483bc6e6f0244fee690c21deeaee11f2c9b663f3c3da9c0b94f",
+      "packageManifests": 82,
+      "toolingPackagesFound": [],
+      "pass": true
+    }
+  ],
+  "pass": true
+}

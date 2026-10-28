@@ -2,7 +2,17 @@
 
 French-first, parent-guided supplementary home learning for Petite Section (PS) and Grande Section (GS) in the DRC, 2026-2027. This repository is the from-scratch rebuild. Since Phase 3A it contains the first local application (Next.js 16, Better Auth, Drizzle, PostgreSQL 17, Docker Compose); it is **local only** and not deployed. Runbook: [`docs/phase3a/README.md`](docs/phase3a/README.md).
 
-## Current status (2026-10-27)
+## Current status (2026-10-28)
+
+**Phase 3C (curriculum integration, learning sessions, observations, individual progress): scoped local verdict PASS WITH BLOCKERS (local development). Owner acceptance pending; pre-production blockers remain; stop after 3C.**
+
+- Batches 3C.1–3C.4 are on `origin/codex/phase3c-learning-engine`: `8108b1f`, `2f31ff6`, `4081d54`, and `de4fb7b` « Implement individual progress and parent learning flows ».
+- Root's final independent local QA passes on source 384 `51dbbd38…`: unit 419, a single full E2E run of 80, 248 a11y audits, privacy gate 47, real PG 530 and a statistics oracle of 3279 field checks.
+- The actual exact-head CI of `de4fb7b` succeeded: run [40607242298](https://github.com/ipanga/teka_edu/actions/runs/40607242298), all 23 steps successful (unit 419, integration 530, E2E 68, 208 a11y rows; the CI omits the 12 global visual cases).
+- Report: [`TEKA_EDU_PHASE3C_LEARNING_SESSIONS_AND_PROGRESS_REPORT.md`](TEKA_EDU_PHASE3C_LEARNING_SESSIONS_AND_PROGRESS_REPORT.md). The documentation head's own CI is verified by Root out of band.
+- No monthly lesson package exists: the canonical database has 0 lessons, and fictional lessons exist only in isolated test databases.
+
+The rest of this section is history.
 
 **Phase 3B is accepted by the owner (2026-10-27) within its verified local-development scope** (accepted head `afa3cdb`, exact-head CI run [40476860287](https://github.com/ipanga/teka_edu/actions/runs/40476860287) successful; pre-production blockers remain mandatory). **Phase 3C (curriculum integration, learning sessions, observations, individual progress) is authorised**, in batches 3C.1–3C.5, and stops after 3C. It is planned on branch `codex/phase3c-learning-engine` ([`docs/phase3c/IMPLEMENTATION_PLAN.md`](docs/phase3c/IMPLEMENTATION_PLAN.md)); implementation has not started. No monthly lesson package exists or is authorised.
 
@@ -44,7 +54,7 @@ Earlier: Phase 2 and Phase 2B are accepted by the owner (2026-10-26) with their 
 | 3A acceptance | **Accepted by the owner, 2026-10-26**, within its verified local-development scope (closure commit `a6dbcf7`; remote CI run [40265855818](https://github.com/ipanga/teka_edu/actions/runs/40265855818) successful); pre-production requirements remain |
 | 3B - Children, household permissions, RLS, account settings, staff MFA | **Authorised by the owner, 2026-10-26. All authorised local features and QA complete.** 3B.1 + 3B.2: `4fa3755`, CI success. 3B.3: `e1808ea` pushed; exact-head CI run 40453505332 **failed** (integration privacy gate; E2E not run). Test-infrastructure correction `151ee638…` passed Root's fresh full QA historically; repair commit `5173dbc` pushed; CI run 40459158973 **failed** (integration 370/371, rate-limit first-insert race; build, privacy gate and E2E skipped). Three P2 rate-limit storage findings are fixed in `7eb0fffc…` (Root's final local QA PASS: unit 278, integration 388, full E2E 72, 216 a11y; B app `f51c6832…`), committed and pushed as `ae5fce2`. Its exact-head CI run 40471883176 **succeeded** (all 21 steps; unit 278, integration 388, privacy gate 36, remote E2E 60). **Final verdict PASS WITH BLOCKERS (local development; pre-production gates remain); not owner-accepted** |
 | 3B acceptance | **Accepted by the owner, 2026-10-27**, within its verified local-development scope (head `afa3cdb`; CI run 40476860287 successful); pre-production blockers remain |
-| 3C - Curriculum integration, learning sessions, progress | **Authorised by the owner, 2026-10-27** (batches 3C.1–3C.5). Plan written; implementation not started |
+| 3C - Curriculum integration, learning sessions, progress | **Authorised by the owner, 2026-10-27** (batches 3C.1–3C.5). Implementation committed and pushed (`de4fb7b`); Root's final local QA PASS; exact-head CI run 40607242298 successful; verdict PASS WITH BLOCKERS (local development), report [`TEKA_EDU_PHASE3C_LEARNING_SESSIONS_AND_PROGRESS_REPORT.md`](TEKA_EDU_PHASE3C_LEARNING_SESSIONS_AND_PROGRESS_REPORT.md); owner acceptance pending |
 | 3D and later, monthly lessons, production | Not authorised |
 
 The Phase 1, Phase 2 and Phase 2B files say "owner acceptance pending" (and, for Phase 2/2B, "Phase 3 not authorised" or "uncommitted") in their banners. That was their status when they were delivered. They are preserved byte-for-byte as accepted historical artifacts and are not rewritten. Current status is kept in [`docs/PHASE_STATUS.md`](docs/PHASE_STATUS.md) and [`PROJECT_CONTEXT.md`](PROJECT_CONTEXT.md).

@@ -1,0 +1,51 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-27T17:36:26.934128+00:00",
+  "status": "PASS_BATCH_3C3_TO_STAGE_THEN_INDEX_REVIEW_AND_C4",
+  "phase_3C_owner_acceptance": false,
+  "source_count": 351,
+  "source_sha256": "0c00847cd1815dedf5bbff67025e26ed07fe041eef702a5c3a8d5235bea24c05",
+  "checks": {
+    "codex-c3-http-core.json": true,
+    "codex-c3-sql-reference-guards.json": true,
+    "codex-c3-http-races.json": true,
+    "codex-c3-cursor-probes-after-fix.json": true,
+    "codex-c3-effective-asof-after-fix.json": true,
+    "codex-c3-corrected-runtime.json": true,
+    "codex-c3-log-privacy-corrected.json": true,
+    "codex-c3-definer-inventory.json": true,
+    "codex-c3-accepted-stack-comparison.json": true,
+    "codex-c3-stored-replay-after-fix.json": true
+  },
+  "native_current_checks": {
+    "typecheck_lint": "PASS C tools Node24",
+    "unit": 349,
+    "affected_real_PG": 80,
+    "privacy_artifact_hits": 0
+  },
+  "prior_full_real_PG": {
+    "passed": 504,
+    "source_sha256": "d0d7309d200ff688663686eebe5133ea1ba88754a84a8fc2746bb9eb93a79e79",
+    "full_final_regression_due_in_C5": true
+  },
+  "all540_and_applied32_migrations_preserved": true,
+  "closed_findings": [
+    "C3-R41-PRIVATE-CONSTRAINT-ORDER",
+    "C3-ASOF-CORRECTION-DATE",
+    "C3-CURSOR-CALENDAR-VALIDATION (including zero-year read casts)"
+  ],
+  "stage_path_count": 41,
+  "stage_status_counts": {
+    "M": 27,
+    "A": 14
+  },
+  "remaining": "Normal C3 local commit after Root index review; FULL C4 stats/UI/session-pagination/PWprivategate; FULL C5 QA20sectionreport/normalpush/ACTUALsuccessfulfinalheadCI; stop3C",
+  "documentation_followup_C4": "Refresh stale current-state R65/R67 risk row wording to reflect C2 already committed and Root independent corrections passed; update C3 rootgate after approved commit",
+  "normal_local_commit": {
+    "head": "4081d54c7636db868e86577f72a65af0f5e61c1f",
+    "tree": "1ba6f0eb9c5cb1f64d642b68e8c8c972750fb9d8",
+    "parent": "2f31ff61bff9c5f853f92c0a6a30aabd5037048a",
+    "exact_reviewed_index_tree": true,
+    "pushed": false
+  }
+}

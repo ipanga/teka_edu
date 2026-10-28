@@ -1,0 +1,60 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-27T16:24:45.580700+00:00",
+  "verdict": "BATCH_3C2_PASS_TO_STAGE_AND_PROCEED_3C3_AFTER_INDEX_GATE",
+  "owner_phase_acceptance_claimed": false,
+  "phase3C_complete": false,
+  "source": {
+    "count": 338,
+    "sha256": "1b19505cb0f3cf56377f15fc35ee1155eb005d412560dba86d59c51224d839dd",
+    "head": "8108b1f76c2c038b25efdda427e9664452bd6772",
+    "branch": "codex/phase3c-learning-engine"
+  },
+  "all_four_P2_findings_closed_by_independent_actual_HTTP": true,
+  "independent_revalidation_receipts": {
+    "codex-c2-auth-after-fix.json": "45ce7e0debada4b59f460fcb74677746c651b68729ce8b880f88c66ec4ebc771",
+    "codex-c2-enrollment-after-fix.json": "cced01bcc5afb324e37332bce7bc339911d57b062e06acf4871e8b0b6a2f879b",
+    "codex-c2-valid-start-replay-after-fix.json": "382f4c048f05e86bfee139a978182863109bef963961f1ecf5e31a29b207638d",
+    "codex-c2-catchup-after-fix.json": "a61a7bf95422236f9824a4eeb16365b6b7c0a7f13d1e769596faaac6424e27e6",
+    "codex-c2-canonical-http.json": "534031d6d4e2a848eddbaa2c7b6a0e281ab6260ec0b9ba22bdd19fced19d91cf",
+    "codex-c2-corrected-runtime.json": "90acd01324789041254c89cff7e45d20453ea83ce4f27a89a4c9f5299962a436",
+    "codex-c2-corrected-log-privacy.json": "62d1efedc76fb26895bcf96f894f13df2902235722bd768d0b3203ea33b82e9f",
+    "codex-learning-catalog-teka_dev.json": "924ec0f339a49f6708bef71fafba3666a303f03c6edcef9fe2ef096ec3fb5542"
+  },
+  "original_failure_receipts_preserved": true,
+  "native_selfcheck_counts": {
+    "unit": 342,
+    "unit_files": 15,
+    "real_PG": 481,
+    "real_PG_files": 29,
+    "privacy_each_outer": {
+      "default_checks": 22,
+      "github_checks": 23
+    }
+  },
+  "independent_canonical_HTTP_checks": 15,
+  "independent_runtime_checks": 20,
+  "known_log_scan_private_values": 60,
+  "known_log_scan_hits": 0,
+  "canonical_content": {
+    "authored_lessons": 0,
+    "owner_acceptances": 0,
+    "learning_rows": 0,
+    "migrations": 13,
+    "actual_clock": "Africa/Kinshasa, not fixed"
+  },
+  "migration_freeze": "codex-c2-frozen-migrations.json,26SQL/snapshotfiles/13journalentries",
+  "fixture_state": "strictreviewDB13migrations,fixedtoday2026-10-23,fictionalrevisions1/3/5fixture-authorized and2/4draft,30revisionrows for6UNIQUElessonfixtures,zeroowneracceptances; Rootprivateaccounts/data preserved",
+  "accepted_A_B_and540protected_auth_MFA_oldSQL_C1SQL_C2SQL_unchanged": true,
+  "remaining_mandatory": [
+    "C4 realcompletehistorypagination(R68), no silentlycomplete50-rowhistory",
+    "C4 actualPlaywrightprivateUnicodefailuregate before livelearningbrowserfixtures",
+    "C3 observations/corrections, C4 C1-14stats/DirectionAUI, C5 independentfullregression/manual4widthbrowser/axe/20sectionreport/normalpush/ACTUALsuccessfulfinalheadCI",
+    "STOPafter3C; no production/monthlylesson generation/ownerapprovalclaim"
+  ],
+  "stage_manifest_counts": {
+    "modified": 43,
+    "added": 28,
+    "total": 71
+  }
+}

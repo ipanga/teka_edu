@@ -1,0 +1,11 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-27T22:40:46.713077+00:00",
+  "scope": "Exact final independent ordered-row hash, container identity/image/ports/mounts/status and secret environment file hash/mode versus initial accepted A/B snapshot",
+  "checks": {
+    "3a": true,
+    "3b": true
+  },
+  "pass": true,
+  "private_values_printed_or_persisted": false
+}

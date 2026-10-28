@@ -1,0 +1,19 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-27T12:05:40.505078+00:00",
+  "status": "BATCH_3C1_PASS_TO_STAGE_AND_PROCEED_3C2",
+  "phase3c_owner_accepted": false,
+  "finding_C1_TEST_BUILD_OVERRIDE": "CLOSED: own4/4hookprobes PASS actualCrole; sourceguard beforeconnect and current_database validated; no envbypass; privateinserthelper",
+  "independent_proofs": {
+    "data": "codex-c1-projection-comparison.json 26/26 fullsource comparison",
+    "sql": "codex-c1-sql-guards.json 9/9refusals noTablechanges;11ledgerhashmatches",
+    "hooks": "codex-c1-import-hook-probe.json 4/4;all8tablefingerprints unchanged",
+    "preservation": "codex-preservation-c1-corrected.json source311/41faa... 540+auth+9oldmigrations+oldjournalintact",
+    "accepted_stacks": "codex-accepted-stacks-initial.json vsafter-c1 exactequal"
+  },
+  "native_checks": {
+    "current": "unit319, realPGtargeted48,typechecklint PASS; rebuiltCmigrator canonicalunchanged",
+    "previous_source_full": "unit314,PG421/421 afteroldinventoryassertioncorrected;privacy18+18,pedagogyPASS; nofinalfull423claimed"
+  },
+  "next": "Native stage33explicitpaths only;Rootactualindexreview; normalC1commit localwithoutpush then3C2. All3C3\u20135stillrequired."
+}

@@ -1,0 +1,12 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-27T23:06:29.476602+00:00",
+  "method": "Real final-runtime UI plus independent actual read-only PostgreSQL ground truth; initial four, precommit-aborted correction absent, separate save plus one retry now six; exactly one correction and one independent spontaneous record; private note strings/IDs not retained",
+  "browserReceipt": "codex-c4-pending-correction-remount-browser-after-fix.json",
+  "facts": {
+    "observations": 6,
+    "one_correction": 1,
+    "one_independent_observation": 1
+  },
+  "pass": true
+}

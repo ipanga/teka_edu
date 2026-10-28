@@ -1,0 +1,86 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-27T11:53:18.040811+00:00",
+  "database": "teka_dev",
+  "status": "PASS",
+  "method": "Independent Python csv/json readers and restricted teka_app PostgreSQL queries; application importer and parser not used for comparisons",
+  "checks": {
+    "one_sealed_revision": true,
+    "pinned_accepted_git_witness": true,
+    "academic_year_and_zone": true,
+    "full_root_metadata": true,
+    "all_six_source_files_exact_roles_bytes_and_hashes": true,
+    "manifest_recomputed_from_actual_bytes": true,
+    "all_rows_same_revision": true,
+    "all_446_records_lossless_in_source_order": true,
+    "all_typed_columns_match_original_fields": true,
+    "29_null_printed_page_citations_retained": true,
+    "language_and_collective_context_guards_source_traced": true,
+    "123_ps_173_gs_targets_150_gs_bridges": true,
+    "every_ordered_prerequisite_582_edges_41_entry_texts": true,
+    "all_18_shared_rules_lossless_in_order": true,
+    "all_ordered_competency_shared_rule_references": true,
+    "all_305_calendar_rows_all_12_fields_exact": true,
+    "calendar_date_bounds_no_gaps": true,
+    "213_eligible_weekdays_excluding_legal_holidays": true,
+    "24_vacation_dates_still_eligible": true,
+    "monthly_eligible_counts_exact": true,
+    "all_426_matrix_rows_all_fields_order_and_tags_exact": true,
+    "2110_tags_154_bridge_readiness_links": true,
+    "213_slots_each_level_same_eligible_dates": true,
+    "restricted_runtime_role": true,
+    "all_eight_tables_runtime_select_only": true,
+    "stored_projection_digest_recomputed_in_database": true
+  },
+  "table_counts": {
+    "curriculum_revision": 1,
+    "calendar_day": 305,
+    "competency": 446,
+    "competency_prerequisite": 623,
+    "shared_rule": 18,
+    "competency_shared_rule": 1690,
+    "lesson_slot": 426,
+    "lesson_slot_tag": 2110
+  },
+  "manifest_sha256": "6137ecf47a6c37b59c146f61fd4b998484b607496fbf148a39ecd8986bea34e3",
+  "projection_sha256": "c610003504dea10fdee4b36109c9e61e20fc7dea1ca6d523e50c5471955b5d1d",
+  "source_files": [
+    {
+      "path": "docs/pedagogy/competencies.json",
+      "role": "projected",
+      "bytes": 1446511,
+      "sha256": "4d6d52c4dc3a1832103abb8ac86856f6b3269d3954b5c5acad43c0e090c557ac"
+    },
+    {
+      "path": "docs/pedagogy/calendar_2026_2027.csv",
+      "role": "projected",
+      "bytes": 23030,
+      "sha256": "832fab4802f16005c83c5910544ab0d84c964643ef53a51eacd3c55e3a3b6651"
+    },
+    {
+      "path": "docs/pedagogy/COVERAGE_MATRIX_2026_2027.csv",
+      "role": "projected",
+      "bytes": 223997,
+      "sha256": "471dc6be4fdcb0f19bf46bbbc8fe2d56389cb0fcf8fac3951a0f17b8086bf058"
+    },
+    {
+      "path": "docs/pedagogy/ANNUAL_PROGRESSION_2026_2027.md",
+      "role": "provenance_witness",
+      "bytes": 33469,
+      "sha256": "e06d83302dc08ffc96dae57972a382bd13436f0bfd5f16d0fd9cb018cd64321b"
+    },
+    {
+      "path": "docs/pedagogy/SOURCES.md",
+      "role": "provenance_witness",
+      "bytes": 9591,
+      "sha256": "e17eeefd3535eedd379e940a0c0c0dbc27d59d7d5bb5d8d972911cde42c99551"
+    },
+    {
+      "path": "tools/pedagogy/fixtures/accepted_phase1_baseline.json",
+      "role": "pin_manifest",
+      "bytes": 3138,
+      "sha256": "988a71e873c0f1d21525773654574c470b9ec11df49a08b241d4f342ed479333"
+    }
+  ],
+  "private_values_printed": false
+}
