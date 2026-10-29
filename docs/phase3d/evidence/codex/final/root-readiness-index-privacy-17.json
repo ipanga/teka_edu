@@ -1,0 +1,11 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-29T18:00:01.434Z",
+  "status": "PASS_BOUNDED_ACTUAL_INDEX_KNOWN_MATERIAL_SCAN",
+  "indexTree": "20f2c6ff4ab79d489178b2a64c0a127f96198b1c",
+  "files": 48,
+  "bytes": 1374646,
+  "knownMaterials": 12,
+  "hits": 0,
+  "scope": "Actual48 staged blobs read by Root via git show and saved privately, hashes verified. Twelve known Root test-material needles, not exhaustive; original dated52-material scan has separate scope. No raw credentials/MFA/private-family media selected."
+}

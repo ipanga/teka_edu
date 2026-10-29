@@ -1,6 +1,15 @@
 # Phase 3D.3 — French editorial UI and parents' historical illustrations (as built)
 
-Status: **D3 source committed as `e7a128e2…` and pushed; its first actual source CI (run
+Status (end of Phase 3D, 2026-10-29, task phase3d-final-docs-19): **the readiness correction is
+committed and pushed as `62ae8947…`, and its exact corrected-source CI run 40927316427 SUCCEEDED
+(all 25 job steps; Root verified). R90 is resolved within the verified local / Chromium scope. The
+final 18-section report gives the scoped verdict PASS WITH BLOCKERS within the verified local
+scope, ready for owner review (§20).** The first source CI of `e7a128e2…` (run 40879029355) stays
+FAILED. The final documentation head's CI is a delivery gate verified by Root out of band. Owner
+acceptance: false; not a production approval. Fictional content only; no real monthly lesson
+exists. The paragraph below is the previous header status (task 17), kept as dated history.
+
+Previous status (task 17, dated): **D3 source committed as `e7a128e2…` and pushed; its first actual source CI (run
 40879029355) FAILED two default browser cases and never passed (§17). Under Root's gate 15, a
 frontend readiness correction (`ClientForm`, switcher guard, `tests/e2e/hydration.spec.ts`) is
 self-tested and UNCOMMITTED (§17); Root's source and report review of it PASSED. Under Root's gate
@@ -932,3 +941,75 @@ with mocks, but it is not runtime-imported, wired or activated (production wirin
 any controlled real send are separately gated). Mail runs through mocks and Mailpit only, webhooks
 are deferred (W2) and the key scope is UNVERIFIED. **Not a Phase 3D pass; not owner-accepted.
 Canonical lessons and genuine owner acceptance: 0.**
+
+## 20. Corrected-source commit, corrected-source CI and final report (dated, 2026-10-29)
+
+**Commit and push (Native18, CLI exit 0, 0 stderr bytes).** After Root's actual-index content /
+privacy review and commit / push gate 18, the exact 48 staged paths of §19 were committed with
+normal hooks (no `--no-verify`, no amend) as `62ae8947f4ca8573f13064a930f81467f32f5919` « Guard
+client forms until hydration and use native POST » (single parent `e7a128e2…`, tree
+`20f2c6ff4ab79d489178b2a64c0a127f96198b1c`; 23 modified, 25 added) and pushed normally to the
+dedicated branch. Root's push review
+([`root-readiness-source-push-review-18.json`](evidence/codex/final/root-readiness-source-push-review-18.json))
+verified the 48 committed hashes against the reviewed index, the 464 source inputs against the
+actually tested bytes, the 78 prior proofs, a clean tree and the GitHub API remote head. Its CI
+`in_progress` status is a dated snapshot taken before the run completed. With this commit, all 99
+earlier proof paths are frozen.
+
+**Corrected-source CI (GitHub Actions; Root verified the actual run, jobs, logs and artifact).**
+Run [40927316427](https://github.com/ipanga/teka_edu/actions/runs/40927316427) (job 123636173461,
+attempt 1) on exact `62ae8947…`
+([receipt](evidence/codex/final/root-corrected-source-ci-success-62ae8947.json)):
+
+| Item | Actual result |
+|---|---|
+| Run / job | `completed` / `success`; all 25 job steps successful (1–21 and 40–43, including « Complete job ») |
+| Unit | 620 tests, 27 files |
+| Integration | Real PostgreSQL 17, RLS as `teka_app`: 641 tests, 35 files; 8481 registered values, 0 hits |
+| Integration privacy | 24 / 24 checks true (default reporter) and 25 / 25 (GitHub reporter) |
+| Default browser | 73 expected, 0 skipped / unexpected / flaky; each case exactly one pass, retry 0; 11 environment fields `<redacted>`; report `ba1c2cc6…` |
+| Editorial browser | 2 expected, 0 skipped / unexpected / flaky; each case exactly one pass, retry 0; 12 environment fields `<redacted>`; report `4a1ce119…` |
+| Browser privacy | Both gates PASS in the actual console (2115 and 1009 registered, 0 hits). The 48 nested per-check CI summaries were not uploaded, so Root did not read those booleans; Native15's local 48 checks were verified separately |
+| Accessibility | 7 JSON files, 240 rows (account 64, children 40, invitations 60, learning 32, mfa-live 12, editorial 24, editorial-family 8): empty `axeViolations`, 0 overflow, four widths, 0 structure findings where recorded |
+| Artifact | 12923032879, 19 583 bytes, SHA-256 `bb88dc22…` equal to GitHub's digest; 9 JSON files, no PNG ([shape](evidence/codex/final/readiness-source-62ae8947-artifact-shape.json), [review](evidence/codex/final/readiness-source-62ae8947-artifact-review.json)) |
+
+- **Selection.** The CI default step lists 10 specs (the original 9 plus `hydration.spec.ts`)
+  and excludes `visual-a11y`. Boxed live cases are attributed to `support/live.ts` by the
+  reporter; that is not a missing spec. Native15's local 85 cases / 280 a11y rows include 12
+  `visual-a11y` cases / 40 rows and are not CI counts.
+- **Media.** The a11y rows declare screenshot paths, but the artifact holds no image bytes, and
+  the live MFA and learning rows carry no media. No CI image inspection is claimed. Root's live
+  JPEGs (§14, §16, §19) are local browser evidence.
+- **R90.** With both findings verified corrected locally and this exact CI green, Root resolved
+  R90 within the verified local / Chromium scope. Real devices, Safari, Firefox and assistive
+  technology stay pre-production (R29). The `e7a128e2…` run 40879029355 stays FAILED, never passed
+  or rerun.
+
+**Final report and curation (Native19, documentation only).** Claude wrote
+[`../../TEKA_EDU_PHASE3D_EDITORIAL_AND_RESEND_REPORT.md`](../../TEKA_EDU_PHASE3D_EDITORIAL_AND_RESEND_REPORT.md)
+(the owner's 18 sections) from Root's fully reviewed private Native19d draft, with Root's five
+precision refinements, and updated seven living documents. Root's 6 selected receipts were copied
+byte for byte into [`evidence/codex/final/`](evidence/codex/final/README.md) with a new README and
+manifest, after Root's bounded privacy scan (6 files, 12 known materials, 0 hits). Before any
+write, HEAD was `62ae8947…` (tree `20f2c6ff…`, clean), all 1161 inputs equalled Root's
+`source-pre-finaldocs19.json`, source 463 / 464 was exact, and the frozen 41 migration files, the
+239 accepted files and the 99 earlier proofs were exact. No source, test, config, workflow, lock,
+migration, data, role, grant, password, runtime, container or image change was made, and no test,
+build or CI run.
+
+**State (unchanged).** D canonical 59 / 5641, exact D2, with 0 accounts / content / staff /
+outbox. The review database holds 88 fictional lessons, 2 fake adults, 2 fake grants, 44
+available lessons and 46 events, with 0 genuine acceptance and 0 household / child /
+learning-session rows; `auth_session` 0 was an observed count after Root's logout, not a guarantee.
+Root's readiness review was read-only for business data; the fictional 0 → 44 → 43 → 44 lifecycle
+is dated. The image `bee96cb2…` is labelled with the build-time PARENT `e7a128e2…` (pre-commit),
+but its 463 / 464 code inputs equal `62ae8947…`. The C fixture app stays stopped (143,
+pre-existing) and untouched; the host / Docker restart is inferred.
+
+**Verdict and delivery gate.** The report's scoped verdict is PASS WITH BLOCKERS within the
+verified local scope, ready for owner review; owner acceptance false; production readiness false;
+genuine owner acceptance 0; canonical real lessons 0. The final documentation head is the commit
+that adds the report. Its exact-head CI is not recorded here; Root verifies it green out of band
+before delivery. Blockers: R28, R81 (with canonical activation and real owner MFA provisioning),
+R88, R89, R73 and the outbox operations, the Resend key scope / tracking / delivery / e-mail
+clients, legal, devices / AT, proxy, operations and backups. **STOP after Phase 3D.**

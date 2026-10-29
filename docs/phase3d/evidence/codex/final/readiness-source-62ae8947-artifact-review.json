@@ -1,0 +1,138 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-29T18:48:24.710276+00:00",
+  "status": "PASS_ACTUAL_SUCCESS_CI_REPORTS_AND_A11Y_ARTIFACT_REVIEW",
+  "head": "62ae8947f4ca8573f13064a930f81467f32f5919",
+  "run_id": 40927316427,
+  "job_id": 123636173461,
+  "attempt": 1,
+  "artifact_id": 12923032879,
+  "artifact_sha256": "bb88dc22b98e307b0125c5b33ba20938b31c5df9e67507ec08c1b46b3e9e7c7e",
+  "artifact_bytes": 19583,
+  "github_api_digest_verified": true,
+  "reports": [
+    {
+      "file": "e2e-results.json",
+      "sha256": "ba1c2cc6b6730ab2bf7191a8c9e58d5960e229d4b94f3cdf00e7d80529c5ca90",
+      "stats": {
+        "startTime": "2026-10-29T18:18:59.428Z",
+        "duration": 984574.7779999999,
+        "expected": 73,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "actual_successful_cases_once": 73,
+      "actual_spec_files": [
+        "children.spec.ts",
+        "feedback-states.spec.ts",
+        "hydration.spec.ts",
+        "invitations.spec.ts",
+        "journey.spec.ts",
+        "security.spec.ts",
+        "support/live.ts"
+      ],
+      "env_fields": 11,
+      "all_env_values_redacted": true,
+      "all_retries_zero": true
+    },
+    {
+      "file": "e2e-editorial-results.json",
+      "sha256": "4a1ce119e4383ca476192d06eaa1d9d6da0db0221ace1658326488f0841545f6",
+      "stats": {
+        "startTime": "2026-10-29T18:37:51.851Z",
+        "duration": 279138.992,
+        "expected": 2,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "actual_successful_cases_once": 2,
+      "actual_spec_files": [
+        "../e2e/support/live.ts"
+      ],
+      "env_fields": 12,
+      "all_env_values_redacted": true,
+      "all_retries_zero": true
+    }
+  ],
+  "a11y": [
+    {
+      "file": "account-a11y-results.json",
+      "rows": 64,
+      "sha256": "a1751617330b0814170529af868d7d7c5e84f4a046037d2dd4c4465c1e553a0e",
+      "axe_violations": 0,
+      "overflow_rows": 0,
+      "all_four_widths": true,
+      "screenshots_declared": 64,
+      "scope": "Actual JSON checks; no PNG screenshot bytes are present in this JSON-only GitHub artifact."
+    },
+    {
+      "file": "children-a11y-results.json",
+      "rows": 40,
+      "sha256": "29ceea8a6f5ea4f9d4ad222ca4ebd0828b707c943a8116f422185d0bbacb799a",
+      "axe_violations": 0,
+      "overflow_rows": 0,
+      "all_four_widths": true,
+      "screenshots_declared": 40,
+      "scope": "Actual JSON checks; no PNG screenshot bytes are present in this JSON-only GitHub artifact."
+    },
+    {
+      "file": "editorial-a11y-results.json",
+      "rows": 24,
+      "sha256": "ad354d5479cc2ab897d5bb298b076fbbd41e8ff066161c7730a011bc7d834a9d",
+      "axe_violations": 0,
+      "overflow_rows": 0,
+      "all_four_widths": true,
+      "screenshots_declared": 24,
+      "scope": "Actual JSON checks; no PNG screenshot bytes are present in this JSON-only GitHub artifact."
+    },
+    {
+      "file": "editorial-family-a11y-results.json",
+      "rows": 8,
+      "sha256": "d233b65df4f88c1be0faa941965883d80d7a86a9f8a374ad1d56b3244c2c2e24",
+      "axe_violations": 0,
+      "overflow_rows": 0,
+      "all_four_widths": true,
+      "screenshots_declared": 0,
+      "scope": "Actual JSON checks; no PNG screenshot bytes are present in this JSON-only GitHub artifact."
+    },
+    {
+      "file": "invitations-a11y-results.json",
+      "rows": 60,
+      "sha256": "6dab9985fee46e8c933954f5efb60308dee906bd632e4b513068fada1703ca10",
+      "axe_violations": 0,
+      "overflow_rows": 0,
+      "all_four_widths": true,
+      "screenshots_declared": 60,
+      "scope": "Actual JSON checks; no PNG screenshot bytes are present in this JSON-only GitHub artifact."
+    },
+    {
+      "file": "learning-a11y-results.json",
+      "rows": 32,
+      "sha256": "02226a31eb7031c03a0163b8612bc7bd2dbf8c91edfce0fe594b76f13715b207",
+      "axe_violations": 0,
+      "overflow_rows": 0,
+      "all_four_widths": true,
+      "screenshots_declared": 0,
+      "scope": "Actual JSON checks; no PNG screenshot bytes are present in this JSON-only GitHub artifact."
+    },
+    {
+      "file": "mfa-live-a11y-results.json",
+      "rows": 12,
+      "sha256": "96d4e206ef61550650602a24bf0589c74498aefe89ca9e643167b26d36dacc92",
+      "axe_violations": 0,
+      "overflow_rows": 0,
+      "all_four_widths": true,
+      "screenshots_declared": 0,
+      "scope": "Actual JSON checks; no PNG screenshot bytes are present in this JSON-only GitHub artifact."
+    }
+  ],
+  "a11y_total": 240,
+  "actual_run_and_job_success": true,
+  "all_job_steps_success": true,
+  "log_review": "Separate actual job-log summary review required; this receipt does not infer unit/integration/privacy counts from local runs.",
+  "no_ci_media_visual_review_claimed": true,
+  "owner_accepted": false,
+  "production_ready": false
+}

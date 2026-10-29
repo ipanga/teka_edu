@@ -1,0 +1,95 @@
+{
+  "reviewer": "Codex",
+  "status": "PASS_ACTUAL_GITHUB_SUCCESS_ARTIFACT_DIGEST",
+  "artifact_id": 12923032879,
+  "run_id": 40927316427,
+  "head": "62ae8947f4ca8573f13064a930f81467f32f5919",
+  "bytes": 19583,
+  "sha256": "bb88dc22b98e307b0125c5b33ba20938b31c5df9e67507ec08c1b46b3e9e7c7e",
+  "github_digest_matches": true,
+  "files": [
+    {
+      "name": "account-a11y-results.json",
+      "bytes": 17010,
+      "sha256": "a1751617330b0814170529af868d7d7c5e84f4a046037d2dd4c4465c1e553a0e",
+      "type": "list",
+      "top_keys": null,
+      "rows": 64
+    },
+    {
+      "name": "children-a11y-results.json",
+      "bytes": 10354,
+      "sha256": "29ceea8a6f5ea4f9d4ad222ca4ebd0828b707c943a8116f422185d0bbacb799a",
+      "type": "list",
+      "top_keys": null,
+      "rows": 40
+    },
+    {
+      "name": "e2e-editorial-results.json",
+      "bytes": 14101,
+      "sha256": "4a1ce119e4383ca476192d06eaa1d9d6da0db0221ace1658326488f0841545f6",
+      "type": "dict",
+      "top_keys": [
+        "config",
+        "suites",
+        "errors",
+        "stats"
+      ],
+      "rows": null
+    },
+    {
+      "name": "e2e-results.json",
+      "bytes": 100822,
+      "sha256": "ba1c2cc6b6730ab2bf7191a8c9e58d5960e229d4b94f3cdf00e7d80529c5ca90",
+      "type": "dict",
+      "top_keys": [
+        "config",
+        "suites",
+        "errors",
+        "stats"
+      ],
+      "rows": null
+    },
+    {
+      "name": "editorial-a11y-results.json",
+      "bytes": 6634,
+      "sha256": "ad354d5479cc2ab897d5bb298b076fbbd41e8ff066161c7730a011bc7d834a9d",
+      "type": "list",
+      "top_keys": null,
+      "rows": 24
+    },
+    {
+      "name": "editorial-family-a11y-results.json",
+      "bytes": 2110,
+      "sha256": "d233b65df4f88c1be0faa941965883d80d7a86a9f8a374ad1d56b3244c2c2e24",
+      "type": "list",
+      "top_keys": null,
+      "rows": 8
+    },
+    {
+      "name": "invitations-a11y-results.json",
+      "bytes": 16066,
+      "sha256": "6dab9985fee46e8c933954f5efb60308dee906bd632e4b513068fada1703ca10",
+      "type": "list",
+      "top_keys": null,
+      "rows": 60
+    },
+    {
+      "name": "learning-a11y-results.json",
+      "bytes": 8494,
+      "sha256": "02226a31eb7031c03a0163b8612bc7bd2dbf8c91edfce0fe594b76f13715b207",
+      "type": "list",
+      "top_keys": null,
+      "rows": 32
+    },
+    {
+      "name": "mfa-live-a11y-results.json",
+      "bytes": 4964,
+      "sha256": "96d4e206ef61550650602a24bf0589c74498aefe89ca9e643167b26d36dacc92",
+      "type": "list",
+      "top_keys": null,
+      "rows": 12
+    }
+  ],
+  "no_archive_entries_extracted_or_executed": true
+}

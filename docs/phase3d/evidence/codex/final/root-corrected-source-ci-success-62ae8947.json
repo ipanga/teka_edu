@@ -1,0 +1,381 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-29T18:49:28.527598+00:00",
+  "status": "PASS_EXACT_CORRECTED_SOURCE_CI_LOGS_ARTIFACT_REDACTION_AND_A11Y_VERIFIED",
+  "head": "62ae8947f4ca8573f13064a930f81467f32f5919",
+  "branch": "codex/phase3d-editorial-resend",
+  "run_id": 40927316427,
+  "run_url": "https://github.com/ipanga/teka_edu/actions/runs/40927316427",
+  "job_id": 123636173461,
+  "attempt": 1,
+  "run_status": "completed",
+  "run_conclusion": "success",
+  "job_conclusion": "success",
+  "successful_steps": 25,
+  "all_steps_success": true,
+  "steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1
+    },
+    {
+      "name": "Initialize containers",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2
+    },
+    {
+      "name": "Check out",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3
+    },
+    {
+      "name": "Pedagogy baseline check (accepted files, both validators; pinned-PDF hashes SKIPPED)",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 4
+    },
+    {
+      "name": "Set up Node.js 24.22.1",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 5
+    },
+    {
+      "name": "Generate ephemeral secrets (masked)",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 6
+    },
+    {
+      "name": "Install dependencies from the lockfile",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 7
+    },
+    {
+      "name": "PostgreSQL error-log privacy (no statement, parameter or row values)",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 8
+    },
+    {
+      "name": "Security audit (production dependency tree, fails on high or critical)",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 9
+    },
+    {
+      "name": "Typecheck",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 10
+    },
+    {
+      "name": "Lint",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 11
+    },
+    {
+      "name": "Unit tests",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 12
+    },
+    {
+      "name": "Migrations on a clean database (and idempotent re-run)",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 13
+    },
+    {
+      "name": "Curriculum import on the clean database (and verified idempotent re-run)",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 14
+    },
+    {
+      "name": "Integration tests (real PostgreSQL 17, row-level security as teka_app)",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 15
+    },
+    {
+      "name": "Production build",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 16
+    },
+    {
+      "name": "Mail provider bundle scan (client chunks)",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 17
+    },
+    {
+      "name": "Integration privacy gate (non-secret sentinels, deliberate failures)",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 18
+    },
+    {
+      "name": "End-to-end tests (real Next server, PostgreSQL, Mailpit, Chromium)",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 19
+    },
+    {
+      "name": "Editorial end-to-end tests (separate fixture-mode server and database)",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 20
+    },
+    {
+      "name": "Keep test result summaries",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 21
+    },
+    {
+      "name": "Post Set up Node.js 24.22.1",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 40
+    },
+    {
+      "name": "Post Check out",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 41
+    },
+    {
+      "name": "Stop containers",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 42
+    },
+    {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 43
+    }
+  ],
+  "source_standard_count": 463,
+  "source_standard_sha256": "1ade9a44df13d2be73864dd0082ca872c50aa24b1c04cfc80db8210e2c7fbaa6",
+  "source_extended_count": 464,
+  "source_extended_sha256": "eab917d9bc1cf3c515202a543b6a2e3503ee3f7f95e49d2f91d10a34899268f9",
+  "unit": {
+    "passed": 620,
+    "files": 27
+  },
+  "postgresql_integration": {
+    "passed": 641,
+    "files": 35,
+    "registered": 8481,
+    "artifact_hits": 0
+  },
+  "integration_privacy": {
+    "ok": true,
+    "modes": {
+      "default": {
+        "ok": true,
+        "checks": 24,
+        "checksTrue": 24,
+        "counts": {
+          "guardedStatus": 1,
+          "controlStatus": 1,
+          "failureLocations": 10,
+          "annotations": 0,
+          "controlPrintsWholeNote": false,
+          "controlPrintsNoteLineBehindDiffMarker": true
+        }
+      },
+      "github": {
+        "ok": true,
+        "checks": 25,
+        "checksTrue": 25,
+        "counts": {
+          "guardedStatus": 1,
+          "controlStatus": 1,
+          "failureLocations": 10,
+          "annotations": 10,
+          "controlPrintsWholeNote": false,
+          "controlPrintsNoteLineBehindDiffMarker": true
+        }
+      }
+    }
+  },
+  "browser_reports": [
+    {
+      "file": "e2e-results.json",
+      "sha256": "ba1c2cc6b6730ab2bf7191a8c9e58d5960e229d4b94f3cdf00e7d80529c5ca90",
+      "stats": {
+        "startTime": "2026-10-29T18:18:59.428Z",
+        "duration": 984574.7779999999,
+        "expected": 73,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "actual_successful_cases_once": 73,
+      "actual_spec_files": [
+        "children.spec.ts",
+        "feedback-states.spec.ts",
+        "hydration.spec.ts",
+        "invitations.spec.ts",
+        "journey.spec.ts",
+        "security.spec.ts",
+        "support/live.ts"
+      ],
+      "env_fields": 11,
+      "all_env_values_redacted": true,
+      "all_retries_zero": true
+    },
+    {
+      "file": "e2e-editorial-results.json",
+      "sha256": "4a1ce119e4383ca476192d06eaa1d9d6da0db0221ace1658326488f0841545f6",
+      "stats": {
+        "startTime": "2026-10-29T18:37:51.851Z",
+        "duration": 279138.992,
+        "expected": 2,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "actual_successful_cases_once": 2,
+      "actual_spec_files": [
+        "../e2e/support/live.ts"
+      ],
+      "env_fields": 12,
+      "all_env_values_redacted": true,
+      "all_retries_zero": true
+    }
+  ],
+  "browser_privacy_gates": [
+    {
+      "status": "PASS",
+      "summary": "test-results/privacy-gate/summary.json"
+    },
+    {
+      "status": "PASS",
+      "summary": "test-results/privacy-gate/summary-editorial.json"
+    }
+  ],
+  "browser_registered_material_scans": [
+    {
+      "registered": 2115,
+      "hits": 0
+    },
+    {
+      "registered": 1009,
+      "hits": 0
+    }
+  ],
+  "browser_privacy_program_scope": "PASS console results verified; nested individual CI privacy summaries are not in the JSON-only uploaded artifact. The 48-check program was separately inspected; no claim Root read each CI summary boolean.",
+  "a11y": [
+    {
+      "file": "account-a11y-results.json",
+      "rows": 64,
+      "sha256": "a1751617330b0814170529af868d7d7c5e84f4a046037d2dd4c4465c1e553a0e",
+      "axe_violations": 0,
+      "overflow_rows": 0,
+      "all_four_widths": true,
+      "screenshots_declared": 64,
+      "scope": "Actual JSON checks; no PNG screenshot bytes are present in this JSON-only GitHub artifact."
+    },
+    {
+      "file": "children-a11y-results.json",
+      "rows": 40,
+      "sha256": "29ceea8a6f5ea4f9d4ad222ca4ebd0828b707c943a8116f422185d0bbacb799a",
+      "axe_violations": 0,
+      "overflow_rows": 0,
+      "all_four_widths": true,
+      "screenshots_declared": 40,
+      "scope": "Actual JSON checks; no PNG screenshot bytes are present in this JSON-only GitHub artifact."
+    },
+    {
+      "file": "editorial-a11y-results.json",
+      "rows": 24,
+      "sha256": "ad354d5479cc2ab897d5bb298b076fbbd41e8ff066161c7730a011bc7d834a9d",
+      "axe_violations": 0,
+      "overflow_rows": 0,
+      "all_four_widths": true,
+      "screenshots_declared": 24,
+      "scope": "Actual JSON checks; no PNG screenshot bytes are present in this JSON-only GitHub artifact."
+    },
+    {
+      "file": "editorial-family-a11y-results.json",
+      "rows": 8,
+      "sha256": "d233b65df4f88c1be0faa941965883d80d7a86a9f8a374ad1d56b3244c2c2e24",
+      "axe_violations": 0,
+      "overflow_rows": 0,
+      "all_four_widths": true,
+      "screenshots_declared": 0,
+      "scope": "Actual JSON checks; no PNG screenshot bytes are present in this JSON-only GitHub artifact."
+    },
+    {
+      "file": "invitations-a11y-results.json",
+      "rows": 60,
+      "sha256": "6dab9985fee46e8c933954f5efb60308dee906bd632e4b513068fada1703ca10",
+      "axe_violations": 0,
+      "overflow_rows": 0,
+      "all_four_widths": true,
+      "screenshots_declared": 60,
+      "scope": "Actual JSON checks; no PNG screenshot bytes are present in this JSON-only GitHub artifact."
+    },
+    {
+      "file": "learning-a11y-results.json",
+      "rows": 32,
+      "sha256": "02226a31eb7031c03a0163b8612bc7bd2dbf8c91edfce0fe594b76f13715b207",
+      "axe_violations": 0,
+      "overflow_rows": 0,
+      "all_four_widths": true,
+      "screenshots_declared": 0,
+      "scope": "Actual JSON checks; no PNG screenshot bytes are present in this JSON-only GitHub artifact."
+    },
+    {
+      "file": "mfa-live-a11y-results.json",
+      "rows": 12,
+      "sha256": "96d4e206ef61550650602a24bf0589c74498aefe89ca9e643167b26d36dacc92",
+      "axe_violations": 0,
+      "overflow_rows": 0,
+      "all_four_widths": true,
+      "screenshots_declared": 0,
+      "scope": "Actual JSON checks; no PNG screenshot bytes are present in this JSON-only GitHub artifact."
+    }
+  ],
+  "a11y_total": 240,
+  "artifact": {
+    "id": 12923032879,
+    "bytes": 19583,
+    "sha256": "bb88dc22b98e307b0125c5b33ba20938b31c5df9e67507ec08c1b46b3e9e7c7e",
+    "github_api_digest_verified": true,
+    "json_files": 9,
+    "no_screenshots_in_archive": true
+  },
+  "evidence_method": "Root independently read actual run/job metadata, parsed actual primary job logs in memory (no raw log printed/saved to a file), downloaded exact artifact through read-only GitHub API and verified digest/size, then read actual JSON report cases/env and all a11y rows. No inference from local counts.",
+  "report_source_attribution": "CI selects10defaultspecs, excludingvisual-a11y. Boxed live cases are attributed to support/live.ts in actual JSON; this is reporter attribution, not a missing selected spec. LocalNative15ALL85includes12visualcases/40additionala11yrows; not relabelled as CI.",
+  "first_source_ci_failure_preserved": {
+    "head": "e7a128e282908d15e9196e37db28b5c2d395728d",
+    "run_id": 40879029355,
+    "conclusion": "failure",
+    "attempt": 1,
+    "default_passed": 60,
+    "default_failed": 2,
+    "default_skipped": 6,
+    "editorial": "skipped",
+    "never_rerun": true
+  },
+  "readiness_findings": "D3-CI-CONTROLS-BEFORE-HYDRATION and D3-NATIVE-FORM-QUERY-CREDENTIALS locally verified corrected and exact corrected-sourceCI nowSUCCESS. R90 resolved within verified local/Chromium scope; realdevice/Safari/Firefox/AT remain pre-production scope.",
+  "privacy_limits": "Actualregistered-materialscans0hits, environmentvaluesliteral<redacted>. Not an exhaustive secret search. Actual artifactJSONonly; no CI visual screenshot review claimed. Oldnegative1twohits/likelycauseinferred remain recorded. Noactualcredentialleak orproductionincident observedorclaimed by this scoped testing.",
+  "source_tree_clean": true,
+  "final_report_and_final_head_ci_still_required": true,
+  "owner_accepted": false,
+  "production_ready": false,
+  "phase_complete": false
+}

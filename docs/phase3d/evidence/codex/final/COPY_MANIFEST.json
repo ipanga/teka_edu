@@ -1,0 +1,120 @@
+{
+  "scope": "Phase 3D final curated evidence: Root's verified receipts of the ACTUAL corrected-source CI SUCCESS on 62ae8947 and Root's dated readiness index / push reviews. This is source-commit CI evidence only; it is NOT a claim about the CI of the final documentation head, and not Phase 3D owner acceptance, production approval or production readiness",
+  "reviewer": "Codex (Root): authored every copied receipt and selected exactly these 6 rows in finaldocs19-proof-selection.json under root-finaldocs19-stage-gate.json, after the bounded privacy scan root-finaldocs19-proof-privacy.json (6 files, 22635 bytes, 12 known materials, 0 hits)",
+  "copier": "Claude Code CLI (Native task 19, 2026-10-29): byte-for-byte copies of the selected originals with exclusive create; no file edited, re-encoded, resized or renamed; size and SHA-256 verified against the selection and the privacy receipt before the copy, and the copy and the unchanged original verified after it",
+  "gate": {
+    "file": "root-finaldocs19-stage-gate.json",
+    "sha256": "fac5f804bc564571589fffb614281322a3e25aad4112f3662e84666cf931966e",
+    "status": "ACTUAL_SOURCE_CI_SUCCESS_VERIFIED_FINAL_REPORT_EIGHT_DOCS_EXACT_PROOFS_AND_STAGING_AUTHORIZED"
+  },
+  "selection": {
+    "file": "finaldocs19-proof-selection.json",
+    "sha256": "88b63f900ca50bff9af02e57d79a25f4fc58acdc31aeac5c94314c3cb3e9d807",
+    "status": "EXACT_SIX_SANITIZED_SOURCE_CI_PROOF_SELECTION_PENDING_BOUNDED_SCAN"
+  },
+  "privacy_receipt": {
+    "file": "root-finaldocs19-proof-privacy.json",
+    "sha256": "e5253b7a06ad275c05f22e24585a9e508ac570874f07a7e63ce3c3f66f9ebf24",
+    "status": "PASS_BOUNDED_KNOWN_MATERIAL_SCAN"
+  },
+  "source_binding": {
+    "file": "source-pre-finaldocs19.json",
+    "sha256": "1161a9ddad403824b802eb39c4cb414e3eaded54857780aa2fd2fdba5ae17196",
+    "all_inputs_1161_map_sha256": "16d701e5eb813ef19677fc22818ad87bac9ed9bcedd2b3b54d6e94d0a91d1eb4"
+  },
+  "head_at_copy": "62ae8947f4ca8573f13064a930f81467f32f5919",
+  "tree_at_copy": "20f2c6ff4ab79d489178b2a64c0a127f96198b1c",
+  "head_note": "62ae8947 is the committed and pushed readiness correction. Its exact corrected-source CI run 40927316427 (job 123636173461, attempt 1) completed with conclusion success, all 25 job steps successful, as Root verified from the actual run, jobs, logs and artifact. These copies are added by the commit that adds the final report; that commit's own hash, run and CI result are not known here and are verified by Root out of band before delivery",
+  "source_states": {
+    "old_baseline_459_460": {
+      "standard": "75c2a7d32f5f583b33af35ed4d23f99cf2b1bd87fb643d8b59ba01c193ae2191",
+      "extended": "058b18f5d6c40b7c3883fdabd96a2d30cc40dfbd236159573a6c262b1d2b33c8"
+    },
+    "caption_corrected_459_460_committed_e7a128e2_source_ci_failed": {
+      "standard": "4bf771dbe349898f99b1a06ce84c50ef759485492f95ebb9bf3c3682defb3736",
+      "extended": "5c6879586a6d791107d64d827d9b70c2e5e6e46ad443a49784226207ab271c7e"
+    },
+    "current_readiness_463_464_committed_62ae8947_source_ci_success": {
+      "standard": "1ade9a44df13d2be73864dd0082ca872c50aa24b1c04cfc80db8210e2c7fbaa6",
+      "extended": "eab917d9bc1cf3c515202a543b6a2e3503ee3f7f95e49d2f91d10a34899268f9"
+    }
+  },
+  "first_source_ci_failure_preserved": "Run 40879029355 on e7a128e2 (attempt 1) FAILED: default 60 expected / 2 unexpected / 6 skipped / 0 flaky, editorial step skipped; never passed or rerun. Its Root receipt stays in ../d3-readiness/root-d3-source-ci-failed-attempt1.json, unchanged",
+  "root_method": "Root independently read the actual run and job metadata, parsed the actual primary job log in memory (no raw log printed or saved to a file), downloaded the exact artifact through the read-only GitHub API and verified its size and digest, then read the actual JSON report cases, environment fields and every a11y row. No count was inferred from local runs",
+  "ci_artifact_vs_root_live_images": "The CI artifact 12923032879 (19583 bytes, SHA-256 bb88dc22b98e307b0125c5b33ba20938b31c5df9e67507ec08c1b46b3e9e7c7e) holds 9 JSON files only and no PNG: a11y rows declare screenshot paths, but no CI image bytes exist, and no CI visual inspection is claimed. Root's live JPEGs are separate local browser evidence in ../d3/ and ../d3-readiness/",
+  "provenance": "Every copied file is a Root (Codex) receipt. GitHub Actions executed the CI; Root verified it. Native (Claude) execution is not represented in these 6 files except as counts Root cites. The existing 99 D1 / D2 / D3 / D3-readiness proofs stay dated and immutable; nothing here replaces or relabels them",
+  "superseded_snapshot": "root-readiness-source-push-review-18.json records the source CI as in_progress with no success claimed (source_ci_success_claimed false). It is a DATED snapshot taken before the run completed, superseded by root-corrected-source-ci-success-62ae8947.json, and copied unaltered",
+  "excluded": "Raw ZIP artifacts, raw job logs, CLI events / stderr, env files, registries, credentials, MFA / password / recovery material, Mailpit bodies and private family media are not copied",
+  "privacy_limits": "The privacy receipt is a bounded scan of these 6 files for 12 known Root test materials; it is not an exhaustive secret detector. The CI environment values in the reports were literal <redacted> (11 default, 12 editorial fields). Root secrets were never printed or read for this curation. No actual credential leak or production incident was observed or claimed by this scoped testing",
+  "manifest_self_hash": "Not listed; this manifest hashes neither itself nor README.md",
+  "copy_count": 6,
+  "total_bytes": 22635,
+  "copies": [
+    {
+      "source_private_relative": "teka-phase3d-audit-20261029/root-corrected-source-ci-success-62ae8947.json",
+      "destination": "docs/phase3d/evidence/codex/final/root-corrected-source-ci-success-62ae8947.json",
+      "sha256": "d620627759889eb9029223a8fd764052e94cdb018b7a9760f85ec332c261a4bc",
+      "bytes": 12021,
+      "byte_equal_to_original": true,
+      "target_renamed_from_source_basename": false,
+      "declared_author_field": "Codex",
+      "declared_status": "PASS_EXACT_CORRECTED_SOURCE_CI_LOGS_ARTIFACT_REDACTION_AND_A11Y_VERIFIED",
+      "provenance_class": "Root (Codex) receipt of the ACTUAL GitHub Actions run 40927316427 (job 123636173461, attempt 1) on exact 62ae8947: run and job success, all 25 steps successful; unit 620 / 27 files; real PG 17 integration 641 / 35 (8481 registered, 0 hits); integration privacy 24 / 24 + 25 / 25; default 73 and editorial 2 browser cases, one pass each, retry 0; browser privacy PASS (2115 and 1009 registered, 0 hits); 240 a11y rows at 0; the first e7a128e2 failure preserved. Source CI evidence only, not the final documentation head CI"
+    },
+    {
+      "source_private_relative": "teka-phase3d-audit-20261029/readiness-source-62ae8947-artifact-review.json",
+      "destination": "docs/phase3d/evidence/codex/final/readiness-source-62ae8947-artifact-review.json",
+      "sha256": "f5f12f64d64a271f033e6097eb58da4c05f87e8911d551979eae2eff9f44cd76",
+      "bytes": 4777,
+      "byte_equal_to_original": true,
+      "target_renamed_from_source_basename": false,
+      "declared_author_field": "Codex",
+      "declared_status": "PASS_ACTUAL_SUCCESS_CI_REPORTS_AND_A11Y_ARTIFACT_REVIEW",
+      "provenance_class": "Root (Codex) review of the actual JSON reports and the 7 a11y files inside the digest-verified artifact 12923032879; no CI media visual review claimed. Its log_review note names the separate job-log review recorded in the success receipt"
+    },
+    {
+      "source_private_relative": "teka-phase3d-audit-20261029/readiness-source-62ae8947-artifact-shape.json",
+      "destination": "docs/phase3d/evidence/codex/final/readiness-source-62ae8947-artifact-shape.json",
+      "sha256": "ec783a9bdc7e7af9769f6d216bdc1f9701bc7bc00e76bf1221e2d3ca5a1bee3b",
+      "bytes": 2578,
+      "byte_equal_to_original": true,
+      "target_renamed_from_source_basename": false,
+      "declared_author_field": "Codex",
+      "declared_status": "PASS_ACTUAL_GITHUB_SUCCESS_ARTIFACT_DIGEST",
+      "provenance_class": "Root (Codex) shape receipt of the actual artifact: size, SHA-256 equal to GitHub's digest, 9 JSON file names / sizes / hashes / row counts; no archive entry extracted or executed"
+    },
+    {
+      "source_private_relative": "teka-phase3d-audit-20261029/root-readiness-source-push-review-18.json",
+      "destination": "docs/phase3d/evidence/codex/final/root-readiness-source-push-review-18.json",
+      "sha256": "0eba89882cad8a7fe4d481a9fdfbc16b0b0e712390184e1efa9bd9574e46b8a4",
+      "bytes": 1356,
+      "byte_equal_to_original": true,
+      "target_renamed_from_source_basename": false,
+      "declared_author_field": "Codex",
+      "declared_status": "PASS_ACTUAL_COMMITTED_REVIEWED_READINESS_SOURCE_REMOTE_MATCH_CI_PENDING",
+      "provenance_class": "Root (Codex) review of the actual Native18 commit / push of 62ae8947: 48 committed files equal to the reviewed index, 464 source inputs equal to the tested bytes, 78 prior proofs exact, clean tree, GitHub API remote head. DATED snapshot: its CI in_progress status is superseded by the success receipt and is not altered"
+    },
+    {
+      "source_private_relative": "teka-phase3d-audit-20261029/root-readiness-content-review-17.json",
+      "destination": "docs/phase3d/evidence/codex/final/root-readiness-content-review-17.json",
+      "sha256": "cc4890c8b6dd8bf587f0545cca9ae2a38c6f2255f569283a1bf76278e1b91714",
+      "bytes": 1387,
+      "byte_equal_to_original": true,
+      "target_renamed_from_source_basename": false,
+      "declared_author_field": "Codex",
+      "declared_status": "PASS_ACTUAL_STAGED_CONTENT_PRIVACY_AND_TREE_REVIEW",
+      "provenance_class": "Root (Codex) review of the actual staged 48-path readiness index (tree 20f2c6ff) before the 62ae8947 commit: document deltas, risk table structure, README / manifest provenance, the four Native17b accuracy corrections, source 464 equal to the tested bytes; dated before the commit"
+    },
+    {
+      "source_private_relative": "teka-phase3d-audit-20261029/root-readiness-index-privacy-17.json",
+      "destination": "docs/phase3d/evidence/codex/final/root-readiness-index-privacy-17.json",
+      "sha256": "0c0c480d5b43dea9fb42ead8874af6b92c52ec88b9b8f6941c114f395e3682c8",
+      "bytes": 516,
+      "byte_equal_to_original": true,
+      "target_renamed_from_source_basename": false,
+      "declared_author_field": "Codex",
+      "declared_status": "PASS_BOUNDED_ACTUAL_INDEX_KNOWN_MATERIAL_SCAN",
+      "provenance_class": "Root (Codex) bounded known-material scan of the actual 48 staged readiness blobs (12 materials, 0 hits; not exhaustive); dated before the 62ae8947 commit"
+    }
+  ]
+}
