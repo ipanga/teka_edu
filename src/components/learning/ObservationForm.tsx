@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useId, useState, type FormEvent } from "react";
+import { ClientForm } from "@/components/forms/ClientForm";
 import { useFocusOnReveal } from "@/components/forms/useFocusOnReveal";
 import { Button } from "@/components/ui/Button";
 import { ErrorSummary, fieldError, type FormError } from "@/components/ui/ErrorSummary";
@@ -217,7 +218,7 @@ export function ObservationForm({
   const suggestedOptions = competencies.filter((c) => suggested.includes(c.competencyId));
 
   return (
-    <form className="obs-card" onSubmit={(e) => void submit(e)} noValidate aria-labelledby={f("title")}>
+    <ClientForm className="obs-card" onSubmit={(e) => void submit(e)} noValidate aria-labelledby={f("title")}>
       <h3 id={f("title")}>{correction ? `Corriger l’observation du ${dayFr(correction.observedOn)}` : "Noter une observation"}</h3>
       <p className="small muted">
         {correction
@@ -343,6 +344,6 @@ export function ObservationForm({
           </Button>
         ) : null}
       </div>
-    </form>
+    </ClientForm>
   );
 }

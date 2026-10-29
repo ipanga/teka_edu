@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
+import { ClientForm } from "@/components/forms/ClientForm";
 import { useAlive } from "@/components/learning/intent";
 import { ErrorSummary, fieldError, type FormError } from "@/components/ui/ErrorSummary";
 import { TextField } from "@/components/ui/Field";
@@ -32,7 +33,7 @@ export function CreatePackageForm({ month }: { month: string }) {
   const a = useEditorialAction(packageCreatedShape, { refreshOnSuccess: false });
   const id = `create-${month}`;
   return (
-    <form
+    <ClientForm
       className="stack"
       onSubmit={(e) => {
         e.preventDefault();
@@ -53,7 +54,7 @@ export function CreatePackageForm({ month }: { month: string }) {
         success={(d) => <p>Paquet {d.packageId} créé. Ouverture…</p>}
         pending={<p>Demande gardée : créer le paquet de {monthFr(month)} pour la petite et la grande section.</p>}
       />
-    </form>
+    </ClientForm>
   );
 }
 
@@ -127,7 +128,7 @@ export function ImportRevisionForm({
   }
 
   return (
-    <form
+    <ClientForm
       className="stack"
       noValidate
       onSubmit={(e) => {
@@ -248,7 +249,7 @@ export function ImportRevisionForm({
           </p>
         }
       />
-    </form>
+    </ClientForm>
   );
 }
 
@@ -262,7 +263,7 @@ export function TransitionForm({ revisionId, manifestSha256, actions }: { revisi
   const locked = a.locked;
   if (actions.length === 0) return null;
   return (
-    <form
+    <ClientForm
       className="stack"
       onSubmit={(e) => {
         e.preventDefault();
@@ -288,7 +289,7 @@ export function TransitionForm({ revisionId, manifestSha256, actions }: { revisi
         success={(d) => <p>Étape enregistrée : {STATE_LABEL[d.state]}.</p>}
         pending={chosen ? <p>Demande gardée : « {TRANSITION_LABEL[chosen]} » sur cette révision.</p> : null}
       />
-    </form>
+    </ClientForm>
   );
 }
 
@@ -331,7 +332,7 @@ export function FindingForm({ revisionId, manifestSha256, lessons }: { revisionI
       });
   }
   return (
-    <form
+    <ClientForm
       className="stack"
       noValidate
       onSubmit={(e) => {
@@ -397,7 +398,7 @@ export function FindingForm({ revisionId, manifestSha256, lessons }: { revisionI
         success={() => <p>Remarque enregistrée sur cette révision.</p>}
         pending={<p>Demande gardée : enregistrer la remarque saisie (le formulaire est verrouillé tant que le résultat n’est pas connu).</p>}
       />
-    </form>
+    </ClientForm>
   );
 }
 
@@ -427,7 +428,7 @@ export function ResolveFindingForm({ findingId, superseded, laterRevisions }: { 
         Traiter cette remarque
         <Icon name="down" />
       </summary>
-      <form
+      <ClientForm
         className="stack disclosure-body"
         noValidate
         onSubmit={(e) => {
@@ -476,7 +477,7 @@ export function ResolveFindingForm({ findingId, superseded, laterRevisions }: { 
           success={() => <p>Traitement enregistré.</p>}
           pending={<p>Demande gardée : enregistrer ce traitement de la remarque.</p>}
         />
-      </form>
+      </ClientForm>
     </details>
   );
 }
@@ -507,7 +508,7 @@ export function GateForm({ revisionId, manifestSha256, fixture }: { revisionId: 
     void a.send(`/api/v1/editorial/revisions/${revisionId}/gates`, { manifestSha256, gate, outcome, evidenceSha256: evidenceSha, evidenceReference: reference, declaration });
   }
   return (
-    <form
+    <ClientForm
       className="stack"
       noValidate
       onSubmit={(e) => {
@@ -587,6 +588,6 @@ export function GateForm({ revisionId, manifestSha256, fixture }: { revisionId: 
         )}
         pending={<p>Demande gardée : enregistrer cette déclaration de contrôle.</p>}
       />
-    </form>
+    </ClientForm>
   );
 }

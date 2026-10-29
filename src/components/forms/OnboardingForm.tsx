@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { postJson } from "./api";
+import { ClientForm } from "./ClientForm";
 import { useFocusOnReveal } from "./useFocusOnReveal";
 import { Button } from "@/components/ui/Button";
 import { ErrorSummary, fieldError, type FormError } from "@/components/ui/ErrorSummary";
@@ -83,7 +84,7 @@ export function OnboardingForm() {
   }
 
   return (
-    <form className="card stack" noValidate onSubmit={(e) => void onSubmit(e)}>
+    <ClientForm className="card stack" noValidate onSubmit={(e) => void onSubmit(e)}>
       {steps}
       <ErrorSummary id="onb-sum" errors={errors} attempt={attempt} />
       <h2>Créer l’espace de votre famille</h2>
@@ -105,6 +106,6 @@ export function OnboardingForm() {
       <p className="small muted">
         <Icon name="info" /> Vous ajouterez ensuite les profils de vos enfants, depuis « Mes enfants ».
       </p>
-    </form>
+    </ClientForm>
   );
 }

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { postJson } from "./api";
+import { ClientForm } from "./ClientForm";
 import { ResendVerification } from "./ResendVerification";
 import { Button } from "@/components/ui/Button";
 import { ErrorSummary, fieldError, type FormError } from "@/components/ui/ErrorSummary";
@@ -92,7 +93,7 @@ export function LoginForm({ notice, suite = null }: { notice: LoginNotice; suite
             <p>{messageFor("staff_access_disabled")}</p>
           </Notice>
         ) : null}
-        <form className="stack" noValidate onSubmit={(e) => void onSubmit(e)}>
+        <ClientForm className="stack" noValidate onSubmit={(e) => void onSubmit(e)}>
           <ErrorSummary id="login-sum" errors={errors} attempt={attempt} />
           <TextField
             id="login-email"
@@ -122,7 +123,7 @@ export function LoginForm({ notice, suite = null }: { notice: LoginNotice; suite
           <Button type="submit" size="lg" loading={busy} loadingLabel="Connexion…">
             Se connecter
           </Button>
-        </form>
+        </ClientForm>
       </div>
       <p className="small form-foot">
         Pas encore de compte ? <Link href={suite ? `/inscription?suite=${suite}` : "/inscription"}>Créer un compte parent</Link>

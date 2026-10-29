@@ -1,12 +1,17 @@
 # Phase 3D.3 — French editorial UI and parents' historical illustrations (as built)
 
-Status: **D3 source STAGED, not committed or pushed. Root's local D3 gate is PASS WITH BLOCKERS,
-with all 12 findings closed. Root's independent checks of the corrected runtime `8c4dde24…` passed
-(§15–§16). The curated D3 evidence is copied, and exactly Root's 104 allowlisted paths are staged
-(§16). Root's actual-index review, the source commit and its actual CI, the 18-section report, its
-docs commit and the final-head CI are pending.** Not a Phase 3D pass, not owner acceptance, not a
-production approval. Fictional content only; no real monthly lesson exists. Current facts only
-here; dated results and failed receipts are in §9–§16.
+Status: **D3 source committed as `e7a128e2…` and pushed; its first actual source CI (run
+40879029355) FAILED two default browser cases and never passed (§17). Under Root's gate 15, a
+frontend readiness correction (`ClientForm`, switcher guard, `tests/e2e/hydration.spec.ts`) is
+self-tested and UNCOMMITTED (§17); Root's source and report review of it PASSED. Under Root's gate
+16 the local D apps run ONE runtime image built from that reviewed, uncommitted source (§18).
+Root's local review on that image PASSED: source, runtime, four-width browser, SSR and
+preservation. The curated readiness evidence and exactly the reviewed 48 paths are STAGED (§19).
+Still pending: Root's actual-index review, a separate commit / push gate, the source-fix commit /
+push and its actual new source CI (R90), the updated 18-section report, its docs commit and the
+final-head CI.** Not a Phase 3D pass, not owner acceptance, not a production approval. Fictional
+content only; no real monthly lesson exists (the review database's 88 lessons are fictional
+fixture revisions). Current facts only here; dated results and failed receipts are in §9–§19.
 
 ## 1. Scope and boundaries
 
@@ -183,6 +188,9 @@ withdrawn or superseded lesson as available, nor a raw pointer count as history.
   signs out and signs in as B; the old page's exact replay is refused, unresolved, still one
   finding; B's own finding is created from B's page; A signs in again and the same key gets A's
   stored answer; no identity confirmation, the id never displayed nor in a URL).
+- Browser readiness, default invocation (`tests/e2e/hydration.spec.ts`, §17, uncommitted): client
+  controls disabled until hydrated (controlled script release, CPU x8), then the original R44 and
+  registration flows; the native fallback is POST and never takes a key before hydration.
 - Privacy gate static rule (`scripts/e2e/privacy-gate.ts`, Root finding
   D3-EDITORIAL-PRIVATE-SOURCE-LITERALS): the private editorial names
   (`tests/e2e-editorial/support/private.ts`) are refused in any live spec source like the learning
@@ -647,3 +655,280 @@ Pending: Root's actual-index review; a separate commit / push gate; the reviewed
 its actual CI; the final 18-section report, its docs commit and the actual final-head CI.
 Blockers: R28, R81, R88 and R89, plus the Resend key scope (Sending-only permission and domain
 scope UNVERIFIED). **Not a Phase 3D pass; not owner-accepted.**
+
+## 17. First source CI failure, bounded diagnosis and task phase3d-d3-readiness-correction-15 (2026-10-29): frontend readiness correction, UNCOMMITTED
+
+This section follows §16, after all 12 earlier Root findings were closed. It does not rewrite any
+earlier proof, and the local default runs remain local evidence, not CI.
+
+**What happened after §16 (dated).**
+
+- **Source commit.** After Root's actual-index review and its commit / push gate 11, Claude
+  committed exactly the 104 reviewed paths as `e7a128e2…` « Build protected editorial review and
+  fictional publication UI » (parent `bf3fc83a…`, tree `d956e913…`, standard 459 `4bf771db…`,
+  extended 460 `5c687958…`) and pushed it normally. Root independently observed the remote head
+  (`root-d3-source-push-review-01.json`).
+- **First actual source CI: FAILED, never passed.** Run 40879029355 (job 123465266619, attempt 1).
+  The earlier steps passed: unit 620 / 27, real PG 641 / 35 (8481 registered, 0 hits), type, lint,
+  build, bundle and the integration privacy gate. The default browser invocation reported expected
+  60, unexpected 2, skipped 6, flaky 0; its privacy gate passed (2003 registered, 0 artifact hits).
+  The separate editorial step was skipped. Root verified the artifact digest `c718fd35…` (artifact
+  12901552402) from GitHub (`root-d3-source-ci-failed-attempt1.json`). The two failures:
+  `invitations.spec.ts:320` (R44) at its line-441 oracle, with the page left on household B for
+  10 s; and `learning.spec.ts:189` inside `register()` at `support.ts:217`, where « Vérifiez votre
+  boîte mail » never appeared. The run was not rerun.
+- **Bounded private diagnosis (Native14; Claude CLI exit 0, stderr 0).** Natural local baseline:
+  both cases passed (2 / 2). A controlled JavaScript-chunk barrier reproduced the R44 signature
+  exactly: the line-440 choice reached the server-rendered select with 1 of 9 chunks loaded, no
+  request was sent, and the select showed A while the page stayed on B. A CPU slowdown reproduced
+  the register signature at x8 (3 / 3), x6 (1 / 1) and x4 (1 of 2): 0 sign-up requests, the typed
+  e-mail lost, and the « adresse e-mail valide » error shown. The natural CI cause is **inferred,
+  not observed**. Disclosed limitations, kept: the hash of the first focused registration-spec
+  revision was not recorded before its edit, and one disposable fictitious household UUID was
+  printed to the CLI console by a safe filter (it is in no proof file).
+- **Root gate 15** (`root-d3-readiness-correction-gate-15.json`). Root classified this as a real
+  pre-hydration control-readiness defect. Root's own source inspection confirmed server-enabled
+  controls before their handlers, and a default GET form fallback with a named password input.
+  The gate allowed one private probe, one shared readiness boundary with mechanical adoption, a
+  switcher guard, regression tests and self-tests. It did not allow a commit, push, CI rerun,
+  runtime refresh or report.
+
+**The private probe (one invocation, unmodified Native14 build; booleans and key names only).**
+The page's JavaScript chunks were held, a fixed NON-CREDENTIAL sentinel (registered before any
+page; never an account password; no API request) was typed into the password field, and Enter was
+pressed. Every native navigation was aborted in the browser before any request was sent. On both
+`/inscription` and `/connexion` it was **observed**: the field was enabled and focusable with no
+React props attached, the form had no `method`, and Enter started a native **GET** to the same
+page. The query carried the password-field key (`reg-pw` / `login-pw`) and the sentinel. 0
+artifact hits; environment values `<redacted>`. Under natural timing this window is narrow, and no
+natural occurrence was observed.
+
+**Correction (product; inside the 20 gate paths).**
+
+- `src/components/forms/useClientReady.ts` (new): `false` in the server HTML and during hydration,
+  `true` once the tree is live (`useSyncExternalStore` with a server snapshot). A component first
+  mounted later on the client is ready at once, so client navigation shows no disabled flash.
+- `src/components/forms/ClientForm.tsx` (new): renders the native `<form>` with an explicit
+  `method="post"`, and wraps the controls in a native `<fieldset disabled>` until ready. The
+  fieldset has `role="none"` and the class `form-fields`, so it adds no group semantics.
+- 16 client mutation-form files (28 forms): only the `<form>` / `</form>` tags became
+  `<ClientForm>` / `</ClientForm>`, plus one import each. Every class, `noValidate`, ARIA attribute
+  and submit handler is passed through unchanged. Business logic, busy / disabled / error / focus /
+  unknown-outcome / lifetime / actor-binding / submit-guard behaviour, auth, API, session, token,
+  MFA, role, proof, idempotency and rate limits are unchanged.
+- `src/components/shell/HouseholdSwitcher.tsx`: `disabled={busy || !ready}` (comment extended).
+- `src/app/globals.css`: `.form-fields { display: contents; }`, plus the existing `min-width: 0` of
+  `.stack > *` and `.dialog-body > *` re-applied one level down.
+- Not touched: `ui/Button.tsx` (its `buttonClass` is used server-side), `ui/Field.tsx`, the
+  server-rendered progression GET filter form, every server / API file, and
+  `STAFF_FUNCTIONS_AVAILABLE`. All copy stays French; no confirmation was added.
+
+**Regression cases** (`tests/e2e/hydration.spec.ts` and `tests/e2e/support/readiness.ts`, both
+new). `support/readiness.ts` provides a controlled release barrier, which holds the next
+document's chunks unchanged and then releases them, and a recorder that aborts native submissions
+in the browser. The five cases:
+
+1. **R44 switcher.** Uses invitations.spec.ts lines 436-443 with B's scripts held. The switcher is
+   disabled on B's server HTML, then the scripts are released. The original last double switch and
+   its oracle are unchanged.
+2. **Registration under the barrier.** Every control is disabled before hydration. After release,
+   the real flow returns the confirmation, and the real Mailpit link to exactly the typed address
+   confirms it.
+3. **Unchanged `register()` at CPU x8.** The CI signature, followed by the Mailpit confirmation.
+4. **Registration native fallback.** Before hydration the password field takes no keys and no
+   native submission starts. The form method is POST, and the field is enabled and empty after
+   release.
+5. **Sign-in native fallback.** As case 4.
+
+The fallback cases use a per-run random non-credential sentinel. Household ids are registered as
+private values, every body runs in a redacting step, and no screenshot, trace or video is taken.
+The spec is added to the CI default invocation; the 9 existing specs and the separate editorial
+step are unchanged. `scripts/e2e/privacy-gate.ts` is unchanged: the new spec imports neither
+`support/live` nor `support/mfa` (live specs forbid the page routes the barrier needs), handles no
+live MFA or learning material, and runs under the runner's registry redaction and artifact scan.
+No original test, assertion, timeout or retry changed.
+
+**Claude's actual runs** (private copies, D tools image `67067fca…`, read-only `node_modules`,
+Node 24.22.1, Playwright 1.64.1, Next 16.4.3, React 19.3.1; test sources hashed before every run;
+receipts in `native15-results/`):
+
+| Run | Source / build | Result |
+|---|---|---|
+| Before any write | repository | HEAD `e7a128e2…`, tree `d956e913…`, index empty, clean; 1136 inputs `666f1a3d…`, standard 459 `4bf771db…`, extended 460 `5c687958…`; frozen 41 / 239 / 31 / 47 exact; 17.9 GiB free |
+| Probe | old copy, Native14 build `4vw969V7…` (fingerprint equal) | 2 / 2 observations recorded (above); exit 0 |
+| Old negative, attempt 1 | old build + new tests (`c0e53940…`) | 5 / 5 failed as intended, but the runner found **2 artifact hits** (2 `error-context.md` files, overwritten by the runner; exit 1). Probable cause (inferred from line distances; files not read): the then-literal sentinel sits within the source excerpt of the failures at lines 84 / 109, not of those at line 150. **Kept as a failed attempt**; corrected by the per-run random sentinel |
+| Old negative, attempt 2 | old build + final tests (`5153cac8…`) | 5 / 5 failed as intended, 0 hits (16 registered): switcher `toBeDisabled` (:84), registration controls (:109), CPU x8 `register()` at `support.ts:217` (the CI signature), and both password fields (:150) |
+| Type / lint / unit | corrected copy | 0 / 0 / 27 files, 620 tests (no unit test added: no static implementation mirror) |
+| Build / bundle | corrected copy | exit 0 (build `-qy-CKRj…`) / ok (41 client files, 0 marker hits) |
+| Corrected positive | same build | 7 / 7: both original CI-failed cases, unchanged, and the 5 new cases; 0 skipped / flaky; 77 registered, 0 hits |
+| Full default | same build | **85 / 85** (all specs incl. visual-a11y and hydration; 0 skipped / unexpected / flaky; 14.1 min); privacy gate 48 / 48; 2117 registered, 0 hits; 248 a11y rows at 360 / 390 / 768 / 1440 with 0 axe entries, 0 overflow, h1 / main exactly 1, 0 unnamed controls; environment 11 values `<redacted>` |
+| Editorial | same build | **2 / 2** (0 skipped / unexpected / flaky; 4.9 min); privacy gate 48 / 48; 993 registered, 0 hits; 24 + 8 a11y rows at four widths, all zero; environment 12 values `<redacted>` |
+
+A scratch pre-check copy ran type 0 and lint 0 before the first old negative; it was never built or
+browser-tested. Full PG was not rerun: the business and server source is unchanged, and the next
+actual source CI runs it again. Each e2e invocation used a new `teka_e2e_<random>` database,
+created and dropped by the existing name-guarded runner. The runner re-asserts the same
+configured role password values; role flags, memberships and the database list are equal before
+and after (no claim about stored verifier bytes). `teka_dev`, `teka_e2e_editorial_review`, the
+A / B / C stacks and the runtime apps were not touched.
+
+**Limitations.** The evidence is Chromium only (R29), and `display: contents` on the fieldset is
+not checked in Safari or Firefox. Before hydration the submit button is natively disabled but not
+dimmed, since `.btn[disabled]` styles the attribute only. Whether the next CI passes is unknown,
+and the natural CI cause stays inferred. Client buttons outside forms were outside gate 15.
+
+Pending: Root's independent source and report review; a separately gated local runtime / browser
+review and actual-index review; the source-fix commit / push and the actual new source CI; then
+the updated 18-section report, its docs commit and the exact final-head CI. The Native12 / 13
+report drafts are preserved and unchanged. Blockers: R28 (4 moderate, full and production trees),
+R81 (pre-authoring), R88 (bounded retry, not exactly-once), R89 (lost raw proofs), R90 (this
+correction until its CI). **Not a Phase 3D pass; not owner-accepted; lessons and owner acceptance
+0.** (Canonical, genuine content only: the disposable review database holds 88 fictional fixture
+lesson revisions and 0 genuine acceptance. Since then: Root's review passed and the local runtime
+was refreshed on this source, §18.)
+
+## 18. Root's readiness review and task phase3d-d3-local-runtime-refresh-16 (2026-10-29): local app-only runtime refresh
+
+**Root's gates (internal, not owner acceptance).** `root-native15-complete-review.json`
+(`PASS_REVIEWED_READINESS_CORRECTION_AND_ACTUAL_SELFTESTS_LOCAL_RUNTIME_REVIEW_PENDING`): Root
+verified that all 464 code inputs equal the actually tested copy, inspected the raw reports
+(85 + 2, focused 7, old negative 5), the build maps, the 280 a11y rows, the privacy gate (48 in
+each run) and the command-log hashes, and reviewed the helpers and the manual diff. The 16
+callbacks are exact, and the frozen 41 / 239 / 78 files are exact. `root-mechanical-final15.json`
+passed the 16 mechanical form edits. Native15's actual CLI exit was 0, with 0 stderr bytes.
+`root-d3-runtime-gate-16.json` allowed ONE local runtime image and the refresh of the two D apps
+only, with no source change, database write, authenticated request or Git action. The source CI of
+`e7a128e2…` stays FAILED, and no new source CI has run.
+
+**Source binding (Claude, actual, before the build).** The repository equalled Root's
+`source-post-native15.json` per file for all 1140 inputs (`1ba32945…`): standard 463 `1ade9a44…`,
+extended 464 `eab917d9…`. HEAD was `e7a128e2…` on `codex/phase3d-editorial-resend`, with an empty
+index. The frozen files were all exact: the 41 migration files (20 SQL 0000–0019, snapshots,
+journal 20, equal to HEAD and `bf3fc83a…`), the 239 accepted category files (`de339f71…`) and the
+78 prior proofs (31 D1 / D2 + 47 D3, equal to HEAD). The private build context `native16-ctx`
+(1140 files; `.env.example` is its only `.env*` file) was written only from bytes re-hashed
+against Root's map. It was re-verified unchanged after the build and again at the end.
+
+**Pre-existing state (observed before any change).** Both `restart: "no"` fixture apps, the D
+fixture app on 3005 and the C fixture app on 3003, were exited with code 143 (SIGTERM, not OOM).
+Both stopped at the same instant, 2026-10-29T15:45:57Z, while every `unless-stopped` container had
+restarted about an hour earlier. This is consistent with a Docker daemon restart. The D fixture
+app's configuration and environment digest equalled task 09's. The approved refresh below started
+it again. The C fixture app was left exited and untouched.
+
+**Runtime (Claude, actual).**
+
+| Step | Result |
+|---|---|
+| Old image | `8c4dde24…` got the additional unique tag `teka-edu-phase3d-app:n16-preserved-8c4dde24b037` before `latest` moved. `d2-preserved`, `n07-058b18f5d6c4`, `n09-preserved-dee89aa72b52` and `n09-5c6879586a6d` were unchanged. Nothing was deleted or pruned |
+| Build | `docker build --target runtime` with the pinned Dockerfile and lock ran from 17:19:54 to 17:20:18 UTC: exit 0, 24.6 s. The `npm ci` layer was CACHED, with no package change. It produced ONE image, `bee96cb2…`, labelled with standard 463, extended 464, the 1140 map and the build-time PARENT HEAD `e7a128e2…`. The label states that the readiness correction is uncommitted and that this is not a new fix commit. The readiness class `form-fields` is in 23 bundle files and « Visibilité initiale » is still in the server bundle. The path scan matches task 09 (one third-party README only). The free disk minimum was 14.5 GiB |
+| Refresh | `docker compose -p teka-edu-phase3d --env-file .env.phase3d … up -d --no-deps --no-build --pull never app` and the same command with `--profile fixture … fixture-app`: exit 0 each. Only those two containers were recreated. The bounded 180 s wait saw both healthy after 3.2 s |
+| Apps | Canonical `localhost:3004`: `TEKA_ENV=local`, editorial feature absent, `teka_app` on `teka_dev`. Fixture `127.0.0.1:3005`: `test` / `fixture`, `teka_app` on `teka_e2e_editorial_review`. Both apps: user `node`, read-only root, `/tmp` tmpfs, `cap_drop: ALL`, no-new-privileges, loopback-only ports, and no admin, migrator or Resend variable. `STAFF_FUNCTIONS_AVAILABLE` is false. The environment value digests and the full configuration are identical before and after, and equal to task 09's |
+| Smoke (anonymous, no cookie) | Same status / location as task 09 on both apps: `/connexion` 200; `/pedagogie`, `/pedagogie/paquet/x`, `/pedagogie/revision/x` and `/admin` 303 to `/connexion?etat=connexion-requise`; the editorial API 401. No `Set-Cookie`. Both `/connexion` server pages now contain the disabled readiness fieldset and `method="post"`. Bodies were hashed only |
+| Review database (read-only) | Before and after: 2 verified `.test` adults, 2 labelled fixture grants (one human-approved `editorial_owner`), 1 package, 2 revisions, 88 fictional lessons and manifests `8ece2b99…` / `712f8fc3…`. It holds one hidden `fixture_authorization` with words SHA-256 `0a6fae9b…` and one separate visibility change. There are 44 publishable lessons, 46 publication events, 0 genuine owner acceptance and 0 household / child / session rows. `auth_session` was observed at 0 rows; this is a count, not a guarantee. The 4 `mail_outbox` rows were unchanged by the app start. All 59 table fingerprints are identical before and after, with no exemption |
+| Preservation (read-only) | D canonical: 59 tables / 5641 rows / 20 migrations, with every table, the projection and the env equal to committed D2, and 0 accounts / content / staff / outbox. The D db and Mailpit are unchanged. A 13 / 116, B 27 / 428, C 47 / 5799 and C fixture 47 / 6293 are exact before and after, and equal Root's post-runtime09 baseline. Other containers are unchanged (the C fixture is still exited) |
+
+There was no prepare, migrate, reset, import, seed, grant, provisioning or password change, and no
+authenticated request, signup or owner action. No Resend, production or external request was made
+(only the Docker frontend's metadata lookup for the pinned base image). Nothing was staged,
+committed, pushed or curated. Private evidence is in Root's audit folder
+`…/teka-phase3d-audit-20261029/`: `native16-tools/`, `native16-ctx/`, `native16-logs/` and
+`native16-results/` (including `native16-result.json`). One fictitious UUID echo from task 14 may
+remain in the private raw CLI event streams; no claim is made that every saved file lacks it.
+
+Pending: Root's actual browser recapture on this image (real MFA sign-in of the existing fictional
+owner and a four-width Chrome QA), safe curation and index review, the new reviewed fix commit and
+push, the actual new source CI (R90), and then the updated 18-section report, its docs commit and
+the final-head CI. Blockers: R28 (4 moderate, full and production trees), R81 (policy before
+authoring; future canonical activation and MFA owner provisioning), R88 (bounded 12 h
+original-actor retry vs the 24 h retention, not exactly-once), R89 (lost raw proofs) and R90. Real
+Resend stays inactive: the official Resend SDK factory code already exists server-side and is
+tested with mocks, but it is not runtime-imported, wired or activated; production wiring,
+activation and any controlled real send remain separately gated. Webhooks are deferred (W2) and
+the key scope is UNVERIFIED. **Not a Phase 3D pass; not owner-accepted. Canonical lessons and
+genuine owner acceptance: 0.**
+
+Addendum (2026-10-29, task 17): Root's actual browser recapture on this image has since been done
+and passed (§19).
+
+## 19. Root's local readiness review and task phase3d-d3-readiness-curate-stage-17 (2026-10-29): curation and staging
+
+**Root's review and gate (internal, not owner acceptance).**
+
+- **Review.** `root-readiness-local-complete-review-01.json`
+  (`PASS_LOCAL_READINESS_CORRECTION_SOURCE_RUNTIME_AND_ORIGINAL_BROWSER_REVIEW_CI_PENDING`). Root
+  reviewed the new helpers, the switcher, the CSS, the CI change and the five regression cases.
+  It independently inspected Native15's actual reports and confirmed that Native15 and Native16
+  CLIs exited 0 with 0 stderr bytes.
+- **Findings.** Both readiness findings (D3-CI-CONTROLS-BEFORE-HYDRATION,
+  D3-NATIVE-FORM-QUERY-CREDENTIALS) are verified corrected locally. R90 stays OPEN until an actual
+  new corrected-source CI succeeds.
+- **Gate.** `root-readiness-curation-stage-gate-17.json` allowed byte-exact copies of 19 selected
+  files, a new README and manifest, these four documents and exact staging of 48 paths. It does
+  not allow a commit or push.
+
+**Root's actual checks on image `bee96cb2…` (Root's observations; curated in
+[`evidence/codex/d3-readiness/`](evidence/codex/d3-readiness/README.md)).**
+
+| Check | Result |
+|---|---|
+| Live runtime | A read-only inspection of both D apps covered hardening, loopback ports, `teka_app`-only roles, no admin / migrator / Resend variable and matching source labels. All 59 review-table fingerprints before the browser review equal Native16's before / after. A / B / C / C fixture / D canonical data are preserved |
+| Login readiness | The natural initial snapshot had disabled login inputs and buttons. The controls were then enabled |
+| Sign-in | An actual password + MFA sign-in of the EXISTING fictional owner succeeded. No new grant, provisioning or password change was made |
+| Receipt at four widths | At 360 / 390 / 768 / 1440 CSS px: « Visibilité initiale », `scrollWidth` = `clientWidth`, exact JPEG sizes, words `0a6fae9b…`, manifest R2 `712f8fc3…` (both manifests retained), 44 available and 46 events. The pixels equal the earlier dated captures because the receipt did not change; the new capture is bound to the new image |
+| Owner form | The EMPTY owner safety-withdrawal form (« Retrait de sécurité », « Raison du retrait ») at 360 px, opened only for read-only layout inspection and never filled or submitted (not a decision or acceptance form), had `method="post"`, its readiness fieldset as `display: contents` and no overflow. The first capture (taken before refocus, showing the lesson list) is invalid and excluded |
+| SSR (anonymous) | `/connexion` and `/inscription` on 3004 and 3005 returned 200, native POST, one disabled fieldset and one password field. No cookie, credential or POST was sent |
+| Sign-out | The browser review's `signedOut: false` was an early snapshot. The addendum verified sign-out with a fresh protected visit redirected to the login page. SQL observed `auth_session` at 0 rows; that is a count, not a guarantee. Both originals are kept |
+| Data after the review | Only `audit_event`, `auth_mfa_challenge`, `auth_mfa_state` and `auth_rate_limit` changed. The other 55 tables are exact, including business content, grants, credentials and the outbox. The review database holds 2 fake adults, 2 fake grants, 88 fictional lessons, 0 genuine acceptance and 0 household / child / learning-session rows. D canonical is 59 / 5641, exact D2, with 0 accounts / content / staff / outbox |
+
+The C fixture app had already exited (143) before Native16 and is still stopped and untouched. The
+host / Docker restart is an inference only.
+
+**Claude's actual curation and staging** (private helper `native17-tools/n17.py`; receipts in
+`native17-results/`, logs in `native17-logs/`):
+
+| Step | Result |
+|---|---|
+| Bind | HEAD was `e7a128e2…` on `codex/phase3d-editorial-resend`, with an empty index. All 1140 inputs equalled Root's `source-post-runtime16.json` per file (`a595c576…`): standard 463 `1ade9a44…`, extended 464 `eab917d9…`. The worktree delta was exactly the 27 gate paths, with no deletion. The privacy receipt passed with 0 hits on 19 files, and each original's bytes and SHA-256 equalled both the selection and the privacy receipt. The frozen 41 migration files (SQL 0000–0019, snapshots, journal 20), the 239 accepted files and the 78 prior proofs were exact. `d3-readiness/` was absent |
+| Copy | The 19 originals (623,437 bytes) were copied byte for byte, with exclusive create and no rename. The four receipt JPEGs are byte-identical to `d3/root-ui-receipt-initial-visibility-*-verified.jpg` |
+| Manifest / README | The new `COPY_MANIFEST.json` lists each copy's private source, target, bytes, SHA-256 and Root / Native provenance, plus the three source states. The new `README.md` gives the dated history and limits |
+| Pre-stage | Copies are exact and source 463 / 464 is unchanged. Compared with the map, only these four documents changed and only the 21 new paths were added. Frozen 41 / 239 / 78 are exact, and `git diff --check` is clean |
+| Stage | `git --literal-pathspecs add --` with the exact 48 gate paths (27 source / doc + 21 evidence). There was no broad or glob staging |
+| Actual index | The staged paths equal the gate, and every index blob equals the worktree. There are no unstaged or untracked files. The index map gives standard 463 `1ade9a44…` / extended 464 `eab917d9…`, and the tree id is recorded privately in `native17-result.json` |
+
+There was no source, test, CI, lock, Docker, contract or migration change, and no build, test,
+runtime, SQL, image, container, password or grant action. Nothing was committed or pushed. No
+Resend, production or external request was made. The full PG 641 suite ran on earlier code and
+passed in the e7 CI. The next corrected-source CI must run it again; it is not a current Root
+rerun.
+
+Provenance limits:
+
+- **Fictitious UUID.** One fictitious UUID echo (Native14) may remain in private raw CLI streams,
+  which are not curated.
+- **Old-negative runs.** Native15's old-negative attempt 1 had 2 actual artifact hits and is kept
+  as a failed attempt. Their cause (the then-literal sentinel inside the source excerpts of 2
+  `error-context.md` files) is inferred and likely, not verified: the runner overwrote those files
+  before they were read (§17). Attempt 2, with a per-run random sentinel, failed 5 / 5 as intended
+  with 0 hits, and no actual credential was exposed.
+- **Native14 provenance.** The natural CI cause is inferred, and the first focused-spec hash is
+  missing.
+
+Pending: Root's actual-index, content, privacy and tree review; a separate concrete commit / push
+gate; the ordinary source-fix commit and push; the actual new source CI (R90); then the final
+18-section report, its docs commit and the actual final-head CI.
+
+Blockers:
+
+- **R28.** 4 moderate advisories in both the full and the production trees.
+- **R81.** The policy is required before authoring; canonical activation and real owner MFA
+  provisioning come later.
+- **R88.** The bounded 12 h original-actor retry against the 24 h retention is not exactly-once.
+- **R89.** Raw proofs are lost and not reconstructed; the current 239 files are not lost.
+- **R90.** Open until an actual new corrected-source CI succeeds.
+
+Real Resend stays inactive: the official Resend SDK factory code exists server-side and is tested
+with mocks, but it is not runtime-imported, wired or activated (production wiring, activation and
+any controlled real send are separately gated). Mail runs through mocks and Mailpit only, webhooks
+are deferred (W2) and the key scope is UNVERIFIED. **Not a Phase 3D pass; not owner-accepted.
+Canonical lessons and genuine owner acceptance: 0.**

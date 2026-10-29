@@ -1,0 +1,164 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-29T17:34:07.990Z",
+  "status": "PASS_ORIGINAL_ROOT_READINESS_RUNTIME_BROWSER_REVIEW",
+  "sourceStandard": "1ade9a44df13d2be73864dd0082ca872c50aa24b1c04cfc80db8210e2c7fbaa6",
+  "sourceExtended": "eab917d9bc1cf3c515202a543b6a2e3503ee3f7f95e49d2f91d10a34899268f9",
+  "runtimeImage": "sha256:bee96cb24d30d2e23fb127c80fee5e43d863c51cf1fe0639c2f0d12fd6f873f3",
+  "actualExistingFictionalOwnerPasswordAndMfaSignIn": true,
+  "loginReadyForm": [
+    {
+      "fieldsets": [
+        {
+          "disabled": false,
+          "role": "none"
+        }
+      ],
+      "method": "post"
+    }
+  ],
+  "checks": {
+    "fictionalAuthorization": true,
+    "initialHidden": true,
+    "laterVisibility": true,
+    "manifest": true,
+    "available44": true,
+    "events46": true,
+    "productionNotAuthorized": true
+  },
+  "rows": [
+    {
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "geometry": {
+        "clientHeight": 800,
+        "clientWidth": 360,
+        "forms": [
+          {
+            "disabled": [
+              false,
+              false
+            ],
+            "method": "post"
+          },
+          {
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "method": "post"
+          }
+        ],
+        "initialVisibilityLabel": true,
+        "scrollWidth": 360
+      },
+      "pixels": {
+        "width": 360,
+        "height": 800
+      },
+      "wordsSha256": "0a6fae9b7ddf6d79408c9888756e84bf1fb13cb934a0679070c6f5cd4da03434",
+      "screenshot": "root-readiness-receipt-360.jpg",
+      "sha256": "69f44b425d29225ee3b591373ef17d92b5182761a4daf7103c7aa3e071f66d6b"
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "geometry": {
+        "clientHeight": 844,
+        "clientWidth": 390,
+        "initialVisibilityLabel": true,
+        "scrollWidth": 390
+      },
+      "pixels": {
+        "width": 390,
+        "height": 844
+      },
+      "wordsSha256": "0a6fae9b7ddf6d79408c9888756e84bf1fb13cb934a0679070c6f5cd4da03434",
+      "screenshot": "root-readiness-receipt-390.jpg",
+      "sha256": "1d2d9bf887320c37eacdd81e539d27d530370d549fc593372c0dfc8ea0a88983"
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "geometry": {
+        "clientHeight": 1024,
+        "clientWidth": 768,
+        "initialVisibilityLabel": true,
+        "scrollWidth": 768
+      },
+      "pixels": {
+        "width": 768,
+        "height": 1024
+      },
+      "wordsSha256": "0a6fae9b7ddf6d79408c9888756e84bf1fb13cb934a0679070c6f5cd4da03434",
+      "screenshot": "root-readiness-receipt-768.jpg",
+      "sha256": "778af88cb48d68da7492d285c7d7bd782b3a2caef59112253af0f53cca9ae130"
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "geometry": {
+        "clientHeight": 900,
+        "clientWidth": 1440,
+        "initialVisibilityLabel": true,
+        "scrollWidth": 1440
+      },
+      "pixels": {
+        "width": 1440,
+        "height": 900
+      },
+      "wordsSha256": "0a6fae9b7ddf6d79408c9888756e84bf1fb13cb934a0679070c6f5cd4da03434",
+      "screenshot": "root-readiness-receipt-1440.jpg",
+      "sha256": "d2c78ba68debf99edf392e8c2c80a29f4913fc005fb47ea1aa267d7bda056acf"
+    }
+  ],
+  "ownerFormReadOnlyInspection": {
+    "form": [
+      {
+        "fieldsets": [
+          {
+            "disabled": false,
+            "display": "contents"
+          },
+          {
+            "disabled": false,
+            "display": "grid"
+          },
+          {
+            "disabled": false,
+            "display": "grid"
+          },
+          {
+            "disabled": false,
+            "display": "grid"
+          }
+        ],
+        "inputsEmpty": true,
+        "method": "post"
+      }
+    ],
+    "scrollWidth": 360,
+    "width": 360
+  },
+  "ownerFormScreenshot": {
+    "file": "root-readiness-owner-form-360-verified.jpg",
+    "sha256": "fedb1d2f607e98c2bd72e9317b368e4ba9d4a977c3b302a77ff8cb3e1389d5c7"
+  },
+  "temporaryViewportReset": true,
+  "ownTabClosed": true,
+  "signedOut": false,
+  "noNewGrantOrBusinessMutation": true,
+  "noGenuineOwnerAcceptance": true,
+  "noMfaOrPrivateFamilyMedia": true,
+  "limits": "Native controlled prehydration regressions independently inspected, not relabelled as Root browser execution. Receipt pixels match earlier dated captures because its content/layout did not change; fresh actual browser sign-in and screenshots are bound to the new running image. First owner-form capture preceded reflow refocus and showed lesson list; it is preserved privately and excluded. Private JPEG checker needed Buffer conversion; corrected without product changes."
+}

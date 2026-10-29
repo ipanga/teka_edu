@@ -1,0 +1,44 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-29T17:26:45.828652+00:00",
+  "status": "PASS_INDEPENDENT_READINESS_LOCAL_RUNTIME_INSPECTION",
+  "source_standard_sha256": "1ade9a44df13d2be73864dd0082ca872c50aa24b1c04cfc80db8210e2c7fbaa6",
+  "source_extended_sha256": "eab917d9bc1cf3c515202a543b6a2e3503ee3f7f95e49d2f91d10a34899268f9",
+  "image": "sha256:bee96cb24d30d2e23fb127c80fee5e43d863c51cf1fe0639c2f0d12fd6f873f3",
+  "apps": [
+    {
+      "container": "teka-edu-phase3d-app-1",
+      "id": "7da63a295a9762020f9fe30eb246a564a838a5fa8863defca13d0c086da0447a",
+      "image": "sha256:bee96cb24d30d2e23fb127c80fee5e43d863c51cf1fe0639c2f0d12fd6f873f3",
+      "healthy": true,
+      "user": "node",
+      "read_only_rootfs": true,
+      "cap_drop_all": true,
+      "no_new_privileges": true,
+      "tmpfs_tmp": true,
+      "loopback_port": 3004,
+      "app_only_database_role": true,
+      "no_admin_migrator_or_resend_env": true,
+      "mode": "local/off",
+      "all_reviewed_code_source_labels_match": true
+    },
+    {
+      "container": "teka-edu-phase3d-fixture-app-1",
+      "id": "96101c77a1dceed404f4909b05823d97f8d74016d2ed984a4704dd04118c69cf",
+      "image": "sha256:bee96cb24d30d2e23fb127c80fee5e43d863c51cf1fe0639c2f0d12fd6f873f3",
+      "healthy": true,
+      "user": "node",
+      "read_only_rootfs": true,
+      "cap_drop_all": true,
+      "no_new_privileges": true,
+      "tmpfs_tmp": true,
+      "loopback_port": 3005,
+      "app_only_database_role": true,
+      "no_admin_migrator_or_resend_env": true,
+      "mode": "test/fixture",
+      "all_reviewed_code_source_labels_match": true
+    }
+  ],
+  "global_staff_functions_false": true,
+  "scope": "Read-only live container/source verification; separate SQL and actual authenticated browser recapture required. No source or database mutations."
+}

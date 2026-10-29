@@ -1,0 +1,300 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-29T17:37:14.920053+00:00",
+  "status": "PASS_INDEPENDENT_POST_BROWSER_DATA_AND_SIGNOUT",
+  "tables": {
+    "drizzle.__drizzle_migrations": {
+      "rows": 20,
+      "sha256": "00ccf880fc6a3d8257aba5cb903527ead7bd650402662baa399b646c28b724da"
+    },
+    "public.academic_year": {
+      "rows": 1,
+      "sha256": "17d3812a388948c57e9a6af252758c9b533380c88efe7e61bb5c1c19a5fc416f"
+    },
+    "public.activity_event": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "public.audit_event": {
+      "rows": 43,
+      "sha256": "8061d6bd21e6b2d6926fac58412669c385d29832db518434e7ec6a71e055ec26"
+    },
+    "public.auth_account": {
+      "rows": 2,
+      "sha256": "7229ab92a00c9a10808f5171346f3a8b6b4b3038517e0fbc33e1b2290835b711"
+    },
+    "public.auth_email_verification_use": {
+      "rows": 2,
+      "sha256": "d3bcec771f014a0f857432ff78366a8c82aa40c828f83ce3795aef73030a5e98"
+    },
+    "public.auth_mfa_challenge": {
+      "rows": 2,
+      "sha256": "2eb8fdb67a29e8decdd38095840b47d75189856c28e7f5b9b11df78d8a10593d"
+    },
+    "public.auth_mfa_operator_authorization": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "public.auth_mfa_pending_factor": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "public.auth_mfa_state": {
+      "rows": 2,
+      "sha256": "fa8e02e2f178886ecaefef7a42b3337e60de15d6931b654884e2d9742d041b27"
+    },
+    "public.auth_rate_limit": {
+      "rows": 7,
+      "sha256": "82dbba7fb6666b03b3e0bd85d80b99ee545f3825f3bc5020087c38529b53f06b"
+    },
+    "public.auth_security_state": {
+      "rows": 2,
+      "sha256": "451c0d76755f0d0c65cc9858747a62de66433e6e720771bee7e281b927d2c340"
+    },
+    "public.auth_session": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "public.auth_session_permit": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "public.auth_step_up": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "public.auth_two_factor": {
+      "rows": 2,
+      "sha256": "a0c9c0c1cc7f7d22effcfe3a8503c30ced8284c4bc70772f97e264cf01c67c7e"
+    },
+    "public.auth_user": {
+      "rows": 2,
+      "sha256": "f10ef2f2a9ccf64a2f14f22b0a197769483ca4b2a2c622e18156127ca5c8a3e5"
+    },
+    "public.auth_verification": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "public.calendar_day": {
+      "rows": 305,
+      "sha256": "34607c38d68a7dd7211ca5882982286a2074c28f504a9b1af416423c9fa66f71"
+    },
+    "public.child_enrollment": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "public.child_grant": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "public.child_profile": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "public.competency": {
+      "rows": 446,
+      "sha256": "0996b68a957dd71a9a5401f99ce9c43746f7ff6894f86599231ce1695705f66f"
+    },
+    "public.competency_prerequisite": {
+      "rows": 623,
+      "sha256": "ae36295ef0282e977b9df25bf59575da955f6506b957152122300e997a424fda"
+    },
+    "public.competency_shared_rule": {
+      "rows": 1690,
+      "sha256": "9acee00669f6be861c9ac59ba431e52213687a02030bed95a2ccfba9ef6b7775"
+    },
+    "public.curriculum_revision": {
+      "rows": 1,
+      "sha256": "22e4fae748de4284e65c91a4cf1e98b35f9850b19660ae886cd692ac91d957fb"
+    },
+    "public.editorial_asset_descriptor": {
+      "rows": 3,
+      "sha256": "bd3d6e67d1595d7ddc1a1b8670f494498e61d10a22bf8c41b6c180853180c280"
+    },
+    "public.editorial_finding": {
+      "rows": 1,
+      "sha256": "11eb78e98525345d62e91b4ed8af28256fa7d0650fbc12153d3083179769ac96"
+    },
+    "public.editorial_finding_resolution": {
+      "rows": 1,
+      "sha256": "ff18a886ca5916161bf63678a7a877de9032927af068c12fd5f37effc4b1ff32"
+    },
+    "public.editorial_media": {
+      "rows": 2,
+      "sha256": "2ee25584332d1d2c5e0a21e4dff033ac7a2e14dabb4fc1a972e5d32346c8cd72"
+    },
+    "public.editorial_presentation": {
+      "rows": 1,
+      "sha256": "3d028718b42599d6d3872e12400d2f157ef0bec550f61846dd1c83aef2774b5a"
+    },
+    "public.editorial_publication_event": {
+      "rows": 46,
+      "sha256": "c950f504bfd94ea57345899641b0106e733acb38584515de8c6505bc9fdd06b6"
+    },
+    "public.editorial_qa_gate": {
+      "rows": 5,
+      "sha256": "534938f7c64873f59da689e9d671613d331e5483f07e102afff9ac2ea96ed219"
+    },
+    "public.editorial_revision_asset": {
+      "rows": 4,
+      "sha256": "07465ff8badc2560ff5fcd5ee0cd013f97ea023ad72c838e6d10b12cb7978c83"
+    },
+    "public.editorial_workflow_event": {
+      "rows": 8,
+      "sha256": "fc783e41d49454466a3bee2e984752ff1d24c13e2aec0d2b32378734fc103742"
+    },
+    "public.household": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "public.household_invitation": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "public.household_membership": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "public.idempotency_record": {
+      "rows": 17,
+      "sha256": "c64d36d475f976727c129fc686742c53de8f44f569effa40e1474caa158a5aea"
+    },
+    "public.invitation_child_grant": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "public.learning_session": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "public.learning_test_clock": {
+      "rows": 1,
+      "sha256": "3d81b7efbd439ecc979485febd0aeae4156b866c0f2cf58f9e2f1c6d437954e2"
+    },
+    "public.lesson_activity": {
+      "rows": 308,
+      "sha256": "276cfc4b2e6be8b8d371d8b2fea5c2b1a59e66f6cbc5b6b219e194ba94e0c1cc"
+    },
+    "public.lesson_activity_competency": {
+      "rows": 386,
+      "sha256": "ac3f6493936e0f9bfd41c3f442bb196f55ef3c735829f72afbd6f9fecb23a9d2"
+    },
+    "public.lesson_revision": {
+      "rows": 88,
+      "sha256": "abe789e247e987f561eae7d0a2b7092f7c94aaab77ceb5a839e0fd391b48948f"
+    },
+    "public.lesson_slot": {
+      "rows": 426,
+      "sha256": "ec176d2de602bdd83be502b7a7c3891c42599a4a7fb9e6312e87075126166df2"
+    },
+    "public.lesson_slot_tag": {
+      "rows": 2110,
+      "sha256": "5ad8498e754114f6a50ff06f8a36bcc75df7d6f065a0f5e38f611cadaa115c11"
+    },
+    "public.mail_outbox": {
+      "rows": 4,
+      "sha256": "3edd7ed92a4155710958d7a576b6d96af63c2c8ecbf14cabdee283aff83573d0"
+    },
+    "public.monthly_package": {
+      "rows": 1,
+      "sha256": "108a6d2e8575a8d4c4b302342924ca0c94ce7f89634534ea12fb2c67a3ed510b"
+    },
+    "public.observation": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "public.owner_decision": {
+      "rows": 1,
+      "sha256": "f0d42754b155199133af130f4955fad3c4dcb9963dd122f84770c07dc3058b25"
+    },
+    "public.owner_decision_attestation": {
+      "rows": 1,
+      "sha256": "d59eaf95d9e6c6430e01b3652cbd53003572ed9a852765122c213a03e131a51a"
+    },
+    "public.owner_visibility_change": {
+      "rows": 1,
+      "sha256": "3896540600f8ef5139390c577e2f4145f543c38a428d7b1a72d633cc3cce8c7e"
+    },
+    "public.package_revision": {
+      "rows": 2,
+      "sha256": "1db7d9dd296221380f202f489d4f125ba2d3a54114c3de3429bd1d4c0784aa95"
+    },
+    "public.published_lesson": {
+      "rows": 44,
+      "sha256": "e1c813f0f05a951876649e2bb1cc50737e1d32d54458a31aa9f10f2459bafb69"
+    },
+    "public.session_day_binding": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "public.shared_rule": {
+      "rows": 18,
+      "sha256": "1671bf6722477595f66135fe95ffac79c378d912fdf8edc80616316eb06fdd26"
+    },
+    "public.staff_guard": {
+      "rows": 1,
+      "sha256": "fd4ce1f3372c1b14b875daf6b370b29746ed954e54e628e49f893b01a60b8543"
+    },
+    "public.staff_role_grant": {
+      "rows": 2,
+      "sha256": "04b3486bc7a3bbdac0ebec5758d2d505e4cf3ad9937dde8f435de0aa13d197dd"
+    }
+  },
+  "all59_compared": true,
+  "changed_table_names": [
+    "public.audit_event",
+    "public.auth_mfa_challenge",
+    "public.auth_mfa_state",
+    "public.auth_rate_limit"
+  ],
+  "changed_authentication_tables": {
+    "public.audit_event": {
+      "before": {
+        "rows": 41,
+        "sha256": "a723baf3a2bb92b42ba75b9cc90029aa38799710dba1b73b08af00ad23d23afe"
+      },
+      "after": {
+        "rows": 43,
+        "sha256": "8061d6bd21e6b2d6926fac58412669c385d29832db518434e7ec6a71e055ec26"
+      }
+    },
+    "public.auth_mfa_challenge": {
+      "before": {
+        "rows": 2,
+        "sha256": "490ffbcb2784250de7202566873cbbf2c670f461be165dd04cd2a8c8c5602b35"
+      },
+      "after": {
+        "rows": 2,
+        "sha256": "2eb8fdb67a29e8decdd38095840b47d75189856c28e7f5b9b11df78d8a10593d"
+      }
+    },
+    "public.auth_mfa_state": {
+      "before": {
+        "rows": 2,
+        "sha256": "e159f65ae4e8e0ebc77b04419ea9701958c1f1d5d99cc85d0b93e821fd2d7d2f"
+      },
+      "after": {
+        "rows": 2,
+        "sha256": "fa8e02e2f178886ecaefef7a42b3337e60de15d6931b654884e2d9742d041b27"
+      }
+    },
+    "public.auth_rate_limit": {
+      "before": {
+        "rows": 7,
+        "sha256": "e73ba6ad1e06f00b27fa503c6139af8a3e38acfe849b8221c300974cbfc48603"
+      },
+      "after": {
+        "rows": 7,
+        "sha256": "82dbba7fb6666b03b3e0bd85d80b99ee545f3825f3bc5020087c38529b53f06b"
+      }
+    }
+  },
+  "all_other_tables_exact": true,
+  "authentication_session_rows": 0,
+  "explanation": "Actual normal fictional owner password/MFA sign-in and sign-out may update login security counters, challenge/session/rate-limit metadata and audit events. All other table fingerprints, including business content, grants, credentials and outbox, remain exact. No authentication bypass or direct database mutation.",
+  "genuine_owner_acceptance": 0,
+  "published_fictional_lessons": 44,
+  "publication_events": 46,
+  "no_new_role_or_provisioning": true,
+  "source_extended_sha256": "eab917d9bc1cf3c515202a543b6a2e3503ee3f7f95e49d2f91d10a34899268f9"
+}

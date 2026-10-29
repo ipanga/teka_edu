@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { Fragment, useRef, useState, type FormEvent } from "react";
 import { sendJson, type ApiResult } from "@/components/forms/api";
+import { ClientForm } from "@/components/forms/ClientForm";
 import { useFocusOnReveal } from "@/components/forms/useFocusOnReveal";
 import { Button } from "@/components/ui/Button";
 import { ErrorSummary, fieldError, type FormError } from "@/components/ui/ErrorSummary";
@@ -145,7 +146,7 @@ function EditForm({ child, onDone }: { child: ManagedChild; onDone: DoneFn }) {
   }
 
   return (
-    <form className="card stack" noValidate onSubmit={(e) => void onSubmit(e)} aria-labelledby="edit-h">
+    <ClientForm className="card stack" noValidate onSubmit={(e) => void onSubmit(e)} aria-labelledby="edit-h">
       <ErrorSummary id="edit-sum" errors={errors} attempt={attempt} />
       <h2 id="edit-h">Informations du profil</h2>
       <TextField
@@ -192,7 +193,7 @@ function EditForm({ child, onDone }: { child: ManagedChild; onDone: DoneFn }) {
           Enregistrer
         </Button>
       </div>
-    </form>
+    </ClientForm>
   );
 }
 
@@ -246,7 +247,7 @@ function EnrollmentSection({ child, onDone }: { child: ManagedChild; onDone: Don
         ))}
       </dl>
       <p className="muted small">Changer de niveau crée une nouvelle inscription. L’ancienne est close et reste dans l’historique.</p>
-      <form className="stack" noValidate onSubmit={(e) => void onSubmit(e)}>
+      <ClientForm className="stack" noValidate onSubmit={(e) => void onSubmit(e)}>
         <ErrorSummary id="enr-sum" errors={errors} attempt={attempt} />
         <fieldset className="field">
           <legend className="legend">Nouveau niveau</legend>
@@ -287,7 +288,7 @@ function EnrollmentSection({ child, onDone }: { child: ManagedChild; onDone: Don
             Changer de niveau
           </Button>
         </div>
-      </form>
+      </ClientForm>
     </section>
   );
 }

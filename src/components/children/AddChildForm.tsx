@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { postJson } from "@/components/forms/api";
+import { ClientForm } from "@/components/forms/ClientForm";
 import { useFocusOnReveal } from "@/components/forms/useFocusOnReveal";
 import { Button } from "@/components/ui/Button";
 import { ErrorSummary, fieldError, type FormError } from "@/components/ui/ErrorSummary";
@@ -130,7 +131,7 @@ export function AddChildForm({ householdId, existingNames }: { householdId: stri
   }
 
   return (
-    <form className="card stack" noValidate onSubmit={(e) => void onSubmit(e)}>
+    <ClientForm className="card stack" noValidate onSubmit={(e) => void onSubmit(e)}>
       <ErrorSummary id="add-sum" errors={errors} attempt={attempt} />
       <TextField
         id="add-name"
@@ -212,6 +213,6 @@ export function AddChildForm({ householdId, existingNames }: { householdId: stri
           Annuler
         </Link>
       </div>
-    </form>
+    </ClientForm>
   );
 }

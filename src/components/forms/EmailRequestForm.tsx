@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { postJson } from "./api";
+import { ClientForm } from "./ClientForm";
 import { useFocusOnReveal } from "./useFocusOnReveal";
 import { Button } from "@/components/ui/Button";
 import { ErrorSummary, fieldError, type FormError } from "@/components/ui/ErrorSummary";
@@ -62,7 +63,7 @@ export function EmailRequestForm({
     );
   }
   return (
-    <form className="stack" noValidate onSubmit={(e) => void onSubmit(e)}>
+    <ClientForm className="stack" noValidate onSubmit={(e) => void onSubmit(e)}>
       <ErrorSummary id={`${id}-sum`} errors={errors} attempt={attempt} />
       <TextField
         id={`${id}-email`}
@@ -80,6 +81,6 @@ export function EmailRequestForm({
       <Button type="submit" size="lg" loading={busy} loadingLabel="Envoi…">
         {submitLabel}
       </Button>
-    </form>
+    </ClientForm>
   );
 }

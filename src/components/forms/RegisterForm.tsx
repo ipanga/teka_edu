@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { postJson } from "./api";
+import { ClientForm } from "./ClientForm";
 import { ResendVerification } from "./ResendVerification";
 import { useFocusOnReveal } from "./useFocusOnReveal";
 import { LegalDialogButton } from "@/components/legal/LegalDialogButton";
@@ -96,7 +97,7 @@ export function RegisterForm({ suite = null }: { suite?: ReturnSuite | null }) {
       <div className="card auth-card">
         <h1>Créer un compte parent</h1>
         <p className="muted">Un compte par adulte. Les enfants n’ont pas de compte : vous créerez leurs profils plus tard.</p>
-        <form className="stack" noValidate onSubmit={(e) => void onSubmit(e)} aria-describedby="reg-intro">
+        <ClientForm className="stack" noValidate onSubmit={(e) => void onSubmit(e)} aria-describedby="reg-intro">
           <ErrorSummary id="reg-sum" errors={errors} attempt={attempt} />
           <span id="reg-intro" className="sr-only">
             Tous les champs sont obligatoires.
@@ -143,7 +144,7 @@ export function RegisterForm({ suite = null }: { suite?: ReturnSuite | null }) {
           <Button type="submit" size="lg" loading={busy} loadingLabel="Création du compte…">
             Créer mon compte
           </Button>
-        </form>
+        </ClientForm>
       </div>
       <p className="small form-foot">
         Déjà inscrit·e ? <Link href={login}>Se connecter</Link>

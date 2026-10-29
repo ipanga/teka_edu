@@ -2,6 +2,7 @@
 
 import { useRef, useState, type FormEvent } from "react";
 import { outcomeUnknown, postJson } from "@/components/forms/api";
+import { ClientForm } from "@/components/forms/ClientForm";
 import { OneTimeCodes } from "@/components/mfa/OneTimeCodes";
 import { useSecretLifetime } from "@/components/mfa/secret-lifetime";
 import { Button } from "@/components/ui/Button";
@@ -186,7 +187,7 @@ export function MfaSection({ security, reload, onSignedOut }: { security: Accoun
       ) : null}
 
       {regen.step === "confirm" ? (
-        <form className="card card-sage stack" noValidate onSubmit={(e) => void onConfirm(e)} aria-labelledby="h-rc">
+        <ClientForm className="card card-sage stack" noValidate onSubmit={(e) => void onConfirm(e)} aria-labelledby="h-rc">
           <h4 id="h-rc" className="legend">
             Nouveaux codes de récupération : étape 1 sur 2
           </h4>
@@ -206,11 +207,11 @@ export function MfaSection({ security, reload, onSignedOut }: { security: Accoun
               Annuler
             </Button>
           </div>
-        </form>
+        </ClientForm>
       ) : null}
 
       {regen.step === "code" ? (
-        <form className="card card-sage stack" noValidate onSubmit={(e) => void onRegenerate(e)} aria-labelledby="h-rc2">
+        <ClientForm className="card card-sage stack" noValidate onSubmit={(e) => void onRegenerate(e)} aria-labelledby="h-rc2">
           <h4 id="h-rc2" className="legend">
             Nouveaux codes de récupération : étape 2 sur 2
           </h4>
@@ -233,7 +234,7 @@ export function MfaSection({ security, reload, onSignedOut }: { security: Accoun
               Annuler
             </Button>
           </div>
-        </form>
+        </ClientForm>
       ) : null}
 
       {regen.step === "codes" ? (

@@ -2,6 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import { StepUpFields } from "@/components/account/StepUp";
+import { ClientForm } from "@/components/forms/ClientForm";
 import { ErrorSummary, fieldError, type FormError } from "@/components/ui/ErrorSummary";
 import { Icon } from "@/components/ui/Icon";
 import { decidedShape, madeVisibleShape, presentedShape, restoredShape, withdrawnShape } from "@/shared/contracts/editorial-ui";
@@ -134,7 +135,7 @@ export function DecisionForm({
   }
 
   return (
-    <form
+    <ClientForm
       className="stack"
       noValidate
       onSubmit={(e) => {
@@ -199,7 +200,7 @@ export function DecisionForm({
         )}
         pending={<PendingWords body={a.pendingBody()} />}
       />
-    </form>
+    </ClientForm>
   );
 }
 
@@ -250,7 +251,7 @@ export function VisibilityForm({ revisionId, manifestSha256, fixture }: { revisi
     await a.send(`/api/v1/editorial/revisions/${revisionId}/visibility`, { manifestSha256, ownerWords: words }, step.confirm);
   }
   return (
-    <form
+    <ClientForm
       className="stack"
       noValidate
       onSubmit={(e) => {
@@ -276,7 +277,7 @@ export function VisibilityForm({ revisionId, manifestSha256, fixture }: { revisi
         success={(d) => <p>Révision rendue visible : {d.publishedLessons} leçon(s) publiée(s) localement.</p>}
         pending={<PendingWords body={a.pendingBody()} />}
       />
-    </form>
+    </ClientForm>
   );
 }
 
@@ -334,7 +335,7 @@ export function WithdrawForm({ revisionId, manifestSha256, published }: { revisi
     await a.send(`/api/v1/editorial/revisions/${revisionId}/withdrawals`, { manifestSha256, lessons: scopeAll ? null : lessonRefs(chosen), reason }, step.confirm);
   }
   return (
-    <form
+    <ClientForm
       className="stack"
       noValidate
       onSubmit={(e) => {
@@ -376,7 +377,7 @@ export function WithdrawForm({ revisionId, manifestSha256, published }: { revisi
         success={(d) => <p>{d.withdrawnLessons} leçon(s) retirée(s). Les séances déjà commencées ne changent pas.</p>}
         pending={<p>Demande gardée : retrait de sécurité {scopeAll ? "de toutes les leçons publiées" : "des leçons cochées"}, avec la raison saisie.</p>}
       />
-    </form>
+    </ClientForm>
   );
 }
 
@@ -399,7 +400,7 @@ export function RestoreForm({ revisionId, manifestSha256, withdrawn }: { revisio
     await a.send(`/api/v1/editorial/revisions/${revisionId}/restorations`, { manifestSha256, lessons: scopeAll ? null : lessonRefs(chosen) }, step.confirm);
   }
   return (
-    <form
+    <ClientForm
       className="stack"
       noValidate
       onSubmit={(e) => {
@@ -437,6 +438,6 @@ export function RestoreForm({ revisionId, manifestSha256, withdrawn }: { revisio
         success={(d) => <p>{d.restoredLessons} leçon(s) rétablie(s).</p>}
         pending={<p>Demande gardée : rétablir {scopeAll ? "toutes les leçons retirées" : "les leçons cochées"}.</p>}
       />
-    </form>
+    </ClientForm>
   );
 }

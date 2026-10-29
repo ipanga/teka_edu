@@ -1,0 +1,22 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-29T17:39:31.269170+00:00",
+  "status": "PASS_LOCAL_READINESS_CORRECTION_SOURCE_RUNTIME_AND_ORIGINAL_BROWSER_REVIEW_CI_PENDING",
+  "source_standard_count": 463,
+  "source_standard_sha256": "1ade9a44df13d2be73864dd0082ca872c50aa24b1c04cfc80db8210e2c7fbaa6",
+  "source_extended_count": 464,
+  "source_extended_sha256": "eab917d9bc1cf3c515202a543b6a2e3503ee3f7f95e49d2f91d10a34899268f9",
+  "head_before_fix_commit": "e7a128e282908d15e9196e37db28b5c2d395728d",
+  "runtime_image": "sha256:bee96cb24d30d2e23fb127c80fee5e43d863c51cf1fe0639c2f0d12fd6f873f3",
+  "verified": "Root manually reviewed new helpers, switcher, CSS, CI and five regression cases; mechanical normalization confirms all16form callbacks/strings/markup preserved. Root inspected actual raw85+2/focused7/negative5 reports,280axe/layoutrows0,48privacyeach/buildmaps/commandloghashes. Root independently executed live app security/source-label checks, exact1140context verification, all59reviewtable fingerprints before browser equal Native16before/after, preserved A/B/C/Cfixture/Dcanonical data, real fictional-owner password/MFA sign-in, natural disabled-then-ready login controls,4widthreceipt geometry and screenshots, exactwords hash and empty ownerform layout, anonymous actual SSR4routesPOST+disabledfieldset, and post-browser data/signout checks. Native15 and16 CLI actual0stderr0.",
+  "technical_findings": "D3-CI-CONTROLS-BEFORE-HYDRATION and D3-NATIVE-FORM-QUERY-CREDENTIALS locally verified corrected. R90 remains open until actual new corrected-source CI success. Natural original CI cause inferred from controlled matching reproductions, not directly observed. No real credential leak or production incident asserted.",
+  "first_source_ci": "e7a128e/run40879029355/attempt1 FAILED60pass2fail6skip0flaky;editorialskipped. Never passed or rerun. New reviewed correction commit/push and actual exact-head CI required.",
+  "privacy_provenance": "Only sanitized selected receipts and five safe synthetic screenshots. No raw CLI logs/events/ZIP/registries/env/MFA/recovery/private-family media selected. Existing dated78proofs frozen. Earlier Root known-material scans retain their limited scopes; new bounded scan12knownmaterials must pass before copying.",
+  "browser_notes": "Original signedOut:false was an early snapshot; preserved addendum verifies fresh protected visit redirects to login and SQL auth_session0. Only audit_event/auth_mfa_challenge/auth_mfa_state/auth_rate_limit changed during normal sign-in/out; all other55tablefingerprints exact including content/grants/credentials/outbox. Current receipt pixels equal earlier dated screenshots because receipt layout/content unchanged; actual recapture is newly bound to reviewed runtime. Initial owner-form capture showed lesson list after reflow, excluded; verified refocused image selected. Root JPEG helper Buffer correction had no product effect.",
+  "preexisting_runtime_note": "C fixture app already exited143 before Native16, remained untouched/stopped. Host/Dockerrestart inferred only; originalconfiguredloopbackport/data/id/image verified. No regression attributed to readiness patch.",
+  "frozen": "41SQL0000..0019/snapshots/journal20 exact;239acceptedcategories exact;78existingD1D2D3proofs exact.",
+  "canonical": "59tables5641rows exactD2;accounts/content/staff/outbox0; no real monthly lessons or genuine owner acceptance.",
+  "owner_accepted": false,
+  "phase_complete": false,
+  "next": "Exact safe curation and staged-index review; separate ordinary source fix commit/push; actual new source CI; final18report/docs commit; actual final-headCI; stopPhase3D."
+}

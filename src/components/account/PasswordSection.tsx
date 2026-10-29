@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { outcomeUnknown, postJson } from "@/components/forms/api";
+import { ClientForm } from "@/components/forms/ClientForm";
 import { Button } from "@/components/ui/Button";
 import { ErrorSummary, fieldError, type FormError } from "@/components/ui/ErrorSummary";
 import { PasswordField } from "@/components/ui/Field";
@@ -126,7 +127,7 @@ export function PasswordSection({
   }
 
   return (
-    <form className="stack" noValidate onSubmit={(e) => void onSubmit(e)} aria-labelledby="h-cpw">
+    <ClientForm className="stack" noValidate onSubmit={(e) => void onSubmit(e)} aria-labelledby="h-cpw">
       <h3 id="h-cpw">Changer le mot de passe</h3>
       <p className="small muted">Après le changement, toutes vos autres sessions sont fermées, sur tous vos appareils.</p>
       <ErrorSummary id="cpw-sum" errors={errors} attempt={attempt} />
@@ -158,6 +159,6 @@ export function PasswordSection({
           Changer le mot de passe
         </Button>
       </div>
-    </form>
+    </ClientForm>
   );
 }

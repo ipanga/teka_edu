@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { postJson } from "./api";
+import { ClientForm } from "./ClientForm";
 import { Button } from "@/components/ui/Button";
 import { ErrorSummary, fieldError, type FormError } from "@/components/ui/ErrorSummary";
 import { PasswordField } from "@/components/ui/Field";
@@ -133,7 +134,7 @@ export function ResetPasswordForm() {
     <div className="auth-wrap">
       <div className="card auth-card">
         <h1>Choisir un nouveau mot de passe</h1>
-        <form className="stack" noValidate onSubmit={(e) => void onSubmit(e)}>
+        <ClientForm className="stack" noValidate onSubmit={(e) => void onSubmit(e)}>
           <ErrorSummary id="rs-sum" errors={errors} attempt={attempt} />
           <PasswordField
             id="rs-pw"
@@ -149,7 +150,7 @@ export function ResetPasswordForm() {
           <Button type="submit" size="lg" loading={busy} loadingLabel="Enregistrement…">
             Enregistrer le mot de passe
           </Button>
-        </form>
+        </ClientForm>
       </div>
     </div>
   );

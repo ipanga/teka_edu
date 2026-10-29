@@ -1,0 +1,15 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-29T17:35:35.537Z",
+  "status": "PASS_FRESH_PROTECTED_VISIT_SIGNOUT_AND_NATURAL_READINESS",
+  "supersedes": "root-readiness-browser-review-01.json signedOut:false was an immediate post-click snapshot before navigation settled, not a sign-out failure. Original retained.",
+  "actualFreshProtectedVisitRedirectedToLogin": true,
+  "actualFrenchLoginRequiredStatus": true,
+  "initialNaturalSnapshotHadDisabledLoginInputsAndButtons": true,
+  "followingLoginSubmitEnabled": true,
+  "noCredentialsEnteredOnVerificationVisit": true,
+  "ownVerificationTabClosed": true,
+  "viewportAlreadyReset": true,
+  "sourceExtended": "eab917d9bc1cf3c515202a543b6a2e3503ee3f7f95e49d2f91d10a34899268f9",
+  "runtimeImage": "sha256:bee96cb24d30d2e23fb127c80fee5e43d863c51cf1fe0639c2f0d12fd6f873f3"
+}

@@ -1,0 +1,64 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-29T17:36:04.362587+00:00",
+  "status": "PASS_INDEPENDENT_ACTUAL_ANONYMOUS_SSR_READINESS",
+  "rows": [
+    {
+      "port": 3004,
+      "path": "/connexion",
+      "status": 200,
+      "forms": [
+        {
+          "method": "post",
+          "disabled_fieldsets": 1,
+          "password_fields": 1
+        }
+      ],
+      "html_sha256": "5e1c5528fc6c5ca9b3b1a8a73432ae24f205413b134dd17da3571c9ae3ee5efa"
+    },
+    {
+      "port": 3004,
+      "path": "/inscription",
+      "status": 200,
+      "forms": [
+        {
+          "method": "post",
+          "disabled_fieldsets": 1,
+          "password_fields": 1
+        }
+      ],
+      "html_sha256": "e47748d8c8510fd8608bfd6f020f6b933395f7c1fc56b4b525e786e7bda93cb3"
+    },
+    {
+      "port": 3005,
+      "path": "/connexion",
+      "status": 200,
+      "forms": [
+        {
+          "method": "post",
+          "disabled_fieldsets": 1,
+          "password_fields": 1
+        }
+      ],
+      "html_sha256": "597d6342d3b29f9319618d576d80e0e98b9e253b868c576fac9c16da9f057364"
+    },
+    {
+      "port": 3005,
+      "path": "/inscription",
+      "status": 200,
+      "forms": [
+        {
+          "method": "post",
+          "disabled_fieldsets": 1,
+          "password_fields": 1
+        }
+      ],
+      "html_sha256": "77e689bdec9a0b32e1d28165c57a84c4cc96ce9ef4a168d5cda3fe21fc61cc9a"
+    }
+  ],
+  "no_cookies_or_credentials_or_post": true,
+  "no_response_bodies_saved": true,
+  "scope": "Root executed real anonymous GETs on local apps only; actual SSR HTML has native POST and a disabled readiness fieldset. This is not a simulated credential send or a substitute for Native controlled browser regressions.",
+  "source_extended_sha256": "eab917d9bc1cf3c515202a543b6a2e3503ee3f7f95e49d2f91d10a34899268f9",
+  "runtime_image": "sha256:bee96cb24d30d2e23fb127c80fee5e43d863c51cf1fe0639c2f0d12fd6f873f3"
+}

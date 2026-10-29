@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { outcomeUnknown, sendJson } from "@/components/forms/api";
+import { ClientForm } from "@/components/forms/ClientForm";
 import { Button } from "@/components/ui/Button";
 import { ErrorSummary, fieldError, type FormError } from "@/components/ui/ErrorSummary";
 import { TextField } from "@/components/ui/Field";
@@ -192,7 +193,7 @@ function ProfileSection({ account, reload, onSignedOut }: { account: AccountView
         <dd>{account.displayName ?? <span className="muted">Aucun</span>}</dd>
       </dl>
       <p className="small muted">Changer d’adresse e-mail n’est pas encore possible.</p>
-      <form className="stack" noValidate onSubmit={onSubmit}>
+      <ClientForm className="stack" noValidate onSubmit={onSubmit}>
         <ErrorSummary id="acc-name-sum" errors={errors} attempt={attempt} />
         <TextField
           id="acc-name"
@@ -225,7 +226,7 @@ function ProfileSection({ account, reload, onSignedOut }: { account: AccountView
             </Button>
           ) : null}
         </div>
-      </form>
+      </ClientForm>
     </section>
   );
 }

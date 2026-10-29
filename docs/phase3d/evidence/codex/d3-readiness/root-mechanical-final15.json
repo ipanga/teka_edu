@@ -1,0 +1,94 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-29T17:07:57.824573+00:00",
+  "status": "PASS_PRELIMINARY_MECHANICAL_FORM_REVIEW",
+  "head": "e7a128e282908d15e9196e37db28b5c2d395728d",
+  "scope": "Read-only preliminary review during Native15 self-tests; not final source gate or stage permission. Recheck exact final hashes after actualCLIexit.",
+  "forms": [
+    {
+      "path": "src/components/forms/EmailRequestForm.tsx",
+      "callbacks_markup_and_strings_unchanged_except_import_and_tag": true,
+      "sha256": "aaaa75415938aa75bb85fb3373c38e6c5d98eb6d1296492bd9b9c5c43c24823c"
+    },
+    {
+      "path": "src/components/forms/RegisterForm.tsx",
+      "callbacks_markup_and_strings_unchanged_except_import_and_tag": true,
+      "sha256": "101a86f3b21b7c740adaca3457e09755ed084786710de11ef4e3df7e9c80a02c"
+    },
+    {
+      "path": "src/components/forms/ResetPasswordForm.tsx",
+      "callbacks_markup_and_strings_unchanged_except_import_and_tag": true,
+      "sha256": "a4d0877cabdf6046a4485e8db271c753cc884e9f36b1dbe0f4dd54216359cbf2"
+    },
+    {
+      "path": "src/components/forms/LoginForm.tsx",
+      "callbacks_markup_and_strings_unchanged_except_import_and_tag": true,
+      "sha256": "ab0e77e6f202dd0aca9a368b1a650975ee779d3cc419833857456ef16098d740"
+    },
+    {
+      "path": "src/components/forms/OnboardingForm.tsx",
+      "callbacks_markup_and_strings_unchanged_except_import_and_tag": true,
+      "sha256": "259d7c4b058ea168645af41e35d8793b4098a9dae89c7d6deed841827de8f0fb"
+    },
+    {
+      "path": "src/components/mfa/MfaFlow.tsx",
+      "callbacks_markup_and_strings_unchanged_except_import_and_tag": true,
+      "sha256": "0a899a5dc9167409f1d14afc38f79b4879142fcdba9cb986fce839e42dd3d5ca"
+    },
+    {
+      "path": "src/components/children/AddChildForm.tsx",
+      "callbacks_markup_and_strings_unchanged_except_import_and_tag": true,
+      "sha256": "000695dbaf81707eb1f402bb5a8423a0d275565932b37ca238bc11935f0bc5b1"
+    },
+    {
+      "path": "src/components/children/ManageChild.tsx",
+      "callbacks_markup_and_strings_unchanged_except_import_and_tag": true,
+      "sha256": "68e6400302df54b1aea04db8d1ae195cd9f031f83d809b2c9f7920e24c0b9af2"
+    },
+    {
+      "path": "src/components/household/InviteForm.tsx",
+      "callbacks_markup_and_strings_unchanged_except_import_and_tag": true,
+      "sha256": "889a0572a645bfe1b4902b473d26940de5253466870e8d6989c836a3d1cab372"
+    },
+    {
+      "path": "src/components/household/Members.tsx",
+      "callbacks_markup_and_strings_unchanged_except_import_and_tag": true,
+      "sha256": "320ada4acffac830cea0117874ff0879b64c22eebb71f5554023b18b3426c820"
+    },
+    {
+      "path": "src/components/account/MfaSection.tsx",
+      "callbacks_markup_and_strings_unchanged_except_import_and_tag": true,
+      "sha256": "78ef6218b196baa1ec9087837468689b4dcb1259bf6ea73585ed70189185c533"
+    },
+    {
+      "path": "src/components/account/PasswordSection.tsx",
+      "callbacks_markup_and_strings_unchanged_except_import_and_tag": true,
+      "sha256": "d1205302a1264752861fb1b55c3027f6d68aac7927b7341847d35e228f45f538"
+    },
+    {
+      "path": "src/components/account/AccountSettings.tsx",
+      "callbacks_markup_and_strings_unchanged_except_import_and_tag": true,
+      "sha256": "0deeaf237c5aa2d45d96e6839a8997604c8fda9647f7a442c831762f442d14d8"
+    },
+    {
+      "path": "src/components/learning/ObservationForm.tsx",
+      "callbacks_markup_and_strings_unchanged_except_import_and_tag": true,
+      "sha256": "ea3ceb635245c983679f391a9a46005cce51e881e981bd633fb8e6c871b8c24f"
+    },
+    {
+      "path": "src/components/editorial/ReviewForms.tsx",
+      "callbacks_markup_and_strings_unchanged_except_import_and_tag": true,
+      "sha256": "28f6268f4fdaf7bbd1d982c69add5cf376ae8e2cff9a91ef34666cb26c0b9e5f"
+    },
+    {
+      "path": "src/components/editorial/DecisionForms.tsx",
+      "callbacks_markup_and_strings_unchanged_except_import_and_tag": true,
+      "sha256": "e2f74c9c7e456bf57a3f1bc771afbf9e64939ef31b152e07f5295257d333f32e"
+    }
+  ],
+  "all16_mechanical_except_import_tag_and_blanklines": true,
+  "original_failed_tests_helpers_and_timeouts_unchanged": true,
+  "shared_Button_Field_and_lock_unchanged": true,
+  "server_progression_GET_filter_unchanged": true,
+  "remaining": "Manual helper/switcher/CSS/CI/privacy/test source review and actual test-artifact review; Root runtime/browser review; finalsource/index gate."
+}

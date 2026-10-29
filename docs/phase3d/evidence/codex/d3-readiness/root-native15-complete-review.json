@@ -1,0 +1,155 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-29T17:11:07.037453+00:00",
+  "status": "PASS_REVIEWED_READINESS_CORRECTION_AND_ACTUAL_SELFTESTS_LOCAL_RUNTIME_REVIEW_PENDING",
+  "head": "e7a128e282908d15e9196e37db28b5c2d395728d",
+  "source_standard_count": 463,
+  "source_standard_sha256": "1ade9a44df13d2be73864dd0082ca872c50aa24b1c04cfc80db8210e2c7fbaa6",
+  "source_extended_count": 464,
+  "source_extended_sha256": "eab917d9bc1cf3c515202a543b6a2e3503ee3f7f95e49d2f91d10a34899268f9",
+  "all1140_inputs_sha256": "1ba32945bd4e9c230a62a93dd68263b8267bd5de9594be2558b7d3b239eb432a",
+  "actual_cli_exit": 0,
+  "stderr_bytes": 0,
+  "native_semantic_status": "CORRECTION_IMPLEMENTED_AND_SELF_TESTED_UNCOMMITTED_ROOT_REVIEW_REQUIRED",
+  "all464_code_inputs_equal_actual_tested_copy": true,
+  "mechanical16forms_preserve_callbacks_markup_strings": true,
+  "manual_source_review": "ClientForm nativePOST/disabledfieldset and useSyncExternalStore readiness; switcher only readiness-disable; CSS flattening/minwidth; five meaningful controlled regressions; originaltests/helpers/assertions/timeouts/lock/Button/Field/serverGETfilter unchanged; CI only adds hydration spec. All27paths withinGate15.",
+  "actual_build": {
+    "build_id": "-qy-CKRjPJr8gIwlT-OAH",
+    "server_files": 1640,
+    "server_map_sha256": "0a4f93c0b31af30d54b589875cdb57ef7aa317317c8033834030b46aa9550a1c",
+    "static_files": 42,
+    "static_map_sha256": "c164e3c4a865896b721fed712b7a5c1eaf1c95125bdf4d8b2bd88c3ab3ae5d1e",
+    "standalone_server_js_sha256": "560bcf9ea301cd4b12abda7580dbc59693da7b5e533fc2914aacd7b8ba8292b4"
+  },
+  "same_build_before_after_all_positive_browsers": true,
+  "independently_inspected_reports": [
+    {
+      "tag": "newpos-1",
+      "stats": {
+        "startTime": "2026-10-29T16:37:59.916Z",
+        "duration": 30338.390000000003,
+        "expected": 7,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "env_fields": 11,
+      "all_env_values_redacted": true,
+      "registered": 77,
+      "artifact_hits": 0,
+      "raw_report_sha256": "a602c3b046c3b33cdc7fa1b9844678c0af5ed585d31d288933998ab997316523",
+      "execution": "Native15; actual reports independently inspected by Root"
+    },
+    {
+      "tag": "fulldefault-1",
+      "stats": {
+        "startTime": "2026-10-29T16:40:44.563Z",
+        "duration": 847504.7200000001,
+        "expected": 85,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "env_fields": 11,
+      "all_env_values_redacted": true,
+      "registered": 2117,
+      "artifact_hits": 0,
+      "raw_report_sha256": "6bed2a8b08134fd6c8c51622c8f34ca74f073b9148c872db9aafaaae4c9898c9",
+      "execution": "Native15; actual reports independently inspected by Root"
+    },
+    {
+      "tag": "editorial-1",
+      "stats": {
+        "startTime": "2026-10-29T16:58:39.033Z",
+        "duration": 291993.862,
+        "expected": 2,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "env_fields": 12,
+      "all_env_values_redacted": true,
+      "registered": 993,
+      "artifact_hits": 0,
+      "raw_report_sha256": "1ab0685cb8a61d7112e7b0ee8013bdbce0c375ada9deacf9eb5a10d56f1f147d",
+      "execution": "Native15; actual reports independently inspected by Root"
+    },
+    {
+      "tag": "oldneg-2",
+      "stats": {
+        "startTime": "2026-10-29T16:33:10.454Z",
+        "duration": 59484.888999999996,
+        "expected": 0,
+        "skipped": 0,
+        "unexpected": 5,
+        "flaky": 0
+      },
+      "env_fields": 11,
+      "all_env_values_redacted": true,
+      "registered": 16,
+      "artifact_hits": 0,
+      "raw_report_sha256": "8e93a12a19cc966d2b79124ba24ac77b3cca5f8e664197cc0fc876753a381b20",
+      "execution": "Native15; actual reports independently inspected by Root"
+    }
+  ],
+  "a11y": [
+    {
+      "file": "account-a11y-results.json",
+      "rows": 64,
+      "sha256": "a1751617330b0814170529af868d7d7c5e84f4a046037d2dd4c4465c1e553a0e",
+      "zero_axe_layout_structure": true
+    },
+    {
+      "file": "children-a11y-results.json",
+      "rows": 40,
+      "sha256": "29ceea8a6f5ea4f9d4ad222ca4ebd0828b707c943a8116f422185d0bbacb799a",
+      "zero_axe_layout_structure": true
+    },
+    {
+      "file": "editorial-a11y-results.json",
+      "rows": 24,
+      "sha256": "ad354d5479cc2ab897d5bb298b076fbbd41e8ff066161c7730a011bc7d834a9d",
+      "zero_axe_layout_structure": true
+    },
+    {
+      "file": "editorial-family-a11y-results.json",
+      "rows": 8,
+      "sha256": "d233b65df4f88c1be0faa941965883d80d7a86a9f8a374ad1d56b3244c2c2e24",
+      "zero_axe_layout_structure": true
+    },
+    {
+      "file": "invitations-a11y-results.json",
+      "rows": 60,
+      "sha256": "6dab9985fee46e8c933954f5efb60308dee906bd632e4b513068fada1703ca10",
+      "zero_axe_layout_structure": true
+    },
+    {
+      "file": "learning-a11y-results.json",
+      "rows": 32,
+      "sha256": "02226a31eb7031c03a0163b8612bc7bd2dbf8c91edfce0fe594b76f13715b207",
+      "zero_axe_layout_structure": true
+    },
+    {
+      "file": "mfa-live-a11y-results.json",
+      "rows": 12,
+      "sha256": "96d4e206ef61550650602a24bf0589c74498aefe89ca9e643167b26d36dacc92",
+      "zero_axe_layout_structure": true
+    },
+    {
+      "file": "visual-a11y-results.json",
+      "rows": 40,
+      "sha256": "bae8aac414e51c6b484fade149e3c94910b8bc29c2d8560be7e661d4c500bb82",
+      "zero_axe_layout_structure": true
+    }
+  ],
+  "a11y_total": 280,
+  "privacy_checks_per_invocation": 48,
+  "failed_old_negative1_preserved": "5intendedfailures plus2artifacthits from likelyliteral-source sentinel; runneroverwrotecontexts; classificationinferred. Randomsentinel corrected testsource, secondnegative5fails0hits; no actualcredential exposed.",
+  "document_review": "Current2.60/newUI17/RISKR90/phaseevent reviewed. Native16 must disambiguate canonical/genuine0 versus88fictionallessons and updatePHASE_STATUS Now; privateRawCLIUUIDabsence not claimed.",
+  "frozen41_accepted239_priorproof78_exact": true,
+  "runtime_refresh_permission": "Requires separate concreteGate16; SourceCIstillFAILED on e7, no newsourceCI yet.",
+  "stage_commit_push_permitted": false,
+  "phase_complete": false,
+  "owner_accepted": false
+}

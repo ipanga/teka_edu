@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNod
 import { cleanTotp, timeFr, TOTP_FORMAT } from "@/components/account/format";
 import { TotpField } from "@/components/account/StepUp";
 import { outcomeUnknown, postJson, type ApiResult } from "@/components/forms/api";
+import { ClientForm } from "@/components/forms/ClientForm";
 import { Button } from "@/components/ui/Button";
 import { ErrorSummary, fieldError, type FormError } from "@/components/ui/ErrorSummary";
 import { TextField } from "@/components/ui/Field";
@@ -367,7 +368,7 @@ function CodeStep({
     >
       <p>Saisissez le code à 6 chiffres de votre application d’authentification.</p>
       <ErrorSummary id="mfa-sum" errors={errors} attempt={attempt} />
-      <form className="stack" noValidate onSubmit={(e) => void submitCode(e)}>
+      <ClientForm className="stack" noValidate onSubmit={(e) => void submitCode(e)}>
         <TotpField
           id="mfa-code"
           label="Code"
@@ -380,13 +381,13 @@ function CodeStep({
         <Button type="submit" size="lg" loading={busy} loadingLabel="Vérification…">
           Valider
         </Button>
-      </form>
+      </ClientForm>
       <details className="disclosure">
         <summary>
           Utiliser un code de récupération
           <Icon name="down" />
         </summary>
-        <form className="stack disclosure-body" noValidate onSubmit={(e) => void submitRecovery(e)}>
+        <ClientForm className="stack disclosure-body" noValidate onSubmit={(e) => void submitRecovery(e)}>
           <p className="small">
             Un code de récupération sert une seule fois. Il ne vous connecte pas : il vous permet d’enregistrer une nouvelle application, puis de vous
             reconnecter avec elle.
@@ -408,7 +409,7 @@ function CodeStep({
               Utiliser ce code
             </Button>
           </div>
-        </form>
+        </ClientForm>
       </details>
       <p className="small">
         <button type="button" className="link-btn" onClick={() => setView({ kind: "lost", state })} disabled={busy}>
@@ -613,7 +614,7 @@ function SetupStep({
               </p>
             </div>
           </section>
-          <form className="stack" noValidate onSubmit={(e) => void verify(e)} aria-labelledby="mfa-first-h">
+          <ClientForm className="stack" noValidate onSubmit={(e) => void verify(e)} aria-labelledby="mfa-first-h">
             <h2 id="mfa-first-h">2. Saisissez le premier code</h2>
             <ErrorSummary id="mfa-first-sum" errors={errors} attempt={attempt} />
             <TotpField id="mfa-first" label="Code affiché par l’application" value={code} onChange={setCode} error={fieldError(errors, "mfa-first")} disabled={busy} />
@@ -622,7 +623,7 @@ function SetupStep({
                 Vérifier et activer
               </Button>
             </div>
-          </form>
+          </ClientForm>
           {key.restartsLeft > 0 ? (
             <p className="small">
               Problème avec cette clé ?{" "}

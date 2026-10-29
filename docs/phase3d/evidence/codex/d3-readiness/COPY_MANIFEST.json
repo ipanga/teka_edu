@@ -1,0 +1,259 @@
+{
+  "scope": "Phase 3D D3 readiness-correction curated evidence copies (Root local readiness review PASS only; not Phase 3D completion, owner acceptance, production approval or a CI pass)",
+  "reviewer": "Codex (Root): authored every copied receipt / capture and selected exactly these 19 rows in readiness-curation-selection-17.json under root-readiness-curation-stage-gate-17.json, after the bounded privacy scan root-readiness-curation-privacy-17.json (19 files, 12 known materials, 0 hits)",
+  "copier": "Claude Code CLI (Native task 17, 2026-10-29): byte-for-byte copies of the selected originals; no file edited, re-encoded, resized or renamed; size and SHA-256 verified before and after copy",
+  "gate": {
+    "file": "root-readiness-curation-stage-gate-17.json",
+    "sha256": "9221760181fa345222c59de7264bc4e2806dc38062f6bebc1cb5ac18cae0fa2e",
+    "status": "LOCAL_SOURCE_REVIEW_PASSED_EXACT_CURATION_AND_STAGING_AUTHORIZED_ONLY_AFTER_PRIVACY_PASS"
+  },
+  "selection": {
+    "file": "readiness-curation-selection-17.json",
+    "sha256": "bd6f1ace43d1269a463c93c61e7e2cf11c31f3b3116b352698f21238867f2d69",
+    "status": "EXACT_SELECTION_PENDING_BOUNDED_PRIVACY_SCAN"
+  },
+  "privacy_receipt": {
+    "file": "root-readiness-curation-privacy-17.json",
+    "sha256": "621361de6c3170d42a944e2120c30fe2e477f74c1c62537d67bc3e392a15e9f2",
+    "status": "PASS_BOUNDED_KNOWN_MATERIAL_SCAN"
+  },
+  "source_binding": {
+    "file": "source-post-runtime16.json",
+    "sha256": "676c51cabc5f9ce18a5b50aa04ffe68a774691e090d934afbe8d363072aa23c0"
+  },
+  "head_at_copy": "e7a128e282908d15e9196e37db28b5c2d395728d",
+  "head_note": "e7a128e2 is the pushed D3 source commit; its first actual source CI (run 40879029355, attempt 1) FAILED and was never passed or rerun. The readiness correction is an UNCOMMITTED working-tree change when these copies were made: no fix commit and no new source CI exist yet",
+  "source_states": {
+    "old_baseline_459_460": {
+      "standard": "75c2a7d32f5f583b33af35ed4d23f99cf2b1bd87fb643d8b59ba01c193ae2191",
+      "extended": "058b18f5d6c40b7c3883fdabd96a2d30cc40dfbd236159573a6c262b1d2b33c8"
+    },
+    "caption_corrected_459_460_committed_e7a128e2": {
+      "standard": "4bf771dbe349898f99b1a06ce84c50ef759485492f95ebb9bf3c3682defb3736",
+      "extended": "5c6879586a6d791107d64d827d9b70c2e5e6e46ad443a49784226207ab271c7e"
+    },
+    "current_readiness_463_464_uncommitted": {
+      "standard": "1ade9a44df13d2be73864dd0082ca872c50aa24b1c04cfc80db8210e2c7fbaa6",
+      "extended": "eab917d9bc1cf3c515202a543b6a2e3503ee3f7f95e49d2f91d10a34899268f9",
+      "all_inputs_1140_before_task17_docs": "a595c576d3e681430432831c29db680757ffed816dd4225b51268e725d13608e"
+    }
+  },
+  "runtime_image": {
+    "id": "sha256:bee96cb24d30d2e23fb127c80fee5e43d863c51cf1fe0639c2f0d12fd6f873f3",
+    "label_note": "Labels name the build-time PARENT HEAD e7a128e2 of the uncommitted readiness source (463 / 464); the image is not built from a fix commit"
+  },
+  "provenance": "Root actual execution (Chrome, SQL, anonymous HTTP, live inspection) is labelled separately from Native (Claude) execution that Root only inspected. Existing 78 D1 / D2 / D3 proofs stay dated and immutable; nothing here replaces or relabels them",
+  "excluded": "Raw CLI logs / events / stderr, ZIP artifacts, registries, env files, credentials, MFA / password / recovery material, Mailpit bodies, old-negative contexts and the invalid first owner-form capture (root-readiness-owner-form-360.jpg) are not copied",
+  "privacy_limits": "The privacy receipt is a bounded known-material scan of these 19 files, not an exhaustive secret detector. One fictitious UUID echoed in Native14 may remain in private raw CLI streams, which are not selected; no claim is made that every private file lacks it. Native15 old-negative attempt 1 had 2 artifact hits (kept as a failed attempt); attempt 2 had 0 hits; no actual credential exposure",
+  "manifest_self_hash": "Not listed; this manifest hashes neither itself nor README.md",
+  "copy_count": 19,
+  "total_bytes": 623437,
+  "copies": [
+    {
+      "source_private_relative": "teka-phase3d-audit-20261029/root-d3-source-ci-failed-attempt1.json",
+      "destination": "docs/phase3d/evidence/codex/d3-readiness/root-d3-source-ci-failed-attempt1.json",
+      "sha256": "27c9acb1f99e4ee05cf6ea2a46f6a0b4e5b9bc97848c850c6f4d6c3795f4c2a0",
+      "bytes": 5563,
+      "byte_equal_to_original": true,
+      "target_renamed_from_source_basename": false,
+      "declared_author_field": "Codex",
+      "provenance_class": "Root (Codex) receipt of the ACTUAL GitHub Actions run 40879029355 attempt 1 on e7a128e2 (FAILED: 60 expected / 2 unexpected / 6 skipped / 0 flaky; editorial step skipped); Root verified the artifact digest; never passed, never rerun"
+    },
+    {
+      "source_private_relative": "teka-phase3d-audit-20261029/root-d3-ci-readiness-findings.json",
+      "destination": "docs/phase3d/evidence/codex/d3-readiness/root-d3-ci-readiness-findings.json",
+      "sha256": "226347c082134472c61b394fe57d5478beab8c23f57a2024931c7f0688c86d0b",
+      "bytes": 2921,
+      "byte_equal_to_original": true,
+      "target_renamed_from_source_basename": false,
+      "declared_author_field": "Codex",
+      "provenance_class": "Root (Codex) classification of the two readiness findings (D3-CI-CONTROLS-BEFORE-HYDRATION P2, D3-NATIVE-FORM-QUERY-CREDENTIALS P1) written while the correction was pending; its 'pending' statuses are dated"
+    },
+    {
+      "source_private_relative": "teka-phase3d-audit-20261029/root-native15-complete-review.json",
+      "destination": "docs/phase3d/evidence/codex/d3-readiness/root-native15-complete-review.json",
+      "sha256": "9f993d8cf756268b54cf713c406b903cf5ca378050f9cc3cf893104e4747c1fc",
+      "bytes": 6203,
+      "byte_equal_to_original": true,
+      "target_renamed_from_source_basename": false,
+      "declared_author_field": "Codex",
+      "provenance_class": "Root (Codex) independent review of Native15 (Claude) executions: Root inspected the actual raw reports, a11y rows, privacy gates, build maps and log hashes; the browser runs themselves are Native15 execution, not Root execution"
+    },
+    {
+      "source_private_relative": "teka-phase3d-audit-20261029/root-mechanical-final15.json",
+      "destination": "docs/phase3d/evidence/codex/d3-readiness/root-mechanical-final15.json",
+      "sha256": "dd75781a8719471a02de8ef7ce6650c5f862bb05284bbc914765282203deea4f",
+      "bytes": 4408,
+      "byte_equal_to_original": true,
+      "target_renamed_from_source_basename": false,
+      "declared_author_field": "Codex",
+      "provenance_class": "Root (Codex) mechanical review of the 16 form edits (the 16 checks stand); NOT byte-identical to Root's earlier root-mechanical-preliminary15.json (SHA-256 dd75781a… here versus 803059d4…, as Root checked); the old template status PASS_PRELIMINARY_MECHANICAL_FORM_REVIEW and its scope text remain unchanged in this selected original; the later root-native15-complete-review.json verifies the actual final 464 source and its bindings"
+    },
+    {
+      "source_private_relative": "teka-phase3d-audit-20261029/root-readiness-runtime-inspection-01.json",
+      "destination": "docs/phase3d/evidence/codex/d3-readiness/root-readiness-runtime-inspection-01.json",
+      "sha256": "1ffaaf13bd9f6b95c57ac132d337514625562e73e8bfb702c045702a6ae41e99",
+      "bytes": 1809,
+      "byte_equal_to_original": true,
+      "target_renamed_from_source_basename": false,
+      "declared_author_field": "Codex",
+      "provenance_class": "Root (Codex) ACTUAL read-only live inspection of the two D app containers on image bee96cb2 (hardening, ports, roles, source labels)"
+    },
+    {
+      "source_private_relative": "teka-phase3d-audit-20261029/root-runtime16-data-review.json",
+      "destination": "docs/phase3d/evidence/codex/d3-readiness/root-runtime16-data-review.json",
+      "sha256": "1e5e28772e1b255edaf55e17548075bff51535cc396b86103084bf1a8f6d57f0",
+      "bytes": 9504,
+      "byte_equal_to_original": true,
+      "target_renamed_from_source_basename": false,
+      "declared_author_field": "Codex",
+      "provenance_class": "Root (Codex) ACTUAL independent read-only review of all 59 review-database table fingerprints after Native16 (Claude) runtime refresh"
+    },
+    {
+      "source_private_relative": "teka-phase3d-audit-20261029/preserved-stacks-post-runtime16.json",
+      "destination": "docs/phase3d/evidence/codex/d3-readiness/preserved-stacks-post-runtime16.json",
+      "sha256": "8dc53413b10605b1dfe88e0e82a74849f0b62effed1c52476f7f31158f92d5c9",
+      "bytes": 38823,
+      "byte_equal_to_original": true,
+      "target_renamed_from_source_basename": false,
+      "declared_author_field": "Codex",
+      "provenance_class": "Root (Codex) ACTUAL read-only preservation capture of the A / B / C / C fixture / D stacks after Native16"
+    },
+    {
+      "source_private_relative": "teka-phase3d-audit-20261029/root-readiness-lifecycle-restored-01.json",
+      "destination": "docs/phase3d/evidence/codex/d3-readiness/root-readiness-lifecycle-restored-01.json",
+      "sha256": "881f1913cf89c35460395c636c6f394fa75ea6fbe6e2c4ab6599ef14285eb833",
+      "bytes": 1900,
+      "byte_equal_to_original": true,
+      "target_renamed_from_source_basename": false,
+      "declared_author_field": "Codex",
+      "provenance_class": "Root (Codex) ACTUAL read-only SQL check of the fictional lifecycle in the disposable review database on image bee96cb2"
+    },
+    {
+      "source_private_relative": "teka-phase3d-audit-20261029/root-readiness-browser-review-01.json",
+      "destination": "docs/phase3d/evidence/codex/d3-readiness/root-readiness-browser-review-01.json",
+      "sha256": "80a2aac8b4318df2a42f2e9ee4942ea71aa49edd6de6a9223a29a7e971f45d7a",
+      "bytes": 4756,
+      "byte_equal_to_original": true,
+      "target_renamed_from_source_basename": false,
+      "declared_author_field": "Codex",
+      "provenance_class": "Root (Codex) ACTUAL Chrome execution: existing fictional owner password + MFA sign-in, four-width receipt geometry and screenshots, empty owner-form inspection; its signedOut:false is an early snapshot superseded by the addendum (original kept)"
+    },
+    {
+      "source_private_relative": "teka-phase3d-audit-20261029/root-readiness-browser-signout-addendum-01.json",
+      "destination": "docs/phase3d/evidence/codex/d3-readiness/root-readiness-browser-signout-addendum-01.json",
+      "sha256": "49d70659288b86add3fe37ac69305e1de76eb1d4c6b45bbbb35123b9157b0c27",
+      "bytes": 816,
+      "byte_equal_to_original": true,
+      "target_renamed_from_source_basename": false,
+      "declared_author_field": "Codex",
+      "provenance_class": "Root (Codex) ACTUAL Chrome addendum: fresh protected visit redirected to the login page (sign-out verified); natural initial login snapshot had disabled controls, then enabled"
+    },
+    {
+      "source_private_relative": "teka-phase3d-audit-20261029/root-readiness-post-browser-data-01.json",
+      "destination": "docs/phase3d/evidence/codex/d3-readiness/root-readiness-post-browser-data-01.json",
+      "sha256": "a91983f66e8dfec46f60e04e8d622e9e81e0d1cfe44c5d44ce350f7f09be3ad7",
+      "bytes": 10563,
+      "byte_equal_to_original": true,
+      "target_renamed_from_source_basename": false,
+      "declared_author_field": "Codex",
+      "provenance_class": "Root (Codex) ACTUAL read-only SQL comparison of all 59 review tables after the browser review (only audit_event / auth_mfa_challenge / auth_mfa_state / auth_rate_limit changed; auth_session observed at 0 rows)"
+    },
+    {
+      "source_private_relative": "teka-phase3d-audit-20261029/root-readiness-ssr-01.json",
+      "destination": "docs/phase3d/evidence/codex/d3-readiness/root-readiness-ssr-01.json",
+      "sha256": "4a71d7bea02c968567405f715331e3d51dc4c6d470699e4048a35eb380b913e1",
+      "bytes": 1898,
+      "byte_equal_to_original": true,
+      "target_renamed_from_source_basename": false,
+      "declared_author_field": "Codex",
+      "provenance_class": "Root (Codex) ACTUAL anonymous GETs of /connexion and /inscription on 3004 / 3005: native POST and one disabled readiness fieldset in server HTML; no cookie, credential or POST"
+    },
+    {
+      "source_private_relative": "teka-phase3d-audit-20261029/source-post-runtime16.json",
+      "destination": "docs/phase3d/evidence/codex/d3-readiness/source-post-runtime16.json",
+      "sha256": "676c51cabc5f9ce18a5b50aa04ffe68a774691e090d934afbe8d363072aa23c0",
+      "bytes": 199259,
+      "byte_equal_to_original": true,
+      "target_renamed_from_source_basename": false,
+      "declared_author_field": "Codex",
+      "provenance_class": "Root (Codex) per-file source map of the CURRENT uncommitted readiness source (463 / 464 / 1140) taken after Native16; the binding for this curation"
+    },
+    {
+      "source_private_relative": "teka-phase3d-audit-20261029/root-readiness-local-complete-review-01.json",
+      "destination": "docs/phase3d/evidence/codex/d3-readiness/root-readiness-local-complete-review-01.json",
+      "sha256": "d0f4c2260e1cdea93eed9e08c823778b08efea4fc82fcc07c157f31f18287bf7",
+      "bytes": 3651,
+      "byte_equal_to_original": true,
+      "target_renamed_from_source_basename": false,
+      "declared_author_field": "Codex",
+      "provenance_class": "Root (Codex) summary of its local readiness source / runtime / browser review: PASS, CI pending"
+    },
+    {
+      "source_private_relative": "teka-phase3d-audit-20261029/root-readiness-receipt-360.jpg",
+      "destination": "docs/phase3d/evidence/codex/d3-readiness/root-readiness-receipt-360.jpg",
+      "sha256": "69f44b425d29225ee3b591373ef17d92b5182761a4daf7103c7aa3e071f66d6b",
+      "bytes": 49268,
+      "byte_equal_to_original": true,
+      "target_renamed_from_source_basename": false,
+      "declared_author_field": "n/a (image)",
+      "provenance_class": "Root (Codex) ACTUAL Chrome screenshot, 360 x 800, receipt « Visibilité initiale » on image bee96cb2; pixels equal the earlier dated 8c4dde24-runtime capture because the receipt did not change",
+      "bytes_equal_earlier_dated_copy": {
+        "path": "docs/phase3d/evidence/codex/d3/root-ui-receipt-initial-visibility-360-verified.jpg",
+        "equal": true
+      }
+    },
+    {
+      "source_private_relative": "teka-phase3d-audit-20261029/root-readiness-receipt-390.jpg",
+      "destination": "docs/phase3d/evidence/codex/d3-readiness/root-readiness-receipt-390.jpg",
+      "sha256": "1d2d9bf887320c37eacdd81e539d27d530370d549fc593372c0dfc8ea0a88983",
+      "bytes": 51693,
+      "byte_equal_to_original": true,
+      "target_renamed_from_source_basename": false,
+      "declared_author_field": "n/a (image)",
+      "provenance_class": "Root (Codex) ACTUAL Chrome screenshot, 390 x 844, receipt on image bee96cb2; pixels equal the earlier dated capture (receipt unchanged)",
+      "bytes_equal_earlier_dated_copy": {
+        "path": "docs/phase3d/evidence/codex/d3/root-ui-receipt-initial-visibility-390-verified.jpg",
+        "equal": true
+      }
+    },
+    {
+      "source_private_relative": "teka-phase3d-audit-20261029/root-readiness-receipt-768.jpg",
+      "destination": "docs/phase3d/evidence/codex/d3-readiness/root-readiness-receipt-768.jpg",
+      "sha256": "778af88cb48d68da7492d285c7d7bd782b3a2caef59112253af0f53cca9ae130",
+      "bytes": 89364,
+      "byte_equal_to_original": true,
+      "target_renamed_from_source_basename": false,
+      "declared_author_field": "n/a (image)",
+      "provenance_class": "Root (Codex) ACTUAL Chrome screenshot, 768 x 1024, receipt on image bee96cb2; pixels equal the earlier dated capture (receipt unchanged)",
+      "bytes_equal_earlier_dated_copy": {
+        "path": "docs/phase3d/evidence/codex/d3/root-ui-receipt-initial-visibility-768-verified.jpg",
+        "equal": true
+      }
+    },
+    {
+      "source_private_relative": "teka-phase3d-audit-20261029/root-readiness-receipt-1440.jpg",
+      "destination": "docs/phase3d/evidence/codex/d3-readiness/root-readiness-receipt-1440.jpg",
+      "sha256": "d2c78ba68debf99edf392e8c2c80a29f4913fc005fb47ea1aa267d7bda056acf",
+      "bytes": 91451,
+      "byte_equal_to_original": true,
+      "target_renamed_from_source_basename": false,
+      "declared_author_field": "n/a (image)",
+      "provenance_class": "Root (Codex) ACTUAL Chrome screenshot, 1440 x 900, receipt on image bee96cb2; pixels equal the earlier dated capture (receipt unchanged)",
+      "bytes_equal_earlier_dated_copy": {
+        "path": "docs/phase3d/evidence/codex/d3/root-ui-receipt-initial-visibility-1440-verified.jpg",
+        "equal": true
+      }
+    },
+    {
+      "source_private_relative": "teka-phase3d-audit-20261029/root-readiness-owner-form-360-verified.jpg",
+      "destination": "docs/phase3d/evidence/codex/d3-readiness/root-readiness-owner-form-360-verified.jpg",
+      "sha256": "fedb1d2f607e98c2bd72e9317b368e4ba9d4a977c3b302a77ff8cb3e1389d5c7",
+      "bytes": 49587,
+      "byte_equal_to_original": true,
+      "target_renamed_from_source_basename": false,
+      "declared_author_field": "n/a (image)",
+      "provenance_class": "Root (Codex) ACTUAL Chrome screenshot, 360 px, the EMPTY owner safety-withdrawal form (« Retrait de sécurité » / « Raison du retrait ») after refocus, opened only for read-only layout inspection and never filled or submitted; not an owner-decision or acceptance form (method POST, fieldset display: contents, no overflow); the first invalid capture (lesson list after reflow) is excluded"
+    }
+  ]
+}

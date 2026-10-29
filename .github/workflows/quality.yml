@@ -25,6 +25,8 @@
 # policy) and integration suites (outbox, ledger, notice staging) are picked up automatically.
 # Phase 3D.3 adds the separate editorial E2E invocation (its own server, database and reports;
 # the default invocation and the artifact name are unchanged).
+# The Phase 3D readiness correction adds tests/e2e/hydration.spec.ts to the default invocation
+# (controls usable only once hydrated; controlled script release, 8x CPU, native POST fallback).
 name: quality
 
 on:
@@ -160,7 +162,7 @@ jobs:
       - name: End-to-end tests (real Next server, PostgreSQL, Mailpit, Chromium)
         run: |
           npx playwright install --with-deps chromium
-          npm run test:e2e -- tests/e2e/journey.spec.ts tests/e2e/security.spec.ts tests/e2e/feedback-states.spec.ts tests/e2e/children.spec.ts tests/e2e/invitations.spec.ts tests/e2e/account.spec.ts tests/e2e/mfa.spec.ts tests/e2e/account-a11y.spec.ts tests/e2e/learning.spec.ts
+          npm run test:e2e -- tests/e2e/journey.spec.ts tests/e2e/security.spec.ts tests/e2e/feedback-states.spec.ts tests/e2e/children.spec.ts tests/e2e/invitations.spec.ts tests/e2e/account.spec.ts tests/e2e/mfa.spec.ts tests/e2e/account-a11y.spec.ts tests/e2e/learning.spec.ts tests/e2e/hydration.spec.ts
 
       # Phase 3D.3: the SEPARATE editorial invocation (playwright.editorial.config.ts): the same
       # build and redacting runner, its own disposable database and its own Next server on port

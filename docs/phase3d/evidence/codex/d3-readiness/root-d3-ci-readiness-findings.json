@@ -1,0 +1,26 @@
+{
+  "reviewer": "Codex",
+  "source_commit": "e7a128e282908d15e9196e37db28b5c2d395728d",
+  "scope": "New findings AFTER the prior twelve D3 findings were closed; correction still in progress under Gate15. No SourceCI pass or production incident claimed.",
+  "findings": [
+    {
+      "id": "D3-CI-CONTROLS-BEFORE-HYDRATION",
+      "priority": "P2",
+      "status": "CONFIRMED_INDUCED_PRODUCT_DEFECT_CORRECTION_PENDING_ROOT_VERIFICATION",
+      "problem": "Server-rendered controls appear enabled before React handlers attach. A household choice can be lost with no POST and a menu/page mismatch; registration email input can be lost before submit, then client validation rejects it.",
+      "evidence": "Native14 exact CI cases passed2/2 naturally. Controlled script delivery and CPU slowdowns reproduced exact failures; Root independently inspected actual source enabled states and private results. This supports, but does not directly observe, the natural CI cause. First focused registration-spec hash missing limits that run's source provenance; later captured source/observations are distinct.",
+      "required": "Real controls disabled until handlers ready; preserve existing assertions/timeouts and all auth/business behavior. Shared mutation-form boundary and custom household select guard with meaningful controlled browser regressions."
+    },
+    {
+      "id": "D3-NATIVE-FORM-QUERY-CREDENTIALS",
+      "priority": "P1",
+      "status": "CONFIRMED_WITH_NONCREDENTIAL_SENTINEL_CORRECTION_PENDING_ROOT_VERIFICATION",
+      "problem": "Unhydrated registration/login forms have no explicit method; named password inputs default to native GET serialization into a query string before onSubmit exists.",
+      "evidence": "Authorized one Native15 pre-fix probe invocation, two cases, workers1/retries0: registration and login each produced nativeGET to the same form page with the fixed NON-CREDENTIAL sentinel in reg-pw/login-pw query. Both were intercepted and aborted in the browser BEFORE server delivery; no account ever used this sentinel, no actual password/token/MFA/recovery data was serialized. Actual probe2/2, privacy1registered0hits,11server-envvalues<redacted>, no media. Root read collect-probe-1.json and source PasswordField name/default form method.",
+      "required": "Prevent pre-handler typing/submission and give every client mutation form explicit nativePOST fallback. Preserve genuine server-side GET search/filter form. Verify new source never serializes the sentinel into a query. No production incident or actual credential exposure asserted."
+    }
+  ],
+  "provenance_note": "Native14's one fictitiousUUID console echo may remain in private wrapper raw CLI events, which record tool streams. Only absence from curated result JSON was asserted; never claim absence from every saved raw file. No raw CLI stream is selected for Git.",
+  "phase_complete": false,
+  "owner_accepted": false
+}

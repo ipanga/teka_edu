@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { postJson } from "@/components/forms/api";
+import { ClientForm } from "@/components/forms/ClientForm";
 import { Button } from "@/components/ui/Button";
 import { ErrorSummary, fieldError, type FormError } from "@/components/ui/ErrorSummary";
 import { TextField } from "@/components/ui/Field";
@@ -100,7 +101,7 @@ export function InviteForm({ householdId, kids }: { householdId: string; kids: K
           )}
         </div>
       ) : null}
-      <form className="stack" noValidate onSubmit={(e) => void onSubmit(e)}>
+      <ClientForm className="stack" noValidate onSubmit={(e) => void onSubmit(e)}>
         <ErrorSummary id="inv-sum" errors={errors} attempt={attempt} />
         <TextField
           id="inv-email"
@@ -149,7 +150,7 @@ export function InviteForm({ householdId, kids }: { householdId: string; kids: K
             Envoyer l’invitation
           </Button>
         </div>
-      </form>
+      </ClientForm>
     </section>
   );
 }

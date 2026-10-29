@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { sendJson, type ApiResult } from "@/components/forms/api";
+import { ClientForm } from "@/components/forms/ClientForm";
 import { Button } from "@/components/ui/Button";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { Icon } from "@/components/ui/Icon";
@@ -164,7 +165,7 @@ function GrantsEditor({ householdId, member, kids, onDone }: { householdId: stri
         Modifier les accès<span className="sr-only"> de {member.email}</span>
       </button>
       <dialog ref={dialogRef} className="dialog dialog-wide" aria-labelledby={`${id}-title`} onClose={() => openerRef.current?.focus()}>
-        <form className="dialog-body" noValidate onSubmit={(e) => void onSubmit(e)}>
+        <ClientForm className="dialog-body" noValidate onSubmit={(e) => void onSubmit(e)}>
           <h2 id={`${id}-title`} tabIndex={-1} autoFocus>
             Accès de {member.email}
           </h2>
@@ -210,7 +211,7 @@ function GrantsEditor({ householdId, member, kids, onDone }: { householdId: stri
               Enregistrer les accès
             </Button>
           </div>
-        </form>
+        </ClientForm>
       </dialog>
     </>
   );

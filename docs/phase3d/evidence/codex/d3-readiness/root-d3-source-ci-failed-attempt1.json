@@ -1,0 +1,92 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-29T13:47:48.645183+00:00",
+  "status": "FAILED_SOURCE_CI_REVIEWED_NOT_A_PASS_CAUSE_NOT_YET_CLASSIFIED",
+  "head": "e7a128e282908d15e9196e37db28b5c2d395728d",
+  "run_id": 40879029355,
+  "job_id": 123465266619,
+  "attempt": 1,
+  "artifact_id": 12901552402,
+  "artifact_bytes": 16069,
+  "artifact_sha256": "c718fd3539e49c3be04a3d7539c4ea3a644a31c35af880ed9000860d87665665",
+  "github_api_digest_verified": true,
+  "actual_playwright_stats": {
+    "startTime": "2026-10-29T13:24:00.936Z",
+    "duration": 984466.218,
+    "expected": 60,
+    "skipped": 6,
+    "unexpected": 2,
+    "flaky": 0
+  },
+  "actual_failed_cases": [
+    {
+      "title": "R44 multi-household display at runtime: no background display write; a FAILED and a DELAYED switch acknowledgement never make a page drift; child B -> general navigation stays B; switch back to A; B's denied child stays 404 after the switch (positive controls on real routes)",
+      "file": "invitations.spec.ts",
+      "line": 320,
+      "status": "failed",
+      "retry": 0,
+      "errors": [
+        "Error: expect(page).toHaveURL(expected) failed\n\nExpected pattern: /\\/app\\?foyer=<synthetic-id>$/\nReceived string:  \"http://localhost:3100/app?foyer=<synthetic-id>\"\nTimeout: 10000ms\n\nCall log:\n  - Expect \"toHaveURL\" with timeout 10000ms\n    23 \u00d7 locator resolved to <html lang=\"fr\">\u2026</html>\n       - unexpected value \"http://localhost:3100/app?foyer=<synthetic-id>\"\n\n\n  439 |   await expect(px).toHaveURL(new RegExp(`/app\\\\?foyer=${b.hid}$`));\n  440 |   await px.getByLabel(\"Foyer affich\u00e9\").selectOption(x.hid);\n> 441 |   await expect(px).toHaveURL(new RegExp(`/app\\\\?foyer=${x.hid}$`));\n      |                    ^\n  442 |   await mainNav(px).getByRole(\"link\", { name: \"Mon foyer\" }).click();\n  443 |   await expect(px.getByLabel(\"Adresse e-mail de la personne\")).toHaveValue(\"\");\n  444 |   for (const ctx of [b.context, c.context, x.context]) await ctx.close();\n    at /home/runner/work/teka_edu/teka_edu/tests/e2e/invitations.spec.ts:441:20"
+      ]
+    },
+    {
+      "title": "spontaneous observation on an unpublished day, without any session; real-commit faults keep ONE record and the same locked draft",
+      "file": "support/live.ts",
+      "line": 463,
+      "status": "failed",
+      "retry": 0,
+      "errors": [
+        "Error: expect(locator).toBeVisible() failed\n\nLocator: getByRole('heading', { name: 'V\u00e9rifiez votre bo\u00eete mail' })\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByRole('heading', { name: 'V\u00e9rifiez votre bo\u00eete mail' }) with timeout 10000ms\n  - waiting for getByRole('heading', { name: 'V\u00e9rifiez votre bo\u00eete mail' })\n\n\n   at support.ts:217\n\n  215 |   await page.locator(\"label.choice\", { hasText: \"J\u2019ai lu le projet de politique\" }).click();\n  216 |   await page.getByRole(\"button\", { name: \"Cr\u00e9er mon compte\" }).click();\n> 217 |   await expect(page.getByRole(\"heading\", { name: \"V\u00e9rifiez votre bo\u00eete mail\" })).toBeVisible();\n      |                                                                                  ^\n  218 | }\n  219 |\n  220 | export async function login(page: Page, email: string, password = PASSWORD): Promise<void> {\n    at register (/home/runner/work/teka_edu/teka_edu/tests/e2e/support.ts:217:82)\n    at adultWithHousehold (/home/runner/work/teka_edu/teka_edu/tests/e2e/support.ts:256:3)\n    at family (/home/runner/work/teka_edu/teka_edu/tests/e2e/learning.spec.ts:79:17)\n    at /home/runner/work/teka_edu/teka_edu/tests/e2e/learning.spec.ts:189:19\n    at test.step.box (/home/runner/work/teka_edu/teka_edu/tests/e2e/support/secrets.ts:137:16)\n    at /home/runner/work/teka_edu/teka_edu/tests/e2e/support/live.ts:464:5"
+      ]
+    }
+  ],
+  "env_fields": 11,
+  "all_env_values_redacted": true,
+  "env_checker_correction": "Root initial checker inspected metadata.env and expected wrong marker; actual source specifies config.webServer.env and literal <redacted>. Corrected private checker only; no application/privacy defect claimed.",
+  "a11y_completed_rows_only": [
+    {
+      "file": "account-a11y-results.json",
+      "rows": 64,
+      "axe_violations": 0,
+      "overflow": 0,
+      "screenshots_declared": 64
+    },
+    {
+      "file": "children-a11y-results.json",
+      "rows": 40,
+      "axe_violations": 0,
+      "overflow": 0,
+      "screenshots_declared": 40
+    },
+    {
+      "file": "invitations-a11y-results.json",
+      "rows": 60,
+      "axe_violations": 0,
+      "overflow": 0,
+      "screenshots_declared": 60
+    },
+    {
+      "file": "learning-a11y-results.json",
+      "rows": 24,
+      "axe_violations": 0,
+      "overflow": 0,
+      "screenshots_declared": 0
+    },
+    {
+      "file": "mfa-live-a11y-results.json",
+      "rows": 12,
+      "axe_violations": 0,
+      "overflow": 0,
+      "screenshots_declared": 0
+    }
+  ],
+  "successful_prior_steps": "unit620/27,realPG641/35,8481registered0hits,type/lint/build/bundle,privacy integration; actual joblogs independently read",
+  "default_browser_privacy_gate_passed": true,
+  "default_browser_registered": 2003,
+  "default_browser_artifact_hits": 0,
+  "editorial_browser_step": "SKIPPED after default failure",
+  "failure_classification": "UNKNOWN until bounded reproduction/diagnosis; no rerun-only or timeout/assertion weakening authorized",
+  "source_repo_clean_unchanged": true,
+  "phase_complete": false,
+  "owner_accepted": false
+}

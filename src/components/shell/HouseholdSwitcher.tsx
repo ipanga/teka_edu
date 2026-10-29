@@ -3,6 +3,7 @@
 import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { postJson } from "@/components/forms/api";
+import { useClientReady } from "@/components/forms/useClientReady";
 import { familyHref } from "@/shared/links";
 
 type Props = { households: { id: string; label: string }[]; current: string };
@@ -15,7 +16,9 @@ type Props = { households: { id: string; label: string }[]; current: string };
  * navigation open « Mes enfants » of the chosen household (the link names it, so the page
  * does not depend on the cookie), clearing every in-memory state of the previous
  * household. A failure leaves the page, its household and the cookie as they were and says
- * so. While a request is pending the control is disabled.
+ * so. While a request is pending the control is disabled, and so it is in the server HTML
+ * until React has hydrated it: a choice made before its handler exists would be lost silently
+ * while the page stays on the previous household (Phase 3D readiness correction).
  *
  * A stale answer never wins: one switcher instance lives per page location (keyed below,
  * so a client-side navigation gives a fresh one), an answer arriving after its instance
@@ -33,6 +36,7 @@ function Switcher({ households, current }: Props) {
   const [value, setValue] = useState(current);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(false);
+  const ready = useClientReady();
   const latest = useRef(0);
   const alive = useRef(true);
   useEffect(() => {
@@ -64,7 +68,7 @@ function Switcher({ households, current }: Props) {
       <label className="sr-only" htmlFor="hh-switch">
         Foyer affiché
       </label>
-      <select id="hh-switch" className="fam-top-sel" value={value} disabled={busy} aria-busy={busy || undefined} onChange={(e) => void choose(e.target.value)}>
+      <select id="hh-switch" className="fam-top-sel" value={value} disabled={busy || !ready} aria-busy={busy || undefined} onChange={(e) => void choose(e.target.value)}>
         {households.map((h) => (
           <option key={h.id} value={h.id}>
             {h.label}
