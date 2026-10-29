@@ -74,10 +74,11 @@ describe("migrations", () => {
     // projection), 0011-0012 (3C.2 publication contracts, learning sessions, day bindings, events),
     // 0013-0015 (3C.3 observations; C3-R41 reference guards), 0016 (3D.1 mail outbox / ledger),
     // 0017-0018 (3D.2 editorial workflow records; teka_editor functions and grants), 0019 (3D.2 forward
-    // correction of the safety withdrawal, R86).
-    expect(applied.rows[0]!.n).toBe(20);
+    // correction of the safety withdrawal, R86), 0020 (3E E1 forward: the teka-lesson-rules/2 helper), 0021 (3E A2
+    // forward: the effective lesson rules of every new revision, stamped in its manifest).
+    expect(applied.rows[0]!.n).toBe(22);
     const again = await runMigrations(t.migratorUrl);
-    expect(again).toEqual({ applied: 0, total: 20 });
+    expect(again).toEqual({ applied: 0, total: 22 });
     const tables = await owner.query<{ tablename: string; tableowner: string }>("select tablename, tableowner from pg_tables where schemaname = 'public' order by 1");
     expect(tables.rows.map((r) => r.tablename).sort()).toEqual([
       "academic_year",

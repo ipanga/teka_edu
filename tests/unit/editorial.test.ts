@@ -299,12 +299,15 @@ describe("the synthetic FICTIONAL September package (from the sealed projection)
     expect(validateLesson(l, tags("PS", normal.date))).toContain("observation_not_planned");
     expect(validateLesson(l, tags("PS", normal.date), FIXTURE_MODE)).toContain("observation_not_planned");
   });
-  it("D2-F1: the SQL mirror applies the fallback only to fictional content in a disposable database; the service passes the option only in fixture mode", () => {
+  it("D2-F1: the SQL mirror applies the fallback only to fictional content in a disposable database; since Phase 3E A2 the service no longer passes the option: it selects teka-lesson-rules/2 explicitly", () => {
     const issues = /CREATE FUNCTION public\.teka_editorial_lesson_issues\([\s\S]*?\$\$([\s\S]*?)\$\$;/.exec(read("src/server/db/migrations/0018_editorial_roles_and_functions.sql"))![1]!.replace(/\s+/g, " ");
     expect(issues).toContain(
       "CASE WHEN c->>'contentOrigin' = 'fictional_fixture' AND public.teka_is_disposable_database() AND cardinality(tags) > 0 AND NOT EXISTS (SELECT 1 FROM pg_catalog.unnest(tags) x WHERE x NOT LIKE 'review:%') THEN review ELSE observe || focus END",
     );
-    expect(read("src/server/editorial/service.ts")).toContain('{ fixtureConsolidationFallback: editorialMode() === "fixture" }');
+    // Phase 3D.2 wiring (until E1): { fixtureConsolidationFallback: editorialMode() === "fixture" }. Phase 3E A2: rules/2 for every new import
+    // (pinned in tests/unit/lesson-rules.test.ts); the frozen 0018 fallback above stays the historical rules/1 control.
+    expect(read("src/server/editorial/service.ts")).not.toContain("fixtureConsolidationFallback");
+    expect(read("src/server/editorial/service.ts")).toContain("{ rules: LESSON_RULES_CONSOLIDATION }");
     expect(read("tests/fixtures/learning/seed.ts")).not.toContain("fixtureConsolidationFallback");
   });
 
@@ -524,7 +527,16 @@ describe("authored migrations 0017 / 0018 (static review aids; NOT applied by th
     expect(sha("src/server/db/migrations/0016_mail_outbox.sql")).toBe("ef2257687d11c1a15cc12e1333b70d7e634872def7e18a6e9eb6cc993e8bff3f");
     expect(sha("src/server/db/migrations/meta/0016_snapshot.json")).toBe("b5946386a338922dc5678b951cb7b8317ed6c93e30a5271bfb59ff94c065ae12");
     const journal = JSON.parse(read("src/server/db/migrations/meta/_journal.json")) as { entries: { idx: number; tag: string }[] };
-    expect(journal.entries.map((e) => e.tag).slice(16)).toEqual(["0016_mail_outbox", "0017_editorial_workflow", "0018_editorial_roles_and_functions", "0019_editorial_withdraw_record_variable"]);
+    // Phase 3E E1 appends the reviewed forward 0020 (lesson rules v2, authored), Phase 3E A2 the forward 0021
+    // (effective lesson rules, authored); nothing else.
+    expect(journal.entries.map((e) => e.tag).slice(16)).toEqual([
+      "0016_mail_outbox",
+      "0017_editorial_workflow",
+      "0018_editorial_roles_and_functions",
+      "0019_editorial_withdraw_record_variable",
+      "0020_editorial_lesson_rules_v2",
+      "0021_editorial_lesson_rules_effective",
+    ]);
     // 0018 is hand-written: its snapshot equals 0017's apart from the generated ids.
     const s17 = JSON.parse(read("src/server/db/migrations/meta/0017_snapshot.json")) as Record<string, unknown>;
     const s18 = JSON.parse(read("src/server/db/migrations/meta/0018_snapshot.json")) as Record<string, unknown>;
@@ -553,7 +565,10 @@ describe("forward migration 0019 (R86): the frozen history and the journal / sna
 
   it("the journal appends exactly 0019 after 0018; its snapshot equals 0018's schema with a new id chained to 0018", () => {
     const j = (JSON.parse(read(`${M}meta/_journal.json`)) as { entries: { idx: number; when: number; tag: string; breakpoints: boolean }[] }).entries;
-    expect(j).toHaveLength(20);
+    // 21 since Phase 3E E1 (the forward 0020 follows 0019), 22 since Phase 3E A2 (the forward 0021); pinned in tests/unit/lesson-rules.test.ts.
+    expect(j).toHaveLength(22);
+    expect(j[20]!.tag).toBe("0020_editorial_lesson_rules_v2");
+    expect(j[21]!.tag).toBe("0021_editorial_lesson_rules_effective");
     expect(j[19]).toMatchObject({ idx: 19, tag: "0019_editorial_withdraw_record_variable", breakpoints: true });
     expect(j[19]!.when).toBeGreaterThan(j[18]!.when);
     const s18 = JSON.parse(read(`${M}meta/0018_snapshot.json`)) as Record<string, unknown>;

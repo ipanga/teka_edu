@@ -19,7 +19,11 @@
  *   revocation commits / the session expiry (capped at the absolute lifetime) passes during the
  *   idempotency wait;
  * - D2-IMPORT-POST-ASSET-WAIT-SESSION: two packages / two adults sharing one new image;
- * - the fixture-only consolidation rule and the QA method domain (pure SQL / labelled inserts).
+ * - the fixture-only consolidation rule and the QA method domain (pure SQL / labelled inserts);
+ * - Phase 3E (AUTHORED, prepared for Root's SQL gate): the teka-lesson-rules/2 helper (0020) on all
+ *   426 slots, and the EFFECTIVE policy (0021): the import definer refuses 0 / 3 / duplicate
+ *   priorities on a direct teka_app call, the policy is stamped in the manifest, the computed
+ *   report and the presentation, legacy fixture manifests keep rules/1, unknown versions fail closed.
  * No 40P01 deadlock may appear anywhere, and none is caught or retried.
  *
  * Lifecycle (Root's 08 diagnosis, test harness only): each describe block runs in its OWN fresh
@@ -33,7 +37,9 @@ import sharp from "sharp";
 import pg from "pg";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { provisionStaff } from "../../scripts/operator/provision-lib";
-import { validateLesson, type LessonContent, type SlotTag } from "@/shared/contracts/lesson";
+import { LESSON_RULES_CONSOLIDATION, lessonContent, validateLesson, type LessonContent, type SlotTag } from "@/shared/contracts/lesson";
+import { syntheticLesson } from "../fixtures/editorial/package";
+import { seedFictionalLessons } from "../fixtures/learning/seed";
 import { resolutionFor } from "./helpers/flows";
 import { mfaSignIn } from "./helpers/mfa";
 import { setContext } from "./helpers/rls";
@@ -680,6 +686,458 @@ describe("the fixture-only consolidation rule (D2-CONSOLIDATION-CANONICAL-SCOPE)
     expect([await sqlIssues(normal), validateLesson(normal, await tagsOf("GS", normal.date))]).toEqual([[], []]);
     expect(await count("select count(*)::int as n from lesson_revision", [])).toBe(before);
     expect(await count("select count(*)::int as n from monthly_package where content_origin = 'canonical'", [])).toBe(0);
+  });
+});
+
+/**
+ * Phase 3E E1 (TK-PED-ADD-0001 v1): the five-argument helper of the AUTHORED migration 0020
+ * (teka-lesson-rules/2) against validateLesson(..., { rules: "teka-lesson-rules/2" }). PREPARED for
+ * Root's SQL gate, NOT run before it. Pure function calls through the LABELLED fixture connection
+ * (the internal helpers are not executable by teka_app; never an authorisation assertion); the
+ * documents are canonical-SHAPED synthetic contract witnesses, never genuine lessons, and nothing
+ * is inserted. Issue codes are compared as sets (Node and SQL list them in different orders).
+ */
+describe("teka-lesson-rules/2 (migration 0020): SQL and Node agree on all 426 slots; the frozen four-argument helper is the rules/1 control; pure calls, NO content inserted", () => {
+  octoberWorld("edsqlrules2");
+  type Level = "PS" | "GS";
+  const RULES2 = { rules: LESSON_RULES_CONSOLIDATION } as const;
+  const sorted = (xs: readonly string[]) => [...xs].sort();
+  const crevOf = async () => (await fx<{ id: string }>(w.t, "select id from curriculum_revision where sealed order by imported_at desc limit 1"))[0]!.id;
+  const slotTags = async (crev: string) => {
+    const rows = await fx<{ level: Level; date: string; kind: SlotTag["kind"]; competency_id: string; readiness_check: boolean }>(
+      w.t,
+      "select level, date::text as date, kind, competency_id, readiness_check from lesson_slot_tag where curriculum_revision_id = $1 order by level, date, kind, position",
+      [crev],
+    );
+    const out = new Map<string, SlotTag[]>();
+    for (const r of rows) {
+      const k = `${r.level}:${r.date}`;
+      out.set(k, [...(out.get(k) ?? []), { kind: r.kind, competencyId: r.competency_id, readinessCheck: r.readiness_check }]);
+    }
+    return out;
+  };
+  /**
+   * The context-guarded competency ids of the SEALED projection (competency.context_guard: the
+   * derived context_limited / SR-COLL guard). Root gate 02 item 7: a guarded observation priority
+   * of a witness is watched as home-preparatory evidence only; test data, no new lesson rule.
+   */
+  const guardedOf = async (crev: string) =>
+    new Set((await fx<{ id: string }>(w.t, "select id from competency where curriculum_revision_id = $1 and context_guard order by id", [crev])).map((x) => x.id));
+  /**
+   * A canonical-SHAPED synthetic witness (never a genuine lesson; pure calls only, never imported,
+   * never reused by a future rehearsal import); `observe` overrides the priorities. Every priority,
+   * the builder's default one included, is home_preparatory when its id is context-guarded.
+   */
+  const witness = (guarded: Set<string>, level: Level, date: string, tags: SlotTag[], observe?: string[]): LessonContent => {
+    const { fixtureNotice: _notice, ...rest } = syntheticLesson(level, date, tags);
+    void _notice;
+    const l: LessonContent = { ...rest, contentOrigin: "canonical", title: `Témoin de contrat synthétique ${level} ${date}` };
+    const scope = (id: string) => (guarded.has(id) ? ("home_preparatory" as const) : ("home" as const));
+    l.observation = observe
+      ? observe.map((id) => ({ competencyId: id, watchFor: "Témoin synthétique.", evidenceScope: scope(id) }))
+      : l.observation.map((o) => ({ ...o, evidenceScope: scope(o.competencyId) }));
+    return l;
+  };
+  const sqlV2 = async (crev: string, doc: LessonContent, rules: string | null = LESSON_RULES_CONSOLIDATION) =>
+    (await fx<{ i: string[] }>(w.t, "select public.teka_editorial_lesson_issues($1::jsonb, $2, $3, $4::date, $5) as i", [JSON.stringify(doc), crev, doc.level, doc.date, rules]))[0]!.i;
+  const sqlV1 = async (crev: string, doc: LessonContent) =>
+    (await fx<{ i: string[] }>(w.t, "select public.teka_editorial_lesson_issues($1::jsonb, $2, $3, $4::date) as i", [JSON.stringify(doc), crev, doc.level, doc.date]))[0]!.i;
+  const isConsolidation = (tags: SlotTag[]) => tags.length > 0 && tags.every((t) => t.kind === "review");
+
+  it("every slot's canonical-shaped witness passes rules/2 in BOTH validators (426 / 426); the frozen four-argument helper equals rules/1 and refuses exactly the 19 consolidation witnesses", async () => {
+    const crev = await crevOf();
+    const all = await slotTags(crev);
+    expect(all.size).toBe(426);
+    const g = await guardedOf(crev);
+    expect(g.size).toBeGreaterThan(0);
+    const before = await count("select count(*)::int as n from lesson_revision", []);
+    const refusedByLegacy: string[] = [];
+    for (const [k, tags] of all) {
+      const [level, date] = k.split(":") as [Level, string];
+      const doc = witness(g, level, date, tags);
+      expect([k, await sqlV2(crev, doc), validateLesson(doc, tags, RULES2)]).toEqual([k, [], []]);
+      const legacy = await sqlV1(crev, doc);
+      expect([k, sorted(legacy)]).toEqual([k, sorted(validateLesson(doc, tags))]);
+      if (legacy.length > 0) {
+        expect([k, legacy]).toEqual([k, ["observation_not_planned"]]);
+        refusedByLegacy.push(k);
+      }
+    }
+    expect(refusedByLegacy.length).toBe(19);
+    expect(refusedByLegacy.every((k) => isConsolidation(all.get(k)!))).toBe(true);
+    expect(await count("select count(*)::int as n from lesson_revision", [])).toBe(before);
+    expect(await count("select count(*)::int as n from monthly_package where content_origin = 'canonical'", [])).toBe(0);
+  });
+
+  it("on the 19: every review id and distinct pair passes; 0 / 3 / duplicate / foreign priorities and tampered links are refused identically by SQL and Node; eligibility comes from the trusted slot tags", async () => {
+    const crev = await crevOf();
+    const all = await slotTags(crev);
+    const consolidation = [...all].filter(([, tags]) => isConsolidation(tags));
+    expect(consolidation).toHaveLength(19);
+    const g = await guardedOf(crev);
+    const agree = async (k: string, tags: SlotTag[], doc: LessonContent, expected: string[]) => {
+      expect([k, sorted(await sqlV2(crev, doc)), sorted(validateLesson(doc, tags, RULES2))]).toEqual([k, sorted(expected), sorted(expected)]);
+    };
+    for (const [k, tags] of consolidation) {
+      const [level, date] = k.split(":") as [Level, string];
+      const review = tags.filter((t) => t.kind === "review").map((t) => t.competencyId);
+      for (const id of review) await agree(k, tags, witness(g, level, date, tags, [id]), []);
+      for (let i = 0; i < review.length; i++) for (let j = i + 1; j < review.length; j++) await agree(k, tags, witness(g, level, date, tags, [review[i]!, review[j]!]), []);
+      await agree(k, tags, witness(g, level, date, tags, []), ["observation_count"]);
+      await agree(k, tags, witness(g, level, date, tags, [review[0]!, review[0]!]), ["observation_duplicate"]);
+      await agree(k, tags, witness(g, level, date, tags, [review[0]!, review[0]!, review[0]!]), ["observation_count", "observation_duplicate"]);
+      const foreign = [...all].find(([k2, t2]) => k2 !== k && k2.startsWith(level) && t2.some((t) => t.kind !== "review" && !review.includes(t.competencyId)))!;
+      const foreignId = foreign[1].find((t) => t.kind !== "review" && !review.includes(t.competencyId))!.competencyId;
+      await agree(k, tags, witness(g, level, date, tags, [foreignId]), ["observation_not_planned"]);
+      // Tampered links: an extra review id in the document is neither matrix-exact nor eligible.
+      // Root gate 03 (E-A-MULTIPLICITY): the embedded revisits are now also checked against the
+      // TRUSTED review tags, so the extra revisit adds embedded_revision_not_one_per_review (the E1
+      // expectation listed only the first and last code; stricter, both validators).
+      const base = witness(g, level, date, tags, [foreignId]);
+      const tampered: LessonContent = {
+        ...base,
+        competencyLinks: { ...base.competencyLinks, review: [...base.competencyLinks.review, foreignId] },
+        embeddedRevision: [...base.embeddedRevision, { competencyId: foreignId, minutes: 2, how: "Témoin synthétique." }],
+      };
+      await agree(k, tags, tampered, ["matrix_links_not_exact", "embedded_revision_not_one_per_review", "observation_not_planned"]);
+    }
+  });
+
+  /**
+   * Root gate 03 (finding E-A-MULTIPLICITY, R92): rules/2 enforces the exact one-per-id
+   * multiplicity the accepted rules already require; the frozen four-argument helper keeps its
+   * set answer (historical control). Every mutant is accepted by the FULL Zod contract first and
+   * is built without mutating its witness; SQL and Node must give the same answer (as sets).
+   */
+  it("exact multiplicity: a duplicate in every constrained structure of every slot is refused by rules/2 in BOTH validators with exactly its code; the frozen helper and rules/1 keep the historical answer; order and repeated service stay accepted", async () => {
+    const crev = await crevOf();
+    const all = await slotTags(crev);
+    const g = await guardedOf(crev);
+    const before = await count("select count(*)::int as n from lesson_revision", []);
+    const dup = (xs: readonly string[]) => [...xs, xs[0]!];
+    const ifs = (id: string) => ({ competencyId: id, ifNotYetSeen: "Témoin synthétique." });
+    const rev = (id: string) => ({ competencyId: id, minutes: 2, how: "Témoin synthétique." });
+    const ind = (id: string) => ({ competencyId: id, indicators: ["Témoin synthétique 1.", "Témoin synthétique 2."] });
+    let cases = 0;
+    for (const [k, tags] of all) {
+      const [level, date] = k.split(":") as [Level, string];
+      const doc = witness(g, level, date, tags);
+      const snapshot = JSON.stringify(doc);
+      const legacy = validateLesson(doc, tags);
+      const mutants: [string, LessonContent][] = [];
+      for (const kind of ["focus", "review", "observe"] as const)
+        if (doc.competencyLinks[kind].length > 0) mutants.push(["matrix_links_not_exact", { ...doc, competencyLinks: { ...doc.competencyLinks, [kind]: dup(doc.competencyLinks[kind]) } }]);
+      if (doc.competencyLinks.readinessChecks.length > 0)
+        mutants.push(["readiness_checks_not_exact", { ...doc, competencyLinks: { ...doc.competencyLinks, readinessChecks: dup(doc.competencyLinks.readinessChecks.map((r) => r.competencyId)).map(ifs) } }]);
+      if (doc.embeddedRevision.length > 0) mutants.push(["embedded_revision_not_one_per_review", { ...doc, embeddedRevision: dup(doc.embeddedRevision.map((r) => r.competencyId)).map(rev) }]);
+      if (doc.successIndicators.length > 0) mutants.push(["success_indicators_not_one_per_focus", { ...doc, successIndicators: dup(doc.successIndicators.map((r) => r.competencyId)).map(ind) }]);
+      for (const [code, m] of mutants) {
+        expect([k, code, lessonContent.safeParse(m).success]).toEqual([k, code, true]);
+        expect([k, code, await sqlV2(crev, m), validateLesson(m, tags, RULES2)]).toEqual([k, code, [code], [code]]);
+        expect([k, code, sorted(await sqlV1(crev, m)), sorted(validateLesson(m, tags))]).toEqual([k, code, sorted(legacy), sorted(legacy)]);
+        cases++;
+      }
+      expect([k, JSON.stringify(doc) === snapshot]).toEqual([k, true]);
+    }
+    expect(cases).toBeGreaterThan(426);
+    // Missing / wrong ids and a duplicate that also breaks the set: the same answers, each code once.
+    const gs = all.get("GS:2026-09-02")!;
+    const gsDoc = witness(g, "GS", "2026-09-02", gs);
+    const b = gsDoc.competencyLinks.readinessChecks.map((r) => r.competencyId);
+    for (const ids of [b.slice(1), [b[0]!, b[0]!, ...b.slice(2)]]) {
+      const m: LessonContent = { ...gsDoc, competencyLinks: { ...gsDoc.competencyLinks, readinessChecks: ids.map(ifs) } };
+      expect([ids, sorted(await sqlV2(crev, m)), sorted(validateLesson(m, gs, RULES2))]).toEqual([ids, ["readiness_checks_not_exact"], ["readiness_checks_not_exact"]]);
+    }
+    const ps = all.get("PS:2026-09-21")!;
+    const psDoc = witness(g, "PS", "2026-09-21", ps);
+    const r = psDoc.embeddedRevision.map((x) => x.competencyId);
+    for (const ids of [r.slice(1), [r[0]!, r[0]!, ...r.slice(2)]]) {
+      const m: LessonContent = { ...psDoc, embeddedRevision: ids.map(rev) };
+      expect([ids, sorted(await sqlV2(crev, m)), sorted(validateLesson(m, ps, RULES2))]).toEqual([ids, ["embedded_revision_not_one_per_review"], ["embedded_revision_not_one_per_review"]]);
+    }
+    // Any order of the records, and one competency served by EVERY activity, stay accepted.
+    for (const [k, tags] of [["PS:2026-09-02", all.get("PS:2026-09-02")!], ["GS:2026-09-02", gs]] as const) {
+      const [level, date] = k.split(":") as [Level, string];
+      const doc = witness(g, level, date, tags);
+      const t0 = tags[0]!;
+      const m: LessonContent = {
+        ...doc,
+        competencyLinks: {
+          focus: [...doc.competencyLinks.focus].reverse(),
+          review: [...doc.competencyLinks.review].reverse(),
+          observe: [...doc.competencyLinks.observe].reverse(),
+          readinessChecks: [...doc.competencyLinks.readinessChecks].reverse(),
+        },
+        embeddedRevision: [...doc.embeddedRevision].reverse(),
+        successIndicators: [...doc.successIndicators].reverse(),
+        activities: doc.activities.map((a) =>
+          a.competencies.some((c) => c.tagKind === t0.kind && c.competencyId === t0.competencyId) ? a : { ...a, competencies: [...a.competencies, { tagKind: t0.kind, competencyId: t0.competencyId }] },
+        ),
+      };
+      expect([k, lessonContent.safeParse(m).success, await sqlV2(crev, m), validateLesson(m, tags, RULES2)]).toEqual([k, true, [], []]);
+    }
+    expect(await count("select count(*)::int as n from lesson_revision", [])).toBe(before);
+    expect(await count("select count(*)::int as n from monthly_package where content_origin = 'canonical'", [])).toBe(0);
+  });
+
+  it("the same rule for FICTIONAL content in this disposable database (no fixture-only branch in rules/2); the frozen rules/1 fixture accommodation is unchanged", async () => {
+    const crev = await crevOf();
+    const sept = await monthLessons(w.t, "2026-09");
+    const all = await slotTags(crev);
+    for (const doc of sept) {
+      const tags = all.get(`${doc.level}:${doc.date}`)!;
+      expect([doc.level, doc.date, await sqlV2(crev, doc), validateLesson(doc, tags, RULES2)]).toEqual([doc.level, doc.date, [], []]);
+      expect([doc.level, doc.date, await sqlV1(crev, doc)]).toEqual([doc.level, doc.date, []]);
+    }
+  });
+
+  it("only teka-lesson-rules/2 is accepted by the five-argument helper; an ill-typed document is answered exactly as the frozen helper answers it", async () => {
+    const crev = await crevOf();
+    const doc = witness(await guardedOf(crev), "PS", "2026-09-21", (await slotTags(crev)).get("PS:2026-09-21")!);
+    for (const rules of ["teka-lesson-rules/1", "teka-lesson-rules/3", "", null]) {
+      expect([rules, await sqlV2(crev, doc, rules)]).toEqual([rules, ["lesson_rules_version"]]);
+    }
+    const illTyped = (await fx<{ a: string[]; b: string[] }>(
+      w.t,
+      "select public.teka_editorial_lesson_issues('{\"observation\": 1}'::jsonb, $1, 'PS', '2026-09-21'::date, 'teka-lesson-rules/2') as a, public.teka_editorial_lesson_issues('{\"observation\": 1}'::jsonb, $1, 'PS', '2026-09-21'::date) as b",
+      [crev],
+    ))[0]!;
+    expect(illTyped.a).toContain("schema_types");
+    expect(illTyped.a).toEqual(illTyped.b);
+  });
+
+  it("ACL: neither overload is executable by teka_app or PUBLIC; both by teka_editor; the new one is an invoker owned like the frozen one; the runtime role's call is refused (42501)", async () => {
+    const acl = await fx<{ sig: string; definer: boolean; vol: string; app: boolean; pub: boolean; editor: boolean; owner: string; cfg: string[] }>(
+      w.t,
+      `select pg_get_function_identity_arguments(p.oid) as sig, p.prosecdef as definer, p.provolatile::text as vol, has_function_privilege('teka_app', p.oid, 'EXECUTE') as app,
+              has_function_privilege('public', p.oid, 'EXECUTE') as pub, has_function_privilege('teka_editor', p.oid, 'EXECUTE') as editor, pg_get_userbyid(p.proowner) as owner, p.proconfig as cfg
+         from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname = 'teka_editorial_lesson_issues' order by 1`,
+    );
+    expect(acl.map((x) => [x.sig, x.definer, x.vol, x.app, x.pub, x.editor, x.cfg])).toEqual([
+      ["c jsonb, crev text, lvl text, d date", false, "s", false, false, true, ["search_path=pg_catalog, pg_temp"]],
+      ["c jsonb, crev text, lvl text, d date, rules text", false, "s", false, false, true, ["search_path=pg_catalog, pg_temp"]],
+    ]);
+    expect(acl[0]!.owner).toBe(acl[1]!.owner);
+    const o = await call(w.owner, "public.teka_editorial_lesson_issues('{}'::jsonb, 'x', 'PS', '2026-09-01', 'teka-lesson-rules/2')");
+    expect(o.ok ? "ok" : o.code).toBe("42501");
+    expect((await fx<{ n: number }>(w.t, "select count(*)::int as n from pg_proc where pg_get_userbyid(proowner) = 'teka_editor'"))[0]!.n).toBe(13);
+  });
+});
+
+/**
+ * Phase 3E A2 (migration 0021, AUTHORED, prepared for Root's SQL gate): the EFFECTIVE policy of
+ * every new editorial revision is teka-lesson-rules/2. The import definer is called DIRECTLY as
+ * teka_app with the pedagogical admin's controlled password_totp context (no Node / Zod parsing
+ * in between); fictional synthetic content of this disposable database only; no owner acceptance.
+ */
+describe("effective teka-lesson-rules/2 (migration 0021): the import definer, the manifest, the computed report and the presentation state the SAME policy", () => {
+  octoberWorld("edsqlrules2eff");
+  const technical = async (rev: string) =>
+    (await fx<{ report: Record<string, unknown> }>(w.t, "select report from editorial_qa_gate where package_revision_id = $1 and gate = 'technical' order by id", [rev])).map((x) => x.report);
+  const manifestRules = async (rev: string) =>
+    (await fx<{ k: boolean; v: unknown }>(w.t, "select manifest ? 'lessonRules' as k, manifest->'lessonRules' as v from package_revision where id = $1", [rev]))[0]!;
+
+  it("the definer refuses 0 / 3 / duplicate / non-eligible observation priorities that the frozen rules/1 helper let through (cardinality, N00-SQL-OBS-CARDINALITY); writes nothing; the valid month then imports", async () => {
+    const base = await monthLessons(w.t, "2026-10", { variant: "a2" });
+    const i = base.findIndex((l) => l.level === "PS" && l.competencyLinks.review.length > 0 && l.competencyLinks.focus.length + l.competencyLinks.observe.length > 0);
+    expect(i).toBeGreaterThanOrEqual(0);
+    const one = base[i]!.observation[0]!;
+    const other = [...base[i]!.competencyLinks.observe, ...base[i]!.competencyLinks.focus].find((id) => id !== one.competencyId) ?? one.competencyId;
+    const reviewId = base[i]!.competencyLinks.review[0]!;
+    const withObservation = (observation: LessonContent["observation"]) => JSON.stringify(base.map((l, j) => (j === i ? { ...l, observation } : l)));
+    await unchangedEditorial(w.t, async () => {
+      for (const [label, observation] of [
+        ["zero", []],
+        ["three", [one, { ...one, competencyId: other }, { ...one, watchFor: "[FICTIF] Encore." }]],
+        ["duplicate", [one, { ...one, watchFor: "[FICTIF] Encore." }]],
+        ["review id on a slot with focus / observe ids", [{ ...one, competencyId: reviewId }]],
+      ] as [string, LessonContent["observation"]][]) {
+        expect([label, refused(await call(w.ped, IMPORT, [octNo, withObservation(observation)]))]).toEqual([label, "TKE01:editorial_import_invalid"]);
+      }
+    });
+    // The legacy helper alone would NOT have refused the zero / three / duplicate documents (membership only).
+    const crev = (await fx<{ id: string }>(w.t, "select id from curriculum_revision where sealed order by imported_at desc limit 1"))[0]!.id;
+    for (const observation of [[], [one, one]]) {
+      const doc = { ...base[i]!, observation };
+      expect((await fx<{ v1: string[] }>(w.t, "select public.teka_editorial_lesson_issues($1::jsonb, $2, $3, $4::date) as v1", [JSON.stringify(doc), crev, doc.level, doc.date]))[0]!.v1).toEqual([]);
+    }
+    const ok = await call(w.ped, IMPORT, [octNo, JSON.stringify(base)]);
+    expect(refused(ok)).toBe("ok");
+    octNo += 1;
+    const rev = String((ok as { r: Record<string, unknown> }).r.packageRevisionId);
+    expect(await manifestRules(rev)).toEqual({ k: true, v: "teka-lesson-rules/2" });
+    expect((await technical(rev)).map((r) => [r.lessonRules, r.lessonRulesSource, r.pass])).toEqual([["teka-lesson-rules/2", "manifest", true]]);
+  });
+
+  it("Root gate 03 (E-A-MULTIPLICITY): the definer refuses a duplicate focus link, indicator group, embedded revisit or readiness check that the frozen rules/1 helper lets through; writes nothing", async () => {
+    const base = await monthLessons(w.t, "2026-10", { variant: "a3" });
+    const at = (pred: (l: LessonContent) => boolean) => {
+      const i = base.findIndex(pred);
+      expect(i).toBeGreaterThanOrEqual(0);
+      return i;
+    };
+    const f = at((l) => l.competencyLinks.focus.length > 0);
+    const r = at((l) => l.embeddedRevision.length > 0);
+    const b = at((l) => l.level === "GS" && l.competencyLinks.readinessChecks.length > 0);
+    const mutants: [string, number, LessonContent][] = [
+      ["duplicate focus link", f, { ...base[f]!, competencyLinks: { ...base[f]!.competencyLinks, focus: [...base[f]!.competencyLinks.focus, base[f]!.competencyLinks.focus[0]!] } }],
+      ["duplicate indicator group", f, { ...base[f]!, successIndicators: [...base[f]!.successIndicators, base[f]!.successIndicators[0]!] }],
+      ["duplicate embedded revisit", r, { ...base[r]!, embeddedRevision: [...base[r]!.embeddedRevision, base[r]!.embeddedRevision[0]!] }],
+      [
+        "duplicate readiness check",
+        b,
+        { ...base[b]!, competencyLinks: { ...base[b]!.competencyLinks, readinessChecks: [...base[b]!.competencyLinks.readinessChecks, base[b]!.competencyLinks.readinessChecks[0]!] } },
+      ],
+    ];
+    const crev = (await fx<{ id: string }>(w.t, "select id from curriculum_revision where sealed order by imported_at desc limit 1"))[0]!.id;
+    for (const [label, , doc] of mutants) {
+      // Accepted by the full Zod contract and by the frozen four-argument helper (set comparison).
+      expect([label, lessonContent.safeParse(doc).success]).toEqual([label, true]);
+      expect([label, (await fx<{ v1: string[] }>(w.t, "select public.teka_editorial_lesson_issues($1::jsonb, $2, $3, $4::date) as v1", [JSON.stringify(doc), crev, doc.level, doc.date]))[0]!.v1]).toEqual([label, []]);
+    }
+    await unchangedEditorial(w.t, async () => {
+      for (const [label, i, doc] of mutants) {
+        const lessons = JSON.stringify(base.map((l, j) => (j === i ? doc : l)));
+        expect([label, refused(await call(w.ped, IMPORT, [octNo, lessons]))]).toEqual([label, "TKE01:editorial_import_invalid"]);
+      }
+    });
+  });
+
+  it("the September revision (route import; 6 consolidation slots observing a review id) states rules/2 in its manifest and in its stored computed report, which passed; no caller could choose another version", async () => {
+    const [sept] = await fx<{ id: string }>(w.t, "select r.id from package_revision r where r.package_id = 'TK-PKG-2026-09-FICTIF' order by r.revision_no");
+    expect(await manifestRules(sept!.id)).toEqual({ k: true, v: "teka-lesson-rules/2" });
+    const [report] = await technical(sept!.id);
+    expect([report!.lessonRules, report!.lessonRulesSource, report!.pass, report!.lessonIssues]).toEqual(["teka-lesson-rules/2", "manifest", true, []]);
+    // Every revision of this world was imported after 0021: every manifest carries rules/2.
+    expect(await fx(w.t, "select distinct manifest->>'lessonRules' as v from package_revision")).toEqual([{ v: "teka-lesson-rules/2" }]);
+    // A recomputation of the stored report gives the same policy and the same answer.
+    const again = (await fx<{ r: Record<string, unknown> }>(w.t, "select public.teka_editorial_technical_report($1::uuid) as r", [sept!.id]))[0]!.r;
+    expect(again).toEqual(report);
+  });
+
+  it("a NEW presentation states the policy of the exact stored manifest (lessonRules + source), bound by the summary digest", async () => {
+    const rev = await freshOctober();
+    const pid = await present(w, rev);
+    const [p] = await fx<{ s: Record<string, unknown>; h: string; ok: boolean }>(
+      w.t,
+      "select summary as s, summary_sha256 as h, summary_sha256 = public.teka_jsonb_sha256(summary) as ok from editorial_presentation where id = $1",
+      [pid],
+    );
+    expect([p!.s.lessonRules, p!.s.lessonRulesSource, p!.s.manifestSha256, p!.ok]).toEqual(["teka-lesson-rules/2", "manifest", rev.sha, true]);
+  });
+
+  it("the new helper and the guard are internal: the runtime role cannot call the helper (42501); still exactly the 13 teka_editor definers", async () => {
+    const o = await call(w.owner, "public.teka_editorial_manifest_rules('{}'::jsonb)");
+    expect(o.ok ? "ok" : o.code).toBe("42501");
+    const acl = await fx<{ n: string; sd: boolean; app: boolean; editor: boolean; pub: boolean; trig: boolean }>(
+      w.t,
+      `select p.proname as n, p.prosecdef as sd, has_function_privilege('teka_app', p.oid, 'EXECUTE') as app, has_function_privilege('teka_editor', p.oid, 'EXECUTE') as editor,
+              has_function_privilege('public', p.oid, 'EXECUTE') as pub, p.prorettype = 'trigger'::regtype as trig
+         from pg_proc p join pg_namespace s on s.oid = p.pronamespace where s.nspname = 'public' and p.proname like 'teka\\_editorial\\_manifest\\_rules%' order by 1`,
+    );
+    expect(acl).toEqual([
+      { n: "teka_editorial_manifest_rules", sd: false, app: false, editor: true, pub: false, trig: false },
+      { n: "teka_editorial_manifest_rules_guard", sd: false, app: false, editor: false, pub: false, trig: true },
+    ]);
+    expect((await fx<{ n: number }>(w.t, "select count(*)::int as n from pg_proc where pg_get_userbyid(proowner) = 'teka_editor'"))[0]!.n).toBe(13);
+  });
+});
+
+/**
+ * Phase 3E A2: the manifest policy FAILS CLOSED. LABELLED PRIVILEGED ARRANGEMENTS on the superuser
+ * fixture connection of this disposable database, each inside a transaction that is ROLLED BACK
+ * (nothing is ever committed; the canonical-shaped rows below are negative controls, never content).
+ */
+describe("the manifest lesson-rules guard: unknown, ill-typed or explicit rules/1 versions and canonical manifests without rules/2 are refused; legacy fictional manifests keep rules/1", () => {
+  octoberWorld("edsqlrulesguard");
+  const crevOf = async () => (await fx<{ id: string }>(w.t, "select id from curriculum_revision where sealed order by imported_at desc limit 1"))[0]!.id;
+  /** One rolled-back transaction of the fixture connection; the SQLSTATE:constraint of its first error, or "ok". */
+  const rolledBack = async (fn: (c: pg.Client) => Promise<unknown>): Promise<string> => {
+    const c = await trackedClient(w.t.fixtureUrl);
+    try {
+      await c.query("begin");
+      return await fn(c).then(
+        () => "ok",
+        (e: { code?: string; constraint?: string }) => `${e.code ?? "error"}:${e.constraint ?? ""}`,
+      );
+    } finally {
+      await endTracked(c, "rollback");
+    }
+  };
+  /** A package revision row whose manifest passes the 0012 scope guard; `rules` = the lessonRules entry (absent when undefined). */
+  const insertRevision = async (c: pg.Client, pkg: string, origin: string, month: string, rules: { value: unknown } | undefined) => {
+    const crev = await crevOf();
+    const next = 1 + (await c.query<{ n: number }>("select coalesce(max(revision_no), 0)::int as n from package_revision where package_id = $1", [pkg])).rows[0]!.n;
+    const manifest: Record<string, unknown> = {
+      packageId: pkg,
+      revisionNo: next,
+      contentOrigin: origin,
+      curriculumRevisionId: crev,
+      month,
+      levels: ["PS", "GS"],
+      lessons: [{ level: "PS", date: `${month}-13`, contentSha256: "0".repeat(64) }],
+    };
+    if (rules) manifest.lessonRules = rules.value;
+    return c.query<{ id: string }>(
+      "insert into package_revision (package_id, content_origin, curriculum_revision_id, academic_year_id, revision_no, manifest, manifest_sha256) values ($1, $2, $3, '2026-2027', $4, $5::jsonb, public.teka_jsonb_sha256($5::jsonb)) returning id",
+      [pkg, origin, crev, next, JSON.stringify(manifest)],
+    );
+  };
+  const FICTIF = "TK-PKG-2026-10-FICTIF";
+
+  it("fictional: unknown, ill-typed, empty, null and explicit rules/1 values are refused (23514 package_revision_lesson_rules); rules/2 and the legacy absent key are accepted", async () => {
+    for (const value of ["teka-lesson-rules/3", "teka-lesson-rules/1", "", null, 2, ["teka-lesson-rules/2"], { v: "teka-lesson-rules/2" }, "TEKA-LESSON-RULES/2", "teka-lesson-rules/2 "]) {
+      expect([value, await rolledBack((c) => insertRevision(c, FICTIF, "fictional_fixture", "2026-10", { value }))]).toEqual([value, "23514:package_revision_lesson_rules"]);
+    }
+    expect(await rolledBack((c) => insertRevision(c, FICTIF, "fictional_fixture", "2026-10", { value: "teka-lesson-rules/2" }))).toBe("ok");
+    expect(await rolledBack((c) => insertRevision(c, FICTIF, "fictional_fixture", "2026-10", undefined))).toBe("ok");
+  });
+
+  it("canonical (negative controls, rolled back): a manifest without the key or with rules/1 is refused; only rules/2 passes the guard; nothing canonical remains", async () => {
+    const canonical = async (c: pg.Client, rules: { value: unknown } | undefined) => {
+      await c.query(
+        "insert into monthly_package (id, academic_year_id, curriculum_revision_id, month, levels, content_origin) values ('TK-PKG-2026-11', '2026-2027', $1, '2026-11', array['PS','GS'], 'canonical')",
+        [await crevOf()],
+      );
+      return insertRevision(c, "TK-PKG-2026-11", "canonical", "2026-11", rules);
+    };
+    expect(await rolledBack((c) => canonical(c, undefined))).toBe("23514:package_revision_lesson_rules");
+    expect(await rolledBack((c) => canonical(c, { value: "teka-lesson-rules/1" }))).toBe("23514:package_revision_lesson_rules");
+    expect(await rolledBack((c) => canonical(c, { value: "teka-lesson-rules/2" }))).toBe("ok");
+    expect(await count("select count(*)::int as n from monthly_package where content_origin = 'canonical'", [])).toBe(0);
+    expect(await count("select count(*)::int as n from package_revision where content_origin = 'canonical'", [])).toBe(0);
+  });
+
+  it("the computed report fails closed on a stored manifest with an unsupported version (row forced past the guard with session_replication_role = replica, rolled back)", async () => {
+    const outcome = await rolledBack(async (c) => {
+      await c.query("set local session_replication_role = replica");
+      const r = await insertRevision(c, FICTIF, "fictional_fixture", "2026-10", { value: "teka-lesson-rules/3" });
+      await c.query("set local session_replication_role = origin");
+      await c.query("select public.teka_editorial_technical_report($1::uuid)", [r.rows[0]!.id]);
+    });
+    expect(outcome).toBe("23514:package_revision_lesson_rules");
+    expect(await count("select count(*)::int as n from package_revision where manifest->>'lessonRules' = 'teka-lesson-rules/3'", [])).toBe(0);
+  });
+});
+
+/**
+ * Phase 3E A2: the LEGACY fixture path is preserved. The test-only seeder (tests/fixtures/learning,
+ * validateLesson default = rules/1, a manifest WITHOUT lessonRules) still writes its six fictional
+ * October lessons through the new guard, and a recomputed technical report keeps their historical
+ * rule (rules/1, legacy_default): old evidence is never relabelled as rules/2.
+ */
+describe("legacy fictional fixture manifests (the test-only seeder) keep teka-lesson-rules/1", () => {
+  const legacy = isolatedWorld("edsqllegacyrules", async (world) => {
+    w = world;
+    return seedFictionalLessons(world.t.fixtureUrl, { decision: null });
+  });
+
+  it("the seeded manifest has no lessonRules; its recomputed report states rules/1 from the legacy default and the frozen helper's (empty) issues", async () => {
+    const rev = legacy.s.packageRevisionId;
+    expect((await fx<{ k: boolean }>(w.t, "select manifest ? 'lessonRules' as k from package_revision where id = $1", [rev]))[0]!.k).toBe(false);
+    const r = (await fx<{ r: Record<string, unknown> }>(w.t, "select public.teka_editorial_technical_report($1::uuid) as r", [rev]))[0]!.r;
+    expect([r.lessonRules, r.lessonRulesSource, r.lessonIssues]).toEqual(["teka-lesson-rules/1", "legacy_default", []]);
+    expect(await fx<{ v: string }>(w.t, "select public.teka_editorial_manifest_rules(manifest) as v from package_revision where id = $1", [rev])).toEqual([{ v: "teka-lesson-rules/1" }]);
   });
 });
 

@@ -110,11 +110,18 @@ describe("authored migration 0016 (static review aids; NOT applied by this suite
     expect(code).toContain("NEW.not_before := GREATEST(NEW.not_before, now_ts);");
   });
 
-  it("appends exactly one journal entry after the frozen sixteen (then only the reviewed Phase 3D.2 entries)", () => {
+  it("appends exactly one journal entry after the frozen sixteen (then only the reviewed Phase 3D.2 and Phase 3E entries)", () => {
     const journal = JSON.parse(readFileSync(path.join(ROOT, "src/server/db/migrations/meta/_journal.json"), "utf8")) as { entries: { idx: number; tag: string }[] };
     expect(journal.entries[15]!.tag).toBe("0015_learning_reference_guards");
     expect(journal.entries[16]).toMatchObject({ idx: 16, tag: "0016_mail_outbox" });
-    // Phase 3D.2: nothing between 0016 and the two editorial migrations and their forward 0019, nothing after them.
-    expect(journal.entries.slice(17).map((e) => e.tag)).toEqual(["0017_editorial_workflow", "0018_editorial_roles_and_functions", "0019_editorial_withdraw_record_variable"]);
+    // Phase 3D.2: nothing between 0016 and the two editorial migrations and their forward 0019; Phase 3E E1: the
+    // reviewed forward 0020 (lesson rules v2, authored); Phase 3E A2: the forward 0021 (effective rules, authored), nothing after it.
+    expect(journal.entries.slice(17).map((e) => e.tag)).toEqual([
+      "0017_editorial_workflow",
+      "0018_editorial_roles_and_functions",
+      "0019_editorial_withdraw_record_variable",
+      "0020_editorial_lesson_rules_v2",
+      "0021_editorial_lesson_rules_effective",
+    ]);
   });
 });

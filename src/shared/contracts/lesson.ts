@@ -9,6 +9,17 @@
  * PS adult-guided time 10-15 min (rituals and story guidance included, inside the nominal
  * 45 min), GS 3-4 blocks with an optional Block 4 that REPLACES time, 1-2 observation
  * priorities, one embedded revisit per review id, and the fixture labelling (R9).
+ *
+ * Phase 3E E1: the rules are VERSIONED (`ValidateLessonOptions.rules`). The default stays the
+ * accepted, legacy `teka-lesson-rules/1` (historical controls and the test-only seeder);
+ * `teka-lesson-rules/2` (TK-PED-ADD-0001 v1, docs/phase3e/CONSOLIDATION_OBSERVATION_ADDENDUM.md)
+ * changes the observation-priority rule and is selected explicitly. Mirrored in SQL by the
+ * five-argument helper of migration 0020. Phase 3E A2: the editorial import selects rules/2
+ * explicitly (src/server/editorial/service.ts; SQL migration 0021). Both migrations authored,
+ * not applied. Root gate 03 (finding E-A-MULTIPLICITY, R92): rules/2 also ENFORCES the exact
+ * one-per-id multiplicity the accepted rules already require (no new requirement; rules/1 keeps
+ * its historical set comparison). The cross-field rules expect a document already parsed by
+ * `lessonContent` (shape and cardinality limits are the schema's job).
  */
 import { z } from "zod";
 
@@ -99,44 +110,115 @@ export type SlotTag = { kind: "focus" | "review" | "observe"; competencyId: stri
 
 const key = (k: string, id: string) => `${k}:${id}`;
 
-export type ValidateLessonOptions = {
-  /**
-   * Phase 3D.2, Root decision on finding D2-F1 (D2-CONSOLIDATION-CANONICAL-SCOPE): FICTIONAL
-   * fixture content in the strictly disposable editorial fixture mode ONLY. A review-only
-   * consolidation slot (19 of the 426 accepted matrix rows, 6 in 2026-09) may then observe one of
-   * its review ids. It never applies to canonical content, and it is off by default: the
-   * accepted §3 rule stays strict for real content. The actual policy of those slots is a
-   * pre-authoring gate of the separately authorised real monthly lessons; this is no owner
-   * decision and no pedagogical change. Mirrored in SQL (0018 teka_editorial_lesson_issues).
-   */
-  fixtureConsolidationFallback?: boolean;
-};
+/** The accepted rules (DAILY_LESSON_SPECIFICATION §3 as accepted): the historical default. */
+export const LESSON_RULES_LEGACY = "teka-lesson-rules/1" as const;
+/** TK-PED-ADD-0001 v1: consolidation-session observation priorities (Phase 3E E1). */
+export const LESSON_RULES_CONSOLIDATION = "teka-lesson-rules/2" as const;
+export type LessonRules = typeof LESSON_RULES_LEGACY | typeof LESSON_RULES_CONSOLIDATION;
+
+export type ValidateLessonOptions =
+  | {
+      /** Absent = `teka-lesson-rules/1` (the accepted rule; historical controls and the test-only seeder). */
+      rules?: typeof LESSON_RULES_LEGACY;
+      /**
+       * Phase 3D.2, Root decision on finding D2-F1 (D2-CONSOLIDATION-CANONICAL-SCOPE): FICTIONAL
+       * fixture content in the strictly disposable editorial fixture mode ONLY. A review-only
+       * consolidation slot (19 of the 426 accepted matrix rows, 6 in 2026-09) may then observe one of
+       * its review ids. It never applies to canonical content, and it is off by default: the
+       * accepted §3 rule stays strict for real content. The actual policy of those slots is a
+       * pre-authoring gate of the separately authorised real monthly lessons; this is no owner
+       * decision and no pedagogical change. Mirrored in SQL (0018 teka_editorial_lesson_issues).
+       * Legacy rules only: kept as the historical fixture control, never part of rules/2.
+       */
+      fixtureConsolidationFallback?: boolean;
+    }
+  | {
+      /**
+       * TK-PED-ADD-0001 v1. Only when the TRUSTED slot tags are non-empty and all `review`
+       * (a consolidation session: no focus and no observe id), the 1-2 DISTINCT observation
+       * priorities are chosen among that slot's review ids; every other slot keeps observe-or-focus
+       * eligibility. Same rule for every content origin (no fixture-only exception). Root gate 03:
+       * the one-per-id records (matrix links, readiness checks, embedded revisits, success-indicator
+       * groups) are also checked with their multiplicity, under the same issue codes; every other
+       * rule unchanged. Mirrored in SQL (0020 teka_editorial_lesson_issues(..., rules)).
+       */
+      rules: typeof LESSON_RULES_CONSOLIDATION;
+      fixtureConsolidationFallback?: never;
+    };
+
+/** A consolidation session: the trusted slot tags are non-empty and every one is a revisit. */
+export function isConsolidationSlot(slotTags: readonly SlotTag[]): boolean {
+  return slotTags.length > 0 && slotTags.every((t) => t.kind === "review");
+}
+
+/**
+ * `teka-lesson-rules/2` observation priorities: 1-2, distinct, each eligible from the TRUSTED slot
+ * tags (review ids on a consolidation slot; observe or focus ids on every other slot). Never
+ * derived from the content's own links (those must equal the tags anyway: matrix_links_not_exact).
+ */
+function consolidationRulesObservationIssues(content: LessonContent, slotTags: readonly SlotTag[]): string[] {
+  const out: string[] = [];
+  const ids = content.observation.map((o) => o.competencyId);
+  if (ids.length < 1 || ids.length > 2) out.push("observation_count");
+  if (new Set(ids).size !== ids.length) out.push("observation_duplicate");
+  const consolidation = isConsolidationSlot(slotTags);
+  const eligible = new Set(slotTags.filter((t) => (consolidation ? t.kind === "review" : t.kind !== "review")).map((t) => t.competencyId));
+  if (!ids.every((id) => eligible.has(id))) out.push("observation_not_planned");
+  return out;
+}
 
 /** Cross-field rules of DAILY_LESSON_SPECIFICATION (returns stable issue codes; [] = valid). */
 export function validateLesson(content: LessonContent, slotTags: readonly SlotTag[], opts: ValidateLessonOptions = {}): string[] {
+  const rules: string = opts.rules ?? LESSON_RULES_LEGACY;
+  if (rules !== LESSON_RULES_LEGACY && rules !== LESSON_RULES_CONSOLIDATION) throw new Error("validateLesson: unknown lesson rules version");
+  if (rules === LESSON_RULES_CONSOLIDATION && opts.fixtureConsolidationFallback !== undefined) {
+    throw new Error("validateLesson: the fixture consolidation fallback belongs to teka-lesson-rules/1 only");
+  }
   const issues: string[] = [];
   const acts = content.activities;
+  const same = (a: Set<string>, b: Set<string>) => a.size === b.size && [...a].every((x) => b.has(x));
+  // rules/2 (Root finding E-A-MULTIPLICITY, R92): the records the accepted rules already require
+  // EXACTLY one per id (matrix links, readiness checks, embedded revisits, success-indicator
+  // groups) are compared with their multiplicity, as sorted lists (order stays free). rules/1
+  // keeps the historical set comparison (a duplicate passes it). The served tags stay a set in
+  // both versions: one competency may be served by several activities.
+  const exact = rules === LESSON_RULES_CONSOLIDATION;
+  const sameMultiset = (a: readonly string[], b: readonly string[]) => {
+    const x = [...a].sort();
+    const y = [...b].sort();
+    return x.length === y.length && x.every((v, i) => v === y[i]);
+  };
+  const trusted = (kind: SlotTag["kind"]) => slotTags.filter((t) => t.kind === kind).map((t) => t.competencyId);
   // Matrix fidelity (§1 rule 2): the links are EXACTLY the slot's tags.
-  const tags = new Set(slotTags.map((t) => key(t.kind, t.competencyId)));
-  const linked = new Set([
+  const tagKeys = slotTags.map((t) => key(t.kind, t.competencyId));
+  const linkedKeys = [
     ...content.competencyLinks.focus.map((id) => key("focus", id)),
     ...content.competencyLinks.review.map((id) => key("review", id)),
     ...content.competencyLinks.observe.map((id) => key("observe", id)),
-  ]);
+  ];
   const served = new Set(acts.flatMap((a) => a.competencies.map((c) => key(c.tagKind, c.competencyId))));
-  const same = (a: Set<string>, b: Set<string>) => a.size === b.size && [...a].every((x) => b.has(x));
-  if (!same(tags, linked)) issues.push("matrix_links_not_exact");
-  if (!same(tags, served)) issues.push("matrix_tags_not_served_exactly");
+  if (!same(new Set(tagKeys), new Set(linkedKeys)) || (exact && !sameMultiset(tagKeys, linkedKeys))) issues.push("matrix_links_not_exact");
+  if (!same(new Set(tagKeys), served)) issues.push("matrix_tags_not_served_exactly");
   const readiness = slotTags.filter((t) => t.readinessCheck).map((t) => t.competencyId);
-  if (!same(new Set(readiness), new Set(content.competencyLinks.readinessChecks.map((r) => r.competencyId)))) issues.push("readiness_checks_not_exact");
-  if (!same(new Set(content.competencyLinks.review), new Set(content.embeddedRevision.map((r) => r.competencyId)))) issues.push("embedded_revision_not_one_per_review");
-  if (!same(new Set(content.competencyLinks.focus), new Set(content.successIndicators.map((s) => s.competencyId)))) issues.push("success_indicators_not_one_per_focus");
-  // §3 (accepted, strict): 1-2 observation priorities among the observe ids or a focus id. The
-  // fixture-only consolidation fallback: see ValidateLessonOptions.
-  const fallback =
-    opts.fixtureConsolidationFallback === true && content.contentOrigin === "fictional_fixture" && slotTags.length > 0 && slotTags.every((t) => t.kind === "review");
-  const observable = new Set(fallback ? content.competencyLinks.review : [...content.competencyLinks.observe, ...content.competencyLinks.focus]);
-  if (!content.observation.every((o) => observable.has(o.competencyId))) issues.push("observation_not_planned");
+  const readinessIds = content.competencyLinks.readinessChecks.map((r) => r.competencyId);
+  if (!same(new Set(readiness), new Set(readinessIds)) || (exact && !sameMultiset(readiness, readinessIds))) issues.push("readiness_checks_not_exact");
+  // The legacy set comparison reads the document's own review / focus links; the rules/2
+  // multiplicity check reads the TRUSTED review / focus tags (one record per trusted id).
+  const revisits = content.embeddedRevision.map((r) => r.competencyId);
+  if (!same(new Set(content.competencyLinks.review), new Set(revisits)) || (exact && !sameMultiset(trusted("review"), revisits))) issues.push("embedded_revision_not_one_per_review");
+  const indicatorGroups = content.successIndicators.map((s) => s.competencyId);
+  if (!same(new Set(content.competencyLinks.focus), new Set(indicatorGroups)) || (exact && !sameMultiset(trusted("focus"), indicatorGroups))) issues.push("success_indicators_not_one_per_focus");
+  if (rules === LESSON_RULES_CONSOLIDATION) {
+    // TK-PED-ADD-0001 v1 (rules/2): see ValidateLessonOptions.
+    issues.push(...consolidationRulesObservationIssues(content, slotTags));
+  } else {
+    // §3 (accepted, strict): 1-2 observation priorities among the observe ids or a focus id. The
+    // fixture-only consolidation fallback: see ValidateLessonOptions.
+    const fallback =
+      opts.fixtureConsolidationFallback === true && content.contentOrigin === "fictional_fixture" && slotTags.length > 0 && slotTags.every((t) => t.kind === "review");
+    const observable = new Set(fallback ? content.competencyLinks.review : [...content.competencyLinks.observe, ...content.competencyLinks.focus]);
+    if (!content.observation.every((o) => observable.has(o.competencyId))) issues.push("observation_not_planned");
+  }
   // Activities: 1..n in order, level shape.
   if (!acts.every((a, i) => a.index === i + 1)) issues.push("activity_order");
   const total = content.segments.reduce((s, x) => s + x.minutes, 0) + acts.reduce((s, a) => s + a.minutes, 0);

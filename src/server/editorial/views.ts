@@ -206,7 +206,13 @@ export type Gate = {
   actorRole: string;
   recordedAt: string;
 };
-export type TechnicalReport = {
+/** Phase 3E A2 (migration 0021): the lesson rules of the revision's own manifest; absent in reports stored before 0021. */
+export type LessonRulesStamp = {
+  lessonRules?: "teka-lesson-rules/1" | "teka-lesson-rules/2";
+  /** "manifest": stated by the immutable manifest; "legacy_default": a pre-0021 fictional manifest without the key. */
+  lessonRulesSource?: "manifest" | "legacy_default";
+};
+export type TechnicalReport = LessonRulesStamp & {
   expectedPerLevel: Partial<Record<Level, number>>;
   presentPerLevel: Partial<Record<Level, number>>;
   missing: string[];
@@ -276,7 +282,7 @@ export type DecisionRecord = {
 export type PublicationEvent = { kind: "published" | "withdrawn" | "restored"; level: Level; date: string; reason: string | null; actorRole: string; recordedAt: string; operationId: string };
 export type WorkflowEvent = { from: WorkflowState | null; to: WorkflowState; actorRole: string; note: string | null; recordedAt: string };
 export type Presentation = { presentationId: string; summary: PresentationSummary; summarySha256: string; presentedAt: string };
-export type PresentationSummary = {
+export type PresentationSummary = LessonRulesStamp & {
   packageId: string;
   revisionNo: number;
   month: string;

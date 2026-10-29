@@ -41,6 +41,22 @@
  *   ONLY the withdraw body (owner, ACL, definer, search_path and the other twelve definers
  *   unchanged), and an explicit-list then a whole-revision withdrawal, and explicit then whole
  *   restores, work on the upgraded database while the pinned session continues;
+ * - upgrade (Phase 3E E1, forward 0020 / teka-lesson-rules/2; AUTHORED, prepared for Root's SQL
+ *   gate): a database at 0019 holding a fictional editorial history -> a broken migration after
+ *   0020 leaves the exact 0019 state; 0020 alone applies, is a no-op on re-run, keeps every row and
+ *   the availability byte-identical, changes no existing function, and adds exactly the
+ *   five-argument invoker helper (EXECUTE for teka_editor only). The earlier 0017-0019 blocks
+ *   apply exactly their own journal prefix (folderWith(20)), so their meaning is unchanged;
+ * - upgrade (Phase 3E A2, forward 0021 / effective teka-lesson-rules/2; AUTHORED, prepared for
+ *   Root's SQL gate): a database at 0020 holding a fictional editorial history (an accepted
+ *   September and a ready October revision, manifests WITHOUT lessonRules) -> a broken migration
+ *   after 0021 leaves the exact 0020 state (functions and triggers included); 0021 alone applies,
+ *   is a no-op on re-run, keeps every row and the availability byte-identical, replaces exactly
+ *   the import, the presentation and the technical report (owner / ACL / definer flag / search_path
+ *   unchanged), adds exactly the manifest-rules helper, its guard function and ONE trigger; the
+ *   old revisions keep rules/1 (legacy_default) in a recomputed report and a new presentation,
+ *   and a new import states rules/2 in its manifest, report and presentation. The 0020 block above
+ *   applies exactly its own prefix (folderWith(21));
  * - clean apply and idempotent re-run are in database.test.ts.
  * The repository migrations are only read (copied to a temporary folder), never changed.
  */
@@ -56,7 +72,20 @@ import { listMyHouseholds } from "@/server/services/households";
 import { importCurriculum } from "../../scripts/curriculum/import-lib";
 import { MIGRATIONS_FOLDER, runMigrations } from "../../scripts/db/migrate-lib";
 import { backdateOpenEnrollment, seedFictionalLessons, setLearningClock } from "../fixtures/learning/seed";
-import { acceptedMonth, buildEditorialWorld, dropEditorialWorld, ed, editorialFingerprint, json, stepUp, type EdWorld, type Revision } from "./helpers/editorial";
+import {
+  acceptedMonth,
+  buildEditorialWorld,
+  dropEditorialWorld,
+  ed,
+  editorialFingerprint,
+  importMonth,
+  json,
+  makeReady,
+  present as presentRevision,
+  stepUp,
+  type EdWorld,
+  type Revision,
+} from "./helpers/editorial";
 import { api } from "./helpers/learning";
 import { fictional, inTx, rawAdult, rows, setContext, type Ids } from "./helpers/rls";
 import { createTestDb, type TestDb } from "./helpers/test-db";
@@ -100,7 +129,7 @@ afterAll(() => {
 });
 
 describe("the reviewed journal", () => {
-  it("keeps the Phase 3A and 3B entries unchanged and appends 0009 and 0010 (Phase 3C.1), 0011 and 0012 (Phase 3C.2), 0013-0015 (Phase 3C.3), 0016 (Phase 3D.1), then 0017, 0018 and the forward 0019 (Phase 3D.2)", () => {
+  it("keeps the Phase 3A and 3B entries unchanged and appends 0009 and 0010 (Phase 3C.1), 0011 and 0012 (Phase 3C.2), 0013-0015 (Phase 3C.3), 0016 (Phase 3D.1), then 0017, 0018 and the forward 0019 (Phase 3D.2), then the forwards 0020 (Phase 3E E1) and 0021 (Phase 3E A2)", () => {
     expect(journal.entries.map((e) => [e.idx, e.tag, e.when])).toEqual([
       [0, "0000_foundation_schema", 1792970591053],
       [1, "0001_security_invariants_and_grants", 1792970635058],
@@ -122,8 +151,10 @@ describe("the reviewed journal", () => {
       [17, "0017_editorial_workflow", journal.entries[17]!.when],
       [18, "0018_editorial_roles_and_functions", 1793187942766],
       [19, "0019_editorial_withdraw_record_variable", journal.entries[19]!.when],
+      [20, "0020_editorial_lesson_rules_v2", journal.entries[20]!.when],
+      [21, "0021_editorial_lesson_rules_effective", journal.entries[21]!.when],
     ]);
-    expect(ALL).toBe(20);
+    expect(ALL).toBe(22);
     for (let i = 1; i < ALL; i++) expect(journal.entries[i]!.when).toBeGreaterThan(journal.entries[i - 1]!.when);
   });
 });
@@ -597,8 +628,9 @@ describe("upgrade from a Phase 3D.1 database (0016) holding published 3C fixture
     const before = await fingerprint(tables);
     const availBefore = await availability();
     expect(availBefore.filter((x) => x.p).length).toBeGreaterThan(0);
-    expect(await runMigrations(t.migratorUrl)).toEqual({ applied: 3, total: ALL });
-    expect(await runMigrations(t.migratorUrl)).toEqual({ applied: 0, total: ALL });
+    // Exactly the Phase 3D.2 journal (0000-0019); the Phase 3E forward 0020 has its own upgrade block below.
+    expect(await runMigrations(t.migratorUrl, folderWith(20))).toEqual({ applied: 3, total: 20 });
+    expect(await runMigrations(t.migratorUrl, folderWith(20))).toEqual({ applied: 0, total: 20 });
     expect(await fingerprint(tables)).toEqual(before);
     // The narrow helper delta: with no visibility change and no withdrawal, exactly the 0012 answers.
     expect(await availability()).toEqual(availBefore);
@@ -710,7 +742,8 @@ describe("upgrade from a Phase 3D.2 database at the FROZEN 0018 holding a fictio
     const before = await state();
     const defs = await definers();
     expect(before.journal).toBe("19");
-    await expect(runMigrations(ew.t.migratorUrl, folderWith(ALL, BROKEN))).rejects.toThrow();
+    // Exactly 0019 then the broken statement (the Phase 3E forward 0020 has its own block below).
+    await expect(runMigrations(ew.t.migratorUrl, folderWith(20, BROKEN))).rejects.toThrow();
     expect(await state()).toEqual(before);
     expect(await definers()).toEqual(defs);
     expect((await q("select to_regclass('public.teka_should_not_exist') as x, has_schema_privilege('teka_editor', 'public', 'CREATE') as c"))[0]).toEqual({ x: null, c: false });
@@ -719,8 +752,9 @@ describe("upgrade from a Phase 3D.2 database at the FROZEN 0018 holding a fictio
   it("0019 alone applies, then is a no-op; every row and the availability are byte-identical; ONLY the withdraw body changes (l -> wl); owner, ACL, definer, search_path and the twelve other definers unchanged; explicit-list and whole-revision withdrawals and restores then work", async () => {
     const before = await state();
     const defs = await definers();
-    expect(await runMigrations(ew.t.migratorUrl)).toEqual({ applied: 1, total: ALL });
-    expect(await runMigrations(ew.t.migratorUrl)).toEqual({ applied: 0, total: ALL });
+    // Exactly 0019 (the Phase 3E forward 0020 has its own upgrade block below).
+    expect(await runMigrations(ew.t.migratorUrl, folderWith(20))).toEqual({ applied: 1, total: 20 });
+    expect(await runMigrations(ew.t.migratorUrl, folderWith(20))).toEqual({ applied: 0, total: 20 });
     expect(await state()).toEqual({ ...before, journal: "20" });
     const after = await definers();
     expect(after.map((x) => x.name)).toEqual(defs.map((x) => x.name));
@@ -768,6 +802,197 @@ describe("upgrade from a Phase 3D.2 database at the FROZEN 0018 holding a fictio
     ]);
     expect((await state()).availability).toBe(before.availability);
     expect((await api.event(ew.parentA, open.id, { kind: "activity_done", activityIndex: 3, actualDate: "2026-09-03" })).status).toBeLessThan(300);
+  });
+});
+
+describe("upgrade from a Phase 3D.2 database at 0019 holding a fictional editorial history (Phase 3E E1 forward 0020, teka-lesson-rules/2)", () => {
+  let ew: EdWorld;
+  const q = async <T extends pg.QueryResultRow>(statement: string, params: unknown[] = []) => (await ew.t.fixtureHandle().pool.query<T>(statement, params)).rows;
+  /** Every row of every public table (md5 per table), the journal length and the availability. */
+  const state = async () => {
+    const out: Record<string, string> = {};
+    for (const { t: name } of await q<{ t: string }>("select tablename as t from pg_tables where schemaname = 'public' order by 1")) {
+      if (!/^[a-z_]+$/.test(name)) throw new Error("unexpected table name");
+      out[name] = (await q<{ h: string }>(`select coalesce(md5(string_agg(x::text, '|' order by x::text)), '') as h from public.${name} x`))[0]!.h;
+    }
+    out["journal"] = String((await q<{ n: number }>("select count(*)::int as n from drizzle.__drizzle_migrations"))[0]!.n);
+    out["availability"] = JSON.stringify(
+      await q("select l.level || ':' || l.lesson_date::text as k, public.teka_lesson_revision_is_publishable(l.id) as p, public.teka_current_lesson(l.academic_year_id, l.level, l.lesson_date)::text as c from lesson_revision l order by 1"),
+    );
+    return out;
+  };
+  type Fn = { sig: string; d: string; acl: string | null; owner: string; sd: boolean; cfg: string | null; app: boolean; editor: boolean; pub: boolean };
+  /** Every public function (definition, ACL, owner, definer flag, config, effective EXECUTE). */
+  const functions = () =>
+    q<Fn>(
+      `select p.proname || '(' || pg_get_function_identity_arguments(p.oid) || ')' as sig, pg_get_functiondef(p.oid) as d, p.proacl::text as acl, pg_get_userbyid(p.proowner) as owner,
+              p.prosecdef as sd, p.proconfig::text as cfg, has_function_privilege('teka_app', p.oid, 'EXECUTE') as app,
+              has_function_privilege('teka_editor', p.oid, 'EXECUTE') as editor, has_function_privilege('public', p.oid, 'EXECUTE') as pub
+         from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.prokind = 'f' order by 1`,
+    );
+  const V2_SIG = "teka_editorial_lesson_issues(c jsonb, crev text, lvl text, d date, rules text)";
+
+  beforeAll(async () => {
+    ew = await buildEditorialWorld("upgrade3e1", { migrationsFolder: folderWith(20) });
+    expect((await q<{ n: number }>("select count(*)::int as n from drizzle.__drizzle_migrations"))[0]!.n).toBe(20);
+    // A real fictional history on 0019: September imported, reviewed, fixture-authorised and published.
+    await acceptedMonth(ew, "2026-09", { illustrate: true });
+    expect((await functions()).some((f) => f.sig === V2_SIG)).toBe(false);
+  }, 600_000);
+  afterAll(async () => {
+    await dropEditorialWorld(ew);
+  });
+
+  it("a broken migration after 0020 leaves the exact 0019 state: rows, availability, journal, every function definition / owner / ACL; no five-argument helper", async () => {
+    const before = await state();
+    const fns = await functions();
+    expect(before.journal).toBe("20");
+    await expect(runMigrations(ew.t.migratorUrl, folderWith(21, BROKEN))).rejects.toThrow();
+    expect(await state()).toEqual(before);
+    expect(await functions()).toEqual(fns);
+  });
+
+  it("0020 alone applies, then is a no-op; every row and the availability are byte-identical; every existing function is unchanged; exactly ONE new function: the five-argument invoker helper, EXECUTE for teka_editor only", async () => {
+    const before = await state();
+    const fns = await functions();
+    expect(await runMigrations(ew.t.migratorUrl, folderWith(21))).toEqual({ applied: 1, total: 21 });
+    expect(await runMigrations(ew.t.migratorUrl, folderWith(21))).toEqual({ applied: 0, total: 21 });
+    expect(await state()).toEqual({ ...before, journal: "21" });
+    const after = await functions();
+    expect(after.filter((f) => f.sig !== V2_SIG)).toEqual(fns);
+    const v2 = after.filter((f) => f.sig === V2_SIG);
+    expect(v2).toHaveLength(1);
+    const v1 = after.find((f) => f.sig === "teka_editorial_lesson_issues(c jsonb, crev text, lvl text, d date)")!;
+    expect({ sd: v2[0]!.sd, owner: v2[0]!.owner, cfg: v2[0]!.cfg, app: v2[0]!.app, editor: v2[0]!.editor, pub: v2[0]!.pub }).toEqual({ sd: false, owner: v1.owner, cfg: v1.cfg, app: false, editor: true, pub: false });
+    expect((await q<{ n: number }>("select count(*)::int as n from pg_proc where pg_get_userbyid(proowner) = 'teka_editor'"))[0]!.n).toBe(13);
+    expect((await q("select has_schema_privilege('teka_editor', 'public', 'CREATE') as c"))[0]).toEqual({ c: false });
+  });
+});
+
+describe("upgrade from a Phase 3E database at 0020 holding a fictional editorial history (Phase 3E A2 forward 0021, effective teka-lesson-rules/2)", () => {
+  let ew: EdWorld;
+  let sept: Revision;
+  let octLegacy: Revision;
+  const q = async <T extends pg.QueryResultRow>(statement: string, params: unknown[] = []) => (await ew.t.fixtureHandle().pool.query<T>(statement, params)).rows;
+  /** Every row of every public table (md5 per table), the journal length and the availability. */
+  const state = async () => {
+    const out: Record<string, string> = {};
+    for (const { t: name } of await q<{ t: string }>("select tablename as t from pg_tables where schemaname = 'public' order by 1")) {
+      if (!/^[a-z_]+$/.test(name)) throw new Error("unexpected table name");
+      out[name] = (await q<{ h: string }>(`select coalesce(md5(string_agg(x::text, '|' order by x::text)), '') as h from public.${name} x`))[0]!.h;
+    }
+    out["journal"] = String((await q<{ n: number }>("select count(*)::int as n from drizzle.__drizzle_migrations"))[0]!.n);
+    out["availability"] = JSON.stringify(
+      await q("select l.level || ':' || l.lesson_date::text as k, public.teka_lesson_revision_is_publishable(l.id) as p, public.teka_current_lesson(l.academic_year_id, l.level, l.lesson_date)::text as c from lesson_revision l order by 1"),
+    );
+    return out;
+  };
+  type Fn = { sig: string; d: string; acl: string | null; owner: string; sd: boolean; cfg: string | null; app: boolean; editor: boolean; pub: boolean };
+  /** Every public function (definition, ACL, owner, definer flag, config, effective EXECUTE). */
+  const functions = () =>
+    q<Fn>(
+      `select p.proname || '(' || pg_get_function_identity_arguments(p.oid) || ')' as sig, pg_get_functiondef(p.oid) as d, p.proacl::text as acl, pg_get_userbyid(p.proowner) as owner,
+              p.prosecdef as sd, p.proconfig::text as cfg, has_function_privilege('teka_app', p.oid, 'EXECUTE') as app,
+              has_function_privilege('teka_editor', p.oid, 'EXECUTE') as editor, has_function_privilege('public', p.oid, 'EXECUTE') as pub
+         from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.prokind = 'f' order by 1`,
+    );
+  /** Every user trigger of the public schema. */
+  const triggers = () =>
+    q<{ t: string; g: string; def: string }>(
+      "select c.relname as t, tg.tgname as g, pg_get_triggerdef(tg.oid) as def from pg_trigger tg join pg_class c on c.oid = tg.tgrelid join pg_namespace n on n.oid = c.relnamespace where n.nspname = 'public' and not tg.tgisinternal order by 1, 2",
+    );
+  const REPLACED = [
+    "teka_editorial_import_revision(p_package_id text, p_expected_latest integer, p_lessons jsonb, p_assets jsonb)",
+    "teka_editorial_present(p_rev uuid, p_sha text)",
+    "teka_editorial_technical_report(rev uuid)",
+  ];
+  const NEW_HELPER = "teka_editorial_manifest_rules(m jsonb)";
+  const NEW_GUARD = "teka_editorial_manifest_rules_guard()";
+  const technical = async (rev: string) =>
+    (await q<{ report: Record<string, unknown> }>("select report from editorial_qa_gate where package_revision_id = $1 and gate = 'technical' order by id", [rev])).map((x) => x.report);
+  const manifestHasRules = async (rev: string) => (await q<{ k: boolean }>("select manifest ? 'lessonRules' as k from package_revision where id = $1", [rev]))[0]!.k;
+
+  beforeAll(async () => {
+    ew = await buildEditorialWorld("upgrade3e2", { migrationsFolder: folderWith(21) });
+    expect((await q<{ n: number }>("select count(*)::int as n from drizzle.__drizzle_migrations"))[0]!.n).toBe(21);
+    // A real fictional history on 0020 (the 0018 import body, no policy in the manifest): September
+    // accepted and published, October imported and ready for the owner (not yet presented).
+    sept = await acceptedMonth(ew, "2026-09", { illustrate: true });
+    octLegacy = await importMonth(ew, "2026-10");
+    await makeReady(ew, octLegacy);
+    expect([await manifestHasRules(sept.revisionId), await manifestHasRules(octLegacy.revisionId)]).toEqual([false, false]);
+    expect((await functions()).some((f) => f.sig === NEW_HELPER || f.sig === NEW_GUARD)).toBe(false);
+  }, 600_000);
+  afterEach(() => vi.useRealTimers());
+  afterAll(async () => {
+    vi.useRealTimers();
+    await dropEditorialWorld(ew);
+  });
+
+  it("a broken migration after 0021 leaves the exact 0020 state: rows, availability, journal, every function definition / owner / ACL and every trigger; no schema CREATE kept", async () => {
+    const before = await state();
+    const fns = await functions();
+    const trg = await triggers();
+    expect(before.journal).toBe("21");
+    await expect(runMigrations(ew.t.migratorUrl, folderWith(22, BROKEN))).rejects.toThrow();
+    expect(await state()).toEqual(before);
+    expect(await functions()).toEqual(fns);
+    expect(await triggers()).toEqual(trg);
+    expect((await q("select to_regclass('public.teka_should_not_exist') as x, has_schema_privilege('teka_editor', 'public', 'CREATE') as c"))[0]).toEqual({ x: null, c: false });
+  });
+
+  it("0021 alone applies, then is a no-op; every row and the availability are byte-identical; exactly three bodies replaced (owner, ACL, definer flag, search_path unchanged), two invoker functions and one trigger added; 13 definers", async () => {
+    const before = await state();
+    const fns = await functions();
+    const trg = await triggers();
+    expect(await runMigrations(ew.t.migratorUrl, folderWith(22))).toEqual({ applied: 1, total: 22 });
+    expect(await runMigrations(ew.t.migratorUrl, folderWith(22))).toEqual({ applied: 0, total: 22 });
+    expect(await state()).toEqual({ ...before, journal: "22" });
+    const after = await functions();
+    expect(after.map((f) => f.sig).sort()).toEqual([...fns.map((f) => f.sig), NEW_HELPER, NEW_GUARD].sort());
+    for (const f of after.filter((x) => !REPLACED.includes(x.sig) && x.sig !== NEW_HELPER && x.sig !== NEW_GUARD)) expect(f).toEqual(fns.find((x) => x.sig === f.sig));
+    for (const sig of REPLACED) {
+      const [old, now] = [fns.find((x) => x.sig === sig)!, after.find((x) => x.sig === sig)!];
+      expect({ ...now, d: null }).toEqual({ ...old, d: null });
+      expect([sig, now.d === old.d, now.d.includes("public.teka_editorial_manifest_rules(") || now.d.includes("'teka-lesson-rules/2'")]).toEqual([sig, false, true]);
+    }
+    const v1 = after.find((f) => f.sig === "teka_editorial_lesson_issues(c jsonb, crev text, lvl text, d date)")!;
+    const helper = after.find((f) => f.sig === NEW_HELPER)!;
+    const guard = after.find((f) => f.sig === NEW_GUARD)!;
+    expect({ sd: helper.sd, owner: helper.owner, cfg: helper.cfg, app: helper.app, editor: helper.editor, pub: helper.pub }).toEqual({ sd: false, owner: v1.owner, cfg: v1.cfg, app: false, editor: true, pub: false });
+    expect({ sd: guard.sd, owner: guard.owner, app: guard.app, editor: guard.editor, pub: guard.pub }).toEqual({ sd: false, owner: v1.owner, app: false, editor: false, pub: false });
+    const trgAfter = await triggers();
+    const added = trgAfter.filter((x) => !trg.some((y) => y.t === x.t && y.g === x.g));
+    expect(trgAfter.filter((x) => added.indexOf(x) < 0)).toEqual(trg);
+    expect(added.map((x) => [x.t, x.g])).toEqual([["package_revision", "package_revision_lesson_rules_guard"]]);
+    expect(added[0]!.def).toMatch(/BEFORE INSERT ON public\.package_revision FOR EACH ROW EXECUTE FUNCTION (public\.)?teka_editorial_manifest_rules_guard\(\)$/);
+    expect((await q("select (select count(*)::int from pg_proc where pg_get_userbyid(proowner) = 'teka_editor') as n, has_schema_privilege('teka_editor', 'public', 'CREATE') as c"))[0]).toEqual({ n: 13, c: false });
+  });
+
+  it("history keeps its historical rule: stored manifests and reports untouched; a recomputation states rules/1 (legacy_default) and otherwise equals the stored report; a NEW presentation of the pre-0021 October revision states rules/1 (legacy_default)", async () => {
+    const [stored] = await technical(sept.revisionId);
+    expect(Object.keys(stored!)).not.toContain("lessonRules");
+    const recomputed = (await q<{ r: Record<string, unknown> }>("select public.teka_editorial_technical_report($1::uuid) as r", [sept.revisionId]))[0]!.r;
+    expect(recomputed).toEqual({ ...stored, lessonRules: "teka-lesson-rules/1", lessonRulesSource: "legacy_default" });
+    expect(await manifestHasRules(sept.revisionId)).toBe(false);
+    const pid = await presentRevision(ew, octLegacy);
+    const [p] = await q<{ s: Record<string, unknown> }>("select summary as s from editorial_presentation where id = $1", [pid]);
+    expect([p!.s.lessonRules, p!.s.lessonRulesSource, p!.s.manifestSha256]).toEqual(["teka-lesson-rules/1", "legacy_default", octLegacy.sha]);
+  });
+
+  it("after the upgrade a NEW import (real route) states teka-lesson-rules/2 in its manifest, its computed report and its presentation; September's availability is unchanged", async () => {
+    const before = JSON.parse((await state()).availability!) as { k: string }[];
+    const rev = await importMonth(ew, "2026-10", { variant: "a2", expected: octLegacy.revisionNo, create: false });
+    expect(await manifestHasRules(rev.revisionId)).toBe(true);
+    expect((await q<{ v: string }>("select manifest->>'lessonRules' as v from package_revision where id = $1", [rev.revisionId]))[0]!.v).toBe("teka-lesson-rules/2");
+    expect((await technical(rev.revisionId)).map((r) => [r.lessonRules, r.lessonRulesSource, r.pass])).toEqual([["teka-lesson-rules/2", "manifest", true]]);
+    await makeReady(ew, rev);
+    const pid = await presentRevision(ew, rev);
+    const [p] = await q<{ s: Record<string, unknown> }>("select summary as s from editorial_presentation where id = $1", [pid]);
+    expect([p!.s.lessonRules, p!.s.lessonRulesSource]).toEqual(["teka-lesson-rules/2", "manifest"]);
+    const after = JSON.parse((await state()).availability!) as { k: string }[];
+    const septOnly = (xs: { k: string }[]) => xs.filter((x) => x.k.includes(":2026-09-"));
+    expect(septOnly(after)).toEqual(septOnly(before));
   });
 });
 

@@ -26,11 +26,10 @@ import { json } from "../http/problem";
 import { recordAudit } from "../services/audit";
 import { findLiveRecord, fingerprint, storeRecordReplacingExpired, type Scope } from "../services/idempotency";
 import { checkAsset } from "./assets";
-import { editorialMode } from "./config";
 import { EditorialRefusal } from "./errors";
 import type { EditorialRoleName } from "../authz/policy";
 import { IMPORT_MAX_ASSET_BYTES, type ImportRevisionBody } from "@/shared/contracts/editorial";
-import { validateLesson, type SlotTag } from "@/shared/contracts/lesson";
+import { LESSON_RULES_CONSOLIDATION, validateLesson, type SlotTag } from "@/shared/contracts/lesson";
 import type { FieldError } from "@/shared/contracts/problem";
 
 export type EditorialCtx = { tx: ContextTx; actor: Actor; requestId: string; key: string | null };
@@ -133,13 +132,15 @@ async function lessonIssues(tx: ContextTx, packageId: string, body: ImportRevisi
     const r = await tx.execute<{ kind: SlotTag["kind"]; competency_id: string; readiness_check: boolean }>(
       sql`select kind, competency_id, readiness_check from lesson_slot_tag where curriculum_revision_id = ${rev} and level = ${l.level} and date = ${l.date}::date`,
     );
-    // The fixture-only consolidation fallback (Root's D2-F1 decision) exists only in the
-    // disposable fixture mode and only for fictional lessons (validateLesson checks the origin);
-    // SQL applies the same rule only on fictional content in a disposable database.
+    // Phase 3E A2: every NEW editorial import is validated with teka-lesson-rules/2, selected
+    // HERE and nowhere else (no request body, caller or mode chooses it); SQL (0021) applies the
+    // same version, stamps it in the immutable manifest and computes the technical report with it.
+    // The rules/1 fixture fallback of Phase 3D stays in lesson.ts only for historical controls
+    // and the test-only seeder.
     const issues = validateLesson(
       l,
       r.rows.map((x) => ({ kind: x.kind, competencyId: x.competency_id, readinessCheck: x.readiness_check })),
-      { fixtureConsolidationFallback: editorialMode() === "fixture" },
+      { rules: LESSON_RULES_CONSOLIDATION },
     );
     for (const issue of issues) errors.push({ field: `lessons.${i}`, code: issue });
   }
