@@ -1,0 +1,270 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-29T04:42:34.214377+00:00",
+  "source_extended_sha256": "058b18f5d6c40b7c3883fdabd96a2d30cc40dfbd236159573a6c262b1d2b33c8",
+  "all_original_snapshot_inputs_unchanged": true,
+  "scope": "Independent fresh npm registry metadata audit; no install, update, application change, credentials or Resend call. Moderate production-tree findings remain open R28; not dev-only and not zero production findings.",
+  "results": {
+    "full": {
+      "exit": 1,
+      "counts": {
+        "info": 0,
+        "low": 0,
+        "moderate": 4,
+        "high": 0,
+        "critical": 0,
+        "total": 4
+      },
+      "findings": [
+        {
+          "name": "@esbuild-kit/core-utils",
+          "severity": "moderate",
+          "is_direct": false,
+          "via": [
+            "esbuild"
+          ],
+          "range": "*",
+          "nodes": [
+            "node_modules/@esbuild-kit/core-utils"
+          ],
+          "fix_available": {
+            "name": "drizzle-kit",
+            "version": "0.18.1",
+            "isSemVerMajor": true
+          }
+        },
+        {
+          "name": "@esbuild-kit/esm-loader",
+          "severity": "moderate",
+          "is_direct": false,
+          "via": [
+            "@esbuild-kit/core-utils"
+          ],
+          "range": "*",
+          "nodes": [
+            "node_modules/@esbuild-kit/esm-loader"
+          ],
+          "fix_available": {
+            "name": "drizzle-kit",
+            "version": "0.18.1",
+            "isSemVerMajor": true
+          }
+        },
+        {
+          "name": "drizzle-kit",
+          "severity": "moderate",
+          "is_direct": true,
+          "via": [
+            "@esbuild-kit/esm-loader"
+          ],
+          "range": "0.19.0 - 1.0.0-beta.1-fd8bfcc",
+          "nodes": [
+            "node_modules/drizzle-kit"
+          ],
+          "fix_available": {
+            "name": "drizzle-kit",
+            "version": "0.18.1",
+            "isSemVerMajor": true
+          }
+        },
+        {
+          "name": "esbuild",
+          "severity": "moderate",
+          "is_direct": false,
+          "via": [
+            {
+              "name": "esbuild",
+              "title": "esbuild enables any website to send any requests to the development server and read the response",
+              "url": "https://github.com/advisories/GHSA-67mh-4wv8-2f99",
+              "range": "<=0.24.2"
+            }
+          ],
+          "range": "<=0.24.2",
+          "nodes": [
+            "node_modules/@esbuild-kit/core-utils/node_modules/esbuild"
+          ],
+          "fix_available": {
+            "name": "drizzle-kit",
+            "version": "0.18.1",
+            "isSemVerMajor": true
+          }
+        }
+      ],
+      "private_json": "root-audit-full-fresh01.private.json"
+    },
+    "omit-dev": {
+      "exit": 1,
+      "counts": {
+        "info": 0,
+        "low": 0,
+        "moderate": 4,
+        "high": 0,
+        "critical": 0,
+        "total": 4
+      },
+      "findings": [
+        {
+          "name": "@esbuild-kit/core-utils",
+          "severity": "moderate",
+          "is_direct": false,
+          "via": [
+            "esbuild"
+          ],
+          "range": "*",
+          "nodes": [
+            "node_modules/@esbuild-kit/core-utils"
+          ],
+          "fix_available": {
+            "name": "drizzle-kit",
+            "version": "0.18.1",
+            "isSemVerMajor": true
+          }
+        },
+        {
+          "name": "@esbuild-kit/esm-loader",
+          "severity": "moderate",
+          "is_direct": false,
+          "via": [
+            "@esbuild-kit/core-utils"
+          ],
+          "range": "*",
+          "nodes": [
+            "node_modules/@esbuild-kit/esm-loader"
+          ],
+          "fix_available": {
+            "name": "drizzle-kit",
+            "version": "0.18.1",
+            "isSemVerMajor": true
+          }
+        },
+        {
+          "name": "drizzle-kit",
+          "severity": "moderate",
+          "is_direct": true,
+          "via": [
+            "@esbuild-kit/esm-loader"
+          ],
+          "range": "0.19.0 - 1.0.0-beta.1-fd8bfcc",
+          "nodes": [
+            "node_modules/drizzle-kit"
+          ],
+          "fix_available": {
+            "name": "drizzle-kit",
+            "version": "0.18.1",
+            "isSemVerMajor": true
+          }
+        },
+        {
+          "name": "esbuild",
+          "severity": "moderate",
+          "is_direct": false,
+          "via": [
+            {
+              "name": "esbuild",
+              "title": "esbuild enables any website to send any requests to the development server and read the response",
+              "url": "https://github.com/advisories/GHSA-67mh-4wv8-2f99",
+              "range": "<=0.24.2"
+            }
+          ],
+          "range": "<=0.24.2",
+          "nodes": [
+            "node_modules/@esbuild-kit/core-utils/node_modules/esbuild"
+          ],
+          "fix_available": {
+            "name": "drizzle-kit",
+            "version": "0.18.1",
+            "isSemVerMajor": true
+          }
+        }
+      ],
+      "private_json": "root-audit-omit-dev-fresh01.private.json"
+    },
+    "omit-dev-high": {
+      "exit": 0,
+      "counts": {
+        "info": 0,
+        "low": 0,
+        "moderate": 4,
+        "high": 0,
+        "critical": 0,
+        "total": 4
+      },
+      "findings": [
+        {
+          "name": "@esbuild-kit/core-utils",
+          "severity": "moderate",
+          "is_direct": false,
+          "via": [
+            "esbuild"
+          ],
+          "range": "*",
+          "nodes": [
+            "node_modules/@esbuild-kit/core-utils"
+          ],
+          "fix_available": {
+            "name": "drizzle-kit",
+            "version": "0.18.1",
+            "isSemVerMajor": true
+          }
+        },
+        {
+          "name": "@esbuild-kit/esm-loader",
+          "severity": "moderate",
+          "is_direct": false,
+          "via": [
+            "@esbuild-kit/core-utils"
+          ],
+          "range": "*",
+          "nodes": [
+            "node_modules/@esbuild-kit/esm-loader"
+          ],
+          "fix_available": {
+            "name": "drizzle-kit",
+            "version": "0.18.1",
+            "isSemVerMajor": true
+          }
+        },
+        {
+          "name": "drizzle-kit",
+          "severity": "moderate",
+          "is_direct": true,
+          "via": [
+            "@esbuild-kit/esm-loader"
+          ],
+          "range": "0.19.0 - 1.0.0-beta.1-fd8bfcc",
+          "nodes": [
+            "node_modules/drizzle-kit"
+          ],
+          "fix_available": {
+            "name": "drizzle-kit",
+            "version": "0.18.1",
+            "isSemVerMajor": true
+          }
+        },
+        {
+          "name": "esbuild",
+          "severity": "moderate",
+          "is_direct": false,
+          "via": [
+            {
+              "name": "esbuild",
+              "title": "esbuild enables any website to send any requests to the development server and read the response",
+              "url": "https://github.com/advisories/GHSA-67mh-4wv8-2f99",
+              "range": "<=0.24.2"
+            }
+          ],
+          "range": "<=0.24.2",
+          "nodes": [
+            "node_modules/@esbuild-kit/core-utils/node_modules/esbuild"
+          ],
+          "fix_available": {
+            "name": "drizzle-kit",
+            "version": "0.18.1",
+            "isSemVerMajor": true
+          }
+        }
+      ],
+      "private_json": "root-audit-omit-dev-high-fresh01.private.json"
+    }
+  }
+}

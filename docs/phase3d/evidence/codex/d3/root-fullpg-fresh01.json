@@ -1,0 +1,25 @@
+{
+  "reviewer": "Codex",
+  "started": "2026-10-29T04:31:17.343484+00:00",
+  "source_extended_sha256": "058b18f5d6c40b7c3883fdabd96a2d30cc40dfbd236159573a6c262b1d2b33c8",
+  "source_standard_sha256": "75c2a7d32f5f583b33af35ed4d23f99cf2b1bd87fb643d8b59ba01c193ae2191",
+  "all_original_snapshot_inputs": 1089,
+  "scope": "fullpg",
+  "checks": {
+    "fullpg": {
+      "exit": 0,
+      "log": "root-fullpg-fresh01-fullpg.private.log",
+      "summaries": [
+        "\n Test Files  35 passed (35)",
+        "      Tests  641 passed (641)",
+        "   Duration  392.13s (tests 96%, import 4%)"
+      ],
+      "redaction": [
+        "output redaction: 8481 registered value(s); artifact scan: 0 hit(s)"
+      ]
+    }
+  },
+  "all_original_snapshot_inputs_unchanged": true,
+  "finished": "2026-10-29T04:37:51.765146+00:00",
+  "status": "PASS_INDEPENDENT_FULLPG"
+}

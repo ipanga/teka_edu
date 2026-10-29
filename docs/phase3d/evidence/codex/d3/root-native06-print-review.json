@@ -1,0 +1,236 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-29T04:56:39.635530+00:00",
+  "status": "PASS_INDEPENDENT_FRESH_A4_REVIEW",
+  "scope": "Read-only independent Poppler rendering and direct visual inspection of ALL eight actual fresh Native PDF pages, backed by image/spacing/margin-ink checks. Not a complete D3 or owner acceptance gate.",
+  "source_pdf_sha256": "a536bd641b15d0c9475b8468eba1dc2f42b800f31b8c48a7ae85f57986f1cc5c",
+  "source_pdf": "/Users/Apple/.codex/visualizations/2026/10/25/01a17294-eabb-7aa3-bbb7-7ff6c610b598/teka-phase3d-audit-20261029/native06-src/docs/phase3b/evidence/local/editorial-lesson-PS-2026-09-03-A4.pdf",
+  "source_extended_sha256": "058b18f5d6c40b7c3883fdabd96a2d30cc40dfbd236159573a6c262b1d2b33c8",
+  "all_eight_pages_visually_inspected": true,
+  "full_content_safety_observation_traceability_provenance_visible": true,
+  "all_four_illustrations_uncropped": true,
+  "no_child_action_competency_overlap": true,
+  "four_action_heading_gaps": [
+    {
+      "page": 4,
+      "gap_points": 15.75
+    },
+    {
+      "page": 5,
+      "gap_points": 16.5
+    },
+    {
+      "page": 6,
+      "gap_points": 15.75
+    },
+    {
+      "page": 6,
+      "gap_points": 16.5
+    }
+  ],
+  "all_page_header_and_footer_visible_ink": true,
+  "pages": [
+    {
+      "page": 1,
+      "width_points": 594.95996,
+      "height_points": 841.91998,
+      "header": {
+        "dark_pixels": 815,
+        "pdf_bounds": [
+          214.42967856542967,
+          19.07708426523584,
+          381.06679337832674,
+          27.57458383617336
+        ]
+      },
+      "footer_label": {
+        "dark_pixels": 1229,
+        "pdf_bounds": [
+          107.91796425341796,
+          813.331020836206,
+          487.56150083493657,
+          820.831020523706
+        ]
+      },
+      "image_occurrences": 0,
+      "rendered_png_sha256": "8b00efa5774088a7b06417ccb66381cc37930bdf422a5b6a346aea5c149ba727"
+    },
+    {
+      "page": 2,
+      "width_points": 594.95996,
+      "height_points": 841.91998,
+      "header": {
+        "dark_pixels": 815,
+        "pdf_bounds": [
+          214.42967856542967,
+          19.07708426523584,
+          381.06679337832674,
+          27.57458383617336
+        ]
+      },
+      "footer_label": {
+        "dark_pixels": 1229,
+        "pdf_bounds": [
+          107.91796425341796,
+          813.331020836206,
+          487.56150083493657,
+          820.831020523706
+        ]
+      },
+      "image_occurrences": 0,
+      "rendered_png_sha256": "561f0b56f05b21ec98bb031966bfef29bd8a89e6982f2e3919cdbbe6529a9acf"
+    },
+    {
+      "page": 3,
+      "width_points": 594.95996,
+      "height_points": 841.91998,
+      "header": {
+        "dark_pixels": 815,
+        "pdf_bounds": [
+          214.42967856542967,
+          19.07708426523584,
+          381.06679337832674,
+          27.57458383617336
+        ]
+      },
+      "footer_label": {
+        "dark_pixels": 1229,
+        "pdf_bounds": [
+          107.91796425341796,
+          813.331020836206,
+          487.56150083493657,
+          820.831020523706
+        ]
+      },
+      "image_occurrences": 2,
+      "rendered_png_sha256": "15f861ce896a687e496b73aa64fcdb213c0f0dea7e52e636fd88ae000005029c"
+    },
+    {
+      "page": 4,
+      "width_points": 594.95996,
+      "height_points": 841.91998,
+      "header": {
+        "dark_pixels": 815,
+        "pdf_bounds": [
+          214.42967856542967,
+          19.07708426523584,
+          381.06679337832674,
+          27.57458383617336
+        ]
+      },
+      "footer_label": {
+        "dark_pixels": 1229,
+        "pdf_bounds": [
+          107.91796425341796,
+          813.331020836206,
+          487.56150083493657,
+          820.831020523706
+        ]
+      },
+      "image_occurrences": 0,
+      "rendered_png_sha256": "6dcfd8faf9245e4b76199ee6f68cbb962fb74074ef9884ae7ab73a67fe278f2f"
+    },
+    {
+      "page": 5,
+      "width_points": 594.95996,
+      "height_points": 841.91998,
+      "header": {
+        "dark_pixels": 815,
+        "pdf_bounds": [
+          214.42967856542967,
+          19.07708426523584,
+          381.06679337832674,
+          27.57458383617336
+        ]
+      },
+      "footer_label": {
+        "dark_pixels": 1229,
+        "pdf_bounds": [
+          107.91796425341796,
+          813.331020836206,
+          487.56150083493657,
+          820.831020523706
+        ]
+      },
+      "image_occurrences": 2,
+      "rendered_png_sha256": "9bd5cbea44c9b95f3d630c65e6cb089fb0848c612a9e24113cc51fd0c6fd16b5"
+    },
+    {
+      "page": 6,
+      "width_points": 594.95996,
+      "height_points": 841.91998,
+      "header": {
+        "dark_pixels": 815,
+        "pdf_bounds": [
+          214.42967856542967,
+          19.07708426523584,
+          381.06679337832674,
+          27.57458383617336
+        ]
+      },
+      "footer_label": {
+        "dark_pixels": 1229,
+        "pdf_bounds": [
+          107.91796425341796,
+          813.331020836206,
+          487.56150083493657,
+          820.831020523706
+        ]
+      },
+      "image_occurrences": 0,
+      "rendered_png_sha256": "e10100f3376e052e52d2213154e9546433b1f545f3c529b193bc43b23df1de21"
+    },
+    {
+      "page": 7,
+      "width_points": 594.95996,
+      "height_points": 841.91998,
+      "header": {
+        "dark_pixels": 815,
+        "pdf_bounds": [
+          214.42967856542967,
+          19.07708426523584,
+          381.06679337832674,
+          27.57458383617336
+        ]
+      },
+      "footer_label": {
+        "dark_pixels": 1229,
+        "pdf_bounds": [
+          107.91796425341796,
+          813.331020836206,
+          487.56150083493657,
+          820.831020523706
+        ]
+      },
+      "image_occurrences": 0,
+      "rendered_png_sha256": "29362c36131384bedd390a2b5d06b449f1df178a30e94a7e47b2931d01436c83"
+    },
+    {
+      "page": 8,
+      "width_points": 594.95996,
+      "height_points": 841.91998,
+      "header": {
+        "dark_pixels": 815,
+        "pdf_bounds": [
+          214.42967856542967,
+          19.07708426523584,
+          381.06679337832674,
+          27.57458383617336
+        ]
+      },
+      "footer_label": {
+        "dark_pixels": 1229,
+        "pdf_bounds": [
+          107.91796425341796,
+          813.331020836206,
+          487.56150083493657,
+          820.831020523706
+        ]
+      },
+      "image_occurrences": 0,
+      "rendered_png_sha256": "542e34ee7a2a1bf20b701ad0e550394a27ac8a44111729a6a1dc9e7a34847556"
+    }
+  ],
+  "historical_review_correction": "The old missing-label concern was a Root interpretation error, withdrawn after pixel evidence. It is not re-raised. The actual spacing issue is fixed. Old temporary PDF/receipts disappeared; this is new independent evidence.",
+  "layout_limit": "Whole cards can leave white space; full content spans eight A4 pages. Chromium print was tested; broader physical printer/browser/AT checks remain separate."
+}

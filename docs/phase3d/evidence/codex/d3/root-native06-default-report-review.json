@@ -1,0 +1,142 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-29T04:48:44.116092+00:00",
+  "scope": "Independent inspection of actual Native browser report, not relabelled as Root browser execution.",
+  "kind": "default",
+  "stats": {
+    "startTime": "2026-10-29T04:33:09.090Z",
+    "duration": 859192.237,
+    "expected": 80,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "report_sha256": "74cddf94a465fb1ae5173c35e328767264d524a1554d96db756dff5b696ff85e",
+  "all_report_environment_values_redacted": true,
+  "report_environment_fields": 11,
+  "privacy_summary_root_keys": [
+    "gate",
+    "scope",
+    "pass",
+    "checks",
+    "runs",
+    "live",
+    "learning",
+    "liveSpecs",
+    "sourceLiterals"
+  ],
+  "a11y_schemas_for_followup_review": [
+    {
+      "file": "invitations-a11y-results.json",
+      "type": "list",
+      "count": 60,
+      "first_keys": [
+        "name",
+        "viewport",
+        "overflow",
+        "h1",
+        "main",
+        "lang",
+        "unnamedControls",
+        "smallTargets",
+        "imagesWithoutAlt",
+        "axeViolations",
+        "screenshot"
+      ]
+    },
+    {
+      "file": "visual-a11y-results.json",
+      "type": "list",
+      "count": 40,
+      "first_keys": [
+        "name",
+        "viewport",
+        "overflow",
+        "h1",
+        "main",
+        "lang",
+        "unnamedControls",
+        "smallTargets",
+        "imagesWithoutAlt",
+        "axeViolations",
+        "screenshot"
+      ]
+    },
+    {
+      "file": "account-a11y-results.json",
+      "type": "list",
+      "count": 64,
+      "first_keys": [
+        "name",
+        "viewport",
+        "overflow",
+        "h1",
+        "main",
+        "lang",
+        "unnamedControls",
+        "smallTargets",
+        "imagesWithoutAlt",
+        "axeViolations",
+        "screenshot"
+      ]
+    },
+    {
+      "file": "mfa-live-a11y-results.json",
+      "type": "list",
+      "count": 12,
+      "first_keys": [
+        "name",
+        "viewport",
+        "overflow",
+        "h1",
+        "main",
+        "lang",
+        "unnamedControls",
+        "smallTargets",
+        "imagesWithoutAlt",
+        "secretFit",
+        "axeViolations",
+        "screenshot"
+      ]
+    },
+    {
+      "file": "learning-a11y-results.json",
+      "type": "list",
+      "count": 32,
+      "first_keys": [
+        "name",
+        "viewport",
+        "overflow",
+        "h1",
+        "main",
+        "lang",
+        "unnamedControls",
+        "smallTargets",
+        "imagesWithoutAlt",
+        "secretFit",
+        "axeViolations",
+        "screenshot"
+      ]
+    },
+    {
+      "file": "children-a11y-results.json",
+      "type": "list",
+      "count": 40,
+      "first_keys": [
+        "name",
+        "viewport",
+        "overflow",
+        "h1",
+        "main",
+        "lang",
+        "unnamedControls",
+        "smallTargets",
+        "imagesWithoutAlt",
+        "axeViolations",
+        "screenshot"
+      ]
+    }
+  ],
+  "source_binding": "source-resume06.json",
+  "final_phase_gate": false
+}

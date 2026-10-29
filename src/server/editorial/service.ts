@@ -411,9 +411,11 @@ export async function editorialMedia(tx: ContextTx, sha: string): Promise<MediaB
 /**
  * Household read (Root refinement): a known SHA-256 alone is never enough. The media must be an
  * illustration of (a) a lesson CURRENTLY available (effective publication) for the child's open
- * enrollment level and year, or (b) the pinned revision of one of THIS child's sessions, which the
- * request's adult can read (row-level security on learning_session). The caller has already
- * authorised child:read on current facts.
+ * enrollment level and year, (b) the pinned revision of one of THIS child's sessions, or (c,
+ * Phase 3D.3) the pinned SOURCE revision of a catch-up block recorded in one of THIS child's
+ * sessions (the session page renders that historical activity guide); sessions and events are
+ * read under row-level security as the request's adult. The caller has already authorised
+ * child:read on current facts.
  */
 export async function householdMedia(tx: ContextTx, childId: string, sha: string): Promise<MediaBytes | null> {
   const ill = sql`exists (select 1 from jsonb_array_elements(coalesce(l.content->'illustrations', '[]'::jsonb)) i where i->>'mediaSha256' = ${sha})`;
@@ -424,6 +426,9 @@ export async function householdMedia(tx: ContextTx, childId: string, sha: string
                      join lesson_revision l on l.id = p.lesson_revision_id
                     where e.child_id = ${childId}::uuid and e.closed_at is null and public.teka_lesson_revision_is_publishable(l.id) and ${ill})
         or exists (select 1 from learning_session s join lesson_revision l on l.id = s.planned_lesson_revision_id
+                    where s.child_id = ${childId}::uuid and ${ill})
+        or exists (select 1 from learning_session s join activity_event ev on ev.session_id = s.id
+                     join lesson_revision l on l.id = ev.source_lesson_revision_id
                     where s.child_id = ${childId}::uuid and ${ill})`);
   return r.rows[0] ? mediaRow(tx, sha) : null;
 }

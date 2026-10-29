@@ -1,0 +1,31 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-29T04:54:31.656930+00:00",
+  "scope": "Independent inspection of actual Native a11y/structure/privacy files, not Root browser execution.",
+  "kind": "editorial",
+  "rows": 32,
+  "widths": [
+    360,
+    390,
+    768,
+    1440
+  ],
+  "all_structure_layout_alt_and_axe_checks_pass": true,
+  "all_no_media_secret_fit_checks_pass": true,
+  "zero_axe_violations": true,
+  "privacy_gate_pass": true,
+  "privacy_check_count": 48,
+  "privacy_summary_sha256": "31cf96e1ec44b74a9483c2f162fb593b1e81613538e46284a8c4f320e26a4224",
+  "files": [
+    {
+      "name": "editorial-a11y-results.json",
+      "rows": 24,
+      "sha256": "ad354d5479cc2ab897d5bb298b076fbbd41e8ff066161c7730a011bc7d834a9d"
+    },
+    {
+      "name": "editorial-family-a11y-results.json",
+      "rows": 8,
+      "sha256": "d233b65df4f88c1be0faa941965883d80d7a86a9f8a374ad1d56b3244c2c2e24"
+    }
+  ]
+}

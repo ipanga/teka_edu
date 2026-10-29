@@ -1,0 +1,480 @@
+{
+  "scope": "Phase 3D D3 curated evidence copies (Root local D3 gate PASS WITH BLOCKERS only; not Phase 3D completion, owner acceptance, production approval or a CI result)",
+  "reviewer": "Codex (Root): authored the Root receipts / captures and approved exactly these 45 rows in curation-selection-03-approved.json under root-d3-curation-stage-gate-10.json",
+  "copier": "Claude Code CLI (Native task 10): byte-for-byte copies of the approved originals; no file edited, re-encoded or transformed; size and SHA-256 verified before and after copy",
+  "gate": {
+    "file": "root-d3-curation-stage-gate-10.json",
+    "sha256": "99330ee39e8db02e3c1d4f01b4d4ad8d61f595049a2bc74bfa6c6077072fcd93"
+  },
+  "selection": {
+    "file": "curation-selection-03-approved.json",
+    "sha256": "3c3cfb0c4056d674b89aac21b0afe0ca70a4bd3dc0fe364e678e125b436f9c76",
+    "status": "APPROVED_EXACT_BYTE_COPIES_AFTER_BOUNDED_PRIVATE_MATERIAL_SCAN"
+  },
+  "baseline_head": "bf3fc83a2efb040255669f0bf114c60db4742071",
+  "head_note": "HEAD before the D3 source commit; the D3 source itself is uncommitted when these copies were made",
+  "source_standard_count": 459,
+  "source_standard_sha256": "4bf771dbe349898f99b1a06ce84c50ef759485492f95ebb9bf3c3682defb3736",
+  "source_extended_count": 460,
+  "source_extended_sha256": "5c6879586a6d791107d64d827d9b70c2e5e6e46ad443a49784226207ab271c7e",
+  "source_private_root": "Root's private audit folder teka-phase3d-audit-20261029/ (outside the repository); paths below are relative to its parent",
+  "provenance": "Exact originals, mixed dated baseline and corrected-source execution explicitly distinguished; no raw CLI logs/events or private-family/MFA/password/recovery media. Copy bytes only. D1/D2 directories/manifests immutable. No source or final-head CI claimed yet.",
+  "dated_mixture": "Rows mix dated baseline evidence (source standard 75c2a7d3… / extended 058b18f5…) and corrected-source evidence (4bf771db… / 5c687958…); see README.md. Native (Claude) outputs are labelled as such and are never Root execution",
+  "renamed_targets": "native08-results/native08-result.json -> native08-selftests-result.json; native06-src/docs/phase3b/evidence/local/editorial-lesson-PS-2026-09-03-A4.pdf -> editorial-lesson-PS-2026-09-03-A4.pdf (basename kept); source-post-runtime09.json -> root-final-source-before-curation.json",
+  "pre_correction_capture": "root-ui-owner-published.jpg is PRE-correction (generic « Visibilité ») and kept as dated proof of finding 12",
+  "excluded": "Raw CLI logs / events, passwords, cookies, MFA secrets / codes, recovery material, account-creation media, Mailpit bodies, env files and raw CI artifacts are not copied",
+  "manifest_self_hash": "Not listed; this manifest hashes neither itself nor README.md",
+  "copy_count": 45,
+  "copies": [
+    {
+      "source_private_relative": "teka-phase3d-audit-20261029/root-offline-fresh01.json",
+      "destination": "docs/phase3d/evidence/codex/d3/root-offline-fresh01.json",
+      "sha256": "5ed12210e65beef827d29bd2a5453aa17b835f01ebdec19e61578fb7fa9633ff",
+      "bytes": 1345,
+      "byte_equal_to_original": true,
+      "target_renamed_from_source_basename": false,
+      "declared_author_field": "Codex",
+      "provenance_class": "Root (Codex) receipt or review, unmodified JSON bytes"
+    },
+    {
+      "source_private_relative": "teka-phase3d-audit-20261029/root-fullpg-fresh01.json",
+      "destination": "docs/phase3d/evidence/codex/d3/root-fullpg-fresh01.json",
+      "sha256": "3cb874e1a123be7a690cabcd882610adfe5f2188e2d3f8fed8a4878edf116690",
+      "bytes": 853,
+      "byte_equal_to_original": true,
+      "target_renamed_from_source_basename": false,
+      "declared_author_field": "Codex",
+      "provenance_class": "Root (Codex) receipt or review, unmodified JSON bytes"
+    },
+    {
+      "source_private_relative": "teka-phase3d-audit-20261029/root-client-fresh02.json",
+      "destination": "docs/phase3d/evidence/codex/d3/root-client-fresh02.json",
+      "sha256": "2a6e9808b7675a9cde3c8bb0f33cc31260f0062e3631eb18be843cd5acf32e1d",
+      "bytes": 901,
+      "byte_equal_to_original": true,
+      "target_renamed_from_source_basename": false,
+      "declared_author_field": "Codex",
+      "provenance_class": "Root (Codex) receipt or review, unmodified JSON bytes"
+    },
+    {
+      "source_private_relative": "teka-phase3d-audit-20261029/root-actor-pg-fresh01.json",
+      "destination": "docs/phase3d/evidence/codex/d3/root-actor-pg-fresh01.json",
+      "sha256": "83fda4ab158670a82d0754b421a4ea4b78ce81693707e56880be81ab2ab1a227",
+      "bytes": 963,
+      "byte_equal_to_original": true,
+      "target_renamed_from_source_basename": false,
+      "declared_author_field": "Codex",
+      "provenance_class": "Root (Codex) receipt or review, unmodified JSON bytes"
+    },
+    {
+      "source_private_relative": "teka-phase3d-audit-20261029/root-caregiver-pg-fresh01.json",
+      "destination": "docs/phase3d/evidence/codex/d3/root-caregiver-pg-fresh01.json",
+      "sha256": "74fae31e41cb6ac11e14a89a9a49d38baddc56d859f4a954afdc675ba87bd27d",
+      "bytes": 983,
+      "byte_equal_to_original": true,
+      "target_renamed_from_source_basename": false,
+      "declared_author_field": "Codex",
+      "provenance_class": "Root (Codex) receipt or review, unmodified JSON bytes"
+    },
+    {
+      "source_private_relative": "teka-phase3d-audit-20261029/root-privacy-fresh01.json",
+      "destination": "docs/phase3d/evidence/codex/d3/root-privacy-fresh01.json",
+      "sha256": "bf287948e6869ba7bea93035d592e235ba1a6f9b45c522370ab76b78683ea9aa",
+      "bytes": 630,
+      "byte_equal_to_original": true,
+      "target_renamed_from_source_basename": false,
+      "declared_author_field": "Codex",
+      "provenance_class": "Root (Codex) receipt or review, unmodified JSON bytes"
+    },
+    {
+      "source_private_relative": "teka-phase3d-audit-20261029/root-audit-fresh01.json",
+      "destination": "docs/phase3d/evidence/codex/d3/root-audit-fresh01.json",
+      "sha256": "825c6b50c4b81953685a3c46712733a9f18ef2f1df260e03b8179d23c0557540",
+      "bytes": 7496,
+      "byte_equal_to_original": true,
+      "target_renamed_from_source_basename": false,
+      "declared_author_field": "Codex",
+      "provenance_class": "Root (Codex) receipt or review, unmodified JSON bytes"
+    },
+    {
+      "source_private_relative": "teka-phase3d-audit-20261029/root-native06-default-report-review.json",
+      "destination": "docs/phase3d/evidence/codex/d3/root-native06-default-report-review.json",
+      "sha256": "0419d75b703fb5b2cca108660213d6b4bd85946ece693be40fd0319adc6bd4fe",
+      "bytes": 2996,
+      "byte_equal_to_original": true,
+      "target_renamed_from_source_basename": false,
+      "declared_author_field": "Codex",
+      "provenance_class": "Root (Codex) receipt or review, unmodified JSON bytes"
+    },
+    {
+      "source_private_relative": "teka-phase3d-audit-20261029/root-native06-editorial-report-review.json",
+      "destination": "docs/phase3d/evidence/codex/d3/root-native06-editorial-report-review.json",
+      "sha256": "65f00dae672330b7407944b9f890ccf18a42e3bb724ea82e20aa04134b0fd33e",
+      "bytes": 1564,
+      "byte_equal_to_original": true,
+      "target_renamed_from_source_basename": false,
+      "declared_author_field": "Codex",
+      "provenance_class": "Root (Codex) receipt or review, unmodified JSON bytes"
+    },
+    {
+      "source_private_relative": "teka-phase3d-audit-20261029/root-native06-default-a11y-privacy-review.json",
+      "destination": "docs/phase3d/evidence/codex/d3/root-native06-default-a11y-privacy-review.json",
+      "sha256": "e7916225e4dbc1dd153bc357e7068c9fb70e52557bee37aa415c2774356d6d6a",
+      "bytes": 1526,
+      "byte_equal_to_original": true,
+      "target_renamed_from_source_basename": false,
+      "declared_author_field": "Codex",
+      "provenance_class": "Root (Codex) receipt or review, unmodified JSON bytes"
+    },
+    {
+      "source_private_relative": "teka-phase3d-audit-20261029/root-native06-editorial-a11y-privacy-review.json",
+      "destination": "docs/phase3d/evidence/codex/d3/root-native06-editorial-a11y-privacy-review.json",
+      "sha256": "00d0bb041294aacb15c68ad835f25ef020dcedf6fe1971ee8c93925491b486c1",
+      "bytes": 903,
+      "byte_equal_to_original": true,
+      "target_renamed_from_source_basename": false,
+      "declared_author_field": "Codex",
+      "provenance_class": "Root (Codex) receipt or review, unmodified JSON bytes"
+    },
+    {
+      "source_private_relative": "teka-phase3d-audit-20261029/root-native06-print-review.json",
+      "destination": "docs/phase3d/evidence/codex/d3/root-native06-print-review.json",
+      "sha256": "2a2f383f66109cdbf18062a414ec99cb1120ad46316525d496e218f2c2117e0a",
+      "bytes": 6824,
+      "byte_equal_to_original": true,
+      "target_renamed_from_source_basename": false,
+      "declared_author_field": "Codex",
+      "provenance_class": "Root (Codex) receipt or review, unmodified JSON bytes"
+    },
+    {
+      "source_private_relative": "teka-phase3d-audit-20261029/root-restored-d1-d2-ci.json",
+      "destination": "docs/phase3d/evidence/codex/d3/root-restored-d1-d2-ci.json",
+      "sha256": "fea1323eefa95612e9939a8ed87bd4c961f8a431f149a1256f6acc8863b27be9",
+      "bytes": 8439,
+      "byte_equal_to_original": true,
+      "target_renamed_from_source_basename": false,
+      "declared_author_field": "Codex",
+      "provenance_class": "Root (Codex) receipt or review, unmodified JSON bytes"
+    },
+    {
+      "source_private_relative": "teka-phase3d-audit-20261029/root-review-runtime-empty-01.json",
+      "destination": "docs/phase3d/evidence/codex/d3/root-review-runtime-empty-01.json",
+      "sha256": "b58afe2e4b491b23b7749dd1a6f4ceca254da75098bbec7416937ea02f771fd3",
+      "bytes": 3273,
+      "byte_equal_to_original": true,
+      "target_renamed_from_source_basename": false,
+      "declared_author_field": "Codex",
+      "provenance_class": "Root (Codex) receipt or review, unmodified JSON bytes"
+    },
+    {
+      "source_private_relative": "teka-phase3d-audit-20261029/preserved-stacks-post-runtime07.json",
+      "destination": "docs/phase3d/evidence/codex/d3/preserved-stacks-post-runtime07.json",
+      "sha256": "ef1d9b113ec347501be48dc368e794d627e1fe58662f89f39daeb543664ae4ab",
+      "bytes": 38699,
+      "byte_equal_to_original": true,
+      "target_renamed_from_source_basename": false,
+      "declared_author_field": "Codex",
+      "provenance_class": "Root (Codex) receipt or review, unmodified JSON bytes"
+    },
+    {
+      "source_private_relative": "teka-phase3d-audit-20261029/preserved-stacks-root-ui-recovery-02.json",
+      "destination": "docs/phase3d/evidence/codex/d3/preserved-stacks-root-ui-recovery-02.json",
+      "sha256": "1e479813d7e79827e7b7daa16eaf6ab92377dccc3fcf5306af4e7ab7b66abe04",
+      "bytes": 38699,
+      "byte_equal_to_original": true,
+      "target_renamed_from_source_basename": false,
+      "declared_author_field": "Codex",
+      "provenance_class": "Root (Codex) receipt or review, unmodified JSON bytes"
+    },
+    {
+      "source_private_relative": "teka-phase3d-audit-20261029/root-ui-widths-02.json",
+      "destination": "docs/phase3d/evidence/codex/d3/root-ui-widths-02.json",
+      "sha256": "30500c94b6b0821c99ab3490a080ffbea7735ade6fa196863510fc9862f9ade4",
+      "bytes": 2454,
+      "byte_equal_to_original": true,
+      "target_renamed_from_source_basename": false,
+      "declared_author_field": null,
+      "provenance_class": "Root (Codex) receipt or review, unmodified JSON bytes"
+    },
+    {
+      "source_private_relative": "teka-phase3d-audit-20261029/root-ui-pedagogical-workflow-02.json",
+      "destination": "docs/phase3d/evidence/codex/d3/root-ui-pedagogical-workflow-02.json",
+      "sha256": "80af48d1570aa40378e93053d264c9a012a103c11e41066df07869d7e18de01c",
+      "bytes": 2869,
+      "byte_equal_to_original": true,
+      "target_renamed_from_source_basename": false,
+      "declared_author_field": "Codex",
+      "provenance_class": "Root (Codex) receipt or review, unmodified JSON bytes"
+    },
+    {
+      "source_private_relative": "teka-phase3d-audit-20261029/root-ui-owner-lifecycle-01.json",
+      "destination": "docs/phase3d/evidence/codex/d3/root-ui-owner-lifecycle-01.json",
+      "sha256": "a4ef80e4c41556cdc44e7ff4fc7ac46628054fa32a08f1de0a5fd3b22adaa858",
+      "bytes": 3222,
+      "byte_equal_to_original": true,
+      "target_renamed_from_source_basename": false,
+      "declared_author_field": "Codex",
+      "provenance_class": "Root (Codex) receipt or review, unmodified JSON bytes"
+    },
+    {
+      "source_private_relative": "teka-phase3d-audit-20261029/root-manual-lifecycle-withdrawn-01.json",
+      "destination": "docs/phase3d/evidence/codex/d3/root-manual-lifecycle-withdrawn-01.json",
+      "sha256": "18c516ad4a1ce5d76e1df786fc194d2b54cb9a119d77409b88f53df9c2f6b380",
+      "bytes": 1904,
+      "byte_equal_to_original": true,
+      "target_renamed_from_source_basename": false,
+      "declared_author_field": "Codex",
+      "provenance_class": "Root (Codex) receipt or review, unmodified JSON bytes"
+    },
+    {
+      "source_private_relative": "teka-phase3d-audit-20261029/root-manual-lifecycle-restored-01.json",
+      "destination": "docs/phase3d/evidence/codex/d3/root-manual-lifecycle-restored-01.json",
+      "sha256": "b59b4d20b8f7178e9dda78241b4bab0ca45d1e2f81c9ee7ef3d1d4b2d4dea353",
+      "bytes": 1901,
+      "byte_equal_to_original": true,
+      "target_renamed_from_source_basename": false,
+      "declared_author_field": "Codex",
+      "provenance_class": "Root (Codex) receipt or review, unmodified JSON bytes"
+    },
+    {
+      "source_private_relative": "teka-phase3d-audit-20261029/root-ui-preview-360-verified.jpg",
+      "destination": "docs/phase3d/evidence/codex/d3/root-ui-preview-360-verified.jpg",
+      "sha256": "996b7491412bdb502fce0caa5d5db31ff597f3f82cb70341bf6056f6cb4ecbb2",
+      "bytes": 47356,
+      "byte_equal_to_original": true,
+      "target_renamed_from_source_basename": false,
+      "declared_author_field": null,
+      "provenance_class": "Root (Codex) original browser capture, unmodified JPEG bytes"
+    },
+    {
+      "source_private_relative": "teka-phase3d-audit-20261029/root-ui-preview-390-verified.jpg",
+      "destination": "docs/phase3d/evidence/codex/d3/root-ui-preview-390-verified.jpg",
+      "sha256": "90c9432469e87db9466186004737d0730c3115f5d3d2345cb1cf0cd6bec6da9d",
+      "bytes": 51345,
+      "byte_equal_to_original": true,
+      "target_renamed_from_source_basename": false,
+      "declared_author_field": null,
+      "provenance_class": "Root (Codex) original browser capture, unmodified JPEG bytes"
+    },
+    {
+      "source_private_relative": "teka-phase3d-audit-20261029/root-ui-preview-768-verified.jpg",
+      "destination": "docs/phase3d/evidence/codex/d3/root-ui-preview-768-verified.jpg",
+      "sha256": "cf1caf8312fc42ca1cc97e92d3e4a3353e81e8a5af7ea37fab80c469061f131c",
+      "bytes": 104050,
+      "byte_equal_to_original": true,
+      "target_renamed_from_source_basename": false,
+      "declared_author_field": null,
+      "provenance_class": "Root (Codex) original browser capture, unmodified JPEG bytes"
+    },
+    {
+      "source_private_relative": "teka-phase3d-audit-20261029/root-ui-preview-1440-verified.jpg",
+      "destination": "docs/phase3d/evidence/codex/d3/root-ui-preview-1440-verified.jpg",
+      "sha256": "19b0a31754a8c549dbd9af05e70fc715e020f1c141501935d69efc390c78d5c6",
+      "bytes": 115944,
+      "byte_equal_to_original": true,
+      "target_renamed_from_source_basename": false,
+      "declared_author_field": null,
+      "provenance_class": "Root (Codex) original browser capture, unmodified JPEG bytes"
+    },
+    {
+      "source_private_relative": "teka-phase3d-audit-20261029/root-ui-gallery-390.jpg",
+      "destination": "docs/phase3d/evidence/codex/d3/root-ui-gallery-390.jpg",
+      "sha256": "5bdba87cbcf468fa13587ef2480b38622d29d816c76d3599f87f41c576eb4dc3",
+      "bytes": 48503,
+      "byte_equal_to_original": true,
+      "target_renamed_from_source_basename": false,
+      "declared_author_field": null,
+      "provenance_class": "Root (Codex) original browser capture, unmodified JPEG bytes"
+    },
+    {
+      "source_private_relative": "teka-phase3d-audit-20261029/root-ui-owner-published.jpg",
+      "destination": "docs/phase3d/evidence/codex/d3/root-ui-owner-published.jpg",
+      "sha256": "abbeca3658a6ef968d566fa5453b80ba3d2d33fc3d5c84bf6a0b795f560a6cb2",
+      "bytes": 77014,
+      "byte_equal_to_original": true,
+      "target_renamed_from_source_basename": false,
+      "declared_author_field": null,
+      "provenance_class": "Root (Codex) original browser capture, unmodified JPEG bytes"
+    },
+    {
+      "source_private_relative": "teka-phase3d-audit-20261029/native06-src/docs/phase3b/evidence/local/editorial-lesson-PS-2026-09-03-A4.pdf",
+      "destination": "docs/phase3d/evidence/codex/d3/editorial-lesson-PS-2026-09-03-A4.pdf",
+      "sha256": "a536bd641b15d0c9475b8468eba1dc2f42b800f31b8c48a7ae85f57986f1cc5c",
+      "bytes": 1391325,
+      "byte_equal_to_original": true,
+      "target_renamed_from_source_basename": false,
+      "declared_author_field": null,
+      "provenance_class": "Native (Claude) task-06 fresh FICTIF A4 PDF output; Root inspected all 8 pages (not a Root-generated file)"
+    },
+    {
+      "source_private_relative": "teka-phase3d-audit-20261029/root-native08-review-01.json",
+      "destination": "docs/phase3d/evidence/codex/d3/root-native08-review-01.json",
+      "sha256": "d48a5331c51a604841f0c5489e070bbd4d347ab3eb1f686c8d4e7b95484488e1",
+      "bytes": 2269,
+      "byte_equal_to_original": true,
+      "target_renamed_from_source_basename": false,
+      "declared_author_field": "Codex",
+      "provenance_class": "Root (Codex) receipt or review, unmodified JSON bytes"
+    },
+    {
+      "source_private_relative": "teka-phase3d-audit-20261029/native08-results/native08-result.json",
+      "destination": "docs/phase3d/evidence/codex/d3/native08-selftests-result.json",
+      "sha256": "1aadc596ccee4c550e9297cf0c16ffe7804a62169051f774925096f8795cad62",
+      "bytes": 17977,
+      "byte_equal_to_original": true,
+      "target_renamed_from_source_basename": true,
+      "declared_author_field": "Claude Code CLI (native task 08, phase3d-d3-copy-correction-08), native Claude Max authentication only",
+      "provenance_class": "Native (Claude) task-08 self-test result receipt; Root independently reviewed it (root-native08-review-01.json); not Root execution"
+    },
+    {
+      "source_private_relative": "teka-phase3d-audit-20261029/root-native09-review-01.json",
+      "destination": "docs/phase3d/evidence/codex/d3/root-native09-review-01.json",
+      "sha256": "438ed0301e40dc372143876571adc17ed6c4b87f5410f299e0222cd49b70f506",
+      "bytes": 1475,
+      "byte_equal_to_original": true,
+      "target_renamed_from_source_basename": false,
+      "declared_author_field": "Codex",
+      "provenance_class": "Root (Codex) receipt or review, unmodified JSON bytes"
+    },
+    {
+      "source_private_relative": "teka-phase3d-audit-20261029/root-corrected-runtime-inspection-01.json",
+      "destination": "docs/phase3d/evidence/codex/d3/root-corrected-runtime-inspection-01.json",
+      "sha256": "aafebea2889c02546e299929e82efc859b27e0e16d6a2fb5554b6e61d565c6dd",
+      "bytes": 1809,
+      "byte_equal_to_original": true,
+      "target_renamed_from_source_basename": false,
+      "declared_author_field": "Codex",
+      "provenance_class": "Root (Codex) receipt or review, unmodified JSON bytes"
+    },
+    {
+      "source_private_relative": "teka-phase3d-audit-20261029/root-manual-lifecycle-after-runtime09-restored-01.json",
+      "destination": "docs/phase3d/evidence/codex/d3/root-manual-lifecycle-after-runtime09-restored-01.json",
+      "sha256": "108cff6471597e81c8a4a6a4355e05accc847f63265f39623a51f6103b24c153",
+      "bytes": 1897,
+      "byte_equal_to_original": true,
+      "target_renamed_from_source_basename": false,
+      "declared_author_field": "Codex",
+      "provenance_class": "Root (Codex) receipt or review, unmodified JSON bytes"
+    },
+    {
+      "source_private_relative": "teka-phase3d-audit-20261029/preserved-stacks-post-runtime09.json",
+      "destination": "docs/phase3d/evidence/codex/d3/preserved-stacks-post-runtime09.json",
+      "sha256": "d1b48d4c7ac12b9a51b06fd7718d8bb8744e27a09551928c491ef4b08df689ec",
+      "bytes": 38699,
+      "byte_equal_to_original": true,
+      "target_renamed_from_source_basename": false,
+      "declared_author_field": "Codex",
+      "provenance_class": "Root (Codex) receipt or review, unmodified JSON bytes"
+    },
+    {
+      "source_private_relative": "teka-phase3d-audit-20261029/source-post-runtime09.json",
+      "destination": "docs/phase3d/evidence/codex/d3/root-final-source-before-curation.json",
+      "sha256": "8eba3f4667d59ced13b600fe234acff1d63a53b7b52ea1abe3fd7f5cfcb9637a",
+      "bytes": 191426,
+      "byte_equal_to_original": true,
+      "target_renamed_from_source_basename": true,
+      "declared_author_field": "Codex",
+      "provenance_class": "Root (Codex) receipt or review, unmodified JSON bytes"
+    },
+    {
+      "source_private_relative": "teka-phase3d-audit-20261029/root-corrected-receipt-widths-01.json",
+      "destination": "docs/phase3d/evidence/codex/d3/root-corrected-receipt-widths-01.json",
+      "sha256": "46b10db4ca64e7eeac0a528cdb280fa6d915db11b93889a08a9f81d6fc06d7aa",
+      "bytes": 3641,
+      "byte_equal_to_original": true,
+      "target_renamed_from_source_basename": false,
+      "declared_author_field": null,
+      "provenance_class": "Root (Codex) receipt or review, unmodified JSON bytes"
+    },
+    {
+      "source_private_relative": "teka-phase3d-audit-20261029/root-ui-finding-12.json",
+      "destination": "docs/phase3d/evidence/codex/d3/root-ui-finding-12.json",
+      "sha256": "3311da23f1e69eaf9f74b59a136d2529788062c086f0270cb8647a14802fffcd",
+      "bytes": 1406,
+      "byte_equal_to_original": true,
+      "target_renamed_from_source_basename": false,
+      "declared_author_field": "Codex",
+      "provenance_class": "Root (Codex) receipt or review, unmodified JSON bytes"
+    },
+    {
+      "source_private_relative": "teka-phase3d-audit-20261029/root-ui-finding-12-closure.json",
+      "destination": "docs/phase3d/evidence/codex/d3/root-ui-finding-12-closure.json",
+      "sha256": "27800713a3e8e8382fff093d91bb8c7031149970c48e8c151719587e5585a08e",
+      "bytes": 1163,
+      "byte_equal_to_original": true,
+      "target_renamed_from_source_basename": false,
+      "declared_author_field": "Codex",
+      "provenance_class": "Root (Codex) receipt or review, unmodified JSON bytes"
+    },
+    {
+      "source_private_relative": "teka-phase3d-audit-20261029/root-d3-final-local-gate-01.json",
+      "destination": "docs/phase3d/evidence/codex/d3/root-d3-final-local-gate-01.json",
+      "sha256": "bdfcf11cdf5c27e62b5f941bf91c30ddf670a59c0a7f6d0d8bc00c72d0295d40",
+      "bytes": 3105,
+      "byte_equal_to_original": true,
+      "target_renamed_from_source_basename": false,
+      "declared_author_field": "Codex",
+      "provenance_class": "Root (Codex) receipt or review, unmodified JSON bytes"
+    },
+    {
+      "source_private_relative": "teka-phase3d-audit-20261029/root-curation-privacy-01.json",
+      "destination": "docs/phase3d/evidence/codex/d3/root-curation-privacy-01.json",
+      "sha256": "98ce3fcc27e24adc7cf7fb58a02fca2a88f3914e7b18877ef7ad88a3897c461d",
+      "bytes": 652,
+      "byte_equal_to_original": true,
+      "target_renamed_from_source_basename": false,
+      "declared_author_field": null,
+      "provenance_class": "Root (Codex) receipt or review, unmodified JSON bytes"
+    },
+    {
+      "source_private_relative": "teka-phase3d-audit-20261029/root-ui-receipt-initial-visibility-360-verified.jpg",
+      "destination": "docs/phase3d/evidence/codex/d3/root-ui-receipt-initial-visibility-360-verified.jpg",
+      "sha256": "69f44b425d29225ee3b591373ef17d92b5182761a4daf7103c7aa3e071f66d6b",
+      "bytes": 49268,
+      "byte_equal_to_original": true,
+      "target_renamed_from_source_basename": false,
+      "declared_author_field": null,
+      "provenance_class": "Root (Codex) original browser capture, unmodified JPEG bytes"
+    },
+    {
+      "source_private_relative": "teka-phase3d-audit-20261029/root-ui-receipt-initial-visibility-390-verified.jpg",
+      "destination": "docs/phase3d/evidence/codex/d3/root-ui-receipt-initial-visibility-390-verified.jpg",
+      "sha256": "1d2d9bf887320c37eacdd81e539d27d530370d549fc593372c0dfc8ea0a88983",
+      "bytes": 51693,
+      "byte_equal_to_original": true,
+      "target_renamed_from_source_basename": false,
+      "declared_author_field": null,
+      "provenance_class": "Root (Codex) original browser capture, unmodified JPEG bytes"
+    },
+    {
+      "source_private_relative": "teka-phase3d-audit-20261029/root-ui-receipt-initial-visibility-768-verified.jpg",
+      "destination": "docs/phase3d/evidence/codex/d3/root-ui-receipt-initial-visibility-768-verified.jpg",
+      "sha256": "778af88cb48d68da7492d285c7d7bd782b3a2caef59112253af0f53cca9ae130",
+      "bytes": 89364,
+      "byte_equal_to_original": true,
+      "target_renamed_from_source_basename": false,
+      "declared_author_field": null,
+      "provenance_class": "Root (Codex) original browser capture, unmodified JPEG bytes"
+    },
+    {
+      "source_private_relative": "teka-phase3d-audit-20261029/root-ui-receipt-initial-visibility-1440-verified.jpg",
+      "destination": "docs/phase3d/evidence/codex/d3/root-ui-receipt-initial-visibility-1440-verified.jpg",
+      "sha256": "d2c78ba68debf99edf392e8c2c80a29f4913fc005fb47ea1aa267d7bda056acf",
+      "bytes": 91451,
+      "byte_equal_to_original": true,
+      "target_renamed_from_source_basename": false,
+      "declared_author_field": null,
+      "provenance_class": "Root (Codex) original browser capture, unmodified JPEG bytes"
+    },
+    {
+      "source_private_relative": "teka-phase3d-audit-20261029/root-curation-privacy-02.json",
+      "destination": "docs/phase3d/evidence/codex/d3/root-curation-privacy-02.json",
+      "sha256": "d63e63d18488c088b14299fd00b352c774b3ad84cefaba8fc4d7fd17612c30a8",
+      "bytes": 779,
+      "byte_equal_to_original": true,
+      "target_renamed_from_source_basename": false,
+      "declared_author_field": null,
+      "provenance_class": "Root (Codex) receipt or review, unmodified JSON bytes"
+    }
+  ]
+}

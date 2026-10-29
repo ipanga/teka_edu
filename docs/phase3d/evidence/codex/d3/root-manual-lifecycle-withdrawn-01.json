@@ -1,0 +1,56 @@
+{
+  "status": "PASS_INDEPENDENT_READ_ONLY_MANUAL_LIFECYCLE_WITHDRAWN",
+  "at": "2026-10-29T11:29:47.885821+00:00",
+  "phase": "withdrawn",
+  "reviewer": "Codex",
+  "database": "teka_e2e_editorial_review",
+  "runtime_image": "sha256:dee89aa72b5287f211001c46d2b2b0d11484fcdac0f751746da3f47fe22f2d8c",
+  "source_binding": "source-root-ui-recovery-02.json (pre-label-clarity correction product source)",
+  "decision": {
+    "n": 1,
+    "fixture_only": true,
+    "bound_manifest": "712f8fc3903bddadfc436ab3a846c81094e8e179005af16495d47ae3d6ca8f2d",
+    "exact_words_sha256": "0a6fae9b7ddf6d79408c9888756e84bf1fb13cb934a0679070c6f5cd4da03434",
+    "original_visibility": "hidden"
+  },
+  "original_test_words_preserved_including_two_spaces_and_newline": true,
+  "immutable_manifests": {
+    "1": "8ece2b9974cacb0f5f8535d3c80aad06b41dfbd6e776c449bf186c0113a7d950",
+    "2": "712f8fc3903bddadfc436ab3a846c81094e8e179005af16495d47ae3d6ca8f2d"
+  },
+  "publication": {
+    "n": 44,
+    "publishable": 43,
+    "selected_ps3_publishable": false
+  },
+  "publication_event_count": 45,
+  "genuine_owner_acceptance_count": 0,
+  "household_child_session_counts": {
+    "household": 0,
+    "child_profile": 0,
+    "learning_session": 0
+  },
+  "fixture_role_counts": {
+    "editorial_owner": 1,
+    "pedagogical_admin": 1
+  },
+  "fictional_adult_counts": {
+    "n": 2,
+    "all_verified": true,
+    "all_reserved_test": true
+  },
+  "canonical_counts_all_zero": {
+    "auth_user": 0,
+    "staff_role_grant": 0,
+    "household": 0,
+    "child_profile": 0,
+    "monthly_package": 0,
+    "package_revision": 0,
+    "lesson_revision": 0,
+    "owner_decision": 0,
+    "published_lesson": 0
+  },
+  "no_database_mutations": true,
+  "root_manual_pinned_session_claim": false,
+  "pinned_session_coverage": "Existing actual Native editorial E2E and independently executed full PostgreSQL suite; not relabelled as this manual review."
+}

@@ -4,15 +4,17 @@
  * 2. on protected pages (/app, /bienvenue, /admin, /pedagogie): server-side session (identity)
  *    resolution with sliding refresh (Set-Cookie is possible here, not in RSC), a
  *    redirect to /connexion when there is no usable session, and the HTTP status of the
- *    staff-area decision (403). Pages repeat the full actor check themselves: the proxy
+ *    staff-area decision (403; for /pedagogie decideEditorialPage, closed unless the explicit
+ *    editorial fixture mode is on). Pages repeat the full actor check themselves: the proxy
  *    is not the authorisation boundary.
  */
 import { NextResponse, type NextRequest } from "next/server";
 import { resolveIdentity } from "@/server/actor/actor";
 import { getAuth } from "@/server/auth/instance";
-import { decideStaffArea, type StaffArea } from "@/server/authz/policy";
+import { decideEditorialPage, decideStaffArea, type StaffArea } from "@/server/authz/policy";
 import { getEnv } from "@/server/config/env";
 import { getDb } from "@/server/db/client";
+import { editorialPageMode } from "@/server/editorial/config";
 import { DISPLAY_HINT_HEADER } from "@/server/pages/display";
 import { DISPLAY_PARAM } from "@/shared/links";
 
@@ -77,7 +79,9 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
       return res;
     }
     if (staffArea) {
-      const d = decideStaffArea(r.resolution, staffArea);
+      // Phase 3D.3: /pedagogie opens only in the explicit editorial fixture mode, for an MFA
+      // editorial staff identity; the page repeats the full check (SQL roles, disposable database).
+      const d = staffArea === "pedagogie" ? decideEditorialPage(r.resolution, editorialPageMode()) : decideStaffArea(r.resolution, staffArea);
       if (!d.allow) status = d.status;
     }
   }

@@ -629,3 +629,131 @@ details.disclosure > .disclosure-body { padding: 0 0 16px; }
   .tabbar a { font-size: 0.6875rem; }
   .tab-ic { width: 40px; }
 }
+
+/* ---------- Phase 3D.3: lesson illustrations (parent and editorial). The whole scene, never
+   cropped (natural ratio from the width/height attributes), no caption on parent screens. ---------- */
+.lesson-figure { margin: 0; }
+.lesson-figure img { width: 100%; height: auto; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--hairline); }
+/* Several images at one place: one whole scene at a time on screen, every one in print. */
+.lesson-gallery { display: grid; gap: 8px; }
+.lesson-gallery-item.is-off { display: none; }
+.lesson-gallery-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 8px; }
+
+/* ---------- Phase 3D.3: pedagogical administration (/pedagogie), ADMINISTRATION_UX §1 and §3:
+   editorial shell with a warm ochre header band, distinct from the family app and Superadmin.
+   Direction A tokens only. ---------- */
+.ed-strip { border-bottom-color: #EBDDBF; }
+.ed { min-height: 100vh; display: flex; flex-direction: column; }
+.ed-head { background: var(--ochre-tint); border-bottom: 3px solid var(--clay); padding: 10px clamp(16px, 3.2vw, 40px) 8px; display: grid; gap: 6px; }
+.ed-head-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+.ed-head .brand { padding: 0; }
+.ed-area { font-family: var(--font-serif); font-size: var(--fs-lg); color: var(--ochre-text); font-weight: 600; }
+.ed-spacer { flex: 1; }
+.ed-roles { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.ed-roles .tag { background: var(--surface); }
+.ed-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.ed-nav > a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border-radius: var(--r-md); color: var(--text); font-weight: 600; text-decoration: none; }
+.ed-nav > a:hover { background: var(--ochre-soft); }
+.ed-nav .stack { gap: 4px; }
+.ed-nav .btn-quiet { color: var(--text); }
+.ed-crumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: 2px 6px; font-size: var(--fs-sm); }
+.ed-crumbs li { display: inline-flex; align-items: center; gap: 6px; }
+.ed-crumbs li + li::before { content: "›"; color: var(--ochre-text); }
+.ed-crumbs a { display: inline-flex; align-items: center; min-height: 32px; color: var(--ochre-text); font-weight: 600; }
+.ed-main { width: 100%; max-width: calc(var(--content-max) + 80px); margin: 0 auto; padding: clamp(20px, 3.2vw, 40px) clamp(16px, 3.2vw, 40px) 72px; }
+.ed-title { overflow-wrap: anywhere; }
+/* Editorial labels can be long (« Autorisation de test fictive (essai local, …) »): they wrap
+   inside their container instead of widening the page at 360 px. */
+.ed .tag, .ed .pill { white-space: normal; max-width: 100%; overflow-wrap: anywhere; }
+.hash { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.8125rem; overflow-wrap: anywhere; word-break: break-all; background: var(--surface-warm); border: 1px solid var(--hairline); border-radius: 6px; padding: 0 4px; }
+.ed-words { white-space: pre-wrap; overflow-wrap: anywhere; }
+.ed-facts { max-width: 860px; }
+.ed-facts dd, .ed .kv-table dd { min-width: 0; overflow-wrap: anywhere; }
+.ed-months { list-style: none; display: grid; gap: clamp(12px, 2vw, 18px); grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); margin-top: clamp(16px, 2.4vw, 24px); }
+.ed-month { display: grid; gap: 12px; align-content: start; }
+.ed-month-head { display: grid; gap: 2px; }
+.ed-month-head h2 { font-size: var(--fs-xl); text-transform: capitalize; }
+.ed-list { list-style: none; display: grid; gap: 0; }
+.ed-list-row { padding: 12px 0; border-top: 1px solid var(--hairline); min-width: 0; overflow-wrap: anywhere; }
+.ed-list-row:first-child { border-top: 0; }
+.ed-subnav { flex-wrap: wrap; width: auto; overflow: visible; border-radius: var(--r-lg); }
+.ed-flow { margin-top: 4px; }
+.ed-flow .ed-flow-prod { border-style: dashed; }
+.ed-flow .ed-flow-prod::before { content: "!"; content: "!" / ""; background: var(--ochre-tint); color: var(--ochre-text); }
+.ed-lessons { list-style: none; display: grid; gap: 0; }
+.ed-lessons li { display: grid; grid-template-columns: minmax(0, auto) minmax(0, 1fr) auto; gap: 4px 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--hairline); }
+.ed-lessons li:first-child { border-top: 0; }
+.ed-lessons a { display: inline-flex; align-items: center; min-height: 32px; font-weight: 600; }
+.ed-lesson-title { overflow-wrap: anywhere; }
+.ed-gates { list-style: none; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.ed-gate { display: grid; gap: 8px; padding: 14px 16px; border-radius: var(--r-md); border: 1px solid var(--hairline); background: var(--surface-warm); min-width: 0; }
+.ed-gate .kv-table { grid-template-columns: minmax(0, 1fr); }
+.ed-gate .kv-table dd { border-top: 0; padding-top: 0; }
+.ed-assets { list-style: none; display: grid; gap: 18px; }
+.ed-asset { display: grid; gap: 14px; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); align-items: start; min-width: 0; }
+.ed-asset-fig { margin: 0; }
+.ed-asset-fig img { width: 100%; height: auto; border-radius: var(--r-md); border: 1px solid var(--hairline); background: var(--surface); }
+.ed-choices .choice span { min-width: 9.5rem; }
+.ed-stepup { padding: 14px 16px; border-radius: var(--r-md); border: 1px dashed var(--hairline-strong); background: var(--surface-warm); }
+.ed-toolbar { margin-top: 4px; }
+.ed-activity h3 { font-family: var(--font-serif); font-weight: 500; font-size: var(--fs-xl); overflow-wrap: anywhere; }
+.ed-activity h4 { font-size: var(--fs-sm); font-weight: 700; }
+.print-stamp { display: none; }
+@media (max-width: 700px) {
+  .ed-asset { grid-template-columns: minmax(0, 1fr); }
+  .ed-lessons li { grid-template-columns: minmax(0, 1fr) auto; }
+  .ed-lessons .ed-lesson-title { grid-column: 1 / -1; grid-row: 2; }
+}
+
+/* ---------- Phase 3D.3: A4 print of a complete lesson preview. As many A4 pages as the
+   imported content needs (no truncation); application chrome hidden; headings kept with their
+   text; small blocks never split. Fictional content prints on the named page "ed-fictif", whose
+   margin boxes stamp EVERY printed page. ---------- */
+@page { size: A4; margin: 14mm 12mm 16mm; }
+@page ed-fictif {
+  size: A4;
+  margin: 16mm 12mm 18mm;
+  @top-center { content: "FICTIF · leçon de test locale, non approuvée"; font: 700 8.5pt system-ui, sans-serif; color: #000; }
+  @bottom-center { content: "FICTIF · Teka Edu, environnement local de test · aucune acceptation réelle par la personne responsable du contenu"; font: 7.5pt system-ui, sans-serif; color: #000; }
+  @bottom-right { content: counter(page) " / " counter(pages); font: 7.5pt system-ui, sans-serif; color: #000; }
+}
+@media print {
+  html, body { background: #fff; color: #000; }
+  body { font-size: 10pt; }
+  .skip-link, .proto-strip, .ed-head, .ed-toolbar, .ed-subnav, .tabbar, .sidebar, .topbar, form, .btn, dialog { display: none !important; }
+  .ed-print-fictif { page: ed-fictif; }
+  .ed-main { max-width: none; padding: 0; }
+  .view { animation: none; }
+  .print-stamp { display: block; margin: 0 0 4mm; padding: 2mm 3mm; border: 1.5pt solid #000; font-weight: 700; font-size: 10pt; text-align: center; }
+  .card, .card-ochre, .card-sage, .banner, .notice { box-shadow: none; background: #fff; border: 0.75pt solid #777; padding: 3.5mm 4mm; }
+  .lesson-cols, .grid-2, .grid-3 { display: block; }
+  .lesson-cols > * + *, .stack-lg > * + * { margin-top: 4mm; }
+  h1 { font-size: 18pt; }
+  h2 { font-size: 13pt; }
+  h3, h4 { font-size: 11pt; }
+  h1, h2, h3, h4 { break-after: avoid; }
+  .materials li, .say, .steps li, .plan-list li, .goal-list li, .list-dots li, .kv-table dt, .kv-table dd, .lesson-figure, .child-quote { break-inside: avoid; }
+  .lesson-figure img, .ed-asset-fig img { max-width: 70mm; }
+  .lesson-gallery-item.is-off { display: block; }
+  .lesson-gallery-nav { display: none; }
+  .steps li, .say-parent, .child-quote { font-size: 10.5pt; }
+  details > summary .icon { display: none; }
+  details::details-content { content-visibility: visible; display: block; }
+  a { color: #000; text-decoration: none; }
+  .hash { border: 0; background: none; padding: 0; }
+  /* Root finding D3-PRINT-CONTINUATION-READABILITY (Native run2 PDF: on page 5 « Ce que fait
+     l’enfant » printed over « Compétences servies »; a section heading alone at the bottom of
+     page 3; an empty card top at the bottom of page 6). Chromium fragments CSS GRID rows
+     unreliably when an unbreakable item moves to the next page, so the editorial preview prints
+     its vertical stacks as plain block flow, with the same spacing as margins: headings then
+     really stay with their text. A card is kept whole when it fits on one page (a card taller than
+     a page still splits: nothing is truncated). Transparent fills: no box can paint over the page
+     margin stamps. Scoped to the editorial area: the family print views are unchanged. */
+  .ed-main .stack, .ed-main .stack-lg, .ed-main .dialogue, .ed-main .say, .ed-main .steps, .ed-main .list-dots, .ed-main .list-plain, .ed-main .lesson-gallery, .ed-main .notice-body { display: block; }
+  .ed-main .stack > * + * { margin-top: 3.5mm; }
+  .ed-main .stack-lg > * + * { margin-top: 5mm; }
+  .ed-main .dialogue > * + *, .ed-main .steps > * + * { margin-top: 3mm; }
+  .ed-main .say > * + *, .ed-main .list-dots > * + *, .ed-main .list-plain > * + *, .ed-main .lesson-gallery > * + *, .ed-main .notice-body > * + * { margin-top: 2mm; }
+  .ed-main .card, .ed-main .say, .ed-main .notice, .ed-main .banner { background: transparent; break-inside: avoid; }
+  .ed-main h2, .ed-main h3, .ed-main h4 { break-inside: avoid; }
+}

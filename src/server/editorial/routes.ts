@@ -11,7 +11,13 @@
  *   1. teka_is_disposable_database() re-checked in SQL (false = the disabled answers);
  *   2. the adult's editorial roles validated by SQL on its fresh clock (none = 403 forbidden:
  *      parent, caregiver, household owner, Superadmin);
- *   3. the capability pre-check of the action (policy.ts), then the service, whose SQL function
+ *   3. Phase 3D.3 (Root finding D3-REPLAY-AFTER-ACCOUNT-SWITCH): when the request names the adult
+ *      it was prepared for (EDITORIAL_ACTOR_HEADER, sent by every /pedagogie form), that adult must
+ *      be exactly the actor PostgreSQL has just validated for this request; otherwise 409
+ *      editorial_actor_mismatch, before the action, its idempotency record or any write. The
+ *      header can only refuse: it never selects the actor, a role or a scope. Without the header
+ *      (direct API callers) nothing changes;
+ *   4. the capability pre-check of the action (policy.ts), then the service, whose SQL function
  *      re-derives everything on its own.
  *
  *   GET  /editorial/me                                    roles of this request
@@ -33,6 +39,7 @@
  *   GET  /editorial/media/{mediaSha256}                   preview bytes (no-store, nosniff)
  */
 import type { z } from "zod";
+import type { Actor } from "../actor/actor";
 import { decideEditorialAction, decideStaffArea, type EditorialAction } from "../authz/policy";
 import { json, problem } from "../http/problem";
 import { withActor } from "../http/route";
@@ -56,6 +63,7 @@ import {
   visibilityBody,
   withdrawalBody,
 } from "@/shared/contracts/editorial";
+import { EDITORIAL_ACTOR_HEADER, EDITORIAL_ACTOR_PATTERN } from "@/shared/contracts/editorial-ui";
 import { isLearningDay } from "@/shared/contracts/learning-dates";
 
 type Params = Record<string, string>;
@@ -175,6 +183,19 @@ export function matchEditorialRoute(method: string, path: string): { def: Def; p
   return null;
 }
 
+/**
+ * The expected-actor binding of a request (step 3 above): null = no refusal. `actor` is the one
+ * loadActor has just validated in THIS request's transaction (never the header). A header that is
+ * present but not exactly one lowercase UUID is refused like a mismatch (400): a value that cannot
+ * name the actor is never ignored.
+ */
+export function actorBindingRefusal(req: Request, actor: Actor, requestId: string): Response | null {
+  const expected = req.headers.get(EDITORIAL_ACTOR_HEADER);
+  if (expected === null) return null;
+  if (!EDITORIAL_ACTOR_PATTERN.test(expected)) return problem(400, "editorial_actor_mismatch", { requestId });
+  return expected === actor.userId.toLowerCase() ? null : problem(409, "editorial_actor_mismatch", { requestId });
+}
+
 const closed = staffApiHandler("pedagogie");
 
 /** The route handler of every method of /api/v1/editorial/[[...path]]. */
@@ -200,6 +221,9 @@ export async function editorialHandler(req: Request): Promise<Response> {
       }
       const roles = await svc.editorialRoles(ctx.tx);
       if (roles.length === 0) return problem(403, "forbidden", { requestId: ctx.requestId });
+      // Before the action and its idempotency record: a request prepared for another adult does nothing.
+      const mismatch = actorBindingRefusal(req, actor, ctx.requestId);
+      if (mismatch) return mismatch;
       if (!matched || !def) return problem(404, "not_found", { requestId: ctx.requestId });
       const d = decideEditorialAction(roles, def.action);
       if (!d.allow) return problem(d.status, d.code, { requestId: ctx.requestId });

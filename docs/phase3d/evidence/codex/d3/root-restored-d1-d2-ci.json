@@ -1,0 +1,299 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-29T04:17:49.073Z",
+  "provenance": "Fresh API and actual job-log re-verification after temporary private audit loss. Does not replace missing historical raw local receipts. Neither run covers uncommitted D3.",
+  "runs": [
+    {
+      "run_id": 40679254103,
+      "head_sha": "179c19128bd82fa501ab8fdef41e1c47f3c97aba",
+      "branch": "codex/phase3d-editorial-resend",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/ipanga/teka_edu/actions/runs/40679254103",
+      "job_id": 122785439432,
+      "steps": [
+        {
+          "order": 1,
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "order": 2,
+          "name": "Initialize containers",
+          "conclusion": "success"
+        },
+        {
+          "order": 3,
+          "name": "Check out",
+          "conclusion": "success"
+        },
+        {
+          "order": 4,
+          "name": "Pedagogy baseline check (accepted files, both validators; pinned-PDF hashes SKIPPED)",
+          "conclusion": "success"
+        },
+        {
+          "order": 5,
+          "name": "Set up Node.js 24.22.1",
+          "conclusion": "success"
+        },
+        {
+          "order": 6,
+          "name": "Generate ephemeral secrets (masked)",
+          "conclusion": "success"
+        },
+        {
+          "order": 7,
+          "name": "Install dependencies from the lockfile",
+          "conclusion": "success"
+        },
+        {
+          "order": 8,
+          "name": "PostgreSQL error-log privacy (no statement, parameter or row values)",
+          "conclusion": "success"
+        },
+        {
+          "order": 9,
+          "name": "Security audit (production dependency tree, fails on high or critical)",
+          "conclusion": "success"
+        },
+        {
+          "order": 10,
+          "name": "Typecheck",
+          "conclusion": "success"
+        },
+        {
+          "order": 11,
+          "name": "Lint",
+          "conclusion": "success"
+        },
+        {
+          "order": 12,
+          "name": "Unit tests",
+          "conclusion": "success"
+        },
+        {
+          "order": 13,
+          "name": "Migrations on a clean database (and idempotent re-run)",
+          "conclusion": "success"
+        },
+        {
+          "order": 14,
+          "name": "Curriculum import on the clean database (and verified idempotent re-run)",
+          "conclusion": "success"
+        },
+        {
+          "order": 15,
+          "name": "Integration tests (real PostgreSQL 17, row-level security as teka_app)",
+          "conclusion": "success"
+        },
+        {
+          "order": 16,
+          "name": "Production build",
+          "conclusion": "success"
+        },
+        {
+          "order": 17,
+          "name": "Mail provider bundle scan (client chunks)",
+          "conclusion": "success"
+        },
+        {
+          "order": 18,
+          "name": "Integration privacy gate (non-secret sentinels, deliberate failures)",
+          "conclusion": "success"
+        },
+        {
+          "order": 19,
+          "name": "End-to-end tests (real Next server, PostgreSQL, Mailpit, Chromium)",
+          "conclusion": "success"
+        },
+        {
+          "order": 20,
+          "name": "Keep test result summaries",
+          "conclusion": "success"
+        },
+        {
+          "order": 21,
+          "name": "Post Set up Node.js 24.22.1",
+          "conclusion": "success"
+        },
+        {
+          "order": 22,
+          "name": "Post Check out",
+          "conclusion": "success"
+        },
+        {
+          "order": 23,
+          "name": "Stop containers",
+          "conclusion": "success"
+        },
+        {
+          "order": 24,
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ],
+      "test_summaries": [
+        "Test Files  25 passed (25)",
+        "Tests  529 passed (529)",
+        "Test Files  32 passed (32)",
+        "Tests  568 passed (568)"
+      ],
+      "browser_summaries": [
+        "68 passed (16.7m)"
+      ],
+      "redaction_summaries": [
+        "output redaction: 5009 registered value(s); artifact scan: 0 hit(s)",
+        "artifact scan: 2095 registered value(s), 0 hit(s)"
+      ],
+      "privacy_passes": 1,
+      "actual_logs_inspected": true
+    },
+    {
+      "run_id": 40744177689,
+      "head_sha": "bf3fc83a2efb040255669f0bf114c60db4742071",
+      "branch": "codex/phase3d-editorial-resend",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/ipanga/teka_edu/actions/runs/40744177689",
+      "job_id": 123013443269,
+      "steps": [
+        {
+          "order": 1,
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "order": 2,
+          "name": "Initialize containers",
+          "conclusion": "success"
+        },
+        {
+          "order": 3,
+          "name": "Check out",
+          "conclusion": "success"
+        },
+        {
+          "order": 4,
+          "name": "Pedagogy baseline check (accepted files, both validators; pinned-PDF hashes SKIPPED)",
+          "conclusion": "success"
+        },
+        {
+          "order": 5,
+          "name": "Set up Node.js 24.22.1",
+          "conclusion": "success"
+        },
+        {
+          "order": 6,
+          "name": "Generate ephemeral secrets (masked)",
+          "conclusion": "success"
+        },
+        {
+          "order": 7,
+          "name": "Install dependencies from the lockfile",
+          "conclusion": "success"
+        },
+        {
+          "order": 8,
+          "name": "PostgreSQL error-log privacy (no statement, parameter or row values)",
+          "conclusion": "success"
+        },
+        {
+          "order": 9,
+          "name": "Security audit (production dependency tree, fails on high or critical)",
+          "conclusion": "success"
+        },
+        {
+          "order": 10,
+          "name": "Typecheck",
+          "conclusion": "success"
+        },
+        {
+          "order": 11,
+          "name": "Lint",
+          "conclusion": "success"
+        },
+        {
+          "order": 12,
+          "name": "Unit tests",
+          "conclusion": "success"
+        },
+        {
+          "order": 13,
+          "name": "Migrations on a clean database (and idempotent re-run)",
+          "conclusion": "success"
+        },
+        {
+          "order": 14,
+          "name": "Curriculum import on the clean database (and verified idempotent re-run)",
+          "conclusion": "success"
+        },
+        {
+          "order": 15,
+          "name": "Integration tests (real PostgreSQL 17, row-level security as teka_app)",
+          "conclusion": "success"
+        },
+        {
+          "order": 16,
+          "name": "Production build",
+          "conclusion": "success"
+        },
+        {
+          "order": 17,
+          "name": "Mail provider bundle scan (client chunks)",
+          "conclusion": "success"
+        },
+        {
+          "order": 18,
+          "name": "Integration privacy gate (non-secret sentinels, deliberate failures)",
+          "conclusion": "success"
+        },
+        {
+          "order": 19,
+          "name": "End-to-end tests (real Next server, PostgreSQL, Mailpit, Chromium)",
+          "conclusion": "success"
+        },
+        {
+          "order": 20,
+          "name": "Keep test result summaries",
+          "conclusion": "success"
+        },
+        {
+          "order": 21,
+          "name": "Post Set up Node.js 24.22.1",
+          "conclusion": "success"
+        },
+        {
+          "order": 22,
+          "name": "Post Check out",
+          "conclusion": "success"
+        },
+        {
+          "order": 23,
+          "name": "Stop containers",
+          "conclusion": "success"
+        },
+        {
+          "order": 24,
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ],
+      "test_summaries": [
+        "Test Files  26 passed (26)",
+        "Tests  571 passed (571)",
+        "Test Files  34 passed (34)",
+        "Tests  627 passed (627)"
+      ],
+      "browser_summaries": [
+        "68 passed (17.1m)"
+      ],
+      "redaction_summaries": [
+        "output redaction: 7780 registered value(s); artifact scan: 0 hit(s)",
+        "artifact scan: 2092 registered value(s), 0 hit(s)"
+      ],
+      "privacy_passes": 1,
+      "actual_logs_inspected": true
+    }
+  ]
+}

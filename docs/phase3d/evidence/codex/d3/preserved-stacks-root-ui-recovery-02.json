@@ -1,0 +1,1046 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-29T10:46:13.717674+00:00",
+  "status": "PASS_DATA_PRESERVATION_WITH_REVIEWED_LOCAL_D_RUNTIME",
+  "method": "Read-only transactions; raw row values hashed only in RAM, never logged or saved. No migrations, registrations, seeds or runtime changes.",
+  "stacks": {
+    "3a": {
+      "tables": {
+        "drizzle.__drizzle_migrations": {
+          "rows": 3,
+          "sha256": "aa5f21b2a08c135c32c03a008c2f088e7fb7f67083ca57ce5be3fa6390685e98"
+        },
+        "public.audit_event": {
+          "rows": 59,
+          "sha256": "87c3435e973c99119eaf05fb37ed467cff2220369ef3ae651ad0c13f8bc94346"
+        },
+        "public.auth_account": {
+          "rows": 10,
+          "sha256": "3c495d80a6e2fd1571b126fd51d6af5e593e6f10dd90f1502f2d8e9f7fb2be78"
+        },
+        "public.auth_email_verification_use": {
+          "rows": 9,
+          "sha256": "3bd9d9f264414f6390c778bb6d5325a176f6f99e961bff8b0906c12bb80ae64f"
+        },
+        "public.auth_rate_limit": {
+          "rows": 2,
+          "sha256": "b854ebf97e9554277c20b851f4174d769496e3baf6115b15081933ef62c00276"
+        },
+        "public.auth_session": {
+          "rows": 6,
+          "sha256": "53f164bae8f474ba10946c47361b7724e2b3849f897c5a64c6dfe45d3e1ebc07"
+        },
+        "public.auth_user": {
+          "rows": 10,
+          "sha256": "c2cd17abbaab42129b5658dc2a8627930feeb594646ca628f858c072ac25224d"
+        },
+        "public.auth_verification": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.household": {
+          "rows": 5,
+          "sha256": "b34bb2f071e49646b042d2ff596dbade05cfe8a11389e2d6cd05018b7bd762dc"
+        },
+        "public.household_membership": {
+          "rows": 5,
+          "sha256": "349596af4aa42b67f335bcc963636d020d1eeeb186834a23f51b50a267914311"
+        },
+        "public.idempotency_record": {
+          "rows": 5,
+          "sha256": "2dc87a419014f7a47ac6529a00682b5d49fd51997175498ab417495f17e15110"
+        },
+        "public.staff_guard": {
+          "rows": 1,
+          "sha256": "18331721b9ec9a2ddbead1fb40c32aeae18c897ddaa23861052fbdeebd075b30"
+        },
+        "public.staff_role_grant": {
+          "rows": 1,
+          "sha256": "466fb0d61d7f9528d7e390a6297a6c84bf39a9ec051a631ed8bcce4514d78508"
+        }
+      },
+      "containers": {
+        "teka-edu-phase3a-app-1": {
+          "id": "02d7b181c1e2795ff3d4f4e26a749675f0ebb8e736c5d4378667d122d835eba2",
+          "image": "sha256:bd4cb2dd202c930e5e11e08efba2f5b2ed828b44f6d14cfb9e41bdd45ccbeb70",
+          "status": "running",
+          "ports": {
+            "3000/tcp": [
+              {
+                "HostIp": "127.0.0.1",
+                "HostPort": "3000"
+              }
+            ]
+          },
+          "mounts": []
+        },
+        "teka-edu-phase3a-db-1": {
+          "id": "7875885037f3ef4c62dd92c38afb8f2d452bfbafe75ba277d6bce14cc6ac7763",
+          "image": "sha256:858bb5e98eed02eb8cafbcdc007f9a65d1b613972028944a8ec2133ccaf80d27",
+          "status": "running",
+          "ports": {
+            "5432/tcp": [
+              {
+                "HostIp": "127.0.0.1",
+                "HostPort": "5433"
+              }
+            ]
+          },
+          "mounts": [
+            {
+              "type": "volume",
+              "name": "teka-edu-phase3a-pgdata",
+              "destination": "/var/lib/postgresql/data"
+            }
+          ]
+        },
+        "teka-edu-phase3a-mailpit-1": {
+          "id": "2b0c53cecf46e8b6db1f689aadbde14584ea164dcf1439f83728e12dd2aef78d",
+          "image": "sha256:0790692be935ea4420d085694f7985b1f692ca6a8771ab0e0bd8ba75ac180498",
+          "status": "running",
+          "ports": {
+            "1025/tcp": [
+              {
+                "HostIp": "127.0.0.1",
+                "HostPort": "1025"
+              }
+            ],
+            "8025/tcp": [
+              {
+                "HostIp": "127.0.0.1",
+                "HostPort": "8025"
+              }
+            ]
+          },
+          "mounts": []
+        }
+      }
+    },
+    "3b": {
+      "tables": {
+        "drizzle.__drizzle_migrations": {
+          "rows": 9,
+          "sha256": "53a5081802dfde97a99c5b9870aef9ff91e8c0ec8ac817d0d70ae69691a63bd1"
+        },
+        "public.academic_year": {
+          "rows": 1,
+          "sha256": "07ee91135b9f3823fe4fa38423ca0f2e497c9f7a4099057ba4df88971e513ae2"
+        },
+        "public.audit_event": {
+          "rows": 205,
+          "sha256": "1fec23ee6ab81b31aace4e6b70f196016311d6af13d67c303a0b69b382551fc4"
+        },
+        "public.auth_account": {
+          "rows": 18,
+          "sha256": "04d8bbdd7980f5bff996dbe621560f3e38ab35e8e81ce228f77c81b662ba87fb"
+        },
+        "public.auth_email_verification_use": {
+          "rows": 18,
+          "sha256": "755c6e3914e46cbc43fa3ce514b4e908d25d5bf9d1a49f7df943ccc1cc196c40"
+        },
+        "public.auth_mfa_challenge": {
+          "rows": 2,
+          "sha256": "82cc1eebf5fc3b25756837841089249458dfd5d9520b65de4ffa7d9c24111b6b"
+        },
+        "public.auth_mfa_operator_authorization": {
+          "rows": 1,
+          "sha256": "f023fbafd04eeeacf0decd0db418f29bf8598a172dece40f01f96a42c8be9137"
+        },
+        "public.auth_mfa_pending_factor": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.auth_mfa_state": {
+          "rows": 2,
+          "sha256": "34aa867c1f0dc959625981323629b70bed7294b29b2c564152bccca93635bd46"
+        },
+        "public.auth_rate_limit": {
+          "rows": 6,
+          "sha256": "aaaccfb90c16f67188336a7268ee9ec7e611288918af483e90d1ac4bbb49fc4a"
+        },
+        "public.auth_security_state": {
+          "rows": 18,
+          "sha256": "6ae55af689a2cee3ad5fd391ae450d2172f1a4fb4cfe8e35b8e25e0501139d5c"
+        },
+        "public.auth_session": {
+          "rows": 23,
+          "sha256": "d272bb81ee071c24410221bdb50b8232b4eb504c8008fc94cebaf149ca38d36d"
+        },
+        "public.auth_session_permit": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.auth_step_up": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.auth_two_factor": {
+          "rows": 2,
+          "sha256": "fae3a880523b0449e18faaf72eb1eec2a5b0096de3c86ad12816e5a8777a7dad"
+        },
+        "public.auth_user": {
+          "rows": 18,
+          "sha256": "341a8614c5d3a84c5790de12a4fd4b010e6dbf521468ebaa6d34d23693f1be69"
+        },
+        "public.auth_verification": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.child_enrollment": {
+          "rows": 10,
+          "sha256": "cc9b541a959d1a5fb4e83165196fb583261ac5fb7078d8c335f381e9328a58ee"
+        },
+        "public.child_grant": {
+          "rows": 7,
+          "sha256": "e8b30d13e87a162bbf7427c1f9b23e5fbd77e0f87a0328e70a5eaf7a813a5e60"
+        },
+        "public.child_profile": {
+          "rows": 10,
+          "sha256": "d506b531dbc44e77cd1bd62449ad4276b56ce81b971dd39362f9ad2db9a30fbc"
+        },
+        "public.household": {
+          "rows": 8,
+          "sha256": "c7db16ea2e674f5aabf629419274913bf02308e634ee622eac57614b5ae416e1"
+        },
+        "public.household_invitation": {
+          "rows": 11,
+          "sha256": "b55b855daf8c2c7e32f7fc8238c167225fdcc2027865380d4992eb5f1a903835"
+        },
+        "public.household_membership": {
+          "rows": 15,
+          "sha256": "d4ad163b470de9e994d5b108ee4d802b7e792d02181efb7717a4e6a319cbed6c"
+        },
+        "public.idempotency_record": {
+          "rows": 29,
+          "sha256": "5b7962db08a1bde380256e71d094deeaed75ac26d0393d14b6563a35a755fa99"
+        },
+        "public.invitation_child_grant": {
+          "rows": 10,
+          "sha256": "9957ba2331e87607c245ac3806b5de4c571bfc70992a366a6de4b98811bc0b0d"
+        },
+        "public.staff_guard": {
+          "rows": 1,
+          "sha256": "c9b78e1d1294a2ef9e4e688803750f25f6a75bdf829e56e4792db792d11df473"
+        },
+        "public.staff_role_grant": {
+          "rows": 4,
+          "sha256": "79ea0233355a65bbdc1141487d85d812373dadd24ab6dc7740ef542cdac1ce06"
+        }
+      },
+      "containers": {
+        "teka-edu-phase3b-app-1": {
+          "id": "4bd0ded2cfe2e90d1690cde187812160904241e866a88db3b630edeabab2d1dd",
+          "image": "sha256:f51c6832e3ff233caa9fef8b1833e9e44bee7126c18140312cd0093a9e132df6",
+          "status": "running",
+          "ports": {
+            "3000/tcp": [
+              {
+                "HostIp": "127.0.0.1",
+                "HostPort": "3001"
+              }
+            ]
+          },
+          "mounts": []
+        },
+        "teka-edu-phase3b-db-1": {
+          "id": "9fe0088519d8fc14e08045c11eb7901e6dc15101de503ceded4c9bb2003c4541",
+          "image": "sha256:858bb5e98eed02eb8cafbcdc007f9a65d1b613972028944a8ec2133ccaf80d27",
+          "status": "running",
+          "ports": {
+            "5432/tcp": [
+              {
+                "HostIp": "127.0.0.1",
+                "HostPort": "5434"
+              }
+            ]
+          },
+          "mounts": [
+            {
+              "type": "volume",
+              "name": "teka-edu-phase3b-pgdata",
+              "destination": "/var/lib/postgresql/data"
+            }
+          ]
+        },
+        "teka-edu-phase3b-mailpit-1": {
+          "id": "c6e338625b1d9f3d00341e1c10d1c8626e9bfdfdd8522d7974a8ca2eb97b26d3",
+          "image": "sha256:0790692be935ea4420d085694f7985b1f692ca6a8771ab0e0bd8ba75ac180498",
+          "status": "running",
+          "ports": {
+            "1025/tcp": [
+              {
+                "HostIp": "127.0.0.1",
+                "HostPort": "1026"
+              }
+            ],
+            "8025/tcp": [
+              {
+                "HostIp": "127.0.0.1",
+                "HostPort": "8026"
+              }
+            ]
+          },
+          "mounts": []
+        }
+      }
+    },
+    "3c": {
+      "tables": {
+        "drizzle.__drizzle_migrations": {
+          "rows": 16,
+          "sha256": "da93c0998adf18e57b38b4638df2a70f05fd07472765055c1f38a2d68178e3bf"
+        },
+        "public.academic_year": {
+          "rows": 1,
+          "sha256": "20b18ef77a527802778e642014794eda0856b79182dd7cc143fcc27376f1ec85"
+        },
+        "public.activity_event": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.audit_event": {
+          "rows": 51,
+          "sha256": "2844c5ae52fd07a7cfcc2458c8caa5769816b2640af0c7d73de62a52916c8c54"
+        },
+        "public.auth_account": {
+          "rows": 7,
+          "sha256": "8617798f30957d21311dbf112ac0f7e80388865b2dc6767958be7a9edfa2cfdb"
+        },
+        "public.auth_email_verification_use": {
+          "rows": 7,
+          "sha256": "08668b8fc4166d3088390dc55a45c4e5acf6e6f259c6f4821ef2e3986ec0f58e"
+        },
+        "public.auth_mfa_challenge": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.auth_mfa_operator_authorization": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.auth_mfa_pending_factor": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.auth_mfa_state": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.auth_rate_limit": {
+          "rows": 3,
+          "sha256": "cb6171b8126a6779ae8a88225aee7abb2a61590affa6b753d8556f6a7073c41c"
+        },
+        "public.auth_security_state": {
+          "rows": 7,
+          "sha256": "3212272d371566769835e88acb24ffb2515cdceafdf728581bede14527e1f217"
+        },
+        "public.auth_session": {
+          "rows": 8,
+          "sha256": "c52ae267245598dd2de277fd7d150d61e4d856ee87e4fc59674aad3548aa3c36"
+        },
+        "public.auth_session_permit": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.auth_step_up": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.auth_two_factor": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.auth_user": {
+          "rows": 7,
+          "sha256": "4e62889efb1d3ea54a2419509b1840466a8487915702ba401257c58d1e52ccbd"
+        },
+        "public.auth_verification": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.calendar_day": {
+          "rows": 305,
+          "sha256": "34607c38d68a7dd7211ca5882982286a2074c28f504a9b1af416423c9fa66f71"
+        },
+        "public.child_enrollment": {
+          "rows": 7,
+          "sha256": "48d61eb76151df91f1114bd2b149b6a40a802028e7240b6d2b77ea31146cd1aa"
+        },
+        "public.child_grant": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.child_profile": {
+          "rows": 7,
+          "sha256": "a924337cfbb00d75e082d41238f3a905addf43b959b0dbd67a69c43ec3cf6f18"
+        },
+        "public.competency": {
+          "rows": 446,
+          "sha256": "0996b68a957dd71a9a5401f99ce9c43746f7ff6894f86599231ce1695705f66f"
+        },
+        "public.competency_prerequisite": {
+          "rows": 623,
+          "sha256": "ae36295ef0282e977b9df25bf59575da955f6506b957152122300e997a424fda"
+        },
+        "public.competency_shared_rule": {
+          "rows": 1690,
+          "sha256": "9acee00669f6be861c9ac59ba431e52213687a02030bed95a2ccfba9ef6b7775"
+        },
+        "public.curriculum_revision": {
+          "rows": 1,
+          "sha256": "0a17855c6c1b87319bde129d7f80d5190b1aa7e8681dde6bb20cffdc8ffb91cd"
+        },
+        "public.household": {
+          "rows": 7,
+          "sha256": "cc87c83646d3f634095c1d4648fd246239c42db9ad6f50ac24a091596dad36d4"
+        },
+        "public.household_invitation": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.household_membership": {
+          "rows": 7,
+          "sha256": "9c22e90d17026f293e0f816bd6907a7192ab3429af2a8ff54e6e6f2b939010d6"
+        },
+        "public.idempotency_record": {
+          "rows": 29,
+          "sha256": "e8ab0b6b075b20f10958c687a05846c378b87edc92ec5e550e39576fbc0e9978"
+        },
+        "public.invitation_child_grant": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.learning_session": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.learning_test_clock": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.lesson_activity": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.lesson_activity_competency": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.lesson_revision": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.lesson_slot": {
+          "rows": 426,
+          "sha256": "ec176d2de602bdd83be502b7a7c3891c42599a4a7fb9e6312e87075126166df2"
+        },
+        "public.lesson_slot_tag": {
+          "rows": 2110,
+          "sha256": "5ad8498e754114f6a50ff06f8a36bcc75df7d6f065a0f5e38f611cadaa115c11"
+        },
+        "public.monthly_package": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.observation": {
+          "rows": 15,
+          "sha256": "b22ae40bf4ea6e83b6c633446fb33447c5501c202dc39b75c33e350d768518bc"
+        },
+        "public.owner_decision": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.package_revision": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.published_lesson": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.session_day_binding": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.shared_rule": {
+          "rows": 18,
+          "sha256": "1671bf6722477595f66135fe95ffac79c378d912fdf8edc80616316eb06fdd26"
+        },
+        "public.staff_guard": {
+          "rows": 1,
+          "sha256": "cd9c1a26cfc99cec55f60836531d11d587cfaddb96ac7362b3efae08f25b8bea"
+        },
+        "public.staff_role_grant": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      },
+      "containers": {
+        "teka-edu-phase3c-app-1": {
+          "id": "d3d0112458a7d154f5e04b37776a5c9b9ce6634accd7522ccb527c32393686c8",
+          "image": "sha256:a3bae1e15a6e243890ec47b6b0808b81dbeef96847d62b443f3b3d25d76ceafe",
+          "status": "running",
+          "ports": {
+            "3000/tcp": [
+              {
+                "HostIp": "127.0.0.1",
+                "HostPort": "3002"
+              }
+            ]
+          },
+          "mounts": []
+        },
+        "teka-edu-phase3c-db-1": {
+          "id": "dfe5525a8a5521d2da94edf09243c51f44220cb433b3edce5738270a2b5a2b14",
+          "image": "sha256:858bb5e98eed02eb8cafbcdc007f9a65d1b613972028944a8ec2133ccaf80d27",
+          "status": "running",
+          "ports": {
+            "5432/tcp": [
+              {
+                "HostIp": "127.0.0.1",
+                "HostPort": "5435"
+              }
+            ]
+          },
+          "mounts": [
+            {
+              "type": "volume",
+              "name": "teka-edu-phase3c-pgdata",
+              "destination": "/var/lib/postgresql/data"
+            }
+          ]
+        },
+        "teka-edu-phase3c-mailpit-1": {
+          "id": "0847daab14dc58d098cc56648e23f2061b1f23a33df54c665a417be50888b27c",
+          "image": "sha256:0790692be935ea4420d085694f7985b1f692ca6a8771ab0e0bd8ba75ac180498",
+          "status": "running",
+          "ports": {
+            "1025/tcp": [
+              {
+                "HostIp": "127.0.0.1",
+                "HostPort": "1027"
+              }
+            ],
+            "8025/tcp": [
+              {
+                "HostIp": "127.0.0.1",
+                "HostPort": "8027"
+              }
+            ]
+          },
+          "mounts": []
+        }
+      }
+    },
+    "3c_fixture": {
+      "tables": {
+        "drizzle.__drizzle_migrations": {
+          "rows": 16,
+          "sha256": "da93c0998adf18e57b38b4638df2a70f05fd07472765055c1f38a2d68178e3bf"
+        },
+        "public.academic_year": {
+          "rows": 1,
+          "sha256": "e088ae81c49a60549b6aea6d7e1d96e033c2e43d7806d91e6cb9b2e8f9594df6"
+        },
+        "public.activity_event": {
+          "rows": 35,
+          "sha256": "eeb8265846c3aeae7ad213fb2d5062e51a995d464432fda18734fc5769d715a5"
+        },
+        "public.audit_event": {
+          "rows": 113,
+          "sha256": "f56c1509b709be8e7869e4da068331eecb11508817b77ac0ac8721c37d8e8784"
+        },
+        "public.auth_account": {
+          "rows": 10,
+          "sha256": "eccd68271a7f042959aae76d15fee4f80c64c5d98b0e653b1eb85274c39169a6"
+        },
+        "public.auth_email_verification_use": {
+          "rows": 10,
+          "sha256": "97361e9058d82601a5a172104e0ae79c3e60bb469670b6082aab3c3397963fc4"
+        },
+        "public.auth_mfa_challenge": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.auth_mfa_operator_authorization": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.auth_mfa_pending_factor": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.auth_mfa_state": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.auth_rate_limit": {
+          "rows": 6,
+          "sha256": "6d03ea86b60276553e100035ed2777039fe87b3d5a63eb8cf261429379c4e7ca"
+        },
+        "public.auth_security_state": {
+          "rows": 10,
+          "sha256": "181fc037e0d3d000b65f0c9c3052bc3c9d7c140e06d1d333a4788d5211739d61"
+        },
+        "public.auth_session": {
+          "rows": 11,
+          "sha256": "866a5088297431f25c914e5199d7f020bbd1438a84c9c34a668a50e531d6a41a"
+        },
+        "public.auth_session_permit": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.auth_step_up": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.auth_two_factor": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.auth_user": {
+          "rows": 10,
+          "sha256": "9dd12839a40304569c1f3f9548943e428d085332c8c5878b6b337d34c7339fea"
+        },
+        "public.auth_verification": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.calendar_day": {
+          "rows": 305,
+          "sha256": "34607c38d68a7dd7211ca5882982286a2074c28f504a9b1af416423c9fa66f71"
+        },
+        "public.child_enrollment": {
+          "rows": 11,
+          "sha256": "2b86a3c1373ff962ec051f84fbdad2cf4996611d00be97615f1c08a2b35094a3"
+        },
+        "public.child_grant": {
+          "rows": 5,
+          "sha256": "ce36bfc150bf4a8c98422c4ff232bb498f6cbdaaf23b2e3fb503baac32e7beb9"
+        },
+        "public.child_profile": {
+          "rows": 9,
+          "sha256": "0e17ce72cdfd2a9fc79ede2ac34d43d6af514819460f2fb20c2c0775f102c509"
+        },
+        "public.competency": {
+          "rows": 446,
+          "sha256": "0996b68a957dd71a9a5401f99ce9c43746f7ff6894f86599231ce1695705f66f"
+        },
+        "public.competency_prerequisite": {
+          "rows": 623,
+          "sha256": "ae36295ef0282e977b9df25bf59575da955f6506b957152122300e997a424fda"
+        },
+        "public.competency_shared_rule": {
+          "rows": 1690,
+          "sha256": "9acee00669f6be861c9ac59ba431e52213687a02030bed95a2ccfba9ef6b7775"
+        },
+        "public.curriculum_revision": {
+          "rows": 1,
+          "sha256": "8ea73db3234b56e73cd5990ff4dc9ae4930194ba3387582a736aea90840cc666"
+        },
+        "public.household": {
+          "rows": 2,
+          "sha256": "30c70aebd5c197470d1eebfd13fb87e30e31a82bf6fc92a5a432da137791b581"
+        },
+        "public.household_invitation": {
+          "rows": 2,
+          "sha256": "11edc8962e3394f9692aa19bfb6b869711c95249985eeb9dcfd72fd651be9c25"
+        },
+        "public.household_membership": {
+          "rows": 4,
+          "sha256": "7b7ed9171e56fd0d82eca82bcc67d62989c59723f88e6b40304335ba938f1baa"
+        },
+        "public.idempotency_record": {
+          "rows": 65,
+          "sha256": "5aaed585403f787c17ee0f9f8bbd5fc97397b3ef9e3c18b4bf303853e299b767"
+        },
+        "public.invitation_child_grant": {
+          "rows": 3,
+          "sha256": "89ebfc6c625c7b53a264651bf178c797d13415ad53072801b1a30b23c16b5b1a"
+        },
+        "public.learning_session": {
+          "rows": 8,
+          "sha256": "f892708da7e032077731212f709646d9f53e8bf11a7ba00b11daf83aac3fa622"
+        },
+        "public.learning_test_clock": {
+          "rows": 1,
+          "sha256": "e1d7e895e2086958c899eb487fe1e3746779b0392b063867ffe758e56a879d32"
+        },
+        "public.lesson_activity": {
+          "rows": 110,
+          "sha256": "8250b5fb730673503f42d78461f30ff609fda4fa46820d218a085a440cfc2019"
+        },
+        "public.lesson_activity_competency": {
+          "rows": 160,
+          "sha256": "a66e04b280a8199e1aaf464e078ed609541e9a839715fc9a0b62eeb8a5f528b5"
+        },
+        "public.lesson_revision": {
+          "rows": 30,
+          "sha256": "70d3c2e14b96307ad20b37af6fc665a9fdeca986983890d6489b7e08e8c1ebf1"
+        },
+        "public.lesson_slot": {
+          "rows": 426,
+          "sha256": "ec176d2de602bdd83be502b7a7c3891c42599a4a7fb9e6312e87075126166df2"
+        },
+        "public.lesson_slot_tag": {
+          "rows": 2110,
+          "sha256": "5ad8498e754114f6a50ff06f8a36bcc75df7d6f065a0f5e38f611cadaa115c11"
+        },
+        "public.monthly_package": {
+          "rows": 1,
+          "sha256": "c12ee1fbdec60f8650689b8c38355fae44e4229e191e7f6a3e85dd36fed0c212"
+        },
+        "public.observation": {
+          "rows": 17,
+          "sha256": "67469f08ee358bf69529b7e12f627c6fced119951ce3f7c3691775746ceb28ee"
+        },
+        "public.owner_decision": {
+          "rows": 3,
+          "sha256": "e183bc33af70366f14bb27990d907b4142a2824ac0c037bfd5bd4c153dfa1781"
+        },
+        "public.package_revision": {
+          "rows": 5,
+          "sha256": "dd2f9886f3558691cd9918f65f4b0c14b4bdc179741dba828ec98749376ed687"
+        },
+        "public.published_lesson": {
+          "rows": 6,
+          "sha256": "6f15f76c6eb575e7094489bf3971850201ce422f7e7efdbb3f52c34969bddb31"
+        },
+        "public.session_day_binding": {
+          "rows": 9,
+          "sha256": "1f48a4eaac4336ff665dacf9e2f50c9ac24a65324d69a6f8bac95a2e78d101bc"
+        },
+        "public.shared_rule": {
+          "rows": 18,
+          "sha256": "1671bf6722477595f66135fe95ffac79c378d912fdf8edc80616316eb06fdd26"
+        },
+        "public.staff_guard": {
+          "rows": 1,
+          "sha256": "3a26e785d579a5be8feddd8750630c80a3b3da6fe8bfb52339e5b78b52ce4099"
+        },
+        "public.staff_role_grant": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      },
+      "containers": {
+        "teka-edu-phase3c-fixture-app-1": {
+          "id": "44849c4f2e8645ce7ceba76046d41225578bb4d0bb8151ab761180db881767e2",
+          "image": "sha256:9834c4ea24a99483bc6e6f0244fee690c21deeaee11f2c9b663f3c3da9c0b94f",
+          "status": "running",
+          "ports": {
+            "3000/tcp": [
+              {
+                "HostIp": "127.0.0.1",
+                "HostPort": "3003"
+              }
+            ]
+          },
+          "mounts": []
+        }
+      }
+    },
+    "3d": {
+      "tables": {
+        "drizzle.__drizzle_migrations": {
+          "rows": 20,
+          "sha256": "00ccf880fc6a3d8257aba5cb903527ead7bd650402662baa399b646c28b724da"
+        },
+        "public.academic_year": {
+          "rows": 1,
+          "sha256": "ea6a006354664aaa6d163dc1bb42b6d30167b8170bd752b2d2d9bdc2fb3201d5"
+        },
+        "public.activity_event": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.audit_event": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.auth_account": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.auth_email_verification_use": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.auth_mfa_challenge": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.auth_mfa_operator_authorization": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.auth_mfa_pending_factor": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.auth_mfa_state": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.auth_rate_limit": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.auth_security_state": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.auth_session": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.auth_session_permit": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.auth_step_up": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.auth_two_factor": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.auth_user": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.auth_verification": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.calendar_day": {
+          "rows": 305,
+          "sha256": "34607c38d68a7dd7211ca5882982286a2074c28f504a9b1af416423c9fa66f71"
+        },
+        "public.child_enrollment": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.child_grant": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.child_profile": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.competency": {
+          "rows": 446,
+          "sha256": "0996b68a957dd71a9a5401f99ce9c43746f7ff6894f86599231ce1695705f66f"
+        },
+        "public.competency_prerequisite": {
+          "rows": 623,
+          "sha256": "ae36295ef0282e977b9df25bf59575da955f6506b957152122300e997a424fda"
+        },
+        "public.competency_shared_rule": {
+          "rows": 1690,
+          "sha256": "9acee00669f6be861c9ac59ba431e52213687a02030bed95a2ccfba9ef6b7775"
+        },
+        "public.curriculum_revision": {
+          "rows": 1,
+          "sha256": "8db58ab0f579d99bafa240fa27d5a6107587a743f882c8d94f7b44e16788d3e9"
+        },
+        "public.editorial_asset_descriptor": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.editorial_finding": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.editorial_finding_resolution": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.editorial_media": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.editorial_presentation": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.editorial_publication_event": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.editorial_qa_gate": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.editorial_revision_asset": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.editorial_workflow_event": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.household": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.household_invitation": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.household_membership": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.idempotency_record": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.invitation_child_grant": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.learning_session": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.learning_test_clock": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.lesson_activity": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.lesson_activity_competency": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.lesson_revision": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.lesson_slot": {
+          "rows": 426,
+          "sha256": "ec176d2de602bdd83be502b7a7c3891c42599a4a7fb9e6312e87075126166df2"
+        },
+        "public.lesson_slot_tag": {
+          "rows": 2110,
+          "sha256": "5ad8498e754114f6a50ff06f8a36bcc75df7d6f065a0f5e38f611cadaa115c11"
+        },
+        "public.mail_outbox": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.monthly_package": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.observation": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.owner_decision": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.owner_decision_attestation": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.owner_visibility_change": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.package_revision": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.published_lesson": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.session_day_binding": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "public.shared_rule": {
+          "rows": 18,
+          "sha256": "1671bf6722477595f66135fe95ffac79c378d912fdf8edc80616316eb06fdd26"
+        },
+        "public.staff_guard": {
+          "rows": 1,
+          "sha256": "41944dbc445d0a7cf804d419b2455edd21912568aef59cd1772b2b4e50128c0a"
+        },
+        "public.staff_role_grant": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      },
+      "containers": {
+        "teka-edu-phase3d-app-1": {
+          "id": "0faa75f5a26a6d140188e003b6340830d2617dfc91b30144cbad46b1fa7855f8",
+          "image": "sha256:dee89aa72b5287f211001c46d2b2b0d11484fcdac0f751746da3f47fe22f2d8c",
+          "status": "running",
+          "ports": {
+            "3000/tcp": [
+              {
+                "HostIp": "127.0.0.1",
+                "HostPort": "3004"
+              }
+            ]
+          },
+          "mounts": []
+        },
+        "teka-edu-phase3d-db-1": {
+          "id": "2bfa29da0b0157cb83d7d035502df58ac45e278376b20f1e2701c6c532f6f22b",
+          "image": "sha256:858bb5e98eed02eb8cafbcdc007f9a65d1b613972028944a8ec2133ccaf80d27",
+          "status": "running",
+          "ports": {
+            "5432/tcp": [
+              {
+                "HostIp": "127.0.0.1",
+                "HostPort": "5436"
+              }
+            ]
+          },
+          "mounts": [
+            {
+              "type": "volume",
+              "name": "teka-edu-phase3d-pgdata",
+              "destination": "/var/lib/postgresql/data"
+            }
+          ]
+        },
+        "teka-edu-phase3d-mailpit-1": {
+          "id": "c468d98857af1832a66050d8f9522f3180b630f4845fb1546f0681199e338784",
+          "image": "sha256:0790692be935ea4420d085694f7985b1f692ca6a8771ab0e0bd8ba75ac180498",
+          "status": "running",
+          "ports": {
+            "1025/tcp": [
+              {
+                "HostIp": "127.0.0.1",
+                "HostPort": "1028"
+              }
+            ],
+            "8025/tcp": [
+              {
+                "HostIp": "127.0.0.1",
+                "HostPort": "8028"
+              }
+            ]
+          },
+          "mounts": []
+        }
+      },
+      "all_tables_equal_committed_d2": true,
+      "containers_equal_committed_d2": false,
+      "only_reviewed_d_app_identity_image_delta_allowed": true,
+      "env_hash_and_mode_equal_committed_d2": true,
+      "projection_equal_committed_d2": true
+    }
+  },
+  "limit": "Lost old private A/B/C row maps unavailable; fresh A/B/C/C-fixture fingerprints establish current observation and future comparison, not invented exact historical equality."
+}

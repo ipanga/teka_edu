@@ -38,7 +38,8 @@
  * error.snippet and error-context.md after secretStep; a fixed fictional name written next to
  * the unsafe control's failing line must reach both although registered, the guarded control
  * (same name imported from a data module) none; a static rule refuses any live spec whose
- * source holds a private learning fixture value (tests/e2e/support/learning-private.ts).
+ * source holds a private learning fixture value (tests/e2e/support/learning-private.ts) or,
+ * Phase 3D.3, a private editorial one (tests/e2e-editorial/support/private.ts).
  *
  * Child output is piped and redacted before anything is printed (scripts/e2e/redaction.ts).
  * Only booleans, counts, statuses and relative paths are printed; never a sentinel.
@@ -49,6 +50,7 @@ import { existsSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync,
 import path from "node:path";
 import { createRegistry, deleteRegistry, loadRegistry, noColorEnv, redactOutput, redactWith, runCaptured, scanTree, stripAnsi, valueForms } from "./redaction";
 import { learningPrivateLiterals } from "../../tests/e2e/support/learning-private";
+import { editorialPrivateLiterals } from "../../tests/e2e-editorial/support/private";
 import { GATE_SOURCE_NAME } from "../../tests/e2e-privacy-gate/learning-source-private";
 
 const ROOT = path.resolve(import.meta.dirname, "../..");
@@ -398,13 +400,27 @@ function specRules(src: string, prefix: string) {
   };
 }
 
+/**
+ * Phase 3D.3: the guarded spec folders. tests/e2e (default invocation) and tests/e2e-editorial
+ * (the separate editorial fixture-mode invocation, which imports the same support modules as
+ * "../e2e/support/..."): every spec of both is held to the same rules.
+ */
+const SPEC_DIRS: [dir: string, prefix: string, label: string][] = [
+  ["tests/e2e", "./", ""],
+  ["tests/e2e-editorial", "../e2e/", "e2e-editorial/"],
+];
+const usesLiveSupport = (src: string, prefix: string) => new RegExp(`from "${prefix.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&")}support/(mfa|live)"`).test(src);
+
 function liveSpecGuardCheck(): { files: number; ok: boolean; perFile: Record<string, Record<string, boolean>>; unsafeControlRejected: boolean; guardedGateSpecAccepted: boolean } {
-  const dir = path.join(ROOT, "tests/e2e");
   const perFile: Record<string, Record<string, boolean>> = {};
-  for (const f of readdirSync(dir).filter((x) => x.endsWith(".spec.ts"))) {
-    const src = readFileSync(path.join(dir, f), "utf8");
-    if (!/from "\.\/support\/(mfa|live)"/.test(src)) continue;
-    perFile[f] = specRules(src, "./");
+  for (const [d, prefix, label] of SPEC_DIRS) {
+    const dir = path.join(ROOT, d);
+    if (!existsSync(dir)) continue;
+    for (const f of readdirSync(dir).filter((x) => x.endsWith(".spec.ts"))) {
+      const src = readFileSync(path.join(dir, f), "utf8");
+      if (!usesLiveSupport(src, prefix)) continue;
+      perFile[`${label}${f}`] = specRules(src, prefix);
+    }
   }
   const ok = Object.keys(perFile).length > 0 && Object.values(perFile).every((c) => Object.values(c).every(Boolean));
   // Controls on the gate's own specs (prefix ../e2e/): the unsafe one must be rejected,
@@ -627,30 +643,61 @@ async function runLearningVariant(mode: "learning-guarded" | "learning-unsafe", 
   }
 }
 
+/** The static rule: whether a spec source holds one of the private fixture literals. */
+const holdsPrivateLiteral = (src: string, literals: readonly string[]) => literals.some((l) => src.includes(l));
+
 /**
- * Static part (C4-SOURCE-CODEFRAME-PRIVATE): no live spec source holds a private learning
- * fixture value (whole value, name part or note line of tests/e2e/support/learning-private.ts),
+ * The unsafe editorial control (in memory only, never written to disk): the real editorial spec
+ * with ONE private name written as a literal into a live assertion, next to its first `await
+ * expect(` line, exactly where a failure would copy the source into its code frame.
+ */
+function withLiteralBesideAssertion(src: string, literal: string): string {
+  const lines = src.split("\n");
+  const at = lines.findIndex((l) => l.includes("await expect("));
+  lines.splice(at + 1, 0, `  await expect(page.getByText(${JSON.stringify(literal)})).toBeVisible();`);
+  return lines.join("\n");
+}
+
+const EDITORIAL_SPEC = "tests/e2e-editorial/editorial.spec.ts";
+
+/**
+ * Static part (C4-SOURCE-CODEFRAME-PRIVATE): no live spec source holds a private fixture value
+ * (whole value, name part or note line of tests/e2e/support/learning-private.ts and, Phase 3D.3
+ * Root finding D3-EDITORIAL-PRIVATE-SOURCE-LITERALS, of tests/e2e-editorial/support/private.ts),
  * since any failure within 100 lines copies that source into its artifacts. Controls: the
  * gate's unsafe learning spec, which writes its fixed name literally, is refused; the guarded
- * one, which imports it, accepted. Booleans and counts only.
+ * one, which imports it, accepted. Editorial controls: the real editorial spec, which imports
+ * its names from ./support/private, is accepted; the same source with any ONE editorial name
+ * written beside a live assertion is refused. Booleans and counts only.
  */
-function sourceLiteralCheck(): { literals: number; files: number; ok: boolean; perFile: Record<string, boolean>; unsafeControlRejected: boolean; guardedControlAccepted: boolean } {
-  const literals = learningPrivateLiterals();
-  const dir = path.join(ROOT, "tests/e2e");
+function sourceLiteralCheck() {
+  const learning = learningPrivateLiterals();
+  const editorial = editorialPrivateLiterals();
+  const literals = [...learning, ...editorial];
   const perFile: Record<string, boolean> = {};
-  for (const f of readdirSync(dir).filter((x) => x.endsWith(".spec.ts"))) {
-    const src = readFileSync(path.join(dir, f), "utf8");
-    if (!/from "\.\/support\/(mfa|live)"/.test(src)) continue;
-    perFile[f] = !literals.some((l) => src.includes(l));
+  for (const [d, prefix, label] of SPEC_DIRS) {
+    const dir = path.join(ROOT, d);
+    if (!existsSync(dir)) continue;
+    for (const f of readdirSync(dir).filter((x) => x.endsWith(".spec.ts"))) {
+      const src = readFileSync(path.join(dir, f), "utf8");
+      if (!usesLiveSupport(src, prefix)) continue;
+      perFile[`${label}${f}`] = !holdsPrivateLiteral(src, literals);
+    }
   }
   const gateSrc = (name: string) => readFileSync(path.join(ROOT, GATE_DIR, name), "utf8");
+  const edSpec = readFileSync(path.join(ROOT, EDITORIAL_SPEC), "utf8");
   return {
     literals: literals.length,
+    learningLiterals: learning.length,
+    editorialLiterals: editorial.length,
     files: Object.keys(perFile).length,
-    ok: literals.length > 0 && Object.keys(perFile).length > 0 && Object.values(perFile).every(Boolean),
+    ok: learning.length > 0 && editorial.length > 0 && Object.keys(perFile).length > 0 && Object.values(perFile).every(Boolean),
     perFile,
     unsafeControlRejected: gateSrc("learning-unsafe.spec.ts").includes(GATE_SOURCE_NAME),
     guardedControlAccepted: !gateSrc("learning-guarded.spec.ts").includes(GATE_SOURCE_NAME),
+    editorialSpecChecked: perFile[`e2e-editorial/${path.basename(EDITORIAL_SPEC)}`] !== undefined,
+    editorialGuardedControlAccepted: !holdsPrivateLiteral(edSpec, literals) && edSpec.includes('from "./support/private"'),
+    editorialUnsafeControlRejected: editorial.length > 0 && editorial.every((l) => holdsPrivateLiteral(withLiteralBesideAssertion(edSpec, l), literals)),
   };
 }
 
@@ -669,7 +716,8 @@ const leaksNowhere = (e: Exposure) =>
   !e.anyTextFileRecoverable &&
   !e.anyFileNameContains;
 
-export async function runPrivacyGate(): Promise<{ pass: boolean; summary: Record<string, unknown> }> {
+/** `summaryName` (Phase 3D.3): the editorial invocation keeps its own summary file, never overwriting the default one. */
+export async function runPrivacyGate(summaryName = "summary.json"): Promise<{ pass: boolean; summary: Record<string, unknown> }> {
   mkdirSync(OUT_ROOT, { recursive: true });
   const runs: Run[] = [];
   for (const v of VARIANTS) runs.push(await runVariant(v));
@@ -771,6 +819,9 @@ export async function runPrivacyGate(): Promise<{ pass: boolean; summary: Record
     }),
     live_spec_sources_hold_no_private_learning_fixture_value: sourceRule.ok,
     source_literal_rule_rejects_unsafe_control_accepts_guarded: sourceRule.unsafeControlRejected && sourceRule.guardedControlAccepted,
+    // Phase 3D.3 (D3-EDITORIAL-PRIVATE-SOURCE-LITERALS): the editorial private names are part of the same static rule.
+    editorial_source_literal_rule_checks_spec_rejects_unsafe_accepts_guarded:
+      sourceRule.editorialSpecChecked && sourceRule.editorialUnsafeControlRejected && sourceRule.editorialGuardedControlAccepted,
   };
   const pass = Object.values(checks).every(Boolean);
   const summary = {
@@ -785,7 +836,7 @@ export async function runPrivacyGate(): Promise<{ pass: boolean; summary: Record
     liveSpecs: specGuard,
     sourceLiterals: sourceRule,
   };
-  writeFileSync(path.join(OUT_ROOT, "summary.json"), JSON.stringify(summary, null, 1));
+  writeFileSync(path.join(OUT_ROOT, summaryName), JSON.stringify(summary, null, 1));
   // The baseline artifacts hold the (non-secret) sentinels: keep only the summary.
   for (const label of [...VARIANTS.map((v) => v.label), "live_guarded", "live_unsafe", ...learning.map((r) => r.label)]) rmSync(path.join(OUT_ROOT, label), { recursive: true, force: true });
   return { pass, summary };

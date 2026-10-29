@@ -111,6 +111,8 @@ export const PROBLEM_CODES = [
   "visibility_not_hidden",
   "lesson_not_published",
   "lesson_not_withdrawn",
+  // Phase 3D.3: a /pedagogie request prepared for another adult than the signed-in one.
+  "editorial_actor_mismatch",
 ] as const;
 
 export type ProblemCode = (typeof PROBLEM_CODES)[number];

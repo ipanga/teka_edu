@@ -1,6 +1,10 @@
 import { Icon } from "@/components/ui/Icon";
 import type { LessonContent } from "@/shared/contracts/lesson";
 import { ACTIVITY_KIND_LABEL, SEGMENT_KIND_LABEL } from "@/shared/i18n/learning-fr";
+import type { ShownIllustration } from "@/shared/illustrations";
+import { LessonFigures } from "./LessonFigures";
+
+export { shownIllustrations, type ShownIllustration } from "@/shared/illustrations";
 
 /** Minutes of a lesson: nominal total, adult-guided part (rituals, micro-blocks, story), recordable blocks. */
 export function lessonBudget(l: LessonContent): { total: number; guided: number; free: number; rest: number; optional: number } {
@@ -52,8 +56,10 @@ export function MaterialChips({ lesson }: { lesson: LessonContent }) {
  * fatigue and stop, optional English parent help (flagged), difficulty variants, limits.
  * Rendered from the published (or session-pinned) revision as stored; nothing is invented.
  */
-export function LessonGuide({ lesson }: { lesson: LessonContent }) {
+export function LessonGuide({ lesson, illustrations = [] }: { lesson: LessonContent; illustrations?: ShownIllustration[] }) {
   const b = lessonBudget(lesson);
+  // EVERY lesson-level illustration (not tied to an activity), in the lesson's own order.
+  const scenes = illustrations.filter((i) => i.activityIndex === null);
   // Geometry as SVG attributes (the CSP forbids inline style attributes).
   const w = (n: number) => Math.max(0, (n / Math.max(b.total, 1)) * 100);
   const sizes = [
@@ -156,6 +162,7 @@ export function LessonGuide({ lesson }: { lesson: LessonContent }) {
         </section>
       </div>
       <div className="stack-lg">
+        <LessonFigures list={scenes} label="Illustrations de la leçon" />
         <section className="card stack" aria-labelledby="mat-h">
           <h2 id="mat-h">Matériel</h2>
           <ul className="materials">
@@ -212,8 +219,9 @@ export function LessonGuide({ lesson }: { lesson: LessonContent }) {
   );
 }
 
-/** One recordable block: steps, the parent dialogue and what to expect from the child. */
-export function ActivityGuide({ activity }: { activity: LessonContent["activities"][number] }) {
+/** One recordable block: steps, the parent dialogue and what to expect from the child (and ALL its own illustrations, if any). */
+export function ActivityGuide({ activity, illustrations = [] }: { activity: LessonContent["activities"][number]; illustrations?: readonly ShownIllustration[] }) {
+  const own = illustrations.filter((i) => i.activityIndex === activity.index);
   return (
     <div className="stack">
       <ol className="steps">
@@ -221,6 +229,7 @@ export function ActivityGuide({ activity }: { activity: LessonContent["activitie
           <li key={s}>{s}</li>
         ))}
       </ol>
+      <LessonFigures list={own} label={`Illustrations de l’activité ${activity.index}`} />
       <div className="dialogue">
         {activity.dialogue.map((d) => (
           <div className="say" key={d.parentFr}>

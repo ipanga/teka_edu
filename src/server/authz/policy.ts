@@ -118,6 +118,22 @@ export function decideEditorialAction(roles: readonly string[], action: Editoria
   return EDITORIAL_ACTION_ROLES[action].some((r) => roles.includes(r)) ? ALLOW : { allow: false, status: 403, code: "forbidden" };
 }
 
+/**
+ * Phase 3D.3: the /pedagogie PAGE decision (src/proxy.ts and every editorial page). Mode
+ * "disabled" (the default, the canonical app): exactly decideStaffArea("pedagogie"), so the area
+ * stays closed for everyone and /admin is untouched. Mode "fixture" (config.ts: TEKA_ENV test / ci
+ * and a strictly disposable database): an identity whose MFA staff session (password_totp,
+ * staff_absolute, checked by evaluateSession) holds pedagogical_admin or editorial_owner passes
+ * this FAST check; the page then re-validates in its own request transaction (the disposable
+ * database and the editorial roles, both in SQL) and renders nothing editorial otherwise.
+ * Superadmin, household owners, caregivers and parents keep decideStaffArea's refusal.
+ */
+export function decideEditorialPage(resolution: ActorResolution | IdentityResolution, mode: "disabled" | "fixture"): Decision {
+  if (mode !== "fixture" || resolution.kind === "denied") return decideStaffArea(resolution, "pedagogie");
+  const roles = resolution.kind === "identity" ? resolution.identity.staffRoles : resolution.actor.staffRoles;
+  return roles.some((r) => r === "pedagogical_admin" || r === "editorial_owner") ? ALLOW : decideStaffArea(resolution, "pedagogie");
+}
+
 /** Household read: only through an active membership of an active household. */
 export function decideHouseholdRead(actor: Actor, householdId: string): Decision {
   return actor.memberships.some((m) => m.householdId === householdId) ? ALLOW : { allow: false, status: 404, code: "not_found" };

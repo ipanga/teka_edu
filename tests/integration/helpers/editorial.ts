@@ -258,11 +258,11 @@ export async function stepUp(w: Pick<EdWorld, "h">, s: Staff): Promise<void> {
 type Who = { cookie: string } | null;
 const cookieOf = (who: Who) => (who ? { cookie: who.cookie } : {});
 
-/** The editorial API through the REAL route handler. */
+/** The editorial API through the REAL route handler (`headers`: extra request headers, Phase 3D.3). */
 export const ed = {
   get: (who: Who, p: string) => editorialRoute.GET(req("GET", `/api/v1/editorial${p}`, cookieOf(who))),
-  post: (who: Who, p: string, body: unknown, key: string | null = randomUUID()) =>
-    editorialRoute.POST(req("POST", `/api/v1/editorial${p}`, { ...cookieOf(who), body, headers: key ? { "idempotency-key": key } : {} })),
+  post: (who: Who, p: string, body: unknown, key: string | null = randomUUID(), headers: Record<string, string> = {}) =>
+    editorialRoute.POST(req("POST", `/api/v1/editorial${p}`, { ...cookieOf(who), body, headers: { ...headers, ...(key ? { "idempotency-key": key } : {}) } })),
   illustration: (who: Adult, cid: string, sha: string) =>
     illustrationRoute.GET(req("GET", `/api/v1/children/${cid}/illustrations/${sha}`, { cookie: who.cookie }), P({ childId: cid, mediaSha256: sha })),
 };

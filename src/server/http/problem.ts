@@ -111,6 +111,7 @@ const TITLES: Record<ProblemCode, string> = {
   visibility_not_hidden: "Visibilité déjà accordée ou impossible",
   lesson_not_published: "Leçon non publiée",
   lesson_not_withdrawn: "Leçon non retirée",
+  editorial_actor_mismatch: "Demande préparée pour un autre compte",
 };
 
 export function problemBody(status: number, code: ProblemCode, extra: Partial<Problem> = {}): Problem {

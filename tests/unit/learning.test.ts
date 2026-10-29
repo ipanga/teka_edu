@@ -137,10 +137,10 @@ describe("privacy mapping of the ACTUAL learning response shapes (R10)", () => {
   const detail: SessionDetail = {
     ...summary,
     childId: ids.child,
-    lesson: { lessonRevisionId: ids.lesson, level: "PS", date: "2026-10-21", contentSha256: "a".repeat(64), contentOrigin: "fictional_fixture", fixtureNotice: "x", content: {} },
+    lesson: { lessonRevisionId: ids.lesson, level: "PS", date: "2026-10-21", contentSha256: "a".repeat(64), contentOrigin: "fictional_fixture", fixtureNotice: "x", content: {}, illustrations: [] },
     events: [{ eventId: ids.event, kind: "activity_done", activityIndex: 1, actualDate: "2026-10-23", ingestedAt: "2026-10-27T10:00:00.000Z", catchUp: { lessonRevisionId: ids.lesson, plannedLesson: { level: "PS", date: "2026-10-13" }, activityIndex: 2 } }],
     // Phase 3C.4: the pinned catch-up source revision (public content, no private field).
-    catchUpSources: [{ lessonRevisionId: ids.lesson, level: "PS", date: "2026-10-13", contentSha256: "b".repeat(64), contentOrigin: "fictional_fixture", fixtureNotice: "x", content: {} }],
+    catchUpSources: [{ lessonRevisionId: ids.lesson, level: "PS", date: "2026-10-13", contentSha256: "b".repeat(64), contentOrigin: "fictional_fixture", fixtureNotice: "x", content: {}, illustrations: [] }],
   };
   const today: TodayView = {
     childId: ids.child,

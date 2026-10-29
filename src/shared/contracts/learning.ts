@@ -80,6 +80,27 @@ export type CalendarDayView = {
 };
 export type CalendarView = { childId: string; level: "PS" | "GS" | null; month: string; timeZone: "Africa/Kinshasa"; days: CalendarDayView[] };
 
+/**
+ * Phase 3D.3: one illustration of ONE lesson revision, with the immutable descriptor bound to THAT
+ * lesson's own package revision (editorial_revision_asset), never a global or latest descriptor of
+ * the same bytes: a later revision may carry the same image with corrected alt text or
+ * provenance, and a pinned lesson keeps its own. Parent screens use `altFr` only (no creator
+ * caption); the provenance travels with the data for truthful metadata.
+ */
+export type LessonIllustration = {
+  mediaSha256: string;
+  /** null = the lesson as a whole; otherwise the activity it illustrates. */
+  activityIndex: number | null;
+  descriptorSha256: string;
+  mediaType: "image/png" | "image/jpeg" | "image/webp";
+  altFr: string;
+  provenanceKind: "codex_generated" | "licensed";
+  provenanceReference: string;
+  licence: string | null;
+  width: number;
+  height: number;
+};
+
 export type LessonView = {
   lessonRevisionId: string;
   level: "PS" | "GS";
@@ -89,6 +110,8 @@ export type LessonView = {
   /** Data-derived provenance notice for the future UI banner (fixtures only). */
   fixtureNotice: string | null;
   content: unknown;
+  /** Phase 3D.3: this revision's illustrations and their revision-bound descriptors ([] = none). */
+  illustrations: LessonIllustration[];
 };
 
 export type SessionStarted = {

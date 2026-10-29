@@ -104,6 +104,13 @@ test("staff areas: anonymous 401 / redirect, parents 403, nothing rendered", asy
   const res2 = await parentPage.goto("/pedagogie/paquet/2026-09");
   expect(res2?.status()).toBe(403);
   await expect(parentPage.getByText("administration pédagogique")).toBeVisible();
+  // Phase 3D.3 (D3-DOUBLE-DECODE-ROUTE-PARAM): a malformed identifier (a literal « % ») never
+  // reaches a 500; the default (feature OFF) closed state is unchanged for parents and anonymous.
+  const res3 = await parentPage.goto("/pedagogie/paquet/%25");
+  expect(res3?.status()).toBe(403);
+  await expect(parentPage.getByText("administration pédagogique")).toBeVisible();
+  const anonMalformed = await request.get("/pedagogie/paquet/%25", { maxRedirects: 0 });
+  expect(anonMalformed.status()).toBe(303);
   await c.close();
   await page.close();
 });

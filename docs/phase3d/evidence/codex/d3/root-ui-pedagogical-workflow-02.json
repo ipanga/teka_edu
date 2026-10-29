@@ -1,0 +1,72 @@
+{
+  "status": "PASS_ORIGINAL_ROOT_ACTUAL_PEDAGOGICAL_UI_WORKFLOW",
+  "at": "2026-10-29T08:48:10.249Z",
+  "reviewer": "Codex",
+  "origin": "http://127.0.0.1:3005",
+  "database": "teka_e2e_editorial_review",
+  "fixtureOnly": true,
+  "revision1": {
+    "url": "http://127.0.0.1:3005/pedagogie/revision/3bc201e2-d887-43ea-8ab6-e1fef4193534",
+    "manifest": "8ece2b9974cacb0f5f8535d3c80aad06b41dfbd6e776c449bf186c0113a7d950",
+    "lessons": 44,
+    "levels": {
+      "PS": 22,
+      "GS": 22
+    },
+    "illustrations": 2,
+    "transition": "draft -> in_review -> changes_requested"
+  },
+  "revision2": {
+    "url": "http://127.0.0.1:3005/pedagogie/revision/f1aeec93-dfff-4e54-964c-3af88fa62b0c",
+    "manifest": "712f8fc3903bddadfc436ab3a846c81094e8e179005af16495d47ae3d6ca8f2d",
+    "transition": "draft -> in_review -> ready_for_owner",
+    "inheritedBlockingFindingObserved": true,
+    "readyRefusedAfterAllDeclarationsWithFindingOpen": true,
+    "findingExplicitlyResolvedAgainstRevision2": true,
+    "unresolvedFindingsAfterResolution": 0,
+    "pedagogicalAdministratorCannotRecordOwnerDecision": true
+  },
+  "humanDeclarations": {
+    "purpose": "Fictional lifecycle exercise only; no real pedagogical validation or owner acceptance",
+    "proofRef": "fixture:codex-root-ui-20261029",
+    "proofSha256": "30500c94b6b0821c99ab3490a080ffbea7735ade6fa196863510fc9862f9ade4",
+    "kinds": [
+      "pedagogical",
+      "linguistic",
+      "media"
+    ]
+  },
+  "gallery": {
+    "lessonAndActivityIndependent": true,
+    "secondAlternativeTextObserved": true,
+    "keyboardEnterWrapObserved": true,
+    "focusRingVisuallyObserved": true
+  },
+  "browserProof": "root-ui-widths-02.json",
+  "priorLongFileDialog": {
+    "wallSeconds": 10209.0126,
+    "cause": "Unknown",
+    "sessionExpiryRefusalObserved": true,
+    "zeroRevisionAfterRefusal": true,
+    "freshRealTimeMfaReauthenticationPassed": true,
+    "boundedChooserRetriesSucceeded": true
+  },
+  "privateHarnessCorrections": [
+    "Native accessibility disclosure button did not match the helper Playwright button role; actual AX control used.",
+    "Resolution selection changed the newer-revision label from optional to required; fresh label observed and used.",
+    "Private receipt variable was undeclared after successful revision-2 import; result inspected without replaying the import."
+  ],
+  "overallPhaseComplete": false,
+  "genuineOwnerAcceptance": false,
+  "readinessRefusals": [
+    {
+      "revision": 1,
+      "reason": "Missing human QA declarations; no mutation"
+    },
+    {
+      "revision": 2,
+      "reason": "Inherited blocking finding still open after all three human test declarations passed; no mutation"
+    }
+  ],
+  "supersedes": "root-ui-pedagogical-workflow-01.json: clarifies that the missing-human-QA refusal was exercised on revision 1, not revision 2; preserves the original receipt."
+}

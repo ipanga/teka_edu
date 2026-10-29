@@ -1,0 +1,9 @@
+{
+  "status": "PASS_BOUNDED_FINAL_SELECTION_PRIVATE_MATERIAL_SCAN",
+  "at": "2026-10-29T12:47:54.433Z",
+  "selection": "curation-selection-02.json",
+  "files": 44,
+  "registeredMaterials": 12,
+  "hits": 0,
+  "scope": "Fresh literal-byte scan of known Root fictional passwords, full manual MFA keys, originally misparsed key prefixes, decoded key bytes and hex/base64 variants. Prior root-curation-privacy-01.json separately scanned the original28 files against52 retained materials including recovery-code variants. New16 files are source maps, safe status/review JSON and independently visually reviewed corrected receipt screenshots; no registration, recovery or MFA media. Neither scan is exhaustive historic OTP/token registration. No registry values or hashes persisted."
+}

@@ -49,6 +49,7 @@ import type {
   CompleteSessionBody,
   ContentOrigin,
   EventRecorded,
+  LessonIllustration,
   LessonView,
   RecordEventBody,
   ResumeSessionBody,
@@ -809,9 +810,70 @@ export async function calendarMonth(tx: ContextTx, actor: Identity, childId: str
 }
 
 type LessonRow = { id: string; level: "PS" | "GS"; date: string; content_sha256: string; content_origin: ContentOrigin; content: Record<string, unknown> };
-function lessonView(x: LessonRow): LessonView {
+function lessonView(x: LessonRow, illustrations: LessonIllustration[]): LessonView {
   const notice = x.content_origin === "fictional_fixture" && typeof x.content.fixtureNotice === "string" ? x.content.fixtureNotice : null;
-  return { lessonRevisionId: x.id, level: x.level, date: x.date, contentSha256: x.content_sha256, contentOrigin: x.content_origin, fixtureNotice: notice, content: x.content };
+  return { lessonRevisionId: x.id, level: x.level, date: x.date, contentSha256: x.content_sha256, contentOrigin: x.content_origin, fixtureNotice: notice, content: x.content, illustrations };
+}
+
+type IllustrationRow = {
+  lesson_revision_id: string;
+  media_sha256: string;
+  activity_index: number | null;
+  descriptor_sha256: string;
+  media_type: LessonIllustration["mediaType"];
+  alt_fr: string;
+  provenance_kind: LessonIllustration["provenanceKind"];
+  provenance_reference: string;
+  licence: string | null;
+  width: number;
+  height: number;
+};
+
+/**
+ * Phase 3D.3: the illustrations of the given lesson revisions, each with the descriptor bound to
+ * ITS OWN package revision (editorial_revision_asset of l.package_revision_id), in the lesson's
+ * own order. Never a lookup by media hash alone: the same bytes may carry a corrected descriptor
+ * in a later revision, and a pinned lesson keeps its historical one. Existing-schema SELECTs only.
+ */
+export async function lessonIllustrations(tx: ContextTx, lessonRevisionIds: readonly string[]): Promise<Map<string, LessonIllustration[]>> {
+  const out = new Map<string, LessonIllustration[]>(lessonRevisionIds.map((id) => [id, []]));
+  if (lessonRevisionIds.length === 0) return out;
+  const r = await tx.execute<IllustrationRow>(sql`
+    select l.id::text as lesson_revision_id, i.x->>'mediaSha256' as media_sha256, (i.x->>'activityIndex')::int as activity_index,
+           d.descriptor_sha256, d.media_type, d.alt_fr, d.provenance_kind, d.provenance_reference, d.licence, m.width, m.height
+      from lesson_revision l
+      cross join lateral jsonb_array_elements(coalesce(l.content->'illustrations', '[]'::jsonb)) with ordinality as i(x, ord)
+      join editorial_revision_asset a on a.package_revision_id = l.package_revision_id and a.media_sha256 = i.x->>'mediaSha256'
+      join editorial_asset_descriptor d on d.id = a.descriptor_id
+      join editorial_media m on m.sha256 = d.media_sha256
+     where l.id in (${sql.join(
+       lessonRevisionIds.map((x) => sql`${x}::uuid`),
+       sql`, `,
+     )})
+     order by l.id, i.ord`);
+  for (const x of r.rows) {
+    out.get(x.lesson_revision_id)?.push({
+      mediaSha256: x.media_sha256,
+      activityIndex: x.activity_index,
+      descriptorSha256: x.descriptor_sha256,
+      mediaType: x.media_type,
+      altFr: x.alt_fr,
+      provenanceKind: x.provenance_kind,
+      provenanceReference: x.provenance_reference,
+      licence: x.licence,
+      width: x.width,
+      height: x.height,
+    });
+  }
+  return out;
+}
+
+async function lessonViews(tx: ContextTx, rows: LessonRow[]): Promise<LessonView[]> {
+  const ill = await lessonIllustrations(
+    tx,
+    rows.map((x) => x.id),
+  );
+  return rows.map((x) => lessonView(x, ill.get(x.id) ?? []));
 }
 
 /** GET /lessons/{level}/{date}: the CURRENT published revision only; otherwise 404 lesson_not_available. */
@@ -821,7 +883,8 @@ export async function publishedLesson(tx: ContextTx, level: string, date: string
   const r = await tx.execute<LessonRow>(sql`
     select l.id::text as id, l.level, l.lesson_date::text as date, l.content_sha256, l.content_origin, l.content
       from lesson_revision l where l.id = public.teka_current_lesson('2026-2027', ${level}, ${date}::date)`);
-  return lessonView(r.rows[0] ?? refuse(404, "lesson_not_available"));
+  const row = r.rows[0] ?? refuse(404, "lesson_not_available");
+  return (await lessonViews(tx, [row]))[0]!;
 }
 
 const SUMMARY_COLUMNS = sql`
@@ -944,7 +1007,7 @@ export async function sessionDetail(tx: ContextTx, actor: Identity, sessionId: s
   // catch-up blocks, by the ids stored on the events (never the current publication), under
   // the same fixture read guard; a revision the guard refuses is simply absent.
   const sourceIds = [...new Set(ev.rows.map((x) => x.source_id).filter((x): x is string => x !== null))];
-  const sources =
+  const sourceRows =
     sourceIds.length === 0
       ? []
       : (
@@ -956,11 +1019,14 @@ export async function sessionDetail(tx: ContextTx, actor: Identity, sessionId: s
                sql`, `,
              )}) and (l.content_origin = 'canonical' or public.teka_is_disposable_database())
              order by l.lesson_date, l.id`)
-        ).rows.map(lessonView);
+        ).rows;
+  // Phase 3D.3: the pinned lesson and each pinned catch-up source carry the descriptors of THEIR
+  // OWN package revisions (historical alt text and provenance), never the current publication's.
+  const [pinned, ...sources] = await lessonViews(tx, [lesson, ...sourceRows]);
   return {
     ...summary(row),
     childId: seen.childId,
-    lesson: lessonView(lesson),
+    lesson: pinned!,
     catchUpSources: sources,
     events: ev.rows.map((x) => ({
       eventId: x.event_id,

@@ -1,0 +1,47 @@
+{
+  "reviewer": "Codex",
+  "started": "2026-10-29T04:15:44.664100+00:00",
+  "source_extended_sha256": "058b18f5d6c40b7c3883fdabd96a2d30cc40dfbd236159573a6c262b1d2b33c8",
+  "source_standard_sha256": "75c2a7d32f5f583b33af35ed4d23f99cf2b1bd87fb643d8b59ba01c193ae2191",
+  "all_original_snapshot_inputs": 1089,
+  "scope": "offline",
+  "checks": {
+    "type": {
+      "exit": 0,
+      "log": "root-offline-fresh01-type.private.log",
+      "summaries": [],
+      "redaction": []
+    },
+    "lint": {
+      "exit": 0,
+      "log": "root-offline-fresh01-lint.private.log",
+      "summaries": [],
+      "redaction": []
+    },
+    "unit": {
+      "exit": 0,
+      "log": "root-offline-fresh01-unit.private.log",
+      "summaries": [
+        "\n Test Files  27 passed (27)",
+        "      Tests  620 passed (620)",
+        "   Duration  3.68s (import 47%, tests 33%, transform 18%, setup 2%)"
+      ],
+      "redaction": []
+    },
+    "build": {
+      "exit": 0,
+      "log": "root-offline-fresh01-build.private.log",
+      "summaries": [],
+      "redaction": []
+    },
+    "bundle": {
+      "exit": 0,
+      "log": "root-offline-fresh01-bundle.private.log",
+      "summaries": [],
+      "redaction": []
+    }
+  },
+  "all_original_snapshot_inputs_unchanged": true,
+  "finished": "2026-10-29T04:16:33.809386+00:00",
+  "status": "PASS_INDEPENDENT_OFFLINE"
+}

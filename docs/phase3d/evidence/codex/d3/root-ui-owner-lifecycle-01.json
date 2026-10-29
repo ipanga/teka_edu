@@ -1,0 +1,73 @@
+{
+  "status": "PASS_ORIGINAL_ROOT_OWNER_UI_LIFECYCLE_PENDING_LABEL_CLARITY_CORRECTION",
+  "at": "2026-10-29T11:40:53.527Z",
+  "reviewer": "Codex",
+  "database": "teka_e2e_editorial_review",
+  "origin": "http://127.0.0.1:3005",
+  "fixtureOnly": true,
+  "browser": "Chrome4 dedicated tab674041617 after IAB live-control failure; native accessibility interactions",
+  "explicitUserApproval": "Approve this fixture-only role grant: editorial_owner on codex.owner.20261029@exemple.test only in teka_e2e_editorial_review",
+  "fixtureGrant": {
+    "cliExit": 0,
+    "status": "granted",
+    "helperSha256": "c8c146246e7c8fbb0051336f0adf2078489e6946dbd91f73bbc1865d5c15dd4a"
+  },
+  "authentication": {
+    "actualRegistrationAndMailpitVerification": true,
+    "actualMfaEnrollment": true,
+    "freshMfaSignIn": true,
+    "freshPasswordAndNextRealTimeTotpForEachSensitiveAction": true,
+    "noForgedSessionsOrProofsOrCounterRewinds": true,
+    "privateHarnessCorrection": "Initial manual-key parser truncated the visible52-character base32 key to32, correctly causing a rejected code. Full visible key parsed privately; enrollment and subsequent actual MFA passed. Runtime and host UTC matched; no app/auth changes."
+  },
+  "presentation": {
+    "revision": 2,
+    "manifest": "712f8fc3903bddadfc436ab3a846c81094e8e179005af16495d47ae3d6ca8f2d",
+    "lessons": 44,
+    "PS": 22,
+    "GS": 22,
+    "allFourQualityChecks": true,
+    "openFindings": 0,
+    "illustrations": 2
+  },
+  "decision": {
+    "kind": "fixture_authorization",
+    "originalVisibility": "hidden",
+    "words": "[FICTIF]  J’autorise ce paquet synthétique pour l’essai local uniquement.\nAucune validation pédagogique réelle ni publication en production.",
+    "wordsSha256": "0a6fae9b7ddf6d79408c9888756e84bf1fb13cb934a0679070c6f5cd4da03434",
+    "verbatimSqlProof": "root-manual-lifecycle-restored-01.json"
+  },
+  "sequence": [
+    {
+      "action": "Hidden fictional approval",
+      "available": 0
+    },
+    {
+      "action": "Separate fictional visibility authorization",
+      "available": 44,
+      "words": "[FICTIF] D’accord pour rendre visibles les 44 leçons synthétiques dans l’application locale de test uniquement."
+    },
+    {
+      "action": "Single PS2026-09-03 safety withdrawal",
+      "available": 43,
+      "reason": "[FICTIF] Retrait de sécurité de test limité à PS du 3 septembre 2026 ; aucun incident réel.",
+      "independentSqlProof": "root-manual-lifecycle-withdrawn-01.json"
+    },
+    {
+      "action": "Owner restoration of that one lesson",
+      "available": 44,
+      "publicationEvents": 46,
+      "independentSqlProof": "root-manual-lifecycle-restored-01.json"
+    }
+  ],
+  "safeScreenshot": "root-ui-owner-published.jpg (pre-caption-correction evidence)",
+  "openClarityFinding": "root-ui-finding-12.json",
+  "canonicalContentAndAccountsAndRolesRemainZero": true,
+  "genuineOwnerAcceptanceCount": 0,
+  "householdChildSessionCountsZero": true,
+  "privateFamilyOrMfaMediaCaptured": false,
+  "credentialsOrRecoveryMaterialInArtifacts": false,
+  "rootManualPinnedSessionClaim": false,
+  "pinnedCoverage": "Actual Native editorial E2E plus independently executed full PostgreSQL suite",
+  "phaseComplete": false
+}

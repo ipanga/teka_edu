@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FixtureBanner } from "@/components/learning/FixtureBanner";
-import { DurationLine, LessonGuide, MaterialChips } from "@/components/learning/LessonGuide";
+import { DurationLine, LessonGuide, MaterialChips, shownIllustrations } from "@/components/learning/LessonGuide";
 import { StartSessionButton } from "@/components/learning/StartSessionButton";
 import { AppShell } from "@/components/shell/AppShell";
 import { Icon } from "@/components/ui/Icon";
@@ -108,7 +108,9 @@ export default async function LessonPreviewPage({
               </Notice>
             ) : null}
           </section>
-          <LessonGuide lesson={content} />
+          {/* Phase 3D.3: this revision's own illustrations, through the child's scoped endpoint
+              (authorised there only for the child's open enrollment level). */}
+          <LessonGuide lesson={content} illustrations={enr?.level === level ? shownIllustrations(lesson.illustrations, (sha) => `/api/v1/children/${child.id}/illustrations/${sha}`) : []} />
         </div>
       )}
     </AppShell>

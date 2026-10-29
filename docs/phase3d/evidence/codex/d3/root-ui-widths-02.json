@@ -1,0 +1,85 @@
+{
+  "status": "PASS_ORIGINAL_ROOT_FOUR_WIDTH_LAYOUT_AND_CAPTURE",
+  "at": "2026-10-29T08:36:09.927Z",
+  "fixtureOnly": true,
+  "method": "Temporary documented CDP metrics plus visible-surface override and explicit screenshot clip; original page content unchanged",
+  "priorCaptureCorrection": "The higher-level viewport capability did not resize the measured tabs. First high-level screenshots were clipped or dimension-mismatched; retain them as harness observations, not successful full-width visual proof. widths-01 was a DOM measurement pass only. Visible-surface sizing produced complete captures; no product change was required.",
+  "rows": [
+    {
+      "requested": {
+        "width": 360,
+        "height": 800
+      },
+      "measured": {
+        "clientWidth": 360,
+        "height": 800,
+        "scrollWidth": 360,
+        "scrollY": 0,
+        "width": 360
+      },
+      "pixels": {
+        "width": 360,
+        "height": 800
+      },
+      "screenshot": "root-ui-preview-360-verified.jpg",
+      "sha256": "996b7491412bdb502fce0caa5d5db31ff597f3f82cb70341bf6056f6cb4ecbb2"
+    },
+    {
+      "requested": {
+        "width": 390,
+        "height": 844
+      },
+      "measured": {
+        "clientWidth": 390,
+        "height": 844,
+        "scrollWidth": 390,
+        "scrollY": 0,
+        "width": 390
+      },
+      "pixels": {
+        "width": 390,
+        "height": 844
+      },
+      "screenshot": "root-ui-preview-390-verified.jpg",
+      "sha256": "90c9432469e87db9466186004737d0730c3115f5d3d2345cb1cf0cd6bec6da9d"
+    },
+    {
+      "requested": {
+        "width": 768,
+        "height": 1024
+      },
+      "measured": {
+        "clientWidth": 768,
+        "height": 1024,
+        "scrollWidth": 768,
+        "scrollY": 0,
+        "width": 768
+      },
+      "pixels": {
+        "width": 768,
+        "height": 1024
+      },
+      "screenshot": "root-ui-preview-768-verified.jpg",
+      "sha256": "cf1caf8312fc42ca1cc97e92d3e4a3353e81e8a5af7ea37fab80c469061f131c"
+    },
+    {
+      "requested": {
+        "width": 1440,
+        "height": 900
+      },
+      "measured": {
+        "clientWidth": 1440,
+        "height": 900,
+        "scrollWidth": 1440,
+        "scrollY": 0,
+        "width": 1440
+      },
+      "pixels": {
+        "width": 1440,
+        "height": 900
+      },
+      "screenshot": "root-ui-preview-1440-verified.jpg",
+      "sha256": "19b0a31754a8c549dbd9af05e70fc715e020f1c141501935d69efc390c78d5c6"
+    }
+  ]
+}

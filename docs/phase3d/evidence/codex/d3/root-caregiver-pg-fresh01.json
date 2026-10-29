@@ -1,0 +1,26 @@
+{
+  "reviewer": "Codex",
+  "started": "2026-10-29T05:07:22.697542+00:00",
+  "source_extended_sha256": "058b18f5d6c40b7c3883fdabd96a2d30cc40dfbd236159573a6c262b1d2b33c8",
+  "source_standard_sha256": "75c2a7d32f5f583b33af35ed4d23f99cf2b1bd87fb643d8b59ba01c193ae2191",
+  "all_original_snapshot_inputs": 1089,
+  "scope": "caregiver-pg",
+  "checks": {
+    "caregiver": {
+      "exit": 0,
+      "log": "root-caregiver-pg-fresh01-caregiver.private.log",
+      "summaries": [
+        "\n Test Files  1 passed (1)",
+        "      Tests  1 passed (1)",
+        "   Duration  4.13s (tests 80%, import 15%, transform 5%)"
+      ],
+      "redaction": [
+        "output redaction: 147 registered value(s); artifact scan: 0 hit(s)"
+      ]
+    }
+  },
+  "original_private_qa_sha256": "1421a42b6ee8a4ae53339e16ace67bb9a98a5826379f505679e5619f137297d6",
+  "all_original_snapshot_inputs_unchanged": true,
+  "finished": "2026-10-29T05:07:29.079103+00:00",
+  "status": "PASS_INDEPENDENT_CAREGIVER-PG"
+}

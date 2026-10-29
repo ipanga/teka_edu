@@ -14,6 +14,12 @@
  *    the registry is deleted in `finally`;
  * 4. drops the disposable database (name-guarded), whatever the outcome.
  * The dev database and any other database are never touched.
+ *
+ * Phase 3D.3: `--editorial` runs the SEPARATE editorial invocation with the same build, gate and
+ * redaction: playwright.editorial.config.ts (its own server on port 3101 in the explicit editorial
+ * fixture mode, its own disposable database created here, its own report
+ * test-results/e2e-editorial-results.json and privacy-gate summary-editorial.json). Without it,
+ * nothing changes (feature OFF, the same file names as before).
  */
 import { spawnSync } from "node:child_process";
 import { randomBytes } from "node:crypto";
@@ -30,9 +36,14 @@ async function main(): Promise<number> {
   const adminUrl = process.env.DATABASE_ADMIN_URL;
   if (!adminUrl) throw new Error("DATABASE_ADMIN_URL is required (run through the compose tools service)");
   const root = path.resolve(import.meta.dirname, "../..");
+  const editorial = process.argv.includes("--editorial");
+  const passThrough = process.argv.slice(2).filter((a) => a !== "--editorial");
+  const baseUrl = editorial ? "http://localhost:3101" : "http://localhost:3100";
+  const report = path.join(root, editorial ? "test-results/e2e-editorial-results.json" : "test-results/e2e-results.json");
 
-  const gate = await runPrivacyGate();
-  process.stdout.write(`[e2e] privacy gate: ${gate.pass ? "PASS" : "FAIL"} (test-results/privacy-gate/summary.json)\n`);
+  const gateSummary = editorial ? "summary-editorial.json" : "summary.json";
+  const gate = await runPrivacyGate(gateSummary);
+  process.stdout.write(`[e2e] privacy gate: ${gate.pass ? "PASS" : "FAIL"} (test-results/privacy-gate/${gateSummary})\n`);
   if (!gate.pass) return 1;
 
   const standalone = path.join(root, ".next/standalone");
@@ -64,19 +75,19 @@ async function main(): Promise<number> {
       ...process.env,
       E2E_DATABASE_URL: roleUrl(adminUrl, APP_ROLE, passwords.app, name),
       E2E_MIGRATOR_URL: migratorUrl,
-      E2E_BASE_URL: "http://localhost:3100",
+      E2E_BASE_URL: baseUrl,
       // Per-run secret for the E2E server: the developer's secret is never used here.
       E2E_AUTH_SECRET: randomBytes(48).toString("base64url"),
       TEKA_SECRET_REGISTRY: registry.file,
       PLAYWRIGHT_NO_COPY_PROMPT: "1",
     });
-    const args = ["playwright", "test", ...process.argv.slice(2)];
+    const args = ["playwright", "test", ...(editorial ? ["-c", "playwright.editorial.config.ts"] : []), ...passThrough];
     // Run-scoped artifact scan (scanTree `since`): files older than this run are left alone.
     const startedAt = Date.now() - 1000;
     const child = await runCaptured("npx", args, { cwd: root, env });
     const values = loadRegistry(registry.file);
     emitRedacted(child, values);
-    redactReport(path.join(root, "test-results/e2e-results.json"));
+    redactReport(report);
     const hits = scanTree(path.join(root, "test-results"), values, { skip: (p) => p === registry.dir, since: startedAt });
     for (const h of hits) process.stderr.write(`[e2e] registered secret found and overwritten: ${h.kind} ${h.path}\n`);
     process.stdout.write(`[e2e] artifact scan: ${values.length} registered value(s), ${hits.length} hit(s)\n`);

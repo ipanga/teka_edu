@@ -1,0 +1,429 @@
+{
+  "status": "SUCCESS_COPY_CORRECTION_AND_SELFTESTS_READY_FOR_ROOT_REVIEW",
+  "author": "Claude Code CLI (native task 08, phase3d-d3-copy-correction-08), native Claude Max authentication only",
+  "at": "2026-10-29T11:55:14.766913+00:00",
+  "finding": "root-ui-finding-12.json (D3 UI 12: distinguish initial decision visibility from later visibility)",
+  "correction": {
+    "path": "src/app/pedagogie/revision/[revisionId]/page.tsx",
+    "line": 410,
+    "from": "<dt>Visibilité</dt>",
+    "to": "<dt>Visibilité initiale</dt>",
+    "sha256_old": "92f1eb06fba81c95095bde5e638189cef7e5373b5217d0b29dce6db19cb3dd1f",
+    "sha256_new": "4c30720294766de0bbe35c054332396bc7d8d138f86cf31c74bc6f0179d077df",
+    "unchanged": "stored decision value rendered, Rendue visible event, publication counts, decision form label (DecisionForms.tsx Visibilité pour les familles), pending frozen-request preview (DecisionForms.tsx:225), API/contracts/DTOs/behaviour/auth/roles/MFA/tokens/actor binding/deadlines/replay/schema/SQL/migrations/dependencies/print/lesson components",
+    "tests_mirroring_literal": 0
+  },
+  "changed_paths_vs_root_recovery_02": {
+    "PROJECT_CONTEXT.md": {
+      "old": "4cee9213df283e212732cb6ff0e1c3abd83482b43a1133614d4b4f7e3057972d",
+      "new": "185f34acb9cfef4cc9a0e6754d484562541e7f5aa363d1559e69c56c1a27ab3e"
+    },
+    "docs/PHASE_STATUS.md": {
+      "old": "ab44e4d6bdf07a6709b844f7a35912278420f15dd1ac6b427ca3838a40e22563",
+      "new": "9c15c3c8655a1efbba56a2c29f44d5e49f4d49ba0a6b3f48ded43acedb9ed148"
+    },
+    "docs/RISKS.md": {
+      "old": "eb4f21b7b2142eeaf7cb24435de1ad4d62823f4dd41b3d02178c8e49b437cd9a",
+      "new": "1e71a268e244643a96339a0c4c90d9a94f0e5e604b0debc8e8ade64b336102a4"
+    },
+    "docs/phase3d/EDITORIAL_UI.md": {
+      "old": "4d3c4811f05676560fa2b835d28f4a90f571c8e1de6d8cefb8fed407d5ffb2c6",
+      "new": "a89165f4f0596acebe291b7ff3d003bdbbebf606b5b5755669754c12b06f5978"
+    },
+    "src/app/pedagogie/revision/[revisionId]/page.tsx": {
+      "old": "92f1eb06fba81c95095bde5e638189cef7e5373b5217d0b29dce6db19cb3dd1f",
+      "new": "4c30720294766de0bbe35c054332396bc7d8d138f86cf31c74bc6f0179d077df"
+    }
+  },
+  "maps": {
+    "baseline": {
+      "source_standard_count": 459,
+      "source_standard_sha256": "75c2a7d32f5f583b33af35ed4d23f99cf2b1bd87fb643d8b59ba01c193ae2191",
+      "source_extended_count": 460,
+      "source_extended_sha256": "058b18f5d6c40b7c3883fdabd96a2d30cc40dfbd236159573a6c262b1d2b33c8",
+      "all_inputs_count": 1089,
+      "all_inputs_map_sha256": "fcc92600109822f63a740dcc23d53abf95dae36914d80013c5dfb8868c5a8fb1"
+    },
+    "post_edit_tested": {
+      "source_standard_count": 459,
+      "source_standard_sha256": "4bf771dbe349898f99b1a06ce84c50ef759485492f95ebb9bf3c3682defb3736",
+      "source_extended_count": 460,
+      "source_extended_sha256": "5c6879586a6d791107d64d827d9b70c2e5e6e46ad443a49784226207ab271c7e",
+      "all_inputs_count": 1089,
+      "all_inputs_map_sha256": "8d69ee2c498ac98f248710b8bd1ab5b80dd9f1b62996e93032434d86530e02e1"
+    },
+    "final_after_docs": {
+      "source_standard_count": 459,
+      "source_standard_sha256": "4bf771dbe349898f99b1a06ce84c50ef759485492f95ebb9bf3c3682defb3736",
+      "source_extended_count": 460,
+      "source_extended_sha256": "5c6879586a6d791107d64d827d9b70c2e5e6e46ad443a49784226207ab271c7e",
+      "all_inputs_count": 1089,
+      "all_inputs_map_sha256": "db1bd8f3131bf0ee71484f323550ce9789d7673eaab67047dee1e004cbe0f69f"
+    },
+    "note": "Docs are outside source459/460; the final all1089 map differs from the tested one only by the four living docs."
+  },
+  "head": "bf3fc83a2efb040255669f0bf114c60db4742071",
+  "branch": "codex/phase3d-editorial-resend",
+  "git_index_empty": true,
+  "preservation": {
+    "migration_files_exact": 41,
+    "accepted_3c_category_paths_exact": 239,
+    "d1_d2_evidence_files_exact": 31,
+    "note": "Category check vs accepted Git objects; NOT the lost 591-path baseline map (R89)."
+  },
+  "commands": {
+    "typecheck-1": {
+      "cmd": [
+        "npm",
+        "run",
+        "typecheck"
+      ],
+      "mode": "offline",
+      "network": "none",
+      "image": "sha256:67067fcacc458d488c1d37e1bd6710a2b1479704db1e7353ddb89dcfbbfcf105",
+      "node_modules_read_only": true,
+      "secret_env_names_passed_by_name_only": [],
+      "started": "2026-10-29T11:45:06.915221+00:00",
+      "ended": "2026-10-29T11:45:14.669665+00:00",
+      "seconds": 7.8,
+      "exit": 0,
+      "host_free_gib_min": 17.78,
+      "log": "/Users/Apple/.codex/visualizations/2026/10/25/01a17294-eabb-7aa3-bbb7-7ff6c610b598/teka-phase3d-audit-20261029/native08-logs/typecheck-1.log",
+      "log_sha256": "1a5a3d8ce77e5eca1a4819167bf0ba94cd2cc02df35bbffa8eb56de0d2a98210"
+    },
+    "lint-1": {
+      "cmd": [
+        "npm",
+        "run",
+        "lint"
+      ],
+      "mode": "offline",
+      "network": "none",
+      "image": "sha256:67067fcacc458d488c1d37e1bd6710a2b1479704db1e7353ddb89dcfbbfcf105",
+      "node_modules_read_only": true,
+      "secret_env_names_passed_by_name_only": [],
+      "started": "2026-10-29T11:45:17.976329+00:00",
+      "ended": "2026-10-29T11:45:37.353035+00:00",
+      "seconds": 19.4,
+      "exit": 0,
+      "host_free_gib_min": 17.77,
+      "log": "/Users/Apple/.codex/visualizations/2026/10/25/01a17294-eabb-7aa3-bbb7-7ff6c610b598/teka-phase3d-audit-20261029/native08-logs/lint-1.log",
+      "log_sha256": "02616c114cd626edf06e6949f6a156d92aa54ecd475cc603ba88ab2b75a0c9a2"
+    },
+    "unit-1": {
+      "cmd": [
+        "npm",
+        "run",
+        "test:unit"
+      ],
+      "mode": "offline",
+      "network": "none",
+      "image": "sha256:67067fcacc458d488c1d37e1bd6710a2b1479704db1e7353ddb89dcfbbfcf105",
+      "node_modules_read_only": true,
+      "secret_env_names_passed_by_name_only": [],
+      "started": "2026-10-29T11:45:41.534706+00:00",
+      "ended": "2026-10-29T11:45:46.363266+00:00",
+      "seconds": 4.8,
+      "exit": 0,
+      "host_free_gib_min": 17.75,
+      "log": "/Users/Apple/.codex/visualizations/2026/10/25/01a17294-eabb-7aa3-bbb7-7ff6c610b598/teka-phase3d-audit-20261029/native08-logs/unit-1.log",
+      "log_sha256": "5c284fcb6b096c8f52e95088cbc1936c357bed26980483bc498294cbb5dcfcf8"
+    },
+    "build-1": {
+      "cmd": [
+        "npm",
+        "run",
+        "build"
+      ],
+      "mode": "offline",
+      "network": "none",
+      "image": "sha256:67067fcacc458d488c1d37e1bd6710a2b1479704db1e7353ddb89dcfbbfcf105",
+      "node_modules_read_only": true,
+      "secret_env_names_passed_by_name_only": [],
+      "started": "2026-10-29T11:45:49.212959+00:00",
+      "ended": "2026-10-29T11:46:08.219310+00:00",
+      "seconds": 19.0,
+      "exit": 0,
+      "host_free_gib_min": 17.53,
+      "log": "/Users/Apple/.codex/visualizations/2026/10/25/01a17294-eabb-7aa3-bbb7-7ff6c610b598/teka-phase3d-audit-20261029/native08-logs/build-1.log",
+      "log_sha256": "7416d3faa16814b18300877c8420025344adea631626329c53b7046f4be81e35"
+    },
+    "mailbundle-1": {
+      "cmd": [
+        "npm",
+        "run",
+        "test:mail-bundle"
+      ],
+      "mode": "offline",
+      "network": "none",
+      "image": "sha256:67067fcacc458d488c1d37e1bd6710a2b1479704db1e7353ddb89dcfbbfcf105",
+      "node_modules_read_only": true,
+      "secret_env_names_passed_by_name_only": [],
+      "started": "2026-10-29T11:46:12.131517+00:00",
+      "ended": "2026-10-29T11:46:13.143012+00:00",
+      "seconds": 1.0,
+      "exit": 0,
+      "host_free_gib_min": 17.46,
+      "log": "/Users/Apple/.codex/visualizations/2026/10/25/01a17294-eabb-7aa3-bbb7-7ff6c610b598/teka-phase3d-audit-20261029/native08-logs/mailbundle-1.log",
+      "log_sha256": "6f783d554e6e6ed5ed6af3bfcfed56efd3ac05f38fd4505b4222ab9617b3850a"
+    },
+    "dblist-before-1": {
+      "cmd": [
+        "node",
+        "/n08/dblist.mjs"
+      ],
+      "mode": "db",
+      "network": "teka-edu-phase3d_default",
+      "image": "sha256:67067fcacc458d488c1d37e1bd6710a2b1479704db1e7353ddb89dcfbbfcf105",
+      "node_modules_read_only": true,
+      "secret_env_names_passed_by_name_only": [
+        "BETTER_AUTH_SECRET",
+        "DATABASE_ADMIN_URL",
+        "TEKA_DB_APP_PASSWORD",
+        "TEKA_DB_MIGRATOR_PASSWORD"
+      ],
+      "started": "2026-10-29T11:46:34.709675+00:00",
+      "ended": "2026-10-29T11:46:35.049283+00:00",
+      "seconds": 0.3,
+      "exit": 0,
+      "host_free_gib_min": 17.46,
+      "log": "/Users/Apple/.codex/visualizations/2026/10/25/01a17294-eabb-7aa3-bbb7-7ff6c610b598/teka-phase3d-audit-20261029/native08-logs/dblist-before-1.log",
+      "log_sha256": "2329d914cb72f4d9253eb395d995ec214bd914e655bf0463aea3b3f7f23ae85c"
+    },
+    "e2e-editorial-1": {
+      "cmd": [
+        "npm",
+        "run",
+        "test:e2e:editorial"
+      ],
+      "mode": "db",
+      "network": "teka-edu-phase3d_default",
+      "image": "sha256:67067fcacc458d488c1d37e1bd6710a2b1479704db1e7353ddb89dcfbbfcf105",
+      "node_modules_read_only": true,
+      "secret_env_names_passed_by_name_only": [
+        "BETTER_AUTH_SECRET",
+        "DATABASE_ADMIN_URL",
+        "TEKA_DB_APP_PASSWORD",
+        "TEKA_DB_MIGRATOR_PASSWORD"
+      ],
+      "started": "2026-10-29T11:46:38.336586+00:00",
+      "ended": "2026-10-29T11:53:01.286826+00:00",
+      "seconds": 382.9,
+      "exit": 0,
+      "host_free_gib_min": 17.24,
+      "log": "/Users/Apple/.codex/visualizations/2026/10/25/01a17294-eabb-7aa3-bbb7-7ff6c610b598/teka-phase3d-audit-20261029/native08-logs/e2e-editorial-1.log",
+      "log_sha256": "f6c63d13915b22a5c5bfe2c6d9710281855fd8901f8911bc2cfd60b13719a0fd"
+    },
+    "dblist-after-1": {
+      "cmd": [
+        "node",
+        "/n08/dblist.mjs"
+      ],
+      "mode": "db",
+      "network": "teka-edu-phase3d_default",
+      "image": "sha256:67067fcacc458d488c1d37e1bd6710a2b1479704db1e7353ddb89dcfbbfcf105",
+      "node_modules_read_only": true,
+      "secret_env_names_passed_by_name_only": [
+        "BETTER_AUTH_SECRET",
+        "DATABASE_ADMIN_URL",
+        "TEKA_DB_APP_PASSWORD",
+        "TEKA_DB_MIGRATOR_PASSWORD"
+      ],
+      "started": "2026-10-29T11:53:08.735242+00:00",
+      "ended": "2026-10-29T11:53:09.067620+00:00",
+      "seconds": 0.3,
+      "exit": 0,
+      "host_free_gib_min": 17.26,
+      "log": "/Users/Apple/.codex/visualizations/2026/10/25/01a17294-eabb-7aa3-bbb7-7ff6c610b598/teka-phase3d-audit-20261029/native08-logs/dblist-after-1.log",
+      "log_sha256": "602cd2faf791627ba1e1f35559c5eee383d50c8de1f047fd929f8d00a7f1d279"
+    }
+  },
+  "unit": {
+    "files": 27,
+    "tests_passed": 620
+  },
+  "build_binding": {
+    "pre_e2e": {
+      "tag": "pre-e2e",
+      "at": "2026-10-29T11:46:27.376915+00:00",
+      "build_id": "v4Q2syNhssDu5XtirQ6oY",
+      "server_files": 1634,
+      "server_map_sha256": "b2dc60f7e5f12111e08c0949fac946a3e8f82783eecc6f6e39e3696d500ed553",
+      "static_files": 42,
+      "static_map_sha256": "393a0f88751253a410913ec9579fb1909169f39b356cedb5f6775e7c9ba6554f",
+      "standalone_server_js_present": true,
+      "server_files_with_visibilite_initiale": [
+        "server/chunks/ssr/src_13kblgpt99exn._.js",
+        "server/chunks/ssr/src_13kblgpt99exn._.js.map"
+      ],
+      "revision_page_entries": [
+        "server/app/pedagogie/revision/[revisionId]/page.js",
+        "server/app/pedagogie/revision/[revisionId]/page_client-reference-manifest.js"
+      ]
+    },
+    "post_e2e_equal": true
+  },
+  "bundle_scan": {
+    "ok": true,
+    "client_files": 41,
+    "server_files": 1627,
+    "client_marker_hits": 0,
+    "server_files_with_resend_sdk": 0
+  },
+  "browser_editorial": {
+    "expected": 2,
+    "unexpected": 0,
+    "skipped": 0,
+    "flaky": 0,
+    "duration_ms": 266671.73000000004,
+    "start_time": "2026-10-29T11:48:34.276Z",
+    "spec_titles": [
+      "fixture mode, access: anonymous goes to sign-in; parents and Superadmin get the closed area and no editorial data; /admin stays closed",
+      "editorial lifecycle in French: import, review, lineage, presentation, locked confirmation, lost answer, decision, visibility, parents' historical illustrations, withdrawal and restore"
+    ],
+    "results_total": 2,
+    "retries_used": 0,
+    "webserver_env_keys": 12,
+    "webserver_env_redacted": true,
+    "privacy_gate": {
+      "pass": true,
+      "checks": 48,
+      "checks_true": 48,
+      "false_checks": []
+    },
+    "artifact_scan_registered": 1001,
+    "artifact_scan_hits": 0,
+    "a11y": {
+      "editorial-a11y-results.json": {
+        "rows": 24,
+        "axe_violation_rows": 0,
+        "overflow_rows": 0,
+        "unnamed_control_rows": 0,
+        "small_target_rows": 0,
+        "images_without_alt_rows": 0,
+        "structure_bad_rows": 0,
+        "screenshot_rows": 24,
+        "widths": [
+          "1440x900",
+          "360x800",
+          "390x844",
+          "768x1024"
+        ],
+        "rows_per_width": {
+          "1440x900": 6,
+          "360x800": 6,
+          "390x844": 6,
+          "768x1024": 6
+        }
+      },
+      "editorial-family-a11y-results.json": {
+        "rows": 8,
+        "axe_violation_rows": 0,
+        "overflow_rows": 0,
+        "unnamed_control_rows": 0,
+        "small_target_rows": 0,
+        "images_without_alt_rows": 0,
+        "structure_bad_rows": 0,
+        "screenshot_rows": 0,
+        "widths": [
+          "1440x900",
+          "360x800",
+          "390x844",
+          "768x1024"
+        ],
+        "rows_per_width": {
+          "1440x900": 2,
+          "360x800": 2,
+          "390x844": 2,
+          "768x1024": 2
+        }
+      }
+    },
+    "database": "own disposable teka_e2e_<random>, created and dropped by scripts/e2e/run.ts; Root review DB and teka_dev not connected",
+    "database_names_before": [
+      "postgres",
+      "teka_dev",
+      "teka_e2e_editorial_review"
+    ],
+    "database_names_after": [
+      "postgres",
+      "teka_dev",
+      "teka_e2e_editorial_review"
+    ]
+  },
+  "not_rerun_baseline_only": [
+    "default E2E 80",
+    "full PostgreSQL 641/35",
+    "Root original 6 client + 2 actor + 1 caregiver checks",
+    "npm audit (R28 4 moderate in full and production trees)"
+  ],
+  "exact_head_ci_run": false,
+  "runtime_image_updated": false,
+  "containers_or_volumes_changed": false,
+  "review_db_role_changes": false,
+  "staged_committed_pushed": false,
+  "evidence_copied_into_git": false,
+  "resend_or_production_request": false,
+  "root_has_inspected_corrected_runtime": false,
+  "pre_correction_evidence": "root-ui-owner-published.jpg",
+  "checks": {
+    "baseline_equal_root_recovery_02": true,
+    "post_edit_only_page_changed": true,
+    "final_changed_paths_exactly_page_and_four_docs": true,
+    "source_maps_tested_equal_final": true,
+    "tested_copy_equals_post_edit_inputs": true,
+    "copy_unchanged_after_build_and_e2e": true,
+    "head_and_index": true,
+    "frozen_migrations_41_exact": true,
+    "accepted_239_exact": true,
+    "d1_d2_evidence_31_exact": true,
+    "all_commands_exit_0": true,
+    "unit_620_passed": true,
+    "same_build_for_e2e": true,
+    "build_carries_new_label": true,
+    "e2e_2_expected_zero_other": true,
+    "e2e_env_redacted": true,
+    "privacy_gate_48_of_48": true,
+    "artifact_scan_zero_hits": true,
+    "a11y_all_zero": true,
+    "a11y_rows_24_and_8": true,
+    "database_names_same_before_after": true,
+    "host_free_ge_3gib": true
+  },
+  "evidence": {
+    "receipts": "/Users/Apple/.codex/visualizations/2026/10/25/01a17294-eabb-7aa3-bbb7-7ff6c610b598/teka-phase3d-audit-20261029/native08-results",
+    "logs": "/Users/Apple/.codex/visualizations/2026/10/25/01a17294-eabb-7aa3-bbb7-7ff6c610b598/teka-phase3d-audit-20261029/native08-logs",
+    "tools": "/Users/Apple/.codex/visualizations/2026/10/25/01a17294-eabb-7aa3-bbb7-7ff6c610b598/teka-phase3d-audit-20261029/native08-tools",
+    "private_tested_copy": "/Users/Apple/.codex/visualizations/2026/10/25/01a17294-eabb-7aa3-bbb7-7ff6c610b598/teka-phase3d-audit-20261029/native08-src",
+    "receipt_sha256": {
+      "build-1.json": "8dc907c1efe268ae1e73d45015c21757db772bc9e4458276de37a0ea9b0f77aa",
+      "buildbind-post-e2e.json": "05edf4e1b1be46cdbf4d9bb31707b00e3ae5f0e5c13abe401b7542f0bec110d7",
+      "buildbind-pre-e2e.json": "2c881dd98a4dfd974652f967c047c53f66c3e3a2c1e5c06dfdb7ba1270868c09",
+      "copy.json": "f02bfdc14a78e1a9b852d10d50f29b608117de8ed5e1167dcd0992cc84d6bcb1",
+      "dblist-after-1.json": "cca93791ba4c571aad2656cce1b60cee79245a66041e2d3569d17faeafd4f3dd",
+      "dblist-before-1.json": "d59211c62dd0aad3ec5eac1e663e73d4a2369b4e9f825be2985c955a4269ebe6",
+      "e2e-editorial-1.json": "b426cc3dd008b95695db0823e352976825ae5a67a8caa256fbfcfc3756850722",
+      "hash-baseline.json": "c5f0a5f67f3670103d8db583b2c6a10ec95a7bf35fab09f1cb04371a8a22ab82",
+      "hash-final.json": "fd09b287fee1992bacebfb7186a3b6982f922e5a966d88ca5162c3f40b5f0710",
+      "hash-post-edit.json": "58fa49fe406478fa1d63c67f6dc89e68d82ddf1e1b6c13af65493e9ea78e44da",
+      "hash-post-selftests.json": "f8d07b29713a51efd03e996a6e9a936eea682f9eed5eeff452eb6338c59b41f6",
+      "lint-1.json": "b4e40b9ab48b1b1862820803f4cdacf2e34b254660fba134daa3c47ba6aa9be6",
+      "mailbundle-1.json": "4c373afe9398edc1225b29cd2a796ced410844a45bda177b775140aae00fa6cb",
+      "summary-browser-1.json": "09fab1340c4b10eb4c067d8e79283483193f56ff6736fd690f32376cb43c2740",
+      "typecheck-1.json": "e6fdc16f1a109dee16aef89301cb4ffd11f2d77ffe4de92866dab74881f68015",
+      "unit-1.json": "9ad5d3825c9c9b8581226330d0037ac5e9170c4405297f3682ddca36ac173d45",
+      "verify-copy-after-build.json": "8654389cbf04b6777028b213022740dcdaf0ce8403138465583cb448b72b7999",
+      "verify-copy-after-e2e.json": "c02e04f52f4cd79ab79f9512a9b962ff59b075fd31285831925c8cd4f2d75e43"
+    }
+  },
+  "open": [
+    "Root review of delta and self-tests",
+    "NEW Root runtime-only gate, image refresh, corrected receipt recapture",
+    "curation and index review",
+    "reviewed commit/push and actual exact-source CI",
+    "18-section report and actual final-head CI",
+    "R28, R81, R88, R89 remain open"
+  ],
+  "phase_complete": false,
+  "owner_accepted": false
+}

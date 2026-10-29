@@ -1,0 +1,22 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-29T12:43:11.897234+00:00",
+  "status": "PASS_NATIVE09_RECEIPT_AND_LIVE_RUNTIME_REVIEW",
+  "native_actual_cli_exit": 0,
+  "native_stderr_bytes": 0,
+  "actual_build_seconds": 22.9,
+  "all24_native_self_checks": true,
+  "source_standard_sha256": "4bf771dbe349898f99b1a06ce84c50ef759485492f95ebb9bf3c3682defb3736",
+  "source_extended_sha256": "5c6879586a6d791107d64d827d9b70c2e5e6e46ad443a49784226207ab271c7e",
+  "all1089_after_living_docs": "3d8da226858791d81ce3b6b564f827bad3aaf4820fcf902113bc6702166a660e",
+  "runtime_image": "sha256:8c4dde24b0378e128b79e4f272b014fda7a20def646f43e8cf8633a9ba44abc5",
+  "old_runtime_image_retained": "sha256:dee89aa72b5287f211001c46d2b2b0d11484fcdac0f751746da3f47fe22f2d8c",
+  "old_preservation_tag": "teka-edu-phase3d-app:n09-preserved-dee89aa72b52",
+  "d2_tag_retained": "teka-edu-phase3d-app:d2-preserved",
+  "live_hardening_and_ports": "root-corrected-runtime-inspection-01.json",
+  "independent_data": "root-manual-lifecycle-after-runtime09-restored-01.json",
+  "independent_all_stack_preservation": "preserved-stacks-post-runtime09.json",
+  "actual_corrected_browser": "root-corrected-receipt-widths-01.json",
+  "source_and_frozen_preservation": "source-post-runtime09.json",
+  "scope": "One local image, two app containers only; source unchanged except previously reviewed receipt label. Actual Root browser recapture now complete. No real acceptance, source commit, CI or production claim."
+}

@@ -1,0 +1,11 @@
+{
+  "status": "PASS_BOUNDED_ROOT_PRIVATE_MATERIAL_SCAN",
+  "at": "2026-10-29T11:55:37.440Z",
+  "candidateFile": "curation-candidates-01.json",
+  "files": 28,
+  "registeredMaterials": 52,
+  "hits": 0,
+  "scope": "Known Root fictional passwords, visible manual MFA keys and derived raw key bytes, key-prefix variant and recovery-code variants retained only in private REPL memory; no registry values or hashes persisted. Literal-byte scan plus independent visual review of safe fictional editorial images/PDF. Not a claim of exhaustive historic OTP/token registration.",
+  "noPrivateFamilyOrMfaMedia": true,
+  "curationStillRequiresFinalRootGate": true
+}

@@ -1,0 +1,55 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-29T12:05:07.072292+00:00",
+  "status": "PASS_SOURCE_COPY_FIX_AND_ACTUAL_SELFTEST_REVIEW_RUNTIME_RECAPTURE_PENDING",
+  "source_standard_sha256": "4bf771dbe349898f99b1a06ce84c50ef759485492f95ebb9bf3c3682defb3736",
+  "source_extended_sha256": "5c6879586a6d791107d64d827d9b70c2e5e6e46ad443a49784226207ab271c7e",
+  "all_inputs_map_sha256": "db1bd8f3131bf0ee71484f323550ce9789d7673eaab67047dee1e004cbe0f69f",
+  "only_product_delta": "src/app/pedagogie/revision/[revisionId]/page.tsx: <dt>Visibilit\u00e9</dt> -> <dt>Visibilit\u00e9 initiale</dt>",
+  "four_living_docs_delta": [
+    "PROJECT_CONTEXT.md",
+    "docs/PHASE_STATUS.md",
+    "docs/RISKS.md",
+    "docs/phase3d/EDITORIAL_UI.md"
+  ],
+  "old_frozen_migrations_and_accepted_assets_and_d1d2_proofs_preserved": true,
+  "native_actual_cli_exit": 0,
+  "native_stderr_bytes": 0,
+  "all_actual_command_receipts_and_logs_hash_verified": true,
+  "unit": {
+    "tests": 620,
+    "files": 27
+  },
+  "build_id": "v4Q2syNhssDu5XtirQ6oY",
+  "browser_report_actual_stats": {
+    "startTime": "2026-10-29T11:48:34.276Z",
+    "duration": 266671.73000000004,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "browser_env_all12_redacted": true,
+  "same_built_server_and_static_maps_before_after_e2e": true,
+  "privacy_checks_passed": 48,
+  "registered_values_reported_by_actual_gate": 1001,
+  "artifact_hits": 0,
+  "a11y_rows": 32,
+  "a11y_files": [
+    {
+      "file": "editorial-a11y-results.json",
+      "rows": 24,
+      "sha256": "ad354d5479cc2ab897d5bb298b076fbbd41e8ff066161c7730a011bc7d834a9d"
+    },
+    {
+      "file": "editorial-family-a11y-results.json",
+      "rows": 8,
+      "sha256": "d233b65df4f88c1be0faa941965883d80d7a86a9f8a374ad1d56b3244c2c2e24"
+    }
+  ],
+  "scope": "Independent source/copy/receipt/log/report/build/a11y inspection. Browser execution is Native08, not relabelled as Root execution. Root prior actual UI/PG baseline remains valid with an explicit one-label-only delta; corrected local runtime still awaits refresh and Root recapture.",
+  "default80_fullpg641_root6plus2plus1": "Prior baseline, not claimed re-executed by Native08",
+  "git_index_empty": true,
+  "stage_commit_push_allowed": false,
+  "phase_complete": false
+}

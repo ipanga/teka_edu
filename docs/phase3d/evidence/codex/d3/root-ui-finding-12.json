@@ -1,0 +1,11 @@
+{
+  "reviewer": "Codex",
+  "status": "OPEN_PENDING_NATIVE_CORRECTION",
+  "finding": "D3 UI 12: distinguish initial decision visibility from later visibility",
+  "evidence": "root-ui-owner-published.jpg",
+  "source_extended_sha256": "058b18f5d6c40b7c3883fdabd96a2d30cc40dfbd236159573a6c262b1d2b33c8",
+  "observation": "After an originally hidden fictional approval is made visible, the decision receipt still labels its immutable original hidden scope simply Visibilite, alongside a later Rendue visible event and 44 available lessons. The stored history is correct, but the generic label can be read as the current visibility.",
+  "required_correction": "Claude Code CLI must label the receipt's original scope explicitly in French, for example Visibilité initiale. Preserve the immutable original decision and later visibility event, all form labels and all authorization/publication behavior. No schema, dependency, SQL or migration change.",
+  "verification": "Review the narrow source delta, run appropriate type/lint/unit/build and the editorial browser regression, refresh the reviewed local image only after a new Root runtime gate, and recapture the actual published receipt. Keep the prior screenshot as pre-correction evidence.",
+  "scope": "Routine editorial clarity correction, not a material architecture change or owner acceptance. No staging/commit/push gate is granted by this finding."
+}

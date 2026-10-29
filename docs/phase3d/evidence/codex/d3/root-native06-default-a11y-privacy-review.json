@@ -1,0 +1,51 @@
+{
+  "reviewer": "Codex",
+  "at": "2026-10-29T04:49:31.172833+00:00",
+  "scope": "Independent inspection of actual Native a11y/structure/privacy files, not Root browser execution.",
+  "kind": "default",
+  "rows": 248,
+  "widths": [
+    360,
+    390,
+    768,
+    1440
+  ],
+  "all_structure_layout_alt_and_axe_checks_pass": true,
+  "all_no_media_secret_fit_checks_pass": true,
+  "zero_axe_violations": true,
+  "privacy_gate_pass": true,
+  "privacy_check_count": 48,
+  "privacy_summary_sha256": "31cf96e1ec44b74a9483c2f162fb593b1e81613538e46284a8c4f320e26a4224",
+  "files": [
+    {
+      "name": "account-a11y-results.json",
+      "rows": 64,
+      "sha256": "a1751617330b0814170529af868d7d7c5e84f4a046037d2dd4c4465c1e553a0e"
+    },
+    {
+      "name": "children-a11y-results.json",
+      "rows": 40,
+      "sha256": "29ceea8a6f5ea4f9d4ad222ca4ebd0828b707c943a8116f422185d0bbacb799a"
+    },
+    {
+      "name": "invitations-a11y-results.json",
+      "rows": 60,
+      "sha256": "6dab9985fee46e8c933954f5efb60308dee906bd632e4b513068fada1703ca10"
+    },
+    {
+      "name": "learning-a11y-results.json",
+      "rows": 32,
+      "sha256": "02226a31eb7031c03a0163b8612bc7bd2dbf8c91edfce0fe594b76f13715b207"
+    },
+    {
+      "name": "mfa-live-a11y-results.json",
+      "rows": 12,
+      "sha256": "96d4e206ef61550650602a24bf0589c74498aefe89ca9e643167b26d36dacc92"
+    },
+    {
+      "name": "visual-a11y-results.json",
+      "rows": 40,
+      "sha256": "bae8aac414e51c6b484fade149e3c94910b8bc29c2d8560be7e661d4c500bb82"
+    }
+  ]
+}

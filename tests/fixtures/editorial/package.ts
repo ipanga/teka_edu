@@ -37,6 +37,25 @@ export function fixtureAsset(): AssetInput & { bytes: Buffer } {
   };
 }
 
+/**
+ * Phase 3D.3: a SECOND, different accepted original image (the 800 px rendition of the same Phase 2
+ * scene, public/media/family-play-800.webp: other bytes, other SHA-256), so that two different
+ * illustrations can share one place (lesson or activity), as the accepted contract allows.
+ */
+export function secondFixtureAsset(): AssetInput & { bytes: Buffer } {
+  const bytes = readFileSync(path.join(ROOT, "public/media/family-play-800.webp"));
+  return {
+    bytes,
+    mediaSha256: createHash("sha256").update(bytes).digest("hex"),
+    mediaType: "image/webp",
+    bytesBase64: bytes.toString("base64"),
+    altFr: "[FICTIF] Deuxième image de la même scène : un adulte et un enfant jouent ensemble.",
+    provenanceKind: "codex_generated",
+    provenanceReference: "[FICTIF] Image originale acceptée de la phase 2 (public/media/family-play-800.webp), réutilisée pour la revue fictive.",
+    licence: null,
+  };
+}
+
 const COMMON = {
   englishParentBridge: null,
   printerFreeVariant: "[FICTIF] Aucune impression nécessaire.",

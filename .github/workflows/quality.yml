@@ -23,6 +23,8 @@
 # SDK override or production credential exists in this workflow, and the new unit suites
 # (templates, configuration, Resend transport over fake clients and a fake fetch, delivery
 # policy) and integration suites (outbox, ledger, notice staging) are picked up automatically.
+# Phase 3D.3 adds the separate editorial E2E invocation (its own server, database and reports;
+# the default invocation and the artifact name are unchanged).
 name: quality
 
 on:
@@ -44,8 +46,9 @@ concurrency:
 jobs:
   quality:
     runs-on: ubuntu-24.04
-    # Phase 3B.3: the MFA specs use real 30-second TOTP periods.
-    timeout-minutes: 50
+    # Phase 3B.3: the MFA specs use real 30-second TOTP periods. Phase 3D.3: + the separate
+    # editorial invocation (about a dozen more real-time MFA codes, each waiting up to 30 s).
+    timeout-minutes: 75
     services:
       postgres:
         image: postgres:17.11-bookworm@sha256:858bb5e98eed02eb8cafbcdc007f9a65d1b613972028944a8ec2133ccaf80d27
@@ -158,6 +161,16 @@ jobs:
         run: |
           npx playwright install --with-deps chromium
           npm run test:e2e -- tests/e2e/journey.spec.ts tests/e2e/security.spec.ts tests/e2e/feedback-states.spec.ts tests/e2e/children.spec.ts tests/e2e/invitations.spec.ts tests/e2e/account.spec.ts tests/e2e/mfa.spec.ts tests/e2e/account-a11y.spec.ts tests/e2e/learning.spec.ts
+
+      # Phase 3D.3: the SEPARATE editorial invocation (playwright.editorial.config.ts): the same
+      # build and redacting runner, its own disposable database and its own Next server on port
+      # 3101 in the explicit editorial fixture mode (feature OFF everywhere else: the step above
+      # keeps its closed /pedagogie regressions). Fictional content and fixture authorisations
+      # only; real MFA enrolment, sign-in and step-up in real TOTP time. Its own reports:
+      # test-results/e2e-editorial-results.json, editorial-a11y-results.json and
+      # editorial-family-a11y-results.json (numbers, booleans and axe rule ids only).
+      - name: Editorial end-to-end tests (separate fixture-mode server and database)
+        run: npm run test:e2e:editorial
 
       - name: Keep test result summaries
         if: always()

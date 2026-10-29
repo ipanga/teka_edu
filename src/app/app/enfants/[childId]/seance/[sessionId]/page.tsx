@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FixtureBanner } from "@/components/learning/FixtureBanner";
-import { ActivityGuide, DurationLine, LessonGuide } from "@/components/learning/LessonGuide";
+import { ActivityGuide, DurationLine, LessonGuide, shownIllustrations } from "@/components/learning/LessonGuide";
 import { ObservationForm } from "@/components/learning/ObservationForm";
 import { SessionRunner, type DoneSlot } from "@/components/learning/SessionRunner";
 import { AppShell } from "@/components/shell/AppShell";
@@ -47,17 +47,29 @@ export default async function SessionPage({ params, searchParams }: { params: Pr
   const lesson = parsed.success ? parsed.data : null;
   const enrollmentOpen = child.activeEnrollment?.id === detail.enrollmentId;
   const canRecord = !!t?.canRecord && !child.archivedAt && enrollmentOpen;
+  // Phase 3D.3: illustrations of a PINNED revision with the descriptors of THAT revision (historical
+  // alt text), through the child's scoped no-store endpoint.
+  const src = (sha: string) => `/api/v1/children/${child.id}/illustrations/${sha}`;
+  const pinnedIll = shownIllustrations(detail.lesson.illustrations, src);
   // Catch-up blocks: the activity of the PINNED source revision stored on the event.
-  const sources = new Map(detail.catchUpSources.map((l) => [l.lessonRevisionId, lessonContent.safeParse(l.content)] as const));
+  const sources = new Map(detail.catchUpSources.map((l) => [l.lessonRevisionId, { parsed: lessonContent.safeParse(l.content), ill: shownIllustrations(l.illustrations, src) }] as const));
   const done: Record<number, DoneSlot> = {};
   for (const e of detail.events) {
     if (e.kind !== "activity_done" || e.activityIndex === null) continue;
-    const src = e.catchUp ? sources.get(e.catchUp.lessonRevisionId) : undefined;
-    const srcAct = e.catchUp && src?.success ? src.data.activities.find((x) => x.index === e.catchUp!.activityIndex) : undefined;
+    const s = e.catchUp ? sources.get(e.catchUp.lessonRevisionId) : undefined;
+    const srcAct = e.catchUp && s?.parsed.success ? s.parsed.data.activities.find((x) => x.index === e.catchUp!.activityIndex) : undefined;
+    // Every illustration of that historical activity (ActivityGuide keeps those of its own index).
+    const srcIll = srcAct ? (s?.ill ?? []) : [];
     done[e.activityIndex] = {
       date: e.actualDate,
       catchUp: e.catchUp
-        ? { plannedDate: e.catchUp.plannedLesson.date, level: e.catchUp.plannedLesson.level, activityIndex: e.catchUp.activityIndex, title: srcAct?.title ?? null, guide: srcAct ? <ActivityGuide activity={srcAct} /> : null }
+        ? {
+            plannedDate: e.catchUp.plannedLesson.date,
+            level: e.catchUp.plannedLesson.level,
+            activityIndex: e.catchUp.activityIndex,
+            title: srcAct?.title ?? null,
+            guide: srcAct ? <ActivityGuide activity={srcAct} illustrations={srcIll} /> : null,
+          }
         : null,
     };
   }
@@ -124,7 +136,7 @@ export default async function SessionPage({ params, searchParams }: { params: Pr
                   <Icon name="down" />
                 </summary>
                 <div className="disclosure-body">
-                  <LessonGuide lesson={lesson} />
+                  <LessonGuide lesson={lesson} illustrations={pinnedIll} />
                 </div>
               </details>
             </section>
@@ -137,7 +149,7 @@ export default async function SessionPage({ params, searchParams }: { params: Pr
               version={detail.version}
               today={t?.date ?? detail.startedOn}
               activities={lesson.activities.map((a) => ({ index: a.index, title: a.title, minutes: a.minutes, optional: a.optional, kind: a.kind, adultGuided: a.adultGuided }))}
-              guides={Object.fromEntries(lesson.activities.map((a) => [a.index, <ActivityGuide key={a.index} activity={a} />]))}
+              guides={Object.fromEntries(lesson.activities.map((a) => [a.index, <ActivityGuide key={a.index} activity={a} illustrations={pinnedIll} />]))}
               done={done}
               skipped={detail.skipped}
               canRecord={canRecord}

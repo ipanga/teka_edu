@@ -51,6 +51,18 @@ export function editorialMode(): EditorialMode {
   return cached;
 }
 
+/**
+ * Phase 3D.3, for the /pedagogie pages and the proxy: a configuration error closes the area
+ * (deny by default; the API answers 500 for the same error and the app refuses to serve it).
+ */
+export function editorialPageMode(): EditorialMode {
+  try {
+    return editorialMode();
+  } catch {
+    return "disabled";
+  }
+}
+
 /** Test helper: forget the cached mode. */
 export function resetEditorialModeForTests(): void {
   cached = undefined;
