@@ -20,6 +20,13 @@
  * fixture mode, its own disposable database created here, its own report
  * test-results/e2e-editorial-results.json and privacy-gate summary-editorial.json). Without it,
  * nothing changes (feature OFF, the same file names as before).
+ *
+ * Phase 3E: `--rehearsal` runs the SEPARATE canonical-rehearsal invocation the same way
+ * (playwright.rehearsal.config.ts, port 3102, test-results/e2e-rehearsal-results.json, privacy-gate
+ * summary-rehearsal.json). Its disposable database is SEALED canonical_rehearsal (migration 0022,
+ * scripts/operator/seal-purpose-lib.ts) right after the migrations and the curriculum import, i.e.
+ * BEFORE any account or content exists, exactly as the seal requires. --editorial and --rehearsal
+ * are mutually exclusive.
  */
 import { spawnSync } from "node:child_process";
 import { randomBytes } from "node:crypto";
@@ -29,6 +36,7 @@ import { assertDisposableDatabaseName } from "../../src/server/config/local-guar
 import { importCurriculum } from "../curriculum/import-lib";
 import { runMigrations } from "../db/migrate-lib";
 import { APP_ROLE, dropDisposableDatabase, ensureDatabase, ensureRoles, MIGRATOR_ROLE, readRolePasswords, roleUrl } from "../db/roles";
+import { sealDatabasePurpose } from "../operator/seal-purpose-lib";
 import { runPrivacyGate } from "./privacy-gate";
 import { createRegistry, deleteRegistry, emitRedacted, loadRegistry, noColorEnv, runCaptured, scanTree } from "./redaction";
 
@@ -37,11 +45,13 @@ async function main(): Promise<number> {
   if (!adminUrl) throw new Error("DATABASE_ADMIN_URL is required (run through the compose tools service)");
   const root = path.resolve(import.meta.dirname, "../..");
   const editorial = process.argv.includes("--editorial");
-  const passThrough = process.argv.slice(2).filter((a) => a !== "--editorial");
-  const baseUrl = editorial ? "http://localhost:3101" : "http://localhost:3100";
-  const report = path.join(root, editorial ? "test-results/e2e-editorial-results.json" : "test-results/e2e-results.json");
+  const rehearsal = process.argv.includes("--rehearsal");
+  if (editorial && rehearsal) throw new Error("--editorial and --rehearsal are mutually exclusive");
+  const passThrough = process.argv.slice(2).filter((a) => a !== "--editorial" && a !== "--rehearsal");
+  const baseUrl = rehearsal ? "http://localhost:3102" : editorial ? "http://localhost:3101" : "http://localhost:3100";
+  const report = path.join(root, rehearsal ? "test-results/e2e-rehearsal-results.json" : editorial ? "test-results/e2e-editorial-results.json" : "test-results/e2e-results.json");
 
-  const gateSummary = editorial ? "summary-editorial.json" : "summary.json";
+  const gateSummary = rehearsal ? "summary-rehearsal.json" : editorial ? "summary-editorial.json" : "summary.json";
   const gate = await runPrivacyGate(gateSummary);
   process.stdout.write(`[e2e] privacy gate: ${gate.pass ? "PASS" : "FAIL"} (test-results/privacy-gate/${gateSummary})\n`);
   if (!gate.pass) return 1;
@@ -71,6 +81,12 @@ async function main(): Promise<number> {
     const migratorUrl = roleUrl(adminUrl, MIGRATOR_ROLE, passwords.migrator, name);
     await runMigrations(migratorUrl);
     await importCurriculum(migratorUrl); // Phase 3C.1: the canonical projection, as the migrate service does
+    if (rehearsal) {
+      // Phase 3E: sealed BEFORE any account or content (the seal refuses a non-fresh database).
+      const sealed = await sealDatabasePurpose({ migratorUrl, purpose: "canonical_rehearsal", execute: true });
+      if (sealed.status !== "sealed") throw new Error("the rehearsal database could not be sealed");
+      process.stdout.write("[e2e] rehearsal database sealed: canonical_rehearsal\n");
+    }
     const env = noColorEnv({
       ...process.env,
       E2E_DATABASE_URL: roleUrl(adminUrl, APP_ROLE, passwords.app, name),
@@ -81,7 +97,7 @@ async function main(): Promise<number> {
       TEKA_SECRET_REGISTRY: registry.file,
       PLAYWRIGHT_NO_COPY_PROMPT: "1",
     });
-    const args = ["playwright", "test", ...(editorial ? ["-c", "playwright.editorial.config.ts"] : []), ...passThrough];
+    const args = ["playwright", "test", ...(rehearsal ? ["-c", "playwright.rehearsal.config.ts"] : editorial ? ["-c", "playwright.editorial.config.ts"] : []), ...passThrough];
     // Run-scoped artifact scan (scanTree `since`): files older than this run are left alone.
     const startedAt = Date.now() - 1000;
     const child = await runCaptured("npx", args, { cwd: root, env });

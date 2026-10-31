@@ -127,9 +127,11 @@ export function decideEditorialAction(roles: readonly string[], action: Editoria
  * this FAST check; the page then re-validates in its own request transaction (the disposable
  * database and the editorial roles, both in SQL) and renders nothing editorial otherwise.
  * Superadmin, household owners, caregivers and parents keep decideStaffArea's refusal.
+ * Phase 3E: the canonical_rehearsal and canonical_local modes take the same FAST check; the page
+ * then requires the SQL database class of the mode (src/server/pages/editorial.ts).
  */
-export function decideEditorialPage(resolution: ActorResolution | IdentityResolution, mode: "disabled" | "fixture"): Decision {
-  if (mode !== "fixture" || resolution.kind === "denied") return decideStaffArea(resolution, "pedagogie");
+export function decideEditorialPage(resolution: ActorResolution | IdentityResolution, mode: "disabled" | "fixture" | "canonical_rehearsal" | "canonical_local"): Decision {
+  if (mode === "disabled" || resolution.kind === "denied") return decideStaffArea(resolution, "pedagogie");
   const roles = resolution.kind === "identity" ? resolution.identity.staffRoles : resolution.actor.staffRoles;
   return roles.some((r) => r === "pedagogical_admin" || r === "editorial_owner") ? ALLOW : decideStaffArea(resolution, "pedagogie");
 }

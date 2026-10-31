@@ -38,7 +38,12 @@ const day = (name: string) => date(name, { mode: "string" });
 
 export const CONTENT_ORIGINS = ["canonical", "fictional_fixture"] as const;
 export type ContentOrigin = (typeof CONTENT_ORIGINS)[number];
-export const DECISION_KINDS = ["owner_acceptance", "fixture_authorization"] as const;
+/**
+ * Phase 3E (migration 0022): 'rehearsal_authorization' is the SIMULATED decision on canonical-shaped
+ * synthetic content of a database sealed canonical_rehearsal; never an owner acceptance.
+ */
+export const DECISION_KINDS = ["owner_acceptance", "fixture_authorization", "rehearsal_authorization"] as const;
+export type DecisionKind = (typeof DECISION_KINDS)[number];
 export const DECISIONS = ["accepted", "rejected", "accepted_subset"] as const;
 export const VISIBILITY_SCOPES = ["family_app", "hidden"] as const;
 /** Main activity kinds (DAILY_LESSON_SPECIFICATION §2): PS micro-blocks, play/creation, story; GS blocks. */
@@ -237,8 +242,11 @@ export const ownerDecision = pgTable(
     unique("owner_decision_one_per_revision_key").on(t.packageRevisionId),
     unique("owner_decision_ref_key").on(t.id, t.packageRevisionId),
     // R9: a fixture can never imitate an owner acceptance, and an owner acceptance only binds canonical content.
-    check("owner_decision_origin_pairing", sql`(${t.decisionKind} = 'owner_acceptance') = (${t.contentOrigin} = 'canonical')`),
-    check("owner_decision_kind_check", sql`${t.decisionKind} in ('owner_acceptance', 'fixture_authorization')`),
+    // Phase 3E (0022): the fixture kind <=> fictional origin; canonical content is decided by an owner
+    // acceptance or (canonical_rehearsal only) a rehearsal authorisation; the 0022 guard binds the kind
+    // to the manifest's execution scope and the database purpose.
+    check("owner_decision_origin_pairing", sql`(${t.decisionKind} = 'fixture_authorization') = (${t.contentOrigin} = 'fictional_fixture')`),
+    check("owner_decision_kind_check", sql`${t.decisionKind} in ('owner_acceptance', 'fixture_authorization', 'rehearsal_authorization')`),
     check("owner_decision_decision_check", sql`${t.decision} in ('accepted', 'rejected', 'accepted_subset')`),
     check("owner_decision_scope", sql`(${t.decision} = 'accepted_subset') = (${t.acceptedScope} is not null) and (${t.acceptedScope} is null or (jsonb_typeof(${t.acceptedScope}) = 'array' and jsonb_array_length(${t.acceptedScope}) > 0))`),
     check("owner_decision_visibility_check", sql`${t.visibilityScope} in ('family_app', 'hidden')`),

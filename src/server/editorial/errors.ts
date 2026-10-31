@@ -41,6 +41,12 @@ export const EDITORIAL_REFUSALS: Record<string, Mapped> = {
   editorial_visibility_not_hidden: [409, "visibility_not_hidden"],
   editorial_lesson_not_published: [409, "lesson_not_published"],
   editorial_lesson_not_withdrawn: [409, "lesson_not_withdrawn"],
+  // Phase 3E (migration 0022). A closed database (no valid sealed purpose where one is needed, or a
+  // copied / re-purposed one) answers like the closed staff area: nothing editorial happens there.
+  editorial_scope_closed: [403, "staff_functions_unavailable"],
+  editorial_rehearsal_label_required: [422, "rehearsal_label_required"],
+  editorial_reserved_marker: [422, "reserved_marker"],
+  editorial_attribution_required: [422, "attribution_required"],
 };
 
 /** Unique keys of a lost race (the package advisory lock normally serialises before them). */

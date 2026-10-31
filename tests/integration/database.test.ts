@@ -75,10 +75,11 @@ describe("migrations", () => {
     // 0013-0015 (3C.3 observations; C3-R41 reference guards), 0016 (3D.1 mail outbox / ledger),
     // 0017-0018 (3D.2 editorial workflow records; teka_editor functions and grants), 0019 (3D.2 forward
     // correction of the safety withdrawal, R86), 0020 (3E E1 forward: the teka-lesson-rules/2 helper), 0021 (3E A2
-    // forward: the effective lesson rules of every new revision, stamped in its manifest).
-    expect(applied.rows[0]!.n).toBe(22);
+    // forward: the effective lesson rules of every new revision, stamped in its manifest), 0022 (3E B/C/D forward:
+    // the once-sealed database purpose, execution scopes, rehearsal decisions, attribution).
+    expect(applied.rows[0]!.n).toBe(23);
     const again = await runMigrations(t.migratorUrl);
-    expect(again).toEqual({ applied: 0, total: 22 });
+    expect(again).toEqual({ applied: 0, total: 23 });
     const tables = await owner.query<{ tablename: string; tableowner: string }>("select tablename, tableowner from pg_tables where schemaname = 'public' order by 1");
     expect(tables.rows.map((r) => r.tablename).sort()).toEqual([
       "academic_year",
@@ -106,6 +107,8 @@ describe("migrations", () => {
       "competency_prerequisite",
       "competency_shared_rule",
       "curriculum_revision",
+      // Phase 3E (0022): the once-sealed, immutable database purpose (operator infrastructure).
+      "database_purpose",
       // Phase 3D.2 (0017): global editorial records, immutable / append-only.
       "editorial_asset_descriptor",
       "editorial_finding",

@@ -12,6 +12,11 @@
  *   one in a disposable database; the negative control only checks that refusal).
  * - The editorial feature runs in its explicit fixture mode: TEKA_EDITORIAL_FEATURE=fixture with
  *   TEKA_ENV test and the disposable database of THIS suite (config.ts).
+ * - Phase 3E (PREPARED for Root's SQL gate): a SEPARATE rehearsal world (buildRehearsalWorld /
+ *   rehearsalWorld): a fresh disposable database SEALED canonical_rehearsal before any account, the
+ *   app in its canonical_rehearsal mode, roles through the reviewed Phase 3E provisioner, and the
+ *   canonical-shaped SYNTHETIC month of tests/fixtures/editorial/rehearsal.ts decided by SIMULATED
+ *   'rehearsal_authorization's only. The fixture world above is unchanged.
  * - Test lifecycle (corrections after Root's 08 run, no product or MFA semantics changed):
  *   a MONOTONIC TOTP test clock (advanceTotp), one fresh disposable world per describe block
  *   (isolatedWorld), and every lock-holding / open-transaction client tracked and closed before
@@ -27,10 +32,14 @@ import { resetEditorialModeForTests } from "@/server/editorial/config";
 import type { LessonContent, SlotTag } from "@/shared/contracts/lesson";
 import { importCurriculum } from "../../../scripts/curriculum/import-lib";
 import { runMigrations } from "../../../scripts/db/migrate-lib";
+import { PARTICIPATION_STATEMENT, provisionEditorialRole } from "../../../scripts/operator/provision-editorial-lib";
+import { provisionStaff } from "../../../scripts/operator/provision-lib";
+import { sealDatabasePurpose } from "../../../scripts/operator/seal-purpose-lib";
 import { fixtureAsset, syntheticLesson } from "../../fixtures/editorial/package";
+import { REHEARSAL_EVIDENCE_REFERENCE, REHEARSAL_OWNER_WORDS, REHEARSAL_WORK, rehearsalAsset, rehearsalDeclaration, rehearsalLesson } from "../../fixtures/editorial/rehearsal";
 import { setLearningClock } from "../../fixtures/learning/seed";
-import { createHarness, GOOD_PASSWORD, ORIGIN, type Harness } from "./auth-harness";
-import { resolutionFor } from "./flows";
+import { createHarness, GOOD_PASSWORD, ORIGIN, uniqueEmail, type Harness } from "./auth-harness";
+import { resetRateLimits, resolutionFor, verifiedAdult } from "./flows";
 import { adult, child, household, P, req, type Adult } from "./learning";
 import { codeAt, enrol, mfaSignIn, staffAdult, type StaffRoleName } from "./mfa";
 import { createTestDb, type TestDb } from "./test-db";
@@ -157,14 +166,17 @@ function resetCaches(): void {
   delete (globalThis as Record<symbol, unknown>)[Symbol.for("teka.auth")];
 }
 
-/** Switches the process-wide app configuration to this disposable database (fixture mode or disabled). */
-export function configureApp(t: TestDb, mode: "fixture" | "disabled"): void {
+/**
+ * Switches the process-wide app configuration to this disposable database (fixture mode, disabled,
+ * or since Phase 3E the canonical_rehearsal mode, which also needs the database SEALED for it).
+ */
+export function configureApp(t: TestDb, mode: "fixture" | "disabled" | "canonical_rehearsal"): void {
   process.env.DATABASE_URL = t.appUrl;
   process.env.APP_ORIGIN = ORIGIN;
   process.env.MAIL_FROM ||= "Teka Edu (test) <ne-pas-repondre@teka-local.test>";
   process.env.TEKA_ENV = "test";
-  if (mode === "fixture") process.env.TEKA_EDITORIAL_FEATURE = "fixture";
-  else delete process.env.TEKA_EDITORIAL_FEATURE;
+  if (mode === "disabled") delete process.env.TEKA_EDITORIAL_FEATURE;
+  else process.env.TEKA_EDITORIAL_FEATURE = mode;
   resetCaches();
 }
 
@@ -419,4 +431,190 @@ export async function unchangedEditorial<T>(t: TestDb, fn: () => Promise<T>): Pr
   const out = await fn();
   expect(await editorialFingerprint(t)).toEqual(before);
   return out;
+}
+
+/* ---------------------------------------------------------- Phase 3E: canonical rehearsal */
+/**
+ * A fictional editorial adult of a SEALED rehearsal database: real registration and verification,
+ * each role through the REVIEWED Phase 3E provisioner (provision-editorial-lib: existing verified
+ * .test account, re-typed address, participation statement, adult-first; NOT the labelled
+ * migrator fixture insert of makeStaff), then the real TOTP enrolment and password_totp sign-in.
+ */
+export async function makeProvisionedStaff(h: Harness, t: TestDb, label: string, roles: ("pedagogical_admin" | "editorial_owner")[]): Promise<Staff> {
+  await resetRateLimits(h);
+  const email = uniqueEmail(label);
+  const { actor } = await verifiedAdult(h, email);
+  for (const role of roles) {
+    const r = await provisionEditorialRole({
+      migratorUrl: t.migratorUrl,
+      email,
+      role,
+      reason: "Phase 3E rehearsal test (fictional account)",
+      operator: "local-test-operator",
+      execute: true,
+      confirm: email,
+      participation: PARTICIPATION_STATEMENT,
+    });
+    expect([r.status, r.purpose]).toEqual(["granted", "canonical_rehearsal"]);
+  }
+  const { secret } = await enrol(h, { email, userId: actor.userId });
+  const s = await mfaSignIn(h, email, secret, 1);
+  expect(s.res.status).toBe(200);
+  const r = await resolutionFor(h, s.cookie);
+  if (r.kind !== "actor") throw new Error("staff sign-in did not yield a session");
+  return { email, userId: actor.userId, secret, cookie: s.cookie, sessionId: r.actor.sessionId };
+}
+
+/**
+ * ONE fresh disposable database SEALED canonical_rehearsal right after the migrations and the
+ * curriculum import (before any account), the app in the canonical_rehearsal mode, the same cast
+ * as buildEditorialWorld (pedagogical admin, owner, both roles, a Superadmin, two families).
+ */
+export async function buildRehearsalWorld(label: string): Promise<EdWorld> {
+  const t = await createTestDb(label);
+  const sealed = await sealDatabasePurpose({ migratorUrl: t.migratorUrl, purpose: "canonical_rehearsal", execute: true });
+  expect(sealed.status).toBe("sealed");
+  const h = createHarness(t);
+  configureApp(t, "canonical_rehearsal");
+  const ped = await makeProvisionedStaff(h, t, `${label}.ped`, ["pedagogical_admin"]);
+  const owner = await makeProvisionedStaff(h, t, `${label}.owner`, ["editorial_owner"]);
+  const both = await makeProvisionedStaff(h, t, `${label}.both`, ["pedagogical_admin", "editorial_owner"]);
+  // A Superadmin through the reviewed legacy command (its scope is unchanged: .test, Superadmin only).
+  await resetRateLimits(h);
+  const saEmail = uniqueEmail(`${label}.sa`);
+  const sa = await verifiedAdult(h, saEmail);
+  await provisionStaff({ migratorUrl: t.migratorUrl, email: saEmail, role: "superadmin", reason: "Phase 3E rehearsal test", operator: "local-test-operator", execute: true, confirm: saEmail });
+  const { secret } = await enrol(h, { email: saEmail, userId: sa.actor.userId });
+  const s = await mfaSignIn(h, saEmail, secret, 1);
+  const rs = await resolutionFor(h, s.cookie);
+  if (rs.kind !== "actor") throw new Error("superadmin sign-in did not yield a session");
+  const superadmin: Staff = { email: saEmail, userId: sa.actor.userId, secret, cookie: s.cookie, sessionId: rs.actor.sessionId };
+  const parentA = await adult(h, `${label}.parent.a`);
+  const hidA = await household(h, parentA, "Foyer fictif A");
+  const psA = await child({ t }, parentA, hidA, "Amandine", "PS", "2026-08-25T08:00:00+01:00");
+  const parentB = await adult(h, `${label}.parent.b`);
+  const hidB = await household(h, parentB, "Foyer fictif B");
+  const psB = await child({ t }, parentB, hidB, "Dieudonné", "PS", "2026-08-25T08:00:00+01:00");
+  await setLearningClock(t.fixtureUrl, "2026-09-03");
+  return { t, h, ped, owner, both, superadmin, parentA, hidA, psA, parentB, hidB, psB };
+}
+
+/** The rehearsal counterpart of isolatedWorld (one fresh sealed world per describe block). */
+export function rehearsalWorld<T>(label: string, arrange: (w: EdWorld) => Promise<T>): { readonly w: EdWorld; readonly s: T } {
+  const box: { w?: EdWorld; s?: T } = {};
+  beforeAll(async () => {
+    box.w = await buildRehearsalWorld(label);
+    box.s = await arrange(box.w);
+  }, 600_000);
+  afterAll(async () => dropEditorialWorld(box.w));
+  return {
+    get w() {
+      if (!box.w) throw new Error("world not built");
+      return box.w;
+    },
+    get s() {
+      if (box.s === undefined) throw new Error("world not arranged");
+      return box.s;
+    },
+  };
+}
+
+export const R_ASSET = rehearsalAsset();
+export const rehearsalAssetBody = () => {
+  const { bytes: _bytes, ...a } = R_ASSET;
+  void _bytes;
+  return a;
+};
+export { REHEARSAL_OWNER_WORDS };
+
+/** The canonical-shaped SYNTHETIC month (all eligible slots of the sealed projection), optionally varied. */
+export async function rehearsalMonthLessons(t: TestDb, month: string, opts: { variant?: string; illustrate?: string; levels?: ("PS" | "GS")[] } = {}): Promise<LessonContent[]> {
+  const slots = await fx<{ level: "PS" | "GS"; date: string }>(
+    t,
+    "select s.level, s.date::text as date from lesson_slot s join curriculum_revision r on r.id = s.curriculum_revision_id and r.sealed where s.month = $1 order by 1, 2",
+    [month],
+  );
+  const out: LessonContent[] = [];
+  for (const s of slots.filter((x) => !opts.levels || opts.levels.includes(x.level))) {
+    const tags = await fx<{ kind: SlotTag["kind"]; competency_id: string; readiness_check: boolean }>(
+      t,
+      "select t.kind, t.competency_id, t.readiness_check from lesson_slot_tag t join curriculum_revision r on r.id = t.curriculum_revision_id and r.sealed where t.level = $1 and t.date = $2::date",
+      [s.level, s.date],
+    );
+    out.push(
+      rehearsalLesson(
+        s.level,
+        s.date,
+        tags.map((x) => ({ kind: x.kind, competencyId: x.competency_id, readinessCheck: x.readiness_check })),
+        { variant: opts.variant, illustrations: opts.illustrate ? [{ mediaSha256: opts.illustrate, activityIndex: null }] : undefined },
+      ),
+    );
+  }
+  return out;
+}
+
+/** Create the rehearsal month (if needed), import one revision of it (TK-PKG-<month>-ESSAI). */
+export async function importRehearsalMonth(w: EdWorld, month: string, opts: { variant?: string; illustrate?: boolean; expected?: number; create?: boolean } = {}): Promise<Revision> {
+  const packageId = `TK-PKG-${month}-ESSAI`;
+  if (opts.create !== false) {
+    const c = await ed.post(w.ped, "/packages", { month, levels: ["PS", "GS"] });
+    expect(c.status).toBe(201);
+    expect((await json<{ packageId: string; executionScope: string }>(c)).executionScope).toBe("canonical_rehearsal");
+  }
+  const lessons = await rehearsalMonthLessons(w.t, month, { variant: opts.variant, illustrate: opts.illustrate ? R_ASSET.mediaSha256 : undefined });
+  const r = await ed.post(w.ped, `/packages/${packageId}/revisions`, { expectedLatestRevisionNo: opts.expected ?? 0, lessons, assets: opts.illustrate ? [rehearsalAssetBody()] : [] });
+  expect(r.status).toBe(201);
+  const b = await json<{ packageRevisionId: string; manifestSha256: string; revisionNo: number }>(r);
+  return { packageId, revisionId: b.packageRevisionId, sha: b.manifestSha256, revisionNo: b.revisionNo };
+}
+
+/**
+ * A rehearsal declaration (Native05b): NO digest field. The server stores the review document it
+ * builds (teka-declared-review/1) and hashes it; the reference is kept as unverified text.
+ */
+export const R_GATE = (gate: string, attribution?: string) => ({
+  gate,
+  outcome: "pass",
+  declaration: rehearsalDeclaration(gate),
+  work: REHEARSAL_WORK,
+  externalReference: REHEARSAL_EVIDENCE_REFERENCE,
+  ...(attribution ? { attribution } : {}),
+});
+
+/** draft -> in_review -> three rehearsal declarations -> ready_for_owner. `askHuman`: request human_self_attested (always forced synthetic). */
+export async function makeReadyRehearsal(w: EdWorld, rev: Revision, opts: { askHuman?: boolean } = {}): Promise<void> {
+  expect((await ed.post(w.ped, `/revisions/${rev.revisionId}/transitions`, { manifestSha256: rev.sha, action: "submit_for_review" })).status).toBe(200);
+  for (const g of ["pedagogical", "linguistic", "media"]) {
+    const r = await ed.post(w.ped, `/revisions/${rev.revisionId}/gates`, { manifestSha256: rev.sha, ...R_GATE(g, opts.askHuman ? "human_self_attested" : undefined) });
+    expect(r.status).toBe(201);
+    expect((await json<{ attribution: string }>(r)).attribution).toBe("synthetic_simulation");
+  }
+  expect((await ed.post(w.ped, `/revisions/${rev.revisionId}/transitions`, { manifestSha256: rev.sha, action: "mark_ready_for_owner" })).status).toBe(200);
+}
+
+/** A complete SIMULATED rehearsal authorisation (never an owner acceptance) with a fresh proof. */
+export async function decideRehearsal(
+  w: EdWorld,
+  rev: Revision,
+  opts: { visibility?: "family_app" | "hidden"; decision?: string; scope?: { level: string; date: string }[] | null; words?: string } = {},
+): Promise<Response> {
+  const pid = await present(w, rev);
+  await stepUp(w, w.owner);
+  return ed.post(w.owner, `/presentations/${pid}/decision`, {
+    manifestSha256: rev.sha,
+    decision: opts.decision ?? "accepted",
+    acceptedScope: opts.scope ?? null,
+    visibility: opts.visibility ?? "family_app",
+    ownerWords: opts.words ?? REHEARSAL_OWNER_WORDS,
+  });
+}
+
+/** The whole rehearsal lifecycle of one month, authorised (simulated) and published (or hidden). */
+export async function authorisedRehearsalMonth(w: EdWorld, month: string, opts: { visibility?: "family_app" | "hidden"; illustrate?: boolean } = {}): Promise<Revision> {
+  const rev = await importRehearsalMonth(w, month, { illustrate: opts.illustrate });
+  await makeReadyRehearsal(w, rev);
+  const r = await decideRehearsal(w, rev, { visibility: opts.visibility });
+  expect(r.status).toBe(201);
+  expect((await json<{ decisionKind: string }>(r)).decisionKind).toBe("rehearsal_authorization");
+  return rev;
 }

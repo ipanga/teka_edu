@@ -6,13 +6,21 @@
  * technical gate report, the presentation summary and every hash are read exactly as SQL stored
  * them. Global editorial / curriculum tables only: no household, child or session data is read
  * (the presentation lookup is restricted to the CURRENT adult and session, which SQL bound it to).
+ *
+ * Phase 3E: every view states the EXECUTION SCOPE its stored manifest names (fixture, synthetic
+ * rehearsal or genuine local content: data-derived, never the environment), each gate's and
+ * finding's ATTRIBUTION (null = legacy / unattributed), and reviewOverview() gives the owner the
+ * month's guides organised by level and date with readable summaries (no hash to type: SQL binds).
+ * Native05b: a canonical-shaped declaration's STORED review document is read for display, and the
+ * overview shows each guide's ACTUAL observation priorities apart from the matrix's observe tags.
  */
 import { sql, type SQL } from "drizzle-orm";
 import type { ContextTx } from "../db/context";
 import { lessonIllustrations } from "../services/learning";
 import { getLesson, getPackage, getRevision } from "./service";
-import type { WorkflowState } from "@/shared/contracts/editorial";
+import type { Attribution, DecisionKind, WorkflowState } from "@/shared/contracts/editorial";
 import type { LessonIllustration } from "@/shared/contracts/learning";
+import { manifestScope, type ExecutionScope } from "@/shared/contracts/provenance";
 
 export type Level = "PS" | "GS";
 export type Decision = "accepted" | "rejected" | "accepted_subset";
@@ -25,6 +33,8 @@ export type PackageCard = {
   month: string;
   levels: Level[];
   contentOrigin: "canonical" | "fictional_fixture";
+  /** Phase 3E: the scope the latest revision's manifest states (null without a revision or when invalid). */
+  executionScope: ExecutionScope | null;
   revisionCount: number;
   latest: {
     revisionId: string;
@@ -78,6 +88,7 @@ type CardRow = {
   month: string;
   levels: Level[];
   content_origin: PackageCard["contentOrigin"];
+  manifest_head: Record<string, unknown> | null;
   revision_count: number;
   revision_id: string | null;
   revision_no: number | null;
@@ -96,7 +107,7 @@ export async function packageCards(tx: ContextTx): Promise<PackageCard[]> {
   const r = await tx.execute<CardRow>(sql`
     select p.id as package_id, p.month, p.levels, p.content_origin,
            (select count(*)::int from package_revision x where x.package_id = p.id) as revision_count,
-           r.id::text as revision_id, r.revision_no, r.manifest_sha256,
+           r.id::text as revision_id, r.revision_no, r.manifest_sha256, (r.manifest - 'lessons' - 'assets') as manifest_head,
            (select e.to_state from editorial_workflow_event e where e.package_revision_id = r.id order by e.id desc limit 1) as state,
            d.decision, d.visibility_scope as visibility,
            (d.id is not null and exists (select 1 from owner_visibility_change v where v.owner_decision_id = d.id)) as made_visible,
@@ -110,6 +121,7 @@ export async function packageCards(tx: ContextTx): Promise<PackageCard[]> {
     month: x.month,
     levels: x.levels,
     contentOrigin: x.content_origin,
+    executionScope: x.manifest_head ? manifestScope(x.manifest_head) : null,
     revisionCount: x.revision_count,
     latest:
       x.revision_id && x.revision_no !== null && x.manifest_sha256
@@ -205,6 +217,40 @@ export type Gate = {
   report: TechnicalReport | null;
   actorRole: string;
   recordedAt: string;
+  /** Phase 3E (0022): null = legacy / unattributed (recorded before 0022), never presented as verified human work. */
+  attribution: Attribution | null;
+  /**
+   * Phase 3E (0022, Native05b): the STORED review document of a canonical-shaped declaration, built
+   * and hashed by SQL (evidenceSha256 is its digest); null for computed gates, fixture declarations
+   * (external evidence, unverified bytes) and every row recorded before 0022.
+   */
+  evidenceDocument: DeclaredReviewDocument | null;
+};
+/** teka-declared-review/1 as SQL stored it (read defensively for display; SQL bound and hashed it). */
+export type DeclaredReviewDocument = {
+  revisionNo: number;
+  manifestSha256: string;
+  executionScope: string;
+  declaration: string;
+  attribution: string;
+  declarerRole: string;
+  work: string;
+  /** Named by the declarer; NO bytes were uploaded or hashed (never shown as verified). */
+  externalReference: string | null;
+  technicalGate: { outcome: string; reportSha256: string } | null;
+  findings: {
+    findingId: string;
+    revisionNo: number;
+    severity: string;
+    category: string;
+    level: string | null;
+    date: string | null;
+    body: string;
+    open: boolean;
+    resolution: string | null;
+    resolutionNote: string | null;
+  }[];
+  declaredAt: string;
 };
 /** Phase 3E A2 (migration 0021): the lesson rules of the revision's own manifest; absent in reports stored before 0021. */
 export type LessonRulesStamp = {
@@ -238,6 +284,8 @@ export type Finding = {
   resolutionRole: string | null;
   resolvedInPackageRevisionId: string | null;
   open: boolean;
+  /** Phase 3E (0022): null = legacy / unattributed. */
+  attribution: Exclude<Attribution, "computed_system"> | null;
 };
 export type Asset = {
   mediaSha256: string;
@@ -266,7 +314,7 @@ export type LessonRow = {
 };
 export type DecisionRecord = {
   ownerDecisionId: string;
-  decisionKind: "owner_acceptance" | "fixture_authorization";
+  decisionKind: DecisionKind;
   decision: Decision;
   acceptedScope: { level: Level; date: string }[] | null;
   ownerWords: string;
@@ -289,10 +337,13 @@ export type PresentationSummary = LessonRulesStamp & {
   levels: Level[];
   contentOrigin: string;
   fixture: boolean;
+  /** Phase 3E (teka-presentation/2): absent in presentations stored before migration 0022. */
+  executionScope?: ExecutionScope | null;
+  rehearsal?: boolean;
   manifestSha256: string;
   datesPerLevel: Partial<Record<Level, string[]>>;
   lessonCount: number;
-  gates: { gate: string; outcome: string; method: string; evidenceSha256: string; evidenceReference: string; actorRole: string }[];
+  gates: { gate: string; outcome: string; method: string; attribution?: Attribution | null; storedEvidence?: boolean; evidenceSha256: string; evidenceReference: string; actorRole: string }[];
   findings: { total: number; open: number; openBlocking: number; fromEarlierRevisions: number };
   lineageFindings: unknown[];
   reviewEvidenceSha256: string;
@@ -305,6 +356,10 @@ export type RevisionView = {
   packageId: string;
   revisionNo: number;
   contentOrigin: "canonical" | "fictional_fixture";
+  /** Phase 3E: the scope the immutable manifest states (data-derived; null = invalid manifest). */
+  executionScope: ExecutionScope | null;
+  /** The lesson rules the manifest states (absent = the legacy rules/1 of a pre-0021 fixture manifest). */
+  lessonRules: string | null;
   manifestSha256: string;
   createdAt: string;
   state: WorkflowState | null;
@@ -362,11 +417,14 @@ export async function revisionView(tx: ContextTx, rev: string, viewer: { userId:
   const a = att.rows[0];
   const p = pres.rows[0];
   const at = last.rows[0]?.at;
+  const manifest = r.manifest as Record<string, unknown> | null;
   return {
     packageRevisionId: String(r.packageRevisionId),
     packageId,
     revisionNo: Number(r.revisionNo),
     contentOrigin: r.contentOrigin as RevisionView["contentOrigin"],
+    executionScope: manifestScope(manifest),
+    lessonRules: typeof manifest?.lessonRules === "string" ? manifest.lessonRules : null,
     manifestSha256: String(r.manifestSha256),
     createdAt: iso(r.createdAt),
     state: (r.state as WorkflowState | null) ?? null,
@@ -384,7 +442,11 @@ export async function revisionView(tx: ContextTx, rev: string, viewer: { userId:
       note: (x.note as string | null) ?? null,
       recordedAt: iso(x.recordedAt),
     })),
-    gates: (r.gates as Record<string, unknown>[]).map((x) => ({ ...(x as Omit<Gate, "recordedAt">), recordedAt: iso(x.recordedAt) })),
+    gates: (r.gates as Record<string, unknown>[]).map((x) => ({
+      ...(x as Omit<Gate, "recordedAt" | "evidenceDocument">),
+      recordedAt: iso(x.recordedAt),
+      evidenceDocument: reviewDocumentOf(x.evidenceDocument),
+    })),
     findings: (r.findings as Record<string, unknown>[]).map((x) => ({ ...(x as Omit<Finding, "recordedAt">), recordedAt: iso(x.recordedAt) })),
     assets: r.assets as Asset[],
     decision: d
@@ -415,6 +477,8 @@ export type RevisionHead = {
   packageId: string;
   revisionNo: number;
   contentOrigin: "canonical" | "fictional_fixture";
+  /** Phase 3E: the scope the manifest states (data-derived notice of the lesson preview and its print). */
+  executionScope: ExecutionScope | null;
   manifestSha256: string;
   month: string;
   state: WorkflowState | null;
@@ -424,8 +488,18 @@ export type RevisionHead = {
 
 /** The context of a lesson preview: its revision, package month and the dated lesson list (previous / next). */
 export async function revisionHead(tx: ContextTx, rev: string): Promise<RevisionHead | null> {
-  const h = await tx.execute<{ id: string; package_id: string; revision_no: number; content_origin: RevisionHead["contentOrigin"]; manifest_sha256: string; month: string; state: WorkflowState | null; latest: boolean }>(sql`
-    select r.id::text as id, r.package_id, r.revision_no, r.content_origin, r.manifest_sha256, p.month,
+  const h = await tx.execute<{
+    id: string;
+    package_id: string;
+    revision_no: number;
+    content_origin: RevisionHead["contentOrigin"];
+    manifest_head: Record<string, unknown>;
+    manifest_sha256: string;
+    month: string;
+    state: WorkflowState | null;
+    latest: boolean;
+  }>(sql`
+    select r.id::text as id, r.package_id, r.revision_no, r.content_origin, (r.manifest - 'lessons' - 'assets') as manifest_head, r.manifest_sha256, p.month,
            (select e.to_state from editorial_workflow_event e where e.package_revision_id = r.id order by e.id desc limit 1) as state,
            not exists (select 1 from package_revision n where n.package_id = r.package_id and n.revision_no > r.revision_no) as latest
       from package_revision r join monthly_package p on p.id = r.package_id where r.id = ${rev}::uuid`);
@@ -437,6 +511,7 @@ export async function revisionHead(tx: ContextTx, rev: string): Promise<Revision
     packageId: x.package_id,
     revisionNo: x.revision_no,
     contentOrigin: x.content_origin,
+    executionScope: manifestScope(x.manifest_head),
     manifestSha256: x.manifest_sha256,
     month: x.month,
     state: x.state,
@@ -492,4 +567,168 @@ export async function editorialLesson(tx: ContextTx, rev: string, level: Level, 
     },
     illustrations: ill.get(l.lessonRevisionId) ?? [],
   };
+}
+
+/* ------------------------------------------------------------------ owner review (D8) */
+export type ReviewObjective = { competencyId: string; objectiveFr: string | null };
+/**
+ * One ACTUAL observation priority of a guide (its stored content.observation entry): what the adult
+ * watches for, the evidence setting, and the competency's French objective. On a consolidation
+ * session (TK-PED-ADD-0001) it is one of the revisited competencies; `slotTag` says which planned tag
+ * of the slot it is (review / focus / observe), never a new formal checkpoint.
+ */
+export type ReviewPriority = ReviewObjective & { watchFor: string; evidenceScope: string; slotTag: "focus" | "review" | "observe" | null };
+export type ReviewLesson = {
+  level: Level;
+  date: string;
+  title: string;
+  goals: string[];
+  childSentence: string;
+  activities: { index: number; kind: string; title: string; minutes: number; optional: boolean }[];
+  /** Rituals, play, movement, rest and transitions + activities: the nominal ~45 min. */
+  totalMinutes: number;
+  focus: ReviewObjective[];
+  review: ReviewObjective[];
+  /** The slot's planned OBSERVE tags of the annual matrix (empty on consolidation sessions). */
+  observe: ReviewObjective[];
+  /** The guide's actual 1-2 observation priorities, in stored order (never derived from tags). */
+  priorities: ReviewPriority[];
+  /** A consolidation session (review tags only, TK-PED-ADD-0001). */
+  consolidation: boolean;
+  illustrations: number;
+  findings: { open: number; openBlocking: number; total: number };
+  available: boolean;
+  lastSafetyEvent: "withdrawn" | "restored" | null;
+};
+export type ReviewOverview = Record<Level, ReviewLesson[]>;
+
+const str = (v: unknown): string => (typeof v === "string" ? v : "");
+const arr = (v: unknown): unknown[] => (Array.isArray(v) ? v : []);
+const rec = (v: unknown): Record<string, unknown> => (v !== null && typeof v === "object" && !Array.isArray(v) ? (v as Record<string, unknown>) : {});
+const num = (v: unknown): number => (typeof v === "number" && Number.isFinite(v) ? v : 0);
+const strOrNull = (v: unknown): string | null => (typeof v === "string" ? v : null);
+
+/** A stored teka-declared-review/1 document for display (null for anything else). */
+export function reviewDocumentOf(v: unknown): DeclaredReviewDocument | null {
+  const d = rec(v);
+  if (d.schema !== "teka-declared-review/1") return null;
+  const tg = d.technicalGate === null || d.technicalGate === undefined ? null : rec(d.technicalGate);
+  return {
+    revisionNo: num(d.revisionNo),
+    manifestSha256: str(d.manifestSha256),
+    executionScope: str(d.executionScope),
+    declaration: str(d.declaration),
+    attribution: str(d.attribution),
+    declarerRole: str(rec(d.declarer).role),
+    work: str(d.work),
+    externalReference: strOrNull(d.externalReference),
+    technicalGate: tg ? { outcome: str(tg.outcome), reportSha256: str(tg.reportSha256) } : null,
+    findings: arr(d.findings).map(rec).map((f) => ({
+      findingId: str(f.findingId),
+      revisionNo: num(f.revisionNo),
+      severity: str(f.severity),
+      category: str(f.category),
+      level: strOrNull(f.level),
+      date: strOrNull(f.date),
+      body: str(f.body),
+      open: f.open === true,
+      resolution: strOrNull(f.resolution),
+      resolutionNote: strOrNull(f.resolutionNote),
+    })),
+    declaredAt: str(d.declaredAt),
+  };
+}
+
+export type OverviewTag = { level: Level; date: string; kind: "focus" | "review" | "observe"; competencyId: string; objectiveFr: string | null };
+
+/**
+ * PURE (unit-tested): the month of one revision for the owner's review, organised by level and date
+ * from the stored lessons, the slot tags of the sealed projection and the French objectives of the
+ * curriculum revision. `observe` stays the matrix's planned observe tags; `priorities` are the guide's
+ * own stored observation priorities (the consolidation sessions have priorities but no observe tag).
+ */
+export function buildReviewOverview(
+  lessons: readonly { level: Level; date: string; content: unknown }[],
+  tags: readonly OverviewTag[],
+  objectives: ReadonlyMap<string, string | null>,
+  view: Pick<RevisionView, "lessons" | "findings">,
+): ReviewOverview {
+  const byLesson = new Map<string, OverviewTag[]>();
+  for (const t of tags) {
+    const k = `${t.level}:${t.date}`;
+    byLesson.set(k, [...(byLesson.get(k) ?? []), t]);
+  }
+  const lessonRow = new Map(view.lessons.map((l) => [`${l.level}:${l.date}`, l]));
+  const out: ReviewOverview = { PS: [], GS: [] };
+  for (const r of lessons) {
+    const k = `${r.level}:${r.date}`;
+    const c = rec(r.content);
+    const acts = arr(c.activities).map(rec);
+    const segs = arr(c.segments).map(rec);
+    const t = byLesson.get(k) ?? [];
+    const pick = (kind: string) => t.filter((x) => x.kind === kind).map((x) => ({ competencyId: x.competencyId, objectiveFr: x.objectiveFr }));
+    const mine = view.findings.filter((f) => f.level === r.level && f.date === r.date);
+    const row = lessonRow.get(k);
+    const priorities = arr(c.observation)
+      .map(rec)
+      .map((o) => {
+        const id = str(o.competencyId);
+        return { competencyId: id, objectiveFr: objectives.get(id) ?? null, watchFor: str(o.watchFor), evidenceScope: str(o.evidenceScope), slotTag: t.find((x) => x.competencyId === id)?.kind ?? null };
+      })
+      .filter((p) => p.competencyId !== "");
+    out[r.level].push({
+      level: r.level,
+      date: r.date,
+      title: str(c.title),
+      goals: arr(c.goals).map((g) => str(rec(g).fr)).filter((g) => g !== ""),
+      childSentence: str(c.childSentence),
+      activities: acts.map((a) => ({ index: num(a.index), kind: str(a.kind), title: str(a.title), minutes: num(a.minutes), optional: a.optional === true })),
+      totalMinutes: segs.reduce((s, x) => s + num(x.minutes), 0) + acts.reduce((s, x) => s + num(x.minutes), 0),
+      focus: pick("focus"),
+      review: pick("review"),
+      observe: pick("observe"),
+      priorities,
+      consolidation: t.length > 0 && t.every((x) => x.kind === "review"),
+      illustrations: arr(c.illustrations).length,
+      findings: { open: mine.filter((f) => f.open).length, openBlocking: mine.filter((f) => f.open && f.severity === "blocking").length, total: mine.length },
+      available: row?.available === true,
+      lastSafetyEvent: row?.lastSafetyEvent ?? null,
+    });
+  }
+  return out;
+}
+
+/**
+ * The month of one revision for the owner's review, organised by level (PS, then GS) and date: one
+ * readable summary per guide (title, goals, child sentence, activities and minutes, the slot's
+ * objectives in French, the guide's actual observation priorities, illustrations, lineage findings
+ * of THIS lesson, current availability). Read from the stored content and the sealed projection
+ * only; it decides nothing and binds nothing (the presentation and the decision do, in SQL). `view`
+ * is this revision's revisionView (its lessons and lineage findings are reused, never re-derived).
+ */
+export async function reviewOverview(tx: ContextTx, rev: string, view: Pick<RevisionView, "lessons" | "findings">): Promise<ReviewOverview> {
+  const rows = await tx.execute<{ level: Level; date: string; content: unknown }>(sql`
+    select l.level, l.lesson_date::text as date, l.content from lesson_revision l where l.package_revision_id = ${rev}::uuid order by l.level desc, l.lesson_date`);
+  const tags = await tx.execute<{ level: Level; date: string; kind: "focus" | "review" | "observe"; competency_id: string; objective_fr: string | null }>(sql`
+    select l.level, l.lesson_date::text as date, t.kind, t.competency_id, k.objective_fr
+      from lesson_revision l
+      join lesson_slot_tag t on t.curriculum_revision_id = l.curriculum_revision_id and t.level = l.level and t.date = l.lesson_date
+      left join competency k on k.curriculum_revision_id = l.curriculum_revision_id and k.id = t.competency_id
+     where l.package_revision_id = ${rev}::uuid order by t.kind, t.competency_id`);
+  // The French objective of every competency a stored observation priority names (same curriculum revision).
+  const prio = await tx.execute<{ competency_id: string; objective_fr: string | null }>(sql`
+    select distinct o.v->>'competencyId' as competency_id, k.objective_fr
+      from lesson_revision l
+      cross join lateral jsonb_array_elements(case when jsonb_typeof(l.content->'observation') = 'array' then l.content->'observation' else '[]'::jsonb end) as o(v)
+      left join competency k on k.curriculum_revision_id = l.curriculum_revision_id and k.id = o.v->>'competencyId'
+     where l.package_revision_id = ${rev}::uuid and jsonb_typeof(o.v->'competencyId') = 'string'`);
+  const objectives = new Map<string, string | null>();
+  for (const t of tags.rows) objectives.set(t.competency_id, t.objective_fr);
+  for (const p of prio.rows) if (!objectives.has(p.competency_id) || objectives.get(p.competency_id) === null) objectives.set(p.competency_id, p.objective_fr);
+  return buildReviewOverview(
+    rows.rows,
+    tags.rows.map((t) => ({ level: t.level, date: t.date, kind: t.kind, competencyId: t.competency_id, objectiveFr: t.objective_fr })),
+    objectives,
+    view,
+  );
 }

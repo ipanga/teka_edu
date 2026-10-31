@@ -110,7 +110,7 @@ test("invitation end to end: per-child access (none by default), mail without fa
   await expect(pi).toHaveURL(`${BASE}/invitation`);
   await expect(pi.getByRole("heading", { name: "Vous avez reçu une invitation" })).toBeVisible();
   expect(await pi.content()).not.toMatch(/Mila|Noé|Foyer Lumière|jeton/);
-  const handoff = await cookieOf(ci, "teka3d.invitation");
+  const handoff = await cookieOf(ci, "teka3e.invitation");
   expect([handoff?.path, handoff?.httpOnly, handoff?.sameSite, handoff?.value === token]).toEqual(["/api/v1/invitations", true, "Lax", true]);
   expect(handoff!.expires - Date.now() / 1000).toBeLessThanOrEqual(1800);
 
@@ -125,7 +125,7 @@ test("invitation end to end: per-child access (none by default), mail without fa
   await expect(pi.getByRole("heading", { name: "Vérifiez votre boîte mail" })).toBeVisible();
   await pi.goto(await linkFromInbox(request, invitee, "Confirmez"));
   await expect(pi.getByRole("heading", { name: "Adresse confirmée" })).toBeVisible();
-  expect((await cookieOf(ci, "teka3d.invitation"))?.value === token).toBe(true); // kept through sign-up and verification
+  expect((await cookieOf(ci, "teka3e.invitation"))?.value === token).toBe(true); // kept through sign-up and verification
   await pi.getByRole("link", { name: "Connectez-vous pour l’ouvrir" }).click();
   await expect(pi).toHaveURL(/\/connexion\?suite=invitation$/);
   await pi.getByLabel("Adresse e-mail").fill(invitee);
@@ -139,7 +139,7 @@ test("invitation end to end: per-child access (none by default), mail without fa
   expect(await pi.content()).not.toMatch(/Noé|Foyer Lumière/);
   await pi.getByRole("button", { name: "Accepter l’invitation" }).click();
   await expect(pi.getByRole("heading", { name: "Vous avez rejoint le foyer" })).toBeFocused();
-  expect(await cookieOf(ci, "teka3d.invitation")).toBeUndefined();
+  expect(await cookieOf(ci, "teka3e.invitation")).toBeUndefined();
   await pi.getByRole("link", { name: "Ouvrir mon espace" }).click();
   await expect(pi).toHaveURL(new RegExp(`/app\\?foyer=${o.hid}$`));
   await expect(pi.getByRole("heading", { level: 2, name: "Mila" })).toBeVisible();
@@ -185,7 +185,7 @@ test("refused states in the browser: wrong account, revoked, expired then resent
   await ps.goto(firstMail.link);
   await expect(ps.getByRole("heading", { name: "Cette invitation ne correspond pas à ce compte" })).toBeVisible();
   expect(await ps.content()).not.toMatch(/Mila|Foyer Étoile/);
-  await expect.poll(async () => cookieOf(cs, "teka3d.invitation")).toBeUndefined();
+  await expect.poll(async () => cookieOf(cs, "teka3e.invitation")).toBeUndefined();
 
   // Revoked by the owner in the UI (confirmation dialog), then opened by X.
   await o.page.goto("/app/foyer");
@@ -461,7 +461,7 @@ test("invitation endpoints over real HTTP: same-origin JSON only, no GET side ef
   expect(h.status()).toBe(204);
   const setCookie = h.headersArray().filter((x) => x.name.toLowerCase() === "set-cookie").map((x) => x.value);
   expect(setCookie).toHaveLength(1);
-  expect(setCookie[0]).toMatch(/^teka3d\.invitation=[A-Za-z0-9_-]{43}; Path=\/api\/v1\/invitations; Max-Age=1800; HttpOnly; SameSite=Lax$/);
+  expect(setCookie[0]).toMatch(/^teka3e\.invitation=[A-Za-z0-9_-]{43}; Path=\/api\/v1\/invitations; Max-Age=1800; HttpOnly; SameSite=Lax$/);
   const invCookie = setCookie[0]!.split(";")[0]!;
 
   // Preview/accept: POST only (GET 405), Origin required, generic 401 when not signed in.
@@ -585,7 +585,7 @@ test("acceptance COMMITTED by the real server but its response lost on the way t
 
   for (const variant of ["cookie retained", "cookie cleared"] as const) {
     const inv = await inviteeOnPreview(browser, request, o, `lost.${variant === "cookie retained" ? "kept" : "cleared"}`, mila);
-    const held = (await cookieOf(inv.context, "teka3d.invitation"))!;
+    const held = (await cookieOf(inv.context, "teka3e.invitation"))!;
     expect(held).toBeDefined();
     // FAILURE INJECTION (Playwright network layer, no fake reply): the browser's accept
     // request is forwarded to the REAL server (route.fetch), which commits; the browser
@@ -597,10 +597,10 @@ test("acceptance COMMITTED by the real server but its response lost on the way t
     await inv.page.route("**/api/v1/invitations/accept", async (route) => {
       const res = await route.fetch();
       upstream.push(res.status());
-      const now = await cookieOf(inv.context, "teka3d.invitation");
+      const now = await cookieOf(inv.context, "teka3e.invitation");
       test.info().annotations.push({ type: "jar after route.fetch", description: `${variant}: handoff cookie ${now ? "still present" : "cleared by the 201"}` });
       if (variant === "cookie retained" && !now) await inv.context.addCookies([held]);
-      if (variant === "cookie cleared" && now) await inv.context.clearCookies({ name: "teka3d.invitation" });
+      if (variant === "cookie cleared" && now) await inv.context.clearCookies({ name: "teka3e.invitation" });
       await route.abort("connectionreset");
     });
     await inv.page.getByRole("button", { name: "Accepter l’invitation" }).click();
@@ -616,7 +616,7 @@ test("acceptance COMMITTED by the real server but its response lost on the way t
       // The authoritative state is read back (preview, same private cookie): joined.
       await expect(inv.page.getByRole("heading", { name: "Vous avez rejoint le foyer" })).toBeFocused();
       await expect(inv.page.getByText("le serveur confirme que cette invitation est acceptée avec votre compte")).toBeVisible();
-      await expect.poll(async () => cookieOf(inv.context, "teka3d.invitation")).toBeUndefined();
+      await expect.poll(async () => cookieOf(inv.context, "teka3e.invitation")).toBeUndefined();
     } else {
       // Nothing left to read the state with: neither success nor failure is claimed.
       const heading = inv.page.getByRole("heading", { name: "Acceptation non confirmée" });
@@ -671,12 +671,12 @@ test("acceptance with an unknown outcome, controls: request dropped BEFORE the s
   // FAILURE INJECTION (gateway): the REAL server commits (route.fetch -> 201), the browser
   // receives a 502 with no body in its place, as from a failing reverse proxy.
   const b = await inviteeOnPreview(browser, request, o, "lost.ctl.gateway", mila);
-  const held = (await cookieOf(b.context, "teka3d.invitation"))!;
+  const held = (await cookieOf(b.context, "teka3e.invitation"))!;
   const upstream: number[] = [];
   await b.page.route("**/api/v1/invitations/accept", async (route) => {
     const res = await route.fetch();
     upstream.push(res.status());
-    if (!(await cookieOf(b.context, "teka3d.invitation"))) await b.context.addCookies([held]); // the browser never saw the 201
+    if (!(await cookieOf(b.context, "teka3e.invitation"))) await b.context.addCookies([held]); // the browser never saw the 201
     await route.fulfill({ status: 502, body: "" });
   });
   await b.page.getByRole("button", { name: "Accepter l’invitation" }).click();
@@ -707,7 +707,7 @@ test("« Pas maintenant » after the SAME account accepted in another real brows
   await expect(first.page.getByText("Ce navigateur ne garde plus cette invitation")).toBeVisible();
   await expect(first.page.getByText("ne refuse pas l’invitation")).toBeVisible();
   expect(await first.page.locator("main").innerText()).not.toMatch(UNSUPPORTED_CLAIMS);
-  expect(await cookieOf(first.context, "teka3d.invitation")).toBeUndefined();
+  expect(await cookieOf(first.context, "teka3e.invitation")).toBeUndefined();
   // Nothing changed by the local action: still exactly one membership, accepted elsewhere.
   expect(await acceptanceTruth(first.email, first.iid)).toEqual({
     members: [{ role: "caregiver", status: "active", invitation_id: first.iid, permission: "read", child_id: mila }],
@@ -742,7 +742,7 @@ test("« Pas maintenant » whose clear request fails (dropped, then a gateway er
     await expect(inv.page.getByRole("heading", { name: "Invitation laissée de côté" })).toHaveCount(0);
     await expect(aside).toBeEnabled();
     await expect(inv.page.getByRole("button", { name: "Accepter l’invitation" })).toBeEnabled();
-    expect((await cookieOf(inv.context, "teka3d.invitation")) !== undefined).toBe(true);
+    expect((await cookieOf(inv.context, "teka3e.invitation")) !== undefined).toBe(true);
     await inv.page.unrouteAll({ behavior: "ignoreErrors" });
   }
   for (const vp of VIEWPORTS) await audit(inv.page, "invitation-clear-error", vp, REPORT);
@@ -751,7 +751,7 @@ test("« Pas maintenant » whose clear request fails (dropped, then a gateway er
   await expect(inv.page.getByRole("heading", { name: "Invitation laissée de côté" })).toBeFocused();
   for (const vp of VIEWPORTS) await audit(inv.page, "invitation-set-aside", vp, REPORT);
   await expect(failed).toHaveCount(0);
-  expect(await cookieOf(inv.context, "teka3d.invitation")).toBeUndefined();
+  expect(await cookieOf(inv.context, "teka3e.invitation")).toBeUndefined();
   expect(await acceptanceTruth(inv.email, inv.iid)).toEqual({ members: [], status: "pending" });
   await inv.context.close();
   await o.context.close();
@@ -770,7 +770,7 @@ async function forwardWithBody(route: Route, body: string, keep?: { context: Bro
   // route.fetch shares the context's cookie jar, but the answer handed to the page carries
   // no Set-Cookie: when asked, the jar is put back as the browser would have it (the
   // server's clearing of the handoff cookie on « accepted » never reached the browser).
-  if (keep && !(await cookieOf(keep.context, "teka3d.invitation"))) await keep.context.addCookies([keep.cookie]);
+  if (keep && !(await cookieOf(keep.context, "teka3e.invitation"))) await keep.context.addCookies([keep.cookie]);
   await route.fulfill({ status: res.status(), headers: { "content-type": "application/json", "cache-control": "no-store" }, body });
   return res.status();
 }
@@ -797,16 +797,16 @@ test("acceptance COMMITTED by the real server, then an UNUSABLE success body rea
   for (const c of cases) {
     const inv = await inviteeOnPreview(browser, request, o, `unusable.${c.label}`, mila);
     const errors = pageErrors(inv.page);
-    const held = (await cookieOf(inv.context, "teka3d.invitation"))!;
+    const held = (await cookieOf(inv.context, "teka3e.invitation"))!;
     const upstream: number[] = [];
     await inv.page.route("**/api/v1/invitations/accept", async (route) => {
       // route.fetch shares the context's cookie jar: the jar is put explicitly in the state
       // of the variant (handoff cookie as before the request, or cleared by the real 201).
       const res = await route.fetch();
       upstream.push(res.status());
-      const now = await cookieOf(inv.context, "teka3d.invitation");
+      const now = await cookieOf(inv.context, "teka3e.invitation");
       if (c.jar === "retained" && !now) await inv.context.addCookies([held]);
-      if (c.jar === "cleared" && now) await inv.context.clearCookies({ name: "teka3d.invitation" });
+      if (c.jar === "cleared" && now) await inv.context.clearCookies({ name: "teka3e.invitation" });
       await route.fulfill({ status: res.status(), headers: { "content-type": "application/json", "cache-control": "no-store" }, body: c.body });
     });
     await inv.page.getByRole("button", { name: "Accepter l’invitation" }).click();
@@ -898,7 +898,7 @@ test("uncertainty re-check (after a real commit whose answer was lost) whose pre
   for (const c of cases) {
     const inv = await inviteeOnPreview(browser, request, o, `unusable.rc.${c.label}`, mila);
     const errors = pageErrors(inv.page);
-    const held = (await cookieOf(inv.context, "teka3d.invitation"))!;
+    const held = (await cookieOf(inv.context, "teka3e.invitation"))!;
     const accepts: number[] = [];
     const previews: number[] = [];
     // FAILURE INJECTION 1: the real server commits the acceptance, the browser gets a reset
@@ -906,7 +906,7 @@ test("uncertainty re-check (after a real commit whose answer was lost) whose pre
     await inv.page.route("**/api/v1/invitations/accept", async (route) => {
       const res = await route.fetch();
       accepts.push(res.status());
-      if (!(await cookieOf(inv.context, "teka3d.invitation"))) await inv.context.addCookies([held]);
+      if (!(await cookieOf(inv.context, "teka3e.invitation"))) await inv.context.addCookies([held]);
       await route.abort("connectionreset");
     });
     // FAILURE INJECTION 2: the re-check reaches the real preview, its body is replaced (and

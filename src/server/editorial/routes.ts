@@ -5,10 +5,14 @@
  * area of Phase 3B (staffApiHandler("pedagogie")): 401 / 403 mfa_required / 403
  * staff_functions_unavailable / 403 forbidden. Nothing below is reachable.
  *
- * FIXTURE (TEKA_ENV test/ci + strictly disposable database, config.ts): the real routes, each one
- * through withActor (session, assurance, context, same-origin JSON for mutations, Idempotency-Key,
- * strict body, no-store, problem+json), then:
- *   1. teka_is_disposable_database() re-checked in SQL (false = the disabled answers);
+ * FIXTURE (TEKA_ENV test/ci + strictly disposable database, config.ts), and since Phase 3E
+ * CANONICAL_REHEARSAL (same environment rule) and CANONICAL_LOCAL (TEKA_ENV local, teka_dev, explicit
+ * confirmation): the real routes, each one through withActor (session, assurance, context,
+ * same-origin JSON for mutations, Idempotency-Key, strict body, no-store, problem+json), then:
+ *   1. the SQL database class (purposeClass, migration 0022) re-read for THIS request must be the
+ *      one of the mode (fictional_fixture / canonical_rehearsal / canonical_local); anything else,
+ *      including a closed, copied or re-purposed database, = the disabled answers. That class is the
+ *      request's execution scope (never a client field);
  *   2. the adult's editorial roles validated by SQL on its fresh clock (none = 403 forbidden:
  *      parent, caregiver, household owner, Superadmin);
  *   3. Phase 3D.3 (Root finding D3-REPLAY-AFTER-ACCOUNT-SWITCH): when the request names the adult
@@ -45,7 +49,7 @@ import { json, problem } from "../http/problem";
 import { withActor } from "../http/route";
 import { staffApiHandler } from "../http/staff-api";
 import { normalizeUuid } from "../services/ids";
-import { editorialMode } from "./config";
+import { editorialMode, expectedPurposeClass } from "./config";
 import { editorialAbort } from "./errors";
 import * as svc from "./service";
 import {
@@ -59,12 +63,14 @@ import {
   presentationBody,
   resolutionBody,
   restorationBody,
+  reviewedGateBody,
   transitionBody,
   visibilityBody,
   withdrawalBody,
 } from "@/shared/contracts/editorial";
 import { EDITORIAL_ACTOR_HEADER, EDITORIAL_ACTOR_PATTERN } from "@/shared/contracts/editorial-ui";
 import { isLearningDay } from "@/shared/contracts/learning-dates";
+import type { ExecutionScope } from "@/shared/contracts/provenance";
 
 type Params = Record<string, string>;
 type Def = {
@@ -73,6 +79,8 @@ type Def = {
   names: string[];
   action: EditorialAction;
   body?: z.ZodType;
+  /** A strict body that depends on the execution scope the MODE requires (never on the request). */
+  bodyFor?: (scope: ExecutionScope) => z.ZodType;
   maxBodyBytes?: number;
   run: (c: svc.EditorialCtx, p: Params, body: unknown) => Promise<Response>;
 };
@@ -92,7 +100,14 @@ const notFound = (c: svc.EditorialCtx) => problem(404, "not_found", { requestId:
 const found = (c: svc.EditorialCtx, v: unknown) => (v === null ? notFound(c) : json(200, v));
 
 const ROUTES: Def[] = [
-  route("GET", "/me", [], "editorial:read", async (c) => json(200, { roles: await svc.editorialRoles(c.tx), mode: "fixture", contentOrigin: "fictional_fixture" })),
+  route("GET", "/me", [], "editorial:read", async (c) =>
+    json(200, {
+      roles: await svc.editorialRoles(c.tx),
+      mode: c.scope === "fictional_fixture" ? "fixture" : c.scope,
+      executionScope: c.scope,
+      contentOrigin: c.scope === "fictional_fixture" ? "fictional_fixture" : "canonical",
+    }),
+  ),
   route("GET", "/packages", [], "editorial:read", async (c) => json(200, { packages: await svc.listPackages(c.tx) })),
   route("POST", "/packages", [], "editorial:create_package", (c, _p, b) => svc.createPackage(c, b as z.infer<typeof createPackageBody>), { body: createPackageBody }),
   route("GET", `/packages/${PKG}`, ["packageId"], "editorial:read", async (c, p) => found(c, await svc.getPackage(c.tx, p.packageId!))),
@@ -122,8 +137,10 @@ const ROUTES: Def[] = [
   route("POST", `/revisions/${UUID}/findings`, ["revisionId"], "editorial:finding", (c, p, b) => svc.recordFinding(c, p.revisionId!, b as z.infer<typeof findingBody>), {
     body: findingBody,
   }),
-  route("POST", `/revisions/${UUID}/gates`, ["revisionId"], "editorial:declare_gate", (c, p, b) => svc.declareGate(c, p.revisionId!, b as z.infer<typeof gateBody>), {
-    body: gateBody,
+  // Fixture scope: the legacy citation of external evidence. Canonical-shaped scopes: no digest field
+  // at all; SQL stores and hashes the review document (Native05b gate item 4).
+  route("POST", `/revisions/${UUID}/gates`, ["revisionId"], "editorial:declare_gate", (c, p, b) => svc.declareGate(c, p.revisionId!, b as z.infer<typeof gateBody> | z.infer<typeof reviewedGateBody>), {
+    bodyFor: (scope) => (scope === "fictional_fixture" ? gateBody : reviewedGateBody),
   }),
   route("POST", `/revisions/${UUID}/presentations`, ["revisionId"], "editorial:present", (c, p, b) => svc.present(c, p.revisionId!, b as z.infer<typeof presentationBody>), {
     body: presentationBody,
@@ -206,7 +223,8 @@ export async function editorialHandler(req: Request): Promise<Response> {
   } catch {
     return problem(500, "internal_error");
   }
-  if (mode !== "fixture") return closed(req);
+  if (mode === "disabled") return closed(req);
+  const expected = expectedPurposeClass(mode);
   const path = editorialPath(req.url);
   const matched = path === null ? null : matchEditorialRoute(req.method, path);
   const def = matched?.def;
@@ -214,8 +232,9 @@ export async function editorialHandler(req: Request): Promise<Response> {
   return withActor(
     req,
     async (actor, ctx) => {
-      // The feature lives only on a strictly disposable database: otherwise the closed answers.
-      if (!(await svc.disposableDatabase(ctx.tx))) {
+      // The feature lives only on a database whose SQL class is the mode's: otherwise the closed answers.
+      const scope = await svc.purposeClass(ctx.tx);
+      if (scope !== expected) {
         const d = decideStaffArea({ kind: "actor", actor }, "pedagogie");
         return problem(d.allow ? 404 : d.status, d.allow ? "not_found" : d.code, { requestId: ctx.requestId });
       }
@@ -227,12 +246,12 @@ export async function editorialHandler(req: Request): Promise<Response> {
       if (!matched || !def) return problem(404, "not_found", { requestId: ctx.requestId });
       const d = decideEditorialAction(roles, def.action);
       if (!d.allow) return problem(d.status, d.code, { requestId: ctx.requestId });
-      return def.run({ tx: ctx.tx, actor, requestId: ctx.requestId, key: ctx.idempotencyKey }, matched.params, ctx.body);
+      return def.run({ tx: ctx.tx, actor, requestId: ctx.requestId, key: ctx.idempotencyKey, scope: expected }, matched.params, ctx.body);
     },
     {
       mutating,
       idempotent: mutating,
-      body: def?.body,
+      body: def?.bodyFor ? def.bodyFor(expected) : def?.body,
       maxBodyBytes: def?.maxBodyBytes ?? EDITORIAL_MAX_BODY_BYTES,
       abort: editorialAbort,
     },

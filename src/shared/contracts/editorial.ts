@@ -73,6 +73,18 @@ export const transitionBody = z.strictObject({
   note: text(1000).nullable().optional(),
 });
 
+/**
+ * Phase 3E (migration 0022): who the declared work is attributed to, as stated by the AUTHENTICATED
+ * declarer (SQL records that adult; no field can name another person). Optional: the fixture and
+ * rehearsal scopes always record 'synthetic_simulation' whatever is sent; a canonical_local
+ * declaration or finding without it is refused (422 attribution_required). 'human_self_attested'
+ * is a self-declaration of work the declarer personally performed, not a proof of identity or
+ * expertise; 'ai_supervisory' is Codex's supervisory QA recorded by this account.
+ */
+export const DECLARED_ATTRIBUTIONS = ["ai_supervisory", "human_self_attested"] as const;
+export type DeclaredAttribution = (typeof DECLARED_ATTRIBUTIONS)[number];
+const attribution = z.enum(DECLARED_ATTRIBUTIONS).optional();
+
 export const findingBody = z
   .strictObject({
     manifestSha256: sha,
@@ -82,6 +94,7 @@ export const findingBody = z
     date: day.nullable().optional(),
     activityIndex: z.number().int().min(1).max(4).nullable().optional(),
     body: text(2000),
+    attribution,
   })
   .refine((b) => ((b.level ?? null) === null) === ((b.date ?? null) === null), { message: "lesson_scope", path: ["date"] })
   .refine((b) => (b.activityIndex ?? null) === null || (b.level ?? null) !== null, { message: "lesson_scope", path: ["activityIndex"] });
@@ -92,6 +105,10 @@ export const resolutionBody = z.strictObject({
   resolvedInPackageRevisionId: z.uuid().nullable(),
 });
 
+/**
+ * A declaration in the legacy FIXTURE scope only (Phase 3D, unchanged): it cites external evidence
+ * by its SHA-256 and a reference. Nothing here verifies those bytes.
+ */
 export const gateBody = z.strictObject({
   manifestSha256: sha,
   gate: z.enum(["pedagogical", "linguistic", "media"]),
@@ -100,7 +117,28 @@ export const gateBody = z.strictObject({
   evidenceSha256: sha,
   evidenceReference: text(300),
   declaration: text(1000),
+  attribution,
 });
+
+/**
+ * Phase 3E (Native05b gate item 4): a declaration in a canonical-shaped scope (canonical_rehearsal,
+ * canonical_local). NO digest, actor, scope or name field: SQL builds the stored review document
+ * (teka-declared-review/1) from the revision, the authenticated declarer, the resolved attribution,
+ * this description of the work and the lineage findings, and computes its SHA-256 itself. An
+ * optional external reference is kept as text the declarer named and is shown as unverified.
+ */
+export const reviewedGateBody = z.strictObject({
+  manifestSha256: sha,
+  gate: z.enum(["pedagogical", "linguistic", "media"]),
+  outcome: z.enum(["pass", "fail"]),
+  declaration: text(1000),
+  /** What was actually reviewed and how (the declarer's own words, kept verbatim in the document). */
+  work: text(4000),
+  externalReference: text(300).nullable().optional(),
+  attribution,
+});
+export type FixtureGateInput = z.infer<typeof gateBody>;
+export type ReviewedGateInput = z.infer<typeof reviewedGateBody>;
 
 export const presentationBody = z.strictObject({ manifestSha256: sha });
 
@@ -130,4 +168,8 @@ export const restorationBody = z.strictObject({
 });
 
 export type EditorialRole = "pedagogical_admin" | "editorial_owner";
+/** Phase 3E: owner_acceptance (genuine, canonical_local only) / rehearsal_authorization (simulated) / fixture_authorization (legacy fixtures). */
+export type DecisionKind = "owner_acceptance" | "fixture_authorization" | "rehearsal_authorization";
+/** Phase 3E attribution of a gate or finding; null = legacy / unattributed (rows before migration 0022). */
+export type Attribution = "computed_system" | "ai_supervisory" | "human_self_attested" | "synthetic_simulation";
 export type WorkflowState = "draft" | "in_review" | "changes_requested" | "ready_for_owner" | "owner_accepted" | "owner_rejected" | "published_local";

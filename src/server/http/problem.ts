@@ -112,6 +112,9 @@ const TITLES: Record<ProblemCode, string> = {
   lesson_not_published: "Leçon non publiée",
   lesson_not_withdrawn: "Leçon non retirée",
   editorial_actor_mismatch: "Demande préparée pour un autre compte",
+  rehearsal_label_required: "Mention ESSAI SYNTHÉTIQUE obligatoire",
+  reserved_marker: "Mention réservée interdite dans un contenu réel",
+  attribution_required: "Attribution du travail requise",
 };
 
 export function problemBody(status: number, code: ProblemCode, extra: Partial<Problem> = {}): Problem {

@@ -24,7 +24,27 @@ export const STATE_LABEL: Record<WorkflowState, string> = {
 export const STATE_FLOW: WorkflowState[] = ["draft", "in_review", "changes_requested", "ready_for_owner", "owner_accepted", "published_local"];
 
 export const GATE_LABEL = { technical: "Technique", pedagogical: "Pédagogique", linguistic: "Langue française", media: "Illustrations et médias" } as const;
-export const GATE_METHOD_LABEL = { computed: "Calculé par le serveur", declared: "Déclaration humaine attribuée" } as const;
+/**
+ * Phase 3E: « déclaré » no longer implies a human (Root draft item 13): WHO the work is attributed
+ * to is the separate attribution below, and rows written before migration 0022 are shown as
+ * legacy / unattributed, never as verified human work.
+ */
+export const GATE_METHOD_LABEL = { computed: "Calculé par le serveur", declared: "Déclaration enregistrée" } as const;
+export const ATTRIBUTION_LABEL = {
+  computed_system: "Calcul automatique du serveur",
+  ai_supervisory: "Contrôle de supervision par l’IA (Codex), enregistré par ce compte",
+  human_self_attested: "Travail déclaré par la personne connectée (auto-déclaration)",
+  synthetic_simulation: "Simulation synthétique (aucun travail humain réel)",
+} as const;
+export const ATTRIBUTION_LEGACY = "Historique non attribué (antérieur à la phase 3E)";
+/** The trust limit, shown wherever a self-attestation is recorded or displayed. */
+export const SELF_ATTESTATION_LIMIT =
+  "Une auto-déclaration engage la personne connectée sur le travail qu’elle dit avoir fait elle-même ; ce n’est ni une preuve d’identité ni une preuve de compétence. Un contrôle de l’IA ou un test automatique ne remplace jamais l’approbation pédagogique humaine.";
+export const SCOPE_LABEL = {
+  fictional_fixture: "Données fictives de test [FICTIF]",
+  canonical_rehearsal: "Répétition synthétique [ESSAI SYNTHÉTIQUE] — aucune décision réelle",
+  canonical_local: "Contenu réel local",
+} as const;
 export const OUTCOME_LABEL = { pass: "Réussi", fail: "Échoué" } as const;
 
 export const SEVERITY_LABEL = { blocking: "Bloquante", minor: "Mineure" } as const;
@@ -44,6 +64,7 @@ export const VISIBILITY_LABEL = { family_app: "Visible dans l’application des 
 export const DECISION_KIND_LABEL = {
   fixture_authorization: "Autorisation de test fictive (essai local, pas une acceptation réelle)",
   owner_acceptance: "Acceptation par la personne responsable du contenu",
+  rehearsal_authorization: "Autorisation SIMULÉE de répétition (pas une acceptation réelle)",
 } as const;
 export const PUBLICATION_KIND_LABEL = { published: "Publiée", withdrawn: "Retirée (sécurité)", restored: "Rétablie" } as const;
 
@@ -75,6 +96,12 @@ const EDITORIAL_MESSAGES: Record<string, string> = {
   asset_invalid: "Une illustration n’est pas valable (format, empreinte ou décodage). Rien n’a été importé.",
   asset_too_large: "Une illustration ou l’ensemble des illustrations dépasse la taille autorisée. Rien n’a été importé.",
   fixture_label_required: "Contenu fictif : le texte doit commencer par la mention « [FICTIF] » suivie d’une espace. Rien n’a été enregistré.",
+  rehearsal_label_required:
+    "Répétition synthétique : le texte doit commencer par la mention « [ESSAI SYNTHÉTIQUE] » suivie d’une espace, et ne jamais contenir « [FICTIF] ». Rien n’a été enregistré.",
+  reserved_marker:
+    "Un contenu réel ne peut pas contenir les mentions réservées « [FICTIF] » ou « [ESSAI SYNTHÉTIQUE] » (le mot « fictif » ordinaire reste permis). Rien n’a été enregistré.",
+  attribution_required: "Indiquez à qui ce travail est attribué : contrôle de supervision par l’IA, ou travail que vous avez fait vous-même. Rien n’a été enregistré.",
+  staff_functions_unavailable: "L’espace pédagogique n’est pas ouvert sur cette base de données. Rien n’a été modifié.",
   owner_words_required: "Écrivez la décision avec vos propres mots (au moins un caractère visible).",
   visibility_not_hidden: "Cette acceptation est déjà visible des familles, ou ne peut plus le devenir. Rechargez la page.",
   lesson_not_published: "Aucune leçon choisie n’est publiée actuellement par cette révision. Rien n’a été retiré.",
@@ -116,6 +143,10 @@ export const FIELD_CODE_LABEL: Record<string, string> = {
   fixture_title_label: "le titre d’une leçon fictive commence par « [FICTIF] »",
   fixture_notice_missing: "la mention de contenu de test fictif manque",
   canonical_fixture_label: "un contenu réel ne peut pas porter de mention FICTIF",
+  rehearsal_title_label: "le titre d’une leçon de répétition commence par « [ESSAI SYNTHÉTIQUE] » et le contenu ne contient pas « [FICTIF] »",
+  reserved_marker: "un contenu réel ne contient ni « [FICTIF] » ni « [ESSAI SYNTHÉTIQUE] »",
+  observation_count: "il faut une ou deux priorités d’observation",
+  observation_duplicate: "une priorité d’observation est répétée",
   lesson_id: "l’identifiant de leçon ne correspond pas au niveau et à la date",
   illustrations: "une illustration vise une activité absente ou figure deux fois",
   invalid_date: "date impossible",

@@ -119,16 +119,24 @@ describe("scripts/setup-env.mjs strict refusals (a copy in a READ-ONLY temporary
 });
 
 describe("compose.phase3e.yaml (static; no container is started by this suite)", () => {
-  const code = compose
+  const all = compose
     .split("\n")
     .filter((l) => !l.trimStart().startsWith("#"))
     .join("\n");
+  // Phase 3E B (Root gate 05 item 4): the labelled rehearsal app is the ONE added service; every
+  // earlier assertion below applies, unchanged, to the rest of the file (`code`), and the new block
+  // has its own assertions.
+  const start = all.indexOf("\n  rehearsal-app:\n");
+  const end = all.indexOf("\nvolumes:\n");
+  const rehearsal = all.slice(start, end);
+  const code = all.slice(0, start) + all.slice(end);
 
   it("an isolated project overriding compose.yaml: own name, own volumes (pgdata, node_modules, Next.js cache), no new image or service definition", () => {
+    expect([start > 0, end > start]).toEqual([true, true]);
     expect(code).toMatch(/^name: teka-edu-phase3e$/m);
-    expect([...code.matchAll(/^ {4}name: (\S+)$/gm)].map((m) => m[1])).toEqual(["teka-edu-phase3e-pgdata", "teka-edu-phase3e-node-modules", "teka-edu-phase3e-next-cache"]);
-    expect([...code.matchAll(/^ {2}([a-z_-]+):$/gm)].map((m) => m[1])).toEqual(["db", "mailpit", "app", "tools", "pgdata", "node_modules", "next_cache"]);
-    // Same pinned images and build targets as compose.yaml: nothing re-declared here.
+    expect([...all.matchAll(/^ {4}name: (\S+)$/gm)].map((m) => m[1])).toEqual(["teka-edu-phase3e-pgdata", "teka-edu-phase3e-node-modules", "teka-edu-phase3e-next-cache"]);
+    expect([...all.matchAll(/^ {2}([a-z_-]+):$/gm)].map((m) => m[1])).toEqual(["db", "mailpit", "app", "tools", "rehearsal-app", "pgdata", "node_modules", "next_cache"]);
+    // Same pinned images and build targets as compose.yaml: nothing re-declared outside the rehearsal app.
     expect(code).not.toMatch(/^\s+(image|build|target):/m);
   });
 
@@ -154,5 +162,24 @@ describe("compose.phase3e.yaml (static; no container is started by this suite)",
     expect([...code.matchAll(/TEKA_EDITORIAL_FEATURE/g)]).toHaveLength(1);
     expect([...code.matchAll(/MAIL_PROVIDER: mailpit/g)]).toHaveLength(2);
     expect(code).not.toMatch(/RESEND|resend|REPLY_TO|rehearsal|canonical|fixture|TEKA_ENV|DATABASE_URL|PASSWORD|SECRET/);
+  });
+
+  it("Phase 3E: the labelled rehearsal app runs only behind its explicit profile, on 127.0.0.1:3007, against the guarded rehearsal database, never the migrate service, teka_dev or a privileged role", () => {
+    const e = stacks.find((s) => s.label === "Phase 3E")!;
+    expect(rehearsal).toContain('    profiles: ["rehearsal"]\n');
+    expect(rehearsal).toContain("    build:\n      context: .\n      target: runtime\n");
+    expect(rehearsal).not.toMatch(/^\s+image:/m);
+    expect(rehearsal).toContain("      TEKA_ENV: test\n");
+    expect(rehearsal).toContain("      TEKA_EDITORIAL_FEATURE: canonical_rehearsal\n");
+    expect(rehearsal).toContain("      APP_ORIGIN: http://127.0.0.1:3007\n");
+    expect(rehearsal).toContain("      DATABASE_URL: postgres://teka_app:${TEKA_DB_APP_PASSWORD:?}@db:5432/teka_e2e_editorial_rehearsal\n");
+    expect(rehearsal).toContain("      MAIL_PROVIDER: mailpit\n");
+    expect([...rehearsal.matchAll(/- "([^"]+:\d+:\d+)"/g)].map((m) => m[1])).toEqual(["127.0.0.1:3007:3000"]);
+    expect(rehearsal).toContain("    depends_on:\n      db:\n        condition: service_healthy\n      mailpit:\n        condition: service_started\n");
+    expect(rehearsal).toMatch(/read_only: true[\s\S]*cap_drop: \[ALL\][\s\S]*no-new-privileges:true[\s\S]*restart: "no"/);
+    expect(rehearsal).not.toMatch(/migrate|teka_dev|canonical_local|MIGRATOR|ADMIN|teka_admin|teka_migrator|RESEND|resend|REPLY_TO|fixture/);
+    // 3007 is no earlier stack's port (3A-3D apps, the C / D review apps, E's own app).
+    const used = new Set([...stacks.flatMap((s) => [s.app, s.db, s.ui, s.smtp]), 3003, 3005, e.app]);
+    expect(used.has(3007)).toBe(false);
   });
 });

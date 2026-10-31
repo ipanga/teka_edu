@@ -22,6 +22,7 @@
  * `lessonContent` (shape and cardinality limits are the schema's job).
  */
 import { z } from "zod";
+import { hasReservedMarker } from "./provenance";
 
 export const LESSON_SCHEMA = "teka-lesson/1" as const;
 export const FIXTURE_TITLE_PREFIX = "[FICTIF] ";
@@ -139,8 +140,10 @@ export type ValidateLessonOptions =
        * priorities are chosen among that slot's review ids; every other slot keeps observe-or-focus
        * eligibility. Same rule for every content origin (no fixture-only exception). Root gate 03:
        * the one-per-id records (matrix links, readiness checks, embedded revisits, success-indicator
-       * groups) are also checked with their multiplicity, under the same issue codes; every other
-       * rule unchanged. Mirrored in SQL (0020 teka_editorial_lesson_issues(..., rules)).
+       * groups) are also checked with their multiplicity, under the same issue codes. Phase 3E
+       * Native05b: canonical_fixture_label means the reserved BRACKETED [FICTIF] marker in the title
+       * (or a fixture notice), not any uppercase FICTIF. Every other rule unchanged. Mirrored in SQL
+       * (0020 teka_editorial_lesson_issues(..., rules), replaced by migration 0022 section 4k).
        */
       rules: typeof LESSON_RULES_CONSOLIDATION;
       fixtureConsolidationFallback?: never;
@@ -241,11 +244,14 @@ export function validateLesson(content: LessonContent, slotTags: readonly SlotTa
     if (acts.reduce((s, a) => s + a.minutes, 0) > 28) issues.push("gs_blocks_budget_28");
     if (acts.slice(0, 3).some((a) => a.minutes < 5 || a.minutes > 10)) issues.push("gs_block_5_10");
   }
-  // Provenance (R9): data-level fixture label.
+  // Provenance (R9): data-level fixture label. Canonical content: rules/1 keeps its historical
+  // refusal of ANY uppercase FICTIF in the title; rules/2 (Phase 3E, migration 0022 four-k) refuses
+  // only the reserved BRACKETED marker (any case, inner spaces) or a fixture notice, so an
+  // ordinary French word such as « FICTIF » in a capitalised title stays allowed.
   if (content.contentOrigin === "fictional_fixture") {
     if (!content.title.startsWith(FIXTURE_TITLE_PREFIX)) issues.push("fixture_title_label");
     if (!content.fixtureNotice) issues.push("fixture_notice_missing");
-  } else if (content.title.includes("FICTIF") || content.fixtureNotice !== undefined) {
+  } else if ((exact ? hasReservedMarker(content.title, true) : content.title.includes("FICTIF")) || content.fixtureNotice !== undefined) {
     issues.push("canonical_fixture_label");
   }
   if (content.lessonId !== `TK-LSN-${content.level}-${content.date}`) issues.push("lesson_id");

@@ -129,7 +129,7 @@ afterAll(() => {
 });
 
 describe("the reviewed journal", () => {
-  it("keeps the Phase 3A and 3B entries unchanged and appends 0009 and 0010 (Phase 3C.1), 0011 and 0012 (Phase 3C.2), 0013-0015 (Phase 3C.3), 0016 (Phase 3D.1), then 0017, 0018 and the forward 0019 (Phase 3D.2), then the forwards 0020 (Phase 3E E1) and 0021 (Phase 3E A2)", () => {
+  it("keeps the Phase 3A and 3B entries unchanged and appends 0009 and 0010 (Phase 3C.1), 0011 and 0012 (Phase 3C.2), 0013-0015 (Phase 3C.3), 0016 (Phase 3D.1), then 0017, 0018 and the forward 0019 (Phase 3D.2), then the forwards 0020 (Phase 3E E1), 0021 (Phase 3E A2) and 0022 (Phase 3E B/C/D)", () => {
     expect(journal.entries.map((e) => [e.idx, e.tag, e.when])).toEqual([
       [0, "0000_foundation_schema", 1792970591053],
       [1, "0001_security_invariants_and_grants", 1792970635058],
@@ -153,8 +153,10 @@ describe("the reviewed journal", () => {
       [19, "0019_editorial_withdraw_record_variable", journal.entries[19]!.when],
       [20, "0020_editorial_lesson_rules_v2", journal.entries[20]!.when],
       [21, "0021_editorial_lesson_rules_effective", journal.entries[21]!.when],
+      // Phase 3E B/C/D: the forward 0022 (canonical readiness); the 22 entries above are the frozen prefix.
+      [22, "0022_editorial_canonical_readiness", journal.entries[22]!.when],
     ]);
-    expect(ALL).toBe(22);
+    expect(ALL).toBe(23);
     for (let i = 1; i < ALL; i++) expect(journal.entries[i]!.when).toBeGreaterThan(journal.entries[i - 1]!.when);
   });
 });

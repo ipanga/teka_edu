@@ -52,6 +52,17 @@ export const FINDING_RESOLUTIONS = ["resolved", "wont_fix"] as const;
 export const QA_GATES = ["technical", "pedagogical", "linguistic", "media"] as const;
 export type QaGate = (typeof QA_GATES)[number];
 export const QA_GATE_METHODS = ["computed", "declared"] as const;
+/**
+ * Phase 3E (migration 0022) attribution of a gate or finding. NULL = legacy / unattributed (every
+ * row written before 0022; never relabelled). computed_system: the technical gate. ai_supervisory:
+ * Codex's supervisory QA recorded by the declaring account. human_self_attested: work the
+ * authenticated declarer states they performed personally (a self-declaration, not a proof of
+ * identity or expertise). synthetic_simulation: FORCED in the fixture and rehearsal scopes.
+ */
+export const ATTRIBUTIONS = ["computed_system", "ai_supervisory", "human_self_attested", "synthetic_simulation"] as const;
+export type Attribution = (typeof ATTRIBUTIONS)[number];
+/** What a finding may carry (a finding is never computed). */
+export const FINDING_ATTRIBUTIONS = ["ai_supervisory", "human_self_attested", "synthetic_simulation"] as const;
 export const PUBLICATION_EVENT_KINDS = ["published", "withdrawn", "restored"] as const;
 
 /** Per-asset and per-image limits (also database CHECKs; the import adds aggregate caps). */
@@ -195,6 +206,8 @@ export const editorialFinding = pgTable(
       .references(() => authUser.id, { onDelete: "restrict" }),
     actorRole: text("actor_role", { enum: EDITORIAL_ROLES }).notNull(),
     recordedAt: ts("recorded_at").notNull().defaultNow(),
+    /** Phase 3E (0022): NULL = legacy; see ATTRIBUTIONS. */
+    attribution: text("attribution", { enum: FINDING_ATTRIBUTIONS }),
   },
   (t) => [
     unique("editorial_finding_ref_key").on(t.id, t.packageRevisionId),
@@ -205,6 +218,7 @@ export const editorialFinding = pgTable(
     check("editorial_finding_body", sql`char_length(btrim(${t.body})) between 1 and 2000`),
     check("editorial_finding_role_check", inList("actor_role", EDITORIAL_ROLES)),
     check("editorial_finding_sha", SHA("manifest_sha256")),
+    check("editorial_finding_attribution_check", sql`${t.attribution} is null or ${t.attribution} in ('ai_supervisory', 'human_self_attested', 'synthetic_simulation')`),
     index("editorial_finding_revision_idx").on(t.packageRevisionId),
   ],
 );
@@ -238,8 +252,10 @@ export const editorialFindingResolution = pgTable(
 /**
  * QA gate outcomes, append-only; the LATEST row per (revision, gate) counts. The technical gate
  * is computed by SQL from the immutable revision (method 'computed', with its report); the
- * pedagogical, linguistic and media gates are attributed HUMAN declarations citing immutable
- * evidence by SHA-256 and reference (method 'declared'): never a software proof of pedagogy.
+ * pedagogical, linguistic and media gates are declarations citing immutable evidence by SHA-256
+ * and reference (method 'declared'): never a software proof of pedagogy. Phase 3E (0022): each new
+ * row states WHO the work is attributed to (`attribution`); rows written before 0022 are legacy /
+ * unattributed and are never presented as verified human work.
  */
 export const editorialQaGate = pgTable(
   "editorial_qa_gate",
@@ -262,6 +278,14 @@ export const editorialQaGate = pgTable(
       .references(() => authUser.id, { onDelete: "restrict" }),
     actorRole: text("actor_role", { enum: EDITORIAL_ROLES }).notNull(),
     recordedAt: ts("recorded_at").notNull().defaultNow(),
+    /** Phase 3E (0022): NULL = legacy; computed gates are computed_system (see ATTRIBUTIONS). */
+    attribution: text("attribution", { enum: ATTRIBUTIONS }),
+    /**
+     * Phase 3E (0022, Native05b): the STORED declared-review document (teka-declared-review/1) of a
+     * canonical-shaped declaration, built and hashed by SQL (evidence_sha256 = its SHA-256). NULL for
+     * computed gates, fixture declarations (legacy external evidence) and every row before 0022.
+     */
+    evidenceDocument: jsonb("evidence_document"),
   },
   (t) => [
     check("editorial_qa_gate_gate_check", inList("gate", QA_GATES)),
@@ -276,6 +300,9 @@ export const editorialQaGate = pgTable(
     check("editorial_qa_gate_reference", sql`char_length(btrim(${t.evidenceReference})) between 1 and 300`),
     check("editorial_qa_gate_declaration", sql`char_length(btrim(${t.declaration})) between 1 and 1000`),
     check("editorial_qa_gate_role_check", inList("actor_role", EDITORIAL_ROLES)),
+    check("editorial_qa_gate_attribution_check", sql`${t.attribution} is null or ${t.attribution} in ('computed_system', 'ai_supervisory', 'human_self_attested', 'synthetic_simulation')`),
+    check("editorial_qa_gate_attribution_method", sql`${t.attribution} is null or (${t.method} = 'computed') = (${t.attribution} = 'computed_system')`),
+    check("editorial_qa_gate_evidence_document", sql`${t.evidenceDocument} is null or (${t.method} = 'declared' and jsonb_typeof(${t.evidenceDocument}) = 'object')`),
     index("editorial_qa_gate_revision_idx").on(t.packageRevisionId, t.gate),
   ],
 );

@@ -1,0 +1,48 @@
+# Teka Edu - Phase 3E canonical LOCAL editorial activation (Root gate Native08 item 3): a THIRD override,
+# valid ONLY on top of compose.yaml + compose.phase3e.yaml, for the E "app" service only. Authored at Native08;
+# built and started ONCE at Root gate Native09 (2026-10-30, after Root's source / resolved-model review) with exactly
+# the two commands below, against the EMPTY teka_dev. It enables local preparation only: no account, role, grant or
+# content was created by that start; the owner's own account / MFA / grant need the owner's participation.
+#
+# Never default-on: no command and no file includes this override implicitly, the two-file E model keeps
+# TEKA_EDITORIAL_FEATURE=off, and "app" stays behind its explicit "app" profile. The full command names the
+# project, the env file and ALL THREE files explicitly (never a partial prefix):
+#
+#   docker compose -p teka-edu-phase3e --env-file .env.phase3e -f compose.yaml -f compose.phase3e.yaml -f compose.phase3e.canonical.yaml --profile app build app
+#   docker compose -p teka-edu-phase3e --env-file .env.phase3e -f compose.yaml -f compose.phase3e.yaml -f compose.phase3e.canonical.yaml --profile app up -d --no-build --no-deps app
+#
+# --no-deps: the E db and Mailpit are already running and are never recreated by this start (compose then records
+# no depends_on label on the container; the resolved model still lists db + Mailpit below).
+#
+# What it enables, and only here: the canonical_local editorial mode on http://localhost:3006 against the isolated
+# local database teka_dev, which the operator created EMPTY and SEALED canonical_local before (Native08: 23 reviewed
+# migrations, the accepted curriculum only, zero accounts / content / decisions). The app checks TEKA_ENV local, the
+# database name teka_dev AND the redundant confirmation below (src/server/editorial/config.ts), and every request
+# still requires the SQL class canonical_local of that sealed database (migration 0022): no environment variable is
+# authoritative. There is no production TEKA_ENV; this file creates no production enablement.
+#
+# Runtime: the same "runtime" image target, hardening (read_only, tmpfs /tmp, cap_drop ALL, no-new-privileges) and
+# restart policy (unless-stopped) as compose.yaml, the loopback port 127.0.0.1:3006 of compose.phase3e.yaml, the
+# restricted runtime role teka_app only (no admin or migrator secret), Mailpit only (no Resend key, SDK override or
+# Reply-To). depends_on is REPLACED: the app waits for the already-running E db and Mailpit only and never runs the
+# one-shot "migrate" service (its db:bootstrap re-asserts the role passwords; migrations and the curriculum import of
+# teka_dev are separate reviewed operator steps).
+#
+# Cookies: the E apps share the fixed teka3e cookie names, and cookies are host-only and keyed by HOST NAME, not port.
+# Open this app ONLY as localhost:3006 and the rehearsal app ONLY as 127.0.0.1:3007 (different host names), so the two
+# never share a cookie. The rehearsal app (compose.phase3e.yaml, profile "rehearsal") is unchanged by this file.
+services:
+  app:
+    profiles: ["app"]
+    environment:
+      TEKA_ENV: local
+      APP_ORIGIN: http://localhost:3006
+      DATABASE_URL: postgres://teka_app:${TEKA_DB_APP_PASSWORD:?}@db:5432/teka_dev
+      MAIL_PROVIDER: mailpit
+      TEKA_EDITORIAL_FEATURE: canonical_local
+      TEKA_EDITORIAL_CANONICAL_CONFIRM: local-canonical-teka_dev
+    depends_on: !override
+      db:
+        condition: service_healthy
+      mailpit:
+        condition: service_started

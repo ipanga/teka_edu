@@ -33,7 +33,11 @@ const WD = [
 function planned(d: CalendarDayView): string {
   if (d.calendar === "excluded_weekend") return d.legalHoliday ? `Week-end et ${legalHolidayFr(d.legalHoliday).toLowerCase()}` : "Week-end : pas de leçon";
   if (d.calendar === "excluded_legal_holiday") return d.legalHoliday ? `${legalHolidayFr(d.legalHoliday)} : pas de leçon` : "Jour férié : pas de leçon";
-  if (d.availability === "available") return d.contentOrigin === "fictional_fixture" ? "Leçon prévue : publiée ([FICTIF] exercice local de test)" : "Leçon prévue : publiée";
+  if (d.availability === "available") {
+    if (d.contentOrigin === "fictional_fixture") return "Leçon prévue : publiée ([FICTIF] exercice local de test)";
+    // Phase 3E: data-derived (the stored title of a rehearsal lesson), never an environment banner.
+    return d.rehearsal ? "Leçon prévue : publiée ([ESSAI SYNTHÉTIQUE] répétition, décision simulée)" : "Leçon prévue : publiée";
+  }
   if (d.availability === "not_authored") return "Leçon prévue : en préparation";
   return "Jour de leçon (sans inscription ouverte)";
 }

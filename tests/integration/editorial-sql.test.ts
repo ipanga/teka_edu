@@ -449,7 +449,7 @@ describe("actor-FK lock order (D2-EDITORIAL-ACTOR-FK-LOCK-ORDER): the adult row 
     const finding = call(victim, FINDING, [oct.revisionId, oct.sha]);
     await waitForLockWaiters(w.t, 1); // adult + session held, waits for the package key
     const provisioning = provision(victim);
-    await waitForLockWaiters(w.t, 2); // staff_guard, then auth_user FOR UPDATE: waits for the editorial adult lock
+    await waitForLockWaiters(w.t, 2); // Phase 3E adult-first: auth_user FOR UPDATE (before staff_guard) waits for the editorial adult lock
     await lock.release();
     const f = await finding;
     const p = await provisioning;
@@ -1093,17 +1093,32 @@ describe("the manifest lesson-rules guard: unknown, ill-typed or explicit rules/
     expect(await rolledBack((c) => insertRevision(c, FICTIF, "fictional_fixture", "2026-10", undefined))).toBe("ok");
   });
 
-  it("canonical (negative controls, rolled back): a manifest without the key or with rules/1 is refused; only rules/2 passes the guard; nothing canonical remains", async () => {
-    const canonical = async (c: pg.Client, rules: { value: unknown } | undefined) => {
+  // Phase 3E (migration 0022) changes ONE outcome below, by design: the 0021 lesson-rules guard still fires
+  // first (trigger name order) and keeps refusing a canonical manifest without the key or with rules/1
+  // (unchanged); a canonical rules/2 manifest that passed it in 0021 is now refused by the 0022 scope guard
+  // (package_revision_execution_scope), because canonical content needs a manifest executionScope equal to
+  // the class of a SEALED database, and this disposable database is unsealed (class fictional_fixture).
+  // The positive canonical path is covered by tests/integration/editorial-canonical.test.ts (sealed rehearsal).
+  it("canonical (negative controls, rolled back): a manifest without the key or with rules/1 is refused (0021); a rules/2 manifest, with or without a scope, is refused on this unsealed database (0022); nothing canonical remains", async () => {
+    const canonical = async (c: pg.Client, rules: { value: unknown } | undefined, scope?: string) => {
       await c.query(
         "insert into monthly_package (id, academic_year_id, curriculum_revision_id, month, levels, content_origin) values ('TK-PKG-2026-11', '2026-2027', $1, '2026-11', array['PS','GS'], 'canonical')",
         [await crevOf()],
       );
-      return insertRevision(c, "TK-PKG-2026-11", "canonical", "2026-11", rules);
+      if (scope === undefined) return insertRevision(c, "TK-PKG-2026-11", "canonical", "2026-11", rules);
+      // Same row with an executionScope in the manifest (still hash-bound by the 0012 guard).
+      const crev = await crevOf();
+      const manifest = { packageId: "TK-PKG-2026-11", revisionNo: 1, contentOrigin: "canonical", curriculumRevisionId: crev, month: "2026-11", levels: ["PS", "GS"], lessons: [{ level: "PS", date: "2026-11-13", contentSha256: "0".repeat(64) }], lessonRules: rules?.value, executionScope: scope };
+      return c.query(
+        "insert into package_revision (package_id, content_origin, curriculum_revision_id, academic_year_id, revision_no, manifest, manifest_sha256) values ('TK-PKG-2026-11', 'canonical', $1, '2026-2027', 1, $2::jsonb, public.teka_jsonb_sha256($2::jsonb))",
+        [crev, JSON.stringify(manifest)],
+      );
     };
     expect(await rolledBack((c) => canonical(c, undefined))).toBe("23514:package_revision_lesson_rules");
     expect(await rolledBack((c) => canonical(c, { value: "teka-lesson-rules/1" }))).toBe("23514:package_revision_lesson_rules");
-    expect(await rolledBack((c) => canonical(c, { value: "teka-lesson-rules/2" }))).toBe("ok");
+    expect(await rolledBack((c) => canonical(c, { value: "teka-lesson-rules/2" }))).toBe("23514:package_revision_execution_scope");
+    expect(await rolledBack((c) => canonical(c, { value: "teka-lesson-rules/2" }, "canonical_rehearsal"))).toBe("23514:package_revision_execution_scope");
+    expect(await rolledBack((c) => canonical(c, { value: "teka-lesson-rules/2" }, "canonical_local"))).toBe("23514:package_revision_execution_scope");
     expect(await count("select count(*)::int as n from monthly_package where content_origin = 'canonical'", [])).toBe(0);
     expect(await count("select count(*)::int as n from package_revision where content_origin = 'canonical'", [])).toBe(0);
   });

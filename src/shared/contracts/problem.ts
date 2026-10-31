@@ -113,6 +113,10 @@ export const PROBLEM_CODES = [
   "lesson_not_withdrawn",
   // Phase 3D.3: a /pedagogie request prepared for another adult than the signed-in one.
   "editorial_actor_mismatch",
+  // Phase 3E (migration 0022): scope labels and the attribution of declared work.
+  "rehearsal_label_required",
+  "reserved_marker",
+  "attribution_required",
 ] as const;
 
 export type ProblemCode = (typeof PROBLEM_CODES)[number];

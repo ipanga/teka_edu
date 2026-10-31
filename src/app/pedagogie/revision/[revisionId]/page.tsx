@@ -2,14 +2,18 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { DecisionForm, PresentButton, RestoreForm, VisibilityForm, WithdrawForm } from "@/components/editorial/DecisionForms";
 import { EditorialShell, EdTitle, Hash } from "@/components/editorial/EditorialShell";
+import { ReviewOverview } from "@/components/editorial/ReviewOverview";
 import { FindingForm, GateForm, ResolveFindingForm, TransitionForm } from "@/components/editorial/ReviewForms";
+import { ScopeNotice, ScopeTag } from "@/components/editorial/ScopeNotice";
 import { StaffAreaPage } from "@/components/shell/StaffAreaDenied";
 import { Icon } from "@/components/ui/Icon";
-import { revisionView, type Gate, type Level, type RevisionView } from "@/server/editorial/views";
+import { reviewOverview, revisionView, type Gate, type Level, type RevisionView } from "@/server/editorial/views";
 import { withEditorialPage } from "@/server/pages/editorial";
 import { editorialOffers } from "@/shared/editorial-offers";
 import { dayFr, instantFr } from "@/shared/format-fr";
 import {
+  ATTRIBUTION_LABEL,
+  ATTRIBUTION_LEGACY,
   CATEGORY_LABEL,
   DECISION_KIND_LABEL,
   DECISION_LABEL,
@@ -20,6 +24,8 @@ import {
   PUBLICATION_KIND_LABEL,
   RESOLUTION_LABEL,
   ROLE_LABEL,
+  SCOPE_LABEL,
+  SELF_ATTESTATION_LIMIT,
   SEVERITY_LABEL,
   STATE_FLOW,
   STATE_LABEL,
@@ -32,12 +38,67 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const GATES = ["technical", "pedagogical", "linguistic", "media"] as const;
 const roleFr = (r: string) => ROLE_LABEL[r as keyof typeof ROLE_LABEL] ?? r;
 const levelFr = (l: Level) => (l === "PS" ? "Petite section" : "Grande section");
+/** Phase 3E: who the work is attributed to; rows before migration 0022 are legacy, never "verified human". */
+const attributionFr = (a: Gate["attribution"]) => (a ? ATTRIBUTION_LABEL[a] : ATTRIBUTION_LEGACY);
 
 /** The latest row of each gate (the one that counts), plus the full append-only history. */
 function latestGates(gates: Gate[]): Record<(typeof GATES)[number], Gate | null> {
   const out = { technical: null, pedagogical: null, linguistic: null, media: null } as Record<(typeof GATES)[number], Gate | null>;
   for (const g of gates) out[g.gate] = g;
   return out;
+}
+
+/**
+ * Native05b: the stored review document of a canonical-shaped declaration, readable (work described,
+ * findings and their treatment as they stood when declared). Its digest was computed by the server;
+ * it is shown only as an audit detail. An external reference, if any, was named by the declarer and
+ * is NOT verified.
+ */
+function StoredReview({ doc, sha }: { doc: NonNullable<Gate["evidenceDocument"]>; sha: string }) {
+  return (
+    <details className="disclosure">
+      <summary>
+        Compte rendu enregistré de ce contrôle
+        <Icon name="down" />
+      </summary>
+      <div className="disclosure-body stack">
+        <dl className="kv-table small">
+          <dt>Travail décrit</dt>
+          <dd className="ed-words">{doc.work}</dd>
+          <dt>Attribution</dt>
+          <dd>{ATTRIBUTION_LABEL[doc.attribution as keyof typeof ATTRIBUTION_LABEL] ?? doc.attribution}</dd>
+          <dt>Par</dt>
+          <dd>
+            {roleFr(doc.declarerRole)} · {doc.declaredAt ? instantFr(doc.declaredAt) : ""} · révision n°{doc.revisionNo}
+          </dd>
+          <dt>Contrôle technique alors</dt>
+          <dd>{doc.technicalGate ? (doc.technicalGate.outcome === "pass" ? "réussi" : "échoué") : "absent"}</dd>
+          <dt>Référence externe</dt>
+          <dd>{doc.externalReference ? <span className="ed-words">{doc.externalReference} (indiquée par la personne qui déclare ; non vérifiée)</span> : "aucune"}</dd>
+        </dl>
+        <p className="small">
+          <strong>Remarques au moment de la déclaration ({doc.findings.length})</strong>
+        </p>
+        {doc.findings.length === 0 ? (
+          <p className="small muted">Aucune remarque enregistrée alors.</p>
+        ) : (
+          <ul className="list-dots small">
+            {doc.findings.map((f) => (
+              <li key={f.findingId}>
+                {SEVERITY_LABEL[f.severity as keyof typeof SEVERITY_LABEL] ?? f.severity} · {CATEGORY_LABEL[f.category as keyof typeof CATEGORY_LABEL] ?? f.category}
+                {f.level && f.date ? ` · ${f.level} ${dayFr(f.date)}` : " · tout le paquet"} · {f.open ? "ouverte" : f.resolution ? RESOLUTION_LABEL[f.resolution as keyof typeof RESOLUTION_LABEL] ?? f.resolution : "traitée"} —{" "}
+                <span className="ed-words">{f.body}</span>
+                {f.resolutionNote ? <span className="ed-words"> (traitement : {f.resolutionNote})</span> : null}
+              </li>
+            ))}
+          </ul>
+        )}
+        <p className="small muted">
+          Empreinte calculée par le serveur (détail d’audit, rien à recopier) : <Hash value={sha} />
+        </p>
+      </div>
+    </details>
+  );
 }
 
 function StateFlow({ state }: { state: RevisionView["state"] }) {
@@ -56,12 +117,17 @@ function StateFlow({ state }: { state: RevisionView["state"] }) {
 
 export default async function RevisionPage({ params }: { params: Promise<{ revisionId: string }> }) {
   const { revisionId } = await params;
-  const page = await withEditorialPage(async ({ tx, actor }) => (UUID.test(revisionId) ? revisionView(tx, revisionId, { userId: actor.userId, sessionId: actor.sessionId }) : null));
+  const page = await withEditorialPage(async ({ tx, actor }) => {
+    if (!UUID.test(revisionId)) return null;
+    const view = await revisionView(tx, revisionId, { userId: actor.userId, sessionId: actor.sessionId });
+    return view ? { view, overview: await reviewOverview(tx, revisionId, view) } : null;
+  });
   if (page.kind === "closed") return <StaffAreaPage area="pedagogie" />;
-  const v = page.data;
-  if (!v) {
+  const v = page.data?.view;
+  const overview = page.data?.overview;
+  if (!v || !overview) {
     return (
-      <EditorialShell roles={page.roles} actor={page.actor.userId} crumbs={[{ href: "/pedagogie", label: "Paquets mensuels" }]}>
+      <EditorialShell roles={page.roles} actor={page.actor.userId} scope={page.scope} crumbs={[{ href: "/pedagogie", label: "Paquets mensuels" }]}>
         <div className="page-head">
           <EdTitle>Révision introuvable</EdTitle>
           <p className="lede">Cette révision n’existe pas dans cet environnement.</p>
@@ -69,7 +135,8 @@ export default async function RevisionPage({ params }: { params: Promise<{ revis
       </EditorialShell>
     );
   }
-  const fixture = v.contentOrigin === "fictional_fixture";
+  // Phase 3E: the provenance stated by the stored manifest (data-derived); forms only for a valid one.
+  const scope = v.executionScope;
   const gates = latestGates(v.gates);
   const report = gates.technical?.report ?? null;
   const openFindings = v.findings.filter((f) => f.open);
@@ -95,6 +162,7 @@ export default async function RevisionPage({ params }: { params: Promise<{ revis
     <EditorialShell
       roles={page.roles}
       actor={page.actor.userId}
+      scope={page.scope}
       crumbs={[
         { href: "/pedagogie", label: "Paquets mensuels" },
         { href: `/pedagogie/paquet/${v.packageId}`, label: `Paquet de ${monthFr(v.package.month)}` },
@@ -102,8 +170,7 @@ export default async function RevisionPage({ params }: { params: Promise<{ revis
     >
       <div className="page-head">
         <p className="eyebrow">
-          {fixture ? <span className="tag tag-clay">FICTIF</span> : null}
-          Paquet {v.packageId}
+          <ScopeTag scope={scope} /> Paquet {v.packageId}
         </p>
         <EdTitle>
           Révision n°{v.revisionNo} · {monthFr(v.package.month)}
@@ -116,6 +183,15 @@ export default async function RevisionPage({ params }: { params: Promise<{ revis
         <p className="small">
           Manifeste exact de cette révision : <Hash value={v.manifestSha256} />
         </p>
+        <ScopeNotice scope={scope} />
+        <dl className="kv-table small">
+          <dt>Provenance</dt>
+          <dd>{scope ? SCOPE_LABEL[scope] : "non valable"}</dd>
+          <dt>Règles de leçon</dt>
+          <dd>{v.lessonRules ?? "teka-lesson-rules/1 (historique, manifeste antérieur à la phase 3E)"}</dd>
+          <dt>Référence</dt>
+          <dd>Calendrier et matrice de compétences 2026-2027 acceptés (projection scellée) ; spécification des leçons quotidiennes.</dd>
+        </dl>
         {!v.latest ? (
           <div className="notice notice-ochre" role="note">
             <Icon name="info" />
@@ -205,43 +281,21 @@ export default async function RevisionPage({ params }: { params: Promise<{ revis
 
         {/* ----------------------------------------------------------------- lessons */}
         <section className="card stack" id="lecons" aria-labelledby="lessons-h">
-          <h2 id="lessons-h">Leçons par date ({v.lessons.length})</h2>
-          <p className="small muted">Chaque leçon s’ouvre en aperçu complet, en lecture seule : guide, activités, sécurité, matériel, compétences et illustrations.</p>
-          <div className="grid-2">
-            {levels.map((l) => (
-              <div key={l} className="stack">
-                <h3>{levelFr(l)}</h3>
-                <ul className="ed-lessons">
-                  {v.lessons
-                    .filter((x) => x.level === l)
-                    .map((x) => (
-                      <li key={x.date}>
-                        <Link href={`/pedagogie/revision/${v.packageRevisionId}/lecon/${x.level}/${x.date}`}>{dayFr(x.date)}</Link>
-                        <span className="small muted ed-lesson-title">{x.title}</span>
-                        {x.lastSafetyEvent === "withdrawn" ? (
-                          <span className="pill pill-warn">Retirée</span>
-                        ) : x.available ? (
-                          <span className="pill pill-ok">Disponible</span>
-                        ) : x.published ? (
-                          <span className="pill pill-muted">Publiée, non disponible</span>
-                        ) : (
-                          <span className="pill pill-muted">Non publiée</span>
-                        )}
-                      </li>
-                    ))}
-                </ul>
-              </div>
-            ))}
-          </div>
+          <h2 id="lessons-h">Guides du mois par niveau et par date ({v.lessons.length})</h2>
+          {!v.latest ? <p className="small">Révision remplacée : ces guides restent consultables ; la décision porte sur la dernière révision.</p> : null}
+          <ReviewOverview revisionId={v.packageRevisionId} overview={overview} levels={levels} />
         </section>
 
         {/* ------------------------------------------------------------------- gates */}
         <section className="card stack" id="controles" aria-labelledby="gates-h">
           <h2 id="gates-h">Contrôles qualité</h2>
           <p className="small muted">
-            Le contrôle technique est calculé par le serveur. Les trois autres sont des déclarations humaines attribuées, appuyées sur une preuve citée par son empreinte : ce ne sont
-            pas des preuves logicielles de qualité pédagogique.
+            Le contrôle technique est calculé par le serveur. Les trois autres sont des déclarations, chacune avec son attribution (supervision par l’IA, auto-déclaration de la
+            personne connectée, ou simulation) : ce ne sont pas des preuves logicielles de qualité pédagogique, et un contrôle de l’IA ne remplace pas votre décision. Ici, chaque
+            déclaration est accompagnée d’un compte rendu enregistré par le serveur (travail décrit, remarques et traitements du moment), lisible ci-dessous ; seules les
+            anciennes déclarations de test citent une preuve externe par son empreinte.
           </p>
+          <p className="small muted">{SELF_ATTESTATION_LIMIT}</p>
           <ul className="ed-gates">
             {GATES.map((g) => {
               const x = gates[g];
@@ -255,20 +309,28 @@ export default async function RevisionPage({ params }: { params: Promise<{ revis
                     <dl className="kv-table">
                       <dt>Méthode</dt>
                       <dd>{GATE_METHOD_LABEL[x.method]}</dd>
+                      <dt>Attribution</dt>
+                      <dd>{attributionFr(x.attribution)}</dd>
                       <dt>Par</dt>
                       <dd>
                         {roleFr(x.actorRole)} · {instantFr(x.recordedAt)}
                       </dd>
-                      <dt>Preuve</dt>
-                      <dd>
-                        <span className="ed-words">{x.evidenceReference}</span>
-                        <br />
-                        <Hash value={x.evidenceSha256} />
-                      </dd>
                       <dt>Déclaration</dt>
                       <dd className="ed-words">{x.declaration}</dd>
+                      {x.evidenceDocument ? null : (
+                        <>
+                          <dt>Preuve</dt>
+                          <dd>
+                            <span className="ed-words">{x.evidenceReference}</span>
+                            {x.method === "declared" ? <span className="small muted"> (preuve externe citée ; ses octets ne sont pas vérifiés par le serveur)</span> : null}
+                            <br />
+                            <Hash value={x.evidenceSha256} />
+                          </dd>
+                        </>
+                      )}
                     </dl>
                   ) : null}
+                  {x?.evidenceDocument ? <StoredReview doc={x.evidenceDocument} sha={x.evidenceSha256} /> : null}
                 </li>
               );
             })}
@@ -282,20 +344,20 @@ export default async function RevisionPage({ params }: { params: Promise<{ revis
               <ol className="ed-list disclosure-body">
                 {v.gates.map((g, i) => (
                   <li key={`${g.gate}:${g.recordedAt}:${i}`} className="ed-list-row small">
-                    {GATE_LABEL[g.gate]} · {OUTCOME_LABEL[g.outcome]} · {GATE_METHOD_LABEL[g.method]} · {roleFr(g.actorRole)} · {instantFr(g.recordedAt)}
+                    {GATE_LABEL[g.gate]} · {OUTCOME_LABEL[g.outcome]} · {GATE_METHOD_LABEL[g.method]} · {attributionFr(g.attribution)} · {roleFr(g.actorRole)} · {instantFr(g.recordedAt)}
                   </li>
                 ))}
               </ol>
             </details>
           ) : null}
-          {offers.declareGate ? (
+          {offers.declareGate && scope ? (
             <details className="disclosure">
               <summary>
-                Déclarer un contrôle humain
+                Déclarer un contrôle qualité
                 <Icon name="down" />
               </summary>
               <div className="disclosure-body">
-                <GateForm revisionId={v.packageRevisionId} manifestSha256={v.manifestSha256} fixture={fixture} />
+                <GateForm revisionId={v.packageRevisionId} manifestSha256={v.manifestSha256} scope={scope} />
               </div>
             </details>
           ) : null}
@@ -321,7 +383,7 @@ export default async function RevisionPage({ params }: { params: Promise<{ revis
                   </p>
                   <p className="small muted">
                     {f.level && f.date ? `${f.level} · ${dayFr(f.date)}${f.activityIndex ? ` · activité ${f.activityIndex}` : ""} · ` : "Tout le paquet · "}
-                    {roleFr(f.actorRole)} · {instantFr(f.recordedAt)}
+                    {roleFr(f.actorRole)} · {attributionFr(f.attribution)} · {instantFr(f.recordedAt)}
                   </p>
                   <p className="ed-words">{f.body}</p>
                   {f.resolution ? (
@@ -342,14 +404,14 @@ export default async function RevisionPage({ params }: { params: Promise<{ revis
               ))}
             </ol>
           )}
-          {offers.recordFinding ? (
+          {offers.recordFinding && scope ? (
             <details className="disclosure">
               <summary>
                 Enregistrer une remarque
                 <Icon name="down" />
               </summary>
               <div className="disclosure-body">
-                <FindingForm revisionId={v.packageRevisionId} manifestSha256={v.manifestSha256} lessons={v.lessons.map((l) => ({ ...opt(l), activities: l.activityCount }))} />
+                <FindingForm revisionId={v.packageRevisionId} manifestSha256={v.manifestSha256} lessons={v.lessons.map((l) => ({ ...opt(l), activities: l.activityCount }))} scope={scope} />
               </div>
             </details>
           ) : null}
@@ -436,12 +498,12 @@ export default async function RevisionPage({ params }: { params: Promise<{ revis
             <div className="stack">
               {v.presentation && presentationCurrent ? <PresentationView v={v} /> : null}
               {offers.present ? <PresentButton revisionId={v.packageRevisionId} manifestSha256={v.manifestSha256} again={!!v.presentation} /> : null}
-              {offers.decide && v.presentation ? (
+              {offers.decide && v.presentation && scope ? (
                 <DecisionForm
                   presentationId={v.presentation.presentationId}
                   manifestSha256={v.manifestSha256}
                   revisionNo={v.revisionNo}
-                  fixture={fixture}
+                  scope={scope}
                   lessons={v.lessons.map(opt)}
                   staleHint={staleHint}
                 />
@@ -451,14 +513,14 @@ export default async function RevisionPage({ params }: { params: Promise<{ revis
           ) : (
             <p>Décision finale : réservée à la personne responsable du contenu. L’administration pédagogique ne peut pas l’enregistrer.</p>
           )}
-          {offers.makeVisible ? (
+          {offers.makeVisible && scope ? (
             <details className="disclosure">
               <summary>
                 Rendre cette acceptation visible aux familles
                 <Icon name="down" />
               </summary>
               <div className="disclosure-body">
-                <VisibilityForm revisionId={v.packageRevisionId} manifestSha256={v.manifestSha256} fixture={fixture} />
+                <VisibilityForm revisionId={v.packageRevisionId} manifestSha256={v.manifestSha256} scope={scope} />
               </div>
             </details>
           ) : null}
@@ -536,7 +598,10 @@ function PresentationView({ v }: { v: RevisionView }) {
         <dd>
           {s.packageId} · révision n°{s.revisionNo} · {monthFr(s.month)}
           {s.fixture ? " · FICTIF" : ""}
+          {s.rehearsal ? " · ESSAI SYNTHÉTIQUE (décision simulée)" : ""}
         </dd>
+        <dt>Provenance</dt>
+        <dd>{s.executionScope ? SCOPE_LABEL[s.executionScope] : s.fixture ? SCOPE_LABEL.fictional_fixture : "présentation antérieure à la phase 3E"}</dd>
         <dt>Leçons</dt>
         <dd>
           {s.lessonCount} au total ·{" "}
@@ -546,7 +611,12 @@ function PresentationView({ v }: { v: RevisionView }) {
         </dd>
         <dt>Contrôles</dt>
         <dd>
-          {s.gates.map((g) => `${GATE_LABEL[g.gate as keyof typeof GATE_LABEL] ?? g.gate} ${g.outcome === "pass" ? "réussi" : "échoué"} (${g.method === "computed" ? "calculé" : "déclaré"})`).join(" · ")}
+          {s.gates
+            .map(
+              (g) =>
+                `${GATE_LABEL[g.gate as keyof typeof GATE_LABEL] ?? g.gate} ${g.outcome === "pass" ? "réussi" : "échoué"} (${g.method === "computed" ? "calculé" : "déclaré"} ; ${attributionFr(g.attribution ?? null).toLowerCase()}${g.storedEvidence ? " ; compte rendu enregistré" : ""})`,
+            )
+            .join(" · ")}
         </dd>
         <dt>Remarques</dt>
         <dd>

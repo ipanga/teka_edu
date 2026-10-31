@@ -259,7 +259,13 @@ describe("the 19 consolidation slots under teka-lesson-rules/2", () => {
   it("every other rule is unchanged on a consolidation slot: embedded revisits, readiness checks, matrix fidelity, PS guided time, canonical / fixture labels", () => {
     const ps = witness("PS", "2026-09-21");
     expect(run({ ...ps, embeddedRevision: ps.embeddedRevision.slice(1) }, V2)).toEqual(["embedded_revision_not_one_per_review"]);
-    expect(run({ ...ps, title: "Leçon FICTIF" }, V2)).toEqual(["canonical_fixture_label"]);
+    // Phase 3E Native05b (gate item 3): under rules/2 the canonical label rule is the reserved
+    // BRACKETED marker (any case) or a fixture notice; an ordinary « FICTIF » in a title is allowed.
+    // The rules/1 historical control keeps refusing any uppercase FICTIF (below, unchanged meaning).
+    expect(run({ ...ps, title: "Leçon FICTIF" }, V2)).toEqual([]);
+    expect(run({ ...ps, title: "[FICTIF] Leçon" }, V2)).toEqual(["canonical_fixture_label"]);
+    expect(run({ ...ps, title: "Leçon [ fictif ]" }, V2)).toEqual(["canonical_fixture_label"]);
+    expect(run({ ...ps, title: "Leçon FICTIF" }, { rules: "teka-lesson-rules/1" })).toContain("canonical_fixture_label");
     expect(run({ ...ps, fixtureNotice: "x" }, V2)).toEqual(["canonical_fixture_label"]);
     const longRitual = { ...ps, segments: ps.segments.map((x, i) => (i === 0 ? { ...x, minutes: 6 } : x)) };
     expect(run(longRitual, V2)).toContain("ps_guided_time_10_15");
@@ -499,7 +505,10 @@ describe("SQL mirror: forward migration 0020 (AUTHORED, NOT applied by this suit
       "859c2fbc50ac1207f6b5471149eaf86d871e94d78f76bb305afaaa3130f5d84c",
     ]);
     const j = (JSON.parse(read(`${M}meta/_journal.json`)) as { version: string; dialect: string; entries: { idx: number; version: string; when: number; tag: string; breakpoints: boolean }[] }).entries;
-    expect(j).toHaveLength(22);
+    // Phase 3E B/C/D appends the forward 0022 (canonical readiness, authored; pinned in
+    // tests/unit/phase3e-canonical.test.ts). The 22-entry prefix below stays exact.
+    expect(j).toHaveLength(23);
+    expect(j[22]!.tag).toBe("0022_editorial_canonical_readiness");
     expect(j.slice(0, 20).map((e) => [e.idx, e.version, e.when, e.tag, e.breakpoints])).toEqual([
       [0, "7", 1792970591053, "0000_foundation_schema", true],
       [1, "7", 1792970635058, "0001_security_invariants_and_grants", true],

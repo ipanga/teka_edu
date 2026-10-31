@@ -16,7 +16,7 @@ export default async function PedagogyUnknownPage() {
   const page = await withEditorialPage(() => Promise.resolve(null));
   if (page.kind === "closed") return <StaffAreaPage area="pedagogie" />;
   return (
-    <EditorialShell roles={page.roles} actor={page.actor.userId}>
+    <EditorialShell roles={page.roles} actor={page.actor.userId} scope={page.scope}>
       <div className="page-head">
         <EdTitle>Page introuvable</EdTitle>
         <p className="lede">Cette adresse ne correspond à aucune page de l’administration pédagogique.</p>

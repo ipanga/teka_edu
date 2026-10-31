@@ -6,7 +6,8 @@ import { ClientForm } from "@/components/forms/ClientForm";
 import { ErrorSummary, fieldError, type FormError } from "@/components/ui/ErrorSummary";
 import { Icon } from "@/components/ui/Icon";
 import { decidedShape, madeVisibleShape, presentedShape, restoredShape, withdrawnShape } from "@/shared/contracts/editorial-ui";
-import { DECISION_KIND_LABEL, DECISION_LABEL, VISIBILITY_LABEL } from "@/shared/i18n/editorial-fr";
+import { REHEARSAL_PREFIX, scopeTextIssue, type ExecutionScope } from "@/shared/contracts/provenance";
+import { DECISION_KIND_LABEL, DECISION_LABEL, editorialMessage, VISIBILITY_LABEL } from "@/shared/i18n/editorial-fr";
 import { ActionFeedback } from "./ActionFeedback";
 import { useEditorialAction } from "./action";
 import { lessonRefs, LessonChoices, SelectField, TextArea } from "./fields";
@@ -14,6 +15,8 @@ import { useStepUp } from "./stepUp";
 
 const FICTIF = "[FICTIF] ";
 type LessonOption = { level: "PS" | "GS"; date: string; label: string };
+/** The visible label the owner's words of this scope start with (prefilled, editable, kept verbatim). */
+const labelOf = (scope: ExecutionScope) => (scope === "fictional_fixture" ? FICTIF : scope === "canonical_rehearsal" ? REHEARSAL_PREFIX : "");
 
 /**
  * The explanation of the visible test-content marker next to a prefilled, editable owner's text
@@ -30,9 +33,30 @@ function FixtureWordsHint() {
   );
 }
 
-function wordsErrors(field: string, words: string, fixture: boolean): FormError[] {
+/**
+ * Phase 3E: the rehearsal counterpart. The decision recorded here is a SIMULATED rehearsal
+ * authorisation, never the genuine owner's acceptance; the label says so in the stored words.
+ */
+function RehearsalWordsHint() {
+  return (
+    <>
+      Écrivez avec vos propres mots ; le texte est enregistré exactement tel quel. Ce mois est une répétition synthétique : le texte commence donc par la mention visible
+      « [ESSAI SYNTHÉTIQUE] » suivie d’une espace, déjà écrite ici. Elle signale une autorisation SIMULÉE, jamais une acceptation réelle par la personne responsable du contenu.
+    </>
+  );
+}
+
+function wordsHint(scope: ExecutionScope): ReactNode {
+  if (scope === "fictional_fixture") return <FixtureWordsHint />;
+  if (scope === "canonical_rehearsal") return <RehearsalWordsHint />;
+  return "Le texte est enregistré exactement tel quel. Un contenu réel ne contient ni « [FICTIF] » ni « [ESSAI SYNTHÉTIQUE] ».";
+}
+
+function wordsErrors(field: string, words: string, scope: ExecutionScope): FormError[] {
   if (words.trim() === "") return [{ field, message: "Écrivez votre décision avec vos propres mots." }];
-  if (fixture && !words.startsWith(FICTIF)) return [{ field, message: "Contenu fictif : le texte doit commencer par « [FICTIF] » suivi d’une espace." }];
+  if (scope === "fictional_fixture" && !words.startsWith(FICTIF)) return [{ field, message: "Contenu fictif : le texte doit commencer par « [FICTIF] » suivi d’une espace." }];
+  const issue = scopeTextIssue(scope, words, true);
+  if (issue) return [{ field, message: editorialMessage(issue) }];
   return [];
 }
 
@@ -95,14 +119,15 @@ export function DecisionForm({
   presentationId,
   manifestSha256,
   revisionNo,
-  fixture,
+  scope: executionScope,
   lessons,
   staleHint,
 }: {
   presentationId: string;
   manifestSha256: string;
   revisionNo: number;
-  fixture: boolean;
+  /** Phase 3E: the execution scope of the presented revision (data-derived). */
+  scope: ExecutionScope;
   lessons: LessonOption[];
   staleHint: boolean;
 }) {
@@ -111,7 +136,7 @@ export function DecisionForm({
   const [decision, setDecision] = useState("");
   const [visibility, setVisibility] = useState("family_app");
   const [scope, setScope] = useState<Set<string>>(new Set());
-  const [words, setWords] = useState(fixture ? FICTIF : "");
+  const [words, setWords] = useState(labelOf(executionScope));
   const [errors, setErrors] = useState<FormError[]>([]);
   const [attempt, setAttempt] = useState(0);
   const locked = a.locked;
@@ -123,7 +148,7 @@ export function DecisionForm({
     const errs: FormError[] = [];
     if (!decision) errs.push({ field: "dec-choice", message: "Choisissez explicitement votre décision." });
     if (decision === "accepted_subset" && scope.size === 0) errs.push({ field: "dec-scope", message: "Cochez les leçons acceptées." });
-    errs.push(...wordsErrors("dec-words", words, fixture), ...step.errors());
+    errs.push(...wordsErrors("dec-words", words, executionScope), ...step.errors());
     setErrors(errs);
     if (errs.length > 0) return;
     // The intended request is complete here, before the identity confirmation starts.
@@ -175,10 +200,15 @@ export function DecisionForm({
           disabled={decision === "rejected"}
           options={(["family_app", "hidden"] as const).map((v) => ({ value: v, label: VISIBILITY_LABEL[v] }))}
         />
-        <TextArea id="dec-words" label="Votre décision, avec vos propres mots" hint={fixture ? <FixtureWordsHint /> : "Le texte est enregistré exactement tel quel."} value={words} onChange={setWords} error={fieldError(errors, "dec-words")} rows={4} maxLength={2000} />
+        <TextArea id="dec-words" label="Votre décision, avec vos propres mots" hint={wordsHint(executionScope)} value={words} onChange={setWords} error={fieldError(errors, "dec-words")} rows={4} maxLength={2000} />
         <p className="small">
-          Cette décision sera liée par le serveur à la révision n°{revisionNo}, à son manifeste exact et à la présentation affichée ci-dessus. Exécution en production : NON autorisée par
-          cet enregistrement.
+          Cette décision sera liée par le serveur à la révision n°{revisionNo}, à son manifeste exact et à la présentation affichée ci-dessus. Vous n’avez aucune empreinte à
+          saisir. Exécution en production : NON autorisée par cet enregistrement.
+          {executionScope === "canonical_rehearsal" ? " Répétition : la décision enregistrée sera une autorisation SIMULÉE, jamais une acceptation réelle." : ""}
+        </p>
+        <p className="small muted">
+          Un refus n’oblige pas à déclarer avoir tout relu : écrivez simplement ce que vous avez constaté. Cocher des leçons « lues » dans la liste ne prouve pas une relecture et n’est
+          pas enregistré.
         </p>
         <StepUpBlock idPrefix="dec-su" step={step} errors={errors} disabled={locked} error={confirmError(a.state)} />
       </fieldset>
@@ -235,17 +265,17 @@ function PendingWords({ body }: { body: unknown }): ReactNode {
 }
 
 /* ------------------------------------------------------------------ hidden -> visible */
-export function VisibilityForm({ revisionId, manifestSha256, fixture }: { revisionId: string; manifestSha256: string; fixture: boolean }) {
+export function VisibilityForm({ revisionId, manifestSha256, scope }: { revisionId: string; manifestSha256: string; scope: ExecutionScope }) {
   const a = useEditorialAction(madeVisibleShape);
   const step = useStepUp("vis-su");
-  const [words, setWords] = useState(fixture ? FICTIF : "");
+  const [words, setWords] = useState(labelOf(scope));
   const [errors, setErrors] = useState<FormError[]>([]);
   const [attempt, setAttempt] = useState(0);
   const locked = a.locked;
   async function submit() {
     if (locked) return;
     setAttempt((n) => n + 1);
-    const errs = [...wordsErrors("vis-words", words, fixture), ...step.errors()];
+    const errs = [...wordsErrors("vis-words", words, scope), ...step.errors()];
     setErrors(errs);
     if (errs.length > 0) return;
     await a.send(`/api/v1/editorial/revisions/${revisionId}/visibility`, { manifestSha256, ownerWords: words }, step.confirm);
@@ -261,7 +291,7 @@ export function VisibilityForm({ revisionId, manifestSha256, fixture }: { revisi
     >
       <ErrorSummary id="vis-sum" errors={errors} attempt={attempt} />
       <fieldset className="stack plain-fieldset" disabled={locked}>
-        <TextArea id="vis-words" label="Votre accord pour rendre visible, avec vos propres mots" hint={fixture ? <FixtureWordsHint /> : undefined} value={words} onChange={setWords} error={fieldError(errors, "vis-words")} rows={3} maxLength={2000} />
+        <TextArea id="vis-words" label="Votre accord pour rendre visible, avec vos propres mots" hint={wordsHint(scope)} value={words} onChange={setWords} error={fieldError(errors, "vis-words")} rows={3} maxLength={2000} />
         <StepUpBlock idPrefix="vis-su" step={step} errors={errors} disabled={locked} error={confirmError(a.state)} />
       </fieldset>
       <div className="row">

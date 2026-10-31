@@ -179,7 +179,8 @@ describe("same-adult pairs: serialised on the per-adult lock, no deadlock, safe 
     }
   });
 
-  it("operator provisioning (staff_guard, then auth_user FOR UPDATE) vs a parent sign-in holding the lock: serialised; the grant's trigger removes the new password session", async () => {
+  // Phase 3E: provision-lib now takes the adult row FIRST, then staff_guard (title only; the assertions are unchanged).
+  it("operator provisioning (auth_user FOR UPDATE, then staff_guard) vs a parent sign-in holding the lock: serialised; the grant's trigger removes the new password session", async () => {
     const email = uniqueEmail("lo.prov");
     const { actor } = await verifiedAdult(h, email);
     await resetRateLimits(h);

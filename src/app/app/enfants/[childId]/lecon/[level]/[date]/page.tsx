@@ -77,7 +77,7 @@ export default async function LessonPreviewPage({
         </section>
       ) : (
         <div className="stack-lg">
-          <FixtureBanner origin={lesson.contentOrigin} notice={lesson.fixtureNotice} />
+          <FixtureBanner origin={lesson.contentOrigin} notice={lesson.fixtureNotice} title={content.title} />
           <section className="card stack" aria-labelledby="start-h">
             <h2 id="start-h">Commencer</h2>
             <DurationLine lesson={content} />

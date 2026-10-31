@@ -673,10 +673,14 @@ liveTest("editorial lifecycle in French: import, review, lineage, presentation, 
   await op.context().close();
 });
 
-/** Declares the three human gates of the open revision (fictional evidence, « [FICTIF] » declarations). */
+/**
+ * Declares the three declared gates of the open revision (fictional evidence, « [FICTIF] »
+ * declarations). Phase 3E: the disclosure is « Déclarer un contrôle qualité » (no longer « humain »:
+ * the attribution is recorded separately; fixtures are always a synthetic simulation).
+ */
 async function declareGates(page: Page) {
   for (const g of ["Pédagogique", "Langue française", "Illustrations et médias"]) {
-    const d = await open(page, "Déclarer un contrôle humain");
+    const d = await open(page, "Déclarer un contrôle qualité");
     await d.getByLabel("Contrôle").selectOption({ label: g });
     await d.getByLabel("Résultat").selectOption({ label: "Réussi" });
     await d.getByLabel("Empreinte SHA-256 de la preuve").fill(`${"0".repeat(63)}1`);

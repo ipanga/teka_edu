@@ -5,12 +5,21 @@
  * - Targets an EXISTING, active, e-mail-verified, fictional adult (.test address only).
  * - Requires an explicit reason, an operator label, --execute and a confirmation that
  *   repeats the e-mail address. Without --execute it is a dry run that changes nothing.
- * - In one transaction: locks the shared staff_guard row, re-reads the adult, creates at
- *   most ONE grant in the unusable state 'pending_mfa_enrollment' (database CHECK), revokes
- *   every existing session of that adult and writes an audit event.
+ * - In one transaction, ADULT FIRST (Phase 3E correction, Root gate 05 item 6): locks the adult's
+ *   row (FOR UPDATE, the per-adult level L2), THEN the shared staff_guard row, re-reads the grants
+ *   after both waits, creates at most ONE grant in the unusable state 'pending_mfa_enrollment'
+ *   (database CHECK), revokes every existing session of that adult and writes an audit event.
+ *   Before Phase 3E it took staff_guard BEFORE the adult row: the 0008 qualification trigger takes
+ *   the same two locks in the opposite order (an UPDATE of the adult's row, then staff_guard), so a
+ *   concurrent qualification change of the same adult could deadlock (40P01). Only the order
+ *   changed; the scope (.test, Superadmin only), checks, writes and answers are the same.
  * - Replays are idempotent: an existing active grant is reported, nothing is duplicated.
  * - Only the 'superadmin' role can be provisioned here; it never implies the
- *   editorial-owner capability. Staff MFA does not exist yet, so the grant unlocks nothing.
+ *   editorial-owner capability. The grant starts in the unusable state 'pending_mfa_enrollment':
+ *   the security-epoch bump and the session revocation force the adult's next sign-in through the
+ *   existing staff MFA flow (Phase 3B.3: their own verified TOTP enrolment, then a password_totp
+ *   staff session), so it unlocks nothing before that. (This line said staff MFA did not exist yet;
+ *   corrected in Phase 3E, Native05b: comment only, no behaviour change.)
  */
 import { and, eq, isNull, sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/node-postgres";
@@ -63,7 +72,7 @@ export async function provisionStaff(input: ProvisionInput): Promise<ProvisionOu
   try {
     const db = drizzle(client, { schema });
     return await db.transaction(async (tx) => {
-      await tx.select().from(schema.staffGuard).where(eq(schema.staffGuard.id, 1)).for("update");
+      // L2 first: the adult's row (no clock and no decision in this locking statement).
       const users = await tx
         .select({ id: schema.authUser.id, status: schema.authUser.status, emailVerified: schema.authUser.emailVerified })
         .from(schema.authUser)
@@ -73,6 +82,9 @@ export async function provisionStaff(input: ProvisionInput): Promise<ProvisionOu
       if (!user) throw new ProvisionRefused("adult_not_found", "No existing adult account has this address");
       if (user.status !== "active") throw new ProvisionRefused("adult_not_active", "The adult account is not active");
       if (!user.emailVerified) throw new ProvisionRefused("adult_not_verified", "The adult's e-mail address is not verified");
+      // Then L1, the shared staff guard (the order of the 0008 qualification trigger); the grants
+      // below are read by a later statement, i.e. after both waits.
+      await tx.select().from(schema.staffGuard).where(eq(schema.staffGuard.id, 1)).for("update");
 
       const existing = await tx
         .select({ id: schema.staffRoleGrant.id })

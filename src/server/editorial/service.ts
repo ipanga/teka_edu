@@ -17,6 +17,15 @@
  * Every refusal is thrown out of the transaction (nothing kept, including a consumed proof) and
  * answered by errors.ts. Reads are plain SELECTs of global content and editorial tables, allowed
  * only to an adult whose editorial role SQL validated for THIS request.
+ *
+ * Phase 3E (migration 0022): the route and the pages serve a request only when the SQL database
+ * class (purposeClass, re-read in EVERY request) is the one of the configured mode; that class is
+ * then the request's execution `scope`. The scope-specific text rules ([ESSAI SYNTHÉTIQUE] labels in
+ * a rehearsal, no reserved marker in genuine content) are pre-checked here for readable 422s; the
+ * SQL functions and the 0022 guards decide independently. An optional `attribution` of declared
+ * gates and findings is passed to SQL only when given (older call shapes stay unchanged). A
+ * declaration in a canonical-shaped scope sends no digest: SQL stores the review document it builds
+ * and hashes (Native05b).
  */
 import { createHash } from "node:crypto";
 import { sql } from "drizzle-orm";
@@ -26,19 +35,76 @@ import { json } from "../http/problem";
 import { recordAudit } from "../services/audit";
 import { findLiveRecord, fingerprint, storeRecordReplacingExpired, type Scope } from "../services/idempotency";
 import { checkAsset } from "./assets";
+import type { PurposeClass } from "./config";
 import { EditorialRefusal } from "./errors";
 import type { EditorialRoleName } from "../authz/policy";
-import { IMPORT_MAX_ASSET_BYTES, type ImportRevisionBody } from "@/shared/contracts/editorial";
+import { IMPORT_MAX_ASSET_BYTES, type DeclaredAttribution, type FixtureGateInput, type ImportRevisionBody, type ReviewedGateInput } from "@/shared/contracts/editorial";
 import { LESSON_RULES_CONSOLIDATION, validateLesson, type SlotTag } from "@/shared/contracts/lesson";
 import type { FieldError } from "@/shared/contracts/problem";
+import { documentHasReservedMarker, REHEARSAL_PREFIX, scopeTextIssue, type ExecutionScope, type ScopeTextIssue } from "@/shared/contracts/provenance";
 
-export type EditorialCtx = { tx: ContextTx; actor: Actor; requestId: string; key: string | null };
+export type EditorialCtx = { tx: ContextTx; actor: Actor; requestId: string; key: string | null; scope: ExecutionScope };
 
 /* ------------------------------------------------------------------------ gate + roles */
-/** The editorial feature is live only on a strictly disposable database (re-checked by SQL). */
-export async function disposableDatabase(tx: ContextTx): Promise<boolean> {
-  const r = await tx.execute<{ d: boolean }>(sql`select public.teka_is_disposable_database() as d`);
-  return r.rows[0]?.d === true;
+/**
+ * Which schema generation this database has, from the catalog only (to_regprocedure / to_regclass /
+ * pg_attribute need no grant: no journal, catalog or table privilege is added for this check). Every
+ * 0022 object is listed: the class helper and the purpose table it reads, and the other 0022 markers
+ * (scope / marker helpers, the new editorial_qa_gate columns).
+ */
+export type PurposeSchemaFacts = {
+  classHelper: boolean;
+  purposeTable: boolean;
+  scopeHelper: boolean;
+  markerHelper: boolean;
+  newGateColumns: boolean;
+};
+
+/**
+ * Native05b gate item 1. "class": the complete 0022 pair exists, ask SQL. "legacy": a DEMONSTRABLY
+ * pre-0022 schema (none of the 0022 objects exists: the reviewed journal prefixes of the A upgrade
+ * tests), where the exact Phase 3D rule answers. "closed": anything in between (e.g. a purpose table
+ * or another 0022 object present while the class helper is missing, or the reverse): a partial,
+ * damaged or tampered new schema never falls back to the legacy fixture class.
+ */
+export function purposeLookup(f: PurposeSchemaFacts): "class" | "legacy" | "closed" {
+  if (f.classHelper && f.purposeTable) return "class";
+  if (!f.classHelper && !f.purposeTable && !f.scopeHelper && !f.markerHelper && !f.newGateColumns) return "legacy";
+  return "closed";
+}
+
+/**
+ * The SQL class of THIS database for THIS request (migration 0022 teka_database_purpose_class): a
+ * valid sealed purpose, the legacy fixture class of an unsealed disposable database, or closed.
+ * The schema generation is read first (purposeLookup), so no undefined function is ever called and
+ * no SQL error is caught: an error of the class helper itself aborts the request (fail closed).
+ * Never cached.
+ */
+export async function purposeClass(tx: ContextTx): Promise<PurposeClass> {
+  const facts = await tx.execute<{ c: boolean; t: boolean; s: boolean; m: boolean; g: boolean }>(sql`
+    select to_regprocedure('public.teka_database_purpose_class()') is not null as c,
+           to_regclass('public.database_purpose') is not null as t,
+           to_regprocedure('public.teka_manifest_execution_scope(jsonb)') is not null as s,
+           to_regprocedure('public.teka_editorial_marker(text, boolean)') is not null as m,
+           exists (select 1 from pg_catalog.pg_attribute a
+                    where a.attrelid = to_regclass('public.editorial_qa_gate') and a.attname in ('attribution', 'evidence_document') and not a.attisdropped) as g`);
+  const f = facts.rows[0];
+  if (!f) return "closed";
+  const lookup = purposeLookup({ classHelper: f.c === true, purposeTable: f.t === true, scopeHelper: f.s === true, markerHelper: f.m === true, newGateColumns: f.g === true });
+  if (lookup === "closed") return "closed";
+  if (lookup === "legacy") {
+    const r = await tx.execute<{ d: boolean }>(sql`select public.teka_is_disposable_database() as d`);
+    return r.rows[0]?.d === true ? "fictional_fixture" : "closed";
+  }
+  const r = await tx.execute<{ c: string | null }>(sql`select public.teka_database_purpose_class() as c`);
+  const c = r.rows[0]?.c;
+  return c === "fictional_fixture" || c === "canonical_rehearsal" || c === "canonical_local" ? c : "closed";
+}
+
+/** A scope-rule refusal of free text (422; nothing is sent to SQL). */
+function checkText(scope: ExecutionScope, text: string | null | undefined, labelled: boolean): void {
+  const issue: ScopeTextIssue | null = scopeTextIssue(scope, text, labelled);
+  if (issue) throw new EditorialRefusal(422, issue);
 }
 
 /** The context adult's editorial roles, validated by SQL on its fresh clock ([] for anyone else). */
@@ -122,8 +188,13 @@ export function createPackage(c: EditorialCtx, b: { month: string; levels: strin
   });
 }
 
-/** Per-lesson validation issues against the REAL slot tags of the sealed projection (fast, detailed 422). */
-async function lessonIssues(tx: ContextTx, packageId: string, body: ImportRevisionBody): Promise<FieldError[]> {
+/**
+ * Per-lesson validation issues against the REAL slot tags of the sealed projection (fast, detailed
+ * 422), plus the scope's provenance rule (Phase 3E): a rehearsal title starts with the rehearsal
+ * label and the document never carries [FICTIF]; genuine canonical content carries no reserved
+ * marker in any string (the ordinary word "fictif" stays allowed).
+ */
+async function lessonIssues(tx: ContextTx, packageId: string, body: ImportRevisionBody, scope: ExecutionScope): Promise<FieldError[]> {
   const pkg = await tx.execute<{ curriculum_revision_id: string }>(sql`select curriculum_revision_id from monthly_package where id = ${packageId}`);
   const rev = pkg.rows[0]?.curriculum_revision_id;
   if (!rev) return [];
@@ -143,6 +214,8 @@ async function lessonIssues(tx: ContextTx, packageId: string, body: ImportRevisi
       { rules: LESSON_RULES_CONSOLIDATION },
     );
     for (const issue of issues) errors.push({ field: `lessons.${i}`, code: issue });
+    if (scope === "canonical_rehearsal" && (!l.title.startsWith(REHEARSAL_PREFIX) || documentHasReservedMarker(l, true))) errors.push({ field: `lessons.${i}`, code: "rehearsal_title_label" });
+    if (scope === "canonical_local" && documentHasReservedMarker(l)) errors.push({ field: `lessons.${i}`, code: "reserved_marker" });
   }
   return errors;
 }
@@ -150,8 +223,14 @@ async function lessonIssues(tx: ContextTx, packageId: string, body: ImportRevisi
 export type ImportOutcome = { kind: "invalid"; errors: FieldError[] } | { kind: "response"; response: Response };
 
 export async function importRevision(c: EditorialCtx, packageId: string, body: ImportRevisionBody): Promise<ImportOutcome> {
-  const errors = await lessonIssues(c.tx, packageId, body);
+  const errors = await lessonIssues(c.tx, packageId, body, c.scope);
   if (errors.length > 0) return { kind: "invalid", errors };
+  // Phase 3E: the asset descriptions carry the label of the scope (SQL re-checks it).
+  for (const a of body.assets) {
+    checkText(c.scope, a.altFr, true);
+    checkText(c.scope, a.provenanceReference, true);
+    checkText(c.scope, a.licence, false);
+  }
   // Every asset fully decoded by the server; the dimensions are the decoder's.
   const assets: Record<string, unknown>[] = [];
   let total = 0;
@@ -179,6 +258,7 @@ export async function importRevision(c: EditorialCtx, packageId: string, body: I
 }
 
 export function transition(c: EditorialCtx, rev: string, b: { manifestSha256: string; action: string; note?: string | null }): Promise<Response> {
+  checkText(c.scope, b.note, false);
   return mutate(c, {
     operation: "editorial.revision.transition",
     action: b.action,
@@ -194,8 +274,19 @@ export function transition(c: EditorialCtx, rev: string, b: { manifestSha256: st
 export function recordFinding(
   c: EditorialCtx,
   rev: string,
-  b: { manifestSha256: string; severity: string; category: string; level?: string | null; date?: string | null; activityIndex?: number | null; body: string },
+  b: {
+    manifestSha256: string;
+    severity: string;
+    category: string;
+    level?: string | null;
+    date?: string | null;
+    activityIndex?: number | null;
+    body: string;
+    attribution?: DeclaredAttribution;
+  },
 ): Promise<Response> {
+  checkText(c.scope, b.body, false);
+  const head = sql`${rev}::uuid, ${b.manifestSha256}, ${b.severity}, ${b.category}, ${b.level ?? null}, ${b.date ?? null}::date, ${b.activityIndex ?? null}::smallint, ${b.body}`;
   return mutate(c, {
     operation: "editorial.finding.record",
     resource: rev,
@@ -206,12 +297,15 @@ export function recordFinding(
     call: () =>
       callJson(
         c.tx,
-        sql`select public.teka_editorial_record_finding(${rev}::uuid, ${b.manifestSha256}, ${b.severity}, ${b.category}, ${b.level ?? null}, ${b.date ?? null}::date, ${b.activityIndex ?? null}::smallint, ${b.body}) as r`,
+        b.attribution === undefined
+          ? sql`select public.teka_editorial_record_finding(${head}) as r`
+          : sql`select public.teka_editorial_record_finding(${head}, ${b.attribution}) as r`,
       ),
   });
 }
 
 export function resolveFinding(c: EditorialCtx, findingId: string, b: { resolution: string; note: string; resolvedInPackageRevisionId: string | null }): Promise<Response> {
+  checkText(c.scope, b.note, false);
   return mutate(c, {
     operation: "editorial.finding.resolve",
     resource: findingId,
@@ -224,11 +318,27 @@ export function resolveFinding(c: EditorialCtx, findingId: string, b: { resoluti
   });
 }
 
-export function declareGate(
-  c: EditorialCtx,
-  rev: string,
-  b: { manifestSha256: string; gate: string; outcome: string; evidenceSha256: string; evidenceReference: string; declaration: string },
-): Promise<Response> {
+/**
+ * A gate declaration. The FIXTURE scope keeps the legacy citation of external evidence (unchanged
+ * call shapes). A canonical-shaped scope sends no digest: the SQL definer stores the review
+ * document it builds and hashes (Native05b gate item 4); the route already chose the strict body of
+ * the request's scope, and a mismatch is refused here before any SQL.
+ */
+export function declareGate(c: EditorialCtx, rev: string, b: FixtureGateInput | ReviewedGateInput): Promise<Response> {
+  checkText(c.scope, b.declaration, true);
+  let query: ReturnType<typeof sql>;
+  if ("work" in b) {
+    if (c.scope === "fictional_fixture") throw new EditorialRefusal(422, "validation_failed");
+    checkText(c.scope, b.work, false);
+    checkText(c.scope, b.externalReference, false);
+    // No digest argument: SQL builds, stores and hashes the review document.
+    query = sql`select public.teka_editorial_declare_gate(${rev}::uuid, ${b.manifestSha256}, ${b.gate}, ${b.outcome}, null, ${b.externalReference ?? null}, ${b.declaration}, ${b.attribution ?? null}, ${b.work}) as r`;
+  } else {
+    if (c.scope !== "fictional_fixture") throw new EditorialRefusal(422, "validation_failed");
+    checkText(c.scope, b.evidenceReference, false);
+    const head = sql`${rev}::uuid, ${b.manifestSha256}, ${b.gate}, ${b.outcome}, ${b.evidenceSha256}, ${b.evidenceReference}, ${b.declaration}`;
+    query = b.attribution === undefined ? sql`select public.teka_editorial_declare_gate(${head}) as r` : sql`select public.teka_editorial_declare_gate(${head}, ${b.attribution}) as r`;
+  }
   return mutate(c, {
     operation: "editorial.gate.declare",
     resource: rev,
@@ -236,11 +346,7 @@ export function declareGate(
     status: 201,
     targetType: "package_revision",
     targetId: () => rev,
-    call: () =>
-      callJson(
-        c.tx,
-        sql`select public.teka_editorial_declare_gate(${rev}::uuid, ${b.manifestSha256}, ${b.gate}, ${b.outcome}, ${b.evidenceSha256}, ${b.evidenceReference}, ${b.declaration}) as r`,
-      ),
+    call: () => callJson(c.tx, query),
   });
 }
 
@@ -261,6 +367,7 @@ export function decide(
   presentationId: string,
   b: { manifestSha256: string; decision: string; acceptedScope: { level: string; date: string }[] | null; visibility: string; ownerWords: string },
 ): Promise<Response> {
+  checkText(c.scope, b.ownerWords, true);
   return mutate(c, {
     operation: "editorial.revision.decide",
     resource: presentationId,
@@ -277,6 +384,7 @@ export function decide(
 }
 
 export function makeVisible(c: EditorialCtx, rev: string, b: { manifestSha256: string; ownerWords: string }): Promise<Response> {
+  checkText(c.scope, b.ownerWords, true);
   return mutate(c, {
     operation: "editorial.revision.make_visible",
     resource: rev,
@@ -289,6 +397,7 @@ export function makeVisible(c: EditorialCtx, rev: string, b: { manifestSha256: s
 }
 
 export function withdraw(c: EditorialCtx, rev: string, b: { manifestSha256: string; lessons: { level: string; date: string }[] | null; reason: string }): Promise<Response> {
+  checkText(c.scope, b.reason, false);
   return mutate(c, {
     operation: "editorial.revision.withdraw",
     resource: rev,
@@ -348,13 +457,19 @@ export async function getRevision(tx: ContextTx, rev: string): Promise<Row | nul
   const workflow = await tx.execute(
     sql`select from_state as "from", to_state as "to", actor_role as "actorRole", note, recorded_at as "recordedAt" from editorial_workflow_event where package_revision_id = ${rev}::uuid order by id`,
   );
-  const gates = await tx.execute(sql`select gate, outcome, method, evidence_sha256 as "evidenceSha256", evidence_reference as "evidenceReference", declaration, report, actor_role as "actorRole", recorded_at as "recordedAt"
-                     from editorial_qa_gate where package_revision_id = ${rev}::uuid order by id`);
+  // Phase 3E: the attribution and stored review document columns (migration 0022) read through the
+  // row's JSON form, so a schema before 0022 answers null (= legacy / unattributed, no stored
+  // document) instead of failing.
+  const gates = await tx.execute(sql`select q.gate, q.outcome, q.method, q.evidence_sha256 as "evidenceSha256", q.evidence_reference as "evidenceReference", q.declaration, q.report,
+                            q.actor_role as "actorRole", q.recorded_at as "recordedAt", (to_jsonb(q) ->> 'attribution') as attribution,
+                            (to_jsonb(q) -> 'evidence_document') as "evidenceDocument"
+                     from editorial_qa_gate q where q.package_revision_id = ${rev}::uuid order by q.id`);
   // The finding LINEAGE (same rule as 0018 teka_editorial_lineage_findings): this revision's and
   // every earlier revision's findings of the package, with their resolution; `open` is relative
   // to THIS revision (a correction bound to a later revision does not close it here).
   const findings = await tx.execute(sql`select f.id as "findingId", fr.revision_no as "revisionNo", (f.package_revision_id <> r.id) as carried,
                           f.severity, f.category, f.level, f.lesson_date::text as date, f.activity_index as "activityIndex", f.body, f.actor_role as "actorRole", f.recorded_at as "recordedAt",
+                          (to_jsonb(f) ->> 'attribution') as attribution,
                           x.resolution, x.note as "resolutionNote", x.actor_role as "resolutionRole", x.resolved_in_package_revision_id as "resolvedInPackageRevisionId",
                           not exists (select 1 from editorial_finding_resolution y left join package_revision b on b.id = y.resolved_in_package_revision_id
                                        where y.finding_id = f.id and (b.id is null or b.revision_no <= r.revision_no)) as open

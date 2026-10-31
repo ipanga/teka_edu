@@ -67,6 +67,7 @@ import type {
 import { SESSION_PAGE_MAX } from "@/shared/contracts/learning";
 import { isLearningDay } from "@/shared/contracts/learning-dates";
 import type { ProblemCode } from "@/shared/contracts/problem";
+import { isRehearsalTitle } from "@/shared/contracts/provenance";
 
 export const OP_START = "learning.session.start";
 export const OP_EVENT = "learning.session.event";
@@ -775,10 +776,11 @@ export async function calendarMonth(tx: ContextTx, actor: Identity, childId: str
     school_break: string | null;
     lesson: string | null;
     content_origin: ContentOrigin | null;
+    title: string | null;
   }>(sql`
     select d.date::text as date, d.eligible, d.weekday, nullif(d.legal_holiday_rule, '') as legal_holiday_rule, nullif(d.school_break, '') as school_break,
            case when d.eligible and ${level}::text is not null then public.teka_current_lesson(${year}, ${level}::text, d.date)::text end as lesson,
-           l.content_origin
+           l.content_origin, l.content->>'title' as title
       from calendar_day d
       join curriculum_revision r on r.id = d.curriculum_revision_id and r.sealed and r.academic_year_id = ${year}
       left join lesson_revision l on l.id = case when d.eligible and ${level}::text is not null then public.teka_current_lesson(${year}, ${level}::text, d.date) end
@@ -804,6 +806,7 @@ export async function calendarMonth(tx: ContextTx, actor: Identity, childId: str
         availability: x.eligible && level ? (x.lesson ? "available" : "not_authored") : null,
         contentOrigin: x.lesson ? x.content_origin : null,
         binding: bd ? { sessionId: bd.session_id, status: bd.status, startDay: bd.start } : null,
+        ...(x.lesson && x.content_origin === "canonical" && isRehearsalTitle(x.title) ? { rehearsal: true as const } : {}),
       };
     }),
   };

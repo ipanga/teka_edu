@@ -66,6 +66,8 @@ export const ACTIVITY_KIND_LABEL: Record<string, string> = {
 
 /** Data-derived provenance of a fictional fixture lesson (never an owner approval). */
 export const FIXTURE_LABEL = "[FICTIF] exercice local de test";
+/** Phase 3E: canonical-shaped synthetic rehearsal content (data-derived from its stored title). */
+export const REHEARSAL_LABEL_FR = "[ESSAI SYNTHÉTIQUE] répétition locale";
 
 /** The imported calendar's school breaks (source text in English) in French. */
 export function schoolBreakFr(source: string): string {

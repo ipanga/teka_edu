@@ -19,12 +19,56 @@ import {
   transitionedShape,
   type ImportParse,
 } from "@/shared/contracts/editorial-ui";
-import { CATEGORY_LABEL, FIELD_CODE_LABEL, GATE_LABEL, monthFr, SEVERITY_LABEL, STATE_LABEL, TRANSITION_LABEL } from "@/shared/i18n/editorial-fr";
+import { DECLARED_ATTRIBUTIONS } from "@/shared/contracts/editorial";
+import { REHEARSAL_PREFIX, scopeTextIssue, type ExecutionScope } from "@/shared/contracts/provenance";
+import {
+  ATTRIBUTION_LABEL,
+  CATEGORY_LABEL,
+  editorialMessage,
+  FIELD_CODE_LABEL,
+  GATE_LABEL,
+  monthFr,
+  SELF_ATTESTATION_LIMIT,
+  SEVERITY_LABEL,
+  STATE_LABEL,
+  TRANSITION_LABEL,
+} from "@/shared/i18n/editorial-fr";
 import { ActionFeedback } from "./ActionFeedback";
 import { useEditorialAction } from "./action";
 import { SelectField, TextArea } from "./fields";
 
 const FICTIF = "[FICTIF] ";
+/** The visible label a declaration of this scope starts with (prefilled, editable, kept verbatim). */
+const labelOf = (scope: ExecutionScope) => (scope === "fictional_fixture" ? FICTIF : scope === "canonical_rehearsal" ? REHEARSAL_PREFIX : "");
+
+/**
+ * Phase 3E: who the declared work is attributed to. Genuine content (canonical_local) asks the
+ * signed-in person to choose explicitly; fixture and rehearsal content are always recorded by the
+ * server as a synthetic simulation, whatever is chosen, so no choice is offered there.
+ */
+function AttributionChoice({ id, scope, value, onChange, error }: { id: string; scope: ExecutionScope; value: string; onChange: (v: string) => void; error?: string }) {
+  if (scope !== "canonical_local") {
+    return <p className="small muted">Attribution enregistrée par le serveur : {ATTRIBUTION_LABEL.synthetic_simulation.toLowerCase()} (contenu de test ou de répétition).</p>;
+  }
+  return (
+    <SelectField
+      id={id}
+      label="Attribution du travail"
+      hint={SELF_ATTESTATION_LIMIT}
+      value={value}
+      onChange={onChange}
+      placeholder="Choisissez…"
+      options={DECLARED_ATTRIBUTIONS.map((v) => ({ value: v, label: ATTRIBUTION_LABEL[v] }))}
+      error={error}
+    />
+  );
+}
+
+/** The scope rule of a free text, as a form error (the server re-checks it). */
+function scopeError(field: string, scope: ExecutionScope, text: string, labelled: boolean): FormError[] {
+  const issue = scopeTextIssue(scope, text, labelled);
+  return issue ? [{ field, message: editorialMessage(issue) }] : [];
+}
 
 /* --------------------------------------------------------------------- create a month */
 /** Pedagogical admin: create the monthly package (PS + GS together); SQL applies the month gating. */
@@ -65,6 +109,7 @@ export function ImportRevisionForm({
   expected,
   availableNow,
   latestState,
+  scope,
 }: {
   packageId: string;
   expectedLatestRevisionNo: number;
@@ -72,6 +117,8 @@ export function ImportRevisionForm({
   /** Lessons of this package a NEW session can start now (effective availability, not pointer history). */
   availableNow: number;
   latestState: string | null;
+  /** Phase 3E: the execution scope of this database (decides the provenance rule shown). */
+  scope: ExecutionScope;
 }) {
   const router = useRouter();
   const a = useEditorialAction(revisionImportedShape, { refreshOnSuccess: false });
@@ -157,8 +204,13 @@ export function ImportRevisionForm({
       <div className="field">
         <label htmlFor="import-file">Fichier JSON du paquet (leçons et illustrations)</label>
         <span className="hint" id="import-file-hint">
-          Fichier JSON contenant la liste des leçons et la liste des illustrations du mois (64 leçons et 8 illustrations au plus), {importSizeHint(IMPORT_FILE_MAX_BYTES)}. Contenu
-          FICTIF uniquement dans cet environnement. Rien n’est envoyé avant « Importer ».
+          Fichier JSON contenant la liste des leçons et la liste des illustrations du mois (64 leçons et 8 illustrations au plus), {importSizeHint(IMPORT_FILE_MAX_BYTES)}.{" "}
+          {scope === "fictional_fixture"
+            ? "Contenu FICTIF uniquement dans cet environnement."
+            : scope === "canonical_rehearsal"
+              ? "Répétition synthétique : titres et illustrations portent la mention « [ESSAI SYNTHÉTIQUE] », jamais « [FICTIF] »."
+              : "Contenu réel : aucune mention « [FICTIF] » ou « [ESSAI SYNTHÉTIQUE] »."}{" "}
+          Rien n’est envoyé avant « Importer ».
         </span>
         <input
           id="import-file"
@@ -294,13 +346,24 @@ export function TransitionForm({ revisionId, manifestSha256, actions }: { revisi
 }
 
 /* --------------------------------------------------------------------------- findings */
-export function FindingForm({ revisionId, manifestSha256, lessons }: { revisionId: string; manifestSha256: string; lessons: { level: "PS" | "GS"; date: string; label: string; activities: number }[] }) {
+export function FindingForm({
+  revisionId,
+  manifestSha256,
+  lessons,
+  scope,
+}: {
+  revisionId: string;
+  manifestSha256: string;
+  lessons: { level: "PS" | "GS"; date: string; label: string; activities: number }[];
+  scope: ExecutionScope;
+}) {
   const a = useEditorialAction(findingRecordedShape);
   const [severity, setSeverity] = useState("");
   const [category, setCategory] = useState("");
   const [lesson, setLesson] = useState("");
   const [activity, setActivity] = useState("");
   const [body, setBody] = useState("");
+  const [attribution, setAttribution] = useState("");
   const [errors, setErrors] = useState<FormError[]>([]);
   const [attempt, setAttempt] = useState(0);
   const locked = a.locked;
@@ -312,6 +375,8 @@ export function FindingForm({ revisionId, manifestSha256, lessons }: { revisionI
     if (!severity) errs.push({ field: `${p}-sev`, message: "Choisissez la gravité." });
     if (!category) errs.push({ field: `${p}-cat`, message: "Choisissez le type de remarque." });
     if (body.trim() === "") errs.push({ field: `${p}-body`, message: "Décrivez la remarque." });
+    else errs.push(...scopeError(`${p}-body`, scope, body, false));
+    if (scope === "canonical_local" && !attribution) errs.push({ field: `${p}-attr`, message: editorialMessage("attribution_required") });
     setErrors(errs);
     if (errs.length > 0) return;
     void a
@@ -323,6 +388,7 @@ export function FindingForm({ revisionId, manifestSha256, lessons }: { revisionI
         date: chosen?.date ?? null,
         activityIndex: chosen && activity ? Number(activity) : null,
         body,
+        ...(scope === "canonical_local" ? { attribution } : {}),
       })
       .then((r) => {
         if (r.kind === "ok") {
@@ -384,6 +450,7 @@ export function FindingForm({ revisionId, manifestSha256, lessons }: { revisionI
           />
         </div>
         <TextArea id={`${p}-body`} label="Remarque" hint="Enregistrée telle quelle, attribuée à votre rôle, liée à cette révision exacte." value={body} onChange={setBody} error={fieldError(errors, `${p}-body`)} maxLength={2000} />
+        <AttributionChoice id={`${p}-attr`} scope={scope} value={attribution} onChange={setAttribution} error={fieldError(errors, `${p}-attr`)} />
       </fieldset>
       <div className="row">
         <button type="submit" className="btn btn-primary" disabled={locked}>
@@ -482,14 +549,24 @@ export function ResolveFindingForm({ findingId, superseded, laterRevisions }: { 
   );
 }
 
-/* ----------------------------------------------------------------- human gate declaration */
-export function GateForm({ revisionId, manifestSha256, fixture }: { revisionId: string; manifestSha256: string; fixture: boolean }) {
+/* ------------------------------------------------------------------- gate declaration */
+/**
+ * A gate declaration. Fixture content (Phase 3D, unchanged): it cites external evidence by its
+ * SHA-256 and a reference. Canonical-shaped content (rehearsal and genuine, Native05b): nobody types
+ * a hash; the declarer describes the work actually done and may name an external reference (shown as
+ * unverified), and the server stores and hashes the review document itself.
+ */
+export function GateForm({ revisionId, manifestSha256, scope }: { revisionId: string; manifestSha256: string; scope: ExecutionScope }) {
   const a = useEditorialAction(gateDeclaredShape);
+  const fixture = scope === "fictional_fixture";
+  const label = labelOf(scope);
   const [gate, setGate] = useState("");
   const [outcome, setOutcome] = useState("");
   const [evidenceSha, setEvidenceSha] = useState("");
   const [reference, setReference] = useState("");
-  const [declaration, setDeclaration] = useState(fixture ? FICTIF : "");
+  const [work, setWork] = useState("");
+  const [declaration, setDeclaration] = useState(label);
+  const [attribution, setAttribution] = useState("");
   const [errors, setErrors] = useState<FormError[]>([]);
   const [attempt, setAttempt] = useState(0);
   const locked = a.locked;
@@ -499,13 +576,35 @@ export function GateForm({ revisionId, manifestSha256, fixture }: { revisionId: 
     const errs: FormError[] = [];
     if (!gate) errs.push({ field: `${p}-gate`, message: "Choisissez le contrôle." });
     if (!outcome) errs.push({ field: `${p}-out`, message: "Choisissez le résultat." });
-    if (!/^[0-9a-f]{64}$/.test(evidenceSha)) errs.push({ field: `${p}-sha`, message: "Saisissez l’empreinte SHA-256 de la preuve (64 caractères 0-9, a-f)." });
-    if (reference.trim() === "") errs.push({ field: `${p}-ref`, message: "Indiquez la référence de la preuve." });
+    if (fixture) {
+      if (!/^[0-9a-f]{64}$/.test(evidenceSha)) errs.push({ field: `${p}-sha`, message: "Saisissez l’empreinte SHA-256 de la preuve (64 caractères 0-9, a-f)." });
+      if (reference.trim() === "") errs.push({ field: `${p}-ref`, message: "Indiquez la référence de la preuve." });
+      else errs.push(...scopeError(`${p}-ref`, scope, reference, false));
+    } else {
+      if (work.trim() === "") errs.push({ field: `${p}-work`, message: "Décrivez le travail de contrôle effectué." });
+      else errs.push(...scopeError(`${p}-work`, scope, work, false));
+      if (reference.trim() !== "") errs.push(...scopeError(`${p}-ref`, scope, reference, false));
+    }
     if (declaration.trim() === "") errs.push({ field: `${p}-decl`, message: "Rédigez la déclaration." });
     else if (fixture && !declaration.startsWith(FICTIF)) errs.push({ field: `${p}-decl`, message: "Contenu fictif : la déclaration commence par « [FICTIF] » suivi d’une espace." });
+    else errs.push(...scopeError(`${p}-decl`, scope, declaration, true));
+    if (scope === "canonical_local" && !attribution) errs.push({ field: `${p}-attr`, message: editorialMessage("attribution_required") });
     setErrors(errs);
     if (errs.length > 0) return;
-    void a.send(`/api/v1/editorial/revisions/${revisionId}/gates`, { manifestSha256, gate, outcome, evidenceSha256: evidenceSha, evidenceReference: reference, declaration });
+    void a.send(
+      `/api/v1/editorial/revisions/${revisionId}/gates`,
+      fixture
+        ? { manifestSha256, gate, outcome, evidenceSha256: evidenceSha, evidenceReference: reference, declaration }
+        : {
+            manifestSha256,
+            gate,
+            outcome,
+            declaration,
+            work,
+            externalReference: reference.trim() === "" ? null : reference,
+            ...(scope === "canonical_local" ? { attribution } : {}),
+          },
+    );
   }
   return (
     <ClientForm
@@ -518,8 +617,10 @@ export function GateForm({ revisionId, manifestSha256, fixture }: { revisionId: 
     >
       <ErrorSummary id={`${p}-sum`} errors={errors} attempt={attempt} />
       <p className="small muted">
-        Une déclaration est un engagement humain attribué à votre rôle, appuyé sur une preuve immuable (son empreinte et sa référence). Ce n’est jamais une preuve logicielle de la
-        qualité pédagogique, ni une validation par une autre personne.
+        {fixture
+          ? "Une déclaration est enregistrée au nom de votre compte et de votre rôle, appuyée sur une preuve externe citée (son empreinte et sa référence ; ses octets ne sont pas vérifiés par le serveur), avec l’attribution de ce travail."
+          : "Une déclaration est enregistrée au nom de votre compte et de votre rôle, avec l’attribution de ce travail. Le serveur conserve un compte rendu immuable (votre description du travail, la révision exacte et les remarques du moment) et calcule lui-même son empreinte : vous n’avez aucune empreinte à saisir."}{" "}
+        Ce n’est jamais une preuve logicielle de la qualité pédagogique, ni une validation par une autre personne.
       </p>
       <fieldset className="stack plain-fieldset" disabled={locked}>
         <div className="grid-2">
@@ -545,24 +646,52 @@ export function GateForm({ revisionId, manifestSha256, fixture }: { revisionId: 
             error={fieldError(errors, `${p}-out`)}
           />
         </div>
-        <TextField
-          id={`${p}-sha`}
-          label="Empreinte SHA-256 de la preuve"
-          value={evidenceSha}
-          onChange={(e) => setEvidenceSha(e.target.value.trim().toLowerCase())}
-          spellCheck={false}
-          autoComplete="off"
-          maxLength={64}
-          error={fieldError(errors, `${p}-sha`)}
-        />
-        <TextField id={`${p}-ref`} label="Référence de la preuve" value={reference} onChange={(e) => setReference(e.target.value)} maxLength={300} error={fieldError(errors, `${p}-ref`)} />
+        {fixture ? (
+          <>
+            <TextField
+              id={`${p}-sha`}
+              label="Empreinte SHA-256 de la preuve"
+              value={evidenceSha}
+              onChange={(e) => setEvidenceSha(e.target.value.trim().toLowerCase())}
+              spellCheck={false}
+              autoComplete="off"
+              maxLength={64}
+              error={fieldError(errors, `${p}-sha`)}
+            />
+            <TextField id={`${p}-ref`} label="Référence de la preuve" value={reference} onChange={(e) => setReference(e.target.value)} maxLength={300} error={fieldError(errors, `${p}-ref`)} />
+          </>
+        ) : (
+          <>
+            <TextArea
+              id={`${p}-work`}
+              label="Travail de contrôle effectué"
+              hint="Ce qui a été relu ou vérifié, et comment (par exemple : les 44 guides, la langue des consignes, les illustrations). Enregistré tel quel dans le compte rendu."
+              value={work}
+              onChange={setWork}
+              error={fieldError(errors, `${p}-work`)}
+              rows={4}
+              maxLength={4000}
+            />
+            <TextField
+              id={`${p}-ref`}
+              label="Référence externe (facultative, non vérifiée)"
+              hint="Par exemple le nom d’un rapport de supervision. Le serveur ne vérifie pas ce document : il conserve seulement ce que vous indiquez."
+              value={reference}
+              onChange={(e) => setReference(e.target.value)}
+              maxLength={300}
+              error={fieldError(errors, `${p}-ref`)}
+            />
+          </>
+        )}
         <TextArea
           id={`${p}-decl`}
           label="Déclaration"
           hint={
             fixture
               ? "Ce mois est un contenu de test fictif : la déclaration commence par la mention visible « [FICTIF] » suivie d’une espace, déjà écrite ici. Gardez-la au début ; votre texte est enregistré tel quel."
-              : undefined
+              : scope === "canonical_rehearsal"
+                ? "Ce mois est une répétition synthétique : la déclaration commence par la mention visible « [ESSAI SYNTHÉTIQUE] » suivie d’une espace, déjà écrite ici. Gardez-la au début ; votre texte est enregistré tel quel."
+                : "Votre texte est enregistré tel quel. Un contenu réel ne contient ni « [FICTIF] » ni « [ESSAI SYNTHÉTIQUE] »."
           }
           value={declaration}
           onChange={setDeclaration}
@@ -570,6 +699,7 @@ export function GateForm({ revisionId, manifestSha256, fixture }: { revisionId: 
           rows={3}
           maxLength={1000}
         />
+        <AttributionChoice id={`${p}-attr`} scope={scope} value={attribution} onChange={setAttribution} error={fieldError(errors, `${p}-attr`)} />
       </fieldset>
       <div className="row">
         <button type="submit" className="btn btn-primary" disabled={locked}>

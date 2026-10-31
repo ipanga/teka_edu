@@ -27,6 +27,11 @@
 # the default invocation and the artifact name are unchanged).
 # The Phase 3D readiness correction adds tests/e2e/hydration.spec.ts to the default invocation
 # (controls usable only once hydrated; controlled script release, 8x CPU, native POST fallback).
+# Phase 3E adds the codex/phase3e* branches, migration 0022 (applied by the existing migration
+# steps; the new integration suites are picked up automatically) and the SEPARATE canonical-rehearsal
+# E2E invocation (its own database sealed canonical_rehearsal before any account, its own server and
+# reports). Still Mailpit only: no Resend key, production credential or canonical_local mode exists in
+# this workflow. The 75-minute budget is kept until an actual run's timing justifies a change.
 name: quality
 
 on:
@@ -37,6 +42,7 @@ on:
       - "codex/phase3b*"
       - "codex/phase3c*"
       - "codex/phase3d*"
+      - "codex/phase3e*"
 
 permissions:
   contents: read
@@ -173,6 +179,15 @@ jobs:
       # editorial-family-a11y-results.json (numbers, booleans and axe rule ids only).
       - name: Editorial end-to-end tests (separate fixture-mode server and database)
         run: npm run test:e2e:editorial
+
+      # Phase 3E: the SEPARATE canonical-rehearsal invocation (playwright.rehearsal.config.ts): the same
+      # build and redacting runner, its own disposable database SEALED canonical_rehearsal before any
+      # account, its own Next server on port 3102 in the explicit canonical_rehearsal mode. Canonical-
+      # shaped SYNTHETIC content, simulated rehearsal authorisations only; real MFA in real TOTP time.
+      # Its own reports: test-results/e2e-rehearsal-results.json, rehearsal-a11y-results.json and
+      # rehearsal-family-a11y-results.json (numbers, booleans and axe rule ids only).
+      - name: Canonical-rehearsal end-to-end tests (separate sealed rehearsal server and database)
+        run: npm run test:e2e:rehearsal
 
       - name: Keep test result summaries
         if: always()

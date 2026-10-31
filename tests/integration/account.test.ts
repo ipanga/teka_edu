@@ -243,7 +243,7 @@ describe("own sessions: list and revocation", () => {
     expect((await stepUp(cookie)).status).toBe(200);
     const r = await h.call("DELETE", `/api/v1/account/sessions/${actor.sessionId}`, { cookie, body: {} });
     expect(await json(r)).toEqual({ status: "revoked", revoked: 1, currentRevoked: true });
-    expect(r.headers.getSetCookie().some((c) => c.startsWith("teka3d.session_token=;") && /Max-Age=0/.test(c))).toBe(true);
+    expect(r.headers.getSetCookie().some((c) => c.startsWith("teka3e.session_token=;") && /Max-Age=0/.test(c))).toBe(true);
     expect((await resolutionFor(h, cookie)).kind).toBe("denied");
     expect(h.mailer.last("notice", email)?.notice).toBe("sessions_revoked");
   });
@@ -278,7 +278,7 @@ describe("own sessions: list and revocation", () => {
     const r = await h.call("POST", "/api/v1/account/sessions/revoke-all", { cookie, body: {} });
     expect(await json(r)).toEqual({ status: "revoked", revoked: 2, currentRevoked: true });
     expect(await sessions(actor.userId)).toBe(0);
-    expect(r.headers.getSetCookie().some((c) => c.startsWith("teka3d.session_token=;"))).toBe(true);
+    expect(r.headers.getSetCookie().some((c) => c.startsWith("teka3e.session_token=;"))).toBe(true);
   });
 });
 

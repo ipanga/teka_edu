@@ -165,11 +165,19 @@ describe("refusal mapping (no SQL text ever echoed)", () => {
     expect(editorialRefusal({ code: "23514", constraint: "editorial_forbidden" })).toBeNull();
     expect(editorialRefusal(new Error("boom"))).toBeNull();
     expect(editorialRefusal(new EditorialRefusal(422, "asset_invalid"))).toEqual([422, "asset_invalid"]);
-    expect(Object.keys(EDITORIAL_REFUSALS).length).toBe(29);
+    // 29 reasons of Phase 3D + the 4 of Phase 3E migration 0022 (each mapped explicitly below).
+    expect(Object.keys(EDITORIAL_REFUSALS).length).toBe(33);
     expect(editorialRefusal({ code: "TKE01", constraint: "editorial_resolution_revision_required" })).toEqual([422, "resolution_revision_required"]);
+    expect(editorialRefusal({ code: "TKE01", constraint: "editorial_scope_closed" })).toEqual([403, "staff_functions_unavailable"]);
+    expect(editorialRefusal({ code: "TKE01", constraint: "editorial_rehearsal_label_required" })).toEqual([422, "rehearsal_label_required"]);
+    expect(editorialRefusal({ code: "TKE01", constraint: "editorial_reserved_marker" })).toEqual([422, "reserved_marker"]);
+    expect(editorialRefusal({ code: "TKE01", constraint: "editorial_attribution_required" })).toEqual([422, "attribution_required"]);
   });
-  it("every refusal raised by migrations 0018 / 0019 is mapped", () => {
-    const sql = read("src/server/db/migrations/0018_editorial_roles_and_functions.sql") + read("src/server/db/migrations/0019_editorial_withdraw_record_variable.sql");
+  it("every refusal raised by migrations 0018 / 0019 (and, since Phase 3E, 0022) is mapped", () => {
+    const sql =
+      read("src/server/db/migrations/0018_editorial_roles_and_functions.sql") +
+      read("src/server/db/migrations/0019_editorial_withdraw_record_variable.sql") +
+      read("src/server/db/migrations/0022_editorial_canonical_readiness.sql");
     const raised = new Set([...sql.matchAll(/teka_editorial_refuse\('([a-z_]+)'\)/g)].map((m) => m[1]!));
     const indirect = new Set(["editorial_unauthenticated", "editorial_mfa_required", "editorial_session_expired", "editorial_forbidden"]);
     for (const r of [...raised, ...indirect]) expect([r, r in EDITORIAL_REFUSALS]).toEqual([r, true]);
@@ -528,7 +536,7 @@ describe("authored migrations 0017 / 0018 (static review aids; NOT applied by th
     expect(sha("src/server/db/migrations/meta/0016_snapshot.json")).toBe("b5946386a338922dc5678b951cb7b8317ed6c93e30a5271bfb59ff94c065ae12");
     const journal = JSON.parse(read("src/server/db/migrations/meta/_journal.json")) as { entries: { idx: number; tag: string }[] };
     // Phase 3E E1 appends the reviewed forward 0020 (lesson rules v2, authored), Phase 3E A2 the forward 0021
-    // (effective lesson rules, authored); nothing else.
+    // (effective lesson rules, authored), Phase 3E B/C/D the forward 0022 (canonical readiness, authored); nothing else.
     expect(journal.entries.map((e) => e.tag).slice(16)).toEqual([
       "0016_mail_outbox",
       "0017_editorial_workflow",
@@ -536,6 +544,7 @@ describe("authored migrations 0017 / 0018 (static review aids; NOT applied by th
       "0019_editorial_withdraw_record_variable",
       "0020_editorial_lesson_rules_v2",
       "0021_editorial_lesson_rules_effective",
+      "0022_editorial_canonical_readiness",
     ]);
     // 0018 is hand-written: its snapshot equals 0017's apart from the generated ids.
     const s17 = JSON.parse(read("src/server/db/migrations/meta/0017_snapshot.json")) as Record<string, unknown>;
@@ -565,8 +574,9 @@ describe("forward migration 0019 (R86): the frozen history and the journal / sna
 
   it("the journal appends exactly 0019 after 0018; its snapshot equals 0018's schema with a new id chained to 0018", () => {
     const j = (JSON.parse(read(`${M}meta/_journal.json`)) as { entries: { idx: number; when: number; tag: string; breakpoints: boolean }[] }).entries;
-    // 21 since Phase 3E E1 (the forward 0020 follows 0019), 22 since Phase 3E A2 (the forward 0021); pinned in tests/unit/lesson-rules.test.ts.
-    expect(j).toHaveLength(22);
+    // 21 since Phase 3E E1 (the forward 0020 follows 0019), 22 since Phase 3E A2 (the forward 0021), 23 since
+    // Phase 3E B/C/D (the forward 0022); pinned in tests/unit/lesson-rules.test.ts and phase3e-canonical.test.ts.
+    expect(j).toHaveLength(23);
     expect(j[20]!.tag).toBe("0020_editorial_lesson_rules_v2");
     expect(j[21]!.tag).toBe("0021_editorial_lesson_rules_effective");
     expect(j[19]).toMatchObject({ idx: 19, tag: "0019_editorial_withdraw_record_variable", breakpoints: true });

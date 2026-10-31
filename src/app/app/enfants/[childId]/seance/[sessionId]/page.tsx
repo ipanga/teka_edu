@@ -19,6 +19,12 @@ import { familyHref } from "@/shared/links";
 
 export const metadata: Metadata = { title: "Séance guidée" };
 
+/** The pinned lesson's stored title (Phase 3E: drives the data-derived rehearsal notice), if readable. */
+function lessonTitle(content: unknown): string | null {
+  const t = content !== null && typeof content === "object" ? (content as { title?: unknown }).title : null;
+  return typeof t === "string" ? t : null;
+}
+
 /**
  * One session of one authorised child, with its PINNED immutable lesson revision (never the
  * current publication: a newer revision does not rewrite it). Planned date, actual dates and
@@ -111,7 +117,11 @@ export default async function SessionPage({ params, searchParams }: { params: Pr
         </ul>
       </div>
       <div className="stack-lg">
-        <FixtureBanner origin={detail.lesson.contentOrigin} notice={detail.lesson.fixtureNotice} />
+        <FixtureBanner
+          origin={detail.lesson.contentOrigin}
+          notice={detail.lesson.fixtureNotice}
+          title={lessonTitle(detail.lesson.content)}
+        />
         {!enrollmentOpen ? (
           <Notice tone="ochre" icon="archive" role="note">
             <p>Cette séance appartient à une inscription précédente : elle reste consultable avec sa leçon d’origine, sans nouvel enregistrement.</p>

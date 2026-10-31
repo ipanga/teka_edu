@@ -41,7 +41,8 @@ export const decidedShape = z.object({
   packageRevisionId: id,
   manifestSha256: sha,
   decision: z.enum(["accepted", "rejected", "accepted_subset"]),
-  decisionKind: z.enum(["fixture_authorization", "owner_acceptance"]),
+  // Phase 3E: + the simulated rehearsal kind (canonical_rehearsal databases only).
+  decisionKind: z.enum(["fixture_authorization", "owner_acceptance", "rehearsal_authorization"]),
   visibility: z.enum(["family_app", "hidden"]),
   publishedLessons: z.number().int().min(0),
   operationId: id.nullable(),

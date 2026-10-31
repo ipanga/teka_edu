@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { AvailabilityText, EditorialShell, EdTitle, Hash } from "@/components/editorial/EditorialShell";
 import { ImportRevisionForm } from "@/components/editorial/ReviewForms";
+import { ScopeNotice, ScopeTag } from "@/components/editorial/ScopeNotice";
 import { StaffAreaPage } from "@/components/shell/StaffAreaDenied";
 import { Icon } from "@/components/ui/Icon";
 import { monthSlots, packageView } from "@/server/editorial/views";
@@ -28,7 +29,7 @@ export default async function PackagePage({ params }: { params: Promise<{ packag
   if (page.kind === "closed") return <StaffAreaPage area="pedagogie" />;
   if (!page.data) {
     return (
-      <EditorialShell roles={page.roles} actor={page.actor.userId}>
+      <EditorialShell roles={page.roles} actor={page.actor.userId} scope={page.scope}>
         <div className="page-head">
           <EdTitle>Paquet introuvable</EdTitle>
           <p className="lede">Ce paquet mensuel n’existe pas dans cet environnement.</p>
@@ -47,13 +48,14 @@ export default async function PackagePage({ params }: { params: Promise<{ packag
   const admin = page.roles.includes("pedagogical_admin");
   const expected = { PS: pkg.levels.includes("PS") ? slots.PS : 0, GS: pkg.levels.includes("GS") ? slots.GS : 0 };
   return (
-    <EditorialShell roles={page.roles} actor={page.actor.userId} crumbs={[{ href: "/pedagogie", label: "Paquets mensuels" }]}>
+    <EditorialShell roles={page.roles} actor={page.actor.userId} scope={page.scope} crumbs={[{ href: "/pedagogie", label: "Paquets mensuels" }]}>
       <div className="page-head">
         <p className="eyebrow">
-          {pkg.contentOrigin === "fictional_fixture" ? <span className="tag tag-clay">FICTIF</span> : null}
+          {pkg.contentOrigin === "fictional_fixture" ? <span className="tag tag-clay">FICTIF</span> : <ScopeTag scope={page.scope} />}
           Année {pkg.academicYear}
         </p>
         <EdTitle>Paquet de {monthFr(pkg.month)}</EdTitle>
+        {pkg.contentOrigin === "canonical" ? <ScopeNotice scope={page.scope} /> : null}
         <dl className="kv-table ed-facts">
           <dt>Identifiant</dt>
           <dd>
@@ -117,6 +119,7 @@ export default async function PackagePage({ params }: { params: Promise<{ packag
               expected={expected}
               availableNow={pkg.revisions.reduce((s, r) => s + r.availableNow, 0)}
               latestState={latest?.state ?? null}
+              scope={page.scope}
             />
           </section>
         ) : (

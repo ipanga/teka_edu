@@ -187,17 +187,21 @@ describe("5. a read-only caregiver cannot modify a child or record restricted da
       "owner_decision_attestation",
       "owner_visibility_change",
     ];
+    // Phase 3E (migration 0022) adds the GLOBAL database-purpose seal singleton: no child or
+    // household column, four purpose columns readable by the runtime roles, never writable by them
+    // (tests/integration/editorial-canonical.test.ts).
+    const purpose = ["database_purpose"];
     const learning = await rows<{ t: string }>(
       app,
       null,
       "select tablename as t from pg_tables where schemaname = 'public' and tablename !~ '^(auth_|audit_event$|household|academic_year$|child_(profile|enrollment|grant)$|idempotency_record$|staff_|invitation_child_grant$)' order by 1",
     );
-    expect(learning.map((r) => r.t).sort()).toEqual([...curriculum, ...publication, ...privateLearning, ...mail, ...editorial, "learning_test_clock"].sort());
+    expect(learning.map((r) => r.t).sort()).toEqual([...curriculum, ...publication, ...privateLearning, ...mail, ...editorial, ...purpose, "learning_test_clock"].sort());
     const writable = await rows<{ t: string }>(
       app,
       null,
       "select t from unnest($1::text[]) as t where has_table_privilege('teka_app', 'public.' || t, 'INSERT') or has_table_privilege('teka_app', 'public.' || t, 'UPDATE') or has_table_privilege('teka_app', 'public.' || t, 'DELETE') or has_any_column_privilege('teka_app', 'public.' || t, 'UPDATE')",
-      [[...curriculum, ...publication, ...editorial, "learning_test_clock"]],
+      [[...curriculum, ...publication, ...editorial, ...purpose, "learning_test_clock"]],
     );
     expect(writable).toEqual([]);
     // The private learning tables: FORCE row-level security, and the read-only caregiver's

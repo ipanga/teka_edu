@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { EditorialShell, EdTitle, Hash } from "@/components/editorial/EditorialShell";
 import { PrintButton } from "@/components/editorial/PrintButton";
+import { printPageClass, ScopeNotice, ScopeTag } from "@/components/editorial/ScopeNotice";
 import { FixtureBanner } from "@/components/learning/FixtureBanner";
 import { ActivityGuide, DurationLine, LessonGuide, MaterialChips, shownIllustrations } from "@/components/learning/LessonGuide";
 import { StaffAreaPage } from "@/components/shell/StaffAreaDenied";
@@ -25,7 +26,9 @@ const TAG_LABEL = { focus: "Travaillée", review: "Révisée", observe: "Observ�
  * traceability, success indicators, embedded revision, observation priorities, safety,
  * illustrations with their revision-bound alt text, provenance, licence and dimensions, and the
  * slot planned by the sealed projection. Printable on A4 (as many pages as the content needs),
- * every printed page stamped FICTIF for fictional content. Nothing here is editable.
+ * every printed page stamped FICTIF for fictional content and, since Phase 3E, ESSAI SYNTHÉTIQUE
+ * for rehearsal content (data-derived from the revision's stored execution scope: its own named
+ * page « ed-essai », printPageClass). Nothing here is editable.
  */
 export default async function LessonPreview({ params }: { params: Promise<{ revisionId: string; level: string; date: string }> }) {
   const { revisionId, level: rawLevel, date } = await params;
@@ -40,7 +43,7 @@ export default async function LessonPreview({ params }: { params: Promise<{ revi
   if (page.kind === "closed") return <StaffAreaPage area="pedagogie" />;
   if (!page.data) {
     return (
-      <EditorialShell roles={page.roles} actor={page.actor.userId} crumbs={[{ href: "/pedagogie", label: "Paquets mensuels" }]}>
+      <EditorialShell roles={page.roles} actor={page.actor.userId} scope={page.scope} crumbs={[{ href: "/pedagogie", label: "Paquets mensuels" }]}>
         <div className="page-head">
           <EdTitle>Leçon introuvable</EdTitle>
           <p className="lede">Cette révision ne contient pas de leçon pour ce niveau et cette date.</p>
@@ -51,6 +54,7 @@ export default async function LessonPreview({ params }: { params: Promise<{ revi
   const { head, lesson } = page.data;
   const parsed = lessonContent.safeParse(lesson.content);
   const fixture = head.contentOrigin === "fictional_fixture";
+  const rehearsal = head.executionScope === "canonical_rehearsal";
   const i = head.lessons.findIndex((l) => l.level === lesson.level && l.date === lesson.date);
   const prev = i > 0 ? head.lessons[i - 1] : undefined;
   const next = i >= 0 && i < head.lessons.length - 1 ? head.lessons[i + 1] : undefined;
@@ -61,21 +65,26 @@ export default async function LessonPreview({ params }: { params: Promise<{ revi
     <EditorialShell
       roles={page.roles}
       actor={page.actor.userId}
+      scope={page.scope}
       crumbs={[
         { href: "/pedagogie", label: "Paquets mensuels" },
         { href: `/pedagogie/paquet/${head.packageId}`, label: `Paquet de ${monthFr(head.month)}` },
         { href: `/pedagogie/revision/${head.packageRevisionId}#lecons`, label: `Révision n°${head.revisionNo}` },
       ]}
     >
-      <div className={fixture ? "ed-print-fictif" : undefined}>
+      <div className={printPageClass(head.contentOrigin, head.executionScope)}>
       {fixture ? (
         <p className="print-stamp" aria-hidden="true">
           FICTIF · leçon de test, non approuvée · révision n°{head.revisionNo} · {lesson.level} {lesson.date}
         </p>
+      ) : rehearsal ? (
+        <p className="print-stamp" aria-hidden="true">
+          ESSAI SYNTHÉTIQUE · répétition, décision simulée, jamais approuvée · révision n°{head.revisionNo} · {lesson.level} {lesson.date}
+        </p>
       ) : null}
       <div className="page-head">
         <p className="eyebrow">
-          {fixture ? <span className="tag tag-clay">FICTIF</span> : null}
+          {fixture || rehearsal ? <ScopeTag scope={head.executionScope} /> : null}
           {lesson.level === "PS" ? "Petite section" : "Grande section"} · {dayFr(lesson.date)} · révision n°{head.revisionNo}
           {head.state ? ` · ${STATE_LABEL[head.state]}` : ""}
           {head.latest ? "" : " · révision remplacée"}
@@ -117,7 +126,8 @@ export default async function LessonPreview({ params }: { params: Promise<{ revi
         </div>
       ) : (
         <div className="stack-lg ed-lesson">
-          <FixtureBanner origin={head.contentOrigin} notice={c.fixtureNotice ?? null} />
+          <FixtureBanner origin={head.contentOrigin} notice={c.fixtureNotice ?? null} title={c.title} />
+          <ScopeNotice scope={head.executionScope} />
           <section className="card stack" aria-labelledby="ov-h">
             <h2 id="ov-h">En bref</h2>
             <DurationLine lesson={c} />

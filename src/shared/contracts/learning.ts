@@ -77,6 +77,12 @@ export type CalendarDayView = {
   availability: AvailabilityFacet | null;
   contentOrigin: ContentOrigin | null;
   binding: { sessionId: string; status: SessionStatus; startDay: boolean } | null;
+  /**
+   * Phase 3E: present (true) only when the day's available lesson is canonical-shaped REHEARSAL
+   * content (data-derived from its stored « [ESSAI SYNTHÉTIQUE] » title); absent otherwise, so every
+   * earlier answer is unchanged.
+   */
+  rehearsal?: true;
 };
 export type CalendarView = { childId: string; level: "PS" | "GS" | null; month: string; timeZone: "Africa/Kinshasa"; days: CalendarDayView[] };
 

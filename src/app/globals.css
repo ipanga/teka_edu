@@ -688,6 +688,12 @@ details.disclosure > .disclosure-body { padding: 0 0 16px; }
 .ed-lessons li:first-child { border-top: 0; }
 .ed-lessons a { display: inline-flex; align-items: center; min-height: 32px; font-weight: 600; }
 .ed-lesson-title { overflow-wrap: anywhere; }
+/* Phase 3E: the owner's review of the month's guides (PS / GS by date), one readable card each. */
+.ed-guides { list-style: none; display: grid; gap: 12px; padding: 0; margin: 0; }
+.ed-guide { min-width: 0; overflow-wrap: anywhere; }
+.ed-guide h4 { flex-wrap: wrap; gap: 6px 10px; }
+.ed-guide .kv-table { grid-template-columns: minmax(0, 1fr); }
+.ed-guide .row { flex-wrap: wrap; gap: 8px 16px; }
 .ed-gates { list-style: none; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
 .ed-gate { display: grid; gap: 8px; padding: 14px 16px; border-radius: var(--r-md); border: 1px solid var(--hairline); background: var(--surface-warm); min-width: 0; }
 .ed-gate .kv-table { grid-template-columns: minmax(0, 1fr); }
@@ -720,11 +726,23 @@ details.disclosure > .disclosure-body { padding: 0 0 16px; }
   @bottom-center { content: "FICTIF · Teka Edu, environnement local de test · aucune acceptation réelle par la personne responsable du contenu"; font: 7.5pt system-ui, sans-serif; color: #000; }
   @bottom-right { content: counter(page) " / " counter(pages); font: 7.5pt system-ui, sans-serif; color: #000; }
 }
+/* Phase 3E (Native05c): a canonical REHEARSAL revision (selected from its STORED execution scope)
+   prints on its own named page "ed-essai": every page says ESSAI SYNTHÉTIQUE, simulated decision,
+   no genuine acceptance, in both margins and in the page numbering; never the fixture's FICTIF.
+   Genuine canonical content keeps the ordinary A4 page above. */
+@page ed-essai {
+  size: A4;
+  margin: 16mm 12mm 18mm;
+  @top-center { content: "ESSAI SYNTHÉTIQUE · répétition locale, décision simulée, jamais approuvée"; font: 700 8.5pt system-ui, sans-serif; color: #000; }
+  @bottom-center { content: "ESSAI SYNTHÉTIQUE · Teka Edu, base de répétition isolée · décisions simulées, aucune acceptation réelle par la personne responsable du contenu"; font: 7.5pt system-ui, sans-serif; color: #000; }
+  @bottom-right { content: "ESSAI SYNTHÉTIQUE · " counter(page) " / " counter(pages); font: 7.5pt system-ui, sans-serif; color: #000; }
+}
 @media print {
   html, body { background: #fff; color: #000; }
   body { font-size: 10pt; }
   .skip-link, .proto-strip, .ed-head, .ed-toolbar, .ed-subnav, .tabbar, .sidebar, .topbar, form, .btn, dialog { display: none !important; }
   .ed-print-fictif { page: ed-fictif; }
+  .ed-print-essai { page: ed-essai; }
   .ed-main { max-width: none; padding: 0; }
   .view { animation: none; }
   .print-stamp { display: block; margin: 0 0 4mm; padding: 2mm 3mm; border: 1.5pt solid #000; font-weight: 700; font-size: 10pt; text-align: center; }

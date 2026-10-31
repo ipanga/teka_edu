@@ -153,14 +153,14 @@ test("sign-in over HTTP: minimal JSON, HttpOnly SameSite=Lax host-only cookie, n
   expect(await res.json()).toEqual({ status: "signed_in" });
   expect(res.headers()["cache-control"]).toContain("no-store");
   const setCookie = res.headersArray().filter((h) => h.name.toLowerCase() === "set-cookie").map((h) => h.value);
-  // Phase 3D cookie namespace "teka3d." (never the accepted 3A "teka.", 3B "teka3b." or 3C "teka3c." stacks'): same attributes.
+  // Phase 3E cookie namespace "teka3e." (the 3D stack keeps "teka3d.") (never the accepted 3A "teka.", 3B "teka3b." or 3C "teka3c." stacks'): same attributes.
   expect(setCookie.some((v) => v.startsWith("teka.session_token="))).toBe(false);
-  const session = setCookie.find((v) => v.startsWith("teka3d.session_token="));
+  const session = setCookie.find((v) => v.startsWith("teka3e.session_token="));
   expect(session).toMatch(/HttpOnly/i);
   expect(session).toMatch(/SameSite=Lax/i);
   expect(session).not.toMatch(/Domain=/i);
 
-  const browserCookie = (await context.cookies()).find((c) => c.name === "teka3d.session_token");
+  const browserCookie = (await context.cookies()).find((c) => c.name === "teka3e.session_token");
   expect(browserCookie?.httpOnly).toBe(true);
   expect(browserCookie?.sameSite).toBe("Lax");
   await page.goto("/app");

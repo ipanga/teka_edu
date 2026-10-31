@@ -121,7 +121,7 @@ export default async function TodayPage({ searchParams }: { searchParams: Promis
               </div>
             ) : (
               <div className="hero-body">
-                <FixtureBanner origin={t.plannedLesson.contentOrigin} notice={lesson?.fixtureNotice} />
+                <FixtureBanner origin={t.plannedLesson.contentOrigin} notice={lesson?.fixtureNotice} title={t.plannedLesson.title} />
                 <p className="small muted">Leçon prévue le {dayFr(t.plannedLesson.date)}</p>
                 <h3 className="hero-title">{t.plannedLesson.title}</h3>
                 {content ? (

@@ -175,10 +175,10 @@ describe("request context identity and cookie namespace", () => {
     }
   });
 
-  it("every cookie of this Phase 3D build uses the teka3d prefix (the accepted 3A stack uses teka, 3B teka3b, 3C teka3c)", () => {
-    expect(COOKIE_PREFIX).toBe("teka3d");
-    expect(SESSION_COOKIE).toBe("teka3d.session_token");
-    expect(DISPLAY_HOUSEHOLD_COOKIE).toBe("teka3d.display_household");
+  it("every cookie of this Phase 3E build uses the teka3e prefix (the accepted 3A stack uses teka, 3B teka3b, 3C teka3c)", () => {
+    expect(COOKIE_PREFIX).toBe("teka3e");
+    expect(SESSION_COOKIE).toBe("teka3e.session_token");
+    expect(DISPLAY_HOUSEHOLD_COOKIE).toBe("teka3e.display_household");
     const auth = createAuth({
       db: {} as Db,
       mailer: {
@@ -193,7 +193,7 @@ describe("request context identity and cookie namespace", () => {
       secureCookies: false,
       scope: null,
     });
-    expect(auth.options.advanced?.cookiePrefix).toBe("teka3d");
+    expect(auth.options.advanced?.cookiePrefix).toBe("teka3e");
     expect(auth.options.advanced?.defaultCookieAttributes).toEqual({ httpOnly: true, sameSite: "lax", path: "/" });
   });
 

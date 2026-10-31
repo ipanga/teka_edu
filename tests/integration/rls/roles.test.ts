@@ -360,6 +360,13 @@ describe("ownership, row-level security flags and privileges", () => {
         "editorial_publication_event.id",
         "editorial_publication_event.kind",
         "editorial_publication_event.lesson_revision_id",
+        // Phase 3E (migration 0022): the availability helper reads the database class through the
+        // invoker teka_database_purpose_class(): the four non-secret purpose columns (never sealed_by
+        // or sealed_at), read-only.
+        "database_purpose.id",
+        "database_purpose.purpose",
+        "database_purpose.database_name",
+        "database_purpose.system_identifier",
       ].sort(),
     );
     // Phase 3C.2 (R65): the ONLY write-shaped privilege of the helper owner is one column of

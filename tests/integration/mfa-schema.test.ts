@@ -398,7 +398,8 @@ describe("R3 qualification backstop: early guard, recount under staff_guard", ()
     try {
       await c1.query("begin");
       await c2.query("begin");
-      // Canonical operator order: staff_guard (L1) first, then the adult's row.
+      // Removal arrangement: staff_guard (L1) first. These two removal paths lock no adult row (Phase 3E:
+      // operator PROVISIONING takes the adult row first, then staff_guard, as the 0008 trigger does).
       await c1.query("select id from staff_guard where id = 1 for update");
       await c1.query("update staff_role_grant set revoked_at = now(), revoked_by_operator = 't', revoke_reason = 'conc' where user_id = $1 and revoked_at is null", [a.userId]);
       const second = (async () => {
