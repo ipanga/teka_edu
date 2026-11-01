@@ -24,6 +24,13 @@ work technically possible later; it records nothing. `teka_dev` still holds **0 
 presentations or decisions, 0 genuine owner acceptances and 0 human QA attestations**; the genuine owner's account / MFA / grant,
 any human QA and every genuine decision remain PENDING HUMAN PARTICIPATION. Genuine monthly authoring is out of Phase 3E.
 
+**Update 2026-10-31 (Root gate Native10):** the attribution, stored-evidence and owner-review implementation is committed
+(`2e54e736b8eda29ac9abf211839b85a51e8487eb`) and its exact implementation-head CI succeeded (run 41173792144, including the
+canonical-rehearsal E2E: overview by level and date, synthetic attribution, simulated decision bound to the presented revision). That
+is technical verification on synthetic data only: no rehearsal decision, server score, automated test or AI QA is genuine human or
+pedagogical approval. `teka_dev` still holds 0 declarations, findings, presentations, decisions, genuine owner acceptances and human QA
+attestations.
+
 ## 1. Who does what (accepted protocol, unchanged)
 
 - **Codex** performs independent supervisory QA/QC (pedagogical, linguistic, technical, media) and produces structured findings.

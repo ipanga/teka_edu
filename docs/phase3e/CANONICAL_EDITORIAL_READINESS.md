@@ -30,6 +30,13 @@ notice in the validated `canonical_local` mode only (via the existing fail-close
 notice's last sentence now names editorial preparation and family trials with fictional children's data. The canonical app was then
 **built and started** on `http://localhost:3006` against the EMPTY `teka_dev` (§6). Nothing was provisioned; the owner's own steps
 remain PENDING HUMAN PARTICIPATION. Still nothing here is an owner acceptance, a genuine approval or a production enablement.
+**Update 2026-10-31 (Root gate Native10 / Native10):** Root approved the Native09 source and its own fresh four-width review of the
+canonical app. The B / C / D implementation described here is committed as `2e54e736b8eda29ac9abf211839b85a51e8487eb` (parent A
+`5522075`) and pushed; its exact implementation-head CI run 41173792144 SUCCEEDED (26 / 26 steps; real-PG 698, three browser
+invocations; [`TESTING.md`](TESTING.md) §1g). After an overnight Docker stop (cause unestablished) Root's read-only probe found
+`teka_dev` still sealed `canonical_local` with all 48 application tables EMPTY. The running canonical app image `9bc2343f…` was built at
+Native09 from the reviewed working tree on `5522075`, not at the implementation commit (only documentation and compose comments
+changed afterwards). Still nothing here is an owner acceptance, a genuine approval or a production enablement.
 
 ## 1. What changed, in one paragraph
 
@@ -188,6 +195,9 @@ activation of the EMPTY canonical app, the reviewed implementation commit / push
 *Update 2026-10-30 (Native09):* Root's Native08 review and the activation of the EMPTY canonical app are done. Still required: Root's
 review of Native09 (source and its own anonymous four-width browser review of localhost:3006), the reviewed implementation commit /
 push / exact-head CI, then the final report, living documents, docs commit / push and final-head CI.
+*Update 2026-10-31 (Native10):* Root's Native09 review, the implementation commit / push (`2e54e73…`) and its exact-head CI (run
+41173792144, SUCCESS) are done; the final report is drafted. Still required: Root's review of the documentation draft, the reviewed docs
+commit / push and its own final-head CI (Root, out of band).
 
 **PENDING HUMAN PARTICIPATION (not an agent task):** the owner's own account, MFA enrolment and editorial grant (R96); any genuine
 QA declaration or acceptance.

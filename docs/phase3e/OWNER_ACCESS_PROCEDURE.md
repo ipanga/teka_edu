@@ -31,6 +31,14 @@ preparation and family trials with fictional children's data. That is environmen
 the role / MFA checks decide) and not a legal approval. The default, test and rehearsal apps keep the original fictional-only notice.
 The steps below are now possible; they remain **PENDING HUMAN PARTICIPATION** and nobody has performed them.
 
+**Update 2026-10-31 (Root gate Native10):** the tooling described here is committed (`2e54e736b8eda29ac9abf211839b85a51e8487eb`) and
+its exact implementation-head CI succeeded (run 41173792144; fictional `.test` accounts on disposable databases only). After an
+overnight Docker stop the canonical app on `http://localhost:3006` was restored in the same container; Root's read-only probe found
+`teka_dev` still EMPTY (0 accounts, roles, factors or grants). The procedure, the commands and the identity / MFA / participation
+requirements below are unchanged. Genuine owner registration, mailbox verification, password, MFA enrolment, offline recovery codes
+and the role grant remain **PENDING HUMAN ACTION**; no agent assumed the owner's identity, accepted consent, created a real account
+or granted a genuine role.
+
 ## 1. Principles
 
 - The owner creates and verifies **their own** account with **their own** address and password, and enrols **their own**

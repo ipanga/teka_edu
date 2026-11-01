@@ -1,5 +1,8 @@
 # Phase 3E B/C/D — Testing: what ran, what is prepared
 
+*Status 2026-10-31 (Native10):* the exact implementation-head CI on `2e54e73…` succeeded (§1g); earlier sections keep their dated,
+source-bound results.
+
 Dated 2026-10-30. Results on this source are kept separate from earlier phases' evidence and from each other.
 
 ## 0. History of the B/C/D source checks
@@ -206,6 +209,39 @@ only, not an authentication defect.
 The canonical app stays RUNNING for the owner's own steps (`OWNER_ACCESS_PROCEDURE.md` §2), which remain PENDING HUMAN
 PARTICIPATION. Root's own anonymous four-width review of localhost:3006 is Root's, not claimed here.
 
+## 1g. Restoration, implementation commit and exact implementation-head CI (2026-10-31; Root gate Native10)
+
+**Root (before this gate; Root verification, not owner acceptance):** Native09 source / artifacts approved
+(`root-native09-source-artifact-review.json`); after the overnight Docker / socket stop (all four E containers stopped 2026-10-31
+00:29:05 UTC, exit 0 / 143, no OOM; the disposable E tools image and cache volumes then missing; cause UNESTABLISHED), Native09r
+relaunched Docker (same app / db / Mailpit IDs, images and pgdata) and Native09s rebuilt a FRESH tools image `883446f…` and two fresh E
+cache volumes from the exact lock (old caches not preserved), with the four database fingerprints and the role digest exact and the
+same rehearsal container restarted. Root's fresh read-only psql of `teka_dev` (59 counts, 48 application tables EMPTY, journal 23),
+its 1 206-file source / preservation / privacy check, and its actual four-width anonymous review of localhost:3006 (PNGs viewed,
+keyboard, legal dialog Escape / focus, EMPTY sign-up) with a canonical / rehearsal notice comparison PASSED
+(`root-phase3e-implementation-release.json`). No broad suite ran locally in Native09r / 09s.
+
+**Native10 (actual):** pre-Git recheck PASS; normal commit `2e54e736b8eda29ac9abf211839b85a51e8487eb` of exactly the 101 pending
+Root-captured paths (parent `5522075`); normal push of the new remote branch. Push-triggered CI on that exact head:
+
+| Item | Result |
+|---|---|
+| Run / job | [41173792144](https://github.com/ipanga/teka_edu/actions/runs/41173792144), event push, attempt 1, job 124457050736 — **success, 26 / 26 steps** |
+| Pedagogy baseline | PASS (57 / 57 self-validation; independent 34 / 35 with the pinned-PDF hashes SKIPPED by policy) |
+| Toolchain / install | Node 24.22.1; `npm ci --engine-strict` exact lock (286 added / 287 audited); install summary: 16 moderate for the full tree |
+| Audit (`--omit=dev --audit-level=high`) | step success; 4 moderate (GHSA-67mh-4wv8-2f99 chain), 0 high / critical — not zero vulnerabilities (R28) |
+| Typecheck / lint / unit | PASS / PASS / 32 files, 748 passed |
+| Migrations / curriculum | 23 applied then 0 (idempotent); imported then unchanged (426 slots, 2 110 tags, 0 lessons) |
+| Real-PG integration | 37 files, **698 passed**; 10 005 registered values, 0 artifact hits |
+| Build / mail bundle / integration privacy | PASS / 0 client markers, 0 server files with the Resend SDK / ok (default and GitHub modes) |
+| Default E2E | 73 / 73 (0 unexpected / flaky / skipped, retry 0); privacy gate PASS; 2 113 registered, 0 hits |
+| Editorial fixture E2E | 2 / 2; privacy gate PASS; 1 027 registered, 0 hits |
+| Canonical-rehearsal E2E | 2 / 2; database sealed `canonical_rehearsal`; privacy gate PASS; 935 registered, 0 hits |
+| A11y rows (artifact) | 260 rows in 9 files at 360 / 390 / 768 / 1440, all zero (axe, overflow, unnamed controls, images without alt, small targets) |
+| Artifact | `test-results` 13033676358, digest equal to the downloaded zip, 12 JSON files, no image |
+
+These counts belong to `2e54e73…` only. The final-docs head needs its own exact CI (Root, out of band).
+
 ## 2. Prepared in Native05b / 05c (EXECUTED since Native06b: see §1c)
 
 - `tests/integration/editorial-canonical.test.ts`: the purpose (fresh seal; supplied / copied bindings REFUSED, also as a data-only
@@ -258,3 +294,8 @@ corrected owner notice (§1f). Still required: Root's review of Native09 (source
 review); the reviewed implementation commit, push and exact-head CI (all suites again); the final 20-section report, living
 documents, docs commit / push and final-head CI. Owner identity / account / MFA / grant, human QA and every genuine decision:
 PENDING HUMAN PARTICIPATION.
+
+*Update 2026-10-31 (after Native10):* Root's Native09 review, the restoration, the implementation commit / push and its exact-head CI
+(all suites, §1g) are done; the final 20-section report is drafted. Still required: Root's review of the documentation draft, the
+reviewed docs commit / push and its own final-head CI (Root, out of band). Owner identity / account / MFA / grant, human QA and every
+genuine decision: PENDING HUMAN ACTION.

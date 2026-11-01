@@ -81,3 +81,9 @@ redirect of `/pedagogie`, the 401 of the editorial API); `teka_dev` stayed EMPTY
 for the owner's own steps (`OWNER_ACCESS_PROCEDURE.md` §2, PENDING HUMAN PARTICIPATION). To stop it later (only on a reviewed
 decision): the same three-file prefix with `--profile app stop app`. It enables local preparation only, never production or
 actual monthly authoring.
+
+*Update 2026-10-31 (Native09r / Native09s / Native10; status only, no command changed):* after an overnight Docker stop (cause
+unestablished) the canonical app, db and Mailpit came back in the same containers under their own restart policy; the E tools image
+and its two cache volumes were rebuilt fresh from the exact lock (image `883446f…`), so the tools container is available again (Native09s ran only its read-only checks through it);
+the rehearsal app was restarted in its same container. The commands are committed in `2e54e736b8eda29ac9abf211839b85a51e8487eb`, whose
+exact CI succeeded (run 41173792144). `operator:provision-editorial` has still never been run for a real person.
