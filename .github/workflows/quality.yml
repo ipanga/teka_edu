@@ -32,6 +32,8 @@
 # E2E invocation (its own database sealed canonical_rehearsal before any account, its own server and
 # reports). Still Mailpit only: no Resend key, production credential or canonical_local mode exists in
 # this workflow. The 75-minute budget is kept until an actual run's timing justifies a change.
+# Phase 4 adds only the codex/phase4* push branches; every job, step, budget, image, service,
+# permission and artifact is unchanged (still Mailpit only, no Resend key or production credential).
 name: quality
 
 on:
@@ -43,6 +45,7 @@ on:
       - "codex/phase3c*"
       - "codex/phase3d*"
       - "codex/phase3e*"
+      - "codex/phase4*"
 
 permissions:
   contents: read

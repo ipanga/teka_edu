@@ -89,10 +89,24 @@ proof); in a rehearsal database it is always recorded as a « synthetic simulati
 
 ## 3. Recovery and lost factor (R54)
 
-- Your own recovery codes work through the existing sign-in flow (no operator).
-- A LOST factor without recovery codes needs the existing out-of-band identity verification by the project owner, then the reviewed
-  operator authorisation of a replacement. That command still accepts fictional `.test` accounts only (deliberately not widened in
-  Phase 3E): a real lost-factor procedure remains an explicit operational blocker (R54) to settle before real staff depend on it.
+> **Correction 2026-11-06 (Phase 4 Stage 4.0, native02 / native02c; corrects the prior wording of the first two bullets
+> below, which said that your own recovery codes work without an operator and described an operator flow as if it were
+> available for genuine accounts).** The registration, provisioning and MFA steps of §2 are unchanged and remain pending
+> until recovery readiness is verified. A staff recovery amendment is only **PROPOSED**
+> ([staff MFA recovery architecture proposal](../phase4/RECOVERY_ARCHITECTURE_PROPOSAL.md)); it is not implemented and not
+> accepted policy.
+
+- **Adult without a staff role, with a recovery code:** password, then one recovery code, opens a restricted replacement
+  step only (the code **never opens a session**); a new TOTP is set up and its first code verified, then the user signs in
+  again. **Account holding any staff role — including `editorial_owner`:** a recovery code is **not** enough; the server
+  requires a valid operator authorisation **even with a valid code** (the
+  [MFA service](../../src/server/mfa/service.ts) `mfaRecovery` answers 409 `mfa_replacement_requires_authorization`). That
+  operator command accepts fictional `.test` accounts only, so **genuine staff recovery is currently unavailable**: any
+  factor loss on the genuine owner account, even with intact codes, would be a lockout.
+- **FICTIONAL `.test` accounts only:** a lost factor without recovery codes is handled in rehearsals and tests by a
+  simulated out-of-band identity check followed by the reviewed operator authorisation of a replacement (deliberately not
+  widened in Phase 3E). For a genuine account, recovery after loss of every factor and code is **DISABLED** by owner
+  decision (2026-11-06): no genuine emergency procedure exists and no fallback is enabled (R54).
 - Revoking a grant (operator) bumps the epoch and ends every session at once.
 
 ## 4. Tests (fictional accounts only; prepared in Native05b, ACTUALLY RUN since Native06b)

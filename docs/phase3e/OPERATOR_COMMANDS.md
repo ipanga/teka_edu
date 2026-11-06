@@ -87,3 +87,32 @@ unestablished) the canonical app, db and Mailpit came back in the same container
 and its two cache volumes were rebuilt fresh from the exact lock (image `883446f…`), so the tools container is available again (Native09s ran only its read-only checks through it);
 the rehearsal app was restarted in its same container. The commands are committed in `2e54e736b8eda29ac9abf211839b85a51e8487eb`, whose
 exact CI succeeded (run 41173792144). `operator:provision-editorial` has still never been run for a real person.
+
+## Legacy lost-factor replacement authorisation (FICTIONAL `.test` accounts only)
+
+*Added 2026-11-06 (Phase 4 Stage 4.0, native02). Documents the command as corrected in native01; the commands above are
+unchanged. This is NOT a genuine recovery tool: it refuses every non-`.test` address, and there is currently no genuine
+staff recovery procedure (see the [owner access procedure](OWNER_ACCESS_PROCEDURE.md) §3 and the PROPOSED
+[staff MFA recovery architecture proposal](../phase4/RECOVERY_ARCHITECTURE_PROPOSAL.md)).*
+
+```
+docker compose -p teka-edu-phase3e --env-file .env.phase3e -f compose.yaml -f compose.phase3e.yaml --profile tools run --rm tools npm run operator:authorize-mfa-replacement -- --reason "<raison>" --operator "<libellé de l'opérateur>"
+```
+
+- **Order of checks.** The arguments are checked first: `--email` and `--confirm` were removed, and any form of them is
+  refused (`address_argument_refused`) before the other arguments are parsed, with a fixed message and no echo. Unknown
+  flags and positional arguments are refused next (`invalid_arguments`), also without echo; then missing `--reason` /
+  `--operator` and address-bearing metadata (below). Only with otherwise valid arguments does the **interactive terminal
+  check** follow: without a terminal on both input and output it stops with `tty_required`, before any prompt, database
+  setting or database work.
+- The account address is typed at a **masked** prompt; it is never an argument, an environment variable or a pipe.
+- **Privacy scope.** The no-echo guarantee covers the supported masked flow and the CLI's own error output only. An address
+  wrongly typed as an argument may already be in the shell history or the process list, and the `npm run` wrapper may
+  print its command banner before the CLI refuses; nothing here removes such traces. The refusal probes of native02
+  invoked the CLI directly without a terminal; they did not exercise the `npm run` wrapper, a database or a human terminal.
+- `--reason` and `--operator` are required and are stored in the authorisation and audit rows: use a short reason and an
+  operator **label**, never an e-mail address (refused as `metadata_contains_address`). Optional `--hours` (1–24).
+- **Dry run first** (the default): it reports what would happen and changes nothing. Only then repeat with `--execute` at
+  the end, re-typing the address masked. Ctrl+C or end of input cancels before any database work.
+- Execute only for fictional `.test` accounts on rehearsal / test databases, within a reviewed Root gate. A failure prints
+  one allow-listed line (code + fixed explanation) or `unexpected_error` with at most a 5-character SQLSTATE.

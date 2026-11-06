@@ -20,13 +20,20 @@
  * - It never touches grants, status, the password or the factor: the adult re-enrols
  *   through the normal sign-in (password + recovery code, or password + "lost factor"),
  *   and the factor is replaced atomically, keeping qualification.
+ * - Phase 4 Stage 4.0 (native01, CLI privacy only; the library behaviour above is
+ *   unchanged): the CLI takes the address ONLY from the masked terminal prompt and prints a
+ *   failure ONLY through safe-output.ts with the static allow-list below (see the end of
+ *   this file); never an error's message, cause, detail, stack, query or parameters.
  */
+import { parseArgs } from "node:util";
 import { sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/node-postgres";
 import pg from "pg";
 import { assertLocalDatabaseUrl, describeDatabaseUrl, LocalGuardError } from "../../src/server/config/local-guards";
 import * as schema from "../../src/server/db/schema";
 import type { NoticeOutbox, StagedNotice } from "../../src/server/mail/outbox";
+import { COMMON_MESSAGES, type FailureMessages } from "./safe-output";
+import { InputCancelled, type Question } from "./tty";
 
 export const MAX_AUTHORIZATION_HOURS = 24;
 
@@ -138,4 +145,81 @@ export async function authorizeMfaReplacement(input: AuthorizeInput): Promise<Au
     }
   }
   return outcome;
+}
+
+/* ------------------------------------------------------------------------------------------
+ * CLI support (native01): pure, no database. Used by authorize-mfa-replacement.ts only.
+ * ---------------------------------------------------------------------------------------- */
+
+/**
+ * The STATIC text of every refusal the CLI prints (safe-output.ts). Each code thrown by this
+ * library or its CLI has an entry (unit-pinned); nothing of an error's own text is printed.
+ */
+export const AUTHORIZE_MFA_MESSAGES: FailureMessages = {
+  ...COMMON_MESSAGES,
+  missing_arguments: "--reason and --operator are required.",
+  address_argument_refused:
+    "The account address is never accepted as an argument (--email and --confirm were removed): an argument can stay in the shell history and the process list. Nothing was sent to the database. Re-run without it and type the address at the masked prompt.",
+  metadata_contains_address: "--reason and --operator must not contain an e-mail address (both are stored in the audit record). Nothing was sent to the database.",
+  not_fictional: "Only fictional .test addresses are accepted by this command.",
+  reason_required: "A reason of 1 to 300 characters is required.",
+  operator_required: "An operator label of 1 to 120 characters is required.",
+  invalid_duration: "--hours must be an integer from 1 to 24.",
+  confirmation_mismatch: "The re-typed address does not match the first one.",
+  adult_not_found: "No existing adult account has this address.",
+  adult_not_active: "The adult account is not active.",
+  adult_not_verified: "The adult's e-mail address is not verified.",
+  no_factor: "The adult has no verified factor to replace (enrolment needs no authorisation).",
+};
+
+/** The allow-listed code of a known refusal (null: an unexpected error, printed without details). */
+export function authorizeRefusalCode(e: unknown): string | null {
+  if (e instanceof AuthorizeRefused || e instanceof InputCancelled) return e.code;
+  if (e instanceof LocalGuardError) return "local_guard";
+  return null;
+}
+
+/** The address flags of the former CLI: refused before parsing, whatever their form. */
+export const LEGACY_ADDRESS_FLAGS = ["--email", "--confirm"] as const;
+
+/** Any e-mail-like token (the metadata is persisted, so an address never belongs there). */
+const ADDRESS_LIKE = /[^\s@]+@[^\s@]+/;
+
+export type AuthorizeCliArgs = { reason: string; operator: string; hours?: string; execute: boolean };
+
+/**
+ * Strict CLI arguments. A legacy address flag (`--email x`, `--email=x`, `--confirm …`) is
+ * refused FIRST with its own code, so its value is never parsed or echoed; any other unknown
+ * flag or a positional is Node's parse error (printed as invalid_arguments, never echoed).
+ */
+export function parseAuthorizeArgs(args: readonly string[]): AuthorizeCliArgs {
+  for (const a of args) {
+    if (LEGACY_ADDRESS_FLAGS.some((f) => a === f || a.startsWith(`${f}=`))) {
+      throw new AuthorizeRefused("address_argument_refused", "address arguments are not accepted");
+    }
+  }
+  const { values } = parseArgs({
+    args: [...args],
+    options: {
+      reason: { type: "string" },
+      operator: { type: "string" },
+      hours: { type: "string" },
+      execute: { type: "boolean", default: false },
+    },
+    strict: true,
+    allowPositionals: false,
+  });
+  if (!values.reason || !values.operator) throw new AuthorizeRefused("missing_arguments", "--reason and --operator are required");
+  if (ADDRESS_LIKE.test(values.reason) || ADDRESS_LIKE.test(values.operator)) {
+    throw new AuthorizeRefused("metadata_contains_address", "the metadata contains an address");
+  }
+  return { reason: values.reason, operator: values.operator, hours: values.hours, execute: values.execute ?? false };
+}
+
+/** The masked terminal questions: the address, and for --execute its masked re-typing. */
+export function authorizeAddressQuestions(execute: boolean): Question[] {
+  return [
+    { text: "Adresse du compte fictif (.test) concerné (la saisie reste masquée) : ", hidden: true },
+    ...(execute ? [{ text: "Retapez la même adresse (saisie masquée) : ", hidden: true }] : []),
+  ];
 }
