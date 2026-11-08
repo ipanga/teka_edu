@@ -45,7 +45,63 @@
 - Staff (Superadmin, pedagogical admin, editorial owner): a second factor is required for every session, and admin pages render no data before the step-up (`403 mfa_required`). Staff cannot disable or reset the factor while holding a role (`409 staff_mfa_mandatory`); they may regenerate recovery codes after a fresh proof with the second factor. Recovery codes are shown once.
 - **Enrolment and session assurance are different facts.** Enrolment belongs to the adult (`auth_two_factor` row, verified); assurance belongs to the session (second factor used at sign-in) and to each step-up proof (method). The account page shows both; a staff account shows « Activée » and its disable action is refused while a role is held.
 - Prefer verified user-verifying passkeys for staff once integrated; TOTP remains the fallback. The UI must not call TOTP "phishing-resistant".
-- Lost factor (staff): another Superadmin cannot set a factor or password. The procedure is an identity check by the project owner, a session revoke, and re-enrolment through the provisioning procedure, all audited.
+- Lost factor (staff): another Superadmin cannot set a factor or password. The procedure is an identity check by the project owner, a session revoke, and re-enrolment through the provisioning procedure, all audited. *(Superseded for a staff member holding an A2 recovery code by §5a, owner amendment of 2026-11-08. The first sentence still holds. The rest is kept as the original Phase 2B text; that identity-check procedure was never available for a genuine account.)*
+
+### 5a. Staff MFA recovery — owner-approved A2 amendment (2026-11-08)
+
+**Status, level by level:**
+
+| Level | Status |
+|---|---|
+| Owner policy | **APPROVED** (2026-11-08) |
+| Source | Implemented in commit `1406527` |
+| Local QA | **PASS** (Codex Root) |
+| Exact-head CI | **PASS** (Codex Root verified run 42503725501, all 26 steps, on exact `14065276…`) |
+| Canonical local app | **Refreshed, app only** (2026-11-08); Root's read-only post-refresh review **PASS** |
+| Owner acceptance of the implementation | **Pending** |
+| R54 / Stage 4.0 | R54 technically mitigated for the defined cases, not fully resolved; Stage 4.0 **NOT READY** (human gates open) |
+
+Full record: [staff MFA recovery architecture](../phase4/RECOVERY_ARCHITECTURE_PROPOSAL.md) §0.
+
+**Permitted**
+- A staff member (any global role) or a non-staff adult with a factor may replace a lost TOTP with **the current
+  password + one unused A2 recovery code → a restricted `recovery` challenge → a new TOTP whose first code is verified
+  before activation → fresh password + new-TOTP sign-in**.
+- After that, a fresh `password_totp` step-up is required for privileged actions.
+- A valid password + an unused A2 code always opens `recovery`, whatever operator authorisation exists.
+
+**Codes**
+- 10 distinct codes of 25 uniform `[a-z0-9]` symbols, 129.248125 bits each, from the pinned library CSPRNG.
+- Case-insensitive input; shown once.
+- Stored only as SHA-256 digests bound to domain, version and account UUID (bank `teka-rc2$` + 0..10 digests). No
+  plaintext, no reversible encryption.
+- Single use: atomic compare-and-swap consumption, timing-safe comparison, replay and concurrency refused.
+- Budgets: 5 attempts per challenge; 10 account failures → 15-minute MFA lock; route limit 10 per 5 minutes.
+
+**Effects of a successful replacement**
+- Factor re-keyed with `verified` kept true (no qualification gap).
+- New A2 bank; epoch bump; every session deleted (step-ups by cascade); pending factors, permits and challenges deleted.
+- Audit and a token-free notice.
+- **Never a session from the recovery step itself.** Sessions that were independently authenticated beforehand last until
+  the successful replacement.
+
+**Not permitted**
+- Staff self-recovery with a legacy code (10 case-sensitive `[A-Za-z0-9]`, about 59.54 bits, encrypted). Legacy codes
+  keep working only for non-staff adults, and staff must regenerate A2 codes while a factor works. A staff bank that is
+  not A2 is refused with 409 after the password step, the route limit and the challenge validation, but before any
+  recovery-code comparison, with no code burnt and no failure counted. A corrupt bank tagged A2 is a counted generic
+  failure.
+- Disabling or resetting a staff factor (still `409 staff_mfa_mandatory`).
+- Any recovery when the factor and every code are lost. That case stays **DISABLED**: no password-only, e-mail,
+  database-superuser, self-attestation or re-provisioning bypass.
+- The `.test` operator command for genuine accounts. It stays a fictional-fixture tool, gated server-side to
+  `fictional_fixture` databases and `.test` addresses.
+
+**Honest bounds**
+- A trusted database writer can fabricate application state (R94).
+- Password + an unused code stored together collapse to one secret, so keep the codes offline and separate.
+- TOTP is not phishing-resistant.
+- B1 (secondary TOTP) is a future direction only.
 
 ## 6. Accounts, tokens and e-mail
 
@@ -54,10 +110,10 @@
 - Step-up for staff is decided from the **current server actor**: any account holding a staff role must present its second factor, whichever screen asks. **Self-service deletion is denied while any global staff role is held** (`409 staff_role_held`): another authorised administrator first removes the role through the guarded procedure (which keeps at least one qualified Superadmin under the shared `staff_guard` lock), then the person may delete their account as a parent would.
 - **Native library paths are covered, not only Teka's buttons** (Codex STAFF-ACCOUNT-01). Production contract for the pinned Better Auth version, to be mapped to its exact route names and hooks in Phase 3:
   - the library's **native self-delete** capability is disabled; if it cannot be disabled, a server-side `before` hook on it applies `account:self_delete` (409 for any staff role, ownership rule, recent proof with the actor-inferred assurance) and otherwise forwards to Teka's own `/api/v1/account/deletion` flow (7-day grace, cancellable);
-  - native **2FA disable / reset** endpoints (they would remove the second factor and so the staff qualification) are gated by the same rules: 409 `staff_mfa_mandatory` while any staff role is held (a lost factor goes through the controlled recovery procedure, run by another administrator under the `staff_guard` lock), actor-inferred recent proof for everyone, audit;
+  - native **2FA disable / reset** endpoints (they would remove the second factor and so the staff qualification) are gated by the same rules: 409 `staff_mfa_mandatory` while any staff role is held, actor-inferred recent proof for everyone, audit. **A lost staff factor (current contract, owner-approved A2, 2026-11-08, §5a):** the only recovery is the staff member's own A2 factor replacement. It takes the current password and one unused A2 code, opens a restricted `recovery` challenge that is **not** a session, then requires a new TOTP whose first code is verified. The factor stays verified throughout; it is never a disable / reset. **No other administrator or operator is required or involved.** The `.test` operator authorisation exists only on `fictional_fixture` databases and is never a genuine recovery path. A staff member with no usable A2 code and no other factor has **no** recovery: that path stays DISABLED (§5a). *(Original Phase 2B wording, superseded and kept only as dated design history: « a lost factor goes through the controlled recovery procedure, run by another administrator under the `staff_guard` lock ». That procedure was never built for a genuine account and is not a current or fallback path.)*
   - native **recovery-code regeneration** is different: it keeps the factor enrolled, so it is **allowed for staff** after a fresh proof that included the second factor; the old codes are revoked at once and the event is audited. This matches the active « Régénérer les codes de récupération » button of the prototype (check `flow.staff_recovery_codes_stepup`);
   - native **change e-mail / change password / set password** endpoints require the actor-inferred recent proof; an e-mail change of a staff account that would leave it unverified runs under the `staff_guard` lock (it can remove a *qualified* Superadmin);
-  - **recovery** (reset link, recovery code sign-in) never grants staff assurance by itself: a staff session opened with a recovery code must enrol a new factor before any admin data; the admin plugin is excluded (§4), so no native admin endpoint exists;
+  - **recovery** (reset link, recovery code) never grants staff assurance by itself. **Current contract (A2, §5a):** a password reset grants no MFA, and a recovery code **creates no session at all**: it only converts the `sign_in` challenge into a restricted `recovery` challenge, which gives no family, account, admin or editorial access and can only replace the factor. After the replacement the adult signs in again, fresh, with the password and the new TOTP. The admin plugin is excluded (§4), so no native admin endpoint exists. *(Original Phase 2B wording, superseded and kept only as dated design history: « a staff session opened with a recovery code must enrol a new factor before any admin data ». The built system never opens a session from a recovery code.)*;
   - integration tests call these native routes **directly** (not through the UI) and expect the same refusals.
 - E-mail verification is required before any household data is created. Verification links: 24 h, single-use. Reset links: 30 min, single-use; tokens are removed from the address bar on arrival (`history.replaceState`); `Referrer-Policy: no-referrer`.
 - Enumeration-safe responses for sign-up, resend and reset. Login errors are generic.
@@ -84,4 +140,4 @@ Never log passwords, hashes, tokens, codes, cookies, secrets, or request bodies 
 
 ## 10. Verification limits
 
-Phase 2B verified nothing at runtime: there is no library installation, handler, database or e-mail delivery. The prototype simulates states only: its forms read the **fictional** values typed into password and code fields (to show validation, for example « Saisissez les 6 chiffres »), then clear the fields at once; it never authenticates anyone with them, stores them or transmits them. Phase 3 must add integration tests for: the restricted deletion-withdrawal challenge (works after session revocation, grants no other access; [DATABASE_CONCEPTUAL_MODEL.md §8a](DATABASE_CONCEPTUAL_MODEL.md#8a-withdrawing-an-account-deletion-after-sessions-are-revoked-production-proposal-not-prototyped)), basePath mounting, origin/CSRF rejection, cookie flags, revocation without cookie cache, 2FA enrolment verification, staff MFA on every route, recent-auth window and **actor-inferred staff assurance** (password-only proof refused for staff on account routes), direct calls to native routes (self-delete and qualification-removing 2FA disable/reset **refused** for staff; recovery-code regeneration **allowed** for staff only with a fresh proof that included the second factor, old codes revoked, audited; a lost staff factor follows the restricted controlled recovery procedure, never self-service), concurrent last-Superadmin removals through different paths (only one succeeds), rate limiting with real proxies, disabled native endpoints, enumeration-safe responses, password length in Unicode code points and normalisation, the local blocklist, and advisory re-checks on the final lockfile.
+Phase 2B verified nothing at runtime: there is no library installation, handler, database or e-mail delivery. The prototype simulates states only: its forms read the **fictional** values typed into password and code fields (to show validation, for example « Saisissez les 6 chiffres »), then clear the fields at once; it never authenticates anyone with them, stores them or transmits them. Phase 3 must add integration tests for: the restricted deletion-withdrawal challenge (works after session revocation, grants no other access; [DATABASE_CONCEPTUAL_MODEL.md §8a](DATABASE_CONCEPTUAL_MODEL.md#8a-withdrawing-an-account-deletion-after-sessions-are-revoked-production-proposal-not-prototyped)), basePath mounting, origin/CSRF rejection, cookie flags, revocation without cookie cache, 2FA enrolment verification, staff MFA on every route, recent-auth window and **actor-inferred staff assurance** (password-only proof refused for staff on account routes), direct calls to native routes (self-delete and qualification-removing 2FA disable/reset **refused** for staff; recovery-code regeneration **allowed** for staff only with a fresh proof that included the second factor, old codes revoked, audited; a lost staff factor follows the restricted controlled recovery procedure, never self-service; *superseded 2026-11-08 by §5a: the current contract is staff self-service A2 factor replacement with password + an unused A2 code, no other administrator, never a session from the recovery step; with no usable code and no other factor, recovery is disabled*), concurrent last-Superadmin removals through different paths (only one succeeds), rate limiting with real proxies, disabled native endpoints, enumeration-safe responses, password length in Unicode code points and normalisation, the local blocklist, and advisory re-checks on the final lockfile.

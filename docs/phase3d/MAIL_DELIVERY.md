@@ -1,5 +1,7 @@
 # Phase 3D.1 — transactional e-mail: provider architecture, delivery and outbox
 
+> **Dated note (2026-11-08, Phase 4 Stage 4.0 A2):** the template version is now **`teka-mail-v2`** (source `1406527`). Only the `mfa_recovery_requested` notice body changed (Root M1); details and the effect on pending v1 jobs are in §15. Mailpit stays the local and CI provider; Resend is still not wired, activated or sent through. Exact-head CI of `1406527` PASSED (Root-verified run 42503725501), and the canonical local app was refreshed, app only, with an empty outbox before and after (§15).
+
 > **Current status (end of Phase 3D, 2026-10-29):** D1 is committed as `179c191` (actual CI 40679254103 SUCCESS). The mail code is unchanged through D2, D3 and the readiness correction `62ae8947…`, whose exact corrected-source CI 40927316427 SUCCEEDED (Root verified; §14). The official Resend SDK factory code exists server-only and is mock-tested, but is **not runtime-imported, wired or activated**; `getEnv` refuses production; Mailpit runs only in local development and CI; no real send. Webhooks are **deferred** (W2): no handler, table or signature test. The domain verification and the saved key's existence are owner-reported only; the key scope, the domain state and tracking are UNVERIFIED. Not owner-accepted; not production-ready. The D1-time header below is the earlier, staged / not yet committed state, kept as dated history.
 >
 > **Dated history — D1-time status (2026-10-28, task `phase3d-batch1-stage-06`): SOURCE IMPLEMENTED (task `phase3d-batch1-source-01`), CORRECTED for Root's six review findings (§9), SQL apply gate passed, D stack self-checks pass (§10). Root's independent QA found two issues, both corrected (§11). Root's independent re-verification of source 412 `ef2cdd9c…` passed its non-browser checks (§12). Root's final local D1 gate: actual PASS WITH BLOCKERS (local D1 only) after its browser QA. Curated evidence is in [`evidence/codex/d1/`](evidence/codex/d1/COPY_MANIFEST.json), and the exact D1 index is staged. Root's actual-index review, the commit, push and actual exact-head CI are pending (§13).** Written by Claude Code CLI (native Claude Max subscription) under Codex (Root) orchestration, following Root's architecture gate (`codex-architecture-gate.json`: Q1–Q16 resolved). Migration `0016_mail_outbox.sql` was corrected in place while it was still unapplied, and is now **applied to the isolated D canonical database and FROZEN** (§10; forward migrations only); the D stack of `compose.phase3d.yaml` runs (app 3004, db 5436, Mailpit 8028/1028; fixture app 3005 not started). The real-PostgreSQL suites, including the correction regressions, and the Mailpit E2E suite **ran and pass** there (§10). No Resend API call, key, credential-store read or real e-mail. Not owner-accepted; Phase 3D is not complete.
@@ -18,7 +20,7 @@
 
 | Module | Role |
 |---|---|
-| `catalog.ts` | Closed catalogue: token-bearing kinds vs token-free kinds; `MAIL_TEMPLATE_VERSION = teka-mail-v1`; the accepted notice texts; invitation validity 7 days (a unit test proves it equals migration 0006's SQL interval) |
+| `catalog.ts` | Closed catalogue: token-bearing kinds vs token-free kinds; `MAIL_TEMPLATE_VERSION = teka-mail-v1` (*D1-time value; `teka-mail-v2` since 2026-11-08, §15*); the accepted notice texts; invitation validity 7 days (a unit test proves it equals migration 0006's SQL interval) |
 | `templates.ts` | Pure, deterministic French renderer: subject, plaintext, HTML (single column ≤ 560 px, `lang="fr"`, viewport, preheader, Direction A colours with AA contrast, descriptive link text plus the visible URL, no image, script or remote resource). **Local** mode keeps the accepted local-inbox disclaimer; **production** mode has none, adds a neutral footer (« Message automatique de Teka Edu … adressez-vous au responsable du projet Teka Edu », no invented address, no Reply-To — Root Q3/Q4) and a post-render check refusing any `localhost`, loopback, `.test`, `http://`, « développement », « boîte de test » or Mailpit text. Links must be on the configured origin, without userinfo; production origin HTTPS and non-loopback |
 | `config.ts` | Pure configuration: `assertLocalMailSelection` (used by `getEnv`) and `validateProductionMailConfig` (production checklist: `TEKA_ENV=production`, `MAIL_PROVIDER=resend`, a single-token `re_…` key ≤ 256 characters, `MAIL_FROM` exactly `Teka Edu <notifications@notify.tootiye.com>`, `APP_ORIGIN` exactly `https://edu.tootiye.com`, no SMTP variables, no SDK overrides, no Reply-To). Issues name rules only; the result is frozen, branded (WeakMap) and **carries no key property**. Not called by any runtime in 3D |
 | `outcome.ts` | Attempt classes and the pure decision (§3); bounded backoff; untrusted `Retry-After` parsing |
@@ -249,3 +251,51 @@ Root's status is `PASS_WITH_BLOCKERS_LOCAL_D1_PENDING_ACTUAL_INDEX_AND_REMOTE_CI
 - **Corrected-source CI** 40927316427 on `62ae8947…`: SUCCESS, all 25 job steps (Root's receipt [`evidence/codex/final/root-corrected-source-ci-success-62ae8947.json`](evidence/codex/final/root-corrected-source-ci-success-62ae8947.json)). It includes the Mailpit browser journeys (default 73 / 73) and the step « Mail provider bundle scan (client chunks) ». Despite that name, `scripts/test/mail-bundle-scan.ts` gates TWO selected-marker scans and fails unless both are zero: client chunks for SDK, credential-name and mail-module markers, and server output for two Resend SDK markers. Root parsed the actual job log (job 123636173461): `ok: true`, 41 client files with 0 marker hits, 0 of 1633 server files with SDK markers. Root's earlier private description of this step as client-only, inferred from the step name, was wrong and has been corrected from the script and the log. These zero results cover the selected markers only, not exhaustive code absence. The import review (the factory code exists, but no runtime module imports `resend-client.ts`; not wired or activated) and the local build reviews remain separate evidence.
 - **Persistence scope.** Neither the mail outbox nor the metadata ledger stores a raw address, link, token or body (§4). This is not a claim about Mailpit, which retains the synthetic test messages in local / CI, or about authentication's own token storage.
 - **Unchanged limits.** No Resend account, key, API call, send or secret-store lookup; no production credential in CI; delivery, bounces and complaints unknown; real e-mail clients unverified (R73–R75, R78–R80). Final report: [`../../TEKA_EDU_PHASE3D_EDITORIAL_AND_RESEND_REPORT.md`](../../TEKA_EDU_PHASE3D_EDITORIAL_AND_RESEND_REPORT.md) §4–§7.
+
+## 15. Phase 4 Stage 4.0 A2 addendum (dated, 2026-11-08): `teka-mail-v2`
+
+**Status:**
+
+| Level | Status |
+|---|---|
+| Source | Commit `1406527` |
+| Local QA | **PASS** (Codex Root) |
+| Exact-head CI | **PASS** (Codex Root verified run 42503725501, all 26 steps, on exact `14065276…`) |
+| Canonical local app | **Refreshed, app only** (2026-11-08 18:22 UTC, task a2-native08). The new image was built from source `14065276…`, whose code declares `teka-mail-v2`. No mail was produced on the canonical app, so v2 rendering there was not exercised at runtime; it is covered by the unit and real-PostgreSQL tests. *(Dated: before the refresh, the earlier image was expected to render `teka-mail-v1`, an inference from its provenance)* |
+
+**Correction M1 (Root).** Under the owner-approved A2 policy, the former staff clause of `mfa_recovery_requested` was false
+(« … le remplacement exige une vérification d’identité par le responsable du projet »). It promised a human verification
+that does not exist. The notice now says:
+- that a request for access without the authenticator was made;
+- that **no access was granted** by it;
+- that a request alone cannot replace the second factor;
+- and, unchanged: if you did not make it, change your password.
+
+It makes no promise of support or an operator reset, and contains no identifier, code or digest. The kind, the audit and
+the token-free behaviour are unchanged. The other notices were not changed.
+
+**Version M2.** A changed body must not be sent under an old version label, so `MAIL_TEMPLATE_VERSION` is now
+`teka-mail-v2`. There is no SQL change and no new kind.
+
+**Fail-closed effect.** The existing comparison (`outbox.ts`: the job's `template_version` against the code's) means
+that **every** outbox job still active under `teka-mail-v1`, **of any kind**, becomes `abandoned_changed` /
+`payload_changed` when v2 code dispatches it. It is never re-rendered, re-bound, re-signed or replayed. That is intended,
+and it means a pending v1 notice would be lost, not sent.
+
+**Before an authorised canonical app refresh,** the active canonical outbox must therefore be freshly re-checked as **0**.
+**Actual result (task a2-native08, 2026-11-08):** read-only probes run by Claude Code with Root's literal SQL, plus a
+by-status count, found
+`mail_outbox` with **0 rows of any status** (total 0, pending or claimed 0) at every phase: before the build
+(`prebuild`, 18:20 UTC), immediately before the `up` (`preup`, 18:21 UTC), after it (`post`) and after every HTTP probe
+(`final`). So no v1 job of any kind existed to be abandoned, and nothing was re-bound, replayed or re-signed. Codex Root's
+independent post-refresh review repeated its original read-only probes and passed. *(Dated: Root's earlier read-only
+probes of 2026-11-08 16:56 UTC had already found the 48 application tables, `mail_outbox` included, empty.)*
+
+**Test proof.**
+- Unit tests assert the new text in HTML and plain text: no false operator promise, no token, and the new version.
+- A real-PostgreSQL test proves the mismatch fails closed using a **synthetic v1-labelled fixture row**. It does **not**
+  execute the archived v1 renderer.
+
+**Unchanged.**
+- Mailpit is the local and CI provider and proves nothing about an external mailbox.
+- Resend remains a production decision only: not wired or activated, no key accessed, no real send.

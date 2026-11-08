@@ -1,5 +1,29 @@
 # Better Auth 1.7.13 two-factor — pinned-source review and 3B.3 integration proposal
 
+> **Dated note (2026-11-08, Phase 4 Stage 4.0, owner-approved A2; authoring state: prepared before the final documentation commit for Codex Root's review). Two kinds of statement in this document must not be conflated.**
+>
+> **(1) Facts about the pinned library.** §1, including §1.3 encryption and §1.4 backup codes, describes `better-auth` 1.7.13 / `@better-auth/utils` 0.5.1 as pinned. These remain **true statements about the library** and are not changed: its generator gives 10 × 10 case-sensitive `[A-Za-z0-9]` codes (about 59.5 bits each), and they are stored reversibly encrypted. No library version, option, keyring or format changed.
+>
+> **(2) Teka's application overlay.** Since source commit `1406527` (`codex/phase4-a2-recovery`), **Teka no longer uses the library's code format for any new bank**. Enrolment, replacement and regeneration write an **A2** bank:
+> - 25 uniform `[a-z0-9]` symbols per code (129.248 bits), drawn by the library's `generateRandomString` CSPRNG;
+> - case-insensitive input;
+> - SHA-256 digests bound to domain, version and account UUID, stored as `teka-rc2$` + 0..10 digests;
+> - no plaintext and no decryption.
+>
+> Teka's own legacy decrypt path (`src/server/mfa/totp.ts`) is kept only for existing **legacy** banks of **non-staff** adults. A staff bank that is not A2 (legacy or unknown) is refused with 409 after the password step, the route limit and the challenge validation, but before any recovery-code comparison (no code burnt, no failure counted). There is no legacy-to-A2 hash conversion. The plugin's backup-code endpoints stay 404 and are never called (§8).
+>
+> **(3) §6.1 is superseded for staff.** The §6.1 staff rows ("only if an operator authorisation exists") are the 3B.3 design record. For staff holding an A2 bank they are superseded by the owner's A2 amendment ([recovery architecture §0](../phase4/RECOVERY_ARCHITECTURE_PROPOSAL.md); [AUTHENTICATION_SECURITY §5a](../architecture/AUTHENTICATION_SECURITY.md)).
+>
+> **Status:**
+>
+> | Level | Status |
+> |---|---|
+> | Owner policy | **APPROVED** |
+> | Local technical QA | **PASS** (Codex Root) |
+> | Exact-head CI | **PASS** (Codex Root verified run 42503725501, all 26 steps, on exact `14065276…`) |
+> | Canonical app | **Refreshed, app only** (2026-11-08); Root's read-only post-refresh review **PASS** |
+> | Owner acceptance of the implementation | **Pending** |
+
 > **Current status (2026-10-27, batch3-final-docs-stage-01):** the MFA design and as-built record below are unchanged; the review of the as-built record is complete (Codex's backend review, actual HTTP probes I1–I6, Root's final QA). The source CI run [40471883176](https://github.com/ipanga/teka_edu/actions/runs/40471883176) on exact `ae5fce2` **succeeded**, all 21 steps (unit 278, real-PG 388, privacy gate 36, remote E2E 60, in which the MFA specs ran remotely for the first time; [Root receipt](evidence/codex/batch3-rate-storage/codex-batch3-rate-storage-source-ci-review.json)). The failed runs 40453505332 and 40459158973 stay FAILED and not rerun. Final verdict PASS WITH BLOCKERS (local development). Staff functions stay unavailable (`STAFF_FUNCTIONS_AVAILABLE=false`). Not owner-accepted.
 >
 > **Earlier status (2026-10-27, batch3-rate-storage-final-package-00; history):** the MFA design and as-built record below are unchanged. No two-factor, session, step-up or epoch code changed.
@@ -533,6 +557,16 @@ A `TK001` aborts the request transaction: rollback, generic « Connexion non ter
 ## 6. Lost factor, recovery codes and qualification (F, G)
 
 ### 6.1 Reconciling the plan with the accepted contract
+
+> **Dated note (2026-11-08, A2): the table and bullets below are the 3B.3 design record.** Current behaviour, as built in `1406527`:
+> - **Staff, A2 code.** The current password + an unused A2 code **always** gives a restricted `recovery` challenge (no operator check, even if an authorisation row exists), then a new TOTP whose first code is verified, then a fresh sign-in.
+> - **Staff, legacy code.** A bank that is not A2 (legacy or unknown) is refused with 409 **before** any recovery-code comparison. The password step, the route limit and the challenge validation still run first. No code is burnt and no failure is counted. A corrupt bank tagged A2 is a counted generic failure instead.
+> - **Operator branch.** The operator-authorisation branch ("Staff, no recovery code", and the legacy code → `replacement`) is open **only** on a `fictional_fixture` database for a `.test` address.
+> - **Genuine accounts.** A genuine account that has lost its factor and every code has **no** recovery (owner decision).
+> - **What the replacement does.** The atomic-replacement mechanics below are unchanged, except that the new bank is an A2 hash-only set.
+> - **The "honest limit" bullet.** It is withdrawn for staff A2 holders. It still describes the fixture-only operator path.
+>
+> Source: [recovery architecture §0](../phase4/RECOVERY_ARCHITECTURE_PROPOSAL.md).
 
 Accepted text: AUTHENTICATION_SECURITY §5 ("staff cannot disable or reset the factor while holding a role"; "lost factor: identity check by the project owner, a session revoke, and re-enrolment through the provisioning procedure") and §6 ("recovery … never grants staff assurance by itself").
 

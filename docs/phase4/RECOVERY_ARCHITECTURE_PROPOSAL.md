@@ -1,4 +1,244 @@
-# Phase 4 Stage 4.0 — Staff MFA recovery architecture (PROPOSAL for owner review)
+# Phase 4 Stage 4.0 — Staff MFA recovery architecture (A2 owner-APPROVED 2026-11-08; original proposal of 2026-11-06 kept as dated history)
+
+> **Current status (2026-11-08; supersedes the 2026-11-06 status paragraph below as current status).** Authoring state:
+> written by Claude Code CLI in task a2-native07, wording corrected during Root's review in task a2-native07b, CI and
+> canonical rows updated from Root's actual receipts in task a2-native09, precision corrections in task a2-native09b;
+> prepared before the final documentation commit for Codex Root's review. Each level below is a separate fact. A higher level never
+> implies the next one.
+>
+> | Level | Status |
+> |---|---|
+> | Owner policy decision | **A2 APPROVED by the owner on 2026-11-08**, subject to implementation and independent verification. B1 is approved as a **future direction only**; it is not authorised for implementation in this task. All-factor-loss recovery stays **DISABLED** (§0.6) |
+> | Implementation | **IMPLEMENTED** in source commit `14065276ceb470e509e97251af4bfbc34fca91fb` on `codex/phase4-a2-recovery` (parent `e038205…`). It changes 37 source and test paths: no migration, dependency, workflow or infrastructure change, and the 47 frozen migration files are byte-exact |
+> | Local technical QA | **PASS, by Codex Root's independent review** of the actual local execution evidence on disposable databases with fictional `.test` accounts (§0.8) |
+> | Exact-head GitHub CI of `1406527` | **PASS, verified by Codex Root** from the actual run and artifact: run 42503725501 (job 128801746647), all 26 steps successful on exact `14065276ceb470e509e97251af4bfbc34fca91fb` (§0.8) |
+> | Canonical local app (`http://localhost:3006`) | **REFRESHED, app only** (2026-11-08 18:22 UTC): a new image built from that unchanged source; database and Mailpit untouched; Root's independent read-only post-refresh review PASS (§0.9) |
+> | Technical readiness for the owner's personal steps | **PASS.** The owner may begin the personal onboarding of the [owner access procedure](../phase3e/OWNER_ACCESS_PROCEDURE.md) §2. None of it has been performed |
+> | Owner acceptance of the implementation | **PENDING.** Root's QA is not owner acceptance |
+> | R54 | **Technically mitigated for the defined A2 cases, NOT fully resolved.** It still needs the owner's own acceptance. All-factor loss remains an intentional lockout |
+> | Stage 4.0 | **NOT READY.** The existing human gates (owner registration, MFA enrolment, provisioning participation, Codex readiness assessment) are still open |
+> | Final documentation commit and its exact-head CI | **Required delivery gate.** Root binds the commit's exact SHA and its exact-head CI out of band after the commit; no result is claimed in the repository |
+>
+> §0 is the **current policy and as-built record**. §§1–8 are the **2026-11-06 proposal, unchanged as dated history**.
+> They include the "current behaviour" table of §1, which describes the source at `fd57f3f`, before A2, and the alternatives
+> evaluated at that time. Where §§1–8 and §0 differ, §0 governs.
+
+## 0. Owner-approved A2: current policy and as-built implementation (2026-11-08)
+
+### 0.1 What A2 permits
+
+A staff member may replace a lost TOTP authenticator themself. This covers any global role (Superadmin, pedagogical
+administrator, editorial owner) as well as non-staff adults with a factor. Four steps:
+
+1. Sign in with the **current password**. The existing stale-credential binding applies. The result is a `sign_in`
+   challenge, which is not a session.
+2. Enter **one unused A2 recovery code** at `/mfa/recovery`. It is consumed atomically and turns the challenge into a
+   restricted `recovery` challenge. **A valid password plus an unused A2 code always yields `recovery`, even if an operator
+   authorisation row exists for the adult** (Root D4). The operator row never changes A2 semantics.
+3. Activate a **new** TOTP secret. Its **first code is verified before activation**.
+4. **Sign in again** with the password and the next code of the new authenticator. A staff member then needs a fresh
+   `password_totp` step-up for any privileged or editorial action, which is unchanged.
+
+### 0.2 What A2 does not permit
+
+- **No session from a recovery step.** Neither the code nor the `recovery` challenge creates a session or any family,
+  account, admin or editorial access. `/mfa/totp` is the only session-issuing MFA route.
+- **Existing sessions are not cut at redemption.** Sessions that were independently authenticated before the recovery
+  stay until a *successful* replacement revokes them all. Redeeming a code alone does not end them.
+- **No general staff-MFA bypass.** Staff still cannot disable or reset the factor (`409 staff_mfa_mandatory`).
+- **Legacy codes do not work for staff.** A staff account whose stored bank is not A2 (a legacy bank, or an unknown
+  value) is refused with 409 `mfa_replacement_requires_authorization`. The checks before it still run: the password step
+  that created the `sign_in` challenge, the per-account route limit, the per-adult lock and the challenge validation. The
+  refusal comes **before any recovery-code comparison** (and before the account-lockout check): no code is burnt, no
+  failure or challenge attempt is counted, and it is audited with a token-free notice. The only exception is the
+  fixture-only operator path (§0.5).
+- **No recovery after all-factor loss** (§0.6).
+
+### 0.3 Code generation and storage (as built: `src/server/mfa/recovery-codes.ts`, `src/shared/recovery-code-format.ts`)
+
+| Property | As built |
+|---|---|
+| Per code | **25 symbols drawn uniformly from `[a-z0-9]`** (36 symbols), so 25 · log2(36) = **129.248125 bits**. Source: the pinned, maintained library CSPRNG (`generateRandomString` → Web Crypto `getRandomValues` with rejection sampling) |
+| Set | **10 distinct codes.** A duplicate is redrawn, at most 32 draws per code; if generation is exhausted it fails without printing anything |
+| Display | Five groups of five joined by ASCII hyphens (29 characters), shown **once**. The codes are never printed again after that first display |
+| Input | **Case-insensitive.** NFKC, then whitespace and dash characters removed, then ASCII A–Z folded to a–z (no locale fold), then exactly 25 `[a-z0-9]`. Input is bounded at 64 characters |
+| Stored | **Hash only.** Each code is stored as SHA-256(`teka-edu/recovery-code/v2` ‖ LF ‖ account UUID ‖ LF ‖ canonical code), in lowercase hex. The bank is `teka-rc2$` followed by **0 to 10 strictly valid, distinct digests**, comma-separated. `teka-rc2$` on its own is a valid **exhausted** bank: no code can match it. There is no reversible plaintext and no encryption key |
+| Why unkeyed | **No secret hashing key is used.** The protection is the codes' entropy: each is a uniform secret of more than 128 bits, so an offline guessing search against a stored digest is computationally infeasible. Binding the digest to the domain, the version and the account means a copied digest or bank never verifies on another account. No new secret is introduced and nothing is coupled to key rotation (Root D2). This does not protect against a trusted database writer, who can replace the bank outright (R94, §0.6) |
+| Verification | One digest per input, compared in constant time with **every** stored digest (no early exit). The verifier is chosen from the **stored** bank, never from the input. Failure accounting depends on the stored bank and the account: **(a)** a bank tagged A2 (`teka-rc2$` prefix) that is corrupt fails closed with no detail and is a counted, generic failure, like a wrong code; **(b)** for a **staff** account, a bank that is not A2 (legacy, unknown or absent) is refused with 409 before any code comparison, without burning a code or counting a failure (§0.2); **(c)** for a **non-staff** adult, an unknown or unreadable bank is a normal counted failure. Malformed, wrong and replayed A2 codes are counted failures |
+| Consumption | Under the per-adult lock and the row lock: a **compare-and-swap on the previous stored bank**, in the same transaction that converts the challenge. Concurrent redemption has one winner and a replay is refused. If that transaction actually rolls back, the code stays unconsumed (tested with an injected failure). Once the redemption commits, the code **stays burnt** even if the later replacement is abandoned or rolled back. A lost or uncertain COMMIT response is an unknown outcome (§0.7) |
+| Rotation | A successful replacement always writes a new A2 bank, and so does regeneration (a fresh `password_totp` step-up plus a fresh TOTP, an existing route). All old codes of either format die with that write |
+| Not built | There is no SQL migration (Root D3: `backup_codes text` and the existing purposes, notices and grants are sufficient). There is no extra 24-hour limiter (Root D5). There is no legacy-to-A2 hash upgrade: 59.54-bit codes are never hashed into an A2 bank |
+
+### 0.4 Legacy compatibility
+
+- **Legacy bank:** 10 codes of 10 symbols from the case-sensitive `[A-Za-z0-9]`, about **59.54 bits**, reversibly encrypted.
+  It keeps the unchanged decrypt path **for non-staff adults only** (parent compatibility). A legacy remainder stays legacy.
+- **Staff with a legacy bank** must **regenerate an A2 set while a valid factor is still available**. Regeneration
+  replaces the whole bank. A staff member who loses the factor while still holding only legacy codes is locked out under
+  §0.6.
+- **Every new bank is A2**, including enrolment, replacement and regeneration.
+
+### 0.5 Operator path (fictional fixtures only)
+
+- **Scope.** The legacy operator flows (a `.test` operator authorisation turning a sign-in challenge into a `replacement`
+  challenge with a legacy code or with no code) are open **only** when both of these server-derived facts hold
+  (`src/server/mfa/operator-path.ts`):
+  - the SQL class of the database (`teka_database_purpose_class()`, 0022) is exactly **`fictional_fixture`**;
+  - the adult's stored address is a fictional **`.test`** address.
+- **Never open on** `canonical_rehearsal`, `canonical_local` or `closed`. A missing class helper reads `closed`.
+- **No caller can choose it.** No request field, header, cookie, environment variable or role selects this path.
+  `operatorPath` in `/mfa/state` is a **display-only** boolean; every operator route re-checks the condition independently.
+- **The CLI is unchanged.** The accepted masked-TTY operator CLI triple (`scripts/operator/authorize-mfa-lib.ts`,
+  `authorize-mfa-replacement.ts`, `tests/unit/authorize-mfa-cli.test.ts`) is byte-exact. It keeps static allow-listed
+  errors, takes no address-bearing argument and shows no raw SQL error.
+- **Fixture residue, not an emergency mechanism.** This legacy operational fixture path is **never** a genuine emergency
+  mechanism.
+
+### 0.6 All-factor loss: DISABLED (owner decision 2026-11-08, unchanged in substance from §5)
+
+**The case.** The adult still has the password, but no valid recovery code and no independently enrolled authenticator.
+Privileged recovery is then **disabled**, by design.
+
+**Never a recovery method:**
+- password only, e-mail or Mailpit links;
+- database-superuser or migrator writes;
+- self-attestation;
+- role re-provisioning;
+- any undocumented administrative bypass.
+
+**Honest boundary.** A trusted database writer (superuser or migrator) can always fabricate application state (R94). The
+policy forbids using that power. Nothing here claims cryptographic resistance to a database superuser. Containment stays as
+in §5: an audited 409 with a token-free notice; a password reset by the human owner personally if compromise is suspected;
+editorial work stops.
+
+### 0.7 Replacement, invalidation, audit and notices (as built: `src/server/mfa/service.ts`)
+
+- **Atomic replacement.** The new secret waits as a pending factor while the old one stays active. Then, in one
+  transaction:
+  - the first code is verified;
+  - the challenge (and, on the fixture path only, the authorisation) is consumed **before** the factor write;
+  - the factor is re-keyed with `verified` kept true, so a staff qualification gap is **never** exposed;
+  - a new A2 bank is written and the slot is carried to the account-global counter;
+  - pending factors, permits and challenges are deleted;
+  - the factor trigger bumps the security epoch and deletes every session, and step-ups go with them by FK cascade.
+
+  **Rollback versus unknown outcome.** Two cases must not be conflated:
+  - *An actual rollback* of the replacement transaction keeps the old factor, bank, sessions and epoch. The recovery code
+    redeemed earlier, in its own committed transaction, stays consumed. This is tested: a commit-time failure injected in
+    the real-PostgreSQL suite left the old secret, bank, sessions and epoch in place, and a later verified retry completed.
+  - *A lost or uncertain COMMIT response* is answered as `500 unknown_outcome`. That error response sets no new MFA or
+    session cookie and confirms nothing, and the failed request does not dispatch an after-commit notice. It is
+    **not** a promise of rollback and does not mean the replacement did not happen: it may have committed. If it did,
+    the token-free notice intent staged in the same transaction may also exist in the outbox and can be dispatched
+    later by the normal outbox processing; no claim is made that no notice record exists. The client never re-sends
+    automatically. It reconciles with a fresh read (the existing no-blind-retry behaviour, unchanged), and the user
+    signs in again, with the old or the new authenticator, to learn the result.
+- **Budgets** (existing L0 limits, unchanged):
+  - route: 10 requests per 5 minutes per account;
+  - challenge: 5 attempts, then the challenge is burnt;
+  - account: 10 consecutive failures lock MFA for 15 minutes. A **valid** code is then refused and **not** consumed.
+
+  The challenge lifetimes are the frozen SQL trigger's: **10 minutes for `sign_in` and 15 minutes for the other purposes**.
+  The trigger overrides the nominal value inserted by the TypeScript helper.
+- **Audit.** Pseudonymous id, outcome, staff flag, bank format and path (`self` / `operator`), remaining count. Never a code,
+  digest, address, password, secret or token.
+- **Notices.** Token-free security notices (`recovery_code_used`, `mfa_replaced`, `mfa_recovery_requested`) are staged in
+  the transaction and dispatched after COMMIT. The intent is recorded; delivery is not asserted.
+- **Mail correction (Root M1).** The `mfa_recovery_requested` text no longer promises an identity check by the project lead.
+  It states that a request was refused, that no access was granted, and that a request alone cannot replace the second
+  factor. That body change is why the mail template version is now **`teka-mail-v2`**; see the
+  [mail delivery record](../phase3d/MAIL_DELIVERY.md) §15 for what this means for any pending v1 job.
+
+### 0.8 Verification (actual, local and GitHub Actions, Root-reviewed)
+
+Runs on the exact reviewed source, on disposable PostgreSQL databases with fictional `.test` accounts. Every run below
+reports retry 0 and no skipped, flaky or erroring tests. The table gives the local results; the source exact-head CI
+follows it.
+
+| Check | Result |
+|---|---|
+| Unit tests | 37 files / **810** passed |
+| Real-PostgreSQL tests | 38 files / **721** passed, of which the A2 suite `mfa-a2-recovery.test.ts` is 21 |
+| Default E2E | **73** passed |
+| Editorial fixture E2E | **2** passed |
+| Sealed `canonical_rehearsal` E2E | **2** passed |
+| Accessibility | **268** fresh rows at four widths in 9 files. All have 0 overflow and 0 axe violations. The 20 MFA rows have no media |
+| Build, mail bundle, privacy gates, pedagogy | PASS. Pedagogy ran locally with `--require-sources`: the three pinned official PDFs were verified |
+| `npm audit` | Production tree 4 moderate, full tree 14 moderate, 0 high / critical. This is **not** a zero-advisory claim (R28) |
+
+**Source exact-head CI (actual; Root's independent verification of the run, job log and official artifact).** Run
+42503725501, attempt 1, push, on exact `14065276ceb470e509e97251af4bfbc34fca91fb`; job 128801746647; conclusion success,
+**all 26 steps successful**. Unit 37 / 810; real PostgreSQL 38 / 721; default E2E 73, editorial 2, canonical-rehearsal 2,
+each with 0 skipped, unexpected or flaky and every result retry 0; 268 a11y rows at four widths; every report
+`webServer.env` value redacted; artifact 13627144963 (23 178 bytes, SHA-256 equal to GitHub's official digest). The
+install summary reports 14 moderate (full tree) and the production audit 4 moderate, 0 high / critical (not zero
+advisories). In CI the pedagogy baseline and both validators run, but the **pinned-PDF hashes are SKIPPED** by design
+(the git-ignored sources are not downloaded); the local three-PDF verification above is not a CI result.
+
+The 20 owner-mandated cases are mapped to named tests in Root's review and in the
+[A2 implementation report](../../TEKA_EDU_STAGE4_0_A2_RECOVERY_IMPLEMENTATION_REPORT.md) §8.
+
+**Test-proof distinctions:**
+- **UI rendering only.** The genuine-looking "no operator" branch is *rendered* through a scoped UI-only synthetic 409,
+  after the real server answered 401. That proves rendering only, not backend behaviour.
+- **Backend proof.** The sealed `canonical_rehearsal` real-PostgreSQL test independently proves that an operator row is
+  **denied** there, while A2 works.
+- **Mail fixture.** The mail version-mismatch test uses a synthetic v1-labelled fixture row. It does **not** execute the
+  archived v1 renderer.
+
+**History, kept honestly.** One earlier real-PostgreSQL expiry-fixture setup **failed**: an expiry shift hit a frozen
+CHECK. Root reviewed and pre-approved a correction that shifts both timestamps, applied as exactly two strings in the test.
+Every later check passed. No assertion, constraint or trigger changed.
+
+**Privacy.** A scoped scan found 0 hits for the registered values and for the 4 local environment credentials across the
+35 curated evidence files. This is not a claim that every historical archive is clean.
+
+### 0.9 What remains before owner steps
+
+Items 1–3 are done (2026-11-08); they are recorded here as actual results.
+
+1. **Exact-head CI: done.** Root verified the exact-head CI of `1406527` (§0.8).
+2. **Canonical app refresh: done (task a2-native08, app only).** No migration, reset or account. Read-only probes run
+   by Claude Code with Root's literal SQL found `mail_outbox` with **0 rows of any status** immediately before the build and before the
+   `up`, and 0 again after the refresh, so no v1 job existed to fail closed, and nothing was re-bound, replayed or
+   re-signed. Exactly two commands ran (the three-file `build app`, then `up -d --no-build --no-deps app`), both exit 0.
+   New container `f8114172…`, image `sha256:1e3471768154d0d70dff8202f488cb52a5c4c288fa1f07db1b244d390cfe873b`, healthy,
+   127.0.0.1:3006 only, with the read-only root, tmpfs, `cap_drop: ALL` and no-new-privileges hardening preserved. All
+   27 non-app container records (DB and Mailpit included) match on their recorded metadata (id, image, status, times,
+   exit code, restart count, health, ports); the volume inventory (names) is unchanged, with no byte-level check of
+   volume contents. **Source binding, honestly scoped:**
+   the image has no source-SHA label and none is claimed. Its link to `14065276…` rests on the byte-exact source,
+   package, lock, Dockerfile, `.dockerignore` and compose checks before and after the build (the only dirty files were
+   Markdown documents excluded from the build context) and on an A2-only copy string found in the served client bundle.
+   No image-removal or prune command ran; after the build replaced the tag, the previous image is no longer
+   inspectable, so a rollback would need a reviewed rebuild.
+3. **Readiness checks: PASS.** Codex Root's independent post-refresh review (2026-11-08 18:33 UTC) repeated its original
+   read-only probes: `teka_dev` still `canonical_local`, 59 table counts as expected, 48 application tables empty
+   (0 accounts, factors, grants, sessions and outbox rows), the 23-entry journal exact, the curriculum projection exact;
+   anonymous HTTP checks PASS (canonical notice, `/pedagogie` redirected to sign-in, no cookie set).
+4. **Owner's personal steps: may begin now; not performed.** The owner's personal steps of the
+   [owner access procedure](../phase3e/OWNER_ACCESS_PROCEDURE.md) §2.
+5. **Stage 4.0 assessment.** Codex's Stage 4.0 assessment, after the genuine human gates.
+
+*(Dated, superseded: Root's earlier read-only probes at 2026-11-08 16:56:39 UTC found the same state before the
+refresh.)*
+
+### 0.10 B1 (future direction, not implemented)
+
+The owner approves B1, a second, independently enrolled TOTP (§3), as a **future** direction only. A later implementation
+would need:
+- a new forward migration 0023+, with Root's exact SQL review;
+- per-factor replay counters and a shared account-wide failure budget;
+- an epoch bump and session revocation on add, remove and promotion;
+- atomic promotion tested under concurrency;
+- honest "practical, not provable" independence.
+
+B1 must not unnecessarily delay September authoring once A2 is verified **and** the existing Stage 4.0 human requirements
+are satisfied. No September lesson is produced in this A2 task.
+
+---
+
+*Dated history follows (2026-11-06 proposal, unchanged).*
 
 Status (2026-11-06, Claude Code CLI task native02, under Codex Root supervision): **PROPOSED. Not implemented and not
 accepted as policy.** Nothing here changes runtime behaviour, the database schema, a migration, a grant or the accepted

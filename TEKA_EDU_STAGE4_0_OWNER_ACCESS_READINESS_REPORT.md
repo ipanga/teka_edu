@@ -4,6 +4,27 @@ Date: 2026-11-06. Author: Claude Code CLI (task native02) under Codex Root super
 
 ## Verdict: **NOT READY — genuine September authoring BLOCKED**
 
+> **Supersession note (2026-11-08; narrowly scoped, this report's 2026-11-06 verdict and evidence are kept unchanged as
+> history).** Item 4.0.2's "awaits owner review" and the §"What the owner reviews now" are superseded.
+>
+> | Level | Status |
+> |---|---|
+> | Owner decision | **APPROVED A2** on 2026-11-08 (B1 future direction only; all-factor loss stays DISABLED) |
+> | Source | A2 implemented in commit `1406527` (`codex/phase4-a2-recovery`) |
+> | Local technical QA | **PASS** (Codex Root) |
+> | Exact-head CI | **PASS** (Codex Root verified run 42503725501, all 26 steps, on exact `14065276…`) |
+> | Canonical local app | **Refreshed, app only** (2026-11-08); Root's read-only post-refresh review **PASS** |
+> | Technical readiness for the owner's personal steps | **PASS**: the owner may begin [`docs/phase3e/OWNER_ACCESS_PROCEDURE.md`](docs/phase3e/OWNER_ACCESS_PROCEDURE.md) §2; nothing has been performed |
+> | Owner acceptance of the implementation | **PENDING** |
+> | R54 | Technically mitigated for the defined cases, **not fully resolved** |
+>
+> **Stage 4.0 remains NOT READY** until the existing human gates are complete: owner registration, MFA enrolment,
+> provisioning participation, and Codex's readiness assessment. Current record:
+> [recovery architecture §0](docs/phase4/RECOVERY_ARCHITECTURE_PROPOSAL.md) and the
+> [A2 implementation report](TEKA_EDU_STAGE4_0_A2_RECOVERY_IMPLEMENTATION_REPORT.md), issued after Root verified the
+> source exact-head CI. *(Updated 2026-11-08, final A2 documentation gate a2-native09; the earlier rows "CI pending /
+> not refreshed" were true when written.)*
+
 Report B (`TEKA_EDU_PHASE4_SEPTEMBER_2026_CONTENT_REPORT.md`) is **not** created: it is due only after Stage 4.0 passes.
 
 | Stage 4.0 item | Status |

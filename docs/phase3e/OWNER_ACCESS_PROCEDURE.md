@@ -39,6 +39,31 @@ requirements below are unchanged. Genuine owner registration, mailbox verificati
 and the role grant remain **PENDING HUMAN ACTION**; no agent assumed the owner's identity, accepted consent, created a real account
 or granted a genuine role.
 
+**Update 2026-11-08 (Phase 4 Stage 4.0, owner-approved A2; authoring state: prepared before the final documentation commit for Root's review).** The owner approved the
+A2 staff recovery amendment ([recovery architecture §0](../phase4/RECOVERY_ARCHITECTURE_PROPOSAL.md)).
+
+**Status, level by level:**
+
+| Level | Status |
+|---|---|
+| Source | Implemented in `1406527` |
+| Local QA | **PASS** (Codex Root) |
+| Exact-head CI | **PASS** (Codex Root verified run 42503725501, all 26 steps, on exact `14065276…`) |
+| Canonical app on `http://localhost:3006` | **REFRESHED, app only** (2026-11-08 18:22 UTC; the mail outbox was 0 before and after; database and Mailpit untouched) |
+| Root's read-only canonical checks after the refresh | **PASS** (`teka_dev` `canonical_local`, 48 application tables empty: 0 accounts, factors or grants) |
+| Owner acceptance of the implementation | **PENDING** |
+
+**§2 may now begin (technical gates confirmed by Root, 2026-11-08).** The three conditions this note waited for are met:
+the exact-head CI succeeded; the canonical app was refreshed (app only, after a fresh check that the mail outbox was
+empty); the read-only canonical checks passed. Nothing in §2 has been performed. Reload `http://localhost:3006` (or open
+a fresh tab) before step 1, so that the page comes from the refreshed app. *(Dated: until these confirmations, this note
+said « Do not start §2 yet ».)*
+
+**What §2 keeps and changes.** The registration and provisioning steps of §2 are unchanged: masked interactive TTY, dry
+run before `--execute`, no address argument, the owner's own participation. Step 3 now produces **A2** recovery codes.
+
+**STOP before any genuine provisioning** until the owner personally takes part.
+
 ## 1. Principles
 
 - The owner creates and verifies **their own** account with **their own** address and password, and enrols **their own**
@@ -79,15 +104,57 @@ canonical app; stop. The operator command of step 2 targets `teka_dev` (verified
    is present and chose this account:
    « La personne titulaire de ce compte participe maintenant et a choisi elle-même ce compte. »
    A refusal prints only a short code and a fixed explanation (never the address or any database detail).
+   *(Clarification 2026-11-08: as before, this normal initial grant needs no second human. The trusted operator who runs
+   the command may be the owner personally, at their own terminal. What is required is the owner's own, informed,
+   contemporaneous participation and their own choice of the account. Use the command as shown, in an interactive
+   terminal without `-T`, so that the masked entry works; replace only the two quoted placeholder labels `<raison>` and
+   `<nom de l'opérateur>` with meaningful non-secret labels, never an e-mail address, password or code, because both
+   labels are recorded in the grant and the audit. For example:
+   `--reason "Attribution initiale du rôle editorial_owner" --operator "Propriétaire du projet"`.
+   Never put the address in the command line.)*
 3. **Owner, alone**: sign in; the site asks to enrol the authenticator: scan the code with **your own** application, enter a code,
    and store the recovery codes **offline, yourself** (never in chat, e-mail or a shared document).
+   *(A2, 2026-11-08, after the canonical refresh.)*
+   - **What you see.** The site shows **10 recovery codes**, once. Each is 25 lowercase letters and digits in five groups
+     of five; case does not matter when you type one.
+   - **How to keep them.** Write them down or keep them in your own password manager, away from the phone that holds the
+     authenticator. They will not be shown again.
+   - **What one code does.** With your password, one unused code lets you register a new authenticator yourself if the
+     phone is lost. A code never signs you in by itself.
+   - **Losing everything.** If the authenticator and every code are lost, access cannot be restored: no password-only,
+     e-mail, team or database route exists.
+   - **Never share them.** Never type, paste, photograph or screenshot the password, a 6-digit code, the setup key or QR
+     code, or a recovery code into a chat, an e-mail or a shared document. A reviewer must not ask for them, see them or
+     capture them.
 4. **Owner, alone**: open `/pedagogie`; every decision asks again for your password and a new code (step-up).
+   *(After enrolment the site signs you out. Sign in again, fresh, with your password and the NEXT code of your new
+   authenticator, then open `/pedagogie`.)*
 
 The audit log records the operator label, the reason, the role, the database purpose, the counts and the participation: « attested
 by the operator » in the genuine canonical_local database only (a self-attestation of the trusted operator, not an automated identity
 proof); in a rehearsal database it is always recorded as a « synthetic simulation » (fictional `.test` accounts). Never the address.
 
 ## 3. Recovery and lost factor (R54)
+
+> **Correction 2026-11-08 (Phase 4 Stage 4.0, owner-approved A2; supersedes the 2026-11-06 correction and the bullets
+> below as current policy, which are kept as dated history).** The owner APPROVED A2. The status is: source `1406527`,
+> local Root QA PASS, exact-head CI PASS (Root-verified), canonical app refreshed (app only) with Root's read-only checks
+> PASS, owner acceptance pending, and R54 not fully resolved. For a staff account, including `editorial_owner`, that holds **A2** codes, which every code set created by the
+> refreshed app is:
+>
+> - **Lost authenticator, codes kept.** At sign-in, give your password, then choose to use a recovery code and enter one
+>   unused 25-character code. That opens only the set-up of a new authenticator: no session, no access. Scan the new key
+>   with your own application and enter its first code. The site then shows **10 new codes** once (the old ones are dead)
+>   and signs every device out. Sign in again with your password and the next code of the new application.
+>   - Store the new codes offline.
+>   - Every editorial decision still asks for a fresh password and code.
+> - **Old 10-character codes.** These do not work for a staff account; generate new codes from « Mon compte » while your
+>   authenticator works. Parents' existing old codes keep working for them.
+> - **Lost authenticator AND every code.** **DISABLED, no recovery.** No password-only, e-mail or Mailpit, team or
+>   operator, database, self-attestation or new-account route exists. If compromise is suspected, the owner personally uses
+>   the password reset, which closes sessions and grants no MFA. Editorial work then stops.
+> - **The operator authorisation command** remains a fictional `.test` tool for disposable `fictional_fixture` databases.
+>   The server refuses it on `canonical_local` and `canonical_rehearsal`. It is never a genuine emergency mechanism.
 
 > **Correction 2026-11-06 (Phase 4 Stage 4.0, native02 / native02c; corrects the prior wording of the first two bullets
 > below, which said that your own recovery codes work without an operator and described an operator flow as if it were
