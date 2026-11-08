@@ -9,10 +9,11 @@ import { sql } from "drizzle-orm";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { decideStaffArea } from "@/server/authz/policy";
 import { SESSION_COOKIE } from "@/server/config/cookies";
-import { normalizeRecoveryCode } from "@/server/mfa/totp";
+import { bankFormat, parseA2Bank } from "@/server/mfa/recovery-codes";
+import { A2_DISPLAY_FORMAT } from "@/shared/recovery-code-format";
 import { cookieJar, createHarness, type Harness } from "./helpers/auth-harness";
 import { actorFor, resetRateLimits, resolutionFor, signIn, verifiedAdult } from "./helpers/flows";
-import { advanceSlots, base32Decode, clearsMfaCookie, codeAt, enrol, factorSecret, mfaSignIn, passwordStep, pendingSecret, staffAdult } from "./helpers/mfa";
+import { advanceSlots, base32Decode, clearsMfaCookie, codeAt, enrol, factorSecret, mfaSignIn, passwordStep, pendingSecret, staffAdult, storedBankOf } from "./helpers/mfa";
 import { noRegisteredSecret, registerSecret, same } from "./helpers/secrets";
 import { createTestDb, type TestDb } from "./helpers/test-db";
 
@@ -86,7 +87,11 @@ describe("staff enrolment (pending staff bootstrap)", () => {
     done.recoveryCodes.forEach((c) => registerSecret(c));
     expect(done.status).toBe("enrolled");
     expect(done.recoveryCodes).toHaveLength(10);
-    expect(done.recoveryCodes.every((c) => normalizeRecoveryCode(c) === c)).toBe(true);
+    // Phase 4 Stage 4.0: A2 display form only; the stored bank is hash-only (no code in it).
+    expect(done.recoveryCodes.every((c) => A2_DISPLAY_FORMAT.test(c))).toBe(true);
+    const bank = await storedBankOf(h, a.userId);
+    expect(bankFormat(bank) === "a2" && parseA2Bank(bank)?.length === 10).toBe(true);
+    expect(done.recoveryCodes.some((c) => bank.includes(c) || bank.includes(registerSecret(c.replace(/-/g, ""))))).toBe(false);
     expect(clearsMfaCookie(ok)).toBe(true);
     expect(ok.headers.getSetCookie().some((c) => c.startsWith(`${SESSION_COOKIE}=`))).toBe(false);
     const f = await q<{ verified: boolean; enabled: boolean }>(sql`select f.verified, u.two_factor_enabled as enabled from auth_two_factor f join auth_user u on u.id = f.user_id where f.user_id = ${a.userId}`);

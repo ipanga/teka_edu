@@ -20,7 +20,7 @@ import { stageNotice } from "../auth/scope";
 import type { AuthTx } from "../auth/transaction";
 import { json, problem } from "../http/problem";
 import { mfaLockedOut, recordMfaFailure, recordMfaSuccess, verifyFactorTotp } from "../mfa/service";
-import { decryptRecoveryCodes, encryptRecoveryCodes, newRecoveryCodes } from "../mfa/totp";
+import { newA2Bank, remainingRecoveryCodes } from "../mfa/recovery-codes";
 import { recordAudit } from "../services/audit";
 import { normalizePassword } from "@/shared/password-policy";
 import type {
@@ -86,10 +86,11 @@ export async function getAccountSecurity(c: AccountCtx<undefined>): Promise<Resp
     select (select f.backup_codes from auth_two_factor f where f.user_id = ${c.identity.userId} and f.verified) as backup_codes,
       (select st.security_epoch::text from auth_security_state st where st.user_id = ${c.identity.userId}) as epoch`);
   const row = r.rows[0];
+  // A2 (hash-only) or legacy (encrypted) bank: the count only; an unreadable bank is null.
   let remaining: number | null = null;
   if (row?.backup_codes) {
     const key = (await c.t.auth.$context).secretConfig;
-    remaining = (await decryptRecoveryCodes(key, row.backup_codes)).length;
+    remaining = await remainingRecoveryCodes(key, row.backup_codes);
   }
   const required = requiredMethod({ staffRoles: c.identity.staffRoles, hasVerifiedFactor: c.identity.mfaEnrolled });
   const stepUp = await currentStepUp(c.t.tx, { sessionId: c.identity.sessionId, userId: c.identity.userId, securityEpoch: Number(row?.epoch ?? 0) });
@@ -254,14 +255,15 @@ export async function regenerateRecoveryCodes(c: AccountCtx<{ totpCode: string }
   if (!(await consumeStepUp(c.t.tx, { sessionId: identity.sessionId, userId: state.userId, required: "password_totp", securityEpoch: epoch }))) {
     return problem(403, "step_up_required", { requestId: c.requestId });
   }
-  const codes = newRecoveryCodes();
+  // Phase 4 Stage 4.0: always a new A2 bank (hash-only); a legacy bank is replaced whole.
+  const bank = newA2Bank(state.userId);
   const u = await c.t.tx.execute(sql`
-    update auth_two_factor set backup_codes = ${await encryptRecoveryCodes(key, codes)} where user_id = ${state.userId} and verified returning user_id`);
+    update auth_two_factor set backup_codes = ${bank.stored} where user_id = ${state.userId} and verified returning user_id`);
   if (u.rows.length !== 1) throw new Error("factor missing");
   await bumpEpoch(c.t, state.userId);
   await c.t.tx.execute(sql`delete from auth_mfa_challenge where user_id = ${state.userId}`);
   await c.t.tx.execute(sql`delete from auth_session_permit where user_id = ${state.userId}`);
   await recordAudit(c.t.tx, { actorType: "adult", actorUserId: state.userId, action: "auth.mfa.recovery_codes_regenerated", outcome: "success", requestId: c.requestId });
   await stageNotice(c.t.scope, { userId: state.userId, email: state.email, kind: "security_notice", notice: "recovery_codes_regenerated" });
-  return json(200, { status: "regenerated", recoveryCodes: codes } satisfies RecoveryCodesResult);
+  return json(200, { status: "regenerated", recoveryCodes: bank.codes } satisfies RecoveryCodesResult);
 }

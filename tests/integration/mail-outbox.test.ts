@@ -33,7 +33,7 @@ import { stageNotice } from "@/server/auth/scope";
 import { runAuthTransaction } from "@/server/auth/transaction";
 import { createDbHandle } from "@/server/db/client";
 import { MAIL_TEMPLATE_VERSION } from "@/server/mail/catalog";
-import { realClock, type FrozenMail, type MailTransport } from "@/server/mail/delivery";
+import { freezeMail, realClock, type FrozenMail, type MailTransport } from "@/server/mail/delivery";
 import { createMailLedger } from "@/server/mail/ledger";
 import {
   createNoticeOutbox,
@@ -408,6 +408,39 @@ describe("mail outbox on real PostgreSQL (capture transports)", () => {
       await fixtureShift("update mail_outbox set template_version = 'teka-mail-v999' where id = $1", [staged.id]);
       expect(await make(cap.mailer).dispatch(staged)).toBe("abandoned_changed");
       expect(cap.sent).toEqual([]);
+    });
+
+    it("Phase 4 A2 (Root M2): a mfa_recovery_requested job staged by teka-mail-v1 code is abandoned by teka-mail-v2 code (never re-rendered, re-bound or sent); a new job is bound to v2 and says no access was granted", async () => {
+      expect(MAIL_TEMPLATE_VERSION).toBe("teka-mail-v2");
+      const a = await adult("mail.tpl.v1");
+      const cap = capture("resend");
+      const outbox = make(cap.mailer);
+      // Exactly the row the v1 code's stage() wrote (same columns, restricted runtime role, no
+      // privileged fixture): the v1 label in the row and inside the payload digest. Its payload is
+      // even byte-identical to today's rendering apart from that label: it must still not be sent.
+      const current = freezeMail({ kind: "security_notice", to: a.email, notice: "mfa_recovery_requested" }, { origin: ORIGIN, mode: "local" }, FROM);
+      const v1Digest = payloadDigest(secret, { ...current, templateVersion: "teka-mail-v1" });
+      const inserted = await app.query<{ id: string }>(
+        "insert into mail_outbox (record_kind, message_kind, notice_kind, template_version, user_id, recipient_digest, payload_digest) values ('outbox', 'security_notice', 'mfa_recovery_requested', 'teka-mail-v1', $1, $2, $3) returning id",
+        [a.userId, recipientDigest(secret, a.email), v1Digest],
+      );
+      const id = inserted.rows[0]!.id;
+      expect(await outbox.dispatch({ id })).toBe("abandoned_changed");
+      expect(cap.sent).toEqual([]);
+      const old = (await row(id))!;
+      expect(old).toMatchObject({ status: "abandoned_changed", last_outcome: "payload_changed", attempts: 1, template_version: "teka-mail-v1", notice_kind: "mfa_recovery_requested" });
+      // No re-binding / re-signing: the bound version and digests are untouched.
+      expect([old.payload_digest === v1Digest, old.recipient_digest === recipientDigest(secret, a.email)]).toEqual([true, true]);
+      // Final: a later dispatch finds nothing to claim (no replay).
+      expect(await outbox.dispatch({ id })).toBe("not_claimed");
+      expect(cap.sent).toEqual([]);
+      // A notice staged by the current code is bound to v2, sent once, with the truthful wording.
+      const fresh = await stageCommitted(outbox, { ...a, kind: "security_notice", notice: "mfa_recovery_requested" });
+      expect((await row(fresh.id))!.template_version).toBe("teka-mail-v2");
+      expect(await outbox.dispatch(fresh)).toBe("accepted");
+      expect(cap.sent.length).toBe(1);
+      const sent = cap.sent[0]!;
+      expect([sent.text.includes("Aucun accès n’a été accordé par cette demande."), sent.text.includes("vérification d’identité"), sent.html.includes("vérification d’identité")]).toEqual([true, false, false]);
     });
 
     it("the sender changed between staging and sending: abandoned_changed, no send", async () => {

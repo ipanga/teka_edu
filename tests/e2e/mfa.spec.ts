@@ -10,7 +10,7 @@
  * pages in the back/forward cache); a real navigation away and back is covered separately.
  */
 import { noRegisteredSecret, redact, sameValue, secretStep } from "./support/secrets";
-import { expect, type Browser, type Page } from "@playwright/test";
+import { expect, type Browser, type Page, type Request } from "@playwright/test";
 import { auditNoMedia, VIEWPORTS } from "./audit";
 import { adultWithHousehold, dbQuery, invitationMail, login, PASSWORD, resetRateLimits } from "./support";
 import { guardedPage, liveTest, test } from "./support/live";
@@ -147,9 +147,12 @@ liveTest("staff enrolment: no session from the password, key shown once, wrong f
   const codes = await readRecoveryCodes(page);
   expect(codes.length).toBe(10);
   for (const vp of VIEWPORTS) await auditNoMedia(page, "mfa-codes-view", vp, [".code-list", ".code-list li"], LIVE_REPORT);
-  // Staff guidance: a code never replaces the factor without the team's authorisation.
+  // Phase 4 Stage 4.0: the codes are A2 (five groups of five); staff guidance tells the truth:
+  // one code plus the password re-registers an application; losing everything is final.
+  expect(codes.every((c) => /^[a-z0-9]{5}(?:-[a-z0-9]{5}){4}$/.test(c))).toBe(true);
   await expect(page.locator("#mfa-codes-title").locator("..")).toContainText("il ne vous connecte pas");
-  await expect(page.locator("#mfa-codes-title").locator("..")).toContainText("même avec un code");
+  await expect(page.locator("#mfa-codes-title").locator("..")).toContainText("l’un de ces codes suffit, avec votre mot de passe");
+  await expect(page.locator("#mfa-codes-title").locator("..")).toContainText("l’accès ne pourra pas être rétabli depuis ce site");
   // Still no session after activation (by design).
   expect(await hasCookie(context, SESSION_COOKIE)).toBe(false);
   await page.getByRole("button", { name: "Terminer et me reconnecter" }).click();
@@ -169,7 +172,8 @@ liveTest("staff enrolment: no session from the password, key shown once, wrong f
   await expect(page.locator("#sec-secu")).toContainText("8 heures après la connexion");
   await expect(page.locator("#sec-secu")).toContainText("Superadmin (administration de la plateforme)");
   await expect(page.locator("#sec-secu")).toContainText("10 restants");
-  await expect(page.locator("#sec-secu")).toContainText("avec ou sans code de récupération");
+  await expect(page.locator("#sec-secu")).toContainText("un code de récupération actuel (25 caractères)");
+  await expect(page.locator("#sec-secu")).toContainText("l’accès ne peut pas être rétabli depuis ce site");
   expect(await hasCookie(context, MFA_COOKIE)).toBe(false);
 
   // Safe staff states only; the Superadmin role does not cover the editorial area.
@@ -373,34 +377,90 @@ liveTest("codes: wrong, expired and replayed refused; 5 attempts burn a challeng
   await p.context().close();
 });
 
-liveTest("lost factor: staff need the operator authorisation (recovery code and « lost » path), then replace the factor; the old factor stops working", async ({ page, request, browser }) => {
+liveTest("lost factor: a staff member self-recovers with a CURRENT (A2) recovery code and no operator, replaces the factor, and signs in with the NEW one; the fixture-only « lost » path still needs the operator authorisation", async ({ page, request, browser, guard }) => {
   const sa = await staffAdult(page, request, "mfa.lost");
   const { totp: oldTotp, codes } = await enrolThroughUi(page, sa.email);
 
-  // Without authorisation: refused BEFORE the recovery code is checked (not burnt).
+  // ---- UI-ONLY RENDERING CHECK (Root U1). NOT backend proof, NOT canonical proof. ----------
+  // The genuine-context screens (server-derived operatorPath = false) cannot occur on this
+  // fictional_fixture database. They are only RENDERED here, on this fictional .test account's
+  // own page, through two labelled ONE-SHOT guard plans (each consumed by exactly one request,
+  // every real value registered by the guard first): (1) the REAL /mfa/state answer with ONE
+  // field rewritten, operatorPath -> false; (2) a test-authored 409 problem body delivered
+  // INSTEAD of the real answer to a NONSECRET legacy-shaped recovery input (the server's real
+  // answer, asserted below, is a counted 401: nothing here is a server 409). The backend proof
+  // that the operator path is closed on canonical-shaped databases is the SEALED
+  // canonical_rehearsal real-PG suite (tests/integration/mfa-a2-recovery.test.ts). No app or
+  // account bypass is added. Both plans are consumed before the real A2 / fixture journeys.
+  const NONSECRET_LEGACY_SHAPED = "NoSec-Ui409";
+  const replacementStarts: string[] = [];
+  const onRequest = (r: Request) => {
+    if (new URL(r.url()).pathname === "/api/v1/mfa/replacement/start") replacementStarts.push(r.method());
+  };
+  page.on("request", onRequest);
+  const uiState = guard.plan("/api/v1/mfa/state", "after-transform", {
+    method: "POST",
+    transform: (real) => JSON.stringify({ ...(JSON.parse(real) as Record<string, unknown>), operatorPath: false }),
+  });
   await login(page, sa.email);
+  expect([await uiState.server, await uiState.delivered]).toEqual([200, true]);
+  const main = page.locator("main");
+  // Genuine LostStep: the intentional lockout, no replacement button, no operator / human-verification promise.
+  await page.getByRole("button", { name: "Je n’ai plus mon application ni mes codes" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Application et codes perdus" })).toBeVisible();
+  await expect(main).toContainText("ne peut pas être rétabli depuis ce site");
+  await expect(main).toContainText("Ce blocage est volontaire");
+  await expect(page.getByRole("button", { name: "Remplacer mon application" })).toHaveCount(0);
+  await expect(main).not.toContainText(/Environnement de test fictif|opérateur|responsable du projet|vérification d’identité|autoris/i);
+  for (const vp of VIEWPORTS) await auditNoMedia(page, "mfa-lost-genuine-ui-only", vp, ["main h1", "main .list-dots"], LIVE_REPORT);
+  expect(await secretStep("aucun secret sur l’écran de blocage", () => pageHasNoSecret(page))).toBe(true);
+  // Genuine needs_authorization (a staff LEGACY code refused): same state, the synthetic 409.
+  await page.getByRole("button", { name: "Retour" }).click();
   await page.getByText("Utiliser un code de récupération").click();
-  await expect(page.locator("#mfa-rec").locator("xpath=ancestor::form")).toContainText("même avec un code");
-  await fillSecret(page, "#mfa-rec", codes[0]!, "code de récupération sans autorisation");
+  const ui409 = guard.plan("/api/v1/mfa/recovery", "after-replace", {
+    method: "POST",
+    reply: { status: 409, body: JSON.stringify({ status: 409, code: "mfa_replacement_requires_authorization" }) },
+  });
+  await page.locator("#mfa-rec").fill(NONSECRET_LEGACY_SHAPED);
   await page.getByRole("button", { name: "Utiliser ce code" }).click();
-  await expect(page.getByRole("heading", { level: 1, name: "Autorisation nécessaire" })).toBeVisible();
-  await expect(page.getByText("C’est nécessaire même si vous avez un code de récupération.")).toBeVisible();
-  await expect(page.getByText(/alerte/)).toHaveCount(0);
+  expect([await ui409.server, await ui409.delivered]).toEqual([401, true]);
+  await expect(page.getByRole("heading", { level: 1, name: "Remplacement impossible ainsi" })).toBeVisible();
+  await expect(main).toContainText("code de récupération actuel (25 caractères)");
+  await expect(main).toContainText("Ce blocage est volontaire");
+  await expect(page.getByRole("button", { name: "Remplacer mon application" })).toHaveCount(0);
+  await expect(main).not.toContainText(/Environnement de test fictif|opérateur|responsable du projet|vérification d’identité|Autorisation nécessaire/i);
+  for (const vp of VIEWPORTS) await auditNoMedia(page, "mfa-needs-authorization-genuine-ui-only", vp, ["main h1", "main .list-dots"], LIVE_REPORT);
+  expect(await secretStep("aucun secret sur l’écran de refus", () => pageHasNoSecret(page))).toBe(true);
+  // No replacement request was ever sent from these genuine-context screens.
+  page.off("request", onRequest);
+  expect(replacementStarts).toEqual([]);
   await page.getByRole("link", { name: "Se reconnecter" }).click();
+  // ---- END OF THE UI-ONLY SECTION: both one-shot plans consumed; nothing is rewritten below. ----
+
+  // The « lost » path (no code) exists only on this fictional_fixture database for a .test
+  // address (server-derived operatorPath): labelled as such, and refused without an authorisation.
+  // (Real /mfa/state again: the fixture texts below prove the UI-only rewrite is gone.)
   await resetRateLimits();
   await login(page, sa.email);
   await page.getByRole("button", { name: "Je n’ai plus mon application ni mes codes" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Application et codes perdus" })).toBeVisible();
+  await expect(page.getByText(/Environnement de test fictif/)).toBeVisible();
   await page.getByRole("button", { name: "Remplacer mon application" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Autorisation nécessaire" })).toBeVisible();
+  await expect(page.getByText(/alerte/)).toHaveCount(0);
+  await page.getByRole("link", { name: "Se reconnecter" }).click();
 
-  // Operator authorisation (after an out-of-band identity check), then the « lost » path.
-  await operatorAuthorizesReplacement(sa.email);
+  // A2 self-recovery, no operator: an upper-case, hyphenless typed variant of a code
+  // (registered by fillSecret before it is typed) gives a recovery challenge, never a session.
   await resetRateLimits();
   await login(page, sa.email);
-  await page.getByRole("button", { name: "Je n’ai plus mon application ni mes codes" }).click();
-  await page.getByRole("button", { name: "Remplacer mon application" }).click();
-  await expect(page.getByRole("heading", { level: 1, name: "Remplacer votre application d’authentification" })).toBeVisible();
+  await page.getByText("Utiliser un code de récupération").click();
+  await expect(page.locator("#mfa-rec").locator("xpath=ancestor::form")).toContainText("seul un code de récupération actuel (25 caractères)");
+  await fillSecret(page, "#mfa-rec", codes[0]!.replace(/-/g, "").toUpperCase(), "code de récupération actuel, saisi en majuscules sans tirets");
+  await page.getByRole("button", { name: "Utiliser ce code" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Enregistrer une nouvelle application" })).toBeVisible();
+  await expect(page.getByText("il vous en reste 9")).toBeVisible();
+  expect(await hasCookie(page.context(), SESSION_COOKIE)).toBe(false);
   await page.getByRole("button", { name: "Afficher la clé de configuration" }).click();
   // The account-wide counter carries over: the new factor's FIRST code is above the old one's last slot.
   const newTotp = await readSetupKey(page, oldTotp);
@@ -409,31 +469,34 @@ liveTest("lost factor: staff need the operator authorisation (recovery code and 
   await expect(page.getByRole("heading", { level: 1, name: "Nouvelle application enregistrée" })).toBeVisible();
   const newCodes = await readRecoveryCodes(page);
   expect(newCodes.some((c) => codes.some((o) => sameValue(c, o)))).toBe(false);
+  expect(newCodes.every((c) => /^[a-z0-9]{5}(?:-[a-z0-9]{5}){4}$/.test(c))).toBe(true);
   await page.locator("label.choice", { hasText: "J’ai conservé ces codes en lieu sûr" }).click();
   await page.getByRole("button", { name: "Terminer et me reconnecter" }).click();
   await expect(page).toHaveURL(/\/connexion\?etat=deux-etapes-remplacee$/);
 
-  // The OLD factor no longer signs in; the new one does.
+  // The OLD factor and the old codes no longer work; the new factor does.
   const p = await fresh(browser);
   await resetRateLimits();
   await login(p, sa.email);
   await fillSecret(p, "#mfa-code", () => oldTotp.next(), "code de l’ancien facteur");
   await p.getByRole("button", { name: "Valider" }).click();
   await expect(p.locator("#mfa-code-err")).toContainText("Code incorrect");
+  await p.getByText("Utiliser un code de récupération").click();
+  await fillSecret(p, "#mfa-rec", codes[1]!, "ancien code après le remplacement");
+  await p.getByRole("button", { name: "Utiliser ce code" }).click();
+  await expect(p.locator("#mfa-rec-err")).toContainText("Code incorrect");
   await p.context().close();
   await mfaLogin(page, sa.email, newTotp);
   await expect(page).toHaveURL(/\/app\/compte$/);
   await signOut(page);
 
-  // A second authorisation, used through a NEW recovery code this time.
+  // The fixture-only operator path still works WITH an authorisation (the « lost » path).
   await operatorAuthorizesReplacement(sa.email);
   await resetRateLimits();
   await login(page, sa.email);
-  await page.getByText("Utiliser un code de récupération").click();
-  await fillSecret(page, "#mfa-rec", newCodes[0]!, "code de récupération autorisé");
-  await page.getByRole("button", { name: "Utiliser ce code" }).click();
+  await page.getByRole("button", { name: "Je n’ai plus mon application ni mes codes" }).click();
+  await page.getByRole("button", { name: "Remplacer mon application" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Remplacer votre application d’authentification" })).toBeVisible();
-  await expect(page.getByText("il vous en reste 9")).toBeVisible();
   // Abandon: the page forgets everything (no claim about the account or a session).
   await page.getByRole("button", { name: "Afficher la clé de configuration" }).click();
   await readSetupKey(page);
@@ -513,7 +576,7 @@ liveTest("former staff keeps the family MFA sign-in; recovery without operator; 
     await resetRateLimits();
     await login(p, st.email);
     await p.getByText("Utiliser un code de récupération").click();
-    await expect(p.locator("#mfa-rec").locator("xpath=ancestor::form")).not.toContainText("même avec un code");
+    await expect(p.locator("#mfa-rec").locator("xpath=ancestor::form")).not.toContainText("compte de l’équipe Teka");
     await fillSecret(p, "#mfa-rec", old, "ancien code de récupération");
     await p.getByRole("button", { name: "Utiliser ce code" }).click();
     await expect(p.locator("#mfa-rec-err")).toContainText("Code incorrect");

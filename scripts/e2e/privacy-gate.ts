@@ -240,7 +240,12 @@ function liveValues(): LiveValues {
     key,
     grouped: key.replace(/(.{4})(?=.)/g, "$1 "),
     qrMark: `QRMARK${randomBytes(12).toString("hex")}`,
-    codes: Array.from({ length: 4 }, () => `${part()}-${part()}`),
+    // Two legacy-shaped (5-5) and, Phase 4 Stage 4.0, two A2-shaped (five groups of five)
+    // NONSECRET sentinel codes: the guard must register both shapes before any failure.
+    codes: [
+      ...Array.from({ length: 2 }, () => `${part()}-${part()}`),
+      ...Array.from({ length: 2 }, () => Array.from({ length: 5 }, part).join("-")),
+    ],
     cookie: `CK${randomBytes(16).toString("hex")}`,
     jsCookie: `JS${randomBytes(16).toString("hex")}`,
     fill: `FILL${randomBytes(10).toString("hex")}`,

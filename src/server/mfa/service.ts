@@ -8,10 +8,22 @@
  * A challenge is valid only while: unconsumed, unexpired (statement time), bound to the
  * adult's CURRENT security epoch, the account active and verified, and its purpose still
  * matching the adult's state (enrolment: a staff grant and no verified factor; sign-in: a
- * verified factor; recovery: a verified factor and no grant; replacement: a valid operator
- * authorisation of the same epoch). Any mismatch consumes it: 410 mfa_challenge_invalid
- * and the cookie is cleared. A flip-back (reactivation, regrant) never revives it: the
- * epoch only grows.
+ * verified factor; recovery: a verified factor and, for a grant holder, a strictly valid
+ * CURRENT A2 bank; replacement: a valid operator authorisation of the same epoch on the
+ * fixture-only operator path). Any mismatch consumes it: 410 mfa_challenge_invalid and the
+ * cookie is cleared. A flip-back (reactivation, regrant) never revives it: the epoch only
+ * grows.
+ *
+ * Phase 4 Stage 4.0, owner-approved A2 (2026-11-08): every new recovery bank is A2 (25
+ * case-insensitive [a-z0-9], hash-only, ./recovery-codes.ts). A valid A2 code ALWAYS turns
+ * the sign-in challenge into a `recovery` challenge, for staff too, whatever operator
+ * authorisation exists (Root D4). A staff LEGACY (or unreadable) bank is refused BEFORE any
+ * code check (409, as before), except on the fixture-only operator path
+ * (./operator-path.ts: database class fictional_fixture AND a .test address). With no
+ * factor and no usable code there is no recovery at all (owner all-factor-loss policy).
+ * A recovery or replacement challenge is NOT a session: no route here grants one except
+ * /totp, and independently authenticated sessions stay until a successful replacement
+ * revokes them all (the factor trigger).
  *
  * TOTP: library hotp for slots s-1..s+1, the matched slot claimed atomically on the
  * account-global counter (enrolment: the pending row's own counter, then carried over).
@@ -38,15 +50,15 @@ import { recordAudit } from "../services/audit";
 import { hitRateLimit, MFA_ROUTE_LIMIT, mfaRouteKey } from "../services/rate-limit";
 import type { MfaCancelled, MfaEnrolled, MfaEnrollmentStarted, MfaRecoveryAccepted, MfaReplacementReady, MfaSignedIn, MfaStateView } from "@/shared/contracts/mfa";
 import { challengeTokenFromRequest, challengeTokenHash, clearedMfaCookie, createChallenge, mfaCookie } from "./challenge";
+import { operatorPathOpen } from "./operator-path";
 import { totpQrSvg } from "./qr";
+import { bankFormat, consumeA2Code, isValidA2Bank, newA2Bank, readLegacyBank, type BankFormat } from "./recovery-codes";
 import {
   consumeRecoveryCode,
-  decryptRecoveryCodes,
   decryptSecret,
   encryptRecoveryCodes,
   encryptSecret,
   matchTotpSlot,
-  newRecoveryCodes,
   newTotpSecret,
   normalizeRecoveryCode,
   normalizeTotpCode,
@@ -89,10 +101,15 @@ async function secretKey(t: AuthTx): Promise<SecretKey> {
 
 /**
  * A valid, unconsumed operator authorisation of the adult's CURRENT epoch (locked), or
- * null. The candidates are locked first (no clock); expiry is decided by a LATER statement
- * on the post-wait clock (R2).
+ * null. Root C1: ONLY on the fixture-only operator path (database class fictional_fixture
+ * AND the locked adult's .test address, ./operator-path.ts); anywhere else null, before any
+ * authorisation row is even locked. The candidates are locked first (no clock); expiry is
+ * decided by a LATER statement on the post-wait clock (R2).
  */
-async function validAuthorization(tx: Tx, userId: string, epoch: number, id?: string | null): Promise<string | null> {
+async function validAuthorization(tx: Tx, state: AdultState, id?: string | null): Promise<string | null> {
+  if (!(await operatorPathOpen(tx, state.email))) return null;
+  const userId = state.userId;
+  const epoch = state.securityEpoch;
   await tx.execute(sql`
     select a.id from auth_mfa_operator_authorization a
     where a.user_id = ${userId} and a.consumed_at is null and a.security_epoch = ${epoch}
@@ -144,14 +161,27 @@ async function openChallenge(t: AuthTx, c: MfaCtx, allowed: readonly MfaChalleng
       if (!grant || state.hasVerifiedFactor) return consume();
       break;
     case "recovery":
-      if (!state.hasVerifiedFactor || grant) return consume();
+      // A grant holder's recovery challenge exists only after an A2 code consumption: the
+      // CURRENT bank must still be a strictly valid A2 bank (plain read under L2, no clock).
+      if (!state.hasVerifiedFactor) return consume();
+      if (grant && !isValidA2Bank(await storedBank(t.tx, state.userId))) return consume();
       break;
     case "replacement":
-      authorizationId = await validAuthorization(t.tx, state.userId, state.securityEpoch, challenge.operator_authorization_id);
+      authorizationId = await validAuthorization(t.tx, state, challenge.operator_authorization_id);
       if (!state.hasVerifiedFactor || !challenge.operator_authorization_id || !authorizationId) return consume();
       break;
   }
   return { ok: true, o: { state, challenge, authorizationId, key: await secretKey(t) } };
+}
+
+/**
+ * The stored recovery bank of the adult's verified factor, read WITHOUT a lock (every runtime
+ * writer of backup_codes holds the per-adult lock this transaction already holds). Never
+ * returned, logged or audited.
+ */
+async function storedBank(tx: Tx, userId: string): Promise<string | null> {
+  const r = await tx.execute<{ backup_codes: string }>(sql`select backup_codes from auth_two_factor where user_id = ${userId} and verified`);
+  return r.rows[0]?.backup_codes ?? null;
 }
 
 /** Account-global lockout check (locks the MFA state row, L4). */
@@ -222,12 +252,16 @@ export { lockedOut as mfaLockedOut, recordFailure as recordMfaFailure, recordSuc
 
 /* ------------------------------------------------------------------------------ routes */
 
-/** POST /api/v1/mfa/state: purpose and step only (no secret). Read-only. */
+/**
+ * POST /api/v1/mfa/state: purpose and step only (no secret). Read-only. `operatorPath` is a
+ * DISPLAY fact derived by the same server predicate as the fixture-only operator path; it
+ * grants nothing (every operator route re-checks it independently).
+ */
 export async function mfaState(t: AuthTx, c: MfaCtx): Promise<Response> {
   const hash = challengeTokenHash(challengeTokenFromRequest(c.req));
   if (!hash) return invalid(c);
-  const r = await t.tx.execute<{ purpose: MfaChallengePurpose; expires_at: Date; valid: boolean; staff: boolean; pending: boolean }>(sql`
-    select ch.purpose, ch.expires_at,
+  const r = await t.tx.execute<{ purpose: MfaChallengePurpose; expires_at: Date; valid: boolean; staff: boolean; pending: boolean; email: string }>(sql`
+    select ch.purpose, ch.expires_at, u.email,
       (ch.consumed_at is null and ch.expires_at > statement_timestamp() and ch.security_epoch = st.security_epoch
         and u.status = 'active' and u.email_verified) as valid,
       exists (select 1 from staff_role_grant g where g.user_id = ch.user_id and g.revoked_at is null) as staff,
@@ -243,6 +277,7 @@ export async function mfaState(t: AuthTx, c: MfaCtx): Promise<Response> {
     step: row.purpose === "sign_in" ? "code" : row.pending ? "verify" : "start",
     expiresAt: new Date(row.expires_at).toISOString(),
     staff: row.staff,
+    operatorPath: await operatorPathOpen(t.tx, row.email),
   };
   return json(200, body);
 }
@@ -281,9 +316,13 @@ export async function mfaTotp(t: AuthTx, c: MfaCtx, body: { code: string }): Pro
 
 /**
  * POST /api/v1/mfa/recovery {code}: a recovery code turns the sign-in challenge into a
- * recovery (no grant) or replacement (staff, operator authorisation) challenge. It never
- * creates a session. Staff without a valid authorisation: 409 BEFORE the code is checked
- * (no code burnt, no attempt counted), audited, e-mailed.
+ * `recovery` challenge (any A2 code, staff included; any legacy code of a non-staff adult)
+ * or, ONLY on the fixture-only operator path with a LEGACY staff bank, a `replacement`
+ * challenge bound to the operator authorisation. It never creates a session and never bumps
+ * the epoch. The verifier is chosen by the STORED bank, never by the input. A staff LEGACY
+ * (or unreadable) bank without the fixture operator path: 409 BEFORE the code is checked
+ * (no code burnt, no attempt counted), audited, e-mailed. Every A2 attempt that fails
+ * (malformed, wrong, replayed, corrupt bank) counts against the challenge and account budgets.
  */
 export async function mfaRecovery(t: AuthTx, c: MfaCtx, body: { code: string }): Promise<Response> {
   const opened = await openChallenge(t, c, ["sign_in"]);
@@ -291,46 +330,87 @@ export async function mfaRecovery(t: AuthTx, c: MfaCtx, body: { code: string }):
   const { state, challenge, key } = opened.o;
   const staff = state.staffRoles.length > 0;
   let authorizationId: string | null = null;
-  if (staff) {
-    authorizationId = await validAuthorization(t.tx, state.userId, state.securityEpoch);
-    if (!authorizationId) return replacementNeedsAuthorization(t, c, state);
+  // Plain read under L2 (no lock, no clock): which verifier applies. An A2 bank never
+  // consults an operator authorisation (Root D4).
+  const announced = bankFormat(await storedBank(t.tx, state.userId));
+  if (staff && announced !== "a2") {
+    authorizationId = await validAuthorization(t.tx, state);
+    if (!authorizationId) return replacementNeedsAuthorization(t, c, state, announced);
   }
   if (await lockedOut(t.tx, state.userId)) return problem(429, "mfa_locked", { requestId: c.requestId });
-  const code = normalizeRecoveryCode(body.code);
   const f = await t.tx.execute<{ backup_codes: string }>(sql`select backup_codes from auth_two_factor where user_id = ${state.userId} and verified for update`);
   const stored = f.rows[0]?.backup_codes;
-  if (!code || !stored) return recordFailure(t.tx, c, state.userId, challenge, "recovery");
-  const { matched, remaining } = consumeRecoveryCode(await decryptRecoveryCodes(key, stored), code);
-  if (!matched) return recordFailure(t.tx, c, state.userId, challenge, "recovery");
-  // Consume exactly this code (compare-and-swap on the previous ciphertext). NO epoch bump:
-  // the converted challenge and, for staff, the authorisation stay valid (own transition).
+  if (!stored) return recordFailure(t.tx, c, state.userId, challenge, "recovery");
+  const format = bankFormat(stored);
+  // Defensive re-dispatch on the locked row (every writer holds L2, so it cannot differ).
+  if (staff && format !== "a2" && !authorizationId) return replacementNeedsAuthorization(t, c, state, format);
+  let remainingStored: string;
+  let remaining: number;
+  if (format === "a2") {
+    const out = consumeA2Code(stored, state.userId, body.code);
+    if (out.status === "corrupt") return unreadableBank(t, c, state, challenge, format);
+    if (out.status !== "matched") return recordFailure(t.tx, c, state.userId, challenge, "recovery");
+    remainingStored = out.stored;
+    remaining = out.remaining;
+  } else if (format === "legacy") {
+    const code = normalizeRecoveryCode(body.code);
+    if (!code) return recordFailure(t.tx, c, state.userId, challenge, "recovery");
+    const codes = await readLegacyBank(key, stored);
+    if (codes === null) return unreadableBank(t, c, state, challenge, format);
+    const used = consumeRecoveryCode(codes, code);
+    if (!used.matched) return recordFailure(t.tx, c, state.userId, challenge, "recovery");
+    // A legacy remainder stays legacy (never converted into an A2 bank).
+    remainingStored = await encryptRecoveryCodes(key, used.remaining);
+    remaining = used.remaining.length;
+  } else {
+    return unreadableBank(t, c, state, challenge, format);
+  }
+  // A2 always -> recovery; a legacy staff bank reaches this point only on the fixture
+  // operator path (authorisation locked and valid) -> replacement.
+  const next: "recovery" | "replacement" = format !== "a2" && staff ? "replacement" : "recovery";
+  if (next === "replacement" && !authorizationId) throw new UnexpectedAuthOutcome("recovery path");
+  // Consume exactly this code (compare-and-swap on the previous stored value). NO epoch bump:
+  // the converted challenge (and, on the operator path, the authorisation) stay valid.
   const cas = await t.tx.execute(sql`
-    update auth_two_factor set backup_codes = ${await encryptRecoveryCodes(key, remaining)}
+    update auth_two_factor set backup_codes = ${remainingStored}
     where user_id = ${state.userId} and backup_codes = ${stored} returning user_id`);
   if (cas.rows.length !== 1) throw new UnexpectedAuthOutcome("recovery code consumption");
   await recordSuccess(t.tx, state.userId);
   await t.tx.execute(sql`update auth_mfa_challenge set consumed_at = statement_timestamp() where id = ${challenge.id}`);
-  const next = await createChallenge(t.tx, { userId: state.userId, purpose: staff ? "replacement" : "recovery", securityEpoch: state.securityEpoch, operatorAuthorizationId: authorizationId });
-  await recordAudit(t.tx, { actorType: "adult", actorUserId: state.userId, action: "auth.mfa.recovery_code_used", outcome: "success", requestId: c.requestId, metadata: { remaining: remaining.length, staff } });
+  const created = await createChallenge(t.tx, { userId: state.userId, purpose: next, securityEpoch: state.securityEpoch, operatorAuthorizationId: next === "replacement" ? authorizationId : null });
+  const path = next === "replacement" ? "operator" : "self";
+  await recordAudit(t.tx, { actorType: "adult", actorUserId: state.userId, action: "auth.mfa.recovery_code_used", outcome: "success", requestId: c.requestId, metadata: { remaining, staff, format, path } });
   // Phase 3D.1: token-free notices are staged in this transaction, dispatched after COMMIT.
   await stageNotice(t.scope, { userId: state.userId, email: state.email, kind: "security_notice", notice: "recovery_code_used" });
-  const res = json(200, { status: "recovery_accepted", next: staff ? "replacement" : "recovery", remainingRecoveryCodes: remaining.length } satisfies MfaRecoveryAccepted);
-  res.headers.append("Set-Cookie", mfaCookie(next.token, next.expiresAt, next.now, c.secureCookies));
+  const res = json(200, { status: "recovery_accepted", next, remainingRecoveryCodes: remaining } satisfies MfaRecoveryAccepted);
+  res.headers.append("Set-Cookie", mfaCookie(created.token, created.expiresAt, created.now, c.secureCookies));
   return res;
 }
 
-async function replacementNeedsAuthorization(t: AuthTx, c: MfaCtx, state: AdultState): Promise<Response> {
-  await recordAudit(t.tx, { actorType: "adult", actorUserId: state.userId, action: "auth.mfa.recovery_requested", outcome: "denied", requestId: c.requestId, metadata: { staff: state.staffRoles.length > 0 } });
+/** A corrupt or unknown stored bank: fail closed, counted like a wrong code, no detail. */
+async function unreadableBank(t: AuthTx, c: MfaCtx, state: AdultState, challenge: ChallengeRow, format: BankFormat): Promise<Response> {
+  await recordAudit(t.tx, { actorType: "adult", actorUserId: state.userId, action: "auth.mfa.recovery_bank_unreadable", outcome: "denied", requestId: c.requestId, metadata: { format, staff: state.staffRoles.length > 0 } });
+  return recordFailure(t.tx, c, state.userId, challenge, "recovery");
+}
+
+async function replacementNeedsAuthorization(t: AuthTx, c: MfaCtx, state: AdultState, format?: BankFormat): Promise<Response> {
+  const metadata: Record<string, string | boolean> = { staff: state.staffRoles.length > 0 };
+  if (format) metadata.format = format;
+  await recordAudit(t.tx, { actorType: "adult", actorUserId: state.userId, action: "auth.mfa.recovery_requested", outcome: "denied", requestId: c.requestId, metadata });
   await stageNotice(t.scope, { userId: state.userId, email: state.email, kind: "security_notice", notice: "mfa_recovery_requested" });
   return problem(409, "mfa_replacement_requires_authorization", { requestId: c.requestId });
 }
 
-/** POST /api/v1/mfa/replacement/start {}: lost factor, no code: needs an operator authorisation. */
+/**
+ * POST /api/v1/mfa/replacement/start {}: lost factor, no code. ONLY on the fixture-only
+ * operator path (Root C1): anywhere else there is no authorisation to find (409), so an
+ * adult without any factor or usable code stays locked out (owner all-factor-loss policy).
+ */
 export async function mfaReplacementStart(t: AuthTx, c: MfaCtx): Promise<Response> {
   const opened = await openChallenge(t, c, ["sign_in"]);
   if (!opened.ok) return opened.response;
   const { state, challenge } = opened.o;
-  const authorizationId = await validAuthorization(t.tx, state.userId, state.securityEpoch);
+  const authorizationId = await validAuthorization(t.tx, state);
   if (!authorizationId) return replacementNeedsAuthorization(t, c, state);
   await t.tx.execute(sql`update auth_mfa_challenge set consumed_at = statement_timestamp() where id = ${challenge.id}`);
   const next = await createChallenge(t.tx, { userId: state.userId, purpose: "replacement", securityEpoch: state.securityEpoch, operatorAuthorizationId: authorizationId });
@@ -376,7 +456,7 @@ export async function mfaEnrollmentStart(t: AuthTx, c: MfaCtx): Promise<Response
  * verified before activation; then, in this transaction, the own proofs are consumed
  * BEFORE the factor write (challenge, authorisation), the verified factor is inserted
  * (enrolment) or re-keyed with verified kept true (recovery/replacement: qualification
- * never drops), new recovery codes replace the old ones, the slot is carried to the
+ * never drops), a new A2 recovery bank replaces the old one, the slot is carried to the
  * account-global counter, and the factor trigger bumps the epoch and deletes every
  * session. No session is created: the adult signs in again with the NEXT code.
  */
@@ -404,15 +484,15 @@ export async function mfaEnrollmentVerify(t: AuthTx, c: MfaCtx, body: { code: st
     const a = await t.tx.execute(sql`update auth_mfa_operator_authorization set consumed_at = statement_timestamp() where id = ${authorizationId} and consumed_at is null returning id`);
     if (a.rows.length !== 1) throw new UnexpectedAuthOutcome("authorization consumption");
   }
-  const codes = newRecoveryCodes();
-  const codesCiphertext = await encryptRecoveryCodes(key, codes);
+  // Every new bank is A2 and hash-only; the old codes, of either format, die with this write.
+  const bank = newA2Bank(state.userId);
   if (challenge.purpose === "enrollment") {
     await t.tx.execute(sql`
-      insert into auth_two_factor (secret, backup_codes, user_id, verified) values (${row.secret_ciphertext}, ${codesCiphertext}, ${state.userId}, true)`);
+      insert into auth_two_factor (secret, backup_codes, user_id, verified) values (${row.secret_ciphertext}, ${bank.stored}, ${state.userId}, true)`);
     await t.tx.execute(sql`update auth_user set two_factor_enabled = true where id = ${state.userId}`);
   } else {
     const u = await t.tx.execute(sql`
-      update auth_two_factor set secret = ${row.secret_ciphertext}, backup_codes = ${codesCiphertext}, failed_verification_count = 0, locked_until = null
+      update auth_two_factor set secret = ${row.secret_ciphertext}, backup_codes = ${bank.stored}, failed_verification_count = 0, locked_until = null
       where user_id = ${state.userId} and verified returning user_id`);
     if (u.rows.length !== 1) throw new UnexpectedAuthOutcome("factor replacement");
   }
@@ -430,10 +510,10 @@ export async function mfaEnrollmentVerify(t: AuthTx, c: MfaCtx, body: { code: st
     action: enrolled ? "auth.mfa.enrolled" : "auth.mfa.factor_replaced",
     outcome: "success",
     requestId: c.requestId,
-    metadata: { purpose: challenge.purpose, staff: state.staffRoles.length > 0 },
+    metadata: { purpose: challenge.purpose, staff: state.staffRoles.length > 0, format: "a2" },
   });
   await stageNotice(t.scope, { userId: state.userId, email: state.email, kind: "security_notice", notice: enrolled ? "mfa_enrolled" : "mfa_replaced" });
-  return withClearedCookie(json(200, { status: enrolled ? "enrolled" : "replaced", recoveryCodes: codes } satisfies MfaEnrolled), c);
+  return withClearedCookie(json(200, { status: enrolled ? "enrolled" : "replaced", recoveryCodes: bank.codes } satisfies MfaEnrolled), c);
 }
 
 /** POST /api/v1/mfa/cancel {}: consumes the challenge (if any) and clears the cookie. */

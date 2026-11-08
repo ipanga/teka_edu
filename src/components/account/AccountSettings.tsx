@@ -241,17 +241,24 @@ function RecoveryHelp({ staff, enrolled }: { staff: boolean; enrolled: boolean }
           réinitialisation réussie, toutes vos sessions sont fermées.
         </li>
         {staff ? (
-          <li>
-            Téléphone perdu, avec ou sans code de récupération : contactez l’équipe Teka. Elle vérifie d’abord votre identité en dehors de ce site, puis
-            autorise le remplacement ; vous enregistrez alors une nouvelle application à la connexion, puis vous vous reconnectez avec elle.
-          </li>
+          <>
+            <li>
+              Téléphone perdu : à la connexion, un code de récupération actuel (25 caractères) vous permet d’enregistrer vous-même une nouvelle
+              application, puis de vous reconnecter avec elle. Il n’ouvre pas de session à lui seul.
+            </li>
+            <li>
+              Un ancien code à 10 caractères n’est plus accepté pour un compte de l’équipe Teka : tant que votre application fonctionne, générez de
+              nouveaux codes ci-dessus.
+            </li>
+            <li>Téléphone et codes de récupération perdus : l’accès ne peut pas être rétabli depuis ce site (ni par le mot de passe seul, ni par e-mail, ni par l’équipe).</li>
+          </>
         ) : enrolled ? (
           <>
             <li>
               Téléphone perdu, avec la vérification en deux étapes : à la connexion, un code de récupération vous permet d’enregistrer une nouvelle
               application, puis de vous reconnecter avec elle. Il n’ouvre pas de session à lui seul.
             </li>
-            <li>Téléphone et codes de récupération perdus : l’équipe Teka vérifie d’abord votre identité, puis autorise le remplacement.</li>
+            <li>Téléphone et codes de récupération perdus : l’accès ne peut pas être rétabli depuis ce site (ni par le mot de passe seul, ni par e-mail, ni par l’équipe).</li>
           </>
         ) : null}
         <li>Personne, pas même l’équipe Teka, ne choisit votre mot de passe ou vos codes à votre place.</li>

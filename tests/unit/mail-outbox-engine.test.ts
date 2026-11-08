@@ -246,6 +246,26 @@ describe("pre-send check: the last await before the provider call", () => {
     expect(releaseOf(f.calls)).toEqual([["pending", false, "budget_exhausted"]]);
   });
 
+  it("Phase 4 A2 (Root M2): a job staged under the historical teka-mail-v1 is abandoned by teka-mail-v2 code — never re-rendered, re-bound, re-signed or sent", async () => {
+    expect(MAIL_TEMPLATE_VERSION).toBe("teka-mail-v2");
+    for (const notice of ["mfa_recovery_requested", "sessions_revoked"] as const) {
+      resetOutboxProcessStateForTests();
+      const j = job();
+      // As the v1 code bound it: the v1 label in the row AND inside its payload digest. Even a payload
+      // whose bytes match today's rendering except for the label must not be sent.
+      const current = freezeMail({ kind: "security_notice", to: j.to, notice }, { origin: LOCAL_ORIGIN, mode: "local" }, LOCAL_FROM, j.id);
+      Object.assign(j.row, { notice_kind: notice, template_version: "teka-mail-v1", payload_digest: payloadDigest(SECRET, { ...current, templateVersion: "teka-mail-v1" }) });
+      const cap = capture();
+      const f = scripted(j, healthy);
+      expect([notice, await make(f.db, cap.mailer, fakeClock()).dispatch({ id: j.id })]).toEqual([notice, "abandoned_changed"]);
+      expect(cap.sent).toEqual([]);
+      expect(f.calls.map((c) => c.kind)).toEqual(["claim", "check", "release"]);
+      expect(releaseOf(f.calls)).toEqual([["abandoned_changed", false, "payload_changed"]]);
+      // The release never rewrites the bound version or digests (no re-binding / re-signing).
+      expect(f.calls.some((c) => c.params.includes("teka-mail-v2") || c.params.includes(payloadDigest(SECRET, current)))).toBe(false);
+    }
+  });
+
   it("a different current address: abandoned_changed, no attempt", async () => {
     const j = job();
     const cap = capture();

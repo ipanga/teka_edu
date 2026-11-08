@@ -4,9 +4,13 @@
  * client). The challenge itself travels ONLY in the teka3b.mfa cookie, never in a body.
  */
 import { z } from "zod";
+import { A2_DISPLAY_FORMAT } from "../recovery-code-format";
 
 export const mfaEmptyBody = z.strictObject({});
-/** A 6-digit TOTP code or a recovery code (format checked by the server after NFKC). */
+/**
+ * A 6-digit TOTP code or a recovery code (format checked by the server after NFKC; the
+ * verifier is chosen by the STORED bank, never by this body). No other field exists.
+ */
 export const mfaCodeBody = z.strictObject({ code: z.string().min(1).max(64) });
 
 export type MfaPurpose = "sign_in" | "enrollment" | "recovery" | "replacement";
@@ -16,8 +20,18 @@ export type MfaStateView = {
   /** sign_in: enter a code; enrollment-like purposes: start (new key) or verify (first code). */
   step: "code" | "start" | "verify";
   expiresAt: string;
-  /** The adult holds a global role (a lost factor then needs the operator authorisation). */
+  /**
+   * The adult holds a global role. A current (A2) recovery code lets them register a new
+   * application themselves; an older (legacy) code does not. Without any factor or usable
+   * code there is no recovery (owner all-factor-loss policy).
+   */
   staff: boolean;
+  /**
+   * DISPLAY ONLY, server-derived (fictional_fixture database AND a .test address): the
+   * fictional operator-authorisation path exists for this adult. It grants nothing; the
+   * operator routes re-check the same predicate independently.
+   */
+  operatorPath: boolean;
 };
 
 export type MfaSignedIn = { status: "signed_in" };
@@ -41,6 +55,7 @@ export const mfaStateResponse: z.ZodType<MfaStateView> = z.object({
   step: z.enum(["code", "start", "verify"]),
   expiresAt: instant,
   staff: z.boolean(),
+  operatorPath: z.boolean(),
 });
 export const mfaSignedInResponse: z.ZodType<MfaSignedIn> = z.object({ status: z.literal("signed_in") });
 export const mfaRecoveryResponse: z.ZodType<MfaRecoveryAccepted> = z.object({
@@ -60,6 +75,7 @@ export const mfaEnrollmentStartedResponse: z.ZodType<MfaEnrollmentStarted> = z.o
 });
 export const mfaEnrolledResponse: z.ZodType<MfaEnrolled> = z.object({
   status: z.enum(["enrolled", "replaced"]),
-  recoveryCodes: z.array(z.string().regex(/^[A-Za-z0-9]{5}-[A-Za-z0-9]{5}$/)).min(1).max(20),
+  // Every bank the server issues is A2 (five lowercase groups of five).
+  recoveryCodes: z.array(z.string().regex(A2_DISPLAY_FORMAT)).min(1).max(20),
 });
 export const mfaCancelledResponse: z.ZodType<MfaCancelled> = z.object({ status: z.literal("cancelled") });

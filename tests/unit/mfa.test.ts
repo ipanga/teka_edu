@@ -15,13 +15,15 @@ import {
   encryptRecoveryCodes,
   encryptSecret,
   matchTotpSlot,
-  newRecoveryCodes,
   newTotpSecret,
   normalizeRecoveryCode,
   normalizeTotpCode,
   provisioningUri,
   totpCodeAt,
 } from "@/server/mfa/totp";
+// Phase 4 Stage 4.0: the legacy generator left src/ (every new bank is A2); the LEGACY
+// verification primitives below stay covered with a labelled fixture generator.
+import { newLegacyRecoveryCodes as newRecoveryCodes, swapLegacyCase, SYNTHETIC_LEGACY_RECOVERY_CODES } from "../support/legacy-recovery-codes";
 
 afterEach(() => {
   vi.useRealTimers();
@@ -73,7 +75,7 @@ describe("input normalisation", () => {
     for (const bad of ["12345", "1234567", "12a456", "", "١٢٣٤٥٦"]) expect([bad, normalizeTotpCode(bad)]).toEqual([bad, null]);
   });
 
-  it("recovery codes: 5+5 alphanumeric, the hyphen optional on input and re-inserted, case kept", () => {
+  it("LEGACY recovery codes: 5+5 alphanumeric, the hyphen optional on input and re-inserted, case kept", () => {
     expect(normalizeRecoveryCode("abCDe-12345")).toBe("abCDe-12345");
     expect(normalizeRecoveryCode("abCDe12345")).toBe("abCDe-12345");
     expect(normalizeRecoveryCode(" abCDe 12345 ")).toBe("abCDe-12345");
@@ -81,7 +83,7 @@ describe("input normalisation", () => {
   });
 });
 
-describe("recovery codes and storage format", () => {
+describe("LEGACY recovery codes and storage format (labelled fixture generator; verification kept)", () => {
   it("10 distinct codes in the library format; single use with constant-time comparison; case-sensitive", () => {
     const codes = newRecoveryCodes();
     expect(codes).toHaveLength(10);
@@ -91,8 +93,14 @@ describe("recovery codes and storage format", () => {
     expect([used.matched, used.remaining.length, used.remaining.includes(codes[3]!)]).toEqual([true, 9, false]);
     const again = consumeRecoveryCode(used.remaining, codes[3]!);
     expect(again.matched).toBe(false);
-    const swapped = codes[0]!.replace(/[a-z]/, (ch) => ch.toUpperCase());
-    if (swapped !== codes[0]) expect(consumeRecoveryCode(codes, swapped).matched).toBe(false);
+    // Case-sensitive, deterministically (Root T2): the LABELLED synthetic mixed-case NONSECRET bank
+    // always has letters to swap, so this assertion never depends on a random draw.
+    const fixed = [...SYNTHETIC_LEGACY_RECOVERY_CODES];
+    expect(fixed.every((c) => normalizeRecoveryCode(c) === c && /[a-z]/.test(c) && /[A-Z]/.test(c))).toBe(true);
+    const swapped = swapLegacyCase(fixed[0]!);
+    expect([swapped !== fixed[0], fixed.includes(swapped), normalizeRecoveryCode(swapped) === swapped]).toEqual([true, false, true]);
+    expect(consumeRecoveryCode(fixed, swapped).matched).toBe(false);
+    expect(consumeRecoveryCode(fixed, fixed[0]!).matched).toBe(true);
   });
 
   it("secrets and codes round-trip through the library's symmetricEncrypt (plugin format), never as plaintext", async () => {

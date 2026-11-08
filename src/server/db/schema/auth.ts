@@ -160,8 +160,11 @@ export const authEmailVerificationUse = pgTable(
  * - UNIQUE (user_id): the plugin reads with findOne({ userId });
  * - verified NOT NULL WITHOUT default and CHECK (verified): the table holds only VERIFIED
  *   factors (pending enrolment material lives in auth_mfa_pending_factor);
- * - secret and backup_codes are ciphertexts in the library's own format
- *   (symmetricEncrypt with the auth secret config); never readable by teka_authz.
+ * - secret is a ciphertext in the library's own format (symmetricEncrypt with the auth
+ *   secret config); never readable by teka_authz. backup_codes (same TEXT column, no SQL
+ *   reader): Phase 4 Stage 4.0 writes only hash-only A2 banks ("teka-rc2$" + digests,
+ *   src/server/mfa/recovery-codes.ts); a legacy encrypted bank stays readable for
+ *   verification only. Comment only: no column, constraint or migration change.
  * The plugin's index on the secret ciphertext is not created (useless on ciphertext; Q6).
  */
 export const authTwoFactor = pgTable(

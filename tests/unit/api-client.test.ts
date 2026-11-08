@@ -14,7 +14,12 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { z } from "zod";
 import { getJson, outcomeUnknown, postJson, sendJson } from "@/components/forms/api";
 import { totpQrSvg } from "@/server/mfa/qr";
-import { newRecoveryCodes, newTotpSecret, provisioningUri } from "@/server/mfa/totp";
+import { newA2Bank } from "@/server/mfa/recovery-codes";
+import { newTotpSecret, provisioningUri } from "@/server/mfa/totp";
+import { newLegacyRecoveryCodes } from "../support/legacy-recovery-codes";
+
+/** Phase 4 Stage 4.0: what the server issues now (A2 display form); throwaway, booleans only. */
+const newRecoveryCodes = () => newA2Bank("44444444-4444-4444-8444-444444444444").codes;
 import {
   accountSecurityResponse,
   accountViewResponse,
@@ -207,8 +212,16 @@ describe("Phase 3B.3 account / MFA / sign-in answers", () => {
     for (const bad of [{ status: "enrolled", recoveryCodes: [] }, { status: "enrolled" }, { status: "enrolled", recoveryCodes: ["<script>"] }, { status: "signed_in", recoveryCodes: newRecoveryCodes() }]) {
       expect(ok(mfaEnrolledResponse, bad)).toBe(false);
     }
-    expect(ok(mfaStateResponse, { purpose: "sign_in", step: "code", expiresAt: instant, staff: true })).toBe(true);
-    expect(ok(mfaStateResponse, { purpose: "admin", step: "code", expiresAt: instant, staff: true })).toBe(false);
+    // The server never issues a legacy (5-5) or a non-display A2 form any more: unusable.
+    expect(ok(mfaEnrolledResponse, { status: "enrolled", recoveryCodes: newLegacyRecoveryCodes() })).toBe(false);
+    expect(ok(recoveryCodesResponse, { status: "regenerated", recoveryCodes: newLegacyRecoveryCodes() })).toBe(false);
+    expect(ok(mfaEnrolledResponse, { status: "enrolled", recoveryCodes: newRecoveryCodes().map((c) => c.toUpperCase()) })).toBe(false);
+    expect(ok(mfaEnrolledResponse, { status: "enrolled", recoveryCodes: newRecoveryCodes().map((c) => c.replace(/-/g, "")) })).toBe(false);
+    expect(ok(mfaStateResponse, { purpose: "sign_in", step: "code", expiresAt: instant, staff: true, operatorPath: false })).toBe(true);
+    expect(ok(mfaStateResponse, { purpose: "sign_in", step: "code", expiresAt: instant, staff: true, operatorPath: true })).toBe(true);
+    expect(ok(mfaStateResponse, { purpose: "sign_in", step: "code", expiresAt: instant, staff: true })).toBe(false);
+    expect(ok(mfaStateResponse, { purpose: "sign_in", step: "code", expiresAt: instant, staff: true, operatorPath: "yes" })).toBe(false);
+    expect(ok(mfaStateResponse, { purpose: "admin", step: "code", expiresAt: instant, staff: true, operatorPath: false })).toBe(false);
     expect(ok(mfaSignedInResponse, { status: "signed_in" })).toBe(true);
     expect(ok(mfaRecoveryResponse, { status: "recovery_accepted", next: "replacement", remainingRecoveryCodes: 9 })).toBe(true);
     expect(ok(mfaRecoveryResponse, { status: "recovery_accepted", next: "session", remainingRecoveryCodes: 9 })).toBe(false);

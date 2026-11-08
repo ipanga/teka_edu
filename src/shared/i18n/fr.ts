@@ -59,7 +59,7 @@ const MESSAGES: Partial<Record<ProblemCode, string>> = {
   mfa_enrollment_restart_limit: "Le nombre maximal de nouvelles clés est atteint pour cette demande. Reconnectez-vous pour recommencer.",
   mfa_not_enrolled: "La vérification en deux étapes n’est pas activée pour ce compte.",
   mfa_replacement_requires_authorization:
-    "Le remplacement de la vérification en deux étapes de ce compte doit d’abord être autorisé par l’équipe Teka, après vérification de votre identité.",
+    "Ce remplacement n’est pas possible ainsi pour ce compte. Pour un compte de l’équipe Teka, un code de récupération actuel (25 caractères) permet d’enregistrer vous-même une nouvelle application ; un ancien code à 10 caractères ne le permet plus.",
   staff_functions_unavailable: "Les fonctions d’administration ne sont pas encore disponibles.",
   unknown_outcome: "La réponse n’a pas pu être confirmée : l’opération a peut-être abouti.",
   // Phase 3C.4: sessions and observations (the server decides every one of them).

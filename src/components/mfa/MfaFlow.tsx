@@ -25,6 +25,7 @@ import {
 } from "@/shared/contracts/mfa";
 import { messageFor, NETWORK_ERROR } from "@/shared/i18n/fr";
 import { RETURN_SUITES, type ReturnSuite } from "@/shared/links";
+import { recoveryInputShape } from "@/shared/recovery-code-format";
 import { OneTimeCodes } from "./OneTimeCodes";
 import { useSecretLifetime, type SecretLifetime } from "./secret-lifetime";
 
@@ -38,7 +39,7 @@ type View =
   | { kind: "error"; message: string }
   | { kind: "code"; state: MfaStateView }
   | { kind: "lost"; state: MfaStateView }
-  | { kind: "needs_authorization" }
+  | { kind: "needs_authorization"; operatorPath: boolean }
   | { kind: "setup"; state: MfaStateView; key: SetupKey | null; info?: string }
   | { kind: "codes"; codes: string[]; replaced: boolean; staff: boolean }
   | { kind: "codes_cleared"; replaced: boolean; shown: boolean }
@@ -195,21 +196,33 @@ export function MfaFlow({ suite }: { suite: ReturnSuite | null }) {
           </p>
           <p>
             Reconnectez-vous avec votre mot de passe. Si vous devez encore utiliser un code de récupération, prenez-en un autre que celui-ci.
-            {view.staff ? " Pour un compte de l’équipe Teka, le remplacement de l’application doit aussi être autorisé par l’équipe." : ""}
+            {view.staff ? " Pour un compte de l’équipe Teka, seul un code de récupération actuel (25 caractères) est accepté." : ""}
           </p>
         </StateCard>
       );
     case "needs_authorization":
-      return (
+      // Reached by a staff account whose stored codes are of the OLD format (or unreadable),
+      // or by the fixture-only operator route without an authorisation. The fictional
+      // operator texts are shown only when the SERVER derived that path for this adult.
+      return view.operatorPath ? (
         <StateCard kind="warn" icon="shield" title="Autorisation nécessaire" actions={again}>
           <p>{messageFor("mfa_replacement_requires_authorization")}</p>
           <ul className="list-dots small">
-            <li>
-              Contactez l’équipe Teka par le moyen habituel : elle vérifie votre identité en dehors de ce site. C’est nécessaire même si vous avez un code
-              de récupération.
-            </li>
+            <li>Environnement de test fictif : ici seulement, un opérateur de test peut autoriser le remplacement pour une durée limitée.</li>
             <li>Personne ne vous demandera votre mot de passe ni un code.</li>
             <li>Une fois l’autorisation donnée, reconnectez-vous : vous pourrez alors enregistrer une nouvelle application, puis vous reconnecter avec elle.</li>
+          </ul>
+        </StateCard>
+      ) : (
+        <StateCard kind="warn" icon="shield" title="Remplacement impossible ainsi" actions={again}>
+          <p>{messageFor("mfa_replacement_requires_authorization")}</p>
+          <ul className="list-dots small">
+            <li>Si votre application fonctionne encore : connectez-vous avec elle, puis générez de nouveaux codes de récupération dans « Mon compte ».</li>
+            <li>Si vous avez un code de récupération actuel (25 caractères), reconnectez-vous et utilisez-le.</li>
+            <li>
+              Sans application ni code de récupération valable, l’accès ne peut pas être rétabli depuis ce site. Ce blocage est volontaire : ni le mot de
+              passe seul, ni un e-mail, ni l’équipe ne peuvent le contourner.
+            </li>
           </ul>
         </StateCard>
       );
@@ -306,7 +319,7 @@ function CodeStep({
     const c = r.problem?.code;
     if (r.status === 410) return setView({ kind: "invalid" });
     if (c === "mfa_locked") return setView({ kind: "locked" });
-    if (c === "mfa_replacement_requires_authorization") return setView({ kind: "needs_authorization" });
+    if (c === "mfa_replacement_requires_authorization") return setView({ kind: "needs_authorization", operatorPath: state.operatorPath });
     fail(field, messageFor(c));
   }
 
@@ -325,9 +338,12 @@ function CodeStep({
 
   async function submitRecovery(e: FormEvent) {
     e.preventDefault();
+    // Sent as typed (NFKC, spaces removed): the server normalises it again and picks the
+    // verifier from the STORED codes, never from this shape pre-check.
     const v = rec.normalize("NFKC").replace(/\s+/g, "");
     setRec("");
-    if (!/^[A-Za-z0-9]{5}-?[A-Za-z0-9]{5}$/.test(v)) return fail("mfa-rec", "Saisissez un code de récupération (10 caractères, par exemple abcde-12345).");
+    if (recoveryInputShape(v) === null)
+      return fail("mfa-rec", "Saisissez un code de récupération : 25 caractères par groupes de 5 (majuscules ou minuscules), ou 10 caractères pour un ancien code.");
     setBusy(true);
     const r = await postJson("/api/v1/mfa/recovery", { code: v }, {}, mfaRecoveryResponse);
     if (r.ok) {
@@ -391,11 +407,12 @@ function CodeStep({
           <p className="small">
             Un code de récupération sert une seule fois. Il ne vous connecte pas : il vous permet d’enregistrer une nouvelle application, puis de vous
             reconnecter avec elle.
-            {state.staff ? " Pour un compte de l’équipe Teka, l’équipe doit d’abord vérifier votre identité et autoriser ce remplacement, même avec un code." : ""}
+            {state.staff ? " Pour un compte de l’équipe Teka, seul un code de récupération actuel (25 caractères) le permet ; un ancien code à 10 caractères n’est plus accepté." : ""}
           </p>
           <TextField
             id="mfa-rec"
             label="Code de récupération"
+            hint="25 caractères par groupes de 5, tirets facultatifs (ou 10 caractères pour un ancien code)."
             autoComplete="off"
             spellCheck={false}
             autoCapitalize="none"
@@ -439,16 +456,39 @@ function LostStep({ state, setView, show, signInHref }: { state: MfaStateView; s
     }
     setBusy(false);
     if (r.status === 410) return setView({ kind: "invalid" });
-    if (r.problem?.code === "mfa_replacement_requires_authorization") return setView({ kind: "needs_authorization" });
+    if (r.problem?.code === "mfa_replacement_requires_authorization") return setView({ kind: "needs_authorization", operatorPath: state.operatorPath });
     setError(outcomeUnknown(r) ? "La réponse n’a pas pu être lue. Reconnectez-vous puis réessayez." : messageFor(r.problem?.code));
+  }
+
+  if (!state.operatorPath) {
+    // The intentional all-factor-loss lockout (owner policy): no replacement button and no
+    // promise of any human verification. The server refuses every such route anyway.
+    return (
+      <MfaCard title="Application et codes perdus">
+        <p>Sans votre application ni un code de récupération valable, l’accès à ce compte ne peut pas être rétabli depuis ce site.</p>
+        <ul className="list-dots small">
+          <li>Ce blocage est volontaire : ni le mot de passe seul, ni un e-mail, ni l’équipe Teka ne peuvent remplacer la vérification en deux étapes.</li>
+          <li>Si vous retrouvez votre application ou un code de récupération, revenez en arrière ou reconnectez-vous et utilisez-le.</li>
+          <li>Personne ne vous demandera votre mot de passe ni un code.</li>
+        </ul>
+        <div className="row">
+          <Button variant="quiet" onClick={() => setView({ kind: "code", state })}>
+            Retour
+          </Button>
+        </div>
+        <p className="small muted">
+          <Link href={signInHref}>Recommencer la connexion</Link>
+        </p>
+      </MfaCard>
+    );
   }
 
   return (
     <MfaCard title="Application et codes perdus">
       <p>Sans votre application ni un code de récupération, la vérification ne peut pas être faite ici.</p>
       <ul className="list-dots small">
-        <li>L’équipe Teka vérifie d’abord votre identité, en dehors de ce site ; personne ne vous demandera votre mot de passe ni un code.</li>
-        <li>Elle autorise ensuite le remplacement pour une durée limitée.</li>
+        <li>Environnement de test fictif : ici seulement, un opérateur de test peut autoriser le remplacement pour une durée limitée.</li>
+        <li>Personne ne vous demandera votre mot de passe ni un code.</li>
         <li>Vous enregistrez alors une nouvelle application, puis vous vous reconnectez.</li>
       </ul>
       <p className="small">Si l’autorisation a déjà été donnée, continuez :</p>

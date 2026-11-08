@@ -13,8 +13,8 @@ import { sql } from "drizzle-orm";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { cookieJar, createHarness, GOOD_PASSWORD, ORIGIN, uniqueEmail, type Harness } from "./helpers/auth-harness";
 import { resetRateLimits, resolutionFor, verifiedAdult } from "./helpers/flows";
-import { enrol, mfaSignIn, staffAdult } from "./helpers/mfa";
-import { registerResponseSecrets } from "./helpers/secrets";
+import { enrol, mfaSignIn, staffAdult, storedBankOf } from "./helpers/mfa";
+import { registerResponseSecrets, same } from "./helpers/secrets";
 import { createTestDb, type TestDb } from "./helpers/test-db";
 
 let t: TestDb;
@@ -92,7 +92,11 @@ describe("direct server-side calls never yield a usable session or assurance", (
     // path it consumes one code and returns the EXISTING session (no new session, no
     // assurance change). Unreachable over HTTP (404 above) and never called by Teka (static
     // inventory below): a direct server-side call could only burn a code, never assure.
+    // Phase 4 Stage 4.0: the bank is A2 (hash-only), which the plugin cannot even decrypt:
+    // the direct call consumes nothing (bank byte-identical) and still assures nothing.
+    const bankBefore = await storedBankOf(h, a.userId);
     await settle(api.verifyBackupCode!({ body: { code: recoveryCodes[9]! }, headers }));
+    expect(same(await storedBankOf(h, a.userId), bankBefore)).toBe(true);
     expect(await settle(api.disableTwoFactor!({ body: { password: GOOD_PASSWORD }, headers }))).not.toBe("resolved");
     expect(await assurance()).toEqual(before);
     expect(await sessions(a.userId)).toBe(1);

@@ -45,8 +45,10 @@ describe("binding digests", () => {
       freezeMail({ kind: "password_changed", to }, ctx, LOCAL_FROM),
     ];
     for (const v of variants) expect(payloadDigest(SECRET_A, v) === d).toBe(false);
-    expect(payloadDigest(SECRET_A, { ...base, templateVersion: "teka-mail-v2" }) === d).toBe(false);
+    // Any other version label (the historical teka-mail-v1 since Phase 4 A2, or a later one) changes the digest.
+    for (const other of ["teka-mail-v1", "teka-mail-v3"]) expect([other, payloadDigest(SECRET_A, { ...base, templateVersion: other }) === d]).toEqual([other, false]);
     expect(base.templateVersion).toBe(MAIL_TEMPLATE_VERSION);
+    expect(MAIL_TEMPLATE_VERSION).toBe("teka-mail-v2");
   });
 });
 

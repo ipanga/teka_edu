@@ -8,8 +8,13 @@
  *   slots s-1, s, s+1 (explicit window 1, 30 s period, 6 digits), each compared with
  *   better-auth/crypto constantTimeEqual; ALL three are always computed; the matched slot
  *   is returned so that the caller can claim it atomically (replay protection);
- * - recovery codes: 10 x generateRandomString(10, a-z, 0-9, A-Z) formatted xxxxx-xxxxx
- *   (the plugin's own generator), stored as symmetricEncrypt(JSON.stringify(codes)).
+ * - LEGACY recovery codes (before the owner-approved A2 format of Phase 4 Stage 4.0):
+ *   10 x 10 [A-Za-z0-9] formatted xxxxx-xxxxx (about 59.5 bits each), stored as
+ *   symmetricEncrypt(JSON.stringify(codes)). Only their VERIFICATION remains here (the
+ *   case-sensitive normaliser, decryption, one-code consumption and the re-encryption of a
+ *   legacy remainder after a consumption). No runtime path generates a legacy bank any more:
+ *   every new bank is A2 (./recovery-codes.ts); the legacy generator lives in the test
+ *   support only, for labelled legacy fixtures.
  * Nothing here logs or returns a secret except to its caller.
  */
 import { createOTP } from "@better-auth/utils/otp";
@@ -33,7 +38,7 @@ export function normalizeTotpCode(input: string): string | null {
   return TOTP_CODE.test(v) ? v : null;
 }
 
-/** NFKC, spaces removed, hyphen re-inserted; case-sensitive; null when malformed. */
+/** LEGACY codes: NFKC, spaces removed, hyphen re-inserted; case-sensitive; null when malformed. */
 export function normalizeRecoveryCode(input: string): string | null {
   const v = input.normalize("NFKC").replace(/\s+/g, "");
   const m = RECOVERY_CODE.exec(v);
@@ -75,10 +80,6 @@ export function provisioningUri(secret: string, account: string): { uri: string;
   return { uri, manualKey };
 }
 
-export function newRecoveryCodes(): string[] {
-  return Array.from({ length: RECOVERY_CODE_COUNT }, () => generateRandomString(10, "a-z", "0-9", "A-Z")).map((c) => `${c.slice(0, 5)}-${c.slice(5)}`);
-}
-
 export async function encryptSecret(key: SecretKey, secret: string): Promise<string> {
   return symmetricEncrypt({ key, data: secret });
 }
@@ -87,6 +88,7 @@ export async function decryptSecret(key: SecretKey, ciphertext: string): Promise
   return symmetricDecrypt({ key, data: ciphertext });
 }
 
+/** LEGACY: re-encrypts the remainder of a legacy bank after a one-code consumption only. */
 export async function encryptRecoveryCodes(key: SecretKey, codes: string[]): Promise<string> {
   return symmetricEncrypt({ key, data: JSON.stringify(codes) });
 }
@@ -97,7 +99,7 @@ export async function decryptRecoveryCodes(key: SecretKey, ciphertext: string): 
   return parsed;
 }
 
-/** Compares `code` with EVERY stored code (constant time each); returns the remaining set. */
+/** LEGACY: compares `code` with EVERY stored code (constant time each); returns the remaining set. */
 export function consumeRecoveryCode(stored: string[], code: string): { matched: boolean; remaining: string[] } {
   let matchedIndex = -1;
   stored.forEach((c, i) => {

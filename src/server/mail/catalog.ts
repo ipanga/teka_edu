@@ -7,7 +7,11 @@
  * - Token-free kinds (password_changed, security_notice) carry no link, code, key, token or
  *   device detail: they are the only kinds that may be staged durably in the outbox
  *   (migration 0016) inside the business transaction that caused them.
- * The French wording of every security notice is the accepted Phase 3B.3 text, unchanged.
+ * The French wording of every security notice is the accepted Phase 3B.3 text, EXCEPT
+ * mfa_recovery_requested (Phase 4 A2, Root M1): its former staff clause promised an identity
+ * verification by the project lead that the owner-approved A2 policy does not offer, so it now
+ * states only what happened (a request was refused, no access was granted, a request alone
+ * cannot replace the second factor). That change is why MAIL_TEMPLATE_VERSION is teka-mail-v2.
  */
 export const SECURITY_NOTICE_KINDS = [
   "sessions_revoked",
@@ -31,8 +35,11 @@ export type OutboxMessageKind = (typeof OUTBOX_MESSAGE_KINDS)[number];
  * Version of the rendered templates. A staged outbox job records the version it was rendered
  * with; if the running code renders another version, the job is abandoned (never re-sent with
  * different content under the same idempotency key). Bump on ANY change of rendered output.
+ * teka-mail-v1: Phase 3B.3 / 3D.1 texts. teka-mail-v2 (Phase 4 A2): mfa_recovery_requested
+ * reworded (Root M1/M2). A job still pending under teka-mail-v1 when v2 code runs is abandoned
+ * (abandoned_changed / payload_changed), never re-rendered, re-bound or re-sent.
  */
-export const MAIL_TEMPLATE_VERSION = "teka-mail-v1";
+export const MAIL_TEMPLATE_VERSION = "teka-mail-v2";
 
 /**
  * Invitation validity in days. The authoritative expiry is SQL (migration 0006:
@@ -71,7 +78,7 @@ export const NOTICES: Record<SecurityNoticeKind, { subject: string; paragraphs: 
   },
   mfa_recovery_requested: {
     subject: "Demande d’accès sans application d’authentification",
-    paragraphs: ["Une connexion à votre compte Teka Edu a demandé un accès sans l’application d’authentification. Pour un compte du personnel, le remplacement exige une vérification d’identité par le responsable du projet.", "Si vous n’êtes pas à l’origine de cette demande, changez votre mot de passe."],
+    paragraphs: ["Une connexion à votre compte Teka Edu a demandé un accès sans l’application d’authentification. Aucun accès n’a été accordé par cette demande. Une demande seule ne permet pas de remplacer votre second facteur.", "Si vous n’êtes pas à l’origine de cette demande, changez votre mot de passe."],
   },
   mfa_replacement_authorized: {
     subject: "Remplacement du second facteur autorisé",

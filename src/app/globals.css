@@ -372,8 +372,9 @@ details.disclosure > .disclosure-body { padding: 0 0 16px; }
   font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: var(--fs-md); letter-spacing: 0.06em;
   overflow-wrap: anywhere; word-break: break-all; padding: 10px 12px; border-radius: var(--r-md); background: var(--surface-warm); border: 1px solid var(--hairline);
 }
-.code-list { list-style: none; display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); }
-.code-list li { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: var(--fs-md); letter-spacing: 0.04em; padding: 8px 10px; border-radius: 10px; background: var(--surface-warm); border: 1px solid var(--hairline); text-align: center; }
+/* A2 codes are 29 characters (five groups of five): one column per code on narrow screens; a code wraps inside its own cell rather than overflowing. */
+.code-list { list-style: none; display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); }
+.code-list li { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: var(--fs-md); letter-spacing: 0.02em; padding: 8px 10px; border-radius: 10px; background: var(--surface-warm); border: 1px solid var(--hairline); text-align: center; min-width: 0; overflow-wrap: anywhere; }
 .input-code { max-width: 14ch; font-size: 1.25rem; letter-spacing: 0.2em; font-variant-numeric: tabular-nums; }
 @media (max-width: 560px) {
   .device-row { grid-template-columns: auto minmax(0, 1fr); }

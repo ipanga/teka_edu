@@ -21,6 +21,7 @@
  */
 import { registerPrivate, registerSecret, secretStep } from "./secrets";
 import { privateJsonValues } from "../../../scripts/e2e/redaction";
+import { a2Variants, RECOVERY_A2_VALUE, recoveryShapedText, recoveryShapedValues } from "./recovery-shapes";
 import {
   test as base,
   request as playwrightRequest,
@@ -134,9 +135,7 @@ export function registerQrSvg(svg: string): void {
   for (const p of pieces) loose(p);
 }
 
-const RECOVERY = /\b[A-Za-z0-9]{5}-[A-Za-z0-9]{5}\b/g;
 const BASE32_RUN = /\b[A-Z2-7]{16,128}=*/g;
-const RECOVERY_VALUE = /^[A-Za-z0-9]{5}-[A-Za-z0-9]{5}$/;
 const BASE32_VALUE = /^[A-Z2-7]{16,128}=*$/;
 const SVG = /<svg[\s>][\s\S]*?<\/svg>/;
 
@@ -167,10 +166,12 @@ export function registerSecretBody(text: string): void {
         if (key === "manualKey") registerManualKey(v);
         else if (key === "qrSvg") registerQrSvg(v);
         else if (key === "recoveryCodes" || key === "token" || key === "otpauth" || key === "uri") loose(v);
-        if (RECOVERY_VALUE.test(v.trim())) loose(v.trim());
-        // Inside a longer string: a code-shaped piece WITH a digit (ordinary hyphenated
-        // words have none); base32 runs of 16+ capitals are never ordinary text.
-        for (const m of v.match(RECOVERY) ?? []) if (/\d/.test(m)) loose(m);
+        // A2 (Phase 4 Stage 4.0): every exact form of a listed code (hyphenless, upper-case).
+        if (key === "recoveryCodes" && RECOVERY_A2_VALUE.test(v.trim())) for (const x of a2Variants(v.trim())) loose(x);
+        // Whole code-shaped values (legacy or A2) and, inside a longer string, code-shaped
+        // pieces WITH a digit (ordinary hyphenated words have none); base32 runs of 16+
+        // capitals are never ordinary text.
+        for (const x of recoveryShapedValues(v)) loose(x);
         if (BASE32_VALUE.test(v.trim())) registerManualKey(v.trim());
         for (const m of v.match(BASE32_RUN) ?? []) registerManualKey(m);
         const svg = SVG.exec(v);
@@ -183,7 +184,7 @@ export function registerSecretBody(text: string): void {
     for (const p of privateJsonValues(parsed)) registerPrivate(p);
     return;
   }
-  for (const m of text.match(RECOVERY) ?? []) loose(m);
+  for (const m of recoveryShapedText(text)) loose(m);
   for (const m of text.match(BASE32_RUN) ?? []) registerManualKey(m);
   const svg = SVG.exec(text.replace(/\\"/g, '"').replace(/\\n/g, "\n"));
   if (svg) registerQrSvg(svg[0]);

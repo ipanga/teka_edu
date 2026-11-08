@@ -147,3 +147,48 @@ describe("catalogue and lifetimes", () => {
     expect(MAIL_TEMPLATE_VERSION).toMatch(/^teka-mail-v[1-9][0-9]{0,3}$/);
   });
 });
+
+describe("Phase 4 A2: the mfa_recovery_requested notice is truthful (Root M1/M2)", () => {
+  const DENIED = "Aucun accès n’a été accordé par cette demande.";
+  const NO_REPLACEMENT = "Une demande seule ne permet pas de remplacer votre second facteur.";
+  const REQUESTED = "Une connexion à votre compte Teka Edu a demandé un accès sans l’application d’authentification.";
+  const CHANGE_PASSWORD = "Si vous n’êtes pas à l’origine de cette demande, changez votre mot de passe.";
+  /** Wording of the former (teka-mail-v1) clause and of any operator / support / reset promise. */
+  const FALSE_PROMISES = [/vérification d’identité/i, /vérification d'identité/i, /identit/i, /responsable du projet/i, /compte du personnel/i, /le remplacement exige/i, /support/i, /assistance/i, /réinitialis/i, /débloqu/i, /contactez/i];
+
+  it("bumped the rendered-template version to teka-mail-v2 for this content change", () => {
+    expect(MAIL_TEMPLATE_VERSION).toBe("teka-mail-v2");
+  });
+
+  it("the catalogue paragraphs: denial notice, no operator / identity-verification promise, compromise guidance kept", () => {
+    const n = NOTICES.mfa_recovery_requested;
+    expect(n.subject).toBe("Demande d’accès sans application d’authentification");
+    expect(n.paragraphs).toEqual([`${REQUESTED} ${DENIED} ${NO_REPLACEMENT}`, CHANGE_PASSWORD]);
+    for (const re of FALSE_PROMISES) expect([String(re), n.paragraphs.some((p) => re.test(p))]).toEqual([String(re), false]);
+  });
+
+  for (const ctx of [LOCAL, PROD]) {
+    it(`renders the new text in French plaintext AND HTML (${ctx.mode}), with no false promise, link, code or token`, () => {
+      const r = renderMail({ kind: "security_notice", to: fictionalAddress(), notice: "mfa_recovery_requested" }, ctx);
+      expect(r.templateVersion).toBe("teka-mail-v2");
+      for (const s of [REQUESTED, DENIED, NO_REPLACEMENT, CHANGE_PASSWORD]) {
+        expect([s.slice(0, 30), r.text.includes(s), r.html.includes(esc(s))]).toEqual([s.slice(0, 30), true, true]);
+      }
+      // The preheader (first paragraph) carries the denial too.
+      expect(r.html).toContain(`<div style="display:none;max-height:0;overflow:hidden;opacity:0">${esc(`${REQUESTED} ${DENIED} ${NO_REPLACEMENT}`)}</div>`);
+      // Body only: the production footer's neutral "adressez-vous au responsable du projet" is not part of the notice.
+      const footer = ctx.mode === "local" ? LOCAL_FOOTER : PRODUCTION_FOOTER;
+      const textBody = r.text.slice(0, r.text.indexOf(footer));
+      const htmlBody = r.html.slice(0, r.html.indexOf(esc(footer)));
+      expect(textBody.length).toBeGreaterThan(0);
+      expect(htmlBody.length).toBeGreaterThan(0);
+      for (const re of FALSE_PROMISES) expect([String(re), re.test(textBody), re.test(htmlBody)]).toEqual([String(re), false, false]);
+      expect(urls(r.text)).toEqual([]);
+      expect(urls(r.html)).toEqual([]);
+      expect(r.text).not.toMatch(/\b\d{6}\b/);
+      expect(r.text).not.toMatch(/\b[a-z0-9]{5}-[a-z0-9]{5}\b/i);
+      expect(r.text).not.toMatch(/\b[0-9a-f]{32,}\b/i);
+      expect(r.text).not.toMatch(/jeton|token|teka-rc2/i);
+    });
+  }
+});

@@ -21,7 +21,7 @@ export function OneTimeCodes({
 }: {
   id: string;
   codes: string[];
-  /** The adult holds a global role: a code alone never replaces the factor (owner-verified authorisation first). */
+  /** The adult holds a global role: these (A2) codes let them replace the application themselves. */
   staff: boolean;
   title: string;
   intro: string;
@@ -44,8 +44,9 @@ export function OneTimeCodes({
         <p>
           Ces {codes.length} codes ne seront plus jamais affichés. Chaque code ne sert qu’une fois, si vous perdez votre téléphone : il ne vous connecte
           pas, il vous permet d’enregistrer une nouvelle application, puis de vous reconnecter avec elle.
-          {staff ? " Pour un compte de l’équipe Teka, l’équipe doit aussi vérifier votre identité et autoriser ce remplacement, même avec un code." : ""}
+          {staff ? " Pour un compte de l’équipe Teka aussi, l’un de ces codes suffit, avec votre mot de passe, pour enregistrer vous-même une nouvelle application." : ""}
         </p>
+        <p>Si vous perdez à la fois l’application et tous ces codes, l’accès ne pourra pas être rétabli depuis ce site.</p>
         <p>Conservez-les hors de ce téléphone, par exemple sur papier ou dans un gestionnaire de mots de passe.</p>
       </Notice>
       <ul className="code-list" aria-label="Codes de récupération">
