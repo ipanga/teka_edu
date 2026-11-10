@@ -1,0 +1,245 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-GS-2026-09-29",
+  "academicYear": "2026-2027",
+  "level": "GS",
+  "date": "2026-09-29",
+  "contentOrigin": "canonical",
+  "title": "Le renard et la porte du poulailler",
+  "goals": [
+    {
+      "fr": "Respecter les règles de sécurité d'un parcours, pour soi et pour les autres : attendre la permission, laisser de la place, rappeler une règle.",
+      "enParentNote": "You stay responsible for safety; your child is never put in charge of another child's safety."
+    },
+    {
+      "fr": "Dire comment est le renard des contes (rusé, affamé), ce qui le montre, et prévoir ce qu'il pourrait faire dans une autre histoire.",
+      "enParentNote": "These traits belong to the tale's fox, not to real foxes."
+    }
+  ],
+  "childSentence": "Le renard est rusé : il fait semblant ! Moi, j'attends la permission avant de partir.",
+  "competencyLinks": {
+    "focus": ["TK-GS-PHY-EQU-03", "TK-GS-LNG-CMP-01"],
+    "review": ["TK-GS-TSP-CHR-01", "TK-GSB-VIV-OBJ-02", "TK-GS-MTH-RNG-01"],
+    "observe": [],
+    "readinessChecks": [
+      {
+        "competencyId": "TK-GSB-VIV-OBJ-02",
+        "ifNotYetSeen": "Aujourd'hui, dans « La galette des poules », gardez deux outils (une cuillère, un couteau en plastique à bout rond) et une seule action (couper la pâte) : l'enfant montre l'outil, l'adulte dit pourquoi. Le travail du 30 septembre sur les objets dangereux partira de là ; rien n'est noté comme acquis."
+      }
+    ]
+  },
+  "entryCheck": "Le conte du 15 septembre (le renard et les dix poules) et les règles du 28 septembre aident ; s'ils n'ont pas eu lieu, ce n'est pas un retard : le conte d'aujourd'hui se suffit à lui-même. On ne suppose rien de ce que l'enfant sait déjà.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-GS-PHY-EQU-03",
+      "indicators": [
+        "Attend la permission de l'adulte avant de commencer le parcours.",
+        "Rappelle ou suit une règle de sécurité pour lui et pour les autres (« On ne pousse pas »)."
+      ]
+    },
+    {
+      "competencyId": "TK-GS-LNG-CMP-01",
+      "indicators": [
+        "Donne deux traits du renard du conte (rusé, affamé) et ce qui les montre.",
+        "Dit ce que le renard pourrait faire dans une nouvelle histoire."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Le renard : une chaussette orange ou marron sur la main, ou une peluche ; deux ou trois peluches pour les poules",
+      "qty": "1 + 2 ou 3",
+      "safety": "Sans petite pièce qui se détache."
+    },
+    {
+      "item": "Deux coussins et une ligne au sol qui ne glisse pas (ruban de peintre collé, ou ligne déjà sur le sol)",
+      "qty": "2 + 1",
+      "safety": "Coussins posés au sol, on ne monte pas dessus ; ruban essayé d'abord sur un petit morceau ; pas d'écharpe posée, qui glisse (SR-HEIGHT, SR-MOVE)."
+    },
+    {
+      "item": "Dix gobelets retournés ou papiers pliés (la file des poules), un livre (la porte) et une chaussure (le bois)",
+      "qty": "10 + 1 + 1",
+      "safety": "Gobelets incassables ; la file reste à l'écart du chemin du parcours."
+    },
+    {
+      "item": "Une boule de pâte à modeler, ou de pâte à sel préparée à l'avance",
+      "qty": "1",
+      "safety": "Pâte jamais mangée ; mains lavées après (SR-ART)."
+    },
+    {
+      "item": "Outils sans danger : une cuillère, un couteau et une fourchette en plastique à bout rond, une bouteille plastique vide",
+      "qty": "4",
+      "safety": "Jamais de vrai couteau ni d'objet tranchant ; bouteille en plastique, son bouchon gardé par l'adulte (SR-TOOLS, SR-SMALL)."
+    },
+    {
+      "item": "Quatre bouts de papier pour dessiner les étapes de la galette",
+      "qty": "4",
+      "safety": "Rangés à la fin."
+    }
+  ],
+  "preparation": {
+    "minutes": 9,
+    "steps": [
+      "Lisez le conte deux fois à voix haute avant la séance : il se raconte mieux sans lire mot à mot.",
+      "Déroulé : rituel 3 min → « Conte : le renard et la porte du poulailler » 10 min → pause mouvement 4 min → « Le parcours des poules » 9 min → eau et rangement 4 min → « La galette des poules » 9 min → histoire et rituel de fin 6 min. On peut raccourcir à tout moment.",
+      "Posez deux coussins et collez la ligne de ruban au sol, dans un espace dégagé. À l'écart du chemin, alignez les dix gobelets ou papiers pliés entre le livre (la porte) et la chaussure (le bois).",
+      "Préparez la pâte et les outils sans danger sur une table. Mettez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour, la date et la comptine du renard", "kind": "ritual", "minutes": 3, "adultGuided": true },
+    { "name": "Pause mouvement entre le conte et le parcours : à pas de renard", "kind": "movement", "minutes": 4, "adultGuided": false },
+    { "name": "Eau et rangement entre le parcours et la galette", "kind": "transition", "minutes": 4, "adultGuided": false },
+    { "name": "Histoire et rituel de fin", "kind": "ritual", "minutes": 6, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "block",
+      "title": "Conte : le renard et la porte du poulailler",
+      "minutes": 10,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (3 min) : « Bonjour ! Aujourd'hui, nous sommes… » (la date du jour où vous jouez). « D'abord un conte, ensuite le parcours, après la galette. » Comptine originale Teka : « Le renard rusé, sous la lune, / cherche les poules, une à une, / mais la porte est bien fermée : / on attend, on est en sécurité ! »",
+        "Racontez avec la marionnette (conte original Teka) : « Au poulailler, la règle est simple : le soir, on ferme la porte, et on ne sort que si la vieille poule dit “Allez-y !”. Un soir, le renard a très faim. Son ventre gargouille. Il se cache derrière un arbre et prend une voix douce : “Petites poules, venez voir, j'ai des graines pour vous !” »",
+        "« Une petite poule veut sortir tout de suite. “Attends !” dit la vieille poule. “On attend la permission : c'est la règle.” Elle regarde par la fente de la porte… et voit une queue rousse ! “C'est le renard, il fait semblant !” La porte reste fermée. Le renard repart, le ventre vide. Grâce à la règle, les poules sont en sécurité. »",
+        "Parlez du renard avec ce que dit le conte : « Comment sais-tu qu'il a faim ? » « Qu'a-t-il fait pour tromper les poules ? » (une voix douce, il se cache : il est rusé). Précisez : c'est le renard des contes, pas les vrais renards.",
+        "Et la règle : « Pourquoi la petite poule devait attendre ? » L'enfant explique avec ses mots. Puis, pour prévoir (1 min) : « Dans une autre histoire, le renard trouve un pont fermé. Qu'est-ce qu'il pourrait faire ? » Accueillez toute idée.",
+        "Ensuite, pause mouvement (4 min) : marcher à pas de renard, sans bruit, au sol."
+      ],
+      "expectedChildAction": "L'enfant écoute le conte, donne un ou deux traits du renard et ce qui les montre, explique pourquoi la petite poule devait attendre, et imagine ce que ferait le renard dans une autre histoire.",
+      "dialogue": [
+        {
+          "parentFr": "Comment est le renard, dans ce conte ? Qu'est-ce qui le montre ?",
+          "expectedChild": "« Méchant ! », « il a faim », ou il imite la voix douce.",
+          "recastFr": "Son ventre gargouille : il est affamé. Il prend une voix douce pour tromper : il est rusé."
+        },
+        {
+          "parentFr": "Pourquoi la petite poule devait attendre ?",
+          "expectedChild": "« Le renard ! », « pour pas se faire manger ».",
+          "recastFr": "Pour être en sécurité : on attend la permission, c'est la règle."
+        },
+        {
+          "parentFr": "Le renard trouve un pont fermé. Qu'est-ce qu'il pourrait faire ?",
+          "expectedChild": "« Il fait semblant de… », ou une idée en anglais.",
+          "recastFr": "Bonne idée : il chercherait encore une ruse. C'est un renard de conte !"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-GS-LNG-CMP-01" },
+        { "tagKind": "focus", "competencyId": "TK-GS-PHY-EQU-03" }
+      ]
+    },
+    {
+      "index": 2,
+      "kind": "block",
+      "title": "Le parcours des poules",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement, les règles du parcours, avec leur raison : on attend que l'adulte dise « Allez-y ! » ; un seul à la fois sur la ligne ; on ne pousse pas ; on reste au sol.",
+        "La file des dix poules (les gobelets), entre la porte (le livre) et le bois (la chaussure). Posez Pilou à côté du troisième gobelet : « Pilou est à côté de la troisième poule en partant de la porte. » Puis : « Montre la sixième poule en partant de la porte. » L'enfant compte et la montre, ou pose une peluche à côté. « Et en partant du bois, c'est la combien ? »",
+        "Le parcours : marcher sur la ligne, passer entre les deux coussins, revenir. L'enfant attend « Allez-y ! ». Une peluche « oublie » une règle (elle part trop tôt, elle pousse) : l'enfant la lui rappelle et dit pourquoi.",
+        "L'adulte reste responsable : c'est lui qui surveille et qui aide ; l'enfant rappelle la règle, il ne surveille pas les autres.",
+        "Ensuite, eau et rangement (4 min)."
+      ],
+      "expectedChildAction": "L'enfant attend la permission avant de partir, suit et rappelle les règles du parcours en donnant leur raison, et montre une poule par son rang dans la file de dix, depuis un bout puis l'autre.",
+      "dialogue": [
+        {
+          "parentFr": "Montre la sixième poule en partant de la porte.",
+          "expectedChild": "Il compte « un, deux… six » depuis le livre et montre un gobelet.",
+          "recastFr": "On vérifie ensemble depuis la porte : un, deux… six. En partant du bois, cette même poule est la cinquième !"
+        },
+        {
+          "parentFr": "La poule-peluche part avant « Allez-y ! ». Qu'est-ce que tu lui dis ?",
+          "expectedChild": "« Attends ! », « On attend ! »",
+          "recastFr": "« Attends le signal, pour ne pas te faire mal. » Tu as rappelé la règle."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-GS-PHY-EQU-03" },
+        { "tagKind": "review", "competencyId": "TK-GS-MTH-RNG-01" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "block",
+      "title": "La galette des poules",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après l'eau et le rangement, repère de départ : posez les outils sans danger. « Pour couper la pâte en morceaux, quel outil ? Pour l'aplatir ? Pour faire de petits trous ? » L'enfant choisit et essaie. (Pas encore vu : voir le repère.)",
+        "Faites une galette de pâte pour les poules : d'abord, on fait une boule ; ensuite, on l'aplatit avec la bouteille ; puis on la coupe en parts avec le couteau en plastique ; enfin, on fait des trous avec la fourchette.",
+        "Dessinez vite les quatre étapes sur des papiers et mélangez-les : l'enfant les remet dans l'ordre et raconte avec « d'abord, ensuite, puis, enfin ».",
+        "La galette n'est pas mangée : c'est de la pâte à jouer. On se lave les mains après.",
+        "Juste après, histoire et rituel de fin (6 min) : redites la fin du conte avec la marionnette, puis l'enfant raconte à quelqu'un de la maison pourquoi les poules ont attendu."
+      ],
+      "expectedChildAction": "L'enfant choisit l'outil adapté pour couper, aplatir et percer la pâte, fabrique la galette et remet les étapes dans l'ordre en racontant.",
+      "dialogue": [
+        {
+          "parentFr": "Pour couper la pâte en morceaux, quel outil ?",
+          "expectedChild": "Il prend le couteau en plastique, ou la cuillère.",
+          "recastFr": "Essayez son choix ensemble. Si ça coupe (couteau en plastique, ou cuillère dans une pâte molle) : « Bon choix : ça coupe la pâte, sans danger. » Sinon : « On essaie un autre outil ? »"
+        },
+        {
+          "parentFr": "Qu'est-ce qu'on a fait d'abord ? Et enfin ?",
+          "expectedChild": "« La boule… après… les trous. »",
+          "recastFr": "D'abord une boule, ensuite on aplatit, puis on coupe, enfin de petits trous."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-GSB-VIV-OBJ-02" },
+        { "tagKind": "review", "competencyId": "TK-GS-TSP-CHR-01" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: rusé = cunning, affamé = starving, faire semblant = to pretend, une règle de sécurité = a safety rule, attendre la permission = to wait for permission, « la sixième en partant de la porte » = sixth counting from the door, un outil = a tool, d'abord / ensuite / puis / enfin = first / then / next / finally. Round-tipped plastic knives only; the dough is never eaten."
+  },
+  "practice": "Pendant la semaine, avant un jeu qui bouge, demandez à l'enfant de dire une règle et sa raison. Racontez à nouveau le conte du renard : « Qu'est-ce qu'il pourrait inventer, cette fois ? »",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-GS-TSP-CHR-01",
+      "minutes": 2,
+      "how": "Dans « La galette des poules » : l'enfant remet dans l'ordre les quatre étapes de la galette et raconte avec « d'abord, ensuite, puis, enfin »."
+    },
+    {
+      "competencyId": "TK-GSB-VIV-OBJ-02",
+      "minutes": 2,
+      "how": "Repère de départ au début de « La galette des poules » : l'enfant choisit l'outil sans danger adapté pour couper, aplatir et percer la pâte."
+    },
+    {
+      "competencyId": "TK-GS-MTH-RNG-01",
+      "minutes": 2,
+      "how": "Dans « Le parcours des poules » : l'enfant montre une poule par son rang dans la file des dix gobelets, en partant de la porte, puis du bois."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-GS-PHY-EQU-03",
+      "watchFor": "Au parcours des poules : l'enfant attend-il la permission avant de partir, et rappelle-t-il ou suit-il une règle pour lui et pour les autres, avec sa raison ? Notez s'il a eu besoin d'un rappel et la langue de ses réponses. L'adulte reste toujours responsable.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Une seule règle (on attend « Allez-y ! ») ; une file de six poules ; deux outils seulement ; trois étapes de galette ; l'adulte donne le trait du renard avec sa preuve (« Il fait semblant : il est rusé ») et l'enfant le redit.",
+    "harder": "L'enfant invente une règle de plus pour le parcours et l'explique ; il change le point de départ de la file ; il invente une autre ruse du renard et dit comment les poules pourraient la déjouer."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : une chaussette fait le renard, des peluches font les poules, des gobelets ou des papiers pliés font la file, et les étapes de la galette sont dessinées à la main.",
+  "safety": [
+    "L'adulte reste responsable de la sécurité : il donne le signal, surveille et aide ; l'enfant rappelle une règle, il ne surveille jamais un autre enfant (SR-MOVE).",
+    "Parcours au sol, sur une ligne de ruban collé ou déjà tracée, qui ne glisse pas ; on ne monte sur aucun coussin ni meuble ; un seul à la fois (SR-HEIGHT, SR-MOVE).",
+    "Outils sans danger seulement : cuillère, couteau et fourchette en plastique à bout rond ; jamais de vrai couteau ni de ciseaux pointus pour l'enfant (SR-TOOLS).",
+    "La pâte n'est pas mangée ; on se lave les mains après (SR-ART).",
+    "Le conte reste doux : le renard ne mange personne. Si l'enfant a peur, arrêtez ou changez la fin (SR-FAT).",
+    "Le français d'abord ; l'enfant peut répondre en anglais ou en mélangeant, et l'adulte redit en français sans corriger (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, regard qui se perd, refus répétés, agitation, peur du renard. Raccourcissez le bloc en cours, marchez à pas de renard, puis passez à l'histoire et au rituel de fin. On laisse tomber d'abord le changement de bout de la file, puis la remise en ordre des étapes ; on garde le conte si l'enfant le veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "À l'école, on s'aide entre camarades sous le regard des adultes ; ici, les peluches remplacent les camarades et l'adulte garde toute la responsabilité. Les traits du renard sont ceux d'un personnage de conte (SR-IND)."
+}

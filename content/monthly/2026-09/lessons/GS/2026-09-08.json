@@ -1,0 +1,264 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-GS-2026-09-08",
+  "academicYear": "2026-2027",
+  "level": "GS",
+  "date": "2026-09-08",
+  "contentOrigin": "canonical",
+  "title": "Devine mon animal, la chaussette qui vole et les douze œufs",
+  "goals": [
+    {
+      "fr": "Lancer une chaussette roulée de plus en plus loin dans une cible, avec un pas en avant.",
+      "enParentNote": "Soft socks only, never towards people. Aim first; distance grows step by step."
+    },
+    {
+      "fr": "Compter une collection de plus de dix sans en oublier ni compter deux fois, et dire comment on a fait.",
+      "enParentNote": "The strategy matters: moving each one aside, or ticking each drawn egg."
+    },
+    {
+      "fr": "Redire autrement quand l'autre dit « Je n'ai pas compris ».",
+      "enParentNote": "You will sometimes pretend not to understand: your child tries another word, or a gesture with words."
+    }
+  ],
+  "childSentence": "Tu n'as pas compris ? Je le dis autrement : c'est un animal qui a des ailes et qui vole !",
+  "competencyLinks": {
+    "focus": ["TK-GS-PHY-DEP-01", "TK-GS-MTH-QTY-03", "TK-GS-LNG-DIS-03"],
+    "review": ["TK-GSB-VIV-ANI-03", "TK-GSB-LNG-PHE-01", "TK-GSB-LNG-PHM-02"],
+    "observe": [],
+    "readinessChecks": [
+      {
+        "competencyId": "TK-GSB-VIV-ANI-03",
+        "ifNotYetSeen": "Aujourd'hui, dans « Devine mon animal », l'adulte nomme le déplacement en le mimant (« L'oiseau vole », « le serpent rampe », « le poisson nage ») et l'enfant mime ou montre ; trois animaux suffisent. Le travail du 9 septembre sur le corps des animaux partira de là."
+      },
+      {
+        "competencyId": "TK-GSB-LNG-PHE-01",
+        "ifNotYetSeen": "Aujourd'hui, dans « La chaussette qui vole », l'adulte fait la sirène qui monte et qui descend et le « boum » de l'arrivée ; l'enfant l'imite, même tout doucement. Le travail du 9 septembre sur les sons de la voix partira de là."
+      },
+      {
+        "competencyId": "TK-GSB-LNG-PHM-02",
+        "ifNotYetSeen": "Aujourd'hui, dans « Devine mon animal », le robot dit seulement les deux morceaux (« la… pin ») et l'enfant tape une fois dans ses mains pour chacun ; on n'enlève et on n'inverse rien. Le travail du 10 septembre sur les syllabes partira de là."
+      }
+    ]
+  },
+  "entryCheck": "Les jeux du 7 septembre (lancer dans le panier, un bouchon dans chaque case, rester sur un sujet) aident ; s'ils n'ont pas eu lieu, ce n'est pas un retard : commencez par les versions faciles. On ne suppose rien de ce que l'enfant sait déjà.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-GS-PHY-DEP-01",
+      "indicators": [
+        "Envoie la chaussette dans une cible posée de plus en plus loin.",
+        "Lance avec un pas en avant, le bras qui accompagne le mouvement."
+      ]
+    },
+    {
+      "competencyId": "TK-GS-MTH-QTY-03",
+      "indicators": [
+        "Compte une collection qui ne bouge pas, de plus de dix, sans en compter deux fois.",
+        "Explique comment il a fait pour ne pas en oublier (« je les mets de côté », « je coche »)."
+      ]
+    },
+    {
+      "competencyId": "TK-GS-LNG-DIS-03",
+      "indicators": [
+        "Redit autrement (un autre mot, un geste avec des mots) après « Je n'ai pas compris ».",
+        "Reste sur le sujet pendant une petite conversation de deux ou trois tours."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Des chaussettes propres roulées en boule",
+      "qty": "5",
+      "safety": "Balles souples ; jamais vers une personne (SR-MOVE)."
+    },
+    {
+      "item": "Trois cibles : un panier, une bassine, un carton ouvert, ou trois coussins",
+      "qty": "3",
+      "safety": "Posées au sol, loin des fenêtres et des objets fragiles."
+    },
+    {
+      "item": "Quinze bouchons de bouteille, cuillères ou pinces à linge",
+      "qty": "15",
+      "safety": "Petits objets : sous surveillance, hors de portée d'un enfant plus jeune, comptés et rangés à la fin (SR-SMALL)."
+    },
+    {
+      "item": "Une feuille où l'adulte a dessiné douze ronds bien séparés (les œufs), et un crayon",
+      "qty": "1 + 1",
+      "safety": "Crayon rangé à la fin (SR-SMALL)."
+    },
+    {
+      "item": "Trois animaux : petites peluches ou figurines, ou dessins rapides de l'adulte (oiseau, serpent, poisson)",
+      "qty": "3",
+      "safety": "Pas de figurine à petite pièce si un enfant plus jeune est là (SR-SMALL)."
+    }
+  ],
+  "preparation": {
+    "minutes": 8,
+    "steps": [
+      "Lisez le guide une fois, avec la comptine et l'histoire à voix haute.",
+      "Déroulé : rituel 3 min → « Devine mon animal » 10 min → pause mouvement 4 min → « La chaussette qui vole » 9 min → eau et rangement 4 min → « Compter sans en oublier » 9 min → histoire et rituel de fin 6 min. On peut raccourcir à tout moment.",
+      "Dessinez douze ronds bien séparés sur une feuille : les œufs de la poule. Sans petits animaux à la maison, dessinez vite un oiseau, un serpent et un poisson.",
+      "Dégagez un espace au sol ; posez une cible à deux pas, une à trois pas, une à quatre pas. Mettez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour, la date et la comptine des animaux", "kind": "ritual", "minutes": 3, "adultGuided": true },
+    { "name": "Pause mouvement entre les animaux et les lancers : voler, ramper, nager au sol", "kind": "movement", "minutes": 4, "adultGuided": false },
+    { "name": "Eau et rangement entre les lancers et les œufs", "kind": "transition", "minutes": 4, "adultGuided": false },
+    { "name": "Histoire et rituel de fin", "kind": "ritual", "minutes": 6, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "block",
+      "title": "Devine mon animal",
+      "minutes": 10,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (3 min) : « Bonjour ! Aujourd'hui, nous sommes… » (la date du jour où vous jouez). « D'abord un jeu d'animaux, ensuite les lancers, après on compte. » Comptine originale Teka, avec les gestes : « L'oiseau vole, vole, vole, / le serpent rampe sur le sol, / le poisson nage dans l'eau, / et moi, je saute : hop, bravo ! »",
+        "Repère de départ : montrez les trois animaux. « Comment il se déplace, l'oiseau ? » L'enfant dit ou mime : il vole ; le serpent rampe ; le poisson nage. (Pas encore vu : voir le repère.)",
+        "Le robot des syllabes (repère de départ) : parlez comme un robot qui coupe les noms en morceaux : « la… pin », « pois… son », « mou… ton ». L'enfant tape une fois dans ses mains pour chaque morceau dit : « la » (clap), « pin » (clap). Puis le robot les inverse : « pin… la » ! L'enfant essaie avec « poisson ». (Pas encore vu : voir le repère.)",
+        "Jeu principal : l'enfant choisit un animal en secret et vous le décrit (« Il vole »). Faites parfois semblant : « Je n'ai pas compris. » Il redit autrement : un autre mot, un geste avec des mots, un détail de plus.",
+        "Inversez : vous décrivez un animal, l'enfant devine. S'il ne comprend pas, il peut le dire : « Je n'ai pas compris. » Vous redites autrement, pour lui montrer comment on fait.",
+        "Ensuite, pause mouvement (4 min) : voler avec les bras, ramper, nager… tout au sol."
+      ],
+      "expectedChildAction": "L'enfant dit comment se déplacent trois animaux, joue avec les morceaux de leurs noms, puis décrit un animal et redit autrement quand l'adulte n'a pas compris.",
+      "dialogue": [
+        {
+          "parentFr": "Comment il se déplace, le serpent ?",
+          "expectedChild": "« Il rampe », « crawl », ou il ondule par terre.",
+          "recastFr": "Il rampe sur le sol."
+        },
+        {
+          "parentFr": "Le robot dit « pin… la ». Et toi, avec « poisson » ?",
+          "expectedChild": "« Son… pois ! » ou « pois… son ».",
+          "recastFr": "Pois-son, à l'envers, ça fait : son-pois ! (S'il a dit « pois-son », redites lentement l'envers avec lui : son… pois.)"
+        },
+        {
+          "parentFr": "Je n'ai pas compris. Tu peux le dire autrement ?",
+          "expectedChild": "« Il a des ailes… il vole haut ! », ou il bat des bras en disant « vole ».",
+          "recastFr": "Ah, il a des ailes et il vole haut : c'est l'oiseau !"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-GSB-VIV-ANI-03" },
+        { "tagKind": "review", "competencyId": "TK-GSB-LNG-PHM-02" },
+        { "tagKind": "focus", "competencyId": "TK-GS-LNG-DIS-03" }
+      ]
+    },
+    {
+      "index": 2,
+      "kind": "block",
+      "title": "La chaussette qui vole",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement : « La chaussette va voler. Quand elle vole, la voix monte ; quand elle tombe, la voix descend : boum ! » Faites la sirène vous-même ; l'enfant l'imite (repère de départ). (Pas encore vu : voir le repère.)",
+        "Montrez le lancer : un pied en avant, le bras derrière, puis le bras qui pousse vers la cible. « Je regarde la cible, je fais un pas, je lance. »",
+        "L'enfant lance dans la cible la plus proche. Quand il réussit deux fois, il passe à la cible suivante, plus loin. Pendant le vol, il fait la sirène ; à l'arrivée, « boum ».",
+        "Ne corrigez pas son bras ; donnez une seule idée à la fois : « Regarde la cible », « Fais un pas ». S'il rate souvent, revenez à la cible d'avant.",
+        "Ensuite, eau et rangement (4 min) : on ramasse les chaussettes en les comptant."
+      ],
+      "expectedChildAction": "L'enfant lance une chaussette roulée dans des cibles de plus en plus loin, avec un pas en avant, et fait la sirène qui monte et qui descend.",
+      "dialogue": [
+        {
+          "parentFr": "Tu regardes la cible, tu fais un pas, tu lances !",
+          "expectedChild": "Il lance ; la chaussette tombe dans la cible ou à côté.",
+          "recastFr": "Si elle est dedans : « Dedans ! » Sinon : « Presque ! Regarde bien la cible, et on réessaie. » Dites seulement ce qui s'est vraiment passé."
+        },
+        {
+          "parentFr": "Et la voix de la chaussette, quand elle vole ?",
+          "expectedChild": "« Ouiiiii… boum ! »",
+          "recastFr": "La voix monte, monte… et descend : boum !"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-GS-PHY-DEP-01" },
+        { "tagKind": "review", "competencyId": "TK-GSB-LNG-PHE-01" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "block",
+      "title": "Compter sans en oublier",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après l'eau et le rangement : posez quinze bouchons en vrac sur la table. « Combien il y en a ? Comment faire pour ne pas en oublier ? » Laissez-le essayer à sa façon.",
+        "Montrez une façon : « Je les mets de côté : un, deux, trois… » Chaque bouchon compté passe de l'autre côté. Il recommence avec cette façon ou avec la sienne.",
+        "Puis la feuille aux douze œufs dessinés : ils ne bougent pas. « Comment faire maintenant ? » Montrez : « Je coche chaque œuf compté. » L'enfant coche et compte.",
+        "Demandez : « Comment tu as fait pour ne pas en oublier ? » S'il ne comprend pas, redites autrement : « Qu'est-ce que tu as fait avec ton crayon ? »",
+        "Juste après, histoire et rituel de fin (6 min) : racontez l'histoire originale Teka « Les œufs de la poule Cocotte » (étape suivante), puis l'enfant raconte à quelqu'un de la maison comment il a compté.",
+        "« La poule Cocotte a pondu beaucoup d'œufs. Elle veut les compter : “Un, deux, trois…” Mais elle compte deux fois le même et en oublie un ! “Je n'ai pas compris : combien il y en a ?” demande le coq. Cocotte réfléchit. Elle pousse chaque œuf compté de l'autre côté du nid : un, deux… douze ! “Douze œufs !” Le coq sourit : “Maintenant, j'ai compris !” »"
+      ],
+      "expectedChildAction": "L'enfant compte quinze bouchons en les mettant de côté et douze œufs dessinés en les cochant, puis dit comment il a fait pour ne pas en oublier.",
+      "dialogue": [
+        {
+          "parentFr": "Comment faire pour ne pas en oublier ?",
+          "expectedChild": "Il compte en touchant, ou dit « je sais pas ».",
+          "recastFr": "On peut les mettre de côté : celui-ci est compté, il va là."
+        },
+        {
+          "parentFr": "Les œufs ne bougent pas. Comment tu fais ?",
+          "expectedChild": "Il coche, ou montre avec le doigt.",
+          "recastFr": "Cocher chaque œuf compté aide à ne pas en oublier. (S'il montre du doigt : « Toucher chaque œuf une seule fois, c'est aussi une façon. »)"
+        },
+        {
+          "parentFr": "Comment tu as fait pour ne pas en oublier ?",
+          "expectedChild": "« J'ai coché », « I ticked them », ou il montre.",
+          "recastFr": "Redites sa vraie façon en français : « Tu as coché chaque œuf » ou « Tu as touché chaque œuf une fois ». Puis on vérifie ensemble combien il y en a."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-GS-MTH-QTY-03" },
+        { "tagKind": "focus", "competencyId": "TK-GS-LNG-DIS-03" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: lancer = to throw, viser / la cible = to aim / the target, loin / près = far / near, « Je n'ai pas compris » = I didn't understand (said on purpose so your child rephrases), « je les mets de côté » = I put them aside, cocher = to tick, voler / ramper / nager = to fly / crawl / swim. Socks only, never towards a person. English rescue words are fine at first."
+  },
+  "practice": "Pendant la semaine, faites compter une collection qui ne bouge pas (les fenêtres d'une image, les carreaux d'un tissu) : « Comment tu fais pour ne pas en oublier ? » Et faites parfois semblant, gentiment, de ne pas comprendre, pour qu'il redise autrement.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-GSB-VIV-ANI-03",
+      "minutes": 2,
+      "how": "Repère de départ au début de « Devine mon animal » : l'enfant dit ou mime comment se déplacent l'oiseau, le serpent et le poisson (il vole, il rampe, il nage)."
+    },
+    {
+      "competencyId": "TK-GSB-LNG-PHE-01",
+      "minutes": 2,
+      "how": "Repère de départ au début de « La chaussette qui vole » : l'enfant imite la sirène qui monte et qui descend, et le « boum » de l'arrivée."
+    },
+    {
+      "competencyId": "TK-GSB-LNG-PHM-02",
+      "minutes": 2,
+      "how": "Repère de départ dans « Devine mon animal » : le robot coupe « lapin », « poisson », « mouton » en deux morceaux, puis les inverse ; l'enfant essaie avec un mot."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-GS-MTH-QTY-03",
+      "watchFor": "À « Compter sans en oublier » : l'enfant compte-t-il les douze œufs dessinés sans en compter deux fois, et dit-il comment il a fait (mettre de côté, cocher) ? Notez la stratégie, l'aide reçue et la langue des nombres. Une erreur montre la stratégie à aider ; ce n'est pas un échec.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Une seule cible, tout près ; dix bouchons à mettre de côté et huit œufs à cocher ; l'adulte fait semblant de ne pas comprendre une seule fois et propose deux réponses au choix ; trois animaux seulement, en dessin.",
+    "harder": "Une cible plus petite et plus loin, avec deux ou trois pas d'élan ; vingt bouchons ; l'enfant explique sa façon de compter avec « d'abord… ensuite » ; il décrit un animal sans dire son nom ni sa façon de bouger."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : chaussettes roulées, paniers ou coussins comme cibles, bouchons ou cuillères, et une feuille où l'adulte dessine les douze œufs. Sans figurines, l'adulte dessine vite les trois animaux.",
+  "safety": [
+    "Lancers avec des chaussettes roulées seulement, jamais vers une personne, un visage ou une fenêtre ; espace dégagé, l'adulte présent ; dehors, seulement dans un endroit sûr et clos, avec de l'eau et de l'ombre (SR-MOVE, SR-OUT).",
+    "Bouchons et crayon sous surveillance, hors de portée d'un enfant plus jeune, comptés et rangés à la fin (SR-SMALL).",
+    "Sirène et « boum » à volume modéré ; on ne crie pas près des oreilles (SR-SOUND).",
+    "Le français d'abord ; l'enfant peut répondre en anglais ou en mélangeant, et l'adulte redit en français sans corriger (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, regard qui se perd, refus répétés, agitation, bras fatigué. Raccourcissez le bloc en cours, chantez la comptine des animaux, puis passez à l'histoire et au rituel de fin. On laisse tomber d'abord la cible la plus lointaine, puis le robot qui inverse ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "À l'école, on lance des anneaux ou des balles lestées vers des zones et on converse avec des camarades ; ici, des chaussettes, les cibles de la maison et l'adulte les remplacent : adaptation partielle (SR-COLL). Les repères du jour ne sont pas des acquis supposés (SR-IND)."
+}

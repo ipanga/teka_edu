@@ -1,0 +1,233 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-PS-2026-09-23",
+  "academicYear": "2026-2027",
+  "level": "PS",
+  "date": "2026-09-23",
+  "contentOrigin": "canonical",
+  "title": "La pluie de Nounours : des traits, des points, trois gâteaux",
+  "goals": [
+    {
+      "fr": "Faire des traces libres sur une grande feuille : des traits pour la pluie, des points pour les gouttes, des ronds.",
+      "enParentNote": "Consolidation day: no new competency is scheduled; familiar ideas come back in a new game, even if some are still new to your child."
+    },
+    {
+      "fr": "Compter jusqu'à trois gâteaux pour de faux en les déplaçant un par un, et dire combien il y en a."
+    }
+  ],
+  "childSentence": "Des traits pour la pluie ! Un, deux, trois gâteaux pour Nounours !",
+  "competencyLinks": {
+    "focus": [],
+    "review": ["TK-PS-LNG-GES-01", "TK-PS-MTH-QTY-03"],
+    "observe": [],
+    "readinessChecks": []
+  },
+  "entryCheck": "Consolidation : aucune compétence nouvelle n'est programmée ; on reprend des jeux des jours précédents (faire des traces, compter jusqu'à trois). Si l'enfant ne les connaît pas encore, présentez-les simplement : ce n'est pas un retard.",
+  "successIndicators": [],
+  "materials": [
+    {
+      "item": "Une grande feuille : papier d'emballage ou carton aplati, scotché au sol ou au mur à hauteur de l'enfant",
+      "qty": "1",
+      "safety": "Jamais en hauteur ; au sol, loin des passages (SR-HEIGHT)."
+    },
+    {
+      "item": "De gros crayons de cire ou de gros feutres lavables",
+      "qty": "2 ou 3",
+      "safety": "Crayons entiers ; capuchons gardés par l'adulte ; morceaux cassés jetés (SR-SMALL, SR-ART)."
+    },
+    {
+      "item": "De la pâte à modeler du commerce, non toxique (facultative)",
+      "qty": "1 boule de la taille d'une orange",
+      "safety": "Jamais mangée ; l'adulte ramasse les petits morceaux ; mains lavées après (SR-ART, SR-SMALL)."
+    },
+    {
+      "item": "Des chaussettes roulées en boule, qui jouent les gâteaux, et une assiette en plastique",
+      "qty": "4 + 1",
+      "safety": "Grandes boules souples ; rien à manger (SR-SMALL)."
+    },
+    {
+      "item": "Nounours : une peluche ou une poupée de la maison",
+      "qty": "1",
+      "safety": "Grande peluche sans petite pièce qui se détache (SR-SMALL)."
+    },
+    {
+      "item": "Un vieux tee-shirt ou un tablier, et un torchon humide",
+      "qty": "1 + 1",
+      "safety": "Protéger les vêtements ; essuyer les mains après (SR-ART)."
+    }
+  ],
+  "preparation": {
+    "minutes": 5,
+    "steps": [
+      "Lisez le guide une fois, avec l'histoire à voix haute.",
+      "Déroulé, à adapter : rituel d'ouverture 2 min → « La pluie sur la feuille » 4 min → jeu libre 10 min → pause mouvement 5 min → « Trois gâteaux pour Nounours » 3 min → « L'atelier traces et pâte » 12 min → boisson et repos 5 min → histoire 3 min → rituel de fin 1 min.",
+      "Scotchez la grande feuille au sol ou au mur. Gardez les crayons et la pâte hors de portée jusqu'au début. Posez l'assiette et quatre chaussettes roulées sur une chaise.",
+      "Mettez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour et comptine du mois", "kind": "ritual", "minutes": 2, "adultGuided": true },
+    { "name": "Jeu libre, au choix de l'enfant (après « La pluie sur la feuille »)", "kind": "free_play", "minutes": 10, "adultGuided": false },
+    { "name": "Pause mouvement : sauter dans les flaques pour de faux, au sol", "kind": "movement", "minutes": 5, "adultGuided": false },
+    { "name": "Pause boisson et repos (avant l'histoire)", "kind": "rest", "minutes": 5, "adultGuided": false },
+    { "name": "Rituel de fin : c'est fini", "kind": "ritual", "minutes": 1, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "micro_block",
+      "title": "La pluie sur la feuille",
+      "minutes": 4,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (2 min) : « Bonjour ! On commence. » Chantez la comptine du mois : « Bonjour la porte, bonjour la table, / bonjour la chaise, c'est agréable ! / Bonjour Nounours, bonjour à toi, / on joue ensemble, un, deux, trois ! »",
+        "« Il pleut sur la maison de Nounours ! » Avec votre propre main, tracez de grands traits de haut en bas : « Des traits : la pluie. » Puis tapotez : « Des points : les gouttes. » Puis un rond : « Une flaque ! »",
+        "Donnez un gros crayon : « À toi ? » L'enfant trace comme il veut. Proposez une seule fois : « Tu fais des traits pour la pluie ? » Puis il continue à sa façon.",
+        "On ne corrige ni la tenue du crayon ni la forme. Ensuite, jeu libre (10 min) puis pause mouvement (5 min)."
+      ],
+      "expectedChildAction": "L'enfant fait des traces libres, et peut faire des traits ou des points quand on le lui propose une fois.",
+      "dialogue": [
+        {
+          "parentFr": "Des traits pour la pluie. Tu fais des traits ?",
+          "expectedChild": "Il trace des traits, des gribouillis ou des points.",
+          "recastFr": "Oh, il pleut ! Des traits, et encore des traits."
+        },
+        {
+          "parentFr": "(S'il tapote) Des points !",
+          "expectedChild": "Il continue de tapoter, ou dit « point ».",
+          "recastFr": "Des points, ce sont les gouttes : plic, ploc !"
+        }
+      ],
+      "competencies": [{ "tagKind": "review", "competencyId": "TK-PS-LNG-GES-01" }]
+    },
+    {
+      "index": 2,
+      "kind": "micro_block",
+      "title": "Trois gâteaux pour Nounours",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement : posez trois « gâteaux » (chaussettes roulées) en tas, Nounours et l'assiette à côté. « Nounours a faim. On compte les gâteaux ! »",
+        "Avec votre propre main, posez un gâteau à la fois sur l'assiette : « un… deux… trois. Il y en a trois ! » et montrez trois doigts.",
+        "« À toi ? » S'il veut, il les déplace lui-même pendant que vous comptez avec lui. Ne prenez pas sa main. Changez la place des gâteaux (en ligne, écartés) : « Il y en a combien ? » Acceptez « trois », trois doigts ou « three »."
+      ],
+      "expectedChildAction": "L'enfant regarde l'adulte compter, puis déplace s'il le veut les gâteaux un par un en comptant, et dit ou montre combien il y en a.",
+      "dialogue": [
+        {
+          "parentFr": "Il y en a combien ?",
+          "expectedChild": "Il dit « trois », montre trois doigts ou recompte.",
+          "recastFr": "Trois ! Un, deux, trois gâteaux."
+        },
+        {
+          "parentFr": "Et maintenant, en ligne ? Il y en a combien ?",
+          "expectedChild": "Il recompte ou dit « trois ».",
+          "recastFr": "Toujours trois ! Un, deux, trois."
+        }
+      ],
+      "competencies": [{ "tagKind": "review", "competencyId": "TK-PS-MTH-QTY-03" }]
+    },
+    {
+      "index": 3,
+      "kind": "play",
+      "title": "L'atelier traces et pâte",
+      "minutes": 12,
+      "optional": false,
+      "adultGuided": false,
+      "steps": [
+        "Juste après les gâteaux : laissez l'enfant choisir : continuer les traces sur la grande feuille, ou jouer avec la pâte à modeler (rouler des boudins, faire des boules, aplatir), ou autre chose. C'est lui qui décide.",
+        "Restez tout près, sans consigne et sans série de questions. De temps en temps seulement, une phrase courte : « Un long boudin ! » « Des points ! » Aucune forme n'est attendue.",
+        "Ramassez vous-même les petits morceaux de pâte qui tombent. S'il fait des boules, vous pouvez dire une fois : « Une, deux… », sans demander de compter.",
+        "Ensuite, rangez la pâte dans sa boîte, lavez les mains et passez à la pause boisson et repos (5 min)."
+      ],
+      "expectedChildAction": "L'enfant trace ou modèle librement : traits, points, boules, boudins, à son rythme.",
+      "dialogue": [
+        {
+          "parentFr": "(S'il roule la pâte) Un long boudin !",
+          "expectedChild": "Il continue, ou dit « serpent ».",
+          "recastFr": "Un serpent tout long !"
+        },
+        {
+          "parentFr": "(S'il fait des points) Des gouttes de pluie !",
+          "expectedChild": "Il continue de tapoter.",
+          "recastFr": "Plic, ploc, des points."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-PS-LNG-GES-01" },
+        { "tagKind": "review", "competencyId": "TK-PS-MTH-QTY-03" }
+      ]
+    },
+    {
+      "index": 4,
+      "kind": "story",
+      "title": "Histoire : Nounours sous la pluie",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause boisson et repos, asseyez-vous avec l'enfant, Nounours et les trois gâteaux. Racontez lentement (histoire originale Teka), en faisant les gestes de la pluie dans l'air.",
+        "« Il pleut : des traits, des traits, du haut en bas. Plic, ploc : des gouttes. Nounours met ses bottes et saute dans une flaque : plouf ! Il rentre à la maison. Il a faim. Il mange un gâteau, deux gâteaux, trois gâteaux. Miam ! Il y en avait trois ! »",
+        "Racontez une deuxième fois : tracez la pluie dans l'air avec l'enfant, et comptez ensemble les trois gâteaux en les déplaçant.",
+        "Rituel de fin (1 min) : « C'est fini. Bravo ! Combien de gâteaux pour Nounours ? » Acceptez trois doigts ou un mot, puis au revoir Nounours."
+      ],
+      "expectedChildAction": "L'enfant écoute, fait la pluie dans l'air avec ses mains, et compte les gâteaux avec l'adulte.",
+      "dialogue": [
+        {
+          "parentFr": "Il pleut ! Tu fais la pluie avec tes mains ?",
+          "expectedChild": "Il fait des gestes de haut en bas, ou fait « plic, ploc ».",
+          "recastFr": "Des traits, de haut en bas : la pluie !"
+        },
+        {
+          "parentFr": "Combien de gâteaux pour Nounours ?",
+          "expectedChild": "Il compte avec l'adulte, ou montre trois doigts.",
+          "recastFr": "Un, deux, trois : trois gâteaux !"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-PS-MTH-QTY-03" },
+        { "tagKind": "review", "competencyId": "TK-PS-LNG-GES-01" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: consolidation day, so no new competency is scheduled; some games may still be new to your child, which is fine. un trait = a line, un point = a dot, un rond = a circle, la pluie = the rain, Il y en a combien ? = how many are there?. Model with your own hand; never steer your child's hand or grip. Count at most three, maybe four, objects."
+  },
+  "practice": "Pendant la semaine, dehors à la craie ou sur une feuille, faites ensemble « la pluie » (des traits) et « les gouttes » (des points) ; au repas, comptez jusqu'à trois cuillères. Une ou deux fois suffisent.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-PS-LNG-GES-01",
+      "minutes": 3,
+      "how": "Dans « La pluie sur la feuille » : l'adulte trace des traits, des points et un rond de sa propre main ; l'enfant fait des traces libres et, si on le lui propose une fois, des traits ou des points."
+    },
+    {
+      "competencyId": "TK-PS-MTH-QTY-03",
+      "minutes": 2,
+      "how": "Dans « Trois gâteaux pour Nounours » : l'enfant déplace, s'il le veut, trois chaussettes roulées une par une en comptant avec l'adulte, et dit ou montre « trois », même quand on change leur place."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-PS-LNG-GES-01",
+      "watchFor": "Dans « La pluie sur la feuille » : fait-il des traces libres (continues ou par points) quelques minutes, et des traits ou des points quand on le propose une fois ? On ne note ni la tenue du crayon ni la forme. Observer n'est pas valider.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Seulement des traces libres, sans proposition ; compter deux gâteaux ; l'adulte compte et l'enfant regarde.",
+    "harder": "Proposer une fois des ronds ou des boucles ; quatre gâteaux au plus, posés de façons différentes ; jamais plus de quatre objets à compter."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : un carton aplati ou du papier d'emballage, des crayons, des chaussettes roulées. Sans pâte à modeler, l'atelier reste un atelier de traces. Dehors, des craies sur le sol avec l'adulte.",
+  "safety": [
+    "Crayons entiers, capuchons gardés par l'adulte ; pâte à modeler jamais mangée, petits morceaux ramassés tout de suite ; aucune poudre ni graine (SR-SMALL, SR-ART).",
+    "Matériel lavable et non toxique ; vêtements protégés ; mains lavées après (SR-ART).",
+    "Pause mouvement sur un sol dégagé, sans coin pointu, l'adulte présent ; on saute au sol, jamais depuis un meuble (SR-MOVE, SR-HEIGHT).",
+    "Le français d'abord ; trois doigts ou « three » sont des réponses accueillies (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, yeux frottés, refus répétés, agitation, pleurs. Raccourcissez l'activité en cours, chantez la comptine, puis terminez par le rituel de fin. On laisse tomber d'abord la deuxième disposition des gâteaux ; on garde l'atelier et l'histoire si l'enfant les veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Consolidation : rien de nouveau n'est programmé ni validé automatiquement ; certains jeux peuvent être nouveaux. On note ce qu'on voit, « pas encore vu » compris. Aucune lettre n'est écrite ; dénombrer plus de quatre objets n'est pas un objectif de PS (la comptine de 1 à 6 en est un autre) (SR-IND)."
+}

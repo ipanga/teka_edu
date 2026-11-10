@@ -39,7 +39,15 @@ requirements below are unchanged. Genuine owner registration, mailbox verificati
 and the role grant remain **PENDING HUMAN ACTION**; no agent assumed the owner's identity, accepted consent, created a real account
 or granted a genuine role.
 
-**Update 2026-11-08 (Phase 4 Stage 4.0, owner-approved A2; authoring state: prepared before the final documentation commit for Root's review).** The owner approved the
+**Update 2026-11-09 (Stage 4.0 final verification; current status).** The owner reports completing §2 personally:
+registration, local Mailpit confirmation, provisioning participation, TOTP enrolment, offline storage of the 10 A2
+codes away from the phone, and a fresh password + new-TOTP sign-in to `/pedagogie`. One approved read-only aggregate
+run corroborated it (counts and booleans only; the grant is **operator-attested**). No agent saw, typed or recorded
+any secret. Limits: Mailpit is local only; the backup contents are owner-reported. **Do not repeat §2.** It stays
+the record of the procedure; a new grant would need a new reviewed decision. Recovery: §3 (A2) applies, and
+all-factor loss is DISABLED. See the [final verification report](../../TEKA_EDU_STAGE4_0_FINAL_VERIFICATION_REPORT.md).
+
+**Update 2026-11-08 (Phase 4 Stage 4.0, owner-approved A2; history since 2026-11-09).** The owner approved the
 A2 staff recovery amendment ([recovery architecture §0](../phase4/RECOVERY_ARCHITECTURE_PROPOSAL.md)).
 
 **Status, level by level:**

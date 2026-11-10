@@ -1,0 +1,254 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-GS-2026-09-10",
+  "academicYear": "2026-2027",
+  "level": "GS",
+  "date": "2026-09-10",
+  "contentOrigin": "canonical",
+  "title": "Le robot des syllabes, les cartes de 1 à 10 et le fruit modèle",
+  "goals": [
+    {
+      "fr": "Jouer avec les syllabes d'un mot, à l'oral : enlever la dernière, puis prendre deux morceaux de deux mots pour inventer un mot.",
+      "enParentNote": "Oral only, with known words; no letters and no reading."
+    },
+    {
+      "fr": "Relier une quantité, le nom du nombre et son écriture chiffrée, jusqu'à dix.",
+      "enParentNote": "Seven is one number: we say « sept » and write 7. Ten is written with two digits, 1 and 0."
+    },
+    {
+      "fr": "Dessiner un vrai fruit en le regardant bien, et montrer un détail copié.",
+      "enParentNote": "Drawing from a model is about looking closely, not about a perfect copy."
+    }
+  ],
+  "childSentence": "Ba-teau sans « teau », ça fait « ba » ! Sur la carte, c'est écrit 7 : je pose sept cuillères.",
+  "competencyLinks": {
+    "focus": ["TK-GS-ART-DES-01", "TK-GS-MTH-QTY-10", "TK-GS-LNG-PHM-01"],
+    "review": ["TK-GSB-TSP-TRP-02", "TK-GSB-TSP-TRP-03", "TK-GSB-TSP-TRP-01"],
+    "observe": [],
+    "readinessChecks": [
+      {
+        "competencyId": "TK-GSB-TSP-TRP-02",
+        "ifNotYetSeen": "Aujourd'hui, l'adulte installe lui-même le jour repère (le marché de Pilou, ou un évènement ordinaire choisi par la famille, sans détail) et pose le premier dessin d'activité en le disant ; l'enfant pose ou montre le second. Le travail du 11 septembre partira de là ; aucun horaire n'est noté."
+      },
+      {
+        "competencyId": "TK-GSB-TSP-TRP-03",
+        "ifNotYetSeen": "Aujourd'hui, chantez ensemble la chanson des jours en touchant les sept cartes une à une ; l'enfant chante les mots qu'il connaît. Le travail du 11 septembre (situer un évènement dans la semaine) partira de là ; rien n'est noté comme acquis."
+      },
+      {
+        "competencyId": "TK-GSB-TSP-TRP-01",
+        "ifNotYetSeen": "Aujourd'hui, l'adulte dit le moment en montrant la fenêtre ou la lumière (« C'est le soir : il fait sombre ») ; l'enfant redit ou montre parmi trois petits dessins (soleil qui se lève, soleil haut, lune). Le travail du 11 septembre partira de là."
+      }
+    ]
+  },
+  "entryCheck": "Les jeux des jours précédents (le robot qui coupe les mots, les cartes de 1 à 6, dessiner un animal) aident ; s'ils n'ont pas eu lieu, ce n'est pas un retard : commencez par les versions faciles. On ne suppose pas que l'enfant connaît déjà les jours en français.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-GS-ART-DES-01",
+      "indicators": [
+        "Dessine le fruit de façon reconnaissable, en le regardant.",
+        "Montre un détail qu'il a copié du vrai fruit (la queue, une tache, la forme)."
+      ]
+    },
+    {
+      "competencyId": "TK-GS-MTH-QTY-10",
+      "indicators": [
+        "Pose autant d'objets que le nombre écrit sur la carte, de 1 à 10.",
+        "Lit à voix haute, en français, les nombres écrits de 1 à 10, montrés dans le désordre."
+      ]
+    },
+    {
+      "competencyId": "TK-GS-LNG-PHM-01",
+      "indicators": [
+        "Enlève la dernière syllabe d'un mot connu (« bateau » → « ba »).",
+        "Prend un morceau de deux mots pour faire un mot inventé (« pois » + « ris » → « poiris »)."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Un vrai fruit déjà à la maison, à dessiner : citron, orange, mangue, avocat ou banane (rien à acheter)",
+      "qty": "1",
+      "safety": "Le fruit n'est pas coupé pendant le jeu ; si on le mange ensuite, l'adulte coupe et vérifie les allergies (SR-FOOD)."
+    },
+    {
+      "item": "Dix petits cartons où l'adulte écrit 1, 2, 3… 10",
+      "qty": "10",
+      "safety": "Rangés à la fin."
+    },
+    {
+      "item": "Dix cuillères, bouchons de bouteille ou pinces à linge",
+      "qty": "10",
+      "safety": "Petits objets : sous surveillance, hors de portée d'un enfant plus jeune, comptés et rangés à la fin (SR-SMALL)."
+    },
+    {
+      "item": "Sept papiers des jours ; trois dessins des moments (soleil levant, soleil haut, lune) ; trois dessins pour Pilou",
+      "qty": "7 + 3 + 3",
+      "safety": "Aucun horaire ni rendez-vous de la famille n'est noté dans Teka (SR-PRIV)."
+    },
+    {
+      "item": "Des feuilles et des crayons de couleur ou feutres lavables",
+      "qty": "2 feuilles",
+      "safety": "Lavables, non toxiques ; comptés et rangés à la fin (SR-ART, SR-SMALL)."
+    }
+  ],
+  "preparation": {
+    "minutes": 9,
+    "steps": [
+      "Lisez le guide une fois, avec la chanson et l'histoire à voix haute.",
+      "Déroulé : rituel 3 min → « Le robot des syllabes » 10 min → pause mouvement 4 min → « Les cartes de 1 à 10 » 9 min → eau et rangement 4 min → « Dessiner le fruit pour de vrai » 9 min → histoire et rituel de fin 6 min. On peut raccourcir à tout moment.",
+      "Écrivez 1 à 10 sur dix petits cartons. Sur sept bouts de papier, écrivez les jours : LUNDI, MARDI, MERCREDI, JEUDI, VENDREDI, SAMEDI, DIMANCHE. Dessinez vite le soleil qui se lève, le soleil haut, la lune, puis un panier de marché, un gâteau et un lit.",
+      "Posez le fruit sur une assiette, à la lumière. Mettez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour, la date et la chanson des jours", "kind": "ritual", "minutes": 3, "adultGuided": true },
+    { "name": "Pause mouvement entre le robot et les cartes : le robot qui marche", "kind": "movement", "minutes": 4, "adultGuided": false },
+    { "name": "Eau et rangement entre les cartes et le dessin", "kind": "transition", "minutes": 4, "adultGuided": false },
+    { "name": "Histoire et rituel de fin", "kind": "ritual", "minutes": 6, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "block",
+      "title": "Le robot des syllabes",
+      "minutes": 10,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (3 min) : « Bonjour ! Aujourd'hui, nous sommes… » (le jour et la date où vous jouez). « D'abord le robot, ensuite les cartes, après le dessin. » Chanson originale Teka des jours : « Lundi, je cours, mardi, je lis, / mercredi, je chante, jeudi, je ris, / vendredi, je danse, samedi, je dors, / dimanche, je joue, et je recommence encore ! »",
+        "Repères de départ (environ 4 min en tout, dans ce bloc) : rechantez en posant les sept cartes des jours en ligne. « Aujourd'hui, c'est quel jour ? Et c'est le matin, l'après-midi ou le soir ? » L'enfant répond ou montre le petit dessin. (Pas encore vu : voir les repères.)",
+        "Puis le jour repère : « Le jeudi, Pilou va au marché. » Posez le panier sur JEUDI (ou un évènement ordinaire choisi par la famille, sans détail). « Le jour d'avant, Pilou fait un gâteau : où va le gâteau ? Le jour d'après, il se repose : où va le lit ? » L'enfant pose chaque dessin avant ou après le jour repère.",
+        "Le robot : parlez comme un robot qui coupe les mots : « Ba… teau. » « La… pin. » « Mo… to. » L'enfant tape une fois dans ses mains pour chaque morceau dit. Puis : « Ba-teau, sans “teau”, ça fait ? » « Ba ! » Recommencez avec lapin, moto, poisson.",
+        "Le mot inventé : « Je prends “pois” de poisson et “ris” de souris : poi-ris ! » L'enfant rit et essaie : « la » de lapin et « to » de moto : « la-to » ! Toujours à l'oral, avec des mots connus.",
+        "Ensuite, pause mouvement (4 min) : marcher comme un robot, un morceau de mot à chaque pas."
+      ],
+      "expectedChildAction": "L'enfant dit le jour et le moment de la journée, place une activité avant ou après un jour repère, enlève la dernière syllabe d'un mot et invente un mot avec deux morceaux.",
+      "dialogue": [
+        {
+          "parentFr": "Ba-teau, sans « teau », ça fait ?",
+          "expectedChild": "« Ba ! » ou « teau ».",
+          "recastFr": "Sans « teau », il reste « ba ». (S'il a dit « teau » : « Teau, c'est le morceau qu'on enlève ; il reste ba. »)"
+        },
+        {
+          "parentFr": "« Pois » de poisson et « ris » de souris, ça fait ?",
+          "expectedChild": "« Poiris ! », ou il rit.",
+          "recastFr": "Poi-ris ! Un mot inventé, rigolo."
+        },
+        {
+          "parentFr": "C'est le matin, l'après-midi ou le soir ?",
+          "expectedChild": "« Le soir », « night », ou il montre un dessin.",
+          "recastFr": "Regarde la lumière dehors : c'est le soir (ou le matin, ou l'après-midi)."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-GSB-TSP-TRP-03" },
+        { "tagKind": "review", "competencyId": "TK-GSB-TSP-TRP-02" },
+        { "tagKind": "review", "competencyId": "TK-GSB-TSP-TRP-01" },
+        { "tagKind": "focus", "competencyId": "TK-GS-LNG-PHM-01" }
+      ]
+    },
+    {
+      "index": 2,
+      "kind": "block",
+      "title": "Les cartes de 1 à 10",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement, posez les cartes 1 à 10 en ligne. Lisez-les ensemble en les touchant : « un, deux, trois… dix ». Dites : « Sept, on le dit comme ça, et on l'écrit 7 : c'est le même nombre. Dix s'écrit avec deux chiffres : 1 et 0. »",
+        "Mélangez les cartes. L'enfant en tire une et la lit à voix haute ; puis il pose autant de cuillères à côté, en comptant.",
+        "Inversez : vous posez une quantité (par exemple six bouchons) ; l'enfant trouve la carte qui va avec.",
+        "Jeu de mémoire s'il le veut : trois cartes retournées ; vous en montrez une, puis la cachez ; il dit le nombre et pose la quantité.",
+        "Ensuite, eau et rangement (4 min) : on range les cuillères en comptant."
+      ],
+      "expectedChildAction": "L'enfant lit en français les nombres écrits de 1 à 10, pose autant d'objets que la carte l'indique et trouve la carte d'une quantité donnée.",
+      "dialogue": [
+        {
+          "parentFr": "Quelle carte tu as tirée ?",
+          "expectedChild": "« Huit », « eight », ou il montre huit doigts.",
+          "recastFr": "Huit ! C'est écrit 8. Pose huit cuillères."
+        },
+        {
+          "parentFr": "Il y a six bouchons. Quelle carte va avec ?",
+          "expectedChild": "Il cherche et montre le 6, ou le 9.",
+          "recastFr": "Le 6 : six bouchons, la carte 6. Le 9 ressemble au 6 à l'envers !"
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-GS-MTH-QTY-10" }]
+    },
+    {
+      "index": 3,
+      "kind": "block",
+      "title": "Dessiner le fruit pour de vrai",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après l'eau et le rangement : posez le fruit devant l'enfant. « On va le dessiner comme un artiste : d'abord, on regarde bien. » Tournez-le, touchez-le : « Quelle forme ? Quelle couleur ? Il a une petite queue ? Des taches ? »",
+        "L'enfant dessine en regardant souvent le fruit. Dites seulement : « Regarde encore le fruit. » Ne dessinez pas à sa place.",
+        "Comparez ensemble : « Montre-moi un détail que tu as copié. » Il montre la queue, une tache, la forme. Nommez : la forme, la couleur, le détail.",
+        "Juste après, histoire et rituel de fin (6 min) : racontez l'histoire originale Teka « Le robot de Pilou » (étape suivante), puis l'enfant présente son dessin à quelqu'un de la maison, par exemple : « J'ai dessiné une orange, avec sa petite queue. »",
+        "« Pilou le hérisson construit un robot en carton. Le robot parle bizarrement : “Bon… jour… Pi… lou !” Il coupe tous les mots ! Pilou rit : “Robot, dis “citron” !” “Ci… tron !” Puis le robot mélange : “Ci… pin !” “Ça n'existe pas !” rit Pilou. Le soir, le robot dit tout doucement : “Bonne… nuit…” Et il s'endort. »"
+      ],
+      "expectedChildAction": "L'enfant regarde le fruit, le dessine en le regardant souvent, montre un détail copié et présente son dessin.",
+      "dialogue": [
+        {
+          "parentFr": "Quelle forme a le fruit ?",
+          "expectedChild": "« Rond », « like a ball », ou il fait la forme avec ses mains.",
+          "recastFr": "Décrivez votre vrai fruit : « Il est rond » (une orange), « Il est long et courbé » (une banane), « Il est ovale, avec une petite pointe » (un citron)."
+        },
+        {
+          "parentFr": "Montre-moi un détail que tu as copié.",
+          "expectedChild": "Il montre la queue, une tache ou la forme.",
+          "recastFr": "Nommez le détail qu'il montre vraiment : « La petite queue ! » ou « La tache ! » « Tu l'as vue sur le vrai fruit, et tu l'as dessinée. »"
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-GS-ART-DES-01" }]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: une syllabe = a spoken piece of a word, enlever = to take away, un mot inventé = a made-up word, un nombre = a number (said « sept », written 7), un chiffre = a digit (10 has two digits), d'après un modèle = from a real model, le matin / l'après-midi / le soir = morning / afternoon / evening. Syllables stay oral, with clearly spoken pieces (ba-teau, la-pin, mo-to)."
+  },
+  "practice": "Pendant la semaine, chantez la chanson des jours, et jouez au robot avec des mots de la maison (« ri-deau », « ta-pis »). Montrez un nombre écrit sur un calendrier ou une page de livre (7, ou 12) : « C'est quel nombre ? »",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-GSB-TSP-TRP-02",
+      "minutes": 2,
+      "how": "Repère de départ dans « Le robot des syllabes » : l'enfant place une activité avant ou après un jour repère (le marché de Pilou, ou un évènement choisi par la famille) ; rien n'est noté sur l'emploi du temps familial."
+    },
+    {
+      "competencyId": "TK-GSB-TSP-TRP-03",
+      "minutes": 1,
+      "how": "Repère de départ au début de « Le robot des syllabes » : la chanson des jours, avec les sept cartes ; l'enfant dit les jours dans l'ordre."
+    },
+    {
+      "competencyId": "TK-GSB-TSP-TRP-01",
+      "minutes": 1,
+      "how": "Repère de départ au début de « Le robot des syllabes » : l'enfant dit si c'est le matin, l'après-midi ou le soir."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-GS-MTH-QTY-10",
+      "watchFor": "Aux cartes de 1 à 10 : l'enfant lit-il en français les nombres écrits, pose-t-il la bonne quantité pour une carte et trouve-t-il la carte d'une quantité ? Notez à part la notion, la langue (français, anglais) et l'aide reçue ; confondre 6 et 9 est fréquent.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Les cartes de 1 à 6 seulement ; le robot coupe les mots et l'enfant tape les morceaux, sans rien enlever ; un fruit simple et rond ; l'adulte dit le jour et le moment, l'enfant redit.",
+    "harder": "Le robot enlève le premier morceau (« la-pin » → « pin ») et inverse (« pin-la ») ; l'enfant trouve des nombres plus grands que dix sur un calendrier ; s'il y a déjà un autre fruit à la maison, il le dessine aussi et dit ce qui change."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : l'adulte écrit les nombres et les jours à la main et dessine le soleil, la lune et les trois dessins de Pilou ; un vrai fruit de la maison sert de modèle ; cuillères ou bouchons pour les quantités.",
+  "safety": [
+    "Le fruit sert de modèle ; si on le coupe ensuite pour le manger, c'est l'adulte qui coupe, après avoir vérifié les allergies (SR-FOOD, SR-TOOLS).",
+    "Bouchons et crayons sous surveillance, hors de portée d'un enfant plus jeune, comptés et rangés à la fin (SR-SMALL).",
+    "Les jours et les activités de la famille restent à la maison ; rien n'est noté dans Teka (SR-PRIV).",
+    "Pause mouvement au sol, dans un espace dégagé, l'adulte présent (SR-MOVE).",
+    "Le français d'abord ; l'enfant peut répondre en anglais ou en mélangeant, et l'adulte redit en français sans corriger (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, regard qui se perd, refus répétés, agitation. Raccourcissez le bloc en cours, chantez la chanson des jours, puis passez à l'histoire et au rituel de fin. On laisse tomber d'abord le mot inventé et le jeu de mémoire, puis les cartes 7 à 10 ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "À l'école, on dessine parfois une œuvre au musée ; ici, un fruit de la maison sert de modèle : adaptation partielle (SR-COLL). Les syllabes restent orales, sans lettres ni lecture. Les repères du jour ne sont pas des acquis supposés (SR-IND)."
+}

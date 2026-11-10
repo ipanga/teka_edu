@@ -1,0 +1,262 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-GS-2026-09-07",
+  "academicYear": "2026-2027",
+  "level": "GS",
+  "date": "2026-09-07",
+  "contentOrigin": "canonical",
+  "title": "Le commentateur et la boîte magique",
+  "goals": [
+    {
+      "fr": "Dire le nombre qui vient quand on ajoute un objet dans une boîte cachée, jusqu'à dix ; puis, si c'est solide, quand on en enlève un.",
+      "enParentNote": "One more first; one less only once one more is easy. No signs, no written sums."
+    },
+    {
+      "fr": "Raconter ce que fait ou a fait quelqu'un d'autre (ici Pilou), avec « il » et deux détails.",
+      "enParentNote": "Describing another's action: « Il lance la chaussette… Il a lancé loin ! »"
+    }
+  ],
+  "childSentence": "Pilou a lancé la chaussette dans le panier ! Un bouchon de plus : ça fait huit.",
+  "competencyLinks": {
+    "focus": ["TK-GS-MTH-QTY-02", "TK-GS-LNG-DIS-01"],
+    "review": ["TK-GSB-PHY-DEP-01", "TK-GSB-MTH-QTY-03", "TK-GSB-LNG-DIS-04"],
+    "observe": [],
+    "readinessChecks": [
+      {
+        "competencyId": "TK-GSB-PHY-DEP-01",
+        "ifNotYetSeen": "Aujourd'hui, au début de « Le commentateur », l'enfant lance la chaussette de tout près (un ou deux pas) dans un grand panier, par en dessous s'il préfère. Le travail du 8 septembre sur le lancer loin et précis partira de cette version facile ; rien n'est noté comme acquis."
+      },
+      {
+        "competencyId": "TK-GSB-MTH-QTY-03",
+        "ifNotYetSeen": "Aujourd'hui, au début de « La boîte magique », prenez une boîte à œufs de six cases (ou six gobelets en ligne) : vous montrez la première case, l'enfant met un bouchon dans chaque case en disant « un dans chaque ». Le travail du 8 septembre (compter sans en oublier) partira de là."
+      },
+      {
+        "competencyId": "TK-GSB-LNG-DIS-04",
+        "ifNotYetSeen": "Aujourd'hui, dans « On parle de la chaussette », gardez l'objet du sujet en main et posez d'abord une question par oui ou non, puis une seule question ouverte ; deux tours suffisent. Le travail du 8 septembre (redire autrement) partira de là."
+      }
+    ]
+  },
+  "entryCheck": "Les jeux du 4 septembre (la boîte à un de plus, dire comment on a fait) aident ; s'ils n'ont pas eu lieu, ce n'est pas un retard : commencez par les versions faciles. On ne suppose rien de ce que l'enfant sait déjà dire ou compter en français.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-GS-MTH-QTY-02",
+      "indicators": [
+        "Dit le nombre suivant quand on ajoute un bouchon dans la boîte cachée, jusqu'à dix.",
+        "Dit le nombre d'avant quand on en enlève un, une fois que « un de plus » est facile.",
+        "Emploie « un de plus » ou « un de moins », même en reprenant la phrase de l'adulte."
+      ]
+    },
+    {
+      "competencyId": "TK-GS-LNG-DIS-01",
+      "indicators": [
+        "Décrit ce que fait Pilou avec « il » et deux détails (« Il lance la chaussette dans le panier »).",
+        "Raconte après coup ce que Pilou a fait (« Il a lancé… »), avec de l'aide si besoin."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Des chaussettes propres roulées en boule",
+      "qty": "4",
+      "safety": "Balles souples ; on ne lance jamais vers une personne (SR-MOVE)."
+    },
+    {
+      "item": "Un grand panier, une bassine ou un carton ouvert (la cible)",
+      "qty": "1",
+      "safety": "Posé au sol, loin des fenêtres et des objets fragiles."
+    },
+    {
+      "item": "Une boîte à œufs vide de six ou douze cases, ou six gobelets en ligne",
+      "qty": "1",
+      "safety": "Si un couvercle doit être découpé, c'est l'adulte qui le fait (SR-TOOLS)."
+    },
+    {
+      "item": "Douze bouchons de bouteille propres, ou à défaut douze pinces à linge",
+      "qty": "12",
+      "safety": "Petits objets : sous surveillance, hors de portée d'un enfant plus jeune, comptés et rangés à la fin (SR-SMALL)."
+    },
+    {
+      "item": "Une boîte opaque avec couvercle (boîte à chaussures, boîte de biscuits vide)",
+      "qty": "1",
+      "safety": "Sans bord coupant."
+    },
+    {
+      "item": "Pilou le hérisson : une chaussette enfilée sur la main de l'adulte, ou une peluche",
+      "qty": "1",
+      "safety": "Chaussette propre, sans petite décoration collée."
+    }
+  ],
+  "preparation": {
+    "minutes": 7,
+    "steps": [
+      "Lisez le guide une fois, avec la comptine et l'histoire à voix haute.",
+      "Déroulé : rituel 3 min → « Le commentateur » 10 min → pause mouvement 4 min → « La boîte magique » 9 min → eau et rangement 4 min → « On parle de la chaussette » 9 min → histoire et rituel de fin 6 min. On peut raccourcir à tout moment.",
+      "Dégagez un espace au sol, loin des fenêtres et des objets fragiles ; posez le panier à deux pas. Roulez quatre chaussettes en boule.",
+      "Préparez la boîte à œufs, les douze bouchons et la boîte opaque sur une table. Mettez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour, la date et la comptine de la chaussette", "kind": "ritual", "minutes": 3, "adultGuided": true },
+    { "name": "Pause mouvement entre le commentateur et la boîte : la chaussette sur la tête", "kind": "movement", "minutes": 4, "adultGuided": false },
+    { "name": "Eau et rangement entre la boîte et la conversation", "kind": "transition", "minutes": 4, "adultGuided": false },
+    { "name": "Histoire et rituel de fin", "kind": "ritual", "minutes": 6, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "block",
+      "title": "Le commentateur",
+      "minutes": 10,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (3 min) : « Bonjour ! Aujourd'hui, nous sommes… » (la date du jour où vous jouez). « D'abord le commentateur, ensuite la boîte magique, après on parle. » Comptine originale Teka : « Une chaussette roulée, / je la lance, elle s'envole, / un, deux, trois, dans le panier : / elle est tombée, c'est rigolo ! »",
+        "Repère de départ : l'enfant lance une chaussette roulée dans le panier posé à deux pas, puis un peu plus loin. Regardez s'il lance loin avec un bras coordonné, sans le corriger. (Pas encore vu : voir le repère.)",
+        "Maintenant, c'est Pilou qui joue : la main de l'adulte, dans la chaussette-Pilou, tient une chaussette roulée. L'enfant est le commentateur : « Qu'est-ce qu'il fait, Pilou ? » Pilou lance, rate, ramasse, relance.",
+        "Aidez avec une phrase à deux détails : « Il lance la chaussette… dans le panier ! » L'enfant la redit ou invente la sienne. Pilou fait des actions variées, au sol, dans l'espace dégagé : il fait rouler la chaussette jusqu'au panier, la pose sur sa tête, la lance doucement, de tout près.",
+        "Après chaque série : « Qu'est-ce qu'il a fait, Pilou ? » « Il a lancé… il a raté… » Reprenez la phrase de l'enfant au passé, sans corriger.",
+        "Ensuite, pause mouvement (4 min) : marcher doucement avec une chaussette posée sur la tête, au sol."
+      ],
+      "expectedChildAction": "L'enfant lance une chaussette vers le panier, puis décrit ce que fait Pilou avec « il » et deux détails, et raconte ce qu'il a fait.",
+      "dialogue": [
+        {
+          "parentFr": "Qu'est-ce qu'il fait, Pilou ?",
+          "expectedChild": "« Il lance ! », « throw », ou il montre.",
+          "recastFr": "Il lance la chaussette dans le panier."
+        },
+        {
+          "parentFr": "Et maintenant ?",
+          "expectedChild": "« Il met sur la tête. »",
+          "recastFr": "Il pose la chaussette sur sa tête !"
+        },
+        {
+          "parentFr": "Qu'est-ce qu'il a fait, Pilou ?",
+          "expectedChild": "« Il a lancé… raté. »",
+          "recastFr": "Il a lancé la chaussette, mais il a raté le panier."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-GSB-PHY-DEP-01" },
+        { "tagKind": "focus", "competencyId": "TK-GS-LNG-DIS-01" }
+      ]
+    },
+    {
+      "index": 2,
+      "kind": "block",
+      "title": "La boîte magique",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement, repère de départ : la boîte à œufs. « Un bouchon dans chaque case, ni plus ni moins. » L'enfant remplit les cases une par une. « Il y a un bouchon dans chaque case ? » (Pas encore vu : voir le repère.)",
+        "Videz. Devant l'enfant, mettez six bouchons dans la boîte opaque en comptant ensemble, puis fermez. « Je mets un bouchon de plus. » Laissez-le tomber dedans, bien visible. « Combien maintenant ? »",
+        "L'enfant répond, puis on ouvre et on vérifie : « Six et un de plus : sept. » Continuez un par un jusqu'à dix, sans ouvrir à chaque fois s'il a l'air sûr.",
+        "Si « un de plus » est facile : « Maintenant, j'en enlève un. » Sortez un bouchon. « Combien il en reste ? » « Dix, un de moins : neuf. » Sinon, restez à « un de plus » : c'est très bien.",
+        "L'enfant fait la magie à son tour : il ajoute un bouchon en cachette et vous demande combien il y en a. Ensuite, eau et rangement (4 min) : on range les bouchons en les comptant."
+      ],
+      "expectedChildAction": "L'enfant met un bouchon dans chaque case, puis dit le nombre qui vient quand on ajoute un bouchon dans la boîte cachée, et parfois le nombre d'avant quand on en enlève un.",
+      "dialogue": [
+        {
+          "parentFr": "Il y a six bouchons. J'en mets un de plus. Combien maintenant ?",
+          "expectedChild": "« Sept ! », ou il compte sur ses doigts.",
+          "recastFr": "Six et un de plus : sept."
+        },
+        {
+          "parentFr": "J'en enlève un. Combien il en reste ?",
+          "expectedChild": "« Neuf », « dix », ou il hésite.",
+          "recastFr": "Dix, un de moins : neuf. On vérifie ?"
+        },
+        {
+          "parentFr": "Un bouchon dans chaque case ?",
+          "expectedChild": "Il en met un par case, ou deux dans une case.",
+          "recastFr": "On vérifie case par case : un dans chaque case. (Si une case en a deux : « Celle-ci en a deux : on en enlève un. »)"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-GSB-MTH-QTY-03" },
+        { "tagKind": "focus", "competencyId": "TK-GS-MTH-QTY-02" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "block",
+      "title": "On parle de la chaussette",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après l'eau et le rangement, asseyez-vous ensemble, une chaussette roulée en main. Repère de départ : « On parle des chaussettes. » Posez une question, écoutez, répondez, relancez sur le même sujet : deux ou trois tours. (Pas encore vu : voir le repère.)",
+        "Si l'enfant change de sujet, ramenez-le gentiment : « Et la chaussette, elle est de quelle couleur ? »",
+        "Juste après, histoire et rituel de fin (6 min) : racontez l'histoire originale Teka « Pilou lance trop fort » (étape suivante). Puis demandez ce qu'a fait Mina : l'enfant raconte avec « elle » et un ou deux détails.",
+        "« Pilou le hérisson joue avec une chaussette roulée. Il la lance fort, très fort : elle passe par-dessus le panier ! “Oh non !” Mina la souris la ramasse. Elle dit : “Regarde : je lance doucement, en visant le panier.” Elle lance… et la chaussette tombe dedans ! Pilou essaie à son tour, doucement. Dedans ! Ils rient ensemble. »",
+        "Pour finir, l'enfant raconte à quelqu'un de la maison ce que Pilou a fait aujourd'hui."
+      ],
+      "expectedChildAction": "L'enfant parle de la chaussette pendant deux ou trois tours, écoute l'histoire, puis raconte ce que Mina a fait avec « elle » et un détail.",
+      "dialogue": [
+        {
+          "parentFr": "On parle des chaussettes. Elle est comment, cette chaussette ?",
+          "expectedChild": "« Bleue », « douce », ou « I like it ».",
+          "recastFr": "Elle est douce. Et elle est de quelle couleur ? (Redites sa vraie couleur en français.) Tu as d'autres chaussettes de cette couleur ?"
+        },
+        {
+          "parentFr": "Dans l'histoire, qu'est-ce qu'elle a fait, Mina ?",
+          "expectedChild": "« Elle a lancé… doucement. »",
+          "recastFr": "Elle a lancé la chaussette doucement, et la chaussette est tombée dans le panier."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-GSB-LNG-DIS-04" },
+        { "tagKind": "focus", "competencyId": "TK-GS-LNG-DIS-01" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: « un de plus » = one more, « un de moins » = one less, « il en reste » = there are … left, lancer = to throw, viser = to aim, « Qu'est-ce qu'il a fait ? » = what did he do? Describing Pilou (« il ») is the point: it is someone else's action. Try one less only once one more is easy. Never throw towards a person."
+  },
+  "practice": "Pendant la semaine, cachez quelques cuillères dans un sac et ajoutez-en une : « Combien maintenant ? » Quand quelqu'un de la maison fait quelque chose, demandez à l'enfant : « Qu'est-ce qu'il fait ? » ou « Qu'est-ce qu'elle fait ? »",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-GSB-PHY-DEP-01",
+      "minutes": 2,
+      "how": "Repère de départ au début de « Le commentateur » : l'enfant lance une chaussette roulée vers le panier, de plus en plus loin, avec un bras coordonné."
+    },
+    {
+      "competencyId": "TK-GSB-MTH-QTY-03",
+      "minutes": 2,
+      "how": "Repère de départ au début de « La boîte magique » : un bouchon et un seul dans chaque case de la boîte à œufs."
+    },
+    {
+      "competencyId": "TK-GSB-LNG-DIS-04",
+      "minutes": 2,
+      "how": "Repère de départ au début de « On parle de la chaussette » : l'enfant reste sur le sujet pendant deux ou trois tours de parole."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-GS-MTH-QTY-02",
+      "watchFor": "À la boîte magique : l'enfant dit-il le nombre qui vient après l'ajout d'un bouchon, jusqu'à dix, sans recompter depuis un ? Et, si on a essayé, le nombre d'avant quand on en enlève un ? Notez s'il a compté sur ses doigts, l'aide reçue et la langue des nombres.",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-GS-LNG-DIS-01",
+      "watchFor": "Au commentateur : l'enfant décrit-il ce que fait Pilou avec « il » et deux détails, puis ce qu'il a fait ? Observation préparatoire : une marionnette et l'adulte remplacent ici les camarades. Notez la langue et s'il a repris une phrase proposée.",
+      "evidenceScope": "home_preparatory"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Le panier tout près ; « un de plus » seulement, jusqu'à six, en ouvrant la boîte à chaque fois ; l'adulte dit la phrase du commentateur et l'enfant la redit ou montre ; une boîte à œufs de six cases.",
+    "harder": "Le panier un peu plus loin à chaque lancer ; « un de moins » en partant de dix ; l'enfant cache lui-même et pose la question ; il décrit une action de Pilou avec trois détails et raconte l'histoire avec « d'abord » et « ensuite »."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : des chaussettes roulées, un panier, une boîte à œufs ou six gobelets, des bouchons et une boîte fermée suffisent.",
+  "safety": [
+    "Lancers avec des chaussettes roulées seulement, jamais vers une personne, un visage, une fenêtre ou un objet fragile ; espace dégagé, l'adulte présent (SR-MOVE).",
+    "Bouchons sous surveillance, hors de portée d'un enfant plus jeune, comptés et rangés à la fin (SR-SMALL).",
+    "Si la boîte à œufs doit être découpée, c'est l'adulte qui découpe (SR-TOOLS).",
+    "Le français d'abord ; l'enfant peut répondre en anglais ou en mélangeant, et l'adulte redit en français sans corriger (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, regard qui se perd, refus répétés, agitation. Raccourcissez le bloc en cours, chantez la comptine de la chaussette, puis passez à l'histoire et au rituel de fin. On laisse tomber d'abord « un de moins », puis le tour de magie de l'enfant ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "À l'école, on décrit l'action d'un camarade ; ici, Pilou et l'adulte remplacent les camarades : adaptation partielle (SR-COLL). Pas de signe « plus » ou « moins » ni de calcul écrit. Les repères du jour ne sont pas des acquis supposés (SR-IND)."
+}

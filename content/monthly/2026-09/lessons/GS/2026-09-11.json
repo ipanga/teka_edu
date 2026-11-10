@@ -1,0 +1,273 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-GS-2026-09-11",
+  "academicYear": "2026-2027",
+  "level": "GS",
+  "date": "2026-09-11",
+  "contentOrigin": "canonical",
+  "title": "La semaine de Pilou, les sauts qui comptent et les lettres des jours",
+  "goals": [
+    {
+      "fr": "Situer un évènement dans la semaine : hier, aujourd'hui, demain, « dans deux jours », « il y a deux jours ».",
+      "enParentNote": "Use only events the family chooses to mention, or the story's events; nothing about your schedule is written in Teka."
+    },
+    {
+      "fr": "Dire la comptine des nombres aussi loin que possible vers trente, repartir d'un autre nombre, et compter à rebours depuis dix.",
+      "enParentNote": "A first step: go as far as is comfortable today. Thirty is reached over the coming weeks."
+    },
+    {
+      "fr": "Nommer en français la première lettre des jours de la semaine.",
+      "enParentNote": "French letter names. All 26 letters are an end-of-year goal, not today's."
+    }
+  ],
+  "childSentence": "L'orage, c'était mardi ! Jeudi commence par la lettre J. Dix, neuf, huit… zéro : décollage !",
+  "competencyLinks": {
+    "focus": ["TK-GS-TSP-TRP-01", "TK-GS-MTH-QTY-12", "TK-GS-LNG-LNM-01"],
+    "review": ["TK-GSB-EVR-REL-03", "TK-GSB-MTH-RNG-01", "TK-GSB-LNG-DIS-03"],
+    "observe": [],
+    "readinessChecks": [
+      {
+        "competencyId": "TK-GSB-EVR-REL-03",
+        "ifNotYetSeen": "Aujourd'hui, restez dans l'histoire : l'adulte montre lui-même, avec les marionnettes, qui aide Pilou et pourquoi (il l'écoute, il l'aide, Pilou se sent bien) ; l'enfant montre ou redit un mot. Rien n'est demandé sur sa propre famille. Le travail du 15 septembre partira de là."
+      },
+      {
+        "competencyId": "TK-GSB-MTH-RNG-01",
+        "ifNotYetSeen": "Aujourd'hui, dans « La semaine de Pilou », gardez trois cartes seulement : « Montre la première. Et la troisième ? » en touchant avec lui depuis le bord. Le travail du 15 septembre sur le rang jusqu'à dix partira de là ; rien n'est noté comme acquis."
+      },
+      {
+        "competencyId": "TK-GSB-LNG-DIS-03",
+        "ifNotYetSeen": "Aujourd'hui, dans « Les sauts qui comptent », dites la comptine du jour ensemble ; l'enfant finit seulement la dernière ligne, et le silence est accepté. Le jeu dans une autre langue, prévu le 14 septembre, partira de là."
+      }
+    ]
+  },
+  "entryCheck": "Les jeux du 10 septembre (la chanson des jours, les cartes de 1 à 10, le robot) aident ; s'ils n'ont pas eu lieu, ce n'est pas un retard : commencez par les versions faciles. On ne suppose pas que l'enfant connaît en français les jours, les nombres après douze ou le nom des lettres.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-GS-TSP-TRP-01",
+      "indicators": [
+        "Pose un évènement (celui de l'histoire, ou un évènement choisi par la famille) sur le bon jour de la semaine.",
+        "Emploie « hier », « demain », « dans deux jours » ou « il y a deux jours », même avec de l'aide."
+      ]
+    },
+    {
+      "competencyId": "TK-GS-MTH-QTY-12",
+      "indicators": [
+        "Récite en français la comptine des nombres aussi loin qu'il peut, vers trente.",
+        "Compte à rebours de dix à un.",
+        "Repart d'un nombre donné (« On part de cinq… »)."
+      ]
+    },
+    {
+      "competencyId": "TK-GS-LNG-LNM-01",
+      "indicators": [
+        "Nomme en français la première lettre des cartes des jours (L, M, J, V, S, D).",
+        "Redit en français le nom d'une lettre qu'il connaissait sous son nom anglais."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Sept bouts de papier avec les jours écrits en capitales : LUNDI, MARDI, MERCREDI, JEUDI, VENDREDI, SAMEDI, DIMANCHE",
+      "qty": "7",
+      "safety": "Les jours repères de la famille ne sont notés nulle part dans Teka (SR-PRIV)."
+    },
+    {
+      "item": "Une pince à linge (pour « aujourd'hui ») et une petite étoile dessinée sur un papier (pour l'évènement)",
+      "qty": "1 + 1",
+      "safety": "Pince à linge rangée à la fin, hors de portée d'un enfant plus jeune (SR-SMALL)."
+    },
+    {
+      "item": "Un tapis ou une couverture pliée, posé à plat au sol, pour les sauts",
+      "qty": "1",
+      "safety": "Qui ne glisse pas, loin des meubles ; on saute au sol, jamais d'un meuble (SR-MOVE, SR-HEIGHT)."
+    },
+    {
+      "item": "Pilou le hérisson et deux autres personnages : chaussettes sur la main, peluches ou poupées",
+      "qty": "3",
+      "safety": "Sans petite pièce qui se détache."
+    }
+  ],
+  "preparation": {
+    "minutes": 6,
+    "steps": [
+      "Lisez le guide une fois, avec la comptine et l'histoire à voix haute.",
+      "Déroulé : rituel 3 min → « La semaine de Pilou » 10 min → pause mouvement 4 min → « Les sauts qui comptent » 9 min → eau et rangement 4 min → « Pilou et l'orage » 9 min → rituel de fin 6 min. On peut raccourcir à tout moment.",
+      "Écrivez les sept jours en capitales sur sept bouts de papier. Dessinez une petite étoile sur un papier.",
+      "Posez le tapis à plat dans un espace dégagé. Préparez Pilou et deux personnages. Mettez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour, la date et la comptine des sauts", "kind": "ritual", "minutes": 3, "adultGuided": true },
+    { "name": "Pause mouvement entre la semaine et les sauts : marcher le long des jours", "kind": "movement", "minutes": 4, "adultGuided": false },
+    { "name": "Eau et rangement entre les sauts et l'histoire", "kind": "transition", "minutes": 4, "adultGuided": false },
+    { "name": "Rituel de fin : raconter la semaine de Pilou à quelqu'un", "kind": "ritual", "minutes": 6, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "block",
+      "title": "La semaine de Pilou",
+      "minutes": 10,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (3 min) : « Bonjour ! Aujourd'hui, nous sommes… » (le jour et la date où vous jouez). « D'abord la semaine, ensuite les sauts, après une histoire. » Comptine originale Teka : « Je saute à un, je saute à deux, / je compte encore, je compte mieux, / dix, vingt, trente, regarde-moi, / à rebours : trois, deux, un… et voilà ! »",
+        "Posez les sept cartes des jours en ligne, de lundi à dimanche, et lisez-les en les touchant. Repère de départ : « Montre la première carte. Et la troisième ? » L'enfant compte depuis le bord. (Pas encore vu : voir le repère.)",
+        "Les lettres : « Lundi commence par la lettre L. » Nommez en français la première lettre de chaque carte : L, M, M, J, V, S, D. L'enfant répète et trouve les deux M. S'il dit un nom anglais, redites le nom français, sans corriger.",
+        "Accrochez la pince à linge sur la carte d'aujourd'hui (le vrai jour où vous jouez) : « Aujourd'hui, nous sommes… » Puis : « Hier, c'était… ? Demain, ce sera… ? » L'enfant montre la carte et dit le jour.",
+        "Au bord de la semaine : si aujourd'hui est lundi, hier était le dimanche de la semaine d'avant (« la semaine dernière ») ; si le jour cherché dépasse dimanche, on repart au début de la ligne : lundi, « la semaine prochaine ». Montrez-le en faisant le tour de la ligne avec le doigt.",
+        "Posez l'étoile deux jours après aujourd'hui : « Dans deux jours, ce sera… » (dites le jour). L'étoile peut être un évènement que la famille choisit de dire, sans détail. Puis reculez de deux jours : « Il y a deux jours, c'était… » L'enfant pose l'étoile à son tour et le dit.",
+        "Ensuite, pause mouvement (4 min) : marcher à côté de la ligne des cartes, sans marcher dessus, en disant les jours."
+      ],
+      "expectedChildAction": "L'enfant montre la première et la troisième carte, nomme en français des premières lettres, dit hier et demain, et pose un évènement « dans deux jours ».",
+      "dialogue": [
+        {
+          "parentFr": "La pince est sur aujourd'hui. Hier, c'était quel jour ?",
+          "expectedChild": "Il montre la carte d'avant, dit le jour, ou le dit en anglais.",
+          "recastFr": "Hier, c'était… (le jour d'avant). Et demain, ce sera… (le jour d'après)."
+        },
+        {
+          "parentFr": "Jeudi commence par quelle lettre ?",
+          "expectedChild": "« Jay » (le nom anglais), « J », ou il montre la lettre.",
+          "recastFr": "En français, cette lettre s'appelle « ji » : J, comme jeudi."
+        },
+        {
+          "parentFr": "Dans deux jours, ce sera quel jour ? Où je pose l'étoile ?",
+          "expectedChild": "Il avance de deux cartes et pose l'étoile, ou il hésite.",
+          "recastFr": "On compte ensemble depuis aujourd'hui : un, deux. L'étoile va là. (Après dimanche, on repart à lundi : la semaine prochaine.)"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-GS-TSP-TRP-01" },
+        { "tagKind": "focus", "competencyId": "TK-GS-LNG-LNM-01" },
+        { "tagKind": "review", "competencyId": "TK-GSB-MTH-RNG-01" }
+      ]
+    },
+    {
+      "index": 2,
+      "kind": "block",
+      "title": "Les sauts qui comptent",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement, repère de départ : « Tu dis la comptine du jour tout seul ? » Il la dit seul, ou avec vous et seul à la fin. Applaudissez. (Pas encore vu : voir le repère.)",
+        "Sur le tapis : un nombre à chaque saut, ensemble : « un, deux, trois… ». On peut aussi taper dans les mains ou faire un pas au lieu de sauter. Allez aussi loin que l'enfant est à l'aise, vers vingt, puis trente ; après seize, aidez : dix-sept, dix-huit…",
+        "Les nombres difficiles (onze, douze, treize, quatorze, quinze, seize ; vingt et un) : dites-les plus lentement. Une erreur ? Redites simplement la suite, sans corriger.",
+        "Repartir d'un autre nombre : « On part de cinq : cinq, six, sept… » Puis « On part de douze. »",
+        "La fusée : accroupis, on compte à rebours de dix à un, et à « zéro », on saute : « Décollage ! »",
+        "Ensuite, eau et rangement (4 min)."
+      ],
+      "expectedChildAction": "L'enfant dit la comptine du jour seul, compte en sautant ou en tapant des mains aussi loin qu'il peut vers trente, repart d'un nombre donné et compte à rebours de dix à un.",
+      "dialogue": [
+        {
+          "parentFr": "On part de cinq. Cinq, six…",
+          "expectedChild": "« Sept, huit, neuf… »",
+          "recastFr": "Sept, huit, neuf, dix ! Tu es parti de cinq."
+        },
+        {
+          "parentFr": "Après seize, qu'est-ce qui vient ?",
+          "expectedChild": "« Sixteen… », « dix-sept », ou il s'arrête.",
+          "recastFr": "Dix-sept, dix-huit, dix-neuf, vingt !"
+        },
+        {
+          "parentFr": "La fusée : dix, neuf, huit…",
+          "expectedChild": "« Sept, six… un… zéro ! »",
+          "recastFr": "Trois, deux, un, zéro : décollage !"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-GS-MTH-QTY-12" },
+        { "tagKind": "review", "competencyId": "TK-GSB-LNG-DIS-03" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "block",
+      "title": "Histoire : Pilou et l'orage",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après l'eau et le rangement, asseyez-vous avec Pilou et les deux personnages. Racontez l'histoire originale Teka (étapes suivantes) en faisant parler les marionnettes.",
+        "« Mardi soir, il y a un gros orage. Boum ! Pilou le hérisson a peur. Il va voir Papa Hérisson. Papa l'écoute, le prend contre lui, lui explique que c'est le tonnerre : Pilou se sent mieux. Jeudi, à l'école, Pilou tombe dans la cour. Il a mal au genou. Il le dit à la maîtresse : elle l'écoute, elle le soigne. »",
+        "« Ce jeudi soir, Pilou pense : “Un adulte de confiance, c'est quelqu'un qui m'écoute, qui m'aide, et avec qui je me sens bien. J'en connais plusieurs ! Et si un jour un adulte ne m'écoute pas, je le dis à un autre. Dans deux jours, samedi, je ferai un dessin pour les remercier.” »",
+        "Repère de départ, sur l'histoire seulement : « Qui a aidé Pilou ? Comment on sait qu'il peut lui faire confiance ? » L'enfant montre les marionnettes ou le dit. (Pas encore vu : voir le repère.) S'il parle de lui, écoutez simplement ; on ne le lui demande pas et rien n'est écrit.",
+        "Avec les cartes, pour la semaine de Pilou (ce ne sont pas les jours d'aujourd'hui) : « L'orage, c'était quel jour ? Et la chute dans la cour ? Et le dessin, deux jours après jeudi ? » L'enfant pose un personnage sur mardi, sur jeudi, puis sur samedi.",
+        "Juste après, rituel de fin (6 min) : l'enfant raconte à quelqu'un de la maison ce qui est arrivé à Pilou mardi et jeudi, et le jour du dessin."
+      ],
+      "expectedChildAction": "L'enfant écoute, montre qui a aidé Pilou et dit pourquoi on peut lui faire confiance, puis place les évènements de l'histoire sur les bons jours.",
+      "dialogue": [
+        {
+          "parentFr": "Qui a aidé Pilou pendant l'orage ?",
+          "expectedChild": "« Papa ! » ou il montre la marionnette.",
+          "recastFr": "Papa Hérisson l'a écouté et l'a rassuré. Pilou s'est senti bien."
+        },
+        {
+          "parentFr": "Comment on sait que c'est un adulte de confiance ?",
+          "expectedChild": "« Il aide », « he listens », ou il montre.",
+          "recastFr": "Il écoute, il aide, et on se sent bien avec lui."
+        },
+        {
+          "parentFr": "Et si un adulte n'écoute pas Pilou ?",
+          "expectedChild": "« Il dit à un autre. »",
+          "recastFr": "Oui : il le dit à un autre adulte de confiance."
+        },
+        {
+          "parentFr": "L'orage, c'était quel jour ?",
+          "expectedChild": "« Mardi », ou il montre la carte.",
+          "recastFr": "Mardi. Et la chute dans la cour, c'était jeudi."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-GSB-EVR-REL-03" },
+        { "tagKind": "focus", "competencyId": "TK-GS-TSP-TRP-01" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: hier / demain = yesterday / tomorrow, « dans deux jours » = in two days, « il y a deux jours » = two days ago, à rebours = counting down, un adulte de confiance = a trusted adult (listens, helps, the child feels safe; there can be several). French letter names: J = « ji », G = « jé », R = « èr », U = « u ». Nothing about your family is written down."
+  },
+  "practice": "Pendant la semaine, chaque matin ou chaque soir, dites ensemble : « Hier, c'était… Aujourd'hui, c'est… Demain, ce sera… » En marchant, comptez vos pas en partant d'un nombre choisi par l'enfant.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-GSB-EVR-REL-03",
+      "minutes": 3,
+      "how": "Repère de départ dans « Pilou et l'orage » : l'enfant montre ou dit qui a aidé Pilou et pourquoi on peut lui faire confiance ; rien n'est demandé ni noté sur sa propre famille."
+    },
+    {
+      "competencyId": "TK-GSB-MTH-RNG-01",
+      "minutes": 1,
+      "how": "Repère de départ au début de « La semaine de Pilou » : l'enfant montre la première, puis la troisième carte de la ligne."
+    },
+    {
+      "competencyId": "TK-GSB-LNG-DIS-03",
+      "minutes": 1,
+      "how": "Repère de départ au début de « Les sauts qui comptent » : l'enfant dit seul la comptine du jour."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-GS-TSP-TRP-01",
+      "watchFor": "À « La semaine de Pilou » et après l'histoire : l'enfant pose-t-il un évènement sur le bon jour, et dit-il hier, demain, « dans deux jours » ? Notez à part la notion, les mots français et l'aide reçue. Ne notez aucun évènement familial précis (SR-PRIV).",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Trois cartes de jours seulement (hier, aujourd'hui, demain) ; on compte en sautant jusqu'à dix ou quinze et l'adulte continue seul ; à rebours depuis cinq ; une seule lettre (le J de jeudi) ; l'adulte dit la comptine et l'enfant finit la dernière ligne.",
+    "harder": "« Dans trois jours » et « il y a trois jours » ; compter jusqu'à trente puis repartir de vingt ; l'enfant épelle en français une carte entière (« J-E-U-D-I ») ; il raconte l'histoire en disant les jours."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : l'adulte écrit les jours à la main sur des bouts de papier ; une pince à linge marque aujourd'hui ; des chaussettes, peluches ou poupées font Pilou et les autres personnages.",
+  "safety": [
+    "Vie affective (SR-EVAR) : on passe par l'histoire et les marionnettes ; on ne demande rien sur la famille, le corps ou les peurs de l'enfant. S'il dit quelque chose d'inquiétant, écoutez calmement, ne promettez pas de garder le secret, et demandez l'aide d'un professionnel local approprié.",
+    "Un adulte de confiance se reconnaît à ce qu'il fait (il écoute, il aide, on se sent bien avec lui), pas à son rôle ; l'enfant peut en avoir plusieurs et parler à un autre si l'un n'écoute pas (SR-EVAR). Aucun nom n'est noté (SR-PRIV).",
+    "Sauts au sol, sur un tapis qui ne glisse pas, loin des meubles ; on peut taper dans les mains au lieu de sauter ; on s'arrête au premier signe de fatigue (SR-MOVE, SR-HEIGHT).",
+    "Les jours et les évènements de la famille restent à la maison ; rien n'est noté dans Teka (SR-PRIV).",
+    "Le français d'abord ; l'enfant peut répondre en anglais ou en mélangeant, et l'adulte redit en français sans corriger (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, regard qui se perd, refus répétés, agitation, essoufflement, inquiétude pendant l'histoire. Raccourcissez le bloc en cours ; remplacez les sauts par des pas ou des mains qui tapent ; passez au rituel de fin. On laisse tomber d'abord les nombres après vingt, puis les lettres ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "La comptine jusqu'à trente se construit au fil des semaines ; aujourd'hui, on va aussi loin que l'enfant est à l'aise. Les 26 lettres sont un horizon de fin d'année. Parler de ses propres adultes de confiance reste toujours facultatif (SR-EVAR, SR-IND)."
+}

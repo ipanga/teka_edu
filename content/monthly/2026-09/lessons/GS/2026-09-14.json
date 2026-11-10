@@ -1,0 +1,235 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-GS-2026-09-14",
+  "academicYear": "2026-2027",
+  "level": "GS",
+  "date": "2026-09-14",
+  "contentOrigin": "canonical",
+  "title": "Bonjour, hello ! Le jeu des doigts dans deux langues",
+  "goals": [
+    {
+      "fr": "Jouer à un jeu de doigts en français, puis dans une autre langue (l'anglais ou une langue de la famille), et remarquer un son qui change.",
+      "enParentNote": "Your child's English or family language is a resource. French opens and closes the session; this short game is the planned moment in another language."
+    },
+    {
+      "fr": "Reconnaître sur des visages dessinés la joie, la tristesse, la peur et la colère, et dire, grâce à une histoire, ce que fait un adulte de confiance.",
+      "enParentNote": "Through pictures and story characters only: your child never has to talk about their own feelings or family."
+    }
+  ],
+  "childSentence": "En français, on dit « bonjour » ; en anglais, « hello ». Regarde : Pilou est content !",
+  "competencyLinks": {
+    "focus": ["TK-GS-LNG-DIV-01"],
+    "review": ["TK-GS-LNG-VOC-01", "TK-GSB-EVR-CRP-03", "TK-GSB-EVR-REL-02"],
+    "observe": [],
+    "readinessChecks": [
+      {
+        "competencyId": "TK-GSB-EVR-CRP-03",
+        "ifNotYetSeen": "Aujourd'hui, dans « Les visages de Pilou », gardez deux visages seulement (content, triste) : vous mimez et nommez, l'enfant montre le bon dessin ; la peur et la colère viendront plus tard. Le travail du 15 septembre partira de là ; rien n'est demandé sur ses propres émotions."
+      },
+      {
+        "competencyId": "TK-GSB-EVR-REL-02",
+        "ifNotYetSeen": "Aujourd'hui, dans « La fleur de confiance de Pilou », l'adulte dit lui-même ce que fait un adulte de confiance (il écoute, il aide, on se sent bien avec lui) en montrant la marionnette ; l'enfant montre ou redit un mot. Le travail du 15 septembre partira de là."
+      }
+    ]
+  },
+  "entryCheck": "Les jeux des jours précédents (dire une comptine seul, les mots de la rentrée) aident ; s'ils n'ont pas eu lieu, ce n'est pas un retard. On ne suppose rien des langues que l'enfant entend ailleurs : l'anglais et toute langue de la famille sont les bienvenus.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-GS-LNG-DIV-01",
+      "indicators": [
+        "Participe au jeu de doigts en français, puis dans une autre langue.",
+        "Remarque un son qui change entre deux mots du jeu (par exemple le souffle au début de « hello », le « on » de « bonjour »).",
+        "Redit une salutation dans deux langues."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Pilou le hérisson : une chaussette enfilée sur la main de l'adulte, ou une peluche",
+      "qty": "1",
+      "safety": "Chaussette propre, sans petite décoration collée."
+    },
+    {
+      "item": "Quatre assiettes en carton ou feuilles, avec quatre visages dessinés : content, triste, qui a peur, en colère",
+      "qty": "4",
+      "safety": "Des visages de personnages seulement ; aucune photo de la famille (SR-PRIV, SR-EVAR)."
+    },
+    {
+      "item": "Quatre objets de la rentrée : un crayon, une gomme, un cahier, une trousse (ou ce que vous avez)",
+      "qty": "4",
+      "safety": "Petits objets sous surveillance, rangés à la fin (SR-SMALL)."
+    },
+    {
+      "item": "Une feuille et un crayon pour dessiner la fleur de Pilou",
+      "qty": "1 + 1",
+      "safety": "Crayon rangé à la fin (SR-SMALL)."
+    }
+  ],
+  "preparation": {
+    "minutes": 7,
+    "steps": [
+      "Lisez le guide une fois, avec les deux versions du jeu de doigts et l'histoire à voix haute.",
+      "Déroulé : rituel 3 min → « Bonjour, hello ! » 10 min → pause mouvement 4 min → « Les visages de Pilou » 9 min → eau et rangement 4 min → « La fleur de confiance de Pilou » 9 min → rituel de fin 6 min. On peut raccourcir à tout moment.",
+      "Dessinez quatre visages simples : un sourire (content) ; une bouche qui tombe et une larme (triste) ; des yeux ronds et la bouche ouverte (peur) ; des sourcils froncés (colère).",
+      "Si vous parlez une langue de la famille, vous pouvez y jouer le jeu de doigts à la place de l'anglais. Mettez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour, la date et le plan de la séance", "kind": "ritual", "minutes": 3, "adultGuided": true },
+    { "name": "Pause mouvement entre les doigts et les visages : le jeu avec tout le corps", "kind": "movement", "minutes": 4, "adultGuided": false },
+    { "name": "Eau et rangement entre les visages et l'histoire", "kind": "transition", "minutes": 4, "adultGuided": false },
+    { "name": "Rituel de fin : au revoir dans deux langues", "kind": "ritual", "minutes": 6, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "block",
+      "title": "Bonjour, hello ! Le jeu des doigts",
+      "minutes": 10,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (3 min) : « Bonjour ! Aujourd'hui, nous sommes… » (la date du jour où vous jouez). « D'abord un jeu de doigts dans deux langues, ensuite des visages, après une histoire. »",
+        "Le jeu de doigts en français (comptine originale Teka), un doigt de plus à chaque ligne : « Un petit doigt dit bonjour (il fait coucou), / deux petits doigts font un tour (ils tournent), / trois petits doigts sautent en rond (ils sautent), / quatre petits doigts touchent le fond (ils touchent le sol), / cinq petits doigts : au revoir ! (la main fait au revoir) »",
+        "Puis le même jeu, avec les mêmes gestes, dans une autre langue. En anglais (texte original Teka) : « One little finger says hello, / two little fingers turn just so, / three little fingers jump around, / four little fingers touch the ground, / five little fingers wave goodbye! » Ou dans une langue de la famille, si vous la parlez.",
+        "Comparez un son des deux mots du jeu : « Écoute : dans le mot hello, on entend un petit souffle au début. Dans le mot bonjour, non. » Et « bonjour » a le son « on ». Avec une langue de la famille, comparez plutôt un mot de salutation que vous connaissez vraiment dans cette langue.",
+        "Les mots de la rentrée dans deux langues (2 min) : montrez le crayon, la gomme, le cahier, la trousse. « En français, c'est… ? Et dans l'autre langue ? » Le français d'abord, à chaque fois.",
+        "Ensuite, pause mouvement (4 min) : le jeu de doigts debout, avec tout le corps."
+      ],
+      "expectedChildAction": "L'enfant fait le jeu de doigts en français puis dans une autre langue, remarque un son qui change, et nomme des objets de la rentrée en français d'abord.",
+      "dialogue": [
+        {
+          "parentFr": "Écoute : « hello », « bonjour ». Qu'est-ce qui change ?",
+          "expectedChild": "« Hello, on fait hhh », ou il souffle sur sa main.",
+          "recastFr": "Oui : dans le mot « hello », on souffle au début ; dans le mot « bonjour », non."
+        },
+        {
+          "parentFr": "Ça, en français, c'est… ?",
+          "expectedChild": "« La gomme ! » ou « rubber ».",
+          "recastFr": "La gomme, en français. En anglais, on dit « rubber » ou « eraser »."
+        },
+        {
+          "parentFr": "Tu veux faire le jeu de doigts tout seul ?",
+          "expectedChild": "Il le fait en français, en anglais, ou il mélange.",
+          "recastFr": "Merci ! Nommez la langue qu'il a vraiment utilisée : « Tu l'as fait en anglais » ou « en français et en anglais ». Puis : « On le refait ensemble, en français ? »"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-GS-LNG-DIV-01" },
+        { "tagKind": "review", "competencyId": "TK-GS-LNG-VOC-01" }
+      ]
+    },
+    {
+      "index": 2,
+      "kind": "block",
+      "title": "Les visages de Pilou",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement, montrez les quatre visages dessinés. Repère de départ : faites une voix et une tête pour Pilou : « Regarde Pilou. Il est content, triste, il a peur ou il est en colère ? » L'enfant montre le visage et nomme. (Pas encore vu : voir le repère.)",
+        "Nommez chaque émotion en français, avec son signe : « Content : la bouche sourit. Triste : la bouche tombe. Peur : les yeux tout ronds. Colère : les sourcils froncés. »",
+        "Le jeu dans l'autre langue (2 min) : « Content, en anglais, c'est happy. » Faites-le pour les quatre, toujours le français d'abord. L'enfant peut dire les mots qu'il connaît dans une langue de la famille.",
+        "Inversez : l'enfant fait une tête à la marionnette et vous devinez. On parle toujours de Pilou, jamais de ce que ressent l'enfant.",
+        "Ensuite, eau et rangement (4 min)."
+      ],
+      "expectedChildAction": "L'enfant reconnaît et nomme sur des visages dessinés la joie, la tristesse, la peur et la colère, d'abord en français, et peut dire un mot dans une autre langue.",
+      "dialogue": [
+        {
+          "parentFr": "Regarde Pilou. Comment il est ?",
+          "expectedChild": "« Triste », « sad », ou il montre le visage.",
+          "recastFr": "Pilou est triste : sa bouche tombe."
+        },
+        {
+          "parentFr": "Et ce visage, avec les sourcils froncés ?",
+          "expectedChild": "« Colère », « angry », ou il fronce les sourcils.",
+          "recastFr": "Il est en colère : ses sourcils sont froncés."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-GSB-EVR-CRP-03" },
+        { "tagKind": "focus", "competencyId": "TK-GS-LNG-DIV-01" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "block",
+      "title": "La fleur de confiance de Pilou",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après l'eau et le rangement, racontez avec la marionnette l'histoire originale Teka « Pilou et le grand bruit » (étape suivante).",
+        "« Un soir, Pilou entend un grand bruit dehors. Boum ! Il a peur. Il va voir Grand-Mère Hérisson. Elle l'écoute, elle lui explique : “C'est le vent qui a fait tomber un seau.” Pilou se sent mieux. Le lendemain, à l'école, il raconte le bruit à son maître. Le maître l'écoute, lui aussi. Pilou pense : “Je connais plusieurs adultes de confiance !” »",
+        "Repère de départ : « Comment on sait que Grand-Mère est une adulte de confiance pour Pilou ? » Aidez : « Elle l'écoute, elle l'aide, et Pilou se sent bien avec elle. » L'enfant montre ou redit un mot. (Pas encore vu : voir le repère.)",
+        "Dessinez ensemble la fleur de Pilou : au centre, Pilou ; sur un pétale, Grand-Mère ; sur un autre, le maître ; puis un pétale vide : « Si l'un n'est pas là, Pilou peut le dire à un autre. »",
+        "On parle de Pilou. Si l'enfant veut parler de ses propres adultes de confiance, écoutez simplement ; on ne le lui demande pas et rien n'est écrit.",
+        "Juste après, rituel de fin (6 min) : « Au revoir ! Goodbye ! » avec le jeu de doigts ; l'enfant raconte à quelqu'un de la maison le jeu dans deux langues."
+      ],
+      "expectedChildAction": "L'enfant écoute l'histoire, dit ou montre ce que fait un adulte de confiance (il écoute, il aide, on se sent bien avec lui), et aide à dessiner la fleur de Pilou.",
+      "dialogue": [
+        {
+          "parentFr": "Qu'est-ce que Grand-Mère a fait pour Pilou ?",
+          "expectedChild": "« Elle a écouté », « she helped ».",
+          "recastFr": "Elle l'a écouté et elle l'a aidé. Pilou s'est senti bien."
+        },
+        {
+          "parentFr": "Un adulte de confiance, c'est quelqu'un qui… ?",
+          "expectedChild": "« Aide », « écoute », ou il montre la marionnette.",
+          "recastFr": "Qui écoute, qui aide, et avec qui on se sent bien. On peut en avoir plusieurs."
+        },
+        {
+          "parentFr": "Et si l'un n'est pas là ?",
+          "expectedChild": "« Un autre ! »",
+          "recastFr": "Oui : Pilou le dit à un autre adulte de confiance."
+        }
+      ],
+      "competencies": [{ "tagKind": "review", "competencyId": "TK-GSB-EVR-REL-02" }]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: the short finger game in English (or a family language) is today's planned moment for another language; French opens and closes it. Content / triste / la peur / la colère = happy / sad / fear / anger. Un adulte de confiance = a trusted adult: someone who listens, helps and with whom the child feels safe; there can be several. Talk about Pilou only."
+  },
+  "practice": "Pendant la semaine, faites le jeu de doigts en français, puis dans l'autre langue, au réveil ou au coucher. Dans un livre ou une image, demandez : « Il est comment, ce personnage ? Content, triste, il a peur, il est en colère ? »",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-GS-LNG-VOC-01",
+      "minutes": 2,
+      "how": "Dans « Bonjour, hello ! » : l'enfant nomme en français, puis dans l'autre langue, quatre objets de la rentrée (crayon, gomme, cahier, trousse)."
+    },
+    {
+      "competencyId": "TK-GSB-EVR-CRP-03",
+      "minutes": 2,
+      "how": "Repère de départ au début de « Les visages de Pilou » : l'enfant nomme, sur des visages dessinés, la joie, la tristesse, la peur et la colère."
+    },
+    {
+      "competencyId": "TK-GSB-EVR-REL-02",
+      "minutes": 2,
+      "how": "Repère de départ dans « La fleur de confiance de Pilou » : à partir de l'histoire, l'enfant dit ou montre ce que fait un adulte de confiance (il écoute, il aide, on se sent bien avec lui)."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-GS-LNG-DIV-01",
+      "watchFor": "Au jeu de doigts : l'enfant participe-t-il en français puis dans l'autre langue, et remarque-t-il un son qui change entre deux mots du jeu (le souffle de « hello », par exemple) ? Notez quelle langue il a vraiment utilisée et s'il a joué seul ou avec vous. Toute langue est une richesse.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Le jeu de doigts avec trois doigts seulement ; deux visages (content, triste) ; l'adulte raconte et l'enfant montre la marionnette qui aide ; un seul son comparé.",
+    "harder": "L'enfant apprend le jeu de doigts à quelqu'un de la maison dans les deux langues ; il trouve un autre son qui change (le « r ») ; il invente une suite où Pilou demande de l'aide à un autre adulte de confiance."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : l'adulte dessine les visages à la main ; sa voix suffit pour le jeu de doigts ; la fleur se dessine sur n'importe quelle feuille.",
+  "safety": [
+    "Vie affective (SR-EVAR) : on parle des émotions de Pilou et des personnages, jamais de celles de l'enfant ; aucune question sur sa famille. S'il dit quelque chose d'inquiétant, écoutez calmement, ne promettez pas de garder le secret, et demandez l'aide d'un professionnel local approprié.",
+    "Un adulte de confiance se reconnaît à ce qu'il fait (il écoute, il aide, on se sent bien avec lui), pas à son rôle ; l'enfant peut en avoir plusieurs et parler à un autre si l'un n'écoute pas (SR-EVAR).",
+    "La fleur de Pilou ne contient que des personnages de l'histoire ; aucun nom réel n'est écrit ni noté (SR-PRIV).",
+    "Le français ouvre et ferme chaque jeu ; l'autre langue est un moment court et prévu, pas une leçon d'anglais. L'enfant répond dans la langue qu'il veut (SR-FR).",
+    "Petits objets de la rentrée sous surveillance, rangés à la fin (SR-SMALL)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, regard qui se perd, refus répétés, agitation, gêne pendant l'histoire. Raccourcissez le bloc en cours, refaites le jeu de doigts, puis passez au rituel de fin. On laisse tomber d'abord la comparaison des sons, puis la fleur dessinée ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Teka n'enseigne pas l'anglais : ce jeu fait découvrir la diversité des langues, et le français reste la langue de la séance. Reconnaître des émotions sur des dessins ne demande pas à l'enfant de parler des siennes (SR-EVAR, SR-IND)."
+}

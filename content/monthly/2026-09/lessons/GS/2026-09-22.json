@@ -1,0 +1,225 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-GS-2026-09-22",
+  "academicYear": "2026-2027",
+  "level": "GS",
+  "date": "2026-09-22",
+  "contentOrigin": "canonical",
+  "title": "Le parcours du hérisson et la semaine de la poule Cocotte",
+  "goals": [
+    {
+      "fr": "Enchaîner au sol plusieurs actions sans perdre l'équilibre : sauter, marcher à quatre pattes, rouler sur le côté, puis marcher sur une ligne avec une chaussette sur la tête.",
+      "enParentNote": "Floor level only, on a mat, with you within arm's reach. Use only the movements your child already does safely."
+    },
+    {
+      "fr": "Raconter son parcours dans l'ordre, avec « d'abord », « puis », « ensuite ».",
+      "enParentNote": "Sequence words help your child plan and remember the course."
+    }
+  ],
+  "childSentence": "D'abord je saute, puis je marche à quatre pattes, ensuite je roule, et je marche sur la ligne avec la chaussette sur la tête !",
+  "competencyLinks": {
+    "focus": ["TK-GS-PHY-EQU-01"],
+    "review": ["TK-GS-TSP-TRP-01", "TK-GSB-VIV-ANI-01", "TK-GS-LNG-DIS-03"],
+    "observe": [],
+    "readinessChecks": [
+      {
+        "competencyId": "TK-GSB-VIV-ANI-01",
+        "ifNotYetSeen": "Aujourd'hui, dans « Bébé ou adulte ? », gardez deux paires seulement (poussin et poule, chaton et chat) : vous nommez en montrant, l'enfant montre le bébé ou l'adulte. Le travail du 23 septembre sur les étapes de la vie partira de là ; rien n'est noté comme acquis."
+      }
+    ]
+  },
+  "entryCheck": "Avant le parcours, regardez ce que l'enfant fait déjà sans danger au sol : sauter à pieds joints, marcher à quatre pattes, rouler sur le côté, reculer (jeu du 21 septembre). On ne propose que ces mouvements-là ; un mouvement pas encore vu est remplacé, jamais forcé.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-GS-PHY-EQU-01",
+      "indicators": [
+        "Enchaîne trois actions au sol (sauter, quatre pattes, rouler) sans perdre l'équilibre.",
+        "Marche sur une ligne au sol avec une chaussette roulée posée sur la tête.",
+        "Dit l'ordre de son parcours avec « d'abord », « puis », « ensuite »."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Un tapis, une couverture pliée ou un matelas posé à plat au sol",
+      "qty": "1",
+      "safety": "Bien à plat, qui ne glisse pas ; loin des meubles, des coins et des escaliers (SR-MOVE, SR-HEIGHT)."
+    },
+    {
+      "item": "Une ligne au sol qui ne glisse pas : du ruban de peintre collé, ou une ligne déjà sur le sol (joint de carrelage)",
+      "qty": "1 (2 à 3 m)",
+      "safety": "Essayez d'abord un petit morceau de ruban : il ne doit ni glisser ni abîmer le sol ; pas d'écharpe ni de ceinture posée, qui glisse (SR-MOVE)."
+    },
+    {
+      "item": "Un coussin pour marquer l'endroit du saut",
+      "qty": "1",
+      "safety": "Posé au sol ; on saute à côté, on ne monte pas dessus (SR-HEIGHT)."
+    },
+    {
+      "item": "Une chaussette propre roulée en boule, à poser sur la tête",
+      "qty": "1",
+      "safety": "Souple."
+    },
+    {
+      "item": "Trois paires de dessins faits par l'adulte : poussin et poule, chaton et chat, petite graine et grande plante",
+      "qty": "3 paires",
+      "safety": "Dessins seulement ; on ne touche aucun animal inconnu (SR-OUT)."
+    },
+    {
+      "item": "Les sept cartes des jours (celles du 11 septembre, ou à écrire) et Pilou le hérisson (chaussette ou peluche)",
+      "qty": "7 + 1",
+      "safety": "Rangées à la fin."
+    }
+  ],
+  "preparation": {
+    "minutes": 9,
+    "steps": [
+      "Lisez le guide une fois, avec la comptine et l'histoire à voix haute.",
+      "Déroulé : rituel 3 min → « Le parcours du hérisson » 10 min → pause calme 4 min → « Bébé ou adulte ? » 9 min → eau et rangement 4 min → « La semaine de la poule Cocotte » 9 min → rituel de fin 6 min. On peut raccourcir à tout moment.",
+      "Posez le tapis à plat, loin des meubles, des coins et des escaliers ; collez la ligne de ruban bien droite à côté ; le coussin au départ. Dessinez trois paires bébé / adulte sur des bouts de papier.",
+      "Préparez les sept cartes des jours. Mettez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour, la date et la comptine du parcours", "kind": "ritual", "minutes": 3, "adultGuided": true },
+    { "name": "Pause calme après le parcours : respirer, assis sur le tapis", "kind": "rest", "minutes": 4, "adultGuided": false },
+    { "name": "Eau et rangement entre les bébés animaux et l'histoire", "kind": "transition", "minutes": 4, "adultGuided": false },
+    { "name": "Rituel de fin : raconter son parcours à quelqu'un", "kind": "ritual", "minutes": 6, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "block",
+      "title": "Le parcours du hérisson",
+      "minutes": 10,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (3 min) : « Bonjour ! Aujourd'hui, nous sommes… » (la date du jour où vous jouez). « D'abord le parcours, ensuite les bébés animaux, après une histoire. » Comptine originale Teka : « Je saute, hop, à pieds joints, / à quatre pattes, je vais loin, / je roule, roule, sur le côté, / et sur la ligne… sans tomber ! »",
+        "La règle d'abord : « On attend que je dise “Partez !” ; on reste au sol ; je suis tout près. » Montrez le parcours lentement : un saut à pieds joints à côté du coussin, à quatre pattes jusqu'au bout du tapis, une roulade sur le côté, comme un rondin, puis marcher sur la ligne.",
+        "L'enfant fait le parcours à son rythme, vous à genoux à côté, à portée de bras. Dites ce qu'il fait : « D'abord tu sautes, puis tu marches à quatre pattes… » Il ne fait que les mouvements qu'il fait déjà sans danger ; un autre est remplacé (marcher, par exemple).",
+        "Le défi de la ligne : une chaussette roulée posée sur la tête, il marche doucement sur la ligne, les bras écartés. Si elle tombe, on la remet : ce n'est pas un échec.",
+        "Deux ou trois passages, avec une pause entre chacun. À la fin : « Raconte ton parcours : d'abord… puis… ensuite… »",
+        "Ensuite, pause calme (4 min) : assis sur le tapis, on respire lentement."
+      ],
+      "expectedChildAction": "L'enfant enchaîne au sol les actions qu'il fait déjà (saut, quatre pattes, roulade sur le côté), marche sur la ligne avec une chaussette sur la tête et raconte l'ordre de son parcours.",
+      "dialogue": [
+        {
+          "parentFr": "Raconte ton parcours : d'abord… ?",
+          "expectedChild": "« Je saute… après, quatre pattes… »",
+          "recastFr": "D'abord tu sautes, puis tu marches à quatre pattes, ensuite tu roules."
+        },
+        {
+          "parentFr": "La chaussette est sur ta tête. Tu marches sur la ligne ?",
+          "expectedChild": "Il marche ; la chaussette tombe ou tient.",
+          "recastFr": "Si elle tient : « Tout doucement, les bras écartés : elle tient ! » Si elle tombe : « On la remet, et on repart tout doucement, les bras écartés. »"
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-GS-PHY-EQU-01" }]
+    },
+    {
+      "index": 2,
+      "kind": "block",
+      "title": "Bébé ou adulte ?",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause calme, repère de départ : montrez les dessins. « Le poussin est un bébé. Qui est sa maman, sur les dessins ? » L'enfant associe chaque bébé à un adulte : poussin et poule, chaton et chat, petite graine et grande plante. Un poussin grandit et devient une poule ou un coq. (Pas encore vu : voir le repère.)",
+        "Nommez une étape : « Le poussin sort de l'œuf : il éclot. » « La petite graine pousse : elle devient une plante. »",
+        "Le jeu « Je n'ai pas compris » (2 min) : l'enfant choisit un dessin en secret et le décrit ; faites semblant de ne pas comprendre une fois : « Je n'ai pas compris. » Il redit autrement : un autre mot, un geste avec des mots.",
+        "Ensuite, eau et rangement (4 min)."
+      ],
+      "expectedChildAction": "L'enfant associe des bébés animaux et une graine à l'adulte ou à la plante qu'ils deviennent, nomme une étape de la vie, et redit autrement quand l'adulte n'a pas compris.",
+      "dialogue": [
+        {
+          "parentFr": "Le chaton, quand il sera grand, il deviendra… ?",
+          "expectedChild": "« Un chat ! », « a cat ».",
+          "recastFr": "Un chat. Le chaton est le bébé du chat."
+        },
+        {
+          "parentFr": "Je n'ai pas compris. Tu peux le dire autrement ?",
+          "expectedChild": "« Il est petit, jaune, il fait piou ! »",
+          "recastFr": "Ah, petit, jaune, il fait piou : c'est le poussin !"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-GSB-VIV-ANI-01" },
+        { "tagKind": "review", "competencyId": "TK-GS-LNG-DIS-03" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "block",
+      "title": "Histoire : la semaine de la poule Cocotte",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après l'eau et le rangement, posez les sept cartes des jours en ligne. Racontez l'histoire originale Teka (étape suivante) en posant Pilou sur chaque jour cité.",
+        "« La poule Cocotte couve son œuf depuis presque trois semaines : elle reste assise dessus pour le garder au chaud. Lundi, Pilou le hérisson vient la voir pour la première fois. Mercredi, il revient : “Il est encore dans sa coquille !” Vendredi, on entend toc, toc, toc… L'œuf craque et un poussin sort : il éclot ! Samedi, le poussin trottine à côté de sa maman. »",
+        "« Quel jour Pilou est-il venu voir l'œuf la première fois ? Et le poussin, il est sorti quel jour ? » L'enfant pose Pilou sur lundi, puis sur vendredi. « De la visite de lundi à l'éclosion de vendredi, combien de jours ? » Comptez les cartes ensemble.",
+        "« Et aujourd'hui, nous sommes quel jour ? Demain, ce sera… ? » L'enfant montre la carte.",
+        "Juste après, rituel de fin (6 min) : l'enfant raconte à quelqu'un de la maison son parcours (d'abord, puis, ensuite) et l'histoire de Cocotte."
+      ],
+      "expectedChildAction": "L'enfant écoute l'histoire, place la première visite de Pilou et l'éclosion sur les bons jours, compte les jours entre les deux, et dit le jour d'aujourd'hui et de demain.",
+      "dialogue": [
+        {
+          "parentFr": "Le poussin est sorti de l'œuf quel jour ?",
+          "expectedChild": "« Vendredi », ou il montre la carte.",
+          "recastFr": "Vendredi : l'œuf a éclos et le poussin est sorti."
+        },
+        {
+          "parentFr": "De la visite de lundi à l'éclosion de vendredi, combien de jours ?",
+          "expectedChild": "Il compte les cartes : « quatre », ou « cinq ».",
+          "recastFr": "On compte ensemble après lundi : mardi, mercredi, jeudi, vendredi. Quatre jours plus tard."
+        }
+      ],
+      "competencies": [{ "tagKind": "review", "competencyId": "TK-GS-TSP-TRP-01" }]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: à pieds joints = feet together, à quatre pattes = on all fours, rouler sur le côté = to roll sideways, l'équilibre = balance, éclore = to hatch, le poussin = the chick, le chaton = the kitten, la graine = the seed, « Je n'ai pas compris » = I didn't understand (said on purpose). Floor level only; skip any movement your child does not yet do safely."
+  },
+  "practice": "Pendant la semaine, refaites un petit parcours au sol (saut, quatre pattes, roulade sur le côté) et demandez : « Raconte : d'abord… puis… » Dans un livre ou une image, cherchez un bébé animal et son parent.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-GS-TSP-TRP-01",
+      "minutes": 2,
+      "how": "Dans « La semaine de la poule Cocotte » : l'enfant place la première visite de Pilou et l'éclosion sur les bons jours, et dit le jour d'aujourd'hui et de demain."
+    },
+    {
+      "competencyId": "TK-GSB-VIV-ANI-01",
+      "minutes": 2,
+      "how": "Repère de départ au début de « Bébé ou adulte ? » : l'enfant associe le poussin, le chaton et la petite graine à la poule, au chat et à la plante."
+    },
+    {
+      "competencyId": "TK-GS-LNG-DIS-03",
+      "minutes": 2,
+      "how": "Dans « Bébé ou adulte ? » : après « Je n'ai pas compris », l'enfant redit autrement (un autre mot, un geste avec des mots)."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-GS-PHY-EQU-01",
+      "watchFor": "Au parcours : l'enfant enchaîne-t-il trois actions au sol sans perdre l'équilibre, et marche-t-il sur la ligne avec la chaussette sur la tête ? Observation préparatoire : la salle de motricité et les agrès de l'école ne sont pas reproduits ; ce n'est pas la réussite de l'objectif officiel.",
+      "evidenceScope": "home_preparatory"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Deux actions déjà faites sans danger (par exemple quatre pattes, puis marcher sur la ligne), sans chaussette sur la tête ; deux paires de dessins ; trois cartes de jours. S'il ne fait encore aucun de ces mouvements seul, il fait avancer Pilou sur le parcours avec ses mains.",
+    "harder": "Quatre actions enchaînées, dans l'ordre que l'enfant annonce avant de partir ; marcher sur la ligne avec la chaussette posée sur une main tendue, puis sur l'autre ; raconter l'histoire de Cocotte en disant les jours."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : un tapis ou une couverture, du ruban de peintre ou une ligne déjà sur le sol, une chaussette roulée et des dessins simples faits par l'adulte suffisent.",
+  "safety": [
+    "Tout se fait au sol, sur un tapis et une ligne de ruban qui ne glissent pas ; on ne monte sur aucun coussin, meuble, lit ni escalier ; l'adulte reste à portée de bras ; pas de roulade en avant ni de culbute (SR-HEIGHT, SR-MOVE).",
+    "On attend le signal de l'adulte pour partir ; un seul enfant à la fois sur le parcours ; on s'arrête au premier signe de fatigue ou de douleur (SR-MOVE).",
+    "Vélo ou trottinette : pas nécessaires aujourd'hui ; seulement ailleurs, dans un endroit sûr loin de la rue, avec un casque (SR-OUT).",
+    "Le français d'abord ; l'enfant peut répondre en anglais ou en mélangeant, et l'adulte redit en français sans corriger (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : chutes, pas mal assurés, essoufflement, bâillements, refus répétés. Arrêtez le parcours, asseyez-vous sur le tapis pour respirer, puis passez à l'histoire et au rituel de fin. On laisse tomber d'abord la chaussette sur la tête, puis le troisième passage ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Les agrès, le vélo, les patins et la piscine de l'objectif officiel ne sont pas reproduits : à la maison, un parcours au sol est une adaptation partielle, observée seulement comme préparation (SR-COLL). Les étapes de la vie sont approfondies le 23 septembre (SR-IND)."
+}

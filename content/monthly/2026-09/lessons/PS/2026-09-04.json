@@ -1,0 +1,245 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-PS-2026-09-04",
+  "academicYear": "2026-2027",
+  "level": "PS",
+  "date": "2026-09-04",
+  "contentOrigin": "canonical",
+  "title": "Les boules et les boîtes de Nounours",
+  "goals": [
+    {
+      "fr": "Trouver un objet de la même forme qu'un modèle : en regardant, puis en touchant dans un sac.",
+      "enParentNote": "Your child does not need to name the shapes; you say the words, they show."
+    },
+    {
+      "fr": "Ranger les objets en deux paniers : les boules d'un côté, les boîtes de l'autre."
+    },
+    {
+      "fr": "Dire avec l'adulte la comptine du mois, en faisant les gestes et en finissant les phrases.",
+      "enParentNote": "Joining in together is the aim; saying the rhyme alone is not expected."
+    }
+  ],
+  "childSentence": "C'est une boule, comme ça ! Bonjour la table, c'est agréable !",
+  "competencyLinks": {
+    "focus": ["TK-PS-MTH-FRM-01", "TK-PS-LNG-DIS-04"],
+    "review": [],
+    "observe": [],
+    "readinessChecks": []
+  },
+  "entryCheck": "En jouant, donnez une boîte ouverte et une balle : l'enfant met-il la balle dans la boîte, ou un objet dans un trou qui lui va ? C'est parti. Chantez la comptine du mois : écoute-t-il jusqu'au bout ? Bien, même sans chanter.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-PS-MTH-FRM-01",
+      "indicators": [
+        "Trouve en regardant un objet de la même forme que le modèle.",
+        "Trouve une boule ou une boîte en touchant seulement, la main dans le sac.",
+        "Range les objets en deux groupes : les boules, les boîtes."
+      ]
+    },
+    {
+      "competencyId": "TK-PS-LNG-DIS-04",
+      "indicators": [
+        "Fait les gestes de la comptine avec l'adulte.",
+        "Dit le dernier mot de plusieurs lignes avec l'adulte.",
+        "Dit une partie de la comptine en même temps que l'adulte."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Des objets ronds comme une boule : une balle souple, des chaussettes roulées en boule",
+      "qty": "3 (1 balle + 2 boules)",
+      "safety": "Assez gros pour ne pas passer dans un rouleau de papier toilette (SR-SMALL)."
+    },
+    {
+      "item": "Des boîtes en carton fermées : boîte de mouchoirs, boîte de céréales vide, petit carton",
+      "qty": "3",
+      "safety": "Vides, sans agrafe ni bord coupant (SR-SMALL)."
+    },
+    {
+      "item": "Un rouleau de papier essuie-tout vide (pour la variante plus difficile)",
+      "qty": "1",
+      "safety": "Carton seulement."
+    },
+    {
+      "item": "Une taie d'oreiller ou un sac en tissu, pour le sac à toucher",
+      "qty": "1",
+      "safety": "Jamais sur la tête ; pas de sac en plastique (étouffement)."
+    },
+    {
+      "item": "Deux paniers ou deux bassines",
+      "qty": "2",
+      "safety": "Pas de verre."
+    },
+    {
+      "item": "Nounours : une peluche ou une poupée de la maison",
+      "qty": "1",
+      "safety": "Grande peluche sans petite pièce qui se détache (SR-SMALL)."
+    }
+  ],
+  "preparation": {
+    "minutes": 5,
+    "steps": [
+      "Lisez le guide une fois et dites la comptine du mois à voix haute avec ses gestes.",
+      "Déroulé, à adapter : rituel d'ouverture 2 min → « On chante ensemble » 4 min → jeu libre 10 min → pause mouvement 5 min → « Pareil que ça ? » 3 min → « Le magasin des formes » 12 min → boisson et repos 5 min → histoire 3 min → rituel de fin 1 min.",
+      "Réunissez trois boules et trois boîtes. Gardez le sac en tissu et les deux paniers à côté, vides.",
+      "Mettez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour, on commence", "kind": "ritual", "minutes": 2, "adultGuided": true },
+    { "name": "Jeu libre, au choix de l'enfant (après « On chante ensemble »)", "kind": "free_play", "minutes": 10, "adultGuided": false },
+    { "name": "Pause mouvement : rouler comme une boule sur le tapis", "kind": "movement", "minutes": 5, "adultGuided": false },
+    { "name": "Pause boisson et repos (avant l'histoire)", "kind": "rest", "minutes": 5, "adultGuided": false },
+    { "name": "Rituel de fin : c'est fini", "kind": "ritual", "minutes": 1, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "micro_block",
+      "title": "On chante ensemble : la comptine du mois",
+      "minutes": 4,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (2 min) : faites coucou avec Nounours : « Bonjour ! On commence. Aujourd'hui, c'est… » (le jour où vous jouez).",
+        "Dites la comptine du mois (texte original Teka) en touchant ou montrant chaque chose : « Bonjour la porte, bonjour la table, / bonjour la chaise, c'est agréable ! / Bonjour Nounours, bonjour à toi, / on joue ensemble, un, deux, trois ! » On montre la porte et la table, on ne les déplace pas.",
+        "Redites-la deux fois, en vous arrêtant avant le dernier mot de chaque ligne (« bonjour la… ») et en attendant : l'enfant dit le mot, fait le geste, ou vous le dites ensemble.",
+        "On chante ensemble : on ne lui demande pas de la dire seul. Ensuite, jeu libre (10 min) puis pause mouvement (5 min)."
+      ],
+      "expectedChildAction": "L'enfant fait les gestes avec l'adulte et dit, s'il veut, des derniers mots (« table », « toi », « trois ») ou des morceaux de la comptine.",
+      "dialogue": [
+        {
+          "parentFr": "Bonjour la porte, bonjour la…",
+          "expectedChild": "Il dit « table », montre la table ou attend.",
+          "recastFr": "… la table ! Bonjour la table !"
+        },
+        {
+          "parentFr": "On joue ensemble, un, deux…",
+          "expectedChild": "Il dit « trois » ou lève trois doigts.",
+          "recastFr": "Trois ! On joue ensemble, un, deux, trois !"
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-LNG-DIS-04" }]
+    },
+    {
+      "index": 2,
+      "kind": "micro_block",
+      "title": "Pareil que ça ?",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement : posez les trois boules et les trois boîtes en vrac par terre. Prenez la balle : « Regarde : une boule. Trouve la même forme. » L'enfant cherche un objet rond. Faites de même avec une boîte : « Une boîte. Pareil que ça ? »",
+        "Puis le sac à toucher : mettez dedans une boule et une boîte, devant l'enfant. « Mets la main dans le sac. Trouve la boule, sans regarder. » Il touche et sort un objet. Il peut regarder s'il préfère.",
+        "Rangez ensemble : « Les boules ici, les boîtes là. » L'adulte pose le premier objet de chaque panier ; l'enfant continue s'il veut. Vous dites les mots, il n'a pas besoin de les dire."
+      ],
+      "expectedChildAction": "L'enfant trouve un objet de la même forme que le modèle, en regardant puis en touchant, et le met dans le bon panier.",
+      "dialogue": [
+        {
+          "parentFr": "Une boule. Trouve la même forme.",
+          "expectedChild": "Il prend une chaussette roulée ou la balle.",
+          "recastFr": "Oui ! C'est rond, c'est une boule, comme ça."
+        },
+        {
+          "parentFr": "Dans le sac, trouve la boîte.",
+          "expectedChild": "Il touche et sort la boîte, ou la boule.",
+          "recastFr": "Une boîte ! Elle a des coins. (Ou : C'est la boule. On cherche encore la boîte ?)"
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-MTH-FRM-01" }]
+    },
+    {
+      "index": 3,
+      "kind": "play",
+      "title": "Le magasin des formes",
+      "minutes": 12,
+      "optional": false,
+      "adultGuided": false,
+      "steps": [
+        "Juste après « Pareil que ça ? » : laissez à l'enfant les boules, les boîtes, le sac, les paniers et Nounours. Il joue comme il veut : remplir, vider, cacher dans le sac, empiler les boîtes, faire rouler les boules, ou autre chose.",
+        "Restez à côté, sans consigne et sans série de questions. De temps en temps seulement, une phrase courte sur ce qu'il fait : « La boule roule. » « Les boîtes font une tour ! »",
+        "S'il vous propose de jouer au magasin, jouez à sa façon : « Je voudrais une boule, s'il te plaît. » Une seule fois, et seulement s'il vous invite.",
+        "Ensuite, rangez et passez à la pause boisson et repos (5 min)."
+      ],
+      "expectedChildAction": "L'enfant manipule librement les boules et les boîtes ; il peut les trier, les empiler ou les faire rouler.",
+      "dialogue": [
+        {
+          "parentFr": "(S'il empile les boîtes) Une tour de boîtes !",
+          "expectedChild": "Il continue, ou dit « tour » ou « boîte ».",
+          "recastFr": "Oui, des boîtes, une sur l'autre."
+        },
+        {
+          "parentFr": "(S'il essaie d'empiler une boule) Oh, la boule roule !",
+          "expectedChild": "Il rit, recommence ou prend une boîte.",
+          "recastFr": "La boule roule, la boîte ne roule pas."
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-MTH-FRM-01" }]
+    },
+    {
+      "index": 4,
+      "kind": "story",
+      "title": "Histoire : Nounours range sa maison",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause boisson et repos, asseyez-vous avec l'enfant, Nounours, une boule et une boîte. Racontez lentement (histoire originale Teka) en montrant les objets.",
+        "« Nounours range sa maison. Il trouve une balle : c'est une boule. Il la met dans le panier des boules. Il trouve une boîte : il la met dans le panier des boîtes. Oh ! Une boule roule sous la chaise… Nounours la rattrape. Tout est rangé ! Alors Nounours chante : “Bonjour la porte, bonjour la table…” »",
+        "À la fin de l'histoire, chantez ensemble la comptine du mois avec Nounours, en vous arrêtant avant le dernier mot de chaque ligne.",
+        "Rituel de fin (1 min) : « C'est fini. Bravo ! Où sont les boules ? » L'enfant montre le panier, puis au revoir Nounours."
+      ],
+      "expectedChildAction": "L'enfant écoute, montre la boule et la boîte de l'histoire, et chante une partie de la comptine avec l'adulte.",
+      "dialogue": [
+        {
+          "parentFr": "Nounours trouve une balle. Il la met dans quel panier ?",
+          "expectedChild": "Il montre le panier des boules.",
+          "recastFr": "Dans le panier des boules !"
+        },
+        {
+          "parentFr": "Bonjour Nounours, bonjour à…",
+          "expectedChild": "Il dit « toi » ou fait coucou.",
+          "recastFr": "… à toi ! On chante ensemble."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-MTH-FRM-01" },
+        { "tagKind": "focus", "competencyId": "TK-PS-LNG-DIS-04" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: une boule = a ball shape (sphere), une boîte = a box, un tube = a tube, pareil = the same, le sac = the bag. Your child only needs to find and sort; naming shapes is not expected. For the rhyme, stop before the last word of each line and wait: a gesture or one word is joining in. Never ask for a solo performance."
+  },
+  "practice": "Pendant la semaine, au rangement, proposez une fois : « Les boules ici, les boîtes là. » Chantez la comptine du mois chaque jour, ensemble, en vous arrêtant avant les derniers mots.",
+  "embeddedRevision": [],
+  "observation": [
+    {
+      "competencyId": "TK-PS-MTH-FRM-01",
+      "watchFor": "Dans « Pareil que ça ? » : l'enfant trouve-t-il un objet de la même forme que le modèle, en regardant, puis en touchant dans le sac ? Range-t-il boules et boîtes en deux groupes ? Il n'a pas à nommer les formes. Notez s'il a compris la consigne en français.",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-PS-LNG-DIS-04",
+      "watchFor": "Pendant la comptine dite ensemble : fait-il les gestes, dit-il des derniers mots ? Observation préparatoire à la maison (l'école le fait en groupe) : elle ne vaut pas réussite de l'objectif officiel. Aucune récitation seule n'est attendue.",
+      "evidenceScope": "home_preparatory"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Deux objets seulement (une boule, une boîte), en regardant, sans le sac ; pour la comptine, l'enfant fait seulement les gestes.",
+    "harder": "Ajoutez le rouleau vide : trois groupes (les boules, les boîtes, le tube) ; dans le sac, trois objets. Pour la comptine, l'enfant dit avec vous une ligne entière."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : boules, boîtes et sac de la maison, et la comptine dite par l'adulte.",
+  "safety": [
+    "Objets assez gros pour ne pas passer dans un rouleau de papier toilette ; boîtes vides, sans agrafe (SR-SMALL).",
+    "Sac en tissu seulement, jamais sur la tête ; pas de sac en plastique.",
+    "Pause mouvement sur un tapis ou un sol dégagé, sans coin pointu, l'adulte présent ; on roule au sol, jamais depuis un meuble (SR-MOVE, SR-HEIGHT).",
+    "Le français d'abord ; un geste, un mot anglais ou le silence sont accueillis (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, yeux frottés, refus répétés, agitation, pleurs. Raccourcissez l'activité en cours, passez à la pause mouvement ou chantez la comptine, puis terminez par le rituel de fin. On laisse tomber d'abord le sac à toucher ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Nommer les formes n'est pas attendu. À l'école, la comptine se dit en groupe ; ici, l'adulte et Nounours forment le groupe : adaptation partielle, observation seulement préparatoire. Dire la comptine seul n'est pas demandé (SR-COLL, SR-IND)."
+}

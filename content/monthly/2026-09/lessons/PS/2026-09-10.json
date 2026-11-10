@@ -1,0 +1,230 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-PS-2026-09-10",
+  "academicYear": "2026-2027",
+  "level": "PS",
+  "date": "2026-09-10",
+  "contentOrigin": "canonical",
+  "title": "Moi, je sais sauter !",
+  "goals": [
+    {
+      "fr": "Choisir soi-même un jeu ou un mouvement qu'on aime, et montrer avec fierté quelque chose qu'on sait faire.",
+      "enParentNote": "Light and positive. Your child may choose, show, or decline; preferences are never written down in Teka."
+    },
+    {
+      "fr": "Dire ce qu'on fait pendant qu'on le fait : « Je saute », « Moi, je tourne ».",
+      "enParentNote": "A single verb or an English word is fine; you recast it as a short French sentence."
+    }
+  ],
+  "childSentence": "Moi, je saute ! Moi, je sais tourner !",
+  "competencyLinks": {
+    "focus": ["TK-PS-EVR-CRP-03", "TK-PS-LNG-DIS-02"],
+    "review": [],
+    "observe": [],
+    "readinessChecks": []
+  },
+  "entryCheck": "L'enfant se reconnaît-il dans un miroir ou montre-t-il « moi » ? Exprime-t-il un besoin par un geste ou un mot, dans n'importe quelle langue ? Si oui, c'est parti. Sinon, laissez Nounours faire et dire les choses : l'enfant regarde.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-PS-EVR-CRP-03",
+      "indicators": [
+        "Choisit lui-même un mouvement ou un jeu parmi deux propositions.",
+        "Montre avec fierté quelque chose qu'il sait faire (sauter, tourner, taper des mains)."
+      ]
+    },
+    {
+      "competencyId": "TK-PS-LNG-DIS-02",
+      "indicators": [
+        "Nomme ce qu'il fait avec un verbe quand l'adulte lui demande.",
+        "Dit « Je… » ou « Moi, je… » à propos de ce qu'il fait, après un modèle."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Nounours : une peluche ou une poupée de la maison",
+      "qty": "1",
+      "safety": "Grande peluche sans petite pièce qui se détache (SR-SMALL)."
+    },
+    {
+      "item": "Deux jeux calmes au choix, déjà à la maison : par exemple des cubes en bois et de gros crayons avec une feuille",
+      "qty": "2 jeux",
+      "safety": "Gros objets seulement ; crayons entiers, capuchons gardés par l'adulte (SR-SMALL)."
+    },
+    {
+      "item": "Un coussin pour l'histoire",
+      "qty": "1",
+      "safety": "Posé au sol, loin des coins de meubles."
+    }
+  ],
+  "preparation": {
+    "minutes": 5,
+    "steps": [
+      "Lisez le guide une fois, avec l'histoire à voix haute.",
+      "Déroulé, à adapter : rituel d'ouverture 2 min → « Nounours sait faire » 4 min → jeu libre 10 min → pause mouvement 5 min → « Je choisis » 3 min → jeu choisi 12 min → boisson et repos 5 min → histoire 3 min → rituel de fin 1 min.",
+      "Dégagez un espace au sol, sans coin pointu, pour sauter et tourner. Posez les deux jeux calmes à côté, hors de la zone de mouvement.",
+      "Rien n'est à noter sur ce que l'enfant aime ou n'aime pas. Mettez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour et comptine du mois", "kind": "ritual", "minutes": 2, "adultGuided": true },
+    { "name": "Jeu libre, au choix de l'enfant (après « Nounours sait faire »)", "kind": "free_play", "minutes": 10, "adultGuided": false },
+    { "name": "Pause mouvement : danser comme on veut, puis s'arrêter", "kind": "movement", "minutes": 5, "adultGuided": false },
+    { "name": "Pause boisson et repos (avant l'histoire)", "kind": "rest", "minutes": 5, "adultGuided": false },
+    { "name": "Rituel de fin : c'est fini", "kind": "ritual", "minutes": 1, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "micro_block",
+      "title": "Nounours sait faire",
+      "minutes": 4,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (2 min) : « Bonjour ! On commence. » Chantez la comptine du mois : « Bonjour la porte, bonjour la table, / bonjour la chaise, c'est agréable ! / Bonjour Nounours, bonjour à toi, / on joue ensemble, un, deux, trois ! »",
+        "Faites parler Nounours, tout fier : « Moi, je sais sauter ! » (il saute). « Moi, je sais tourner ! » (il tourne). « Moi, je sais taper des mains ! » Nommez à chaque fois : « Il saute. Il tourne. »",
+        "Invitez une fois : « Et toi, tu veux montrer quelque chose que tu sais faire ? » Proposez deux idées avec le geste : « Sauter ou tourner ? » S'il ne veut pas, Nounours continue seul : c'est très bien aussi.",
+        "Pendant qu'il le fait, dites ce qu'il fait : « Tu sautes ! » puis donnez la phrase : « Moi, je saute ! » Il peut la redire, dire « saute » ou rien. Ensuite, jeu libre (10 min) puis pause mouvement (5 min)."
+      ],
+      "expectedChildAction": "L'enfant regarde Nounours, choisit s'il le veut un mouvement qu'il sait faire, le montre, et peut dire un verbe ou « Moi, je… ».",
+      "dialogue": [
+        {
+          "parentFr": "Sauter ou tourner ? Qu'est-ce que tu veux montrer ?",
+          "expectedChild": "Il saute, tourne, montre un geste, ou ne veut pas.",
+          "recastFr": "Tu sautes ! Moi, je saute. (S'il refuse : D'accord, Nounours montre.)"
+        },
+        {
+          "parentFr": "Qu'est-ce que tu fais ?",
+          "expectedChild": "Il dit « saute », « jump » ou continue de sauter.",
+          "recastFr": "Je saute ! Tu dis : « Moi, je saute. »"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-EVR-CRP-03" },
+        { "tagKind": "focus", "competencyId": "TK-PS-LNG-DIS-02" }
+      ]
+    },
+    {
+      "index": 2,
+      "kind": "micro_block",
+      "title": "Je choisis",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement, montrez les deux jeux calmes : « Pour jouer, tu choisis : les cubes ou le dessin ? » Montrez chaque jeu du doigt. L'enfant choisit en montrant, en prenant ou en disant un mot.",
+        "Nommez son choix sans le commenter ni le juger : « Tu choisis les cubes. » Si Nounours veut l'autre jeu, faites-le dire par Nounours : « Moi, j'aime dessiner. » Chacun aime des choses différentes.",
+        "Dites ensemble ce qu'il commence à faire : « Je construis », « Je dessine ». S'il ne veut pas choisir, choisissez pour lui en douceur : « Alors on prend les cubes. »"
+      ],
+      "expectedChildAction": "L'enfant choisit un des deux jeux, le montre ou le nomme, et commence à jouer ; il peut dire « Je construis » ou « Je dessine ».",
+      "dialogue": [
+        {
+          "parentFr": "Les cubes ou le dessin ?",
+          "expectedChild": "Il montre un jeu, le prend, ou dit « cubes » ou « draw ».",
+          "recastFr": "Tu choisis les cubes. D'accord !"
+        },
+        {
+          "parentFr": "Qu'est-ce que tu fais avec les cubes ?",
+          "expectedChild": "Il empile, ou dit « tour » ou « construis ».",
+          "recastFr": "Je construis une tour ! Tu construis une tour."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-EVR-CRP-03" },
+        { "tagKind": "focus", "competencyId": "TK-PS-LNG-DIS-02" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "play",
+      "title": "Le jeu que j'ai choisi",
+      "minutes": 12,
+      "optional": false,
+      "adultGuided": false,
+      "steps": [
+        "Juste après « Je choisis » : l'enfant joue avec le jeu choisi, ou change pour l'autre, ou joue avec Nounours. C'est lui qui décide.",
+        "Restez à côté, sans consigne et sans série de questions. De temps en temps seulement, dites en une phrase courte ce qu'il fait : « Tu mets un cube sur l'autre. » S'il dit un mot, reprenez-le en petite phrase : « Je pose ! »",
+        "S'il vous montre fièrement quelque chose, regardez et décrivez : « Une grande tour ! » plutôt que « c'est bien ». S'il vous invite à jouer, jouez à sa façon.",
+        "Ensuite, rangez et passez à la pause boisson et repos (5 min)."
+      ],
+      "expectedChildAction": "L'enfant joue avec le jeu qu'il a choisi, montre parfois ce qu'il a fait et peut dire un verbe ou « Je… ».",
+      "dialogue": [
+        {
+          "parentFr": "(S'il pose un cube) Tu poses un cube.",
+          "expectedChild": "Il continue, ou dit « pose » ou « encore ».",
+          "recastFr": "Je pose un cube. Encore un !"
+        },
+        {
+          "parentFr": "(S'il vous montre sa tour) Oh, une grande tour !",
+          "expectedChild": "Il sourit, dit « tour » ou « moi ! ».",
+          "recastFr": "Tu as fait une grande tour. Moi, je construis !"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-LNG-DIS-02" },
+        { "tagKind": "focus", "competencyId": "TK-PS-EVR-CRP-03" }
+      ]
+    },
+    {
+      "index": 4,
+      "kind": "story",
+      "title": "Histoire : Nounours et Lili ne sont pas pareils",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause boisson et repos, asseyez-vous sur le coussin avec l'enfant et Nounours. Racontez lentement (histoire originale Teka) en faisant bouger Nounours ; pour Lili la tortue, montrez votre main qui avance doucement.",
+        "« Nounours aime courir vite. Lili la tortue aime marcher doucement. Nounours sait sauter. Lili sait rentrer sa tête dans sa carapace. Ils ne sont pas pareils : c'est bien ! Un jour, il perd sa balle. Il demande de l'aide à un adulte de confiance : un grand qui l'écoute, qui l'aide, avec qui il se sent bien. Il en connaît plusieurs : si l'un n'est pas là ou n'écoute pas, il va voir un autre. »",
+        "Racontez une deuxième fois en vous arrêtant : « Qu'est-ce qu'il sait faire, Nounours ? » L'enfant montre un saut ou dit un mot. On ne lui pose pas de question sur lui-même.",
+        "Rituel de fin (1 min) : « C'est fini. Bravo ! Qu'est-ce que tu as fait aujourd'hui ? » Acceptez un geste, un mot ou rien, puis au revoir Nounours."
+      ],
+      "expectedChildAction": "L'enfant écoute, montre ce que savent faire Nounours et Lili, et peut dire un verbe.",
+      "dialogue": [
+        {
+          "parentFr": "Qu'est-ce qu'il sait faire, Nounours ?",
+          "expectedChild": "Il saute, dit « sauter » ou « courir ».",
+          "recastFr": "Il sait sauter ! Et Lili sait marcher doucement."
+        },
+        {
+          "parentFr": "Nounours a perdu sa balle. Qu'est-ce qu'il fait ?",
+          "expectedChild": "Il dit « aide » ou ne dit rien.",
+          "recastFr": "Il demande de l'aide à un adulte de confiance : un grand qui l'écoute et qui l'aide."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-EVR-CRP-03" },
+        { "tagKind": "focus", "competencyId": "TK-PS-LNG-DIS-02" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: je sais = I can, j'aime = I like, je choisis = I choose, Qu'est-ce que tu fais ? = what are you doing?, Moi, je saute = I'm jumping. Invite once; your child may say no. Describe what they do instead of praising. Nothing about what your child likes is recorded. Questions stay on Nounours and Lili, never on your child's body or family."
+  },
+  "practice": "Pendant la semaine, proposez parfois un choix simple (« la chemise bleue ou la verte ? ») et dites ce que l'enfant fait pendant qu'il le fait : « Tu te laves les mains. » Il peut reprendre « Je… ».",
+  "embeddedRevision": [],
+  "observation": [
+    {
+      "competencyId": "TK-PS-LNG-DIS-02",
+      "watchFor": "Pendant « Nounours sait faire » ou le jeu choisi : nomme-t-il ce qu'il fait avec un verbe, ou dit-il « Je… » / « Moi, je… » ? Notez à part la langue (geste, anglais, mot français, phrase) et s'il a fallu un modèle. Ne notez pas ce qu'il aime ou choisit.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Nounours fait tout et dit tout ; l'enfant choisit seulement en montrant un des deux jeux. L'adulte dit « Tu sautes » sans attendre de phrase.",
+    "harder": "Trois idées de mouvements sûrs au choix ; l'enfant dit seul « Moi, je… » en le faisant ; dans l'histoire, il dit ce que sait faire Lili."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : Nounours, deux jeux calmes de la maison et la voix de l'adulte suffisent.",
+  "safety": [
+    "Vie affective (SR-EVAR) : on passe par Nounours et Lili ; on ne demande rien sur le corps, la famille ou les sentiments de l'enfant ; il peut toujours refuser de répondre.",
+    "Ce que l'enfant aime ou choisit n'est noté nulle part, ni dans Teka ni ailleurs (SR-PRIV).",
+    "Si l'enfant dit quelque chose d'inquiétant, écoutez calmement, ne promettez pas de garder le secret, et demandez l'aide d'un professionnel local (santé ou protection de l'enfance). Il peut parler à plusieurs adultes de confiance (SR-EVAR).",
+    "Sauter et tourner sur un sol dégagé, sans coin pointu, l'adulte présent ; on saute au sol, jamais depuis un meuble ; on tourne doucement (SR-MOVE, SR-HEIGHT).",
+    "Le français d'abord ; toute réponse, en anglais ou par geste, est accueillie (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, yeux frottés, refus répétés, agitation, pleurs. Raccourcissez l'activité en cours, passez à une chanson calme, puis terminez par le rituel de fin. On laisse tomber d'abord « Je choisis » (l'adulte choisit le jeu) ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Parler de soi reste léger et positif ; l'enfant peut refuser. Une histoire avec Nounours ne prouve pas ce que l'enfant sait de lui-même. La conjugaison juste n'est pas attendue (SR-IND)."
+}

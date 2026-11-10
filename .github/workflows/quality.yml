@@ -34,6 +34,10 @@
 # this workflow. The 75-minute budget is kept until an actual run's timing justifies a change.
 # Phase 4 adds only the codex/phase4* push branches; every job, step, budget, image, service,
 # permission and artifact is unchanged (still Mailpit only, no Resend key or production credential).
+# Phase 4 September content then adds three PURE monthly content steps after the unit tests (no database,
+# network, service or secret; installed dependencies only): the validator with --require-complete, a strict
+# no-emit TypeScript check of the content tools through tools/content/tsconfig.json, and the offline
+# upload-candidate assembly with its body discarded. Every earlier step, budget, service and permission is kept.
 name: quality
 
 on:
@@ -135,6 +139,20 @@ jobs:
 
       - name: Unit tests
         run: npm run test:unit
+
+      # Phase 4: monthly content checks, PURE (read-only; no database, network or secret). tools/ is excluded from
+      # the ordinary typecheck and lint, so the content tools get their own strict no-emit check through
+      # tools/content/tsconfig.json (extends the unchanged root tsconfig). The assembler re-validates the 44 files
+      # and the asset with the accepted code; its upload body is discarded (never logged), only its compact
+      # stderr summary (no base64) is shown. Structural validity is not pedagogical or owner approval.
+      - name: Monthly content validation (September 2026, all slots required)
+        run: node_modules/.bin/tsx tools/content/validate-september.ts --month 2026-09 --require-complete
+
+      - name: Monthly content tools strict typecheck (tools/content/tsconfig.json)
+        run: node_modules/.bin/tsc -p tools/content/tsconfig.json
+
+      - name: Monthly upload-candidate assembly (body discarded, summary only)
+        run: node_modules/.bin/tsx tools/content/assemble-upload.ts --month 2026-09 > /dev/null
 
       - name: Migrations on a clean database (and idempotent re-run)
         run: |

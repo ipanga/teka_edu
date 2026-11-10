@@ -1,0 +1,234 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-PS-2026-09-14",
+  "academicYear": "2026-2027",
+  "level": "PS",
+  "date": "2026-09-14",
+  "contentOrigin": "canonical",
+  "title": "Nounours va se coucher",
+  "goals": [
+    {
+      "fr": "Comprendre une petite histoire de coucher, la jouer avec Nounours et deviner ce qui vient après.",
+      "enParentNote": "Stories that follow a familiar routine (bedtime) are the easiest to understand."
+    },
+    {
+      "fr": "Revoir en jouant : « il » et « elle » pour les jouets, et le panier où il y a plus de linge, sans compter."
+    }
+  ],
+  "childSentence": "Nounours met son pyjama, et après… il dort !",
+  "competencyLinks": {
+    "focus": ["TK-PS-LNG-CMP-02"],
+    "review": ["TK-PS-MTH-QTY-05", "TK-PS-LNG-SYN-01"],
+    "observe": [],
+    "readinessChecks": []
+  },
+  "entryCheck": "Montrez la carte de Lili ou un livre : l'enfant montre-t-il un personnage qu'il connaît ? C'est parti. Sinon, montrez Nounours et dites son nom avant l'histoire : c'est aussi un bon début.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-PS-LNG-CMP-02",
+      "indicators": [
+        "Joue avec les objets l'étape principale de l'histoire (mettre le pyjama, coucher Nounours).",
+        "Montre ou dit l'étape suivante quand l'adulte fait une pause dans l'histoire."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Nounours : une peluche ou une poupée de la maison, et un deuxième jouet au nom féminin (la poupée, la voiture)",
+      "qty": "1 + 1",
+      "safety": "Grands jouets sans petite pièce qui se détache (SR-SMALL)."
+    },
+    {
+      "item": "Pour le coucher : un tee-shirt d'enfant (le pyjama), un torchon (la couverture), un coussin (le lit), un livre",
+      "qty": "1 de chaque",
+      "safety": "Pas de vêtement à cordon ; tout reste par terre (SR-HEIGHT)."
+    },
+    {
+      "item": "Une brosse à dents propre de l'adulte ou de l'enfant, pour faire semblant",
+      "qty": "1",
+      "safety": "Jamais mise dans la bouche pendant le jeu ; rangée après."
+    },
+    {
+      "item": "Des chaussettes propres roulées en boule et deux paniers",
+      "qty": "10 + 2",
+      "safety": "Grandes boules souples (SR-SMALL)."
+    }
+  ],
+  "preparation": {
+    "minutes": 5,
+    "steps": [
+      "Lisez le guide une fois, avec l'histoire du coucher à voix haute.",
+      "Déroulé, à adapter : rituel d'ouverture 2 min → « Le coucher de Nounours » 4 min → jeu libre 10 min → pause mouvement 5 min → « Le linge de Nounours » 3 min → jeu « Dodo, Nounours » 12 min → boisson et repos 5 min → histoire 3 min → rituel de fin 1 min.",
+      "Posez par terre, en ligne : la brosse à dents, le tee-shirt, le livre, le coussin et le torchon. Gardez les deux paniers et les chaussettes de côté.",
+      "Mettez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour et comptine du mois", "kind": "ritual", "minutes": 2, "adultGuided": true },
+    { "name": "Jeu libre, au choix de l'enfant (après « Le coucher de Nounours »)", "kind": "free_play", "minutes": 10, "adultGuided": false },
+    { "name": "Pause mouvement : s'étirer comme au réveil, bâiller, se lever", "kind": "movement", "minutes": 5, "adultGuided": false },
+    { "name": "Pause boisson et repos (avant l'histoire)", "kind": "rest", "minutes": 5, "adultGuided": false },
+    { "name": "Rituel de fin : c'est fini", "kind": "ritual", "minutes": 1, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "micro_block",
+      "title": "Le coucher de Nounours",
+      "minutes": 4,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (2 min) : « Bonjour ! On commence. » Chantez la comptine du mois : « Bonjour la porte, bonjour la table, / bonjour la chaise, c'est agréable ! / Bonjour Nounours, bonjour à toi, / on joue ensemble, un, deux, trois ! »",
+        "Racontez et jouez avec les objets, une étape à la fois (texte original Teka) : « C'est le soir. Nounours se brosse les dents. Il met son pyjama. Il écoute une histoire. Il se couche sur son lit, sous la couverture. Bonne nuit, Nounours ! »",
+        "Rejouez en donnant les objets à l'enfant : c'est lui qui met le pyjama à Nounours ou le couche. Dites ce qu'il fait avec « il » : « Il met son pyjama. »",
+        "Faites jouer la poupée (ou la voiture) aussi : « Elle se brosse les dents. Elle dort ! » L'enfant montre qui dort. Ensuite, jeu libre (10 min) puis pause mouvement (5 min)."
+      ],
+      "expectedChildAction": "L'enfant regarde la routine, puis met le pyjama à Nounours ou le couche ; il montre le jouet dont on parle avec « il » ou « elle ».",
+      "dialogue": [
+        {
+          "parentFr": "Nounours a mis son pyjama. Et maintenant ?",
+          "expectedChild": "Il prend le livre ou le coussin, ou dit « dodo ».",
+          "recastFr": "Il écoute une histoire, et après il dort."
+        },
+        {
+          "parentFr": "Elle se brosse les dents. Montre-moi : elle.",
+          "expectedChild": "Il montre la poupée.",
+          "recastFr": "Oui, elle, la poupée. Elle se brosse les dents."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-LNG-CMP-02" },
+        { "tagKind": "review", "competencyId": "TK-PS-LNG-SYN-01" }
+      ]
+    },
+    {
+      "index": 2,
+      "kind": "micro_block",
+      "title": "Le linge de Nounours",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement : « Avant de dormir, Nounours range son linge. » Devant l'enfant, mettez huit chaussettes dans un panier et deux dans l'autre, sans les compter.",
+        "Montrez les deux paniers : « Où il y a plus de chaussettes ? » L'enfant montre. « Oui, ici il y a plus de chaussettes. Et là, moins. » S'il commence à compter, dites gentiment : « On regarde juste ! »",
+        "Recommencez une fois en inversant, avec toujours un gros tas et un tout petit tas. Puis Nounours retourne au lit : « Il est fatigué ! »"
+      ],
+      "expectedChildAction": "L'enfant montre, sans compter, le panier qui a plus de chaussettes, puis celui qui en a moins.",
+      "dialogue": [
+        {
+          "parentFr": "Où il y a plus de chaussettes ?",
+          "expectedChild": "Il montre le gros tas, ou dit « là ! » ou « more ».",
+          "recastFr": "Là ! Il y a plus de chaussettes dans ce panier."
+        },
+        {
+          "parentFr": "Et ici, il y en a beaucoup ?",
+          "expectedChild": "Il secoue la tête ou dit « non ».",
+          "recastFr": "Non, il y en a moins. Un petit tas."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-PS-MTH-QTY-05" },
+        { "tagKind": "focus", "competencyId": "TK-PS-LNG-CMP-02" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "play",
+      "title": "Dodo, Nounours",
+      "minutes": 12,
+      "optional": false,
+      "adultGuided": false,
+      "steps": [
+        "Juste après le linge : laissez l'enfant jouer librement avec Nounours, la poupée et les objets du coucher : brosser les dents pour de faux, habiller, coucher, réveiller, ou autre chose. C'est lui qui décide de l'ordre.",
+        "Restez à côté, sans consigne et sans série de questions. De temps en temps seulement, une phrase courte sur ce qu'il fait : « Il dort. » « Elle se réveille ! »",
+        "S'il saute une étape ou change l'ordre, laissez faire : c'est son jeu.",
+        "Ensuite, rangez et passez à la pause boisson et repos (5 min)."
+      ],
+      "expectedChildAction": "L'enfant joue à sa façon une routine du coucher ou du réveil avec les jouets et peut dire « dodo », « il » ou « elle ».",
+      "dialogue": [
+        {
+          "parentFr": "(S'il couche Nounours) Il dort.",
+          "expectedChild": "Il continue, ou fait « chut ».",
+          "recastFr": "Chut, il dort. Bonne nuit, Nounours."
+        },
+        {
+          "parentFr": "(S'il réveille la poupée) Elle se réveille !",
+          "expectedChild": "Il rit, ou dit « réveille ».",
+          "recastFr": "Bonjour ! Elle se réveille."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-LNG-CMP-02" },
+        { "tagKind": "review", "competencyId": "TK-PS-LNG-SYN-01" }
+      ]
+    },
+    {
+      "index": 4,
+      "kind": "story",
+      "title": "Histoire : Lili se prépare pour dormir",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause boisson et repos, asseyez-vous sur le coussin avec l'enfant. Racontez lentement (histoire originale Teka), avec les gestes ; Lili la tortue est votre main qui avance doucement.",
+        "« C'est le soir. Lili la tortue mange sa soupe. Après, elle se lave les pattes. Après, elle met son pyjama. Après, elle écoute une histoire. Et après ? Elle rentre la tête dans sa carapace… et elle dort. Bonne nuit, Lili ! »",
+        "Racontez une deuxième fois en vous arrêtant avant chaque étape : « Et après ? » L'enfant montre l'objet, fait le geste ou dit un mot. Toute idée qui suit la routine est accueillie.",
+        "Rituel de fin (1 min) : « C'est fini. Bravo ! Qui dort ? » Acceptez « Lili », « Nounours » ou un geste, puis au revoir."
+      ],
+      "expectedChildAction": "L'enfant écoute et, aux pauses, montre ou dit ce que Lili fait après (le pyjama, l'histoire, dormir).",
+      "dialogue": [
+        {
+          "parentFr": "Lili met son pyjama. Et après ?",
+          "expectedChild": "Il montre le livre ou dit « histoire » ou « dodo ».",
+          "recastFr": "Après, elle écoute une histoire !"
+        },
+        {
+          "parentFr": "Et à la fin, qu'est-ce qu'elle fait ?",
+          "expectedChild": "Il fait semblant de dormir, ou dit « dort ».",
+          "recastFr": "Elle dort. Bonne nuit, Lili !"
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-LNG-CMP-02" }]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: le coucher = bedtime, le pyjama = pyjamas, la couverture = the blanket, Et après ? = and then?, se brosser les dents = to brush one's teeth. Pause before each step so your child can guess what comes next; showing an object is a full answer. Revisits today: il / elle, and more / less by looking, without counting."
+  },
+  "practice": "Pendant la semaine, au vrai coucher, faites une pause une fois : « Tu as mis ton pyjama. Et après ? » Laissez l'enfant montrer ou dire la suite, sans insister.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-PS-MTH-QTY-05",
+      "minutes": 2,
+      "how": "Dans « Le linge de Nounours » : l'enfant montre, sans compter, le panier qui a plus de chaussettes (huit contre deux), puis celui qui en a moins ; on inverse une fois."
+    },
+    {
+      "competencyId": "TK-PS-LNG-SYN-01",
+      "minutes": 2,
+      "how": "Dans « Le coucher de Nounours » : l'adulte dit « il » pour Nounours et « elle » pour la poupée ; l'enfant montre le jouet dont on parle, et peut redire « il » ou « elle »."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-PS-LNG-CMP-02",
+      "watchFor": "Dans l'histoire de Lili ou le coucher de Nounours : à une pause, montre-t-il ou dit-il l'étape suivante ? Joue-t-il l'étape principale avec les objets ? Notez à part ce qu'il comprend (gestes, objets) et ce qu'il dit, et en quelle langue.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Trois étapes seulement (le pyjama, l'histoire, dormir) ; l'enfant montre l'objet. Pour le linge, un énorme tas et une seule chaussette.",
+    "harder": "L'enfant joue seul toute la routine de Nounours dans l'ordre ; dans l'histoire, il dit la suite avec un mot ou une petite phrase ; il dit « plus » ou « moins »."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : objets de la maison pour le coucher, chaussettes et paniers, et l'histoire racontée par l'adulte.",
+  "safety": [
+    "Objets grands seulement ; pas de vêtement à cordon ; brosse à dents jamais mise dans la bouche pendant le jeu (SR-SMALL).",
+    "Tout se passe au sol : le « lit » de Nounours est un coussin par terre ; l'enfant ne grimpe sur aucun meuble (SR-HEIGHT).",
+    "Pause mouvement sur un sol dégagé, sans coin pointu, l'adulte présent (SR-MOVE).",
+    "Le français d'abord ; un geste, un objet montré ou un mot anglais sont accueillis (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, yeux frottés, refus répétés, agitation, pleurs. Raccourcissez l'activité en cours, passez à une chanson calme, puis terminez par le rituel de fin. On laisse tomber d'abord « Le linge de Nounours » ; on garde l'histoire de Lili si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Les histoires longues ou à plusieurs personnages viendront plus tard. À l'école, l'histoire est lue en groupe avec des albums ; ici, une histoire courte racontée et jouée à la maison (SR-IND)."
+}

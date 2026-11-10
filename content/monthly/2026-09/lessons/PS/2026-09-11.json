@@ -1,0 +1,234 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-PS-2026-09-11",
+  "academicYear": "2026-2027",
+  "level": "PS",
+  "date": "2026-09-11",
+  "contentOrigin": "canonical",
+  "title": "Pim, pam, poum : le marché de Nounours",
+  "goals": [
+    {
+      "fr": "Dire avec l'adulte une petite comptine aux sons proches : « Pim, pam, poum… bim, bam, boum ! »",
+      "enParentNote": "Joining in is the aim; the exact sounds are never checked or corrected."
+    },
+    {
+      "fr": "Donner exactement deux, puis trois chaussettes quand on le demande, ou autant que sur l'assiette de l'adulte.",
+      "enParentNote": "Up to three; four only if three is easy for your child."
+    }
+  ],
+  "childSentence": "Pim, pam, poum ! Voilà trois chaussettes pour Nounours !",
+  "competencyLinks": {
+    "focus": ["TK-PS-LNG-PHM-02", "TK-PS-MTH-QTY-04"],
+    "review": [],
+    "observe": [],
+    "readinessChecks": []
+  },
+  "entryCheck": "Chantez la comptine du mois : l'enfant fait-il des gestes ou dit-il des morceaux avec vous ? Posez trois chaussettes : l'enfant les déplace-t-il en comptant, même avec vous ? Sinon, commencez par « Donne-moi une chaussette », puis deux.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-PS-LNG-PHM-02",
+      "indicators": [
+        "Dit avec l'adulte des morceaux de la comptine « Pim, pam, poum ».",
+        "Répète une ligne de sons de la comptine (« bim, bam, boum »), même approximativement."
+      ]
+    },
+    {
+      "competencyId": "TK-PS-MTH-QTY-04",
+      "indicators": [
+        "Met autant de chaussettes sur l'assiette de Nounours que sur celle de l'adulte (deux ou trois).",
+        "Donne exactement deux, puis trois chaussettes quand on les demande."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Des chaussettes propres roulées en boule, dans un panier",
+      "qty": "6",
+      "safety": "Grandes boules souples ; rien de petit (SR-SMALL)."
+    },
+    {
+      "item": "Deux assiettes en plastique, ou deux feuilles de papier qui jouent les assiettes",
+      "qty": "2",
+      "safety": "Pas de verre ni de vaisselle fragile ; aucun aliment à manger pendant le jeu (SR-FOOD)."
+    },
+    {
+      "item": "Nounours : une peluche ou une poupée de la maison",
+      "qty": "1",
+      "safety": "Grande peluche sans petite pièce qui se détache (SR-SMALL)."
+    },
+    {
+      "item": "Un coussin pour l'histoire",
+      "qty": "1",
+      "safety": "Posé au sol, loin des coins de meubles."
+    }
+  ],
+  "preparation": {
+    "minutes": 5,
+    "steps": [
+      "Lisez le guide une fois et dites la comptine « Pim, pam, poum » à voix haute, avec les gestes.",
+      "Déroulé, à adapter : rituel d'ouverture 2 min → « Pim, pam, poum » 4 min → jeu libre 10 min → pause mouvement 5 min → « Donne-moi trois » 3 min → « Le marché de Nounours » 12 min → boisson et repos 5 min → histoire 3 min → rituel de fin 1 min.",
+      "Roulez six chaussettes et mettez-les dans le panier. Posez les deux assiettes par terre, Nounours à côté de l'une.",
+      "Mettez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour et comptine du mois", "kind": "ritual", "minutes": 2, "adultGuided": true },
+    { "name": "Jeu libre, au choix de l'enfant (après « Pim, pam, poum »)", "kind": "free_play", "minutes": 10, "adultGuided": false },
+    { "name": "Pause mouvement : taper du pied, taper des mains", "kind": "movement", "minutes": 5, "adultGuided": false },
+    { "name": "Pause boisson et repos (avant l'histoire)", "kind": "rest", "minutes": 5, "adultGuided": false },
+    { "name": "Rituel de fin : c'est fini", "kind": "ritual", "minutes": 1, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "micro_block",
+      "title": "Pim, pam, poum",
+      "minutes": 4,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (2 min) : « Bonjour ! On commence. » Chantez la comptine du mois : « Bonjour la porte, bonjour la table, / bonjour la chaise, c'est agréable ! / Bonjour Nounours, bonjour à toi, / on joue ensemble, un, deux, trois ! »",
+        "Dites lentement la nouvelle comptine (texte original Teka), avec les gestes : « Pim, pam, poum, / Nounours tape du pied ; / bim, bam, boum, / Nounours tape des mains ! / Pim, pam, poum… chut ! » (doigt sur la bouche).",
+        "Redites-la deux fois : une fois tout doucement, en chuchotant, une fois à voix normale. Arrêtez-vous avant « boum » ou « chut » : l'enfant le dit ou fait le geste.",
+        "On ne corrige aucun son : « pim » ou « bim », tout est bienvenu. Ensuite, jeu libre (10 min) puis pause mouvement (5 min)."
+      ],
+      "expectedChildAction": "L'enfant écoute, fait les gestes (taper du pied, taper des mains, chut) et dit des morceaux de la comptine avec l'adulte.",
+      "dialogue": [
+        {
+          "parentFr": "Bim, bam…",
+          "expectedChild": "Il dit « boum », tape des mains ou rit.",
+          "recastFr": "… boum ! Bim, bam, boum !"
+        },
+        {
+          "parentFr": "Maintenant, tout doucement : pim, pam, poum…",
+          "expectedChild": "Il chuchote avec l'adulte, ou met le doigt sur la bouche.",
+          "recastFr": "… chut ! Tout doucement."
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-LNG-PHM-02" }]
+    },
+    {
+      "index": 2,
+      "kind": "micro_block",
+      "title": "Donne-moi trois",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement : posez deux chaussettes sur votre assiette, l'une après l'autre, en comptant « une, deux ». « Mets-en autant sur l'assiette de Nounours. » L'enfant prend des chaussettes dans le panier.",
+        "Comptez ensemble les deux assiettes en touchant chaque chaussette : « Une, deux… et une, deux : pareil ! » S'il en met trop, recomptez lentement avec lui, sans dire « non ».",
+        "Videz, puis à l'oral seulement : « Donne-moi trois chaussettes, s'il te plaît. » Il les apporte ; comptez-les ensemble en les posant. Il reste des chaussettes dans le panier : il doit s'arrêter à trois.",
+        "Demandez quatre seulement si trois est facile pour lui. Montrez avec votre propre main ; ne prenez pas la sienne."
+      ],
+      "expectedChildAction": "L'enfant met sur l'assiette de Nounours autant de chaussettes que sur l'assiette de l'adulte, puis donne exactement trois chaussettes à la demande.",
+      "dialogue": [
+        {
+          "parentFr": "Donne-moi trois chaussettes, s'il te plaît.",
+          "expectedChild": "Il en donne trois, deux ou toutes, en comptant ou non.",
+          "recastFr": "On compte : une, deux, trois. Trois chaussettes ! Merci."
+        },
+        {
+          "parentFr": "Nounours en a autant que moi ?",
+          "expectedChild": "Il compare, ajoute ou enlève une chaussette.",
+          "recastFr": "Une, deux, et une, deux : pareil !"
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-MTH-QTY-04" }]
+    },
+    {
+      "index": 3,
+      "kind": "play",
+      "title": "Le marché de Nounours",
+      "minutes": 12,
+      "optional": false,
+      "adultGuided": false,
+      "steps": [
+        "Juste après « Donne-moi trois » : laissez l'enfant jouer librement avec le panier, les chaussettes, les assiettes et Nounours : vendre, acheter, remplir, faire manger Nounours, ou autre chose. C'est lui qui décide.",
+        "Restez à côté, sans consigne et sans série de questions. De temps en temps seulement, une phrase courte : « Nounours a deux chaussettes. » S'il chantonne « pim, pam, poum », chantonnez avec lui.",
+        "S'il vous invite à acheter, jouez une seule fois : « Je voudrais deux chaussettes, s'il vous plaît. » Puis laissez-le mener le jeu.",
+        "Ensuite, rangez les chaussettes dans le panier et passez à la pause boisson et repos (5 min)."
+      ],
+      "expectedChildAction": "L'enfant joue à sa façon au marché ; il peut donner des chaussettes, en compter quelques-unes ou chantonner la comptine.",
+      "dialogue": [
+        {
+          "parentFr": "(S'il donne des chaussettes à Nounours) Nounours a des chaussettes !",
+          "expectedChild": "Il continue, ou dit un nombre.",
+          "recastFr": "Une, deux… Nounours a deux chaussettes."
+        },
+        {
+          "parentFr": "(S'il vous invite) Je voudrais deux chaussettes, s'il vous plaît.",
+          "expectedChild": "Il donne des chaussettes.",
+          "recastFr": "Une, deux. Merci ! Deux chaussettes."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-MTH-QTY-04" },
+        { "tagKind": "focus", "competencyId": "TK-PS-LNG-PHM-02" }
+      ]
+    },
+    {
+      "index": 4,
+      "kind": "story",
+      "title": "Histoire : Nounours va au marché",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause boisson et repos, asseyez-vous sur le coussin avec l'enfant, Nounours et le panier. Racontez lentement (histoire originale Teka) ; les chaussettes jouent les pommes.",
+        "« Nounours va au marché. Il chante : “Pim, pam, poum !” La marchande dit : “Bonjour Nounours ! Tu veux combien de pommes ?” Nounours dit : “Trois pommes, s'il vous plaît.” Elle donne une, deux, trois pommes. Nounours rentre à la maison en chantant : “Bim, bam, boum !” »",
+        "Racontez une deuxième fois : arrêtez-vous pour que l'enfant donne trois « pommes » à Nounours et dise « pim, pam, poum » avec vous.",
+        "Rituel de fin (1 min) : « C'est fini. Bravo ! Combien de pommes pour Nounours ? » Acceptez trois doigts ou un mot, puis au revoir Nounours."
+      ],
+      "expectedChildAction": "L'enfant écoute, donne trois « pommes » à Nounours et dit des morceaux de la comptine.",
+      "dialogue": [
+        {
+          "parentFr": "Nounours veut trois pommes. Tu lui donnes ?",
+          "expectedChild": "Il donne des chaussettes en comptant, ou montre trois doigts.",
+          "recastFr": "Une, deux, trois pommes. Merci !"
+        },
+        {
+          "parentFr": "Nounours chante : pim, pam…",
+          "expectedChild": "Il dit « poum » ou tape des mains.",
+          "recastFr": "… poum ! Pim, pam, poum !"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-LNG-PHM-02" },
+        { "tagKind": "focus", "competencyId": "TK-PS-MTH-QTY-04" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: Donne-moi trois… = give me three…, autant que = as many as, pareil = the same, chut = shh. The rhyme plays with close sounds (p / b); never correct a sound, just say the rhyme again. Keep more socks in the basket than you ask for, so your child decides when to stop. Ask for four only when three is easy."
+  },
+  "practice": "Pendant la semaine, au repas ou au rangement, demandez une fois « Donne-moi deux cuillères » ou « trois chaussettes ». Dites « Pim, pam, poum » en tapant du pied et des mains, ensemble.",
+  "embeddedRevision": [],
+  "observation": [
+    {
+      "competencyId": "TK-PS-MTH-QTY-04",
+      "watchFor": "Dans « Donne-moi trois » : met-il autant de chaussettes que sur votre assiette, et donne-t-il exactement trois chaussettes à la demande, en s'arrêtant alors qu'il en reste ? Notez à part s'il a compris « trois » en français, et s'il a été aidé.",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-PS-LNG-PHM-02",
+      "watchFor": "Pendant « Pim, pam, poum » : dit-il des morceaux de la comptine avec vous ou répète-t-il une ligne de sons ? On ne note pas l'exactitude des sons, seulement la participation et les mots dits.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Une, puis deux chaussettes seulement, en copiant l'assiette de l'adulte ; pour la comptine, l'enfant fait seulement les gestes.",
+    "harder": "Quatre chaussettes, seulement si trois est facile ; ou montrer trois doigts et demander « autant de chaussettes que de doigts ». Dire seul une ligne de la comptine."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : chaussettes roulées, assiettes ou feuilles de papier, Nounours et la voix de l'adulte suffisent.",
+  "safety": [
+    "Objets grands et souples seulement ; aucun petit objet ni aliment à manger pendant le jeu de marché (SR-SMALL, SR-FOOD).",
+    "Pause mouvement sur un sol dégagé, sans coin pointu, l'adulte présent ; on tape du pied doucement, au sol (SR-MOVE).",
+    "Voix douce ou normale, jamais de cri près des oreilles (SR-SOUND).",
+    "Le français d'abord ; trois doigts, « three » ou un geste sont des réponses accueillies (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, yeux frottés, refus répétés, agitation, pleurs. Raccourcissez l'activité en cours, chantez « Pim, pam, poum… chut ! » tout doucement, puis terminez par le rituel de fin. On laisse tomber d'abord la demande de trois à l'oral ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "L'exactitude de chaque son n'est pas évaluée. On ne demande quatre objets que lorsque trois est facile ; faire ou dénombrer des collections de plus de quatre objets n'est pas un objectif de PS. La comptine orale de 1 à 6 reste un objectif à part (SR-IND)."
+}

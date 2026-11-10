@@ -1,0 +1,258 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-PS-2026-09-08",
+  "academicYear": "2026-2027",
+  "level": "PS",
+  "date": "2026-09-08",
+  "contentOrigin": "canonical",
+  "title": "Avant, après, et Lili la tortue",
+  "goals": [
+    {
+      "fr": "Dire ou montrer ce qu'on fait avant et après un moment connu : se laver les mains, manger, jouer.",
+      "enParentNote": "Real daily anchors (meal, washing, play). Clock time is not a goal."
+    },
+    {
+      "fr": "Refaire, juste en dessous d'un modèle entier, une file pareille : chaussette, cuillère, chaussette, cuillère.",
+      "enParentNote": "Copy only: never ask your child to continue the line beyond the model."
+    },
+    {
+      "fr": "Retrouver Lili la tortue sur trois images, la montrer et dire son nom."
+    }
+  ],
+  "childSentence": "Avant, on se lave les mains ; après, on mange. Voilà Lili la tortue !",
+  "competencyLinks": {
+    "focus": ["TK-PS-TSP-TRP-01", "TK-PS-MTH-MOT-02", "TK-PS-LNG-CMP-01"],
+    "review": [],
+    "observe": [],
+    "readinessChecks": []
+  },
+  "entryCheck": "L'enfant suit-il déjà une routine quand vous lui faites un signe (se laver les mains avant le repas) ? Aligne-t-il des objets en jouant ? Regarde-t-il un moment un livre d'images avec vous ? Un oui suffit pour commencer ; sinon, on découvre tout ensemble.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-PS-TSP-TRP-01",
+      "indicators": [
+        "Montre ce qui vient après dans une routine jouée avec Nounours.",
+        "Dit « après » ou « avant » avec l'aide de l'adulte."
+      ]
+    },
+    {
+      "competencyId": "TK-PS-MTH-MOT-02",
+      "indicators": [
+        "Pose, juste en dessous du modèle, une file chaussette, cuillère de quatre objets, pareille au modèle.",
+        "Regarde le modèle pour choisir l'objet suivant de sa copie."
+      ]
+    },
+    {
+      "competencyId": "TK-PS-LNG-CMP-01",
+      "indicators": [
+        "Montre Lili sur chacune des trois images.",
+        "Dit « Lili » ou « la tortue », ou montre clairement qui c'est.",
+        "Montre où est Lili sur une image, ou le dit avec un mot."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "La carte « Lili » imprimée (trois images, facultative) ou trois feuilles et un feutre foncé pour la dessiner",
+      "qty": "1 carte ou 3 feuilles + 1 feutre",
+      "safety": "Feutre de l'adulte rangé avant la séance, hors de portée ; aucun écran n'est montré à l'enfant (SR-SCREEN)."
+    },
+    {
+      "item": "Nounours : une peluche ou une poupée de la maison",
+      "qty": "1",
+      "safety": "Grande peluche sans petite pièce qui se détache (SR-SMALL)."
+    },
+    {
+      "item": "Chaussettes propres roulées en boule (modèle + copie)",
+      "qty": "4 (2 + 2), ou 6 (3 + 3) si variante",
+      "safety": "Grandes boules souples (SR-SMALL)."
+    },
+    {
+      "item": "Grandes cuillères en bois ou en plastique (modèle + copie)",
+      "qty": "4 (2 + 2), ou 6 (3 + 3) si variante",
+      "safety": "Objets grands, sans bord coupant (SR-SMALL)."
+    },
+    {
+      "item": "Un bol incassable, un coussin et un torchon",
+      "qty": "1 + 1 + 1",
+      "safety": "Posés au sol ; pas de verre."
+    }
+  ],
+  "preparation": {
+    "minutes": 10,
+    "steps": [
+      "Lisez le guide une fois, avec l'histoire de Lili à voix haute.",
+      "Déroulé, à adapter : rituel 2 min → « Avant, après » 4 min → jeu libre 10 min → pause mouvement 5 min → « La file de Nounours » 3 min → jeu « Nounours et ses affaires » 11 min → boisson et repos 5 min → histoire en images 4 min → rituel de fin 1 min.",
+      "Si vous voulez, imprimez la carte « Lili » (trois images de haut en bas), en couleur ou en noir et blanc. Sans imprimante : dessinez Lili trois fois, une par feuille (un grand rond pour la carapace, une tête ronde, quatre pattes).",
+      "Vos dessins, comme la carte : 1, Lili à côté de Nounours ; 2, Lili sous un torchon, sa tête et ses pattes avant dépassent ; 3, Lili derrière un coussin, on voit sa tête et le haut de sa carapace. Un livre d'images où un même personnage revient peut aussi servir.",
+      "Rangez les quatre chaussettes et les quatre cuillères dans un panier (six de chaque pour la variante plus difficile). Retournez les images ou gardez la carte de côté jusqu'à l'histoire. Mettez le téléphone ou l'écran hors de vue."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour et comptine du mois", "kind": "ritual", "minutes": 2, "adultGuided": true },
+    { "name": "Jeu libre, au choix de l'enfant (après « Avant, après »)", "kind": "free_play", "minutes": 10, "adultGuided": false },
+    { "name": "Pause mouvement : marcher très doucement, comme une tortue", "kind": "movement", "minutes": 5, "adultGuided": false },
+    { "name": "Pause boisson et repos (avant l'histoire en images)", "kind": "rest", "minutes": 5, "adultGuided": false },
+    { "name": "Rituel de fin : c'est fini", "kind": "ritual", "minutes": 1, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "micro_block",
+      "title": "Avant, après : la journée de Nounours",
+      "minutes": 4,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (2 min) : « Bonjour ! On commence. » Chantez la comptine du mois : « Bonjour la porte, bonjour la table, / bonjour la chaise, c'est agréable ! / Bonjour Nounours, bonjour à toi, / on joue ensemble, un, deux, trois ! »",
+        "Jouez la journée de Nounours avec les objets : il dort sur le coussin, il se lève, il se lave les pattes (faites semblant de frotter), puis il mange dans le bol. « D'abord, Nounours se lave les mains. Après, il mange. »",
+        "Rejouez en vous arrêtant : « Nounours se lave les mains. Et après ? » L'enfant montre le bol ou fait manger Nounours. « Oui ! Après, il mange. »",
+        "Reliez à la vraie journée : « Nous aussi : avant de manger, on se lave les mains. Et maintenant, on joue ; après, on bouge ! » Ensuite, jeu libre (10 min) puis pause mouvement (5 min)."
+      ],
+      "expectedChildAction": "L'enfant regarde la routine jouée, montre ce que Nounours fait après, et peut dire « après » ou « manger ».",
+      "dialogue": [
+        {
+          "parentFr": "Nounours se lave les mains. Et après ?",
+          "expectedChild": "Il montre le bol, fait manger Nounours ou dit « manger ».",
+          "recastFr": "Après, il mange ! D'abord les mains, après le repas."
+        },
+        {
+          "parentFr": "Et avant de manger, qu'est-ce qu'on fait ?",
+          "expectedChild": "Il frotte ses mains, ou dit « mains » ou « wash ».",
+          "recastFr": "Avant de manger, on se lave les mains."
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-TSP-TRP-01" }]
+    },
+    {
+      "index": 2,
+      "kind": "micro_block",
+      "title": "La file de Nounours : chaussette, cuillère",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement, par terre : posez d'abord le modèle en entier, de gauche à droite, en nommant chaque objet : « une chaussette, une cuillère, une chaussette, une cuillère ». Le modèle reste visible jusqu'au bout.",
+        "Donnez à l'enfant exactement les objets de la copie : deux chaussettes et deux cuillères. « Tu fais pareil, juste en dessous ? » Il pose un objet à la fois, en face de celui du modèle.",
+        "Aidez avec des mots et en montrant le modèle du doigt, pas avec vos mains : « Regarde : ici, une chaussette ; et en dessous ? » S'il se trompe, montrez l'objet du modèle et laissez-le changer.",
+        "Comparez les deux files : « C'est pareil ! » On s'arrête au bout du modèle : on ne continue jamais la file."
+      ],
+      "expectedChildAction": "L'enfant pose, juste en dessous du modèle, une chaussette ou une cuillère en face de chaque objet, jusqu'à avoir une file pareille.",
+      "dialogue": [
+        {
+          "parentFr": "Ici, une chaussette. Et en dessous, tu mets… ?",
+          "expectedChild": "Il pose une chaussette, ou montre une cuillère.",
+          "recastFr": "S'il pose une chaussette : « Une chaussette, pareil ! » Sinon, montrez le modèle : « Regarde, ici c'est une chaussette. »"
+        },
+        {
+          "parentFr": "C'est pareil ? On regarde ensemble.",
+          "expectedChild": "Il compare, change un objet, ou dit « pareil ».",
+          "recastFr": "Quand les deux files sont pareilles : « C'est pareil ! Chaussette, cuillère, chaussette, cuillère. »"
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-MTH-MOT-02" }]
+    },
+    {
+      "index": 3,
+      "kind": "play",
+      "title": "Nounours et ses affaires",
+      "minutes": 11,
+      "optional": false,
+      "adultGuided": false,
+      "steps": [
+        "Juste après la file : laissez l'enfant jouer librement avec Nounours, le bol, le coussin, le torchon, les chaussettes et les cuillères : faire dormir, faire manger, aligner, cacher, ou autre chose. C'est lui qui décide.",
+        "Restez à côté, sans consigne et sans série de questions. De temps en temps seulement, une phrase courte sur ce qu'il fait : « Nounours dort. » « Après, il mange ! »",
+        "S'il aligne des objets à sa façon, laissez-le faire : on ne lui demande pas de continuer une file.",
+        "Ensuite, rangez et passez à la pause boisson et repos (5 min) : « Maintenant on range ; après, on boit. »"
+      ],
+      "expectedChildAction": "L'enfant joue à sa façon avec Nounours et les objets ; il peut jouer une routine, aligner des objets ou cacher Nounours.",
+      "dialogue": [
+        {
+          "parentFr": "(S'il couche Nounours) Nounours dort.",
+          "expectedChild": "Il continue, ou dit « dodo ».",
+          "recastFr": "Il dort. Après, il se lève !"
+        },
+        {
+          "parentFr": "(S'il aligne des cuillères) Une, et une, et une cuillère.",
+          "expectedChild": "Il continue son jeu.",
+          "recastFr": "Des cuillères en file."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-TSP-TRP-01" },
+        { "tagKind": "focus", "competencyId": "TK-PS-MTH-MOT-02" }
+      ]
+    },
+    {
+      "index": 4,
+      "kind": "story",
+      "title": "Histoire en images : Lili la tortue",
+      "minutes": 4,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause boisson, asseyez-vous côte à côte avec la carte « Lili » (ou vos trois dessins). Montrez une image à la fois, en cachant les autres avec la main (histoire originale Teka).",
+        "Image 1 : « Voici Lili la tortue. Elle a une carapace verte. Elle est à côté de Nounours : “Bonjour Nounours !” » Image 2 : « Après, Lili joue à cache-cache. Elle est sous le torchon… mais on voit sa tête et ses pattes ! »",
+        "Image 3 : « Après, Lili se cache derrière le coussin. On voit sa tête et le haut de sa carapace. “Coucou, c'est moi !” » Montrez ensuite les trois images ensemble : « Où est Lili ? Montre-moi Lili. » L'enfant montre Lili sur chaque image.",
+        "« C'est qui ? » Il dit « Lili », « tortue » ou montre. Avec un livre de la maison : il montre le même personnage sur deux ou trois pages.",
+        "Rituel de fin (1 min) : « C'est fini. Bravo ! Qui était sur les images ? » Acceptez « Lili » ou un geste, puis au revoir Nounours."
+      ],
+      "expectedChildAction": "L'enfant écoute, montre Lili sur chacune des trois images, peut dire son nom et parfois montrer où elle est.",
+      "dialogue": [
+        {
+          "parentFr": "Où est Lili ? Montre-moi Lili.",
+          "expectedChild": "Il pose le doigt sur Lili.",
+          "recastFr": "Oui, c'est Lili ! Elle est à côté de Nounours."
+        },
+        {
+          "parentFr": "Et ici, où est Lili ?",
+          "expectedChild": "Il montre la tête sous le torchon, ou dit « là ! ».",
+          "recastFr": "Lili est sous le torchon : on voit sa tête !"
+        },
+        {
+          "parentFr": "C'est qui, derrière le coussin ?",
+          "expectedChild": "Il dit « Lili », « tortue » ou montre.",
+          "recastFr": "C'est Lili la tortue ! Elle est derrière le coussin."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-LNG-CMP-01" },
+        { "tagKind": "focus", "competencyId": "TK-PS-TSP-TRP-01" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: avant = before, après = after, d'abord = first, pareil = the same, le modèle = the model, la tortue = the tortoise, à côté de = next to, sous = under, derrière = behind. The picture card is optional and printed on paper; your child never needs a screen. Copy the line only, do not extend it. Pointing to Lili is a full answer."
+  },
+  "practice": "Pendant la semaine, dites une fois par jour « avant… après… » sur un vrai moment (« Avant de manger, on se lave les mains »). Reprenez la carte de Lili ou vos dessins : « Où est Lili ? » Sans insister.",
+  "embeddedRevision": [],
+  "observation": [
+    {
+      "competencyId": "TK-PS-LNG-CMP-01",
+      "watchFor": "Dans l'histoire en images : l'enfant montre-t-il Lili sur chacune des trois images, et la nomme-t-il (« Lili », « tortue ») ? Notez à part ce qu'il montre et ce qu'il dit, en quelle langue, et s'il a compris « Où est… ? » en français.",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-PS-MTH-MOT-02",
+      "watchFor": "Dans « La file de Nounours » : pose-t-il, juste en dessous du modèle entier, une file pareille de quatre objets, en regardant le modèle ? Notez s'il l'a fait seul ou avec une aide en mots. On ne lui demande jamais de continuer la file.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Un modèle de deux objets (chaussette, cuillère) et deux objets pour la copie ; une seule image de Lili à la fois ; pour avant / après, l'adulte joue et l'enfant montre seulement le bol.",
+    "harder": "Un nouveau modèle entier de six objets (trois chaussettes, trois cuillères), copié juste en dessous avec six autres objets donnés (trois de chaque) ; sur les images, l'enfant dit où est Lili (à côté, sous, derrière) ; il joue lui-même la routine de Nounours."
+  },
+  "printerFreeVariant": "La carte imprimée est facultative : trois dessins très simples faits par l'adulte, ou un livre d'images de la maison où un même personnage revient, la remplacent. File avec chaussettes et cuillères ; aucun écran pour l'enfant.",
+  "safety": [
+    "Objets grands seulement ; feutre de l'adulte rangé ; pas de petit objet pour la file (SR-SMALL).",
+    "Pause mouvement sur un sol dégagé, sans coin pointu, l'adulte présent ; on marche au sol, rien en hauteur (SR-MOVE, SR-HEIGHT).",
+    "La carte est montrée sur papier ; aucun écran n'est montré à l'enfant (SR-SCREEN).",
+    "Le français d'abord ; toute réponse, en anglais ou par geste, est accueillie (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, yeux frottés, refus répétés, agitation, pleurs. Raccourcissez l'activité en cours, passez à la pause mouvement ou chantez la comptine, puis terminez par le rituel de fin. On laisse tomber d'abord la file (on la refera) ; on garde l'histoire de Lili si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant. La carte « Lili » est facultative et se regarde imprimée, sur papier.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "L'heure n'est pas un objectif de maternelle. Continuer une file au-delà du modèle viendra après quatre ans. Peu de livres en français à la maison ? Lili est un personnage original Teka, sur la carte ou dessiné (SR-IND).",
+  "illustrations": [{ "mediaSha256": "cd945a5c9f4e680dfb510887ad5c8bdd0cb63483ab8984e23ed713ab881d24c3", "activityIndex": 4 }]
+}

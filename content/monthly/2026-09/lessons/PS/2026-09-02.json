@@ -1,0 +1,238 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-PS-2026-09-02",
+  "academicYear": "2026-2027",
+  "level": "PS",
+  "date": "2026-09-02",
+  "contentOrigin": "canonical",
+  "title": "Le gros tas et le petit tas",
+  "goals": [
+    {
+      "fr": "Montrer le panier où il y a plus de chaussettes quand un tas est beaucoup plus gros que l'autre, sans compter.",
+      "enParentNote": "Very different heaps only (for example eight against two). Do not count them: a glance is enough at this age."
+    },
+    {
+      "fr": "Entendre « il » pour Nounours et « elle » pour la voiture ou la poupée, dans des petites phrases sur ce qu'ils font.",
+      "enParentNote": "In French, il / elle follows the word: le camion → il, la voiture → elle. Recast, never correct."
+    }
+  ],
+  "childSentence": "Nounours a un gros tas : il a plus de chaussettes !",
+  "competencyLinks": {
+    "focus": ["TK-PS-MTH-QTY-05", "TK-PS-LNG-SYN-01"],
+    "review": [],
+    "observe": [],
+    "readinessChecks": []
+  },
+  "entryCheck": "Au début, posez un gros tas de chaussettes et un tout petit tas, puis dites avec un geste : « Où il y en a beaucoup ? » S'il montre le gros tas, dans n'importe quelle langue, c'est parti. S'il dit deux mots ensemble, même en anglais (« big pile »), c'est un bon début pour il / elle.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-PS-MTH-QTY-05",
+      "indicators": [
+        "Montre le panier qui a plus de chaussettes quand les deux tas sont très différents.",
+        "Montre aussi celui qui en a moins, en regardant sans compter.",
+        "Dit « plus » ou « beaucoup », ou répète la phrase de l'adulte avec aide."
+      ]
+    },
+    {
+      "competencyId": "TK-PS-LNG-SYN-01",
+      "indicators": [
+        "Montre le bon jouet quand il entend « il » ou « elle » dans une phrase courte.",
+        "Dit « il » ou « elle » à propos d'un jouet, même avec une erreur de genre, après un modèle."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Nounours : une peluche ou une poupée de la maison",
+      "qty": "1",
+      "safety": "Grande peluche sans petite pièce qui se détache (SR-SMALL)."
+    },
+    {
+      "item": "Un deuxième jouet dont le nom est féminin : la voiture, la poupée ou la balle",
+      "qty": "1",
+      "safety": "Jouet grand, sans petite roue ni pièce qui se détache (SR-SMALL)."
+    },
+    {
+      "item": "Des chaussettes propres roulées en boule",
+      "qty": "10",
+      "safety": "Grandes boules souples ; rien de petit (SR-SMALL)."
+    },
+    {
+      "item": "Deux paniers, bassines ou grands bols incassables de même taille",
+      "qty": "2",
+      "safety": "Pas de verre (SR-SMALL)."
+    },
+    {
+      "item": "Un coussin pour l'histoire",
+      "qty": "1",
+      "safety": "Posé au sol, loin des coins de meubles."
+    }
+  ],
+  "preparation": {
+    "minutes": 5,
+    "steps": [
+      "Lisez le guide une fois, avec la comptine et l'histoire à voix haute.",
+      "Déroulé, à adapter : rituel d'ouverture 2 min → « Il roule, elle roule » 4 min → jeu libre 10 min → pause mouvement 5 min → « Où il y en a plus ? » 3 min → « La dînette de Nounours » 12 min → boisson et repos 5 min → histoire 3 min → rituel de fin 1 min.",
+      "Roulez dix chaussettes en boule et posez les deux paniers vides côte à côte.",
+      "Dégagez un coin du sol, sans coin pointu, pour la pause mouvement. Mettez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour et comptine du mois", "kind": "ritual", "minutes": 2, "adultGuided": true },
+    { "name": "Jeu libre, au choix de l'enfant (après « Il roule, elle roule »)", "kind": "free_play", "minutes": 10, "adultGuided": false },
+    { "name": "Pause mouvement : gros pas d'ours, petits pas de souris", "kind": "movement", "minutes": 5, "adultGuided": false },
+    { "name": "Pause boisson et repos (avant l'histoire)", "kind": "rest", "minutes": 5, "adultGuided": false },
+    { "name": "Rituel de fin : c'est fini", "kind": "ritual", "minutes": 1, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "micro_block",
+      "title": "Il roule, elle roule",
+      "minutes": 4,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (2 min) : « Bonjour ! On commence. » Chantez la comptine du mois (texte original Teka) : « Bonjour la porte, bonjour la table, / bonjour la chaise, c'est agréable ! / Bonjour Nounours, bonjour à toi, / on joue ensemble, un, deux, trois ! »",
+        "Faites bouger Nounours et dites lentement : « Regarde, Nounours saute. Il saute ! » Puis faites rouler la voiture (ou marcher la poupée) : « La voiture roule. Elle roule ! » Montrez le jouet chaque fois que vous dites « il » ou « elle ».",
+        "Recommencez avec deux ou trois actions (dormir, manger, tomber). Puis demandez : « Montre-moi : il dort. » L'enfant montre le jouet qui dort. Montrer suffit.",
+        "S'il dit « he » ou se trompe, reprenez simplement la phrase juste : « Oui, elle roule, la voiture ! » Ensuite, jeu libre (10 min) puis pause mouvement (5 min)."
+      ],
+      "expectedChildAction": "L'enfant regarde les deux jouets bouger, montre celui dont on parle, et peut redire un verbe ou « il » / « elle ».",
+      "dialogue": [
+        {
+          "parentFr": "La voiture roule. Elle roule ! Montre-moi : elle roule.",
+          "expectedChild": "Il montre la voiture, ou la fait rouler.",
+          "recastFr": "Oui, elle roule, la voiture !"
+        },
+        {
+          "parentFr": "Et Nounours ? Qu'est-ce qu'il fait ?",
+          "expectedChild": "Il dit « dort », « sleep » ou montre Nounours couché.",
+          "recastFr": "Il dort. Nounours dort."
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-LNG-SYN-01" }]
+    },
+    {
+      "index": 2,
+      "kind": "micro_block",
+      "title": "Où il y en a plus ?",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement : devant l'enfant, mettez huit chaussettes dans le panier de Nounours et deux dans le panier de la voiture (ou de la poupée). Ne les comptez pas à voix haute.",
+        "Montrez les deux paniers d'un grand geste : « Regarde. Où il y a plus de chaussettes ? » L'enfant montre. « Oui ! Nounours a plus de chaussettes. Il a un gros tas. »",
+        "Puis : « Et où il y en a moins ? » « La voiture a moins de chaussettes. Elle a un petit tas. » Si l'enfant commence à compter, dites gentiment : « On regarde juste : c'est un gros tas ! »",
+        "Videz, puis recommencez une fois en inversant (deux pour Nounours, huit pour la voiture). Gardez toujours une grande différence entre les deux tas."
+      ],
+      "expectedChildAction": "L'enfant regarde les deux paniers et montre, sans compter, celui qui a plus de chaussettes, puis celui qui en a moins.",
+      "dialogue": [
+        {
+          "parentFr": "Où il y a plus de chaussettes ?",
+          "expectedChild": "Il montre le gros tas, ou dit « là ! » ou « more ».",
+          "recastFr": "Là ! Il y a plus de chaussettes dans le panier de Nounours."
+        },
+        {
+          "parentFr": "Et la voiture, elle a beaucoup de chaussettes ?",
+          "expectedChild": "Il secoue la tête, montre le petit tas ou dit « non ».",
+          "recastFr": "Non, elle a moins de chaussettes. Un petit tas."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-MTH-QTY-05" },
+        { "tagKind": "focus", "competencyId": "TK-PS-LNG-SYN-01" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "play",
+      "title": "La dînette de Nounours et de la voiture",
+      "minutes": 12,
+      "optional": false,
+      "adultGuided": false,
+      "steps": [
+        "Juste après « Où il y en a plus ? » : laissez l'enfant jouer librement avec Nounours, le deuxième jouet, les paniers et les chaussettes : faire des tas, remplir, vider, donner à manger, ou autre chose. C'est lui qui décide.",
+        "Restez à côté, sans consigne et sans série de questions. De temps en temps seulement, une phrase courte sur ce qu'il fait, avec « il » ou « elle » : « Elle mange ! » « Il a un gros tas ! »",
+        "S'il vous invite dans le jeu, jouez à sa façon ; s'il préfère jouer seul, restez simplement présent.",
+        "Ensuite, rangez les chaussettes et passez à la pause boisson et repos (5 min)."
+      ],
+      "expectedChildAction": "L'enfant joue à sa façon ; il peut faire des tas, donner des chaussettes à un jouet ou dire « plus », « il » ou « elle ».",
+      "dialogue": [
+        {
+          "parentFr": "(S'il remplit un panier) Oh, un gros tas !",
+          "expectedChild": "Il continue, ou dit « gros » ou « beaucoup ».",
+          "recastFr": "Oui, beaucoup de chaussettes !"
+        },
+        {
+          "parentFr": "(S'il fait manger la poupée) Elle mange.",
+          "expectedChild": "Il continue son jeu, ou dit « mange ».",
+          "recastFr": "Elle mange, la poupée. Miam !"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-MTH-QTY-05" },
+        { "tagKind": "focus", "competencyId": "TK-PS-LNG-SYN-01" }
+      ]
+    },
+    {
+      "index": 4,
+      "kind": "story",
+      "title": "Histoire : Nounours partage ses pommes",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause boisson et repos, asseyez-vous sur le coussin avec l'enfant, Nounours et le deuxième jouet. Les chaussettes jouent les pommes. Racontez lentement (histoire originale Teka) en faisant les tas.",
+        "« Nounours ramasse des pommes. Il en met beaucoup, beaucoup dans son panier : un gros tas ! La voiture ramasse des pommes aussi. Elle en met très peu : un petit tas. Elle est triste. Nounours regarde : “J'ai plus de pommes que toi !” Alors il lui en donne trois. Maintenant, les deux tas se ressemblent, et elle sourit. Ils mangent ensemble. Miam ! »",
+        "Racontez une deuxième fois et arrêtez-vous avant le partage, quand les tas sont encore très différents : « Qui a plus de pommes ? » L'enfant montre le gros tas. « Qui est triste ? » Il montre le jouet. Après le partage, les tas se ressemblent : on ne redemande pas qui en a plus.",
+        "Rituel de fin (1 min) : « C'est fini. Bravo ! Qui avait le gros tas ? » Acceptez un geste ou un mot, puis faites au revoir aux deux jouets."
+      ],
+      "expectedChildAction": "L'enfant écoute, montre le gros tas et le petit tas, et montre de qui on parle quand il entend « il » ou « elle ».",
+      "dialogue": [
+        {
+          "parentFr": "(Avant le partage) Qui a plus de pommes ?",
+          "expectedChild": "Il montre le tas de Nounours.",
+          "recastFr": "Nounours ! Il a plus de pommes."
+        },
+        {
+          "parentFr": "La voiture est triste. Pourquoi ?",
+          "expectedChild": "Il montre le petit tas, ou ne dit rien.",
+          "recastFr": "Elle a moins de pommes. Un petit tas."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-MTH-QTY-05" },
+        { "tagKind": "focus", "competencyId": "TK-PS-LNG-SYN-01" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: plus = more, moins = less, un gros tas = a big heap, il = he / it (masculine word), elle = she / it (feminine word): la voiture → elle, le camion → il. Keep the two heaps very different and do not count them. Pointing is a full answer. Gender slips are normal at three: recast the sentence correctly, never correct."
+  },
+  "practice": "Pendant la semaine, au rangement du linge ou des jouets, montrez une fois deux tas très différents : « Où il y en a plus ? » Racontez aussi une action d'un jouet avec « il » ou « elle ». Sans insister.",
+  "embeddedRevision": [],
+  "observation": [
+    {
+      "competencyId": "TK-PS-MTH-QTY-05",
+      "watchFor": "Avec deux tas très différents (huit et deux) : l'enfant montre-t-il, sans compter, le panier qui a plus de chaussettes, puis celui qui en a moins ? Notez à part s'il a compris « plus » en français et la langue de sa réponse (geste, anglais, français).",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Un très gros tas (neuf chaussettes) et une seule chaussette : les dix chaussettes du jour suffisent ; l'enfant montre seulement le gros tas. Pour il / elle, un seul jouet à la fois.",
+    "harder": "Comparer aussi deux tas d'autres objets de la maison (grosses cuillères, cubes), toujours très différents, et inviter l'enfant à dire « plus » ou « moins ». Jamais de comptage des deux tas."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : chaussettes, paniers, jouets de la maison et voix de l'adulte suffisent.",
+  "safety": [
+    "Objets grands et souples seulement ; aucun petit objet ni jouet à petites pièces (SR-SMALL).",
+    "Pause mouvement sur un sol dégagé, sans coin pointu, l'adulte présent du début à la fin ; on marche, on ne grimpe pas (SR-MOVE).",
+    "On parle des jouets, pas des personnes de la famille ; aucun prénom n'est noté (SR-PRIV).",
+    "Le français d'abord ; l'enfant peut répondre dans la langue qu'il veut et n'est jamais corrigé pour cela (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, yeux frottés, refus répétés, agitation, pleurs. Raccourcissez l'activité en cours, passez à la pause mouvement ou chantez la comptine, puis terminez par le rituel de fin. On laisse tomber d'abord la deuxième comparaison ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Compter chaque tas pour comparer viendra après quatre ans ; ici, on compare d'un coup d'œil. Les erreurs de il / elle sont normales et ne sont pas évaluées. À l'école, ces jeux se font en groupe ; ici, les jouets remplacent les camarades (SR-IND)."
+}

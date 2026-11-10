@@ -1,0 +1,32 @@
+{
+  "name": "lili-three-scenes",
+  "month": "2026-09",
+  "sourcePath": "/Users/Apple/.codex/generated_images/01a17294-eabb-7aa3-bbb7-7ff6c610b598/exec-ad04124a-cbf6-4907-81e8-256919c26c19.png",
+  "sourceSha256": "3cbafbcaa2490d4ea12d0555e4eaa10736fe3b276a9886fd2af6b1813d065c62",
+  "sourceBytes": 2440917,
+  "width": 1024,
+  "height": 1536,
+  "widths": [
+    320,
+    640,
+    960
+  ],
+  "primaryWidth": 960,
+  "altFr": "Trois scènes avec Lili, une petite tortue verte : à côté d'un ours en peluche, sous un torchon à carreaux d'où sortent sa tête et ses pattes avant, puis derrière un coussin ocre d'où dépassent sa tête et le haut de sa carapace.",
+  "provenanceKind": "codex_generated",
+  "provenanceReference": "Codex built-in image generation (Root), 2026-11-09T09:26:40Z; original PNG sha256 3cbafbcaa2490d4ea12d0555e4eaa10736fe3b276a9886fd2af6b1813d065c62; prompt and resize-only WebP derivatives: content/monthly/2026-09/assets/manifest.json.",
+  "licence": null,
+  "prompt": "Use case: illustration-story. Asset type: one reusable preschool story picture card for Teka Edu PS age3, portrait A4-like composition at high resolution. Create ONE original card containing exactly THREE large equally sized horizontal picture-book panels stacked vertically, separated by generous ivory gutters, without text or numbering. The same friendly tortoise Lili, a small sage-green tortoise with a clearly outlined domed forest-green shell and gentle round eyes, appears exactly once in each panel, unmistakably the same character. Panel1: Lili stands BESIDE one warm-brown plush teddy bear Nounours on a plain floor. Panel2: Lili is UNDER a loose cream dishcloth lying on the floor: the cloth covers most of the shell while her head and front feet peek out, so a three-year-old can locate her. Panel3: Lili is BEHIND one large muted-ochre square floor cushion: her head and the upper curve of her green shell are visible above its edge. Each panel is a separate clear scene, simple frontal view, large silhouettes, little background detail, whole characters and props safely within generous margins. The objective is to recognise and locate the SAME story character IN DIFFERENT ILLUSTRATIONS; spatial relations must be visually unambiguous and readable also in grayscale. Refined editorial gouache and cut-paper children's picture-book style with matte colors, very subtle paper texture, confident dark outlines, palette ivory forest sage muted ochre terracotta. Warm and calm. No humans, other animals, garden, vehicles, devices, flags, logos, written words, letters, digits, labels, speech bubbles, captions, watermark or decorative extras. Opaque ivory background. Make the scenes visually distinct without relying only on color.",
+  "generator": "Codex built-in image_gen, generation (not CLI/API fallback)",
+  "generatedUtc": "2026-11-09T09:26:40.732150+00:00",
+  "purpose": "Optional printed story card for PS LNG-CMP-01 (recognise, name and locate the same character in illustrations): PS 2026-09-08 and PS 2026-09-21 stories. Never used for counting. The child needs no screen; parent-drawn pictures remain the default fallback.",
+  "review": {
+    "rootNativeVisualReview": "PASS: all three panels fully inspected in native output; same recognisable friendly tortoise beside teddy, under cloth with head visible, behind cushion with head and upper shell visible. No text/digits/logos/people/devices. Large clear silhouettes; relations distinguished by geometry, not color alone. No counting use. Final resized/grayscale/rendered QA pending.",
+    "claudeVisualCheck": "Claude viewed the original: three panels, same tortoise; beside a teddy bear with a red bow; under a cream checked cloth with head and front feet out; behind an ochre cushion with head and upper shell visible. No text, digits, people, garden or flower.",
+    "rootDerivativeVisualReview": "Codex Root (ai_supervisory, not human QA): primary 960 px WebP viewed whole, PASS (same three scenes, clear relations, uncropped, no alteration); 320 and 640 px WebPs viewed at native size in colour, PASS (root-lili-small-derivatives-visual-review.json).",
+    "derivativeUse": "960 px = the single import asset, displayed responsively by the existing CSS; 320 / 640 px = prepared and unreferenced, not imported, not served, not selected by the current API.",
+    "pendingRoot": "Grayscale and rendered A4 review pending (Root). Owner acceptance pending.",
+    "serviceTermsNote": "Original image generated for Teka Edu with Codex's native tool; the generating service's terms apply (not legally reviewed). No stock imagery; no claim of exclusive rights.",
+    "licenceField": "licence is null by design (Root finding M35): provenanceKind stays codex_generated and the accepted import (SQL 0022) requires licence null for it; this descriptive service-terms note is not a licence and is not imported. Not reclassified as licensed; not legally reviewed."
+  }
+}

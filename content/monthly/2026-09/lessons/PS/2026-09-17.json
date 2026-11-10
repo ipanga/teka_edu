@@ -1,0 +1,243 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-PS-2026-09-17",
+  "academicYear": "2026-2027",
+  "level": "PS",
+  "date": "2026-09-17",
+  "contentOrigin": "canonical",
+  "title": "L'éponge, la brosse et la fourchette",
+  "goals": [
+    {
+      "fr": "Essayer au moins deux outils de la maison pour peindre, et regarder les traces que fait chacun.",
+      "enParentNote": "Blunt household tools only. There is no right way: your child explores and looks."
+    },
+    {
+      "fr": "Revoir en jouant : de grands gestes du bras sur la grande feuille, et la comptine du mois dite ensemble."
+    }
+  ],
+  "childSentence": "L'éponge fait des taches, la brosse fait des petits traits !",
+  "competencyLinks": {
+    "focus": ["TK-PS-ART-VOL-01"],
+    "review": ["TK-PS-ART-DES-01", "TK-PS-LNG-DIS-04"],
+    "observe": [],
+    "readinessChecks": []
+  },
+  "entryCheck": "L'enfant tient-il déjà une cuillère ou un pinceau, même à sa façon ? C'est parti. Sinon, il peut d'abord tapoter avec l'éponge, plus facile à tenir.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-PS-ART-VOL-01",
+      "indicators": [
+        "Utilise au moins deux outils et regarde ce qu'ils laissent sur la feuille.",
+        "Montre ou dit quel outil a fait quelle trace."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Outils de la maison, propres et sans pointe : une grosse éponge, une vieille brosse à dents, une fourchette en plastique",
+      "qty": "1 de chaque",
+      "safety": "Aucun couteau, aucun outil pointu ou en verre ; la brosse ne va pas dans la bouche (SR-TOOLS)."
+    },
+    {
+      "item": "De la gouache lavable pour enfants ; sans peinture, un tout petit fond d'eau gardé par l'adulte et un carton foncé",
+      "qty": "2 couleurs, ou 1 fond d'eau",
+      "safety": "Peinture lavable et non toxique, jamais mangée, dans des assiettes en plastique (SR-ART) ; l'eau reste dans la main de l'adulte (SR-WATER)."
+    },
+    {
+      "item": "Nounours : une peluche ou une poupée de la maison (sinon, votre main en marionnette)",
+      "qty": "1",
+      "safety": "Grande peluche sans petite pièce qui se détache (SR-SMALL)."
+    },
+    {
+      "item": "Deux assiettes en plastique pour la peinture",
+      "qty": "2",
+      "safety": "Pas de verre."
+    },
+    {
+      "item": "Une grande feuille ou un carton aplati au sol pour peindre, et une autre grande feuille scotchée au mur",
+      "qty": "1 + 1",
+      "safety": "Scotchées au sol ou au mur à hauteur de l'enfant ; jamais en hauteur (SR-HEIGHT)."
+    },
+    {
+      "item": "De gros crayons de cire",
+      "qty": "2",
+      "safety": "Crayons entiers seulement (SR-SMALL)."
+    },
+    {
+      "item": "Un vieux tee-shirt, un journal ou un vieux drap pour le sol, et un torchon humide",
+      "qty": "1 + 1 + 1",
+      "safety": "Protéger vêtements et sol ; se laver les mains après (SR-ART)."
+    }
+  ],
+  "preparation": {
+    "minutes": 8,
+    "steps": [
+      "Lisez le guide une fois et dites la comptine du mois à voix haute.",
+      "Déroulé, à adapter : rituel d'ouverture 2 min → « Deux outils, deux traces » 4 min → jeu libre 10 min → pause mouvement 5 min → « Les grands gestes » 3 min → « L'atelier des outils » 12 min → boisson et repos 5 min → histoire 3 min → rituel de fin 1 min.",
+      "Protégez le sol et scotchez-y une feuille ; scotchez l'autre au mur, à hauteur de l'enfant. Mettez un fond de peinture dans chaque assiette. Sans peinture : un tout petit fond d'eau dans un bol que vous gardez près de vous ; c'est vous qui humectez l'outil.",
+      "Posez les outils à côté, hors de portée jusqu'au début. Gardez le torchon humide tout près. Mettez le téléphone ou l'écran hors de vue."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour, on commence", "kind": "ritual", "minutes": 2, "adultGuided": true },
+    { "name": "Jeu libre, au choix de l'enfant (après « Deux outils, deux traces »)", "kind": "free_play", "minutes": 10, "adultGuided": false },
+    { "name": "Pause mouvement : grands bras qui tournent, comme des moulins", "kind": "movement", "minutes": 5, "adultGuided": false },
+    { "name": "Pause boisson et repos (avant l'histoire)", "kind": "rest", "minutes": 5, "adultGuided": false },
+    { "name": "Rituel de fin : c'est fini", "kind": "ritual", "minutes": 1, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "micro_block",
+      "title": "Deux outils, deux traces",
+      "minutes": 4,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (2 min) : faites coucou avec Nounours : « Bonjour ! On commence. Aujourd'hui, on peint avec des outils. »",
+        "Prenez l'éponge, trempez-la un peu, et tapotez sur la feuille avec votre propre main : « Regarde : l'éponge fait des taches. » Prenez la brosse à dents et frottez : « La brosse fait des petits traits. »",
+        "Donnez l'éponge à l'enfant : « À toi ! » Puis proposez la brosse. Il essaie comme il veut. On ne tient pas sa main.",
+        "Regardez ensemble : « Ça, c'est l'éponge ? Ou la brosse ? » Il montre l'outil. Ensuite, posez la peinture (ou videz l'eau) hors de portée, essuyez les mains et les gouttes : jeu libre (10 min) puis pause mouvement (5 min)."
+      ],
+      "expectedChildAction": "L'enfant regarde l'adulte, essaie l'éponge puis la brosse à dents, regarde les traces et montre quel outil les a faites.",
+      "dialogue": [
+        {
+          "parentFr": "Regarde : l'éponge fait des taches. À toi ?",
+          "expectedChild": "Il tapote avec l'éponge, ou regarde encore.",
+          "recastFr": "S'il tapote : « Des taches ! Tu tapotes avec l'éponge. » S'il regarde : « Je refais : tap, tap. Tu essaies quand tu veux. »"
+        },
+        {
+          "parentFr": "Ces petits traits, c'est l'éponge ou la brosse ?",
+          "expectedChild": "Il montre la brosse, ou dit « brosse ».",
+          "recastFr": "La brosse ! La brosse fait des petits traits."
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-ART-VOL-01" }]
+    },
+    {
+      "index": 2,
+      "kind": "micro_block",
+      "title": "Les grands gestes au mur",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement, devant la grande feuille au mur : faites avec votre bras un très grand geste avec un crayon de cire, de haut en bas, puis un grand rond. « Tout grand ! »",
+        "L'enfant fait ses grands gestes à côté, debout, à hauteur de ses bras. Il peut prendre le crayon ou l'éponge à peine humide.",
+        "On ne juge pas les traces. Puis on retourne au sol pour l'atelier des outils."
+      ],
+      "expectedChildAction": "L'enfant fait de grands gestes du bras sur la grande feuille, avec le crayon ou l'éponge.",
+      "dialogue": [
+        {
+          "parentFr": "Un grand geste, de haut en bas. À toi !",
+          "expectedChild": "Il fait un grand trait ou un gribouillis.",
+          "recastFr": "Oh, tout grand ! De haut en bas."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-PS-ART-DES-01" },
+        { "tagKind": "focus", "competencyId": "TK-PS-ART-VOL-01" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "play",
+      "title": "L'atelier des outils",
+      "minutes": 12,
+      "optional": false,
+      "adultGuided": false,
+      "steps": [
+        "Juste après les grands gestes : laissez l'enfant peindre librement au sol avec l'éponge, la brosse et la fourchette en plastique, mélanger les couleurs, ou s'arrêter. C'est lui qui décide. Avec de l'eau : vous gardez le bol et humectez l'outil quand il vous le tend.",
+        "Restez tout près, sans consigne et sans série de questions. De temps en temps seulement, une phrase sur ce qu'il fait : « La fourchette fait des lignes ! » Ne jugez pas le résultat.",
+        "S'il veut un autre outil de la maison, proposez seulement un objet assez gros et sans pointe ; jamais un bouchon ni un capuchon, trop petits.",
+        "Ensuite, rangez les outils, videz l'eau tout de suite, essuyez le sol, lavez les mains ensemble et passez à la pause boisson et repos (5 min)."
+      ],
+      "expectedChildAction": "L'enfant essaie librement les outils, compare les traces et peut dire ou montrer quel outil a fait quoi.",
+      "dialogue": [
+        {
+          "parentFr": "(S'il prend la fourchette) Oh, des lignes !",
+          "expectedChild": "Il continue, ou dit « fourchette ».",
+          "recastFr": "La fourchette fait des lignes."
+        },
+        {
+          "parentFr": "(S'il montre une tache) Une grosse tache !",
+          "expectedChild": "Il montre l'éponge, ou recommence.",
+          "recastFr": "C'est l'éponge qui fait les taches."
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-ART-VOL-01" }]
+    },
+    {
+      "index": 4,
+      "kind": "story",
+      "title": "Histoire : Nounours peint sa maison",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause boisson et repos, asseyez-vous avec l'enfant et Nounours devant la peinture. Racontez lentement (histoire originale Teka) en montrant les outils.",
+        "« Nounours veut peindre sa maison. Avec l'éponge, il fait des taches : tap, tap ! Avec la brosse, il fait des petits traits : frotte, frotte ! Avec la fourchette, il fait des lignes : zzzip ! Sa maison est toute belle. Alors Nounours chante sa comptine… »",
+        "Chantez ensemble la comptine du mois, avec les gestes, en vous arrêtant avant le dernier mot de chaque ligne : « Bonjour la porte, bonjour la… » On chante ensemble ; pas de récitation seul.",
+        "Rituel de fin (1 min) : « C'est fini. Bravo ! Quel outil fait des taches ? » L'enfant montre l'éponge, puis au revoir Nounours."
+      ],
+      "expectedChildAction": "L'enfant écoute, montre l'outil de chaque trace, et chante la comptine avec l'adulte (gestes, derniers mots).",
+      "dialogue": [
+        {
+          "parentFr": "Avec quoi Nounours fait des taches ?",
+          "expectedChild": "Il montre l'éponge, ou dit « éponge ».",
+          "recastFr": "Avec l'éponge ! Tap, tap."
+        },
+        {
+          "parentFr": "Bonjour la porte, bonjour la…",
+          "expectedChild": "Il dit « table » ou montre la table.",
+          "recastFr": "… la table ! On chante ensemble."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-ART-VOL-01" },
+        { "tagKind": "review", "competencyId": "TK-PS-LNG-DIS-04" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: l'éponge = the sponge, la brosse à dents = the toothbrush, la fourchette = the fork, une tache = a blot, un trait = a line, l'outil = the tool. Model with your own hand; never steer your child's hand. Blunt household tools only; nothing that fits through a toilet-paper tube. Revisits: big arm gestures, and the month's rhyme sung together."
+  },
+  "practice": "Pendant la semaine, faites des traces avec une éponge ou une brosse que vous humectez vous-même d'un tout petit peu d'eau, sur un carton foncé ou un sol en ciment, en restant tout près ; videz l'eau juste après.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-PS-ART-DES-01",
+      "minutes": 2,
+      "how": "Dans « Les grands gestes au mur » : l'enfant fait de grands gestes du bras sur la grande feuille, de haut en bas et en rond, avec le crayon de cire ou l'éponge."
+    },
+    {
+      "competencyId": "TK-PS-LNG-DIS-04",
+      "minutes": 2,
+      "how": "Dans l'histoire, Nounours chante : l'adulte et l'enfant disent ensemble la comptine du mois avec les gestes ; l'adulte s'arrête avant le dernier mot de chaque ligne."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-PS-ART-VOL-01",
+      "watchFor": "Pendant « Deux outils, deux traces » et l'atelier : utilise-t-il au moins deux outils et regarde-t-il le résultat ? Montre-t-il ou dit-il quel outil a fait quelle trace ? Aucune justesse technique n'est attendue ; notez à part la langue de ses réponses.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Un seul outil, l'éponge, et une seule couleur ; l'adulte montre la brosse une fois. Sans peinture : l'éponge humectée par l'adulte, sur un carton foncé.",
+    "harder": "Trois outils ; l'enfant choisit un outil pour faire « des taches » ou « des lignes » et dit lequel il prend."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : un carton aplati ou du papier d'emballage et des outils de la maison. Sans peinture, un outil humecté par l'adulte d'un peu d'eau laisse aussi des traces sur un carton foncé.",
+  "safety": [
+    "Outils de la maison sans pointe ni lame : éponge, vieille brosse à dents propre, fourchette en plastique ; aucun couteau ni verre ; l'adulte garde tout le reste (SR-TOOLS).",
+    "Peinture lavable et non toxique, jamais mangée ; vêtements et sol protégés ; mains lavées après (SR-ART).",
+    "Aucun petit objet (bouchon, capuchon) près de l'enfant (SR-SMALL).",
+    "Eau : un tout petit fond, gardé par l'adulte, qui humecte l'outil ; jamais de bol d'eau laissé pendant le jeu libre ou les pauses ; vidé et essuyé tout de suite (SR-WATER).",
+    "Feuille du mur à hauteur de l'enfant debout ; il ne monte sur rien (SR-HEIGHT).",
+    "Le français d'abord ; un geste ou un mot anglais sont accueillis (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, yeux frottés, refus répétés, agitation, pleurs, mains mises à la bouche. Raccourcissez, lavez les mains, chantez la comptine, puis terminez par le rituel de fin. On laisse tomber d'abord les grands gestes au mur ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Aucune justesse technique n'est demandée. À l'école, la comptine se dit en groupe ; ici, l'adulte et Nounours forment le groupe : adaptation partielle. Les outils d'école (rouleau, pochoir) sont remplacés par des outils de la maison (SR-COLL, SR-IND)."
+}

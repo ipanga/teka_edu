@@ -1,0 +1,245 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-PS-2026-09-15",
+  "academicYear": "2026-2027",
+  "level": "PS",
+  "date": "2026-09-15",
+  "contentOrigin": "canonical",
+  "title": "Cours, Nounours… stop !",
+  "goals": [
+    {
+      "fr": "Courir et s'arrêter quand on entend « Stop ! », puis courir autour de trois coussins sans les toucher.",
+      "enParentNote": "Speed and distance are never measured; your child runs at their own pace and stops when tired."
+    },
+    {
+      "fr": "Revoir en jouant : la comptine de un à six, faire rouler une balle, et les mots de la maison (la table, la chaise, le bol)."
+    }
+  ],
+  "childSentence": "Je cours, je cours… stop !",
+  "competencyLinks": {
+    "focus": ["TK-PS-PHY-DEP-02"],
+    "review": ["TK-PS-PHY-DEP-01", "TK-PS-MTH-QTY-09", "TK-PS-LNG-VOC-01"],
+    "observe": [],
+    "readinessChecks": []
+  },
+  "entryCheck": "L'enfant marche et court déjà sans tomber sur un sol plat ? C'est parti. S'il est encore hésitant, on joue en marchant vite au lieu de courir. On choisit un espace sûr avant de commencer.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-PS-PHY-DEP-02",
+      "indicators": [
+        "Court et s'arrête quand l'adulte dit « Stop ! ».",
+        "Court autour de trois coussins sans les toucher.",
+        "Change d'allure quand on dit « vite » ou « lentement »."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Trois repères souples et plats pour le slalom : coussins plats, ou serviettes pliées en carré",
+      "qty": "3",
+      "safety": "Posés à plat au sol, bien écartés, qui ne glissent pas ; rien de dur ni de pointu (SR-MOVE)."
+    },
+    {
+      "item": "Un bol incassable, posé sur la table pour l'histoire (sans bol, on dit « le gobelet »)",
+      "qty": "1",
+      "safety": "Pas de verre ; la table et la chaise sont montrées du doigt, jamais déplacées."
+    },
+    {
+      "item": "Une balle souple ou des chaussettes roulées en boule, et un panier",
+      "qty": "1 balle ou 3 boules + 1 panier",
+      "safety": "Objets souples seulement à l'intérieur (SR-MOVE, SR-SMALL)."
+    },
+    {
+      "item": "Nounours : une peluche ou une poupée de la maison",
+      "qty": "1",
+      "safety": "Grande peluche sans petite pièce qui se détache (SR-SMALL)."
+    },
+    {
+      "item": "De l'eau à boire",
+      "qty": "1 gobelet",
+      "safety": "Gobelet incassable ; à boire après la course, surtout s'il fait chaud (SR-MOVE)."
+    }
+  ],
+  "preparation": {
+    "minutes": 7,
+    "steps": [
+      "Lisez le guide une fois, avec l'histoire à voix haute.",
+      "Déroulé, à adapter : rituel d'ouverture 2 min → « Cours et stop ! » 4 min → jeu libre calme 10 min → pause mouvement lente 5 min → « Le slalom de Nounours » 3 min → jeu « La maison de Nounours » 12 min → boisson et repos 5 min → histoire 3 min → rituel de fin 1 min.",
+      "Choisissez l'espace : une pièce dégagée (meubles et objets poussés par l'adulte avant la séance, aucun coin pointu, pas de tapis qui glisse) ou, dehors, un endroit clos, à l'ombre, loin de la rue.",
+      "Posez les trois repères en ligne, à deux grands pas l'un de l'autre. Posez le bol sur la table pour l'histoire. Prévoyez de l'eau. Mettez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour et comptine du mois", "kind": "ritual", "minutes": 2, "adultGuided": true },
+    { "name": "Jeu libre calme, au choix de l'enfant (après « Cours et stop ! »)", "kind": "free_play", "minutes": 10, "adultGuided": false },
+    { "name": "Pause mouvement : marcher tout doucement, comme Lili la tortue", "kind": "movement", "minutes": 5, "adultGuided": false },
+    { "name": "Pause boisson et repos (avant l'histoire)", "kind": "rest", "minutes": 5, "adultGuided": false },
+    { "name": "Rituel de fin : c'est fini", "kind": "ritual", "minutes": 1, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "micro_block",
+      "title": "Cours et stop !",
+      "minutes": 4,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (2 min) : « Bonjour ! On commence. » Chantez la comptine du mois : « Bonjour la porte, bonjour la table, / bonjour la chaise, c'est agréable ! / Bonjour Nounours, bonjour à toi, / on joue ensemble, un, deux, trois ! »",
+        "Montrez le jeu vous-même : vous courez quelques petits pas, puis l'enfant dit (ou vous dites) « Stop ! » et vous vous arrêtez net, comme une statue.",
+        "Avant chaque départ, dites ensemble la comptine des nombres : « Un, deux, trois, quatre, cinq, six… partez ! » L'enfant court dans l'espace dégagé. Au bout de quelques pas : « Stop ! » Il s'arrête.",
+        "Jouez avec « vite » et « lentement ». Trois ou quatre départs suffisent. Ensuite, jeu libre calme (10 min) puis pause mouvement lente (5 min)."
+      ],
+      "expectedChildAction": "L'enfant dit la comptine avec l'adulte, court à son rythme, et s'arrête au signal « Stop ! ».",
+      "dialogue": [
+        {
+          "parentFr": "Un, deux, trois, quatre, cinq, six…",
+          "expectedChild": "Il dit des nombres avec l'adulte, ou attend.",
+          "recastFr": "… partez ! Tu cours !"
+        },
+        {
+          "parentFr": "Stop !",
+          "expectedChild": "Il s'arrête, rit, ou fait encore deux pas.",
+          "recastFr": "S'il s'arrête : « Tu t'arrêtes, comme une statue ! » S'il continue : arrêtez-vous avec lui : « Stop… on s'arrête ! »"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-PHY-DEP-02" },
+        { "tagKind": "review", "competencyId": "TK-PS-MTH-QTY-09" }
+      ]
+    },
+    {
+      "index": 2,
+      "kind": "micro_block",
+      "title": "Le slalom de Nounours",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement lente : montrez le chemin en marchant d'abord, Nounours dans les bras : vous passez à gauche du premier coussin, à droite du deuxième, à gauche du troisième. « On tourne autour, on ne touche pas ! »",
+        "L'enfant fait le slalom en marchant, puis en courant s'il veut. Encouragez avec des mots : « Autour ! » Il peut toucher un coussin : ce n'est pas grave.",
+        "À la fin du slalom, il fait rouler la balle vers Nounours, ou la lance par en dessous dans le panier tout proche, une ou deux fois. Puis il boit un peu d'eau."
+      ],
+      "expectedChildAction": "L'enfant passe autour des trois coussins en marchant puis en courant, sans les toucher si possible, puis fait rouler ou lance la balle.",
+      "dialogue": [
+        {
+          "parentFr": "Autour du coussin ! Et autour de l'autre !",
+          "expectedChild": "Il tourne autour, ou passe dessus en riant.",
+          "recastFr": "S'il tourne autour : « Tu cours autour des coussins ! » S'il passe dessus : montrez sans gronder : « On passe à côté, autour du coussin, comme ça. »"
+        },
+        {
+          "parentFr": "Fais rouler la balle vers Nounours.",
+          "expectedChild": "Il fait rouler la balle, ou la lance.",
+          "recastFr": "Elle roule ! (Ou : tu l'as lancée !) Nounours a la balle."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-PHY-DEP-02" },
+        { "tagKind": "review", "competencyId": "TK-PS-PHY-DEP-01" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "play",
+      "title": "La maison de Nounours",
+      "minutes": 12,
+      "optional": false,
+      "adultGuided": false,
+      "steps": [
+        "Juste après le slalom, un jeu calme : laissez l'enfant jouer librement avec Nounours, la balle, les coussins et ses jouets : construire une maison de coussins, faire dormir Nounours, rouler la balle, ou autre chose. C'est lui qui décide.",
+        "Restez à côté, sans consigne et sans série de questions. De temps en temps seulement, une phrase courte sur ce qu'il fait : « Nounours se repose. » S'il veut encore courir, restez près de lui dans l'espace dégagé.",
+        "S'il vous invite dans le jeu, jouez à sa façon.",
+        "Ensuite, rangez et passez à la pause boisson et repos (5 min)."
+      ],
+      "expectedChildAction": "L'enfant joue à sa façon, plus calmement ; il peut construire avec les coussins, faire rouler la balle ou faire dormir Nounours.",
+      "dialogue": [
+        {
+          "parentFr": "(S'il empile les coussins) Une maison pour Nounours !",
+          "expectedChild": "Il continue, ou dit « maison ».",
+          "recastFr": "Oui, la maison de Nounours."
+        },
+        {
+          "parentFr": "(S'il couche Nounours) Nounours est fatigué.",
+          "expectedChild": "Il fait « chut » ou continue.",
+          "recastFr": "Il a beaucoup couru. Il se repose."
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-PHY-DEP-02" }]
+    },
+    {
+      "index": 4,
+      "kind": "story",
+      "title": "Histoire : Nounours fait le tour de la table",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause boisson et repos, asseyez-vous près de la table avec l'enfant et Nounours. Racontez lentement (histoire originale Teka) en montrant chaque meuble ; on les montre, on ne les déplace pas.",
+        "« Nounours court, court, court. Il passe à côté de la chaise… Il fait le tour de la table… Stop ! Il voit son bol sur la table. Il a soif ! Il boit un peu d'eau. Après, il marche tout doucement, comme Lili la tortue, jusqu'à son lit. »",
+        "Racontez une deuxième fois en vous arrêtant : « Où est la table ? Et la chaise ? Et le bol ? » L'enfant les montre ou les nomme.",
+        "Rituel de fin (1 min) : « C'est fini. Bravo ! Qu'est-ce que Nounours a fait ? » Acceptez « courir », « stop » ou un geste, puis au revoir Nounours."
+      ],
+      "expectedChildAction": "L'enfant écoute, montre la table, la chaise et le bol quand ils sont nommés, et peut dire « stop » avec Nounours.",
+      "dialogue": [
+        {
+          "parentFr": "Nounours fait le tour de… ? Montre-moi la table.",
+          "expectedChild": "Il montre la table, ou dit « table ».",
+          "recastFr": "La table ! Il fait le tour de la table."
+        },
+        {
+          "parentFr": "Il voit son bol. Où est le bol ?",
+          "expectedChild": "Il montre le bol, ou dit « bol ».",
+          "recastFr": "Le bol est sur la table."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-PS-LNG-VOC-01" },
+        { "tagKind": "focus", "competencyId": "TK-PS-PHY-DEP-02" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: courir = to run, Stop ! = stop, vite = fast, lentement = slowly, autour = around, Partez ! = go!. Run in a cleared room or an enclosed, shaded outdoor space, never near a road. Nothing is timed or measured. Revisits today: the 1–6 rhyme before each start, rolling or throwing the ball, and the words table, chair, bowl."
+  },
+  "practice": "Pendant la semaine, dehors ou dans un espace dégagé, jouez une fois « Cours… stop ! » et dites la comptine de un à six avant de partir. Toujours à son rythme.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-PS-PHY-DEP-01",
+      "minutes": 1,
+      "how": "À la fin du « Slalom de Nounours » : l'enfant fait rouler la balle vers Nounours, ou la lance par en dessous dans le panier tout proche, une ou deux fois."
+    },
+    {
+      "competencyId": "TK-PS-MTH-QTY-09",
+      "minutes": 2,
+      "how": "Dans « Cours et stop ! » : avant chaque départ, l'adulte et l'enfant disent ensemble « un, deux, trois, quatre, cinq, six… partez ! », en séparant bien les nombres."
+    },
+    {
+      "competencyId": "TK-PS-LNG-VOC-01",
+      "minutes": 2,
+      "how": "Dans l'histoire « Nounours fait le tour de la table » : l'enfant montre ou nomme la table, la chaise et le bol quand l'adulte s'arrête."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-PS-PHY-DEP-02",
+      "watchFor": "Dans « Cours et stop ! » et le slalom : s'arrête-t-il au signal « Stop ! », et court-il autour des trois coussins sans les toucher ? Notez seulement ce que vous voyez, sans mesurer la vitesse ; notez à part s'il a compris « stop » et « autour » en français.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Marcher vite au lieu de courir ; un seul coussin à contourner ; l'adulte court à côté de l'enfant et dit « Stop ! » avec un geste de la main.",
+    "harder": "Changer d'allure au signal (« vite ! », « lentement ! », « stop ! ») ; slalom aller et retour autour des trois coussins, toujours à son rythme."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : trois coussins plats ou serviettes pliées, une balle souple, un bol et la voix de l'adulte suffisent.",
+  "safety": [
+    "Course seulement dans une pièce dégagée ou un endroit clos dehors : sol non glissant, aucun coin pointu, aucun objet au sol à part les coussins ; l'adulte reste présent tout le temps (SR-MOVE).",
+    "Dehors : loin de la rue, en tenant la main pour y aller, à l'ombre, avec de l'eau (SR-OUT).",
+    "On ne mesure ni la vitesse ni la distance ; on s'arrête au premier signe de fatigue, de chaleur ou de douleur (SR-FAT).",
+    "Le français d'abord ; « Stop ! » est dit avec un geste de la main pour être bien compris (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : souffle court, joues très rouges, bâillements, refus, chutes, pleurs. Arrêtez la course tout de suite, faites boire, passez à la marche lente ou au repos, puis terminez par le rituel de fin. On laisse tomber d'abord le slalom en courant ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "La vitesse, la distance et l'endurance ne sont pas mesurées. À l'école, on court en salle de motricité ou en cour ; ici, une pièce dégagée ou un endroit clos remplace ces espaces (SR-IND)."
+}

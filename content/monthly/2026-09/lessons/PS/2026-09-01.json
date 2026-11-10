@@ -1,0 +1,227 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-PS-2026-09-01",
+  "academicYear": "2026-2027",
+  "level": "PS",
+  "date": "2026-09-01",
+  "contentOrigin": "canonical",
+  "title": "Bonjour la maison !",
+  "goals": [
+    {
+      "fr": "Montrer la table et la chaise, et apporter le bol, quand on les nomme en français.",
+      "enParentNote": "Pointing to the table or chair, or fetching the bowl, is enough today; saying the word is a bonus, never a demand."
+    },
+    {
+      "fr": "Entendre « Bonjour » et les mots du jour dans un jeu, et les redire seulement s'il en a envie."
+    }
+  ],
+  "childSentence": "Bonjour Nounours ! Voici la table, la chaise et le bol.",
+  "competencyLinks": {
+    "focus": ["TK-PS-LNG-VOC-01"],
+    "review": [],
+    "observe": [],
+    "readinessChecks": []
+  },
+  "entryCheck": "Au tout début, tendez la main et dites avec un geste : « Donne-moi Nounours. » Si l'enfant se tourne vers vous et suit la demande, dans n'importe quelle langue, c'est parti. Sinon, montrez la peluche, souriez et commencez simplement à jouer ensemble.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-PS-LNG-VOC-01",
+      "indicators": [
+        "Montre la table ou la chaise, ou apporte le bol, quand on les nomme en français, sans que l'adulte les montre du doigt.",
+        "Dit « bonjour » ou un mot du jour, même à moitié, ou répond par un geste clair.",
+        "Reprend un mot du jour dans son jeu, avec ou sans « le » ou « la »."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Une peluche ou une poupée de la maison, appelée « Nounours » pendant la séance",
+      "qty": "1",
+      "safety": "Grande peluche sans petite pièce qui se détache (SR-SMALL)."
+    },
+    {
+      "item": "Un grand bol incassable, en plastique ou en bois",
+      "qty": "1",
+      "safety": "Pas de verre ni de vaisselle fragile (SR-SMALL)."
+    },
+    {
+      "item": "Une grande cuillère en bois ou en plastique",
+      "qty": "1",
+      "safety": "Grande taille, sans bord coupant."
+    },
+    {
+      "item": "La table et une chaise de la maison (on les montre, on ne les déplace pas)",
+      "qty": "1 table, 1 chaise",
+      "safety": "L'enfant ne monte ni sur la chaise ni sur la table ; seul Nounours s'y assoit (SR-HEIGHT)."
+    },
+    {
+      "item": "Un coussin pour s'asseoir par terre pendant l'histoire",
+      "qty": "1",
+      "safety": "Posé au sol, loin des coins de meubles."
+    }
+  ],
+  "preparation": {
+    "minutes": 5,
+    "steps": [
+      "Lisez ce guide une fois en entier et dites à voix haute les trois mots du jour : la table, la chaise, le bol.",
+      "Déroulé, à adapter à l'enfant : rituel d'ouverture 2 min → « Les trois mots de la maison » 4 min → jeu libre 10 min → pause mouvement 5 min → « Le jeu du facteur » 3 min → « Le repas de Nounours » 12 min → boisson et repos 5 min → histoire 3 min → rituel de fin 1 min.",
+      "Posez Nounours, le bol et la cuillère sur la table.",
+      "Dégagez un petit coin du sol, sans objet dur ni coin pointu, pour la pause mouvement.",
+      "Mettez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour et comptine", "kind": "ritual", "minutes": 2, "adultGuided": true },
+    { "name": "Jeu libre, au choix de l'enfant (après les trois mots)", "kind": "free_play", "minutes": 10, "adultGuided": false },
+    { "name": "Pause mouvement : on va toucher la porte", "kind": "movement", "minutes": 5, "adultGuided": false },
+    { "name": "Pause boisson et repos (avant l'histoire)", "kind": "rest", "minutes": 5, "adultGuided": false },
+    { "name": "Rituel de fin : c'est fini", "kind": "ritual", "minutes": 1, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "micro_block",
+      "title": "Les trois mots de la maison",
+      "minutes": 4,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (2 min) : faites coucou avec Nounours, dites « Bonjour ! On commence. Aujourd'hui, c'est… » (le jour où vous jouez). Chantez la comptine du mois (texte original Teka) en touchant chaque objet : « Bonjour la porte, bonjour la table, / bonjour la chaise, c'est agréable ! / Bonjour Nounours, bonjour à toi, / on joue ensemble, un, deux, trois ! »",
+        "Touchez la table et dites lentement : « Regarde : la table. » Faites-la toucher à Nounours. Faites de même avec la chaise, puis avec le bol. Un seul mot à la fois, toujours avec « le » ou « la ».",
+        "Demandez : « Montre-moi la table. » Puis la chaise, puis le bol. Si l'enfant hésite, montrez vous-même, puis redemandez. Montrer suffit : il n'a pas besoin de répéter.",
+        "S'il redit un mot, même à moitié ou en anglais, reprenez-le en entier avec joie : « Oui, la chaise ! » Puis laissez-le jouer librement 10 minutes avec ce qu'il veut (jeu libre), avant la pause mouvement."
+      ],
+      "expectedChildAction": "L'enfant regarde, touche ou montre la table, la chaise et le bol quand ils sont nommés ; il peut répondre par un geste, en anglais ou en français.",
+      "dialogue": [
+        {
+          "parentFr": "Regarde : la table. Montre-moi la table.",
+          "expectedChild": "Il touche la table, ou dit « table » (le mot ressemble à l'anglais).",
+          "recastFr": "Oui ! C'est la table. Bravo."
+        },
+        {
+          "parentFr": "Et le bol ? Où est le bol ?",
+          "expectedChild": "Il montre le bol, ou dit « là ! » ou « bowl ».",
+          "recastFr": "Le bol est là, sur la table."
+        },
+        {
+          "parentFr": "Nounours dit bonjour. Tu dis bonjour à Nounours ?",
+          "expectedChild": "Il fait coucou, dit « bonjour » ou « hello », ou reste silencieux.",
+          "recastFr": "Bonjour Nounours ! (Le silence est normal le premier jour : continuez.)"
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-LNG-VOC-01" }]
+    },
+    {
+      "index": 2,
+      "kind": "micro_block",
+      "title": "Donne-moi… : le jeu du facteur",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après le jeu libre et la pause mouvement (toucher la porte), posez le bol, la cuillère et Nounours sur la chaise. Asseyez-vous un peu plus loin, par terre. On apporte seulement ces trois objets ; la table et la chaise restent à leur place.",
+        "Demandez un objet à la fois en tendant les mains : « Donne-moi le bol, s'il te plaît. » Quand l'enfant l'apporte : « Merci ! Le bol. »",
+        "S'il apporte un autre objet, ne dites pas « non » : « Ah, c'est la cuillère ! Merci. Et le bol ? » et regardez le bol.",
+        "Arrêtez après trois ou quatre demandes, même si tout n'est pas réussi : on rejouera les autres jours."
+      ],
+      "expectedChildAction": "L'enfant va chercher l'objet nommé (le bol, la cuillère ou Nounours) et le rapporte, en parlant ou sans parler.",
+      "dialogue": [
+        {
+          "parentFr": "Donne-moi la cuillère, s'il te plaît.",
+          "expectedChild": "Il apporte la cuillère, ou un autre objet.",
+          "recastFr": "Merci ! La cuillère. Tu m'as donné la cuillère."
+        },
+        {
+          "parentFr": "C'est quoi, ça ?",
+          "expectedChild": "Il dit « bol », « bowl », ou ne dit rien.",
+          "recastFr": "C'est le bol. Le bol de Nounours."
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-LNG-VOC-01" }]
+    },
+    {
+      "index": 3,
+      "kind": "play",
+      "title": "Le repas de Nounours",
+      "minutes": 12,
+      "optional": false,
+      "adultGuided": false,
+      "steps": [
+        "Juste après le jeu du facteur : laissez l'enfant jouer librement avec Nounours, le bol et la cuillère, sur la table ou par terre. C'est lui qui décide : faire manger Nounours, le coucher, le promener, ou autre chose.",
+        "Restez à côté, sans consigne et sans série de questions. De temps en temps seulement, une phrase courte en français sur ce qu'il fait : « Nounours mange. » Si un mot du jour vient naturellement (la table, la chaise, le bol), dites-le ; sinon, ne le forcez pas.",
+        "S'il vous invite dans le jeu, jouez à sa façon ; s'il préfère jouer seul, restez simplement présent.",
+        "Ensuite, pause boisson et repos (5 min) avant l'histoire."
+      ],
+      "expectedChildAction": "L'enfant joue à sa façon ; il peut reprendre un mot du jour, faire « miam » ou asseoir Nounours sur la chaise.",
+      "dialogue": [
+        {
+          "parentFr": "(S'il fait manger Nounours) Oh, Nounours mange dans le bol !",
+          "expectedChild": "Il continue son jeu, dit « miam » ou ne dit rien.",
+          "recastFr": "Miam ! Nounours mange."
+        },
+        {
+          "parentFr": "(S'il assoit Nounours sur la chaise) Nounours est sur la chaise.",
+          "expectedChild": "Il continue, ou dit « chaise ».",
+          "recastFr": "Oui, sur la chaise."
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-LNG-VOC-01" }]
+    },
+    {
+      "index": 4,
+      "kind": "story",
+      "title": "Histoire : Nounours dit bonjour à la maison",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause boisson et repos, asseyez-vous sur le coussin avec l'enfant et Nounours. Racontez lentement en faisant bouger Nounours vers chaque objet (histoire originale Teka).",
+        "« Ce matin, Nounours se réveille. Il ouvre les yeux et dit : “Bonjour la maison !” Il voit la porte : “Bonjour la porte !” Il voit la table : “Bonjour la table !” Il voit la chaise. Hop ! Il s'assoit sur la chaise. Il a faim. Où est le bol ? Le bol est sur la table ! Nounours mange avec la cuillère. Miam ! “Merci la maison !” »",
+        "Racontez une deuxième fois en vous arrêtant pour que l'enfant montre la table, la chaise et le bol.",
+        "Rituel de fin (1 min) : « C'est fini. Bravo ! Qu'est-ce que Nounours a dit ? » Acceptez un geste ou un mot, puis faites au revoir avec Nounours."
+      ],
+      "expectedChildAction": "L'enfant écoute, montre les objets de l'histoire et peut dire « bonjour » avec Nounours.",
+      "dialogue": [
+        {
+          "parentFr": "Nounours voit… la table ! Où est la table ?",
+          "expectedChild": "Il montre la table.",
+          "recastFr": "Oui, la table ! Bonjour la table !"
+        },
+        {
+          "parentFr": "C'est fini. Qu'est-ce que Nounours a dit ?",
+          "expectedChild": "Il fait coucou ou dit « bonjour ».",
+          "recastFr": "Il a dit : « Bonjour la maison ! » Au revoir Nounours !"
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-LNG-VOC-01" }]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: la table = the table, la chaise = the chair, le bol = the bowl, la cuillère = the spoon, « Donne-moi… » = give me…, « Montre-moi… » = show me…. Say the French first with a gesture. Use one short English gist only if your child is lost or upset, then say the French again. Silence on a first day is normal."
+  },
+  "practice": "Pendant la semaine, au repas ou en rangeant, redemandez une ou deux fois « Donne-moi le bol » ou « Montre-moi la chaise », sans insister et sans transformer le repas en leçon.",
+  "embeddedRevision": [],
+  "observation": [
+    {
+      "competencyId": "TK-PS-LNG-VOC-01",
+      "watchFor": "Premier repère, le français de départ étant inconnu : l'enfant montre-t-il la table ou la chaise, ou apporte-t-il le bol, nommés en français, sans geste de l'adulte ? Notez à part la compréhension de la consigne et la langue de la réponse. « Pas encore vu » est normal.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Un seul objet à la fois, toujours le même (le bol), avec le geste ; l'enfant peut seulement regarder ou toucher. On garde le jeu libre et l'histoire.",
+    "harder": "Ajoutez la porte et la cuillère (« Montre-moi la porte »), ou cachez le bol derrière le coussin : « Où est le bol ? » On reste avec des objets de la maison, sans longue consigne."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : la séance n'utilise que des objets de la maison, la peluche et la voix de l'adulte.",
+  "safety": [
+    "Objets grands et incassables seulement ; pas de petits objets ni de verre (SR-SMALL).",
+    "L'enfant ne grimpe ni sur la chaise ni sur la table, et ne les déplace pas ; seul Nounours s'y assoit (SR-HEIGHT).",
+    "Pause mouvement dans un espace dégagé, sans coin pointu, avec l'adulte présent du début à la fin (SR-MOVE).",
+    "Le français d'abord ; l'enfant peut répondre dans la langue qu'il veut et n'est jamais corrigé pour cela (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, yeux frottés, refus répétés, agitation, pleurs. Raccourcissez l'activité en cours, passez à la pause mouvement ou chantez la comptine, puis terminez par le rituel de fin. On laisse tomber d'abord le jeu du facteur ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » : on rejouera un autre jour (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "À l'école, ces mots s'apprennent en classe, avec beaucoup plus de temps d'écoute ; ici, Nounours remplace les camarades. Aucun nombre de mots n'est promis (SR-IND)."
+}

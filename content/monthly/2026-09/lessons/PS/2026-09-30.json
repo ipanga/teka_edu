@@ -1,0 +1,238 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-PS-2026-09-30",
+  "academicYear": "2026-2027",
+  "level": "PS",
+  "date": "2026-09-30",
+  "contentOrigin": "canonical",
+  "title": "Le concert de Nounours",
+  "goals": [
+    {
+      "fr": "Attendre son tour dans un jeu de bruits, puis reconnaître le bruit caché que fait un autre joueur.",
+      "enParentNote": "Consolidation day: no new competency is scheduled; familiar ideas come back in a new game, even if some are still new to your child."
+    },
+    {
+      "fr": "Refaire, juste en dessous d'un modèle entier, une file pareille : cuillère, chaussette, cuillère, chaussette.",
+      "enParentNote": "Copy only: the line is never continued beyond the model."
+    }
+  ],
+  "childSentence": "J'attends mon tour… tap, tap, c'est la cuillère ! Pareil !",
+  "competencyLinks": {
+    "focus": [],
+    "review": ["TK-PS-TSP-DUR-01", "TK-PS-LNG-PHE-01", "TK-PS-MTH-MOT-02"],
+    "observe": [],
+    "readinessChecks": []
+  },
+  "entryCheck": "Consolidation : aucune compétence nouvelle n'est programmée ; on reprend des jeux des jours précédents (attendre son tour, écouter des bruits, copier une file). Si l'enfant ne les connaît pas encore, présentez-les simplement : ce n'est pas un retard.",
+  "successIndicators": [],
+  "materials": [
+    {
+      "item": "Un « bâton du tour » : une grande cuillère en bois ou un rouleau de carton vide",
+      "qty": "1",
+      "safety": "Grand objet sans pointe (SR-SMALL)."
+    },
+    {
+      "item": "Pour les bruits : un bol en plastique, une feuille de papier à froisser, une boîte en carton",
+      "qty": "1 + 1 + 1",
+      "safety": "On tape doucement, jamais près des oreilles ; pas de verre (SR-SOUND)."
+    },
+    {
+      "item": "Grandes cuillères en bois ou en plastique (modèle + copie)",
+      "qty": "4 (2 + 2), ou 6 en variante",
+      "safety": "Objets grands, sans bord coupant (SR-SMALL)."
+    },
+    {
+      "item": "Chaussettes propres roulées en boule (modèle + copie)",
+      "qty": "4 (2 + 2), ou 6 en variante",
+      "safety": "Grandes boules souples (SR-SMALL)."
+    },
+    {
+      "item": "Nounours : une peluche ou une poupée de la maison, et un coussin",
+      "qty": "1 + 1",
+      "safety": "Grande peluche sans petite pièce ; coussin posé au sol (SR-SMALL)."
+    }
+  ],
+  "preparation": {
+    "minutes": 5,
+    "steps": [
+      "Lisez le guide une fois, avec la chanson de l'attente et l'histoire à voix haute.",
+      "Déroulé, à adapter : rituel d'ouverture 2 min → « Le tour des bruits » 4 min → jeu libre 10 min → pause mouvement 5 min → « La file pareille » 3 min → « Le concert de Nounours » 12 min → boisson et repos 5 min → histoire 3 min → rituel de fin 1 min.",
+      "Asseyez-vous par terre en rond avec Nounours. Posez les objets à bruits derrière le coussin. Gardez les cuillères et les chaussettes dans un panier, à part.",
+      "Mettez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour et comptine du mois", "kind": "ritual", "minutes": 2, "adultGuided": true },
+    { "name": "Jeu libre, au choix de l'enfant (après « Le tour des bruits »)", "kind": "free_play", "minutes": 10, "adultGuided": false },
+    { "name": "Pause mouvement : marcher sans bruit, puis taper des pieds doucement", "kind": "movement", "minutes": 5, "adultGuided": false },
+    { "name": "Pause boisson et repos (avant l'histoire)", "kind": "rest", "minutes": 5, "adultGuided": false },
+    { "name": "Rituel de fin : c'est fini", "kind": "ritual", "minutes": 1, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "micro_block",
+      "title": "Le tour des bruits",
+      "minutes": 4,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (2 min) : « Bonjour ! On commence. » Chantez la comptine du mois : « Bonjour la porte, bonjour la table, / bonjour la chaise, c'est agréable ! / Bonjour Nounours, bonjour à toi, / on joue ensemble, un, deux, trois ! »",
+        "« Celui qui a le bâton fait un bruit caché derrière le coussin. Les autres attendent et écoutent. » Commencez : vous froissez le papier, caché. « Qu'est-ce que tu entends ? » L'enfant montre l'objet ou fait le geste.",
+        "Le bâton passe à Nounours (vous le faites jouer : il tape doucement sur le bol), puis à l'enfant. Pendant les tours des autres, chantez doucement : « J'attends, j'attends, / je regarde, j'écoute ; / j'attends, j'attends… / c'est à toi, c'est ton tour ! »",
+        "Tours très courts. S'il prend le bâton trop tôt, rendez-le gentiment avec la chanson ; si c'est dur aujourd'hui, donnez-lui le tour plus vite. Ensuite, jeu libre (10 min) puis pause mouvement (5 min)."
+      ],
+      "expectedChildAction": "L'enfant attend un tout petit moment pendant le tour des autres, reconnaît le bruit caché, puis fait son bruit quand c'est son tour.",
+      "dialogue": [
+        {
+          "parentFr": "C'est le tour de Nounours. Écoute… Qu'est-ce que c'est ?",
+          "expectedChild": "Il montre le bol, ou dit « bol » ou « tap tap ».",
+          "recastFr": "Tap, tap : le bol ! Tu as attendu. C'est ton tour !"
+        },
+        {
+          "parentFr": "J'attends, j'attends…",
+          "expectedChild": "Il chante, attend un instant, ou tend la main vers le bâton.",
+          "recastFr": "… c'est à toi ! Voilà le bâton."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-PS-TSP-DUR-01" },
+        { "tagKind": "review", "competencyId": "TK-PS-LNG-PHE-01" }
+      ]
+    },
+    {
+      "index": 2,
+      "kind": "micro_block",
+      "title": "La file pareille",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement, par terre : posez d'abord le modèle en entier, de gauche à droite, en nommant chaque objet : « une cuillère, une chaussette, une cuillère, une chaussette ». Le modèle reste visible jusqu'à la fin.",
+        "Donnez à l'enfant exactement les objets de la copie : deux cuillères et deux chaussettes. « Tu fais pareil, juste en dessous ? » Il pose un objet à la fois, en face de celui du modèle.",
+        "Aidez avec des mots et en montrant le modèle, pas avec vos mains. Comparez : « C'est pareil ! » On s'arrête au bout du modèle : on ne continue jamais la file. Si c'est facile, un nouveau modèle entier de six objets, avec six objets pour la copie."
+      ],
+      "expectedChildAction": "L'enfant pose, juste en dessous du modèle entier, une file cuillère–chaussette pareille, objet par objet, avec les objets donnés.",
+      "dialogue": [
+        {
+          "parentFr": "Regarde le modèle : ici, une cuillère. Et en dessous ?",
+          "expectedChild": "Il pose une cuillère, ou une chaussette.",
+          "recastFr": "Une cuillère, pareil ! (Ou : Regarde le modèle : c'est une cuillère.)"
+        },
+        {
+          "parentFr": "C'est pareil ?",
+          "expectedChild": "Il compare, change un objet, ou dit « pareil ».",
+          "recastFr": "C'est pareil ! Cuillère, chaussette, cuillère, chaussette."
+        }
+      ],
+      "competencies": [{ "tagKind": "review", "competencyId": "TK-PS-MTH-MOT-02" }]
+    },
+    {
+      "index": 3,
+      "kind": "play",
+      "title": "Le concert de Nounours",
+      "minutes": 12,
+      "optional": false,
+      "adultGuided": false,
+      "steps": [
+        "Juste après la file : laissez l'enfant jouer librement avec les objets à bruits, Nounours, les cuillères et les chaussettes : faire un concert, aligner, faire écouter Nounours, ou autre chose. C'est lui qui décide.",
+        "Restez à côté, sans consigne et sans série de questions. De temps en temps seulement, nommez un bruit qu'il fait : « Scrr, le papier ! » ou dites une phrase courte : « Nounours écoute. »",
+        "S'il aligne des objets à sa façon, laissez-le : on ne lui demande pas de continuer une file. S'il vous donne le bâton, jouez votre tour et rendez-le vite.",
+        "Ensuite, rangez et passez à la pause boisson et repos (5 min)."
+      ],
+      "expectedChildAction": "L'enfant fait des bruits, aligne ou joue avec Nounours à sa façon, et peut passer le bâton du tour.",
+      "dialogue": [
+        {
+          "parentFr": "(S'il tape doucement sur la boîte) Boum, boum, doucement !",
+          "expectedChild": "Il continue, ou tape plus doucement.",
+          "recastFr": "Un concert tout doux pour Nounours."
+        },
+        {
+          "parentFr": "(S'il vous donne le bâton) Merci ! C'est mon tour ?",
+          "expectedChild": "Il attend, ou reprend le bâton en riant.",
+          "recastFr": "Mon tour, puis ton tour !"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-PS-LNG-PHE-01" },
+        { "tagKind": "review", "competencyId": "TK-PS-TSP-DUR-01" }
+      ]
+    },
+    {
+      "index": 4,
+      "kind": "story",
+      "title": "Histoire : Lili et le bruit mystère",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause boisson et repos, asseyez-vous sur le coussin avec l'enfant et Nounours. Racontez lentement (histoire originale Teka) en faisant chaque bruit doucement, caché derrière votre dos.",
+        "« Lili la tortue entend un bruit : scrr, scrr. Qu'est-ce que c'est ? C'est Nounours qui froisse du papier ! Lili veut faire un bruit aussi. Nounours dit : “Attends ton tour, Lili.” Lili attend : “J'attends, j'attends…” Puis c'est son tour : tap, tap sur le bol ! “Bravo, Lili !” »",
+        "Racontez une deuxième fois : faites le bruit et attendez que l'enfant dise ou montre ce que c'est ; chantez « J'attends, j'attends » ensemble.",
+        "Rituel de fin (1 min) : « C'est fini. Bravo ! Qui a attendu son tour ? » Acceptez « Lili » ou un geste, puis au revoir Nounours."
+      ],
+      "expectedChildAction": "L'enfant écoute, reconnaît les bruits de l'histoire, et chante la chanson de l'attente avec l'adulte.",
+      "dialogue": [
+        {
+          "parentFr": "Scrr, scrr… Qu'est-ce que c'est ?",
+          "expectedChild": "Il montre le papier, ou dit « papier ».",
+          "recastFr": "C'est le papier ! Nounours froisse le papier."
+        },
+        {
+          "parentFr": "Lili veut jouer. Nounours dit… ?",
+          "expectedChild": "Il dit « attends » ou fait le geste d'attendre.",
+          "recastFr": "« Attends ton tour, Lili. »"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-PS-LNG-PHE-01" },
+        { "tagKind": "review", "competencyId": "TK-PS-TSP-DUR-01" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: consolidation day, so no new competency is scheduled; some games may still be new to your child, which is fine. attendre = to wait, C'est ton tour = it's your turn, Qu'est-ce que tu entends ? = what do you hear?, pareil = the same, le modèle = the model. Waits last seconds, never a punishment. Copy the line only; never extend it."
+  },
+  "practice": "Pendant la semaine, au rangement, posez une petite file modèle cuillère–chaussette et laissez l'enfant la copier juste en dessous ; à table, jouez une fois « J'attends, j'attends… c'est à toi ! ».",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-PS-TSP-DUR-01",
+      "minutes": 2,
+      "how": "Dans « Le tour des bruits » : l'enfant attend un tout petit moment pendant le tour de l'adulte et de Nounours, avec la chanson « J'attends, j'attends… » et le bâton du tour qui passe."
+    },
+    {
+      "competencyId": "TK-PS-LNG-PHE-01",
+      "minutes": 2,
+      "how": "Dans « Le tour des bruits » : l'enfant reconnaît le bruit fait derrière le coussin (papier froissé, cuillère sur le bol) et montre l'objet qui l'a fait."
+    },
+    {
+      "competencyId": "TK-PS-MTH-MOT-02",
+      "minutes": 3,
+      "how": "Dans « La file pareille » : l'enfant copie juste en dessous du modèle entier, objet par objet, une file cuillère–chaussette de quatre objets (six en variante), avec les objets donnés, sans la prolonger."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-PS-LNG-PHE-01",
+      "watchFor": "Dans « Le tour des bruits » : reconnaît-il à l'oreille le bruit caché (papier, bol, boîte) et montre-t-il l'objet ? Notez à part sa réponse (geste, bruit, mot anglais ou français) et s'il a compris « Qu'est-ce que tu entends ? ». Observer n'est pas valider.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Deux joueurs et des tours très courts ; deux bruits seulement, faits devant l'enfant ; une file modèle de deux objets avec deux objets pour la copie.",
+    "harder": "Trois bruits cachés ; l'enfant passe lui-même le bâton en disant « C'est à toi ! » ; un nouveau modèle entier de six objets, copié juste en dessous ; ou deux gestes (taper des mains, taper sur les genoux) montrés en entier et refaits une fois."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : une grande cuillère pour le bâton, des objets à bruits de la maison, des cuillères et des chaussettes roulées suffisent.",
+  "safety": [
+    "Bruits faits doucement, jamais près des oreilles ; pas de verre ni de métal tapé fort (SR-SOUND).",
+    "Objets grands seulement pour les bruits et la file (SR-SMALL).",
+    "Attendre reste gentil : jamais de punition ni de course ; on raccourcit l'attente si c'est trop dur.",
+    "Pause mouvement sur un sol dégagé, sans coin pointu, l'adulte présent (SR-MOVE).",
+    "Le français d'abord ; un geste, un bruit ou un mot anglais sont accueillis (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, yeux frottés, refus répétés, agitation, pleurs, colère à l'attente. Raccourcissez les tours, chantez doucement, puis terminez par le rituel de fin. On laisse tomber d'abord la file à six objets ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Consolidation : aucune compétence nouvelle n'est programmée, rien n'est validé automatiquement et certains jeux peuvent être nouveaux pour l'enfant. Continuer une file au-delà du modèle viendra après quatre ans. À l'école, on attend son tour en groupe (SR-IND)."
+}

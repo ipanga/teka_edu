@@ -1,0 +1,238 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-GS-2026-09-24",
+  "academicYear": "2026-2027",
+  "level": "GS",
+  "date": "2026-09-24",
+  "contentOrigin": "canonical",
+  "title": "L'orchestre des voix et le concert de Pilou",
+  "goals": [
+    {
+      "fr": "Inventer avec sa voix : imiter un instrument (trompette, tambour, flûte) et trouver un bruitage pour un moment d'histoire.",
+      "enParentNote": "Vocal inventiveness is never judged for accuracy. Gentle volume, never shouting near ears."
+    },
+    {
+      "fr": "Dire ce que ressent un personnage et à quoi on l'entend dans la voix.",
+      "enParentNote": "Story characters' feelings only, never your child's."
+    }
+  ],
+  "childSentence": "Ma voix fait la trompette : ta-ta-taaa ! Et la porte grince : iiiiii…",
+  "competencyLinks": {
+    "focus": ["TK-GS-ART-VOX-01"],
+    "review": ["TK-GS-EVR-CRP-01", "TK-GSB-TSP-DUR-01", "TK-GSB-VIV-COR-01"],
+    "observe": ["TK-GS-LNG-VOC-01"],
+    "readinessChecks": [
+      {
+        "competencyId": "TK-GSB-TSP-DUR-01",
+        "ifNotYetSeen": "Aujourd'hui, dans « Le jeu du sablier », gardez une seule tâche et deux essais (doucement, puis vite) avec le même sablier, ou la comptine de l'orchestre chantée en entier au même rythme ; l'enfant dit seulement si ça a duré pareil. Le travail du 25 septembre partira de là."
+      },
+      {
+        "competencyId": "TK-GSB-VIV-COR-01",
+        "ifNotYetSeen": "Aujourd'hui, dans « Jacques a dit… », l'adulte nomme et touche chaque partie sur lui-même ou sur une peluche (la tête, les bras, les mains, les jambes, les pieds) ; l'enfant montre la même. Le travail du 25 septembre sur les articulations partira de là."
+      }
+    ]
+  },
+  "entryCheck": "Les jeux des 9, 17 et 23 septembre (les voix des animaux, la voix qui monte, chanter joyeux ou triste) aident ; s'ils n'ont pas eu lieu, ce n'est pas un retard. On ne suppose pas que l'enfant connaît déjà en français les mots du corps ou des instruments.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-GS-ART-VOX-01",
+      "indicators": [
+        "Imite un instrument avec sa voix (trompette, tambour, flûte).",
+        "Invente un bruitage pour un moment de l'histoire (la porte qui grince, la pluie, le vent).",
+        "Change sa voix exprès : aiguë ou grave, forte ou douce."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Un sablier de cuisine, si vous en avez ; sinon, la comptine de l'orchestre chantée en entier, au même rythme",
+      "qty": "1",
+      "safety": "Si le sablier est fragile, c'est l'adulte qui le tient et le retourne ; aucun minuteur de téléphone n'est nécessaire."
+    },
+    {
+      "item": "Cinq cubes, bouchons ou cuillères, à empiler ou à aligner",
+      "qty": "5",
+      "safety": "Petits objets sous surveillance, comptés et rangés à la fin (SR-SMALL)."
+    },
+    {
+      "item": "Quatre petits dessins de l'adulte : une trompette, un tambour, une flûte, une porte",
+      "qty": "4",
+      "safety": "Dessins seulement."
+    },
+    {
+      "item": "Le cartable ou un sac, avec une trousse, un crayon, une gomme et un cahier",
+      "qty": "1 + 4",
+      "safety": "Petits objets sous surveillance, hors de portée d'un enfant plus jeune (SR-SMALL)."
+    },
+    {
+      "item": "Une peluche ou une poupée, pour montrer les parties du corps ; et Pilou (chaussette ou peluche)",
+      "qty": "1 + 1",
+      "safety": "Sans petite pièce qui se détache."
+    }
+  ],
+  "preparation": {
+    "minutes": 7,
+    "steps": [
+      "Lisez le guide une fois, avec la comptine et l'histoire à voix haute.",
+      "Déroulé : rituel 3 min → « L'orchestre des voix » 10 min → pause mouvement 4 min → « Le jeu du sablier » 9 min → eau et rangement 4 min → « Jacques a dit… et le corps qui sonne » 9 min → histoire et rituel de fin 6 min. On peut raccourcir à tout moment.",
+      "Dessinez vite une trompette, un tambour, une flûte et une porte sur quatre petits papiers. Préparez le cartable avec la trousse, un crayon, une gomme et un cahier.",
+      "Sans sablier, la comptine de l'orchestre (premier bloc) sert de repère : chantez-la en entier, toujours au même rythme. Mettez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour, la date et la comptine de l'orchestre", "kind": "ritual", "minutes": 3, "adultGuided": true },
+    { "name": "Pause mouvement entre l'orchestre et le sablier : la marche de l'orchestre", "kind": "movement", "minutes": 4, "adultGuided": false },
+    { "name": "Eau et rangement entre le sablier et le corps qui sonne", "kind": "transition", "minutes": 4, "adultGuided": false },
+    { "name": "Histoire et rituel de fin", "kind": "ritual", "minutes": 6, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "block",
+      "title": "L'orchestre des voix",
+      "minutes": 10,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (3 min) : « Bonjour ! Aujourd'hui, nous sommes… » (la date du jour où vous jouez). « D'abord l'orchestre des voix, ensuite le sablier, après le corps qui sonne. » Comptine originale Teka : « La trompette fait ta-ta-ta, / le tambour fait boum-boum-boum, / la flûte fait tu-tu-tu, / et ma voix fait… tout ça ! »",
+        "Montrez les dessins : « Comment fait la trompette ? » Faites-la avec la voix, la main en entonnoir : « Ta-ta-taaa ! » L'enfant imite, puis invente sa trompette à lui. Même chose avec le tambour et la flûte.",
+        "Le concert de Pilou (histoire originale Teka, à bruiter) : « Ce soir, Pilou rentre de l'école avec son cartable. La porte grince : iiiii… La pluie tombe sur le toit : plic, ploc. Pilou ouvre sa trousse : zzzip ! Ses crayons tapent sur la table comme un tambour. » L'enfant invente un bruitage pour chaque moment.",
+        "« Mais Pilou est triste : il a perdu sa gomme. La trompette joue tout doucement, toute triste… Puis il la retrouve dans son cahier : la trompette joue fort et joyeuse ! » « Comment on sait que Pilou est triste, puis content ? »",
+        "L'enfant raconte le concert à sa façon, avec les objets du cartable. Écoutez quels mots de la rentrée et de la maison il emploie.",
+        "Ensuite, pause mouvement (4 min) : la marche de l'orchestre, au sol, chacun avec son instrument imaginaire."
+      ],
+      "expectedChildAction": "L'enfant imite des instruments avec sa voix, invente des bruitages pour l'histoire, dit comment se sent Pilou et à quoi on l'entend, et raconte avec des mots de la rentrée.",
+      "dialogue": [
+        {
+          "parentFr": "La porte grince. Ta voix fait comment ?",
+          "expectedChild": "« Iiiiii… », ou il invente un autre son.",
+          "recastFr": "Quelle bonne idée de bruitage pour la porte ! On le refait ensemble ?"
+        },
+        {
+          "parentFr": "Pilou a perdu sa gomme. Comment il se sent ? Comment on le sait ?",
+          "expectedChild": "« Triste… la trompette, doucement. »",
+          "recastFr": "Il est triste : la trompette joue doucement, lentement."
+        },
+        {
+          "parentFr": "Raconte-moi le concert.",
+          "expectedChild": "« La trousse zip… les crayons boum… »",
+          "recastFr": "La trousse fait zip, les crayons tapent sur la table, et la gomme est dans le cahier !"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-GS-ART-VOX-01" },
+        { "tagKind": "review", "competencyId": "TK-GS-EVR-CRP-01" },
+        { "tagKind": "observe", "competencyId": "TK-GS-LNG-VOC-01" }
+      ]
+    },
+    {
+      "index": 2,
+      "kind": "block",
+      "title": "Le jeu du sablier",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement, repère de départ : l'adulte retourne le sablier (ou chante la comptine de l'orchestre en entier). « Tant que ça dure, on empile ou on aligne les cubes, tout doucement. » Puis on recommence vite, avec le même sablier ou la même comptine, au même rythme. « Ça a duré plus longtemps, ou pareil ? » (Pas encore vu : voir le repère.)",
+        "Aidez à conclure : « Le sablier (ou la comptine, chantée au même rythme) dure toujours le même temps, qu'on aille vite ou doucement. »",
+        "Le tambour : tant que le sable coule (ou tant que vous chantez la comptine, au même rythme), l'enfant joue du tambour avec sa voix, fort puis doux ; quand ça s'arrête, silence. Inversez seulement s'il peut donner le repère (chanter la comptine, ou vous dire de retourner le sablier).",
+        "Pas de course ni de pression : le sablier est un jeu, pas une épreuve.",
+        "Ensuite, eau et rangement (4 min)."
+      ],
+      "expectedChildAction": "L'enfant fait la même tâche doucement puis vite pendant le sablier ou la comptine, dit que ça dure le même temps, et joue du tambour avec sa voix jusqu'à la fin du repère.",
+      "dialogue": [
+        {
+          "parentFr": "Ça a duré plus longtemps quand tu allais doucement ?",
+          "expectedChild": "« Oui ! », « non, pareil », ou il hésite.",
+          "recastFr": "Le sablier, ou la comptine au même rythme, dure toujours le même temps, doucement ou vite."
+        },
+        {
+          "parentFr": "Tant que ça dure, ton tambour joue !",
+          "expectedChild": "« Boum, boum, boum… », puis silence.",
+          "recastFr": "Boum, boum… c'est fini : silence !"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-GSB-TSP-DUR-01" },
+        { "tagKind": "focus", "competencyId": "TK-GS-ART-VOX-01" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "block",
+      "title": "Jacques a dit… et le corps qui sonne",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après l'eau et le rangement, proposez d'abord : « Tu montres sur toi, ou sur la peluche ? » L'enfant choisit ; personne ne le touche. Repère de départ : « Jacques a dit : touche la tête ! » Puis les bras, les mains, les jambes, les pieds, le cou, le ventre, le dos. Il touche et, s'il veut, nomme. (Pas encore vu : voir le repère.)",
+        "Le corps qui sonne : chaque partie a son bruit de voix. La tête fait « ding », les mains « clap », les pieds « boum », le ventre « mmm ». L'enfant invente le bruit d'une partie, et vous le refaites.",
+        "On ne parle que des grandes parties du corps, avec des mots simples ; l'enfant peut changer d'avis et passer à la peluche à tout moment.",
+        "Juste après, histoire et rituel de fin (6 min) : redites la fin du concert de Pilou avec tous les bruitages, puis l'enfant raconte le concert à quelqu'un de la maison et joue son instrument préféré avec sa voix."
+      ],
+      "expectedChildAction": "L'enfant touche et nomme les grandes parties du corps, sur lui ou sur la peluche, et invente un bruitage de voix pour une partie du corps.",
+      "dialogue": [
+        {
+          "parentFr": "Jacques a dit : touche les jambes !",
+          "expectedChild": "Il touche les jambes, ou les pieds (sur lui ou sur la peluche).",
+          "recastFr": "S'il touche les jambes : « Les jambes, oui ! » S'il touche les pieds : « Ça, ce sont les pieds ; les jambes, c'est ici. » (Montrez sur vous.)"
+        },
+        {
+          "parentFr": "Les pieds font quel bruit, avec ta voix ?",
+          "expectedChild": "« Boum ! », ou un autre bruit.",
+          "recastFr": "Boum, boum ! Des pieds-tambours !"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-GSB-VIV-COR-01" },
+        { "tagKind": "focus", "competencyId": "TK-GS-ART-VOX-01" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: la trompette / le tambour / la flûte = trumpet / drum / flute, grincer = to creak, un bruitage = a sound effect, aigu / grave / fort / doux = high / low / loud / soft, le sablier = the sand timer, « dure le même temps » = lasts the same time. Sound effects are never judged; keep the volume gentle. Feelings are the story character's only."
+  },
+  "practice": "Pendant la semaine, inventez ensemble un bruitage pendant une histoire du soir (le vent, une porte, la pluie). Chantez une chanson courte pendant le rangement : « On a fini avant la fin de la chanson ? »",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-GS-EVR-CRP-01",
+      "minutes": 2,
+      "how": "Dans « L'orchestre des voix » : l'enfant dit comment se sent Pilou (triste, puis content) et à quoi on l'entend dans la musique de la voix."
+    },
+    {
+      "competencyId": "TK-GSB-TSP-DUR-01",
+      "minutes": 2,
+      "how": "Repère de départ au début de « Le jeu du sablier » : l'enfant dit que le sablier (ou la chanson) dure le même temps, qu'on aille vite ou doucement."
+    },
+    {
+      "competencyId": "TK-GSB-VIV-COR-01",
+      "minutes": 2,
+      "how": "Repère de départ au début de « Jacques a dit… » : l'enfant touche et nomme en français les grandes parties du corps, sur lui ou sur une peluche."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-GS-LNG-VOC-01",
+      "watchFor": "Quand l'enfant raconte le concert de Pilou : quels mots de la rentrée (cartable, trousse, crayon, gomme, cahier) et de la maison (porte, toit) emploie-t-il ? Notez à part ce qu'il comprend et ce qu'il dit, et la langue. On observe des mots réemployés, pas une liste récitée.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Deux instruments (trompette, tambour) ; l'adulte fait le bruitage et l'enfant le refait ; la comptine de l'orchestre au lieu du sablier, avec une seule tâche ; quatre parties du corps (tête, mains, jambes, pieds).",
+    "harder": "L'enfant invente un nouvel instrument et sa voix ; il bruite seul toute l'histoire ; il compare deux durées (une chanson courte, une longue) ; il nomme aussi le cou, le dos et les épaules."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : l'adulte dessine les instruments à la main ; la comptine de l'orchestre, chantée en entier au même rythme, remplace le sablier ; le cartable et la trousse de la maison, des cubes ou des bouchons, et une peluche suffisent.",
+  "safety": [
+    "Voix et bruitages à volume modéré ; jamais de cri près des oreilles (SR-SOUND).",
+    "Vie affective (SR-EVAR) : on parle des émotions de Pilou seulement, jamais de celles de l'enfant. S'il dit quelque chose d'inquiétant, écoutez calmement, sans promettre le secret, et demandez l'aide d'un professionnel local approprié.",
+    "Parties du corps : les grandes parties seulement, avec des mots simples ; l'enfant peut montrer sur une peluche plutôt que sur lui (SR-EVAR).",
+    "Le sablier est un jeu, jamais une pression ni une course contre l'enfant.",
+    "Petits objets de la trousse et bouchons sous surveillance, comptés et rangés à la fin (SR-SMALL).",
+    "Le français d'abord ; l'enfant peut répondre en anglais ou en mélangeant, et l'adulte redit en français sans corriger (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, regard qui se perd, refus répétés, agitation, voix fatiguée. Raccourcissez le bloc en cours, chantez tout doucement la comptine de l'orchestre, puis passez à l'histoire et au rituel de fin. On laisse tomber d'abord le jeu inversé du sablier, puis le corps qui sonne ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "À l'école, on chante en groupe et on imite de vrais instruments ; ici, la voix et la famille suffisent. L'inventivité vocale n'est pas notée sur la justesse. Les mots observés aujourd'hui sont un repère, pas une liste à savoir (SR-IND)."
+}

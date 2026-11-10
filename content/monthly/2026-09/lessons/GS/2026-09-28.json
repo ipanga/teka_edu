@@ -1,0 +1,220 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-GS-2026-09-28",
+  "academicYear": "2026-2027",
+  "level": "GS",
+  "date": "2026-09-28",
+  "contentOrigin": "canonical",
+  "title": "Les règles du parcours et la boîte de Pilou",
+  "goals": [
+    {
+      "fr": "Dire pourquoi on suit une règle de sécurité pendant un jeu qui bouge : attendre le signal, garder de la place, rester au sol.",
+      "enParentNote": "A starting point: one reason in your child's own words is enough (« pour ne pas se faire mal »)."
+    },
+    {
+      "fr": "Dire le nombre qui vient quand on ajoute un objet, et celui d'avant quand on en enlève un, jusqu'à dix.",
+      "enParentNote": "No new objective today: we revisit, and this is the day's observation."
+    }
+  ],
+  "childSentence": "J'attends le signal pour ne pas me faire mal ! Sept bouchons, un de plus : huit.",
+  "competencyLinks": {
+    "focus": [],
+    "review": ["TK-GS-PHY-DEP-02", "TK-GSB-PHY-EQU-02", "TK-GS-LNG-PHM-01"],
+    "observe": ["TK-GS-MTH-QTY-02"],
+    "readinessChecks": [
+      {
+        "competencyId": "TK-GSB-PHY-EQU-02",
+        "ifNotYetSeen": "Aujourd'hui, dans « Les règles du parcours », l'adulte dit lui-même la raison de chaque règle (« On attend : comme ça, personne ne se cogne ») ; l'enfant montre la règle ou redit « pour ne pas se faire mal ». Le travail du 29 septembre partira de là ; rien n'est noté comme acquis."
+      }
+    ]
+  },
+  "entryCheck": "Les jeux des 7, 16 et 17 septembre (la boîte magique, la course tout droit, courir en chanson) aident ; s'ils n'ont pas eu lieu, ce n'est pas un retard : commencez par les versions faciles. Pas de nouvel objectif aujourd'hui : on revoit, et on observe « un de plus, un de moins ».",
+  "successIndicators": [],
+  "materials": [
+    {
+      "item": "Un espace pour courir en rond : le tour d'une pièce dégagée, un couloir, ou une cour sûre et close",
+      "qty": "1",
+      "safety": "Sans coin pointu ni objet au sol ; l'adulte présent ; de l'eau à portée (SR-MOVE, SR-OUT)."
+    },
+    {
+      "item": "Deux repères posés au sol : un coussin (on attend debout à côté) et un trait de ruban de peintre (le départ)",
+      "qty": "1 + 1",
+      "safety": "Sol sec qui ne glisse pas ; on attend et on part à côté du coussin, jamais debout dessus (SR-HEIGHT, SR-MOVE)."
+    },
+    {
+      "item": "Une boîte opaque avec couvercle, et dix bouchons de bouteille ou pinces à linge",
+      "qty": "1 + 10",
+      "safety": "Petits objets : sous surveillance, hors de portée d'un enfant plus jeune, comptés et rangés à la fin (SR-SMALL)."
+    },
+    {
+      "item": "Pilou le hérisson : une chaussette enfilée sur la main de l'adulte, ou une peluche",
+      "qty": "1",
+      "safety": "Chaussette propre, sans petite décoration collée."
+    },
+    {
+      "item": "Une gourde ou un gobelet d'eau",
+      "qty": "1",
+      "safety": "Gobelet incassable."
+    }
+  ],
+  "preparation": {
+    "minutes": 6,
+    "steps": [
+      "Lisez le guide une fois, avec la comptine et l'histoire à voix haute.",
+      "Déroulé : rituel 3 min → « Les règles du parcours » 10 min → pause calme 4 min → « La boîte de Pilou » 9 min → eau et rangement 4 min → « Le robot des mots de la maison » 9 min → histoire et rituel de fin 6 min. On peut raccourcir à tout moment.",
+      "Dégagez le tour d'une pièce ou un endroit sûr et clos, sol sec ; collez un trait de ruban pour le départ et posez un coussin à côté duquel on attend. Préparez la boîte, les dix bouchons et l'eau.",
+      "Mettez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour, la date et la comptine du signal", "kind": "ritual", "minutes": 3, "adultGuided": true },
+    { "name": "Pause calme après la course : respirer et boire de l'eau", "kind": "rest", "minutes": 4, "adultGuided": false },
+    { "name": "Eau et rangement entre la boîte et le robot", "kind": "transition", "minutes": 4, "adultGuided": false },
+    { "name": "Histoire et rituel de fin", "kind": "ritual", "minutes": 6, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "block",
+      "title": "Les règles du parcours",
+      "minutes": 10,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (3 min) : « Bonjour ! Aujourd'hui, nous sommes… » (la date du jour où vous jouez). « D'abord les règles et la course, ensuite la boîte de Pilou, après le robot. » Comptine originale Teka : « J'attends, j'attends le signal, / pour ne pas me faire de mal, / je cours, je cours, de la place pour toi, / un, deux, trois… c'est parti, on y va ! »",
+        "Repère de départ : Pilou demande : « Pourquoi on attend le signal avant de courir ? » « Pourquoi on ne court pas tout près des meubles ? » L'enfant donne une raison avec ses mots. (Pas encore vu : voir le repère.)",
+        "Dites les trois règles, avec leur raison : on attend « Partez ! » (pour ne pas se cogner) ; on garde de la place autour de soi (pour ne pas se pousser) ; on s'arrête si on a mal (pour prendre soin de soi).",
+        "Rappel de la course (2 min) : debout à côté du coussin, l'enfant attend le signal ; puis, s'il veut, il essaie de trottiner doucement en rond le temps de la comptine. Il peut marcher ou s'arrêter quand il veut, surtout s'il est essoufflé.",
+        "Pilou fait exprès une erreur : il part avant le signal. « Qu'est-ce que Pilou a oublié ? Pourquoi c'est important ? » L'enfant explique.",
+        "Ensuite, pause calme (4 min) : s'asseoir, respirer, boire de l'eau."
+      ],
+      "expectedChildAction": "L'enfant donne une raison à une règle de sécurité, attend le signal à côté du coussin, trottine doucement s'il le veut (il peut toujours s'arrêter), et repère l'erreur de Pilou.",
+      "dialogue": [
+        {
+          "parentFr": "Pourquoi on attend le signal ?",
+          "expectedChild": "« Pour pas tomber », « so we don't bump ».",
+          "recastFr": "Pour ne pas se faire mal, et pour ne pas se cogner."
+        },
+        {
+          "parentFr": "Pilou est parti avant « Partez ! ». Qu'est-ce qu'il a oublié ?",
+          "expectedChild": "« Le signal ! », ou il montre le coussin.",
+          "recastFr": "Il a oublié d'attendre le signal. On attend, pour la sécurité de tous."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-GSB-PHY-EQU-02" },
+        { "tagKind": "review", "competencyId": "TK-GS-PHY-DEP-02" }
+      ]
+    },
+    {
+      "index": 2,
+      "kind": "block",
+      "title": "La boîte de Pilou : un de plus, un de moins",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause calme : devant l'enfant, mettez cinq bouchons dans la boîte en comptant ensemble, puis fermez. Pilou ajoute un bouchon : « Un de plus. Combien maintenant ? » L'enfant répond, puis on ouvre et on vérifie.",
+        "Continuez jusqu'à dix, un bouchon à la fois, sans ouvrir chaque fois s'il a l'air sûr.",
+        "Puis Pilou en enlève un : « Un de moins. Combien il en reste ? » Allez de dix vers cinq. Si « un de moins » est difficile, revenez à « un de plus » : c'est très bien.",
+        "Observez sans aider tout de suite : dit-il le nombre suivant ou précédent directement, ou recompte-t-il depuis un ? Notez-le après la séance.",
+        "Ensuite, eau et rangement (4 min) : on compte les bouchons en les rangeant."
+      ],
+      "expectedChildAction": "L'enfant dit le nombre suivant quand Pilou ajoute un bouchon, et le nombre d'avant quand il en enlève un, jusqu'à dix.",
+      "dialogue": [
+        {
+          "parentFr": "Il y en a sept. Pilou en ajoute un. Combien maintenant ?",
+          "expectedChild": "« Huit ! », ou il compte sur ses doigts.",
+          "recastFr": "Sept et un de plus : huit."
+        },
+        {
+          "parentFr": "Il y en a dix. Pilou en enlève un. Combien il en reste ?",
+          "expectedChild": "« Neuf ! », ou « onze ? ».",
+          "recastFr": "Dix, un de moins : neuf. On vérifie ensemble ?"
+        }
+      ],
+      "competencies": [{ "tagKind": "observe", "competencyId": "TK-GS-MTH-QTY-02" }]
+    },
+    {
+      "index": 3,
+      "kind": "block",
+      "title": "Le robot des mots de la maison",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après l'eau et le rangement, le robot coupe les mots de la maison en morceaux : « ri-deau », « ta-pis », « cou-loir », « la-va-bo ». L'enfant tape une fois dans ses mains pour chaque morceau dit.",
+        "Le robot enlève la dernière syllabe : « la-va-bo » sans « bo », ça fait « la-va » ! Puis la première : « cou-loir » sans « cou », ça fait « loir ».",
+        "Le robot mélange : « ta » de tapis et « deau » de rideau : « ta-deau » ! L'enfant invente un mot rigolo et vous fait deviner d'où viennent les morceaux.",
+        "Juste après, histoire et rituel de fin (6 min) : racontez l'histoire originale Teka « La course du quartier » (étape suivante), puis l'enfant explique à quelqu'un de la maison une règle de sécurité et pourquoi on la suit.",
+        "« Dans le quartier de Pilou, c'est la grande course des animaux. Le lapin veut partir tout de suite. “Attends le signal !” dit la tortue. “Pourquoi ?” “Pour ne pas bousculer les petits !” Le lapin attend. “Partez !” Chacun court à son rythme. Pilou court longtemps sans s'arrêter, puis boit de l'eau. À l'arrivée, personne n'est tombé, et tout le monde est content. »"
+      ],
+      "expectedChildAction": "L'enfant enlève une syllabe au début ou à la fin d'un mot de la maison, fusionne deux morceaux en un mot inventé, puis écoute l'histoire et explique une règle.",
+      "dialogue": [
+        {
+          "parentFr": "« La-va-bo » sans « bo », ça fait ?",
+          "expectedChild": "« La-va ! »",
+          "recastFr": "La-va ! Le robot a enlevé le dernier morceau."
+        },
+        {
+          "parentFr": "« Ta » de tapis et « deau » de rideau, ça fait ?",
+          "expectedChild": "« Ta-deau ! »",
+          "recastFr": "Ta-deau ! Un mot inventé avec deux morceaux."
+        },
+        {
+          "parentFr": "Dans l'histoire, pourquoi le lapin doit attendre ?",
+          "expectedChild": "« Pour pas bousculer. »",
+          "recastFr": "Pour ne pas bousculer les petits : c'est une règle de sécurité."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-GS-LNG-PHM-01" },
+        { "tagKind": "review", "competencyId": "TK-GSB-PHY-EQU-02" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: une règle de sécurité = a safety rule, « pour ne pas se faire mal » = so as not to get hurt, attendre le signal = to wait for the signal, « un de plus / un de moins » = one more / one less, « il en reste » = there are … left. No new objective today: we revisit, and we observe one more / one less. Syllables stay oral, with clearly spoken pieces (ri-deau, ta-pis, la-va-bo)."
+  },
+  "practice": "Pendant la semaine, avant un jeu qui bouge, demandez : « Quelle est la règle ? Pourquoi ? » Cachez quelques cuillères dans un sac, ajoutez-en ou enlevez-en une : « Combien maintenant ? »",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-GS-PHY-DEP-02",
+      "minutes": 2,
+      "how": "Dans « Les règles du parcours » : après le signal, l'enfant essaie, s'il veut, de trottiner doucement le temps de la comptine ; il peut toujours marcher ou s'arrêter (rien n'est imposé)."
+    },
+    {
+      "competencyId": "TK-GSB-PHY-EQU-02",
+      "minutes": 2,
+      "how": "Repère de départ au début de « Les règles du parcours » : l'enfant donne une raison à une règle de sécurité (« pour ne pas se faire mal »)."
+    },
+    {
+      "competencyId": "TK-GS-LNG-PHM-01",
+      "minutes": 3,
+      "how": "Dans « Le robot des mots de la maison » : l'enfant enlève une syllabe au début ou à la fin d'un mot, puis fusionne deux morceaux en un mot inventé."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-GS-MTH-QTY-02",
+      "watchFor": "À la boîte de Pilou : l'enfant dit-il le nombre suivant quand on ajoute un bouchon, et le nombre d'avant quand on en enlève un, jusqu'à dix, sans recompter depuis un ? Notez s'il a recompté, l'aide reçue et la langue des nombres. C'est une observation, pas une note.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "La boîte jusqu'à six, « un de plus » seulement, en ouvrant à chaque fois ; une seule règle, dite par l'adulte avec sa raison ; le robot coupe les mots et l'enfant tape les morceaux, sans rien enlever.",
+    "harder": "« Un de moins » de dix jusqu'à zéro ; l'enfant invente une nouvelle règle pour le parcours, avec sa raison ; il fusionne deux mots de son choix et explique d'où vient chaque morceau."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : une boîte, des bouchons ou des pinces à linge, deux coussins et la voix de l'adulte suffisent.",
+  "safety": [
+    "Course douce dans un espace dégagé, sans coin pointu, à l'intérieur ou dans un endroit dehors sûr et clos, l'adulte présent, avec de l'eau ; on s'arrête au premier signe de fatigue ou de douleur (SR-MOVE, SR-OUT, SR-FAT).",
+    "Un seul enfant à la fois au départ ; on attend le signal ; personne ne pousse (SR-MOVE).",
+    "Bouchons sous surveillance, hors de portée d'un enfant plus jeune, comptés et rangés à la fin (SR-SMALL).",
+    "Le français d'abord ; l'enfant peut répondre en anglais ou en mélangeant, et l'adulte redit en français sans corriger (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : essoufflement, bâillements, regard qui se perd, refus répétés, agitation. Arrêtez la course et marchez, buvez de l'eau, puis passez à l'histoire et au rituel de fin. On laisse tomber d'abord « un de moins », puis le mot inventé ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Séance sans nouvel objectif : on revoit et on observe. À l'école, on attend son tour avec toute la classe ; ici, Pilou et la famille la remplacent. L'adulte reste toujours responsable de la sécurité (SR-IND)."
+}

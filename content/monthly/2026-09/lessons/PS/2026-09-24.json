@@ -1,0 +1,231 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-PS-2026-09-24",
+  "academicYear": "2026-2027",
+  "level": "PS",
+  "date": "2026-09-24",
+  "contentOrigin": "canonical",
+  "title": "Miaou, ouaf, tchou-tchou : le train des animaux",
+  "goals": [
+    {
+      "fr": "Jouer avec sa voix : faire le cri des animaux et le bruit du train en regardant des images, tout doucement ou plus fort.",
+      "enParentNote": "French animal sounds differ from English (ouaf, cocorico). No singing technique is expected."
+    },
+    {
+      "fr": "Revoir en jouant : la comptine « Pim, pam, poum », et mettre deux, puis trois passagers dans le train."
+    }
+  ],
+  "childSentence": "Le chat fait miaou ! Le train fait tchou-tchou !",
+  "competencyLinks": {
+    "focus": ["TK-PS-ART-VOX-01"],
+    "review": ["TK-PS-LNG-PHM-02", "TK-PS-MTH-QTY-04"],
+    "observe": [],
+    "readinessChecks": []
+  },
+  "entryCheck": "L'enfant fait-il déjà des bruits avec sa voix en jouant (vroum, miam, des cris d'animaux) ? C'est parti. Sinon, l'adulte fait les bruits et l'enfant écoute d'abord.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-PS-ART-VOX-01",
+      "indicators": [
+        "Fait le cri d'un animal ou le bruit d'un objet en regardant une image.",
+        "Change sa voix : tout doucement, puis plus fort (sans crier)."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Quatre images dessinées par l'adulte (un chat, un chien, une vache, un train), ou quatre jouets, ou un livre d'images",
+      "qty": "4 images ou 4 jouets",
+      "safety": "Feutre de l'adulte rangé avant la séance ; jouets grands, sans petite pièce (SR-SMALL)."
+    },
+    {
+      "item": "Un grand carton ouvert ou une bassine : le wagon du train",
+      "qty": "1",
+      "safety": "Sans agrafe ni bord coupant ; l'enfant ne monte pas dedans."
+    },
+    {
+      "item": "Des passagers : peluches, poupées ou chaussettes roulées",
+      "qty": "5",
+      "safety": "Grands et souples (SR-SMALL)."
+    },
+    {
+      "item": "Nounours : une peluche ou une poupée de la maison",
+      "qty": "1",
+      "safety": "Grande peluche sans petite pièce qui se détache (SR-SMALL)."
+    }
+  ],
+  "preparation": {
+    "minutes": 8,
+    "steps": [
+      "Lisez le guide une fois et dites les bruits à voix haute : miaou, ouaf ouaf, meuh, tchou-tchou.",
+      "Déroulé, à adapter : rituel d'ouverture 2 min → « Les voix des animaux » 4 min → jeu libre 10 min → pause mouvement 5 min → « Le train de Nounours » 3 min → « Le grand voyage » 12 min → boisson et repos 5 min → histoire 3 min → rituel de fin 1 min.",
+      "Dessinez quatre images très simples (une par feuille) : un chat, un chien, une vache, un train. Ou prenez quatre jouets ou un livre d'images de la maison.",
+      "Posez le carton-wagon par terre et les passagers dans un panier à côté. Mettez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour et comptine du mois", "kind": "ritual", "minutes": 2, "adultGuided": true },
+    { "name": "Jeu libre, au choix de l'enfant (après « Les voix des animaux »)", "kind": "free_play", "minutes": 10, "adultGuided": false },
+    { "name": "Pause mouvement : le petit train qui avance au sol", "kind": "movement", "minutes": 5, "adultGuided": false },
+    { "name": "Pause boisson et repos (avant l'histoire)", "kind": "rest", "minutes": 5, "adultGuided": false },
+    { "name": "Rituel de fin : c'est fini", "kind": "ritual", "minutes": 1, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "micro_block",
+      "title": "Les voix des animaux",
+      "minutes": 4,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (2 min) : « Bonjour ! On commence. » Chantez la comptine du mois : « Bonjour la porte, bonjour la table, / bonjour la chaise, c'est agréable ! / Bonjour Nounours, bonjour à toi, / on joue ensemble, un, deux, trois ! »",
+        "Montrez une image à la fois et faites le bruit : « Le chat fait miaou. » « Le chien fait ouaf ouaf. » « La vache fait meuh. » « Le train fait tchou-tchou. » L'enfant refait le bruit s'il veut.",
+        "Jouez avec la voix : « Le petit chat fait miaou… tout doucement. » « Le gros chien fait OUAF… plus fort, mais sans crier. » Puis montrez une image sans rien dire : l'enfant fait le bruit.",
+        "Finissez par « Pim, pam, poum » : une fois en chuchotant, une fois à voix normale. Ensuite, jeu libre (10 min) puis pause mouvement (5 min)."
+      ],
+      "expectedChildAction": "L'enfant regarde les images, fait le cri d'un animal ou le bruit du train, et change sa voix entre tout doux et plus fort.",
+      "dialogue": [
+        {
+          "parentFr": "(Vous montrez le chat sans rien dire.) Il fait comment ?",
+          "expectedChild": "Il fait « miaou », « meow » ou regarde.",
+          "recastFr": "Miaou ! Le chat fait miaou."
+        },
+        {
+          "parentFr": "Et tout doucement ? Miaou…",
+          "expectedChild": "Il chuchote « miaou » ou rit.",
+          "recastFr": "Tout doucement : miaou… Bravo !"
+        },
+        {
+          "parentFr": "Pim, pam… (en chuchotant)",
+          "expectedChild": "Il chuchote « poum » ou fait « chut ».",
+          "recastFr": "… poum ! Pim, pam, poum… chut !"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-ART-VOX-01" },
+        { "tagKind": "review", "competencyId": "TK-PS-LNG-PHM-02" }
+      ]
+    },
+    {
+      "index": 2,
+      "kind": "micro_block",
+      "title": "Le train de Nounours",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement : Nounours est le conducteur du train (le carton). « Tchou-tchou ! Nounours veut deux passagers. Mets deux passagers dans le train. » Il reste cinq passagers dans le panier.",
+        "L'enfant met des passagers ; comptez ensemble en les touchant : « Un, deux : deux passagers ! » S'il en met trop, recomptez avec lui sans dire « non ».",
+        "Puis : « Maintenant, trois passagers. » Videz et recommencez. Le train part : « Tchou-tchou ! » L'enfant fait le bruit, tout doux puis plus fort."
+      ],
+      "expectedChildAction": "L'enfant met deux, puis trois passagers dans le train à la demande, puis fait le bruit du train.",
+      "dialogue": [
+        {
+          "parentFr": "Mets trois passagers dans le train.",
+          "expectedChild": "Il en met trois, deux ou plus, en comptant ou non.",
+          "recastFr": "On compte : un, deux, trois. Trois passagers ! Tchou-tchou !"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-PS-MTH-QTY-04" },
+        { "tagKind": "focus", "competencyId": "TK-PS-ART-VOX-01" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "play",
+      "title": "Le grand voyage",
+      "minutes": 12,
+      "optional": false,
+      "adultGuided": false,
+      "steps": [
+        "Juste après le train de Nounours : laissez l'enfant jouer librement avec le carton-wagon, les passagers, les images et Nounours : faire voyager, faire parler les animaux, ou autre chose. C'est lui qui décide.",
+        "Restez à côté, sans consigne et sans série de questions. De temps en temps seulement, refaites un bruit qui vient de son jeu : « Ouaf ouaf ! » ou une phrase courte : « Le chien monte dans le train. »",
+        "S'il crie très fort, proposez une fois la voix « tout doucement », sans gronder. S'il vous invite, jouez à sa façon.",
+        "Ensuite, rangez et passez à la pause boisson et repos (5 min)."
+      ],
+      "expectedChildAction": "L'enfant joue à sa façon au train ; il fait des bruits d'animaux ou de train et change parfois sa voix.",
+      "dialogue": [
+        {
+          "parentFr": "(S'il fait avancer le carton) Tchou-tchou !",
+          "expectedChild": "Il fait « tchou-tchou » ou « vroum ».",
+          "recastFr": "Le train part : tchou-tchou !"
+        },
+        {
+          "parentFr": "(S'il fait parler une vache) Meuh !",
+          "expectedChild": "Il rit, ou fait « meuh » plus fort.",
+          "recastFr": "La vache fait meuh, tout doucement."
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-ART-VOX-01" }]
+    },
+    {
+      "index": 4,
+      "kind": "story",
+      "title": "Histoire : Le train des animaux",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause boisson et repos, asseyez-vous avec l'enfant, les images et Nounours. Racontez lentement (histoire originale Teka) en montrant chaque image et en laissant l'enfant faire les bruits.",
+        "« Tchou-tchou ! Le train de Nounours arrive. Le chat monte : miaou ! Le chien monte : ouaf ouaf ! La vache monte : meuh ! Le train part : tchou-tchou, tchou-tchou… Il entre dans un tunnel : tout doucement, chut… Il sort du tunnel : tchou-tchou ! Tout le monde est arrivé. »",
+        "Racontez une deuxième fois : montrez l'image et attendez ; l'enfant fait le bruit. Dans le tunnel, tout le monde chuchote.",
+        "Rituel de fin (1 min) : « C'est fini. Bravo ! Le train fait comment ? » Acceptez le bruit ou un geste, puis au revoir Nounours."
+      ],
+      "expectedChildAction": "L'enfant écoute, fait les bruits des animaux et du train aux bons moments, et chuchote dans le tunnel.",
+      "dialogue": [
+        {
+          "parentFr": "Le chien monte dans le train. Il fait… ?",
+          "expectedChild": "Il fait « ouaf ouaf » ou « woof ».",
+          "recastFr": "Ouaf ouaf ! Le chien monte."
+        },
+        {
+          "parentFr": "Le tunnel ! Tout doucement…",
+          "expectedChild": "Il chuchote « tchou-tchou » ou fait « chut ».",
+          "recastFr": "Chut… tchou-tchou… tout doucement."
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-ART-VOX-01" }]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: French animal sounds: le chat fait miaou, le chien fait ouaf ouaf, la vache fait meuh, le coq fait cocorico, le train fait tchou-tchou. tout doucement = very softly, plus fort = louder. Louder never means shouting. Revisits: the « Pim, pam, poum » rhyme whispered then normal, and putting two then three passengers in the train."
+  },
+  "practice": "Pendant la semaine, en regardant un livre d'images ou par la fenêtre, faites ensemble le bruit d'un animal ou d'un véhicule, une fois tout doucement et une fois un peu plus fort.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-PS-LNG-PHM-02",
+      "minutes": 1,
+      "how": "À la fin des « Voix des animaux » : l'adulte et l'enfant disent « Pim, pam, poum… chut ! » une fois en chuchotant, une fois à voix normale ; aucun son n'est corrigé."
+    },
+    {
+      "competencyId": "TK-PS-MTH-QTY-04",
+      "minutes": 2,
+      "how": "Dans « Le train de Nounours » : l'enfant met deux, puis trois passagers dans le carton-wagon à la demande (il en reste dans le panier) et l'adulte compte avec lui en les touchant."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-PS-ART-VOX-01",
+      "watchFor": "Dans « Les voix des animaux » ou l'histoire : fait-il des cris d'animaux ou le bruit du train en regardant une image, et change-t-il sa voix entre tout doux et plus fort ? Notez à part s'il utilise les bruits français (ouaf) ou anglais (woof).",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Deux images seulement (le chat, le train) ; l'adulte fait le bruit et l'enfant le refait ; deux passagers seulement.",
+    "harder": "Ajouter le coq (cocorico) et le vent (fff) ; voix aiguë et grave (« petite souris, gros ours ») ; quatre passagers, seulement si trois est facile."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : quatre dessins très simples faits par l'adulte, des jouets animaux ou un livre d'images de la maison, un carton et des peluches suffisent.",
+  "safety": [
+    "Voix douce ou un peu plus forte, jamais de cri près des oreilles ; pas de musique forte près de la tête (SR-SOUND).",
+    "Passagers grands et souples ; feutre de l'adulte rangé ; l'enfant ne monte pas dans le carton (SR-SMALL).",
+    "Pause mouvement sur un sol dégagé, sans coin pointu, l'adulte présent (SR-MOVE).",
+    "Le français d'abord ; « woof » ou « meow » sont accueillis, et l'adulte redit le bruit français (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, yeux frottés, refus répétés, voix qui crie de plus en plus, pleurs. Passez au tunnel (« chut, tout doucement »), raccourcissez, puis terminez par le rituel de fin. On laisse tomber d'abord le train de Nounours ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Aucune technique vocale n'est demandée. Les images de l'école sont remplacées par des dessins de l'adulte, des jouets ou un livre de la maison (SR-IND)."
+}

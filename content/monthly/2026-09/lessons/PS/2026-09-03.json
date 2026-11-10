@@ -1,0 +1,253 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-PS-2026-09-03",
+  "academicYear": "2026-2027",
+  "level": "PS",
+  "date": "2026-09-03",
+  "contentOrigin": "canonical",
+  "title": "Un, deux, trois… roule, la balle !",
+  "goals": [
+    {
+      "fr": "Faire rouler une balle souple vers l'adulte, puis la lancer par en dessous dans un panier tout proche.",
+      "enParentNote": "Soft objects only indoors: a soft ball or rolled socks."
+    },
+    {
+      "fr": "Dire avec l'adulte la comptine des nombres de un à six, en séparant bien chaque mot.",
+      "enParentNote": "Saying 1 to 6 is its own target today; nothing is counted. Your child may know the numbers in English: that is fine."
+    },
+    {
+      "fr": "Oser demander « Encore ! » ou « À moi ! » pendant le jeu, avec un mot, un geste ou dans sa langue."
+    }
+  ],
+  "childSentence": "Un, deux, trois, quatre, cinq, six… roule ! Encore !",
+  "competencyLinks": {
+    "focus": ["TK-PS-PHY-DEP-01", "TK-PS-MTH-QTY-09", "TK-PS-LNG-DIS-01"],
+    "review": [],
+    "observe": [],
+    "readinessChecks": []
+  },
+  "entryCheck": "Donnez la balle souple : l'enfant la prend et la lâche ? C'est parti. Chantez une chanson qu'il aime : il écoute ou bouge jusqu'au bout ? Bien. S'il demande quelque chose par un geste ou dans sa langue, c'est déjà une façon de communiquer.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-PS-PHY-DEP-01",
+      "indicators": [
+        "Fait rouler la balle vers l'adulte ou vers Nounours.",
+        "Lance par en dessous dans le panier, tout près.",
+        "Attrape parfois à deux mains une grosse balle souple roulée vers lui."
+      ]
+    },
+    {
+      "competencyId": "TK-PS-MTH-QTY-09",
+      "indicators": [
+        "Dit la comptine de un à six avec l'adulte, dans l'ordre.",
+        "Dit un, deux, trois, quatre, en séparant les mots."
+      ]
+    },
+    {
+      "competencyId": "TK-PS-LNG-DIS-01",
+      "indicators": [
+        "Demande « encore » ou « à moi », en français, par un geste ou dans sa langue.",
+        "Lance lui-même un petit échange avec l'adulte pendant le jeu."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Une balle souple (en mousse ou en tissu), ou trois paires de chaussettes roulées en boule",
+      "qty": "1 balle ou 3 boules",
+      "safety": "Objets souples et assez gros ; jamais de balle dure à l'intérieur (SR-MOVE, SR-SMALL)."
+    },
+    {
+      "item": "Un panier à linge ou un grand carton ouvert, posé par terre",
+      "qty": "1",
+      "safety": "Sans agrafe ni bord coupant ; posé au sol."
+    },
+    {
+      "item": "Nounours : une peluche ou une poupée de la maison",
+      "qty": "1",
+      "safety": "Grande peluche sans petite pièce qui se détache (SR-SMALL)."
+    },
+    {
+      "item": "Un coussin pour l'histoire",
+      "qty": "1",
+      "safety": "Posé au sol, loin des coins de meubles."
+    }
+  ],
+  "preparation": {
+    "minutes": 5,
+    "steps": [
+      "Lisez le guide une fois, avec la comptine des nombres et l'histoire à voix haute.",
+      "Déroulé, à adapter : rituel d'ouverture 2 min → « La comptine des doigts » 4 min → jeu libre 10 min → pause mouvement 5 min → « Roule et lance » 3 min → « Les balles de Nounours » 12 min → boisson et repos 5 min → histoire 3 min → rituel de fin 1 min.",
+      "Dégagez un espace au sol d'environ deux grands pas, sans objet fragile, sans coin pointu et loin des fenêtres. Posez le panier par terre contre un mur.",
+      "Mettez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour et comptine du mois", "kind": "ritual", "minutes": 2, "adultGuided": true },
+    { "name": "Jeu libre, au choix de l'enfant (après la comptine des doigts)", "kind": "free_play", "minutes": 10, "adultGuided": false },
+    { "name": "Pause mouvement : grand comme une girafe, petit comme une souris", "kind": "movement", "minutes": 5, "adultGuided": false },
+    { "name": "Pause boisson et repos (avant l'histoire)", "kind": "rest", "minutes": 5, "adultGuided": false },
+    { "name": "Rituel de fin : c'est fini", "kind": "ritual", "minutes": 1, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "micro_block",
+      "title": "La comptine des doigts : un à six",
+      "minutes": 4,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (2 min) : « Bonjour ! On commence. » Chantez la comptine du mois : « Bonjour la porte, bonjour la table, / bonjour la chaise, c'est agréable ! / Bonjour Nounours, bonjour à toi, / on joue ensemble, un, deux, trois ! »",
+        "Montrez vos doigts un par un et dites lentement la comptine des nombres (texte original Teka) : « Un, deux, trois, / la balle est à moi ! / Quatre, cinq, six, / elle roule, elle glisse ! »",
+        "Redites-la deux ou trois fois, en séparant bien chaque nombre (un… deux… trois…), pas « undeuxtrois ». L'enfant lève ses doigts s'il veut et dit les mots qu'il peut.",
+        "On ne compte aucun objet : on dit seulement la comptine. S'il dit « one, two », souriez et redites en français. Ensuite, jeu libre (10 min) puis pause mouvement (5 min)."
+      ],
+      "expectedChildAction": "L'enfant regarde les doigts, lève les siens et dit avec l'adulte quelques nombres ou toute la comptine de un à six.",
+      "dialogue": [
+        {
+          "parentFr": "Un, deux, trois… on continue ensemble ?",
+          "expectedChild": "Il dit « quatre », lève des doigts, ou dit « four ».",
+          "recastFr": "Quatre, cinq, six ! Bravo."
+        },
+        {
+          "parentFr": "Encore une fois ?",
+          "expectedChild": "Il dit « encore », hoche la tête ou lève les mains.",
+          "recastFr": "Encore ! Un, deux, trois…"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-MTH-QTY-09" },
+        { "tagKind": "focus", "competencyId": "TK-PS-LNG-DIS-01" }
+      ]
+    },
+    {
+      "index": 2,
+      "kind": "micro_block",
+      "title": "Roule et lance",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement, asseyez-vous par terre face à l'enfant, jambes écartées, à un grand pas l'un de l'autre. Montrez avec vos mains : « Je fais rouler la balle. » Faites-la rouler doucement vers lui.",
+        "« À toi ! Fais rouler la balle. » Il la renvoie à sa façon. Avant chaque envoi, dites ensemble « un, deux, trois, quatre, cinq, six… roule ! »",
+        "Puis debout, tout près du panier : montrez un lancer par en dessous, bras en balançoire. « Je lance dans le panier. » Il essaie ; s'il veut, il se rapproche encore. On ne tire jamais sur sa main.",
+        "Attendez un instant avant de relancer : s'il dit « encore », tend les mains ou dit « à moi », répondez tout de suite : « Encore ! Voilà la balle. » Sinon, continuez simplement."
+      ],
+      "expectedChildAction": "L'enfant fait rouler la balle vers l'adulte, la lance par en dessous dans le panier tout proche, et peut demander « encore ».",
+      "dialogue": [
+        {
+          "parentFr": "Un, deux, trois, quatre, cinq, six… roule !",
+          "expectedChild": "Il fait rouler la balle, en disant quelques nombres ou rien.",
+          "recastFr": "Elle roule ! Tu fais rouler la balle."
+        },
+        {
+          "parentFr": "(Il tend les mains vers la balle.)",
+          "expectedChild": "Il dit « encore », « à moi », « again » ou montre la balle.",
+          "recastFr": "Encore ! Tu veux la balle. Voilà !"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-PHY-DEP-01" },
+        { "tagKind": "focus", "competencyId": "TK-PS-MTH-QTY-09" },
+        { "tagKind": "focus", "competencyId": "TK-PS-LNG-DIS-01" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "play",
+      "title": "Les balles de Nounours",
+      "minutes": 12,
+      "optional": false,
+      "adultGuided": false,
+      "steps": [
+        "Juste après « Roule et lance » : laissez l'enfant jouer librement avec la balle, les chaussettes roulées, le panier et Nounours : rouler, lancer dans le panier, faire glisser, remplir, ou autre chose. C'est lui qui décide.",
+        "Restez assis tout près, pendant tout le jeu, sans consigne et sans série de questions. De temps en temps seulement, une phrase courte sur ce qu'il fait : « Elle roule ! » « Dans le panier ! »",
+        "S'il vous parle, vous tend la balle ou vous appelle, répondez avec plaisir et jouez à sa façon : c'est lui qui lance l'échange.",
+        "Ensuite, rangez la balle dans le panier et passez à la pause boisson et repos (5 min)."
+      ],
+      "expectedChildAction": "L'enfant joue à sa façon ; il roule, lance ou fait glisser les objets souples, et vient parfois vers l'adulte pour jouer ou demander.",
+      "dialogue": [
+        {
+          "parentFr": "(S'il lance dans le panier) Dans le panier !",
+          "expectedChild": "Il continue, ou dit « encore » ou « panier ».",
+          "recastFr": "Oui, la balle est dans le panier !"
+        },
+        {
+          "parentFr": "(S'il vous tend la balle) Merci ! À moi ?",
+          "expectedChild": "Il attend la balle, ou dit « à moi ! ».",
+          "recastFr": "À toi ! Je fais rouler la balle vers toi."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-PHY-DEP-01" },
+        { "tagKind": "focus", "competencyId": "TK-PS-LNG-DIS-01" }
+      ]
+    },
+    {
+      "index": 4,
+      "kind": "story",
+      "title": "Histoire : Nounours et la balle qui roule",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause boisson et repos, asseyez-vous sur le coussin avec l'enfant et Nounours. Racontez lentement (histoire originale Teka) en faisant les gestes avec Nounours et la balle.",
+        "« Nounours a une balle. Il compte : “Un, deux, trois, quatre, cinq, six… roule !” La balle roule, roule… jusqu'à la porte. Nounours la ramasse. Il la lance dans le panier : hop ! Nounours rit. Il dit : “Encore !” Et il recommence : “Un, deux, trois, quatre, cinq, six… roule !” »",
+        "Racontez une deuxième fois : arrêtez-vous avant « Encore ! » et avant la comptine pour que l'enfant les dise avec vous, s'il veut.",
+        "Rituel de fin (1 min) : « C'est fini. Bravo ! Qu'est-ce que Nounours a dit ? » Acceptez un geste ou un mot, puis faites au revoir avec Nounours."
+      ],
+      "expectedChildAction": "L'enfant écoute, dit avec l'adulte la comptine ou « encore », et montre la balle qui roule.",
+      "dialogue": [
+        {
+          "parentFr": "Nounours compte : un, deux, trois…",
+          "expectedChild": "Il continue « quatre, cinq, six » ou lève des doigts.",
+          "recastFr": "Quatre, cinq, six… roule !"
+        },
+        {
+          "parentFr": "Qu'est-ce qu'il dit, Nounours, pour rejouer ?",
+          "expectedChild": "Il dit « encore » ou fait un geste.",
+          "recastFr": "Encore ! Nounours dit : « Encore ! »"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-MTH-QTY-09" },
+        { "tagKind": "focus", "competencyId": "TK-PS-LNG-DIS-01" },
+        { "tagKind": "focus", "competencyId": "TK-PS-PHY-DEP-01" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: rouler = to roll, lancer = to throw, attraper = to catch, le panier = the basket, encore = again / more, à moi = my turn. Say the numbers one by one (un… deux… trois…). Reciting is not counting objects. Wait a moment before passing the ball: a gesture, an English word or French « encore » are all real requests; answer at once."
+  },
+  "practice": "Pendant la semaine, dites la comptine de un à six en montant le pantalon, en se lavant les mains ou avant de faire rouler une balle. Laissez l'enfant demander « encore » pendant un jeu qu'il aime.",
+  "embeddedRevision": [],
+  "observation": [
+    {
+      "competencyId": "TK-PS-MTH-QTY-09",
+      "watchFor": "Pendant la comptine des doigts ou avant chaque roulade : l'enfant dit-il avec l'adulte les nombres de un à six, dans l'ordre et en séparant les mots ? Notez à part ce qu'il dit en français et en anglais, et s'il était aidé.",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-PS-PHY-DEP-01",
+      "watchFor": "Dans « Roule et lance » : fait-il rouler la balle vers l'adulte et la lance-t-il par en dessous dans le panier tout proche ? Notez seulement ce que vous voyez, sans mesurer ni compter les réussites.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Seulement rouler, assis par terre, tout près ; la comptine jusqu'à trois, puis l'adulte finit seul jusqu'à six. L'enfant peut demander par un geste.",
+    "harder": "Lancer par en dessous d'un peu plus loin (un grand pas), puis essayer d'attraper à deux mains la balle roulée ou lancée doucement ; dire seul « un, deux, trois, quatre »."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : une balle souple ou des chaussettes roulées, un panier et la voix de l'adulte suffisent.",
+  "safety": [
+    "Objets souples seulement à l'intérieur ; rien de dur, rien de petit (SR-MOVE, SR-SMALL).",
+    "Espace dégagé, sans coin pointu ni objet fragile, loin des fenêtres ; l'adulte reste présent tout le temps et on arrête au premier signe de fatigue (SR-MOVE).",
+    "On reste au sol : pas d'escalier, pas de chaise, pas de meuble pour lancer ou compter (SR-HEIGHT).",
+    "Le français d'abord ; un geste ou un mot anglais est une vraie demande, accueillie tout de suite (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, yeux frottés, refus répétés, agitation qui monte, pleurs. Raccourcissez l'activité en cours, passez à une chanson calme, puis terminez par le rituel de fin. On laisse tomber d'abord le lancer dans le panier ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Réciter ne prouve pas que l'enfant comprend les quantités ; réciter plus loin que six est bienvenu. À l'école, l'enfant parle aussi au groupe et utilise du matériel de motricité ; ici, l'adulte et Nounours remplacent le groupe : adaptation partielle (SR-COLL, SR-IND)."
+}

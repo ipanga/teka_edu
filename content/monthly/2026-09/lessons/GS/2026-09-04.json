@@ -1,0 +1,269 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-GS-2026-09-04",
+  "academicYear": "2026-2027",
+  "level": "GS",
+  "date": "2026-09-04",
+  "contentOrigin": "canonical",
+  "title": "La boutique de Pilou : nous, vous et c'est toujours sept",
+  "goals": [
+    {
+      "fr": "Dire qu'une collection garde le même nombre, qu'on écarte les objets, qu'on les mette en tas ou qu'ils soient gros ou petits (jusqu'à dix).",
+      "enParentNote": "Big or small things, in a line or spread out: seven stays seven."
+    },
+    {
+      "fr": "Entendre et employer « nous » et « vous » dans un jeu de marchande.",
+      "enParentNote": "« nous » = we (the two of us), « vous » = you when talking to two people. Spoken French also uses « on » for « we »."
+    }
+  ],
+  "childSentence": "Nous voulons sept cuillères ! Vous voulez combien de bouchons ?",
+  "competencyLinks": {
+    "focus": ["TK-GS-MTH-QTY-01", "TK-GS-LNG-SYN-01"],
+    "review": ["TK-GSB-MTH-QTY-02", "TK-GSB-LNG-DIS-02", "TK-GSB-LNG-LNM-01"],
+    "observe": [],
+    "readinessChecks": [
+      {
+        "competencyId": "TK-GSB-MTH-QTY-02",
+        "ifNotYetSeen": "Aujourd'hui, au début de « Sept, c'est toujours sept » : restez à trois bouchons dans la boîte, ajoutez-en un, puis ouvrez et recomptez ensemble : « Trois et encore un : quatre. » Le travail sur un de plus et un de moins, prévu le 7 septembre, partira de là ; rien n'est noté comme acquis."
+      },
+      {
+        "competencyId": "TK-GSB-LNG-DIS-02",
+        "ifNotYetSeen": "Aujourd'hui, dans « Mon étiquette de boutique », l'adulte dit lui-même les deux étapes (« D'abord on regarde les lettres, ensuite on décore ») ; l'enfant les montre ou en redit une. Le travail du 7 septembre (raconter ce qu'un autre a fait) partira de là."
+      },
+      {
+        "competencyId": "TK-GSB-LNG-LNM-01",
+        "ifNotYetSeen": "Aujourd'hui, l'adulte nomme chaque lettre du prénom écrit sur le papier en la touchant ; l'enfant redit ou montre la première seulement. Un nom de lettre en anglais est accueilli, puis redit en français. Le travail sur l'alphabet, prévu le 11 septembre, partira de là."
+      }
+    ]
+  },
+  "entryCheck": "On ne suppose pas que l'enfant compte déjà jusqu'à dix en français ni qu'il connaît le nom des lettres. Les petits jeux de départ (la boîte, l'étiquette, le prénom) montrent d'où il part. Compter en anglais montre la notion ; la langue se note à part.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-GS-MTH-QTY-01",
+      "indicators": [
+        "Pose huit objets pour la carte « 8 » écrite par l'adulte.",
+        "Dit qu'il y a toujours sept objets quand on les écarte ou qu'on les met en tas.",
+        "Dit « il y en a autant » pour sept gros objets et sept petits."
+      ]
+    },
+    {
+      "competencyId": "TK-GS-LNG-SYN-01",
+      "indicators": [
+        "Emploie « nous » dans une petite phrase de jeu (« Nous voulons… »).",
+        "Emploie « vous » pour parler à deux clients (« Vous voulez combien ? »)."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Huit cuillères (en métal ou en plastique)",
+      "qty": "8",
+      "safety": "Pas de couteau ni de fourchette pointue."
+    },
+    {
+      "item": "Sept chaussures de la maison",
+      "qty": "7",
+      "safety": "Propres, posées au sol."
+    },
+    {
+      "item": "Dix bouchons de bouteille propres, ou à défaut dix pinces à linge",
+      "qty": "10",
+      "safety": "Petits objets : sous surveillance, hors de portée d'un enfant plus jeune, comptés et rangés à la fin (SR-SMALL)."
+    },
+    {
+      "item": "Une boîte opaque avec couvercle (boîte à chaussures, boîte de biscuits vide)",
+      "qty": "1",
+      "safety": "Sans bord coupant."
+    },
+    {
+      "item": "Deux clients : deux peluches ou poupées ; Pilou le marchand : une chaussette sur la main",
+      "qty": "2 + 1",
+      "safety": "Chaussette propre, sans petite décoration collée."
+    },
+    {
+      "item": "Trois bouts de carton ou de papier et un feutre : la carte « 8 », l'étiquette et le prénom",
+      "qty": "3",
+      "safety": "Le prénom écrit reste à la maison ; il n'est noté nulle part dans Teka (SR-PRIV)."
+    }
+  ],
+  "preparation": {
+    "minutes": 8,
+    "steps": [
+      "Lisez le guide une fois, avec la comptine et l'histoire à voix haute.",
+      "Déroulé : rituel 3 min → « La boutique de Pilou » 10 min → pause mouvement 4 min → « Sept, c'est toujours sept » 9 min → eau et rangement 4 min → « Mon étiquette de boutique » 9 min → histoire et rituel de fin 6 min. On peut raccourcir à tout moment.",
+      "Installez la boutique sur une table basse ou au sol : les huit cuillères en tas, Pilou le marchand, les deux clients assis devant. Écrivez « 8 » sur un bout de carton.",
+      "Écrivez le prénom de l'enfant en capitales sur un papier : il reste à la maison. Mettez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour, la date et la comptine du marché", "kind": "ritual", "minutes": 3, "adultGuided": true },
+    { "name": "Pause mouvement entre la boutique et les bouchons : nous marchons, nous sautons", "kind": "movement", "minutes": 4, "adultGuided": false },
+    { "name": "Eau et rangement entre les bouchons et l'étiquette", "kind": "transition", "minutes": 4, "adultGuided": false },
+    { "name": "Histoire et rituel de fin", "kind": "ritual", "minutes": 6, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "block",
+      "title": "La boutique de Pilou",
+      "minutes": 10,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (3 min) : « Bonjour ! Aujourd'hui, nous sommes… » (la date du jour où vous jouez). « D'abord la boutique, ensuite les bouchons, après l'étiquette. » Comptine originale Teka : « Nous allons au marché, / vous venez avec nous ? / Une cuillère, deux cuillères, / et un bouchon pour vous ! »",
+        "Pilou le marchand ouvre sa boutique : « Bonjour ! Vous voulez des cuillères ? » Montrez les deux clients : Pilou dit « vous » parce qu'il parle aux deux à la fois.",
+        "Faites parler les deux clients ensemble, serrés l'un contre l'autre : « Nous voulons sept cuillères ! » Dites : « Nous, ce sont les deux clients ensemble. » L'enfant aide Pilou à donner sept cuillères.",
+        "Changez les rôles : l'enfant devient le marchand et demande aux deux clients : « Vous voulez combien de cuillères ? » Puis vous êtes clients tous les deux, côte à côte : « Nous voulons huit cuillères ! » Montrez la carte « 8 ».",
+        "L'enfant pose huit cuillères pour la carte « 8 ». Écartez-les ensuite sur la table : « Il y en a toujours huit ? » Recomptez ensemble.",
+        "Ensuite, pause mouvement (4 min) : « Nous marchons ! Nous sautons ! », en faisant les gestes ensemble, au sol."
+      ],
+      "expectedChildAction": "L'enfant joue le marchand ou le client, dit « nous » ou « vous » (souvent en reprenant la phrase), pose huit cuillères pour la carte et dit qu'elles sont toujours huit une fois écartées.",
+      "dialogue": [
+        {
+          "parentFr": "Pilou demande aux deux clients : « Vous voulez combien de cuillères ? »",
+          "expectedChild": "« Sept ! » ou il montre sept doigts.",
+          "recastFr": "Les clients répondent : « Nous voulons sept cuillères. »"
+        },
+        {
+          "parentFr": "Toi, le marchand : demande aux deux clients.",
+          "expectedChild": "« Vous voulez… combien ? » ou « combien ? »",
+          "recastFr": "« Vous voulez combien de cuillères ? » Tu parles aux deux clients."
+        },
+        {
+          "parentFr": "Les cuillères sont écartées. Il y en a toujours huit ?",
+          "expectedChild": "« Oui ! » ou il recompte.",
+          "recastFr": "Oui, il y en a toujours huit, serrées ou écartées."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-GS-LNG-SYN-01" },
+        { "tagKind": "focus", "competencyId": "TK-GS-MTH-QTY-01" }
+      ]
+    },
+    {
+      "index": 2,
+      "kind": "block",
+      "title": "Sept, c'est toujours sept",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement, jeu de la boîte (repère de départ) : mettez cinq bouchons dans la boîte devant l'enfant, fermez. « J'en ajoute un. Combien maintenant ? » Il répond, puis on ouvre et on recompte. (Pas encore vu : voir le repère.)",
+        "Alignez sept chaussures au sol et posez sept bouchons à côté. « Il y a sept chaussures et sept bouchons. Il y en a autant ? » Les chaussures sont grosses, les bouchons petits : c'est quand même sept et sept.",
+        "Vérifiez ensemble : un bouchon dans chaque chaussure. « Il n'en reste pas, il n'en manque pas : il y en a autant ! »",
+        "Reprenez les sept bouchons, mettez-les en tas, puis éparpillez-les : « Il y en a toujours sept ? » L'enfant répond, puis recompte s'il le veut. Recommencez avec six, puis avec neuf ou dix.",
+        "Ensuite, eau et rangement (4 min) : on range les bouchons dans la boîte en les comptant."
+      ],
+      "expectedChildAction": "L'enfant dit le nombre après l'ajout d'un bouchon, met un bouchon dans chaque chaussure et dit que sept reste sept, en tas ou éparpillé, avec des gros ou des petits objets.",
+      "dialogue": [
+        {
+          "parentFr": "Cinq bouchons, et j'en ajoute un. Combien maintenant ?",
+          "expectedChild": "« Six ! », ou il veut ouvrir pour recompter.",
+          "recastFr": "Cinq et encore un : six."
+        },
+        {
+          "parentFr": "Sept chaussures, sept bouchons. Il y en a autant ?",
+          "expectedChild": "« Oui ! » ou « Non, les chaussures, c'est plus gros ».",
+          "recastFr": "Il y en a autant : un bouchon dans chaque chaussure. Sept et sept."
+        },
+        {
+          "parentFr": "Les bouchons sont éparpillés. Il y en a toujours sept ?",
+          "expectedChild": "« Oui ! » ou « Plus ! »",
+          "recastFr": "On recompte : un, deux… sept. C'est toujours sept."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-GS-MTH-QTY-01" },
+        { "tagKind": "review", "competencyId": "TK-GSB-MTH-QTY-02" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "block",
+      "title": "Mon étiquette de boutique",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après l'eau et le rangement : « Pour la boutique, on fait une étiquette avec ton prénom. Comment on va faire ? » Laissez-le proposer, puis aidez : « D'abord on regarde les lettres, ensuite on décore. » (Pas encore vu : voir le repère.)",
+        "Montrez le papier où vous avez écrit son prénom en capitales. Nommez chaque lettre en français en la touchant ; l'enfant nomme celles qu'il connaît. Un nom de lettre en anglais est accueilli : redites-le en français.",
+        "L'enfant décore l'étiquette autour des lettres : points, traits, couleurs. Dites en décorant avec lui : « Nous décorons ensemble. »",
+        "Après : « Comment tu as fait ton étiquette ? » Aidez avec « D'abord…, ensuite… ». Il répond par une phrase, un mot ou en montrant. L'étiquette reste à la maison, sur la boutique.",
+        "Juste après, histoire et rituel de fin (6 min) : racontez l'histoire originale Teka « Les deux souris à la boutique » (étape suivante), puis l'enfant raconte à quelqu'un de la maison ce que les souris ont acheté.",
+        "« Pilou le hérisson ouvre une boutique. Deux souris arrivent : “Bonjour Pilou ! Nous voulons des cuillères !” Pilou demande : “Vous voulez combien de cuillères ?” “Nous en voulons sept !” Pilou compte jusqu'à sept. Les souris les mettent en tas : “Oh, il y en a moins !” Pilou rit : “Comptez : c'est toujours sept !” Et les souris rentrent contentes. »"
+      ],
+      "expectedChildAction": "L'enfant dit ou montre comment on va faire, nomme quelques lettres de son prénom, décore l'étiquette, puis dit deux étapes de ce qu'il a fait et écoute l'histoire.",
+      "dialogue": [
+        {
+          "parentFr": "Comment on va faire l'étiquette ?",
+          "expectedChild": "« D'abord les lettres… » ou il montre le papier.",
+          "recastFr": "D'abord on regarde les lettres, ensuite on décore."
+        },
+        {
+          "parentFr": "Cette lettre, tu sais comment elle s'appelle ?",
+          "expectedChild": "Il dit son nom en français, en anglais, ou il ne sait pas.",
+          "recastFr": "Elle est dans ton prénom. En français, son nom se dit comme ça… (dites-le)."
+        },
+        {
+          "parentFr": "Comment tu as fait ton étiquette ?",
+          "expectedChild": "« J'ai décoré », ou il montre.",
+          "recastFr": "D'abord tu as regardé les lettres, ensuite tu as décoré."
+        },
+        {
+          "parentFr": "Dans l'histoire, les souris disent : « Il y en a moins ! » C'est vrai ?",
+          "expectedChild": "« Non, c'est sept ! »",
+          "recastFr": "Non : en tas, c'est toujours sept cuillères."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-GSB-LNG-LNM-01" },
+        { "tagKind": "review", "competencyId": "TK-GSB-LNG-DIS-02" },
+        { "tagKind": "focus", "competencyId": "TK-GS-LNG-SYN-01" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: nous = we (us two), vous = you (two people), « il y en a autant » = there are as many, « c'est toujours sept » = it's still seven, une étiquette = a label, d'abord / ensuite = first / then. French letter names differ from English for E, I, J, G, R, U, Y, W, H: welcome what your child knows, then say the French name. The name paper stays at home."
+  },
+  "practice": "Pendant la semaine, au rangement, posez sept objets en ligne puis en tas : « Il y en a toujours sept ? » À table, dites « Nous mangeons » et, en parlant à deux personnes, « Vous voulez de l'eau ? »",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-GSB-MTH-QTY-02",
+      "minutes": 2,
+      "how": "Repère de départ au début de « Sept, c'est toujours sept » : la boîte cachée contient cinq bouchons, on en ajoute un ; l'enfant dit le nouveau nombre (jusqu'à six)."
+    },
+    {
+      "competencyId": "TK-GSB-LNG-DIS-02",
+      "minutes": 2,
+      "how": "Repère de départ dans « Mon étiquette de boutique » : l'enfant dit comment on va faire, puis comment il a fait, en deux étapes (d'abord, ensuite)."
+    },
+    {
+      "competencyId": "TK-GSB-LNG-LNM-01",
+      "minutes": 2,
+      "how": "Repère de départ dans « Mon étiquette de boutique » : l'enfant nomme en français des lettres de son prénom écrit sur papier ; le papier reste à la maison."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-GS-MTH-QTY-01",
+      "watchFor": "À « Sept, c'est toujours sept » : l'enfant dit-il qu'il y a toujours sept objets, en tas ou éparpillés, et autant de gros que de petits ? Pose-t-il huit cuillères pour la carte « 8 » ? Notez s'il a recompté, s'il a eu de l'aide, et la langue des nombres.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Cinq objets au lieu de sept ; l'adulte dit la phrase entière (« Nous voulons cinq cuillères ») et l'enfant la redit ou montre ; à la boîte, trois bouchons ; on ne nomme que la première lettre du prénom.",
+    "harder": "Neuf ou dix objets, gros et petits mélangés ; l'enfant fait parler les deux clients (« Nous voulons… ») ; il explique comment il sait que c'est toujours le même nombre ; il nomme toutes les lettres de son prénom."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : des chaussures, des cuillères, des bouchons, une boîte et des bouts de papier suffisent. La carte « 8 », l'étiquette et le prénom sont écrits à la main par l'adulte.",
+  "safety": [
+    "Bouchons et petites cuillères sous surveillance, hors de portée d'un enfant plus jeune, comptés et rangés à la fin (SR-SMALL).",
+    "Le prénom de l'enfant reste sur papier, à la maison ; il n'est ni entré ni noté dans Teka (SR-PRIV).",
+    "Pause mouvement dans un espace dégagé, au sol, l'adulte présent (SR-MOVE).",
+    "Le français d'abord ; l'enfant peut répondre en anglais ou en mélangeant, et l'adulte redit en français sans corriger (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, regard qui se perd, refus répétés, agitation. Raccourcissez le bloc en cours, chantez la comptine du marché, puis passez à l'histoire et au rituel de fin. On laisse tomber d'abord la décoration de l'étiquette, puis les collections de neuf ou dix ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "À l'école, la marchande se joue avec des camarades ; ici, les peluches et l'adulte les remplacent. Les terminaisons des verbes avec « nous » et « vous » viennent peu à peu : on reprend sans corriger. Les repères du jour ne sont pas des acquis supposés (SR-IND)."
+}

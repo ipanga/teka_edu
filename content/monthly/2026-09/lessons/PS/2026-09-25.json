@@ -1,0 +1,232 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-PS-2026-09-25",
+  "academicYear": "2026-2027",
+  "level": "PS",
+  "date": "2026-09-25",
+  "contentOrigin": "canonical",
+  "title": "On commence… c'est fini !",
+  "goals": [
+    {
+      "fr": "Reconnaître le signal du début (« On commence ! ») et de la fin (« C'est fini. ») d'un jeu, et le donner soi-même.",
+      "enParentNote": "Use the same family signal every day. A one-minute tidy-up song warns before the end."
+    },
+    {
+      "fr": "Revoir en jouant : courir et s'arrêter au signal, et deviner la suite d'une petite histoire de tous les jours."
+    }
+  ],
+  "childSentence": "On commence ! … C'est fini !",
+  "competencyLinks": {
+    "focus": ["TK-PS-TSP-DUR-02"],
+    "review": ["TK-PS-PHY-DEP-02", "TK-PS-LNG-CMP-02"],
+    "observe": [],
+    "readinessChecks": []
+  },
+  "entryCheck": "L'enfant réagit-il déjà à un signal familier (son prénom, un « on y va », une chanson) ? C'est parti. Sinon, faites le signal tout près de lui, avec un grand geste.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-PS-TSP-DUR-02",
+      "indicators": [
+        "Commence quand il entend « On commence ! » et s'arrête quand il entend « C'est fini. ».",
+        "Dit ou montre que le jeu est « fini ».",
+        "Donne lui-même le signal à Nounours."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Un objet pour le signal : deux mains qui tapent, ou une cuillère en bois et un bol en plastique",
+      "qty": "1",
+      "safety": "On tape doucement, loin des oreilles (SR-SOUND)."
+    },
+    {
+      "item": "Nounours : une peluche ou une poupée de la maison",
+      "qty": "1",
+      "safety": "Grande peluche sans petite pièce qui se détache (SR-SMALL)."
+    },
+    {
+      "item": "Les jouets du jeu libre et une caisse ou un panier de rangement",
+      "qty": "1 panier",
+      "safety": "Gros jouets seulement (SR-SMALL)."
+    },
+    {
+      "item": "Pour l'histoire du bain de Lili : un torchon (la serviette), une bassine vide, un tee-shirt (le pyjama)",
+      "qty": "1 de chaque",
+      "safety": "Bassine vide : pas d'eau aujourd'hui."
+    }
+  ],
+  "preparation": {
+    "minutes": 5,
+    "steps": [
+      "Lisez le guide une fois et chantez la chanson du rangement à voix haute.",
+      "Déroulé, à adapter : rituel d'ouverture 2 min → « Le signal » 4 min → jeu libre 10 min → pause mouvement 5 min → « Nounours danse, je dis stop » 3 min → jeu libre puis chanson du rangement 12 min → boisson et repos 5 min → histoire 3 min → rituel de fin 1 min.",
+      "Choisissez le signal de la famille et gardez-le chaque jour : par exemple deux tapes dans les mains + « On commence ! » ; deux tapes + « C'est fini. »",
+      "Dégagez un espace au sol, sans coin pointu, pour courir un peu. Mettez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : le signal « On commence ! »", "kind": "ritual", "minutes": 2, "adultGuided": true },
+    { "name": "Jeu libre, au choix de l'enfant (après « Le signal »)", "kind": "free_play", "minutes": 10, "adultGuided": false },
+    { "name": "Pause mouvement : marcher, puis s'arrêter comme une statue", "kind": "movement", "minutes": 5, "adultGuided": false },
+    { "name": "Pause boisson et repos (avant l'histoire)", "kind": "rest", "minutes": 5, "adultGuided": false },
+    { "name": "Rituel de fin : le signal « C'est fini »", "kind": "ritual", "minutes": 1, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "micro_block",
+      "title": "Le signal",
+      "minutes": 4,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (2 min) : faites le signal choisi (deux tapes) et dites clairement : « On commence ! » Chantez la comptine du mois : « Bonjour la porte, bonjour la table, / bonjour la chaise, c'est agréable ! / Bonjour Nounours, bonjour à toi, / on joue ensemble, un, deux, trois ! »",
+        "Expliquez avec Nounours : « Quand on fait clap clap “On commence !”, on commence. Quand on fait clap clap “C'est fini.”, on arrête. »",
+        "Jouez à courir : « On commence ! » L'enfant court quelques pas dans l'espace dégagé. « Stop ! C'est fini. » Il s'arrête. Recommencez deux ou trois fois, à son rythme.",
+        "Puis c'est lui qui fait le signal : vous courez, il dit « C'est fini ! » et vous vous arrêtez. Ensuite, jeu libre (10 min) puis pause mouvement (5 min)."
+      ],
+      "expectedChildAction": "L'enfant commence et s'arrête au signal, puis fait lui-même le signal pour l'adulte.",
+      "dialogue": [
+        {
+          "parentFr": "Clap clap ! On commence !",
+          "expectedChild": "Il se met à courir, ou tape des mains aussi.",
+          "recastFr": "On commence ! Tu cours."
+        },
+        {
+          "parentFr": "À toi de faire le signal !",
+          "expectedChild": "Il tape des mains, dit « fini » ou « stop ».",
+          "recastFr": "C'est fini ! Je m'arrête. Bravo !"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-TSP-DUR-02" },
+        { "tagKind": "review", "competencyId": "TK-PS-PHY-DEP-02" }
+      ]
+    },
+    {
+      "index": 2,
+      "kind": "micro_block",
+      "title": "Nounours danse, je dis stop",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement : faites danser Nounours. L'enfant tient le bol et la cuillère (ou tape des mains).",
+        "« C'est toi qui dis quand Nounours commence et quand il s'arrête. » Il tape deux fois : « On commence ! » Nounours danse. Il tape deux fois : « C'est fini. » Nounours s'arrête net.",
+        "Recommencez deux fois. S'il oublie de dire la phrase, dites-la avec lui ; un geste suffit."
+      ],
+      "expectedChildAction": "L'enfant donne le signal de début et de fin à Nounours, avec le geste et, s'il veut, les mots.",
+      "dialogue": [
+        {
+          "parentFr": "Nounours attend ton signal.",
+          "expectedChild": "Il tape et dit « commence » ou rien.",
+          "recastFr": "On commence ! Nounours danse."
+        },
+        {
+          "parentFr": "Et pour arrêter ?",
+          "expectedChild": "Il tape et dit « fini ».",
+          "recastFr": "C'est fini ! Nounours s'arrête."
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-TSP-DUR-02" }]
+    },
+    {
+      "index": 3,
+      "kind": "play",
+      "title": "Jeu libre, puis la chanson du rangement",
+      "minutes": 12,
+      "optional": false,
+      "adultGuided": false,
+      "steps": [
+        "Juste après Nounours qui danse : laissez l'enfant jouer librement avec ses jouets et Nounours. C'est lui qui décide.",
+        "Restez à côté, sans consigne et sans série de questions. De temps en temps seulement, une phrase courte sur ce qu'il fait.",
+        "Une minute avant la fin, chantez une seule fois la chanson du rangement (texte original Teka) : « Encore un peu, encore un peu, / et puis on range, tous les deux ; / les jouets dorment dans le panier, / c'est fini, on a joué ! »",
+        "Faites le signal « C'est fini. », rangez ensemble les jouets dans le panier, puis pause boisson et repos (5 min)."
+      ],
+      "expectedChildAction": "L'enfant joue à sa façon ; à la chanson, il comprend que la fin approche et aide à ranger quand on dit « C'est fini. ».",
+      "dialogue": [
+        {
+          "parentFr": "Encore un peu, encore un peu…",
+          "expectedChild": "Il continue un instant, ou commence à ranger.",
+          "recastFr": "… et puis on range. C'est bientôt fini."
+        },
+        {
+          "parentFr": "Clap clap ! C'est fini.",
+          "expectedChild": "Il range, dit « fini » ou proteste un peu.",
+          "recastFr": "C'est fini, on range. On rejouera demain."
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-TSP-DUR-02" }]
+    },
+    {
+      "index": 4,
+      "kind": "story",
+      "title": "Histoire : Le bain de Lili",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause boisson et repos, asseyez-vous avec l'enfant, la bassine vide, le torchon et le tee-shirt. Racontez lentement (histoire originale Teka) ; Lili la tortue est votre main.",
+        "« Lili la tortue va prendre son bain. On commence ! Elle entre dans l'eau : plouf ! Elle frotte ses pattes. Et après ? Elle sort et se sèche avec la serviette. Et après ? Elle met son pyjama. Le bain est fini ! Lili dit : “C'est fini !” »",
+        "Racontez une deuxième fois en vous arrêtant à chaque « Et après ? » : l'enfant montre la serviette ou le tee-shirt, fait le geste ou dit un mot. À la fin, il fait le signal « C'est fini ! ».",
+        "Rituel de fin (1 min) : faites le signal ensemble : clap clap, « C'est fini. » Puis au revoir Nounours."
+      ],
+      "expectedChildAction": "L'enfant écoute, montre ce qui vient après dans le bain de Lili, et fait le signal de fin.",
+      "dialogue": [
+        {
+          "parentFr": "Lili frotte ses pattes. Et après ?",
+          "expectedChild": "Il montre la serviette ou fait le geste de sécher.",
+          "recastFr": "Après, elle se sèche avec la serviette."
+        },
+        {
+          "parentFr": "Le bain est fini. Qu'est-ce qu'elle dit ?",
+          "expectedChild": "Il dit « fini » ou tape des mains.",
+          "recastFr": "« C'est fini ! »"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-PS-LNG-CMP-02" },
+        { "tagKind": "focus", "competencyId": "TK-PS-TSP-DUR-02" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: On commence ! = let's start!, C'est fini = it's over / finished, Encore un peu = a little more, on range = we tidy up, Et après ? = and then?. Keep one family signal every day (for example two claps). The tidy-up song gives a one-minute warning. Revisits: running and stopping on a signal, and guessing the next step of a daily-routine story."
+  },
+  "practice": "Pendant la semaine, utilisez le même signal pour commencer et finir un jeu, un bain ou un repas, et chantez la chanson du rangement une minute avant la fin. Laissez parfois l'enfant donner le signal.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-PS-PHY-DEP-02",
+      "minutes": 2,
+      "how": "Dans « Le signal » : l'enfant court quelques pas dans l'espace dégagé à « On commence ! » et s'arrête à « Stop ! C'est fini. », deux ou trois fois, à son rythme."
+    },
+    {
+      "competencyId": "TK-PS-LNG-CMP-02",
+      "minutes": 2,
+      "how": "Dans l'histoire « Le bain de Lili » : à chaque « Et après ? », l'enfant montre ou dit l'étape suivante de la routine du bain (se sécher, le pyjama)."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-PS-TSP-DUR-02",
+      "watchFor": "Dans « Le signal » et à la chanson du rangement : commence-t-il et s'arrête-t-il au signal, et dit-il ou montre-t-il que c'est « fini » ? Donne-t-il lui-même le signal ? Notez à part s'il comprend les mots ou seulement le geste.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Un seul signal, celui de la fin, toujours avec le même geste ; on marche au lieu de courir ; l'adulte donne tous les signaux.",
+    "harder": "L'enfant donne le signal de début et de fin pour toute la famille ; il chante la chanson du rangement avec l'adulte ; il dit ce que fait Lili après."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : le signal se fait avec les mains, Nounours, un panier de rangement et des objets de la maison pour l'histoire.",
+  "safety": [
+    "Course de quelques pas seulement, sur un sol dégagé, sans coin pointu ; l'adulte reste présent ; on s'arrête au premier signe de fatigue (SR-MOVE).",
+    "Signal doux : tapes dans les mains ou cuillère sur un bol en plastique, jamais près des oreilles (SR-SOUND).",
+    "Bassine vide pour l'histoire : pas d'eau aujourd'hui.",
+    "Le français d'abord ; un geste ou un mot anglais pour « fini » est accueilli (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, yeux frottés, refus répétés, agitation, pleurs, colère au moment de ranger. Chantez la chanson du rangement plus doucement, faites le signal de fin, puis le rituel de fin. On laisse tomber d'abord la course ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Le signal est un rituel de famille, pas une sonnerie d'école. Un enfant qui a du mal à arrêter un jeu reçoit la chanson une minute avant : ce n'est jamais une punition (SR-IND)."
+}

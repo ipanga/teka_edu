@@ -1,0 +1,234 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-GS-2026-09-02",
+  "academicYear": "2026-2027",
+  "level": "GS",
+  "date": "2026-09-02",
+  "contentOrigin": "canonical",
+  "title": "Les mots de la maison et les grandes boucles",
+  "goals": [
+    {
+      "fr": "Nommer en français des objets de la maison et de la rue, ou les montrer quand l'adulte les nomme.",
+      "enParentNote": "A starting point only: we observe which French words your child already uses; nothing is assumed."
+    },
+    {
+      "fr": "Faire de grandes boucles avec tout le bras, puis plus petites sur une feuille, bien assis.",
+      "enParentNote": "A warm-up check before later handwriting work. No writing today, and the grip is never corrected."
+    }
+  ],
+  "childSentence": "Je fais une grande boucle avec mon épaule, mon coude, mon poignet et mes doigts !",
+  "competencyLinks": {
+    "focus": [],
+    "review": ["TK-GSB-LNG-VOC-01", "TK-GSB-LNG-GES-03", "TK-GSB-LNG-GES-01"],
+    "observe": [],
+    "readinessChecks": [
+      {
+        "competencyId": "TK-GSB-LNG-VOC-01",
+        "ifNotYetSeen": "Aujourd'hui, dans « La promenade des mots », gardez cinq objets seulement : vous les nommez en les touchant, l'enfant les montre ou les apporte ; une réponse en anglais est redite en français. Le travail sur les mots de la rentrée, prévu le 3 septembre, partira de là ; rien n'est noté comme acquis."
+      },
+      {
+        "competencyId": "TK-GSB-LNG-GES-03",
+        "ifNotYetSeen": "Aujourd'hui, dans « Les grandes boucles », faites d'abord des ronds dans l'air avec tout le bras, puis au mur sur la grande feuille avec un gros crayon, vous à côté qui faites pareil ; pas de petite feuille. Le travail du 16 septembre sur la tenue du crayon partira de là."
+      },
+      {
+        "competencyId": "TK-GSB-LNG-GES-01",
+        "ifNotYetSeen": "Aujourd'hui, à table, installez l'enfant : pieds posés au sol ou sur une boîte, l'autre main à plat sur la feuille ; montrez sur votre propre feuille, sans le corriger. S'il préfère, il dessine debout au mur. Le travail du 16 septembre partira de cette version facile."
+      }
+    ]
+  },
+  "entryCheck": "Deuxième jour : on ne sait pas encore quels mots l'enfant dit en français ni comment il tient un crayon, et on ne le suppose pas. Les trois jeux servent de repères de départ. L'enfant participe toujours, quelle que soit sa réponse.",
+  "successIndicators": [],
+  "materials": [
+    {
+      "item": "Une grande feuille : papier d'emballage, carton ouvert, ou deux feuilles collées",
+      "qty": "1",
+      "safety": "L'adulte la fixe au mur avec du ruban adhésif de peintre, à hauteur des épaules de l'enfant."
+    },
+    {
+      "item": "De gros crayons ou feutres lavables, dont un crayon court",
+      "qty": "3 ou 4",
+      "safety": "Lavables et non toxiques ; capuchons gardés par l'adulte, hors de portée d'un enfant plus jeune (SR-SMALL, SR-ART)."
+    },
+    {
+      "item": "Des feuilles de papier ordinaire",
+      "qty": "2 ou 3",
+      "safety": "Aucun objet tranchant."
+    },
+    {
+      "item": "Une chaise et une table ; une boîte ou deux gros livres pour poser les pieds si besoin",
+      "qty": "1 + 1",
+      "safety": "Chaise stable ; l'enfant ne monte pas debout dessus (SR-HEIGHT)."
+    },
+    {
+      "item": "Pilou le hérisson : une chaussette enfilée sur la main de l'adulte, ou une peluche",
+      "qty": "1",
+      "safety": "Chaussette propre, sans petite décoration collée."
+    },
+    {
+      "item": "Les objets déjà dans la pièce : porte, fenêtre, table, chaise, lampe ; et une cuillère, une chaussure",
+      "qty": "5 à 8",
+      "safety": "On montre les meubles du doigt ; on ne les déplace pas."
+    }
+  ],
+  "preparation": {
+    "minutes": 7,
+    "steps": [
+      "Lisez le guide une fois, avec la comptine et l'histoire à voix haute.",
+      "Déroulé : rituel 3 min → « La promenade des mots » 10 min → pause mouvement 4 min → « Les grandes boucles » 9 min → eau et rangement 4 min → « Bien assis pour dessiner » 9 min → histoire et rituel de fin 6 min. On peut raccourcir à tout moment.",
+      "Fixez la grande feuille au mur, à hauteur des épaules de l'enfant. Sur la table : les feuilles, les crayons, et une boîte pour les pieds si la chaise est haute.",
+      "Mettez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour, la date et la comptine des articulations", "kind": "ritual", "minutes": 3, "adultGuided": true },
+    { "name": "Pause mouvement entre les mots et les boucles : le robot qui se dégourdit", "kind": "movement", "minutes": 4, "adultGuided": false },
+    { "name": "Eau et rangement entre le mur et la table", "kind": "transition", "minutes": 4, "adultGuided": false },
+    { "name": "Histoire et rituel de fin", "kind": "ritual", "minutes": 6, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "block",
+      "title": "La promenade des mots de la maison",
+      "minutes": 10,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (3 min) : « Bonjour ! Aujourd'hui, nous sommes… » (la date du jour où vous jouez). « D'abord les mots de la maison, ensuite les grandes boucles, après le dessin. » Comptine originale Teka, avec les gestes : « Mon épaule fait un grand tour, / mon coude fait un petit tour, / mon poignet dit coucou, / mes doigts dansent partout ! »",
+        "Promenez-vous dans la pièce avec Pilou sur la main. Pilou demande : « C'est quoi, ça ? » en montrant la porte, la fenêtre, la table, la chaise, la lampe. Laissez l'enfant nommer d'abord ; s'il ne dit rien, nommez avec l'article : « La porte. »",
+        "Puis inversez : « Montre-moi la fenêtre. » « Apporte-moi une cuillère. » L'enfant montre ou apporte. Une réponse en anglais est accueillie : redites le mot en français, sans corriger.",
+        "Regardez par la fenêtre ou par la porte ouverte, sans sortir : « Qu'est-ce qu'on voit dans la rue ? » Nommez avec lui deux ou trois choses visibles : la route, un arbre, une maison, une voiture.",
+        "Ensuite, pause mouvement (4 min) : le robot qui se dégourdit. Debout au sol, on fait tourner les épaules, plier les coudes, tourner les poignets et bouger les doigts."
+      ],
+      "expectedChildAction": "L'enfant nomme ou montre des objets de la maison et de la rue, apporte un objet nommé et redit un mot s'il le veut.",
+      "dialogue": [
+        {
+          "parentFr": "Pilou : « C'est quoi, ça ? »",
+          "expectedChild": "« La porte ! », « door », ou il montre.",
+          "recastFr": "C'est la porte. Pilou dit : « Bonjour, la porte ! »"
+        },
+        {
+          "parentFr": "Apporte-moi une cuillère, s'il te plaît.",
+          "expectedChild": "Il apporte la cuillère.",
+          "recastFr": "Merci ! C'est une cuillère."
+        },
+        {
+          "parentFr": "Qu'est-ce qu'on voit dans la rue ?",
+          "expectedChild": "« Un arbre », « a car », ou il montre.",
+          "recastFr": "Redites en français ce qu'il nomme ou montre : « Oui, une voiture ! » Puis : « Et là, qu'est-ce que c'est ? »"
+        }
+      ],
+      "competencies": [{ "tagKind": "review", "competencyId": "TK-GSB-LNG-VOC-01" }]
+    },
+    {
+      "index": 2,
+      "kind": "block",
+      "title": "Les grandes boucles au mur",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement, debout devant la grande feuille au mur : « Regarde : je fais une grande boucle avec tout mon bras. » Faites des boucles qui roulent comme des vagues ou comme de la fumée, de gauche à droite.",
+        "L'enfant prend un gros crayon et fait pareil, avec tout le bras. Nommez : « Ton épaule tourne. » Puis des boucles plus petites : « Maintenant, c'est ton coude qui travaille. »",
+        "Enfin, sur une feuille posée sur la table, encore plus petit : « Ton poignet tourne, tes doigts guident le crayon. » Ne corrigez pas sa façon de tenir le crayon ; gaucher ou droitier, c'est très bien.",
+        "Il peut dire ce que font ses boucles : « Ça roule », « C'est la fumée ». Ensuite, eau et rangement (4 min)."
+      ],
+      "expectedChildAction": "L'enfant fait de grandes boucles au mur avec tout le bras, puis des boucles plus petites sur une feuille, et peut nommer une articulation.",
+      "dialogue": [
+        {
+          "parentFr": "Tu fais une grande boucle avec tout ton bras ?",
+          "expectedChild": "Il trace de grands ronds, ou des traits.",
+          "recastFr": "S'il fait des boucles : « Une grande boucle : ton épaule tourne ! » S'il fait des traits : « On essaie ensemble, tout le bras qui tourne, comme ça. »"
+        },
+        {
+          "parentFr": "Et plus petit, sur la feuille ?",
+          "expectedChild": "Il trace des boucles plus petites, ou des ronds.",
+          "recastFr": "Plus petit : c'est ton poignet qui tourne."
+        }
+      ],
+      "competencies": [{ "tagKind": "review", "competencyId": "TK-GSB-LNG-GES-03" }]
+    },
+    {
+      "index": 3,
+      "kind": "block",
+      "title": "Bien assis pour dessiner la rue",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après l'eau et le rangement, à table, côte à côte : « Regarde comme je m'assois : mes pieds sont posés, mon dos est droit, ma main tient la feuille. » Si les pieds de l'enfant pendent, posez une boîte dessous.",
+        "L'enfant dessine la rue ou la maison vue tout à l'heure : une maison, une porte, un arbre, une voiture… et de la fumée en boucles. Regardez s'il tient la feuille avec l'autre main, sans le corriger.",
+        "Pendant qu'il dessine : « Qu'est-ce que tu dessines ? » Il nomme en français, en anglais, ou montre ; redites en français. Si vous voulez, écrivez à côté du dessin un ou deux mots qu'il vous dicte.",
+        "Juste après, histoire et rituel de fin (6 min) : racontez l'histoire originale Teka « La feuille qui glissait » (étape suivante), puis l'enfant montre son dessin à quelqu'un de la maison et dit un mot de la journée.",
+        "« Pilou le hérisson veut dessiner sa maison. Il s'assoit, mais ses pieds pendent et sa feuille glisse : “Oh non !” Mina la souris arrive : “Pilou, pose tes pieds sur la boîte. Et tiens ta feuille avec l'autre main !” Pilou essaie. La feuille ne glisse plus. Il dessine une grande boucle : la fumée de la cheminée. “Merci, Mina !” »"
+      ],
+      "expectedChildAction": "L'enfant s'assoit les pieds posés, tient la feuille avec l'autre main, dessine la maison ou la rue en nommant ce qu'il dessine, puis écoute l'histoire.",
+      "dialogue": [
+        {
+          "parentFr": "Qu'est-ce que tu dessines ?",
+          "expectedChild": "« Une maison », « a tree », ou il montre.",
+          "recastFr": "Redites en français ce qu'il dessine vraiment : « Un arbre ! » (ou une maison, une voiture…)."
+        },
+        {
+          "parentFr": "Dans l'histoire, pourquoi la feuille de Pilou glissait ?",
+          "expectedChild": "« Il tient pas », ou il pose sa main sur sa feuille.",
+          "recastFr": "Il ne tenait pas sa feuille. Avec l'autre main, elle ne glisse plus."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-GSB-LNG-GES-01" },
+        { "tagKind": "review", "competencyId": "TK-GSB-LNG-VOC-01" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: la porte = the door, la fenêtre = the window, la rue = the street, une boucle = a loop, l'épaule / le coude / le poignet / les doigts = shoulder / elbow / wrist / fingers, « tiens ta feuille » = hold your paper. These are starting-point checks, not lessons to master. Never correct the grip or the hand used: a left-handed child stays left-handed."
+  },
+  "practice": "Pendant la semaine, nommez un objet de la maison quand vous l'utilisez (« Je ferme la fenêtre ») et proposez parfois de grandes boucles dans l'air ou sur une vieille feuille au mur, avec tout le bras.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-GSB-LNG-VOC-01",
+      "minutes": 3,
+      "how": "Repère de départ dans « La promenade des mots » : l'enfant nomme ou montre des objets de la maison et de la rue en français ; repris en dessinant la rue."
+    },
+    {
+      "competencyId": "TK-GSB-LNG-GES-03",
+      "minutes": 3,
+      "how": "Repère de départ dans « Les grandes boucles » : boucles fluides au mur avec tout le bras, puis plus petites sur la feuille (épaule, coude, poignet, doigts)."
+    },
+    {
+      "competencyId": "TK-GSB-LNG-GES-01",
+      "minutes": 2,
+      "how": "Repère de départ au début de « Bien assis pour dessiner » : pieds posés, l'autre main tient la feuille ; on regarde, on ne corrige pas."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-GSB-LNG-VOC-01",
+      "watchFor": "À la promenade des mots : quels objets de la maison et de la rue l'enfant nomme-t-il en français, seul ou après un modèle ? Notez à part ce qu'il comprend (il montre) et ce qu'il dit, et la langue de ses réponses. Un mot connu seulement en anglais est un écart de langue, pas de savoir.",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-GSB-LNG-GES-03",
+      "watchFor": "Aux grandes boucles : l'enfant fait-il des boucles fluides au mur avec tout le bras, puis plus petites sur la feuille ? Notez s'il a fallu un modèle. C'est un repère de départ, pas une note ; la prise du crayon n'est pas corrigée.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Cinq objets seulement à la promenade : l'adulte nomme, l'enfant montre. Des ronds dans l'air puis au mur, sans petite feuille. À table, l'adulte installe les pieds et la feuille ; l'enfant dessine ce qu'il veut.",
+    "harder": "L'enfant fait deviner un objet à Pilou en le décrivant (« Il sert à s'asseoir ») ; au mur, une ligne de boucles sans lever le crayon ; il dicte une phrase sur son dessin (« La maison a une porte rouge »)."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : un carton ouvert ou du papier d'emballage au mur, quelques feuilles, des crayons et les objets de la maison suffisent. Sans grande feuille, faites les boucles dans l'air, puis sur une feuille posée sur la table.",
+  "safety": [
+    "Feutres lavables et non toxiques ; on protège les vêtements et le sol ; on se lave les mains après (SR-ART).",
+    "Crayons et capuchons sous surveillance, hors de portée d'un enfant plus jeune, comptés et rangés à la fin (SR-SMALL).",
+    "On regarde la rue par la fenêtre ou la porte, sans sortir ; l'enfant ne monte ni sur une chaise ni sur un meuble pour voir (SR-HEIGHT, SR-OUT).",
+    "Pause mouvement debout au sol, dans un espace dégagé, l'adulte présent (SR-MOVE).",
+    "Le français d'abord ; l'enfant peut répondre en anglais ou en mélangeant, et l'adulte redit en français sans corriger (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, regard qui se perd, refus répétés, agitation, main fatiguée. Raccourcissez le bloc en cours, faites la comptine des articulations, puis passez à l'histoire et au rituel de fin. On laisse tomber d'abord les boucles sur la petite feuille, puis le dessin de la rue ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Séance de vérification de départ : ces repères ne sont ni des acquis supposés de l'année précédente ni un programme de moyenne section. La tenue du crayon se guide sans jamais forcer ; aucune écriture n'est demandée (SR-IND)."
+}

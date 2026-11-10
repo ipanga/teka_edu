@@ -1,0 +1,229 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-GS-2026-09-01",
+  "academicYear": "2026-2027",
+  "level": "GS",
+  "date": "2026-09-01",
+  "contentOrigin": "canonical",
+  "title": "C'est la rentrée : l'intrus et le goûter des six invités",
+  "goals": [
+    {
+      "fr": "Trouver l'intrus dans un petit groupe d'objets et dire pourquoi, en français ou en montrant.",
+      "enParentNote": "Warm-up check of what your child can already do, not something to master today."
+    },
+    {
+      "fr": "Compter jusqu'à six objets et dire combien il y en a en tout.",
+      "enParentNote": "We observe; we do not assume what was learned before. Any language is welcome."
+    }
+  ],
+  "childSentence": "Ce n'est pas de la même famille : c'est l'intrus !",
+  "competencyLinks": {
+    "focus": [],
+    "review": ["TK-GSB-LNG-VOC-02", "TK-GSB-MTH-QTY-04"],
+    "observe": [],
+    "readinessChecks": [
+      {
+        "competencyId": "TK-GSB-LNG-VOC-02",
+        "ifNotYetSeen": "Aujourd'hui, l'enfant joue quand même : dans « Le jeu de l'intrus », formez des groupes très différents (trois crayons et une cuillère), dites la famille en français (« les crayons ») et laissez-le montrer l'intrus. Le travail sur les catégories, prévu plus tard, partira de cette version facile."
+      },
+      {
+        "competencyId": "TK-GSB-MTH-QTY-04",
+        "ifNotYetSeen": "Aujourd'hui, au goûter, prenez trois ou quatre invités : comptez ensemble en touchant chaque gobelet, puis ajoutez un invité à la fois. Le comptage jusqu'à dix, prévu en octobre, partira de cette version facile ; rien n'est noté comme acquis."
+      }
+    ]
+  },
+  "entryCheck": "Premier jour : on ne sait pas encore ce que l'enfant sait dire ou faire en français, et on ne le suppose pas. Les deux jeux servent de repères de départ. L'enfant participe toujours, quelle que soit sa réponse.",
+  "successIndicators": [],
+  "materials": [
+    {
+      "item": "Pour l'intrus : 3 crayons, 4 cuillères, 4 chaussettes propres, 1 fruit (banane, orange…) ; on les réutilise ensuite",
+      "qty": "12 objets",
+      "safety": "Objets de la maison ; le fruit n'est pas mangé pendant le jeu ; les crayons sont rangés à la fin, hors de portée d'un enfant plus jeune (SR-SMALL)."
+    },
+    {
+      "item": "Six « invités » : peluches, poupées, figurines, ou à défaut objets debout (rouleaux de papier, bouteilles fermées)",
+      "qty": "6",
+      "safety": "Rien de petit qui traîne ensuite par terre ; bouteilles bien fermées (SR-SMALL)."
+    },
+    {
+      "item": "Six assiettes en plastique, ou à défaut six feuilles de papier posées comme « sets de table »",
+      "qty": "6",
+      "safety": "Vaisselle incassable seulement (SR-SMALL)."
+    },
+    {
+      "item": "Huit gobelets incassables (en plastique ou en carton), ou à défaut huit cuillères",
+      "qty": "8",
+      "safety": "Pas de verre (SR-SMALL)."
+    },
+    {
+      "item": "Pour le sac de rentrée : 2 feuilles de papier et 1 livre ou cahier (à défaut, une feuille pliée « pour faire comme si »)",
+      "qty": "3 objets",
+      "safety": "Aucun objet tranchant."
+    },
+    {
+      "item": "Un sac ou un cartable, et un panier ou une boîte",
+      "qty": "1 + 1",
+      "safety": "Aucun objet tranchant dans le sac."
+    }
+  ],
+  "preparation": {
+    "minutes": 9,
+    "steps": [
+      "Lisez le guide une fois, avec la comptine et l'histoire à voix haute.",
+      "Déroulé : rituel 3 min → « Le jeu de l'intrus » 10 min → pause mouvement 4 min → « Le goûter des six invités » 9 min → eau et rangement 4 min → « Mon sac de rentrée » 9 min → histoire et rituel de fin 6 min. On peut raccourcir à tout moment.",
+      "Pour l'intrus, préparez trois groupes sur un plateau ou une serviette : 3 crayons + 1 cuillère ; 3 chaussettes + 1 fruit ; 3 cuillères + 1 chaussette.",
+      "Dans une pièce, asseyez les six invités avec une assiette (ou une feuille) devant chacun. Posez les huit gobelets sur une autre table ou dans un autre coin, à quelques pas.",
+      "Mettez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour, la date et la comptine de la trousse", "kind": "ritual", "minutes": 3, "adultGuided": true },
+    { "name": "Pause mouvement entre l'intrus et le goûter : la ronde des invités", "kind": "movement", "minutes": 4, "adultGuided": false },
+    { "name": "Eau et rangement entre le goûter et le sac de rentrée", "kind": "transition", "minutes": 4, "adultGuided": false },
+    { "name": "Histoire et rituel de fin", "kind": "ritual", "minutes": 6, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "block",
+      "title": "Le jeu de l'intrus",
+      "minutes": 10,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (3 min) : « Bonjour ! Aujourd'hui, nous sommes… » (dites la date du jour où vous jouez). « D'abord l'intrus, ensuite un goûter, après le sac de rentrée. » Comptine originale Teka : « Un crayon, deux crayons, trois crayons dans ma trousse, / quatre, cinq, six : attention, ça pousse ! / Je les range, je les compte, de un jusqu'à six, / la trousse est fermée : clic ! »",
+        "Montrez le premier groupe : trois crayons et une cuillère. « Regarde. Il y a un intrus : il n'est pas de la même famille. C'est lequel ? » Laissez l'enfant montrer.",
+        "Demandez pourquoi : « Pourquoi c'est l'intrus ? » Aidez avec une phrase : « Les crayons, c'est pour dessiner ; la cuillère, c'est pour manger. »",
+        "Montrez les deux autres groupes : trois chaussettes et un fruit, puis trois cuillères et une chaussette. Puis inversez les rôles : avec ces objets, l'enfant prépare un groupe avec un intrus pour vous.",
+        "Pour finir, une devinette de mots : « Content… un autre mot pour content ? Joyeux ! » Acceptez une réponse en anglais : redites-la en français.",
+        "Ensuite, pause mouvement (4 min) : la ronde des invités, en dansant au sol."
+      ],
+      "expectedChildAction": "L'enfant montre l'intrus, explique avec un mot, une phrase ou un geste, puis prépare à son tour un groupe avec un intrus.",
+      "dialogue": [
+        {
+          "parentFr": "Il y a un intrus. C'est lequel ?",
+          "expectedChild": "Il montre la cuillère, ou dit « the spoon ».",
+          "recastFr": "Oui, la cuillère est l'intrus. Les autres sont des crayons."
+        },
+        {
+          "parentFr": "Pourquoi c'est l'intrus ?",
+          "expectedChild": "« Parce que… manger », ou un geste de manger.",
+          "recastFr": "Parce que la cuillère sert à manger, et les crayons servent à dessiner."
+        },
+        {
+          "parentFr": "À toi ! Tu prépares un intrus pour moi ?",
+          "expectedChild": "Il forme un groupe avec un objet différent.",
+          "recastFr": "Je cherche… c'est la chaussette ! Elle n'est pas de la même famille."
+        }
+      ],
+      "competencies": [{ "tagKind": "review", "competencyId": "TK-GSB-LNG-VOC-02" }]
+    },
+    {
+      "index": 2,
+      "kind": "block",
+      "title": "Le goûter des six invités",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement, montrez les invités assis : « Les invités ont soif. Il faut un gobelet pour chaque invité, pas plus, pas moins. »",
+        "L'enfant peut compter les invités avant de partir. Défi, seulement s'il en a envie : rapporter les gobelets en un seul voyage. Un deuxième voyage est toujours permis ; ce n'est pas une erreur.",
+        "Au retour, il pose un gobelet devant chaque invité. « Il y en a assez ? Trop ? Pas assez ? » Comptez ensemble en touchant chaque gobelet : « un, deux, trois, quatre, cinq, six. Il y en a six. »",
+        "S'il en manque ou s'il y en a trop, on ajuste ensemble : « On va en chercher un autre ? » ou « On en rapporte un ? »",
+        "Si c'est facile, rejouez avec cinq invités (un invité part se reposer), puis faites revenir le sixième : « Il faut combien de gobelets maintenant ? » On reste à six au plus aujourd'hui.",
+        "Ensuite, eau et rangement (4 min) : on boit un peu d'eau et on remet les gobelets dans un coin."
+      ],
+      "expectedChildAction": "L'enfant compte les invités, rapporte des gobelets en un ou plusieurs voyages, en pose un par invité et dit combien il y en a en tout.",
+      "dialogue": [
+        {
+          "parentFr": "Combien de gobelets faut-il ?",
+          "expectedChild": "Il compte les invités, en français, en anglais ou sur ses doigts.",
+          "recastFr": "Six invités, donc six gobelets. Un pour chaque invité."
+        },
+        {
+          "parentFr": "Il y en a combien, en tout ?",
+          "expectedChild": "« Six ! », « six » en anglais, ou il montre six doigts.",
+          "recastFr": "Il y en a six. Le dernier nombre dit combien il y en a."
+        },
+        {
+          "parentFr": "Le sixième invité revient. Il faut combien de gobelets ?",
+          "expectedChild": "« Six ! », ou il va chercher un gobelet de plus.",
+          "recastFr": "Cinq et encore un : six gobelets pour six invités."
+        }
+      ],
+      "competencies": [{ "tagKind": "review", "competencyId": "TK-GSB-MTH-QTY-04" }]
+    },
+    {
+      "index": 3,
+      "kind": "block",
+      "title": "Mon sac de rentrée",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après l'eau et le rangement, mélangez dans le panier les objets « école » (les 3 crayons, les 2 feuilles, le livre ou le cahier) et « cuisine » (les 4 cuillères, 1 gobelet).",
+        "« Ça, c'est pour l'école ou pour la cuisine ? » L'enfant trie : le sac pour l'école, le panier pour la cuisine. Avec une feuille pliée à la place du cahier, dites : « On fait comme si c'était un cahier. »",
+        "Quand le tri est fini : « Il y a six objets d'école. On les met dans le sac. Compte avec moi ! » Il met un objet à la fois en comptant ; vous comptez avec lui.",
+        "Fermez le sac : « Clic ! » Rouvrez-le et recomptez ensemble : « Il y en a toujours six ? »",
+        "Juste après, histoire et rituel de fin (6 min) : racontez l'histoire originale Teka « La trousse qui ne fermait pas », puis l'enfant raconte à quelqu'un de la maison ce qu'il a fait aujourd'hui.",
+        "Histoire : « Une petite trousse voulait aller à l'école. Elle était trop pleine : six crayons, une gomme, une règle, une cuillère et une chaussette ! “Clic ?” Non, elle ne fermait pas. Elle sortit la cuillère : “Pour la cuisine !” Elle sortit la chaussette : “Pour les pieds !” Puis elle compta ses crayons : un, deux, trois, quatre, cinq, six. “Clic !” Elle fermait ! Et elle partit à l'école. »"
+      ],
+      "expectedChildAction": "L'enfant trie les objets en deux familles, met les six objets d'école dans le sac en comptant, puis écoute l'histoire et dit ce qui était l'intrus de la trousse.",
+      "dialogue": [
+        {
+          "parentFr": "La cuillère, c'est pour l'école ou pour la cuisine ?",
+          "expectedChild": "« Cuisine ! » ou il la pose dans le panier.",
+          "recastFr": "Pour la cuisine. Elle va dans le panier."
+        },
+        {
+          "parentFr": "Dans l'histoire, qu'est-ce qui n'était pas à sa place dans la trousse ?",
+          "expectedChild": "« La chaussette ! » « La cuillère ! »",
+          "recastFr": "La cuillère et la chaussette : ce sont les intrus de la trousse !"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-GSB-LNG-VOC-02" },
+        { "tagKind": "review", "competencyId": "TK-GSB-MTH-QTY-04" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: l'intrus = the odd one out, la famille (here) = the category, « pour l'école / pour la cuisine » = for school / for the kitchen, un gobelet = a cup, « Il y en a combien ? » = how many are there? Today only shows where your child starts. A second trip for the cups is fine. A « not yet seen » result only means we start with the easier version."
+  },
+  "practice": "Pendant la semaine, au moment de mettre la table, proposez d'apporter juste assez de cuillères, en un ou deux voyages ; ou glissez un intrus dans le linge à ranger : « Qu'est-ce qui n'est pas de la même famille ? »",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-GSB-LNG-VOC-02",
+      "minutes": 3,
+      "how": "Repère de départ dans « Le jeu de l'intrus » : l'enfant trouve l'intrus d'un groupe et dit pourquoi ; repris au tri du sac de rentrée."
+    },
+    {
+      "competencyId": "TK-GSB-MTH-QTY-04",
+      "minutes": 3,
+      "how": "Repère de départ dans « Le goûter des six invités » : l'enfant compte six objets en les touchant un par un et dit « six » pour le total."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-GSB-MTH-QTY-04",
+      "watchFor": "Au goûter des invités : l'enfant compte-t-il six objets en touchant chacun une fois, et dit-il « six » pour le total ? Notez à part la langue (français, anglais, mélange), le nombre de voyages et si l'adulte a aidé. C'est un repère de départ, pas une note.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Groupes très différents pour l'intrus ; trois ou quatre invités seulement au goûter, avec un comptage fait ensemble ; trier seulement quatre objets.",
+    "harder": "Intrus plus fins (trois cuillères et un gobelet) avec une explication en phrase ; au goûter, l'invitation à tout rapporter en un seul voyage (un deuxième reste permis) ; dire combien il en manque s'il en manque. On ne dépasse pas six aujourd'hui."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : tout se fait avec des objets de la maison. Sans peluches, des rouleaux de papier ou des bouteilles fermées font les invités ; sans assiettes, des feuilles de papier ; sans gobelets, des cuillères.",
+  "safety": [
+    "Si un enfant plus jeune est présent, les crayons et petits objets restent hors de sa portée ; on compte et on range tout à la fin (SR-SMALL).",
+    "Vaisselle incassable seulement ; pas de verre (SR-SMALL).",
+    "Pause mouvement dans un espace dégagé ; on marche ou on danse au sol, jamais sur un meuble (SR-MOVE, SR-HEIGHT).",
+    "Le français d'abord ; l'enfant peut répondre en anglais ou en mélangeant, et l'adulte redit en français sans corriger (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, regard qui se perd, refus répétés, agitation, énervement. Raccourcissez le bloc en cours, faites la ronde des invités ou la comptine, puis passez à l'histoire et au rituel de fin. On laisse tomber d'abord la devinette de mots, puis le tri du sac ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Séance de vérification de départ : ces repères ne sont pas des acquis de l'année précédente et ne sont pas un programme de moyenne section. À l'école, ces jeux se font en groupe ; ici, l'adulte et les invités remplacent les camarades (SR-IND)."
+}

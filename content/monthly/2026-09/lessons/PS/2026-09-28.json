@@ -1,0 +1,230 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-PS-2026-09-28",
+  "academicYear": "2026-2027",
+  "level": "PS",
+  "date": "2026-09-28",
+  "contentOrigin": "canonical",
+  "title": "Le café de Nounours",
+  "goals": [
+    {
+      "fr": "Se laver les mains avec l'aide de l'adulte, en disant la comptine de un à six pendant qu'on frotte.",
+      "enParentNote": "Consolidation day: no new competency is scheduled; familiar ideas come back in a new game, even if some are still new to your child."
+    },
+    {
+      "fr": "Oser demander au café de Nounours : « Encore ! », « De l'eau, s'il te plaît », avec un mot, un geste ou dans sa langue."
+    }
+  ],
+  "childSentence": "Je frotte, je frotte : un, deux, trois, quatre, cinq, six ! De l'eau, s'il te plaît !",
+  "competencyLinks": {
+    "focus": [],
+    "review": ["TK-PS-VIV-COR-03", "TK-PS-LNG-DIS-01", "TK-PS-MTH-QTY-09"],
+    "observe": [],
+    "readinessChecks": []
+  },
+  "entryCheck": "Consolidation : aucune compétence nouvelle n'est programmée ; on reprend des jeux des jours précédents (se laver les mains, demander, la comptine de un à six). Si l'enfant ne les connaît pas encore, présentez-les simplement : ce n'est pas un retard.",
+  "successIndicators": [],
+  "materials": [
+    {
+      "item": "Eau propre qui coule (robinet, ou cruche versée par l'adulte sur une bassine vide), un savon, une serviette propre",
+      "qty": "1 + 1 + 1",
+      "safety": "Eau à température ordinaire ; l'adulte verse et reste à côté ; la bassine est vidée et le sol essuyé tout de suite après (SR-WATER)."
+    },
+    {
+      "item": "Pour le café : deux gobelets en plastique, une petite carafe ou une bouteille en plastique d'eau, deux assiettes",
+      "qty": "2 + 1 + 2",
+      "safety": "Plastique seulement ; l'adulte verse ; on essuie tout de suite si ça coule (SR-WATER)."
+    },
+    {
+      "item": "Des chaussettes roulées qui jouent les gâteaux",
+      "qty": "4",
+      "safety": "Grandes boules souples ; rien à manger pendant le jeu (SR-SMALL, SR-FOOD)."
+    },
+    {
+      "item": "Nounours : une peluche ou une poupée de la maison",
+      "qty": "1",
+      "safety": "Grande peluche sans petite pièce qui se détache (SR-SMALL)."
+    }
+  ],
+  "preparation": {
+    "minutes": 5,
+    "steps": [
+      "Lisez le guide une fois et dites la comptine de un à six à voix haute.",
+      "Déroulé, à adapter : rituel d'ouverture 2 min → « Mains propres, un à six » 4 min → jeu libre 10 min → pause mouvement 5 min → « Au café de Nounours » 3 min → « Le café, à toi de jouer » 12 min → boisson et repos 5 min → histoire 3 min → rituel de fin 1 min.",
+      "Près du lavabo, ou par terre sur une serviette : une bassine VIDE et une cruche d'eau propre gardée par vous. Préparez le café sur une petite table basse ou par terre : gobelets, carafe, assiettes, gâteaux-chaussettes.",
+      "Mettez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour et comptine du mois", "kind": "ritual", "minutes": 2, "adultGuided": true },
+    { "name": "Jeu libre, au choix de l'enfant (après « Mains propres »)", "kind": "free_play", "minutes": 10, "adultGuided": false },
+    { "name": "Pause mouvement : secouer les mains, sauter à pieds joints au sol", "kind": "movement", "minutes": 5, "adultGuided": false },
+    { "name": "Pause boisson et repos (avant l'histoire)", "kind": "rest", "minutes": 5, "adultGuided": false },
+    { "name": "Rituel de fin : c'est fini", "kind": "ritual", "minutes": 1, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "micro_block",
+      "title": "Mains propres, un à six",
+      "minutes": 4,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (2 min) : « Bonjour ! On commence. » Chantez la comptine du mois : « Bonjour la porte, bonjour la table, / bonjour la chaise, c'est agréable ! / Bonjour Nounours, bonjour à toi, / on joue ensemble, un, deux, trois ! »",
+        "« Avant le café, on se lave les mains. » Montrez sur vos mains, dans l'ordre : mouiller avec un peu d'eau propre (robinet, puis on le ferme ; ou cruche versée au-dessus de la bassine vide, puis posée) ; savon ; frotter partout en disant trois fois, doucement, « un, deux, trois, quatre, cinq, six » (environ vingt secondes) ; puis rincer à l'eau propre ; sécher.",
+        "L'enfant, avec vous : vous versez un peu d'eau propre pour mouiller ses mains, puis vous posez la cruche ; il frotte ses mains savonneuses pendant que vous dites ensemble la comptine trois fois, en séparant bien les mots ; vous l'aidez doucement s'il tend les mains, sans frotter de force. La comptine sert à compter ensemble, pas à finir plus vite.",
+        "Rincez à l'eau propre versée, séchez avec la serviette propre. Tout de suite après, videz la bassine et essuyez le sol. Ensuite, jeu libre (10 min) puis pause mouvement (5 min)."
+      ],
+      "expectedChildAction": "L'enfant se lave les mains avec l'aide de l'adulte et dit avec lui des nombres de la comptine pendant qu'il frotte.",
+      "dialogue": [
+        {
+          "parentFr": "On frotte : un, deux, trois…",
+          "expectedChild": "Il continue « quatre, cinq, six », lève des doigts ou frotte.",
+          "recastFr": "… quatre, cinq, six ! Et on frotte encore : un, deux, trois… (trois fois, puis on rince)."
+        },
+        {
+          "parentFr": "On se lave les mains ?",
+          "expectedChild": "Il tend les mains, ou dit « oui » ou « wash ».",
+          "recastFr": "Oui, on se lave les mains. Je t'aide avec le savon."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-PS-VIV-COR-03" },
+        { "tagKind": "review", "competencyId": "TK-PS-MTH-QTY-09" }
+      ]
+    },
+    {
+      "index": 2,
+      "kind": "micro_block",
+      "title": "Au café de Nounours",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement : Nounours tient le café. Faites-le parler : « Bonjour ! Qu'est-ce que tu veux ? De l'eau ou un gâteau ? » Montrez le gobelet et le gâteau avec le geste.",
+        "Attendez sa réponse : un geste, un mot, une autre langue, tout compte. Servez tout de suite en disant la phrase : « De l'eau, s'il te plaît ! Voilà ! » (versez un fond d'eau à boire).",
+        "Nounours propose : « Encore ? » Attendez un instant ; s'il dit ou montre « encore », servez. Il peut aussi demander quelque chose à Nounours ou à vous, de lui-même : répondez avec plaisir."
+      ],
+      "expectedChildAction": "L'enfant choisit et demande quelque chose au café (geste, mot, autre langue ou français) et peut dire « encore ».",
+      "dialogue": [
+        {
+          "parentFr": "De l'eau ou un gâteau ?",
+          "expectedChild": "Il montre le gobelet, ou dit « eau », « water » ou « gâteau ».",
+          "recastFr": "De l'eau, s'il te plaît ! Voilà."
+        },
+        {
+          "parentFr": "Encore ?",
+          "expectedChild": "Il dit « encore », tend le gobelet ou dit « non ».",
+          "recastFr": "Encore ! (Ou : Non merci, c'est fini.)"
+        }
+      ],
+      "competencies": [{ "tagKind": "review", "competencyId": "TK-PS-LNG-DIS-01" }]
+    },
+    {
+      "index": 3,
+      "kind": "play",
+      "title": "Le café, à toi de jouer",
+      "minutes": 12,
+      "optional": false,
+      "adultGuided": false,
+      "steps": [
+        "Juste après le café de Nounours : laissez l'enfant jouer librement au café avec Nounours, les gobelets vides, les assiettes et les gâteaux-chaussettes : servir, goûter pour de faux, ou autre chose. C'est lui qui décide.",
+        "Rangez la carafe d'eau en hauteur, hors de portée : on joue avec les gobelets vides. Restez à côté, sans consigne et sans série de questions. De temps en temps seulement, une phrase courte : « Tu sers Nounours. »",
+        "S'il vous sert ou vous demande quelque chose, répondez avec plaisir, en français : « Merci ! Encore, s'il te plaît ! » Laissez-le mener le jeu.",
+        "Ensuite, rangez le café ; pause boisson et repos (5 min) : l'adulte reprend la carafe et sert l'eau à boire."
+      ],
+      "expectedChildAction": "L'enfant joue au café à sa façon ; il sert, demande ou propose à manger pour de faux, et parle parfois à l'adulte ou à Nounours.",
+      "dialogue": [
+        {
+          "parentFr": "(S'il vous sert) Merci ! C'est bon !",
+          "expectedChild": "Il ressert, ou dit « encore » ou « miam ».",
+          "recastFr": "Encore, s'il te plaît ! Miam."
+        },
+        {
+          "parentFr": "(S'il sert Nounours) Tu sers Nounours.",
+          "expectedChild": "Il continue, ou dit « Nounours ».",
+          "recastFr": "Nounours dit : « Merci ! »"
+        }
+      ],
+      "competencies": [{ "tagKind": "review", "competencyId": "TK-PS-LNG-DIS-01" }]
+    },
+    {
+      "index": 4,
+      "kind": "story",
+      "title": "Histoire : Nounours au café",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause boisson et repos, asseyez-vous avec l'enfant et Nounours. Racontez lentement (histoire originale Teka) en faisant les gestes.",
+        "« Nounours va au café. Avant, il se lave les mains : frotte, frotte, un, deux, trois, quatre, cinq, six, encore et encore, puis il rince à l'eau propre et s'essuie. Il dit : “Bonjour ! De l'eau, s'il vous plaît.” Il boit. Il a encore soif. Il dit : “Encore, s'il vous plaît !” Il boit encore. Puis il dit : “Merci, au revoir !” »",
+        "Racontez une deuxième fois : arrêtez-vous pour dire la comptine ensemble et avant « Encore ! » pour que l'enfant le dise s'il veut.",
+        "Rituel de fin (1 min) : « C'est fini. Bravo ! Qu'est-ce que Nounours a demandé ? » Acceptez « eau », « encore » ou un geste, puis au revoir Nounours."
+      ],
+      "expectedChildAction": "L'enfant écoute, dit la comptine avec l'adulte et peut dire « encore » ou « merci » avec Nounours.",
+      "dialogue": [
+        {
+          "parentFr": "Nounours frotte ses mains : un, deux, trois…",
+          "expectedChild": "Il continue, ou frotte ses mains.",
+          "recastFr": "… quatre, cinq, six !"
+        },
+        {
+          "parentFr": "Il a encore soif. Il dit… ?",
+          "expectedChild": "Il dit « encore » ou tend la main.",
+          "recastFr": "« Encore, s'il vous plaît ! »"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-PS-MTH-QTY-09" },
+        { "tagKind": "review", "competencyId": "TK-PS-LNG-DIS-01" },
+        { "tagKind": "review", "competencyId": "TK-PS-VIV-COR-03" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: consolidation day, so no new competency is scheduled; some games may still be new to your child, which is fine. se laver les mains = to wash one's hands, encore = more / again, de l'eau = water, s'il te plaît = please. Say the numbers one by one. Any request (gesture, English, French) is real: serve it at once. You always help with washing."
+  },
+  "practice": "Pendant la semaine, avant le repas : mouillez les mains, arrêtez l'eau, savon ; frottez en disant ensemble trois fois « un, deux, trois, quatre, cinq, six », puis rincez à l'eau propre et séchez. Au repas, laissez l'enfant demander « encore » ou « de l'eau », et servez-le tout de suite.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-PS-VIV-COR-03",
+      "minutes": 2,
+      "how": "Dans « Mains propres, un à six » : l'enfant se lave les mains avec l'aide de l'adulte, à son invitation, avec de l'eau propre versée au-dessus d'une bassine vide : mouiller, savon, frotter, puis rincer et sécher."
+    },
+    {
+      "competencyId": "TK-PS-LNG-DIS-01",
+      "minutes": 2,
+      "how": "Dans « Au café de Nounours » : l'enfant demande quelque chose (de l'eau, un gâteau, « encore ») par un geste, un mot ou dans sa langue ; l'adulte sert tout de suite et redit la phrase en français."
+    },
+    {
+      "competencyId": "TK-PS-MTH-QTY-09",
+      "minutes": 1,
+      "how": "Dans « Mains propres, un à six » : pendant le frottage, l'adulte et l'enfant disent ensemble trois fois « un, deux, trois, quatre, cinq, six », en séparant les nombres."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-PS-MTH-QTY-09",
+      "watchFor": "Pendant « Mains propres, un à six » : dit-il avec l'adulte les nombres de un à six dans l'ordre, en séparant les mots ? Notez à part le français, l'anglais et l'aide reçue. Réciter ne prouve pas la compréhension des quantités ; observer n'est pas valider.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "La comptine jusqu'à trois, l'adulte finit seul ; au café, l'enfant montre seulement du doigt ce qu'il veut ; l'adulte fait tous les gestes du lavage.",
+    "harder": "L'enfant dit seul « un, deux, trois, quatre » en frottant ; au café, il sert Nounours et l'adulte, et demande « De l'eau, s'il te plaît »."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : de l'eau propre (robinet ou cruche), une bassine vide, du savon, une serviette, des gobelets en plastique et des chaussettes roulées suffisent.",
+  "safety": [
+    "Eau : de l'eau propre qui coule (robinet, ou cruche versée par l'adulte) au-dessus d'une bassine vide ; la bassine est vidée et le sol essuyé tout de suite après le lavage ; la carafe d'eau est rangée hors de portée pendant le jeu libre (SR-WATER).",
+    "Savon ordinaire seulement, pas dans les yeux ; aucun produit ménager (SR-CHEM).",
+    "Gobelets et carafe en plastique ; l'adulte verse ; rien à manger pendant le jeu (SR-FOOD, SR-SMALL).",
+    "Pause mouvement sur un sol sec et dégagé, l'adulte présent ; on saute au sol (SR-MOVE, SR-HEIGHT).",
+    "Le français d'abord ; tout besoin dit par geste ou en anglais est servi tout de suite (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, yeux frottés, refus répétés, agitation, pleurs, peur de l'eau. Raccourcissez, essuyez les mains, dites la comptine sans eau, puis terminez par le rituel de fin. On laisse tomber d'abord le jeu libre du café ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Consolidation : rien n'est validé automatiquement ; « pas encore vu » est normal. À l'école, l'enfant parle aussi aux autres enfants ; ici, l'adulte et Nounours les remplacent : adaptation partielle. Se laver seul vient après quatre ans (SR-COLL, SR-IND)."
+}

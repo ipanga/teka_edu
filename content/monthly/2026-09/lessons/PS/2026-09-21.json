@@ -1,0 +1,249 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-PS-2026-09-21",
+  "academicYear": "2026-2027",
+  "level": "PS",
+  "date": "2026-09-21",
+  "contentOrigin": "canonical",
+  "title": "Lili la tortue habille Nounours",
+  "goals": [
+    {
+      "fr": "Retrouver Lili la tortue sur des images, la montrer et dire son nom.",
+      "enParentNote": "Consolidation day: no new competency is scheduled; familiar ideas come back in a new game, even if some are still new to your child."
+    },
+    {
+      "fr": "Refaire, juste en dessous du modèle, une file d'objets qui alternent : chaussette, cuillère, chaussette, cuillère."
+    },
+    {
+      "fr": "Redire ou montrer quelques parties du corps de Nounours en l'habillant."
+    }
+  ],
+  "childSentence": "Lili la tortue est là, sur l'image ! Chaussette, cuillère, chaussette, cuillère : pareil !",
+  "competencyLinks": {
+    "focus": [],
+    "review": ["TK-PS-VIV-COR-01", "TK-PS-MTH-MOT-02", "TK-PS-LNG-CMP-01"],
+    "observe": [],
+    "readinessChecks": []
+  },
+  "entryCheck": "Consolidation : aucune compétence nouvelle n'est programmée ; on reprend des idées des jours précédents (le corps de Nounours, une file à copier, un personnage d'histoire). Si l'enfant ne connaît pas encore Lili ou le jeu de la file, présentez-les simplement : ce n'est pas un retard.",
+  "successIndicators": [],
+  "materials": [
+    {
+      "item": "Nounours : la peluche ou la poupée des séances précédentes",
+      "qty": "1",
+      "safety": "Grande peluche sans petite pièce qui se détache (SR-SMALL)."
+    },
+    {
+      "item": "Lili la tortue (marionnette) : une peluche de tortue, un autre jouet doux, ou un bol en plastique retourné sur la main",
+      "qty": "1",
+      "safety": "Bol incassable ; rien de petit qui se détache (SR-SMALL)."
+    },
+    {
+      "item": "La carte « Lili » imprimée (trois images, facultative) ou trois feuilles et un feutre foncé pour la dessiner",
+      "qty": "1 carte ou 3 feuilles + 1 feutre",
+      "safety": "Le feutre de l'adulte est rangé avant la séance, hors de portée ; les images sont posées à plat."
+    },
+    {
+      "item": "Des vêtements d'enfant ou de poupée pour Nounours : un bonnet ou un chapeau, un tee-shirt, deux chaussettes",
+      "qty": "3 ou 4",
+      "safety": "Pas de vêtement à cordon ni d'écharpe longue ; pas de petit bouton qui se détache (SR-SMALL)."
+    },
+    {
+      "item": "Pour le défilé : des chaussettes roulées en boule et de grandes cuillères (modèle + copie)",
+      "qty": "4 + 4 (6 + 6 en variante)",
+      "safety": "Objets grands ; on n'utilise pas de petits objets pour la file (SR-SMALL)."
+    },
+    {
+      "item": "Un torchon ou un coussin, si l'enfant veut cacher Lili pendant le jeu libre",
+      "qty": "1",
+      "safety": "Posé au sol, jamais sur un meuble en hauteur (SR-HEIGHT)."
+    }
+  ],
+  "preparation": {
+    "minutes": 10,
+    "steps": [
+      "Lisez le guide une fois, avec la comptine et l'histoire à voix haute.",
+      "Déroulé, à adapter : rituel 2 min → « Lili habille Nounours » 3 min → jeu libre 10 min → pause mouvement 5 min → « Le défilé de Lili » 4 min → jeu « Lili et Nounours » 11 min → boisson et repos 5 min → histoire en images 4 min → rituel de fin 1 min.",
+      "Si vous voulez, imprimez la carte « Lili ». Sinon, dessinez Lili trois fois, une par feuille (un grand rond, une tête ronde, quatre pattes) : 1, à côté de Nounours ; 2, sous un torchon, sa tête et ses pattes avant dépassent ; 3, derrière un coussin, on voit sa tête et le haut de sa carapace.",
+      "Un dessin très simple suffit. Si vous avez un livre d'images où un même personnage revient sur plusieurs pages, il peut remplacer les dessins.",
+      "Mettez les vêtements de Nounours dans un panier ; les chaussettes roulées et les cuillères du défilé dans un autre.",
+      "Mettez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour et comptine de Nounours", "kind": "ritual", "minutes": 2, "adultGuided": true },
+    { "name": "Jeu libre, au choix de l'enfant (après « Lili habille Nounours »)", "kind": "free_play", "minutes": 10, "adultGuided": false },
+    { "name": "Pause mouvement : marcher doucement comme Lili", "kind": "movement", "minutes": 5, "adultGuided": false },
+    { "name": "Pause boisson et repos (avant l'histoire en images)", "kind": "rest", "minutes": 5, "adultGuided": false },
+    { "name": "Rituel de fin : c'est fini", "kind": "ritual", "minutes": 1, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "micro_block",
+      "title": "Lili habille Nounours",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (2 min) : « Bonjour ! On commence. » Chantez la comptine originale Teka en touchant Nounours : « Voici la tête, la tête de Nounours, / voici le nez, le petit nez tout rond, / voici les mains qui disent bonjour, / et les deux pieds qui font des petits bonds ! »",
+        "Faites arriver Lili, la marionnette : « Bonjour ! Je suis Lili la tortue. Je viens habiller Nounours ! » Si l'enfant ne connaît pas encore Lili, c'est le moment de la présenter.",
+        "Lili montre le bonnet : « Le bonnet va sur… ? » Laissez l'enfant montrer la tête de Nounours, puis mettez le bonnet. Faites de même : le tee-shirt sur le ventre, les chaussettes sur les pieds.",
+        "On habille Nounours, pas l'enfant ; on nomme seulement les parties du corps de la peluche, avec des mots simples. Ensuite, jeu libre (10 min) puis pause mouvement (5 min)."
+      ],
+      "expectedChildAction": "L'enfant montre où va chaque vêtement sur Nounours et peut dire « la tête » ou « les pieds ».",
+      "dialogue": [
+        {
+          "parentFr": "Lili demande : les chaussettes vont sur… ?",
+          "expectedChild": "Il montre les pieds de Nounours ou dit « pieds ».",
+          "recastFr": "Sur les pieds ! Les chaussettes vont sur les pieds de Nounours."
+        },
+        {
+          "parentFr": "Et le bonnet ? Où va le bonnet ?",
+          "expectedChild": "Il pose le bonnet sur la tête de Nounours.",
+          "recastFr": "Sur la tête ! Bravo, Nounours a chaud."
+        }
+      ],
+      "competencies": [{ "tagKind": "review", "competencyId": "TK-PS-VIV-COR-01" }]
+    },
+    {
+      "index": 2,
+      "kind": "micro_block",
+      "title": "Le défilé de Lili : chaussette, cuillère",
+      "minutes": 4,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement, par terre : posez d'abord le modèle en entier, de gauche à droite, en disant chaque mot : « une chaussette, une cuillère, une chaussette, une cuillère ». C'est le défilé de Lili. Le modèle reste visible jusqu'à la fin.",
+        "Donnez à l'enfant juste ce qu'il faut : deux chaussettes et deux cuillères. « Tu fais pareil, juste en dessous ? » Il pose un objet à la fois, en face de celui du modèle.",
+        "Aidez avec des mots et en montrant le modèle, pas avec les mains : « Regarde le modèle : après la chaussette… ? » S'il se trompe, montrez l'objet du modèle et laissez-le changer.",
+        "Quand la copie est finie, comparez ensemble : « C'est pareil ! » On ne continue pas la file au-delà du modèle. Si c'est facile, posez un nouveau modèle entier de six objets et donnez-lui les six objets pour le copier ; si c'est difficile, gardez deux objets seulement."
+      ],
+      "expectedChildAction": "L'enfant pose, juste en dessous du modèle, une file chaussette–cuillère identique, objet par objet, avec les objets donnés.",
+      "dialogue": [
+        {
+          "parentFr": "Regarde le modèle : après la chaussette, qu'est-ce qu'il y a ?",
+          "expectedChild": "Il montre la cuillère du modèle, ou en pose une dans sa file.",
+          "recastFr": "Oui ! Après la chaussette, une cuillère. Pareil que le modèle."
+        },
+        {
+          "parentFr": "C'est pareil ? On regarde ensemble.",
+          "expectedChild": "Il compare les deux files ou change un objet.",
+          "recastFr": "C'est pareil ! Chaussette, cuillère, chaussette, cuillère."
+        }
+      ],
+      "competencies": [{ "tagKind": "review", "competencyId": "TK-PS-MTH-MOT-02" }]
+    },
+    {
+      "index": 3,
+      "kind": "play",
+      "title": "Jeu libre : Lili et Nounours se promènent",
+      "minutes": 11,
+      "optional": false,
+      "adultGuided": false,
+      "steps": [
+        "Juste après le défilé : laissez l'enfant jouer avec Nounours habillé, Lili et les objets : faire marcher Lili, déshabiller Nounours, faire une file à sa façon, ou autre chose. C'est lui qui décide.",
+        "Restez à côté, sans consigne et sans série de questions. De temps en temps seulement, une phrase courte sur ce qu'il fait : « Lili marche doucement. »",
+        "S'il vous tend Lili ou la cache sous le torchon, jouez avec lui : « Coucou ! C'est moi, Lili ! » ; demandez « Où est Lili ? » seulement si c'est lui qui lance le cache-cache.",
+        "Ensuite, rangez les objets et passez à la pause boisson et repos (5 min)."
+      ],
+      "expectedChildAction": "L'enfant joue à sa façon avec les deux personnages et les objets ; il peut nommer Lili ou une partie du corps de Nounours.",
+      "dialogue": [
+        {
+          "parentFr": "(S'il fait marcher Lili) Lili marche doucement.",
+          "expectedChild": "Il continue, ou dit « Lili ».",
+          "recastFr": "Oui, c'est Lili la tortue."
+        },
+        {
+          "parentFr": "(S'il enlève les chaussettes de Nounours) Oh, Nounours n'a plus ses chaussettes !",
+          "expectedChild": "Il remet les chaussettes, ou continue autre chose.",
+          "recastFr": "Les pieds de Nounours sont tout nus !"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-PS-LNG-CMP-01" },
+        { "tagKind": "review", "competencyId": "TK-PS-VIV-COR-01" }
+      ]
+    },
+    {
+      "index": 4,
+      "kind": "story",
+      "title": "Histoire en images : Où est Lili ?",
+      "minutes": 4,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause boisson, asseyez-vous côte à côte avec la carte « Lili » ou vos trois dessins. Racontez lentement (histoire originale Teka) en montrant une image à la fois (cachez les autres avec la main) et en montrant Lili.",
+        "Image 1 : « Lili la tortue retrouve son ami Nounours. Elle est à côté de Nounours : “Coucou Nounours !” » Image 2 : « Lili joue à cache-cache. Elle se cache sous le torchon… mais sa tête et ses pattes dépassent ! » Image 3 : « Maintenant, Lili est derrière le coussin. On voit sa tête et le haut de sa carapace ! »",
+        "Montrez les trois images ensemble : « Où est Lili ? Montre-moi Lili. » L'enfant montre Lili sur chaque image. « C'est qui ? » Il dit « Lili », « la tortue » ou montre. S'il en a envie, il dit où elle est.",
+        "Avec un livre d'images de la maison à la place : montrez le même personnage sur deux ou trois pages ; l'enfant le montre et le nomme. On n'a pas besoin de lire le texte du livre.",
+        "Rituel de fin (1 min) : « C'est fini. Bravo ! Qui était sur les images ? » Acceptez « Lili », « Nounours » ou un geste, puis au revoir Lili et Nounours."
+      ],
+      "expectedChildAction": "L'enfant écoute, montre Lili sur chacune des trois images, peut dire son nom et parfois où elle est.",
+      "dialogue": [
+        {
+          "parentFr": "Où est Lili ? Montre-moi Lili.",
+          "expectedChild": "Il pose le doigt sur Lili dans l'image.",
+          "recastFr": "Oui, c'est Lili ! Elle est à côté de Nounours."
+        },
+        {
+          "parentFr": "Et sur cette image, où est Lili ?",
+          "expectedChild": "Il montre la tête qui dépasse, ou dit « là ! ».",
+          "recastFr": "Lili est sous le torchon : on voit sa tête !"
+        },
+        {
+          "parentFr": "C'est qui ?",
+          "expectedChild": "Il dit « Lili » ou « tortue », ou montre.",
+          "recastFr": "C'est Lili la tortue !"
+        }
+      ],
+      "competencies": [{ "tagKind": "review", "competencyId": "TK-PS-LNG-CMP-01" }]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: consolidation day, so no new competency is scheduled; some games may still be new to your child, which is fine. la tortue = the tortoise, le bonnet = the hat, une chaussette = a sock, une cuillère = a spoon, « pareil » = the same, « le modèle » = the model, « Où est… ? » = where is…? Body words are said on the soft toy only."
+  },
+  "practice": "Pendant la semaine, posez une petite file modèle chaussette–cuillère en rangeant et laissez l'enfant la copier juste à côté ; ou reprenez les images de Lili : « Où est Lili ? » Une ou deux fois suffisent, sans insister.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-PS-VIV-COR-01",
+      "minutes": 2,
+      "how": "Dans « Lili habille Nounours » : l'enfant montre où vont le bonnet, le tee-shirt et les chaussettes sur la peluche, et l'adulte nomme la tête, le ventre et les pieds de Nounours."
+    },
+    {
+      "competencyId": "TK-PS-MTH-MOT-02",
+      "minutes": 3,
+      "how": "Dans « Le défilé de Lili » : l'enfant copie juste en dessous du modèle entier, objet par objet, une file chaussette–cuillère de quatre objets (six en variante), sans la prolonger."
+    },
+    {
+      "competencyId": "TK-PS-LNG-CMP-01",
+      "minutes": 2,
+      "how": "Dans l'histoire en images « Où est Lili ? » : l'enfant retrouve Lili sur chacune des trois images (ou un personnage d'un livre de la maison), la montre et dit ou montre qui c'est."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-PS-MTH-MOT-02",
+      "watchFor": "Dans le défilé de Lili : l'enfant pose-t-il, juste en dessous du modèle entier, une file chaussette–cuillère pareille, objet par objet (quatre objets, ou six en variante) ? Notez s'il l'a fait seul ou avec aide, et s'il a compris « pareil » en français. Observer n'est pas valider.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Une file modèle de deux objets à copier ; Lili habille Nounours avec un seul vêtement, le bonnet ; on montre une seule image de Lili à la fois.",
+    "harder": "Un nouveau modèle entier de six objets, copié juste en dessous ; ou deux gestes montrés en entier (taper des mains, taper sur les genoux), que l'enfant refait une fois. Sur les images, l'enfant dit où est Lili."
+  },
+  "printerFreeVariant": "La carte imprimée est facultative : les trois images de Lili peuvent être dessinées à la main par l'adulte (un dessin très simple suffit) ou remplacées par un livre d'images de la maison ; Lili est une peluche ou un bol retourné ; le défilé se fait avec chaussettes et cuillères.",
+  "safety": [
+    "Corps et vie affective (SR-EVAR) : on nomme les parties du corps sur Nounours, jamais sur l'enfant ; pas de question sur son propre corps, ni de demande de se déshabiller ; on utilise des mots simples choisis par la famille.",
+    "Si l'enfant dit quelque chose d'inquiétant, écoutez calmement, ne promettez pas de garder le secret et demandez l'aide d'un professionnel local approprié (santé ou protection de l'enfance) (SR-EVAR).",
+    "Objets grands seulement ; pas de cordon, de petit bouton ni de petit objet ; le feutre de l'adulte reste rangé (SR-SMALL).",
+    "Pause mouvement sur un sol dégagé, l'adulte présent ; Lili ne se cache jamais en hauteur (SR-MOVE, SR-HEIGHT).",
+    "Le français d'abord ; toute réponse, en anglais ou par geste, est accueillie (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, yeux frottés, refus répétés, agitation, pleurs. Raccourcissez l'activité en cours, passez à la pause mouvement (marcher doucement comme Lili) ou chantez la comptine, puis terminez par le rituel de fin. On laisse tomber d'abord la file à six objets ; on garde l'histoire en images de Lili si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant. La carte « Lili » est facultative et se regarde imprimée, sur papier.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Consolidation : aucune compétence nouvelle n'est programmée, rien n'est validé automatiquement et certains jeux peuvent être nouveaux pour l'enfant. On note ce qu'on voit, « pas encore vu » compris. À l'école, ces jeux se font en classe ; ici, Nounours et Lili remplacent les camarades (SR-IND).",
+  "illustrations": [{ "mediaSha256": "cd945a5c9f4e680dfb510887ad5c8bdd0cb63483ab8984e23ed713ab881d24c3", "activityIndex": 4 }]
+}

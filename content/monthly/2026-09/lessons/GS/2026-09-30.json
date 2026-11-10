@@ -1,0 +1,230 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-GS-2026-09-30",
+  "academicYear": "2026-2027",
+  "level": "GS",
+  "date": "2026-09-30",
+  "contentOrigin": "canonical",
+  "title": "Danger ou pas danger ? L'affiche de Pilou",
+  "goals": [
+    {
+      "fr": "Trier des images d'objets dangereux et sans danger, dire le danger (ça coupe, ça brûle, ça pique) et ce qu'on fait : on ne touche pas, on prévient un adulte.",
+      "enParentNote": "Pictures only: no real sharp, hot, electrical or cleaning item, battery or medicine is ever taken out to « test » it."
+    },
+    {
+      "fr": "Savoir quoi faire quand un objet dangereux ou un petit objet traîne près d'un enfant plus jeune : ne pas le toucher ni s'en approcher, appeler tout de suite un adulte.",
+      "enParentNote": "Your child never picks up or approaches a battery, medicine or sharp item, and never guards the little one: they stay away and call you at once; you remove it."
+    }
+  ],
+  "childSentence": "Le couteau, ça coupe : je ne touche pas ! Une petite pile par terre ? Je ne la touche pas, j'appelle un adulte.",
+  "competencyLinks": {
+    "focus": ["TK-GS-VIV-OBJ-06"],
+    "review": ["TK-GS-ART-GRA-01", "TK-GSB-ART-VOX-03", "TK-GS-LNG-LNM-01"],
+    "observe": [],
+    "readinessChecks": [
+      {
+        "competencyId": "TK-GSB-ART-VOX-03",
+        "ifNotYetSeen": "Aujourd'hui, dans « Mon répertoire de comptines », c'est vous qui commencez chaque comptine écrite dans ce guide ; l'enfant chante ce qu'il peut, en français ou en anglais (noté à part), sans obligation de chanter seul. Le travail sur les comptines, prévu en octobre, partira de là."
+      }
+    ]
+  },
+  "entryCheck": "Les jeux des 21 et 29 septembre (les motifs, les outils sans danger) aident ; s'ils n'ont pas eu lieu, ce n'est pas un retard. On ne suppose pas que l'enfant connaît déjà les dangers de la maison : tout se fait avec des dessins, jamais avec de vrais objets dangereux.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-GS-VIV-OBJ-06",
+      "indicators": [
+        "Trie des images d'objets dangereux et sans danger, et explique un danger (« ça coupe », « ça brûle »).",
+        "Dit ce qu'il fait devant une petite pile ou un petit objet près d'un enfant plus jeune : il ne touche pas et appelle un adulte.",
+        "Dit « je préviens un adulte » devant l'image d'un objet dangereux."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Onze cartes dessinées par l'adulte (liste dans la préparation) : huit dangers, trois objets sans danger",
+      "qty": "11",
+      "safety": "Dessins seulement : aucun vrai objet dangereux n'est sorti ni manipulé (SR-TOOLS, SR-CHEM, SR-SMALL)."
+    },
+    {
+      "item": "Deux assiettes ou feuilles pour trier : « danger » et « sans danger »",
+      "qty": "2",
+      "safety": "Vaisselle incassable seulement."
+    },
+    {
+      "item": "Une grande feuille et des feutres lavables, gros et fins, pour l'affiche",
+      "qty": "1 + 3",
+      "safety": "Lavables, non toxiques ; comptés et rangés à la fin (SR-ART, SR-SMALL)."
+    },
+    {
+      "item": "Un papier où l'adulte écrit DANGER en capitales",
+      "qty": "1",
+      "safety": "Rangé à la fin."
+    },
+    {
+      "item": "Pilou le hérisson : une chaussette enfilée sur la main de l'adulte, ou une peluche",
+      "qty": "1",
+      "safety": "Chaussette propre, sans petite décoration collée."
+    }
+  ],
+  "preparation": {
+    "minutes": 9,
+    "steps": [
+      "Lisez le guide une fois, avec la comptine, le jeu de doigts et l'histoire à voix haute.",
+      "Déroulé : rituel 3 min → « Danger ou pas danger ? » 10 min → pause mouvement 4 min → « L'affiche de Pilou » 9 min → eau et rangement 4 min → « Mon répertoire de comptines » 9 min → histoire et rituel de fin 6 min. On peut raccourcir à tout moment.",
+      "Dessinez onze cartes simples : un couteau, des ciseaux pointus, une casserole qui fume, une prise électrique, un flacon de produit ménager, une boîte de médicaments, une petite pile ronde, un petit bouchon ; une cuillère en bois, un livre, une peluche.",
+      "Écrivez DANGER en capitales sur un papier. Vérifiez que les vrais objets dangereux sont rangés hors de portée. Mettez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour, la date et la comptine de la sécurité", "kind": "ritual", "minutes": 3, "adultGuided": true },
+    { "name": "Pause mouvement entre les cartes et l'affiche : « Danger ! » et statue", "kind": "movement", "minutes": 4, "adultGuided": false },
+    { "name": "Eau et rangement entre l'affiche et les comptines", "kind": "transition", "minutes": 4, "adultGuided": false },
+    { "name": "Histoire et rituel de fin", "kind": "ritual", "minutes": 6, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "block",
+      "title": "Danger ou pas danger ?",
+      "minutes": 10,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (3 min) : « Bonjour ! Aujourd'hui, nous sommes… » (la date du jour où vous jouez). « D'abord le jeu des dangers, ensuite l'affiche, après nos comptines. » Comptine originale Teka : « Ça coupe, ça pique, ça brûle : attention ! / Je ne touche pas, j'ai une bonne raison : / je reste loin, j'appelle un grand, c'est décidé, / et tout le monde est en sécurité ! »",
+        "Montrez les cartes une par une : « Qu'est-ce que c'est ? » Puis : « Danger ou pas danger ? » L'enfant pose chaque carte sur la bonne assiette. Le petit bouchon est un danger pour un tout-petit, qui pourrait l'avaler.",
+        "Pour chaque danger, dites pourquoi : « Le couteau, ça coupe. » « La casserole est chaude : ça brûle. » « La prise, c'est l'électricité : on n'y met jamais les doigts. » « Le produit ménager et les médicaments peuvent rendre très malade. »",
+        "Et ce qu'on fait : « On ne touche pas. On prévient un adulte. » L'enfant redit avec ses mots.",
+        "La petite pile : « Elle est par terre, et un petit enfant joue à côté. Qu'est-ce qu'on fait ? » « On ne la touche pas et on ne s'en approche pas. On appelle un adulte tout de suite : c'est l'adulte qui la ramasse, la range et s'occupe du petit. » Pareil pour le petit bouchon.",
+        "Ensuite, pause mouvement (4 min) : on marche, et au mot « Danger ! », on fait la statue."
+      ],
+      "expectedChildAction": "L'enfant trie les images en « danger » et « sans danger », explique un danger avec ses mots, et dit ce qu'il fait : ne pas toucher, ne pas s'approcher, appeler tout de suite un adulte.",
+      "dialogue": [
+        {
+          "parentFr": "Le couteau : danger ou pas danger ? Pourquoi ?",
+          "expectedChild": "« Danger ! Ça coupe. »",
+          "recastFr": "Danger : ça coupe. On ne touche pas, on prévient un adulte."
+        },
+        {
+          "parentFr": "La petite pile est par terre, et un petit enfant joue à côté. Qu'est-ce que tu fais ?",
+          "expectedChild": "« J'appelle un grand ! », « je la prends », ou « I tell ».",
+          "recastFr": "S'il dit qu'il appelle : « Oui ! On ne la touche pas, on ne s'approche pas et on appelle un adulte tout de suite. » S'il dit qu'il la prend : « Non, une pile, on ne la touche pas : on appelle un adulte, qui la ramasse. »"
+        },
+        {
+          "parentFr": "Et la peluche ?",
+          "expectedChild": "« Pas danger ! »",
+          "recastFr": "Sans danger : on peut jouer avec."
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-GS-VIV-OBJ-06" }]
+    },
+    {
+      "index": 2,
+      "kind": "block",
+      "title": "L'affiche de Pilou",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement : « On fait une affiche pour prévenir les petits. » Montrez le papier DANGER. Épelez ensemble, en noms de lettres français : D-A-N-G-E-R. G se dit « jé », E se dit « e », R se dit « èr » : redites sans corriger. L'enfant recopie le mot en haut de l'affiche s'il le veut, ou l'adulte l'écrit.",
+        "L'enfant dessine un objet dangereux de son choix (d'après une carte) et l'entoure d'un motif : un zigzag en grand, puis en petit, ou des points géants. « Avec le gros feutre, ton motif est épais ; avec le fin, il est léger. »",
+        "Vous choisissez ensemble l'endroit de l'affiche ; c'est l'adulte qui l'accroche, à une hauteur sûre. L'enfant ne grimpe jamais.",
+        "Ensuite, eau et rangement (4 min)."
+      ],
+      "expectedChildAction": "L'enfant épelle DANGER en noms de lettres français avec l'adulte, dessine un objet dangereux et décore l'affiche d'un motif qu'il transforme (plus grand, plus petit, épais, fin).",
+      "dialogue": [
+        {
+          "parentFr": "On épelle « DANGER » ?",
+          "expectedChild": "« D… A… N… G… », avec vous, ou « gee » à l'anglaise.",
+          "recastFr": "D-A-N-G-E-R. En français, le G se dit « jé »."
+        },
+        {
+          "parentFr": "Ton motif, tu le fais comment, sur l'affiche ?",
+          "expectedChild": "« Géant ! », ou il montre le gros feutre.",
+          "recastFr": "Nommez son vrai choix : « Un motif géant et épais : on le voit de loin ! » ou « Un motif tout fin et léger. »"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-GS-LNG-LNM-01" },
+        { "tagKind": "review", "competencyId": "TK-GS-ART-GRA-01" },
+        { "tagKind": "focus", "competencyId": "TK-GS-VIV-OBJ-06" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "block",
+      "title": "Mon répertoire de comptines",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après l'eau et le rangement, repère de départ : « Quelles comptines tu connais par cœur ? » Accueillez celles que l'enfant propose, en français ou en anglais (l'anglais est noté à part) ; il n'a pas besoin d'avoir fait les séances d'avant. (Pas encore vu : voir le repère.)",
+        "Chantez ensemble la comptine de la sécurité (début de séance), puis ce jeu de doigts (texte original Teka) : « Un petit doigt dit bonjour, / deux petits doigts font un tour, / trois petits doigts sautent en rond, / quatre petits doigts touchent le fond, / cinq petits doigts : au revoir ! »",
+        "Comptez sur les doigts les comptines chantées en français. L'enfant choisit sa préférée et la chante seul pour Pilou, s'il le veut.",
+        "Juste après, histoire et rituel de fin (6 min) : racontez l'histoire originale Teka « Pilou protège le petit Pic » (étape suivante), puis l'enfant montre l'affiche à quelqu'un de la maison et explique un danger.",
+        "« Pilou le hérisson joue avec des bouchons. Son tout petit cousin Pic arrive à quatre pattes et tend la main vers un bouchon pour le mettre dans sa bouche ! Pilou ne crie pas, ne tire pas et ne touche pas les bouchons : il appelle tout de suite : “Grand-Mère, viens vite !” Grand-Mère arrive, s'occupe de Pic, ramasse les bouchons et les range en hauteur. “Tu as bien fait de m'appeler.” »"
+      ],
+      "expectedChildAction": "L'enfant chante les comptines qu'il connaît et celles du guide avec l'adulte, en compte quelques-unes, en chante une seul s'il le veut, puis écoute l'histoire et explique un danger.",
+      "dialogue": [
+        {
+          "parentFr": "Quelle comptine tu connais par cœur ?",
+          "expectedChild": "Il commence une comptine, en français ou en anglais, ou il ne sait pas.",
+          "recastFr": "On la chante ensemble ! (S'il ne sait pas : « On chante celle-ci ensemble. ») Et une autre ?"
+        },
+        {
+          "parentFr": "Dans l'histoire, qu'est-ce que Pilou a fait quand Pic a voulu prendre un bouchon ?",
+          "expectedChild": "« Il a appelé Grand-Mère. »",
+          "recastFr": "Il n'a pas touché les bouchons et il a appelé Grand-Mère tout de suite. C'est elle qui s'est occupée de Pic et qui a rangé les bouchons."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-GSB-ART-VOX-03" },
+        { "tagKind": "focus", "competencyId": "TK-GS-VIV-OBJ-06" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: dangereux = dangerous, ça coupe / ça pique / ça brûle = it cuts / pricks / burns, une prise électrique = a socket, un produit ménager = a cleaning product, « j'appelle un adulte » = I call an adult. Pictures only. Your child never picks up a battery, medicine or sharp item: they stay away and call you; you remove it. French letter names: G = « jé », R = « èr »."
+  },
+  "practice": "Pendant la semaine, en rangeant, demandez : « Cet objet est dangereux pour un petit ? Qu'est-ce qu'on fait ? » (on ne touche pas, on appelle un adulte, qui le range). Chantez une comptine chaque soir, au choix de l'enfant.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-GS-ART-GRA-01",
+      "minutes": 2,
+      "how": "Dans « L'affiche de Pilou » : l'enfant entoure son dessin d'un motif qu'il transforme (en grand, en petit, épais, fin) et dit ce qui change."
+    },
+    {
+      "competencyId": "TK-GSB-ART-VOX-03",
+      "minutes": 3,
+      "how": "Repère de départ au début de « Mon répertoire de comptines » : l'enfant chante de mémoire les comptines qu'il connaît, en français ; les chansons en anglais sont notées à part."
+    },
+    {
+      "competencyId": "TK-GS-LNG-LNM-01",
+      "minutes": 2,
+      "how": "Dans « L'affiche de Pilou » : l'enfant épelle D-A-N-G-E-R avec l'adulte, en noms de lettres français."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-GS-VIV-OBJ-06",
+      "watchFor": "Au jeu « Danger ou pas danger ? » : l'enfant trie-t-il les images et explique-t-il au moins un danger ? Dit-il qu'il ne touche pas et qu'il appelle un adulte devant une petite pile près d'un enfant plus jeune ? Notez la notion à part des mots français. On ne teste jamais avec un vrai objet.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Six cartes seulement (trois dangers, trois objets sans danger) ; l'adulte dit le danger et l'enfant montre la carte ; on épelle seulement D et A ; deux comptines, que l'adulte commence.",
+    "harder": "L'enfant trouve un nouveau danger à dessiner et l'explique ; il propose une règle pour protéger un petit enfant ; il épelle seul DANGER ; il chante une comptine seul devant la famille."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : l'adulte dessine les onze cartes à la main ; une grande feuille et des feutres suffisent pour l'affiche ; les comptines sont écrites dans ce guide.",
+  "safety": [
+    "Dessins seulement : aucun couteau, ciseaux pointus, objet chaud, prise, produit ménager, médicament ni pile n'est sorti, touché ou montré « pour de vrai » (SR-TOOLS, SR-CHEM, SR-SMALL).",
+    "L'enfant ne ramasse, ne porte et ne range jamais un objet dangereux : il reste à l'écart et appelle un adulte, qui l'enlève et le range hors de portée (SR-SMALL, SR-CHEM).",
+    "Avant la séance, l'adulte vérifie que ces objets sont rangés hors de portée des enfants ; c'est l'adulte qui accroche l'affiche, à une hauteur sûre ; l'enfant ne grimpe jamais (SR-HEIGHT).",
+    "Feutres lavables et non toxiques ; comptés et rangés à la fin ; on se lave les mains après (SR-ART).",
+    "Le français d'abord ; l'enfant peut répondre en anglais ou en mélangeant, et l'adulte redit en français sans corriger (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, regard qui se perd, refus répétés, agitation, inquiétude. Raccourcissez le bloc en cours, chantez la comptine de la sécurité, puis passez à l'histoire et au rituel de fin. On laisse tomber d'abord l'épellation, puis le comptage des comptines ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Parler des dangers avec des images prépare l'enfant, sans le rendre responsable de la sécurité : il ne touche pas, il appelle ; l'adulte range et surveille. Les comptines en anglais sont une richesse, notées à part du répertoire français (SR-IND)."
+}

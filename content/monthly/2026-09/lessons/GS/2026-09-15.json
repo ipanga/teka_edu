@@ -1,0 +1,266 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-GS-2026-09-15",
+  "academicYear": "2026-2027",
+  "level": "GS",
+  "date": "2026-09-15",
+  "contentOrigin": "canonical",
+  "title": "Le renard et les dix poules",
+  "goals": [
+    {
+      "fr": "Retrouver un objet par son rang dans une file de dix : le premier, le dernier, le sixième en partant d'un bout.",
+      "enParentNote": "Your child may answer by counting (« un, deux… six ») instead of saying « sixième »: that is fine."
+    },
+    {
+      "fr": "Dire comment est le renard du conte (affamé, rusé) et ce qui le montre dans l'histoire."
+    },
+    {
+      "fr": "Reconnaître et nommer une émotion des personnages : la peur, la joie, la déception.",
+      "enParentNote": "Emotions are talked about through the story characters only; your child never has to share their own feelings."
+    }
+  ],
+  "childSentence": "Le renard fait semblant d'être une poule : il est rusé ! L'œuf est sous le sixième panier en partant de la porte.",
+  "competencyLinks": {
+    "focus": ["TK-GS-EVR-CRP-01", "TK-GS-MTH-RNG-01", "TK-GS-LNG-CMP-01"],
+    "review": ["TK-GS-MTH-QTY-01", "TK-GS-LNG-DIS-01", "TK-GSB-LNG-GES-02"],
+    "observe": [],
+    "readinessChecks": [
+      {
+        "competencyId": "TK-GSB-LNG-GES-02",
+        "ifNotYetSeen": "Aujourd'hui, dans « Les visages du conte » : donnez un gros crayon court ou une craie et une grande feuille ; l'enfant dessine les visages sans qu'on corrige sa prise. Le travail sur la tenue du crayon, prévu demain, partira de cette version facile et de jeux de motricité, sans écriture."
+      }
+    ]
+  },
+  "entryCheck": "Les jeux des jours précédents (un rang jusqu'à six, les personnages d'une histoire, les émotions de base) aident ; s'ils n'ont pas eu lieu, ce n'est pas un retard : commencez par les versions faciles. On ne suppose rien de ce que l'enfant sait déjà.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-GS-EVR-CRP-01",
+      "indicators": [
+        "Nomme l'émotion d'un personnage dessiné ou mimé, et le signe qui la montre (la bouche, les yeux).",
+        "Dit ce que ressent un personnage du conte à un moment de l'histoire."
+      ]
+    },
+    {
+      "competencyId": "TK-GS-MTH-RNG-01",
+      "indicators": [
+        "Retrouve le premier et le dernier panier d'une file de dix.",
+        "Retrouve un panier par son rang en comptant depuis un bout, jusqu'à dix.",
+        "Retrouve le même panier en comptant depuis l'autre bout, avec aide si besoin."
+      ]
+    },
+    {
+      "competencyId": "TK-GS-LNG-CMP-01",
+      "indicators": [
+        "Donne un ou deux traits du renard du conte et ce qui le montre (il fait semblant, son ventre gargouille).",
+        "Dit ce qu'un renard rusé pourrait faire dans une autre histoire."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Dix « paniers » pareils : dix morceaux de papier pliés en deux (petites tentes), ou dix gobelets ou bols retournés",
+      "qty": "10",
+      "safety": "Papier ou objets incassables (SR-SMALL)."
+    },
+    {
+      "item": "Un œuf doré : un petit rond de papier jaune plié en deux, dessiné par l'adulte",
+      "qty": "1",
+      "safety": "Petit objet : sous surveillance, hors de portée d'un enfant plus jeune, rangé à la fin (SR-SMALL)."
+    },
+    {
+      "item": "Deux repères pour les bouts de la file : un coussin (la porte du poulailler) et un livre ou une chaussure (le bois)",
+      "qty": "1 + 1",
+      "safety": "Posés au sol."
+    },
+    {
+      "item": "Le renard : une chaussette orange ou marron sur la main, ou une peluche",
+      "qty": "1",
+      "safety": "Une chaussette propre, sans petite décoration collée."
+    },
+    {
+      "item": "Des feuilles et des crayons, dont un gros crayon court",
+      "qty": "2 ou 3 feuilles, quelques crayons",
+      "safety": "Comptés et rangés à la fin (SR-SMALL)."
+    }
+  ],
+  "preparation": {
+    "minutes": 9,
+    "steps": [
+      "Lisez le conte deux fois à voix haute avant la séance : il est court et se raconte mieux sans lire mot à mot.",
+      "Déroulé : rituel 3 min → « Conte : le renard et les dix poules » 10 min → pause mouvement 4 min → « Où est l'œuf doré ? » 9 min → eau et rangement 4 min → « Les visages du conte » 9 min → rituel de fin 6 min. On peut raccourcir à tout moment.",
+      "Pliez dix morceaux de papier de même taille en petites tentes (ou prenez dix gobelets ou bols), dessinez et pliez l'œuf doré.",
+      "Gardez les dix paniers avec le coussin et le livre à côté ; préparez les feuilles et les crayons sur une table.",
+      "Mettez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour, la date et la comptine des poules", "kind": "ritual", "minutes": 3, "adultGuided": true },
+    { "name": "Pause mouvement entre le conte et l'œuf doré : marcher comme le renard", "kind": "movement", "minutes": 4, "adultGuided": false },
+    { "name": "Eau et rangement entre l'œuf doré et les visages", "kind": "transition", "minutes": 4, "adultGuided": false },
+    { "name": "Rituel de fin : raconter le conte à quelqu'un", "kind": "ritual", "minutes": 6, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "block",
+      "title": "Conte : le renard et les dix poules",
+      "minutes": 10,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (3 min) : « Bonjour ! Aujourd'hui, nous sommes… » (la date du jour où vous jouez). Comptine originale Teka, en comptant sur les doigts : « Une poule, deux poules, trois poules sur le chemin, / quatre, cinq, six : le renard a faim ! / Sept, huit, neuf : chut, on ne bouge plus, / dix petites poules… le renard n'a rien vu ! »",
+        "Racontez avec la marionnette (conte original Teka) : « Il était une fois dix petites poules au bord d'un bois. La vieille poule gardait un trésor : un œuf doré. Un soir, le renard sortit du bois. Son ventre faisait “grrr” : il avait très faim. Il eut une idée. Il prit une petite voix douce : “Cot, cot ! Ouvrez-moi, je suis une poule !” »",
+        "« Mais la vieille poule vit une queue rousse sous la porte. “Ce n'est pas une poule : c'est le renard, il fait semblant !” Elle posa dix paniers en file, de la porte jusqu'au bois, et cacha l'œuf sous un panier. Le renard entra sans bruit. Il souleva le premier panier : rien. Puis le deuxième, le troisième… »",
+        "« Soudain, le coq chanta très fort : “Cocorico !” Le renard eut peur d'être vu. Il repartit dans le bois, déçu, le ventre vide. Les poules rirent de joie. La vieille poule souleva le sixième panier en partant de la porte : l'œuf doré était là ! »",
+        "Parlez du renard avec ce que dit le conte : « Comment sais-tu qu'il a faim ? » (son ventre fait grrr : il est affamé). « Qu'a-t-il fait pour entrer ? » (il a pris une voix de poule : il fait semblant pour tromper, il est rusé). La vieille poule aussi a eu une idée : elle est maligne. Puis : « Et les poules, au début, qu'est-ce qu'elles ressentent ? Et à la fin ? »",
+        "Petite comparaison (1 min) : « Dans une autre histoire, un renard voudrait des fruits tout en haut d'un arbre. Comment pourrait-il être rusé ? » Accueillez toute idée. Précisez : dans les contes, le renard est souvent rusé ; c'est un personnage d'histoire, pas tous les vrais renards.",
+        "Mimez avec la marionnette ce que le renard a fait (prendre une petite voix, soulever un panier, repartir tout triste). L'enfant décrit : « Il a soulevé… », « Il est reparti… ».",
+        "Ensuite, pause mouvement (4 min) : marcher sans bruit comme le renard, au sol."
+      ],
+      "expectedChildAction": "L'enfant écoute le conte, dit un ou deux traits du renard et ce qui les montre, dit ce que ressentent les poules au début et à la fin, imagine une ruse dans une autre histoire et décrit ce que fait la marionnette.",
+      "dialogue": [
+        {
+          "parentFr": "Comment est le renard, dans ce conte ? Qu'est-ce qui le montre ?",
+          "expectedChild": "« Méchant ! », « Il a faim », « hungry », ou il imite la petite voix.",
+          "recastFr": "Son ventre fait grrr : il est affamé. Il prend une voix de poule pour tromper : il est rusé."
+        },
+        {
+          "parentFr": "Au début, les poules ont peur. Et à la fin ?",
+          "expectedChild": "« Contentes ! », « elles rient ».",
+          "recastFr": "À la fin, elles sont contentes : elles rient de joie."
+        },
+        {
+          "parentFr": "Un renard veut des fruits tout en haut. Comment il pourrait être rusé ?",
+          "expectedChild": "« Il fait semblant de… », « il demande à l'oiseau », ou une idée en anglais.",
+          "recastFr": "Bonne idée : il cherche une ruse pour avoir les fruits."
+        },
+        {
+          "parentFr": "Regarde la marionnette. Qu'est-ce qu'il a fait, le renard ?",
+          "expectedChild": "« Il a levé le… » ou il mime.",
+          "recastFr": "Il a soulevé le panier. Puis il est reparti dans le bois."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-GS-LNG-CMP-01" },
+        { "tagKind": "focus", "competencyId": "TK-GS-EVR-CRP-01" },
+        { "tagKind": "review", "competencyId": "TK-GS-LNG-DIS-01" }
+      ]
+    },
+    {
+      "index": 2,
+      "kind": "block",
+      "title": "Où est l'œuf doré ?",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement, au sol : posez le coussin (la porte du poulailler) d'un côté et le livre (le bois) de l'autre. Entre les deux, l'enfant aligne les dix paniers (tentes de papier, gobelets ou bols) : c'est la file du conte.",
+        "Montrez : « Le premier en partant de la porte… le dernier… le deuxième. » L'enfant touche chacun.",
+        "Pendant que l'enfant ferme les yeux, cachez l'œuf sous le sixième panier en partant de la porte. « L'œuf est sous le sixième en partant de la porte. » Il compte depuis la porte et soulève un seul panier.",
+        "Rejouez trois ou quatre fois, en changeant le rang (jusqu'à dix) et le point de départ : « le troisième en partant du bois ». Puis l'enfant cache l'œuf et vous dit où chercher.",
+        "Pour finir, regroupez les dix paniers en tas, puis écartez-les : « Il y en a toujours dix ? » Recomptez ensemble.",
+        "Ensuite, eau et rangement (4 min) avant les visages du conte."
+      ],
+      "expectedChildAction": "L'enfant retrouve le premier, le dernier, puis un panier par son rang en comptant depuis un bout, et dit que les dix paniers restent dix, en tas ou écartés.",
+      "dialogue": [
+        {
+          "parentFr": "L'œuf est sous le sixième panier en partant de la porte. Tu le trouves ?",
+          "expectedChild": "Il compte « un, deux… six » depuis la porte et soulève le panier.",
+          "recastFr": "Oui ! Le sixième en partant de la porte. Bravo, tu as compté depuis la porte."
+        },
+        {
+          "parentFr": "Et maintenant, en partant du bois ?",
+          "expectedChild": "Il hésite, puis compte depuis le livre.",
+          "recastFr": "On compte depuis le bois : un, deux, trois… C'est le cinquième en partant du bois !"
+        },
+        {
+          "parentFr": "Les paniers sont en tas. Il y en a toujours dix ?",
+          "expectedChild": "« Oui ! » ou il recompte.",
+          "recastFr": "C'est toujours dix, en file, en tas ou écartés."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-GS-MTH-RNG-01" },
+        { "tagKind": "review", "competencyId": "TK-GS-MTH-QTY-01" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "block",
+      "title": "Les visages du conte",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après l'eau et le rangement : sur une feuille, dessinez trois grands ronds vides. « Ce sont les visages du conte : une poule qui a peur, une poule contente, le renard déçu. »",
+        "Mimez chaque émotion avec la marionnette ou votre visage : les yeux ronds de la peur, le grand sourire de la joie, la bouche qui tombe de la déception. L'enfant devine et nomme.",
+        "L'enfant prend le gros crayon court et dessine les yeux et la bouche dans chaque rond. Regardez sa façon de tenir le crayon, sans la corriger.",
+        "Ensemble, nommez chaque visage et le signe qui le montre : « Elle a peur : ses yeux sont tout ronds. » On parle seulement des personnages.",
+        "Juste après, rituel de fin (6 min) : l'enfant raconte le conte à quelqu'un de la maison avec la marionnette, en montrant ses visages s'il le veut."
+      ],
+      "expectedChildAction": "L'enfant devine les émotions mimées, dessine trois visages simples et dit quelle émotion montre chaque visage et à quoi on la voit.",
+      "dialogue": [
+        {
+          "parentFr": "Regarde la marionnette. Qu'est-ce qu'elle ressent ?",
+          "expectedChild": "« Triste ! », « sad ».",
+          "recastFr": "Le renard est déçu : il n'a pas trouvé l'œuf. Sa bouche tombe."
+        },
+        {
+          "parentFr": "Comment on voit que la poule a peur ?",
+          "expectedChild": "« Les yeux ! » ou il montre ses yeux ronds.",
+          "recastFr": "Ses yeux sont tout ronds et elle tremble : elle a peur."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-GS-EVR-CRP-01" },
+        { "tagKind": "focus", "competencyId": "TK-GS-LNG-CMP-01" },
+        { "tagKind": "review", "competencyId": "TK-GSB-LNG-GES-02" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: le renard = the fox, affamé = starving, rusé = cunning (he tricks by pretending), faire semblant = to pretend, déçu = disappointed, la peur / la joie = fear / joy, le premier / le dernier / le sixième = first / last / sixth, « en partant de la porte » = counting from the door. Talk about the characters' feelings only; if your child shares unprompted, listen calmly."
+  },
+  "practice": "Dans la semaine, alignez cinq à dix chaussures ou cuillères et cachez un objet : « Il est sous la quatrième en partant de la fenêtre. » Racontez à nouveau le conte et laissez l'enfant faire le renard qui prend une petite voix.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-GS-MTH-QTY-01",
+      "minutes": 2,
+      "how": "À la fin de « Où est l'œuf doré ? » : les dix paniers en file, puis en tas, puis écartés ; l'enfant dit qu'il y en a toujours dix."
+    },
+    {
+      "competencyId": "TK-GS-LNG-DIS-01",
+      "minutes": 2,
+      "how": "Après le conte : l'adulte mime avec la marionnette ce que le renard a fait, et l'enfant le décrit avec « il » et deux détails (« Il a soulevé le panier, puis il est reparti »)."
+    },
+    {
+      "competencyId": "TK-GSB-LNG-GES-02",
+      "minutes": 2,
+      "how": "Repère de départ dans « Les visages du conte » : avec un gros crayon court, on regarde si l'enfant tient le crayon de façon fonctionnelle, sans corriger."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-GS-MTH-RNG-01",
+      "watchFor": "Au jeu de l'œuf doré : l'enfant retrouve-t-il un panier par son rang dans la file de dix, en comptant depuis le bout indiqué ? Et depuis l'autre bout ? Il peut compter au lieu de dire « sixième ». Notez s'il a eu besoin d'aide et la langue de ses réponses.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Une file de six paniers ; on cherche seulement le premier, le dernier, puis un rang en partant de la porte ; deux visages au lieu de trois ; l'adulte donne le trait avec sa preuve (« Il fait semblant : il est rusé ») et l'enfant le redit ou le montre.",
+    "harder": "L'enfant cache l'œuf et explique où chercher en partant de l'autre bout ; il invente une autre ruse du renard ; il ajoute une émotion (la colère) avec son signe. Un personnage peut avoir plusieurs traits à la fois : on cherche ce que le conte montre."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : des papiers pliés, des gobelets, des bols ou des chaussures font les dix paniers ; une chaussette fait le renard ; une feuille quelconque suffit pour les visages, dessinés par l'adulte et l'enfant.",
+  "safety": [
+    "Émotions et EVAR (SR-EVAR) : on parle des émotions des personnages, jamais de celles de l'enfant ; aucune question sur sa famille ou ses peurs. Si l'enfant dit quelque chose d'inquiétant, écoutez calmement, sans promettre de secret, et demandez l'aide d'un professionnel local approprié.",
+    "Le conte reste doux : le renard ne mange personne et ne fait de mal à personne. Si l'enfant a peur, arrêtez ou changez la fin (SR-FAT).",
+    "Petit œuf en papier et crayons sous surveillance, hors de portée d'un enfant plus jeune, comptés et rangés à la fin (SR-SMALL).",
+    "Pause mouvement dans un espace dégagé ; on marche à pas de renard au sol, jamais sur un meuble (SR-MOVE, SR-HEIGHT).",
+    "Le français d'abord ; l'enfant peut répondre en anglais ou en mélangeant, et l'adulte redit en français sans corriger (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, regard qui se perd, refus répétés, agitation, peur du renard. Raccourcissez le bloc en cours, faites la pause du renard silencieux, puis passez au rituel de fin. On laisse tomber d'abord la petite comparaison et le changement de point de départ, puis le troisième visage ; on garde le conte si l'enfant le veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "À l'école, ces jeux se font avec des camarades ; ici, l'adulte et la marionnette les remplacent (adaptation partielle, SR-COLL pour la description d'une action). Les traits du renard sont ceux d'un personnage de conte. Exprimer ses propres émotions reste toujours facultatif (SR-EVAR, SR-IND)."
+}

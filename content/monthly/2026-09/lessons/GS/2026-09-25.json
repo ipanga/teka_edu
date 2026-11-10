@@ -1,0 +1,238 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-GS-2026-09-25",
+  "academicYear": "2026-2027",
+  "level": "GS",
+  "date": "2026-09-25",
+  "contentOrigin": "canonical",
+  "title": "Le bonhomme aux articulations et le rangement en chanson",
+  "goals": [
+    {
+      "fr": "Montrer et nommer quelques articulations : la cheville, le genou, la hanche, l'épaule, le coude, le poignet ; dire quelle partie se plie ou tourne.",
+      "enParentNote": "Six well-known joints is a realistic aim over time. Your child chooses where to point: the drawing, a doll, or themselves."
+    },
+    {
+      "fr": "Utiliser un repère donné par l'adulte (la comptine ou le sablier) pour organiser une petite tâche, sans se presser.",
+      "enParentNote": "The timer frames the task gently; if it is not finished, it is finished calmly afterwards. Never a race."
+    }
+  ],
+  "childSentence": "Mon coude se plie, mon épaule tourne ! J'ai rangé les crayons pendant la comptine.",
+  "competencyLinks": {
+    "focus": ["TK-GS-TSP-DUR-01", "TK-GS-VIV-COR-01"],
+    "review": ["TK-GS-LNG-PHE-01", "TK-GS-MTH-QTY-12", "TK-GS-LNG-DIV-01"],
+    "observe": [],
+    "readinessChecks": []
+  },
+  "entryCheck": "Les jeux du 24 septembre (le sablier, Jacques a dit) aident ; s'ils n'ont pas eu lieu, ce n'est pas un retard : commencez par les grandes parties du corps sur le dessin et par la comptine, sans sablier. On ne suppose pas que l'enfant connaît les mots des articulations en français.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-GS-TSP-DUR-01",
+      "indicators": [
+        "Range six crayons pendant la comptine ou le sablier, en s'organisant à sa façon.",
+        "Explique avec ses mots comment il a utilisé le temps."
+      ]
+    },
+    {
+      "competencyId": "TK-GS-VIV-COR-01",
+      "indicators": [
+        "Montre et nomme quelques articulations sur le bonhomme, une poupée ou lui-même (cheville, genou, hanche, épaule, coude, poignet).",
+        "Montre quelle partie se plie ou tourne quand on bouge le bras ou la jambe."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Une grande feuille et un feutre : l'adulte y dessine un bonhomme simple, avec les mains et les pieds",
+      "qty": "1 + 1",
+      "safety": "Feutre de l'adulte rangé après, hors de portée d'un enfant plus jeune (SR-SMALL)."
+    },
+    {
+      "item": "Si vous en avez : une poupée ou une peluche dont les bras et les jambes bougent",
+      "qty": "1",
+      "safety": "Sans petite pièce qui se détache (SR-SMALL)."
+    },
+    {
+      "item": "Six crayons et une boîte ou une trousse vide, pour le rangement",
+      "qty": "6 + 1",
+      "safety": "Crayons comptés et rangés à la fin (SR-SMALL)."
+    },
+    {
+      "item": "Un sablier de cuisine si vous en avez ; sinon, la comptine du bonhomme chantée en entier par l'adulte",
+      "qty": "1",
+      "safety": "Si le sablier est fragile, c'est l'adulte qui le tient ; aucun minuteur de téléphone n'est nécessaire."
+    },
+    {
+      "item": "Un tapis ou une couverture pliée, posé à plat, pour les sauts",
+      "qty": "1",
+      "safety": "Qui ne glisse pas, loin des meubles (SR-MOVE, SR-HEIGHT)."
+    }
+  ],
+  "preparation": {
+    "minutes": 6,
+    "steps": [
+      "Lisez le guide une fois, avec la comptine et l'histoire à voix haute.",
+      "Déroulé : rituel 3 min → « Le bonhomme aux articulations » 10 min → pause mouvement 4 min → « Pendant la comptine » 9 min → eau et rangement 4 min → « La voix des articulations » 9 min → histoire et rituel de fin 6 min. On peut raccourcir à tout moment.",
+      "Dessinez en grand un bonhomme simple (tête, corps, bras, jambes, mains, pieds) et mettez un gros point à chaque articulation : épaules, coudes, poignets, hanches, genoux, chevilles. Deux minutes suffisent ; rien à découper.",
+      "Posez six crayons en vrac sur la table et une boîte vide ; posez le tapis à plat. Mettez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour, la date et la comptine du bonhomme", "kind": "ritual", "minutes": 3, "adultGuided": true },
+    { "name": "Pause mouvement entre le bonhomme et le rangement : plier et tourner, debout", "kind": "movement", "minutes": 4, "adultGuided": false },
+    { "name": "Eau et rangement entre la comptine et la voix des articulations", "kind": "transition", "minutes": 4, "adultGuided": false },
+    { "name": "Histoire et rituel de fin", "kind": "ritual", "minutes": 6, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "block",
+      "title": "Le bonhomme aux articulations",
+      "minutes": 10,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (3 min) : « Bonjour ! Aujourd'hui, nous sommes… » (la date du jour où vous jouez). « D'abord le bonhomme, ensuite le rangement en chanson, après la voix des articulations. » Comptine originale Teka, avec les gestes : « Plie la cheville, plie le genou, / plie la hanche, et hop, debout ! / Tourne l'épaule, plie le coude, / plie le poignet, et on recommence tout ! »",
+        "Montrez le bonhomme dessiné : « Les points, ce sont les articulations : là où le corps se plie ou tourne. » Nommez en touchant chaque point du dessin : la cheville, le genou, la hanche, l'épaule, le coude, le poignet.",
+        "Demandez d'abord : « Tu montres sur le dessin, sur la poupée, ou sur toi ? » L'enfant choisit ; on ne le force jamais à montrer sur son corps. « Où est le coude ? » Il montre.",
+        "Bougez lentement votre propre bras : « Mon coude se plie. Mon épaule tourne et se lève. Mon poignet se plie. » L'enfant fait pareil s'il le veut, ou fait bouger la poupée. Le dessin, lui, ne bouge pas : on montre seulement.",
+        "Jeu dans une autre langue (2 min) : « Jacques a dit : montre le genou ! » en français, puis le même jeu en anglais, « Simon says: show the knee! » (ou dans une langue de la famille). L'enfant montre sur le dessin, la poupée ou lui-même. Puis on revient au français.",
+        "Ensuite, pause mouvement (4 min) : debout, au sol, plier les genoux et les coudes, tourner les poignets et les épaules, en rythme."
+      ],
+      "expectedChildAction": "L'enfant montre et nomme des articulations sur le bonhomme, la poupée ou lui-même, montre ce qui se plie ou tourne, et joue un court Jacques a dit en français puis dans une autre langue.",
+      "dialogue": [
+        {
+          "parentFr": "Où est le genou ? Montre-le.",
+          "expectedChild": "Il montre le genou, ou la cheville.",
+          "recastFr": "S'il montre le genou : « Le genou, oui ! » S'il montre la cheville : « Ça, c'est la cheville, près du pied ; le genou, c'est plus haut. »"
+        },
+        {
+          "parentFr": "Quand je lève le bras, qu'est-ce qui tourne ?",
+          "expectedChild": "« L'épaule », « shoulder », ou il montre.",
+          "recastFr": "L'épaule tourne et se lève. Et le coude, lui, se plie."
+        },
+        {
+          "parentFr": "Simon says: show the elbow!",
+          "expectedChild": "Il montre un coude, ou demande en français.",
+          "recastFr": "Montrez votre coude : « Le coude ! En français : Jacques a dit, montre le coude. »"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-GS-VIV-COR-01" },
+        { "tagKind": "review", "competencyId": "TK-GS-LNG-DIV-01" }
+      ]
+    },
+    {
+      "index": 2,
+      "kind": "block",
+      "title": "Pendant la comptine",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement : « On essaie de ranger les six crayons dans la boîte pendant la comptine du bonhomme (ou pendant le sablier). Si ce n'est pas fini, on finit tranquillement après. » Donnez le départ avec la fusée, à rebours : « Dix, neuf, huit… zéro ! » L'enfant compte avec vous.",
+        "Chantez la comptine du bonhomme en entier, à un rythme tranquille, toujours le même (ou l'adulte retourne le sablier). L'enfant range à sa façon. Ne le pressez pas.",
+        "À la fin de la comptine : « Tout est rangé ? » S'il reste des crayons, il les range calmement, sans reproche. Puis : « Comment tu as fait ? » Redites sa vraie façon en français.",
+        "Un deuxième essai seulement s'il en a envie, avec la même comptine au même rythme. Puis les sauts qui comptent (2 min) : sur le tapis, comptez les sauts en partant de dix jusqu'à vingt, ou plus loin s'il est à l'aise.",
+        "Ensuite, eau et rangement (4 min)."
+      ],
+      "expectedChildAction": "L'enfant range les crayons pendant la comptine ou le sablier, finit calmement si besoin, dit comment il a fait, compte à rebours et compte en partant de dix.",
+      "dialogue": [
+        {
+          "parentFr": "La comptine est finie. Tout est rangé ?",
+          "expectedChild": "« Oui ! » ou « Pas tout. »",
+          "recastFr": "S'il a fini : « Tout est rangé pendant la comptine ! » Sinon : « Il en reste deux : tu les ranges tranquillement. »"
+        },
+        {
+          "parentFr": "Comment tu as fait ?",
+          "expectedChild": "« J'ai fait vite », « two at a time ».",
+          "recastFr": "Redites sa vraie façon en français : « Tu as fait vite », ou « Tu as pris deux crayons à la fois »."
+        },
+        {
+          "parentFr": "On part de dix : dix, onze…",
+          "expectedChild": "« Douze, treize… vingt ! »",
+          "recastFr": "Treize, quatorze, quinze… vingt !"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-GS-TSP-DUR-01" },
+        { "tagKind": "review", "competencyId": "TK-GS-MTH-QTY-12" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "block",
+      "title": "La voix des articulations",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après l'eau et le rangement : chaque mouvement a sa voix. Le genou qui se plie : une voix qui descend, « ouuu » ; le bras qui se lève : une voix qui monte, « iiii » ; le corps qui se couche tout doucement sur le tapis : un long « sssss ».",
+        "L'enfant fait bouger la poupée, ou son propre bras s'il le veut, et invente la voix de chaque mouvement : longue ou courte, aiguë ou grave. Il nomme ce qui se plie ou tourne.",
+        "Juste après, histoire et rituel de fin (6 min) : racontez l'histoire originale Teka « Le pantin qui voulait danser » (étape suivante), puis l'enfant montre le bonhomme dessiné à quelqu'un de la maison et nomme trois articulations.",
+        "« Dans la chambre de Pilou, il y a un pantin de bois. Il veut danser, mais ses bras restent tout raides ! Pilou lui montre : “Plie ton coude… plie ton poignet !” Puis : “Plie ton genou, tourne ta cheville !” Le pantin essaie, tout doucement. Et quand la chanson commence, il danse… jusqu'à la dernière note ! »"
+      ],
+      "expectedChildAction": "L'enfant fait bouger la poupée ou son bras en inventant une voix pour chaque mouvement, nomme ce qui se plie ou tourne, puis écoute l'histoire.",
+      "dialogue": [
+        {
+          "parentFr": "Le bras se lève. La voix fait comment ?",
+          "expectedChild": "Une voix qui monte, « iiiii ! », ou une autre idée.",
+          "recastFr": "La voix monte quand le bras monte. C'est l'épaule qui tourne et se lève."
+        },
+        {
+          "parentFr": "Et quand on se couche tout doucement ?",
+          "expectedChild": "« Ssssss… »",
+          "recastFr": "Un long « sssss » : on se couche tout doucement."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-GS-LNG-PHE-01" },
+        { "tagKind": "focus", "competencyId": "TK-GS-VIV-COR-01" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: la cheville / le genou / la hanche = ankle / knee / hip, l'épaule / le coude / le poignet = shoulder / elbow / wrist, plier = to bend, tourner = to turn, un bonhomme = a simple drawn figure. « Jacques a dit » is like « Simon says »: today's short game in another language. Your child chooses where to point. The timer is a game, never pressure."
+  },
+  "practice": "Pendant la semaine, en s'habillant, nommez une articulation : « Plie ton coude pour mettre la manche. » Rangez parfois les jouets pendant la comptine du bonhomme, sans pression : si ce n'est pas fini, on termine tranquillement.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-GS-LNG-PHE-01",
+      "minutes": 2,
+      "how": "Dans « La voix des articulations » : l'enfant fait durer un son, ou fait monter et descendre sa voix, pour chaque mouvement."
+    },
+    {
+      "competencyId": "TK-GS-MTH-QTY-12",
+      "minutes": 2,
+      "how": "Dans « Pendant la comptine » : la fusée à rebours de dix à zéro, puis les sauts comptés en partant de dix."
+    },
+    {
+      "competencyId": "TK-GS-LNG-DIV-01",
+      "minutes": 2,
+      "how": "Dans « Le bonhomme aux articulations » : un court « Jacques a dit » en français, puis « Simon says » en anglais (ou dans une langue de la famille), le français d'abord."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-GS-VIV-COR-01",
+      "watchFor": "Au bonhomme et à « Jacques a dit » : l'enfant montre-t-il, sur le dessin, la poupée ou lui-même, quelques articulations (cheville, genou, hanche, épaule, coude, poignet), et les nomme-t-il en français ? Montre-t-il ce qui se plie ? Notez à part montrer et nommer, et la langue.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Trois articulations seulement (genou, coude, épaule) ; l'adulte nomme et l'enfant montre sur le dessin ; quatre crayons à ranger, la comptine chantée deux fois ; à rebours depuis cinq.",
+    "harder": "Six articulations, et les parties entre elles (le bras, l'avant-bras, la cuisse, la jambe) ; l'enfant dessine un bonhomme qui court et marque ses articulations ; il dit avant de commencer comment il va ranger."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : une feuille et un feutre pour le bonhomme, une poupée de la maison si vous en avez, la comptine du bonhomme à la place du sablier, six crayons et une boîte suffisent.",
+  "safety": [
+    "Rien à découper ni à assembler, aucune petite attache ; feutre et crayons rangés à la fin, hors de portée d'un enfant plus jeune (SR-SMALL).",
+    "Le temps donné est un repère doux : jamais de course contre l'enfant, de punition ni de pression ; s'il n'a pas fini, on termine tranquillement.",
+    "L'enfant choisit où montrer (dessin, poupée, lui-même) ; personne ne touche son corps ; des mots simples pour les parties du corps.",
+    "Sauts et mouvements au sol, sur un tapis qui ne glisse pas, loin des meubles (SR-MOVE, SR-HEIGHT).",
+    "Le français d'abord ; « Simon says » est un court jeu dans une autre langue, puis on revient au français (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, regard qui se perd, refus répétés, agitation, énervement face au temps. Raccourcissez le bloc en cours, chantez la comptine du bonhomme, puis passez à l'histoire et au rituel de fin. On laisse tomber d'abord le deuxième essai de rangement, puis la voix des articulations ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "À l'école, on utilise un sablier ou un chronomètre en équipe ; ici, une comptine suffit et personne ne gagne. Nommer six articulations est un horizon Teka réaliste, pas une exigence du jour. Le bonhomme dessiné ne bouge pas : on y montre seulement (SR-IND)."
+}

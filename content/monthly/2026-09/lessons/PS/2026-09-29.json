@@ -1,0 +1,238 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-PS-2026-09-29",
+  "academicYear": "2026-2027",
+  "level": "PS",
+  "date": "2026-09-29",
+  "contentOrigin": "canonical",
+  "title": "La danse du torchon : vite, lentement, statue !",
+  "goals": [
+    {
+      "fr": "Bouger avec la musique ou la chanson : vite, lentement, s'arrêter comme une statue, bouger une seule partie du corps.",
+      "enParentNote": "There is no right dance: your child explores ways of moving. You sing; no device is needed."
+    },
+    {
+      "fr": "Revoir en jouant : laisser des traces avec deux outils, et dire ensemble la comptine du mois."
+    }
+  ],
+  "childSentence": "Je danse vite, je danse lentement… statue !",
+  "competencyLinks": {
+    "focus": ["TK-PS-PHY-EXP-01"],
+    "review": ["TK-PS-ART-VOL-01", "TK-PS-LNG-DIS-04"],
+    "observe": [],
+    "readinessChecks": []
+  },
+  "entryCheck": "L'enfant bouge-t-il déjà tout seul quand on chante ou quand il y a de la musique ? C'est parti. S'il préfère regarder, dansez avec Nounours d'abord : il vous rejoindra peut-être.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-PS-PHY-EXP-01",
+      "indicators": [
+        "Change sa façon de bouger quand la chanson change (vite, lentement).",
+        "S'arrête comme une statue au signal.",
+        "Bouge une seule partie du corps quand on le propose (les mains, la tête, un pied)."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Un torchon léger ou un foulard par personne",
+      "qty": "2",
+      "safety": "Tenu dans la main, jamais autour du cou ni sur le visage."
+    },
+    {
+      "item": "Pour les traces : un carton foncé ou une grande feuille foncée, une éponge, un gros pinceau, un petit bol vide",
+      "qty": "1 + 1 + 1 + 1 bol",
+      "safety": "L'adulte verse un fond d'eau seulement au moment des traces, tient le bol, puis le vide tout de suite (SR-WATER, SR-TOOLS)."
+    },
+    {
+      "item": "Nounours : une peluche ou une poupée de la maison",
+      "qty": "1",
+      "safety": "Grande peluche sans petite pièce qui se détache (SR-SMALL)."
+    },
+    {
+      "item": "Un coussin pour l'histoire",
+      "qty": "1",
+      "safety": "Posé au sol, loin des coins de meubles."
+    }
+  ],
+  "preparation": {
+    "minutes": 6,
+    "steps": [
+      "Lisez le guide une fois et chantez la chanson de la danse à voix haute, vite puis lentement.",
+      "Déroulé, à adapter : rituel d'ouverture 2 min → « La danse du torchon » 4 min → jeu libre 10 min → pause mouvement douce 5 min → « Traces vite, traces lentes » 3 min → « Danse libre » 12 min → boisson et repos 5 min → histoire 3 min → rituel de fin 1 min.",
+      "Dégagez un espace au sol, sans coin pointu ni objet fragile ; sol sec, pieds nus ou chaussettes antidérapantes. Posez le carton foncé, l'éponge, le pinceau et le bol VIDE loin de l'espace de danse ; l'eau ne se verse qu'au moment des traces.",
+      "Mettez le téléphone ou l'écran hors de vue de l'enfant. Si vous mettez de la musique, posez l'appareil hors de vue, son moyen."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour, on commence", "kind": "ritual", "minutes": 2, "adultGuided": true },
+    { "name": "Jeu libre, au choix de l'enfant (après la danse du torchon)", "kind": "free_play", "minutes": 10, "adultGuided": false },
+    { "name": "Pause mouvement douce : s'étirer comme un chat, puis respirer", "kind": "movement", "minutes": 5, "adultGuided": false },
+    { "name": "Pause boisson et repos (avant l'histoire)", "kind": "rest", "minutes": 5, "adultGuided": false },
+    { "name": "Rituel de fin : c'est fini", "kind": "ritual", "minutes": 1, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "micro_block",
+      "title": "La danse du torchon",
+      "minutes": 4,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (2 min) : faites coucou avec Nounours : « Bonjour ! On commence. Aujourd'hui, on danse ! »",
+        "Donnez un torchon à l'enfant, gardez-en un. Chantez (texte original Teka) en dansant avec le torchon : « Tourne, tourne, mon torchon, / vite, vite, comme un papillon ; / doucement, tout doucement… / statue ! On ne bouge plus maintenant ! »",
+        "Chantez les deux premières lignes vite, la troisième (« doucement, tout doucement… ») lentement, et arrêtez-vous net sur « statue ! ». Montrez avec votre corps ; l'enfant bouge à sa façon. On danse au sol, sans sauter sur rien.",
+        "Puis proposez une partie du corps : « On danse seulement avec les mains… avec la tête, doucement… avec un pied. » Ensuite, jeu libre (10 min) puis pause mouvement douce (5 min) : on s'étire comme un chat, puis on respire ; s'il est fatigué, il se repose assis."
+      ],
+      "expectedChildAction": "L'enfant danse avec le torchon, bouge vite ou lentement avec la chanson, s'arrête à « statue ! » et bouge parfois une seule partie du corps.",
+      "dialogue": [
+        {
+          "parentFr": "Vite, vite… et maintenant tout doucement !",
+          "expectedChild": "Il ralentit, ou continue vite en riant.",
+          "recastFr": "Tout doucement, comme Lili la tortue."
+        },
+        {
+          "parentFr": "Statue !",
+          "expectedChild": "Il s'arrête, ou fait encore un pas.",
+          "recastFr": "S'il s'arrête : « Statue ! On ne bouge plus. » S'il fait encore un pas : figez-vous avec lui : « Statue… on ne bouge plus ! »"
+        },
+        {
+          "parentFr": "On danse seulement avec les mains ?",
+          "expectedChild": "Il bouge les mains, ou tout le corps.",
+          "recastFr": "S'il bouge les mains : « Les mains dansent ! » S'il bouge tout le corps : montrez : « Regarde, seulement mes mains dansent. »"
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-PHY-EXP-01" }]
+    },
+    {
+      "index": 2,
+      "kind": "micro_block",
+      "title": "Traces vite, traces lentes",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement douce, devant le carton foncé : versez un fond d'eau dans le bol, trempez à peine l'éponge et tapotez avec votre propre main : « L'éponge fait des taches. » Puis passez le pinceau mouillé : « Le pinceau fait des traits. » L'eau laisse des traces sombres.",
+        "L'enfant essaie les deux outils comme il veut. Proposez une fois : « Le pinceau danse vite… et maintenant lentement ! » Regardez ensemble : « Ça, c'est l'éponge ou le pinceau ? »",
+        "Les traces sèchent et disparaissent : on peut recommencer. L'adulte tient le bol. Tout de suite après, videz le bol, rangez l'éponge et le pinceau mouillés, essuyez le sol : on va danser."
+      ],
+      "expectedChildAction": "L'enfant essaie l'éponge et le pinceau sur le carton, regarde les traces, et montre quel outil a fait quoi.",
+      "dialogue": [
+        {
+          "parentFr": "Ces taches, c'est l'éponge ou le pinceau ?",
+          "expectedChild": "Il montre l'éponge, ou dit « éponge ».",
+          "recastFr": "L'éponge ! L'éponge fait des taches."
+        },
+        {
+          "parentFr": "Le pinceau danse lentement…",
+          "expectedChild": "Il trace un long trait lent, ou va vite.",
+          "recastFr": "S'il va lentement : « Un long trait, tout lentement. » S'il va vite : « Vite ! Et maintenant, tout lentement ? »"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-PS-ART-VOL-01" },
+        { "tagKind": "focus", "competencyId": "TK-PS-PHY-EXP-01" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "play",
+      "title": "Danse libre",
+      "minutes": 12,
+      "optional": false,
+      "adultGuided": false,
+      "steps": [
+        "Juste après les traces (bol vidé, sol essuyé), essuyez les mains : laissez l'enfant danser librement avec son torchon et Nounours, ou jouer à autre chose. Vous pouvez chantonner ou mettre une musique calme, hors de vue. C'est lui qui décide.",
+        "Restez dans la pièce, sans consigne et sans série de questions. De temps en temps seulement, une phrase courte sur ce qu'il fait : « Tu tournes ! » « Nounours danse lentement. »",
+        "S'il vous invite à danser, dansez à sa façon. S'il crie « Statue ! », arrêtez-vous : c'est lui qui mène.",
+        "Ensuite, rangez les torchons et passez à la pause boisson et repos (5 min)."
+      ],
+      "expectedChildAction": "L'enfant danse ou bouge librement, change parfois de vitesse, et peut lancer lui-même « Statue ! ».",
+      "dialogue": [
+        {
+          "parentFr": "(S'il tourne) Tu tournes, tu tournes !",
+          "expectedChild": "Il continue, ou dit « tourne ».",
+          "recastFr": "Je tourne, tout doucement."
+        },
+        {
+          "parentFr": "(S'il dit « Statue ! ») Statue !",
+          "expectedChild": "Il rit et regarde si l'adulte s'arrête.",
+          "recastFr": "Je ne bouge plus ! À toi de dire quand je repars."
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-PHY-EXP-01" }]
+    },
+    {
+      "index": 4,
+      "kind": "story",
+      "title": "Histoire : Lili danse lentement, Nounours danse vite",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause boisson et repos, asseyez-vous sur le coussin avec l'enfant et Nounours. Racontez lentement (histoire originale Teka) en faisant les mouvements avec les mains.",
+        "« C'est la fête ! Nounours danse vite, vite : il saute et il tourne. Lili la tortue danse lentement, tout lentement : elle bouge une patte, puis la tête. Le papillon vole partout. Et quand la musique s'arrête… statue ! Tout le monde rit. Alors ils chantent ensemble… »",
+        "Chantez ensemble la comptine du mois (texte original Teka), avec les gestes, en vous arrêtant avant le dernier mot de chaque ligne : « Bonjour la porte, bonjour la table, / bonjour la chaise, c'est agréable ! / Bonjour Nounours, bonjour à toi, / on joue ensemble, un, deux, trois ! » On chante ensemble ; pas de récitation seul.",
+        "Rituel de fin (1 min) : « C'est fini. Bravo ! Comment danse Lili ? » Acceptez un geste lent ou un mot, puis au revoir Nounours."
+      ],
+      "expectedChildAction": "L'enfant écoute, imite avec les mains la danse rapide et la danse lente, se fige à « statue » et chante la comptine avec l'adulte.",
+      "dialogue": [
+        {
+          "parentFr": "Comment danse Lili ?",
+          "expectedChild": "Il bouge lentement, ou dit « doucement ».",
+          "recastFr": "Lentement, tout lentement !"
+        },
+        {
+          "parentFr": "Bonjour Nounours, bonjour à…",
+          "expectedChild": "Il dit « toi » ou fait coucou.",
+          "recastFr": "… à toi ! On chante ensemble."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-PHY-EXP-01" },
+        { "tagKind": "review", "competencyId": "TK-PS-LNG-DIS-04" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: vite = fast, lentement = slowly, Statue ! = freeze!, tourner = to turn, le torchon = the cloth, l'éponge = the sponge, le pinceau = the brush. Your singing is enough; if you play music, keep the device out of sight and at a moderate volume. Revisits: traces with two tools (water on dark cardboard), and the month's rhyme sung together."
+  },
+  "practice": "Pendant la semaine, chantez « Tourne, tourne, mon torchon » une fois et jouez à la statue. Proposez parfois de danser « seulement avec les mains ».",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-PS-ART-VOL-01",
+      "minutes": 2,
+      "how": "Dans « Traces vite, traces lentes » : l'enfant essaie l'éponge et le pinceau mouillés sur un carton foncé, regarde les traces et montre quel outil a fait quoi."
+    },
+    {
+      "competencyId": "TK-PS-LNG-DIS-04",
+      "minutes": 2,
+      "how": "À la fin de l'histoire : l'adulte et l'enfant chantent ensemble la comptine du mois avec les gestes ; l'adulte s'arrête avant le dernier mot de chaque ligne."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-PS-PHY-EXP-01",
+      "watchFor": "Dans « La danse du torchon » : change-t-il sa façon de bouger quand la chanson va vite ou lentement, se fige-t-il à « statue ! », bouge-t-il une seule partie du corps ? Observation préparatoire : à l'école, on danse aussi en petit groupe.",
+      "evidenceScope": "home_preparatory"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Seulement vite et « statue ! », sans les parties du corps ; l'adulte danse tout près et fait le geste d'arrêt avec la main ; un seul outil pour les traces.",
+    "harder": "Ajouter « lentement » et « très vite », puis bouger seulement la tête, les épaules ou un pied ; l'enfant donne lui-même le signal « statue ! » aux autres."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : un torchon, la voix de l'adulte, un carton foncé, une éponge, un pinceau et un fond d'eau suffisent.",
+  "safety": [
+    "Espace dégagé et sec, sans coin pointu ni objet fragile ; on danse au sol, sans monter sur rien ; l'adulte reste présent ; on arrête au premier signe de fatigue (SR-MOVE, SR-HEIGHT).",
+    "Torchon tenu dans la main, jamais autour du cou ni sur le visage.",
+    "Traces à l'eau : un fond d'eau versé au moment des traces, bol tenu par l'adulte, puis vidé, outils mouillés rangés et sol essuyé avant la danse libre ; jamais d'eau laissée pendant le jeu libre ou les pauses (SR-WATER) ; outils sans pointe (SR-TOOLS).",
+    "Musique facultative, son moyen, appareil hors de vue ; aucun écran pour l'enfant (SR-SOUND, SR-SCREEN).",
+    "Le français d'abord ; tout geste ou mot anglais est accueilli (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : souffle court, bâillements, yeux frottés, refus, chutes, agitation qui monte, pleurs. Passez à « tout doucement », puis à un repos assis ou sur le dos, et terminez par le rituel de fin. On laisse tomber d'abord les traces ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant ; la voix de l'adulte suffit. Une musique est facultative, appareil hors de vue.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Les danses en petit groupe et les rondes de l'école sont collectives : ici, l'adulte et Nounours remplacent le groupe ; adaptation partielle et observation seulement préparatoire. Il n'y a pas de bonne danse (SR-COLL, SR-IND)."
+}

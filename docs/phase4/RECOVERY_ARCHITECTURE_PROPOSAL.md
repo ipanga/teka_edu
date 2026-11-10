@@ -1,6 +1,12 @@
 # Phase 4 Stage 4.0 — Staff MFA recovery architecture (A2 owner-APPROVED 2026-11-08; original proposal of 2026-11-06 kept as dated history)
 
-> **Current status (2026-11-08; supersedes the 2026-11-06 status paragraph below as current status).** Authoring state:
+> **Update 2026-11-09 (Stage 4.0 final verification; overrides the « Owner acceptance », « R54 » and « Stage 4.0 » rows
+> below).** The owner ACCEPTED the A2 implementation within the verified local scope. R54 is accepted for the implemented
+> and verified A2 cases only, not fully resolved. B1 stays deferred and all-factor-loss recovery DISABLED. Stage 4.0 is GO
+> for local September 2026 draft authoring only. The A2 policy and as-built record of §0 are unchanged. See the
+> [final verification report](../../TEKA_EDU_STAGE4_0_FINAL_VERIFICATION_REPORT.md).
+
+> **Status (2026-11-08; history since 2026-11-09).** Authoring state:
 > written by Claude Code CLI in task a2-native07, wording corrected during Root's review in task a2-native07b, CI and
 > canonical rows updated from Root's actual receipts in task a2-native09, precision corrections in task a2-native09b;
 > prepared before the final documentation commit for Codex Root's review. Each level below is a separate fact. A higher level never

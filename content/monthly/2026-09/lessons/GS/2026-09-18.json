@@ -1,0 +1,262 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-GS-2026-09-18",
+  "academicYear": "2026-2027",
+  "level": "GS",
+  "date": "2026-09-18",
+  "contentOrigin": "canonical",
+  "title": "Le hérisson en papier : d'abord, ensuite, enfin",
+  "goals": [
+    {
+      "fr": "Repérer et mettre dans l'ordre les étapes d'une fabrication vécue, avec « d'abord », « ensuite », « puis », « enfin ».",
+      "enParentNote": "Today's craft has four real steps; ordering three of them already shows progress, never a demand."
+    },
+    {
+      "fr": "Compter plus loin vers trente, repartir d'un nombre donné, et compter à rebours depuis dix.",
+      "enParentNote": "Start from where your child is comfortable today; nothing earlier is assumed."
+    },
+    {
+      "fr": "Jouer avec les syllabes des mots, à l'oral : enlever, inverser, fusionner.",
+      "enParentNote": "Oral only, with words whose spoken pieces are clear."
+    }
+  ],
+  "childSentence": "D'abord, j'ai plié l'assiette ; ensuite, j'ai dessiné les piquants en zigzag ; enfin, j'ai mis l'œil !",
+  "competencyLinks": {
+    "focus": ["TK-GS-TSP-CHR-01", "TK-GS-MTH-QTY-12", "TK-GS-LNG-PHM-01"],
+    "review": ["TK-GS-VIV-ANI-01", "TK-GSB-ART-GRA-03", "TK-GSB-ART-GRA-02"],
+    "observe": [],
+    "readinessChecks": [
+      {
+        "competencyId": "TK-GSB-ART-GRA-03",
+        "ifNotYetSeen": "Aujourd'hui, dans « Le hérisson en papier », l'adulte trace d'abord en grand un zigzag et une spirale ; l'enfant repasse dessus avec le doigt, puis au crayon, sans exigence de forme. Le travail du 21 septembre (transformer un motif) partira de là ; rien n'est noté comme acquis."
+      },
+      {
+        "competencyId": "TK-GSB-ART-GRA-02",
+        "ifNotYetSeen": "Aujourd'hui, dans « La chasse aux motifs », l'adulte montre lui-même un motif sur un tissu ou un vêtement (« Ici, des rayures ») ; l'enfant en cherche un seul pareil. Le travail du 21 septembre partira de là."
+      }
+    ]
+  },
+  "entryCheck": "Les jeux des 11 et 17 septembre (compter en sautant, l'histoire en quatre images) aident ; s'ils n'ont pas eu lieu, ce n'est pas un retard : commencez par les versions faciles. On compte seulement jusqu'où l'enfant est à l'aise aujourd'hui.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-GS-TSP-CHR-01",
+      "indicators": [
+        "Remet dans l'ordre trois ou quatre étapes de la fabrication qu'il vient de faire.",
+        "Emploie « d'abord », « ensuite », « enfin » pour raconter comment il a fait."
+      ]
+    },
+    {
+      "competencyId": "TK-GS-MTH-QTY-12",
+      "indicators": [
+        "Récite en français la comptine des nombres, plus loin vers trente.",
+        "Repart d'un nombre donné et compte à rebours depuis dix."
+      ]
+    },
+    {
+      "competencyId": "TK-GS-LNG-PHM-01",
+      "indicators": [
+        "Enlève la première ou la dernière syllabe d'un mot connu (« ri-deau » → « deau »).",
+        "Inverse ou fusionne des syllabes pour faire un mot inventé."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Une assiette en carton, ou une feuille épaisse à plier en deux",
+      "qty": "1",
+      "safety": "L'adulte aide à plier si c'est dur ; aucun outil tranchant pour l'enfant (SR-TOOLS)."
+    },
+    {
+      "item": "Des feutres lavables ou des crayons, et une feuille d'essai",
+      "qty": "3 feutres + 1 feuille",
+      "safety": "Lavables, non toxiques ; capuchons comptés et rangés à la fin, hors de portée d'un enfant plus jeune (SR-ART, SR-SMALL)."
+    },
+    {
+      "item": "Un à trois tissus à motifs de la maison : pagne, vêtement, torchon (rayures, points, carreaux, zigzags)",
+      "qty": "1 à 3",
+      "safety": "Tissus propres."
+    },
+    {
+      "item": "Quatre petits bouts de papier pour dessiner les étapes",
+      "qty": "4",
+      "safety": "Rangés à la fin."
+    },
+    {
+      "item": "Un tapis ou une couverture pliée posé à plat au sol, pour les sauts",
+      "qty": "1",
+      "safety": "Qui ne glisse pas, loin des meubles (SR-MOVE, SR-HEIGHT)."
+    }
+  ],
+  "preparation": {
+    "minutes": 8,
+    "steps": [
+      "Lisez le guide une fois, avec la comptine et l'histoire à voix haute.",
+      "Déroulé : rituel 3 min → « Le hérisson en papier » 10 min → pause mouvement 4 min → « Les sauts jusqu'à trente » 9 min → eau et rangement 4 min → « La chasse aux motifs » 9 min → histoire et rituel de fin 6 min. On peut raccourcir à tout moment.",
+      "Préparez l'assiette en carton, les feutres et les tissus à motifs. Sur la feuille d'essai, tracez en grand un zigzag et une spirale.",
+      "Posez le tapis à plat dans un espace dégagé. Mettez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour, la date et la comptine du hérisson", "kind": "ritual", "minutes": 3, "adultGuided": true },
+    { "name": "Pause mouvement entre le hérisson et les sauts : en boule, puis déroulé", "kind": "movement", "minutes": 4, "adultGuided": false },
+    { "name": "Eau et rangement entre les sauts et les motifs", "kind": "transition", "minutes": 4, "adultGuided": false },
+    { "name": "Histoire et rituel de fin", "kind": "ritual", "minutes": 6, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "block",
+      "title": "Le hérisson en papier",
+      "minutes": 10,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (3 min) : « Bonjour ! Aujourd'hui, nous sommes… » (la date du jour où vous jouez). « D'abord le hérisson en papier, ensuite les sauts, après les motifs. » Comptine originale Teka : « D'abord je plie, ensuite je dessine, / zig et zag, la ligne s'incline, / puis un œil, enfin un nez : / mon hérisson est terminé ! »",
+        "Repère de départ : sur la feuille d'essai, l'enfant reproduit le zigzag et la spirale que vous avez tracés. (Pas encore vu : voir le repère.)",
+        "Fabriquez le hérisson ensemble : d'abord, plier l'assiette en deux ; ensuite, dessiner les piquants en zigzag sur le bord ; puis l'œil ; enfin, le nez tout noir. Dites chaque étape en la faisant.",
+        "Rappel des animaux (2 min) : « Sur son dos, le hérisson a des poils, des plumes ou des écailles ? » « Des piquants ! » « Et sur son ventre ? » « Des poils doux. » « Et le chat, sur le dos ? » L'enfant compare deux animaux.",
+        "Après, dessinez chaque étape en très simple sur un petit papier (l'assiette pliée, les zigzags, l'œil, le nez). Mélangez. L'enfant remet les étapes dans l'ordre et raconte : « D'abord… ensuite… enfin. »",
+        "Ensuite, pause mouvement (4 min) : faire le hérisson en boule, puis se dérouler doucement, au sol."
+      ],
+      "expectedChildAction": "L'enfant reproduit un zigzag et une spirale, fabrique le hérisson étape par étape, puis remet les étapes dans l'ordre en racontant avec « d'abord », « ensuite », « enfin ».",
+      "dialogue": [
+        {
+          "parentFr": "Qu'est-ce qu'on a fait d'abord ?",
+          "expectedChild": "« Plier ! », ou il montre le papier de l'assiette pliée.",
+          "recastFr": "D'abord, on a plié l'assiette."
+        },
+        {
+          "parentFr": "Et ensuite ?",
+          "expectedChild": "« Les piquants… zigzag. »",
+          "recastFr": "Ensuite, on a dessiné les piquants en zigzag."
+        },
+        {
+          "parentFr": "Sur son dos, le hérisson a des poils, des plumes ou des écailles ?",
+          "expectedChild": "« Des piquants ! »",
+          "recastFr": "Sur le dos, des piquants ; sur le ventre, des poils doux. Le chat, lui, a des poils partout."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-GS-TSP-CHR-01" },
+        { "tagKind": "review", "competencyId": "TK-GSB-ART-GRA-03" },
+        { "tagKind": "review", "competencyId": "TK-GS-VIV-ANI-01" }
+      ]
+    },
+    {
+      "index": 2,
+      "kind": "block",
+      "title": "Les sauts jusqu'à trente",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement, sur le tapis : un nombre à chaque saut, ensemble, un peu plus loin que la dernière fois si l'enfant est à l'aise : vers vingt, puis trente. On peut taper dans les mains au lieu de sauter.",
+        "Repartir d'un nombre : « On part de huit… » « On part de quinze… » L'enfant continue.",
+        "Les nombres de dix à vingt : « dix-sept, c'est dix et sept ». Dites-les lentement ; si l'enfant hésite, redites la suite sans corriger.",
+        "La fusée : accroupis, à rebours de dix à zéro, puis « Décollage ! »",
+        "Ensuite, eau et rangement (4 min)."
+      ],
+      "expectedChildAction": "L'enfant compte en sautant aussi loin qu'il peut vers trente, repart d'un nombre donné et compte à rebours de dix à zéro.",
+      "dialogue": [
+        {
+          "parentFr": "On part de quinze. Quinze, seize…",
+          "expectedChild": "« Dix-sept, dix-huit… »",
+          "recastFr": "Dix-sept, dix-huit, dix-neuf, vingt !"
+        },
+        {
+          "parentFr": "Après vingt-neuf ?",
+          "expectedChild": "« Trente ! », ou il hésite.",
+          "recastFr": "Vingt-neuf… trente ! Jusqu'à trente."
+        },
+        {
+          "parentFr": "La fusée : dix, neuf…",
+          "expectedChild": "« Huit, sept… zéro ! »",
+          "recastFr": "Zéro : décollage !"
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-GS-MTH-QTY-12" }]
+    },
+    {
+      "index": 3,
+      "kind": "block",
+      "title": "La chasse aux motifs et le robot des mots",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après l'eau et le rangement, repère de départ : « On cherche des motifs ! » Sur les tissus et dans la pièce, l'enfant montre trois motifs : des rayures, des points, des carreaux, un zigzag. (Pas encore vu : voir le repère.)",
+        "Le robot des mots de la maison coupe les noms : « ri-deau », « ta-pis », « pla-card ». Il enlève le premier morceau : « ri-deau » sans « ri », ça fait « deau » ! Puis il inverse : « ta-pis » devient « pis-ta ».",
+        "Le mot inventé : « ri » de rideau et « pis » de tapis : « ri-pis » ! L'enfant invente le sien avec deux mots de la maison.",
+        "Juste après, histoire et rituel de fin (6 min) : racontez l'histoire originale Teka « Le pull rayé de Pilou » (étape suivante), puis l'enfant montre son hérisson en papier à quelqu'un de la maison et raconte comment il l'a fait.",
+        "« Grand-Mère Hérisson tricote un pull pour Pilou. D'abord, elle choisit une laine verte. Ensuite, elle tricote une rayure verte, puis une rayure jaune, puis encore une verte… Enfin, elle coud deux boutons. Pilou l'essaie : “Oh ! Des rayures, comme sur le tapis !” Mais ses piquants dépassent ! Grand-Mère rit : “Un pull de hérisson, avec des trous pour les piquants !” »"
+      ],
+      "expectedChildAction": "L'enfant trouve trois motifs dans la maison, joue avec les syllabes des noms d'objets, invente un mot, puis écoute l'histoire et raconte sa fabrication.",
+      "dialogue": [
+        {
+          "parentFr": "Tu trouves un motif ?",
+          "expectedChild": "« Ici, des lignes ! », « stripes », ou il montre.",
+          "recastFr": "Nommez le motif qu'il montre vraiment : « Des rayures : une ligne, une autre ligne, encore une ! » (ou des points, des carreaux, un zigzag)."
+        },
+        {
+          "parentFr": "« Ri-deau » sans « ri », ça fait ?",
+          "expectedChild": "« Deau ! »",
+          "recastFr": "Deau ! Le robot a enlevé le premier morceau."
+        },
+        {
+          "parentFr": "Dans l'histoire, qu'est-ce que Grand-Mère a fait d'abord ?",
+          "expectedChild": "« Elle a choisi la laine. »",
+          "recastFr": "D'abord, elle a choisi la laine verte. Ensuite, elle a tricoté."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-GSB-ART-GRA-02" },
+        { "tagKind": "focus", "competencyId": "TK-GS-LNG-PHM-01" },
+        { "tagKind": "focus", "competencyId": "TK-GS-TSP-CHR-01" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: d'abord / ensuite / puis / enfin = first / then / next / finally, une étape = a step, un motif = a pattern, des rayures / des points / des carreaux = stripes / dots / checks, une spirale = a spiral, la fusée = the rocket (countdown). Syllables stay oral, with words whose spoken pieces are clear (ri-deau, ta-pis). Three ordered steps already show progress."
+  },
+  "practice": "Pendant la semaine, après une petite tâche (mettre la table, ranger un jouet), demandez : « Qu'est-ce que tu as fait d'abord ? Et ensuite ? » Et cherchez ensemble un motif sur un tissu ou un emballage.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-GS-VIV-ANI-01",
+      "minutes": 2,
+      "how": "Dans « Le hérisson en papier » : l'enfant redit ce qui couvre le dos du hérisson (des piquants ; des poils doux sur le ventre) et le compare à un autre animal (poils, plumes ou écailles)."
+    },
+    {
+      "competencyId": "TK-GSB-ART-GRA-03",
+      "minutes": 2,
+      "how": "Repère de départ au début de « Le hérisson en papier » : l'enfant reproduit un zigzag et une spirale tracés par l'adulte."
+    },
+    {
+      "competencyId": "TK-GSB-ART-GRA-02",
+      "minutes": 2,
+      "how": "Repère de départ au début de « La chasse aux motifs » : l'enfant trouve trois motifs sur des tissus ou des objets de la maison."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-GS-TSP-CHR-01",
+      "watchFor": "Au hérisson en papier : l'enfant remet-il dans l'ordre les étapes qu'il vient de vivre, et emploie-t-il « d'abord », « ensuite », « enfin » ? Notez combien d'étapes il ordonne (trois, c'est déjà un progrès), l'aide reçue et la langue de ses réponses.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Trois étapes seulement (plier, piquants, œil) ; compter en sautant jusqu'à quinze ou vingt, l'adulte continue seul ; un seul motif à trouver ; le robot coupe les mots et l'enfant tape les morceaux.",
+    "harder": "Les quatre étapes vécues, racontées sans les images ; compter jusqu'à trente puis repartir de vingt ; l'enfant invente un motif pour le pull de Pilou ; il fusionne deux mots et dit d'où vient chaque morceau."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : une assiette en carton ou une feuille épaisse, des feutres, des tissus de la maison et de petits papiers dessinés par l'adulte suffisent.",
+  "safety": [
+    "Aucun outil tranchant pour l'enfant ; si quelque chose doit être coupé, c'est l'adulte qui le fait (SR-TOOLS).",
+    "Feutres lavables et non toxiques ; on protège la table ; feutres et capuchons comptés et rangés à la fin, hors de portée d'un enfant plus jeune (SR-ART, SR-SMALL).",
+    "Sauts au sol, sur un tapis qui ne glisse pas, loin des meubles ; on peut taper dans les mains au lieu de sauter (SR-MOVE, SR-HEIGHT).",
+    "Le français d'abord ; l'enfant peut répondre en anglais ou en mélangeant, et l'adulte redit en français sans corriger (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, regard qui se perd, refus répétés, agitation, essoufflement. Raccourcissez le bloc en cours, chantez la comptine du hérisson, puis passez à l'histoire et au rituel de fin. On laisse tomber d'abord le mot inventé, puis les nombres après vingt ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "À l'école, on fabrique en groupe et on raconte aux camarades ; ici, l'adulte et la famille écoutent. Les syllabes restent orales, sans lettres. Ordonner davantage d'étapes viendra avec d'autres fabrications ; ce n'est jamais une exigence (SR-IND)."
+}

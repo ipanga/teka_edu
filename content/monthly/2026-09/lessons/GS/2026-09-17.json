@@ -1,0 +1,242 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-GS-2026-09-17",
+  "academicYear": "2026-2027",
+  "level": "GS",
+  "date": "2026-09-17",
+  "contentOrigin": "canonical",
+  "title": "Courir le temps d'une chanson et l'histoire en quatre images",
+  "goals": [
+    {
+      "fr": "Essayer de courir doucement sans s'arrêter, le temps d'une chanson courte, à son rythme ; on peut toujours s'arrêter.",
+      "enParentNote": "No distance or time number is imposed; a little longer over the weeks is the aim. Water and rest; stop if breathless."
+    },
+    {
+      "fr": "Jouer avec sa voix pendant la chanson et l'histoire : faire durer un son, le faire monter et descendre, chuchoter.",
+      "enParentNote": "Gentle volume; whispering counts."
+    }
+  ],
+  "childSentence": "J'ai couru toute la chanson sans m'arrêter ! Le vent fait « ouuuuu ».",
+  "competencyLinks": {
+    "focus": ["TK-GS-PHY-DEP-02", "TK-GS-LNG-PHE-01"],
+    "review": ["TK-GS-PHY-DEP-01", "TK-GSB-TSP-CHR-02", "TK-GSB-TSP-CHR-01"],
+    "observe": [],
+    "readinessChecks": [
+      {
+        "competencyId": "TK-GSB-TSP-CHR-02",
+        "ifNotYetSeen": "Aujourd'hui, dans « L'histoire en quatre images », l'adulte raconte le lavage des mains en mimant et en disant « au début… ensuite… pour finir » ; l'enfant mime avec lui ou redit un mot. Le travail du 18 septembre (ordonner les étapes) partira de là."
+      },
+      {
+        "competencyId": "TK-GSB-TSP-CHR-01",
+        "ifNotYetSeen": "Aujourd'hui, gardez trois images au lieu de quatre (le début, le milieu, la fin) ; vous racontez en montrant chaque image, puis l'enfant pose la première. Le travail du 18 septembre partira de là ; rien n'est noté comme acquis."
+      }
+    ]
+  },
+  "entryCheck": "Le jeu du 16 septembre (courir vite tout droit) aide ; s'il n'a pas eu lieu, ce n'est pas un retard : commencez par une marche rapide. Regardez comment l'enfant respire et s'il a de l'énergie aujourd'hui : on adapte, on ne force pas.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-GS-PHY-DEP-02",
+      "indicators": [
+        "Court sans s'arrêter pendant toute une chanson, à son rythme.",
+        "Garde un pas régulier, sans s'arrêter ni accélérer d'un coup."
+      ]
+    },
+    {
+      "competencyId": "TK-GS-LNG-PHE-01",
+      "indicators": [
+        "Fait durer un son quand on le lui demande (le vent « ouuuu », le serpent « sssss »).",
+        "Fait monter et descendre sa voix, ou chuchote, pour un moment de l'histoire."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Un espace pour courir en rond : le tour d'une pièce dégagée, un couloir, ou une cour sûre et close",
+      "qty": "1",
+      "safety": "Sans coin pointu ni objet au sol ; l'adulte présent ; de l'eau à portée (SR-MOVE, SR-OUT)."
+    },
+    {
+      "item": "Des chaussettes propres roulées en boule, et un panier",
+      "qty": "4 + 1",
+      "safety": "Balles souples ; jamais vers une personne (SR-MOVE)."
+    },
+    {
+      "item": "Quatre bouts de papier où l'adulte dessine l'histoire en quatre images simples",
+      "qty": "4",
+      "safety": "Rangés à la fin."
+    },
+    {
+      "item": "Une gourde ou un gobelet d'eau",
+      "qty": "1",
+      "safety": "Gobelet incassable."
+    },
+    {
+      "item": "Pilou le hérisson : une chaussette enfilée sur la main de l'adulte, ou une peluche",
+      "qty": "1",
+      "safety": "Chaussette propre, sans petite décoration collée."
+    }
+  ],
+  "preparation": {
+    "minutes": 9,
+    "steps": [
+      "Lisez le guide une fois, avec la chanson et l'histoire à voix haute.",
+      "Déroulé : rituel 3 min → « Courir le temps d'une chanson » 10 min → pause calme 4 min → « La voix qui monte » 9 min → eau et rangement 4 min → « L'histoire en quatre images » 9 min → rituel de fin 6 min. On peut raccourcir à tout moment.",
+      "Dessinez l'histoire en quatre images simples sur quatre papiers : 1. Pilou met ses chaussures ; 2. Pilou court ; 3. Pilou boit de l'eau ; 4. Pilou se repose sous un arbre.",
+      "Dégagez le tour d'une pièce ou un endroit sûr et clos ; préparez l'eau. Mettez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour, la date et la chanson du vent", "kind": "ritual", "minutes": 3, "adultGuided": true },
+    { "name": "Pause calme après la course : respirer et boire de l'eau", "kind": "rest", "minutes": 4, "adultGuided": false },
+    { "name": "Eau et rangement entre les voix et l'histoire", "kind": "transition", "minutes": 4, "adultGuided": false },
+    { "name": "Rituel de fin : raconter l'histoire de Pilou à quelqu'un", "kind": "ritual", "minutes": 6, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "block",
+      "title": "Courir le temps d'une chanson",
+      "minutes": 10,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (3 min) : « Bonjour ! Aujourd'hui, nous sommes… » (la date du jour où vous jouez). « D'abord on court en chanson, ensuite les voix, après une histoire en images. » Chanson originale Teka : « Je cours, je cours, comme le vent, ouuuu, / je cours, je cours, tout doucement, / je souffle, je souffle, je ne m'arrête pas, / et quand la chanson s'arrête… je m'arrête là ! »",
+        "Montrez d'abord : « Je cours doucement, je ne m'arrête pas, je respire. » Faites un tour en trottinant pendant que vous chantez.",
+        "Invitez : « Tu essaies de courir doucement pendant toute la chanson ? Tu peux t'arrêter quand tu veux. » C'est vous qui chantez ; l'enfant court et respire. Marcher vite est une façon facile de participer (ce n'est pas encore la course sans arrêt).",
+        "Quand la chanson s'arrête, il s'arrête. On souffle, on boit un peu d'eau. Puis, assis et reposé, il fait durer avec vous le son du vent : « ouuuu ». Recommencez la course une ou deux fois si l'enfant a de l'énergie ; un peu plus long seulement s'il le demande.",
+        "Pas de chronomètre, pas de distance imposée, pas de course contre l'enfant. S'il est très rouge, essoufflé ou fatigué, on marche ou on s'arrête.",
+        "Ensuite, pause calme (4 min) : on s'assoit, on respire lentement, on boit de l'eau."
+      ],
+      "expectedChildAction": "L'enfant essaie de courir ou de trottiner sans s'arrêter pendant la chanson, à son rythme, s'arrête à la fin, puis, assis, fait durer le son du vent.",
+      "dialogue": [
+        {
+          "parentFr": "Tu cours doucement, sans t'arrêter, jusqu'à la fin de la chanson ?",
+          "expectedChild": "Il trottine ; il s'arrête parfois, puis repart.",
+          "recastFr": "S'il a couru jusqu'au bout : « Tu as couru toute la chanson ! » S'il s'est arrêté : « Tu t'es reposé, puis tu es reparti. Une autre fois, on essaiera encore. »"
+        },
+        {
+          "parentFr": "Assis, reposés : le vent fait comment ?",
+          "expectedChild": "« Ouuuuuu », long ou court.",
+          "recastFr": "« Ouuuuuu… » Le vent souffle. On le fait durer encore un peu, ensemble ?"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-GS-PHY-DEP-02" },
+        { "tagKind": "focus", "competencyId": "TK-GS-LNG-PHE-01" }
+      ]
+    },
+    {
+      "index": 2,
+      "kind": "block",
+      "title": "La voix qui monte et la chaussette qui vole",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause calme, des jeux de voix, assis : le serpent « sssss » très long ; la sirène qui monte et qui descend ; le chuchotement : « Chut, Pilou dort… » ; la voix grave de l'ours, la voix aiguë de la souris.",
+        "Le chef d'orchestre : levez la main, la voix monte ; baissez-la, la voix descend ; main fermée, silence. Puis c'est l'enfant qui dirige.",
+        "La chaussette qui vole (2 min) : l'enfant lance une chaussette roulée dans le panier posé à trois ou quatre pas, avec un pas en avant. Pendant le vol, la voix monte ; à l'arrivée, « boum ». On recule le panier d'un pas après deux réussites.",
+        "Ensuite, eau et rangement (4 min)."
+      ],
+      "expectedChildAction": "L'enfant fait durer des sons, fait monter et descendre sa voix, chuchote, puis lance une chaussette roulée dans le panier de plus en plus loin.",
+      "dialogue": [
+        {
+          "parentFr": "Pilou dort. Tu peux chuchoter ?",
+          "expectedChild": "« Chut… », tout bas.",
+          "recastFr": "Tu chuchotes tout doucement. Pilou ne s'est pas réveillé."
+        },
+        {
+          "parentFr": "Tu lances la chaussette dans le panier ?",
+          "expectedChild": "Il lance avec un pas, dedans ou à côté.",
+          "recastFr": "Si elle est dedans : « Dedans ! On recule le panier d'un pas ? » Sinon : « Presque ! Regarde le panier, fais un pas, et on réessaie. »"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-GS-LNG-PHE-01" },
+        { "tagKind": "review", "competencyId": "TK-GS-PHY-DEP-01" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "block",
+      "title": "L'histoire en quatre images",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après l'eau et le rangement, racontez l'histoire originale Teka « Pilou fait le tour du parc » en montrant les quatre images dans l'ordre (étape suivante).",
+        "« Au début, Pilou le hérisson met ses chaussures. Ensuite, il court autour du parc, doucement, sans s'arrêter, et le vent chante pour lui : ouuuu ! Puis il a chaud et soif : il boit de l'eau. Pour finir, il se repose sous un arbre et chuchote : “Chut… je dors.” »",
+        "Repère de départ : mélangez les quatre images. « Qu'est-ce qui s'est passé au début ? Et ensuite ? » L'enfant les remet dans l'ordre en racontant. (Pas encore vu : voir le repère.)",
+        "Repère de départ : « Et toi, comment tu te laves les mains ? Au début… ensuite… pour finir… » L'enfant raconte avec ces mots ; aidez-le en mimant. (Pas encore vu : voir le repère.)",
+        "Juste après, rituel de fin (6 min) : l'enfant raconte l'histoire de Pilou à quelqu'un de la maison, avec les images, en faisant la voix du vent et le chuchotement."
+      ],
+      "expectedChildAction": "L'enfant remet les quatre images de l'histoire dans l'ordre en racontant, puis explique comment on se lave les mains avec « au début », « ensuite », « pour finir ».",
+      "dialogue": [
+        {
+          "parentFr": "Qu'est-ce qui s'est passé au début ?",
+          "expectedChild": "« Il met les chaussures », ou il montre l'image.",
+          "recastFr": "Au début, Pilou met ses chaussures."
+        },
+        {
+          "parentFr": "Et pour finir ?",
+          "expectedChild": "« Il dort », « sleep ».",
+          "recastFr": "Pour finir, il se repose sous un arbre."
+        },
+        {
+          "parentFr": "Comment tu te laves les mains ? Au début… ?",
+          "expectedChild": "« L'eau… savon… », ou il mime.",
+          "recastFr": "Au début, je mouille mes mains ; ensuite, je mets du savon et je frotte partout ; puis je rince à l'eau propre ; pour finir, je sèche avec un linge propre."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-GSB-TSP-CHR-01" },
+        { "tagKind": "review", "competencyId": "TK-GSB-TSP-CHR-02" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: courir sans s'arrêter = to run without stopping, doucement = gently, souffler = to breathe out, chuchoter = to whisper, au début / ensuite / pour finir = at the beginning / then / to finish. The song marks the time: no stopwatch, no distance, no race. A slow jog or a brisk walk is fine; stop if your child is breathless or unwell."
+  },
+  "practice": "Pendant la semaine, courez ou marchez vite ensemble le temps d'une chanson, dans un endroit sûr. Le soir, demandez : « Qu'est-ce que tu as fait au début de la journée ? Et ensuite ? »",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-GS-PHY-DEP-01",
+      "minutes": 2,
+      "how": "Dans « La voix qui monte et la chaussette qui vole » : l'enfant lance une chaussette roulée dans le panier, de plus en plus loin, avec un pas en avant."
+    },
+    {
+      "competencyId": "TK-GSB-TSP-CHR-02",
+      "minutes": 2,
+      "how": "Repère de départ dans « L'histoire en quatre images » : l'enfant explique comment il se lave les mains avec « au début », « ensuite », « pour finir »."
+    },
+    {
+      "competencyId": "TK-GSB-TSP-CHR-01",
+      "minutes": 2,
+      "how": "Repère de départ dans « L'histoire en quatre images » : l'enfant remet dans l'ordre les quatre images de l'histoire de Pilou."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-GS-PHY-DEP-02",
+      "watchFor": "À « Courir le temps d'une chanson » : l'enfant court-il ou trottine-t-il sans s'arrêter jusqu'à la fin de la chanson, à un rythme régulier ? Notez s'il a marché (participation, pas encore la course sans arrêt), comment il respirait et son énergie. Aucune distance ni durée chiffrée n'est imposée.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Une chanson très courte, ou la moitié ; on marche vite au lieu de courir ; deux sons de voix seulement ; trois images au lieu de quatre ; l'adulte raconte le lavage des mains et l'enfant mime.",
+    "harder": "La chanson deux fois de suite si l'enfant le demande, toujours à son rythme ; il invente une voix pour un autre moment de l'histoire ; il raconte l'histoire sans les images ; il ajoute une étape au lavage des mains."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : l'adulte dessine les quatre images à la main ; sa voix donne la chanson et le repère de temps ; des chaussettes roulées et un panier suffisent pour le lancer.",
+  "safety": [
+    "Course douce dans un espace dégagé, sans coin pointu, à l'intérieur ou dans un endroit dehors sûr et clos, l'adulte présent ; dehors, de l'ombre et de l'eau quand il fait chaud (SR-MOVE, SR-OUT).",
+    "On s'arrête au premier signe d'essoufflement, de douleur ou de malaise ; aucune distance ni durée n'est imposée (SR-FAT, SR-MOVE).",
+    "Lancers avec des chaussettes roulées seulement, jamais vers une personne (SR-MOVE).",
+    "Jeux de voix à volume modéré, jamais criés près des oreilles (SR-SOUND).",
+    "Le français d'abord ; l'enfant peut répondre en anglais ou en mélangeant, et l'adulte redit en français sans corriger (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : essoufflement, visage très rouge, bâillements, refus répétés, agitation. Arrêtez la course et marchez, buvez de l'eau, puis passez à l'histoire et au rituel de fin. On laisse tomber d'abord la deuxième course, puis le lancer ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "À l'école, on court plus longtemps dans la cour, au son d'une musique ou d'un sablier ; ici, une chanson à la maison donne le repère. La voix n'est pas jugée sur la justesse. Les repères du jour ne sont pas des acquis supposés (SR-IND)."
+}

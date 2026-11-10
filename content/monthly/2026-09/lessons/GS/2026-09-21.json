@@ -1,0 +1,247 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-GS-2026-09-21",
+  "academicYear": "2026-2027",
+  "level": "GS",
+  "date": "2026-09-21",
+  "contentOrigin": "canonical",
+  "title": "Le motif qui grandit, les lettres à reculons et la feuille modèle",
+  "goals": [
+    {
+      "fr": "Transformer un motif : le faire plus grand, plus petit, et changer d'outil pour voir l'effet (épais, fin, mouillé).",
+      "enParentNote": "Every result is interesting: we describe the effect, we never judge it."
+    },
+    {
+      "fr": "Reconnaître et nommer en français d'autres lettres de l'alphabet, en jouant.",
+      "enParentNote": "French letter names step by step; the whole alphabet is an end-of-year horizon."
+    }
+  ],
+  "childSentence": "Mon zigzag est devenu géant ! Avec le gros feutre, le trait est épais ; avec l'eau, il disparaît.",
+  "competencyLinks": {
+    "focus": ["TK-GS-ART-GRA-01", "TK-GS-LNG-LNM-01"],
+    "review": ["TK-GS-ART-DES-01", "TK-GS-MTH-QTY-03", "TK-GSB-PHY-EQU-01"],
+    "observe": [],
+    "readinessChecks": [
+      {
+        "competencyId": "TK-GSB-PHY-EQU-01",
+        "ifNotYetSeen": "Aujourd'hui, dans « Les lettres à reculons », l'enfant marche seulement en avant sur la ligne, puis fait un ou deux pas à reculons en vous tenant la main s'il le demande, vous juste derrière. Le travail du 22 septembre sur les équilibres partira de là ; rien n'est noté comme acquis."
+      }
+    ]
+  },
+  "entryCheck": "Les jeux des 10, 11 et 18 septembre (dessiner d'après un modèle, les lettres des jours, les motifs) aident ; s'ils n'ont pas eu lieu, ce n'est pas un retard : commencez par les versions faciles. On ne suppose pas que l'enfant connaît déjà le nom des lettres en français.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-GS-ART-GRA-01",
+      "indicators": [
+        "Transforme un motif (plus grand, plus petit) et dit ce qui a changé.",
+        "Choisit exprès un autre outil pour rendre le trait plus épais ou plus fin."
+      ]
+    },
+    {
+      "competencyId": "TK-GS-LNG-LNM-01",
+      "indicators": [
+        "Nomme en français plusieurs lettres montrées dans le désordre, dont quelques nouvelles aujourd'hui.",
+        "Épelle avec l'adulte, en noms de lettres français, un mot court connu."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Une grande feuille (papier d'emballage ou carton) et deux feuilles ordinaires",
+      "qty": "1 + 2",
+      "safety": "Aucun objet tranchant."
+    },
+    {
+      "item": "Trois outils : un gros feutre ou une craie grasse, un crayon fin, un coton-tige ou un pinceau avec un peu d'eau",
+      "qty": "3",
+      "safety": "Feutres lavables ; un fond d'eau dans un bol incassable, essuyé tout de suite s'il coule (SR-ART)."
+    },
+    {
+      "item": "Un carton foncé, ou une feuille de couleur foncée, pour le dessin à l'eau",
+      "qty": "1",
+      "safety": "Aucun objet tranchant."
+    },
+    {
+      "item": "Une ligne au sol qui ne glisse pas : du ruban de peintre collé, ou une ligne déjà sur le sol (joint de carrelage)",
+      "qty": "1 (2 à 3 m)",
+      "safety": "Essayez d'abord un petit morceau de ruban : il ne doit ni glisser ni abîmer le sol ; pas d'écharpe ni de ceinture posée, qui glisse (SR-MOVE)."
+    },
+    {
+      "item": "Sept cartes écrites par l'adulte en capitales : A, E, I, O, R, U, et le mot AMI",
+      "qty": "7",
+      "safety": "Rangées à la fin."
+    },
+    {
+      "item": "Un modèle à dessiner : une feuille d'arbre déjà tombée, ou un tissu à motifs",
+      "qty": "1",
+      "safety": "Ramassée avec l'adulte ; pas de plante inconnue ni d'insecte (SR-OUT)."
+    }
+  ],
+  "preparation": {
+    "minutes": 9,
+    "steps": [
+      "Lisez le guide une fois, avec la comptine et l'histoire à voix haute.",
+      "Déroulé : rituel 3 min → « Le motif qui grandit » 10 min → pause mouvement 4 min → « Les lettres à reculons » 9 min → eau et rangement 4 min → « Dessiner la feuille modèle » 9 min → histoire et rituel de fin 6 min. On peut raccourcir à tout moment.",
+      "Écrivez en capitales, sur sept cartes : A, E, I, O, R, U, et le mot AMI. Préparez les trois outils et le carton foncé ; l'eau ne se verse dans le petit bol qu'au moment du jeu à l'eau.",
+      "Collez la ligne de ruban bien droite au sol, dans un espace dégagé, loin des meubles, ou choisissez une ligne déjà sur le sol. Mettez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour, la date et la comptine du zigzag", "kind": "ritual", "minutes": 3, "adultGuided": true },
+    { "name": "Pause mouvement entre les motifs et les lettres : le motif dans l'air", "kind": "movement", "minutes": 4, "adultGuided": false },
+    { "name": "Eau et rangement entre les lettres et le dessin", "kind": "transition", "minutes": 4, "adultGuided": false },
+    { "name": "Histoire et rituel de fin", "kind": "ritual", "minutes": 6, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "block",
+      "title": "Le motif qui grandit",
+      "minutes": 10,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (3 min) : « Bonjour ! Aujourd'hui, nous sommes… » (la date du jour où vous jouez). « D'abord les motifs, ensuite les lettres, après le dessin. » Comptine originale Teka : « Petit zigzag, tu deviens grand, / gros feutre noir, trait épais, trait fort, / crayon fin, trait tout léger, / et l'eau qui brille… puis s'en va ! »",
+        "Sur une feuille, l'enfant dessine un petit motif qu'il connaît : un zigzag, une spirale, des points ou des vagues.",
+        "Agrandissez : « Maintenant, le même motif en géant ! » sur la grande feuille, avec le gros feutre. Puis en tout petit, avec le crayon fin. « Qu'est-ce qui a changé ? »",
+        "Changez d'outil : versez un fond d'eau dans le petit bol ; le même motif au coton-tige mouillé, sur le carton foncé. « Regarde : le trait brille, puis il disparaît en séchant ! » Juste après, l'adulte vide le bol, range le coton-tige et essuie la table et le sol.",
+        "L'enfant choisit l'outil pour un effet : « Je veux un trait épais : je prends… ? » Nommez les effets : plus grand, plus petit, épais, fin.",
+        "Ensuite, pause mouvement (4 min) : dessiner le motif dans l'air avec tout le bras, puis avec le pied, debout au sol."
+      ],
+      "expectedChildAction": "L'enfant dessine un motif, le transforme en géant puis en tout petit, essaie trois outils et dit ce qui change : plus grand, plus petit, épais, fin.",
+      "dialogue": [
+        {
+          "parentFr": "Qu'est-ce qui a changé ?",
+          "expectedChild": "« C'est grand ! », « big », ou il montre.",
+          "recastFr": "Ton motif est devenu géant, et le trait est épais."
+        },
+        {
+          "parentFr": "Tu veux un trait fin. Quel outil tu prends ?",
+          "expectedChild": "Il prend le crayon fin, ou le gros feutre.",
+          "recastFr": "S'il prend le crayon fin : « Un trait tout léger. » S'il prend le gros feutre : « Essaie : le trait est épais. Pour un trait fin, on prend le crayon fin. »"
+        },
+        {
+          "parentFr": "Et avec l'eau ?",
+          "expectedChild": "« Ça part ! », « it's gone ».",
+          "recastFr": "L'eau brille, puis le trait disparaît en séchant."
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-GS-ART-GRA-01" }]
+    },
+    {
+      "index": 2,
+      "kind": "block",
+      "title": "Les lettres à reculons",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement (le sol est sec), repère de départ : l'enfant marche en avant sur la ligne, puis quelques pas à reculons, doucement, vous juste derrière lui, à portée de bras. Regardez s'il recule sans danger. (Pas encore vu : voir le repère.)",
+        "Posez les six cartes-lettres sur une chaise ou une table basse au bout de la ligne, hors du chemin, jamais par terre sur le passage. « Cette lettre, c'est le A. » Nommez-les en français ; l'enfant répète.",
+        "Le jeu : l'enfant recule de deux pas sur la ligne, s'arrête, se retourne et montre une carte ; il dit son nom en français. E, I, R et U se disent autrement en anglais : redites le nom français, sans corriger.",
+        "Pour finir, épelez ensemble, en noms de lettres français, le mot de la carte AMI : A-M-I.",
+        "Ensuite, eau et rangement (4 min)."
+      ],
+      "expectedChildAction": "L'enfant recule de quelques pas sans danger sur la ligne, nomme en français des lettres montrées et épelle un mot court avec l'adulte.",
+      "dialogue": [
+        {
+          "parentFr": "Cette lettre, comment elle s'appelle en français ?",
+          "expectedChild": "« Aï » (le nom anglais du I), ou « i ».",
+          "recastFr": "En français, c'est « i ». Comme à la fin de « ami »."
+        },
+        {
+          "parentFr": "Tu recules de deux pas, tout doucement ?",
+          "expectedChild": "Il recule en regardant derrière lui, ou il demande la main.",
+          "recastFr": "Deux pas à reculons, doucement et sans tomber."
+        },
+        {
+          "parentFr": "On épelle « AMI » ?",
+          "expectedChild": "« A… M… I », avec vous.",
+          "recastFr": "A-M-I : ami !"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-GSB-PHY-EQU-01" },
+        { "tagKind": "focus", "competencyId": "TK-GS-LNG-LNM-01" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "block",
+      "title": "Dessiner la feuille modèle",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après l'eau et le rangement : posez la feuille d'arbre (ou le tissu à motifs) devant l'enfant. « On regarde d'abord : la forme, les lignes, les couleurs. » Il la dessine en la regardant souvent, puis montre un détail copié.",
+        "Compter sans en oublier (2 min) : autour du dessin, l'adulte trace une rangée de points bien séparés (huit à douze, par exemple). « Combien de points ? » L'enfant compte chaque point en le touchant ou en le cochant une seule fois. « Comment tu as fait pour n'en oublier aucun ? »",
+        "Un motif en plus : il ajoute autour de son dessin un motif transformé (des points devenus géants, par exemple).",
+        "Juste après, histoire et rituel de fin (6 min) : racontez l'histoire originale Teka « La couverture de Mina » (étape suivante), puis l'enfant montre ses motifs à quelqu'un de la maison et explique ce qui a changé.",
+        "« Mina la souris veut une couverture bien chaude. Elle dessine de petits points. “Trop petits, on ne les voit pas !” Alors elle les fait plus gros, avec un gros pinceau. Puis elle trace des zigzags tout fins, tout autour. Pilou regarde : “Ta couverture a changé ! Les points sont devenus géants !” Mina sourit et s'enroule dedans. »"
+      ],
+      "expectedChildAction": "L'enfant dessine la feuille ou le tissu en le regardant, montre un détail copié, compte les points tracés par l'adulte sans en oublier en expliquant comment, et ajoute un motif transformé.",
+      "dialogue": [
+        {
+          "parentFr": "Montre-moi un détail que tu as copié.",
+          "expectedChild": "Il montre une ligne ou la pointe de la feuille.",
+          "recastFr": "Les petites lignes de la feuille : tu les as bien regardées."
+        },
+        {
+          "parentFr": "Combien de points ? Comment tu fais pour n'en oublier aucun ?",
+          "expectedChild": "Il touche ou coche chaque point en comptant, ou il en saute un.",
+          "recastFr": "Toucher ou cocher chaque point une seule fois, ça aide à n'en oublier aucun. (S'il en a sauté un : « On vérifie ensemble, point par point ? »)"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-GS-ART-DES-01" },
+        { "tagKind": "review", "competencyId": "TK-GS-MTH-QTY-03" },
+        { "tagKind": "focus", "competencyId": "TK-GS-ART-GRA-01" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: un motif = a pattern, plus grand / plus petit = bigger / smaller, épais / fin = thick / thin, un outil = a tool, à reculons = backwards, épeler = to spell. French letter names: A = « a », E = « e », I = « i », R = « èr », U = « u ». The 26 letters are an end-of-year horizon. Walking backwards stays on the floor, slowly, with you right behind."
+  },
+  "practice": "Pendant la semaine, dessinez ensemble un motif en petit puis en grand, ou avec un doigt mouillé sur un carton foncé. Montrez une lettre sur un emballage : « Elle s'appelle comment, en français ? »",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-GS-ART-DES-01",
+      "minutes": 3,
+      "how": "Dans « Dessiner la feuille modèle » : l'enfant dessine une feuille d'arbre ou un tissu en le regardant, et montre un détail copié."
+    },
+    {
+      "competencyId": "TK-GS-MTH-QTY-03",
+      "minutes": 2,
+      "how": "Dans « Dessiner la feuille modèle » : l'enfant compte une rangée de points bien séparés, tracés par l'adulte, sans en oublier (toucher ou cocher chacun une fois) et dit comment il a fait."
+    },
+    {
+      "competencyId": "TK-GSB-PHY-EQU-01",
+      "minutes": 2,
+      "how": "Repère de départ au début de « Les lettres à reculons » : l'enfant recule de quelques pas sur une ligne au sol, sans danger, l'adulte juste derrière."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-GS-ART-GRA-01",
+      "watchFor": "Au motif qui grandit : l'enfant transforme-t-il son motif (géant, tout petit) et choisit-il exprès un outil pour un effet ? Dit-il ce qui a changé ? Notez à part le geste, les mots français (grand, petit, épais, fin) et l'aide reçue ; aucun résultat n'est jugé.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Un seul motif simple (des points), seulement en grand puis en petit ; deux lettres (A et I) ; marcher en avant sur la ligne et reculer d'un pas en tenant la main ; compter cinq points.",
+    "harder": "Trois tailles du même motif sur une bande (petit, moyen, géant), et un quatrième outil s'il y en a déjà un (un bâtonnet, le côté d'une craie couchée) ; quatre cartes de plus écrites à la main (L, M, P, S) ; il épelle seul « AMI »."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : l'adulte écrit les lettres à la main ; un carton, des feutres, un crayon, un coton-tige et un peu d'eau suffisent ; du ruban de peintre, ou une ligne déjà sur le sol, fait la ligne.",
+  "safety": [
+    "Marche à reculons au sol seulement, lentement, sur une ligne de ruban collé ou déjà tracée, sur un sol sec qui ne glisse pas, l'adulte juste derrière, à portée de bras ; jamais sur un banc, un meuble ou une marche (SR-HEIGHT, SR-MOVE).",
+    "Les cartes-lettres restent hors du chemin, sur une chaise ou une table basse, jamais par terre sur le passage (SR-MOVE).",
+    "Feutres lavables et non toxiques ; l'eau est versée au moment du jeu dans un bol incassable, puis le bol est vidé et la table essuyée tout de suite, avant la pause mouvement ; on se lave les mains (SR-ART).",
+    "Feutres et coton-tige sous surveillance, hors de portée d'un enfant plus jeune, rangés à la fin (SR-SMALL).",
+    "Le français d'abord ; l'enfant peut répondre en anglais ou en mélangeant, et l'adulte redit en français sans corriger (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, regard qui se perd, refus répétés, agitation, pas mal assurés. Raccourcissez le bloc en cours, dessinez le motif dans l'air, puis passez à l'histoire et au rituel de fin. On laisse tomber d'abord la marche à reculons, puis le comptage ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "À l'école, on travaille parfois l'argile ou le papier de verre, et l'équilibre sur des bancs ; ici, l'eau sur un carton et une ligne au sol les remplacent : adaptation partielle (SR-COLL). Connaître le nom des lettres n'est pas lire (SR-IND)."
+}

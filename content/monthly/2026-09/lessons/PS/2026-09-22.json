@@ -1,0 +1,240 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-PS-2026-09-22",
+  "academicYear": "2026-2027",
+  "level": "PS",
+  "date": "2026-09-22",
+  "contentOrigin": "canonical",
+  "title": "Le parcours des animaux, au ras du sol",
+  "goals": [
+    {
+      "fr": "Se déplacer de plusieurs façons au sol : à quatre pattes, en rampant, en roulant, puis marcher quelques pas sur une ligne.",
+      "enParentNote": "Everything stays at floor level, on a mat or rug, with you within arm's reach."
+    },
+    {
+      "fr": "Revoir en jouant : choisir sa façon de bouger et la montrer avec fierté, et dire ce qu'on fait : « Je rampe ! »",
+      "enParentNote": "Choices stay light and voluntary; nothing about your child's preferences is recorded."
+    }
+  ],
+  "childSentence": "Moi, je rampe comme un serpent ! Je marche sur la ligne !",
+  "competencyLinks": {
+    "focus": ["TK-PS-PHY-EQU-01"],
+    "review": ["TK-PS-EVR-CRP-03", "TK-PS-LNG-DIS-02"],
+    "observe": [],
+    "readinessChecks": []
+  },
+  "entryCheck": "Regardez d'abord comment l'enfant se déplace déjà au sol (à quatre pattes, en rampant, en roulant, en marchant). On ne propose que ces façons-là. S'il n'en fait encore aucune seul, il reste assis et fait avancer Nounours sur le tapis avec ses mains : on ne force rien ; rien n'est noté comme réussi.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-PS-PHY-EQU-01",
+      "indicators": [
+        "Se déplace de trois façons différentes au sol (à quatre pattes, en rampant, en roulant).",
+        "Marche quelques pas le long d'une ligne posée au sol."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Un tapis, une couverture pliée ou un matelas posé à plat au sol",
+      "qty": "1",
+      "safety": "Bien à plat, qui ne glisse pas ; loin des meubles et des coins (SR-MOVE, SR-HEIGHT)."
+    },
+    {
+      "item": "Une ligne au sol qui ne glisse pas : du ruban de peintre collé, ou une ligne déjà sur le sol (joint de carrelage)",
+      "qty": "1 (2 à 3 m)",
+      "safety": "Essayez d'abord un petit morceau de ruban : il ne doit ni glisser ni abîmer le sol ; pas d'écharpe ni de ceinture posée, qui glisse (SR-MOVE)."
+    },
+    {
+      "item": "Nounours : une peluche ou une poupée de la maison",
+      "qty": "1",
+      "safety": "Grande peluche sans petite pièce qui se détache (SR-SMALL)."
+    },
+    {
+      "item": "Deux coussins",
+      "qty": "2",
+      "safety": "Posés au sol ; on passe à côté, on ne monte pas dessus."
+    }
+  ],
+  "preparation": {
+    "minutes": 6,
+    "steps": [
+      "Lisez le guide une fois, avec l'histoire à voix haute.",
+      "Déroulé, à adapter : rituel d'ouverture 2 min → « Le parcours des animaux » 4 min → jeu libre calme 10 min → pause douce sur le dos 5 min → « Le chemin de la ligne » 3 min → « Le grand tapis des animaux » 12 min → boisson et repos 5 min → histoire 3 min → rituel de fin 1 min.",
+      "Posez le tapis à plat dans un espace dégagé, loin des meubles, des coins et des escaliers. Collez la ligne de ruban au sol à côté du tapis, bien droite, ou choisissez une ligne déjà sur le sol.",
+      "Mettez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour et comptine du mois", "kind": "ritual", "minutes": 2, "adultGuided": true },
+    { "name": "Jeu libre calme, au choix de l'enfant (après le parcours)", "kind": "free_play", "minutes": 10, "adultGuided": false },
+    { "name": "Pause mouvement douce : s'allonger sur le dos et respirer", "kind": "movement", "minutes": 5, "adultGuided": false },
+    { "name": "Pause boisson et repos (avant l'histoire)", "kind": "rest", "minutes": 5, "adultGuided": false },
+    { "name": "Rituel de fin : c'est fini", "kind": "ritual", "minutes": 1, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "micro_block",
+      "title": "Le parcours des animaux",
+      "minutes": 4,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (2 min) : « Bonjour ! On commence. » Chantez la comptine du mois : « Bonjour la porte, bonjour la table, / bonjour la chaise, c'est agréable ! / Bonjour Nounours, bonjour à toi, / on joue ensemble, un, deux, trois ! »",
+        "Montrez vous-même, sur le tapis : « Je marche à quatre pattes, comme Lili la tortue. » « Je rampe sur le ventre, comme un serpent. » « Je roule sur le côté, comme une bûche. » Lentement, au sol.",
+        "L'enfant essaie, s'il veut et à son rythme, seulement les façons qu'il fait déjà ; les autres, Nounours les montre. Restez à genoux à côté, à portée de bras. Pendant qu'il bouge, dites ce qu'il fait : « Tu rampes ! » et donnez la phrase : « Je rampe. »",
+        "Il peut redire « je rampe », dire « rampe » ou rien. Ensuite, jeu libre calme (10 min) puis pause douce sur le dos (5 min)."
+      ],
+      "expectedChildAction": "L'enfant se déplace au sol de deux ou trois façons (à quatre pattes, en rampant, en roulant) et peut dire ce qu'il fait.",
+      "dialogue": [
+        {
+          "parentFr": "Qu'est-ce que tu fais ?",
+          "expectedChild": "Il dit « rampe », « serpent », « crawl » ou continue.",
+          "recastFr": "Tu rampes ! « Je rampe comme un serpent. »"
+        },
+        {
+          "parentFr": "Et maintenant, tu roules ?",
+          "expectedChild": "Il roule sur le côté, ou reste à quatre pattes.",
+          "recastFr": "Tu roules sur le tapis ! (Ou : Tu marches à quatre pattes.)"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-PHY-EQU-01" },
+        { "tagKind": "review", "competencyId": "TK-PS-LNG-DIS-02" }
+      ]
+    },
+    {
+      "index": 2,
+      "kind": "micro_block",
+      "title": "Le chemin de la ligne",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause douce : montrez la ligne au sol. Marchez dessus vous-même, lentement, les bras écartés : « Je marche sur la ligne. »",
+        "L'enfant marche quelques pas sur la ligne, à côté de vous. S'il pose un pied à côté, ce n'est pas grave : il continue. Ne le tenez pas, sauf s'il vous tend la main.",
+        "Puis proposez une fois : « Tu choisis ta façon de revenir : comme la tortue, comme le serpent, ou en roulant comme une bûche ? » Il choisit une façon qu'il fait déjà et la montre ; dites ce qu'il fait. S'il ne veut pas choisir, il revient en marchant : très bien."
+      ],
+      "expectedChildAction": "L'enfant marche quelques pas sur la ligne, puis choisit lui-même une façon de revenir et la montre.",
+      "dialogue": [
+        {
+          "parentFr": "Tu marches sur la ligne ?",
+          "expectedChild": "Il marche dessus, un pied à côté parfois.",
+          "recastFr": "Tu marches sur la ligne, tout doucement !"
+        },
+        {
+          "parentFr": "Pour revenir, tu choisis : la tortue ou le serpent ?",
+          "expectedChild": "Il montre, dit « serpent » ou se met à ramper.",
+          "recastFr": "Tu choisis le serpent ! Tu sais ramper."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-PHY-EQU-01" },
+        { "tagKind": "review", "competencyId": "TK-PS-EVR-CRP-03" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "play",
+      "title": "Le grand tapis des animaux",
+      "minutes": 12,
+      "optional": false,
+      "adultGuided": false,
+      "steps": [
+        "Juste après la ligne : laissez l'enfant bouger librement sur le tapis et autour de la ligne : ramper, rouler, marcher à quatre pattes, faire marcher Nounours sur la ligne, ou jouer à autre chose. C'est lui qui décide.",
+        "Restez à genoux tout près, à portée de bras, sans consigne et sans série de questions. De temps en temps seulement, une phrase courte : « Tu roules ! »",
+        "S'il veut monter sur un coussin ou un meuble, proposez autre chose au sol : « Au sol, comme la tortue ! »",
+        "Ensuite, rangez la ligne et passez à la pause boisson et repos (5 min)."
+      ],
+      "expectedChildAction": "L'enfant bouge librement au sol de différentes façons et peut dire ce qu'il fait.",
+      "dialogue": [
+        {
+          "parentFr": "(S'il roule) Tu roules sur le tapis !",
+          "expectedChild": "Il continue, ou dit « roule ».",
+          "recastFr": "Je roule, je roule !"
+        },
+        {
+          "parentFr": "(S'il fait marcher Nounours sur la ligne) Nounours marche sur la ligne.",
+          "expectedChild": "Il continue, ou rit.",
+          "recastFr": "Il marche tout doucement."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-PHY-EQU-01" },
+        { "tagKind": "review", "competencyId": "TK-PS-LNG-DIS-02" }
+      ]
+    },
+    {
+      "index": 4,
+      "kind": "story",
+      "title": "Histoire : Chacun sa façon d'avancer",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause boisson et repos, asseyez-vous sur le tapis avec l'enfant et Nounours. Racontez lentement (histoire originale Teka) en faisant les gestes avec vos mains.",
+        "« Nounours veut traverser le tapis. Lili la tortue avance à quatre pattes : “Moi, j'aime aller doucement !” Le serpent rampe : “Moi, je sais ramper !” Nounours roule, roule : “Moi, je roule !” Chacun a sa façon d'avancer, et tous arrivent de l'autre côté. »",
+        "Racontez une deuxième fois en vous arrêtant : « Comment avance Lili ? » L'enfant montre le geste ou dit un mot. On ne lui demande rien sur lui-même.",
+        "Rituel de fin (1 min) : « C'est fini. Bravo ! Qu'est-ce que Nounours a fait ? » Acceptez un geste ou un mot, puis au revoir Nounours."
+      ],
+      "expectedChildAction": "L'enfant écoute, montre comment avance chaque personnage et peut dire « rampe » ou « roule ».",
+      "dialogue": [
+        {
+          "parentFr": "Comment avance Lili la tortue ?",
+          "expectedChild": "Il se met à quatre pattes, ou dit « doucement ».",
+          "recastFr": "À quatre pattes, tout doucement !"
+        },
+        {
+          "parentFr": "Et Nounours, qu'est-ce qu'il dit ?",
+          "expectedChild": "Il roule, ou dit « roule ».",
+          "recastFr": "« Moi, je roule ! »"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-PHY-EQU-01" },
+        { "tagKind": "review", "competencyId": "TK-PS-EVR-CRP-03" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: ramper = to crawl on the belly, à quatre pattes = on all fours, rouler = to roll, la ligne = the line, Je rampe = I'm crawling. Floor level only, on a mat, with you within arm's reach; no climbing. Revisits: choosing one's own way to move (light, voluntary, never recorded), and saying « Je… » about what one does."
+  },
+  "practice": "Pendant la semaine, sur un tapis, proposez une fois « le parcours des animaux » au sol, et dites ce que l'enfant fait : « Tu rampes ! » Il peut répondre « Je rampe ».",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-PS-EVR-CRP-03",
+      "minutes": 1,
+      "how": "Dans « Le chemin de la ligne » : l'enfant choisit, s'il veut, sa façon de revenir (comme la tortue, comme le serpent, ou en roulant) et montre avec fierté ce qu'il sait faire. Rien n'est noté sur ses goûts ; il peut refuser."
+    },
+    {
+      "competencyId": "TK-PS-LNG-DIS-02",
+      "minutes": 2,
+      "how": "Dans « Le parcours des animaux » : pendant qu'il bouge, l'adulte dit « Tu rampes ! » et donne la phrase « Je rampe » ; l'enfant peut dire un verbe ou « Je… »."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-PS-PHY-EQU-01",
+      "watchFor": "Sur le tapis et la ligne : se déplace-t-il de trois façons (à quatre pattes, en rampant, en roulant) et marche-t-il quelques pas sur la ligne ? Observation préparatoire à la maison : la salle de motricité de l'école n'est pas reproduite ; ce n'est pas une réussite de l'objectif officiel.",
+      "evidenceScope": "home_preparatory"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Seulement les façons déjà vues (une ou deux) ; un chemin large entre deux coussins au lieu de la ligne ; l'adulte dit ce que fait l'enfant. S'il ne se déplace pas encore seul, il est assis et fait avancer Nounours avec ses mains ; on ne note rien comme réussi.",
+    "harder": "Ajouter « sur le dos, en poussant avec les pieds » ; marcher sur la ligne en avant puis en arrière, lentement ; l'enfant dit seul « Je… »."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : un tapis ou une couverture, du ruban de peintre ou une ligne déjà sur le sol, et la voix de l'adulte suffisent.",
+  "safety": [
+    "Tout se fait au sol, sur un tapis qui ne glisse pas : on ne monte sur aucun coussin, meuble, lit ni escalier ; l'adulte reste à portée de bras (SR-HEIGHT, SR-MOVE).",
+    "Espace dégagé, sans coin pointu ; on arrête au premier signe de fatigue ou de douleur (SR-MOVE).",
+    "Vie affective (SR-EVAR) : choisir sa façon de bouger reste léger ; on ne demande rien sur le corps, la famille ou les sentiments de l'enfant ; ses goûts ne sont notés nulle part (SR-PRIV).",
+    "Si l'enfant dit quelque chose d'inquiétant, écoutez calmement, ne promettez pas le secret, et demandez l'aide d'un professionnel local ; il peut parler à plusieurs adultes de confiance (SR-EVAR).",
+    "Vélo ou tricycle : pas nécessaire ; seulement plus tard, dans un endroit sûr loin de la rue, avec casque (SR-OUT).",
+    "Le français d'abord ; tout geste ou mot anglais est accueilli (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, yeux frottés, refus répétés, chutes, agitation, pleurs. Raccourcissez, reposez-vous ensemble sur le dos pour respirer, puis terminez par le rituel de fin. On laisse tomber d'abord la ligne ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "La salle de motricité et les structures à grimper de l'école ne sont pas reproduites : adaptation partielle, observation seulement préparatoire. Choisir son animal ne montre pas tout ce que l'enfant sait de lui-même (SR-COLL, SR-IND)."
+}

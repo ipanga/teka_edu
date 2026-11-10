@@ -1,0 +1,256 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-GS-2026-09-09",
+  "academicYear": "2026-2027",
+  "level": "GS",
+  "date": "2026-09-09",
+  "contentOrigin": "canonical",
+  "title": "Poils, plumes ou écailles ? Pilou a des piquants sur le dos",
+  "goals": [
+    {
+      "fr": "Trier des animaux selon ce qui couvre leur corps (poils, plumes, écailles) et relier les ailes, les nageoires et les pattes à leur façon de bouger.",
+      "enParentNote": "Pictures, toys or a household book only; wild or unknown animals are never touched."
+    },
+    {
+      "fr": "Jouer avec sa voix : faire durer un son (« sssss », « ouuuu »), parler aigu ou grave, long ou court.",
+      "enParentNote": "Short playful bursts at a gentle volume; a shy child may whisper."
+    }
+  ],
+  "childSentence": "Le poisson a des écailles et des nageoires : il nage. Pilou, lui, a des piquants sur le dos !",
+  "competencyLinks": {
+    "focus": ["TK-GS-VIV-ANI-01", "TK-GS-LNG-PHE-01"],
+    "review": ["TK-GSB-ART-DES-02", "TK-GSB-MTH-QTY-09", "TK-GSB-MTH-QTY-11"],
+    "observe": [],
+    "readinessChecks": [
+      {
+        "competencyId": "TK-GSB-ART-DES-02",
+        "ifNotYetSeen": "Aujourd'hui, dans « Mon animal dessiné », si le dessin n'est pas encore reconnaissable, l'adulte trace un grand rond pour le corps et l'enfant ajoute ce qu'il veut (pattes, yeux) ; on nomme ensemble ce qu'il a fait. Le travail du 10 septembre (dessiner d'après un modèle) partira de là."
+      },
+      {
+        "competencyId": "TK-GSB-MTH-QTY-09",
+        "ifNotYetSeen": "Aujourd'hui, dans « Mon animal dessiné », gardez seulement les cartes 1, 2 et 3 : vous lisez le nombre en le montrant, l'enfant dessine autant de petits ronds (le repas) à côté de l'animal, en comptant avec vous. Le travail du 10 septembre (de 1 à 10) partira de là ; rien n'est noté comme acquis."
+      },
+      {
+        "competencyId": "TK-GSB-MTH-QTY-11",
+        "ifNotYetSeen": "Aujourd'hui, dans « Les pas de l'ours », comptez ensemble à voix haute jusqu'à six, puis l'adulte continue seul jusqu'à douze pendant que l'enfant marche. Le travail du 11 septembre sur la comptine jusqu'à trente partira de là."
+      }
+    ]
+  },
+  "entryCheck": "Le jeu du 8 septembre (comment se déplacent les animaux) aide ; s'il n'a pas eu lieu, ce n'est pas un retard : commencez par les versions faciles. On ne suppose pas que l'enfant connaît déjà les mots « poils », « plumes » ou « écailles » en français.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-GS-VIV-ANI-01",
+      "indicators": [
+        "Range des dessins d'animaux selon leur couverture : poils, plumes ou écailles.",
+        "Relie les ailes au vol, les nageoires à la nage et les pattes à la marche.",
+        "Dicte à l'adulte une légende pour son dessin (« Le chat a des poils »)."
+      ]
+    },
+    {
+      "competencyId": "TK-GS-LNG-PHE-01",
+      "indicators": [
+        "Fait durer un son quand on le lui demande (« sssss », « ouuuu »).",
+        "Change sa voix : aiguë ou grave, longue ou courte."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Six dessins d'animaux faits par l'adulte sur des bouts de papier : chat, chien, poule, canard, poisson, serpent",
+      "qty": "6",
+      "safety": "Dessins seulement ; on ne touche aucun animal sauvage ou inconnu (SR-OUT)."
+    },
+    {
+      "item": "Trois assiettes, boîtes ou feuilles pour trier : « poils », « plumes », « écailles »",
+      "qty": "3",
+      "safety": "Vaisselle incassable seulement."
+    },
+    {
+      "item": "Six petits cartons où l'adulte écrit 1, 2, 3, 4, 5, 6",
+      "qty": "6",
+      "safety": "Rangés à la fin."
+    },
+    {
+      "item": "Des feuilles de papier et des crayons ou feutres lavables",
+      "qty": "2 ou 3 feuilles",
+      "safety": "Lavables, non toxiques ; comptés et rangés à la fin (SR-ART, SR-SMALL)."
+    },
+    {
+      "item": "Pilou le hérisson : une chaussette enfilée sur la main de l'adulte, ou une peluche",
+      "qty": "1",
+      "safety": "Chaussette propre, sans petite décoration collée."
+    }
+  ],
+  "preparation": {
+    "minutes": 9,
+    "steps": [
+      "Lisez le guide une fois, avec la comptine et l'histoire à voix haute.",
+      "Déroulé : rituel 3 min → « Poils, plumes ou écailles ? » 10 min → pause mouvement 4 min → « Les voix des animaux » 9 min → eau et rangement 4 min → « Mon animal dessiné » 9 min → histoire et rituel de fin 6 min. On peut raccourcir à tout moment.",
+      "Dessinez simplement six animaux sur six bouts de papier : chat, chien, poule, canard, poisson, serpent. Des figurines ou un livre d'animaux de la maison peuvent servir aussi, s'il y en a.",
+      "Écrivez 1 à 6 sur six petits cartons. Préparez les trois assiettes du tri. Mettez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour, la date et la comptine de Pilou", "kind": "ritual", "minutes": 3, "adultGuided": true },
+    { "name": "Pause mouvement entre le tri et les voix : marcher comme les animaux", "kind": "movement", "minutes": 4, "adultGuided": false },
+    { "name": "Eau et rangement entre les voix et le dessin", "kind": "transition", "minutes": 4, "adultGuided": false },
+    { "name": "Histoire et rituel de fin", "kind": "ritual", "minutes": 6, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "block",
+      "title": "Poils, plumes ou écailles ?",
+      "minutes": 10,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (3 min) : « Bonjour ! Aujourd'hui, nous sommes… » (la date du jour où vous jouez). « D'abord les animaux, ensuite les voix, après le dessin. » Comptine originale Teka : « Le chat a des poils tout doux, / la poule a des plumes, coucou ! / Le poisson a des écailles qui brillent, / et Pilou, sur le dos, des piquants qui piquent ! »",
+        "Montrez les six dessins un par un et nommez ce qui couvre surtout leur corps : « Le chat. Son corps est couvert de poils. » « La poule : des plumes. » « Le poisson : des écailles. »",
+        "L'enfant range chaque dessin sur la bonne assiette : poils, plumes ou écailles. Le serpent surprend souvent : il a des écailles, comme le poisson.",
+        "Puis la façon de bouger : « La poule a des ailes : elle peut voler un peu. Le poisson a des nageoires : il nage. Le chien a quatre pattes : il marche, il court. » L'enfant relie chaque animal à son mouvement.",
+        "Pilou arrive : « Et moi, sur mon dos, j'ai des poils, des plumes ou des écailles ? » Montrez son dos : « Des piquants ! » « Et sur mon ventre et mon museau ? » « Des poils tout doux. » Pilou garde sa place à côté des assiettes : il a les deux.",
+        "Ensuite, pause mouvement (4 min) : marcher comme le chien, battre des ailes comme la poule, ramper comme le serpent, au sol."
+      ],
+      "expectedChildAction": "L'enfant range les animaux selon leurs poils, plumes ou écailles, relie ailes, nageoires et pattes à la façon de bouger, et découvre que le hérisson a des piquants sur le dos et des poils sur le ventre.",
+      "dialogue": [
+        {
+          "parentFr": "Le serpent, il a des poils, des plumes ou des écailles ?",
+          "expectedChild": "« Des poils ? », « scales », ou il hésite.",
+          "recastFr": "Des écailles, comme le poisson. Il va sur l'assiette des écailles."
+        },
+        {
+          "parentFr": "Le poisson a des nageoires. Qu'est-ce qu'il fait avec ?",
+          "expectedChild": "« Il nage ! » ou il mime.",
+          "recastFr": "Avec ses nageoires, il nage."
+        },
+        {
+          "parentFr": "Et Pilou, qu'est-ce qu'il a sur le dos ?",
+          "expectedChild": "« Des piquants ! », « spikes ».",
+          "recastFr": "Sur le dos, des piquants ! Et sur le ventre, des poils tout doux."
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-GS-VIV-ANI-01" }]
+    },
+    {
+      "index": 2,
+      "kind": "block",
+      "title": "Les voix des animaux",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement, « Les pas de l'ours » (repère de départ) : l'enfant marche lourdement comme un ours et compte ses pas avec vous jusqu'à douze. Regardez s'il dit les nombres dans l'ordre, en français. (Pas encore vu : voir le repère.)",
+        "Maintenant, les voix : le serpent fait « sssssss » très long ; le vent fait « ouuuuuu » ; le poussin fait « piou », aigu et court ; l'ours fait « ohhh », grave et long. Faites le son, l'enfant l'imite.",
+        "Jeu du chef d'orchestre : levez la main, la voix monte et devient aiguë ; baissez-la, la voix descend et devient grave. Main ouverte : le son dure ; main fermée : il s'arrête.",
+        "Inversez : l'enfant est le chef d'orchestre et vous faites la voix. Gardez un volume doux ; un chuchotement compte aussi.",
+        "Ensuite, eau et rangement (4 min)."
+      ],
+      "expectedChildAction": "L'enfant compte ses pas jusqu'à douze, imite et fait durer des sons d'animaux, et change sa voix (aiguë ou grave, longue ou courte) en suivant la main.",
+      "dialogue": [
+        {
+          "parentFr": "Le serpent fait « ssssss ». Tu peux le faire durer longtemps ?",
+          "expectedChild": "« Ssssssss… », long ou court.",
+          "recastFr": "« Ssssss… » Comme un serpent qui glisse. On essaie encore un peu plus long, ensemble ?"
+        },
+        {
+          "parentFr": "Ma main monte : ta voix devient comment ?",
+          "expectedChild": "Il fait une voix aiguë, ou il rit.",
+          "recastFr": "La main monte, la voix devient aiguë, toute petite, comme le poussin : « piou ! » On le fait ensemble ?"
+        },
+        {
+          "parentFr": "On compte les pas de l'ours ?",
+          "expectedChild": "« Un, deux… douze », ou en anglais.",
+          "recastFr": "Un, deux, trois… onze, douze : douze pas d'ours !"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-GS-LNG-PHE-01" },
+        { "tagKind": "review", "competencyId": "TK-GSB-MTH-QTY-11" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "block",
+      "title": "Mon animal dessiné",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après l'eau et le rangement : « Dessine l'animal que tu veux. » Regardez si le dessin représente un animal qu'on reconnaît, sans le corriger. (Pas encore vu : voir le repère.)",
+        "Le repas de l'animal : montrez une carte : « Ici, c'est écrit 4. Dessine quatre croquettes (ou quatre graines) à côté de ton animal. » L'enfant dessine autant de petits ronds à côté, en comptant. Changez de carte (2, 5, 6…). Les pattes restent celles du vrai animal. (Pas encore vu : voir le repère.)",
+        "Demandez : « Ton animal a des poils, des plumes ou des écailles ? » Il les dessine. Écrivez sous le dessin la légende qu'il vous dicte : « Le chien a des poils et quatre pattes. » S'il manque une patte, dites simplement : « Un vrai chien en a quatre ; tu en ajoutes une ? »",
+        "Juste après, histoire et rituel de fin (6 min) : racontez l'histoire originale Teka « Pilou cherche qui lui ressemble » (étape suivante), puis l'enfant montre son dessin à quelqu'un de la maison et redit sa légende avec vous.",
+        "« Pilou le hérisson se demande : “Qui me ressemble ?” Il voit le chat : “Tu as des poils partout ; moi, sur le dos, j'ai des piquants.” Il voit la poule : “Tu as des plumes ; moi, non.” Il voit le poisson : “Tu as des écailles et des nageoires ; moi, non.” Soudain, un petit bruit dans les feuilles : un autre hérisson, avec des piquants sur le dos ! “Tu es comme moi !” Et ils partent ensemble. »"
+      ],
+      "expectedChildAction": "L'enfant dessine un animal reconnaissable, dessine à côté autant de petits ronds que le nombre écrit sur la carte, dit ce qui couvre son corps et dicte une légende.",
+      "dialogue": [
+        {
+          "parentFr": "La carte dit 4. Combien de croquettes à côté de ton chien ?",
+          "expectedChild": "Il dessine quatre ronds en comptant, ou en dessine trois.",
+          "recastFr": "On compte ensemble : un, deux, trois… (S'il en manque une : « Il en faut encore une pour faire quatre. »)"
+        },
+        {
+          "parentFr": "Qu'est-ce que j'écris sous ton dessin ?",
+          "expectedChild": "« Le chien… poils. »",
+          "recastFr": "J'écris : « Le chien a des poils et quatre pattes. »"
+        },
+        {
+          "parentFr": "Dans l'histoire, qui ressemble à Pilou ?",
+          "expectedChild": "« L'autre hérisson ! »",
+          "recastFr": "Oui : l'autre hérisson a des piquants sur le dos, comme lui."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-GSB-ART-DES-02" },
+        { "tagKind": "review", "competencyId": "TK-GSB-MTH-QTY-09" },
+        { "tagKind": "focus", "competencyId": "TK-GS-VIV-ANI-01" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: les poils = hair / fur, les plumes = feathers, les écailles = scales, les nageoires = fins, les ailes = wings, les pattes = legs, les piquants = spines (a hedgehog has spines on its back and soft hair on its face and belly), une voix aiguë / grave = a high / low voice. Pictures only: wild animals are never touched. Gentle volume."
+  },
+  "practice": "Pendant la semaine, dans un livre ou sur un emballage, cherchez un animal ensemble : « Il a des poils, des plumes ou des écailles ? » Et jouez parfois au serpent qui fait durer son « sssss ».",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-GSB-ART-DES-02",
+      "minutes": 2,
+      "how": "Repère de départ au début de « Mon animal dessiné » : l'enfant dessine un animal qu'on reconnaît, sans correction."
+    },
+    {
+      "competencyId": "TK-GSB-MTH-QTY-09",
+      "minutes": 2,
+      "how": "Repère de départ dans « Mon animal dessiné » : l'enfant dessine, à côté de l'animal, autant de petits ronds (son repas) que le nombre écrit sur la carte (de 1 à 6)."
+    },
+    {
+      "competencyId": "TK-GSB-MTH-QTY-11",
+      "minutes": 2,
+      "how": "Repère de départ au début de « Les voix des animaux » : l'enfant compte ses pas d'ours en français jusqu'à douze."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-GS-VIV-ANI-01",
+      "watchFor": "Au tri « Poils, plumes ou écailles ? » : l'enfant range-t-il les animaux selon leur couverture, et relie-t-il ailes, nageoires et pattes à la façon de bouger ? Notez à part la notion (le bon tri), les mots français employés et l'aide reçue.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Quatre animaux seulement (chat, chien, poule, canard) et deux assiettes (« poils », « plumes ») ; les sons du serpent et du vent seulement ; les cartes 1 à 3 ; l'adulte écrit la légende et l'enfant la redit.",
+    "harder": "L'adulte dessine en plus une tortue (une carapace) ; l'enfant explique que le canard a des plumes et des pattes palmées pour nager ; il invente un son pour un animal et le fait varier ; il dessine deux animaux et dit ce qui change entre eux."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : l'adulte dessine les six animaux et écrit les chiffres à la main. Un livre d'animaux ou des figurines de la maison peuvent remplacer les dessins, s'il y en a.",
+  "safety": [
+    "Animaux en dessin, en livre ou en jouet seulement ; dehors, on regarde de loin et on ne touche jamais un animal sauvage, inconnu ou un insecte (SR-OUT).",
+    "Sons à volume modéré, jamais criés près des oreilles (SR-SOUND).",
+    "Crayons et feutres lavables et non toxiques ; comptés et rangés à la fin, hors de portée d'un enfant plus jeune (SR-ART, SR-SMALL).",
+    "Pause mouvement au sol, dans un espace dégagé, l'adulte présent (SR-MOVE).",
+    "Le français d'abord ; l'enfant peut répondre en anglais ou en mélangeant, et l'adulte redit en français sans corriger (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, regard qui se perd, refus répétés, agitation. Raccourcissez le bloc en cours, chantez la comptine de Pilou, puis passez à l'histoire et au rituel de fin. On laisse tomber d'abord le chef d'orchestre inversé, puis la légende écrite ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "À l'école, on observe parfois de vrais animaux de la classe ou lors d'une sortie ; ici, dessins, livres et jouets les remplacent. Jouer avec sa voix n'est pas apprendre à chanter juste. Les repères du jour ne sont pas des acquis supposés (SR-IND)."
+}

@@ -1,0 +1,255 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-PS-2026-09-09",
+  "academicYear": "2026-2027",
+  "level": "PS",
+  "date": "2026-09-09",
+  "contentOrigin": "canonical",
+  "title": "La tête de Nounours : on compte et on dessine",
+  "goals": [
+    {
+      "fr": "Montrer ou nommer sur Nounours quelques parties du corps : la tête, les yeux, le nez, la bouche, les mains, les pieds.",
+      "enParentNote": "Body words are practised on the soft toy, not on the child."
+    },
+    {
+      "fr": "Compter jusqu'à trois objets en les déplaçant un par un, et dire combien il y en a.",
+      "enParentNote": "Objects up to three, maybe four: the last number said answers « combien ? ». Reciting further (up to six) is welcome."
+    },
+    {
+      "fr": "Laisser des traces libres sur une grande feuille : des traits, des points, des ronds."
+    }
+  ],
+  "childSentence": "Nounours a une tête, deux yeux et deux pieds !",
+  "competencyLinks": {
+    "focus": ["TK-PS-VIV-COR-01", "TK-PS-LNG-GES-01", "TK-PS-MTH-QTY-03"],
+    "review": [],
+    "observe": [],
+    "readinessChecks": []
+  },
+  "entryCheck": "En jouant, demandez « Où est le nez de Nounours ? » : un geste dans n'importe quelle langue suffit. Donnez un gros crayon : l'enfant le tient comme il veut. La comptine des nombres aide ; si vous ne l'avez pas encore chantée, comptez simplement devant lui.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-PS-VIV-COR-01",
+      "indicators": [
+        "Montre sur Nounours plusieurs parties du corps nommées en français.",
+        "Nomme une ou deux parties du corps en jouant avec Nounours."
+      ]
+    },
+    {
+      "competencyId": "TK-PS-LNG-GES-01",
+      "indicators": [
+        "Participe quelques minutes à l'activité de traces.",
+        "Fait des traces libres, continues ou par petits points.",
+        "Fait un trait ou des points quand on le lui propose une fois."
+      ]
+    },
+    {
+      "competencyId": "TK-PS-MTH-QTY-03",
+      "indicators": [
+        "Déplace les objets un par un en comptant jusqu'à trois.",
+        "Répond « trois » ou montre trois doigts à « Il y en a combien ? » pour trois objets."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Nounours : une peluche ou une poupée de la maison",
+      "qty": "1",
+      "safety": "Grande peluche sans petite pièce qui se détache (SR-SMALL)."
+    },
+    {
+      "item": "Grandes cuillères en bois ou en plastique (une quatrième pour la variante plus difficile)",
+      "qty": "3 (+1)",
+      "safety": "Objets grands, sans bord coupant (SR-SMALL)."
+    },
+    {
+      "item": "Une grande feuille : papier d'emballage, dos d'un carton aplati ou feuilles scotchées ensemble",
+      "qty": "1",
+      "safety": "Scotchée au sol, dans un coin dégagé, jamais en hauteur (SR-HEIGHT)."
+    },
+    {
+      "item": "De gros crayons de cire ou de gros feutres lavables",
+      "qty": "2 ou 3",
+      "safety": "Crayons entiers seulement ; l'adulte garde les capuchons et jette les morceaux cassés ; tout est rangé après (SR-SMALL, SR-ART)."
+    },
+    {
+      "item": "Un vieux tee-shirt ou un tablier, et un torchon humide",
+      "qty": "1 + 1",
+      "safety": "Protéger les vêtements, essuyer les mains après (SR-ART)."
+    },
+    {
+      "item": "Un coussin pour l'histoire",
+      "qty": "1",
+      "safety": "Posé au sol, loin des coins de meubles."
+    }
+  ],
+  "preparation": {
+    "minutes": 7,
+    "steps": [
+      "Lisez le guide une fois, avec la comptine et l'histoire à voix haute.",
+      "Déroulé, à adapter : rituel d'ouverture 2 min → « Voici la tête de Nounours » 4 min → jeu libre 10 min → pause mouvement 5 min → « Un, deux, trois cuillères » 3 min → « Le grand dessin de Nounours » 12 min → boisson et repos 5 min → histoire 3 min → rituel de fin 1 min.",
+      "Avant la séance, sans l'enfant : scotchez la grande feuille au sol, couchez Nounours dessus et tracez son contour au crayon. Retirez Nounours : sa forme attend sur la feuille.",
+      "Posez les trois cuillères sur une chaise et gardez les crayons hors de portée jusqu'au dessin.",
+      "Mettez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour et comptine de Nounours", "kind": "ritual", "minutes": 2, "adultGuided": true },
+    { "name": "Jeu libre, au choix de l'enfant (après « Voici la tête »)", "kind": "free_play", "minutes": 10, "adultGuided": false },
+    { "name": "Pause mouvement : les pieds de Nounours sautent", "kind": "movement", "minutes": 5, "adultGuided": false },
+    { "name": "Pause boisson et repos (avant l'histoire)", "kind": "rest", "minutes": 5, "adultGuided": false },
+    { "name": "Rituel de fin : c'est fini", "kind": "ritual", "minutes": 1, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "micro_block",
+      "title": "Voici la tête de Nounours",
+      "minutes": 4,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (2 min) : « Bonjour ! On commence. » Chantez en touchant chaque partie sur Nounours (comptine originale Teka) : « Voici la tête, la tête de Nounours, / voici le nez, le petit nez tout rond, / voici les mains qui disent bonjour, / et les deux pieds qui font des petits bonds ! »",
+        "Montrez sur Nounours, lentement : « Regarde : la tête. Les yeux. Le nez. La bouche. » Puis « les mains » et « les pieds ». Un mot à la fois, toujours avec le geste.",
+        "Demandez : « Montre-moi le nez de Nounours. » « Où sont les pieds de Nounours ? » Montrer suffit.",
+        "On reste sur le corps de Nounours. Si l'enfant montre aussi son propre nez de lui-même, souriez et nommez-le, sans le lui demander. Ensuite, jeu libre (10 min) puis pause mouvement (5 min)."
+      ],
+      "expectedChildAction": "L'enfant montre sur Nounours les parties nommées et peut en dire une ou deux, en français, en anglais ou par un geste.",
+      "dialogue": [
+        {
+          "parentFr": "Où est le nez de Nounours ?",
+          "expectedChild": "Il touche le nez de Nounours ou dit « nose ».",
+          "recastFr": "Oui, le nez ! Le petit nez de Nounours."
+        },
+        {
+          "parentFr": "Et ça, qu'est-ce que c'est ?",
+          "expectedChild": "Il dit « pied », « foot » ou montre.",
+          "recastFr": "Ce sont les pieds. Un pied, deux pieds."
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-VIV-COR-01" }]
+    },
+    {
+      "index": 2,
+      "kind": "micro_block",
+      "title": "Un, deux, trois cuillères pour Nounours",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement : posez les trois cuillères en tas sur la chaise, Nounours à côté. « Nounours veut des cuillères. On compte ! »",
+        "Montrez avec votre propre main : déplacez une cuillère à la fois vers Nounours en disant « un… deux… trois ». Puis : « Il y en a trois ! » et montrez trois doigts.",
+        "Remettez les cuillères en tas : « À toi ? » Si l'enfant veut, il les déplace lui-même pendant que vous comptez avec lui. Ne prenez pas sa main ; aidez seulement s'il vous tend la main ou le demande.",
+        "Changez la place des cuillères (en ligne, en tas, écartées) : « Il y en a combien ? » Acceptez « trois », trois doigts ou « three ». S'il continue « quatre, cinq… », recomptez lentement en touchant chaque cuillère, sans le reprendre."
+      ],
+      "expectedChildAction": "L'enfant regarde l'adulte compter, puis déplace s'il le veut les cuillères une par une en comptant, et dit ou montre combien il y en a.",
+      "dialogue": [
+        {
+          "parentFr": "Il y en a combien ?",
+          "expectedChild": "Il dit « trois », « three » ou montre des doigts.",
+          "recastFr": "Trois ! Un, deux, trois : il y en a trois."
+        },
+        {
+          "parentFr": "Nounours a combien de pieds ?",
+          "expectedChild": "Il touche les pieds en comptant, ou dit « deux ».",
+          "recastFr": "Deux pieds ! Un pied, deux pieds."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-MTH-QTY-03" },
+        { "tagKind": "focus", "competencyId": "TK-PS-VIV-COR-01" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "play",
+      "title": "Le grand dessin de Nounours",
+      "minutes": 12,
+      "optional": false,
+      "adultGuided": false,
+      "steps": [
+        "Juste après les cuillères : montrez la feuille préparée, « Regarde, la forme de Nounours ! », et posez les gros crayons à côté. L'enfant choisit : dessiner dans la forme, autour, ailleurs sur la feuille, ou jouer avec Nounours.",
+        "Restez à côté, sans consigne et sans série de questions. De temps en temps seulement, une phrase courte sur ce qu'il fait : « Un trait ! » « Des points ! » Aucune forme ni aucun dessin complet n'est attendu.",
+        "Ne corrigez ni la façon de tenir le crayon ni le dessin. S'il vous tend un crayon ou cherche une idée, proposez une seule fois : « Des ronds pour les yeux ? » Puis il continue à sa façon, ou fait autre chose.",
+        "Ensuite, rangez les crayons, essuyez les mains et passez à la pause boisson et repos (5 min)."
+      ],
+      "expectedChildAction": "L'enfant laisse des traces libres (traits, points, ronds, gribouillis), dans la forme ou ailleurs, à son rythme.",
+      "dialogue": [
+        {
+          "parentFr": "(S'il fait un trait) Oh, un grand trait !",
+          "expectedChild": "Il continue à tracer, ou dit « trait ».",
+          "recastFr": "Un trait, et encore un trait."
+        },
+        {
+          "parentFr": "(S'il vous tend un crayon) Des ronds pour les yeux de Nounours ?",
+          "expectedChild": "Il fait des ronds, des points, ou continue autre chose.",
+          "recastFr": "Tu fais comme tu veux. Voilà, des ronds !"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-LNG-GES-01" },
+        { "tagKind": "focus", "competencyId": "TK-PS-VIV-COR-01" }
+      ]
+    },
+    {
+      "index": 4,
+      "kind": "story",
+      "title": "Histoire : Nounours compte ses pieds",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause boisson et repos, asseyez-vous sur le coussin avec l'enfant et Nounours. Racontez lentement en montrant chaque partie sur Nounours (histoire originale Teka).",
+        "« Nounours se lève. Il touche sa tête : “Ma tête !” Il ouvre les yeux : “Un œil, deux yeux !” Il veut mettre ses chaussons. Il compte ses pieds : “Un pied… deux pieds !” Il trouve des chaussons : un, deux… et trois ? Le troisième est tout grand : c'est le chausson de Grand Ours ! Nounours rit. Il garde ses deux chaussons et part jouer. »",
+        "Racontez une deuxième fois en vous arrêtant pour que l'enfant montre la tête, les yeux et les pieds de Nounours, et compte avec vous.",
+        "Rituel de fin (1 min) : « C'est fini. Bravo ! Qu'est-ce qu'on a compté ? » Accrochez le grand dessin si l'enfant le veut, puis au revoir Nounours."
+      ],
+      "expectedChildAction": "L'enfant écoute, montre les parties du corps de Nounours et compte les chaussons avec l'adulte.",
+      "dialogue": [
+        {
+          "parentFr": "Nounours compte ses pieds : un…",
+          "expectedChild": "Il dit « deux » ou touche le deuxième pied.",
+          "recastFr": "Un pied, deux pieds ! Bravo."
+        },
+        {
+          "parentFr": "Combien de chaussons ? On compte ensemble.",
+          "expectedChild": "Il compte avec l'adulte ou montre trois doigts.",
+          "recastFr": "Un, deux, trois chaussons ! Il y en a trois."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-VIV-COR-01" },
+        { "tagKind": "focus", "competencyId": "TK-PS-MTH-QTY-03" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: la tête = head, les yeux = eyes, le nez = nose, la bouche = mouth, les mains = hands, les pieds = feet; un trait = a line, un point = a dot, un rond = a circle; « Il y en a combien ? » = how many are there? Name body parts on the toy only. Count with your own hand; never steer your child's hand. Accept fingers or English, then say the French number."
+  },
+  "practice": "Au bain ou à l'habillage de Nounours, nommez une partie du corps de la peluche ; au repas, comptez jusqu'à trois cuillères ou trois bols. Une ou deux fois suffisent, sans insister.",
+  "embeddedRevision": [],
+  "observation": [
+    {
+      "competencyId": "TK-PS-MTH-QTY-03",
+      "watchFor": "Avec trois cuillères, en ligne ou en tas : l'enfant touche-t-il ou déplace-t-il une cuillère à la fois en comptant, et dit-il « trois » ou montre-t-il trois doigts à « Il y en a combien ? » ? Notez à part s'il a compris la question en français, la langue de sa réponse et s'il a été aidé.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Deux cuillères seulement ; l'adulte compte et l'enfant regarde ou déplace s'il veut. Pour le corps, trois mots : la tête, le nez, les pieds. Le dessin reste libre.",
+    "harder": "Quatre cuillères au plus, posées de façons différentes ; ajouter « la bouche » et « les mains » ; proposer une fois des ronds ou des traits. Jamais plus de quatre objets à compter."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : un dos de carton ou du papier d'emballage remplace la grande feuille. Sans crayon, l'enfant trace avec le doigt sur la feuille ou sur une table propre et sèche, sans aucune poudre, et l'adulte nomme le trait, le point, le rond.",
+  "safety": [
+    "Objets grands seulement ; crayons entiers, capuchons gardés par l'adulte, morceaux cassés jetés ; on range tout à la fin (SR-SMALL).",
+    "Matériel de dessin lavable et non toxique ; aucune poudre ni graine (SR-SMALL) ; on protège les vêtements et on se lave les mains après (SR-ART).",
+    "Pause mouvement sur un sol dégagé, sans coin pointu, l'adulte présent ; on saute à pieds joints au sol, jamais depuis un meuble (SR-MOVE, SR-HEIGHT).",
+    "Les mots du corps sont dits sur la peluche, avec des mots simples choisis par la famille ; on ne demande rien sur le corps de l'enfant (SR-EVAR).",
+    "Le français d'abord ; toute réponse, en anglais ou par geste, est accueillie (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, yeux frottés, refus répétés, agitation, pleurs. Raccourcissez l'activité en cours, passez à la pause mouvement ou chantez « Voici la tête », puis terminez par le rituel de fin. On laisse tomber d'abord la deuxième partie du comptage ; on garde le dessin et l'histoire si l'enfant les veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Le dessin du corps n'est pas évalué : on attend seulement des progrès avec le temps. En PS, on ne demande pas de compter plus de quatre objets ; réciter plus loin est bienvenu (la comptine de un à six est un autre objectif PS) (SR-IND)."
+}

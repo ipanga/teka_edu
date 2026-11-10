@@ -1,0 +1,246 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-GS-2026-09-23",
+  "academicYear": "2026-2027",
+  "level": "GS",
+  "date": "2026-09-23",
+  "contentOrigin": "canonical",
+  "title": "De la graine à la plante, et de l'œuf à la poule",
+  "goals": [
+    {
+      "fr": "Reconnaître et mettre dans l'ordre les étapes de la vie d'une plante et d'un animal : graine, germe, plante ; œuf, poussin, poule.",
+      "enParentNote": "Today we order picture cards and start a real bean pot; sprouting is watched on the next days, never assumed."
+    },
+    {
+      "fr": "Chanter avec une voix aiguë puis grave, joyeuse puis triste.",
+      "enParentNote": "A warm-up check before tomorrow's voice work; gentle volume."
+    }
+  ],
+  "childSentence": "D'abord la graine, ensuite elle germe, puis la petite plante pousse ! Le poussin sort de l'œuf : il éclot.",
+  "competencyLinks": {
+    "focus": ["TK-GS-VIV-ANI-02"],
+    "review": ["TK-GSB-ART-VOX-01", "TK-GSB-ART-VOX-02", "TK-GS-MTH-QTY-10"],
+    "observe": ["TK-GS-LNG-DIS-01"],
+    "readinessChecks": [
+      {
+        "competencyId": "TK-GSB-ART-VOX-01",
+        "ifNotYetSeen": "Aujourd'hui, dans « La chanson de la graine », l'adulte chante d'abord une petite phrase très aiguë (la petite graine), puis très grave (la grande plante) ; l'enfant imite un seul son de chaque. Le travail du 24 septembre sur la voix partira de là ; rien n'est noté comme acquis."
+      },
+      {
+        "competencyId": "TK-GSB-ART-VOX-02",
+        "ifNotYetSeen": "Aujourd'hui, l'adulte chante la même ligne en souriant, puis d'une voix triste, en montrant son visage ; l'enfant choisit une seule façon et la chante avec lui. Le travail du 24 septembre partira de là."
+      }
+    ]
+  },
+  "entryCheck": "Le jeu du 22 septembre (bébé ou adulte ?) aide ; s'il n'a pas eu lieu, ce n'est pas un retard : commencez par les paires simples. On ne suppose pas que des graines ont déjà été plantées : le pot commence aujourd'hui, et ce qui pousse ensuite reste à observer.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-GS-VIV-ANI-02",
+      "indicators": [
+        "Remet dans l'ordre les cartes d'une plante qui pousse (graine, graine qui germe, petite plante, grande plante).",
+        "Nomme « germer » ou « éclore » pour une étape.",
+        "Range dans l'ordre les cartes œuf, poussin, poule."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Si vous en avez déjà : trois ou quatre haricots secs de la cuisine, pour le pot (sinon, seulement les cartes)",
+      "qty": "3 ou 4",
+      "safety": "Jamais à la bouche, jamais mangés ; hors de portée d'un enfant plus jeune ; le reste est rangé tout de suite (SR-SMALL)."
+    },
+    {
+      "item": "Un pot de yaourt vide ou un gobelet en plastique, et un peu de coton ou de papier absorbant",
+      "qty": "1",
+      "safety": "Pas de verre ; l'adulte mouille le coton avec un fond d'eau, sans flaque ; le pot planté reste en hauteur, stable, hors de portée des petits (SR-WATER, SR-SMALL)."
+    },
+    {
+      "item": "Sept cartes dessinées par l'adulte : graine, graine qui germe, petite plante, grande plante ; œuf, poussin, poule",
+      "qty": "7",
+      "safety": "Dessins seulement."
+    },
+    {
+      "item": "Dix petits cartons avec les nombres écrits de 1 à 10 (ceux du 10 septembre, ou à refaire)",
+      "qty": "10",
+      "safety": "Rangés à la fin."
+    },
+    {
+      "item": "Dix bouchons de bouteille ou dix cuillères : les « graines » des jardins des nombres",
+      "qty": "10",
+      "safety": "Petits objets : sous surveillance, comptés et rangés à la fin (SR-SMALL)."
+    },
+    {
+      "item": "Pilou le hérisson : une chaussette enfilée sur la main de l'adulte, ou une peluche",
+      "qty": "1",
+      "safety": "Chaussette propre, sans petite décoration collée."
+    }
+  ],
+  "preparation": {
+    "minutes": 9,
+    "steps": [
+      "Lisez le guide une fois, avec la comptine et l'histoire à voix haute.",
+      "Déroulé : rituel 3 min → « De la graine à la plante » 10 min → pause mouvement 4 min → « La chanson de la graine » 9 min → eau et lavage des mains 4 min → « Le jardin des nombres » 9 min → histoire et rituel de fin 6 min. On peut raccourcir à tout moment.",
+      "Dessinez sept cartes simples : une graine ; une graine avec une petite racine (elle germe) ; une petite plante à deux feuilles ; une grande plante ; un œuf ; un poussin ; une poule.",
+      "Préparez le pot et le coton sur une table, hors de portée d'un enfant plus jeune ; l'eau se verse seulement au moment de mouiller le coton. Sans haricots, coton ou pot à la maison, gardez seulement les cartes. Mettez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour, la date et la comptine de la graine", "kind": "ritual", "minutes": 3, "adultGuided": true },
+    { "name": "Pause mouvement entre les graines et la chanson : la graine qui pousse", "kind": "movement", "minutes": 4, "adultGuided": false },
+    { "name": "Eau et lavage des mains entre la chanson et les nombres", "kind": "transition", "minutes": 4, "adultGuided": false },
+    { "name": "Histoire et rituel de fin", "kind": "ritual", "minutes": 6, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "block",
+      "title": "De la graine à la plante",
+      "minutes": 10,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (3 min) : « Bonjour ! Aujourd'hui, nous sommes… » (la date du jour où vous jouez). « D'abord les graines, ensuite une chanson, après les nombres. » Comptine originale Teka : « Petite graine, petite graine, / bois de l'eau, prends la lumière, / un petit germe, une feuille, deux, / la plante grandit… jusqu'aux cieux ! »",
+        "Montrez les quatre cartes de la plante, mélangées : « Qu'est-ce qui vient d'abord ? » L'enfant les remet dans l'ordre : la graine, elle germe, la petite plante, la grande plante. Nommez : « Germer : la graine fait une petite racine. »",
+        "Puis les cartes de la poule : l'œuf, le poussin qui éclot, la poule. L'enfant les range. (Un poussin grandit et devient une poule ou un coq ; sur la carte, c'est une poule.)",
+        "Le pot (si vous avez le matériel) : c'est Pilou qui le prépare, sur votre main. Pilou mouille le coton avec un fond d'eau, pose trois haricots dessus. L'enfant regarde, puis raconte ce que Pilou a fait : « Il a mis le coton, puis… » Juste après, l'adulte vide le bol et essuie.",
+        "Posez le pot en hauteur, stable, près d'une fenêtre, hors de portée d'un enfant plus jeune. « Dans quelques jours, on regardera ensemble si une graine germe. » Rien n'est promis ; les haricots et ce qui pousse ne se mangent pas.",
+        "Ensuite, pause mouvement (4 min) : la graine qui pousse : accroupi tout petit, puis on se lève lentement, les bras comme des feuilles."
+      ],
+      "expectedChildAction": "L'enfant met dans l'ordre les étapes de la plante et de la poule, nomme « germer » ou « éclore », et raconte ce que Pilou a fait pour préparer le pot.",
+      "dialogue": [
+        {
+          "parentFr": "Qu'est-ce qui vient d'abord : la graine ou la grande plante ?",
+          "expectedChild": "« La graine ! », ou il montre la carte.",
+          "recastFr": "D'abord la graine. Ensuite, elle germe."
+        },
+        {
+          "parentFr": "Le poussin sort de l'œuf. Comment on dit ?",
+          "expectedChild": "« Il sort », « hatch », ou il mime.",
+          "recastFr": "Il éclot : le poussin éclot."
+        },
+        {
+          "parentFr": "Qu'est-ce qu'il a fait, Pilou, avec le pot ?",
+          "expectedChild": "« Il a mis le coton… l'eau… »",
+          "recastFr": "Il a mis le coton, il l'a mouillé, puis il a posé les haricots."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-GS-VIV-ANI-02" },
+        { "tagKind": "observe", "competencyId": "TK-GS-LNG-DIS-01" }
+      ]
+    },
+    {
+      "index": 2,
+      "kind": "block",
+      "title": "La chanson de la graine",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement, repère de départ : chantez la comptine du jour avec une toute petite voix aiguë (la petite graine), puis avec une grosse voix grave (la grande plante). L'enfant imite. (Pas encore vu : voir le repère.)",
+        "Repère de départ : chantez la ligne « La plante grandit… » en souriant (elle est contente au soleil), puis tristement (elle a soif). L'enfant chante joyeux, puis triste. (Pas encore vu : voir le repère.)",
+        "Le jeu : vous montrez une carte (la graine ou la grande plante) et vous faites vous-même un visage content ou triste ; l'enfant chante la ligne avec la voix qui va avec.",
+        "Gardez un volume doux ; l'enfant peut chanter tout bas.",
+        "Ensuite, eau et lavage des mains (4 min) après avoir touché les graines."
+      ],
+      "expectedChildAction": "L'enfant chante avec une voix aiguë puis grave, et chante une ligne d'un air joyeux puis triste.",
+      "dialogue": [
+        {
+          "parentFr": "La petite graine chante comment ?",
+          "expectedChild": "Il chante tout aigu, ou tout bas.",
+          "recastFr": "Si sa voix monte : « Une petite voix aiguë, comme une petite graine ! » S'il chante tout bas : « Tout doux, c'est joli. On essaie aussi tout aigu ? »"
+        },
+        {
+          "parentFr": "Et la plante qui a soif, elle chante comment ?",
+          "expectedChild": "Il chante doucement, lentement, l'air triste.",
+          "recastFr": "Une voix triste et lente : la plante a soif."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-GSB-ART-VOX-01" },
+        { "tagKind": "review", "competencyId": "TK-GSB-ART-VOX-02" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "block",
+      "title": "Le jardin des nombres",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après l'eau et le lavage des mains, posez les cartes 1 à 10 en désordre. « Dans chaque jardin, on plante autant de graines que le nombre écrit sur la carte. » L'enfant tire une carte, la lit à voix haute et pose autant de bouchons à côté. Trois ou quatre fois.",
+        "Le commentateur (2 min) : Pilou plante à son tour, en silence, pour une carte. Puis : « Qu'est-ce qu'il a fait, Pilou ? » L'enfant décrit avec « il » et deux détails : « Il a pris la carte sept et il a planté sept graines. »",
+        "Juste après, histoire et rituel de fin (6 min) : racontez l'histoire originale Teka « Le haricot de Mina » (étape suivante), puis l'enfant raconte à quelqu'un de la maison comment on a préparé le pot.",
+        "« Mina la souris trouve un haricot sec dans la cuisine. Elle le pose sur du coton mouillé, près de la fenêtre. Le premier jour, rien. Le deuxième jour, rien. Le troisième jour… une petite racine blanche sort : le haricot germe ! Puis une tige verte monte, et deux feuilles s'ouvrent. Mina chante : “Petite graine, tu as grandi !” »"
+      ],
+      "expectedChildAction": "L'enfant lit des nombres écrits jusqu'à dix et pose autant de « graines », décrit ce que Pilou a fait avec deux détails, puis écoute l'histoire.",
+      "dialogue": [
+        {
+          "parentFr": "La carte dit 9. Combien de graines dans ce jardin ?",
+          "expectedChild": "Il compte et pose neuf bouchons, ou en pose huit.",
+          "recastFr": "On vérifie ensemble : neuf, comme le 9 écrit sur la carte. (S'il en manque un : « Il en faut encore une. »)"
+        },
+        {
+          "parentFr": "Qu'est-ce qu'il a fait, Pilou ?",
+          "expectedChild": "« Il a pris… sept… »",
+          "recastFr": "Il a pris la carte sept et il a planté sept graines."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-GS-MTH-QTY-10" },
+        { "tagKind": "observe", "competencyId": "TK-GS-LNG-DIS-01" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: la graine = the seed, germer = to sprout, la racine / la tige / la feuille = root / stem / leaf, éclore = to hatch, le poussin = the chick, une voix aiguë / grave = a high / low voice, joyeux / triste = happy / sad. If you have the materials, the bean pot starts today: look at it together on the next days, without promising it will grow. Beans are never eaten."
+  },
+  "practice": "S'il y a un pot, regardez-le ensemble une fois par jour, sans le descendre à la portée des petits : « Qu'est-ce qui a changé ? » Si une racine sort, nommez-la : « La graine germe ! » C'est l'adulte qui remet un peu d'eau sur le coton.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-GSB-ART-VOX-01",
+      "minutes": 2,
+      "how": "Repère de départ au début de « La chanson de la graine » : l'enfant chante une ligne avec une voix aiguë, puis grave."
+    },
+    {
+      "competencyId": "TK-GSB-ART-VOX-02",
+      "minutes": 2,
+      "how": "Repère de départ dans « La chanson de la graine » : l'enfant chante la même ligne d'un air joyeux, puis triste."
+    },
+    {
+      "competencyId": "TK-GS-MTH-QTY-10",
+      "minutes": 3,
+      "how": "Dans « Le jardin des nombres » : l'enfant lit les nombres écrits de 1 à 10 et pose autant de « graines » (bouchons)."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-GS-LNG-DIS-01",
+      "watchFor": "Quand Pilou prépare le pot et plante : l'enfant décrit-il ce que Pilou a fait, avec « il » et deux détails, au passé ? Observation préparatoire : une marionnette et l'adulte remplacent les camarades. Notez la langue et s'il a repris une phrase proposée.",
+      "evidenceScope": "home_preparatory"
+    },
+    {
+      "competencyId": "TK-GS-VIV-ANI-02",
+      "watchFor": "Aux cartes de la plante et de la poule : l'enfant remet-il les étapes dans l'ordre, et nomme-t-il « germer » ou « éclore » ? Notez à part la notion et les mots français. Les jours suivants, notez séparément ce qu'il remarque dans le vrai pot, avec la date réelle.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Trois cartes de la plante (graine, petite plante, grande plante) et deux de la poule (œuf, poule) ; une seule voix (aiguë ou grave) ; les cartes 1 à 6 ; l'adulte dit la phrase du commentateur et l'enfant la redit.",
+    "harder": "L'enfant dessine les étapes de la plante sur une bande, dans l'ordre ; il invente une voix pour chaque étape ; il trouve des nombres plus grands que dix sur un calendrier ; il décrit avec trois détails ce que Pilou a fait."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : l'adulte dessine les sept cartes à la main. Sans haricots, coton ou pot à la maison, on fait seulement les cartes : rien à acheter, et on ne dit pas qu'on a vu germer une vraie graine.",
+  "safety": [
+    "Haricots secs : manipulés par l'enfant de GS sous surveillance, jamais à la bouche ni mangés, gardés hors de portée d'un enfant plus jeune ; le pot planté reste en hauteur, stable, entre deux observations ; le reste est rangé tout de suite (SR-SMALL).",
+    "Eau : un fond d'eau versé par l'adulte sur le coton, dans un pot en plastique ; le bol est vidé et on essuie tout de suite, avant la pause mouvement (SR-WATER).",
+    "On se lave les mains après avoir touché les graines et le coton.",
+    "Chants à volume modéré, jamais criés (SR-SOUND).",
+    "Le français d'abord ; l'enfant peut répondre en anglais ou en mélangeant, et l'adulte redit en français sans corriger (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, regard qui se perd, refus répétés, agitation. Raccourcissez le bloc en cours, chantez la comptine de la graine, puis passez à l'histoire et au rituel de fin. On laisse tomber d'abord la voix triste, puis les cartes 7 à 10 ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "À l'école, on élève parfois des animaux et on suit un potager ; ici, le cycle de la poule se voit en dessins, et le pot de haricots, s'il a été planté, se suit pour de vrai, sans promesse. Décrire l'action de Pilou remplace celle d'un camarade (SR-COLL, SR-IND)."
+}

@@ -1,0 +1,236 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-PS-2026-09-07",
+  "academicYear": "2026-2027",
+  "level": "PS",
+  "date": "2026-09-07",
+  "contentOrigin": "canonical",
+  "title": "Les bruits de la maison et le grand dessin au mur",
+  "goals": [
+    {
+      "fr": "Reconnaître quelques bruits de la maison et montrer d'où ils viennent.",
+      "enParentNote": "Familiar household sounds only; no letter or speech-sound work at this age."
+    },
+    {
+      "fr": "Dessiner avec de grands gestes du bras sur une grande feuille fixée au mur, avec au moins deux outils.",
+      "enParentNote": "Drawings are never judged: the aim is big arm movements and enjoyment."
+    }
+  ],
+  "childSentence": "Toc toc, c'est la porte ! Je dessine en grand !",
+  "competencyLinks": {
+    "focus": ["TK-PS-ART-DES-01", "TK-PS-LNG-PHE-01"],
+    "review": [],
+    "observe": [],
+    "readinessChecks": []
+  },
+  "entryCheck": "Frappez doucement à une porte sans rien dire : l'enfant se tourne-t-il vers le bruit ? C'est parti. Donnez un gros crayon : il le tient comme il veut ? Bien. Sinon, dessinez vous-même un grand trait et laissez-le regarder.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-PS-ART-DES-01",
+      "indicators": [
+        "Dessine avec de grands mouvements du bras sur la grande feuille.",
+        "Utilise au moins deux outils différents (crayon de cire, craie, feutre)."
+      ]
+    },
+    {
+      "competencyId": "TK-PS-LNG-PHE-01",
+      "indicators": [
+        "Reconnaît à l'oreille plusieurs bruits de la maison.",
+        "Montre d'où vient un bruit.",
+        "Refait un bruit fait par l'adulte (taper, frotter, toc toc)."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Une grande feuille : papier d'emballage, dos de papier peint ou carton aplati",
+      "qty": "1",
+      "safety": "Scotchée sur un mur ou une porte fermée, à hauteur des bras de l'enfant debout ; jamais en hauteur (SR-HEIGHT)."
+    },
+    {
+      "item": "Deux ou trois outils : gros crayons de cire, craies grasses ou gros feutres lavables",
+      "qty": "2 ou 3 sortes",
+      "safety": "Lavables, non toxiques ; l'adulte garde les capuchons ; crayons entiers seulement (SR-ART, SR-SMALL)."
+    },
+    {
+      "item": "Pour les bruits : un bol en plastique et une cuillère en bois, une feuille de papier à froisser",
+      "qty": "1 bol, 1 cuillère, 1 feuille",
+      "safety": "Pas de verre ni de métal bruyant ; on tape doucement (SR-SOUND)."
+    },
+    {
+      "item": "Un vieux tee-shirt ou un tablier, et un torchon humide",
+      "qty": "1 + 1",
+      "safety": "Protéger les vêtements, essuyer les mains après (SR-ART)."
+    },
+    {
+      "item": "Nounours : une peluche ou une poupée de la maison",
+      "qty": "1",
+      "safety": "Grande peluche sans petite pièce qui se détache (SR-SMALL)."
+    }
+  ],
+  "preparation": {
+    "minutes": 7,
+    "steps": [
+      "Lisez le guide une fois, avec l'histoire à voix haute.",
+      "Déroulé, à adapter : rituel d'ouverture 2 min → « Qu'est-ce que tu entends ? » 4 min → jeu libre 10 min → pause mouvement 5 min → « Les grands gestes » 3 min → « Le grand dessin au mur » 12 min → boisson et repos 5 min → histoire 3 min → rituel de fin 1 min.",
+      "Scotchez la grande feuille sur un mur ou une porte fermée, le bas de la feuille au niveau des genoux de l'enfant. Protégez le sol dessous avec un vieux journal ou un carton.",
+      "Gardez les outils de dessin hors de portée jusqu'aux grands gestes. Préparez le bol, la cuillère et la feuille à froisser. Mettez le téléphone ou l'écran hors de vue."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour et comptine du mois", "kind": "ritual", "minutes": 2, "adultGuided": true },
+    { "name": "Jeu libre, au choix de l'enfant (après les bruits)", "kind": "free_play", "minutes": 10, "adultGuided": false },
+    { "name": "Pause mouvement : marcher sans bruit, taper des pieds doucement", "kind": "movement", "minutes": 5, "adultGuided": false },
+    { "name": "Pause boisson et repos (avant l'histoire)", "kind": "rest", "minutes": 5, "adultGuided": false },
+    { "name": "Rituel de fin : c'est fini", "kind": "ritual", "minutes": 1, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "micro_block",
+      "title": "Qu'est-ce que tu entends ?",
+      "minutes": 4,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (2 min) : « Bonjour ! On commence. » Chantez la comptine du mois : « Bonjour la porte, bonjour la table, / bonjour la chaise, c'est agréable ! / Bonjour Nounours, bonjour à toi, / on joue ensemble, un, deux, trois ! »",
+        "Faites chaque bruit devant l'enfant en le nommant : « Toc toc : la porte. » « Tap tap : la cuillère sur le bol. » « Scrr : le papier. » « Clap clap : les mains. » Doucement, jamais près de ses oreilles.",
+        "Puis l'enfant tourne le dos ou se cache les yeux avec Nounours, seulement s'il le veut. Faites un bruit : « Qu'est-ce que tu entends ? » Il montre l'objet, fait le geste ou dit un mot.",
+        "Faites un bruit d'un autre coin de la pièce : « Où est le bruit ? » Il montre ou va vers l'endroit. Ensuite, jeu libre (10 min) puis pause mouvement (5 min)."
+      ],
+      "expectedChildAction": "L'enfant écoute, reconnaît un bruit en montrant l'objet ou en refaisant le geste, et montre d'où vient le bruit.",
+      "dialogue": [
+        {
+          "parentFr": "Qu'est-ce que tu entends ?",
+          "expectedChild": "Il montre la porte, fait « toc toc » ou dit « door ».",
+          "recastFr": "Toc toc ! C'est la porte."
+        },
+        {
+          "parentFr": "Où est le bruit ?",
+          "expectedChild": "Il montre le coin de la pièce ou y va.",
+          "recastFr": "Là-bas ! Le bruit vient de là-bas."
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-LNG-PHE-01" }]
+    },
+    {
+      "index": 2,
+      "kind": "micro_block",
+      "title": "Les grands gestes",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement, devant la grande feuille : prenez un gros crayon de cire et faites, avec votre propre bras, un très grand geste de haut en bas : « Regarde : un grand geste ! » Puis un grand rond, en tournant tout le bras.",
+        "Nommez l'outil : « C'est le crayon de cire. » Proposez-en un à l'enfant : « À toi ! Tout grand ! » Il dessine comme il veut, debout, sans se mettre sur la pointe des pieds pour monter plus haut.",
+        "Montrez un deuxième outil (la craie ou le feutre) : « Et la craie ? Ça fait comment ? » Il essaie s'il veut. On ne guide pas sa main et on ne corrige pas sa façon de tenir l'outil."
+      ],
+      "expectedChildAction": "L'enfant regarde le grand geste de l'adulte puis fait ses propres grandes traces, avec un premier puis un deuxième outil.",
+      "dialogue": [
+        {
+          "parentFr": "Regarde : un grand geste ! À toi ?",
+          "expectedChild": "Il fait un grand trait, un gribouillis, ou regarde encore.",
+          "recastFr": "Oh, un grand trait ! Tout grand !"
+        },
+        {
+          "parentFr": "Tu veux la craie ou le crayon ?",
+          "expectedChild": "Il montre ou prend un outil.",
+          "recastFr": "La craie ! Tu prends la craie."
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-ART-DES-01" }]
+    },
+    {
+      "index": 3,
+      "kind": "play",
+      "title": "Le grand dessin au mur",
+      "minutes": 12,
+      "optional": false,
+      "adultGuided": false,
+      "steps": [
+        "Juste après les grands gestes : laissez l'enfant dessiner librement sur la grande feuille avec les outils posés à côté, changer d'outil, s'arrêter, ou jouer à autre chose. C'est lui qui décide.",
+        "Restez à côté, sans consigne et sans série de questions. Ne jugez pas le dessin : pas de « c'est beau » ni de « ça ne ressemble à rien ». De temps en temps seulement, une phrase sur ce qu'il fait : « Tu fais de grands ronds. »",
+        "S'il fait un bruit avec l'outil ou tape sur la feuille, nommez-le : « Tap, tap, le feutre ! » Si l'enfant vous tend un outil, dessinez un moment à côté de lui, à sa façon.",
+        "Ensuite, rangez les outils, essuyez les mains et passez à la pause boisson et repos (5 min)."
+      ],
+      "expectedChildAction": "L'enfant dessine librement avec de grands gestes, change d'outil s'il veut, et regarde ses traces.",
+      "dialogue": [
+        {
+          "parentFr": "(S'il change d'outil) Maintenant, le feutre !",
+          "expectedChild": "Il continue, ou dit « feutre » ou une couleur.",
+          "recastFr": "Le feutre rouge ! Tu dessines avec le feutre."
+        },
+        {
+          "parentFr": "(S'il fait un très grand geste) Oh, tout en haut, tout en bas !",
+          "expectedChild": "Il recommence, ou rit.",
+          "recastFr": "Un grand geste, de haut en bas."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-ART-DES-01" },
+        { "tagKind": "focus", "competencyId": "TK-PS-LNG-PHE-01" }
+      ]
+    },
+    {
+      "index": 4,
+      "kind": "story",
+      "title": "Histoire : Chut, Nounours écoute",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause boisson et repos, asseyez-vous près de la porte avec l'enfant et Nounours. Racontez lentement (histoire originale Teka) en faisant chaque bruit doucement.",
+        "« Nounours fait la sieste. Toc toc ! Il ouvre un œil : “C'est la porte !” Tap tap ! “C'est la cuillère sur le bol !” Scrr, scrr ! “C'est le papier !” Clap clap ! “Ce sont des mains !” Nounours se lève : “Tout le monde est réveillé ? Alors on joue !” »",
+        "Racontez une deuxième fois : faites le bruit et attendez avant la réponse de Nounours, pour que l'enfant montre ou dise d'où vient le bruit.",
+        "Rituel de fin (1 min) : « C'est fini. Bravo ! Quel bruit tu as aimé ? » Acceptez un geste ou un bruit, puis au revoir Nounours. Gardez le grand dessin si l'enfant le veut."
+      ],
+      "expectedChildAction": "L'enfant écoute, reconnaît les bruits de l'histoire et montre l'objet qui les fait.",
+      "dialogue": [
+        {
+          "parentFr": "Toc toc ! Qu'est-ce que c'est ?",
+          "expectedChild": "Il montre la porte ou dit « porte ».",
+          "recastFr": "C'est la porte ! Toc toc."
+        },
+        {
+          "parentFr": "Tap tap… ?",
+          "expectedChild": "Il montre le bol et la cuillère.",
+          "recastFr": "La cuillère sur le bol !"
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-LNG-PHE-01" }]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: Qu'est-ce que tu entends ? = what do you hear?, le bruit = the noise, la porte = the door, le crayon de cire = the wax crayon, la craie = the chalk, le feutre = the felt pen, un grand geste = a big movement. Make sounds softly, never close to the ears. Model big drawing gestures with your own arm; never move your child's hand or judge the drawing."
+  },
+  "practice": "Pendant la semaine, arrêtez-vous une fois : « Chut… qu'est-ce que tu entends ? » (la porte, l'eau, un oiseau). Laissez la grande feuille au mur si possible pour d'autres grands gestes.",
+  "embeddedRevision": [],
+  "observation": [
+    {
+      "competencyId": "TK-PS-LNG-PHE-01",
+      "watchFor": "Dans « Qu'est-ce que tu entends ? » : l'enfant reconnaît-il à l'oreille quelques bruits de la maison et montre-t-il d'où ils viennent ? Notez à part sa réponse (geste, bruit, anglais, français) et s'il a compris la question en français.",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-PS-ART-DES-01",
+      "watchFor": "Devant la grande feuille : dessine-t-il avec de grands mouvements du bras, et utilise-t-il au moins deux outils ? On ne juge ni la forme ni la propreté du dessin.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Deux bruits seulement (la porte, les mains), faits devant lui ; un seul outil de dessin et l'adulte dessine à côté s'il le veut.",
+    "harder": "Faire le bruit caché derrière un coussin et laisser l'enfant refaire le même bruit ; au mur, essayer trois outils et regarder ensemble ce que chacun fait."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : du papier d'emballage, le dos d'un papier peint ou un carton aplati remplace la grande feuille ; dehors, des craies sur le sol, avec l'adulte.",
+  "safety": [
+    "Feuille sur un mur ou une porte fermée, à hauteur de l'enfant debout ; pas de chaise ni de marchepied pour dessiner plus haut (SR-HEIGHT).",
+    "Outils lavables et non toxiques, crayons entiers, capuchons gardés par l'adulte ; on protège vêtements et sol et on se lave les mains après (SR-ART, SR-SMALL).",
+    "Bruits faits doucement, jamais près des oreilles ; pas d'objet en verre ou en métal tapé fort (SR-SOUND).",
+    "Le français d'abord ; un geste, un bruit ou un mot anglais sont accueillis (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, yeux frottés, refus répétés, agitation, pleurs. Raccourcissez l'activité en cours, passez à la pause mouvement ou chantez la comptine, puis terminez par le rituel de fin. On laisse tomber d'abord le jeu « Où est le bruit ? » ; on garde le dessin et l'histoire si l'enfant les veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Le dessin n'est jugé ni sur la ressemblance ni sur la propreté. Avant quatre ans, on écoute des bruits, pas les sons des lettres. Les bruits de la maison remplacent ceux de l'école (SR-IND)."
+}

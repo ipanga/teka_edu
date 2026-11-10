@@ -4,6 +4,10 @@ Date: 2026-11-06. Author: Claude Code CLI (task native02) under Codex Root super
 
 ## Verdict: **NOT READY — genuine September authoring BLOCKED**
 
+> **Current status (2026-11-09; this report's verdict and evidence stay unchanged as dated history).** Stage 4.0 is now
+> **GO for LOCAL September 2026 draft authoring only**, and the owner accepted the A2 implementation within the verified
+> local scope. See the [Stage 4.0 final verification report](TEKA_EDU_STAGE4_0_FINAL_VERIFICATION_REPORT.md).
+
 > **Supersession note (2026-11-08; narrowly scoped, this report's 2026-11-06 verdict and evidence are kept unchanged as
 > history).** Item 4.0.2's "awaits owner review" and the §"What the owner reviews now" are superseded.
 >

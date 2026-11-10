@@ -1,0 +1,253 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-PS-2026-09-16",
+  "academicYear": "2026-2027",
+  "level": "PS",
+  "date": "2026-09-16",
+  "contentOrigin": "canonical",
+  "title": "Frotte, frotte, les mains !",
+  "goals": [
+    {
+      "fr": "Se laver les mains avec l'aide de l'adulte, quand l'adulte l'y invite, en chantant une petite chanson.",
+      "enParentNote": "You help and wash together. Doing it alone comes after age four."
+    },
+    {
+      "fr": "Oser demander de l'aide : « J'ai besoin d'aide », « La serviette ! », avec un mot, un geste ou dans sa langue."
+    },
+    {
+      "fr": "Revoir en rangeant : les boules d'un côté, les boîtes de l'autre."
+    }
+  ],
+  "childSentence": "Je me lave les mains. J'ai besoin d'aide !",
+  "competencyLinks": {
+    "focus": ["TK-PS-VIV-COR-03"],
+    "review": ["TK-PS-LNG-DIS-01", "TK-PS-MTH-FRM-01"],
+    "observe": [],
+    "readinessChecks": []
+  },
+  "entryCheck": "L'enfant participe-t-il déjà au lavage des mains quand on l'aide ? C'est parti. S'il n'aime pas l'eau, il regarde d'abord vos mains, puis tend un doigt sous le filet d'eau propre que vous versez.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-PS-VIV-COR-03",
+      "indicators": [
+        "Se lave les mains avec l'aide de l'adulte quand on l'invite.",
+        "Demande de l'aide pour un besoin, d'abord dans n'importe quelle langue, puis en français."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Eau propre qui coule : le robinet avec l'adulte, ou une cruche d'eau versée par l'adulte au-dessus d'une bassine vide",
+      "qty": "1 + 1",
+      "safety": "Eau à température ordinaire, jamais chaude ; l'adulte verse et reste à côté ; la bassine est vidée et le sol essuyé tout de suite après (SR-WATER)."
+    },
+    {
+      "item": "Un savon et une serviette propre et sèche",
+      "qty": "1 + 1",
+      "safety": "Le savon ne va pas dans la bouche ni dans les yeux ; pas de produit ménager (SR-CHEM)."
+    },
+    {
+      "item": "Un mouchoir en papier et une petite poubelle",
+      "qty": "2 mouchoirs + 1",
+      "safety": "Mouchoir jeté tout de suite après usage."
+    },
+    {
+      "item": "Une poupée en plastique ou un jouet lavable, pour la toilette de jeu",
+      "qty": "1",
+      "safety": "Jouet grand, sans petite pièce (SR-SMALL)."
+    },
+    {
+      "item": "Pour ranger : une balle souple et une chaussette roulée (les boules), deux boîtes en carton dont une à couvercle",
+      "qty": "2 boules + 2 boîtes",
+      "safety": "Gros objets, boîtes sans agrafe (SR-SMALL)."
+    },
+    {
+      "item": "Deux paniers légers (trois, avec un rouleau de carton, pour la variante plus difficile)",
+      "qty": "2 (ou 3 + 1 rouleau)",
+      "safety": "Paniers légers, posés au sol tout près de l'enfant."
+    },
+    {
+      "item": "Nounours : une peluche ou une poupée de la maison",
+      "qty": "1",
+      "safety": "Grande peluche sans petite pièce qui se détache (SR-SMALL)."
+    }
+  ],
+  "preparation": {
+    "minutes": 5,
+    "steps": [
+      "Lisez le guide une fois et chantez la chanson des mains à voix haute.",
+      "Déroulé, à adapter : rituel d'ouverture 2 min → « Frotte, frotte » 4 min → jeu libre 10 min → pause mouvement 5 min → « On range les boules et les boîtes » 3 min → « La toilette de la poupée » 12 min → boisson et repos 5 min → histoire 3 min → rituel de fin 1 min.",
+      "Près du lavabo, ou par terre sur une serviette : une bassine VIDE pour recevoir l'eau, et une cruche d'eau propre à température ordinaire, gardée par vous. Gardez le savon et la serviette propre à portée de main.",
+      "Mettez les boules et les boîtes en vrac près des deux paniers, tout près de l'enfant. Mettez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour et comptine du mois", "kind": "ritual", "minutes": 2, "adultGuided": true },
+    { "name": "Jeu libre, au choix de l'enfant (après « Frotte, frotte »)", "kind": "free_play", "minutes": 10, "adultGuided": false },
+    { "name": "Pause mouvement : secouer les mains, taper des pieds", "kind": "movement", "minutes": 5, "adultGuided": false },
+    { "name": "Pause boisson et repos (avant l'histoire)", "kind": "rest", "minutes": 5, "adultGuided": false },
+    { "name": "Rituel de fin : c'est fini", "kind": "ritual", "minutes": 1, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "micro_block",
+      "title": "Frotte, frotte les mains",
+      "minutes": 4,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (2 min) : « Bonjour ! On commence. » Chantez la comptine du mois : « Bonjour la porte, bonjour la table, / bonjour la chaise, c'est agréable ! / Bonjour Nounours, bonjour à toi, / on joue ensemble, un, deux, trois ! »",
+        "Invitez : « On se lave les mains ? » Montrez sur vos mains, dans l'ordre : mouiller avec un peu d'eau propre (robinet, puis on le ferme ; ou cruche versée au-dessus de la bassine vide, puis posée) ; savon ; frotter partout (paumes, dos, entre les doigts) environ vingt secondes ; rincer à l'eau propre (une main après l'autre avec la cruche) ; sécher.",
+        "La chanson (texte original Teka) : pendant le frottage, chantez trois fois les deux premières lignes ; au rinçage seulement, la fin. « Frotte, frotte, les deux mains, / le savon fait des câlins ; / rince, rince, plouf, plouf, plouf, / et les mains sont toutes douces ! »",
+        "Puis l'enfant, avec vous : vous versez un peu d'eau propre pour mouiller ses mains, puis vous posez la cruche ; il frotte ses mains savonneuses pendant les deux premières lignes, trois fois ; vous l'aidez doucement s'il vous tend les mains, sans frotter de force. Puis vous versez l'eau propre pour rincer (jamais l'eau déjà utilisée).",
+        "Gardez la serviette propre sur vos genoux et attendez un instant : s'il la demande par un mot, un geste ou dans sa langue, donnez-la tout de suite : « J'ai besoin de la serviette ! » Sinon, donnez-la avec la phrase. Tout de suite après, videz la bassine et essuyez le sol, puis jeu libre (10 min)."
+      ],
+      "expectedChildAction": "L'enfant se lave les mains avec l'aide de l'adulte en chantant, puis demande ou tend la main pour la serviette.",
+      "dialogue": [
+        {
+          "parentFr": "On se lave les mains ? Frotte, frotte…",
+          "expectedChild": "Il frotte ses mains savonneuses, ou regarde d'abord.",
+          "recastFr": "S'il frotte : « Tu te laves les mains. Frotte, frotte ! » S'il regarde : « Regarde mes mains : frotte, frotte. Tu veux essayer ? »"
+        },
+        {
+          "parentFr": "(Vous gardez la serviette et attendez un instant.)",
+          "expectedChild": "Il tend la main, dit « serviette », « towel » ou « aide ».",
+          "recastFr": "La serviette, s'il te plaît ! Voilà. Tu as demandé : bravo."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-VIV-COR-03" },
+        { "tagKind": "review", "competencyId": "TK-PS-LNG-DIS-01" }
+      ]
+    },
+    {
+      "index": 2,
+      "kind": "micro_block",
+      "title": "On range les boules et les boîtes",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement : « Nounours range avant sa toilette. Les boules ici, les boîtes là. » Mettez vous-même la première boule et la première boîte dans leur panier.",
+        "L'enfant range les autres objets. S'il hésite, montrez le modèle : « Pareil que ça ? » On ne demande pas le nom des formes.",
+        "Si quelque chose est difficile (le couvercle de la boîte, par exemple), attendez un instant qu'il demande : « Aide ! » ou un geste, et aidez tout de suite. On ne rend rien exprès lourd ni loin. Puis Nounours dit : « Merci ! »"
+      ],
+      "expectedChildAction": "L'enfant range les boules d'un côté et les boîtes de l'autre, en regardant le modèle, et peut demander de l'aide.",
+      "dialogue": [
+        {
+          "parentFr": "Cette balle, elle va où ?",
+          "expectedChild": "Il la met avec les boules, ou montre un panier.",
+          "recastFr": "Montrez le modèle : « Avec les boules ! C'est rond, comme une boule. »"
+        },
+        {
+          "parentFr": "Le couvercle est dur ?",
+          "expectedChild": "Il dit « aide », « help », ou vous tend la boîte.",
+          "recastFr": "Tu as besoin d'aide ? Je t'aide !"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-PS-MTH-FRM-01" },
+        { "tagKind": "review", "competencyId": "TK-PS-LNG-DIS-01" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "play",
+      "title": "La toilette de la poupée",
+      "minutes": 12,
+      "optional": false,
+      "adultGuided": false,
+      "steps": [
+        "Juste après le rangement : laissez l'enfant jouer librement avec la poupée en plastique, Nounours, un mouchoir et la serviette sèche : laver pour de faux, sécher, moucher, coucher, ou autre chose. C'est lui qui décide.",
+        "Ce jeu se fait sans eau : la bassine est déjà vidée et rangée. Restez près de lui, sans consigne et sans série de questions.",
+        "De temps en temps seulement, une phrase courte : « Elle se lave les mains. » « Nounours se mouche ! » S'il vous demande de l'aide, aidez avec plaisir.",
+        "Ensuite, rangez la poupée et la serviette et passez à la pause boisson et repos (5 min)."
+      ],
+      "expectedChildAction": "L'enfant joue à sa façon à la toilette des jouets ; il peut dire « lave », « mouche » ou demander de l'aide.",
+      "dialogue": [
+        {
+          "parentFr": "(S'il essuie la poupée) Tu sèches la poupée.",
+          "expectedChild": "Il continue, ou dit « sèche ».",
+          "recastFr": "Elle est toute sèche !"
+        },
+        {
+          "parentFr": "(S'il approche le mouchoir de Nounours) Nounours se mouche !",
+          "expectedChild": "Il fait « pfff », ou rit.",
+          "recastFr": "Pfff ! Nounours se mouche."
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-VIV-COR-03" }]
+    },
+    {
+      "index": 4,
+      "kind": "story",
+      "title": "Histoire : Nounours a le nez qui coule",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause boisson et repos, asseyez-vous avec l'enfant, Nounours et un mouchoir. Racontez lentement (histoire originale Teka) avec les gestes.",
+        "« Atchoum ! Nounours a le nez qui coule. Il dit : “J'ai besoin d'aide !” Un adulte lui donne un mouchoir. Nounours souffle par le nez : pfff ! Il jette le mouchoir à la poubelle. Après, il se lave les mains en chantant : “Frotte, frotte, les deux mains…” »",
+        "Racontez une deuxième fois : arrêtez-vous avant « J'ai besoin d'aide ! » et pendant la chanson. Si l'enfant le veut, il peut essayer de se moucher dans un mouchoir avec votre aide ; sinon, Nounours le fait.",
+        "Rituel de fin (1 min) : « C'est fini. Bravo ! Qu'est-ce que Nounours a dit ? » Acceptez « aide » ou un geste, puis au revoir Nounours."
+      ],
+      "expectedChildAction": "L'enfant écoute, fait le geste de se moucher avec Nounours, et peut dire « aide » ou chanter un morceau de la chanson.",
+      "dialogue": [
+        {
+          "parentFr": "Nounours a le nez qui coule. Il dit… ?",
+          "expectedChild": "Il dit « aide », « help » ou tend un mouchoir.",
+          "recastFr": "« J'ai besoin d'aide ! » Voilà un mouchoir."
+        },
+        {
+          "parentFr": "Et après, il se lave… ?",
+          "expectedChild": "Il frotte ses mains ou dit « mains ».",
+          "recastFr": "Les mains ! Frotte, frotte, les deux mains."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-VIV-COR-03" },
+        { "tagKind": "review", "competencyId": "TK-PS-LNG-DIS-01" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: se laver les mains = to wash one's hands, frotter = to rub (first two lines sung three times, about 20 seconds), rincer = to rinse with fresh water, la serviette = the towel, J'ai besoin d'aide = I need help, se moucher = to blow one's nose. Wash together; never scrub by force. A gesture or an English word is a real request: answer at once."
+  },
+  "practice": "Pendant la semaine, avant chaque repas, invitez : « On se lave les mains ? » et chantez « Frotte, frotte ». Laissez-lui le temps de demander « la serviette » ou « aide », sans insister.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-PS-LNG-DIS-01",
+      "minutes": 2,
+      "how": "Dans « Frotte, frotte » puis au rangement : l'adulte attend un instant avec la serviette ou devant un couvercle difficile ; l'enfant demande par un mot, un geste ou dans sa langue, et l'adulte répond tout de suite."
+    },
+    {
+      "competencyId": "TK-PS-MTH-FRM-01",
+      "minutes": 2,
+      "how": "Dans « On range les boules et les boîtes » : l'enfant range deux boules et deux boîtes dans deux paniers, en regardant le premier objet posé par l'adulte. Il n'a pas à nommer les formes."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-PS-VIV-COR-03",
+      "watchFor": "Pendant « Frotte, frotte » : se lave-t-il les mains avec votre aide quand vous l'invitez, et demande-t-il de l'aide (mot, geste, autre langue, français) ? Notez à part l'aide donnée et la langue. Faire seul n'est pas attendu.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "L'enfant regarde d'abord vos mains, puis tend les doigts sous l'eau propre que vous versez ; l'adulte fait tout le reste en chantant. Pour le rangement, une boule et une boîte.",
+    "harder": "Il fait lui-même chaque geste dans l'ordre (mouiller, savon, frotter, rincer, sécher), l'adulte qui verse l'eau et reste à côté ; il dit « J'ai besoin d'aide » en français ; trois paniers, avec le rouleau de carton."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : bassine ou lavabo, savon, serviette, mouchoirs, jouets et objets de la maison suffisent.",
+  "safety": [
+    "Eau : de l'eau propre qui coule (robinet, ou cruche versée par l'adulte) au-dessus d'une bassine vide ; jamais d'eau qui reste dans une bassine pendant les autres jeux ; la bassine est vidée et le sol essuyé tout de suite après le lavage (SR-WATER).",
+    "Eau à température ordinaire, jamais chaude ; savon ordinaire seulement, ni gel ni produit ménager (SR-CHEM).",
+    "Au lavabo : pas de tabouret instable ni de chaise pour monter ; si le lavabo est trop haut, on utilise la bassine au sol (SR-HEIGHT).",
+    "Le français d'abord ; tout besoin dit en anglais ou par geste est entendu et servi tout de suite (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, yeux frottés, refus répétés, agitation, pleurs, peur de l'eau. Raccourcissez, essuyez les mains, chantez la chanson sans eau, puis terminez par le rituel de fin. On laisse tomber d'abord le rangement ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Se laver les mains seul est un objectif d'après quatre ans : ici, l'adulte aide toujours. À l'école, l'enfant parle aussi aux autres enfants ; ici, l'adulte et Nounours les remplacent (SR-COLL, SR-IND)."
+}

@@ -1,0 +1,237 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-PS-2026-09-18",
+  "academicYear": "2026-2027",
+  "level": "PS",
+  "date": "2026-09-18",
+  "contentOrigin": "canonical",
+  "title": "Attends ton tour, c'est à toi !",
+  "goals": [
+    {
+      "fr": "Attendre un tout petit moment son tour dans un jeu, avec une chanson et un objet qui montre à qui c'est le tour.",
+      "enParentNote": "Very short waits only. If waiting is hard today, shorten it: never a punishment."
+    },
+    {
+      "fr": "Revoir en jouant : « avant, après » au goûter de Nounours, et reconnaître un bruit de la maison."
+    }
+  ],
+  "childSentence": "J'attends… c'est à moi !",
+  "competencyLinks": {
+    "focus": ["TK-PS-TSP-DUR-01"],
+    "review": ["TK-PS-TSP-TRP-01", "TK-PS-LNG-PHE-01"],
+    "observe": [],
+    "readinessChecks": []
+  },
+  "entryCheck": "L'enfant supporte-t-il déjà une très courte attente quand vous l'aidez (une chanson, votre main tendue) ? C'est parti. Sinon, commencez par des tours très rapides : Nounours, puis tout de suite lui.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-PS-TSP-DUR-01",
+      "indicators": [
+        "Attend un petit tour quand il voit le bâton passer à quelqu'un d'autre.",
+        "Attend que Nounours et l'adulte soient servis au goûter pour de faux, avec la chanson."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Un « bâton du tour » : une grande cuillère en bois ou un rouleau de carton vide",
+      "qty": "1",
+      "safety": "Grand objet sans pointe (SR-SMALL)."
+    },
+    {
+      "item": "Pour les bruits : un bol en plastique, une cuillère en bois, une feuille de papier à froisser",
+      "qty": "1 + 1 + 1",
+      "safety": "On tape doucement, jamais près des oreilles (SR-SOUND)."
+    },
+    {
+      "item": "Pour le goûter pour de faux : trois assiettes en plastique et des chaussettes roulées qui jouent les gâteaux",
+      "qty": "3 assiettes + 3 boules",
+      "safety": "Rien à manger pendant le jeu ; grands objets (SR-SMALL, SR-FOOD)."
+    },
+    {
+      "item": "Nounours : une peluche ou une poupée de la maison",
+      "qty": "1",
+      "safety": "Grande peluche sans petite pièce qui se détache (SR-SMALL)."
+    },
+    {
+      "item": "Un coussin",
+      "qty": "1",
+      "safety": "Posé au sol."
+    }
+  ],
+  "preparation": {
+    "minutes": 5,
+    "steps": [
+      "Lisez le guide une fois et chantez la chanson de l'attente à voix haute.",
+      "Déroulé, à adapter : rituel d'ouverture 2 min → « Le bâton du tour » 4 min → jeu libre 10 min → pause mouvement 5 min → « Le goûter de Nounours » 3 min → « La dînette de Nounours » 12 min → boisson et repos 5 min → histoire 3 min → rituel de fin 1 min.",
+      "Asseyez-vous par terre en rond : vous, l'enfant et Nounours. Posez le bol, la cuillère et le papier derrière le coussin. Préparez les trois assiettes et les trois chaussettes roulées.",
+      "Mettez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour et comptine du mois", "kind": "ritual", "minutes": 2, "adultGuided": true },
+    { "name": "Jeu libre, au choix de l'enfant (après « Le bâton du tour »)", "kind": "free_play", "minutes": 10, "adultGuided": false },
+    { "name": "Pause mouvement : danser, puis attendre comme une statue", "kind": "movement", "minutes": 5, "adultGuided": false },
+    { "name": "Pause boisson et repos (avant l'histoire)", "kind": "rest", "minutes": 5, "adultGuided": false },
+    { "name": "Rituel de fin : c'est fini", "kind": "ritual", "minutes": 1, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "micro_block",
+      "title": "Le bâton du tour",
+      "minutes": 4,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (2 min) : « Bonjour ! On commence. » Chantez la comptine du mois : « Bonjour la porte, bonjour la table, / bonjour la chaise, c'est agréable ! / Bonjour Nounours, bonjour à toi, / on joue ensemble, un, deux, trois ! »",
+        "Montrez le bâton du tour : « Celui qui a le bâton fait un bruit derrière le coussin. Les autres attendent et écoutent. » Commencez : vous tapez doucement la cuillère sur le bol, caché. « Qu'est-ce que c'est ? »",
+        "Passez le bâton à Nounours (vous le faites jouer : il froisse le papier), puis à l'enfant. Pendant qu'il attend, chantez doucement (texte original Teka) : « J'attends, j'attends, / je regarde, j'écoute ; / j'attends, j'attends… / c'est à toi, c'est ton tour ! »",
+        "Les tours sont très courts. S'il prend le bâton trop tôt, rendez-le gentiment avec la chanson ; s'il n'y arrive pas aujourd'hui, donnez-lui le tour plus vite. Ensuite, jeu libre (10 min)."
+      ],
+      "expectedChildAction": "L'enfant attend un tout petit moment pendant le tour de l'adulte ou de Nounours, écoute le bruit, puis prend le bâton à son tour.",
+      "dialogue": [
+        {
+          "parentFr": "C'est le tour de Nounours. On attend… Qu'est-ce que tu entends ?",
+          "expectedChild": "Il attend, ou dit « papier » ou montre.",
+          "recastFr": "Le papier ! (S'il a attendu : « Tu as attendu. ») C'est ton tour !"
+        },
+        {
+          "parentFr": "Attends ton tour : j'attends, j'attends…",
+          "expectedChild": "Il chante, attend un instant, ou tend la main.",
+          "recastFr": "… c'est à toi ! Voilà le bâton."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-TSP-DUR-01" },
+        { "tagKind": "review", "competencyId": "TK-PS-LNG-PHE-01" }
+      ]
+    },
+    {
+      "index": 2,
+      "kind": "micro_block",
+      "title": "Le goûter de Nounours : on sert tout le monde",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement, posez les trois assiettes : une pour Nounours, une pour vous, une pour l'enfant. « Avant de manger, on sert tout le monde. Après, on mange. »",
+        "Servez un « gâteau » (une chaussette roulée) à Nounours, puis à vous, en chantant « J'attends, j'attends… ». Puis « C'est à toi ! » : l'enfant reçoit son gâteau. On attend que tout le monde soit servi, puis tous ensemble : « Miam ! »",
+        "Recommencez une fois avec l'enfant qui sert : d'abord Nounours, puis vous, puis lui. Rien n'est mangé : c'est pour de faux."
+      ],
+      "expectedChildAction": "L'enfant attend pendant qu'on sert Nounours et l'adulte, puis fait semblant de manger avec tout le monde ; il peut dire « avant » ou « après ».",
+      "dialogue": [
+        {
+          "parentFr": "Avant de manger, on sert… ?",
+          "expectedChild": "Il montre Nounours ou dit « Nounours ».",
+          "recastFr": "On sert Nounours, puis moi, puis toi. Après, on mange !"
+        },
+        {
+          "parentFr": "Tout le monde est servi ?",
+          "expectedChild": "Il regarde les trois assiettes ou dit « oui ».",
+          "recastFr": "Oui ! Maintenant, on mange tous ensemble. Miam !"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-TSP-DUR-01" },
+        { "tagKind": "review", "competencyId": "TK-PS-TSP-TRP-01" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "play",
+      "title": "La dînette de Nounours",
+      "minutes": 12,
+      "optional": false,
+      "adultGuided": false,
+      "steps": [
+        "Juste après le goûter : laissez l'enfant jouer librement avec les assiettes, les « gâteaux », Nounours, le bâton et les objets à bruits : servir, faire du bruit, faire attendre Nounours, ou autre chose. C'est lui qui décide.",
+        "Restez à côté, sans consigne et sans série de questions. De temps en temps seulement, une phrase courte : « Nounours attend son tour. » S'il fait du bruit, nommez-le une fois : « Tap, tap, la cuillère ! »",
+        "S'il vous donne le bâton, jouez votre tour à sa façon et rendez-le vite.",
+        "Ensuite, rangez et passez à la pause boisson et repos (5 min) : chacun boit quand il en a envie, sans attendre son tour."
+      ],
+      "expectedChildAction": "L'enfant joue à sa façon à servir ou à faire des bruits ; il peut faire attendre Nounours ou passer le bâton.",
+      "dialogue": [
+        {
+          "parentFr": "(S'il fait attendre Nounours) Nounours attend. C'est bientôt son tour ?",
+          "expectedChild": "Il donne une assiette à Nounours, ou continue.",
+          "recastFr": "C'est à toi, Nounours !"
+        },
+        {
+          "parentFr": "(S'il tape sur le bol) Tap, tap !",
+          "expectedChild": "Il recommence, ou dit « bol ».",
+          "recastFr": "C'est la cuillère sur le bol."
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-TSP-DUR-01" }]
+    },
+    {
+      "index": 4,
+      "kind": "story",
+      "title": "Histoire : Lili attend son tour",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause boisson et repos, asseyez-vous sur le coussin avec l'enfant et Nounours. Racontez lentement (histoire originale Teka) ; Lili la tortue est votre main qui avance doucement, et la balle est mimée avec l'autre main.",
+        "« Nounours et Lili la tortue veulent la même balle. Nounours la prend vite. Lili dit : “Moi aussi !” Nounours dit : “Attends ton tour, Lili.” Lili attend. Elle chante : “J'attends, j'attends…” Nounours fait rouler la balle vers elle (faites le geste) : “C'est à toi, Lili !” Lili est contente. »",
+        "Racontez une deuxième fois : chantez ensemble « J'attends, j'attends… » et arrêtez-vous avant « C'est à toi ! » pour que l'enfant le dise s'il veut.",
+        "Rituel de fin (1 min) : « C'est fini. Bravo ! Qui a attendu ? » Acceptez « Lili » ou un geste, puis au revoir Nounours."
+      ],
+      "expectedChildAction": "L'enfant écoute, chante la chanson de l'attente avec l'adulte et peut dire « C'est à toi ! ».",
+      "dialogue": [
+        {
+          "parentFr": "Lili attend. Qu'est-ce qu'elle chante ?",
+          "expectedChild": "Il chante « j'attends » ou fait le geste d'attendre.",
+          "recastFr": "« J'attends, j'attends… »"
+        },
+        {
+          "parentFr": "Et Nounours lui dit… ?",
+          "expectedChild": "Il dit « à toi » ou fait le geste de faire rouler la balle.",
+          "recastFr": "« C'est à toi, Lili ! »"
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-TSP-DUR-01" }]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: attendre = to wait (false friend: not « to attend »), Attends ton tour = wait for your turn, C'est à toi = it's your turn, servir = to serve, avant / après = before / after. Waits last a few seconds; no timer, no race, no punishment. If waiting is hard, shorten it. Revisits: before / after at snack time, and a household sound."
+  },
+  "practice": "Pendant la semaine, jouez au bâton du tour avec Nounours en chantant « J'attends, j'attends… ». Au vrai goûter, seulement si l'enfant en a envie : un tout petit tour pour Nounours, puis tout de suite lui. On ne fait jamais attendre à manger ou à boire un enfant qui a faim ou soif.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-PS-TSP-TRP-01",
+      "minutes": 2,
+      "how": "Dans « Le goûter de Nounours » : « Avant de manger, on sert tout le monde ; après, on mange. » L'enfant montre qui on sert d'abord et fait semblant de manger après."
+    },
+    {
+      "competencyId": "TK-PS-LNG-PHE-01",
+      "minutes": 2,
+      "how": "Dans « Le bâton du tour » : celui qui a le bâton fait un bruit caché derrière le coussin (cuillère sur le bol, papier froissé) ; l'enfant reconnaît le bruit et montre l'objet."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-PS-TSP-DUR-01",
+      "watchFor": "Dans « Le bâton du tour » ou le goûter : attend-il un petit tour en voyant le bâton ou les assiettes passer à quelqu'un d'autre ? Notez seulement ce que vous voyez et l'aide donnée (chanson, main tendue). Pas de chronomètre ; « pas encore » est normal.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Deux joueurs seulement (l'enfant et Nounours) et des tours très rapides ; la chanson commence dès que l'enfant attend ; on sert l'enfant juste après Nounours.",
+    "harder": "Trois joueurs, un tour un peu plus long ; l'enfant passe lui-même le bâton et dit « C'est à toi ! » ; au goûter, il sert tout le monde avant lui."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : une grande cuillère pour le bâton du tour, des objets à bruits, des assiettes et des chaussettes roulées suffisent.",
+  "safety": [
+    "Grands objets seulement ; rien à manger pendant le jeu ; au vrai goûter, pas d'aliment rond et dur pour la PS, et jamais de nourriture ni d'eau retardée pour exercer l'attente (SR-SMALL, SR-FOOD).",
+    "Bruits faits doucement, jamais près des oreilles (SR-SOUND).",
+    "Attendre reste gentil : jamais de punition, de chronomètre ni de course ; on raccourcit si c'est trop dur.",
+    "Pause mouvement sur un sol dégagé, sans coin pointu, l'adulte présent (SR-MOVE).",
+    "Le français d'abord ; un geste ou un mot anglais sont accueillis (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, yeux frottés, refus répétés, agitation, pleurs, colère à l'attente. Raccourcissez l'attente ou arrêtez le jeu, chantez la chanson doucement, puis terminez par le rituel de fin. On laisse tomber d'abord le deuxième service ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "La capacité d'attendre varie beaucoup selon les jours ; elle n'est ni notée ni punie. À l'école, on attend que tous les camarades soient servis ; ici, Nounours et la famille les remplacent (SR-IND)."
+}

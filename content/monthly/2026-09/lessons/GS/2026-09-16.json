@@ -1,0 +1,240 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-GS-2026-09-16",
+  "academicYear": "2026-2027",
+  "level": "GS",
+  "date": "2026-09-16",
+  "contentOrigin": "canonical",
+  "title": "De l'épaule aux doigts : les piquants de Pilou",
+  "goals": [
+    {
+      "fr": "Tenir le crayon avec la pince des doigts et faire travailler l'épaule, le coude, le poignet et les doigts, du grand mouvement au petit.",
+      "enParentNote": "Guide gently, never force the fingers into place; a left-handed child keeps the left hand."
+    },
+    {
+      "fr": "Nommer en français les quatre articulations qui guident le crayon : l'épaule, le coude, le poignet, les doigts.",
+      "enParentNote": "Body words help your child notice which part is moving."
+    }
+  ],
+  "childSentence": "Je tiens mon crayon comme une pince ! Un piquant de plus pour Pilou : ça fait huit.",
+  "competencyLinks": {
+    "focus": ["TK-GS-LNG-GES-01"],
+    "review": ["TK-GS-LNG-SYN-01", "TK-GS-MTH-QTY-02", "TK-GSB-PHY-DEP-02"],
+    "observe": [],
+    "readinessChecks": [
+      {
+        "competencyId": "TK-GSB-PHY-DEP-02",
+        "ifNotYetSeen": "Aujourd'hui, dans « La course tout droit », gardez une très courte ligne droite à l'intérieur, entre deux coussins, ou faites des pas rapides sur place ; l'adulte attend au bout. Le travail du 17 septembre (courir plus longtemps) partira de là ; ce n'est jamais une course contre l'enfant."
+      }
+    ]
+  },
+  "entryCheck": "Les jeux des 2 et 15 septembre (grandes boucles, tenue du crayon) aident ; s'ils n'ont pas eu lieu, ce n'est pas un retard : commencez par les grands mouvements au mur. La tenue du crayon n'est jamais corrigée de force, et la main choisie par l'enfant est respectée.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-GS-LNG-GES-01",
+      "indicators": [
+        "Tient le crayon court avec la pince des doigts une bonne partie du temps.",
+        "Suit une route tracée avec un mouvement souple du poignet.",
+        "Nomme en français une ou deux articulations (l'épaule, le coude, le poignet, les doigts)."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Une grande feuille fixée au mur : papier d'emballage ou carton ouvert",
+      "qty": "1",
+      "safety": "Fixée par l'adulte avec du ruban adhésif de peintre."
+    },
+    {
+      "item": "Des crayons courts, ou des craies grasses cassées en deux, et des feuilles",
+      "qty": "3 ou 4 crayons",
+      "safety": "Lavables, non toxiques ; comptés et rangés à la fin, hors de portée d'un enfant plus jeune (SR-ART, SR-SMALL)."
+    },
+    {
+      "item": "Pilou en carton : une forme simple de hérisson, sans piquants, découpée par l'adulte dans un carton",
+      "qty": "1",
+      "safety": "C'est l'adulte qui découpe, avant la séance (SR-TOOLS)."
+    },
+    {
+      "item": "Dix pinces à linge : les piquants de Pilou",
+      "qty": "10",
+      "safety": "Sous surveillance, hors de portée d'un enfant plus jeune, comptées et rangées à la fin (SR-SMALL)."
+    },
+    {
+      "item": "Deux coussins pour marquer le départ et l'arrivée de la course",
+      "qty": "2",
+      "safety": "Posés au sol, dans un couloir ou un espace dégagé."
+    },
+    {
+      "item": "Deux peluches qui « courent » avec l'enfant",
+      "qty": "2",
+      "safety": "Sans petite pièce qui se détache."
+    }
+  ],
+  "preparation": {
+    "minutes": 9,
+    "steps": [
+      "Lisez le guide une fois, avec la comptine et l'histoire à voix haute.",
+      "Déroulé : rituel 3 min → « De l'épaule aux doigts » 10 min → pause mouvement 4 min → « La course tout droit » 9 min → eau et rangement 4 min → « Les piquants de Pilou » 9 min → histoire et rituel de fin 6 min. On peut raccourcir à tout moment.",
+      "Fixez la grande feuille au mur. Sur une petite feuille, tracez une « route » en vagues, de gauche à droite. Découpez dans un carton une forme simple de hérisson, sans piquants.",
+      "Placez deux coussins à quelques pas l'un de l'autre, en ligne droite, dans un espace dégagé. Mettez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour, la date et la comptine des doigts", "kind": "ritual", "minutes": 3, "adultGuided": true },
+    { "name": "Pause mouvement entre le crayon et la course : secouer les mains", "kind": "movement", "minutes": 4, "adultGuided": false },
+    { "name": "Eau et rangement entre la course et les piquants", "kind": "transition", "minutes": 4, "adultGuided": false },
+    { "name": "Histoire et rituel de fin", "kind": "ritual", "minutes": 6, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "block",
+      "title": "De l'épaule aux doigts",
+      "minutes": 10,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (3 min) : « Bonjour ! Aujourd'hui, nous sommes… » (la date du jour où vous jouez). « D'abord le crayon, ensuite la course, après les piquants de Pilou. » Comptine originale Teka, avec les gestes : « Mon épaule fait la roue, / mon coude dit coucou, / mon poignet tourne, tourne, / et mes doigts pincent tout doux ! »",
+        "Au mur : de grandes boucles avec tout le bras. « C'est l'épaule qui travaille. » Puis des boucles plus petites, le bras plié : « Maintenant, c'est le coude. »",
+        "À table : la route en vagues. L'enfant la suit avec un crayon court, sans lever le crayon si possible. « Ton poignet glisse, tes doigts guident. »",
+        "La pince : montrez votre main : « Je tiens le crayon avec mon pouce et mon index, comme une pince ; le majeur est dessous. » Proposez le crayon court, qui aide à pincer. Ne placez jamais ses doigts de force ; s'il tient autrement, laissez-le faire et montrez encore.",
+        "Gaucher ou droitier, la main qu'il choisit est la bonne. Dites ce que vous voyez : « Tes doigts pincent le crayon. »",
+        "Ensuite, pause mouvement (4 min) : secouer les mains, tourner les poignets, faire la roue avec les épaules."
+      ],
+      "expectedChildAction": "L'enfant fait de grandes puis de petites boucles, suit une route avec le poignet et essaie de tenir un crayon court avec la pince des doigts.",
+      "dialogue": [
+        {
+          "parentFr": "Qu'est-ce qui travaille, quand tu fais la grande boucle ?",
+          "expectedChild": "« Le bras », « shoulder », ou il montre son épaule.",
+          "recastFr": "L'épaule ! Et pour les petites boucles, le coude."
+        },
+        {
+          "parentFr": "Tu peux tenir le crayon comme une pince ?",
+          "expectedChild": "Il essaie, ou garde le crayon dans le poing.",
+          "recastFr": "Regarde ma pince : le pouce et l'index. Tu essaies avec ce petit crayon ?"
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-GS-LNG-GES-01" }]
+    },
+    {
+      "index": 2,
+      "kind": "block",
+      "title": "La course tout droit",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement, repère de départ : « Tu cours vite, tout droit, jusqu'au coussin ? » L'enfant court sur la courte ligne droite ; vous attendez au bout. Trois ou quatre courses, avec un repos entre chacune. (Pas encore vu : voir le repère.)",
+        "Les deux peluches courent avec lui : parlez-leur à toutes les deux : « Vous êtes prêtes ? Vous partez quand je dis : Partez ! » Puis vous courez avec l'enfant : « Nous courons ensemble ! »",
+        "L'enfant donne le départ aux peluches : « Vous êtes prêtes ? » Quand vous arrivez tous les deux, il peut dire : « Nous sommes arrivés ! »",
+        "Pas de chronomètre, pas de gagnant contre l'enfant. S'il est essoufflé, on marche.",
+        "Ensuite, eau et rangement (4 min) : on boit de l'eau et on se repose."
+      ],
+      "expectedChildAction": "L'enfant court vite en ligne droite sur une courte distance, puis emploie « vous » pour les deux peluches et « nous » pour l'adulte et lui.",
+      "dialogue": [
+        {
+          "parentFr": "Vous êtes prêtes ? Partez !",
+          "expectedChild": "Il part en courant avec les peluches.",
+          "recastFr": "Vous courez vite, tout droit !"
+        },
+        {
+          "parentFr": "À toi de donner le départ aux peluches.",
+          "expectedChild": "« Vous êtes prêtes ? Partez ! » ou seulement « Partez ! »",
+          "recastFr": "« Vous êtes prêtes ? » Tu parles aux deux peluches."
+        },
+        {
+          "parentFr": "Qui est arrivé ?",
+          "expectedChild": "« Nous ! »",
+          "recastFr": "Nous sommes arrivés ensemble, toi et moi."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-GSB-PHY-DEP-02" },
+        { "tagKind": "review", "competencyId": "TK-GS-LNG-SYN-01" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "block",
+      "title": "Les piquants de Pilou",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après l'eau et le rangement, posez le hérisson en carton. « Pilou a perdu ses piquants ! On les accroche avec les pinces à linge. » L'enfant ouvre chaque pince avec la pince de ses doigts et l'accroche au bord du carton.",
+        "Un de plus, un de moins (2 min) : quand il y a sept piquants, cachez Pilou derrière votre dos et ajoutez une pince : « Un piquant de plus. Combien maintenant ? » Puis enlevez-en un : « Et un de moins ? » On vérifie en comptant.",
+        "Pour finir, l'enfant dessine des piquants à un hérisson sur une feuille, avec le crayon court tenu en pince : de petits traits, un à un.",
+        "Juste après, histoire et rituel de fin (6 min) : racontez l'histoire originale Teka « Le crayon de Pilou » (étape suivante), puis l'enfant montre à quelqu'un de la maison comment il tient le crayon.",
+        "« Pilou le hérisson veut faire une carte pour Mina. Il serre son crayon très fort dans son poing : les traits vont partout, et sa main fatigue. Mina lui montre : “Fais une pince avec ton pouce et ton doigt, et laisse ton poignet glisser.” Pilou essaie, doucement. Le trait devient plus souple. Il dessine des vagues, puis un soleil pour Mina. “Merci, Mina !” »"
+      ],
+      "expectedChildAction": "L'enfant accroche les pinces avec la pince des doigts, dit le nombre de piquants quand on en ajoute ou en enlève un, puis dessine des piquants avec un crayon court.",
+      "dialogue": [
+        {
+          "parentFr": "Sept piquants, et un de plus. Combien maintenant ?",
+          "expectedChild": "« Huit ! », ou il recompte.",
+          "recastFr": "Sept et un de plus : huit piquants."
+        },
+        {
+          "parentFr": "J'en enlève un. Combien il en reste ?",
+          "expectedChild": "« Sept ! »",
+          "recastFr": "Huit, un de moins : sept. On vérifie ?"
+        },
+        {
+          "parentFr": "Comment Pilou tient son crayon, à la fin de l'histoire ?",
+          "expectedChild": "Il montre une pince avec ses doigts.",
+          "recastFr": "Comme une pince : le pouce et le doigt. Et le poignet glisse."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-GS-LNG-GES-01" },
+        { "tagKind": "review", "competencyId": "TK-GS-MTH-QTY-02" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: la pince = the pinch grip (thumb and index finger, the middle finger underneath), l'épaule / le coude / le poignet / les doigts = shoulder / elbow / wrist / fingers, une pince à linge = a clothes peg, « Vous êtes prêtes ? » = are you (both) ready?, « Nous courons » = we are running. Short crayons help the pinch. Guide, never force."
+  },
+  "practice": "Pendant la semaine, proposez des jeux de pince : accrocher des pinces à linge au bord d'une boîte, ramasser des bouchons avec deux doigts, dessiner avec un crayon court. Et à table : « Vous voulez de l'eau ? Nous mangeons ! »",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-GS-LNG-SYN-01",
+      "minutes": 2,
+      "how": "Dans « La course tout droit » : l'enfant dit « Vous êtes prêtes ? » aux deux peluches et « Nous sommes arrivés » en courant avec l'adulte."
+    },
+    {
+      "competencyId": "TK-GS-MTH-QTY-02",
+      "minutes": 2,
+      "how": "Dans « Les piquants de Pilou » : un piquant de plus, puis un de moins, sur Pilou caché ; l'enfant dit le nouveau nombre."
+    },
+    {
+      "competencyId": "TK-GSB-PHY-DEP-02",
+      "minutes": 2,
+      "how": "Repère de départ au début de « La course tout droit » : l'enfant court vite en ligne droite sur une courte distance, sans course contre lui."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-GS-LNG-GES-01",
+      "watchFor": "Au mur, sur la route et aux piquants : l'enfant tient-il le crayon court avec la pince des doigts une partie du temps, et son poignet glisse-t-il sur la route ? Notez la main choisie sans la juger et s'il a fallu un modèle ; ne corrigez jamais de force.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Grandes boucles au mur et route très large ; une grosse craie ou un crayon épais au lieu du crayon court ; des pinces faciles à ouvrir, ou des bouchons posés sur le hérisson ; « un de plus » seulement, jusqu'à six.",
+    "harder": "Une route plus fine, avec des ponts et des boucles ; une ligne de boucles sans lever le crayon ; dix piquants, puis « un de moins » plusieurs fois ; l'enfant donne seul le départ et l'arrivée avec « vous » et « nous »."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : un carton découpé par l'adulte, des pinces à linge, des crayons courts, des feuilles et deux coussins suffisent. Sans pinces à linge, l'enfant pince des bouchons et les pose sur le carton.",
+  "safety": [
+    "Découpe du carton faite par l'adulte, avant la séance (SR-TOOLS).",
+    "Pinces à linge et crayons sous surveillance, hors de portée d'un enfant plus jeune, comptés et rangés à la fin (SR-SMALL).",
+    "Course courte, à l'intérieur ou dans un endroit dehors sûr et clos, l'adulte présent, avec de l'eau et de l'ombre ; sol dégagé, sans coin pointu ; on s'arrête si l'enfant est essoufflé (SR-MOVE, SR-OUT).",
+    "La tenue du crayon se guide sans jamais forcer ; la main choisie par l'enfant est respectée.",
+    "Le français d'abord ; l'enfant peut répondre en anglais ou en mélangeant, et l'adulte redit en français sans corriger (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, main ou doigts fatigués, essoufflement, refus répétés, agitation. Raccourcissez le bloc en cours, secouez les mains et respirez, puis passez à l'histoire et au rituel de fin. On laisse tomber d'abord le dessin des piquants, puis la dernière course ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Aucune écriture cursive n'est demandée aujourd'hui : on prépare le geste. La pince se construit peu à peu, sans forcer. À l'école, on court dans la cour avec des camarades ; ici, une courte ligne droite à la maison suffit (SR-IND)."
+}

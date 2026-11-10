@@ -1,0 +1,249 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-GS-2026-09-03",
+  "academicYear": "2026-2027",
+  "level": "GS",
+  "date": "2026-09-03",
+  "contentOrigin": "canonical",
+  "title": "Le cartable de Pilou le hérisson",
+  "goals": [
+    {
+      "fr": "Comprendre et commencer à employer des mots de la rentrée : le cartable, la trousse, le crayon, la gomme, le cahier, la colle, ranger.",
+      "enParentNote": "New words today. Understanding comes first; saying them can come over the next days."
+    },
+    {
+      "fr": "Écouter une histoire et dire qui est le personnage principal et qui est l'autre personnage."
+    }
+  ],
+  "childSentence": "Dans mon cartable, je range ma trousse, mon cahier et mes crayons.",
+  "competencyLinks": {
+    "focus": ["TK-GS-LNG-VOC-01"],
+    "review": ["TK-GSB-MTH-QTY-01", "TK-GSB-LNG-SYN-01", "TK-GSB-LNG-CMP-01"],
+    "observe": [],
+    "readinessChecks": [
+      {
+        "competencyId": "TK-GSB-MTH-QTY-01",
+        "ifNotYetSeen": "Aujourd'hui, dans « Pilou range sa trousse » : alignez seulement trois crayons, puis écartez-les, et recomptez ensemble en touchant chacun : « C'est toujours trois. » Passez à quatre si c'est facile. Le travail jusqu'à dix, prévu demain, partira de là ; rien n'est noté comme acquis."
+      },
+      {
+        "competencyId": "TK-GSB-LNG-SYN-01",
+        "ifNotYetSeen": "Aujourd'hui, Pilou dit « tu » et « on », et l'adulte propose la phrase entière : « Tu as une règle ? » L'enfant peut la redire, répondre par oui, par un geste ou en anglais ; on ne l'oblige pas à répéter. Le travail sur « nous » et « vous », prévu demain, partira de là."
+      },
+      {
+        "competencyId": "TK-GSB-LNG-CMP-01",
+        "ifNotYetSeen": "Aujourd'hui, pendant l'histoire, tenez Pilou dans une main et Mina dans l'autre : « Lui, c'est Pilou : l'histoire parle de lui. Elle, c'est Mina : elle l'aide. » L'enfant montre la marionnette ; nommer n'est pas demandé. Le travail du 15 septembre partira de là."
+      }
+    ]
+  },
+  "entryCheck": "On ne suppose pas que l'enfant connaît déjà ces mots en français. Pendant le sac mystère, regardez s'il nomme quelques objets familiers, en français ou en anglais : c'est le point de départ. Le jeu du 2 septembre aide ; s'il n'a pas eu lieu, ce n'est pas un retard.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-GS-LNG-VOC-01",
+      "indicators": [
+        "Montre ou apporte la plupart des objets de la rentrée nommés en français.",
+        "Emploie un ou deux mots de la rentrée, avec « le » ou « la », en jouant ou en racontant.",
+        "Range un objet quand on lui demande, par exemple « Range la gomme dans la trousse »."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Un cartable, ou à défaut un sac à dos ou un sac en tissu ; une trousse, ou à défaut une petite boîte",
+      "qty": "1 + 1",
+      "safety": "Rien de tranchant dans le sac."
+    },
+    {
+      "item": "Six crayons, et ce que vous avez parmi : une gomme, un cahier ou un carnet, un bâton de colle, une règle",
+      "qty": "6 crayons + 2 à 4 objets",
+      "safety": "Hors de portée d'un enfant plus jeune ; on compte et on range tout à la fin (SR-SMALL)."
+    },
+    {
+      "item": "Une taie d'oreiller ou un sac en tissu opaque pour le sac mystère",
+      "qty": "1",
+      "safety": "Pas de sac en plastique."
+    },
+    {
+      "item": "Pilou le hérisson : une chaussette enfilée sur la main de l'adulte, ou une peluche de la maison",
+      "qty": "1",
+      "safety": "Une chaussette propre, sans petite décoration collée."
+    },
+    {
+      "item": "Mina la souris : un deuxième personnage, une autre chaussette ou une autre peluche",
+      "qty": "1",
+      "safety": "Une chaussette propre, sans petite décoration collée."
+    }
+  ],
+  "preparation": {
+    "minutes": 8,
+    "steps": [
+      "Lisez le guide une fois, avec l'histoire à voix haute.",
+      "Déroulé : rituel 3 min → « Le sac mystère » 10 min → pause mouvement 4 min → « Pilou range sa trousse » 9 min → eau et rangement 4 min → « Histoire : le cartable de Pilou » 9 min → rituel de fin 6 min. On peut raccourcir à tout moment.",
+      "Mettez dans la taie d'oreiller les objets de la rentrée que vous avez vraiment. Un objet absent est simplement laissé de côté aujourd'hui : on n'apprend pas son mot sur un autre objet.",
+      "Préparez Pilou et Mina (deux chaussettes ou deux peluches). Gardez la trousse vide et le cartable à côté de vous.",
+      "Mettez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour, la date et le plan de la séance", "kind": "ritual", "minutes": 3, "adultGuided": true },
+    { "name": "Pause mouvement entre le sac mystère et la trousse : la comptine en gestes", "kind": "movement", "minutes": 4, "adultGuided": false },
+    { "name": "Eau et rangement entre la trousse et l'histoire", "kind": "transition", "minutes": 4, "adultGuided": false },
+    { "name": "Rituel de fin : raconter à quelqu'un", "kind": "ritual", "minutes": 6, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "block",
+      "title": "Le sac mystère de la rentrée",
+      "minutes": 10,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (3 min) : « Bonjour ! Aujourd'hui, nous sommes… » (la date du jour où vous jouez). « D'abord, le sac mystère. Ensuite, Pilou range sa trousse. Après, une histoire. »",
+        "Sortez les objets un par un. Pour chacun : montrez, dites le mot avec l'article, faites-le toucher, puis une phrase : « Regarde : la gomme. La gomme sert à effacer. » Avec un sac à dos à la place du cartable : « C'est un sac. Pour Pilou, on fait comme si c'était son cartable. »",
+        "Remettez les objets dans la taie. L'enfant met la main dedans sans regarder, touche un objet et devine : « C'est… le crayon ? » Il le sort pour vérifier.",
+        "Jeu de Kim : posez cinq objets, l'enfant ferme les yeux, vous en cachez un. « Qu'est-ce qui manque ? » Il peut répondre en anglais : redites le mot en français.",
+        "Terminez par « Donne-moi… » : « Donne-moi le cahier. » « Range la colle dans la trousse. »",
+        "Ensuite, pause mouvement (4 min) : la comptine de la trousse en gestes (texte original Teka) : « Un crayon, deux crayons, trois crayons dans ma trousse, / quatre, cinq, six : attention, ça pousse ! / Je les range, je les compte, de un jusqu'à six, / la trousse est fermée : clic ! »"
+      ],
+      "expectedChildAction": "L'enfant écoute, touche et devine les objets, trouve celui qui manque et range un objet nommé ; il commence à dire quelques mots.",
+      "dialogue": [
+        {
+          "parentFr": "Qu'est-ce que tu touches dans le sac ?",
+          "expectedChild": "« Un crayon ! », « pencil », ou il hésite.",
+          "recastFr": "C'est un crayon ? On regarde… oui, le crayon !"
+        },
+        {
+          "parentFr": "Qu'est-ce qui manque ?",
+          "expectedChild": "« La gomme ! » ou « the rubber ».",
+          "recastFr": "La gomme ! Bravo, la gomme a disparu."
+        },
+        {
+          "parentFr": "Range la colle dans la trousse, s'il te plaît.",
+          "expectedChild": "Il met la colle dans la trousse.",
+          "recastFr": "Merci ! La colle est dans la trousse."
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-GS-LNG-VOC-01" }]
+    },
+    {
+      "index": 2,
+      "kind": "block",
+      "title": "Pilou range sa trousse",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement, Pilou arrive sur votre main : « Bonjour ! Je suis Pilou le hérisson. Demain, je vais à l'école. Tu m'aides à ranger ma trousse ? »",
+        "Pilou parle avec « tu » et « on » : « Tu me donnes un crayon ? » « On range la gomme ensemble ? » Pour que l'enfant dise « tu », proposez la phrase entière : « Demande à Pilou : “Tu as une règle ?” » Il peut la redire, ou répondre par un geste.",
+        "Tour de marionnette, si l'enfant le veut : « Tu veux faire parler Pilou ? » Il met la chaussette et Pilou demande quelque chose à l'adulte. Le silence ou l'anglais sont acceptés ; on ne demande pas de répéter.",
+        "Alignez les six crayons de Pilou et comptez-les ensemble. Puis Pilou les écarte sur la table : « Oh ! Il y en a toujours six ? Ou plus ? » Laissez l'enfant répondre, puis recomptez ensemble. (Pas encore vu : trois crayons, voir le repère.)",
+        "Rangez les crayons dans la trousse en comptant. Pilou dit : « Clic ! Ma trousse est prête. »",
+        "Ensuite, eau et rangement (4 min) avant l'histoire."
+      ],
+      "expectedChildAction": "L'enfant répond à Pilou, dit « tu » ou « on » s'il le peut (souvent en reprenant la phrase proposée), dit si les crayons écartés sont toujours six, et range la trousse.",
+      "dialogue": [
+        {
+          "parentFr": "Demande à Pilou : « Tu as une règle ? »",
+          "expectedChild": "« Tu as une règle ? », « règle ? », un geste ou rien.",
+          "recastFr": "Pilou : « Oui, j'ai une règle ! Tu la veux ? »"
+        },
+        {
+          "parentFr": "Pilou : « On range la gomme ensemble ? »",
+          "expectedChild": "« On range ! », « oui », ou il range la gomme.",
+          "recastFr": "Oui, on range la gomme ensemble !"
+        },
+        {
+          "parentFr": "Les crayons sont écartés. Il y en a toujours six ?",
+          "expectedChild": "« Oui, six ! » ou « Plus ! »",
+          "recastFr": "On recompte : un, deux, trois, quatre, cinq, six. C'est toujours six !"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-GS-LNG-VOC-01" },
+        { "tagKind": "review", "competencyId": "TK-GSB-LNG-SYN-01" },
+        { "tagKind": "review", "competencyId": "TK-GSB-MTH-QTY-01" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "block",
+      "title": "Histoire : le cartable de Pilou",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après l'eau et le rangement, asseyez-vous côte à côte, Pilou dans une main, Mina dans l'autre, le cartable devant vous. Racontez lentement en montrant les objets (histoire originale Teka).",
+        "« Demain, Pilou le hérisson va à l'école. Ce soir, il prépare son cartable. Il met sa trousse, son cahier et sa colle. “Et mes crayons ?” Il en trouve un sous la table, deux sur le lit… Sa voisine Mina la souris passe : “Pilou, tu viens jouer ?” “Non, je range !” Mina l'aide. Elle trouve la gomme… dans une chaussure ! »",
+        "« Le cartable est enfin prêt. Pilou dit : “Merci, Mina ! Demain, on va à l'école ensemble !” Et ils vont dormir. »",
+        "Demandez : « Qui est le personnage principal de l'histoire ? » « Qui l'aide ? » L'enfant montre Pilou et Mina, ou les nomme. (Pas encore vu : « Lui, c'est Pilou… Elle, c'est Mina… », voir le repère.)",
+        "L'enfant rejoue l'histoire avec les marionnettes et les vrais objets : il remplit le cartable de Pilou en nommant ce qu'il range.",
+        "Juste après, rituel de fin (6 min) : relisez la fin de l'histoire, puis l'enfant raconte à quelqu'un de la maison ce que Pilou a mis dans son cartable."
+      ],
+      "expectedChildAction": "L'enfant écoute, nomme ou montre Pilou comme personnage principal et Mina comme personnage qui l'aide, puis rejoue l'histoire en nommant les objets.",
+      "dialogue": [
+        {
+          "parentFr": "Qui est le personnage principal de l'histoire ?",
+          "expectedChild": "« Pilou ! » ou il montre la marionnette.",
+          "recastFr": "Oui, c'est Pilou le hérisson. L'histoire parle de lui."
+        },
+        {
+          "parentFr": "Et qui aide Pilou ?",
+          "expectedChild": "« Mina », « la souris », ou il montre.",
+          "recastFr": "Mina la souris ! Elle aide Pilou à ranger."
+        },
+        {
+          "parentFr": "Qu'est-ce que Pilou met dans son cartable ?",
+          "expectedChild": "« La trousse… le cahier… »",
+          "recastFr": "Il met la trousse, le cahier et la colle dans son cartable."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-GS-LNG-VOC-01" },
+        { "tagKind": "review", "competencyId": "TK-GSB-LNG-CMP-01" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: le cartable = school bag, la trousse = pencil case, la gomme = eraser, le cahier = exercise book, la colle = glue, ranger = to put away, effacer = to rub out; « tu » = you (one person), « on » = we (informal). Model each word with the real object; skip a word if you do not have the object. If your child answers in English, repeat the answer in French."
+  },
+  "practice": "Le soir ou le matin, demandez à l'enfant de ranger un objet de la rentrée : « Range le crayon dans la trousse. » Réutilisez deux ou trois mots du jour les jours suivants, sans en faire un exercice.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-GSB-MTH-QTY-01",
+      "minutes": 2,
+      "how": "Repère de départ dans « Pilou range sa trousse » : six crayons alignés, puis écartés ; l'enfant dit s'il y en a toujours six (trois si ce n'est pas encore vu)."
+    },
+    {
+      "competencyId": "TK-GSB-LNG-SYN-01",
+      "minutes": 2,
+      "how": "Repère de départ dans « Pilou range sa trousse » : l'enfant dit « tu » à Pilou (« Tu as une règle ? ») ou « on » pour une action commune, seul ou en reprenant la phrase proposée."
+    },
+    {
+      "competencyId": "TK-GSB-LNG-CMP-01",
+      "minutes": 2,
+      "how": "Repère de départ après l'histoire : l'enfant dit ou montre qui est le personnage principal (Pilou) et qui est l'autre personnage (Mina)."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-GS-LNG-VOC-01",
+      "watchFor": "Au sac mystère et au rangement : l'enfant montre-t-il ou apporte-t-il les objets nommés en français, et dit-il un ou deux mots avec l'article ? Notez séparément ce qu'il comprend et ce qu'il dit, et la langue de ses réponses. Premier jour de ces mots : « pas encore vu » est normal.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Quatre objets seulement dans le sac mystère, toujours les mêmes ; l'adulte nomme et l'enfant montre ; Pilou pose des questions par oui ou non ; on compte trois ou quatre crayons.",
+    "harder": "Ajoutez « la règle » et « la feuille » ; l'enfant fait deviner un objet à Pilou en le décrivant ; il fait parler Pilou avec « tu » et « on » ; il raconte la fin de l'histoire avec « d'abord » et « ensuite »."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire. Sans cartable, un sac à dos ou un sac en tissu (« on fait comme si c'était le cartable ») ; sans trousse, une petite boîte. Un objet absent (gomme, colle) est laissé de côté aujourd'hui : on ne donne pas son nom à un autre objet.",
+  "safety": [
+    "Petits objets (gomme, bâton de colle, crayons) sous surveillance, hors de portée d'un enfant plus jeune, comptés et rangés à la fin (SR-SMALL).",
+    "Pause mouvement dans un espace dégagé, l'adulte présent (SR-MOVE).",
+    "Le français d'abord ; l'enfant peut répondre en anglais ou en mélangeant, et l'adulte redit en français sans corriger (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, regard qui se perd, refus répétés, agitation. Raccourcissez le bloc en cours, faites la comptine en gestes, puis passez directement à l'histoire et au rituel de fin. On laisse tomber d'abord le jeu de Kim, puis le tour de marionnette et le rejeu de l'histoire ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Les thèmes de vocabulaire sont des propositions Teka, pas des listes officielles ; aucun nombre de mots n'est promis. Les repères du jour ne sont pas des acquis antérieurs supposés ni un programme de moyenne section (SR-IND)."
+}
