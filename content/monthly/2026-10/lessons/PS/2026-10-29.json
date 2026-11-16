@@ -1,0 +1,236 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-PS-2026-10-29",
+  "academicYear": "2026-2027",
+  "level": "PS",
+  "date": "2026-10-29",
+  "contentOrigin": "canonical",
+  "title": "Chut… on écoute ! Les bruits des vêtements",
+  "goals": [
+    {
+      "fr": "Rester calme un petit moment pour écouter, puis reconnaître à l'oreille le bruit d'un vêtement (une fermeture éclair, une chaussure).",
+      "enParentNote": "New today: a listening posture. 10 to 20 seconds of quiet is plenty."
+    },
+    {
+      "fr": "Retrouver et dire les mots des vêtements et du corps appris en octobre.",
+      "enParentNote": "Short end-of-month word game (clothes and body). Pointing and fetching count as understanding."
+    }
+  ],
+  "childSentence": "Chut… j'écoute. Zip ! C'est la fermeture du manteau ! Voilà le bonnet !",
+  "competencyLinks": {
+    "focus": ["TK-PS-ART-ECO-02", "TK-PS-LNG-VOC-01"],
+    "review": [],
+    "observe": ["TK-PS-PHY-EXP-01"],
+    "readinessChecks": []
+  },
+  "entryCheck": "Point de départ : l'enfant se tourne déjà vers un bruit et en reconnaît quelques-uns (1er, 9 et 23 octobre). Les mots des vêtements et du corps ont été utilisés tout le mois ; s'il en connaît peu, ce n'est pas un retard.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-PS-ART-ECO-02",
+      "indicators": [
+        "Reste calme et écoute pendant un court moment de silence (10 à 20 secondes).",
+        "Reconnaît à l'oreille un bruit de la maison ou d'un vêtement.",
+        "Montre l'objet qui a fait le bruit, ou le nomme."
+      ]
+    },
+    {
+      "competencyId": "TK-PS-LNG-VOC-01",
+      "indicators": [
+        "Donne ou montre la plupart des vêtements nommés en français, sans geste de l'adulte.",
+        "Montre les parties du corps nommées sur Nounours.",
+        "Dit un mot des vêtements tout seul en jouant pendant la semaine."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Vêtements qui font du bruit : un manteau ou un sac avec une fermeture éclair, une chaussure, un vêtement à scratch",
+      "qty": "3",
+      "safety": "L'adulte fait les bruits ; doigts loin de la fermeture éclair (SR-SMALL)."
+    },
+    {
+      "item": "Vêtements du mois : une chaussette, un bonnet, un tee-shirt, un pantalon, un pyjama",
+      "qty": "5",
+      "safety": "Sans cordon ni épingle ; rien autour du cou (SR-SMALL)."
+    },
+    {
+      "item": "Un foulard ou une écharpe légère",
+      "qty": "2",
+      "safety": "Jamais noué autour du cou."
+    },
+    {
+      "item": "Nounours",
+      "qty": "1",
+      "safety": "Peluche sans petite pièce (SR-SMALL)."
+    }
+  ],
+  "preparation": {
+    "minutes": 5,
+    "steps": [
+      "Lisez le guide une fois, avec la comptine et l'histoire à voix haute.",
+      "Déroulé, à adapter : rituel d'ouverture 2 min → « Chut… on écoute » 4 min → jeu libre 10 min → pause mouvement 5 min → « Les mots du mois » 3 min → « La danse des vêtements » 12 min → boisson et repos 5 min → histoire 3 min → rituel de fin 1 min.",
+      "Mettez les vêtements qui font du bruit derrière un coussin. Étalez les vêtements du mois sur le sol. Choisissez un coin calme.",
+      "Mettez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour et comptine du mois", "kind": "ritual", "minutes": 2, "adultGuided": true },
+    { "name": "Jeu libre, au choix de l'enfant (après l'écoute)", "kind": "free_play", "minutes": 10, "adultGuided": false },
+    { "name": "Pause mouvement : marcher sans bruit, sur la pointe des pieds", "kind": "movement", "minutes": 5, "adultGuided": false },
+    { "name": "Pause boisson et repos (avant l'histoire)", "kind": "rest", "minutes": 5, "adultGuided": false },
+    { "name": "Rituel de fin : c'est fini", "kind": "ritual", "minutes": 1, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "micro_block",
+      "title": "Chut… on écoute",
+      "minutes": 4,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (2 min) : « Bonjour ! On commence. » Comptine du mois (texte original Teka) : « Chaussette au pied, bonnet sur la tête, / manche au bras, et hop, c'est la fête ! / Je m'habille, un, deux, trois, / Nounours aussi, comme moi ! »",
+        "Asseyez-vous près du coussin. Mettez le doigt sur la bouche : « Chut… on écoute. » Restez calmes 10 à 20 secondes, sans rien dire. « Qu'est-ce que tu as entendu ? » (une voiture, un oiseau, rien ?) Toutes les réponses sont bonnes.",
+        "« Ferme les yeux, ou tourne-toi. » Derrière le coussin, faites un bruit : la fermeture éclair (zip), la chaussure qui tape (toc, toc), le scratch (scrrr). « Qu'est-ce que c'est ? » Il montre ou dit.",
+        "Montrez l'objet et nommez-le : « La fermeture éclair du manteau ! » Ensuite, jeu libre (10 min) puis pause mouvement (5 min)."
+      ],
+      "expectedChildAction": "L'enfant reste calme un petit moment, écoute, puis reconnaît à l'oreille un ou deux bruits de vêtements et montre l'objet.",
+      "dialogue": [
+        {
+          "parentFr": "Chut… Qu'est-ce que tu as entendu ?",
+          "expectedChild": "Il dit un bruit (« voiture »), un mot anglais, ou « rien ».",
+          "recastFr": "Tu as entendu une voiture ! (Ou : Rien du tout, c'était très calme.)"
+        },
+        {
+          "parentFr": "Zip ! Qu'est-ce que c'est ?",
+          "expectedChild": "Il montre le manteau, ou fait « zip ».",
+          "recastFr": "La fermeture éclair du manteau ! Zip, zip."
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-ART-ECO-02" }]
+    },
+    {
+      "index": 2,
+      "kind": "micro_block",
+      "title": "Les mots du mois",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement : « On joue avec les mots du mois ! » Demandez un vêtement à la fois, sans le montrer du doigt : « Donne-moi le bonnet. » « Donne-moi le pyjama. » « Donne-moi le pantalon. »",
+        "Puis le corps, sur Nounours : « Mets le bonnet sur la tête de Nounours. » « Mets la chaussette sur son pied. » « Où sont ses mains ? »",
+        "S'il hésite, redites le mot une fois, puis montrez : on n'insiste pas. Un geste ou un objet donné est une bonne réponse."
+      ],
+      "expectedChildAction": "L'enfant donne les vêtements nommés et habille Nounours en plaçant chaque vêtement sur la bonne partie du corps.",
+      "dialogue": [
+        {
+          "parentFr": "Donne-moi le pantalon, s'il te plaît.",
+          "expectedChild": "Il donne le pantalon, ou un autre vêtement.",
+          "recastFr": "Merci, le pantalon ! (Ou : Ça, c'est le pyjama. Le pantalon, le voilà.)"
+        },
+        {
+          "parentFr": "Mets le bonnet sur la tête de Nounours.",
+          "expectedChild": "Il met le bonnet sur la tête, ou sur le pied en riant.",
+          "recastFr": "Le bonnet sur la tête ! (Ou : Sur le pied ? Non, sur la tête !)"
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-LNG-VOC-01" }]
+    },
+    {
+      "index": 3,
+      "kind": "play",
+      "title": "La danse des vêtements",
+      "minutes": 12,
+      "optional": false,
+      "adultGuided": false,
+      "steps": [
+        "Juste après les mots, laissez l'enfant jouer librement avec les vêtements, les foulards et Nounours : danser, faire voler le foulard, habiller Nounours, se cacher… C'est lui qui décide.",
+        "Restez à côté, sans consigne et sans série de questions. S'il vous demande de chanter, chantez lentement, puis vite ; s'il fait la statue, faites-la aussi.",
+        "De temps en temps seulement, nommez ses mouvements : « Tu tournes avec le foulard ! » « Tu bouges les bras tout doucement. »",
+        "Ensuite, rangez et passez à la pause boisson et repos (5 min)."
+      ],
+      "expectedChildAction": "L'enfant danse et bouge à sa façon avec les vêtements et les foulards, lentement, vite, ou en statue.",
+      "dialogue": [
+        {
+          "parentFr": "(S'il fait tourner le foulard) Il vole, le foulard !",
+          "expectedChild": "Il tourne encore, ou fait la statue.",
+          "recastFr": "Tu tournes, tu tournes… et statue !"
+        },
+        {
+          "parentFr": "(S'il met le bonnet de Nounours) Nounours danse aussi ?",
+          "expectedChild": "Il fait danser Nounours.",
+          "recastFr": "Nounours danse avec son bonnet !"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "observe", "competencyId": "TK-PS-PHY-EXP-01" },
+        { "tagKind": "focus", "competencyId": "TK-PS-LNG-VOC-01" }
+      ]
+    },
+    {
+      "index": 4,
+      "kind": "story",
+      "title": "Histoire : le vent joue avec les vêtements",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause boisson et repos, asseyez-vous avec l'enfant, Nounours et les vêtements. Racontez lentement (histoire originale Teka) ; faites le vent avec la voix, tout doucement.",
+        "« Chut… Nounours écoute. Ouuu… c'est le vent ! Le vent souffle sur le linge. Il fait voler la chaussette, le bonnet, le pantalon ! Nounours court les chercher. Zip ! Il ferme son manteau. Toc, toc ! Il met ses chaussures. Puis le vent s'arrête. Chut… tout est calme. »",
+        "Racontez une deuxième fois : l'enfant fait le vent, montre chaque vêtement nommé, et fait « zip » et « toc, toc ». À la fin, on se tait ensemble trois secondes.",
+        "Rituel de fin (1 min) : « C'est fini. Bravo ! Chut… on écoute encore une seconde. » Puis au revoir Nounours."
+      ],
+      "expectedChildAction": "L'enfant écoute, fait le bruit du vent, montre les vêtements nommés et reste calme un instant à la fin.",
+      "dialogue": [
+        {
+          "parentFr": "Le vent fait voler… le bonnet ! Où est le bonnet ?",
+          "expectedChild": "Il montre ou donne le bonnet.",
+          "recastFr": "Voilà le bonnet ! Nounours le remet sur sa tête."
+        },
+        {
+          "parentFr": "Et le vent s'arrête… chut.",
+          "expectedChild": "Il se tait, ou met le doigt sur la bouche.",
+          "recastFr": "Tout est calme. Bravo, tu écoutes."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-ART-ECO-02" },
+        { "tagKind": "focus", "competencyId": "TK-PS-LNG-VOC-01" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: Chut, on écoute = shh, we listen, la fermeture éclair = the zip, le bonnet / le pantalon / le pyjama = hat / trousers / pyjamas. Keep the silence short (10–20 s); any answer to « Qu'est-ce que tu as entendu ? » is fine, even « nothing ». In the word game, do not point first: wait, then help."
+  },
+  "practice": "Pendant la semaine, faites une petite minute de « Chut… on écoute » avant le coucher ; en habillant l'enfant, demandez « Donne-moi le bonnet / le pantalon » et laissez-le habiller Nounours.",
+  "embeddedRevision": [],
+  "observation": [
+    {
+      "competencyId": "TK-PS-PHY-EXP-01",
+      "watchFor": "Dans « La danse des vêtements » : change-t-il de façon de bouger (lentement, vite, en tournant) ? Fait-il la statue ? Bouge-t-il une seule partie du corps (les bras) ? La danse en groupe n'est pas reproduite à la maison.",
+      "evidenceScope": "home_preparatory"
+    },
+    {
+      "competencyId": "TK-PS-LNG-VOC-01",
+      "watchFor": "Dans « Les mots du mois » : donne-t-il les vêtements nommés sans que vous les montriez ? Place-t-il le bonnet sur la tête, la chaussette sur le pied ? Notez à part ce qu'il comprend (il donne) et les mots qu'il dit (français, anglais).",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Silence de cinq secondes ; deux bruits seulement, faits devant l'enfant puis cachés ; trois vêtements dans le jeu des mots.",
+    "harder": "Silence de vingt secondes ; l'enfant fait un bruit caché pour vous ; il nomme lui-même trois vêtements ; il dit où il met le bonnet (« sur la tête »)."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : des vêtements de la maison, un manteau ou un sac à fermeture, des foulards et Nounours suffisent.",
+  "safety": [
+    "L'adulte manipule la fermeture éclair ; les doigts de l'enfant restent loin (SR-SMALL).",
+    "Vêtements et foulards jamais noués autour du cou ; aucun cordon (SR-SMALL).",
+    "Danse sur un sol dégagé, sans coin pointu ; l'adulte présent (SR-MOVE).",
+    "Moments de silence courts ; on arrête si l'enfant s'agite (SR-FAT).",
+    "Le français d'abord ; un geste ou un mot anglais sont accueillis (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, yeux frottés, refus répétés, agitation, pleurs, silence impossible. Raccourcissez le silence, chantez doucement, puis terminez par le rituel de fin. On laisse tomber d'abord le jeu des mots ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Le petit jeu des mots ne mesure pas tout le vocabulaire ; aucun nombre de mots n'est promis. La danse en petit groupe de l'école est remplacée par l'adulte et la famille (SR-COLL, SR-IND)."
+}

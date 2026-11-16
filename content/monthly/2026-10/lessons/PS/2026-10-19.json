@@ -1,0 +1,226 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-PS-2026-10-19",
+  "academicYear": "2026-2027",
+  "level": "PS",
+  "date": "2026-10-19",
+  "contentOrigin": "canonical",
+  "title": "Le bain de Nounours : l'éponge et la brosse",
+  "goals": [
+    {
+      "fr": "Peindre avec de l'eau en essayant plusieurs outils (éponge, brosse, fourchette) et regarder la trace de chacun.",
+      "enParentNote": "No new objective today: observation of tools and their traces, and of an everyday-routine story."
+    },
+    {
+      "fr": "Écouter l'histoire du bain de Nounours et dire ce qui vient après ; compter de un à six en frottant."
+    }
+  ],
+  "childSentence": "Avec l'éponge, ça fait une grosse tache ! Avec la brosse, des petits traits. Après le bain, la serviette !",
+  "competencyLinks": {
+    "focus": [],
+    "review": ["TK-PS-MTH-QTY-09"],
+    "observe": ["TK-PS-ART-VOL-01", "TK-PS-LNG-CMP-02"],
+    "readinessChecks": []
+  },
+  "entryCheck": "Pas de nouvel objectif aujourd'hui : on reprend les outils (éponge, brosse, fourchette, 17 septembre), le coucher de Nounours (14 septembre) et la comptine de un à six. Si c'est nouveau, ce n'est pas un retard.",
+  "successIndicators": [],
+  "materials": [
+    {
+      "item": "Un grand carton foncé ou du papier kraft (l'eau y laisse une trace sombre), ou du papier et de la peinture lavable",
+      "qty": "1",
+      "safety": "Peinture lavable et non toxique seulement si vous en utilisez ; jamais mangée (SR-ART)."
+    },
+    {
+      "item": "Outils : une éponge, une vieille brosse à dents propre, une fourchette en plastique",
+      "qty": "1 + 1 + 1",
+      "safety": "Fourchette en plastique, bouts arrondis ; l'adulte vérifie (SR-TOOLS)."
+    },
+    {
+      "item": "Un bol en plastique avec un fond d'eau",
+      "qty": "1",
+      "safety": "Très peu d'eau ; on essuie tout de suite ce qui coule (SR-WATER)."
+    },
+    {
+      "item": "Nounours, une bassine vide, une petite serviette, un tee-shirt (le pyjama)",
+      "qty": "1 + 1 + 1 + 1",
+      "safety": "Bassine vide : Nounours prend un bain « pour de faux » (SR-WATER)."
+    },
+    {
+      "item": "Un vieux drap ou des journaux sous le carton",
+      "qty": "1",
+      "safety": "Pour protéger le sol ; on se lave les mains après (SR-ART)."
+    }
+  ],
+  "preparation": {
+    "minutes": 6,
+    "steps": [
+      "Lisez le guide une fois, avec la comptine et l'histoire à voix haute.",
+      "Déroulé, à adapter : rituel d'ouverture 2 min → « Un, deux, trois, frotte les pieds ! » 3 min → jeu libre 10 min → pause mouvement 5 min → « L'éponge, la brosse, la fourchette » 4 min → « Peindre à l'eau » 12 min → boisson et repos 5 min → histoire 3 min → rituel de fin 1 min.",
+      "Posez le carton foncé sur le drap, avec le bol d'eau et les trois outils à côté. Préparez la bassine vide, la serviette et le tee-shirt pour Nounours.",
+      "Mettez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour et comptine du mois", "kind": "ritual", "minutes": 2, "adultGuided": true },
+    { "name": "Jeu libre, au choix de l'enfant (après le bain des pieds)", "kind": "free_play", "minutes": 10, "adultGuided": false },
+    { "name": "Pause mouvement : nager pour de faux, debout, avec les bras", "kind": "movement", "minutes": 5, "adultGuided": false },
+    { "name": "Pause boisson et repos, mains lavées (avant l'histoire)", "kind": "rest", "minutes": 5, "adultGuided": false },
+    { "name": "Rituel de fin : c'est fini", "kind": "ritual", "minutes": 1, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "micro_block",
+      "title": "Un, deux, trois, frotte les pieds !",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (2 min) : « Bonjour ! On commence. » Comptine du mois (texte original Teka) : « Chaussette au pied, bonnet sur la tête, / manche au bras, et hop, c'est la fête ! / Je m'habille, un, deux, trois, / Nounours aussi, comme moi ! »",
+        "Nounours s'assoit dans la bassine vide : « Nounours prend son bain ! » L'enfant frotte les pieds de Nounours avec l'éponge sèche, en disant avec vous : « Un, deux, trois, / la balle est à moi ! / Quatre, cinq, six, / elle roule, elle glisse ! » (texte original Teka)",
+        "Puis on compte seulement : « Un, deux, trois, quatre, cinq, six : propres ! » Un frottement par nombre, en montrant les doigts. Ensuite, jeu libre (10 min) puis pause mouvement (5 min)."
+      ],
+      "expectedChildAction": "L'enfant frotte les pieds de Nounours en disant avec l'adulte la comptine et les nombres de un à six, un frottement par nombre.",
+      "dialogue": [
+        {
+          "parentFr": "Un, deux, trois, quatre… ?",
+          "expectedChild": "Il dit « cinq, six », ou continue de frotter.",
+          "recastFr": "Cinq, six : les pieds de Nounours sont propres !"
+        },
+        {
+          "parentFr": "On recommence ? Un…",
+          "expectedChild": "Il dit « deux », ou frotte une fois.",
+          "recastFr": "Deux, trois… On compte jusqu'à six !"
+        }
+      ],
+      "competencies": [{ "tagKind": "review", "competencyId": "TK-PS-MTH-QTY-09" }]
+    },
+    {
+      "index": 2,
+      "kind": "micro_block",
+      "title": "L'éponge, la brosse, la fourchette",
+      "minutes": 4,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement, devant le carton foncé. Trempez l'éponge dans l'eau et tamponnez : « Avec l'éponge… une grosse tache ! » Puis la brosse à dents : « Avec la brosse… des petits traits. » Puis la fourchette : « Avec la fourchette… des lignes. »",
+        "L'enfant essaie chaque outil à son tour, de son côté du carton. Ne guidez jamais sa main.",
+        "Montrez une trace : « Qui a fait ça ? L'éponge, la brosse ou la fourchette ? » Il montre l'outil. Regardez ensemble les traces qui sèchent et disparaissent : « Oh, ça s'en va ! »"
+      ],
+      "expectedChildAction": "L'enfant fait des traces avec au moins deux outils, les regarde, et montre quel outil a fait quelle trace.",
+      "dialogue": [
+        {
+          "parentFr": "Cette grosse tache, qui l'a faite ? L'éponge ou la brosse ?",
+          "expectedChild": "Il montre l'éponge, ou dit « éponge » ou « sponge ».",
+          "recastFr": "L'éponge ! L'éponge fait une grosse tache."
+        },
+        {
+          "parentFr": "Tu prends quel outil, maintenant ?",
+          "expectedChild": "Il prend la fourchette, ou un autre outil.",
+          "recastFr": "La fourchette ! Elle fait des lignes, toutes droites."
+        }
+      ],
+      "competencies": [{ "tagKind": "observe", "competencyId": "TK-PS-ART-VOL-01" }]
+    },
+    {
+      "index": 3,
+      "kind": "play",
+      "title": "Peindre à l'eau",
+      "minutes": 12,
+      "optional": false,
+      "adultGuided": false,
+      "steps": [
+        "Juste après les outils, laissez l'enfant peindre librement sur le carton avec l'eau et les trois outils : taches, traits, lignes, ou laver Nounours « pour de faux »… C'est lui qui décide.",
+        "Restez à côté, sans consigne et sans série de questions. De temps en temps seulement, nommez ce qu'il fait : « Tu tamponnes avec l'éponge. » « La trace disparaît ! »",
+        "Si l'eau coule sur le sol, essuyez tout de suite, sans gronder. S'il veut plus d'eau, il le demande : vous en ajoutez un tout petit peu.",
+        "Ensuite, videz le bol, lavez-vous les mains et passez à la pause boisson et repos (5 min)."
+      ],
+      "expectedChildAction": "L'enfant peint à l'eau avec les outils qu'il choisit, regarde les traces apparaître et sécher, et joue à sa façon.",
+      "dialogue": [
+        {
+          "parentFr": "(S'il tamponne vite) Tap, tap, tap, des taches partout !",
+          "expectedChild": "Il continue, ou rit.",
+          "recastFr": "Des taches avec l'éponge, partout sur le carton !"
+        },
+        {
+          "parentFr": "(S'il demande de l'eau) Tu veux de l'eau ?",
+          "expectedChild": "Il dit « encore » ou « eau », ou tend le bol.",
+          "recastFr": "Encore un peu d'eau, voilà."
+        }
+      ],
+      "competencies": [{ "tagKind": "observe", "competencyId": "TK-PS-ART-VOL-01" }]
+    },
+    {
+      "index": 4,
+      "kind": "story",
+      "title": "Histoire : le bain de Nounours",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause boisson et repos, asseyez-vous avec l'enfant, Nounours, la bassine vide, l'éponge, la serviette et le tee-shirt. Racontez lentement (histoire originale Teka) en faisant jouer Nounours.",
+        "« C'est le soir. Nounours a joué dehors : il est tout sale ! Il entre dans son bain. Il frotte son ventre avec l'éponge. Il frotte ses pieds : un, deux, trois, quatre, cinq, six ! Il sort du bain. Brrr… il prend la serviette. Il met son pyjama. Et il va au lit. »",
+        "Racontez une deuxième fois en vous arrêtant avant chaque étape : « Nounours sort du bain. Brrr… il prend… ? » L'enfant montre ou dit la suite et la joue avec Nounours.",
+        "Rituel de fin (1 min) : « C'est fini. Bravo ! Après le bain, Nounours prend… ? » Acceptez un geste, puis bonne nuit Nounours."
+      ],
+      "expectedChildAction": "L'enfant écoute, joue le bain avec Nounours et dit ou montre ce qui vient après (la serviette, le pyjama, le lit).",
+      "dialogue": [
+        {
+          "parentFr": "Nounours sort du bain. Brrr… il prend… ?",
+          "expectedChild": "Il montre la serviette, ou dit « serviette » ou « towel ».",
+          "recastFr": "La serviette ! Il se sèche."
+        },
+        {
+          "parentFr": "Et après la serviette ?",
+          "expectedChild": "Il montre le tee-shirt, ou dit « pyjama ».",
+          "recastFr": "Le pyjama ! Et après… au lit."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "observe", "competencyId": "TK-PS-LNG-CMP-02" },
+        { "tagKind": "review", "competencyId": "TK-PS-MTH-QTY-09" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: no new objective today. l'éponge = the sponge, la brosse = the brush, la fourchette = the fork, une tache / un trait = a blot / a stroke, la serviette = the towel. Water on dark cardboard makes marks that dry and vanish: little mess. In the story, pause before each step so your child can anticipate; pointing counts."
+  },
+  "practice": "Pendant la semaine, au vrai bain, racontez les étapes et arrêtez-vous : « Après le bain, on prend… ? » ; en lavant les mains, comptez les doigts de un à six.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-PS-MTH-QTY-09",
+      "minutes": 3,
+      "how": "Dans « Un, deux, trois, frotte les pieds ! » : l'enfant frotte les pieds de Nounours en disant avec l'adulte la comptine des nombres puis « un, deux, trois, quatre, cinq, six », un frottement par nombre."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-PS-ART-VOL-01",
+      "watchFor": "Avec les outils : en utilise-t-il au moins deux et regarde-t-il la trace ? Montre-t-il quel outil a fait quelle trace (l'éponge, la brosse) ? Aucune technique n'est attendue.",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-PS-LNG-CMP-02",
+      "watchFor": "Dans l'histoire du bain : joue-t-il l'étape principale avec Nounours ? Quand vous vous arrêtez, montre-t-il ou dit-il la suite (la serviette, le pyjama) ? Notez à part s'il a compris le français ou s'il a eu besoin des objets.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Deux outils seulement (l'éponge et la brosse) ; on compte jusqu'à trois ; histoire en trois étapes (le bain, la serviette, le lit).",
+    "harder": "L'enfant choisit l'outil pour faire « une grosse tache » ou « des petits traits » ; il dit seul « quatre, cinq, six » ; il raconte une étape du bain avec ses mots."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : un carton foncé, un peu d'eau, une éponge, une vieille brosse à dents, une fourchette en plastique et Nounours suffisent.",
+  "safety": [
+    "Très peu d'eau dans le bol ; on essuie tout de suite le sol pour ne pas glisser ; la bassine de Nounours reste vide (SR-WATER).",
+    "Fourchette en plastique à bouts arrondis ; aucun outil coupant (SR-TOOLS).",
+    "Si vous ajoutez de la peinture : lavable, non toxique, jamais mangée ; mains lavées après (SR-ART).",
+    "Brosse à dents réservée au jeu, puis rangée à part.",
+    "Pause mouvement sur un sol sec et dégagé, l'adulte présent (SR-MOVE).",
+    "Le français d'abord ; un geste ou un mot anglais sont accueillis (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, yeux frottés, refus répétés, eau renversée exprès, pleurs. Rangez l'eau, chantez doucement, puis terminez par le rituel de fin. On laisse tomber d'abord la fourchette ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Pas de nouvel objectif aujourd'hui ; rien n'est validé automatiquement. À l'école, on utilise aussi des rouleaux et des pochoirs ; ici, des outils de la maison suffisent. Réciter ne prouve pas la compréhension des quantités (SR-IND)."
+}

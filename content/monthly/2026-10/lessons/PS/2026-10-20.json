@@ -1,0 +1,245 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-PS-2026-10-20",
+  "academicYear": "2026-2027",
+  "level": "PS",
+  "date": "2026-10-20",
+  "contentOrigin": "canonical",
+  "title": "De la tête aux pieds : le corps de Nounours",
+  "goals": [
+    {
+      "fr": "Nommer, sur Nounours ou une poupée, des parties du corps, avec les mots justes choisis par la famille.",
+      "enParentNote": "New today (EVAR): naming body parts on a toy, with calm, accurate words your family chooses. Never on your child's own body."
+    },
+    {
+      "fr": "Attendre son tour pour poser une pièce du puzzle de Nounours.",
+      "enParentNote": "Observation point: waiting a short turn with a visual cue (the turn stick)."
+    }
+  ],
+  "childSentence": "Voici la tête, les bras, le ventre, les jambes, les pieds de Nounours ! J'attends… c'est à moi !",
+  "competencyLinks": {
+    "focus": ["TK-PS-EVR-CRP-01"],
+    "review": ["TK-PS-LNG-SYN-01", "TK-PS-MTH-FRM-01"],
+    "observe": ["TK-PS-TSP-DUR-01"],
+    "readinessChecks": []
+  },
+  "entryCheck": "Point de départ : l'enfant montre déjà quelques parties du corps de Nounours (9 septembre, 9 octobre). Le bâton du tour (18 et 30 septembre), « il / elle » et les formes rondes reviennent ; si c'est nouveau, ce n'est pas un retard.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-PS-EVR-CRP-01",
+      "indicators": [
+        "Nomme plusieurs parties du corps sur Nounours ou sur une poupée.",
+        "Reprend un mot juste dit par l'adulte (« le coude », « le genou ») à la place d'un mot de bébé.",
+        "Montre la partie nommée, de la tête aux pieds, dans la chanson."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Nounours, ou une poupée de la maison",
+      "qty": "1",
+      "safety": "Jouet sans petite pièce (SR-SMALL) ; on nomme le corps sur le jouet, jamais sur l'enfant (SR-EVAR)."
+    },
+    {
+      "item": "Un « bâton du tour » : une grande cuillère en bois ou un rouleau de carton",
+      "qty": "1",
+      "safety": "Grand objet sans pointe (SR-SMALL)."
+    },
+    {
+      "item": "Puzzle de Nounours en carton, découpé par l'adulte : tête ronde, ventre rectangle, deux bras, deux jambes",
+      "qty": "6 pièces",
+      "safety": "L'adulte découpe avant la séance ; pièces grandes comme une main ; ciseaux rangés (SR-TOOLS, SR-SMALL)."
+    },
+    {
+      "item": "Objets ronds et pas ronds : une assiette en plastique, un couvercle, une balle, une boîte",
+      "qty": "4",
+      "safety": "Incassables (SR-SMALL)."
+    },
+    {
+      "item": "Un petit vêtement de poupée ou une chaussette coupée en culotte (maillot de bain de Nounours)",
+      "qty": "1",
+      "safety": "Sans élastique serré ni épingle."
+    }
+  ],
+  "preparation": {
+    "minutes": 9,
+    "steps": [
+      "Lisez le guide une fois, avec la chanson et l'histoire à voix haute. Choisissez les mots du corps que vous direz (mots justes, calmes) ; vous les gardez tout le mois.",
+      "Déroulé, à adapter : rituel d'ouverture 2 min → « De la tête aux pieds » 4 min → jeu libre 10 min → pause mouvement 5 min → « Le puzzle de Nounours » 3 min → « Habiller Nounours » 12 min → boisson et repos 5 min → histoire 3 min → rituel de fin 1 min.",
+      "Découpez dans un carton le puzzle de Nounours (une tête ronde, un ventre rectangle, deux bras, deux jambes). Posez les objets ronds et la boîte dans un panier.",
+      "Mettez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour et comptine du mois", "kind": "ritual", "minutes": 2, "adultGuided": true },
+    { "name": "Jeu libre, au choix de l'enfant (après la chanson du corps)", "kind": "free_play", "minutes": 10, "adultGuided": false },
+    { "name": "Pause mouvement : bouger la tête, les bras, les jambes, puis tout le corps", "kind": "movement", "minutes": 5, "adultGuided": false },
+    { "name": "Pause boisson et repos (avant l'histoire)", "kind": "rest", "minutes": 5, "adultGuided": false },
+    { "name": "Rituel de fin : c'est fini", "kind": "ritual", "minutes": 1, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "micro_block",
+      "title": "De la tête aux pieds",
+      "minutes": 4,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (2 min) : « Bonjour ! On commence. » Comptine du mois (texte original Teka) : « Chaussette au pied, bonnet sur la tête, / manche au bras, et hop, c'est la fête ! / Je m'habille, un, deux, trois, / Nounours aussi, comme moi ! »",
+        "Asseyez Nounours devant vous. Chantez en touchant chaque partie sur Nounours (comptine originale Teka) : « Voici la tête, la tête de Nounours, / voici le nez, le petit nez tout rond, / voici les mains qui disent bonjour, / et les deux pieds qui font des petits bonds ! »",
+        "Puis nommez, de haut en bas, avec des mots justes : « les yeux, les oreilles, le cou, les épaules, les bras, les coudes, le ventre, le dos, les jambes, les genoux, les pieds. » L'enfant montre sur Nounours. S'il dit un mot de bébé, reprenez le mot juste.",
+        "Mettez le maillot à Nounours : « Ce que le maillot cache, ce sont les parties intimes de Nounours. Elles sont à lui. » Une phrase calme suffit. Ensuite, jeu libre (10 min) puis pause mouvement (5 min)."
+      ],
+      "expectedChildAction": "L'enfant montre sur Nounours les parties du corps nommées, de la tête aux pieds, et en nomme quelques-unes.",
+      "dialogue": [
+        {
+          "parentFr": "Montre-moi le genou de Nounours.",
+          "expectedChild": "Il montre le genou, ou la jambe, ou dit « knee ».",
+          "recastFr": "Le genou ! Le genou est au milieu de la jambe."
+        },
+        {
+          "parentFr": "Et ça, comment ça s'appelle ?",
+          "expectedChild": "Il dit un mot (« main »), un mot de bébé, ou un mot anglais.",
+          "recastFr": "C'est la main. (Reprenez le mot juste, sans corriger : « Oui, la main de Nounours. »)"
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-EVR-CRP-01" }]
+    },
+    {
+      "index": 2,
+      "kind": "micro_block",
+      "title": "Le puzzle de Nounours",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement, posez les pièces du puzzle et le bâton du tour. « Celui qui a le bâton pose une pièce. Les autres attendent. » Commencez : vous posez la tête. Puis le bâton passe à l'enfant.",
+        "Pendant votre tour, chantez doucement : « J'attends, j'attends, / je regarde, j'écoute ; / j'attends, j'attends… / c'est à toi, c'est ton tour ! » (texte original Teka) Tours très courts.",
+        "Montrez la tête ronde : « La tête est ronde. Trouve une chose ronde comme elle, dans le panier. » Il trouve l'assiette, le couvercle ou la balle. Parlez avec il / elle : « Nounours, il a deux bras. La poupée, elle a deux bras aussi. »"
+      ],
+      "expectedChildAction": "L'enfant attend son tour avec le bâton pour poser une pièce, trouve un objet rond comme la tête, et montre les bras quand il entend « il » ou « elle ».",
+      "dialogue": [
+        {
+          "parentFr": "J'attends, j'attends…",
+          "expectedChild": "Il attend un instant, ou tend la main vers le bâton.",
+          "recastFr": "… c'est à toi ! Voilà le bâton. Tu poses quelle pièce ?"
+        },
+        {
+          "parentFr": "Trouve une chose ronde comme la tête.",
+          "expectedChild": "Il prend l'assiette ou la balle, ou la boîte.",
+          "recastFr": "L'assiette est ronde, comme la tête ! (Ou : La boîte n'est pas ronde. Une chose ronde ?)"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "observe", "competencyId": "TK-PS-TSP-DUR-01" },
+        { "tagKind": "review", "competencyId": "TK-PS-MTH-FRM-01" },
+        { "tagKind": "review", "competencyId": "TK-PS-LNG-SYN-01" },
+        { "tagKind": "focus", "competencyId": "TK-PS-EVR-CRP-01" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "play",
+      "title": "Habiller Nounours",
+      "minutes": 12,
+      "optional": false,
+      "adultGuided": false,
+      "steps": [
+        "Juste après le puzzle, laissez l'enfant jouer librement avec Nounours, la poupée, les vêtements et le puzzle : habiller, coucher, refaire le puzzle… C'est lui qui décide.",
+        "Restez à côté, sans consigne et sans série de questions. De temps en temps seulement, nommez la partie du corps qu'il habille, avec le mot juste : « Le bonnet sur la tête. » « La chaussette sur le pied. »",
+        "Si l'enfant parle de son propre corps, répondez simplement et calmement avec les mêmes mots ; ne posez pas de questions.",
+        "Ensuite, rangez et passez à la pause boisson et repos (5 min)."
+      ],
+      "expectedChildAction": "L'enfant habille Nounours ou la poupée à sa façon et refait peut-être le puzzle.",
+      "dialogue": [
+        {
+          "parentFr": "(S'il met une chaussette à Nounours) La chaussette sur le pied !",
+          "expectedChild": "Il continue, ou dit « pied ».",
+          "recastFr": "Sur le pied de Nounours. Et l'autre pied ?"
+        },
+        {
+          "parentFr": "(S'il fait parler la poupée) Oh, elle parle !",
+          "expectedChild": "Il fait parler la poupée.",
+          "recastFr": "Elle a froid aux mains ? Elle met ses gants."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-EVR-CRP-01" },
+        { "tagKind": "review", "competencyId": "TK-PS-LNG-SYN-01" }
+      ]
+    },
+    {
+      "index": 4,
+      "kind": "story",
+      "title": "Histoire : Nounours se lave de la tête aux pieds",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause boisson et repos, asseyez-vous avec l'enfant et Nounours. Racontez lentement (histoire originale Teka) en montrant chaque partie sur Nounours ; donnez le bâton du tour à chaque fois que l'enfant peut parler.",
+        "« Nounours prend son bain tout seul, comme un grand. Il lave sa tête. Il lave ses oreilles, ses épaules, ses bras. Il lave son ventre et son dos. Il lave ses jambes, ses genoux, ses pieds. Lili dit : “Tu veux de l'aide ?” Nounours dit : “Non merci, mon corps, je le lave moi-même. Mais tu peux me passer la serviette !” »",
+        "Racontez une deuxième fois : l'enfant montre chaque partie sur Nounours au moment où vous la nommez.",
+        "Rituel de fin (1 min) : « C'est fini. Bravo ! Montre-moi la tête… et les pieds de Nounours. » Puis au revoir Nounours."
+      ],
+      "expectedChildAction": "L'enfant écoute et montre sur Nounours chaque partie du corps nommée dans l'histoire.",
+      "dialogue": [
+        {
+          "parentFr": "Nounours lave ses épaules. Où sont ses épaules ?",
+          "expectedChild": "Il montre les épaules de Nounours, ou les siennes.",
+          "recastFr": "Les épaules, en haut des bras !"
+        },
+        {
+          "parentFr": "Lili veut aider. Nounours dit… ?",
+          "expectedChild": "Il secoue la tête, ou dit « non merci ».",
+          "recastFr": "« Non merci, mon corps, je le lave moi-même. »"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-EVR-CRP-01" },
+        { "tagKind": "observe", "competencyId": "TK-PS-TSP-DUR-01" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: body words: la tête, le cou, les épaules, les bras, les coudes, le ventre, le dos, les jambes, les genoux, les pieds. You choose calm, accurate words for intimate parts and keep them. Name parts only on the toy; never ask about your child's body or touch. If your child says something worrying, listen calmly, do not promise secrecy, and seek local professional help."
+  },
+  "practice": "Pendant la semaine, en habillant Nounours ou une poupée, nommez les parties du corps avec les mêmes mots justes ; à table, faites passer un objet « bâton du tour » pour parler chacun son tour.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-PS-LNG-SYN-01",
+      "minutes": 1,
+      "how": "Dans « Le puzzle de Nounours » : l'adulte dit « Nounours, il a deux bras ; la poupée, elle a deux bras aussi » et l'enfant montre le bon jouet quand il entend « il » ou « elle »."
+    },
+    {
+      "competencyId": "TK-PS-MTH-FRM-01",
+      "minutes": 1,
+      "how": "Dans « Le puzzle de Nounours » : l'enfant trouve dans le panier un objet rond comme la tête de Nounours (assiette, couvercle, balle), pas la boîte."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-PS-TSP-DUR-01",
+      "watchFor": "Au puzzle avec le bâton du tour : attend-il un petit moment pendant votre tour, avec la chanson ? Rend-il le bâton ? L'attente dure quelques secondes ; jamais de punition. Notez s'il a compris « c'est à toi ».",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Cinq parties du corps seulement (la tête, les bras, le ventre, les jambes, les pieds) ; un puzzle de trois pièces ; tours très courts, sans attendre longtemps.",
+    "harder": "Les coudes, les genoux, les épaules ; l'enfant nomme une partie pour que vous la montriez ; il passe lui-même le bâton en disant « C'est à toi ! »."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : Nounours ou une poupée, un carton découpé par l'adulte, une cuillère en bois et quelques objets ronds suffisent.",
+  "safety": [
+    "Le corps est nommé sur le jouet seulement ; aucune question sur le corps de l'enfant, aucun toucher, aucune photo (SR-EVAR, SR-PRIV).",
+    "Mots calmes et justes, choisis par la famille ; ne promettez jamais de garder un secret si la sécurité est en jeu (SR-EVAR).",
+    "Si l'enfant dit quelque chose d'inquiétant : écoutez calmement et demandez l'aide d'un professionnel local adapté (SR-EVAR).",
+    "Puzzle découpé par l'adulte avant la séance ; ciseaux rangés ; pièces grandes (SR-TOOLS, SR-SMALL).",
+    "Attendre reste gentil et court ; jamais de punition.",
+    "Le français d'abord ; un geste ou un mot anglais sont accueillis (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, yeux frottés, refus répétés, agitation, gêne, pleurs. Passez à la chanson « Voici la tête », puis terminez par le rituel de fin. On laisse tomber d'abord le puzzle ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "À l'école, ce moment d'éducation à la vie affective est mené en classe ; ici, l'adulte le mène avec un jouet. Teka n'enregistre rien de personnel. Attendre varie beaucoup selon les enfants (SR-IND)."
+}

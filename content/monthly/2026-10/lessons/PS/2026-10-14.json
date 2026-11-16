@@ -1,0 +1,227 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-PS-2026-10-14",
+  "academicYear": "2026-2027",
+  "level": "PS",
+  "date": "2026-10-14",
+  "contentOrigin": "canonical",
+  "title": "Le magasin de chaussures de Nounours",
+  "goals": [
+    {
+      "fr": "Donner deux, puis trois chaussures quand le client les demande.",
+      "enParentNote": "No new objective today: observation of giving an exact number (2, then 3) and of saying what one is doing."
+    },
+    {
+      "fr": "Dire ce qu'on fait (« Je range », « Je construis »), et refaire une petite tour de trois boîtes."
+    }
+  ],
+  "childSentence": "Voilà deux chaussures ! Moi, je range. Je construis la tour !",
+  "competencyLinks": {
+    "focus": [],
+    "review": ["TK-PS-TSP-EXS-01"],
+    "observe": ["TK-PS-LNG-DIS-02", "TK-PS-MTH-QTY-04"],
+    "readinessChecks": []
+  },
+  "entryCheck": "Pas de nouvel objectif aujourd'hui : on reprend « Donne-moi trois » (11 septembre), « Moi, je… » (10 septembre) et la construction pareille au modèle (2 octobre). Si c'est nouveau, ce n'est pas un retard.",
+  "successIndicators": [],
+  "materials": [
+    {
+      "item": "Chaussures et sandales propres de la famille (de tailles différentes)",
+      "qty": "6 à 8",
+      "safety": "Propres et sèches ; sans lacet qui traîne autour du cou ; les talons hauts restent rangés."
+    },
+    {
+      "item": "Boîtes à chaussures vides, ou autres boîtes légères",
+      "qty": "4 à 6",
+      "safety": "Vides et légères, sans agrafe (SR-MOVE)."
+    },
+    {
+      "item": "Un panier (le « sac » du client)",
+      "qty": "1",
+      "safety": "Posé au sol."
+    },
+    {
+      "item": "Nounours (le client)",
+      "qty": "1",
+      "safety": "Peluche sans petite pièce (SR-SMALL)."
+    }
+  ],
+  "preparation": {
+    "minutes": 5,
+    "steps": [
+      "Lisez le guide une fois, avec la comptine et l'histoire à voix haute.",
+      "Déroulé, à adapter : rituel d'ouverture 2 min → « Donne-moi deux chaussures » 4 min → jeu libre 10 min → pause mouvement 5 min → « La tour des boîtes » 3 min → « La boutique » 12 min → boisson et repos 5 min → histoire 3 min → rituel de fin 1 min.",
+      "Alignez les chaussures par terre : c'est la boutique. Mettez les boîtes en tas à côté et le panier près de Nounours.",
+      "Mettez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour et comptine du mois", "kind": "ritual", "minutes": 2, "adultGuided": true },
+    { "name": "Jeu libre, au choix de l'enfant (après les chaussures)", "kind": "free_play", "minutes": 10, "adultGuided": false },
+    { "name": "Pause mouvement : marcher avec de grands pas, puis sur la pointe des pieds", "kind": "movement", "minutes": 5, "adultGuided": false },
+    { "name": "Pause boisson et repos (avant l'histoire)", "kind": "rest", "minutes": 5, "adultGuided": false },
+    { "name": "Rituel de fin : c'est fini", "kind": "ritual", "minutes": 1, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "micro_block",
+      "title": "Donne-moi deux chaussures",
+      "minutes": 4,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (2 min) : « Bonjour ! On commence. » Comptine du mois (texte original Teka), avec les gestes : « Chaussette au pied, bonnet sur la tête, / manche au bras, et hop, c'est la fête ! / Je m'habille, un, deux, trois, / Nounours aussi, comme moi ! »",
+        "« Bienvenue au magasin de chaussures ! L'enfant est le vendeur. » Faites parler Nounours, le client : « Bonjour ! Donne-moi deux chaussures, s'il te plaît. » L'enfant met les chaussures dans le panier.",
+        "Comptez avec lui en sortant chaque chaussure du panier : « Une, deux. Deux chaussures, merci ! » Puis Nounours demande trois chaussures. Si trois va bien, une seule fois quatre.",
+        "Variez : montrez deux doigts sans rien dire : « Comme ça ! » Ensuite, jeu libre (10 min) puis pause mouvement (5 min)."
+      ],
+      "expectedChildAction": "L'enfant donne deux chaussures, puis trois, sur une demande orale ou des doigts montrés, et compte avec l'adulte.",
+      "dialogue": [
+        {
+          "parentFr": "Bonjour ! Donne-moi deux chaussures, s'il te plaît.",
+          "expectedChild": "Il met deux chaussures dans le panier, ou une seule, ou beaucoup.",
+          "recastFr": "Une, deux : deux chaussures ! Merci. (Ou : On compte ensemble… Il en manque une.)"
+        },
+        {
+          "parentFr": "Et maintenant, trois chaussures !",
+          "expectedChild": "Il en donne trois, ou dit « three ».",
+          "recastFr": "Une, deux, trois : trois chaussures !"
+        }
+      ],
+      "competencies": [{ "tagKind": "observe", "competencyId": "TK-PS-MTH-QTY-04" }]
+    },
+    {
+      "index": 2,
+      "kind": "micro_block",
+      "title": "La tour des boîtes",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement : « Le magasin a besoin d'une tour de boîtes ! » Construisez votre modèle en le disant : « Une grande boîte en bas, une boîte dessus, une petite boîte en haut. »",
+        "Donnez à l'enfant exactement trois boîtes pareilles : « Tu fais pareil, à côté ? » Le modèle reste visible.",
+        "Pendant qu'il construit : « Qu'est-ce que tu fais ? » Attendez sa réponse ; s'il ne dit rien, commencez : « Je… » et laissez-le finir : « … construis ! »"
+      ],
+      "expectedChildAction": "L'enfant refait une tour de trois boîtes à côté du modèle et dit ce qu'il fait, avec un verbe ou « je… ».",
+      "dialogue": [
+        {
+          "parentFr": "Qu'est-ce que tu fais ?",
+          "expectedChild": "Il dit « construis », « tour », « je fais », « building », ou montre.",
+          "recastFr": "Tu construis la tour ! Moi aussi, je construis."
+        },
+        {
+          "parentFr": "C'est pareil que mon modèle ?",
+          "expectedChild": "Il compare et fait oui, ou change une boîte.",
+          "recastFr": "Oui ! La grande en bas, la petite en haut : pareil."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-PS-TSP-EXS-01" },
+        { "tagKind": "observe", "competencyId": "TK-PS-LNG-DIS-02" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "play",
+      "title": "La boutique",
+      "minutes": 12,
+      "optional": false,
+      "adultGuided": false,
+      "steps": [
+        "Juste après la tour, laissez l'enfant jouer librement avec les chaussures, les boîtes, le panier et Nounours : vendre, acheter, essayer les chaussures, ranger dans les boîtes… C'est lui qui décide.",
+        "Restez à côté, sans consigne et sans série de questions. Si vous êtes le client, demandez seulement ce qu'il propose. De temps en temps, dites ce qu'il fait : « Tu ranges les sandales. »",
+        "Il peut essayer les grandes chaussures de la famille, assis par terre seulement : on ne marche pas avec, pour ne pas tomber.",
+        "Ensuite, rangez ensemble et passez à la pause boisson et repos (5 min)."
+      ],
+      "expectedChildAction": "L'enfant joue au magasin à sa façon, range et donne des chaussures, et dit parfois ce qu'il fait.",
+      "dialogue": [
+        {
+          "parentFr": "(S'il range une chaussure dans une boîte) Oh, tu ranges !",
+          "expectedChild": "Il dit « je range », ou continue.",
+          "recastFr": "Je range la chaussure dans la boîte."
+        },
+        {
+          "parentFr": "(S'il vous tend une chaussure) Merci ! C'est pour moi ?",
+          "expectedChild": "Il fait oui, ou dit « pour toi ».",
+          "recastFr": "Pour moi ! Une chaussure… et l'autre ?"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "observe", "competencyId": "TK-PS-LNG-DIS-02" },
+        { "tagKind": "observe", "competencyId": "TK-PS-MTH-QTY-04" }
+      ]
+    },
+    {
+      "index": 4,
+      "kind": "story",
+      "title": "Histoire : Nounours achète des chaussures",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause boisson et repos, asseyez-vous avec l'enfant, Nounours et deux paires de chaussures. Racontez lentement (histoire originale Teka) en faisant jouer Nounours.",
+        "« Nounours va au magasin. Il dit : “Bonjour ! Moi, je cherche des chaussures.” Le vendeur donne une chaussure. Nounours dit : “J'ai deux pieds : il me faut deux chaussures !” Le vendeur donne deux chaussures. Nounours les met. “Moi, je marche ! Moi, je saute !” Et Lili ? Lili a quatre pattes : “Moi, je veux quatre chaussures !” »",
+        "Racontez une deuxième fois : l'enfant donne les chaussures à Nounours, et dit avec vous « Moi, je marche ! Moi, je saute ! ».",
+        "Rituel de fin (1 min) : « C'est fini. Bravo ! Qu'est-ce que tu as fait au magasin ? » Acceptez un mot ou un geste, puis au revoir Nounours."
+      ],
+      "expectedChildAction": "L'enfant écoute, donne deux chaussures à Nounours et dit avec l'adulte une phrase en « Moi, je… ».",
+      "dialogue": [
+        {
+          "parentFr": "Nounours a deux pieds. Il faut combien de chaussures ?",
+          "expectedChild": "Il montre deux doigts, ou en donne deux.",
+          "recastFr": "Deux chaussures ! Une pour chaque pied."
+        },
+        {
+          "parentFr": "Nounours dit : « Moi, je… »",
+          "expectedChild": "Il dit « marche » ou « saute », ou mime.",
+          "recastFr": "« Moi, je marche ! Moi, je saute ! »"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "observe", "competencyId": "TK-PS-LNG-DIS-02" },
+        { "tagKind": "observe", "competencyId": "TK-PS-MTH-QTY-04" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: no new objective today. Donne-moi deux chaussures = give me two shoes, Qu'est-ce que tu fais ? = what are you doing?, Je range / je construis = I'm tidying / building, le vendeur / le client = seller / customer. Ask for two, then three; four only if three is easy. Accept a single verb or English, then recast: « Tu construis. »"
+  },
+  "practice": "Pendant la semaine, au moment de sortir, demandez « Donne-moi deux chaussures » ; quand l'enfant joue, demandez une fois « Qu'est-ce que tu fais ? » et redites sa réponse avec « Je… ».",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-PS-TSP-EXS-01",
+      "minutes": 3,
+      "how": "Dans « La tour des boîtes » : l'enfant refait, à côté du modèle visible, une tour de trois boîtes (grande en bas, petite en haut), avec les boîtes données, comme le 2 octobre."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-PS-MTH-QTY-04",
+      "watchFor": "Au magasin : donne-t-il exactement deux, puis trois chaussures sur une demande orale ? Et quand vous montrez deux doigts ? Notez à part s'il a compris le nombre en français ou en anglais.",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-PS-LNG-DIS-02",
+      "watchFor": "Pendant la tour et la boutique : quand on lui demande « Qu'est-ce que tu fais ? », répond-il avec un verbe (« construis », « range ») ou « je… » ? Le dit-il parfois tout seul ? Notez la langue ; la conjugaison n'est pas évaluée.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Demander une, puis deux chaussures, avec les doigts en même temps que les mots ; une tour de deux boîtes ; vous dites « Tu construis » et l'enfant redit « construis ».",
+    "harder": "Quatre chaussures une seule fois, si trois est facile ; l'enfant devient le client et demande un nombre ; il dit une petite phrase « Moi, je range les chaussures »."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : des chaussures de la maison, des boîtes vides, un panier et Nounours suffisent.",
+  "safety": [
+    "Chaussures propres et sèches ; on les essaie assis par terre, on ne marche pas avec des chaussures trop grandes.",
+    "Lacets jamais autour du cou ; talons hauts et chaussures pointues restent rangés (SR-SMALL).",
+    "Boîtes vides et légères seulement ; la tour reste petite (SR-MOVE).",
+    "Pause mouvement sur un sol dégagé, l'adulte présent (SR-MOVE).",
+    "Le français d'abord ; un geste ou un mot anglais sont accueillis (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, yeux frottés, refus répétés, chaussures lancées, pleurs. Passez à une demande de deux seulement, chantez doucement, puis terminez par le rituel de fin. On laisse tomber d'abord la tour ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Pas de nouvel objectif aujourd'hui ; rien n'est validé automatiquement. Demander quatre seulement quand trois est sûr ; la conjugaison n'est pas évaluée (SR-IND)."
+}

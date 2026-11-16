@@ -1,0 +1,221 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-GS-2026-10-26",
+  "academicYear": "2026-2027",
+  "level": "GS",
+  "date": "2026-10-26",
+  "contentOrigin": "canonical",
+  "title": "Le petit théâtre : le loup chez le docteur",
+  "goals": [
+    {
+      "fr": "Explorer des rôles simples : jouer un personnage de conte (le loup, Grand-Mère, Mina, le docteur) avec une voix et une posture qui lui vont, avec une marionnette puis avec son corps.",
+      "enParentNote": "Your child always chooses the role and may play the kind character. If the wolf feels scary, give it a funny voice or stop."
+    },
+    {
+      "fr": "Fabriquer les marionnettes avec du papier déjà utilisé, trouver la voix de chaque personnage et dessiner la musique du spectacle.",
+      "enParentNote": "Reuse, voices and the dot/line sound code from 15 October are revisited inside the theatre project."
+    }
+  ],
+  "childSentence": "Je suis le loup : j'ai une grosse voix grave, mais aujourd'hui, j'ai mal aux dents et je vais chez le docteur !",
+  "competencyLinks": {
+    "focus": ["TK-GS-ART-PRA-02"],
+    "review": ["TK-GS-VIV-MAT-04", "TK-GS-ART-ECO-01", "TK-GS-LNG-PHE-01"],
+    "observe": [],
+    "readinessChecks": []
+  },
+  "entryCheck": "Vendredi, l'enfant a joué un animal malade chez le docteur. S'il ne jouait pas encore un rôle, commencez avec une seule marionnette qu'il fait parler avec vous, et ne notez pas encore le jeu de rôle comme réussi.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-GS-ART-PRA-02",
+      "indicators": [
+        "Joue un personnage de conte avec une voix et une posture qui lui vont (le loup grave et courbé, Mina aiguë et rapide).",
+        "Fait parler une marionnette en suivant une histoire connue.",
+        "Invente une réplique nouvelle pour son personnage pendant le jeu."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Papier de brouillon (la boîte du 14 octobre) et deux ou trois sacs en papier ou vieilles chaussettes",
+      "qty": "3 feuilles + 3",
+      "safety": "Propres ; rien de petit collé (SR-ART)."
+    },
+    {
+      "item": "Feutres lavables, colle en bâton",
+      "qty": "3 + 1",
+      "safety": "Lavables, non toxiques ; mains lavées après (SR-ART)."
+    },
+    {
+      "item": "Une boîte à costumes : un foulard, un chapeau, un tablier, une blouse ou une grande chemise",
+      "qty": "3 ou 4",
+      "safety": "Pas d'écharpe nouée au cou ; rien sur le visage."
+    },
+    {
+      "item": "Une table renversée sur le côté, ou un drap tendu entre deux chaises : le théâtre",
+      "qty": "1",
+      "safety": "Table basse et stable ; personne ne monte dessus (SR-HEIGHT)."
+    },
+    {
+      "item": "Une casserole et une cuillère en bois, une feuille et un feutre pour la musique",
+      "qty": "1 de chaque",
+      "safety": "Volume moyen (SR-SOUND)."
+    }
+  ],
+  "preparation": {
+    "minutes": 7,
+    "steps": [
+      "Lisez le guide une fois, avec l'histoire du spectacle à voix haute.",
+      "Déroulé : rituel 3 min → « Les marionnettes de récup » 9 min → pause mouvement 3 min → « Le théâtre » 10 min → eau 3 min → « La musique du spectacle » 8 min → spectacle et rituel de fin 6 min.",
+      "Installez le théâtre (table sur le côté ou drap). Sortez la boîte de papier de brouillon et la boîte à costumes.",
+      "Rangez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour, la date et la comptine du renard rusé", "kind": "ritual", "minutes": 3, "adultGuided": true },
+    { "name": "Pause mouvement : marcher comme chaque personnage", "kind": "movement", "minutes": 3, "adultGuided": false },
+    { "name": "Eau et lavage des mains", "kind": "transition", "minutes": 3, "adultGuided": false },
+    { "name": "Le spectacle pour la famille et le rituel de fin", "kind": "ritual", "minutes": 6, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "block",
+      "title": "Les marionnettes de récup",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (3 min) : « Bonjour ! Aujourd'hui, nous sommes… » (la date du jour où vous jouez). Comptine du 29 septembre : « Le renard rusé, sous la lune, / cherche les poules, une à une, / mais la porte est bien fermée : / on attend, on est en sécurité ! »",
+        "« Aujourd'hui, on fait un théâtre. Pour les marionnettes, on prend du papier neuf ou du papier déjà utilisé ? » L'enfant va chercher le papier de brouillon lui-même et explique : on ne gaspille pas.",
+        "Il fabrique deux ou trois marionnettes : le loup (oreilles pointues, grandes dents), Grand-Mère, le docteur Pilou. Il dessine sur le brouillon, découpe avec des ciseaux à bouts ronds ou vous découpez, puis colle sur le sac ou la chaussette.",
+        "Trouvez la voix de chaque personnage : « Le loup, sa voix est grave ou aiguë ? » L'enfant essaie : grave et lente pour le loup, aiguë et rapide pour Mina, tremblante pour Grand-Mère. Il fait un long « ouuuuu » de loup, puis un « hiii » de souris très aigu.",
+        "Ensuite, pause mouvement (3 min) : marcher comme le loup (courbé, à pas lourds), comme Mina (vite, sur la pointe des pieds), comme Grand-Mère (doucement)."
+      ],
+      "expectedChildAction": "L'enfant choisit seul le papier de brouillon, fabrique ses marionnettes et trouve pour chaque personnage une voix grave, aiguë, longue ou tremblante.",
+      "dialogue": [
+        {
+          "parentFr": "Papier neuf ou papier déjà utilisé, pour les marionnettes ?",
+          "expectedChild": "« Le brouillon ! »",
+          "recastFr": "Le papier de brouillon : on ne gaspille pas. Le gardien de la maison s'en souvient !"
+        },
+        {
+          "parentFr": "La voix du loup, elle est comment ?",
+          "expectedChild": "« Grosse ! » et il parle grave.",
+          "recastFr": "Une voix grave et lente : « Bonjouuur… » Et Mina ? Une petite voix aiguë !"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-GS-VIV-MAT-04" },
+        { "tagKind": "review", "competencyId": "TK-GS-LNG-PHE-01" },
+        { "tagKind": "focus", "competencyId": "TK-GS-ART-PRA-02" }
+      ]
+    },
+    {
+      "index": 2,
+      "kind": "block",
+      "title": "Le théâtre : le loup chez le docteur",
+      "minutes": 10,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Racontez d'abord l'histoire originale Teka : « Le loup a mal aux dents : il a mangé trop de bonbons. Il frappe chez le docteur Pilou : “Toc, toc ! Soignez-moi !” Pilou a un peu peur. Mais il dit : “Ouvre grand la bouche… Oh ! Il faut te brosser les dents, matin et soir.” »",
+        "« Le loup grogne : “Je ne veux pas !” Grand-Mère arrive avec une brosse à dents géante : “Monsieur le loup, c'est comme ça qu'on garde de belles dents !” Le loup se brosse les dents. Il sourit : il n'a plus mal. »",
+        "L'enfant choisit son rôle : le loup, le docteur ou Grand-Mère. S'il ne veut pas jouer le loup, c'est vous qui le jouez, d'une voix drôle.",
+        "Jouez l'histoire derrière le théâtre avec les marionnettes. Puis rejouez-la avec le corps et les costumes : chacun met un costume de la boîte.",
+        "Encouragez une réplique nouvelle : « Qu'est-ce que le loup pourrait dire d'autre ? » L'enfant invente (« Je ne mangerai plus les poules ! »)."
+      ],
+      "expectedChildAction": "L'enfant joue un personnage avec la voix et la posture qui conviennent, fait parler sa marionnette en suivant l'histoire, puis invente une réplique.",
+      "dialogue": [
+        {
+          "parentFr": "Tu veux être qui : le loup, le docteur ou Grand-Mère ?",
+          "expectedChild": "« Le docteur ! »",
+          "recastFr": "Tu es le docteur Pilou. Moi, je fais le loup. « Docteur, j'ai mal aux dents ! »"
+        },
+        {
+          "parentFr": "Qu'est-ce que le loup pourrait dire d'autre ?",
+          "expectedChild": "« Merci docteur ! » ou « J'aime pas les brosses ! »",
+          "recastFr": "« Je n'aime pas la brosse à dents ! » grogne le loup. Bonne réplique, avec une voix bien grave !"
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-GS-ART-PRA-02" }]
+    },
+    {
+      "index": 3,
+      "kind": "block",
+      "title": "La musique du spectacle",
+      "minutes": 8,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après l'eau : « Notre spectacle a besoin d'une musique. Tu te souviens du code du 15 octobre ? » Un point pour un son court, un trait pour un son long, une vague pour un son qui glisse.",
+        "Cachez-vous derrière le théâtre : faites des sons avec la casserole et la voix (les pas du loup : courts ; Grand-Mère qui arrive : long ; le loup qui grogne : une vague). L'enfant les dessine dans l'ordre.",
+        "Puis l'enfant compose la musique du début du spectacle : il dessine trois ou quatre signes, et vous les jouez en suivant son dessin. Il vérifie : « C'est ce que j'ai dessiné ? »",
+        "Fin du spectacle : « Le théâtre ferme : qu'est-ce qu'on fait avec la lumière ? » L'enfant éteint la lumière en sortant de la pièce vide (interrupteur seulement).",
+        "Juste après, spectacle et rituel de fin (6 min) : l'enfant joue la musique dessinée, puis l'histoire avec les marionnettes devant quelqu'un de la maison."
+      ],
+      "expectedChildAction": "L'enfant dessine les sons entendus avec le code inventé, compose une petite musique dessinée que l'adulte joue, et éteint la lumière en quittant la pièce.",
+      "dialogue": [
+        {
+          "parentFr": "Les pas du loup : tu dessines quoi ?",
+          "expectedChild": "« Des points ! »",
+          "recastFr": "Des points : des sons courts, boum, boum, boum."
+        },
+        {
+          "parentFr": "Je joue ta musique. C'est bien ce que tu as dessiné ?",
+          "expectedChild": "« Non, là c'est long ! »",
+          "recastFr": "Tu as raison : ici, c'est un trait, un son long. Je recommence : ouuuuu."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-GS-ART-ECO-01" },
+        { "tagKind": "review", "competencyId": "TK-GS-VIV-MAT-04" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: le rôle = role, la réplique = line (in a play), la voix grave / aiguë = low / high voice, le papier de brouillon = scrap paper, se brosser les dents = to brush one's teeth. Your child chooses the role; you may play the wolf with a funny voice."
+  },
+  "practice": "Pendant la semaine, rejouez le spectacle avec d'autres personnages de contes. Brossez-vous les dents en racontant le loup. Rangez les marionnettes dans la boîte à costumes.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-GS-VIV-MAT-04",
+      "minutes": 2,
+      "how": "Dans « Les marionnettes de récup » et à la fin de « La musique du spectacle » : l'enfant choisit seul le papier de brouillon et éteint la lumière en quittant la pièce."
+    },
+    {
+      "competencyId": "TK-GS-ART-ECO-01",
+      "minutes": 3,
+      "how": "Dans « La musique du spectacle » : l'enfant dessine des sons cachés avec le code point / trait / vague et compose une petite musique dessinée."
+    },
+    {
+      "competencyId": "TK-GS-LNG-PHE-01",
+      "minutes": 2,
+      "how": "Dans « Les marionnettes de récup » : l'enfant cherche la voix grave du loup, aiguë de Mina, tremblante de Grand-Mère, et prolonge « ouuuu » et « hiii »."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-GS-ART-PRA-02",
+      "watchFor": "L'enfant joue-t-il un personnage avec une voix et une posture adaptées ? Fait-il parler sa marionnette en suivant l'histoire ? Invente-t-il une réplique ? Notez le rôle choisi, sans jamais l'imposer.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Une seule marionnette, faite avec l'adulte ; l'enfant fait seulement les répliques « Toc, toc ! » et « J'ai mal aux dents ! » ; deux signes de musique (point, trait).",
+    "harder": "L'enfant ajoute un personnage (la poule, le renard) et sa voix ; il joue deux rôles en changeant de voix ; il dessine une musique de six signes et la joue lui-même."
+  },
+  "printerFreeVariant": "Aucune impression : marionnettes en papier de brouillon, sacs ou chaussettes ; théâtre en table ou en drap ; l'histoire est dans ce guide.",
+  "safety": [
+    "Ciseaux à bouts ronds pour l'enfant ; l'adulte fait les découpes difficiles (SR-TOOLS). Feutres et colle lavables ; mains lavées après (SR-ART).",
+    "Table du théâtre basse et stable ; personne ne monte dessus ni ne passe par-dessus (SR-HEIGHT).",
+    "Costumes sans écharpe nouée au cou, rien sur le visage.",
+    "L'enfant éteint seulement l'interrupteur, jamais une prise (SR-TOOLS).",
+    "Le loup reste un personnage de conte : l'enfant choisit son rôle ; voix drôle ou arrêt s'il a peur (SR-FAT).",
+    "Le français d'abord ; l'enfant peut répondre en anglais ou en mélangeant, et l'adulte redit en français sans corriger (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : agitation, rires qui débordent, bâillements, peur du loup, refus. Jouez l'histoire une seule fois avec les marionnettes, puis passez au spectacle court. On laisse tomber d'abord la troisième marionnette, puis la musique composée. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Le théâtre de la maison remplace la scène et le groupe de l'école : la famille sert de public. Les personnages archétypaux peuvent faire peur : l'enfant peut toujours jouer le personnage gentil (SR-IND)."
+}

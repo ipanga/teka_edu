@@ -1,0 +1,220 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-GS-2026-10-14",
+  "academicYear": "2026-2027",
+  "level": "GS",
+  "date": "2026-10-14",
+  "contentOrigin": "canonical",
+  "title": "Le gardien de la maison et la goutte cachée",
+  "goals": [
+    {
+      "fr": "Commencer à agir seul pour l'environnement à la maison : fermer le robinet, éteindre la lumière en quittant une pièce, réutiliser le papier de brouillon.",
+      "enParentNote": "Eco-gestures are encouraged habits; your child is never made responsible for the family's energy use. Light switches only: no plugs or sockets."
+    },
+    {
+      "fr": "Trouver le rang d'une carte dans une rangée de dix, bouger sur une musique et le raconter, et jouer à un jeu de doigts dans une autre langue.",
+      "enParentNote": "English or a family language (Lingala, Swahili…) is a comparison tool; French stays the main language of the session."
+    }
+  ],
+  "childSentence": "Je quitte la pièce : j'éteins la lumière. Je me savonne : je ferme le robinet. Je suis le gardien de la maison !",
+  "competencyLinks": {
+    "focus": ["TK-GS-VIV-MAT-04"],
+    "review": ["TK-GSB-ART-ECO-01"],
+    "observe": ["TK-GS-MTH-RNG-01", "TK-GS-LNG-DIV-01"],
+    "readinessChecks": [
+      {
+        "competencyId": "TK-GSB-ART-ECO-01",
+        "ifNotYetSeen": "Si l'enfant ne bouge pas encore sur la musique en disant ce qu'il fait, bougez avec lui et nommez ses gestes. Demain, le dessin de la musique commencera par deux sons seulement (un court, un long), et cet objectif n'est pas noté comme réussi ce jour-là."
+      }
+    ]
+  },
+  "entryCheck": "Hier, l'enfant a fermé le robinet en se savonnant, comme vous le lui montriez. S'il ne le faisait pas encore, aujourd'hui on commence par ce seul geste, fait ensemble ; on ne note pas encore l'action « seul » comme réussie.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-GS-VIV-MAT-04",
+      "indicators": [
+        "Ferme le robinet en se savonnant les mains, sans qu'on le lui rappelle.",
+        "Éteint la lumière (interrupteur seulement) en quittant une pièce vide, de lui-même.",
+        "Utilise le dos d'une feuille déjà utilisée pour dessiner, et explique pourquoi."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Une boîte en carton pour le « papier de brouillon » (feuilles écrites d'un seul côté)",
+      "qty": "1",
+      "safety": "Feuilles sans agrafe."
+    },
+    {
+      "item": "Un badge « Gardien de la maison » dessiné sur du carton, avec un ruban ou une pince à linge",
+      "qty": "1",
+      "safety": "Pas d'épingle ; pas de ruban autour du cou."
+    },
+    {
+      "item": "Dix cartes identiques en papier de brouillon, un rond bleu et un rond rouge (un pour chaque bout de la rangée)",
+      "qty": "10 + 2",
+      "safety": "Rien à signaler."
+    },
+    {
+      "item": "Une goutte d'eau dessinée sur un petit papier (à cacher sous une carte)",
+      "qty": "1",
+      "safety": "Rien à signaler."
+    },
+    {
+      "item": "Une musique choisie par l'adulte (chantée ou écoutée quelques minutes), une lente et une rapide",
+      "qty": "2",
+      "safety": "Volume moyen ; l'appareil reste hors de vue de l'enfant (SR-SOUND, SR-SCREEN)."
+    }
+  ],
+  "preparation": {
+    "minutes": 7,
+    "steps": [
+      "Lisez le guide une fois, avec l'histoire à voix haute.",
+      "Déroulé : rituel 3 min → « Le gardien de la maison » 10 min → pause mouvement 3 min → « Où est la goutte ? » 9 min → eau 3 min → « La musique et les langues » 9 min → histoire et rituel de fin 6 min.",
+      "Faites le badge et la boîte à brouillon. Découpez dix cartes identiques dans du papier de brouillon. Préparez deux musiques (ou chantez : lente « comme un éléphant », rapide « comme un oiseau »).",
+      "Vérifiez que les interrupteurs sont à portée de main de l'enfant sans grimper. Rangez le téléphone hors de vue."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour, la date et la comptine de la rue", "kind": "ritual", "minutes": 3, "adultGuided": true },
+    { "name": "Pause mouvement : la goutte qui roule", "kind": "movement", "minutes": 3, "adultGuided": false },
+    { "name": "Eau : un verre d'eau, et le robinet bien fermé", "kind": "transition", "minutes": 3, "adultGuided": false },
+    { "name": "Histoire et rituel de fin", "kind": "ritual", "minutes": 6, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "block",
+      "title": "Le gardien de la maison",
+      "minutes": 10,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (3 min) : « Bonjour ! Aujourd'hui, nous sommes… » (la date du jour où vous jouez). Chantez la comptine de la rue : « Dans ma rue, j'entends des bruits : / vroum la voiture, plic plic la pluie, / toc toc le voisin à la maison, / et moi, je chante ma chanson ! »",
+        "Donnez le badge : « Aujourd'hui, tu es le gardien de la maison. Le gardien fait attention à l'eau, à la lumière et au papier. » Demandez : « Qu'est-ce qu'on peut faire pour ne pas gaspiller ? » Accueillez ses idées.",
+        "Tour de la maison : dans chaque pièce, l'enfant regarde. « Il y a quelqu'un dans cette pièce ? Non ? Alors… » Il éteint la lumière lui-même, avec l'interrupteur. On ne touche jamais une prise.",
+        "Au lavabo : il se lave les mains et ferme le robinet en se savonnant, sans que vous le disiez. Félicitez s'il y pense seul.",
+        "Montrez la boîte à brouillon : « Cette feuille est écrite d'un seul côté. On peut dessiner derrière. » L'enfant trie trois ou quatre feuilles : brouillon ou poubelle ?",
+        "Ensuite, pause mouvement (3 min) : l'enfant est une goutte d'eau qui roule par terre, glisse, puis s'arrête quand vous dites « Robinet fermé ! »"
+      ],
+      "expectedChildAction": "L'enfant éteint la lumière d'une pièce vide, ferme le robinet en se savonnant sans rappel, trie des feuilles pour le brouillon et dit pourquoi on ne gaspille pas.",
+      "dialogue": [
+        {
+          "parentFr": "Il n'y a personne dans la chambre. Qu'est-ce que le gardien fait ?",
+          "expectedChild": "« J'éteins ! » ou il éteint.",
+          "recastFr": "Tu éteins la lumière : personne n'en a besoin. Bravo, gardien !"
+        },
+        {
+          "parentFr": "Pourquoi on ferme le robinet quand on se savonne ?",
+          "expectedChild": "« Pour pas gaspiller. » ou « Water is finished. »",
+          "recastFr": "Pour ne pas gaspiller l'eau : l'eau est précieuse. Je ferme le robinet."
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-GS-VIV-MAT-04" }]
+    },
+    {
+      "index": 2,
+      "kind": "block",
+      "title": "Où est la goutte ?",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Posez les dix cartes en ligne, le rond bleu à un bout, le rond rouge à l'autre. L'enfant ferme les yeux ; vous cachez la goutte sous une carte.",
+        "« La goutte est sous la sixième carte, en partant du rond bleu. » L'enfant compte depuis le bleu, en touchant : « un, deux… six », et soulève. Vous dites « la première, la deuxième… la sixième » ; il peut répondre en comptant.",
+        "Inversez : l'enfant cache la goutte et vous dit où elle est. « Sous la combien ? En partant de quel rond ? »",
+        "Changez le point de départ : « Maintenant, je pars du rond rouge. Elle est sous la troisième carte. » Puis : « La première carte, la dernière, l'avant-dernière ? » Montrez-les.",
+        "Ensuite, eau (3 min) : un verre d'eau, et le gardien vérifie que le robinet est bien fermé."
+      ],
+      "expectedChildAction": "L'enfant trouve la carte demandée en comptant depuis le bon bout, indique lui-même la place de la goutte et retrouve une place en partant de l'autre bout.",
+      "dialogue": [
+        {
+          "parentFr": "La goutte est sous la sixième carte, en partant du rond bleu.",
+          "expectedChild": "Il compte « un, deux… six » et soulève.",
+          "recastFr": "La sixième en partant du bleu : bravo ! Tu as compté depuis le bon bout."
+        },
+        {
+          "parentFr": "Et en partant du rond rouge, elle est sous la combien ?",
+          "expectedChild": "« La six. » ou il recompte depuis le rouge.",
+          "recastFr": "Depuis le rouge, on recompte : c'est la cinquième carte. La place change quand on part de l'autre bout !"
+        }
+      ],
+      "competencies": [{ "tagKind": "observe", "competencyId": "TK-GS-MTH-RNG-01" }]
+    },
+    {
+      "index": 3,
+      "kind": "block",
+      "title": "La musique et les langues",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Repère de départ : jouez ou chantez la musique lente. L'enfant bouge comme il l'entend, puis dit ce qu'il a fait : « J'ai marché lourd, comme un éléphant. » Puis la musique rapide. (Pas encore vu : voir le repère.)",
+        "Jeu de doigts du 14 septembre, en français : « Un petit doigt dit bonjour, / deux petits doigts font un tour, / trois petits doigts sautent en rond, / quatre petits doigts touchent le fond, / cinq petits doigts : au revoir ! »",
+        "Le même jeu en anglais (texte original Teka) : « One little finger says hello, / two little fingers turn just so, / three little fingers jump around, / four little fingers touch the ground, / five little fingers wave goodbye! » Ou dans une langue de la famille.",
+        "Le jeu des bonjours : « Bonjour » en français, « hello » en anglais, « mbote » en lingala, « jambo » en swahili… L'enfant dit ceux qu'il connaît. « Écoute le début de hello : hhh… Et le début de bonjour ? » L'enfant redit les mots comme il veut ; on ne corrige pas l'accent.",
+        "Juste après, histoire et rituel de fin (6 min) : histoire originale Teka « Pilou et la goutte perdue » (étape suivante), puis l'enfant montre son badge à quelqu'un de la maison et explique un geste du gardien.",
+        "« Dans la maison de Pilou, le robinet coule toute la nuit. Une petite goutte se perd : “Où vais-je ? Je suis précieuse !” Au matin, Mina la voit : “Pilou, ton robinet est ouvert !” Pilou le ferme. La goutte dit merci. Depuis, Pilou est le gardien de l'eau : il ferme le robinet et éteint la lumière. »"
+      ],
+      "expectedChildAction": "L'enfant bouge sur la musique et dit ce qu'il a fait, joue le jeu de doigts en français puis dans une autre langue, et remarque un son différent du français.",
+      "dialogue": [
+        {
+          "parentFr": "Sur la musique lente, comment tu as bougé ?",
+          "expectedChild": "« Comme un éléphant. »",
+          "recastFr": "Tu as marché lentement et lourdement, comme un éléphant."
+        },
+        {
+          "parentFr": "« Hello » et « bonjour » : quel son est différent ?",
+          "expectedChild": "« Le hhh ! »",
+          "recastFr": "Oui : au début de « hello », on souffle un petit « h ». « Bonjour » commence par « b »."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-GSB-ART-ECO-01" },
+        { "tagKind": "observe", "competencyId": "TK-GS-LNG-DIV-01" },
+        { "tagKind": "focus", "competencyId": "TK-GS-VIV-MAT-04" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: le gardien = the guardian, gaspiller = to waste, éteindre la lumière = to switch off the light, le papier de brouillon = scrap paper, la sixième carte = the sixth card, en partant du rond bleu = starting from the blue dot. The child may answer ranks by counting; you model premier, deuxième…"
+  },
+  "practice": "Toute la semaine, l'enfant porte son badge à un moment de la journée et vérifie lumières et robinet. Il dessine au dos du papier de brouillon. Rejouez la goutte cachée avec six puis dix cartes.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-GSB-ART-ECO-01",
+      "minutes": 3,
+      "how": "Repère de départ au début de « La musique et les langues » : l'enfant bouge sur une musique lente puis rapide et dit avec des mots comment il a bougé."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-GS-MTH-RNG-01",
+      "watchFor": "L'enfant trouve-t-il la carte demandée dans une rangée de dix ? Compte-t-il depuis le bon bout quand on change de départ ? Montre-t-il la première, la dernière, l'avant-dernière ? Il peut répondre en comptant.",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-GS-LNG-DIV-01",
+      "watchFor": "L'enfant participe-t-il au jeu de doigts dans une autre langue ? Remarque-t-il un son différent, comme le petit souffle au début de « hello » ? Notez avec plaisir les langues de la famille qu'il connaît.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Deux gestes du gardien seulement (lumière, robinet) ; six cartes et départ toujours du rond bleu ; première et dernière carte seulement ; jeu de doigts seulement en français, puis on écoute l'autre langue.",
+    "harder": "L'enfant invente un troisième geste (fermer la porte du frigo vite, garder une bouteille pour la réutiliser) ; il cache la goutte et donne l'indice depuis le rond rouge ; il enseigne le jeu de doigts à quelqu'un."
+  },
+  "printerFreeVariant": "Aucune impression : badge, cartes et goutte sont faits à la main dans du papier de brouillon ; la musique peut être chantée par l'adulte ; textes et histoire dans ce guide.",
+  "safety": [
+    "L'enfant touche seulement les interrupteurs, jamais une prise, un fil ou un appareil électrique (SR-TOOLS).",
+    "Il ne grimpe sur rien pour atteindre un interrupteur ; s'il est trop haut, c'est l'adulte qui éteint (SR-HEIGHT).",
+    "Le badge tient avec une pince à linge, jamais avec une épingle ni un ruban autour du cou.",
+    "Musique à volume moyen ; l'appareil reste hors de vue de l'enfant (SR-SOUND, SR-SCREEN).",
+    "Eau essuyée tout de suite près du lavabo (SR-WATER).",
+    "Le français d'abord ; l'enfant peut répondre en anglais ou en mélangeant, et l'adulte redit en français sans corriger (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, agitation, jeu avec l'interrupteur (allumer-éteindre), refus. Rangez le badge, faites la goutte qui roule doucement, puis l'histoire. On laisse tomber d'abord le changement de départ dans la rangée, puis le jeu des bonjours. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire. Si l'adulte fait écouter une musique, il choisit quelques minutes, sans image, et l'appareil reste hors de vue de l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Les gestes pour l'environnement sont des habitudes encouragées : l'enfant n'est pas responsable de l'énergie de la maison. Teka n'enseigne pas l'anglais : l'autre langue sert à comparer les sons (SR-IND)."
+}

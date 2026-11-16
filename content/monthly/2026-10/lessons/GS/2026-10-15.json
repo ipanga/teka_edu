@@ -1,0 +1,233 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-GS-2026-10-15",
+  "academicYear": "2026-2027",
+  "level": "GS",
+  "date": "2026-10-15",
+  "contentOrigin": "canonical",
+  "title": "Dessiner les sons cachés et le sac du loup",
+  "goals": [
+    {
+      "fr": "Traduire la musique en dessin : inventer un code (un point pour un son court, un trait pour un son long, une vague pour un son qui glisse) et dessiner des sons entendus sans les voir.",
+      "enParentNote": "You make sounds hidden behind a cushion; your child draws them with a code invented together. Explaining the drawing matters more than its beauty."
+    },
+    {
+      "fr": "Commencer les mots du corps et des vêtements, courir longtemps sur une chanson, reconnaître des solides au toucher et dire comment est le loup des contes.",
+      "enParentNote": "New word set for this period: body, clothes and health (le pantalon, la chemise, le bonnet, les chaussures)."
+    }
+  ],
+  "childSentence": "Un point, c'est un son court ; un trait, c'est un son long ; une vague, c'est un son qui glisse !",
+  "competencyLinks": {
+    "focus": ["TK-GS-ART-ECO-01"],
+    "review": ["TK-GSB-MTH-FRM-01"],
+    "observe": ["TK-GS-PHY-DEP-02", "TK-GS-LNG-CMP-01"],
+    "readinessChecks": [
+      {
+        "competencyId": "TK-GSB-MTH-FRM-01",
+        "ifNotYetSeen": "Si l'enfant ne retrouve pas encore un solide au toucher, laissez-le regarder dans le sac puis toucher. Demain, le tri des formes commence avec des formes de même couleur et de même taille seulement, et le tri « quelle que soit la couleur » n'est pas noté comme réussi ce jour-là."
+      }
+    ]
+  },
+  "entryCheck": "Hier, l'enfant a bougé sur une musique et dit comment il a bougé. S'il n'y arrivait pas encore, commencez avec deux sons seulement (un court, un long) et dessinez avec lui ; on ne note pas encore le dessin de la musique comme réussi.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-GS-ART-ECO-01",
+      "indicators": [
+        "Dessine un code différent pour un son court et pour un son long.",
+        "Explique son dessin : « Ici, c'était court ; là, c'était long. »",
+        "Dessine une petite suite de trois ou quatre sons entendus, dans l'ordre."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Un gros coussin ou un drap tendu pour se cacher",
+      "qty": "1",
+      "safety": "Rien à signaler."
+    },
+    {
+      "item": "Pour les sons : une casserole et une cuillère en bois, un bol en métal, la voix de l'adulte",
+      "qty": "1 de chaque",
+      "safety": "Volume moyen (SR-SOUND)."
+    },
+    {
+      "item": "Une grande feuille et des feutres lavables",
+      "qty": "1 + 3",
+      "safety": "Lavables, non toxiques ; rangés à la fin (SR-ART)."
+    },
+    {
+      "item": "Une taie d'oreiller (le sac du loup)",
+      "qty": "1",
+      "safety": "On ne la met jamais sur la tête."
+    },
+    {
+      "item": "Dans le sac : une balle (boule), une boîte en carton (cube), un rouleau de papier toilette (cylindre)",
+      "qty": "3",
+      "safety": "Objets assez gros : rien ne passe dans un rouleau de papier toilette (SR-SMALL)."
+    },
+    {
+      "item": "Six formes en carton découpées par l'adulte : deux triangles, deux carrés, deux disques",
+      "qty": "6",
+      "safety": "Découpe faite par l'adulte (SR-TOOLS)."
+    },
+    {
+      "item": "Une marionnette de loup (une chaussette grise) ou une peluche",
+      "qty": "1",
+      "safety": "Sans petite décoration collée."
+    }
+  ],
+  "preparation": {
+    "minutes": 8,
+    "steps": [
+      "Lisez le guide une fois, avec la nouvelle comptine et le conte à voix haute.",
+      "Déroulé : rituel 3 min → « Les sons cachés » 10 min → eau 3 min → « La course de la chanson » 8 min → pause calme 3 min → « Le sac du loup » 10 min → histoire et rituel de fin 6 min. Un peu moins de 45 minutes.",
+      "Préparez trois sons derrière le coussin : un coup de cuillère (court), un « ouuuu » de voix (long), une voix qui glisse du grave à l'aigu (vague). Mettez les trois solides dans la taie d'oreiller.",
+      "Choisissez un espace pour courir : cour sûre ou pièce dégagée. Rangez le téléphone hors de vue."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour, la date et la comptine des vêtements", "kind": "ritual", "minutes": 3, "adultGuided": true },
+    { "name": "Eau et pause", "kind": "transition", "minutes": 3, "adultGuided": false },
+    { "name": "Pause calme : on souffle, on s'assoit", "kind": "rest", "minutes": 3, "adultGuided": false },
+    { "name": "Histoire et rituel de fin", "kind": "ritual", "minutes": 6, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "block",
+      "title": "Les sons cachés",
+      "minutes": 10,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (3 min) : « Bonjour ! Aujourd'hui, nous sommes… » (la date du jour où vous jouez). Nouvelle comptine de la semaine (texte original Teka), en montrant chaque vêtement : « Mon pantalon, ma chemise, / mes chaussettes… et ma valise ? / Non ! Mon bonnet, mes souliers : / me voilà prêt, on peut jouer ! »",
+        "Cachez-vous derrière le coussin. « Écoute bien : tu ne vois pas, tu entends seulement. » Faites un coup de cuillère. « C'était court ou long ? » Puis un « ouuuu » long.",
+        "Inventez le code ensemble : « Pour un son court, qu'est-ce qu'on dessine ? » Proposez si besoin : un point pour court, un trait pour long, une vague pour la voix qui glisse. L'enfant choisit.",
+        "Jeu : faites un son caché ; l'enfant le dessine avec le code. Puis une petite suite : court, court, long. Il dessine les trois dans l'ordre, de gauche à droite.",
+        "Inversez : l'enfant se cache et fait une suite ; vous la dessinez. Il vérifie votre dessin.",
+        "Ensuite, eau et pause (3 min)."
+      ],
+      "expectedChildAction": "L'enfant écoute des sons sans les voir, invente un code avec l'adulte, dessine des sons courts, longs ou qui glissent, puis une suite de trois sons dans l'ordre, et explique son dessin.",
+      "dialogue": [
+        {
+          "parentFr": "Ce son-là, c'était court ou long ?",
+          "expectedChild": "« Court ! » ou « short ».",
+          "recastFr": "Court, comme un petit coup. On dessine un point."
+        },
+        {
+          "parentFr": "Explique-moi ton dessin.",
+          "expectedChild": "« Là, deux points, et là, un trait. »",
+          "recastFr": "Deux sons courts, puis un son long. Ton dessin raconte exactement ce que tu as entendu !"
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-GS-ART-ECO-01" }]
+    },
+    {
+      "index": 2,
+      "kind": "block",
+      "title": "La course de la chanson",
+      "minutes": 8,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Chanson du 17 septembre : « Je cours, je cours, comme le vent, ouuuu, / je cours, je cours, tout doucement, / je souffle, je souffle, je ne m'arrête pas, / et quand la chanson s'arrête… je m'arrête là ! »",
+        "Règle : « Tant que je chante, tu cours doucement, sans t'arrêter. Quand je m'arrête, tu t'arrêtes. » L'enfant fait des tours (dehors ou dans la pièce), à son rythme.",
+        "Chantez la chanson deux fois de suite, puis trois si l'enfant va bien. « Doucement, comme une tortue qui ne s'arrête jamais, pas comme un lapin qui s'épuise ! »",
+        "Après chaque course : « Tu as couru toute la chanson ? Comment est ton souffle ? » Pas de course contre le temps, pas de comparaison.",
+        "Ensuite, pause calme (3 min) : on souffle comme le vent, puis on s'assoit pour le sac du loup."
+      ],
+      "expectedChildAction": "L'enfant court doucement sans s'arrêter pendant une ou deux chansons, garde un rythme régulier et dit comment est son souffle.",
+      "dialogue": [
+        {
+          "parentFr": "Tu as couru toute la chanson sans t'arrêter ?",
+          "expectedChild": "« Oui ! » ou « Je me suis arrêté une fois. »",
+          "recastFr": "Tu as couru toute la chanson ! La prochaine fois, on essaie deux chansons, doucement."
+        },
+        {
+          "parentFr": "Pour courir longtemps, on court vite ou doucement ?",
+          "expectedChild": "« Vite ! »",
+          "recastFr": "Doucement ! Comme la tortue : on garde son souffle et on continue."
+        }
+      ],
+      "competencies": [{ "tagKind": "observe", "competencyId": "TK-GS-PHY-DEP-02" }]
+    },
+    {
+      "index": 3,
+      "kind": "block",
+      "title": "Le sac du loup",
+      "minutes": 10,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Repère de départ : le loup (la marionnette) apporte son sac. « Mets ta main dans le sac sans regarder. Trouve la boule. » Puis le cube (la boîte), puis le cylindre (le rouleau). (Pas encore vu : voir le repère.)",
+        "Montrez les six formes en carton. L'enfant les classe en trois tas : les triangles, les carrés, les disques. Dites « disque », pas « rond ».",
+        "Juste après, histoire et rituel de fin (6 min) : conte original Teka « Le loup qui avait froid » (étape suivante). Arrêtez-vous avant la fin : « À ton avis, qu'est-ce que le loup va faire ? » Puis l'enfant chante la comptine des vêtements à quelqu'un de la maison.",
+        "« L'hiver, le loup a froid. Il voit le linge de la famille Lapin qui sèche dehors : un bonnet, une écharpe, un pantalon. Il a une idée… (pause). Il prend la voix douce de Maman Lapin : “Petits, apportez-moi le linge !” Mais les petits lapins voient une grosse patte grise sous la porte. Ils n'ouvrent pas. Le loup repart, et il tricote lui-même son bonnet ! »",
+        "Après l'histoire : « Comment il est, le loup, dans ce conte ? » (rusé, menteur, il a froid). « Et à la fin ? » Si le loup inquiète l'enfant, faites-lui une voix drôle ; on peut s'arrêter."
+      ],
+      "expectedChildAction": "L'enfant retrouve la boule, le cube et le cylindre au toucher, classe les triangles, carrés et disques, prédit ce que le loup va faire et dit deux traits du loup.",
+      "dialogue": [
+        {
+          "parentFr": "Trouve le cube sans regarder. Comment tu le reconnais ?",
+          "expectedChild": "« Il a des coins. »",
+          "recastFr": "Le cube a des coins et des faces plates. La boule, elle, roule partout."
+        },
+        {
+          "parentFr": "À ton avis, qu'est-ce que le loup va faire ?",
+          "expectedChild": "« Il va voler le bonnet ! » ou « Il va mentir. »",
+          "recastFr": "Tu penses qu'il va ruser, parce que dans les contes, le loup est rusé. On va voir…"
+        },
+        {
+          "parentFr": "Comment les petits lapins ont reconnu le loup ?",
+          "expectedChild": "« La patte ! »",
+          "recastFr": "Ils ont vu sa grosse patte grise sous la porte : sa voix mentait, mais pas sa patte !"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-GSB-MTH-FRM-01" },
+        { "tagKind": "observe", "competencyId": "TK-GS-LNG-CMP-01" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: court / long = short / long (sound), un point / un trait / une vague = a dot / a line / a wave, la boule / le cube / le cylindre = sphere / cube / cylinder, le disque = circle shape (say « disque », not « rond »), rusé = cunning, le bonnet / les souliers = woolly hat / shoes."
+  },
+  "practice": "Pendant la semaine, faites deviner et dessiner deux ou trois sons cachés le soir. Chantez la comptine des vêtements en vous habillant. Courez une chanson entière au parc, doucement, si l'occasion se présente.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-GSB-MTH-FRM-01",
+      "minutes": 3,
+      "how": "Repère de départ au début de « Le sac du loup » : l'enfant retrouve au toucher la boule, le cube et le cylindre, puis classe des triangles, des carrés et des disques."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-GS-PHY-DEP-02",
+      "watchFor": "L'enfant court-il toute une chanson sans s'arrêter ? Garde-t-il un rythme régulier ? Arrêtez dès qu'il est essoufflé ou fatigué ; aucune distance ni durée n'est imposée.",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-GS-LNG-CMP-01",
+      "watchFor": "L'enfant dit-il deux traits du loup (rusé, menteur, affamé, il a froid) ? Prédit-il ce que le loup va faire en s'appuyant sur les contes déjà entendus ?",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Deux sons seulement (court, long), puis une suite de deux ; une chanson de course ; dans le sac, deux solides ; quatre formes de carton.",
+    "harder": "Ajoutez un son fort et un son doux (gros point, petit point) ; une suite de cinq sons ; l'enfant fait courir le dessin avec son doigt en chantant ; il invente une autre fin au conte."
+  },
+  "printerFreeVariant": "Aucune impression : les sons sont faits avec la voix et la cuisine, les formes sont découpées dans du carton, le conte et les chansons sont dans ce guide.",
+  "safety": [
+    "Course douce sur un sol dégagé et non glissant, loin de la route ; eau et ombre s'il fait chaud ; on s'arrête dès que l'enfant est essoufflé ou a mal (SR-MOVE, SR-OUT, SR-FAT).",
+    "Sons à volume moyen, jamais près des oreilles (SR-SOUND).",
+    "Solides du sac assez gros ; la taie d'oreiller n'est jamais mise sur la tête (SR-SMALL).",
+    "Formes découpées par l'adulte, ciseaux rangés (SR-TOOLS). Feutres lavables (SR-ART).",
+    "Le loup reste un personnage de conte : voix drôle ou arrêt si l'enfant a peur (SR-FAT).",
+    "Le français d'abord ; l'enfant peut répondre en anglais ou en mélangeant, et l'adulte redit en français sans corriger (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : essoufflement, joues très rouges, bâillements, agitation, refus. Arrêtez la course, buvez de l'eau, assis. Passez au sac du loup puis au conte. On laisse tomber d'abord la troisième chanson de course, puis la suite de sons inversée. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Les sons de la cuisine et de la voix remplacent les instruments de l'école ; le code est inventé avec l'enfant, il n'y a pas de bonne réponse unique. Aucune durée de course n'est imposée (SR-IND)."
+}

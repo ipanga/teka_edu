@@ -1,0 +1,255 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-PS-2026-10-06",
+  "academicYear": "2026-2027",
+  "level": "PS",
+  "date": "2026-10-06",
+  "contentOrigin": "canonical",
+  "title": "Le chat et la souris… tout doucement !",
+  "goals": [
+    {
+      "fr": "Prendre plaisir à un jeu de poursuite en respectant deux règles : on ne pousse pas, et on s'arrête au mot « stop ».",
+      "enParentNote": "New today: enjoying a game with shared rules. Gentle, playful, never a punishment."
+    },
+    {
+      "fr": "Trier des boules et des boîtes, et demander quelque chose à l'adulte avec un mot.",
+      "enParentNote": "Observation points: sorting by shape, and the child starting a short exchange."
+    }
+  ],
+  "childSentence": "Miaou ! Couic ! Stop ! On ne pousse pas : je touche tout doucement.",
+  "competencyLinks": {
+    "focus": ["TK-PS-PHY-COO-03"],
+    "review": ["TK-PS-ART-VOX-01"],
+    "observe": ["TK-PS-LNG-DIS-01", "TK-PS-MTH-FRM-01"],
+    "readinessChecks": []
+  },
+  "entryCheck": "Point de départ : l'enfant joue déjà à un petit jeu de tour avec un adulte. Les voix d'animaux (24 septembre) et le tri des boules et des boîtes (4 septembre) reviennent ; s'ils sont nouveaux, ce n'est pas un retard.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-PS-PHY-COO-03",
+      "indicators": [
+        "S'arrête quand l'adulte dit « stop », au moins une fois sur deux.",
+        "Touche doucement, sans pousser, quand il attrape l'autre joueur.",
+        "Montre du plaisir à jouer (rit, demande « encore »)."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Un tapis, une couverture pliée ou un coin de sol dégagé",
+      "qty": "1",
+      "safety": "Sol sans coin pointu ni objet qui traîne (SR-MOVE)."
+    },
+    {
+      "item": "Objets ronds : chaussettes roulées, une balle souple, une orange",
+      "qty": "4",
+      "safety": "Grands objets ; l'orange n'est pas mangée pendant le jeu (SR-SMALL)."
+    },
+    {
+      "item": "Petites boîtes en carton vides (boîte de mouchoirs, de thé, de céréales)",
+      "qty": "4",
+      "safety": "Boîtes vides, sans agrafe (SR-SMALL)."
+    },
+    {
+      "item": "Deux paniers ou deux grandes assiettes en plastique pour trier",
+      "qty": "2",
+      "safety": "Incassables."
+    },
+    {
+      "item": "Une taie d'oreiller ou un sac en tissu (sac à toucher)",
+      "qty": "1",
+      "safety": "Jamais sur la tête ; l'adulte le tient ouvert (SR-SMALL)."
+    },
+    {
+      "item": "Nounours",
+      "qty": "1",
+      "safety": "Peluche sans petite pièce (SR-SMALL)."
+    }
+  ],
+  "preparation": {
+    "minutes": 4,
+    "steps": [
+      "Lisez le guide une fois, avec la comptine et l'histoire à voix haute.",
+      "Déroulé, à adapter : rituel d'ouverture 2 min → « Les règles du chat » 4 min → jeu libre 10 min → pause mouvement 5 min → « Les boules et les boîtes de la souris » 3 min → « Le jeu du chat, à ta façon » 12 min → boisson et repos 5 min → histoire 3 min → rituel de fin 1 min.",
+      "Dégagez le tapis. Mettez les objets ronds et les boîtes mélangés dans la taie d'oreiller ; posez les deux paniers à côté.",
+      "Mettez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour et comptine du mois", "kind": "ritual", "minutes": 2, "adultGuided": true },
+    { "name": "Jeu libre, au choix de l'enfant (après les règles du chat)", "kind": "free_play", "minutes": 10, "adultGuided": false },
+    { "name": "Pause mouvement : s'étirer comme un chat, puis se rouler en boule", "kind": "movement", "minutes": 5, "adultGuided": false },
+    { "name": "Pause boisson et repos (avant l'histoire)", "kind": "rest", "minutes": 5, "adultGuided": false },
+    { "name": "Rituel de fin : c'est fini", "kind": "ritual", "minutes": 1, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "micro_block",
+      "title": "Les règles du chat",
+      "minutes": 4,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (2 min) : « Bonjour ! On commence. » Comptine du mois (texte original Teka), avec les gestes : « Chaussette au pied, bonnet sur la tête, / manche au bras, et hop, c'est la fête ! / Je m'habille, un, deux, trois, / Nounours aussi, comme moi ! »",
+        "Sur le tapis, à quatre pattes tous les deux. « Moi, je suis le chat : miaou ! Toi, tu es la souris : couic ! » Faites la voix du chat tout doux, puis très fort (pas près des oreilles) ; l'enfant fait la souris.",
+        "Dites les deux règles avec un geste : « On ne pousse pas » (mains ouvertes, doucement) et « Stop ! » (main levée). Le chat avance lentement ; au mot « Stop ! », tout le monde fait la statue.",
+        "Quand le chat attrape la souris, il la touche du bout du doigt : « Toc, toc, je t'ai eue, tout doucement ! » Puis on change : l'enfant est le chat. Ensuite, jeu libre (10 min) puis pause mouvement (5 min)."
+      ],
+      "expectedChildAction": "L'enfant joue au chat ou à la souris à quatre pattes, fait les voix, s'arrête au mot « stop » et touche doucement sans pousser.",
+      "dialogue": [
+        {
+          "parentFr": "Miaou… Stop !",
+          "expectedChild": "Il s'arrête en statue, ou continue en riant.",
+          "recastFr": "Tu t'es arrêté : bravo, statue ! (Ou : Stop, on s'arrête… Voilà !)"
+        },
+        {
+          "parentFr": "On pousse ou on touche doucement ?",
+          "expectedChild": "Il touche du doigt, ou dit « doucement ».",
+          "recastFr": "Tout doucement : on ne pousse pas. Toc, toc !"
+        },
+        {
+          "parentFr": "Le chat fait comment, tout doux ? Et très fort ?",
+          "expectedChild": "Il fait « miaou » doucement, puis plus fort.",
+          "recastFr": "Miaou tout doux… MIAOU ! Ta voix change !"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-PHY-COO-03" },
+        { "tagKind": "review", "competencyId": "TK-PS-ART-VOX-01" }
+      ]
+    },
+    {
+      "index": 2,
+      "kind": "micro_block",
+      "title": "Les boules et les boîtes de la souris",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement : « La souris range sa maison. Ici, les boules. Là, les boîtes. » Posez une boule dans le premier panier, une boîte dans le second, comme modèle.",
+        "L'enfant met la main dans le sac sans regarder, sort un objet, le touche et le pose : « Comme ça (la boule) ou pas comme ça ? » Il choisit le panier.",
+        "Ne demandez pas le nom des formes : vous dites « une boule », « une boîte ». S'il veut un objet de plus, attendez qu'il le demande (« encore », « à moi », un geste) avant de tendre le sac."
+      ],
+      "expectedChildAction": "L'enfant sort les objets du sac, les trie en boules et en boîtes, et demande la suite avec un mot ou un geste.",
+      "dialogue": [
+        {
+          "parentFr": "Celle-ci, elle va avec les boules ou avec les boîtes ?",
+          "expectedChild": "Il la pose dans un panier, ou dit « boule ».",
+          "recastFr": "Avec les boules : elle est ronde, comme ça !"
+        },
+        {
+          "parentFr": "(Vous attendez, le sac fermé.)",
+          "expectedChild": "Il dit « encore », « à moi », « more » ou tend la main.",
+          "recastFr": "Encore ! Tu veux encore un objet. Voilà le sac."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "observe", "competencyId": "TK-PS-MTH-FRM-01" },
+        { "tagKind": "observe", "competencyId": "TK-PS-LNG-DIS-01" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "play",
+      "title": "Le jeu du chat, à ta façon",
+      "minutes": 12,
+      "optional": false,
+      "adultGuided": false,
+      "steps": [
+        "Juste après le tri, laissez l'enfant jouer librement avec Nounours, les paniers, les boules et les boîtes : rejouer au chat, faire la maison de la souris, faire courir Nounours… C'est lui qui décide.",
+        "Restez à côté, sans consigne et sans série de questions. S'il vous parle ou vous invite, répondez court : « Oui, je suis la souris ! » S'il pousse un peu, rappelez seulement : « Tout doucement. »",
+        "Commentez de temps en temps ce qu'il fait : « Nounours est le chat ? » « Tu caches la boule. »",
+        "Ensuite, rangez dans les paniers et passez à la pause boisson et repos (5 min)."
+      ],
+      "expectedChildAction": "L'enfant invente son jeu avec Nounours et les objets, invite peut-être l'adulte à jouer, et garde le jeu doux.",
+      "dialogue": [
+        {
+          "parentFr": "(S'il dit « Maman/Papa, viens ! » ou vous tire la manche) Oui, j'arrive !",
+          "expectedChild": "Il explique avec un mot ou un geste.",
+          "recastFr": "Tu veux que je sois la souris ? Couic, couic !"
+        },
+        {
+          "parentFr": "(S'il fait miauler Nounours) Oh, Nounours est un chat !",
+          "expectedChild": "Il continue, ou dit « miaou ».",
+          "recastFr": "Miaou ! Un chat tout doux."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-PHY-COO-03" },
+        { "tagKind": "observe", "competencyId": "TK-PS-LNG-DIS-01" }
+      ]
+    },
+    {
+      "index": 4,
+      "kind": "story",
+      "title": "Histoire : Minou le chat qui poussait",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause boisson et repos, asseyez-vous avec l'enfant et Nounours. Racontez lentement (histoire originale Teka) en faisant les voix et les gestes.",
+        "« Minou le chat joue avec la petite souris et Nounours. Mais Minou pousse : boum ! La souris tombe. “Aïe ! Je ne joue plus.” Minou est tout seul. Il réfléchit. “On ne pousse pas.” Il revient : “Je touche tout doucement : toc, toc.” La souris rit : “Couic ! On rejoue !” Et au mot “Stop !”, tout le monde fait la statue. »",
+        "Racontez une deuxième fois ; l'enfant fait « miaou », « couic » et la statue au mot « Stop ! ».",
+        "Rituel de fin (1 min) : « C'est fini. Bravo ! Comment on touche ? » Acceptez le geste doux, puis au revoir Nounours."
+      ],
+      "expectedChildAction": "L'enfant écoute, fait les voix du chat et de la souris, fait la statue au mot « stop » et montre comment on touche doucement.",
+      "dialogue": [
+        {
+          "parentFr": "Minou pousse la souris. C'est gentil ?",
+          "expectedChild": "Il secoue la tête, ou dit « non ».",
+          "recastFr": "Non. On ne pousse pas. On touche tout doucement."
+        },
+        {
+          "parentFr": "Et maintenant… Stop !",
+          "expectedChild": "Il fait la statue.",
+          "recastFr": "Statue ! Comme la souris et Minou."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-PHY-COO-03" },
+        { "tagKind": "review", "competencyId": "TK-PS-ART-VOX-01" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: On ne pousse pas = we don't push, Stop ! = freeze, doucement = gently, une boule / une boîte = a ball shape / a box. Rules are play, never a punishment: if pushing happens, pause, show the gentle touch, and restart. Wait a moment before offering the bag so your child can ask (« encore », a gesture or English all count)."
+  },
+  "practice": "Pendant la semaine, jouez une minute au chat et à la souris à quatre pattes avec le mot « Stop ! » ; au rangement, triez ensemble les boules (chaussettes roulées) et les boîtes.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-PS-ART-VOX-01",
+      "minutes": 2,
+      "how": "Dans « Les règles du chat » : l'enfant fait la voix du chat et de la souris, tout doux puis plus fort (jamais près des oreilles), comme dans le train des animaux du 24 septembre."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-PS-LNG-DIS-01",
+      "watchFor": "Au tri et pendant le jeu : commence-t-il un échange avec vous (« encore », « à moi », « viens », un geste ou un mot anglais) sans qu'on lui pose de question ? Notez la langue et si c'était un geste ; aucune pression pour parler.",
+      "evidenceScope": "home_preparatory"
+    },
+    {
+      "competencyId": "TK-PS-MTH-FRM-01",
+      "watchFor": "Dans « Les boules et les boîtes de la souris » : trouve-t-il au toucher, sans regarder, si l'objet va avec les boules ou avec les boîtes ? Trie-t-il en deux groupes ? Nommer les formes n'est pas attendu.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Une seule règle (« Stop ! ») et un chat qui avance très lentement ; trier en regardant, avec deux boules et deux boîtes seulement.",
+    "harder": "L'enfant dit lui-même « Stop ! » au chat ; il trie au toucher, les yeux fermés ; il ajoute un troisième groupe (les tubes, comme un rouleau de carton)."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : un tapis, des chaussettes roulées, des boîtes vides, deux paniers et une taie d'oreiller suffisent.",
+  "safety": [
+    "Poursuite à quatre pattes ou en marchant, jamais en courant dans une petite pièce ; sol dégagé, sans coin pointu ; l'adulte reste présent (SR-MOVE).",
+    "On touche du bout du doigt ; jamais de poussée ni de plaquage. Les règles sont un jeu, jamais une punition.",
+    "Voix forte jamais près des oreilles (SR-SOUND).",
+    "La taie d'oreiller n'est jamais mise sur la tête ; grands objets seulement (SR-SMALL).",
+    "Le français d'abord ; un geste ou un mot anglais sont accueillis (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, yeux frottés, refus, excitation qui monte, poussées répétées, pleurs. Faites une statue longue et calme, chantez doucement, puis terminez par le rituel de fin. On laisse tomber d'abord le tri au toucher ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "À l'école, les jeux à règles se jouent en groupe ; à la maison, l'adulte, un frère ou une sœur et Nounours remplacent la classe (SR-COLL). Se contrôler varie beaucoup à trois ans : pas de punition (SR-IND)."
+}

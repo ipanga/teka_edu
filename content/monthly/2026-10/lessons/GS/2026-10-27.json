@@ -1,0 +1,236 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-GS-2026-10-27",
+  "academicYear": "2026-2027",
+  "level": "GS",
+  "date": "2026-10-27",
+  "contentOrigin": "canonical",
+  "title": "Aujourd'hui, nous sommes… : le calendrier de la maison",
+  "goals": [
+    {
+      "fr": "Dire la date complète avec le calendrier : le jour de la semaine, le numéro du jour et le mois (« Aujourd'hui, nous sommes mardi 27 octobre »).",
+      "enParentNote": "Use the real date of the day you play. Your child reads only the day number as a numeral; day and month are said, then composed with word cards."
+    },
+    {
+      "fr": "Frapper les syllabes des mots du corps et jouer avec elles, voir qu'un long texte prend plus de temps à lire, et sauter sur les formes en respectant les règles.",
+      "enParentNote": "Syllable games stay oral. Shapes revisit 16 October: a tilted square is still a square."
+    }
+  ],
+  "childSentence": "Aujourd'hui, nous sommes mardi 27 octobre. Hier, c'était lundi ; demain, ce sera mercredi !",
+  "competencyLinks": {
+    "focus": ["TK-GS-TSP-TRP-03"],
+    "review": ["TK-GS-MTH-FRM-02", "TK-GSB-LNG-PHM-01", "TK-GSB-LNG-ORE-04"],
+    "observe": ["TK-GS-PHY-EQU-03", "TK-GS-LNG-PHM-01"],
+    "readinessChecks": [
+      {
+        "competencyId": "TK-GSB-LNG-PHM-01",
+        "ifNotYetSeen": "Si l'enfant ne frappe pas encore juste les syllabes des mots connus, frappez avec lui, ses mains dans les vôtres, avec des mots de deux syllabes. Demain, le découpage de la phrase commence par les mots (pas les syllabes), et cet objectif n'est pas noté comme réussi ce jour-là."
+      },
+      {
+        "competencyId": "TK-GSB-LNG-ORE-04",
+        "ifNotYetSeen": "Si l'enfant ne prévoit pas encore qu'un long texte prend plus de temps à lire, lisez les deux étiquettes en faisant glisser son doigt, puis comparez. Demain, la phrase à découper sera très courte, et cet objectif n'est pas noté comme réussi ce jour-là."
+      }
+    ]
+  },
+  "entryCheck": "Le 9 octobre, l'enfant a placé un événement dans la semaine, et il compte jusqu'à trente depuis le 12. S'il ne dit pas encore les jours dans l'ordre, commencez par « hier, aujourd'hui, demain » et le numéro du jour, sans exiger le mois.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-GS-TSP-TRP-03",
+      "indicators": [
+        "Dit la date complète avec le calendrier (jour de la semaine, numéro, mois).",
+        "Compose la date avec les cartes du jour, du numéro et du mois, sans aide.",
+        "Lit le numéro du jour sur le calendrier."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Un calendrier d'octobre de la maison, ou une grille d'octobre dessinée par l'adulte (31 cases numérotées)",
+      "qty": "1",
+      "safety": "Aucun anniversaire ni rendez-vous personnel n'est noté pour Teka (SR-PRIV)."
+    },
+    {
+      "item": "Les sept cartes des jours, une carte OCTOBRE, et des cartes-nombres de 1 à 31 (ou une pince pour montrer le jour)",
+      "qty": "7 + 1 + 31",
+      "safety": "Une pince à linge, rangée après (SR-SMALL)."
+    },
+    {
+      "item": "Deux étiquettes écrites par l'adulte : MARDI et AUJOURD'HUI, NOUS SOMMES MARDI 27 OCTOBRE (adaptez au jour réel)",
+      "qty": "2",
+      "safety": "Rien à signaler."
+    },
+    {
+      "item": "Les formes en carton du 16 octobre (triangles, carrés, rectangles, disques), en grand format",
+      "qty": "8",
+      "safety": "Posées à plat ; on saute à côté, jamais sur le carton glissant (SR-MOVE)."
+    },
+    {
+      "item": "Pilou le hérisson",
+      "qty": "1",
+      "safety": "Sans petite décoration collée."
+    }
+  ],
+  "preparation": {
+    "minutes": 8,
+    "steps": [
+      "Lisez le guide une fois, avec la chanson des jours à voix haute.",
+      "Déroulé : rituel 3 min → « Le calendrier de la maison » 10 min → pause mouvement 3 min → « Les syllabes du corps » 9 min → eau 3 min → « Saute sur les formes » 8 min → rituel de fin 5 min.",
+      "Préparez le calendrier, les cartes des jours, OCTOBRE et les nombres. Écrivez les deux étiquettes avec la date réelle du jour où vous jouez.",
+      "Posez les formes au sol, espacées d'un grand pas, à côté de petits repères. Rangez le téléphone hors de vue."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour et la chanson des jours", "kind": "ritual", "minutes": 3, "adultGuided": true },
+    { "name": "Pause mouvement : la semaine en sautant", "kind": "movement", "minutes": 3, "adultGuided": false },
+    { "name": "Eau et pause", "kind": "transition", "minutes": 3, "adultGuided": false },
+    { "name": "Rituel de fin : la date dite à la famille", "kind": "ritual", "minutes": 5, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "block",
+      "title": "Le calendrier de la maison",
+      "minutes": 10,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (3 min) : « Bonjour ! » Chanson originale Teka des jours (10 septembre) : « Lundi, je cours, mardi, je lis, / mercredi, je chante, jeudi, je ris, / vendredi, je danse, samedi, je dors, / dimanche, je joue, et je recommence encore ! »",
+        "Au calendrier : « Quel jour sommes-nous ? » Cherchez ensemble : « Hier, c'était… Aujourd'hui, c'est… » L'enfant pose la carte du jour. Puis il trouve le numéro du jour sur le calendrier et le lit : « 27 ». Puis le mois : « octobre ».",
+        "Composez la date avec les cartes, de gauche à droite : MARDI – 27 – OCTOBRE. L'enfant dit la phrase entière : « Aujourd'hui, nous sommes mardi 27 octobre. »",
+        "Étiquettes : montrez MARDI et la longue étiquette. « Laquelle va prendre plus de temps à lire ? » L'enfant prévoit, puis vous lisez les deux en faisant glisser son doigt. « La longue a pris plus de temps ! » (Pas encore vu : voir le repère.)",
+        "Demain : « Demain, quel numéro ? » L'enfant montre la case suivante : « 28 ». « Et le mois prochain, après octobre ? » « Novembre. »",
+        "Ensuite, pause mouvement (3 min) : on saute une fois par jour de la semaine en disant son nom, de lundi à dimanche."
+      ],
+      "expectedChildAction": "L'enfant trouve le jour de la semaine, lit le numéro du jour, nomme le mois, compose la date avec les cartes, la dit en entier, et prévoit que la longue étiquette prend plus de temps à lire.",
+      "dialogue": [
+        {
+          "parentFr": "Quelle est la date aujourd'hui ?",
+          "expectedChild": "« Mardi ! » ou « Tuesday ».",
+          "recastFr": "Mardi… et le numéro ? 27. Et le mois ? Octobre. Aujourd'hui, nous sommes mardi 27 octobre."
+        },
+        {
+          "parentFr": "Laquelle prend plus de temps à lire ?",
+          "expectedChild": "« La grande ! »",
+          "recastFr": "La longue étiquette : il y a plus de mots, alors la lecture dure plus longtemps."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-GS-TSP-TRP-03" },
+        { "tagKind": "review", "competencyId": "TK-GSB-LNG-ORE-04" }
+      ]
+    },
+    {
+      "index": 2,
+      "kind": "block",
+      "title": "Les syllabes du corps",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Repère de départ : frappez ensemble les syllabes de mots du corps et de la date : « ge-nou » (2), « é-pau-le » (3), « mar-di » (2), « oc-to-bre » (3). L'enfant frappe et dit combien. (Pas encore vu : voir le repère.)",
+        "Le robot Pilou enlève la fin : « É-pau-le sans le ? » « É-pau ! » « Oc-to-bre sans bre ? » « Oc-to ! »",
+        "Le robot inverse : « Ge-nou à l'envers ? » « Nou-ge ! » « Mar-di à l'envers ? » « Di-mar ! »",
+        "Le robot remplace : « Dans mar-di, je remplace mar par lun : … » « Lun-di ! » Riez : on a changé de jour !",
+        "Le robot mélange : « Le début de cou-de et la fin de che-ville ? » « Cou-ville ! »"
+      ],
+      "expectedChildAction": "L'enfant frappe juste les syllabes de mots connus, enlève la dernière syllabe, inverse deux syllabes, en remplace une et mélange deux mots.",
+      "dialogue": [
+        {
+          "parentFr": "É-pau-le : combien de syllabes ?",
+          "expectedChild": "« Trois ! » (en frappant)",
+          "recastFr": "Trois : é-pau-le. Et sans « le » ?"
+        },
+        {
+          "parentFr": "Dans mar-di, je remplace mar par lun. Ça fait ?",
+          "expectedChild": "« Lun-di ! Lundi ! »",
+          "recastFr": "Lundi ! Tu as remplacé une syllabe, et on a changé de jour."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-GSB-LNG-PHM-01" },
+        { "tagKind": "observe", "competencyId": "TK-GS-LNG-PHM-01" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "block",
+      "title": "Saute sur les formes",
+      "minutes": 8,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après l'eau : « Avant de jouer, quelles sont les règles ? » L'enfant dit les règles : « J'attends le signal. » « Je saute à côté de la forme, pas sur le carton. » « On ne pousse pas. »",
+        "Appelez une forme : « Un carré ! » L'enfant attend le signal (« Partez ! »), puis saute à côté d'un carré. Tournez une forme sur la pointe : « Et celui-là ? » (c'est toujours un carré).",
+        "Compliquez : « Un grand triangle ! » « Un disque ! » « Un rectangle bleu ! »",
+        "Inversez : l'enfant appelle les formes et donne le signal ; vous sautez. Il vérifie que vous attendez le signal et respectez les règles.",
+        "Juste après, rituel de fin (5 min) : l'enfant dit la date à quelqu'un de la maison, avec « hier » et « demain »."
+      ],
+      "expectedChildAction": "L'enfant dit les règles avant de jouer, attend le signal, saute près de la forme appelée sans pousser, et reconnaît un carré penché.",
+      "dialogue": [
+        {
+          "parentFr": "Quelle règle avant de partir ?",
+          "expectedChild": "« Attendre ! »",
+          "recastFr": "J'attends le signal. Et je saute à côté du carton, pas dessus, pour ne pas glisser."
+        },
+        {
+          "parentFr": "Ce carré tourné sur la pointe, c'est quoi ?",
+          "expectedChild": "« Un carré ! »",
+          "recastFr": "Toujours un carré : quatre côtés pareils, même penché."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "observe", "competencyId": "TK-GS-PHY-EQU-03" },
+        { "tagKind": "review", "competencyId": "TK-GS-MTH-FRM-02" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: « Aujourd'hui, nous sommes mardi 27 octobre » = today is Tuesday 27 October (no « le » needed in this phrase), hier / demain = yesterday / tomorrow, le mois prochain = next month. Use the real date of your session. Syllables: frapper = clap, remplacer = replace."
+  },
+  "practice": "Chaque matin de la semaine, dites la date avec le calendrier : l'enfant lit le numéro et compose la date avec les cartes. Frappez les syllabes des mots du corps en vous habillant.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-GS-MTH-FRM-02",
+      "minutes": 2,
+      "how": "Dans « Saute sur les formes » : l'enfant reconnaît les formes appelées, de couleurs et tailles différentes, et un carré tourné sur la pointe."
+    },
+    {
+      "competencyId": "TK-GSB-LNG-PHM-01",
+      "minutes": 2,
+      "how": "Repère de départ au début de « Les syllabes du corps » : l'enfant frappe les syllabes de ge-nou, é-pau-le, mar-di, oc-to-bre et dit combien."
+    },
+    {
+      "competencyId": "TK-GSB-LNG-ORE-04",
+      "minutes": 2,
+      "how": "Repère dans « Le calendrier de la maison » : l'enfant prévoit que la longue étiquette prend plus de temps à lire que MARDI, puis vérifie."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-GS-PHY-EQU-03",
+      "watchFor": "L'enfant dit-il une règle de sécurité avant de jouer ? Attend-il le signal ? Rappelle-t-il la règle quand c'est vous qui jouez ?",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-GS-LNG-PHM-01",
+      "watchFor": "L'enfant enlève-t-il, inverse-t-il, remplace-t-il ou mélange-t-il des syllabes ? Notez les opérations réussies seul et celles qui demandent de l'aide.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Dire seulement le jour et le numéro (« mardi 27 ») ; l'adulte montre la case ; mots de deux syllabes seulement ; trois formes au sol (carré, triangle, disque).",
+    "harder": "L'enfant dit aussi l'année ; il trouve la date de « dans trois jours » sur le calendrier ; il invente une substitution de syllabes ; il appelle deux formes à la suite."
+  },
+  "printerFreeVariant": "Aucune impression : le calendrier est celui de la maison ou une grille dessinée à la main ; les cartes et étiquettes sont écrites par l'adulte ; les formes sont celles du 16 octobre.",
+  "safety": [
+    "On saute à côté des formes, jamais sur le carton qui glisse ; sol dégagé ; pieds nus sur un tapis ou chaussures qui tiennent (SR-MOVE).",
+    "Chacun attend le signal et son tour ; on ne pousse pas (SR-MOVE).",
+    "Aucun anniversaire, rendez-vous ni événement personnel n'est noté dans Teka (SR-PRIV).",
+    "Le français d'abord ; l'enfant peut répondre en anglais ou en mélangeant, et l'adulte redit en français sans corriger (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, réponses au hasard, agitation, refus. Gardez seulement « Aujourd'hui, nous sommes… » et le numéro, faites la semaine en sautant, puis arrêtez. On laisse tomber d'abord les syllabes mélangées, puis l'inversion des rôles. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Les dates suivent le calendrier Teka (date de Kinshasa) ; l'exemple du guide est le 27 octobre, mais on dit toujours la date réelle du jour. L'enfant lit seulement le numéro du jour ; il ne lit pas encore les mots (SR-IND)."
+}

@@ -1,0 +1,244 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-PS-2026-10-13",
+  "academicYear": "2026-2027",
+  "level": "PS",
+  "date": "2026-10-13",
+  "contentOrigin": "canonical",
+  "title": "Où sont les chaussettes ? Dans, sur, sous",
+  "goals": [
+    {
+      "fr": "Placer Nounours et les chaussettes dans, sur ou sous un objet quand l'adulte le demande.",
+      "enParentNote": "New today: first position words. Two at a time, with real objects; pointing counts."
+    },
+    {
+      "fr": "Retrouver trois chaussettes cachées et dire « trois » ; tracer des traits et des points de pluie.",
+      "enParentNote": "Observation points: counting a small collection (to three), and drawing lines and dots."
+    }
+  ],
+  "childSentence": "La chaussette est dans la boîte ! Sous le coussin ! Une, deux, trois : trois chaussettes !",
+  "competencyLinks": {
+    "focus": ["TK-PS-TSP-EXS-07"],
+    "review": ["TK-PS-ART-INS-01"],
+    "observe": ["TK-PS-LNG-GES-01", "TK-PS-MTH-QTY-03"],
+    "readinessChecks": []
+  },
+  "entryCheck": "Point de départ : l'enfant pose déjà un objet quand on montre où avec un geste. Les sons du 1er octobre (taper, secouer), « trois gâteaux » (23 septembre) et les traits de pluie reviennent ; si c'est nouveau, ce n'est pas un retard.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-PS-TSP-EXS-07",
+      "indicators": [
+        "Place Nounours dans, sur et sous un objet quand l'adulte le demande, sans geste.",
+        "Montre où est caché un objet quand l'adulte dit « dans », « sur » ou « sous ».",
+        "Dit tout seul un mot de place (« dans », « sous ») en jouant."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Un panier ou une boîte, un coussin, une serviette",
+      "qty": "1 + 1 + 1",
+      "safety": "Au sol seulement ; aucun meuble à escalader (SR-HEIGHT)."
+    },
+    {
+      "item": "Chaussettes propres roulées en boule",
+      "qty": "3 (+ 1 si l'enfant veut 4)",
+      "safety": "Grandes boules souples (SR-SMALL)."
+    },
+    {
+      "item": "Nounours",
+      "qty": "1",
+      "safety": "Peluche sans petite pièce (SR-SMALL)."
+    },
+    {
+      "item": "Une grande feuille (ou un carton ouvert) et deux gros crayons de cire ou feutres lavables",
+      "qty": "1 + 2",
+      "safety": "Lavables et non toxiques ; bouchons gardés par l'adulte (SR-ART, SR-SMALL)."
+    },
+    {
+      "item": "Une cuillère en bois",
+      "qty": "1",
+      "safety": "Pour taper doucement sur la boîte (SR-SOUND)."
+    }
+  ],
+  "preparation": {
+    "minutes": 5,
+    "steps": [
+      "Lisez le guide une fois, avec la comptine et l'histoire à voix haute.",
+      "Déroulé, à adapter : rituel d'ouverture 2 min → « Dans, sur, sous » 4 min → jeu libre 10 min → pause mouvement 5 min → « Trois chaussettes cachées » 3 min → « La pluie sur la feuille » 12 min → boisson et repos 5 min → histoire 3 min → rituel de fin 1 min.",
+      "Posez au sol le panier, le coussin et la serviette, bien séparés. Gardez les trois chaussettes dans votre poche ou derrière vous. Posez la grande feuille et les crayons dans un coin, pour plus tard.",
+      "Mettez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour et comptine du mois", "kind": "ritual", "minutes": 2, "adultGuided": true },
+    { "name": "Jeu libre, au choix de l'enfant (après « Dans, sur, sous »)", "kind": "free_play", "minutes": 10, "adultGuided": false },
+    { "name": "Pause mouvement : passer sous un drap tendu, marcher autour du coussin", "kind": "movement", "minutes": 5, "adultGuided": false },
+    { "name": "Pause boisson et repos, mains lavées (avant l'histoire)", "kind": "rest", "minutes": 5, "adultGuided": false },
+    { "name": "Rituel de fin : c'est fini", "kind": "ritual", "minutes": 1, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "micro_block",
+      "title": "Dans, sur, sous",
+      "minutes": 4,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (2 min) : « Bonjour ! On commence. » Comptine du mois (texte original Teka), avec les gestes : « Chaussette au pied, bonnet sur la tête, / manche au bras, et hop, c'est la fête ! / Je m'habille, un, deux, trois, / Nounours aussi, comme moi ! »",
+        "Montrez d'abord deux mots, avec Nounours : « Nounours est dans le panier. » (vous le posez dedans) « Nounours est sur le coussin. » (vous le posez dessus) Puis l'enfant : « Mets Nounours dans le panier. » « Mets Nounours sur le coussin. »",
+        "Quand ça marche, ajoutez « sous » : « Nounours se cache sous la serviette ! » L'enfant le cache à son tour. Si besoin, montrez avec la main, puis redites sans geste.",
+        "Ensuite, jeu libre (10 min) puis pause mouvement (5 min)."
+      ],
+      "expectedChildAction": "L'enfant place Nounours dans le panier, sur le coussin et sous la serviette quand l'adulte le demande.",
+      "dialogue": [
+        {
+          "parentFr": "Mets Nounours sur le coussin.",
+          "expectedChild": "Il pose Nounours sur le coussin, ou dedans.",
+          "recastFr": "Sur le coussin ! (Ou : Il est dans le panier. Sur le coussin, c'est ici, dessus.)"
+        },
+        {
+          "parentFr": "Où est Nounours ?",
+          "expectedChild": "Il soulève la serviette, ou dit « là » ou « under ».",
+          "recastFr": "Sous la serviette ! Coucou, Nounours !"
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-TSP-EXS-07" }]
+    },
+    {
+      "index": 2,
+      "kind": "micro_block",
+      "title": "Trois chaussettes cachées",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Pendant la pause mouvement, cachez les trois chaussettes : une dans le panier, une sous le coussin, une sous la serviette. « Nounours a perdu ses chaussettes ! »",
+        "Pour aider, tapez doucement avec la cuillère sur la boîte ou secouez le panier : « Toc, toc… elle est dedans ? » L'enfant cherche et ramène chaque chaussette. Dites où elle était : « Sous le coussin ! »",
+        "Alignez-les devant lui et comptez ensemble en touchant chacune : « Une, deux, trois. » « Il y en a combien ? » Accueillez « trois » ou trois doigts levés."
+      ],
+      "expectedChildAction": "L'enfant retrouve les trois chaussettes, écoute le bruit qui l'aide, compte en touchant et dit ou montre « trois ».",
+      "dialogue": [
+        {
+          "parentFr": "Toc, toc ! Elle est dans le panier ?",
+          "expectedChild": "Il regarde dans le panier, ou tape lui aussi.",
+          "recastFr": "Oui, elle est dans le panier ! Tu tapes aussi : toc, toc."
+        },
+        {
+          "parentFr": "Il y en a combien ?",
+          "expectedChild": "Il dit « trois », lève trois doigts, ou dit « three ».",
+          "recastFr": "Trois ! Une, deux, trois chaussettes."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "observe", "competencyId": "TK-PS-MTH-QTY-03" },
+        { "tagKind": "review", "competencyId": "TK-PS-ART-INS-01" },
+        { "tagKind": "focus", "competencyId": "TK-PS-TSP-EXS-07" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "play",
+      "title": "La pluie sur la feuille",
+      "minutes": 12,
+      "optional": false,
+      "adultGuided": false,
+      "steps": [
+        "Juste après les chaussettes, posez la grande feuille au sol avec les crayons et Nounours à côté. Laissez l'enfant dessiner ce qu'il veut : de la pluie, des points, des traits, des ronds… C'est lui qui décide.",
+        "Restez à côté, sans consigne et sans série de questions. De temps en temps seulement, nommez ce que vous voyez : « Un trait qui tombe. » « Des points, plic, ploc ! »",
+        "S'il veut, il peut poser Nounours sur la feuille ou cacher une chaussette dessous : laissez-le. Ne guidez jamais sa main.",
+        "Ensuite, rangez, lavez-vous les mains et passez à la pause boisson et repos (5 min)."
+      ],
+      "expectedChildAction": "L'enfant fait des traces libres sur la grande feuille : traits, points ou ronds, et joue avec Nounours à sa façon.",
+      "dialogue": [
+        {
+          "parentFr": "(S'il tape des points) Plic, ploc, des gouttes !",
+          "expectedChild": "Il continue, ou dit « pluie ».",
+          "recastFr": "Des points de pluie : plic, ploc !"
+        },
+        {
+          "parentFr": "(S'il fait un trait de haut en bas) Un trait qui tombe !",
+          "expectedChild": "Il en fait un autre.",
+          "recastFr": "Encore un trait : la pluie tombe sur Nounours."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "observe", "competencyId": "TK-PS-LNG-GES-01" },
+        { "tagKind": "focus", "competencyId": "TK-PS-TSP-EXS-07" }
+      ]
+    },
+    {
+      "index": 4,
+      "kind": "story",
+      "title": "Histoire : Nounours cherche ses chaussettes",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause boisson et repos, asseyez-vous avec l'enfant, Nounours, le panier, le coussin et la serviette. Racontez lentement (histoire originale Teka) en faisant jouer Nounours.",
+        "« Nounours a froid aux pieds. Il cherche ses chaussettes. Est-ce qu'elles sont dans le panier ? Oui, une ! Est-ce qu'elles sont sur le coussin ? Non… Sous le coussin ? Oui, deux ! Et sous la serviette ? Oui, trois ! Une, deux, trois chaussettes. Mais Nounours a seulement deux pieds… Il donne la troisième à Lili ! »",
+        "Racontez une deuxième fois : l'enfant cherche avec Nounours et montre dans, sur ou sous ; vous comptez les chaussettes ensemble.",
+        "Rituel de fin (1 min) : « C'est fini. Bravo ! Où est Nounours, maintenant ? » Acceptez un geste, puis au revoir Nounours."
+      ],
+      "expectedChildAction": "L'enfant écoute, cherche avec Nounours dans, sur et sous, et compte les trois chaussettes avec l'adulte.",
+      "dialogue": [
+        {
+          "parentFr": "Elles sont sur le coussin ?",
+          "expectedChild": "Il regarde dessus, puis soulève le coussin.",
+          "recastFr": "Non, pas sur le coussin… sous le coussin !"
+        },
+        {
+          "parentFr": "Une, deux… ?",
+          "expectedChild": "Il dit « trois », ou montre trois doigts.",
+          "recastFr": "Trois ! Trois chaussettes."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-TSP-EXS-07" },
+        { "tagKind": "observe", "competencyId": "TK-PS-MTH-QTY-03" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: dans = in, sur = on, sous = under, Il y en a combien ? = how many are there?, un trait / un point = a line / a dot. Introduce two position words at a time with real objects; if your child uses an English word, show the place and say the French word. Counting: touch each sock once; three raised fingers is a full answer."
+  },
+  "practice": "Pendant la semaine, au rangement, demandez : « Mets le livre sur la table basse » ou « la chaussette dans le panier » ; au moment de mettre la table, comptez trois cuillères ensemble.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-PS-ART-INS-01",
+      "minutes": 2,
+      "how": "Dans « Trois chaussettes cachées » : l'adulte, puis l'enfant, tapent doucement sur la boîte et secouent le panier pour « entendre » la chaussette cachée, en disant « je tape », « je secoue », comme le 1er octobre."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-PS-MTH-QTY-03",
+      "watchFor": "Dans « Trois chaussettes cachées » : touche-t-il chaque chaussette une fois en comptant ? Répond-il « trois » (ou trois doigts) à « Il y en a combien ? » ? Notez à part s'il compte en anglais ou s'il récite sans toucher.",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-PS-LNG-GES-01",
+      "watchFor": "Dans « La pluie sur la feuille » : fait-il des traces continues (traits) et discontinues (points) ? Reste-t-il quelques minutes à dessiner ? Pas d'écriture attendue ; la prise du crayon n'est pas corrigée.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Deux mots seulement (dans, sur), avec le geste ; deux chaussettes cachées à la vue de l'enfant ; dessin avec un seul crayon.",
+    "harder": "L'enfant cache Nounours et vous dit où le trouver (« sous ») ; une quatrième chaussette cachée, on compte jusqu'à quatre ; il ajoute des ronds à sa pluie."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : un panier, un coussin, une serviette, des chaussettes, une grande feuille et des crayons suffisent.",
+  "safety": [
+    "On cache et on cherche au sol seulement : rien en hauteur, l'enfant ne grimpe jamais (SR-HEIGHT).",
+    "Chaussettes roulées et grands objets seulement (SR-SMALL).",
+    "Crayons lavables, bouchons gardés par l'adulte ; mains lavées après (SR-ART).",
+    "On tape doucement sur la boîte (SR-SOUND).",
+    "Pause mouvement sur un sol dégagé ; le drap est tenu par l'adulte, jamais posé sur la tête (SR-MOVE).",
+    "Le français d'abord ; un geste ou un mot anglais sont accueillis (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, yeux frottés, refus répétés, agitation, pleurs. Gardez seulement « dans » et « sur », chantez doucement, puis terminez par le rituel de fin. On laisse tomber d'abord la quatrième chaussette ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "La gauche et la droite ne sont pas un objectif de petite section. Compter au-delà de quatre n'est pas attendu, même si l'enfant récite plus loin (SR-IND)."
+}

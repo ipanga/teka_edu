@@ -1,0 +1,236 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-PS-2026-10-28",
+  "academicYear": "2026-2027",
+  "level": "PS",
+  "date": "2026-10-28",
+  "contentOrigin": "canonical",
+  "title": "Plus de chaussettes, moins de chaussettes",
+  "goals": [
+    {
+      "fr": "Montrer, sans compter, le panier qui a plus de vêtements, et vérifier en mettant une chaussette pour chaque chaussure.",
+      "enParentNote": "Deepening « plus / moins »: very different amounts, compared by eye, then one-to-one matching. No counting needed."
+    },
+    {
+      "fr": "Ranger les vêtements du matin et du soir, et dire ce qu'on fait (« Je range »)."
+    }
+  ],
+  "childSentence": "Là, il y a plus de chaussettes ! Ici, moins. Une chaussette pour chaque chaussure. Je range !",
+  "competencyLinks": {
+    "focus": ["TK-PS-MTH-QTY-05"],
+    "review": ["TK-PS-TSP-TRP-02", "TK-PS-LNG-DIS-02"],
+    "observe": [],
+    "readinessChecks": []
+  },
+  "entryCheck": "Point de départ : l'enfant choisit déjà le plus gros tas quand les tas sont très différents (2 et 12 octobre). Le matin et le soir (16 octobre) et « Je range » (14 octobre) reviennent ; si c'est nouveau, ce n'est pas un retard.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-PS-MTH-QTY-05",
+      "indicators": [
+        "Montre, sans compter, le panier qui a plus de vêtements quand les quantités sont très différentes.",
+        "Met une chaussette devant chaque chaussure pour vérifier s'il y en a assez.",
+        "Dit « plus » ou « moins », avec de l'aide."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Chaussettes propres (pas besoin de paires)",
+      "qty": "12 environ",
+      "safety": "Grandes, souples (SR-SMALL)."
+    },
+    {
+      "item": "Deux paniers ou deux bassines vides",
+      "qty": "2",
+      "safety": "Posés au sol ; bassines sans eau (SR-WATER)."
+    },
+    {
+      "item": "Chaussures de la famille",
+      "qty": "4",
+      "safety": "Propres et sèches ; on ne marche pas avec (SR-SMALL)."
+    },
+    {
+      "item": "Vêtements du matin (deux tee-shirts) et du soir (deux pyjamas ou tee-shirts de nuit)",
+      "qty": "2 + 2",
+      "safety": "Sans cordon (SR-SMALL)."
+    },
+    {
+      "item": "Nounours et Lili la tortue (une peluche, ou votre main)",
+      "qty": "1 + 1",
+      "safety": "Peluches sans petite pièce (SR-SMALL)."
+    }
+  ],
+  "preparation": {
+    "minutes": 5,
+    "steps": [
+      "Lisez le guide une fois, avec la comptine et l'histoire à voix haute.",
+      "Déroulé, à adapter : rituel d'ouverture 2 min → « Le gros panier, le petit panier » 4 min → jeu libre 10 min → pause mouvement 5 min → « Une chaussette pour chaque chaussure » 3 min → « La grande lessive » 12 min → boisson et repos 5 min → histoire 3 min → rituel de fin 1 min.",
+      "Mettez neuf chaussettes dans un panier et trois dans l'autre. Alignez les quatre chaussures à part. Gardez les tee-shirts et les pyjamas pliés ensemble.",
+      "Mettez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour et comptine du mois", "kind": "ritual", "minutes": 2, "adultGuided": true },
+    { "name": "Jeu libre, au choix de l'enfant (après les paniers)", "kind": "free_play", "minutes": 10, "adultGuided": false },
+    { "name": "Pause mouvement : étendre le linge « pour de faux », bras en l'air", "kind": "movement", "minutes": 5, "adultGuided": false },
+    { "name": "Pause boisson et repos (avant l'histoire)", "kind": "rest", "minutes": 5, "adultGuided": false },
+    { "name": "Rituel de fin : c'est fini", "kind": "ritual", "minutes": 1, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "micro_block",
+      "title": "Le gros panier, le petit panier",
+      "minutes": 4,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (2 min) : « Bonjour ! On commence. » Comptine du mois (texte original Teka) : « Chaussette au pied, bonnet sur la tête, / manche au bras, et hop, c'est la fête ! / Je m'habille, un, deux, trois, / Nounours aussi, comme moi ! »",
+        "Posez les deux paniers côte à côte. « Nounours a ce panier, Lili a ce panier. Où il y a plus de chaussettes ? » L'enfant montre, sans compter. « Oui, il y a plus de chaussettes dans le panier de Nounours que dans le panier de Lili. »",
+        "Videz les deux paniers en deux tas sur le sol, l'un étalé, l'autre serré : « Et maintenant ? Où il y a plus ? » Puis : « Où il y a moins ? »",
+        "Accueillez le doigt qui montre comme une réponse. On ne compte pas. Ensuite, jeu libre (10 min) puis pause mouvement (5 min)."
+      ],
+      "expectedChildAction": "L'enfant montre, sans compter, le panier puis le tas qui a plus de chaussettes, et celui qui en a moins.",
+      "dialogue": [
+        {
+          "parentFr": "Où il y a plus de chaussettes ?",
+          "expectedChild": "Il montre le gros panier, ou dit « là » ou « Nounours ».",
+          "recastFr": "Là ! Il y a plus de chaussettes dans le panier de Nounours."
+        },
+        {
+          "parentFr": "Et où il y a moins de chaussettes ?",
+          "expectedChild": "Il montre le petit tas.",
+          "recastFr": "Ici, il y a moins de chaussettes : le tas de Lili."
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-MTH-QTY-05" }]
+    },
+    {
+      "index": 2,
+      "kind": "micro_block",
+      "title": "Une chaussette pour chaque chaussure",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement, montrez les quatre chaussures alignées et trois chaussettes. « Est-ce qu'il y a une chaussette pour chaque chaussure ? » L'enfant pose une chaussette devant chaque chaussure.",
+        "« Oh, cette chaussure n'a pas de chaussette ! Il y a moins de chaussettes que de chaussures. » Il en ajoute une : « Maintenant, chaque chaussure a sa chaussette ! »",
+        "Puis rangez ensemble les vêtements : « Le pyjama, c'est le matin ou le soir ? » Il le pose sur le tas « soir ». Demandez une fois : « Qu'est-ce que tu fais ? » « Je range ! »"
+      ],
+      "expectedChildAction": "L'enfant pose une chaussette devant chaque chaussure, voit qu'il en manque une, puis range les vêtements du matin et du soir en disant ce qu'il fait.",
+      "dialogue": [
+        {
+          "parentFr": "Est-ce que chaque chaussure a sa chaussette ?",
+          "expectedChild": "Il montre la chaussure sans chaussette, ou dit « non ».",
+          "recastFr": "Non, il en manque une ! Il y a moins de chaussettes."
+        },
+        {
+          "parentFr": "Qu'est-ce que tu fais ?",
+          "expectedChild": "Il dit « range », « je range », « tidy », ou montre.",
+          "recastFr": "Je range ! Tu ranges le pyjama avec les vêtements du soir."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-MTH-QTY-05" },
+        { "tagKind": "review", "competencyId": "TK-PS-TSP-TRP-02" },
+        { "tagKind": "review", "competencyId": "TK-PS-LNG-DIS-02" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "play",
+      "title": "La grande lessive",
+      "minutes": 12,
+      "optional": false,
+      "adultGuided": false,
+      "steps": [
+        "Juste après, laissez l'enfant jouer librement avec les chaussettes, les paniers, les chaussures, les vêtements, Nounours et Lili : remplir, vider, faire des tas, habiller… C'est lui qui décide.",
+        "Restez à côté, sans consigne et sans série de questions. De temps en temps seulement, commentez : « Un gros tas ! » « Tu remplis le panier. »",
+        "S'il fait deux tas, vous pouvez dire une fois : « Oh, ici il y a plus ! » sans poser de question.",
+        "Ensuite, rangez et passez à la pause boisson et repos (5 min)."
+      ],
+      "expectedChildAction": "L'enfant remplit, vide et fait des tas à sa façon, et joue avec les peluches.",
+      "dialogue": [
+        {
+          "parentFr": "(S'il vide un panier) Tout tombe !",
+          "expectedChild": "Il rit, ou remplit à nouveau.",
+          "recastFr": "Tu vides, tu remplis… le panier est plein !"
+        },
+        {
+          "parentFr": "(S'il donne des chaussettes à Lili) Lili en a plus, maintenant !",
+          "expectedChild": "Il continue, ou regarde les tas.",
+          "recastFr": "Lili a plus de chaussettes que Nounours."
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-MTH-QTY-05" }]
+    },
+    {
+      "index": 4,
+      "kind": "story",
+      "title": "Histoire : la lessive de Nounours et de Lili",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause boisson et repos, asseyez-vous avec l'enfant, Nounours, Lili, les chaussettes et les chaussures. Racontez lentement (histoire originale Teka) en faisant les tas.",
+        "« C'est le soir. Nounours fait la lessive. Il a beaucoup de chaussettes : un gros tas ! Lili a seulement deux chaussettes : un petit tas. Lili dit : “Moi, j'ai quatre pattes ! Il me faut une chaussette pour chaque patte.” Nounours donne des chaussettes à Lili, une pour chaque patte. “Merci, Nounours !” »",
+        "Racontez une deuxième fois : l'enfant fait les tas, montre qui a plus, puis donne une chaussette pour chaque patte de Lili (ou chaque doigt de votre main-Lili).",
+        "Rituel de fin (1 min) : « C'est fini. Bravo ! Qui avait plus de chaussettes ? » Acceptez un geste, puis au revoir Nounours."
+      ],
+      "expectedChildAction": "L'enfant écoute, montre qui a plus de chaussettes et donne une chaussette pour chaque patte de Lili.",
+      "dialogue": [
+        {
+          "parentFr": "Qui a plus de chaussettes ?",
+          "expectedChild": "Il montre Nounours, ou dit « Nounours ».",
+          "recastFr": "Nounours a plus de chaussettes. Lili en a moins."
+        },
+        {
+          "parentFr": "Une chaussette pour chaque patte ?",
+          "expectedChild": "Il pose une chaussette près de chaque patte.",
+          "recastFr": "Une, une, une, une : chaque patte a sa chaussette !"
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-MTH-QTY-05" }]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: plus / moins = more / fewer, Il y a plus de chaussettes ici = there are more socks here, une chaussette pour chaque chaussure = one sock for each shoe, Je range = I'm tidying. Keep the amounts very different (nine against three); counting each pile is a later skill. Pointing is a full answer."
+  },
+  "practice": "Pendant la semaine, au moment du linge, posez deux tas très différents : « Où il y a plus ? » ; à table, mettez ensemble une cuillère pour chaque assiette.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-PS-TSP-TRP-02",
+      "minutes": 1,
+      "how": "Dans « Une chaussette pour chaque chaussure » : l'enfant range le pyjama avec les vêtements du soir et le tee-shirt avec ceux du matin, comme le 16 octobre."
+    },
+    {
+      "competencyId": "TK-PS-LNG-DIS-02",
+      "minutes": 1,
+      "how": "Dans « Une chaussette pour chaque chaussure » : quand l'adulte demande « Qu'est-ce que tu fais ? », l'enfant répond « je range » ou « range », et l'adulte redit la phrase."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-PS-MTH-QTY-05",
+      "watchFor": "Aux paniers et aux chaussures : montre-t-il, sans compter, le tas qui a plus (neuf contre trois), même quand un tas est étalé ? Fait-il « une chaussette pour chaque chaussure » ? Dit-il « plus » ou « moins » ? Notez à part la compréhension de la question en français.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Des tas encore plus différents (dix contre deux), sans étaler ; trois chaussures et trois chaussettes ; vous dites « plus » et l'enfant montre.",
+    "harder": "L'enfant fait lui-même un tas « plus gros » et un tas « plus petit » ; il dit « moins » ; il met une chaussure pour chaque pied de Nounours et de Lili."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : des chaussettes, deux paniers, quelques chaussures et vêtements de la maison suffisent.",
+  "safety": [
+    "Chaussettes et vêtements grands et souples ; aucun petit objet (SR-SMALL).",
+    "Bassines vides : pas d'eau aujourd'hui (SR-WATER).",
+    "Chaussures propres, posées au sol ; on ne marche pas avec.",
+    "Pause mouvement sur un sol dégagé, l'adulte présent (SR-MOVE).",
+    "Le français d'abord ; un geste ou un mot anglais sont accueillis (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, yeux frottés, refus répétés, vêtements lancés, pleurs. Gardez une seule question (« Où il y a plus ? »), puis terminez par le rituel de fin. On laisse tomber d'abord le rangement du matin et du soir ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Comparer en comptant chaque tas viendra après quatre ans ; aujourd'hui, on compare à l'œil et une à une (SR-IND)."
+}

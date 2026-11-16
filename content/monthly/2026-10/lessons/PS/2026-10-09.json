@@ -1,0 +1,248 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-PS-2026-10-09",
+  "academicYear": "2026-2027",
+  "level": "PS",
+  "date": "2026-10-09",
+  "contentOrigin": "canonical",
+  "title": "La grande boîte : dedans, dehors !",
+  "goals": [
+    {
+      "fr": "Pousser, tirer une grande boîte légère, entrer dedans et sortir dehors, sans danger.",
+      "enParentNote": "New today: handling big light objects. Only a light carton and cushions; never furniture."
+    },
+    {
+      "fr": "Reconnaître un bruit caché dans la boîte et montrer des parties du corps de Nounours.",
+      "enParentNote": "Observation points: identifying sounds by ear, and naming some body parts on the teddy."
+    }
+  ],
+  "childSentence": "Je pousse la boîte, je tire la boîte… Hop, dedans ! Et hop, dehors !",
+  "competencyLinks": {
+    "focus": ["TK-PS-TSP-EXS-03"],
+    "review": ["TK-PS-PHY-EXP-01"],
+    "observe": ["TK-PS-VIV-COR-01", "TK-PS-LNG-PHE-01"],
+    "readinessChecks": []
+  },
+  "entryCheck": "Point de départ : l'enfant porte déjà une boîte légère à deux mains. La danse vite / lentement / statue (29 septembre), les bruits cachés (30 septembre) et la tête de Nounours (9 septembre) reviennent ; si c'est nouveau, ce n'est pas un retard.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-PS-TSP-EXS-03",
+      "indicators": [
+        "Pousse ou tire la grande boîte légère sans la renverser sur lui.",
+        "Entre dans la boîte et en sort seul, ou avec une main tendue.",
+        "Montre ou dit « dedans » ou « dehors » pendant le jeu."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Un grand carton ouvert, assez grand pour que l'enfant s'y asseye (carton de déménagement, d'appareil ménager)",
+      "qty": "1",
+      "safety": "Carton vide et léger, sans agrafe ni ruban qui colle ; jamais fermé sur l'enfant (SR-MOVE)."
+    },
+    {
+      "item": "Coussins",
+      "qty": "2 ou 3",
+      "safety": "Posés au sol autour de la boîte, pour s'asseoir ou se reposer. L'enfant entre et sort en enjambant le bord, sans sauter."
+    },
+    {
+      "item": "Objets à bruits : une feuille de papier, un bol en plastique et une cuillère en bois, la bouteille fermée du 1er octobre",
+      "qty": "1 + 1 + 1 + 1",
+      "safety": "Bouchon serré par l'adulte ; bruits doux (SR-SMALL, SR-SOUND)."
+    },
+    {
+      "item": "Nounours",
+      "qty": "1",
+      "safety": "Peluche sans petite pièce (SR-SMALL)."
+    }
+  ],
+  "preparation": {
+    "minutes": 6,
+    "steps": [
+      "Lisez le guide une fois, avec la comptine et l'histoire à voix haute.",
+      "Déroulé, à adapter : rituel d'ouverture 2 min → « Pousse, tire, dedans, dehors » 4 min → jeu libre 10 min → pause mouvement 5 min → « Le bruit dans la boîte » 3 min → « La boîte à tout faire » 12 min → boisson et repos 5 min → histoire 3 min → rituel de fin 1 min.",
+      "Ouvrez le carton, retirez les agrafes et le ruban qui colle. Posez-le sur un sol dégagé, loin des meubles, avec les coussins autour. Gardez les objets à bruits dans un sac.",
+      "Mettez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour et comptine du mois", "kind": "ritual", "minutes": 2, "adultGuided": true },
+    { "name": "Jeu libre, au choix de l'enfant (après la grande boîte)", "kind": "free_play", "minutes": 10, "adultGuided": false },
+    { "name": "Pause mouvement : marcher comme un éléphant, puis comme une plume", "kind": "movement", "minutes": 5, "adultGuided": false },
+    { "name": "Pause boisson et repos (avant l'histoire)", "kind": "rest", "minutes": 5, "adultGuided": false },
+    { "name": "Rituel de fin : c'est fini", "kind": "ritual", "minutes": 1, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "micro_block",
+      "title": "Pousse, tire, dedans, dehors",
+      "minutes": 4,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (2 min) : « Bonjour ! On commence. » Comptine du mois (texte original Teka), avec les gestes : « Chaussette au pied, bonnet sur la tête, / manche au bras, et hop, c'est la fête ! / Je m'habille, un, deux, trois, / Nounours aussi, comme moi ! »",
+        "Montrez la grande boîte : « Je pousse la boîte… je tire la boîte. » L'enfant essaie, à deux mains. Puis : « Pousse-la doucement, tout lentement… et vite… et statue ! » Il pousse en changeant de vitesse, puis s'arrête.",
+        "« Tu veux entrer dedans ? » Tenez le bord de la boîte : l'enfant entre, s'assoit, puis sort. « Dedans ! Dehors ! » Tendez la main s'il la demande.",
+        "On ne ferme jamais la boîte sur lui ; il sort quand il veut. Ensuite, jeu libre (10 min) puis pause mouvement (5 min)."
+      ],
+      "expectedChildAction": "L'enfant pousse et tire la grande boîte, change de vitesse et fait la statue, puis entre dans la boîte et en sort.",
+      "dialogue": [
+        {
+          "parentFr": "Tu pousses ou tu tires ?",
+          "expectedChild": "Il pousse, ou dit « pousse » ou « push ».",
+          "recastFr": "Tu pousses la boîte ! Et maintenant, tu la tires ?"
+        },
+        {
+          "parentFr": "Où es-tu ? Dedans ou dehors ?",
+          "expectedChild": "Il dit « dedans », ou montre la boîte.",
+          "recastFr": "Tu es dedans ! Et hop… dehors !"
+        },
+        {
+          "parentFr": "Tout lentement… et vite… statue !",
+          "expectedChild": "Il change de vitesse, puis s'arrête.",
+          "recastFr": "Lentement, vite, statue : bravo !"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-TSP-EXS-03" },
+        { "tagKind": "review", "competencyId": "TK-PS-PHY-EXP-01" }
+      ]
+    },
+    {
+      "index": 2,
+      "kind": "micro_block",
+      "title": "Le bruit dans la boîte",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement, l'enfant s'assoit dos à la boîte (ou ferme les yeux s'il veut). Vous faites un bruit caché dans la boîte : froisser le papier, taper la cuillère sur le bol, secouer la bouteille.",
+        "« Qu'est-ce que tu entends ? » Il se retourne et montre l'objet, ou fait le bruit, ou dit le mot. Montrez l'objet et nommez-le.",
+        "Puis Nounours joue : « Nounours met sa main dans la boîte. Et sa tête ? » L'enfant met la main, puis la tête de Nounours dans la boîte : « La tête dedans, les pieds dehors ! »"
+      ],
+      "expectedChildAction": "L'enfant reconnaît à l'oreille deux ou trois bruits cachés, montre l'objet, puis place la main, la tête ou les pieds de Nounours dedans ou dehors.",
+      "dialogue": [
+        {
+          "parentFr": "Écoute… Qu'est-ce que tu entends ?",
+          "expectedChild": "Il montre le papier, ou fait « scrr », ou dit « papier ».",
+          "recastFr": "Le papier ! Scrr, scrr, il est froissé."
+        },
+        {
+          "parentFr": "Mets la tête de Nounours dans la boîte.",
+          "expectedChild": "Il met la tête de Nounours dedans, ou une autre partie.",
+          "recastFr": "La tête dedans ! Et les pieds, ils sont dehors."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "observe", "competencyId": "TK-PS-LNG-PHE-01" },
+        { "tagKind": "observe", "competencyId": "TK-PS-VIV-COR-01" },
+        { "tagKind": "focus", "competencyId": "TK-PS-TSP-EXS-03" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "play",
+      "title": "La boîte à tout faire",
+      "minutes": 12,
+      "optional": false,
+      "adultGuided": false,
+      "steps": [
+        "Juste après le bruit dans la boîte, laissez l'enfant jouer librement avec la grande boîte, les coussins et Nounours : une voiture, une maison, une cachette, un lit… C'est lui qui décide.",
+        "Restez à côté, sans consigne et sans série de questions. De temps en temps seulement, nommez ce qu'il fait : « Tu pousses Nounours dans sa voiture ! » « Tu es dedans. »",
+        "Restez à portée de main quand il entre ou sort. Si la boîte s'abîme, c'est normal : on continue avec ce qui reste.",
+        "Ensuite, rangez et passez à la pause boisson et repos (5 min)."
+      ],
+      "expectedChildAction": "L'enfant invente des jeux avec la grande boîte : pousser, tirer, entrer, sortir, cacher Nounours.",
+      "dialogue": [
+        {
+          "parentFr": "(S'il pousse Nounours dans la boîte) Vroum ! Nounours est dans sa voiture ?",
+          "expectedChild": "Il fait « vroum », ou continue de pousser.",
+          "recastFr": "Vroum, vroum ! Tu pousses la voiture de Nounours."
+        },
+        {
+          "parentFr": "(S'il se cache dedans) Oh, où est passé l'enfant ?",
+          "expectedChild": "Il sort en riant : « Coucou ! »",
+          "recastFr": "Coucou ! Tu étais dedans, et maintenant dehors !"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-TSP-EXS-03" },
+        { "tagKind": "review", "competencyId": "TK-PS-PHY-EXP-01" }
+      ]
+    },
+    {
+      "index": 4,
+      "kind": "story",
+      "title": "Histoire : Nounours dans la grande boîte",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause boisson et repos, asseyez-vous près de la boîte avec l'enfant et Nounours. Racontez lentement (histoire originale Teka) en faisant jouer Nounours.",
+        "« Nounours trouve une grande boîte. Il la pousse, il la tire. Il met une main dedans… deux mains… puis la tête… puis tout le corps : hop, dedans ! On voit juste ses oreilles. Toc, toc ! Qui frappe ? C'est Lili la tortue : “Nounours, tu viens jouer ?” Nounours sort ses pieds, ses jambes, son ventre… et hop, dehors ! »",
+        "Racontez une deuxième fois : l'enfant met lui-même chaque partie de Nounours dedans, puis dehors, et fait « toc, toc ».",
+        "Rituel de fin (1 min) : « C'est fini. Bravo ! Où est Nounours ? Dedans ou dehors ? » Acceptez un geste, puis au revoir Nounours."
+      ],
+      "expectedChildAction": "L'enfant écoute, fait entrer et sortir Nounours partie par partie, montre les mains, la tête, les pieds, et fait « toc, toc ».",
+      "dialogue": [
+        {
+          "parentFr": "Nounours met… les mains dedans. Et après ?",
+          "expectedChild": "Il montre la tête de Nounours, ou dit « tête ».",
+          "recastFr": "La tête ! Puis tout le corps : hop, dedans !"
+        },
+        {
+          "parentFr": "Toc, toc ! Qui frappe ?",
+          "expectedChild": "Il dit « Lili », ou tape sur la boîte.",
+          "recastFr": "C'est Lili la tortue !"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "observe", "competencyId": "TK-PS-VIV-COR-01" },
+        { "tagKind": "observe", "competencyId": "TK-PS-LNG-PHE-01" },
+        { "tagKind": "focus", "competencyId": "TK-PS-TSP-EXS-03" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: pousser = to push, tirer = to pull, dedans / dehors = inside / outside, la tête / les mains / les pieds = head / hands / feet, Qu'est-ce que tu entends ? = what do you hear? Only a light empty carton; never close it over your child, never move furniture. Body parts are named on the teddy: keep it playful and neutral."
+  },
+  "practice": "Pendant la semaine, au rangement, laissez l'enfant pousser ou tirer un panier de linge léger : « Tu pousses, tu tires ! » ; faites un bruit derrière une porte et demandez « Qu'est-ce que tu entends ? ».",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-PS-PHY-EXP-01",
+      "minutes": 2,
+      "how": "Dans « Pousse, tire, dedans, dehors » : l'enfant pousse la boîte tout lentement, puis vite, puis fait la statue, comme dans la danse du torchon du 29 septembre."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-PS-LNG-PHE-01",
+      "watchFor": "Dans « Le bruit dans la boîte » : reconnaît-il à l'oreille le bruit caché (papier, bol, bouteille) et montre-t-il l'objet ? Notez à part sa réponse (geste, bruit, mot anglais ou français) et s'il a compris « Qu'est-ce que tu entends ? ».",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-PS-VIV-COR-01",
+      "watchFor": "Avec Nounours et dans l'histoire : montre-t-il la tête, les mains, les pieds de Nounours quand vous les nommez ? Dit-il un de ces mots ? On reste sur Nounours ; aucune question sur le corps de l'enfant.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Pousser seulement (pas tirer) ; deux bruits très différents faits devant l'enfant, puis cachés ; deux parties du corps de Nounours (la tête, les pieds).",
+    "harder": "Tirer la boîte avec Nounours dedans ; trois bruits cachés ; l'enfant fait le bruit caché pour vous ; il nomme les bras et les jambes de Nounours."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : un grand carton vide, des coussins, quelques objets à bruits et Nounours suffisent.",
+  "safety": [
+    "Carton vide et léger seulement ; l'enfant ne déplace jamais un meuble ni un objet lourd (SR-MOVE).",
+    "La boîte n'est jamais fermée sur l'enfant, ni posée sur sa tête ; il sort quand il veut ; l'adulte reste à portée de main.",
+    "On joue au sol : l'enfant ne monte jamais sur la boîte ni sur un meuble (SR-HEIGHT).",
+    "Bruits doux, bouchon serré par l'adulte (SR-SOUND, SR-SMALL).",
+    "Les parties du corps sont nommées sur Nounours, avec des mots simples ; aucune question sur le corps de l'enfant (SR-EVAR).",
+    "Le français d'abord ; un geste ou un mot anglais sont accueillis (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, yeux frottés, refus répétés, agitation qui monte, pleurs. Faites une statue calme, chantez la comptine du mois doucement, puis terminez par le rituel de fin. On laisse tomber d'abord le jeu des bruits ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "À l'école, on manipule des blocs de mousse et des tapis ; à la maison, un carton léger et des coussins les remplacent. Danser en petit groupe est remplacé par l'adulte et la famille (SR-COLL, SR-IND)."
+}

@@ -1,0 +1,211 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-GS-2026-10-19",
+  "academicYear": "2026-2027",
+  "level": "GS",
+  "date": "2026-10-19",
+  "contentOrigin": "canonical",
+  "title": "Le tee-shirt à motifs et l'orchestre des vêtements",
+  "goals": [
+    {
+      "fr": "Sans nouvel objectif, on revoit et on observe : transformer un motif (rayures, zigzags, points) en plus grand, plus petit, plus épais ou plus fin, et dire ce qui change.",
+      "enParentNote": "No new skill today: revisits and observations only. Patterns on clothes are the starting point; changing the tool changes the effect."
+    },
+    {
+      "fr": "Comprendre qu'un texte relu dit toujours la même chose, parler avec « nous » et « vous », et trouver des sons avec des gestes sur ses vêtements.",
+      "enParentNote": "You write one sentence under the drawing and read it several times: the words never change."
+    }
+  ],
+  "childSentence": "Mon zigzag était petit et fin ; avec le gros feutre, il est devenu grand et épais !",
+  "competencyLinks": {
+    "focus": [],
+    "review": ["TK-GS-ART-INS-01", "TK-GSB-LNG-ORE-01", "TK-GS-LNG-SYN-01"],
+    "observe": ["TK-GS-ART-GRA-01"],
+    "readinessChecks": [
+      {
+        "competencyId": "TK-GSB-LNG-ORE-01",
+        "ifNotYetSeen": "Si l'enfant ne dit pas encore que le texte « dit toujours la même chose », relisez la phrase en pointant chaque mot, plusieurs fois cette semaine. Le 21 octobre, le suivi du texte des yeux commence par une phrase de trois mots, et cet objectif n'est pas noté comme réussi ce jour-là."
+      }
+    ]
+  },
+  "entryCheck": "Le 21 et le 30 septembre, l'enfant a transformé des motifs (en grand, en petit, épais, fin). Si ces séances n'ont pas eu lieu, ce n'est pas un retard : commencez par un seul motif, le zigzag.",
+  "successIndicators": [],
+  "materials": [
+    {
+      "item": "Deux ou trois vêtements à motifs de la maison (rayures, carreaux, pois, fleurs)",
+      "qty": "2 ou 3",
+      "safety": "Vêtements propres ; on les remet en place après."
+    },
+    {
+      "item": "Deux grandes feuilles avec la forme d'un tee-shirt dessinée par l'adulte",
+      "qty": "2",
+      "safety": "Rien à signaler."
+    },
+    {
+      "item": "Un gros feutre, un crayon fin, un feutre lavable et un chiffon un peu humide",
+      "qty": "1 de chaque",
+      "safety": "Feutres lavables, non toxiques ; chiffon essoré ; on protège la table (SR-ART)."
+    },
+    {
+      "item": "Pilou le hérisson et Mina la souris",
+      "qty": "2",
+      "safety": "Sans petite décoration collée."
+    },
+    {
+      "item": "Une écharpe ou un foulard, un jean ou un pantalon épais, des chaussures",
+      "qty": "1 de chaque",
+      "safety": "On tape les chaussures par terre, jamais sur quelqu'un."
+    }
+  ],
+  "preparation": {
+    "minutes": 6,
+    "steps": [
+      "Lisez le guide une fois.",
+      "Déroulé : rituel 3 min → « Le tee-shirt à motifs » 10 min → pause mouvement 3 min → « La phrase qui ne change pas » 8 min → eau 3 min → « L'orchestre des vêtements » 9 min → rituel de fin 5 min.",
+      "Dessinez deux grandes formes de tee-shirt. Posez les vêtements à motifs sur la table. Préparez un chiffon juste humide (pas mouillé).",
+      "Rangez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour, la date et la comptine des vêtements", "kind": "ritual", "minutes": 3, "adultGuided": true },
+    { "name": "Pause mouvement : la danse des rayures et des zigzags", "kind": "movement", "minutes": 3, "adultGuided": false },
+    { "name": "Eau et lavage des mains", "kind": "transition", "minutes": 3, "adultGuided": false },
+    { "name": "Rituel de fin : le défilé de Pilou et Mina", "kind": "ritual", "minutes": 5, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "block",
+      "title": "Le tee-shirt à motifs",
+      "minutes": 10,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (3 min) : « Bonjour ! Aujourd'hui, nous sommes… » (la date du jour où vous jouez). Comptine des vêtements : « Mon pantalon, ma chemise, / mes chaussettes… et ma valise ? / Non ! Mon bonnet, mes souliers : / me voilà prêt, on peut jouer ! »",
+        "Regardez ensemble les vêtements à motifs : « Qu'est-ce que tu vois ? Des rayures, des carreaux, des pois. » L'enfant choisit un motif à copier.",
+        "Sur le premier tee-shirt, il dessine son motif en petit, avec le crayon fin. Puis le même motif en grand, avec le gros feutre. « Qu'est-ce qui a changé ? »",
+        "Essai de l'outil : passez le chiffon humide sur un coin de la feuille. L'enfant trace un zigzag au feutre sur le mouillé et un autre sur le sec. « Sur le mouillé, le trait s'élargit, il devient flou. »",
+        "Sur le deuxième tee-shirt, l'enfant transforme exprès un motif : des pois qui grossissent, des rayures de plus en plus fines. Il explique son choix.",
+        "Ensuite, pause mouvement (3 min) : rayures = on marche droit ; zigzags = on avance en zigzag ; pois = on saute sur place."
+      ],
+      "expectedChildAction": "L'enfant copie un motif de vêtement, le transforme en plus grand, plus petit, plus épais, plus fin ou flou, choisit un outil exprès et dit ce qui a changé.",
+      "dialogue": [
+        {
+          "parentFr": "Qu'est-ce qui a changé entre tes deux zigzags ?",
+          "expectedChild": "« Il est gros ! »",
+          "recastFr": "Le deuxième est plus grand et plus épais : tu as pris le gros feutre."
+        },
+        {
+          "parentFr": "Et sur le papier mouillé, qu'est-ce qui se passe ?",
+          "expectedChild": "« Ça coule ! »",
+          "recastFr": "Le trait s'élargit et devient flou : le papier mouillé change le trait."
+        }
+      ],
+      "competencies": [{ "tagKind": "observe", "competencyId": "TK-GS-ART-GRA-01" }]
+    },
+    {
+      "index": 2,
+      "kind": "block",
+      "title": "La phrase qui ne change pas",
+      "minutes": 8,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Repère de départ : sous le tee-shirt, écrivez en lettres capitales une phrase de l'enfant, par exemple : « LE TEE-SHIRT DE PILOU A DES RAYURES. » Lisez-la en pointant chaque mot. (Pas encore vu : voir le repère.)",
+        "Relisez une deuxième fois, puis une troisième, avec Mina qui « écoute ». « Est-ce que ça dit la même chose à chaque fois ? Pourquoi ? »",
+        "Faites parler Pilou et Mina : « Nous aimons les rayures ! » L'enfant répond pour eux avec « nous ». Puis demandez aux deux marionnettes : « Vous voulez quel tee-shirt ? » L'enfant répond : « Nous voulons… »",
+        "L'enfant pose une question aux deux marionnettes avec « vous » : « Vous mettez votre bonnet ? »"
+      ],
+      "expectedChildAction": "L'enfant dit que la phrase écrite dit toujours la même chose à chaque lecture, utilise « nous » pour les deux marionnettes et pose une question avec « vous ».",
+      "dialogue": [
+        {
+          "parentFr": "Je relis. Est-ce que la phrase dit la même chose ?",
+          "expectedChild": "« Oui, pareil. »",
+          "recastFr": "Oui, toujours pareil : ce qui est écrit ne change pas, alors je lis toujours les mêmes mots."
+        },
+        {
+          "parentFr": "Pilou et Mina, vous voulez quel tee-shirt ?",
+          "expectedChild": "« Le rayé ! » ou « We want… »",
+          "recastFr": "« Nous voulons le tee-shirt à rayures ! » Tu peux le dire pour eux : « Nous voulons… »"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-GSB-LNG-ORE-01" },
+        { "tagKind": "review", "competencyId": "TK-GS-LNG-SYN-01" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "block",
+      "title": "L'orchestre des vêtements",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après l'eau : « Les vêtements peuvent faire de la musique ! » L'enfant cherche des sons : frotter le jean avec la main, secouer l'écharpe (fff), taper les chaussures sur le sol, tapoter ses genoux.",
+        "Pour chaque son : « Quel geste ? » Frotter, secouer, taper, tapoter. « C'est doux ou fort ? »",
+        "Défi : « Fais-moi le vent avec un vêtement. » (secouer l'écharpe) « Fais-moi des pas qui arrivent. » (taper les chaussures doucement puis plus fort) L'enfant choisit et explique son geste.",
+        "Petit orchestre : vous dirigez avec la main (main haute = fort, main basse = doux) ; l'enfant joue avec un vêtement.",
+        "Juste après, rituel de fin (5 min) : défilé de Pilou et Mina sur la musique des vêtements ; l'enfant montre ses tee-shirts à quelqu'un de la maison et explique un motif transformé."
+      ],
+      "expectedChildAction": "L'enfant trouve plusieurs sons avec des vêtements, nomme le geste de chacun et choisit un geste pour un son demandé (le vent, des pas, doux, fort).",
+      "dialogue": [
+        {
+          "parentFr": "Comment tu fais le vent avec l'écharpe ?",
+          "expectedChild": "Il secoue l'écharpe.",
+          "recastFr": "Tu secoues l'écharpe : fff, fff. Un vent doux !"
+        },
+        {
+          "parentFr": "Et des pas qui arrivent de loin ?",
+          "expectedChild": "Il tape doucement puis plus fort.",
+          "recastFr": "Tu tapes doucement, puis de plus en plus fort : les pas s'approchent !"
+        }
+      ],
+      "competencies": [{ "tagKind": "review", "competencyId": "TK-GS-ART-INS-01" }]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: le motif = pattern, les rayures / les carreaux / les pois = stripes / checks / dots, épais / fin = thick / thin, flou = blurred. « Nous voulons » = we want; « Vous voulez ? » = do you (two) want? frotter / secouer / taper = rub / shake / stamp."
+  },
+  "practice": "Pendant la semaine, cherchez des motifs sur les vêtements de la famille et dites-les en français. Relisez la phrase du tee-shirt chaque soir en pointant les mots. Au repas : « Nous mangeons… Vous voulez… ? »",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-GS-ART-INS-01",
+      "minutes": 3,
+      "how": "Dans « L'orchestre des vêtements » : l'enfant trouve des sons en frottant, secouant, tapant ses vêtements et choisit le geste pour un son demandé."
+    },
+    {
+      "competencyId": "TK-GSB-LNG-ORE-01",
+      "minutes": 2,
+      "how": "Repère de départ au début de « La phrase qui ne change pas » : l'adulte relit trois fois la même phrase écrite ; l'enfant dit qu'elle dit toujours la même chose."
+    },
+    {
+      "competencyId": "TK-GS-LNG-SYN-01",
+      "minutes": 2,
+      "how": "Dans « La phrase qui ne change pas » : l'enfant fait parler Pilou et Mina avec « nous » et leur pose une question avec « vous »."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-GS-ART-GRA-01",
+      "watchFor": "L'enfant transforme-t-il un motif (plus grand, plus petit, épais, fin, flou) et dit-il ce qui change ? Choisit-il un outil exprès pour obtenir un effet ?",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Un seul motif (le zigzag), en petit puis en grand ; pas de papier mouillé ; une phrase de trois mots (« PILOU A RAYURES ») ; deux sons de vêtements.",
+    "harder": "L'enfant crée un motif nouveau en mélangeant deux motifs ; il dessine un tee-shirt pour chaque membre de la famille ; il dirige lui-même l'orchestre."
+  },
+  "printerFreeVariant": "Aucune impression : les tee-shirts sont dessinés à la main, les motifs viennent des vêtements de la maison, la phrase est écrite par l'adulte.",
+  "safety": [
+    "Feutres lavables et non toxiques ; chiffon juste humide ; table protégée ; mains lavées après (SR-ART).",
+    "Chaussures tapées par terre seulement, jamais sur quelqu'un ; volume moyen (SR-SOUND).",
+    "L'écharpe ne se met jamais autour du cou pendant le jeu.",
+    "Le français d'abord ; l'enfant peut répondre en anglais ou en mélangeant, et l'adulte redit en français sans corriger (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : gribouillages, bâillements, agitation, refus. Gardez un seul tee-shirt, faites la danse des zigzags, puis l'orchestre court. On laisse tomber d'abord le papier mouillé, puis les questions avec « vous ». Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Séance sans nouvel objectif. Le papier mouillé remplace l'argile ou le papier de verre de l'école. Les terminaisons des verbes avec « nous » et « vous » viennent peu à peu : on redit sans corriger (SR-IND)."
+}

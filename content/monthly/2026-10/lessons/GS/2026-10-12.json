@@ -1,0 +1,198 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-GS-2026-10-12",
+  "academicYear": "2026-2027",
+  "level": "GS",
+  "date": "2026-10-12",
+  "contentOrigin": "canonical",
+  "title": "Le robot des syllabes et l'escalier des nombres",
+  "goals": [
+    {
+      "fr": "Sans nouvel objectif, on revoit et on observe : réciter les nombres en avançant jusqu'à trente, repartir d'un nombre donné et compter à rebours de dix à zéro.",
+      "enParentNote": "No new skill today: revisits and observations only. French teens (onze to seize) and « vingt et un » are new sounds; counting in English shows the concept, not the French target."
+    },
+    {
+      "fr": "Jouer avec les syllabes des mots de la maison (enlever, inverser, mélanger) et chanter les comptines de la boîte à comptines.",
+      "enParentNote": "Syllable games are oral only: no letters, no reading. Invented nonsense words are part of the fun."
+    }
+  ],
+  "childSentence": "Ca-na-pé, j'enlève la fin : ca-na ! Et si je mélange poisson et souris, ça fait… poiris !",
+  "competencyLinks": {
+    "focus": [],
+    "review": ["TK-GS-ART-VOX-03"],
+    "observe": ["TK-GS-MTH-QTY-12", "TK-GS-LNG-PHM-01"],
+    "readinessChecks": []
+  },
+  "entryCheck": "En septembre, l'enfant a compté en sautant (le 11 et le 18) et joué au robot des syllabes (le 10, le 18 et le 28). Si ces séances n'ont pas eu lieu, ce n'est pas un retard : arrêtez-vous à vingt et aux mots de deux syllabes.",
+  "successIndicators": [],
+  "materials": [
+    {
+      "item": "Un couloir ou un espace dégagé, ou une ligne de 30 pas tracée dehors dans un lieu sûr",
+      "qty": "1",
+      "safety": "Sol non glissant, sans obstacle (SR-MOVE)."
+    },
+    {
+      "item": "La boîte à comptines et ses cartes (commencée le 1er octobre)",
+      "qty": "1",
+      "safety": "Rien à signaler."
+    },
+    {
+      "item": "Deux ou trois cartes vierges et des crayons de couleur",
+      "qty": "3 + 4",
+      "safety": "Crayons comptés et rangés à la fin (SR-ART)."
+    },
+    {
+      "item": "Pilou le hérisson (il devient le robot) ou une boîte en carton pour faire une tête de robot",
+      "qty": "1",
+      "safety": "Pas de boîte sur la tête de l'enfant."
+    },
+    {
+      "item": "Huit objets ou dessins : canapé, fenêtre, cuisine, coussin, poubelle, poisson, souris, lapin",
+      "qty": "8",
+      "safety": "Objets sans danger ou dessins."
+    }
+  ],
+  "preparation": {
+    "minutes": 5,
+    "steps": [
+      "Lisez le guide une fois, avec la comptine des nombres à voix haute.",
+      "Déroulé : rituel 3 min → « L'escalier des nombres » 9 min → eau 3 min → « Le robot des syllabes » 9 min → pause mouvement 3 min → « La boîte à comptines » 9 min → rituel de fin 4 min.",
+      "Choisissez où compter les pas : un couloir, une cour, ou sur place en sautant. Rangez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour, la date et la comptine des sauts", "kind": "ritual", "minutes": 3, "adultGuided": true },
+    { "name": "Eau et souffle", "kind": "transition", "minutes": 3, "adultGuided": false },
+    { "name": "Pause mouvement : le robot marche, le robot s'arrête", "kind": "movement", "minutes": 3, "adultGuided": false },
+    { "name": "Rituel de fin : une comptine pour la famille", "kind": "ritual", "minutes": 4, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "block",
+      "title": "L'escalier des nombres",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (3 min) : « Bonjour ! Aujourd'hui, nous sommes… » (la date du jour où vous jouez). Comptine du 11 septembre : « Je saute à un, je saute à deux, / je compte encore, je compte mieux, / dix, vingt, trente, regarde-moi, / à rebours : trois, deux, un… et voilà ! »",
+        "Marchez ensemble en comptant un nombre à chaque pas, comme si on montait un grand escalier : de un à vingt, puis jusqu'à trente si l'enfant suit. Insistez doucement sur onze, douze, treize, quatorze, quinze, seize, puis vingt et un.",
+        "Jeu du départ : « On part de sept ! » L'enfant dit « sept, huit, neuf… » en marchant, jusqu'à quinze. Puis : « On part de douze ! » jusqu'à vingt.",
+        "La fusée : accroupis, on compte à rebours « dix, neuf, huit… un, zéro » et on saute : « Décollage ! » Deux ou trois fois, de plus en plus doucement, puis tout bas.",
+        "Ensuite, eau et souffle (3 min)."
+      ],
+      "expectedChildAction": "L'enfant compte un nombre par pas jusqu'à vingt ou trente, repart d'un nombre donné et compte à rebours de dix à zéro.",
+      "dialogue": [
+        {
+          "parentFr": "Après quinze, qu'est-ce qui vient ?",
+          "expectedChild": "« Seize ! » ou « dix-six » ou « sixteen ».",
+          "recastFr": "Seize ! Quinze, seize, puis dix-sept. Seize est un nombre spécial, comme onze, douze, treize."
+        },
+        {
+          "parentFr": "On part de douze. Vas-y !",
+          "expectedChild": "« Douze, treize, quatorze… »",
+          "recastFr": "Douze, treize, quatorze… Tu es parti de douze sans recommencer à un. Bravo !"
+        }
+      ],
+      "competencies": [{ "tagKind": "observe", "competencyId": "TK-GS-MTH-QTY-12" }]
+    },
+    {
+      "index": 2,
+      "kind": "block",
+      "title": "Le robot des syllabes",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Pilou devient un robot qui parle en syllabes : « Ca-na-pé. » L'enfant répète en tapant une fois dans les mains par syllabe.",
+        "Le robot enlève la fin : « Ca-na-pé… sans pé ? » « Ca-na ! » Puis « fe-nê-tre sans tre ? », « cou-ssin sans ssin ? »",
+        "Le robot enlève le début : « Cui-sine sans cui ? » « Sine ! » « Pou-belle sans pou ? » « Belle ! »",
+        "Le robot inverse : « La-pin à l'envers ? » « Pin-la ! » « Sa-lon à l'envers ? » « Lon-sa ! »",
+        "Le robot mélange deux mots : « Le début de poi-sson et la fin de sou-ris ? » « Poi-ris ! » Riez ensemble du mot inventé. Puis l'enfant invente un mélange pour vous.",
+        "Ensuite, pause mouvement (3 min) : le robot marche raide en disant « ro-bot, ro-bot », puis s'arrête net quand vous dites « Stop ! »"
+      ],
+      "expectedChildAction": "L'enfant enlève la dernière puis la première syllabe d'un mot connu, inverse deux syllabes et mélange deux mots pour créer un mot inventé.",
+      "dialogue": [
+        {
+          "parentFr": "Fe-nê-tre, sans « tre » ?",
+          "expectedChild": "« Fe-nê ! » ou « fenêt ».",
+          "recastFr": "Fe-nê ! On a enlevé la dernière syllabe. Tape avec moi : fe-nê."
+        },
+        {
+          "parentFr": "Le début de poi-sson et la fin de sou-ris ?",
+          "expectedChild": "« Poi-ris ! » ou « poisou ».",
+          "recastFr": "Poi… et ris : poiris ! Un animal inventé, moitié poisson, moitié souris."
+        }
+      ],
+      "competencies": [{ "tagKind": "observe", "competencyId": "TK-GS-LNG-PHM-01" }]
+    },
+    {
+      "index": 3,
+      "kind": "block",
+      "title": "La boîte à comptines",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Ouvrez la boîte à comptines. L'enfant tire les cartes une par une et chante chaque comptine de mémoire ; vous lancez le premier mot si besoin.",
+        "Si la carte de la comptine de la rue (8 octobre) n'est pas encore dans la boîte, l'enfant la dessine maintenant (une rue, une voiture, la pluie) et vous la chantez.",
+        "Comptez les cartes : « Tu connais combien de comptines par cœur maintenant ? » Comparez avec le 1er octobre : « Avant, il y en avait quatre. Maintenant… »",
+        "L'enfant choisit sa comptine préférée et la prépare pour la chanter seul à quelqu'un de la maison : une fois avec vous, une fois tout seul pour Pilou.",
+        "Juste après, rituel de fin (4 min) : l'enfant chante sa comptine à quelqu'un de la maison, s'il le veut, puis lui fait deviner un mot du robot (« pin-la ! »)."
+      ],
+      "expectedChildAction": "L'enfant chante de mémoire les comptines de sa boîte, en ajoute une, compte ses comptines et en chante une seul devant quelqu'un s'il le veut.",
+      "dialogue": [
+        {
+          "parentFr": "Tu connais combien de comptines par cœur maintenant ?",
+          "expectedChild": "« Six ! »",
+          "recastFr": "Six comptines ! Le premier octobre, il y en avait quatre. Il y en a deux de plus."
+        },
+        {
+          "parentFr": "Laquelle tu veux chanter tout seul ?",
+          "expectedChild": "Il choisit une carte, ou dit « avec toi ».",
+          "recastFr": "Celle du renard rusé ! Ou on la chante ensemble, et tu finis la dernière ligne tout seul."
+        }
+      ],
+      "competencies": [{ "tagKind": "review", "competencyId": "TK-GS-ART-VOX-03" }]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: onze, douze, treize, quatorze, quinze, seize = 11 to 16 (irregular in French), vingt et un = 21, à rebours = counting down. Syllable games: enlever = remove, à l'envers = backwards. Nonsense words like « poiris » are expected and welcome."
+  },
+  "practice": "Pendant la semaine, comptez les marches, les pas ou les sauts jusqu'à vingt, puis trente ; faites la fusée avant le bain. En voiture ou en marchant, jouez au robot qui enlève la fin des mots.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-GS-ART-VOX-03",
+      "minutes": 3,
+      "how": "Dans « La boîte à comptines » : l'enfant tire les cartes et chante de mémoire les comptines déjà apprises, compte son répertoire et en prépare une pour la chanter seul."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-GS-MTH-QTY-12",
+      "watchFor": "Jusqu'où l'enfant compte-t-il en français sans erreur (20, 30) ? Repart-il d'un nombre donné ? Compte-t-il à rebours de dix à zéro ? Notez où il bloque (seize, vingt et un) et la langue utilisée.",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-GS-LNG-PHM-01",
+      "watchFor": "L'enfant enlève-t-il la dernière syllabe d'un mot ? La première ? Inverse-t-il deux syllabes ? Mélange-t-il deux mots pour en créer un ? Notez l'opération réussie et celle qui demande de l'aide.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "On compte jusqu'à vingt seulement ; on part de cinq ; fusée à partir de cinq ; robot : seulement enlever la dernière syllabe de mots de deux syllabes (la-pin, sa-lon).",
+    "harder": "On compte jusqu'à trente et plus loin ; on part de vingt-trois ; l'enfant enlève la syllabe du milieu (ca-na-pé sans na) ; il invente trois animaux mélangés et les dessine."
+  },
+  "printerFreeVariant": "Aucune impression : on compte les pas, le robot n'utilise que la voix et les mains, les cartes de comptines sont dessinées à la main.",
+  "safety": [
+    "On marche en comptant, on ne court pas ; sol dégagé et non glissant ; dehors, lieu sûr loin de la route (SR-MOVE, SR-OUT).",
+    "Saut de la fusée sur place, sur un sol dégagé, pieds nus ou chaussures qui tiennent (SR-MOVE).",
+    "Pas de boîte posée sur la tête de l'enfant pour faire le robot.",
+    "Le français d'abord ; l'enfant peut répondre en anglais ou en mélangeant, et l'adulte redit en français sans corriger (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : nombres dits au hasard, bâillements, agitation, refus. Arrêtez le comptage à vingt, faites une fusée très douce, puis chantez une comptine. On laisse tomber d'abord le mélange de mots, puis le départ d'un nombre donné. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Séance sans nouvel objectif : on observe sans nouvelle notion. Compter au-delà de trente est bienvenu mais pas demandé. Les jeux de syllabes sont oraux : ce n'est pas encore de la lecture (SR-IND)."
+}

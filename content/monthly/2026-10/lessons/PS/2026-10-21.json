@@ -1,0 +1,245 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-PS-2026-10-21",
+  "academicYear": "2026-2027",
+  "level": "PS",
+  "date": "2026-10-21",
+  "contentOrigin": "canonical",
+  "title": "À quoi ça sert ? La valise de Nounours",
+  "goals": [
+    {
+      "fr": "Nommer des objets de tous les jours et montrer à quoi ils servent : la brosse à dents, le peigne, le gobelet, la serviette.",
+      "enParentNote": "New today: objects, their names and their use. Showing the use with a gesture is a full answer."
+    },
+    {
+      "fr": "Verser un peu d'eau d'un gobelet dans un autre, au-dessus d'une bassine.",
+      "enParentNote": "Pouring with control is part of using objects; spills are normal and wiped at once."
+    }
+  ],
+  "childSentence": "La brosse à dents, ça sert à brosser les dents ! Le gobelet, ça sert à boire.",
+  "competencyLinks": {
+    "focus": ["TK-PS-VIV-OBJ-03"],
+    "review": ["TK-PS-TSP-EXS-03", "TK-PS-LNG-DIS-01", "TK-PS-MTH-MOT-02"],
+    "observe": [],
+    "readinessChecks": []
+  },
+  "entryCheck": "Point de départ : l'enfant connaît déjà des mots de la maison (1er octobre). La grande boîte (9 octobre), la file pareille (8 octobre) et les demandes « encore », « aide » reviennent ; si c'est nouveau, ce n'est pas un retard.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-PS-VIV-OBJ-03",
+      "indicators": [
+        "Nomme ou montre trois objets de tous les jours et mime à quoi ils servent.",
+        "Verse un peu d'eau d'un gobelet dans un autre en en renversant peu.",
+        "Dit ou complète « ça sert à… » pour un objet (« à boire », « à sécher »)."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Une brosse à dents propre (réservée au jeu), un peigne ou une brosse, une petite serviette, une cuillère",
+      "qty": "1 + 1 + 1 + 1",
+      "safety": "Objets de la maison sans pointe ni lame ; peigne à dents larges (SR-TOOLS)."
+    },
+    {
+      "item": "Gobelets en plastique (deux pour verser, deux pour la file)",
+      "qty": "4 + 2",
+      "safety": "Incassables (SR-SMALL)."
+    },
+    {
+      "item": "Une bassine et une petite cruche ou bouteille d'eau",
+      "qty": "1 + 1",
+      "safety": "Un fond d'eau ; on verse au-dessus de la bassine ; sol essuyé (SR-WATER)."
+    },
+    {
+      "item": "Grandes cuillères en bois (pour la file)",
+      "qty": "4",
+      "safety": "Grands objets (SR-SMALL)."
+    },
+    {
+      "item": "La grande boîte en carton du 9 octobre (la valise de Nounours), et Nounours",
+      "qty": "1 + 1",
+      "safety": "Boîte vide et légère ; jamais fermée sur l'enfant (SR-MOVE)."
+    }
+  ],
+  "preparation": {
+    "minutes": 6,
+    "steps": [
+      "Lisez le guide une fois, avec la comptine et l'histoire à voix haute.",
+      "Déroulé, à adapter : rituel d'ouverture 2 min → « Ça sert à quoi ? » 4 min → jeu libre 10 min → pause mouvement 5 min → « La file pareille » 3 min → « Le coin toilette de Nounours » 12 min → boisson et repos 5 min → histoire 3 min → rituel de fin 1 min.",
+      "Posez la bassine sur une serviette, avec deux gobelets et un fond d'eau dans la cruche. Mettez les objets de toilette dans un panier. Gardez les cuillères et deux gobelets à part, pour la file.",
+      "Mettez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour et comptine du mois", "kind": "ritual", "minutes": 2, "adultGuided": true },
+    { "name": "Jeu libre, au choix de l'enfant (après « Ça sert à quoi ? »)", "kind": "free_play", "minutes": 10, "adultGuided": false },
+    { "name": "Pause mouvement : se brosser les dents « pour de faux » en dansant", "kind": "movement", "minutes": 5, "adultGuided": false },
+    { "name": "Pause boisson et repos (avant l'histoire)", "kind": "rest", "minutes": 5, "adultGuided": false },
+    { "name": "Rituel de fin : c'est fini", "kind": "ritual", "minutes": 1, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "micro_block",
+      "title": "Ça sert à quoi ?",
+      "minutes": 4,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (2 min) : « Bonjour ! On commence. » Comptine du mois (texte original Teka) : « Chaussette au pied, bonnet sur la tête, / manche au bras, et hop, c'est la fête ! / Je m'habille, un, deux, trois, / Nounours aussi, comme moi ! »",
+        "Sortez un objet du panier à la fois : « C'est la brosse à dents. Ça sert à quoi ? » Mimez si besoin : « Ça sert à brosser les dents ! » L'enfant mime sur Nounours. Même chose : le peigne, la serviette, la cuillère.",
+        "Puis le gobelet : « Le gobelet, ça sert à boire… et à verser ! » Au-dessus de la bassine, versez lentement l'eau d'un gobelet dans l'autre. L'enfant essaie, deux ou trois fois. Si ça déborde : « Ce n'est pas grave, on essuie. »",
+        "Ensuite, jeu libre (10 min) puis pause mouvement (5 min)."
+      ],
+      "expectedChildAction": "L'enfant nomme ou montre les objets, mime à quoi ils servent sur Nounours, et verse un peu d'eau d'un gobelet dans l'autre.",
+      "dialogue": [
+        {
+          "parentFr": "Le peigne, ça sert à quoi ?",
+          "expectedChild": "Il peigne Nounours, ou dit « cheveux » ou « hair ».",
+          "recastFr": "Ça sert à peigner les cheveux ! Tu peignes Nounours."
+        },
+        {
+          "parentFr": "La serviette, ça sert à… ?",
+          "expectedChild": "Il frotte Nounours avec, ou dit « sécher ».",
+          "recastFr": "À sécher ! La serviette sert à sécher."
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-VIV-OBJ-03" }]
+    },
+    {
+      "index": 2,
+      "kind": "micro_block",
+      "title": "La file pareille",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement, par terre : posez d'abord le modèle en entier, de gauche à droite, en nommant chaque objet : « un gobelet, une cuillère, un gobelet, une cuillère ». Le modèle reste visible jusqu'à la fin.",
+        "Gardez les objets de la copie près de vous : un gobelet et deux cuillères dans une main, l'autre gobelet à côté. Attendez que l'enfant les demande (« encore », « donne », un geste) ; donnez un objet à chaque demande.",
+        "Il pose un objet à la fois, juste en dessous de celui du modèle. Aidez avec des mots, pas avec vos mains. « C'est pareil ! » On s'arrête au bout du modèle : on ne continue jamais la file."
+      ],
+      "expectedChildAction": "L'enfant demande les objets avec un mot ou un geste, puis copie juste en dessous du modèle entier la file gobelet–cuillère.",
+      "dialogue": [
+        {
+          "parentFr": "(Vous attendez, les objets dans la main.)",
+          "expectedChild": "Il dit « encore », « donne », « cuillère », « more » ou tend la main.",
+          "recastFr": "Tu veux la cuillère ? Voilà la cuillère !"
+        },
+        {
+          "parentFr": "C'est pareil ?",
+          "expectedChild": "Il compare, ou dit « pareil ».",
+          "recastFr": "C'est pareil ! Gobelet, cuillère, gobelet, cuillère."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-PS-MTH-MOT-02" },
+        { "tagKind": "review", "competencyId": "TK-PS-LNG-DIS-01" },
+        { "tagKind": "focus", "competencyId": "TK-PS-VIV-OBJ-03" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "play",
+      "title": "Le coin toilette de Nounours",
+      "minutes": 12,
+      "optional": false,
+      "adultGuided": false,
+      "steps": [
+        "Juste après la file, laissez l'enfant jouer librement avec Nounours, les objets de toilette, les gobelets et la bassine (un fond d'eau) : laver, peigner, verser, sécher… C'est lui qui décide.",
+        "Restez à côté, sans consigne et sans série de questions. De temps en temps seulement, nommez l'objet et son usage : « Tu verses. » « La serviette sèche Nounours. »",
+        "Essuyez l'eau qui tombe au sol, tout simplement. S'il demande de l'aide, aidez peu, juste ce qu'il demande.",
+        "Ensuite, videz la bassine (l'adulte), rangez et passez à la pause boisson et repos (5 min)."
+      ],
+      "expectedChildAction": "L'enfant utilise les objets à sa façon pour s'occuper de Nounours : verser, laver, peigner, sécher.",
+      "dialogue": [
+        {
+          "parentFr": "(S'il verse) Tu verses doucement !",
+          "expectedChild": "Il continue, ou dit « eau ».",
+          "recastFr": "L'eau va dans le gobelet. Ça sert à verser."
+        },
+        {
+          "parentFr": "(S'il essuie Nounours) Il est tout sec ?",
+          "expectedChild": "Il fait oui, ou continue.",
+          "recastFr": "La serviette sert à sécher Nounours."
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-VIV-OBJ-03" }]
+    },
+    {
+      "index": 4,
+      "kind": "story",
+      "title": "Histoire : la valise de Nounours",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause boisson et repos, posez la grande boîte (la valise), Nounours et le panier d'objets. Racontez lentement (histoire originale Teka) ; l'enfant met les objets dans la valise.",
+        "« Nounours va dormir chez Lili. Il fait sa valise. La brosse à dents ? Oui : ça sert à brosser les dents. Le peigne ? Oui : ça sert à peigner. Le gobelet ? Oui : ça sert à boire. La serviette ? Oui : ça sert à sécher. La valise est lourde ! Nounours pousse, il tire… et il arrive chez Lili. »",
+        "Racontez une deuxième fois : l'enfant met chaque objet dans la valise en disant ou mimant à quoi il sert, puis pousse et tire la valise jusqu'à Lili (un coussin).",
+        "Rituel de fin (1 min) : « C'est fini. Bravo ! La brosse à dents, ça sert à… ? » Acceptez un geste, puis au revoir Nounours."
+      ],
+      "expectedChildAction": "L'enfant met les objets dans la valise en montrant leur usage, puis pousse et tire la grande boîte jusqu'à « chez Lili ».",
+      "dialogue": [
+        {
+          "parentFr": "Le gobelet, on le prend ? Ça sert à quoi ?",
+          "expectedChild": "Il fait semblant de boire, ou dit « boire ».",
+          "recastFr": "À boire ! Dans la valise."
+        },
+        {
+          "parentFr": "La valise est lourde ! Tu pousses ou tu tires ?",
+          "expectedChild": "Il pousse ou tire la boîte.",
+          "recastFr": "Tu pousses… tu tires… on arrive chez Lili !"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-VIV-OBJ-03" },
+        { "tagKind": "review", "competencyId": "TK-PS-TSP-EXS-03" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: Ça sert à quoi ? = what is it for?, ça sert à boire / sécher = it's for drinking / drying, la brosse à dents = toothbrush, le peigne = comb, verser = to pour, la valise = suitcase. Pour only over the basin, a little water; spills are normal. In the line game, wait so your child can ask for each object."
+  },
+  "practice": "Pendant la semaine, à la toilette ou à table, demandez une fois « Ça sert à quoi ? » pour un objet ; laissez l'enfant verser un peu d'eau dans son gobelet, au-dessus de l'évier.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-PS-TSP-EXS-03",
+      "minutes": 1,
+      "how": "Dans l'histoire : l'enfant pousse et tire la grande boîte-valise vide et légère jusqu'à « chez Lili », comme le 9 octobre."
+    },
+    {
+      "competencyId": "TK-PS-LNG-DIS-01",
+      "minutes": 2,
+      "how": "Dans « La file pareille » : l'adulte garde les objets et attend ; l'enfant demande chaque objet avec un mot ou un geste (« encore », « donne », « cuillère »)."
+    },
+    {
+      "competencyId": "TK-PS-MTH-MOT-02",
+      "minutes": 3,
+      "how": "Dans « La file pareille » : l'enfant copie juste en dessous du modèle entier une file gobelet–cuillère de quatre objets, avec les objets donnés, sans la prolonger."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-PS-VIV-OBJ-03",
+      "watchFor": "Avec les objets : nomme-t-il ou montre-t-il la brosse à dents, le peigne, le gobelet, la serviette, et mime-t-il leur usage ? Verse-t-il avec contrôle ? Notez à part le geste (comprend l'usage) et les mots dits (français, anglais).",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Deux objets seulement (la brosse à dents, le gobelet) ; on verse un tout petit peu d'eau, l'adulte tient la bassine ; une file de deux objets copiée en dessous.",
+    "harder": "Un objet de plus (le savon : « ça sert à laver ») ; l'enfant dit « ça sert à… » ; il verse d'une cruche dans le gobelet ; une file de six objets copiée en dessous."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : des objets de toilette et de table, des gobelets, une bassine avec un fond d'eau et un grand carton suffisent.",
+  "safety": [
+    "Un fond d'eau seulement ; on verse au-dessus de la bassine ; on essuie le sol tout de suite ; l'adulte vide la bassine (SR-WATER).",
+    "Objets sans pointe ni lame ; brosse à dents réservée au jeu (SR-TOOLS).",
+    "Gobelets en plastique ; aucun petit objet (SR-SMALL).",
+    "La boîte-valise reste vide et légère ; l'enfant ne déplace jamais un meuble (SR-MOVE).",
+    "Le français d'abord ; un geste ou un mot anglais sont accueillis (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, yeux frottés, refus répétés, eau renversée exprès, pleurs. Rangez l'eau, chantez doucement, puis terminez par le rituel de fin. On laisse tomber d'abord la file ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "À l'école, on utilise aussi des pelles, des fermetures éclair ou des ciseaux adaptés ; ici, des objets de la maison sans danger. Fermetures et boutons dépendent de l'habileté des doigts (SR-IND)."
+}

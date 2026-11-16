@@ -1,0 +1,247 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-PS-2026-10-30",
+  "academicYear": "2026-2027",
+  "level": "PS",
+  "date": "2026-10-30",
+  "contentOrigin": "canonical",
+  "title": "D'abord, après : la soirée de Nounours",
+  "goals": [
+    {
+      "fr": "Remettre dans l'ordre deux, puis trois images de la soirée : le bain, le pyjama, le lit.",
+      "enParentNote": "New today: ordering lived routine moments. Two pictures first, then three; drawings, never photos of your child."
+    },
+    {
+      "fr": "Dire la comptine des nombres de un à six, mot après mot, en sautant comme une grenouille.",
+      "enParentNote": "Deepening the 1–6 rhyme: separate words (« un, deux, trois… »), not one long word."
+    }
+  ],
+  "childSentence": "D'abord le bain, après le pyjama, après le lit ! Un, deux, trois, quatre, cinq, six : six sauts !",
+  "competencyLinks": {
+    "focus": ["TK-PS-TSP-CHR-02", "TK-PS-MTH-QTY-09"],
+    "review": ["TK-PS-EVR-CRP-01", "TK-PS-LNG-PHM-02"],
+    "observe": [],
+    "readinessChecks": []
+  },
+  "entryCheck": "Point de départ : l'enfant sait déjà ce que fait Nounours avant et après le pyjama (8 et 16 octobre). La comptine de un à six, les mots du corps (20 octobre) et « chat, rat, drap » (15 octobre) reviennent ; si c'est nouveau, ce n'est pas un retard.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-PS-TSP-CHR-02",
+      "indicators": [
+        "Remet dans l'ordre deux images de la soirée (le bain, puis le lit).",
+        "Remet dans l'ordre trois images (le bain, le pyjama, le lit).",
+        "Dit ou montre « d'abord » et « après » avec les images."
+      ]
+    },
+    {
+      "competencyId": "TK-PS-MTH-QTY-09",
+      "indicators": [
+        "Dit de un à six dans l'ordre avec l'adulte, mot après mot.",
+        "Dit de un à quatre tout seul, en séparant bien les mots."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Trois cartes dessinées par l'adulte : Nounours dans le bain, Nounours en pyjama, Nounours dans son lit",
+      "qty": "3",
+      "safety": "Dessins seulement, aucune photo de l'enfant (SR-PRIV)."
+    },
+    {
+      "item": "Une ligne au sol pour les sauts (corde, écharpe ou ruban de peinture)",
+      "qty": "1",
+      "safety": "Bien à plat ; sol dégagé (SR-MOVE)."
+    },
+    {
+      "item": "Nounours, une bassine vide, un tee-shirt (le pyjama), un coussin et un drap (le lit)",
+      "qty": "1 + 1 + 1 + 1 + 1",
+      "safety": "Bassine vide ; drap jamais sur la tête de l'enfant (SR-WATER)."
+    },
+    {
+      "item": "La boîte à comptines du 22 octobre (si vous l'avez)",
+      "qty": "1",
+      "safety": "Cartes grandes (SR-SMALL)."
+    }
+  ],
+  "preparation": {
+    "minutes": 8,
+    "steps": [
+      "Lisez le guide une fois, avec les comptines et l'histoire à voix haute.",
+      "Déroulé, à adapter : rituel d'ouverture 2 min → « D'abord, après » 4 min → jeu libre 10 min → pause mouvement 5 min → « Six sauts de grenouille » 3 min → « La soirée de Nounours » 12 min → boisson et repos 5 min → histoire 3 min → rituel de fin 1 min.",
+      "Dessinez trois cartes simples : 1) Nounours dans le bain (des vagues) ; 2) Nounours en pyjama ; 3) Nounours couché, la tête sur l'oreiller. Pas besoin de bien dessiner.",
+      "Posez la ligne au sol. Préparez la bassine, le tee-shirt, le coussin et le drap. Mettez le téléphone hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour et comptine du mois", "kind": "ritual", "minutes": 2, "adultGuided": true },
+    { "name": "Jeu libre, au choix de l'enfant (après les cartes)", "kind": "free_play", "minutes": 10, "adultGuided": false },
+    { "name": "Pause mouvement : la danse de fin du mois, chacun à sa façon", "kind": "movement", "minutes": 5, "adultGuided": false },
+    { "name": "Pause boisson et repos (avant l'histoire)", "kind": "rest", "minutes": 5, "adultGuided": false },
+    { "name": "Rituel de fin : c'est fini", "kind": "ritual", "minutes": 1, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "micro_block",
+      "title": "D'abord, après",
+      "minutes": 4,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (2 min) : « Bonjour ! On commence. » Chantez une dernière fois en octobre la comptine du mois (texte original Teka) : « Chaussette au pied, bonnet sur la tête, / manche au bras, et hop, c'est la fête ! / Je m'habille, un, deux, trois, / Nounours aussi, comme moi ! »",
+        "Montrez deux cartes, le bain et le lit, mélangées. « Le soir, Nounours prend son bain, puis il va au lit. Qu'est-ce qu'il fait d'abord ? » L'enfant pose la carte du bain à gauche. « Et après ? » Il pose le lit à côté.",
+        "Ajoutez la carte du pyjama : « Et le pyjama ? Avant ou après le bain ? » Il place les trois cartes. Relisez avec le doigt, de gauche à droite : « D'abord le bain, après le pyjama, après le lit. »",
+        "Mélangez une fois et recommencez. Ensuite, jeu libre (10 min) puis pause mouvement (5 min)."
+      ],
+      "expectedChildAction": "L'enfant remet dans l'ordre deux cartes, puis trois, de la soirée de Nounours, et montre « d'abord » et « après ».",
+      "dialogue": [
+        {
+          "parentFr": "Qu'est-ce que Nounours fait d'abord ?",
+          "expectedChild": "Il montre la carte du bain, ou dit « bain ».",
+          "recastFr": "D'abord, le bain ! Et après ?"
+        },
+        {
+          "parentFr": "Le pyjama, c'est avant ou après le bain ?",
+          "expectedChild": "Il pose le pyjama après le bain, ou ailleurs.",
+          "recastFr": "Après le bain ! On met le pyjama quand on est sec. (Ou : Regarde : d'abord le bain, après le pyjama.)"
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-TSP-CHR-02" }]
+    },
+    {
+      "index": 2,
+      "kind": "micro_block",
+      "title": "Six sauts de grenouille",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement, debout près de la ligne : « On saute comme une grenouille, un saut par nombre ! » Sautez ensemble à pieds joints, au sol, en comptant lentement, mot après mot : « Un… deux… trois… quatre… cinq… six ! »",
+        "Puis la comptine des nombres (texte original Teka) en montrant les doigts : « Un, deux, trois, / la balle est à moi ! / Quatre, cinq, six, / elle roule, elle glisse ! »",
+        "Une dernière fois, vous dites « un, deux » et l'enfant continue seul : « trois, quatre… » jusqu'où il peut. Bien séparer les mots : pas « undeuxtrois »."
+      ],
+      "expectedChildAction": "L'enfant saute en comptant de un à six avec l'adulte, mot après mot, puis continue seul la comptine aussi loin qu'il peut.",
+      "dialogue": [
+        {
+          "parentFr": "Un… deux… ?",
+          "expectedChild": "Il dit « trois » en sautant, ou « three ».",
+          "recastFr": "Trois ! Quatre… cinq… six : six sauts !"
+        },
+        {
+          "parentFr": "Tu continues tout seul : un, deux…",
+          "expectedChild": "Il dit « trois, quatre », ou plus.",
+          "recastFr": "Trois, quatre, cinq, six ! Bravo, grenouille !"
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-MTH-QTY-09" }]
+    },
+    {
+      "index": 3,
+      "kind": "play",
+      "title": "La soirée de Nounours",
+      "minutes": 12,
+      "optional": false,
+      "adultGuided": false,
+      "steps": [
+        "Juste après les sauts, laissez l'enfant jouer librement avec Nounours, la bassine vide, le tee-shirt, le coussin, le drap et les cartes : le bain, le pyjama, le coucher, la boîte à comptines… C'est lui qui décide.",
+        "Restez à côté, sans consigne et sans série de questions. De temps en temps seulement, dites ce qu'il fait avec « d'abord » ou « après » : « D'abord, Nounours se lave ! »",
+        "S'il remet les cartes dans un autre ordre, laissez-le : c'est son jeu.",
+        "Ensuite, rangez et passez à la pause boisson et repos (5 min)."
+      ],
+      "expectedChildAction": "L'enfant joue la soirée de Nounours à sa façon et utilise peut-être les cartes ou la boîte à comptines.",
+      "dialogue": [
+        {
+          "parentFr": "(S'il met Nounours dans la bassine) D'abord, le bain !",
+          "expectedChild": "Il frotte Nounours, ou dit « bain ».",
+          "recastFr": "Nounours prend son bain. Et après ?"
+        },
+        {
+          "parentFr": "(S'il le couche sous le drap) Bonne nuit !",
+          "expectedChild": "Il dit « dodo » ou « chut ».",
+          "recastFr": "Après le pyjama, au lit. Chut…"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-TSP-CHR-02" },
+        { "tagKind": "review", "competencyId": "TK-PS-EVR-CRP-01" }
+      ]
+    },
+    {
+      "index": 4,
+      "kind": "story",
+      "title": "Histoire : le dernier soir d'octobre",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause boisson et repos, asseyez-vous avec l'enfant, Nounours et les trois cartes. Racontez lentement (histoire originale Teka), en posant les cartes dans l'ordre.",
+        "« C'est le dernier soir d'octobre. D'abord, Nounours prend son bain : il lave sa tête, ses bras, son ventre, ses jambes, ses pieds. Après, il met son pyjama. Après, il va dans son lit, sous le drap. Lili chuchote : “Un chat, un rat, sous le drap, / chat, rat, drap… où es-tu, là ?” Nounours rit : “Je suis là, sous le drap ! Bonne nuit !” »",
+        "Racontez une deuxième fois : l'enfant pose les cartes au bon moment, montre les parties du corps sur Nounours et dit avec vous « chat, rat, drap ».",
+        "Rituel de fin (1 min) : « C'est fini. Bravo ! Le mois d'octobre est fini aussi. » Au revoir Nounours."
+      ],
+      "expectedChildAction": "L'enfant pose les cartes dans l'ordre de l'histoire, montre les parties du corps de Nounours et dit « chat, rat, drap » avec l'adulte.",
+      "dialogue": [
+        {
+          "parentFr": "Nounours lave ses bras, son ventre… et ?",
+          "expectedChild": "Il montre les jambes ou les pieds de Nounours.",
+          "recastFr": "Ses jambes et ses pieds ! De la tête aux pieds."
+        },
+        {
+          "parentFr": "Un chat, un rat, sous le… ?",
+          "expectedChild": "Il dit « drap ».",
+          "recastFr": "Drap ! Chat, rat, drap."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-TSP-CHR-02" },
+        { "tagKind": "review", "competencyId": "TK-PS-EVR-CRP-01" },
+        { "tagKind": "review", "competencyId": "TK-PS-LNG-PHM-02" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: d'abord = first, après = after, le bain / le pyjama / le lit = bath / pyjamas / bed, six sauts = six jumps. Lay the cards left to right and point while you say « d'abord… après… ». Count slowly, one word per jump. Use drawings of the teddy, never photos of your child. Body words: the same calm, accurate words as on 20 October."
+  },
+  "practice": "Pendant la semaine, au vrai coucher, dites ensemble « D'abord le bain, après le pyjama, après le lit » ; dans le couloir, faites six sauts de grenouille en comptant mot après mot.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-PS-EVR-CRP-01",
+      "minutes": 1,
+      "how": "Dans l'histoire : l'enfant montre sur Nounours la tête, les bras, le ventre, les jambes et les pieds pendant que Nounours se lave, avec les mots justes du 20 octobre."
+    },
+    {
+      "competencyId": "TK-PS-LNG-PHM-02",
+      "minutes": 1,
+      "how": "Dans l'histoire : l'enfant dit avec l'adulte la petite comptine aux sons proches « Un chat, un rat, sous le drap, / chat, rat, drap… où es-tu, là ? » (15 octobre)."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-PS-TSP-CHR-02",
+      "watchFor": "Dans « D'abord, après » : remet-il dans l'ordre deux cartes ? Trois cartes ? Montre-t-il « d'abord » ? Notez à part s'il a compris la question en français ou s'il a eu besoin du geste.",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-PS-MTH-QTY-09",
+      "watchFor": "Dans « Six sauts de grenouille » : dit-il de un à six avec vous, mot après mot ? Jusqu'où va-t-il seul ? Notez à part s'il compte en anglais ; réciter ne prouve pas encore la compréhension des quantités.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Deux cartes seulement (le bain, le lit) ; on saute et on compte jusqu'à trois ; vous dites les nombres et l'enfant saute.",
+    "harder": "Une quatrième carte (« l'histoire du soir », entre le pyjama et le lit) ; l'enfant compte seul jusqu'à six ; il raconte la soirée avec « d'abord » et « après »."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : trois cartes dessinées à la main, une corde au sol, une bassine vide, un tee-shirt, un coussin et un drap suffisent.",
+  "safety": [
+    "Sauts à pieds joints au sol seulement, sur un sol dégagé et non glissant ; jamais depuis un meuble (SR-HEIGHT, SR-MOVE).",
+    "Bassine vide ; drap jamais sur la tête de l'enfant (SR-WATER).",
+    "Dessins de Nounours seulement ; aucune photo de l'enfant (SR-PRIV).",
+    "Les mots du corps restent sur Nounours, calmes et justes ; aucune question sur le corps de l'enfant (SR-EVAR).",
+    "Le français d'abord ; un geste ou un mot anglais sont accueillis (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, yeux frottés, refus répétés, chutes, agitation, pleurs. Passez à deux cartes, chantez la comptine du mois doucement, puis terminez par le rituel de fin. On laisse tomber d'abord la troisième carte ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Plus de quatre étapes à ordonner dépasse la petite section. Compter plus loin que six est bienvenu mais n'est pas un objectif ; réciter ne prouve pas la compréhension des quantités (SR-IND)."
+}

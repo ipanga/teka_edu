@@ -1,0 +1,227 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-PS-2026-10-05",
+  "academicYear": "2026-2027",
+  "level": "PS",
+  "date": "2026-10-05",
+  "contentOrigin": "canonical",
+  "title": "Lili cherche sa chaussette",
+  "goals": [
+    {
+      "fr": "Retrouver Lili la tortue sur plusieurs images et dire ce qu'elle fait.",
+      "enParentNote": "No new objective today: familiar games return, with two observation points (throwing, the 1–6 rhyme)."
+    },
+    {
+      "fr": "Lancer des chaussettes roulées dans un panier en disant la comptine de un à six."
+    }
+  ],
+  "childSentence": "Lili est là ! Un, deux, trois, la balle est à moi ! Hop, dans le panier !",
+  "competencyLinks": {
+    "focus": [],
+    "review": ["TK-PS-LNG-CMP-01"],
+    "observe": ["TK-PS-PHY-DEP-01", "TK-PS-MTH-QTY-09"],
+    "readinessChecks": []
+  },
+  "entryCheck": "Pas de nouvel objectif aujourd'hui : on reprend Lili la tortue (8 et 21 septembre), les lancers et la comptine de un à six (3 septembre). Si l'enfant ne les connaît pas encore, présentez-les simplement : ce n'est pas un retard.",
+  "successIndicators": [],
+  "materials": [
+    {
+      "item": "Chaussettes propres roulées en boule",
+      "qty": "6",
+      "safety": "Grandes boules souples ; on lance seulement vers le panier, jamais vers une personne (SR-SMALL, SR-MOVE)."
+    },
+    {
+      "item": "Un panier à linge ou un grand carton ouvert",
+      "qty": "1",
+      "safety": "Posé au sol, à un ou deux pas de l'enfant."
+    },
+    {
+      "item": "Trois dessins de Lili faits par l'adulte (voir la préparation), ou un livre où le même personnage revient",
+      "qty": "3 dessins ou 1 livre",
+      "safety": "Feuilles sans agrafe ; le livre est tenu par l'adulte."
+    },
+    {
+      "item": "Nounours, et quelques vêtements de la maison (un tee-shirt, un bonnet ou une écharpe)",
+      "qty": "1 + 2 ou 3",
+      "safety": "Vêtements sans cordon ni épingle ; rien autour du cou de l'enfant (SR-SMALL)."
+    }
+  ],
+  "preparation": {
+    "minutes": 8,
+    "steps": [
+      "Lisez le guide une fois, avec la nouvelle comptine du mois et l'histoire à voix haute.",
+      "Déroulé, à adapter : rituel d'ouverture 2 min → « Où est Lili ? » 4 min → jeu libre 10 min → pause mouvement 5 min → « Un, deux, trois, dans le panier ! » 3 min → « La lessive de Nounours » 12 min → boisson et repos 5 min → histoire 3 min → rituel de fin 1 min.",
+      "Dessinez Lili (un rond pour la carapace, une tête, quatre pattes) sur trois feuilles : 1) Lili sur un lit, avec une chaussette ; 2) Lili derrière un panier, la tête qui dépasse ; 3) Lili à côté de Nounours. Pas besoin de bien dessiner.",
+      "Posez le panier au sol sur un espace dégagé, à un ou deux pas d'une marque (un coussin) ; mettez le téléphone hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour et nouvelle comptine du mois", "kind": "ritual", "minutes": 2, "adultGuided": true },
+    { "name": "Jeu libre, au choix de l'enfant (après « Où est Lili ? »)", "kind": "free_play", "minutes": 10, "adultGuided": false },
+    { "name": "Pause mouvement : marcher lentement comme Lili, puis vite comme un chat", "kind": "movement", "minutes": 5, "adultGuided": false },
+    { "name": "Pause boisson et repos (avant l'histoire)", "kind": "rest", "minutes": 5, "adultGuided": false },
+    { "name": "Rituel de fin : c'est fini", "kind": "ritual", "minutes": 1, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "micro_block",
+      "title": "Où est Lili ?",
+      "minutes": 4,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (2 min) : « Bonjour ! On commence. » Nouvelle comptine du mois (texte original Teka), avec les gestes : « Chaussette au pied, bonnet sur la tête, / manche au bras, et hop, c'est la fête ! / Je m'habille, un, deux, trois, / Nounours aussi, comme moi ! »",
+        "Montrez le premier dessin, en cachant les autres avec la main : « Regarde. Qui c'est ? » Puis : « Où est Lili ? » L'enfant montre Lili du doigt.",
+        "Même chose avec les deux autres dessins. À chaque fois : « Qu'est-ce qu'elle fait, Lili ? » Accueillez un mot, un geste ou un mot anglais : « Elle dort sur le lit, avec sa chaussette. »",
+        "Avec un livre de la maison : cherchez ensemble le même personnage sur trois pages. Ensuite, jeu libre (10 min) puis pause mouvement (5 min)."
+      ],
+      "expectedChildAction": "L'enfant montre Lili sur chaque dessin, la nomme peut-être, et montre ou dit ce qu'elle fait.",
+      "dialogue": [
+        {
+          "parentFr": "Regarde bien. Où est Lili ?",
+          "expectedChild": "Il montre Lili, ou dit « là ».",
+          "recastFr": "Elle est là, Lili ! Derrière le panier : on voit sa tête."
+        },
+        {
+          "parentFr": "Qu'est-ce qu'elle fait, Lili ?",
+          "expectedChild": "Il fait le geste de dormir, ou dit « dodo » ou « sleep ».",
+          "recastFr": "Elle dort sur le lit, avec sa chaussette."
+        }
+      ],
+      "competencies": [{ "tagKind": "review", "competencyId": "TK-PS-LNG-CMP-01" }]
+    },
+    {
+      "index": 2,
+      "kind": "micro_block",
+      "title": "Un, deux, trois, dans le panier !",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement : l'enfant se met près du coussin, le panier à un ou deux pas. Montrez une fois : lancer par en dessous, la chaussette dans le panier. « Hop ! »",
+        "Il lance les chaussettes une par une pendant que vous dites ensemble, en montrant les doigts, la comptine des nombres (texte original Teka) : « Un, deux, trois, / la balle est à moi ! / Quatre, cinq, six, / elle roule, elle glisse ! »",
+        "Puis on fait rouler une chaussette jusqu'au panier couché. Si c'est facile, reculez le coussin d'un pas. On compte, on ne note pas les « ratés »."
+      ],
+      "expectedChildAction": "L'enfant lance des chaussettes par en dessous vers le panier, fait rouler une chaussette et dit la comptine de un à six avec l'adulte.",
+      "dialogue": [
+        {
+          "parentFr": "Un, deux, trois… ?",
+          "expectedChild": "Il dit « la balle est à moi » ou continue « quatre », ou lance.",
+          "recastFr": "La balle est à moi ! Quatre, cinq, six !"
+        },
+        {
+          "parentFr": "Tu lances ou tu fais rouler ?",
+          "expectedChild": "Il lance, ou fait rouler.",
+          "recastFr": "Tu fais rouler : elle roule, elle glisse… dans le panier !"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "observe", "competencyId": "TK-PS-PHY-DEP-01" },
+        { "tagKind": "observe", "competencyId": "TK-PS-MTH-QTY-09" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "play",
+      "title": "La lessive de Nounours",
+      "minutes": 12,
+      "optional": false,
+      "adultGuided": false,
+      "steps": [
+        "Juste après le panier, laissez l'enfant jouer librement avec les chaussettes, le panier, les vêtements et Nounours : habiller Nounours, lancer, faire rouler, cacher Lili… C'est lui qui décide.",
+        "Restez à côté, sans consigne et sans série de questions. De temps en temps seulement, nommez ce qu'il fait : « Tu mets le bonnet à Nounours. » « Elle roule, la chaussette ! »",
+        "Une seule idée, et seulement s'il en demande une : « Nounours a froid aux pieds ? »",
+        "Ensuite, rangez les chaussettes dans le panier et passez à la pause boisson et repos (5 min)."
+      ],
+      "expectedChildAction": "L'enfant habille Nounours, lance ou fait rouler des chaussettes à sa façon, et joue avec les vêtements.",
+      "dialogue": [
+        {
+          "parentFr": "(S'il met un vêtement à Nounours) Oh, le bonnet sur la tête !",
+          "expectedChild": "Il continue, ou dit « bonnet » ou « hat ».",
+          "recastFr": "Le bonnet sur la tête de Nounours. Il a chaud !"
+        },
+        {
+          "parentFr": "(S'il lance une chaussette) Hop !",
+          "expectedChild": "Il lance encore, ou rit.",
+          "recastFr": "Hop, dans le panier ! Encore une ?"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "observe", "competencyId": "TK-PS-PHY-DEP-01" },
+        { "tagKind": "review", "competencyId": "TK-PS-LNG-CMP-01" }
+      ]
+    },
+    {
+      "index": 4,
+      "kind": "story",
+      "title": "Histoire : Lili et la chaussette perdue",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause boisson et repos, asseyez-vous avec l'enfant, Nounours et les trois dessins. Racontez lentement (histoire originale Teka) en montrant un dessin à la fois.",
+        "« Lili la tortue a froid aux pieds. Elle cherche sa chaussette. Est-elle sur le lit ? Oui ! (dessin 1) Mais Lili a quatre pattes : il faut d'autres chaussettes ! Elle regarde derrière le panier (dessin 2)… une, deux, trois, quatre chaussettes ! Elle les met. Puis elle va voir Nounours (dessin 3) : “Regarde, j'ai chaud aux pieds !” »",
+        "Racontez une deuxième fois ; à chaque dessin, laissez l'enfant montrer Lili et dire ce qu'elle fait.",
+        "Rituel de fin (1 min) : « C'est fini. Bravo ! Où est Lili ? » Acceptez un geste, puis au revoir Nounours."
+      ],
+      "expectedChildAction": "L'enfant écoute, montre Lili sur chaque dessin et montre ou dit ce qu'elle fait.",
+      "dialogue": [
+        {
+          "parentFr": "Où est la chaussette de Lili ?",
+          "expectedChild": "Il montre la chaussette sur le dessin, ou dit « là ».",
+          "recastFr": "Sur le lit ! La chaussette est sur le lit."
+        },
+        {
+          "parentFr": "Lili a combien de pattes ? On compte ?",
+          "expectedChild": "Il compte avec vous, ou montre des doigts.",
+          "recastFr": "Une, deux, trois, quatre pattes : quatre chaussettes !"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-PS-LNG-CMP-01" },
+        { "tagKind": "observe", "competencyId": "TK-PS-MTH-QTY-09" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: no new objective today. lancer = to throw, rouler = to roll, le panier = the basket, Où est Lili ? = Where is Lili?, la chaussette = the sock, le bonnet = the hat. Throw underarm, soft socks only, towards the basket, never at a person. Simple drawings are enough; a picture book with one recurring character also works."
+  },
+  "practice": "Pendant la semaine, au moment du linge, lancez ensemble des chaussettes roulées dans le panier en disant « un, deux, trois… jusqu'à six » ; regardez un livre et cherchez le même personnage page après page.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-PS-LNG-CMP-01",
+      "minutes": 3,
+      "how": "Dans « Où est Lili ? » : l'enfant retrouve Lili sur trois dessins faits par l'adulte (ou un personnage sur trois pages d'un livre), la montre et dit ou montre ce qu'elle fait."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-PS-PHY-DEP-01",
+      "watchFor": "Dans « Un, deux, trois, dans le panier ! » : lance-t-il par en dessous vers le panier ? Fait-il rouler une chaussette vers la cible ? La réussite du lancer compte moins que l'intention. Notez s'il a compris « lance » et « fais rouler ».",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-PS-MTH-QTY-09",
+      "watchFor": "Pendant les lancers et l'histoire : dit-il « un, deux, trois… » jusqu'à quatre ou six, mot après mot, avec vous ou seul ? Notez à part s'il compte en anglais : réciter ne prouve pas encore qu'il comprend les quantités.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Le panier tout près, couché sur le côté pour faire rouler ; la comptine jusqu'à trois seulement ; un seul dessin de Lili à la fois, posé devant lui.",
+    "harder": "Le panier un pas plus loin ; lancer par-dessus l'épaule, doucement ; l'enfant dit seul « quatre, cinq, six » ; il raconte un dessin de Lili avec une petite phrase."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : trois dessins simples faits à la main, ou un livre de la maison, des chaussettes roulées et un panier suffisent.",
+  "safety": [
+    "Chaussettes roulées seulement, lancées vers le panier, jamais vers une personne ni vers un objet fragile (SR-MOVE).",
+    "Espace dégagé, sans coin pointu ; l'adulte reste présent (SR-MOVE).",
+    "Vêtements sans cordon, sans épingle ; rien n'est serré autour du cou (SR-SMALL).",
+    "Le livre et les dessins sont regardés ensemble ; aucune photo de l'enfant (SR-PRIV).",
+    "Le français d'abord ; un geste ou un mot anglais sont accueillis (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, yeux frottés, refus répétés, lancers de plus en plus forts, pleurs. Rapprochez le panier, chantez la comptine du mois doucement, puis terminez par le rituel de fin. On laisse tomber d'abord le lancer plus loin ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Pas de nouvel objectif aujourd'hui ; rien n'est validé automatiquement. À l'école, on lance aussi des anneaux et des cerceaux ; ici, des chaussettes roulées les remplacent. Réciter ne prouve pas la compréhension des quantités (SR-IND)."
+}

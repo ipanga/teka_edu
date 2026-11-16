@@ -1,0 +1,200 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-GS-2026-10-05",
+  "academicYear": "2026-2027",
+  "level": "GS",
+  "date": "2026-10-05",
+  "contentOrigin": "canonical",
+  "title": "La boîte magique et la nuit dans la maison",
+  "goals": [
+    {
+      "fr": "Sans nouvel objectif, on revoit et on observe : dire le nombre qui vient après quand on ajoute un objet caché, et celui d'avant quand on en enlève un (jusqu'à dix).",
+      "enParentNote": "No new skill today: revisits and observations only. The child announces the new number without seeing the objects."
+    },
+    {
+      "fr": "Raconter ce que fait une autre personne, pendant et après l'action, et inventer des bruits avec sa voix pour une histoire.",
+      "enParentNote": "« Il/elle » + two details while watching, then « il a… / elle a… » afterwards. Voice sound effects revisit September's voice orchestra."
+    }
+  ],
+  "childSentence": "Il y en avait six, tu en as mis un de plus : maintenant, il y en a sept !",
+  "competencyLinks": {
+    "focus": [],
+    "review": ["TK-GS-ART-VOX-01"],
+    "observe": ["TK-GS-MTH-QTY-02", "TK-GS-LNG-DIS-01"],
+    "readinessChecks": []
+  },
+  "entryCheck": "Le 28 septembre, l'enfant a joué au « un de plus, un de moins ». S'il a encore besoin de recompter, ce n'est pas un retard : laissez la boîte ouverte au début et allez jusqu'à six seulement.",
+  "successIndicators": [],
+  "materials": [
+    {
+      "item": "Une boîte opaque avec couvercle (boîte à chaussures ou boîte en métal)",
+      "qty": "1",
+      "safety": "Bords sans arête coupante."
+    },
+    {
+      "item": "Dix bouchons ou pinces à linge",
+      "qty": "10",
+      "safety": "Rangés hors de portée d'un enfant plus jeune après la séance (SR-SMALL)."
+    },
+    {
+      "item": "Du linge propre à plier (torchons, chaussettes) ou des couverts en plastique pour mettre la table",
+      "qty": "6 à 8",
+      "safety": "Rien de coupant ni de cassable."
+    },
+    {
+      "item": "Pilou le hérisson et Mina la souris",
+      "qty": "2",
+      "safety": "Sans petite décoration collée."
+    },
+    {
+      "item": "Une couverture ou un drap pour faire « la nuit »",
+      "qty": "1",
+      "safety": "On ne couvre jamais la tête ni le visage de l'enfant."
+    }
+  ],
+  "preparation": {
+    "minutes": 5,
+    "steps": [
+      "Lisez le guide une fois, avec l'histoire à bruiter à voix haute.",
+      "Déroulé : rituel 3 min → « La boîte magique » 9 min → pause mouvement 4 min → « Le commentateur » 9 min → eau 3 min → « La nuit dans la maison de Mina » 9 min → rituel de fin 4 min. On peut raccourcir à tout moment.",
+      "Mettez les dix bouchons à côté de la boîte. Préparez le linge à plier. Rangez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour, la date et une comptine de la boîte", "kind": "ritual", "minutes": 3, "adultGuided": true },
+    { "name": "Pause mouvement : la fusée, compte à rebours de 10 à 0", "kind": "movement", "minutes": 4, "adultGuided": false },
+    { "name": "Eau et pause", "kind": "transition", "minutes": 3, "adultGuided": false },
+    { "name": "Rituel de fin : ce que nous avons fait", "kind": "ritual", "minutes": 4, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "block",
+      "title": "La boîte magique : un de plus, un de moins",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (3 min) : « Bonjour ! Aujourd'hui, nous sommes… » (la date du jour où vous jouez). L'enfant tire une carte de la boîte à comptines et vous la chantez ensemble.",
+        "Mettez quatre bouchons dans la boîte en comptant à voix haute avec l'enfant. Fermez. « Il y en a combien dans la boîte ? » « Quatre. »",
+        "Ajoutez un bouchon en le montrant : « Un de plus. Combien maintenant ? » L'enfant répond sans ouvrir. On ouvre pour vérifier. Continuez jusqu'à dix, un par un.",
+        "Puis enlevez un bouchon : « Un de moins. Combien maintenant ? » Faites trois ou quatre essais, dans le désordre (on ajoute, on enlève).",
+        "À la fin, l'enfant devient le magicien : il ajoute ou enlève un bouchon et c'est vous qui répondez. Trompez-vous une fois exprès : il vous corrige.",
+        "Ensuite, pause mouvement (4 min) : la fusée. Accroupis, on compte « dix, neuf, huit… un, zéro » et on saute : « Décollage ! »"
+      ],
+      "expectedChildAction": "L'enfant annonce le nombre suivant quand on ajoute un bouchon caché et le nombre précédent quand on en enlève un, puis vérifie en ouvrant la boîte.",
+      "dialogue": [
+        {
+          "parentFr": "Il y en avait six. J'en mets un de plus. Combien maintenant ?",
+          "expectedChild": "« Sept ! » ou il compte sur ses doigts, ou « seven ».",
+          "recastFr": "Sept ! Six et un de plus, ça fait sept. On ouvre pour vérifier ?"
+        },
+        {
+          "parentFr": "Il y en avait sept. J'en enlève un. Et maintenant ?",
+          "expectedChild": "« Six ! » ou « huit ».",
+          "recastFr": "Un de moins : c'est le nombre d'avant. Sept, un de moins… six."
+        }
+      ],
+      "competencies": [{ "tagKind": "observe", "competencyId": "TK-GS-MTH-QTY-02" }]
+    },
+    {
+      "index": 2,
+      "kind": "block",
+      "title": "Le commentateur de la maison",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "« Je vais faire quelque chose. Toi, tu es le commentateur, comme à la radio : tu racontes ce que je fais. » Pliez le linge lentement, une chose après l'autre (ou mettez la table).",
+        "L'enfant raconte pendant que vous agissez : « Elle plie le torchon. Elle le met sur la pile. » Aidez avec une question : « Avec quoi ? » « Où ? »",
+        "Puis faites agir Mina (la marionnette) : elle range une chaussette dans un panier. L'enfant raconte : « Elle range… »",
+        "Arrêtez-vous : « C'est fini. Raconte à Pilou ce que j'ai fait. » L'enfant dit au passé : « Tu as plié le torchon, après tu as… » Pilou peut demander : « Et après ? »",
+        "Si un frère ou une sœur est là, il peut faire l'action à votre place ; l'enfant le raconte de la même façon.",
+        "Ensuite, eau et pause (3 min)."
+      ],
+      "expectedChildAction": "L'enfant raconte une action de l'adulte ou de la marionnette avec il ou elle et deux détails pendant l'action, puis la raconte après, au passé.",
+      "dialogue": [
+        {
+          "parentFr": "Qu'est-ce que je fais ?",
+          "expectedChild": "« Tu plies. » ou « Folding! »",
+          "recastFr": "Je plie le torchon. Pour Pilou, tu peux dire : « Elle plie le torchon. »"
+        },
+        {
+          "parentFr": "C'est fini. Qu'est-ce que Mina a fait ?",
+          "expectedChild": "« Elle range la chaussette. »",
+          "recastFr": "Elle a rangé la chaussette dans le panier. Avant, elle l'a prise sur la chaise."
+        }
+      ],
+      "competencies": [{ "tagKind": "observe", "competencyId": "TK-GS-LNG-DIS-01" }]
+    },
+    {
+      "index": 3,
+      "kind": "block",
+      "title": "La nuit dans la maison de Mina",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Asseyez-vous sous la couverture tenue comme une tente, la tête dehors : c'est la nuit. « Dans la maison, la nuit, il y a des bruits. Tu vas faire les bruits avec ta voix. »",
+        "Racontez l'histoire originale Teka, en vous arrêtant à chaque bruit : « C'est la nuit. Mina la souris ne dort pas. Le vent souffle dans la fenêtre… (bruit). L'horloge du salon fait… (bruit). La porte de la cuisine grince… (bruit). »",
+        "« Le chat du voisin marche sur le toit… (bruit). Il pleut sur le toit… (bruit). Puis tout se calme. Pilou ronfle doucement… (bruit). Mina sourit : “Ce sont les bruits de ma maison.” Et elle s'endort. »",
+        "L'enfant invente chaque bruit : aigu ou grave, fort ou doux. Demandez : « Le vent, tu le fais grave ou aigu ? » Racontez une deuxième fois : il choisit de nouveaux bruits.",
+        "Juste après, rituel de fin (4 min) : l'enfant raconte à quelqu'un de la maison ce que l'adulte a fait pendant le commentateur."
+      ],
+      "expectedChildAction": "L'enfant invente avec sa voix des bruits pour chaque moment de l'histoire, en variant aigu, grave, fort et doux.",
+      "dialogue": [
+        {
+          "parentFr": "Le vent souffle dans la fenêtre. Comment il fait ?",
+          "expectedChild": "« Ouuuuu ! » grave ou aigu.",
+          "recastFr": "Un vent grave et long : ouuuuu. Tu as fait un vent grave."
+        },
+        {
+          "parentFr": "Et Pilou qui ronfle, c'est fort ou doux ?",
+          "expectedChild": "« Doux ! » et il ronfle doucement.",
+          "recastFr": "Doux, pour ne pas réveiller Mina. Chut…"
+        }
+      ],
+      "competencies": [{ "tagKind": "review", "competencyId": "TK-GS-ART-VOX-01" }]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: un de plus / un de moins = one more / one less, le nombre d'après / d'avant = the next / previous number. Commentator game: « Elle plie le torchon » (now) then « Elle a plié le torchon » (afterwards); recast, never correct. aigu / grave / fort / doux = high / low / loud / soft."
+  },
+  "practice": "Pendant la semaine, au goûter : « Tu as cinq morceaux. J'en ajoute un. Combien ? » Le soir, l'enfant raconte une chose qu'un membre de la famille a faite dans la journée.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-GS-ART-VOX-01",
+      "minutes": 3,
+      "how": "Dans « La nuit dans la maison de Mina » : l'enfant invente avec sa voix le bruit du vent, de l'horloge, de la porte, de la pluie, en choisissant aigu ou grave, fort ou doux."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-GS-MTH-QTY-02",
+      "watchFor": "L'enfant dit-il le nombre suivant (un de plus) sans recompter, jusqu'à dix ? Et le nombre d'avant (un de moins) ? Notez s'il recompte tout, compte sur ses doigts, ou répond tout de suite, et en quelle langue.",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-GS-LNG-DIS-01",
+      "watchFor": "L'enfant raconte-t-il l'action d'une autre personne avec il ou elle et deux détails ? La raconte-t-il après, au passé ? Notez à part la compréhension et la langue de la réponse.",
+      "evidenceScope": "home_preparatory"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Boîte ouverte au début, jusqu'à six seulement ; on fait « un de plus » sans « un de moins » ; l'adulte commence la phrase du commentateur (« Elle plie… ») ; trois bruits seulement dans l'histoire.",
+    "harder": "Jusqu'à douze dans la boîte ; on ajoute ou enlève un en alternant vite ; l'enfant raconte trois actions dans l'ordre avec d'abord, ensuite, enfin ; il invente un nouveau moment dans l'histoire."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : une boîte, des bouchons, du linge et l'histoire de ce guide suffisent.",
+  "safety": [
+    "Bouchons et pinces comptés et rangés hors de portée d'un enfant plus jeune ; l'enfant ne les met pas à la bouche (SR-SMALL).",
+    "Sous la couverture, la tête reste dehors ; on ne couvre jamais le visage.",
+    "Bruits de voix à volume moyen ; on ne crie pas dans l'oreille de quelqu'un (SR-SOUND).",
+    "Saut de la fusée sur un sol dégagé et non glissant (SR-MOVE).",
+    "Le français d'abord ; l'enfant peut répondre en anglais ou en mélangeant, et l'adulte redit en français sans corriger (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, réponses au hasard, agitation, refus répétés. Raccourcissez la boîte magique à quatre essais, puis passez à l'histoire, qui détend. On laisse tomber d'abord « un de moins », puis le récit au passé. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Séance sans nouvel objectif : on observe et on revoit, sans nouvelle notion. À la maison, l'adulte et la fratrie remplacent les camarades de classe : l'observation du récit reste préparatoire (SR-COLL, SR-IND)."
+}

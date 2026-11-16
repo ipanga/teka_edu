@@ -1,0 +1,230 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-PS-2026-10-15",
+  "academicYear": "2026-2027",
+  "level": "PS",
+  "date": "2026-10-15",
+  "contentOrigin": "canonical",
+  "title": "Je vois, je vois… un chat à rayures !",
+  "goals": [
+    {
+      "fr": "Regarder attentivement une image ou un tissu et trouver ce que l'adulte nomme : un chat, des rayures, des points, une couleur.",
+      "enParentNote": "New today: looking carefully at pictures. Finding a named detail is the target; describing is a bonus."
+    },
+    {
+      "fr": "Courir en contournant des coussins et s'arrêter au signal ; dire une petite comptine aux sons proches.",
+      "enParentNote": "Observation points: varied running with a stop, and saying a short rhyme with close sounds."
+    }
+  ],
+  "childSentence": "Je vois un chat ! Il a des rayures. Un chat, un rat, sous le drap !",
+  "competencyLinks": {
+    "focus": ["TK-PS-ART-IMG-01"],
+    "review": [],
+    "observe": ["TK-PS-PHY-DEP-02", "TK-PS-LNG-PHM-02"],
+    "readinessChecks": []
+  },
+  "entryCheck": "Point de départ : l'enfant reconnaît déjà un personnage dans une image (Lili, 5 et 12 octobre). La course et le « stop » (15 septembre) et les comptines aux sons proches reviennent ; si c'est nouveau, ce n'est pas un retard.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-PS-ART-IMG-01",
+      "indicators": [
+        "Trouve dans une image ou sur un tissu l'élément que l'adulte nomme (le chat, les rayures, le rouge).",
+        "Reconnaît le même animal dessiné de façons différentes.",
+        "Dit ou montre une chose qu'il voit (« Je vois… »)."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Trois dessins du même chat faits par l'adulte : un chat tout simple, un chat à rayures, un chat à points",
+      "qty": "3",
+      "safety": "Feuilles sans agrafe."
+    },
+    {
+      "item": "Un livre d'images de la maison (ou un tissu, un pagne, un vêtement à motifs)",
+      "qty": "1",
+      "safety": "Livre tenu par l'adulte ; aucune photo de l'enfant (SR-PRIV)."
+    },
+    {
+      "item": "Vêtements à motifs : un à rayures, un à points ou à pois, un à fleurs (selon la maison)",
+      "qty": "2 ou 3",
+      "safety": "Vêtements propres, sans cordon ni épingle (SR-SMALL)."
+    },
+    {
+      "item": "Coussins pour le slalom",
+      "qty": "3",
+      "safety": "Posés sur un sol dégagé, loin des coins de meubles (SR-MOVE)."
+    },
+    {
+      "item": "Une peluche chat, si la maison en a une (sinon, Nounours)",
+      "qty": "1",
+      "safety": "Peluche sans petite pièce (SR-SMALL)."
+    }
+  ],
+  "preparation": {
+    "minutes": 8,
+    "steps": [
+      "Lisez le guide une fois, avec la comptine et l'histoire à voix haute.",
+      "Déroulé, à adapter : rituel d'ouverture 2 min → « Je vois, je vois… » 4 min → jeu libre 10 min → pause mouvement 5 min → « Cours autour des coussins » 3 min → « Le panier des motifs » 12 min → boisson et repos 5 min → histoire 3 min → rituel de fin 1 min.",
+      "Dessinez trois fois le même chat (un rond, deux oreilles pointues, une queue) : le premier tout simple, le deuxième avec des rayures, le troisième avec des points. Pas besoin de bien dessiner.",
+      "Posez les trois coussins en ligne, à un grand pas l'un de l'autre, dans une pièce dégagée ou dehors en sécurité. Mettez le téléphone hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour et comptine du mois", "kind": "ritual", "minutes": 2, "adultGuided": true },
+    { "name": "Jeu libre, au choix de l'enfant (après « Je vois, je vois… »)", "kind": "free_play", "minutes": 10, "adultGuided": false },
+    { "name": "Pause mouvement : marcher comme un chat, à pas de velours", "kind": "movement", "minutes": 5, "adultGuided": false },
+    { "name": "Pause boisson et repos (avant l'histoire)", "kind": "rest", "minutes": 5, "adultGuided": false },
+    { "name": "Rituel de fin : c'est fini", "kind": "ritual", "minutes": 1, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "micro_block",
+      "title": "Je vois, je vois…",
+      "minutes": 4,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (2 min) : « Bonjour ! On commence. » Comptine du mois (texte original Teka), avec les gestes : « Chaussette au pied, bonnet sur la tête, / manche au bras, et hop, c'est la fête ! / Je m'habille, un, deux, trois, / Nounours aussi, comme moi ! »",
+        "Posez les trois dessins de chat côte à côte. « Je vois, je vois… un chat. Et là ? Encore un chat ! » L'enfant montre chaque chat. « C'est le même chat, dessiné de trois façons. »",
+        "« Je vois, je vois… des rayures ! Où sont les rayures ? » Puis « des points ». Puis montrez un vêtement : « Je vois, je vois… des rayures sur le tee-shirt ! » L'enfant cherche.",
+        "Laissez-le jouer à son tour : « À toi : je vois, je vois… ? » Il montre ou dit ce qu'il voit. Ensuite, jeu libre (10 min) puis pause mouvement (5 min)."
+      ],
+      "expectedChildAction": "L'enfant montre le chat sur les trois dessins, trouve les rayures et les points sur les dessins et sur les vêtements, puis montre ce qu'il voit.",
+      "dialogue": [
+        {
+          "parentFr": "Je vois, je vois… des points ! Où sont les points ?",
+          "expectedChild": "Il montre le chat à points, ou le vêtement à pois.",
+          "recastFr": "Là ! Le chat a des points partout."
+        },
+        {
+          "parentFr": "À toi : je vois, je vois… ?",
+          "expectedChild": "Il montre une chose, ou dit « chat », « rouge » ou « red ».",
+          "recastFr": "Tu vois du rouge ! Le tee-shirt est rouge."
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-ART-IMG-01" }]
+    },
+    {
+      "index": 2,
+      "kind": "micro_block",
+      "title": "Cours autour des coussins",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement : « Le chat court entre les coussins, sans les toucher ! » Montrez une fois en marchant : vous passez à gauche, à droite, à gauche des coussins.",
+        "L'enfant court en zigzag autour des trois coussins, à son rythme. Au mot « Stop ! », il s'arrête comme un chat qui guette. « Et… on repart ! »",
+        "Deux ou trois passages suffisent. On ne mesure pas la vitesse ; s'il est essoufflé, on marche."
+      ],
+      "expectedChildAction": "L'enfant court en zigzag autour des coussins sans les toucher et s'arrête au mot « stop ».",
+      "dialogue": [
+        {
+          "parentFr": "Cours, petit chat… Stop !",
+          "expectedChild": "Il s'arrête, ou ralentit puis s'arrête.",
+          "recastFr": "Stop ! Le chat guette. Et on repart !"
+        },
+        {
+          "parentFr": "Tu as touché un coussin ?",
+          "expectedChild": "Il secoue la tête, ou dit « non ».",
+          "recastFr": "Non ! Tu as couru autour des coussins."
+        }
+      ],
+      "competencies": [{ "tagKind": "observe", "competencyId": "TK-PS-PHY-DEP-02" }]
+    },
+    {
+      "index": 3,
+      "kind": "play",
+      "title": "Le panier des motifs",
+      "minutes": 12,
+      "optional": false,
+      "adultGuided": false,
+      "steps": [
+        "Juste après la course, posez le livre d'images, les vêtements à motifs, les dessins de chat et la peluche. Laissez l'enfant regarder et jouer librement : feuilleter, habiller la peluche, comparer… C'est lui qui décide.",
+        "Restez à côté, sans consigne et sans série de questions. De temps en temps seulement, nommez ce qu'il regarde : « Des fleurs ! » « Un chien dans le livre. »",
+        "S'il vous montre quelque chose, répondez avec « Tu vois… » : « Tu vois un oiseau ! »",
+        "Ensuite, rangez et passez à la pause boisson et repos (5 min)."
+      ],
+      "expectedChildAction": "L'enfant regarde le livre et les tissus à sa façon, montre des détails à l'adulte et joue avec la peluche.",
+      "dialogue": [
+        {
+          "parentFr": "(S'il montre une image) Oh, tu vois quelque chose ?",
+          "expectedChild": "Il montre, ou dit le mot dans une langue.",
+          "recastFr": "Tu vois un oiseau ! Il est bleu."
+        },
+        {
+          "parentFr": "(S'il met le tee-shirt à rayures sur la peluche) Le chat à rayures !",
+          "expectedChild": "Il rit, ou compare avec le dessin.",
+          "recastFr": "Comme sur le dessin : des rayures !"
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-ART-IMG-01" }]
+    },
+    {
+      "index": 4,
+      "kind": "story",
+      "title": "Histoire : le chat, le rat et le drap",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause boisson et repos, asseyez-vous avec l'enfant, les trois dessins de chat et un tissu. Racontez lentement (histoire originale Teka).",
+        "« Le chat à rayures cherche le petit rat. Il regarde partout. Il voit… un drap ! Sous le drap, quelque chose bouge. Le chat dit : “Un chat, un rat, sous le drap, / chat, rat, drap… où es-tu, là ?” Le drap se soulève : coucou ! C'est le petit rat, avec des points sur le dos. Le chat rit : “Je t'ai trouvé !” »",
+        "Dites la petite comptine trois fois, lentement puis un peu plus vite : « Un chat, un rat, sous le drap, / chat, rat, drap… où es-tu, là ? » (texte original Teka). L'enfant la dit avec vous, ou dit seulement « chat, rat, drap ».",
+        "Rituel de fin (1 min) : « C'est fini. Bravo ! Qu'est-ce que tu as vu aujourd'hui ? » Acceptez un geste, puis au revoir."
+      ],
+      "expectedChildAction": "L'enfant écoute, montre le chat et les motifs, et dit avec l'adulte « chat, rat, drap » ou toute la petite comptine.",
+      "dialogue": [
+        {
+          "parentFr": "Chat, rat… ?",
+          "expectedChild": "Il dit « drap », ou répète « chat, rat ».",
+          "recastFr": "Drap ! Chat, rat, drap."
+        },
+        {
+          "parentFr": "Qu'est-ce qu'il a sur le dos, le petit rat ?",
+          "expectedChild": "Il montre des points, ou dit « points ».",
+          "recastFr": "Des points ! Le petit rat a des points sur le dos."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "observe", "competencyId": "TK-PS-LNG-PHM-02" },
+        { "tagKind": "focus", "competencyId": "TK-PS-ART-IMG-01" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: Je vois… = I see…, des rayures = stripes, des points / des pois = dots, des fleurs = flowers, le même chat = the same cat, un drap = a sheet. « chat, rat, drap » share the same vowel sound: say it slowly first; each sound is not checked. Running: at your child's pace, stop at the first sign of tiredness."
+  },
+  "practice": "Pendant la semaine, en habillant l'enfant, jouez à « Je vois, je vois… des rayures ! » sur ses vêtements ; dites ensemble « Un chat, un rat, sous le drap » au moment du coucher.",
+  "embeddedRevision": [],
+  "observation": [
+    {
+      "competencyId": "TK-PS-PHY-DEP-02",
+      "watchFor": "Dans « Cours autour des coussins » : court-il en zigzag autour des trois coussins sans les toucher ? S'arrête-t-il au mot « stop » ? On ne mesure ni la vitesse ni la distance. Notez s'il a compris « stop » et « autour ».",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-PS-LNG-PHM-02",
+      "watchFor": "Dans l'histoire : dit-il avec vous « chat, rat, drap » ou toute la petite comptine ? Répète-t-il la ligne sonore ? Chaque son n'est pas vérifié ; chuchoter compte aussi.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Deux dessins de chat seulement (simple et à rayures) ; un seul motif à chercher ; deux coussins pour le slalom, en marchant ; l'enfant dit seulement « drap ».",
+    "harder": "L'enfant trouve le même animal dans le livre de la maison ; il dit lui-même « Je vois… » et une couleur ; quatre coussins ; il dit toute la comptine avec vous."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : trois dessins faits à la main, un livre ou un tissu de la maison, des vêtements à motifs et trois coussins suffisent.",
+  "safety": [
+    "Course sur un sol dégagé, non glissant, loin des coins de meubles ; l'adulte reste présent ; on s'arrête si l'enfant est essoufflé (SR-MOVE, SR-FAT).",
+    "Dehors : endroit sûr, loin de la rue, avec de l'eau et de l'ombre s'il fait chaud (SR-OUT).",
+    "Aucune photo de l'enfant n'est utilisée ; livres et dessins seulement (SR-PRIV).",
+    "Vêtements sans cordon ni épingle ; peluche sans petite pièce (SR-SMALL).",
+    "Le français d'abord ; un geste ou un mot anglais sont accueillis (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, yeux frottés, refus répétés, essoufflement, chutes, pleurs. Passez à la marche, chantez doucement, puis terminez par le rituel de fin. On laisse tomber d'abord la course ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant ; des images d'écran ne remplacent pas les dessins et les livres (SR-SCREEN).",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "À l'école, on échange en petit groupe autour d'images ; à la maison, la discussion se fait avec l'adulte (SR-COLL). La vitesse et l'endurance ne sont pas mesurées (SR-IND)."
+}

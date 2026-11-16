@@ -1,0 +1,231 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-GS-2026-10-20",
+  "academicYear": "2026-2027",
+  "level": "GS",
+  "date": "2026-10-20",
+  "contentOrigin": "canonical",
+  "title": "Le parcours de l'habillage et le message pour Mina",
+  "goals": [
+    {
+      "fr": "Sans nouvel objectif, on revoit et on observe : enchaîner sauter, ramper, rouler et marcher en équilibre avec un objet, et raconter ce qu'une autre personne a fait sur le parcours.",
+      "enParentNote": "No new skill today: revisits and observations only. Everything stays at floor level."
+    },
+    {
+      "fr": "Dire quel vêtement on met pour aller dans chaque lieu du quartier, dicter un court message à l'adulte et suivre la lecture de gauche à droite.",
+      "enParentNote": "Your child says a short sentence, you write it exactly, then read it back pointing left to right, top to bottom."
+    }
+  ],
+  "childSentence": "Papa a sauté dans le cerceau, puis il a rampé, et il a marché sur la ligne avec la chaussette sur la tête !",
+  "competencyLinks": {
+    "focus": [],
+    "review": ["TK-GS-TSP-ENV-01", "TK-GSB-LNG-ORE-03", "TK-GSB-LNG-ORE-05"],
+    "observe": ["TK-GS-PHY-EQU-01", "TK-GS-LNG-DIS-01"],
+    "readinessChecks": [
+      {
+        "competencyId": "TK-GSB-LNG-ORE-03",
+        "ifNotYetSeen": "Si l'enfant ne dicte pas encore une phrase stable, aidez-le à la dire avec vous, puis à la redire pareil avant que vous écriviez. Demain, la phrase dictée sera très courte (trois ou quatre mots), et le suivi du texte des yeux n'est pas noté comme réussi ce jour-là."
+      },
+      {
+        "competencyId": "TK-GSB-LNG-ORE-05",
+        "ifNotYetSeen": "Si l'enfant ne suit pas encore de gauche à droite et de haut en bas, posez sa main sur la vôtre pour suivre la ligne, avec une flèche verte au début. Demain, on lira une seule ligne, et le suivi du texte des yeux n'est pas noté comme réussi ce jour-là."
+      }
+    ]
+  },
+  "entryCheck": "Le 1er octobre, l'enfant a fait le parcours de la maison ; le 9, il a parlé des lieux du quartier. Si ces séances n'ont pas eu lieu, ce n'est pas un retard : le parcours est réexpliqué, et on commence par trois lieux.",
+  "successIndicators": [],
+  "materials": [
+    {
+      "item": "Un cerceau, ou une corde posée en rond au sol",
+      "qty": "1",
+      "safety": "Bien à plat ; on saute dedans, pas par-dessus un objet haut."
+    },
+    {
+      "item": "Une couverture (le tunnel de vêtements) posée sur deux chaises solides, ou à plat au sol pour ramper dessus",
+      "qty": "1 + 2",
+      "safety": "Chaises lourdes et stables ; personne ne monte dessus (SR-HEIGHT)."
+    },
+    {
+      "item": "Un tapis ou un matelas posé au sol, une ligne au sol (ruban adhésif)",
+      "qty": "1 + 1",
+      "safety": "Rien de dur autour (SR-MOVE)."
+    },
+    {
+      "item": "Une chaussette roulée, à porter sur la tête",
+      "qty": "1",
+      "safety": "Objet doux seulement."
+    },
+    {
+      "item": "Les six cartes-lieux du 9 octobre et quatre vêtements : bonnet, imperméable, tablier, chaussures de sport",
+      "qty": "6 + 4",
+      "safety": "Rien à signaler."
+    },
+    {
+      "item": "Une feuille, un feutre et une petite flèche verte dessinée en haut à gauche",
+      "qty": "1",
+      "safety": "Feutre lavable (SR-ART)."
+    }
+  ],
+  "preparation": {
+    "minutes": 8,
+    "steps": [
+      "Lisez le guide une fois.",
+      "Déroulé : rituel 3 min → « Le parcours de l'habillage » 10 min → eau 3 min → « Le bon vêtement pour le bon lieu » 9 min → pause calme 3 min → « Un message pour Mina » 9 min → rituel de fin 5 min.",
+      "Installez le parcours au sol : le cerceau, le tunnel, le tapis, la ligne. Testez-le vous-même. Si possible, une autre personne de la maison le fera aussi (l'enfant la regardera).",
+      "Rangez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour, la date et la comptine des vêtements", "kind": "ritual", "minutes": 3, "adultGuided": true },
+    { "name": "Eau et souffle après le parcours", "kind": "transition", "minutes": 3, "adultGuided": false },
+    { "name": "Pause calme : allongé, on écoute son cœur ralentir", "kind": "rest", "minutes": 3, "adultGuided": false },
+    { "name": "Rituel de fin : on lit le message à quelqu'un", "kind": "ritual", "minutes": 5, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "block",
+      "title": "Le parcours de l'habillage",
+      "minutes": 10,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (3 min) : « Bonjour ! Aujourd'hui, nous sommes… » (la date du jour où vous jouez). Chantez la comptine des vêtements, puis celle du 22 septembre : « Je saute, hop, à pieds joints, / à quatre pattes, je vais loin, / je roule, roule, sur le côté, / et sur la ligne… sans tomber ! »",
+        "Présentez le parcours : « D'abord, on saute dans le cerceau à pieds joints. Puis on rampe sous le tunnel de vêtements. Ensuite, on roule sur le tapis. Enfin, on marche sur la ligne avec la chaussette sur la tête. »",
+        "L'enfant attend votre signal, puis fait le parcours deux ou trois fois.",
+        "Puis c'est le tour d'un autre (vous, un frère, une sœur). Avant, dites : « Toi, tu es le commentateur : regarde bien, après tu racontes. »",
+        "Quand l'autre a fini : « Raconte ce qu'il a fait. » L'enfant raconte au passé, avec deux détails : « Il a sauté dans le cerceau, puis il a rampé… »",
+        "Ensuite, eau et souffle (3 min)."
+      ],
+      "expectedChildAction": "L'enfant enchaîne les quatre actions sans perdre l'équilibre, puis raconte ce qu'une autre personne a fait sur le parcours, avec il ou elle et deux détails, au passé.",
+      "dialogue": [
+        {
+          "parentFr": "Qu'est-ce que tu fais après le tunnel ?",
+          "expectedChild": "« Je roule ! »",
+          "recastFr": "Ensuite, tu roules sur le tapis. Et enfin ?"
+        },
+        {
+          "parentFr": "Raconte ce que ta sœur a fait.",
+          "expectedChild": "« Elle saute, elle passe dessous… »",
+          "recastFr": "Elle a sauté dans le cerceau, puis elle est passée sous le tunnel. Et la chaussette ? Elle est tombée ?"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "observe", "competencyId": "TK-GS-PHY-EQU-01" },
+        { "tagKind": "observe", "competencyId": "TK-GS-LNG-DIS-01" }
+      ]
+    },
+    {
+      "index": 2,
+      "kind": "block",
+      "title": "Le bon vêtement pour le bon lieu",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Posez les cartes-lieux : le marché, le centre de santé, l'école, le parc, la boulangerie, la pharmacie. « Tu te souviens ? Qu'est-ce qu'on fait au marché ? »",
+        "Montrez un vêtement : « Pilou va au parc quand il pleut. Qu'est-ce qu'il met ? » L'enfant choisit l'imperméable et pose la carte du parc à côté.",
+        "Continuez : « Le boulanger, que met-il pour faire le pain ? » (le tablier) « Pour courir au parc ? » (les chaussures de sport) « Au centre de santé, qui porte une blouse ? » (le médecin, l'infirmière)",
+        "L'enfant fait une phrase : « Au centre de santé, on se soigne ; le médecin porte une blouse. »",
+        "Ensuite, pause calme (3 min) : allongé, une main sur le cœur, on écoute le cœur ralentir après le parcours."
+      ],
+      "expectedChildAction": "L'enfant dit à quoi servent les lieux du quartier et associe un vêtement à un lieu ou à un métier, en expliquant pourquoi.",
+      "dialogue": [
+        {
+          "parentFr": "Au marché, qu'est-ce qu'on fait ?",
+          "expectedChild": "« On achète. »",
+          "recastFr": "Au marché, on achète des fruits, des légumes, du poisson."
+        },
+        {
+          "parentFr": "Pilou va au parc sous la pluie. Qu'est-ce qu'il met ?",
+          "expectedChild": "« Le manteau. » ou « raincoat ».",
+          "recastFr": "Son imperméable : il protège de la pluie. Au parc, on joue, même sous la pluie !"
+        }
+      ],
+      "competencies": [{ "tagKind": "review", "competencyId": "TK-GS-TSP-ENV-01" }]
+    },
+    {
+      "index": 3,
+      "kind": "block",
+      "title": "Un message pour Mina",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Repère de départ : « Écrivons un message à Mina. Dis-moi ce qu'on écrit. » Aidez l'enfant à trouver une phrase courte, par exemple : « Mina, viens au parc avec ton bonnet. » Il la redit une fois pareil avant que vous écriviez. (Pas encore vu : voir le repère.)",
+        "Écrivez lentement, en disant chaque mot, en commençant à la flèche verte, en haut à gauche.",
+        "Relisez en pointant chaque mot avec le doigt : « On commence ici, à la flèche, et on va par là » (vers la droite). Si le message fait deux lignes : « Au bout, on descend et on revient à gauche. »",
+        "L'enfant pose son doigt sur le vôtre, puis suit seul pendant que vous relisez. (Pas encore vu : voir le repère.)",
+        "Juste après, rituel de fin (5 min) : l'enfant « lit » le message à quelqu'un de la maison en suivant avec le doigt ; Mina répond (vous la faites parler) : « Oui, je viens ! »"
+      ],
+      "expectedChildAction": "L'enfant propose et redit une phrase stable pour Mina, regarde l'adulte l'écrire, puis suit avec le doigt de gauche à droite et de haut en bas pendant la relecture.",
+      "dialogue": [
+        {
+          "parentFr": "Qu'est-ce qu'on écrit à Mina ?",
+          "expectedChild": "« Viens jouer ! Et ton bonnet. »",
+          "recastFr": "On peut écrire : « Mina, viens jouer au parc avec ton bonnet. » Tu la redis avec moi ?"
+        },
+        {
+          "parentFr": "Où est-ce que je commence à lire ?",
+          "expectedChild": "Il montre la flèche, ou le milieu.",
+          "recastFr": "Ici, à la flèche, en haut à gauche. Puis on va par là, vers la droite."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-GSB-LNG-ORE-03" },
+        { "tagKind": "review", "competencyId": "TK-GSB-LNG-ORE-05" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: le cerceau = hoop, ramper = crawl, rouler = roll, l'imperméable = raincoat, le tablier = apron, la blouse = (doctor's) coat. Dictation: write the child's exact words, slowly, saying each word; read back pointing left to right, then down to the next line."
+  },
+  "practice": "Pendant la semaine, écrivez un petit message dicté par l'enfant (une liste de courses, un mot pour un jouet) et relisez-le en pointant. En vous habillant, demandez : « Qu'est-ce qu'on met pour aller au marché aujourd'hui ? »",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-GS-TSP-ENV-01",
+      "minutes": 3,
+      "how": "Dans « Le bon vêtement pour le bon lieu » : l'enfant redit à quoi servent le marché, le centre de santé, le parc, et associe un vêtement à chaque lieu."
+    },
+    {
+      "competencyId": "TK-GSB-LNG-ORE-03",
+      "minutes": 3,
+      "how": "Repère de départ au début de « Un message pour Mina » : l'enfant propose une courte phrase, la redit pareil, puis la dicte à l'adulte."
+    },
+    {
+      "competencyId": "TK-GSB-LNG-ORE-05",
+      "minutes": 2,
+      "how": "Repère dans « Un message pour Mina » : pendant la relecture, l'enfant suit avec le doigt de gauche à droite et descend à la ligne."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-GS-PHY-EQU-01",
+      "watchFor": "L'enfant enchaîne-t-il sauter, ramper, rouler et marcher sur la ligne avec la chaussette, sans perdre l'équilibre ? Garde-t-il l'ordre des actions ?",
+      "evidenceScope": "home_preparatory"
+    },
+    {
+      "competencyId": "TK-GS-LNG-DIS-01",
+      "watchFor": "L'enfant raconte-t-il ce qu'une autre personne a fait, avec il ou elle, au passé, et deux détails (où, avec quoi) ? Notez la langue de la réponse.",
+      "evidenceScope": "home_preparatory"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Parcours en trois actions (sauter, ramper, marcher) sans la chaussette ; trois lieux et trois vêtements ; phrase de trois mots (« Mina, viens jouer ! »).",
+    "harder": "L'enfant change l'ordre du parcours et l'annonce avant ; il ajoute un métier et son vêtement ; il dicte deux phrases et repère où commence la deuxième ligne."
+  },
+  "printerFreeVariant": "Aucune impression : le parcours se fait avec des objets de la maison, les cartes-lieux sont celles déjà dessinées, le message est écrit à la main.",
+  "safety": [
+    "Tout le parcours reste au sol ; on ne grimpe pas sur les chaises du tunnel ; espace dégagé, sans coins durs ; adulte à portée de bras (SR-HEIGHT, SR-MOVE).",
+    "Chaises lourdes et stables ; si elles bougent, la couverture est posée à plat au sol et on rampe dessus.",
+    "On roule sur un tapis ou un matelas posé par terre, jamais sur un lit.",
+    "Chacun son tour : on attend que l'autre ait fini avant de partir (SR-MOVE).",
+    "Le message reste à la maison ; aucun nom réel ni adresse n'est noté dans Teka (SR-PRIV).",
+    "Le français d'abord ; l'enfant peut répondre en anglais ou en mélangeant, et l'adulte redit en français sans corriger (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : chutes répétées, essoufflement, bâillements, agitation. Arrêtez le parcours après un passage, buvez, faites la pause calme. On laisse tomber d'abord le deuxième passage, puis le tour du commentateur ; on garde le message pour Mina. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Séance sans nouvel objectif. Le parcours au sol remplace les agrès, le vélo et les patins de l'école ; un frère, une sœur ou un adulte remplace les camarades : ces observations restent préparatoires (SR-COLL, SR-IND)."
+}

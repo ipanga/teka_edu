@@ -1,0 +1,211 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-GS-2026-10-16",
+  "academicYear": "2026-2027",
+  "level": "GS",
+  "date": "2026-10-16",
+  "contentOrigin": "canonical",
+  "title": "Pilou s'habille en formes",
+  "goals": [
+    {
+      "fr": "Reconnaître, trier et classer des triangles, des carrés, des rectangles et des disques, quelle que soit leur couleur, leur taille ou leur position.",
+      "enParentNote": "A square tilted on its corner is still a square. Use « disque » (not « rond ») and « sommet » (corner point); your child may still say « rond » at first."
+    },
+    {
+      "fr": "Mettre dans l'ordre les étapes pour s'habiller et pour fabriquer un Pilou en formes, en tenant bien son crayon.",
+      "enParentNote": "Ordering steps with d'abord, ensuite, puis, enfin; pencil held with a pinch grip, fluid wrist."
+    }
+  ],
+  "childSentence": "Ce carré est penché, mais c'est toujours un carré : il a quatre côtés pareils et quatre sommets !",
+  "competencyLinks": {
+    "focus": ["TK-GS-MTH-FRM-02"],
+    "review": [],
+    "observe": ["TK-GS-TSP-CHR-01", "TK-GS-LNG-GES-01"],
+    "readinessChecks": []
+  },
+  "entryCheck": "Hier, l'enfant a classé des triangles, des carrés et des disques. S'il n'y arrivait pas encore, commencez avec des formes de même couleur et de même taille, et ne notez pas encore le tri « quelle que soit la couleur ou la taille » comme réussi.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-GS-MTH-FRM-02",
+      "indicators": [
+        "Trie des triangles, des carrés, des rectangles et des disques de couleurs et de tailles mélangées.",
+        "Reconnaît un carré penché sur un sommet comme un carré.",
+        "Explique un tri avec un mot juste : côté, sommet, disque."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "16 formes en carton de couleurs et tailles variées : 4 triangles (un long et fin), 4 carrés, 4 rectangles, 4 disques",
+      "qty": "16",
+      "safety": "Découpées par l'adulte avant la séance ; ciseaux rangés (SR-TOOLS)."
+    },
+    {
+      "item": "Quatre assiettes ou feuilles pour trier",
+      "qty": "4",
+      "safety": "Vaisselle incassable seulement."
+    },
+    {
+      "item": "Une feuille, de la colle en bâton et des crayons de couleur courts",
+      "qty": "1 + 1 + 4",
+      "safety": "Colle lavable, non toxique ; on se lave les mains après (SR-ART)."
+    },
+    {
+      "item": "Cinq cartes dessinées : une culotte, un pantalon, des chaussettes, des chaussures, un manteau",
+      "qty": "5",
+      "safety": "Rien à signaler."
+    },
+    {
+      "item": "Pilou le hérisson",
+      "qty": "1",
+      "safety": "Sans petite décoration collée."
+    }
+  ],
+  "preparation": {
+    "minutes": 10,
+    "steps": [
+      "Lisez le guide une fois, avec l'histoire à voix haute.",
+      "Déroulé : rituel 3 min → « Le grand tri des formes » 10 min → pause mouvement 3 min → « Pilou en formes » 10 min → eau 3 min → « Comment on s'habille ? » 8 min → histoire et rituel de fin 6 min.",
+      "Découpez les seize formes dans du carton de couleurs différentes (emballages). Faites un triangle long et fin, un carré tout petit et un grand, un rectangle très allongé.",
+      "Dessinez les cinq vêtements, un par carte. Rangez ciseaux et téléphone hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour, la date et la comptine des vêtements", "kind": "ritual", "minutes": 3, "adultGuided": true },
+    { "name": "Pause mouvement : faire les formes avec son corps", "kind": "movement", "minutes": 3, "adultGuided": false },
+    { "name": "Eau, lavage des mains et pause", "kind": "transition", "minutes": 3, "adultGuided": false },
+    { "name": "Histoire et rituel de fin", "kind": "ritual", "minutes": 6, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "block",
+      "title": "Le grand tri des formes",
+      "minutes": 10,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (3 min) : « Bonjour ! Aujourd'hui, nous sommes… » (la date du jour où vous jouez). Comptine des vêtements : « Mon pantalon, ma chemise, / mes chaussettes… et ma valise ? / Non ! Mon bonnet, mes souliers : / me voilà prêt, on peut jouer ! »",
+        "Étalez les seize formes en vrac. « Fais des familles de formes. » Laissez l'enfant trier à sa façon. S'il trie par couleur : « C'est un bon tri, par couleur ! Maintenant, essaie par forme. »",
+        "Nommez avec lui : « les triangles : trois côtés, trois sommets » ; « les carrés : quatre côtés pareils » ; « les rectangles : deux côtés longs, deux côtés courts » ; « les disques : pas de sommet ».",
+        "Le piège : posez un carré sur une pointe, comme un losange. « C'est quoi ? » Tournez-le doucement devant lui : « Regarde, je le tourne… c'est toujours un carré ! » Même jeu avec le triangle long et fin.",
+        "Défi : « Donne-moi un grand triangle rouge. Un petit disque. Un rectangle qui n'est pas bleu. »",
+        "Ensuite, pause mouvement (3 min) : l'enfant fait un triangle avec ses bras au-dessus de la tête, un disque avec les bras en cercle, un rectangle allongé par terre."
+      ],
+      "expectedChildAction": "L'enfant trie les formes par forme et non par couleur ou taille, nomme triangles, carrés, rectangles et disques, et reconnaît un carré penché et un triangle fin.",
+      "dialogue": [
+        {
+          "parentFr": "Ce carré penché, c'est quoi ?",
+          "expectedChild": "« Un losange ! » ou « un diamant ».",
+          "recastFr": "On dirait, mais regarde : je le tourne… quatre côtés pareils. C'est un carré, posé sur un sommet."
+        },
+        {
+          "parentFr": "Pourquoi tu as mis ce petit vert avec les grands rouges ?",
+          "expectedChild": "« Ils ont trois côtés. »",
+          "recastFr": "Ils ont tous trois côtés et trois sommets : ce sont tous des triangles, petits ou grands, verts ou rouges."
+        },
+        {
+          "parentFr": "Et celle-ci, c'est un rond ?",
+          "expectedChild": "« Oui, un rond. »",
+          "recastFr": "Oui, en forme ronde : en maths, on dit un disque. Un disque n'a pas de sommet."
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-GS-MTH-FRM-02" }]
+    },
+    {
+      "index": 2,
+      "kind": "block",
+      "title": "Pilou en formes",
+      "minutes": 10,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "« On fabrique un Pilou en formes, habillé ! » Avec les formes de carton, l'enfant compose un bonhomme sur la feuille : un disque pour la tête, un rectangle pour le pantalon, un triangle pour le bonnet, des carrés pour les chaussures.",
+        "Avant de coller, il fait le tour de chaque forme au crayon court, sur la feuille : pince des doigts, le poignet qui glisse. « Ton crayon fait le tour sans lever. »",
+        "Puis il colle et colorie. Rappelez les quatre articulations de septembre si besoin : l'épaule, le coude, le poignet, les doigts.",
+        "« Raconte comment tu as fabriqué Pilou. » L'enfant dit les étapes : « D'abord, j'ai choisi les formes ; ensuite, j'ai tracé le tour ; puis j'ai collé ; enfin, j'ai colorié. » Écrivez ses phrases au dos.",
+        "Ensuite, eau, lavage des mains et pause (3 min)."
+      ],
+      "expectedChildAction": "L'enfant compose un personnage avec des formes, trace leur contour avec un crayon tenu en pince et un poignet souple, puis raconte les étapes de la fabrication dans l'ordre.",
+      "dialogue": [
+        {
+          "parentFr": "Quelle forme pour le bonnet de Pilou ?",
+          "expectedChild": "« Le triangle ! »",
+          "recastFr": "Un triangle, avec un sommet en haut : un bonnet pointu !"
+        },
+        {
+          "parentFr": "Raconte comment tu as fait, dans l'ordre.",
+          "expectedChild": "« J'ai collé, j'ai colorié… »",
+          "recastFr": "D'abord, tu as choisi les formes ; ensuite, tu as tracé ; puis tu as collé ; enfin, tu as colorié."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-GS-MTH-FRM-02" },
+        { "tagKind": "observe", "competencyId": "TK-GS-LNG-GES-01" },
+        { "tagKind": "observe", "competencyId": "TK-GS-TSP-CHR-01" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "block",
+      "title": "Comment on s'habille ?",
+      "minutes": 8,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Mélangez les cinq cartes-vêtements. « Pilou s'habille pour sortir. Qu'est-ce qu'il met d'abord ? » L'enfant met les cartes dans l'ordre : la culotte, le pantalon, les chaussettes, les chaussures, le manteau.",
+        "Il raconte avec les mots d'ordre : « D'abord… ensuite… puis… après… enfin. »",
+        "Le jeu de Pilou étourdi : mettez exprès les chaussures avant les chaussettes. « Ça va ? » L'enfant explique pourquoi c'est impossible et remet en ordre. Riez ensemble.",
+        "Juste après, histoire et rituel de fin (6 min) : histoire originale Teka « Pilou est en retard » (étape suivante), puis l'enfant montre son Pilou en formes à quelqu'un de la maison et nomme les formes.",
+        "« Ce matin, Pilou est pressé. Il met ses chaussures… puis ses chaussettes par-dessus ! Mina rit : “Pilou, d'abord les chaussettes, ensuite les chaussures !” Pilou recommence, dans l'ordre. Puis il met son manteau à l'envers ! Il recommence encore. Enfin, il est prêt. “La prochaine fois, je prends mon temps.” »"
+      ],
+      "expectedChildAction": "L'enfant met dans l'ordre les cinq étapes de l'habillage, les raconte avec d'abord, ensuite, puis, enfin, et explique pourquoi un ordre est impossible.",
+      "dialogue": [
+        {
+          "parentFr": "Pilou met ses chaussures avant ses chaussettes. Ça va ?",
+          "expectedChild": "« Non ! Les chaussettes d'abord ! »",
+          "recastFr": "Non : d'abord les chaussettes, ensuite les chaussures. Sinon, les chaussettes ne peuvent pas entrer !"
+        },
+        {
+          "parentFr": "Qu'est-ce que Pilou met en dernier ?",
+          "expectedChild": "« Le manteau. »",
+          "recastFr": "Enfin, à la fin, il met son manteau. Et il est prêt à sortir."
+        }
+      ],
+      "competencies": [{ "tagKind": "observe", "competencyId": "TK-GS-TSP-CHR-01" }]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: le côté = side, le sommet = corner point (vertex), le disque = circle shape, le rectangle / le carré / le triangle = rectangle / square / triangle. A tilted square is still a square. d'abord, ensuite, puis, après, enfin = first, next, then, after, finally."
+  },
+  "practice": "Pendant la semaine, chassez les formes à la maison : la porte est un rectangle, l'assiette est un disque. Le matin, l'enfant dit l'ordre de ses vêtements en s'habillant : « D'abord… ensuite… »",
+  "embeddedRevision": [],
+  "observation": [
+    {
+      "competencyId": "TK-GS-TSP-CHR-01",
+      "watchFor": "L'enfant ordonne-t-il les cinq étapes de l'habillage, ou au moins trois ? Raconte-t-il la fabrication de Pilou avec d'abord, ensuite, enfin ? Notez les mots d'ordre utilisés.",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-GS-LNG-GES-01",
+      "watchFor": "En traçant le tour des formes, l'enfant tient-il le crayon par la pince des doigts ? Son poignet glisse-t-il de façon fluide ? Gaucher ou droitier, on respecte sa main ; on guide, on ne force pas.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Huit formes de deux couleurs seulement (triangles et carrés, puis disques) ; pas de piège penché au début ; trois cartes-vêtements (pantalon, chaussettes, chaussures).",
+    "harder": "L'enfant ajoute des formes irrégulières (un triangle très allongé, un rectangle presque carré) et explique ; il invente une figure en formes pour vous ; il ordonne sept vêtements."
+  },
+  "printerFreeVariant": "Aucune impression : les formes sont découpées dans des emballages, les vêtements sont dessinés à la main ; on peut aussi utiliser les vrais vêtements de l'enfant pour l'ordre de l'habillage.",
+  "safety": [
+    "Toutes les formes sont découpées par l'adulte avant la séance ; ciseaux rangés hors de portée (SR-TOOLS).",
+    "Colle lavable et non toxique, jamais à la bouche ; on se lave les mains après (SR-ART).",
+    "Pause mouvement sur un sol dégagé (SR-MOVE).",
+    "Le français d'abord ; l'enfant peut répondre en anglais ou en mélangeant, et l'adulte redit en français sans corriger (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : formes jetées, bâillements, refus, agitation. Gardez seulement le tri des carrés et des disques, faites les formes avec le corps, puis l'histoire. On laisse tomber d'abord le coloriage, puis le piège du triangle fin. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "L'adulte dit « disque » et « sommet » ; l'enfant peut encore dire « rond » ou « pointe » : c'est accepté à ce stade. Cinq étapes sont un objectif haut ; trois étapes dans l'ordre montrent déjà un progrès (SR-IND)."
+}

@@ -1,0 +1,259 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-GS-2026-10-01",
+  "academicYear": "2026-2027",
+  "level": "GS",
+  "date": "2026-10-01",
+  "contentOrigin": "canonical",
+  "title": "La boîte à comptines de Pilou",
+  "goals": [
+    {
+      "fr": "Commencer une boîte à comptines : redire de mémoire les comptines déjà apprises, en apprendre une nouvelle sur la maison, et en chanter une devant quelqu'un.",
+      "enParentNote": "The aim is a French repertoire of at least ten rhymes by the end of the year, one new text a week, gently. Songs in English are welcome and noted separately."
+    },
+    {
+      "fr": "Réutiliser les mots de la maison (la cuisine, le salon, la chambre, le toit, la fenêtre) en jouant, en construisant et en dessinant.",
+      "enParentNote": "New word set for this period: home, family and neighbourhood. Show, say, use in a sentence, and reuse the next days."
+    }
+  ],
+  "childSentence": "Dans ma boîte, il y a mes comptines : je les connais par cœur, et j'en chante une pour Pilou !",
+  "competencyLinks": {
+    "focus": ["TK-GS-ART-VOX-03"],
+    "review": ["TK-GS-PHY-EQU-01", "TK-GSB-TSP-EXS-01", "TK-GS-LNG-GES-01"],
+    "observe": ["TK-GS-LNG-VOC-01"],
+    "readinessChecks": [
+      {
+        "competencyId": "TK-GSB-TSP-EXS-01",
+        "ifNotYetSeen": "Si l'enfant ne construit pas encore en respectant la consigne « cinq blocs, pas plus », il construit librement avec vous et vous comptez les blocs ensemble. Demain, le tangram commencera par la figure la plus simple (deux pièces), et l'assemblage complexe n'est pas noté comme réussi ce jour-là."
+      }
+    ]
+  },
+  "entryCheck": "Le 30 septembre, l'enfant a chanté les comptines qu'il connaissait. Si cette séance n'a pas eu lieu, ce n'est pas un retard : on part simplement de ce qu'il sait aujourd'hui, en français ou en anglais (noté à part).",
+  "successIndicators": [
+    {
+      "competencyId": "TK-GS-ART-VOX-03",
+      "indicators": [
+        "Redit ou chante de mémoire au moins trois comptines en français, avec l'adulte qui lance le début si besoin.",
+        "Chante une comptine seul devant Pilou ou une personne de la maison, s'il le veut.",
+        "Commence à apprendre la nouvelle comptine de la maison (au moins la première ligne)."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Une boîte en carton (boîte à chaussures) : la « boîte à comptines »",
+      "qty": "1",
+      "safety": "Carton propre, sans agrafe qui dépasse."
+    },
+    {
+      "item": "Huit à dix petites cartes en carton ou en papier épais (environ 8 × 10 cm)",
+      "qty": "10",
+      "safety": "Coins arrondis aux ciseaux par l'adulte ; ciseaux rangés ensuite (SR-TOOLS)."
+    },
+    {
+      "item": "Crayons de couleur courts (ou crayons cassés en deux) et feutres lavables",
+      "qty": "4 à 6",
+      "safety": "Lavables, non toxiques ; comptés et rangés à la fin (SR-ART)."
+    },
+    {
+      "item": "Pilou le hérisson : la chaussette-marionnette de septembre, ou une peluche",
+      "qty": "1",
+      "safety": "Chaussette propre, sans petite décoration collée."
+    },
+    {
+      "item": "Coussins, une serviette roulée, une corde ou un ruban adhésif au sol, un tapis ou un matelas posé par terre",
+      "qty": "1 de chaque",
+      "safety": "Tout reste au sol ; on enlève ce qui glisse ou a des coins durs (SR-MOVE, SR-HEIGHT)."
+    },
+    {
+      "item": "Une chaussette roulée en boule (à poser sur la tête)",
+      "qty": "1",
+      "safety": "Objet doux seulement."
+    },
+    {
+      "item": "Blocs de construction, boîtes vides ou briques de lait rincées",
+      "qty": "8 à 10",
+      "safety": "Objets légers ; rien en verre."
+    }
+  ],
+  "preparation": {
+    "minutes": 8,
+    "steps": [
+      "Lisez le guide une fois, avec la nouvelle comptine et l'histoire à voix haute.",
+      "Déroulé : rituel 3 min → « La boîte à comptines » 10 min → pause mouvement 4 min → « Le parcours de la maison » 9 min → eau et rangement 4 min → « Une maison avec cinq blocs » 9 min → histoire et rituel de fin 6 min. On peut raccourcir à tout moment.",
+      "Sur trois cartes, dessinez vite le symbole de trois comptines de septembre que l'enfant aime (une trousse, une poule, un hérisson…). Laissez les autres cartes vierges.",
+      "Préparez le parcours au sol : un coussin « porte », la serviette roulée « couloir », le tapis « lit », une ligne au sol. Rangez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour, la date et la comptine de la maison", "kind": "ritual", "minutes": 3, "adultGuided": true },
+    { "name": "Pause mouvement : « Toc, toc, toc ! » on frappe, on saute", "kind": "movement", "minutes": 4, "adultGuided": false },
+    { "name": "Eau et rangement après le parcours", "kind": "transition", "minutes": 4, "adultGuided": false },
+    { "name": "Histoire et rituel de fin", "kind": "ritual", "minutes": 6, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "block",
+      "title": "La boîte à comptines",
+      "minutes": 10,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (3 min) : « Bonjour ! Aujourd'hui, nous sommes… » (la date du jour où vous jouez). « D'abord les comptines, ensuite le parcours, après les blocs. » Nouvelle comptine originale Teka, en frappant à une porte : « Toc, toc, toc, qui est là ? / C'est Pilou, il vient chez moi ! / La cuisine, le salon, la chambre, le toit : / dans ma maison, on chante, un, deux, trois ! »",
+        "Montrez la boîte vide : « C'est notre boîte à comptines. Chaque comptine que tu connais par cœur aura sa carte. » Montrez les trois cartes dessinées : l'enfant devine la comptine et la chante avec vous. On pose la carte dans la boîte.",
+        "« Tu connais une autre comptine par cœur ? » Pour chaque comptine qu'il propose en français, il dessine son symbole sur une carte vierge (un renard, une graine, un pied…). Une chanson en anglais est bienvenue : notez-la à part, sans carte dans la boîte française.",
+        "Ajoutez la nouvelle comptine de la maison : l'enfant dessine une maison sur une carte. Redites-la ligne par ligne : vous dites, il répète. Il fait les gestes (frapper, montrer le toit).",
+        "Comptez les cartes ensemble : « Une, deux, trois, quatre… Tu connais déjà quatre comptines ! » Le but est dix, petit à petit, jusqu'à l'été : on ne cherche pas à y arriver aujourd'hui.",
+        "L'enfant choisit une carte et chante la comptine seul pour Pilou, s'il le veut. Sinon, il la chante avec vous. Ensuite, pause mouvement (4 min) : à « Toc, toc, toc ! », on frappe dans l'air ; à « Entrez ! », on saute à pieds joints."
+      ],
+      "expectedChildAction": "L'enfant reconnaît les comptines d'après leur carte, les chante de mémoire avec ou sans aide, dessine le symbole d'une comptine, commence la nouvelle et en chante une seul s'il le veut.",
+      "dialogue": [
+        {
+          "parentFr": "Regarde cette carte : un hérisson. C'est quelle comptine ?",
+          "expectedChild": "« Ça coupe, ça pique… », ou il chante le début, ou « the safety one ».",
+          "recastFr": "Oui, la comptine de la sécurité ! On la chante ensemble : « Ça coupe, ça pique, ça brûle : attention ! »"
+        },
+        {
+          "parentFr": "Tu connais une autre comptine par cœur ?",
+          "expectedChild": "Il propose une comptine en français, une chanson en anglais, ou il ne sait pas.",
+          "recastFr": "En français : « Super, on la met dans la boîte ! » En anglais : « Elle est belle ! On la garde à part, et dans la boîte, on met les comptines en français. »"
+        },
+        {
+          "parentFr": "Dans notre nouvelle comptine, quelles pièces de la maison on chante ?",
+          "expectedChild": "« La cuisine… le salon… » ou « kitchen ».",
+          "recastFr": "La cuisine, le salon, la chambre et… le toit ! Le toit est tout en haut de la maison."
+        },
+        {
+          "parentFr": "Combien de cartes il y a dans la boîte ?",
+          "expectedChild": "« Quatre ! » ou il compte en anglais.",
+          "recastFr": "Quatre cartes : tu connais quatre comptines par cœur. On en ajoutera d'autres."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-GS-ART-VOX-03" },
+        { "tagKind": "observe", "competencyId": "TK-GS-LNG-VOC-01" }
+      ]
+    },
+    {
+      "index": 2,
+      "kind": "block",
+      "title": "Le parcours de la maison",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement, montrez le parcours au sol : « Voici la maison de Pilou. D'abord, on saute par la porte (le coussin). Puis on passe à quatre pattes dans le couloir, le long de la serviette. Ensuite, on roule sur le lit (le tapis). Enfin, on marche sur la ligne avec une chaussette sur la tête. »",
+        "Faites le parcours une fois devant l'enfant, lentement, en disant chaque mot. L'enfant attend votre signal : « Prêt ? Partez ! »",
+        "L'enfant fait le parcours deux ou trois fois. À chaque passage, il dit l'ordre avec vous : « D'abord je saute, puis je vais à quatre pattes, ensuite je roule, enfin je marche. »",
+        "Si la chaussette tombe, il la remet et continue, sans recommencer tout le parcours. Ensuite, eau et rangement (4 min) : l'enfant aide à rouler la serviette et à ranger les coussins."
+      ],
+      "expectedChildAction": "L'enfant enchaîne sauter, ramper à quatre pattes, rouler et marcher sur la ligne avec la chaussette sur la tête, sans perdre l'équilibre, et dit l'ordre avec d'abord, puis, ensuite, enfin.",
+      "dialogue": [
+        {
+          "parentFr": "Qu'est-ce que tu fais d'abord ?",
+          "expectedChild": "« Je saute ! » ou il montre le coussin.",
+          "recastFr": "D'abord, tu sautes par la porte. Et puis ?"
+        },
+        {
+          "parentFr": "Et à la fin, sur la ligne, comment tu marches ?",
+          "expectedChild": "« Doucement, avec la chaussette. »",
+          "recastFr": "Enfin, tu marches doucement sur la ligne, avec la chaussette sur la tête, sans la faire tomber."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-GS-PHY-EQU-01" },
+        { "tagKind": "observe", "competencyId": "TK-GS-LNG-VOC-01" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "block",
+      "title": "Une maison avec cinq blocs",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Repère de départ : posez dix blocs. « Construis une maison pour Pilou, avec cinq blocs seulement : pas un de plus ! » L'enfant compte ses cinq blocs avant de construire. (Pas encore vu : voir le repère.)",
+        "Quand la maison est finie, l'enfant montre où est le toit, la porte, la chambre de Pilou. « Tu as utilisé combien de blocs ? » On recompte ensemble.",
+        "Ensuite, dessin de la maison avec un crayon court : rappelez la pince des doigts (le pouce et deux doigts) comme en septembre. L'enfant dessine sa maison de blocs : le toit, une porte, une fenêtre.",
+        "Il nomme ce qu'il a dessiné ; vous écrivez les mots qu'il dit sous le dessin (le toit, la fenêtre).",
+        "Juste après, histoire et rituel de fin (6 min) : racontez l'histoire originale Teka « Pilou cherche une maison » (étape suivante). Puis l'enfant chante la comptine de la maison à quelqu'un de la maison, s'il le veut.",
+        "« L'hiver arrive. Pilou cherche une maison. Il frappe chez Mina la souris : toc, toc, toc ! “Ma maison est trop petite, il n'y a qu'une chambre.” Il frappe chez la poule : “Ma maison est pleine d'œufs !” Alors Mina dit : “Construisons une maison pour toi, avec des feuilles : une chambre, une cuisine et un toit.” Le soir, Pilou chante dans sa nouvelle maison. »"
+      ],
+      "expectedChildAction": "L'enfant construit une maison avec exactement cinq blocs, nomme ses parties, puis la dessine avec un crayon court tenu en pince et nomme ce qu'il a dessiné.",
+      "dialogue": [
+        {
+          "parentFr": "Tu as le droit à cinq blocs. Combien tu en prends ?",
+          "expectedChild": "« Cinq ! » et il compte, ou il en prend plus.",
+          "recastFr": "Cinq blocs : un, deux, trois, quatre, cinq. Pas un de plus ! (S'il en a plus : « On recompte ensemble ? »)"
+        },
+        {
+          "parentFr": "Où est le toit de ta maison ?",
+          "expectedChild": "Il montre le bloc du haut, ou dit « roof ».",
+          "recastFr": "Le toit, c'est tout en haut de la maison. Tu peux le dessiner aussi."
+        },
+        {
+          "parentFr": "Dans l'histoire, pourquoi Pilou ne peut pas habiter chez Mina ?",
+          "expectedChild": "« Parce que c'est trop petit. »",
+          "recastFr": "La maison de Mina est trop petite : il n'y a qu'une chambre. Alors, ils construisent une maison pour Pilou."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-GSB-TSP-EXS-01" },
+        { "tagKind": "review", "competencyId": "TK-GS-LNG-GES-01" },
+        { "tagKind": "observe", "competencyId": "TK-GS-LNG-VOC-01" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: la boîte à comptines = rhyme box, par cœur = by heart, la cuisine / le salon / la chambre / le toit = kitchen / living room / bedroom / roof, d'abord, puis, ensuite, enfin = first, then, next, finally. English songs are valued but kept separate from the French repertoire."
+  },
+  "practice": "Chaque soir de la semaine, l'enfant tire une carte de la boîte et chante la comptine avec vous. Dites la comptine de la maison en frappant à une porte avant d'entrer dans une pièce.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-GS-PHY-EQU-01",
+      "minutes": 3,
+      "how": "Dans « Le parcours de la maison » : sauter, ramper à quatre pattes, rouler, puis marcher sur une ligne avec une chaussette sur la tête, en disant d'abord, puis, ensuite, enfin."
+    },
+    {
+      "competencyId": "TK-GSB-TSP-EXS-01",
+      "minutes": 3,
+      "how": "Repère de départ au début de « Une maison avec cinq blocs » : l'enfant construit une maison avec exactement cinq blocs."
+    },
+    {
+      "competencyId": "TK-GS-LNG-GES-01",
+      "minutes": 2,
+      "how": "Dans « Une maison avec cinq blocs » : l'enfant dessine sa maison avec un crayon court tenu par la pince des doigts."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-GS-ART-VOX-03",
+      "watchFor": "Combien de comptines françaises l'enfant chante-t-il de mémoire (avec ou sans le début donné par l'adulte) ? En chante-t-il une seul ? Notez à part les chansons en anglais et la part d'aide donnée.",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-GS-LNG-VOC-01",
+      "watchFor": "L'enfant comprend-il et dit-il les mots la cuisine, le salon, la chambre, le toit, la fenêtre ? Notez séparément « comprend » (montre) et « dit », et la langue de la réponse.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Deux cartes seulement au départ, que l'adulte chante d'abord ; la nouvelle comptine se limite à la première ligne ; parcours en deux actions (sauter, puis marcher) ; maison avec trois blocs.",
+    "harder": "L'enfant dessine seul les symboles et dit la nouvelle comptine en entier ; il invente une cinquième action dans le parcours ; il construit une maison à deux étages avec cinq blocs et explique comment."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : les cartes sont dessinées à la main ; la comptine et l'histoire sont dans ce guide ; le parcours se fait avec des coussins et une serviette.",
+  "safety": [
+    "Parcours au sol seulement : on ne grimpe sur aucun meuble ; espace dégagé, sans coins durs ; pieds nus ou chaussettes antidérapantes sur un tapis ; adulte présent tout le temps (SR-MOVE, SR-HEIGHT).",
+    "On roule sur un tapis ou un matelas posé par terre, jamais sur un lit ou un canapé.",
+    "Seule une chaussette roulée est posée sur la tête, jamais un objet dur.",
+    "Ciseaux utilisés par l'adulte seulement pour arrondir les cartes, puis rangés (SR-TOOLS). Feutres lavables, rangés à la fin (SR-ART).",
+    "Le français d'abord ; l'enfant peut répondre en anglais ou en mélangeant, et l'adulte redit en français sans corriger (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, regard qui se perd, refus répétés, agitation, essoufflement. Raccourcissez le bloc en cours, chantez une comptine de la boîte, puis passez à l'histoire. On laisse tomber d'abord le dessin, puis un passage du parcours ; on garde la boîte à comptines. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Les dix comptines sont un objectif de fin d'année, pas de ce mois : on avance d'une comptine par semaine environ, sans pression. Les chansons en anglais sont une richesse, notées à part du répertoire français (SR-IND)."
+}

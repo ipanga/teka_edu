@@ -1,0 +1,242 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-PS-2026-10-02",
+  "academicYear": "2026-2027",
+  "level": "PS",
+  "date": "2026-10-02",
+  "contentOrigin": "canonical",
+  "title": "La maison de Nounours en boîtes",
+  "goals": [
+    {
+      "fr": "Construire avec des boîtes, puis refaire pareil un petit modèle de trois pièces.",
+      "enParentNote": "New today: simple building. Copying a three-piece model is the target; free building first."
+    },
+    {
+      "fr": "Montrer où il y a plus de boîtes, sans compter, et parler de Nounours (il) et de Lili (elle).",
+      "enParentNote": "Observation day for « plus / moins » and il / elle: listen, recast, never correct."
+    }
+  ],
+  "childSentence": "Une boîte, une boîte, et le gobelet en haut : pareil ! Nounours, il est dans la maison.",
+  "competencyLinks": {
+    "focus": ["TK-PS-TSP-EXS-01"],
+    "review": ["TK-PS-PHY-EQU-01"],
+    "observe": ["TK-PS-MTH-QTY-05", "TK-PS-LNG-SYN-01"],
+    "readinessChecks": []
+  },
+  "entryCheck": "Point de départ : l'enfant empile déjà deux ou trois objets. Le « gros tas et le petit tas » (2 septembre) et le parcours au sol (22 septembre) reviennent ici ; s'ils n'ont pas eu lieu, on les découvre simplement.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-PS-TSP-EXS-01",
+      "indicators": [
+        "Construit librement avec des boîtes (empile, aligne, fait une maison).",
+        "Refait, à côté du modèle, une construction pareille de trois pièces.",
+        "Dit ou montre un mot de place en construisant (« en haut », « dessus », « à côté »)."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Boîtes en carton légères et fermées (céréales, chaussures, mouchoirs)",
+      "qty": "8 à 10",
+      "safety": "Boîtes vides et légères, sans agrafe ; pas de boîte lourde (SR-SMALL, SR-MOVE)."
+    },
+    {
+      "item": "Gobelets en plastique",
+      "qty": "4",
+      "safety": "Incassables, assez grands (SR-SMALL)."
+    },
+    {
+      "item": "Une ligne au sol : ruban adhésif de peinture, une corde ou une écharpe posée à plat",
+      "qty": "1 (2 à 3 m)",
+      "safety": "Bien à plat pour ne pas trébucher ; on la retire après (SR-MOVE)."
+    },
+    {
+      "item": "Nounours et Lili la tortue (une autre peluche, ou votre main qui avance doucement)",
+      "qty": "1 + 1",
+      "safety": "Peluches sans petite pièce qui se détache (SR-SMALL)."
+    }
+  ],
+  "preparation": {
+    "minutes": 6,
+    "steps": [
+      "Lisez le guide une fois, avec l'histoire à voix haute.",
+      "Déroulé, à adapter : rituel d'ouverture 2 min → « Pareil que mon modèle » 4 min → jeu libre 10 min → pause mouvement 5 min → « Le gros tas et le petit tas » 3 min → « La maison de Nounours » 12 min → boisson et repos 5 min → histoire 3 min → rituel de fin 1 min.",
+      "Posez la ligne au sol sur un espace dégagé. Mettez toutes les boîtes en tas au bout de la ligne, et les gobelets à côté.",
+      "Mettez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour et comptine du mois", "kind": "ritual", "minutes": 2, "adultGuided": true },
+    { "name": "Jeu libre, au choix de l'enfant (après le modèle)", "kind": "free_play", "minutes": 10, "adultGuided": false },
+    { "name": "Pause mouvement : rouler sur le tapis, ramper sous un drap tenu par l'adulte", "kind": "movement", "minutes": 5, "adultGuided": false },
+    { "name": "Pause boisson et repos (avant l'histoire)", "kind": "rest", "minutes": 5, "adultGuided": false },
+    { "name": "Rituel de fin : c'est fini", "kind": "ritual", "minutes": 1, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "micro_block",
+      "title": "Pareil que mon modèle",
+      "minutes": 4,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (2 min) : « Bonjour ! On commence. » Chantez la comptine du mois de septembre (texte original Teka) : « Bonjour la porte, bonjour la table, / bonjour la chaise, c'est agréable ! / Bonjour Nounours, bonjour à toi, / on joue ensemble, un, deux, trois ! »",
+        "Laissez d'abord l'enfant empiler librement trois ou quatre boîtes, une minute. Puis construisez votre modèle en le disant : « Une boîte. Une autre boîte à côté. Et le gobelet en haut, sur la boîte. »",
+        "Donnez-lui exactement deux boîtes et un gobelet : « Tu fais pareil, à côté du mien ? » Le modèle reste visible. Aidez avec des mots (« en haut », « à côté ») et en montrant le modèle, pas avec vos mains.",
+        "Comparez ensemble : « C'est pareil ! » Faites parler Nounours : « Il a construit, lui aussi ? » Ensuite, jeu libre (10 min) puis pause mouvement (5 min)."
+      ],
+      "expectedChildAction": "L'enfant empile librement, puis refait à côté du modèle une construction de trois pièces pareille, avec les pièces données.",
+      "dialogue": [
+        {
+          "parentFr": "Regarde mon modèle : le gobelet, il est où ?",
+          "expectedChild": "Il montre le haut, ou dit « là » ou « up ».",
+          "recastFr": "En haut, sur la boîte ! Et toi, tu le mets en haut aussi ?"
+        },
+        {
+          "parentFr": "C'est pareil ?",
+          "expectedChild": "Il regarde les deux, fait oui, ou change une pièce.",
+          "recastFr": "Oui, c'est pareil : une boîte, une boîte, le gobelet en haut."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-TSP-EXS-01" },
+        { "tagKind": "observe", "competencyId": "TK-PS-LNG-SYN-01" }
+      ]
+    },
+    {
+      "index": 2,
+      "kind": "micro_block",
+      "title": "Le gros tas et le petit tas",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement : « Va chercher une boîte, en marchant sur la ligne, comme un funambule ! » Puis : « Maintenant, à quatre pattes ! » L'enfant rapporte deux ou trois boîtes, une à la fois.",
+        "Faites deux tas très différents : six boîtes pour Nounours, deux boîtes pour Lili. « Qui a plus de boîtes ? Nounours ou Lili ? » L'enfant montre, sans compter.",
+        "Puis un gobelet sur chaque boîte de Lili : « Un gobelet pour chaque boîte. » Montrez le gros tas : « Ici, il y a plus de boîtes. » Accueillez un geste comme une réponse."
+      ],
+      "expectedChildAction": "L'enfant marche sur la ligne puis avance à quatre pattes pour rapporter des boîtes, et montre le tas qui a le plus de boîtes.",
+      "dialogue": [
+        {
+          "parentFr": "Qui a plus de boîtes ? Nounours ou Lili ?",
+          "expectedChild": "Il montre le gros tas, ou dit « Nounours » ou « lui ».",
+          "recastFr": "Nounours ! Il a plus de boîtes. Lili, elle a moins de boîtes."
+        },
+        {
+          "parentFr": "Tu marches sur la ligne… et maintenant ?",
+          "expectedChild": "Il se met à quatre pattes, ou rampe.",
+          "recastFr": "À quatre pattes ! Tu avances à quatre pattes."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-PS-PHY-EQU-01" },
+        { "tagKind": "observe", "competencyId": "TK-PS-MTH-QTY-05" },
+        { "tagKind": "observe", "competencyId": "TK-PS-LNG-SYN-01" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "play",
+      "title": "La maison de Nounours",
+      "minutes": 12,
+      "optional": false,
+      "adultGuided": false,
+      "steps": [
+        "Juste après le gros tas et le petit tas, laissez l'enfant construire ce qu'il veut avec toutes les boîtes et les gobelets : une maison, une tour, un lit pour Nounours… C'est lui qui décide.",
+        "Restez à côté, sans consigne et sans série de questions. De temps en temps, commentez seulement ce qu'il fait : « Tu mets la boîte en haut. » « Nounours, il est dans la maison. »",
+        "Si la tour tombe, riez ensemble : « Patatras ! » Une seule idée, et seulement s'il en demande une : « Lili veut une maison aussi ? »",
+        "Ensuite, rangez les boîtes en tas et passez à la pause boisson et repos (5 min)."
+      ],
+      "expectedChildAction": "L'enfant construit librement avec les boîtes et fait jouer Nounours et Lili dans sa construction.",
+      "dialogue": [
+        {
+          "parentFr": "(S'il met Nounours dans une boîte) Oh, il est dans la maison !",
+          "expectedChild": "Il fait oui, ou dit « dodo » ou « maison ».",
+          "recastFr": "Nounours, il dort dans la maison."
+        },
+        {
+          "parentFr": "(Si la tour tombe) Patatras !",
+          "expectedChild": "Il rit, ou reconstruit.",
+          "recastFr": "Elle est tombée ! Tu reconstruis la tour."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-TSP-EXS-01" },
+        { "tagKind": "observe", "competencyId": "TK-PS-LNG-SYN-01" }
+      ]
+    },
+    {
+      "index": 4,
+      "kind": "story",
+      "title": "Histoire : la maison de Lili",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause boisson et repos, asseyez-vous avec l'enfant, Nounours, Lili et quelques boîtes. Racontez lentement (histoire originale Teka) en faisant bouger les personnages.",
+        "« Lili la tortue veut une maison. Elle prend une boîte, puis une autre boîte. Nounours arrive avec beaucoup de boîtes. Il en a plus ! Il dit : “Je t'aide, Lili.” Il met un gobelet en haut : c'est le toit. Lili entre dans la maison. Elle est contente. Nounours, il fait coucou par la fenêtre. »",
+        "Racontez une deuxième fois en vous arrêtant : « Qui a plus de boîtes ? » « Qui entre dans la maison ? » L'enfant montre ou dit le nom.",
+        "Rituel de fin (1 min) : « C'est fini. Bravo ! Qu'est-ce que tu as construit ? » Acceptez un geste, puis au revoir Nounours."
+      ],
+      "expectedChildAction": "L'enfant écoute, montre le personnage qui a le plus de boîtes et celui qui entre dans la maison.",
+      "dialogue": [
+        {
+          "parentFr": "Qui entre dans la maison ?",
+          "expectedChild": "Il montre Lili, ou dit « Lili » ou « she ».",
+          "recastFr": "Lili ! Elle entre dans la maison."
+        },
+        {
+          "parentFr": "Et Nounours, qu'est-ce qu'il fait ?",
+          "expectedChild": "Il fait coucou, ou dit « coucou ».",
+          "recastFr": "Il fait coucou par la fenêtre !"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "observe", "competencyId": "TK-PS-LNG-SYN-01" },
+        { "tagKind": "observe", "competencyId": "TK-PS-MTH-QTY-05" },
+        { "tagKind": "focus", "competencyId": "TK-PS-TSP-EXS-01" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: pareil = the same, le modèle = the model, en haut / à côté = on top / beside, plus / moins = more / fewer. French il / elle follow the word's gender: Nounours → il, Lili (la tortue) → elle. Your child may say « he » or point: recast in French, never correct. Compare piles without counting."
+  },
+  "practice": "Pendant la semaine, construisez un petit modèle de trois objets (boîte, boîte, gobelet) et laissez l'enfant le refaire à côté ; à table, montrez deux tas très différents (« Où il y a plus de cuillères ? »).",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-PS-PHY-EQU-01",
+      "minutes": 2,
+      "how": "Dans « Le gros tas et le petit tas » : l'enfant va chercher les boîtes en marchant sur une ligne au sol, puis à quatre pattes, comme dans le parcours du 22 septembre."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-PS-MTH-QTY-05",
+      "watchFor": "Dans « Le gros tas et le petit tas » : montre-t-il, sans compter, le tas qui a plus de boîtes (six contre deux) ? Utilise-t-il « plus » ou un geste ? Notez à part s'il a compris la question en français.",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-PS-LNG-SYN-01",
+      "watchFor": "Pendant la construction et l'histoire : montre-t-il le bon personnage quand il entend « il » ou « elle » ? Dit-il « il » ou « elle » tout seul ? Notez la langue de la réponse (français, anglais, geste) ; les erreurs de genre sont normales.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Modèle de deux pièces seulement (une boîte et un gobelet dessus) ; deux tas très, très différents (huit contre une) ; on dit seulement « Nounours » et « Lili », vous ajoutez « il » ou « elle ».",
+    "harder": "Modèle de quatre pièces ; l'enfant construit un modèle que vous copiez ; il dit qui a plus de boîtes avec « plus » ; il raconte une action de Lili avec « elle »."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : des boîtes vides, des gobelets, une corde ou une écharpe au sol et deux peluches suffisent.",
+  "safety": [
+    "Boîtes vides et légères seulement : aucun objet lourd ne peut tomber sur l'enfant (SR-MOVE).",
+    "Ligne bien à plat sur un sol dégagé, sans coin pointu ; l'adulte reste à côté (SR-MOVE).",
+    "On construit au sol ; l'enfant ne monte jamais sur les boîtes ni sur un meuble (SR-HEIGHT).",
+    "Gobelets en plastique, pas de verre ; aucune petite pièce (SR-SMALL).",
+    "Le français d'abord ; un geste ou un mot anglais sont accueillis, puis redits en français (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, yeux frottés, refus répétés, agitation, pleurs, tour démolie avec colère. Raccourcissez le modèle à deux pièces, chantez doucement, puis terminez par le rituel de fin. On laisse tomber d'abord la marche à quatre pattes ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "À l'école, on construit avec des jeux de construction et du matériel de motricité ; à la maison, des boîtes légères les remplacent. Compter chaque tas pour comparer viendra après quatre ans (SR-IND)."
+}

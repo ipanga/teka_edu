@@ -1,0 +1,217 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-GS-2026-10-22",
+  "academicYear": "2026-2027",
+  "level": "GS",
+  "date": "2026-10-22",
+  "contentOrigin": "canonical",
+  "title": "Ça rime ou ça ne rime pas ? Le bonnet de Pilou",
+  "goals": [
+    {
+      "fr": "Repérer si deux mots riment (chapeau / bateau) et trouver un mot qui rime, même un mot inventé (bonnet / connet).",
+      "enParentNote": "French rhymes are judged by ear, by the final sound, not by spelling: « pied » and « nez » rhyme. Invented rhyming words are welcome."
+    },
+    {
+      "fr": "Mettre la table pour six en un seul voyage, dire le nombre quand un invité arrive ou part, et inventer des voix pour une histoire.",
+      "enParentNote": "Unbreakable cups and plates only. « Un de plus / un de moins » revisits the next and previous number."
+    }
+  ],
+  "childSentence": "Bonnet, ça rime avec… connet ! Ça ne veut rien dire, mais ça rime !",
+  "competencyLinks": {
+    "focus": ["TK-GS-LNG-PHM-02"],
+    "review": ["TK-GSB-MTH-QTY-04", "TK-GS-MTH-QTY-02"],
+    "observe": ["TK-GS-ART-VOX-01"],
+    "readinessChecks": [
+      {
+        "competencyId": "TK-GSB-MTH-QTY-04",
+        "ifNotYetSeen": "Si l'enfant ne compte pas encore six objets en disant « six » pour le total, il fait plusieurs voyages et compte avec vous. Demain, le comptage jusqu'à dix commence par six objets, et dénombrer jusqu'à dix n'est pas noté comme réussi ce jour-là."
+      }
+    ]
+  },
+  "entryCheck": "Hier, l'enfant a dit la comptine des six chaussettes (s / ch). S'il n'y arrivait pas encore, commencez par des paires très faciles (chat / rat contre chat / lune) et ne notez pas encore la production de rimes comme réussie.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-GS-LNG-PHM-02",
+      "indicators": [
+        "Dit si deux mots riment ou non (chapeau / bateau : oui ; chapeau / soleil : non).",
+        "Complète la fin d'une comptine avec un mot qui rime.",
+        "Produit un mot qui rime, même inventé (bonnet / connet)."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Huit images dessinées : un chapeau, un bateau, une main, du pain, un pied, un nez, un bonnet, un soleil",
+      "qty": "8",
+      "safety": "Rien à signaler."
+    },
+    {
+      "item": "Six assiettes et six gobelets incassables (plastique)",
+      "qty": "6 + 6",
+      "safety": "Incassables seulement ; rien en verre."
+    },
+    {
+      "item": "Pilou le hérisson et quelques peluches (les invités)",
+      "qty": "6 ou 7",
+      "safety": "Sans petite décoration collée."
+    },
+    {
+      "item": "Un bonnet ou un chapeau de la maison",
+      "qty": "1",
+      "safety": "Propre ; on ne le met pas sur le visage."
+    }
+  ],
+  "preparation": {
+    "minutes": 6,
+    "steps": [
+      "Lisez le guide une fois, avec la comptine et l'histoire à voix haute.",
+      "Déroulé : rituel 3 min → « Ça rime ou pas ? » 10 min → pause mouvement 3 min → « La table des invités » 9 min → eau 3 min → « Pilou est enrhumé » 8 min → rituel de fin 5 min.",
+      "Dessinez les huit images. Mettez les gobelets dans la cuisine, loin de la table. Asseyez six peluches autour d'une table basse ou d'une nappe au sol.",
+      "Rangez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour, la date et la comptine des vêtements", "kind": "ritual", "minutes": 3, "adultGuided": true },
+    { "name": "Pause mouvement : debout si ça rime, assis si ça ne rime pas", "kind": "movement", "minutes": 3, "adultGuided": false },
+    { "name": "Eau et pause", "kind": "transition", "minutes": 3, "adultGuided": false },
+    { "name": "Rituel de fin : une rime pour la famille", "kind": "ritual", "minutes": 5, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "block",
+      "title": "Ça rime ou pas ?",
+      "minutes": 10,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (3 min) : « Bonjour ! Aujourd'hui, nous sommes… » (la date du jour où vous jouez). Chantez la comptine des vêtements : « Mon pantalon, ma chemise, / mes chaussettes… et ma valise ? / Non ! Mon bonnet, mes souliers : / me voilà prêt, on peut jouer ! » « Chemise, valise : ça finit pareil, ça rime ! »",
+        "Jeu du pouce : dites deux mots. Pouce en haut si ça rime, en bas sinon. « Chapeau, bateau ? » (oui) « Main, pain ? » (oui) « Pied, nez ? » (oui) « Chapeau, soleil ? » (non)",
+        "Posez les images. L'enfant fait les paires qui riment : chapeau-bateau, main-pain, pied-nez. Le bonnet et le soleil restent seuls. « Écoute la fin : chapeau… bateau : “o” ! »",
+        "Complète la rime (comptine originale Teka) : « Pilou a froid au nez, / il met son gros… (bonnet) ; / Pilou a froid aux mains, / il mange un bout de… (pain) ! » Accueillez toute réponse qui rime.",
+        "Mots inventés : « Bonnet rime avec… » L'enfant invente : connet, sonnet, ponnet. Riez ensemble. Puis vous inventez, il juge si ça rime.",
+        "Ensuite, pause mouvement (3 min) : debout si les deux mots riment, assis s'ils ne riment pas."
+      ],
+      "expectedChildAction": "L'enfant dit si deux mots riment, associe les images qui riment, complète la comptine avec un mot qui rime et invente des mots qui riment.",
+      "dialogue": [
+        {
+          "parentFr": "Pied et nez : ça rime ?",
+          "expectedChild": "« Non… » ou « Oui ! »",
+          "recastFr": "Écoute la fin : piED, nEZ : « é » et « é ». Ça rime ! On écoute, on ne regarde pas comment ça s'écrit."
+        },
+        {
+          "parentFr": "Trouve un mot qui rime avec bonnet.",
+          "expectedChild": "« Connet ! » ou « bonbon ».",
+          "recastFr": "Connet : ça rime avec bonnet, bravo, même si ça ne veut rien dire ! Bonbon finit par « on » : ça ne rime pas."
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-GS-LNG-PHM-02" }]
+    },
+    {
+      "index": 2,
+      "kind": "block",
+      "title": "La table des invités",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Repère de départ : six assiettes sont posées autour de la nappe, devant six peluches. « Va chercher juste assez de gobelets pour les assiettes, en un seul voyage. » Les gobelets sont dans la cuisine. (Pas encore vu : voir le repère.)",
+        "Au retour, il pose un gobelet par assiette. « Tu en as pris combien ? » « Six. » « Il en manque ? Il en reste ? »",
+        "Un invité de plus : Pilou arrive ! « Il y avait six invités, un de plus : combien maintenant ? » « Sept. » L'enfant va chercher une assiette et un gobelet.",
+        "Un invité part dormir : « Il y avait sept invités, un de moins : combien ? » « Six. » Continuez deux ou trois fois, jusqu'à dix.",
+        "Ensuite, eau et pause (3 min)."
+      ],
+      "expectedChildAction": "L'enfant compte six assiettes, rapporte six gobelets en un voyage en disant « six » pour le total, puis dit le nombre suivant ou précédent quand un invité arrive ou part.",
+      "dialogue": [
+        {
+          "parentFr": "Tu as pris combien de gobelets ?",
+          "expectedChild": "« Un, deux, trois, quatre, cinq, six. Six ! »",
+          "recastFr": "Six gobelets pour six assiettes : juste ce qu'il faut !"
+        },
+        {
+          "parentFr": "Pilou arrive : un invité de plus. Combien maintenant ?",
+          "expectedChild": "« Sept ! »",
+          "recastFr": "Six et un de plus, ça fait sept : le nombre d'après."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-GSB-MTH-QTY-04" },
+        { "tagKind": "review", "competencyId": "TK-GS-MTH-QTY-02" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "block",
+      "title": "Pilou est enrhumé",
+      "minutes": 8,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "« Pilou est enrhumé. Tu vas faire toutes les voix de l'histoire. » Racontez l'histoire originale Teka, en vous arrêtant à chaque son.",
+        "« Ce matin, Pilou se réveille : atchoum ! (l'enfant invente l'éternuement). Il a le nez qui coule : snif, snif ! Il tousse : keuf, keuf ! Mina joue de la trompette pour le réveiller : ta-ta-ta ! (l'enfant imite la trompette avec sa voix) »",
+        "« Grand-Mère lui apporte une tisane tiède. Le vent souffle dehors : ouuuu. Pilou met son bonnet et se rendort, doucement, en ronflant tout bas. »",
+        "Pour chaque bruit, demandez : « Aigu ou grave ? Fort ou doux ? » Racontez une deuxième fois : l'enfant change les voix et invente un nouvel instrument (le tambour, la flûte).",
+        "Rappel de santé : « Quand on éternue, on met son coude devant la bouche. » L'enfant montre le geste.",
+        "Juste après, rituel de fin (5 min) : l'enfant dit à quelqu'un de la maison la comptine « Pilou a froid au nez » et lui fait trouver une rime."
+      ],
+      "expectedChildAction": "L'enfant invente des voix pour chaque moment de l'histoire, imite un instrument avec sa voix et varie aigu, grave, fort, doux.",
+      "dialogue": [
+        {
+          "parentFr": "Mina joue de la trompette. Comment fait ta voix ?",
+          "expectedChild": "« Ta-ta-ta ! »",
+          "recastFr": "Ta-ta-ta, fort et aigu, comme une vraie trompette !"
+        },
+        {
+          "parentFr": "Quand Pilou éternue, que met-il devant sa bouche ?",
+          "expectedChild": "« Sa main. »",
+          "recastFr": "Le mieux, c'est son coude : comme ça, ses mains restent propres."
+        }
+      ],
+      "competencies": [{ "tagKind": "observe", "competencyId": "TK-GS-ART-VOX-01" }]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: ça rime = it rhymes. Judge by sound, not spelling: pied / nez rhyme (both « é »). Made-up rhyming words (connet) are good answers. un de plus / un de moins = one more / one less. enrhumé = has a cold; éternuer = to sneeze, in the elbow."
+  },
+  "practice": "Pendant la semaine, jouez à « ça rime ? » en voiture ou au repas avec les mots du corps et des vêtements. L'enfant met la table une fois en un seul voyage. Éternuez dans le coude, ensemble.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-GSB-MTH-QTY-04",
+      "minutes": 3,
+      "how": "Repère de départ dans « La table des invités » : l'enfant rapporte en un seul voyage les six gobelets pour six assiettes et dit « six » pour le total."
+    },
+    {
+      "competencyId": "TK-GS-MTH-QTY-02",
+      "minutes": 3,
+      "how": "Dans « La table des invités » : un invité arrive ou part ; l'enfant dit le nombre d'après ou d'avant, jusqu'à dix."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-GS-LNG-PHM-02",
+      "watchFor": "L'enfant dit-il si deux mots riment ? Trouve-t-il ou invente-t-il un mot qui rime ? Notez les paires réussies et celles qui le trompent (pied / nez).",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-GS-ART-VOX-01",
+      "watchFor": "L'enfant imite-t-il un instrument avec sa voix ? Invente-t-il un son pour un moment de l'histoire, en variant aigu, grave, fort, doux ? La justesse musicale n'est pas évaluée.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Quatre paires seulement, avec les images ; l'adulte propose deux mots et l'enfant choisit celui qui rime ; table pour quatre ; trois bruits dans l'histoire.",
+    "harder": "L'enfant invente une ligne de comptine qui rime ; table pour huit ; il annonce « un de plus » et « un de moins » sans regarder ; il raconte lui-même l'histoire de Pilou avec les voix."
+  },
+  "printerFreeVariant": "Aucune impression : les huit images sont dessinées à la main, la vaisselle vient de la cuisine, la comptine et l'histoire sont dans ce guide.",
+  "safety": [
+    "Vaisselle incassable seulement ; l'enfant marche, ne court pas, en portant les gobelets (SR-MOVE).",
+    "La tisane de l'histoire n'est pas préparée ; aucune boisson chaude n'est manipulée par l'enfant (SR-TOOLS).",
+    "Voix et sons à volume moyen, jamais dans l'oreille de quelqu'un (SR-SOUND).",
+    "Le français d'abord ; l'enfant peut répondre en anglais ou en mélangeant, et l'adulte redit en français sans corriger (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : réponses au hasard, bâillements, agitation, refus. Gardez trois paires de rimes, faites le jeu debout-assis, puis l'histoire de Pilou. On laisse tomber d'abord les mots inventés, puis « un de moins ». Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Les rimes se jugent à l'oreille seulement ; l'orthographe des fins de mots n'a pas d'importance à ce stade. L'enfant bilingue peut trouver des rimes en anglais : on les accueille, puis on cherche en français (SR-IND)."
+}

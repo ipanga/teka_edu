@@ -1,0 +1,213 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-GS-2026-10-06",
+  "academicYear": "2026-2027",
+  "level": "GS",
+  "date": "2026-10-06",
+  "contentOrigin": "canonical",
+  "title": "Le renard, le sablier et les fenêtres de l'immeuble",
+  "goals": [
+    {
+      "fr": "Sans nouvel objectif, on revoit et on observe : lancer loin et viser une cible, et compter une collection fixe en passant une seule fois par chaque élément.",
+      "enParentNote": "No new skill today: revisits and observations only. Counting fixed pictures (windows) is harder than counting objects you can move."
+    },
+    {
+      "fr": "Revoir le renard des contes (rusé, affamé, menteur) et utiliser le minuteur pour finir une tâche à temps.",
+      "enParentNote": "The timer frames a task gently; it must never become a race or a pressure tool."
+    }
+  ],
+  "childSentence": "Je coche chaque fenêtre une seule fois : comme ça, je n'en oublie pas et je n'en compte pas deux fois !",
+  "competencyLinks": {
+    "focus": [],
+    "review": ["TK-GS-TSP-DUR-01", "TK-GS-LNG-CMP-01"],
+    "observe": ["TK-GS-PHY-DEP-01", "TK-GS-MTH-QTY-03"],
+    "readinessChecks": []
+  },
+  "entryCheck": "En septembre, l'enfant a lancé des chaussettes (le 8 et le 17), rencontré le renard (le 15 et le 29) et joué avec le sablier (le 25). Si ces séances n'ont pas eu lieu, ce n'est pas un retard : tout est réexpliqué ici.",
+  "successIndicators": [],
+  "materials": [
+    {
+      "item": "Six chaussettes roulées en boule",
+      "qty": "6",
+      "safety": "Objets doux seulement ; on ne lance jamais vers une personne (SR-MOVE)."
+    },
+    {
+      "item": "Un panier à linge ou un carton, et trois repères au sol (ruban adhésif ou chaussures) à trois distances",
+      "qty": "1 + 3",
+      "safety": "Repères plats, sur lesquels on ne trébuche pas."
+    },
+    {
+      "item": "Un minuteur de cuisine, un sablier ou une chanson d'une minute chantée par l'adulte",
+      "qty": "1",
+      "safety": "Le minuteur est manipulé par l'adulte s'il est électrique."
+    },
+    {
+      "item": "Une feuille où l'adulte dessine un immeuble avec 12 à 15 fenêtres en désordre",
+      "qty": "1",
+      "safety": "Rien à signaler."
+    },
+    {
+      "item": "Un crayon ou un feutre lavable pour cocher",
+      "qty": "1",
+      "safety": "Lavable, non toxique (SR-ART)."
+    },
+    {
+      "item": "Une marionnette de renard (une chaussette orange, marron ou rouge) et Pilou",
+      "qty": "2",
+      "safety": "Sans petite décoration collée."
+    }
+  ],
+  "preparation": {
+    "minutes": 6,
+    "steps": [
+      "Lisez le guide une fois, avec le conte à voix haute.",
+      "Déroulé : rituel 3 min → « Le panier du renard » 10 min → eau 4 min → « Les fenêtres de l'immeuble » 9 min → pause mouvement 3 min → « Le renard du quartier » 9 min → rituel de fin 4 min.",
+      "Dessinez un immeuble de quatre étages avec 12 à 15 fenêtres de tailles différentes, pas alignées. Comptez-les vous-même avant et notez le nombre au dos.",
+      "Dehors (cour, terrain sûr) ou dans une pièce dégagée : placez le panier et les trois repères (près, moyen, loin). Rangez le téléphone hors de vue."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour, la date et la comptine du renard rusé", "kind": "ritual", "minutes": 3, "adultGuided": true },
+    { "name": "Eau et rangement des chaussettes avant le minuteur", "kind": "transition", "minutes": 4, "adultGuided": false },
+    { "name": "Pause mouvement : marcher comme le renard, sans bruit", "kind": "movement", "minutes": 3, "adultGuided": false },
+    { "name": "Rituel de fin : ce que nous avons fait", "kind": "ritual", "minutes": 4, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "block",
+      "title": "Le panier du renard",
+      "minutes": 10,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (3 min) : « Bonjour ! Aujourd'hui, nous sommes… » (la date du jour où vous jouez). Comptine du 29 septembre : « Le renard rusé, sous la lune, / cherche les poules, une à une, / mais la porte est bien fermée : / on attend, on est en sécurité ! »",
+        "« Le renard a caché son panier. Nous allons y lancer les chaussettes. » Rappel des règles : on attend le signal, on lance vers le panier, jamais vers quelqu'un, on ramasse quand tout le monde a lancé.",
+        "Du repère « près » : deux chaussettes. Du repère « moyen » : deux. Du repère « loin » : deux. « Regarde la cible, avance un pied, et lance. »",
+        "Deuxième tour : l'enfant choisit son repère. S'il réussit, il recule d'un pas. Félicitez le geste : « Tu as avancé le pied gauche en lançant de la main droite ! »",
+        "Ensuite, eau et rangement (4 min), avec le minuteur : « Quand le minuteur sonne, toutes les chaussettes sont dans le panier. » Demandez après : « Tu as eu le temps ? Comment tu as fait ? »"
+      ],
+      "expectedChildAction": "L'enfant attend le signal, vise le panier de plus en plus loin en avançant un pied, puis range les chaussettes avant la fin du minuteur et dit comment il s'est organisé.",
+      "dialogue": [
+        {
+          "parentFr": "Où tu regardes avant de lancer ?",
+          "expectedChild": "« Le panier ! »",
+          "recastFr": "Tu regardes la cible, le panier. Et tu avances un pied."
+        },
+        {
+          "parentFr": "Le minuteur a sonné. Tu as fini à temps ? Comment tu as fait ?",
+          "expectedChild": "« Oui, j'ai couru. » ou « J'ai pris deux à la fois. »",
+          "recastFr": "Tu as pris deux chaussettes à la fois : c'était plus rapide. Tu as bien utilisé le temps."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "observe", "competencyId": "TK-GS-PHY-DEP-01" },
+        { "tagKind": "review", "competencyId": "TK-GS-TSP-DUR-01" }
+      ]
+    },
+    {
+      "index": 2,
+      "kind": "block",
+      "title": "Les fenêtres de l'immeuble",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Montrez l'immeuble dessiné : « Le renard veut savoir combien il y a de fenêtres dans cet immeuble du quartier. On ne peut pas les déplacer : comment faire pour n'en oublier aucune ? »",
+        "Laissez l'enfant essayer à sa façon. S'il compte deux fois la même ou en oublie, ne corrigez pas tout de suite : « Tu es sûr ? On vérifie ? »",
+        "Proposez la méthode : « Je coche chaque fenêtre quand je la compte. » Puis : « On commence en haut et on fait chaque étage, de gauche à droite. »",
+        "L'enfant recompte en cochant. Comparez avec le nombre noté au dos. « Comment tu as fait pour n'en oublier aucune ? »",
+        "Ensuite, pause mouvement (3 min) : on marche comme le renard, sur la pointe des pieds, sans bruit, puis on s'arrête « comme une statue » quand vous dites « La poule regarde ! »"
+      ],
+      "expectedChildAction": "L'enfant compte les fenêtres d'un dessin sans les déplacer, en cochant chacune une seule fois, et explique comment il a fait pour n'en oublier aucune.",
+      "dialogue": [
+        {
+          "parentFr": "Comment tu sais que tu as déjà compté cette fenêtre ?",
+          "expectedChild": "« Je sais pas. » ou « Je l'ai cochée. »",
+          "recastFr": "Tu l'as cochée : je coche, comme ça je sais. Une fenêtre, une coche."
+        },
+        {
+          "parentFr": "Combien de fenêtres ? Comment tu as fait ?",
+          "expectedChild": "« Treize. J'ai fait chaque étage. »",
+          "recastFr": "Treize fenêtres. Tu as fait chaque étage, de gauche à droite, et tu as coché : tu n'en as oublié aucune."
+        }
+      ],
+      "competencies": [{ "tagKind": "observe", "competencyId": "TK-GS-MTH-QTY-03" }]
+    },
+    {
+      "index": 3,
+      "kind": "block",
+      "title": "Le renard du quartier",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Prenez la marionnette du renard. « Tu te souviens du renard des contes de septembre ? Comment il est ? » Aidez avec les mots : rusé, affamé, menteur, il prend une petite voix douce.",
+        "Racontez le conte original Teka, avec le renard et Pilou : « Un matin, le renard arrive dans le quartier. Il a faim. Il voit la boulangerie : “Hmm, ça sent bon le pain !” Mais il n'a pas d'argent. »",
+        "Arrêtez-vous : « À ton avis, qu'est-ce que le renard va faire ? » L'enfant prédit (il va mentir, voler, se déguiser…). Accueillez toutes les idées et demandez : « Pourquoi tu penses ça ? »",
+        "Suite : « Le renard met un chapeau et dit d'une voix douce : “Je suis le boulanger du quartier d'à côté, donnez-moi le pain !” Mais Pilou le reconnaît : “Ce chapeau cache des oreilles pointues et une queue rousse !” Le renard repart, le ventre vide. »",
+        "« Comment Pilou l'a reconnu ? » « Qu'est-ce qu'il aurait pu faire au lieu de mentir ? » Si le renard fait peur à l'enfant, faites-le parler d'une voix drôle ; on peut s'arrêter.",
+        "Juste après, rituel de fin (4 min) : l'enfant raconte à quelqu'un de la maison comment Pilou a reconnu le renard."
+      ],
+      "expectedChildAction": "L'enfant dit deux traits du renard (rusé, affamé), prédit ce qu'il va faire dans une nouvelle histoire et explique pourquoi.",
+      "dialogue": [
+        {
+          "parentFr": "Comment il est, le renard, dans les contes ?",
+          "expectedChild": "« Méchant. » ou « Il a faim. »",
+          "recastFr": "Il a toujours faim : il est affamé. Et il trouve des ruses : il est rusé."
+        },
+        {
+          "parentFr": "À ton avis, qu'est-ce que le renard va faire ?",
+          "expectedChild": "« Il va voler le pain ! » ou « Il va mentir. »",
+          "recastFr": "Tu penses qu'il va mentir, parce qu'il ment souvent dans les contes. On va voir !"
+        }
+      ],
+      "competencies": [{ "tagKind": "review", "competencyId": "TK-GS-LNG-CMP-01" }]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: viser / la cible = to aim / the target, loin / près = far / near, je coche = I tick, rusé / affamé / menteur = cunning / starving / liar. The timer is a friendly frame: « Quand le minuteur sonne, on a fini », never a race or punishment."
+  },
+  "practice": "Pendant la semaine, comptez en cochant : les boutons d'une image, les fenêtres d'une maison dessinée, les fleurs d'un tissu. Rangez une fois avec le minuteur, puis demandez : « Tu as eu le temps ? »",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-GS-TSP-DUR-01",
+      "minutes": 3,
+      "how": "Après « Le panier du renard » : l'enfant range les six chaussettes avant que le minuteur sonne, puis explique comment il s'est organisé."
+    },
+    {
+      "competencyId": "TK-GS-LNG-CMP-01",
+      "minutes": 3,
+      "how": "Dans « Le renard du quartier » : l'enfant redit les traits du renard (rusé, affamé) et prédit ce qu'il va faire dans une histoire nouvelle."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-GS-PHY-DEP-01",
+      "watchFor": "L'enfant atteint-il le panier depuis le repère moyen ou loin ? Avance-t-il un pied en lançant ? Notez les distances réussies, sans chronomètre ni mètre.",
+      "evidenceScope": "home_preparatory"
+    },
+    {
+      "competencyId": "TK-GS-MTH-QTY-03",
+      "watchFor": "Pour compter les fenêtres fixes : l'enfant a-t-il une méthode (cocher, faire chaque étage) ? Compte-t-il plus de dix sans compter deux fois ni oublier ? Explique-t-il comment il a fait ?",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Deux repères seulement, proches ; un immeuble de 8 fenêtres bien alignées ; l'adulte coche avec l'enfant ; le conte s'arrête après la prédiction.",
+    "harder": "Un repère encore plus loin, ou une petite cible (une casserole en plastique) ; un immeuble de 20 fenêtres ; l'enfant invente comment Pilou aurait pu aider le renard sans le laisser mentir."
+  },
+  "printerFreeVariant": "Aucune impression : l'immeuble est dessiné à la main, le panier et les chaussettes viennent de la maison, le conte est dans ce guide.",
+  "safety": [
+    "Lancers de chaussettes roulées seulement, vers le panier, jamais vers une personne ; on attend le signal ; espace dégagé, sans objet fragile (SR-MOVE).",
+    "Dehors : lieu sûr et visible, loin de la rue ; eau et ombre s'il fait chaud ; adulte présent tout le temps (SR-OUT).",
+    "Le minuteur sert de repère, jamais de pression : on ne gronde pas si le temps est dépassé.",
+    "Le renard reste un personnage de conte : si l'enfant a peur, on change de voix ou on arrête (SR-FAT).",
+    "Le français d'abord ; l'enfant peut répondre en anglais ou en mélangeant, et l'adulte redit en français sans corriger (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : essoufflement, chaussettes lancées n'importe où, bâillements, refus. Arrêtez les lancers, buvez de l'eau, passez au conte. On laisse tomber d'abord le repère « loin », puis la deuxième méthode de comptage. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Séance sans nouvel objectif. Les lancers à la maison remplacent le matériel de l'école (anneaux, balles lestées) : l'observation reste préparatoire. Aucune distance n'est imposée (SR-COLL, SR-IND)."
+}

@@ -1,0 +1,232 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-GS-2026-10-29",
+  "academicYear": "2026-2027",
+  "level": "GS",
+  "date": "2026-10-29",
+  "contentOrigin": "canonical",
+  "title": "Les mots qui font du bien, les mots qui font de la peine",
+  "goals": [
+    {
+      "fr": "Dire ce que veut dire traiter quelqu'un avec respect, expliquer comment une parole ou un geste a fait se sentir un personnage, et proposer une façon respectueuse de faire.",
+      "enParentNote": "Respect is modelled, not moralised. Puppets carry the story; your child is never shamed for past behaviour or asked about their own conflicts."
+    },
+    {
+      "fr": "Raconter en détail ce qu'un autre a fait (avec il, elle, au passé), donner exactement cinq objets, et chanter ses comptines de la boîte devant la famille.",
+      "enParentNote": "Describing someone else's action is deepened today: who, what, with what, in what order."
+    }
+  ],
+  "childSentence": "Mina a dit « Ton bonnet est moche » : Pilou a eu de la peine. Elle aurait pu dire : « Il est rigolo, ton bonnet ! »",
+  "competencyLinks": {
+    "focus": ["TK-GS-EVR-SOC-02", "TK-GS-LNG-DIS-01"],
+    "review": ["TK-GSB-MTH-QTY-05"],
+    "observe": ["TK-GS-ART-VOX-03"],
+    "readinessChecks": [
+      {
+        "competencyId": "TK-GSB-MTH-QTY-05",
+        "ifNotYetSeen": "Si l'enfant ne donne pas encore exactement cinq objets sur demande, comptez avec lui en posant les objets un par un dans votre main. Demain, la boutique commence par des commandes jusqu'à six, et constituer une collection jusqu'à dix n'est pas noté comme réussi ce jour-là."
+      }
+    ]
+  },
+  "entryCheck": "Hier, l'histoire des familles parlait de respect. Si elle n'a pas été lue, ce n'est pas un retard : on part ici d'une seule situation simple avec les marionnettes, sans lien avec la famille de l'enfant.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-GS-EVR-SOC-02",
+      "indicators": [
+        "Explique comment une parole ou un geste a fait se sentir un personnage (« Il a eu de la peine »).",
+        "Propose une parole ou un geste respectueux à la place.",
+        "Propose une façon de réparer (s'excuser, aider, faire un compliment)."
+      ]
+    },
+    {
+      "competencyId": "TK-GS-LNG-DIS-01",
+      "indicators": [
+        "Raconte l'action d'une marionnette ou d'une personne avec il ou elle et deux détails.",
+        "La raconte après, au passé composé, dans l'ordre (d'abord, ensuite).",
+        "Dit avec quoi ou où l'action a été faite."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Pilou le hérisson, Mina la souris et le bonnet de Pilou (un bonnet ou un chiffon de la maison)",
+      "qty": "2 + 1",
+      "safety": "Sans petite décoration collée."
+    },
+    {
+      "item": "Deux cartes dessinées : un cœur qui sourit (ça fait du bien) et un cœur triste (ça fait de la peine)",
+      "qty": "2",
+      "safety": "Rien à signaler."
+    },
+    {
+      "item": "Dix bouchons ou pinces à linge et un petit panier : les « cadeaux gentils »",
+      "qty": "10 + 1",
+      "safety": "Rangés hors de portée d'un enfant plus jeune (SR-SMALL)."
+    },
+    {
+      "item": "La boîte à comptines et ses cartes",
+      "qty": "1",
+      "safety": "Rien à signaler."
+    },
+    {
+      "item": "Des blocs ou des boîtes pour une petite construction",
+      "qty": "6 à 8",
+      "safety": "Objets légers ; rien en verre."
+    }
+  ],
+  "preparation": {
+    "minutes": 6,
+    "steps": [
+      "Lisez le guide une fois, avec les trois petites scènes à voix haute.",
+      "Déroulé : rituel 3 min → « Le bonnet de Pilou » 10 min → pause mouvement 3 min → « Raconte ce qu'a fait Mina » 9 min → eau 3 min → « Cadeaux et concert » 9 min → rituel de fin 4 min.",
+      "Dessinez les deux cœurs. Préparez les marionnettes et le bonnet. Posez les bouchons dans le panier.",
+      "Rangez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour, la date et la comptine de la maison", "kind": "ritual", "minutes": 3, "adultGuided": true },
+    { "name": "Pause mouvement : le jeu du miroir gentil", "kind": "movement", "minutes": 3, "adultGuided": false },
+    { "name": "Eau et pause", "kind": "transition", "minutes": 3, "adultGuided": false },
+    { "name": "Rituel de fin : un mot gentil pour quelqu'un", "kind": "ritual", "minutes": 4, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "block",
+      "title": "Le bonnet de Pilou",
+      "minutes": 10,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (3 min) : « Bonjour ! Aujourd'hui, nous sommes… » (l'enfant dit la date). Comptine de la maison : « Toc, toc, toc, qui est là ? / C'est Pilou, il vient chez moi ! / La cuisine, le salon, la chambre, le toit : / dans ma maison, on chante, un, deux, trois ! »",
+        "Scène 1 (marionnettes) : Pilou arrive avec son nouveau bonnet. Mina rit : « Ha ! Ton bonnet est moche ! » Pilou baisse la tête. Arrêtez : « Comment se sent Pilou ? » L'enfant choisit un cœur et dit pourquoi.",
+        "« Qu'est-ce que Mina aurait pu dire à la place ? » L'enfant propose (« Il est joli », « Il est rigolo ! »). Rejouez la scène avec sa proposition : Pilou sourit.",
+        "Scène 2 : Pilou pousse Mina pour passer le premier. Même questions : « Comment se sent Mina ? Qu'est-ce que Pilou aurait pu faire ? » (attendre, dire « pardon, je peux passer ? »).",
+        "Scène 3 : Mina aide Pilou à ramasser ses jouets. « Et là ? » (ça fait du bien). « Comment Pilou peut-il dire merci ? »",
+        "Réparer : « Quand on a fait de la peine, qu'est-ce qu'on peut faire ? » S'excuser, aider, faire un compliment. Ensuite, pause mouvement (3 min) : le miroir gentil, l'enfant imite vos gestes doux, puis l'inverse."
+      ],
+      "expectedChildAction": "L'enfant explique comment une parole ou un geste a fait se sentir le personnage, propose une parole ou un geste respectueux, et une façon de réparer.",
+      "dialogue": [
+        {
+          "parentFr": "Mina a dit « Ton bonnet est moche ». Comment se sent Pilou ?",
+          "expectedChild": "« Triste. » ou « Il pleure. »",
+          "recastFr": "Pilou est triste : ces mots lui ont fait de la peine. Regarde, il baisse la tête."
+        },
+        {
+          "parentFr": "Qu'est-ce que Mina aurait pu dire à la place ?",
+          "expectedChild": "« Il est beau ! »",
+          "recastFr": "« Il est beau, ton bonnet ! » Ou : « Il ne me plaît pas trop, mais il a l'air chaud. » On peut dire ce qu'on pense avec respect."
+        },
+        {
+          "parentFr": "Mina a fait de la peine à Pilou. Comment elle peut réparer ?",
+          "expectedChild": "« Elle dit pardon. »",
+          "recastFr": "Elle peut dire pardon, et lui faire un compliment. Réparer, ça fait du bien à tous les deux."
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-GS-EVR-SOC-02" }]
+    },
+    {
+      "index": 2,
+      "kind": "block",
+      "title": "Raconte ce qu'a fait Mina",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "« Mina veut s'excuser : elle construit une maison pour le bonnet de Pilou. Regarde bien ce qu'elle fait : après, tu raconteras à Pilou. »",
+        "Faites agir Mina lentement : elle prend deux blocs, les pose côte à côte, met un troisième dessus, ajoute un toit, puis pose le bonnet dedans.",
+        "Pendant l'action, l'enfant commente : « Elle prend un bloc. Elle le met dessus. » Demandez des détails : « Avec quoi ? Où ? »",
+        "Quand c'est fini, Pilou revient : « Qu'est-ce qu'elle a fait, Mina ? » L'enfant raconte au passé, dans l'ordre : « D'abord, elle a pris deux blocs ; ensuite, elle a mis… ; enfin, elle a posé le bonnet dedans. »",
+        "Puis vous faites une action à votre tour (plier le bonnet, le ranger dans un tiroir) ; l'enfant la raconte à Mina avec « il » ou « elle ».",
+        "Ensuite, eau et pause (3 min)."
+      ],
+      "expectedChildAction": "L'enfant décrit ce que fait Mina pendant l'action, puis le raconte au passé composé, dans l'ordre, avec il ou elle et des détails (avec quoi, où).",
+      "dialogue": [
+        {
+          "parentFr": "Qu'est-ce qu'elle a fait, Mina ?",
+          "expectedChild": "« Elle fait une maison. »",
+          "recastFr": "Elle a fait une maison : d'abord, elle a pris deux blocs ; ensuite, elle a mis un toit ; enfin, elle a posé le bonnet dedans."
+        },
+        {
+          "parentFr": "Avec quoi elle a fait le toit ?",
+          "expectedChild": "« Avec la boîte. »",
+          "recastFr": "Elle a fait le toit avec la boîte de céréales, posée en haut."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-GS-LNG-DIS-01" },
+        { "tagKind": "focus", "competencyId": "TK-GS-EVR-SOC-02" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "block",
+      "title": "Cadeaux gentils et concert",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Repère de départ : « Mina offre des cadeaux à Pilou pour réparer. Donne-moi cinq cadeaux pour Pilou. » L'enfant compte cinq bouchons dans votre main. Puis : « Donne-en quatre à Mina. » (Pas encore vu : voir le repère.)",
+        "Ouvrez la boîte à comptines : « Tu connais combien de comptines par cœur ? » L'enfant compte les cartes (environ sept ou huit en ce moment, avec celles d'octobre).",
+        "Il choisit deux ou trois comptines et les chante de mémoire : une avec vous, une seul s'il le veut. Pilou et Mina applaudissent.",
+        "Juste après, rituel de fin (4 min) : l'enfant chante une comptine devant quelqu'un de la maison, s'il le veut, puis lui dit un mot gentil de son choix."
+      ],
+      "expectedChildAction": "L'enfant donne exactement cinq puis quatre objets sur demande, compte les comptines de sa boîte et en chante de mémoire, dont une seul s'il le veut.",
+      "dialogue": [
+        {
+          "parentFr": "Donne-moi cinq cadeaux pour Pilou.",
+          "expectedChild": "Il compte « un, deux, trois, quatre, cinq ».",
+          "recastFr": "Cinq cadeaux, exactement. Pilou est content !"
+        },
+        {
+          "parentFr": "Quelle comptine tu chantes à la famille ?",
+          "expectedChild": "Il choisit une carte.",
+          "recastFr": "La comptine de la rue ! Tu la commences, et on la finit ensemble si tu veux."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-GSB-MTH-QTY-05" },
+        { "tagKind": "observe", "competencyId": "TK-GS-ART-VOX-03" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: le respect = respect, ça fait de la peine / ça fait du bien = it hurts someone's feelings / it feels good, réparer = to make up, s'excuser = to apologise. Use puppets only; never bring up your child's own past behaviour. Passé composé: « elle a pris, elle a mis »."
+  },
+  "practice": "Pendant la semaine, quand un personnage d'album est méchant ou gentil, demandez : « Comment l'autre se sent ? Qu'est-ce qu'il aurait pu dire ? » Le soir, l'enfant raconte une chose qu'un membre de la famille a faite.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-GSB-MTH-QTY-05",
+      "minutes": 2,
+      "how": "Repère de départ au début de « Cadeaux gentils et concert » : l'enfant donne exactement cinq bouchons, puis quatre, à la demande."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-GS-ART-VOX-03",
+      "watchFor": "Combien de comptines françaises l'enfant chante-t-il de mémoire ? En chante-t-il une seul devant la famille ? Comparez avec le 1er octobre, sans exiger dix ce mois-ci.",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-GS-EVR-SOC-02",
+      "watchFor": "L'enfant explique-t-il comment une parole ou un geste a fait se sentir Pilou ou Mina ? Propose-t-il une parole respectueuse ou une réparation ? Rien de personnel n'est noté.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Une seule scène (le bonnet) ; l'adulte propose deux réponses et l'enfant choisit la plus gentille ; Mina fait seulement deux actions ; donner trois puis cinq bouchons.",
+    "harder": "L'enfant invente une scène et la joue avec les marionnettes ; il raconte quatre actions dans l'ordre ; il donne sept puis huit cadeaux ; il chante deux comptines seul."
+  },
+  "printerFreeVariant": "Aucune impression : marionnettes, bonnet, bouchons et blocs viennent de la maison ; les cœurs sont dessinés à la main ; les comptines sont dans la boîte.",
+  "safety": [
+    "On parle seulement des marionnettes ; on ne rappelle jamais un comportement passé de l'enfant ; on ne fait pas la morale (SR-EVAR).",
+    "Si l'enfant raconte de lui-même une situation qui l'inquiète, écoutez calmement et demandez conseil à un professionnel si besoin (SR-EVAR).",
+    "Bouchons et pinces rangés hors de portée d'un enfant plus jeune (SR-SMALL).",
+    "Le français d'abord ; l'enfant peut répondre en anglais ou en mélangeant, et l'adulte redit en français sans corriger (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, agitation, gêne pendant les scènes, refus. Gardez seulement la scène du bonnet avec sa fin heureuse, faites le miroir gentil, puis une comptine. On laisse tomber d'abord la scène 2, puis le deuxième récit. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Le respect se montre par l'exemple et les histoires ; l'enfant n'est jamais mis en faute. La marionnette et l'adulte remplacent les camarades : les récits observés à la maison restent une étape (SR-EVAR, SR-COLL, SR-IND)."
+}

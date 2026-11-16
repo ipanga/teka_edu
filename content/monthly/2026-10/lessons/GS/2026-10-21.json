@@ -1,0 +1,216 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-GS-2026-10-21",
+  "academicYear": "2026-2027",
+  "level": "GS",
+  "date": "2026-10-21",
+  "contentOrigin": "canonical",
+  "title": "Le carnet du poussin : je suis le texte des yeux",
+  "goals": [
+    {
+      "fr": "Suivre des yeux, puis du doigt, le texte que l'adulte relit après une dictée à l'adulte, et remarquer un mot oublié.",
+      "enParentNote": "Following the written line while you re-read is a print skill, not reading: no speed or accuracy is measured. Leaving out a word on purpose turns it into a detective game."
+    },
+    {
+      "fr": "Remettre dans l'ordre les étapes de la vie de la poule, dire une comptine aux sons proches, et voir qu'une quantité ne change pas quand on déplace les objets.",
+      "enParentNote": "Life cycle: l'œuf, éclore, le poussin, la poule. The chick and hen are met in pictures and stories."
+    }
+  ],
+  "childSentence": "Tu as oublié un mot ! Là, il manque « petit » : le petit poussin sort de l'œuf.",
+  "competencyLinks": {
+    "focus": ["TK-GS-LNG-ORE-03"],
+    "review": ["TK-GSB-LNG-PHM-03", "TK-GS-MTH-QTY-01"],
+    "observe": ["TK-GS-VIV-ANI-02"],
+    "readinessChecks": [
+      {
+        "competencyId": "TK-GSB-LNG-PHM-03",
+        "ifNotYetSeen": "Si l'enfant ne dit pas encore la petite comptine aux sons proches, dites-la avec lui, lentement, ligne par ligne, plusieurs fois cette semaine. Demain, le jeu des rimes commence par des mots très différents (chat/rat contre chat/lune), et cet objectif n'est pas noté comme réussi ce jour-là."
+      }
+    ]
+  },
+  "entryCheck": "Hier, l'enfant a dicté un message pour Mina et suivi la ligne du doigt. S'il n'y arrivait pas encore, aujourd'hui la phrase dictée est très courte (trois ou quatre mots), sur une seule ligne, et on ne note pas encore le suivi des yeux comme réussi.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-GS-LNG-ORE-03",
+      "indicators": [
+        "Suit la ligne de gauche à droite avec les yeux, puis avec le doigt, pendant que l'adulte relit.",
+        "Remarque un mot que l'adulte a oublié exprès en relisant.",
+        "Revient au début de la ligne suivante quand le texte a deux lignes."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Quatre cartes dessinées par l'adulte : un œuf, un œuf qui se casse (le poussin éclôt), un poussin, une poule",
+      "qty": "4",
+      "safety": "Dessins seulement."
+    },
+    {
+      "item": "Une feuille pliée en deux : le « carnet du poussin », et un feutre",
+      "qty": "1 + 1",
+      "safety": "Feutre lavable (SR-ART)."
+    },
+    {
+      "item": "Dix chaussettes : cinq grandes (d'adulte) et cinq petites (d'enfant), roulées en boule",
+      "qty": "10",
+      "safety": "Objets doux ; rien de petit (SR-SMALL)."
+    },
+    {
+      "item": "Une poule en peluche, ou la marionnette de Pilou",
+      "qty": "1",
+      "safety": "Sans petite décoration collée."
+    }
+  ],
+  "preparation": {
+    "minutes": 6,
+    "steps": [
+      "Lisez le guide une fois, avec la petite comptine et l'histoire à voix haute.",
+      "Déroulé : rituel 3 min → « Les six chaussettes » 9 min → pause mouvement 3 min → « La vie de la poule » 8 min → eau 3 min → « Le carnet du poussin » 10 min → histoire et rituel de fin 6 min.",
+      "Dessinez les quatre cartes de la vie de la poule. Pliez une feuille en deux pour le carnet. Roulez les dix chaussettes.",
+      "Rangez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour, la date et une comptine de la boîte", "kind": "ritual", "minutes": 3, "adultGuided": true },
+    { "name": "Pause mouvement : le poussin sort de l'œuf", "kind": "movement", "minutes": 3, "adultGuided": false },
+    { "name": "Eau et pause", "kind": "transition", "minutes": 3, "adultGuided": false },
+    { "name": "Histoire et rituel de fin", "kind": "ritual", "minutes": 6, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "block",
+      "title": "Les six chaussettes",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (3 min) : « Bonjour ! Aujourd'hui, nous sommes… » (la date du jour où vous jouez). L'enfant tire une carte de la boîte à comptines et vous la chantez ensemble.",
+        "Repère de départ, nouvelle petite comptine aux sons proches (texte original Teka), dite lentement : « Six chaussettes sèchent au soleil, / Pilou les cherche, il les surveille ; / chaussettes sèches, chaussettes sales, / sous la chaise, Pilou s'installe ! » L'enfant la redit avec vous, puis seul s'il peut. (Pas encore vu : voir le repère.)",
+        "Posez six chaussettes en ligne. L'enfant compte : six. Écartez-les partout : « Et maintenant ? » Mettez-les en tas : « Et maintenant ? » « C'est toujours six ! »",
+        "Grandes et petites : faites une ligne de cinq grandes chaussettes et une ligne de cinq petites, plus serrées. « Où il y en a le plus ? » L'enfant compte les deux : « Il y en a autant : cinq et cinq. »",
+        "Ensuite, pause mouvement (3 min) : l'enfant est un poussin dans son œuf, tout en boule ; il tape avec son « bec », casse la coquille, sort et fait ses premiers pas."
+      ],
+      "expectedChildAction": "L'enfant dit la petite comptine aux sons proches, puis dit qu'il y a toujours six chaussettes quand on les déplace, et autant de grandes que de petites quand il y en a cinq de chaque.",
+      "dialogue": [
+        {
+          "parentFr": "« Chaussettes sèches, chaussettes sales » : tu le dis avec moi ?",
+          "expectedChild": "« Chaussettes sèches… chaussettes sasses ! »",
+          "recastFr": "Ce n'est pas facile ! Doucement : chau-ssettes sè-ches, chau-ssettes sa-les. On rit, et on recommence."
+        },
+        {
+          "parentFr": "Les petites sont serrées, les grandes sont longues. Où il y en a le plus ?",
+          "expectedChild": "« Les grandes ! » ou il compte.",
+          "recastFr": "On compte : cinq grandes, cinq petites. Il y en a autant ! La taille ne change pas le nombre."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-GSB-LNG-PHM-03" },
+        { "tagKind": "review", "competencyId": "TK-GS-MTH-QTY-01" }
+      ]
+    },
+    {
+      "index": 2,
+      "kind": "block",
+      "title": "La vie de la poule",
+      "minutes": 8,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Montrez les quatre cartes en désordre. « Tu te souviens de la poule Cocotte et de ses œufs, en septembre ? Aujourd'hui, on raconte la vie d'un poussin. »",
+        "L'enfant remet les cartes dans l'ordre : l'œuf, le poussin qui éclôt, le poussin, la poule. « D'abord, ensuite, puis, enfin. »",
+        "Mots à redire : « La poule couve l'œuf. Le poussin éclôt : il casse la coquille. Il grandit. Il devient une poule ou un coq. » Comparez avec le haricot du 2 octobre : « La graine germe ; l'œuf éclôt. »",
+        "Mélangez à nouveau : l'enfant remet l'ordre seul et raconte avec ses mots.",
+        "Ensuite, eau et pause (3 min)."
+      ],
+      "expectedChildAction": "L'enfant remet les étapes de la vie de la poule dans l'ordre, emploie « éclore » ou « éclôt » et compare avec la graine qui germe.",
+      "dialogue": [
+        {
+          "parentFr": "Qu'est-ce qui vient en premier ?",
+          "expectedChild": "« L'œuf ! » ou « la poule ».",
+          "recastFr": "Pour ce poussin, d'abord l'œuf : la poule couve l'œuf. Ensuite, le poussin éclôt."
+        },
+        {
+          "parentFr": "Le poussin casse la coquille. Comment on dit ?",
+          "expectedChild": "« Il sort. »",
+          "recastFr": "Il sort de l'œuf : on dit qu'il éclôt. Le poussin éclôt."
+        }
+      ],
+      "competencies": [{ "tagKind": "observe", "competencyId": "TK-GS-VIV-ANI-02" }]
+    },
+    {
+      "index": 3,
+      "kind": "block",
+      "title": "Le carnet du poussin",
+      "minutes": 10,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "« Écrivons le carnet du poussin. Qu'est-ce qu'on écrit ? » L'enfant dicte une ou deux phrases, par exemple : « Le petit poussin sort de l'œuf. Il dit piou piou. » Aidez-le à redire sa phrase pareil avant d'écrire.",
+        "Écrivez en disant chaque mot, en partant d'en haut à gauche. L'enfant dessine le poussin à côté.",
+        "Relisez une fois en pointant chaque mot. Puis : « Maintenant, toi, tu suis avec les yeux pendant que je lis. » Relisez lentement.",
+        "Troisième lecture : l'enfant suit avec son doigt. Au bout de la ligne : « Où je continue ? » (en dessous, à gauche).",
+        "Jeu du détective : relisez en oubliant exprès un mot (« Le poussin sort de l'œuf »). « Tu as remarqué quelque chose ? » L'enfant montre où il manque « petit ». Félicitez le détective.",
+        "Juste après, histoire et rituel de fin (6 min) : histoire originale Teka (étape suivante), puis l'enfant « lit » son carnet à quelqu'un de la maison en suivant du doigt.",
+        "« Cocotte la poule couve ses œufs. Un matin : toc, toc, toc ! Une petite fissure. Un bec ! Le poussin éclôt. Il est tout mouillé, puis tout doux. Il suit sa maman partout. Les jours passent : ses plumes jaunes deviennent rousses. Un jour, le poussin est devenu une grande poule ! »"
+      ],
+      "expectedChildAction": "L'enfant dicte une phrase stable, suit le texte des yeux puis du doigt de gauche à droite pendant la relecture, revient à la ligne et repère le mot oublié par l'adulte.",
+      "dialogue": [
+        {
+          "parentFr": "Je relis. Suis avec tes yeux, puis avec ton doigt.",
+          "expectedChild": "Il suit, ou son doigt saute des mots.",
+          "recastFr": "Un mot, un doigt : le… petit… poussin… Ton doigt va avec ma voix."
+        },
+        {
+          "parentFr": "Tu as remarqué quelque chose ?",
+          "expectedChild": "« Tu as oublié petit ! »",
+          "recastFr": "Bravo, détective ! J'ai oublié « petit ». Je relis : le petit poussin sort de l'œuf."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-GS-LNG-ORE-03" },
+        { "tagKind": "observe", "competencyId": "TK-GS-VIV-ANI-02" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: l'œuf = egg, couver = to brood, éclore (il éclôt) = to hatch, le poussin = chick, la coquille = shell. « Il y en a autant » = there are as many. Re-read the dictated text pointing word by word; leaving out one word on purpose makes a detective game."
+  },
+  "practice": "Pendant la semaine, relisez le carnet du poussin chaque soir : l'enfant suit du doigt ; oubliez parfois un mot exprès. Dites la comptine des six chaussettes en étendant le linge.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-GSB-LNG-PHM-03",
+      "minutes": 2,
+      "how": "Repère de départ dans « Les six chaussettes » : l'enfant dit la petite comptine originale aux sons proches (s / ch) avec l'adulte, puis seul s'il peut."
+    },
+    {
+      "competencyId": "TK-GS-MTH-QTY-01",
+      "minutes": 3,
+      "how": "Dans « Les six chaussettes » : six chaussettes déplacées restent six ; cinq grandes et cinq petites sont autant."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-GS-VIV-ANI-02",
+      "watchFor": "L'enfant remet-il les étapes de la vie de la poule dans l'ordre (œuf, éclosion, poussin, poule) ? Emploie-t-il « éclore » ou « germer » ? Notez la notion à part des mots français.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Comptine : deux premières lignes seulement ; trois chaussettes de chaque taille ; trois cartes de la poule ; une phrase de trois mots, sur une ligne, suivie avec le doigt sur celui de l'adulte.",
+    "harder": "L'enfant dit toute la comptine seul ; huit grandes et huit petites chaussettes ; il ajoute la carte « le coq » ; il dicte trois phrases et repère deux mots oubliés."
+  },
+  "printerFreeVariant": "Aucune impression : les cartes de la poule sont dessinées à la main, le carnet est une feuille pliée, les chaussettes viennent du linge de la maison.",
+  "safety": [
+    "Chaussettes roulées seulement ; rien de petit à avaler (SR-SMALL).",
+    "La vie de la poule est vue en dessins et en histoire ; si une vraie poule est visible, on l'observe de loin, sans la toucher (SR-OUT).",
+    "Pause mouvement sur un tapis, sol dégagé (SR-MOVE).",
+    "Le carnet reste à la maison ; aucun nom réel n'y est écrit pour Teka (SR-PRIV).",
+    "Le français d'abord ; l'enfant peut répondre en anglais ou en mélangeant, et l'adulte redit en français sans corriger (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : doigt qui saute partout, bâillements, agitation, refus. Raccourcissez le carnet à une phrase, faites le poussin qui sort de l'œuf, puis l'histoire. On laisse tomber d'abord le jeu du détective, puis les chaussettes grandes et petites. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Suivre le texte des yeux n'est pas encore lire : aucune vitesse ni exactitude n'est mesurée. La vie de la poule est rencontrée en images ; l'observation réelle dépend des familles (SR-IND)."
+}

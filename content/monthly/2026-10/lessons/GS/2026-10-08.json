@@ -1,0 +1,242 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-GS-2026-10-08",
+  "academicYear": "2026-2027",
+  "level": "GS",
+  "date": "2026-10-08",
+  "contentOrigin": "canonical",
+  "title": "Une casserole, mille sons : la rue qui chante",
+  "goals": [
+    {
+      "fr": "Explorer le lien entre le son et le geste : trouver au moins trois sons différents avec un seul objet, dire quel geste les produit, puis choisir le geste pour obtenir le son demandé.",
+      "enParentNote": "One pot, many gestures: tap, rub, scratch, drum with fingers, a sponge. The child learns that the gesture changes the sound."
+    },
+    {
+      "fr": "Nommer ce qu'on voit dehors près de la maison, respecter les règles d'un jeu de rue, dessiner un objet en le regardant et associer chiffres et quantités.",
+      "enParentNote": "Through a window or the doorstep is enough to name outdoor features. No address or identifying detail is written anywhere."
+    }
+  ],
+  "childSentence": "Si je frappe avec la cuillère, c'est fort ; si je frotte avec l'éponge, c'est doux comme la pluie !",
+  "competencyLinks": {
+    "focus": ["TK-GS-ART-INS-01"],
+    "review": ["TK-GS-PHY-EQU-03", "TK-GSB-TSP-ENV-01", "TK-GS-LNG-VOC-01"],
+    "observe": ["TK-GS-ART-DES-01", "TK-GS-MTH-QTY-10"],
+    "readinessChecks": [
+      {
+        "competencyId": "TK-GSB-TSP-ENV-01",
+        "ifNotYetSeen": "Si l'enfant ne nomme pas encore trois choses dehors près de la maison, montrez-les et nommez-les avec lui. Demain, le jeu des lieux du quartier commence par deux lieux qu'il connaît bien, et cet objectif n'est pas noté comme réussi ce jour-là."
+      }
+    ]
+  },
+  "entryCheck": "Hier, l'enfant a tapé doux puis fort sur la casserole. S'il n'y arrivait pas encore, commencez ici en guidant sa main sur la sienne, avec deux gestes seulement (doigts doux, paume forte) ; on ne note pas le lien geste-son comme réussi aujourd'hui.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-GS-ART-INS-01",
+      "indicators": [
+        "Produit au moins trois sons différents avec la même casserole et dit le geste de chacun (frapper, frotter, gratter).",
+        "Choisit le geste qui donne un son doux ou fort demandé par l'adulte.",
+        "Invente un geste pour un bruit de la rue (la pluie, les pas, la voiture) et l'explique."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Une casserole en métal ou un seau en plastique retourné",
+      "qty": "1",
+      "safety": "Froide et propre ; posée par terre (SR-SOUND)."
+    },
+    {
+      "item": "Une cuillère en bois, une éponge sèche, une brosse à vaisselle propre",
+      "qty": "1 de chaque",
+      "safety": "Objets de cuisine sans danger ; rien de coupant."
+    },
+    {
+      "item": "Dix cartes avec un chiffre de 1 à 10, écrites par l'adulte",
+      "qty": "10",
+      "safety": "Rien à signaler."
+    },
+    {
+      "item": "Quatre cartes-lieux dessinées : la maison, l'arbre, la boutique, le feu tricolore",
+      "qty": "4",
+      "safety": "Rien à signaler."
+    },
+    {
+      "item": "Une feuille blanche et des crayons de couleur",
+      "qty": "1 + 4",
+      "safety": "Crayons comptés et rangés à la fin (SR-ART)."
+    },
+    {
+      "item": "Du ruban adhésif ou une corde pour tracer « la rue » au sol",
+      "qty": "1",
+      "safety": "Bien collé au sol, sans bosse où trébucher (SR-MOVE)."
+    }
+  ],
+  "preparation": {
+    "minutes": 7,
+    "steps": [
+      "Lisez le guide une fois, avec la nouvelle comptine à voix haute.",
+      "Déroulé : rituel 3 min → « Mille sons avec une casserole » 10 min → eau 3 min → « La rue qui chante » 9 min → pause mouvement 3 min → « Dessiner et compter les sons » 9 min → rituel de fin 4 min.",
+      "Tracez au sol une « rue » de trois ou quatre mètres. Posez les quatre cartes-lieux le long de la rue. Préparez les cartes-chiffres de 1 à 10.",
+      "Choisissez une fenêtre ou le pas de la porte d'où l'on voit dehors. Rangez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour, la date et la comptine de la rue", "kind": "ritual", "minutes": 3, "adultGuided": true },
+    { "name": "Eau et pause", "kind": "transition", "minutes": 3, "adultGuided": false },
+    { "name": "Pause mouvement : la pluie, la tempête, le soleil", "kind": "movement", "minutes": 3, "adultGuided": false },
+    { "name": "Rituel de fin : le concert pour la famille", "kind": "ritual", "minutes": 4, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "block",
+      "title": "Mille sons avec une casserole",
+      "minutes": 10,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (3 min) : « Bonjour ! Aujourd'hui, nous sommes… » (la date du jour où vous jouez). Nouvelle comptine de la semaine (texte original Teka) : « Dans ma rue, j'entends des bruits : / vroum la voiture, plic plic la pluie, / toc toc le voisin à la maison, / et moi, je chante ma chanson ! »",
+        "Posez la casserole retournée. « Avec une seule casserole, combien de sons différents peux-tu trouver ? » L'enfant cherche librement : avec la paume, le bout des doigts, les ongles, la cuillère, l'éponge, la brosse.",
+        "Pour chaque son trouvé, nommez le geste avec lui : « Tu frappes. » « Tu frottes. » « Tu grattes. » « Tu tapotes avec les doigts. » Comptez les sons sur vos doigts.",
+        "Jeu des yeux fermés : vous faites un son, l'enfant ferme les yeux et devine le geste. Puis il fait un son, vous devinez.",
+        "Défi : « Fais-moi un son très doux. » « Un son fort. » « Un son qui ressemble à la pluie. » L'enfant choisit son geste et dit pourquoi."
+      ],
+      "expectedChildAction": "L'enfant trouve au moins trois sons avec la même casserole, nomme le geste de chacun et choisit un geste pour obtenir un son doux, fort ou un bruit de pluie.",
+      "dialogue": [
+        {
+          "parentFr": "Comment tu as fait ce son-là ?",
+          "expectedChild": "« Avec l'éponge. » ou il montre le geste.",
+          "recastFr": "Tu as frotté avec l'éponge : ça fait un son doux, chhh."
+        },
+        {
+          "parentFr": "Fais-moi un son qui ressemble à la pluie.",
+          "expectedChild": "Il tapote avec le bout des doigts.",
+          "recastFr": "Tu tapotes avec le bout des doigts, vite et doucement : on dirait la pluie sur le toit !"
+        },
+        {
+          "parentFr": "Et pour un son fort, quel geste tu choisis ?",
+          "expectedChild": "« La cuillère ! »",
+          "recastFr": "Tu frappes avec la cuillère : c'est fort. Pas trop près des oreilles !"
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-GS-ART-INS-01" }]
+    },
+    {
+      "index": 2,
+      "kind": "block",
+      "title": "La rue qui chante",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après l'eau, repère de départ : à la fenêtre ou sur le pas de la porte, « Qu'est-ce que tu vois dehors, près de la maison ? » L'enfant nomme au moins trois choses (la rue, un arbre, une boutique, le trottoir, un mur). (Pas encore vu : voir le repère.)",
+        "Revoyez les mots de la maison et du quartier : la porte, la fenêtre, le toit, le voisin, la rue, la boutique. L'enfant montre, vous dites, il redit.",
+        "Retour à la « rue » tracée au sol. Avant de jouer, l'enfant dit une règle : « J'attends le feu vert. » « On ne pousse pas. » « Je marche sur le trottoir. »",
+        "Jeu : l'enfant marche le long de la rue. Feu rouge (vous levez la main) : il s'arrête. Feu vert : il repart. Devant chaque carte-lieu, il fait le bruit avec un geste sur la casserole (la pluie sur l'arbre, la porte de la boutique, les pas sur le trottoir).",
+        "Ensuite, pause mouvement (3 min) : la pluie (on tapote doucement sur ses cuisses), la tempête (on tape fort), le soleil (on s'étire, silence)."
+      ],
+      "expectedChildAction": "L'enfant nomme trois choses vues dehors, redit les mots de la maison et du quartier, dit une règle avant de jouer, respecte le feu rouge et choisit un geste-son pour chaque lieu.",
+      "dialogue": [
+        {
+          "parentFr": "Qu'est-ce que tu vois dehors, près de la maison ?",
+          "expectedChild": "« Un arbre, la rue, une voiture. » ou « tree ».",
+          "recastFr": "Un arbre, la rue et une voiture. Tu as vu trois choses !"
+        },
+        {
+          "parentFr": "Avant de jouer, quelle est la règle ?",
+          "expectedChild": "« On attend le vert. »",
+          "recastFr": "On attend le feu vert. Et on ne pousse personne."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-GSB-TSP-ENV-01" },
+        { "tagKind": "review", "competencyId": "TK-GS-LNG-VOC-01" },
+        { "tagKind": "review", "competencyId": "TK-GS-PHY-EQU-03" },
+        { "tagKind": "focus", "competencyId": "TK-GS-ART-INS-01" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "block",
+      "title": "Dessiner et compter les sons",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Posez la casserole devant l'enfant. « Regarde bien la casserole : sa forme, le manche, le bord. Dessine-la en la regardant. » Il regarde, dessine, regarde encore.",
+        "« Montre-moi un détail que tu as copié. » (le manche, le bord, un reflet). Écrivez sous le dessin ce qu'il dit.",
+        "Cartes-chiffres : l'enfant tire une carte, lit le chiffre en français et frappe autant de coups sur la casserole. Puis vous frappez des coups ; il compte et trouve la bonne carte.",
+        "Mélangez : « Montre-moi le 7. Frappe 7 coups. » Jusqu'à 10.",
+        "Juste après, rituel de fin (4 min) : petit concert pour quelqu'un de la maison. L'enfant montre trois sons, dit le geste de chacun et chante la comptine de la rue."
+      ],
+      "expectedChildAction": "L'enfant dessine la casserole en la regardant et montre un détail copié, lit des chiffres de 1 à 10, frappe le bon nombre de coups et trouve la carte qui correspond aux coups entendus.",
+      "dialogue": [
+        {
+          "parentFr": "Qu'est-ce que tu as copié sur ton dessin ?",
+          "expectedChild": "« Le manche ! »",
+          "recastFr": "Tu as dessiné le long manche, comme sur la vraie casserole."
+        },
+        {
+          "parentFr": "Quel chiffre ? Frappe autant de coups.",
+          "expectedChild": "« Huit ! » ou « eight », et il frappe.",
+          "recastFr": "Huit : le chiffre 8, et tu as frappé huit coups. Bravo !"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "observe", "competencyId": "TK-GS-ART-DES-01" },
+        { "tagKind": "observe", "competencyId": "TK-GS-MTH-QTY-10" },
+        { "tagKind": "focus", "competencyId": "TK-GS-ART-INS-01" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: frapper / frotter / gratter / tapoter = strike / rub / scratch / tap, doux / fort = soft / loud, le trottoir = pavement, le feu tricolore = traffic light. Number words are « huit », written 8: model the difference between the number and the digit."
+  },
+  "practice": "Pendant la semaine, cherchez un autre objet qui fait plusieurs sons (une boîte, un carton). À la fenêtre, nommez trois choses de la rue. Chantez la comptine de la rue et ajoutez sa carte dans la boîte à comptines.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-GS-PHY-EQU-03",
+      "minutes": 2,
+      "how": "Dans « La rue qui chante » : l'enfant dit une règle avant de jouer et respecte le feu rouge et le feu vert sans pousser."
+    },
+    {
+      "competencyId": "TK-GSB-TSP-ENV-01",
+      "minutes": 2,
+      "how": "Repère de départ au début de « La rue qui chante » : l'enfant nomme trois choses qu'il voit dehors, près de la maison."
+    },
+    {
+      "competencyId": "TK-GS-LNG-VOC-01",
+      "minutes": 2,
+      "how": "Dans « La rue qui chante » : l'enfant montre et redit la porte, la fenêtre, le toit, le voisin, la rue, la boutique."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-GS-ART-DES-01",
+      "watchFor": "L'enfant regarde-t-il la casserole plusieurs fois pendant qu'il dessine ? Son dessin est-il reconnaissable ? Montre-t-il un détail copié du modèle ?",
+      "evidenceScope": "home_preparatory"
+    },
+    {
+      "competencyId": "TK-GS-MTH-QTY-10",
+      "watchFor": "L'enfant lit-il les chiffres de 1 à 10 en français ? Frappe-t-il le bon nombre de coups et trouve-t-il la carte des coups entendus ? Notez à part le comptage en anglais.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Deux gestes au début (doigts, cuillère), puis un troisième ; on nomme deux choses dehors ; cartes de 1 à 5 ; dessin du manche et du bord seulement.",
+    "harder": "L'enfant trouve cinq sons et les classe du plus doux au plus fort ; il invente le bruitage complet de la comptine ; cartes jusqu'à 12 ; il dessine aussi la cuillère posée à côté."
+  },
+  "printerFreeVariant": "Aucune impression : les cartes-chiffres et les cartes-lieux sont écrites et dessinées à la main ; la casserole, l'éponge et la cuillère viennent de la cuisine.",
+  "safety": [
+    "Casserole froide, posée par terre ; volume moyen ; on ne frappe pas près des oreilles de quelqu'un (SR-SOUND).",
+    "À la fenêtre ou sur le pas de la porte, l'adulte tient la main ; on ne se penche pas ; on ne monte sur rien (SR-HEIGHT, SR-OUT).",
+    "Jeu de la rue à l'intérieur ; ruban bien collé ; on marche, on ne court pas (SR-MOVE).",
+    "Aucune adresse, aucun nom de rue ni photo du quartier n'est noté ou partagé (SR-PRIV).",
+    "Le français d'abord ; l'enfant peut répondre en anglais ou en mélangeant, et l'adulte redit en français sans corriger (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : coups de plus en plus forts sans écouter, bâillements, agitation, refus. Posez la cuillère, gardez seulement les doigts et l'éponge, puis passez au dessin calme. On laisse tomber d'abord le jeu des cartes-chiffres inversé, puis le feu rouge. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Une casserole remplace les percussions de l'école ; le dessin d'après modèle se fait à la maison, sans visite de musée : cette observation reste préparatoire (SR-COLL, SR-IND)."
+}

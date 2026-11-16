@@ -1,0 +1,225 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-PS-2026-10-23",
+  "academicYear": "2026-2027",
+  "level": "PS",
+  "date": "2026-10-23",
+  "contentOrigin": "canonical",
+  "title": "Oh ! Le livre est à l'envers !",
+  "goals": [
+    {
+      "fr": "Tenir un livre dans le bon sens, trouver la couverture et tourner les pages du début jusqu'à la fin.",
+      "enParentNote": "New today: handling a book. It is about holding and turning, not reading."
+    },
+    {
+      "fr": "Cacher Nounours dans, sur ou sous un livre, et reconnaître le bruit d'une page qu'on tourne."
+    }
+  ],
+  "childSentence": "Oh ! Il est à l'envers ! Voilà la couverture. Une page, encore une page… c'est la fin !",
+  "competencyLinks": {
+    "focus": ["TK-PS-TSP-EXS-04"],
+    "review": ["TK-PS-TSP-EXS-07", "TK-PS-LNG-PHE-01"],
+    "observe": [],
+    "readinessChecks": []
+  },
+  "entryCheck": "Point de départ : l'enfant regarde déjà un livre avec Lili ou un autre personnage (5 et 12 octobre). « Dans, sur, sous » (13 octobre) et les bruits cachés reviennent ; si c'est nouveau, ce n'est pas un retard.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-PS-TSP-EXS-04",
+      "indicators": [
+        "Retourne un livre tenu à l'envers pour le mettre dans le bon sens.",
+        "Montre la couverture, puis tourne les pages du début jusqu'à la fin.",
+        "Tourne les pages une par une (ou presque) sans abîmer le livre."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Un ou deux livres d'images de la maison (ou le petit livre fait main, voir la préparation)",
+      "qty": "1 ou 2",
+      "safety": "Livres en bon état ; pages cartonnées si possible ; on les respecte (pas d'eau, pas de nourriture)."
+    },
+    {
+      "item": "Deux feuilles de papier et un feutre, pour le petit livre fait main",
+      "qty": "2 + 1",
+      "safety": "Fait par l'adulte avant la séance ; sans agrafe, plié seulement (SR-SMALL)."
+    },
+    {
+      "item": "Nounours, un coussin, une boîte",
+      "qty": "1 + 1 + 1",
+      "safety": "Au sol ; grands objets (SR-SMALL, SR-HEIGHT)."
+    }
+  ],
+  "preparation": {
+    "minutes": 8,
+    "steps": [
+      "Lisez le guide une fois, avec l'histoire à voix haute.",
+      "Déroulé, à adapter : rituel d'ouverture 2 min → « La couverture, le début, la fin » 4 min → jeu libre 10 min → pause mouvement 5 min → « Nounours et le livre » 3 min → « Le coin lecture de Nounours » 12 min → boisson et repos 5 min → histoire 3 min → rituel de fin 1 min.",
+      "Petit livre fait main : pliez deux feuilles en deux, l'une dans l'autre (8 faces). Couverture : Lili et le titre « Lili ». Pages : Lili dort ; Lili se réveille ; Lili met son bonnet ; Lili fait un câlin à Nounours. Dernière page : « Fin ».",
+      "Mettez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour et comptine du mois", "kind": "ritual", "minutes": 2, "adultGuided": true },
+    { "name": "Jeu libre, au choix de l'enfant (après le livre)", "kind": "free_play", "minutes": 10, "adultGuided": false },
+    { "name": "Pause mouvement : la tête en bas… la tête en haut ! (penché en avant, debout)", "kind": "movement", "minutes": 5, "adultGuided": false },
+    { "name": "Pause boisson et repos, mains sèches (avant l'histoire)", "kind": "rest", "minutes": 5, "adultGuided": false },
+    { "name": "Rituel de fin : c'est fini", "kind": "ritual", "minutes": 1, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "micro_block",
+      "title": "La couverture, le début, la fin",
+      "minutes": 4,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (2 min) : « Bonjour ! On commence. » Comptine du mois (texte original Teka) : « Chaussette au pied, bonnet sur la tête, / manche au bras, et hop, c'est la fête ! / Je m'habille, un, deux, trois, / Nounours aussi, comme moi ! »",
+        "Prenez le livre à l'envers, l'air sérieux : « On lit ? » Attendez que l'enfant réagisse. « Oh ! Il est à l'envers ! Tu le mets dans le bon sens ? » Il retourne le livre.",
+        "« Voici la couverture : c'est le début du livre. » L'enfant tourne les pages une par une, du début jusqu'à la fin : « Une page… encore une page… c'est la fin ! » Montrez-lui comment prendre le coin de la page avec deux doigts ; ne prenez pas sa main.",
+        "Refaites une fois avec le petit livre fait main. Ensuite, jeu libre (10 min) puis pause mouvement (5 min)."
+      ],
+      "expectedChildAction": "L'enfant remet le livre dans le bon sens, montre la couverture, puis tourne les pages du début jusqu'à la fin.",
+      "dialogue": [
+        {
+          "parentFr": "On lit ? (le livre à l'envers)",
+          "expectedChild": "Il rit, retourne le livre, ou dit « non ! » ou « upside down ».",
+          "recastFr": "Il était à l'envers ! Maintenant, il est dans le bon sens."
+        },
+        {
+          "parentFr": "Où est la couverture ?",
+          "expectedChild": "Il montre la couverture, ou ferme le livre.",
+          "recastFr": "La couverture ! C'est le début du livre."
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-TSP-EXS-04" }]
+    },
+    {
+      "index": 2,
+      "kind": "micro_block",
+      "title": "Nounours et le livre",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement : « Écoute, les yeux fermés. Je tourne une page… ou je ferme le livre ? » Faites l'un ou l'autre : « frrr » (une page) ou « clap » (le livre se ferme). L'enfant dit ou montre ce qu'il a entendu.",
+        "Puis Nounours joue avec le livre : « Mets Nounours sur le livre. » « Cache Nounours sous le livre. » « Mets le livre dans la boîte. » L'enfant place Nounours ou le livre.",
+        "Si besoin, montrez avec le doigt, puis redites le mot sans geste."
+      ],
+      "expectedChildAction": "L'enfant reconnaît à l'oreille une page qui tourne ou un livre qui se ferme, puis place Nounours sur ou sous le livre et le livre dans la boîte.",
+      "dialogue": [
+        {
+          "parentFr": "Frrr… Qu'est-ce que tu entends ?",
+          "expectedChild": "Il fait le geste de tourner une page, ou dit « page ».",
+          "recastFr": "Une page qui tourne ! Frrr."
+        },
+        {
+          "parentFr": "Cache Nounours sous le livre.",
+          "expectedChild": "Il met Nounours sous le livre, ou dessus.",
+          "recastFr": "Sous le livre ! On voit juste ses pieds. (Ou : Il est sur le livre. Sous, c'est en dessous.)"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-PS-LNG-PHE-01" },
+        { "tagKind": "review", "competencyId": "TK-PS-TSP-EXS-07" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "play",
+      "title": "Le coin lecture de Nounours",
+      "minutes": 12,
+      "optional": false,
+      "adultGuided": false,
+      "steps": [
+        "Juste après, installez un petit coin avec le coussin, les livres, le petit livre fait main et Nounours. Laissez l'enfant jouer librement : « lire » à Nounours, tourner les pages, cacher Nounours… C'est lui qui décide.",
+        "Restez à côté, sans consigne et sans série de questions. De temps en temps seulement, nommez ce qu'il fait : « Tu montres la couverture à Nounours. » « Tu tournes les pages. »",
+        "S'il tient le livre à l'envers, ne corrigez pas : il joue peut-être à la blague. S'il vous demande de lire, lisez une page.",
+        "Ensuite, rangez les livres et passez à la pause boisson et repos (5 min)."
+      ],
+      "expectedChildAction": "L'enfant manipule les livres à sa façon, « lit » à Nounours et tourne les pages.",
+      "dialogue": [
+        {
+          "parentFr": "(S'il « lit » à Nounours) Tu lis une histoire à Nounours !",
+          "expectedChild": "Il continue, ou dit quelques mots.",
+          "recastFr": "Nounours écoute. Tu tournes la page ?"
+        },
+        {
+          "parentFr": "(S'il vous tend le livre) Tu veux que je lise ?",
+          "expectedChild": "Il fait oui, ou s'assoit près de vous.",
+          "recastFr": "Je lis cette page. Et après, c'est toi qui tournes."
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-TSP-EXS-04" }]
+    },
+    {
+      "index": 4,
+      "kind": "story",
+      "title": "Histoire : le livre de Lili",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause boisson et repos, asseyez-vous côte à côte avec le petit livre fait main. L'enfant tient le livre et tourne les pages ; vous racontez (histoire originale Teka).",
+        "Couverture : « Voici le livre de Lili. » Page 1 : « Lili dort. » Page 2 : « Lili se réveille. » Page 3 : « Lili met son bonnet. » Page 4 : « Lili fait un câlin à Nounours. » Dernière page : « Fin. Le livre est fini ! »",
+        "Racontez une deuxième fois en commençant le livre à l'envers : l'enfant le retourne, montre la couverture, tourne chaque page quand vous dites « On tourne la page ».",
+        "Rituel de fin (1 min) : « C'est fini. Bravo ! Le livre est… dans le bon sens ! » Au revoir Nounours."
+      ],
+      "expectedChildAction": "L'enfant tient le petit livre dans le bon sens, montre la couverture et tourne chaque page au bon moment jusqu'à la fin.",
+      "dialogue": [
+        {
+          "parentFr": "On tourne la page ?",
+          "expectedChild": "Il tourne une page, ou deux.",
+          "recastFr": "Voilà la page suivante : Lili se réveille !"
+        },
+        {
+          "parentFr": "Et maintenant ?",
+          "expectedChild": "Il ferme le livre, ou dit « fini ».",
+          "recastFr": "C'est la fin du livre !"
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-TSP-EXS-04" }]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: à l'envers = upside down, dans le bon sens = the right way up, la couverture = the cover, la page = the page, le début / la fin = beginning / end, tourner la page = turn the page. This is book handling, not reading. Show how to take the corner of a page; never steer the hand. A folded paper mini-book works if you have no picture book."
+  },
+  "practice": "Pendant la semaine, laissez l'enfant tenir le livre et tourner les pages à la lecture du soir ; une fois, présentez le livre à l'envers et laissez-le le remettre dans le bon sens.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-PS-TSP-EXS-07",
+      "minutes": 2,
+      "how": "Dans « Nounours et le livre » : l'enfant met Nounours sur le livre, le cache sous le livre et met le livre dans la boîte, sur demande, comme le 13 octobre."
+    },
+    {
+      "competencyId": "TK-PS-LNG-PHE-01",
+      "minutes": 1,
+      "how": "Dans « Nounours et le livre » : les yeux fermés, l'enfant reconnaît à l'oreille une page qui tourne (« frrr ») ou un livre qui se ferme (« clap »)."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-PS-TSP-EXS-04",
+      "watchFor": "Avec le livre : le remet-il dans le bon sens quand il est à l'envers ? Montre-t-il la couverture ? Tourne-t-il les pages du début jusqu'à la fin, une par une ou presque ? L'habileté des doigts varie : on observe le sens, pas la lecture.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Un livre à pages cartonnées ; l'adulte tient le livre et l'enfant tourne seulement ; deux places pour Nounours (sur, sous).",
+    "harder": "L'enfant montre la première et la dernière page ; il « lit » le petit livre à Nounours en racontant les images ; il dit lui-même « à l'envers » ou « la fin »."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : un livre de la maison, ou un petit livre fait de deux feuilles pliées et dessiné à la main, suffit.",
+  "safety": [
+    "On manipule les livres assis ; pas d'eau ni de nourriture près des livres.",
+    "Petit livre fait main sans agrafe, seulement plié (SR-SMALL).",
+    "Nounours est caché au sol ; rien en hauteur (SR-HEIGHT).",
+    "Pause mouvement : se pencher doucement en avant, sans faire le poirier ni la roue (SR-MOVE).",
+    "Le français d'abord ; un geste ou un mot anglais sont accueillis (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, yeux frottés, refus répétés, pages arrachées, pleurs. Fermez le livre doucement, chantez la comptine du mois, puis terminez par le rituel de fin. On laisse tomber d'abord le jeu des bruits ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant ; un livre en papier est préféré à une tablette.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Orienter un livre, c'est le manipuler, pas lire. Tourner les pages une par une dépend de l'habileté des doigts (SR-IND)."
+}

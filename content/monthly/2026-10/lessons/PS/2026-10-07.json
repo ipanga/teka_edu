@@ -1,0 +1,233 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-PS-2026-10-07",
+  "academicYear": "2026-2027",
+  "level": "PS",
+  "date": "2026-10-07",
+  "contentOrigin": "canonical",
+  "title": "La très longue écharpe de Nounours",
+  "goals": [
+    {
+      "fr": "Dessiner de grands traits avec tout le bras, sur une grande feuille au mur, pour faire l'écharpe de Nounours.",
+      "enParentNote": "No new objective today: two observation points (big drawing gestures, joining the month's comptine)."
+    },
+    {
+      "fr": "Reconnaître le signal du début et de la fin : « On commence ! » et « C'est fini ».",
+      "enParentNote": "The same start and end signals as in September; your child may give the signal."
+    }
+  ],
+  "childSentence": "On commence ! Un grand trait, encore un grand trait… L'écharpe est très longue ! C'est fini.",
+  "competencyLinks": {
+    "focus": [],
+    "review": ["TK-PS-TSP-DUR-02"],
+    "observe": ["TK-PS-ART-DES-01", "TK-PS-LNG-DIS-04"],
+    "readinessChecks": []
+  },
+  "entryCheck": "Pas de nouvel objectif aujourd'hui : on reprend le grand dessin au mur (7 septembre), le signal « On commence… c'est fini » (25 septembre) et la comptine du mois (5 octobre). Si c'est nouveau pour l'enfant, ce n'est pas un retard.",
+  "successIndicators": [],
+  "materials": [
+    {
+      "item": "Une grande feuille (papier kraft, papier d'emballage ou un carton ouvert à plat), fixée au mur ou sur une porte",
+      "qty": "1 (environ 1 m)",
+      "safety": "Fixée par l'adulte avec du ruban adhésif, à hauteur de l'enfant debout ; jamais de chaise ni d'escabeau (SR-HEIGHT)."
+    },
+    {
+      "item": "Gros crayons de cire, craies ou gros feutres lavables, de plusieurs couleurs",
+      "qty": "3 ou 4",
+      "safety": "Lavables, non toxiques ; bouchons gardés par l'adulte (SR-ART, SR-SMALL)."
+    },
+    {
+      "item": "Une vraie écharpe ou un long tissu",
+      "qty": "1",
+      "safety": "Jamais nouée autour du cou de l'enfant ; on la pose sur Nounours ou par terre."
+    },
+    {
+      "item": "Nounours",
+      "qty": "1",
+      "safety": "Peluche sans petite pièce (SR-SMALL)."
+    },
+    {
+      "item": "Un vieux drap ou des journaux sous la feuille",
+      "qty": "1",
+      "safety": "Pour protéger le sol ; on se lave les mains après (SR-ART)."
+    }
+  ],
+  "preparation": {
+    "minutes": 7,
+    "steps": [
+      "Lisez le guide une fois, avec la comptine, la chanson du rangement et l'histoire à voix haute.",
+      "Déroulé, à adapter : rituel d'ouverture 2 min → « On commence… c'est fini ! » 4 min → jeu libre 10 min → pause mouvement 5 min → « Les grands traits de l'écharpe » 3 min → « Le grand dessin, à ta façon » 12 min → boisson et repos 5 min → histoire 3 min → rituel de fin 1 min.",
+      "Fixez la grande feuille au mur ou sur une porte, à hauteur de l'enfant. Posez le drap au sol dessous, et les crayons dans une boîte à côté.",
+      "Mettez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour et comptine du mois", "kind": "ritual", "minutes": 2, "adultGuided": true },
+    { "name": "Jeu libre, au choix de l'enfant (après le jeu du signal)", "kind": "free_play", "minutes": 10, "adultGuided": false },
+    { "name": "Pause mouvement : la danse des grands bras (moulins, vagues)", "kind": "movement", "minutes": 5, "adultGuided": false },
+    { "name": "Pause boisson et repos, mains lavées (avant l'histoire)", "kind": "rest", "minutes": 5, "adultGuided": false },
+    { "name": "Rituel de fin : c'est fini", "kind": "ritual", "minutes": 1, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "micro_block",
+      "title": "On commence… c'est fini !",
+      "minutes": 4,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (2 min) : tapez deux fois des mains : « Bonjour ! On commence ! »",
+        "Le jeu du signal : « Quand je tape deux fois des mains, on commence à chanter. Quand je dis “C'est fini”, on s'arrête. » Chantez la comptine du mois (texte original Teka) avec les gestes : « Chaussette au pied, bonnet sur la tête, / manche au bras, et hop, c'est la fête ! / Je m'habille, un, deux, trois, / Nounours aussi, comme moi ! »",
+        "Deuxième fois : arrêtez-vous avant le dernier mot de chaque ligne (« tête », « fête », « trois », « moi ») ; l'enfant le dit ou fait le geste. On chante ensemble ; pas de récitation seul.",
+        "Troisième fois : c'est l'enfant qui tape deux fois des mains pour commencer et qui dit « C'est fini ». Ensuite, jeu libre (10 min) puis pause mouvement (5 min)."
+      ],
+      "expectedChildAction": "L'enfant commence au signal, fait les gestes de la comptine, dit quelques fins de lignes avec l'adulte, et s'arrête au mot « C'est fini ».",
+      "dialogue": [
+        {
+          "parentFr": "Chaussette au pied, bonnet sur la… ?",
+          "expectedChild": "Il dit « tête » ou touche sa tête.",
+          "recastFr": "… tête ! Bonnet sur la tête."
+        },
+        {
+          "parentFr": "C'est à toi de donner le signal !",
+          "expectedChild": "Il tape deux fois des mains, ou dit « on commence ».",
+          "recastFr": "On commence ! Et à la fin, tu dis ?"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-PS-TSP-DUR-02" },
+        { "tagKind": "observe", "competencyId": "TK-PS-LNG-DIS-04" }
+      ]
+    },
+    {
+      "index": 2,
+      "kind": "micro_block",
+      "title": "Les grands traits de l'écharpe",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement, devant la grande feuille. Posez la vraie écharpe sur Nounours : « Nounours a froid au cou. On lui dessine une écharpe très, très longue ! »",
+        "Montrez une fois sur votre côté de la feuille, avec tout le bras : un grand trait d'un bout à l'autre. « Un grand trait… très long ! » Puis l'enfant fait ses traits de son côté, avec le crayon qu'il choisit.",
+        "Proposez un deuxième outil (la craie ou le feutre) : « Avec la craie, c'est comment ? » Ne guidez jamais sa main. Tous les traits sont bons : on ne juge pas le dessin."
+      ],
+      "expectedChildAction": "L'enfant dessine de grands traits avec tout le bras sur la feuille au mur, avec au moins un ou deux outils différents.",
+      "dialogue": [
+        {
+          "parentFr": "Tu prends quel crayon ? Le rouge ou le bleu ?",
+          "expectedChild": "Il prend un crayon, ou dit une couleur, en français ou en anglais.",
+          "recastFr": "Le rouge ! Un grand trait rouge pour l'écharpe."
+        },
+        {
+          "parentFr": "Oh, un grand trait ! Encore ?",
+          "expectedChild": "Il refait un trait, ou fait des ronds.",
+          "recastFr": "Encore un grand trait ! (Ou : Des ronds, tout ronds, sur l'écharpe !)"
+        }
+      ],
+      "competencies": [{ "tagKind": "observe", "competencyId": "TK-PS-ART-DES-01" }]
+    },
+    {
+      "index": 3,
+      "kind": "play",
+      "title": "Le grand dessin, à ta façon",
+      "minutes": 12,
+      "optional": false,
+      "adultGuided": false,
+      "steps": [
+        "Juste après, laissez l'enfant dessiner librement sur toute la feuille, avec tous les crayons : continuer l'écharpe, faire des ronds, des points, autre chose. C'est lui qui décide.",
+        "Restez à côté, sans consigne et sans série de questions. De temps en temps seulement, nommez ce que vous voyez : « Un grand trait bleu. » « Tu changes de crayon. »",
+        "S'il demande de l'aide, dessinez à côté de lui, de votre côté, jamais à sa place. Une minute avant la fin, chantez une seule fois la chanson du rangement (texte original Teka) : « Encore un peu, encore un peu, / et puis on range, tous les deux ; / les jouets dorment dans le panier, / c'est fini, on a joué ! »",
+        "Ensuite, rangez les crayons, lavez-vous les mains et passez à la pause boisson et repos (5 min)."
+      ],
+      "expectedChildAction": "L'enfant dessine à sa façon sur la grande feuille, change d'outil quand il veut, puis range au signal de la chanson.",
+      "dialogue": [
+        {
+          "parentFr": "(S'il fait un très grand geste) Waouh, d'en haut jusqu'en bas !",
+          "expectedChild": "Il recommence, ou rit.",
+          "recastFr": "Un trait d'en haut jusqu'en bas, avec tout ton bras !"
+        },
+        {
+          "parentFr": "(Après la chanson) C'est fini ?",
+          "expectedChild": "Il dit « fini » ou pose le crayon.",
+          "recastFr": "C'est fini : on range les crayons."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "observe", "competencyId": "TK-PS-ART-DES-01" },
+        { "tagKind": "review", "competencyId": "TK-PS-TSP-DUR-02" }
+      ]
+    },
+    {
+      "index": 4,
+      "kind": "story",
+      "title": "Histoire : la très longue écharpe",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause boisson et repos, asseyez-vous avec l'enfant et Nounours devant le dessin. Racontez lentement (histoire originale Teka) en montrant le dessin.",
+        "« Nounours a froid au cou. Il dit : “Je voudrais une écharpe !” Il prend un crayon et fait un trait… un grand trait… un très, très long trait ! L'écharpe fait le tour de Nounours, une fois, deux fois, trois fois. Lili la tortue arrive : “Elle est si longue que je peux me mettre dedans !” Et tous les deux ont bien chaud. »",
+        "Racontez une deuxième fois : l'enfant montre l'écharpe sur le dessin et fait un grand geste du bras avec vous.",
+        "Rituel de fin (1 min) : « C'est fini. Bravo ! » L'enfant peut dire « C'est fini » lui-même. Au revoir Nounours."
+      ],
+      "expectedChildAction": "L'enfant écoute, montre l'écharpe sur son dessin, refait le grand geste et donne peut-être le signal de fin.",
+      "dialogue": [
+        {
+          "parentFr": "Elle est comment, l'écharpe de Nounours ?",
+          "expectedChild": "Il écarte les bras, ou dit « grande » ou « long ».",
+          "recastFr": "Très, très longue ! Elle fait trois fois le tour de Nounours."
+        },
+        {
+          "parentFr": "Et maintenant, qui dit le signal de la fin ?",
+          "expectedChild": "Il dit « C'est fini » ou tape des mains.",
+          "recastFr": "C'est fini ! Bravo."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "observe", "competencyId": "TK-PS-ART-DES-01" },
+        { "tagKind": "review", "competencyId": "TK-PS-TSP-DUR-02" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: no new objective today. un grand trait = a big line, l'écharpe = the scarf, le crayon / la craie = crayon / chalk, On commence = we start, C'est fini = it's finished. Big arm movements matter more than the result: never judge or guide the hand. Pause before the last word of a line so your child can join in; group singing, never solo recitation."
+  },
+  "practice": "Pendant la semaine, gardez le même signal (deux claps pour commencer, « C'est fini » pour terminer) pour le bain ou le rangement ; chantez la comptine du mois en vous arrêtant avant le dernier mot de chaque ligne.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-PS-TSP-DUR-02",
+      "minutes": 2,
+      "how": "Dans « On commence… c'est fini ! » : l'enfant commence à chanter au signal (deux claps), s'arrête au mot « C'est fini », puis donne lui-même le signal, comme le 25 septembre."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-PS-ART-DES-01",
+      "watchFor": "Devant la grande feuille : dessine-t-il avec de grands gestes du bras (pas seulement du poignet) ? Essaie-t-il au moins deux outils (crayon, craie, feutre) ? On ne juge ni la forme ni la propreté du dessin.",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-PS-LNG-DIS-04",
+      "watchFor": "Dans le jeu du signal : fait-il les gestes de la comptine ? Dit-il le dernier mot de quelques lignes avec vous (« tête », « moi ») ? Notez à part s'il chante, chuchote ou fait seulement les gestes ; chanter seul n'est pas attendu.",
+      "evidenceScope": "home_preparatory"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Un seul outil, la feuille posée au sol si le mur est difficile ; dans la comptine, seulement les gestes, et vous dites tous les mots.",
+    "harder": "Trois outils comparés (« Le feutre glisse, la craie gratte ») ; l'enfant dit deux ou trois fins de lignes ; il donne les deux signaux tout seul."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : un grand papier ou un carton ouvert, des crayons ou des craies, et une écharpe suffisent.",
+  "safety": [
+    "La feuille est fixée à hauteur de l'enfant debout ; on ne monte jamais sur une chaise ni sur un escabeau (SR-HEIGHT).",
+    "Crayons et feutres lavables et non toxiques ; les bouchons restent chez l'adulte ; on se lave les mains après (SR-ART, SR-SMALL).",
+    "L'écharpe n'est jamais nouée autour du cou de l'enfant.",
+    "Danse des bras sur un sol dégagé, l'adulte présent (SR-MOVE).",
+    "Le français d'abord ; un geste ou un mot anglais sont accueillis (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, yeux frottés, refus répétés, crayons lancés, pleurs. Chantez la chanson du rangement, puis terminez par le rituel de fin. On laisse tomber d'abord le deuxième outil ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Pas de nouvel objectif aujourd'hui ; rien n'est validé automatiquement. À l'école, on dit les comptines en groupe ; ici, l'adulte et la famille forment le groupe (SR-COLL). Le dessin n'est pas jugé (SR-IND)."
+}

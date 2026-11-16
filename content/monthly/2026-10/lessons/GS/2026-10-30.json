@@ -1,0 +1,254 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-GS-2026-10-30",
+  "academicYear": "2026-2027",
+  "level": "GS",
+  "date": "2026-10-30",
+  "contentOrigin": "canonical",
+  "title": "La boutique de Pilou et le quartier de fin de mois",
+  "goals": [
+    {
+      "fr": "Constituer une collection d'un nombre donné jusqu'à dix (en un seul voyage, ou en réunissant deux petits groupes) et dire le nombre d'après ou d'avant quand on ajoute ou enlève un.",
+      "enParentNote": "« Va chercher juste ce qu'il faut » asks your child to hold the number in memory. A second trip is an acceptable easier variant."
+    },
+    {
+      "fr": "Réutiliser les mots du mois (la maison, le quartier, le corps, les vêtements, la santé) dans un jeu-devinette, relire le carnet du poussin et construire le quartier en blocs.",
+      "enParentNote": "End-of-month word check as a game, not a test. « Understands » and « says » are noted separately."
+    }
+  ],
+  "childSentence": "Le client veut neuf chaussettes : je vais chercher juste ce qu'il faut, en un seul voyage. Un, deux… neuf !",
+  "competencyLinks": {
+    "focus": ["TK-GS-MTH-QTY-05", "TK-GS-MTH-QTY-02", "TK-GS-LNG-VOC-01"],
+    "review": ["TK-GS-LNG-ORE-03", "TK-GSB-MTH-QTY-06"],
+    "observe": ["TK-GS-TSP-EXS-01"],
+    "readinessChecks": [
+      {
+        "competencyId": "TK-GSB-MTH-QTY-06",
+        "ifNotYetSeen": "Si l'enfant ne compare pas encore quatre et six en comptant chaque groupe, comptez les deux avec lui et alignez-les côte à côte. En novembre, la comparaison des nombres écrits commencera par cette étape, et elle n'est pas notée comme réussie ce jour-là."
+      }
+    ]
+  },
+  "entryCheck": "Hier, l'enfant a donné cinq cadeaux sur demande. S'il n'y arrivait pas encore, les commandes de la boutique s'arrêtent à six aujourd'hui, avec deux voyages permis, et on ne note pas encore la collection jusqu'à dix comme réussie.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-GS-MTH-QTY-05",
+      "indicators": [
+        "Va chercher exactement neuf objets en un seul voyage, sur une commande dite.",
+        "Fait dix en réunissant deux petits groupes (six et quatre, cinq et cinq).",
+        "Fait une collection d'après une carte-nombre ou les doigts montrés."
+      ]
+    },
+    {
+      "competencyId": "TK-GS-MTH-QTY-02",
+      "indicators": [
+        "Dit le nombre d'après quand le client en veut « un de plus », jusqu'à dix.",
+        "Dit le nombre d'avant quand le client en rend « un de moins ».",
+        "Explique : « neuf, c'est huit et encore un »."
+      ]
+    },
+    {
+      "competencyId": "TK-GS-LNG-VOC-01",
+      "indicators": [
+        "Utilise la plupart des mots du mois dans le jeu-devinette (la cuisine, le marché, le genou, le bonnet…).",
+        "Explique un mot de sentiment avec un personnage (Pilou était triste quand…).",
+        "Réutilise des mots de septembre ou d'octobre en racontant."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Le « stock » de la boutique : chaussettes, gants de toilette, cuillères, pinces à linge, placés dans une autre pièce",
+      "qty": "10 de chaque",
+      "safety": "Pinces rangées hors de portée d'un enfant plus jeune (SR-SMALL) ; rien de cassable."
+    },
+    {
+      "item": "Cartes-nombres de 4 à 10 et deux sacs ou deux paniers",
+      "qty": "7 + 2",
+      "safety": "Rien à signaler."
+    },
+    {
+      "item": "Douze cartes-devinettes (liste dans la préparation) : mots de la maison, du quartier, du corps, des vêtements",
+      "qty": "12",
+      "safety": "Rien à signaler."
+    },
+    {
+      "item": "Le carnet du poussin (21 octobre)",
+      "qty": "1",
+      "safety": "Rien à signaler."
+    },
+    {
+      "item": "Blocs, boîtes vides et les boîtes-lieux du 9 octobre",
+      "qty": "15 environ",
+      "safety": "Objets légers ; construction plus basse que la poitrine de l'enfant (SR-HEIGHT)."
+    },
+    {
+      "item": "Pilou le hérisson (le client) et Mina la souris",
+      "qty": "2",
+      "safety": "Sans petite décoration collée."
+    }
+  ],
+  "preparation": {
+    "minutes": 9,
+    "steps": [
+      "Lisez le guide une fois.",
+      "Déroulé : rituel 3 min → « La boutique de Pilou » 10 min → pause mouvement 3 min → « Les devinettes du mois » 9 min → eau 3 min → « Le quartier de fin de mois » 9 min → fête et rituel de fin 4 min.",
+      "Installez le stock dans une autre pièce (ou à l'autre bout de la pièce). Cartes-devinettes, dessinées simplement : cuisine, toit, voisin, marché, centre de santé, genou, coude, bonnet, chemise, médecin, triste, fier.",
+      "Sortez le carnet du poussin et les boîtes-lieux. Rangez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : la date et une comptine tirée de la boîte", "kind": "ritual", "minutes": 3, "adultGuided": true },
+    { "name": "Pause mouvement : la ronde des mots du corps", "kind": "movement", "minutes": 3, "adultGuided": false },
+    { "name": "Eau et pause", "kind": "transition", "minutes": 3, "adultGuided": false },
+    { "name": "Fête de fin de mois et rituel de fin", "kind": "ritual", "minutes": 4, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "block",
+      "title": "La boutique de Pilou",
+      "minutes": 10,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (3 min) : « Bonjour ! Aujourd'hui, nous sommes… » (l'enfant dit la date avec le calendrier). Il tire une carte de la boîte à comptines et vous la chantez ensemble.",
+        "Repère de départ : deux paniers, quatre chaussettes dans l'un, six dans l'autre. « Où il y en a le plus ? Compte pour vérifier. » L'enfant compte chaque panier et dit : « Il y a six, c'est plus que quatre. » (Pas encore vu : voir le repère.)",
+        "Pilou est le client : « Bonjour ! Je voudrais neuf chaussettes. » « Va chercher juste ce qu'il faut, en un seul voyage. » L'enfant va au stock et revient ; on compte ensemble. Si ce n'est pas juste : « Il en manque ? Il y en a trop ? »",
+        "Autres commandes : avec une carte-nombre (« 7 cuillères »), avec les doigts montrés (huit doigts), à voix haute. Puis : « Je voudrais dix gants, mais j'ai deux sacs : mets-en six dans l'un. Combien dans l'autre ? »",
+        "Un de plus, un de moins : « Finalement, j'en veux un de plus ! » « Il y en avait sept, un de plus… huit ! » « J'en rends un. » « Sept ! » Continuez jusqu'à dix.",
+        "Ensuite, pause mouvement (3 min) : la ronde des mots du corps. Vous dites un mot (genou, coude, épaule) ; l'enfant le touche en tournant."
+      ],
+      "expectedChildAction": "L'enfant compare quatre et six en comptant, rapporte exactement le nombre demandé en un voyage, fait dix avec deux sacs, et dit le nombre d'après ou d'avant quand le client change sa commande.",
+      "dialogue": [
+        {
+          "parentFr": "Je voudrais neuf chaussettes. Va chercher juste ce qu'il faut.",
+          "expectedChild": "Il revient avec huit, neuf ou dix, ou dit « nine ».",
+          "recastFr": "On compte : un, deux… neuf. Juste ce qu'il faut ! (S'il en manque : « Il en manque une : neuf, c'est huit et encore un. »)"
+        },
+        {
+          "parentFr": "J'en veux un de plus. Combien maintenant ?",
+          "expectedChild": "« Dix ! »",
+          "recastFr": "Neuf, un de plus : dix. Le nombre d'après !"
+        },
+        {
+          "parentFr": "Six dans ce sac. Combien dans l'autre pour faire dix ?",
+          "expectedChild": "Il compte sur ses doigts : « Quatre ! »",
+          "recastFr": "Six et quatre, ça fait dix. Tu as réuni deux petits groupes."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-GSB-MTH-QTY-06" },
+        { "tagKind": "focus", "competencyId": "TK-GS-MTH-QTY-05" },
+        { "tagKind": "focus", "competencyId": "TK-GS-MTH-QTY-02" }
+      ]
+    },
+    {
+      "index": 2,
+      "kind": "block",
+      "title": "Les devinettes du mois",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Retournez les cartes-devinettes. Vous en prenez une et faites deviner : « C'est une pièce de la maison où on prépare les repas. » (la cuisine) « C'est une articulation au milieu de la jambe. » (le genou)",
+        "Puis l'enfant prend une carte et la fait deviner : il décrit ou mime. Accueillez un mot anglais, puis redites le mot français.",
+        "Les cartes « triste » et « fier » : « Quand est-ce que Pilou ou Mina étaient tristes ou fiers ce mois-ci ? » (Mina qui déménage, Pilou et son bonnet, Mina qui range seule). L'enfant explique avec un personnage.",
+        "Relisez le carnet du poussin (21 octobre) : l'enfant suit avec le doigt de gauche à droite ; oubliez exprès un mot ; il le retrouve.",
+        "Ensuite, eau et pause (3 min)."
+      ],
+      "expectedChildAction": "L'enfant devine et fait deviner les mots du mois, explique un mot de sentiment avec un personnage, et suit le carnet du poussin du doigt en repérant un mot oublié.",
+      "dialogue": [
+        {
+          "parentFr": "C'est un vêtement qu'on met sur la tête quand il fait froid.",
+          "expectedChild": "« Le bonnet ! » ou « hat ».",
+          "recastFr": "Le bonnet ! Comme le bonnet de Pilou."
+        },
+        {
+          "parentFr": "Quand est-ce que Mina était fière ?",
+          "expectedChild": "« Quand elle a rangé toute seule. »",
+          "recastFr": "Elle était fière quand elle a rangé sa chambre toute seule, dans sa nouvelle maison."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-GS-LNG-VOC-01" },
+        { "tagKind": "review", "competencyId": "TK-GS-LNG-ORE-03" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "block",
+      "title": "Le quartier de fin de mois",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "« Pour finir le mois, on construit le quartier de Pilou et Mina avec la boutique. Dis-moi d'abord ton plan. » L'enfant annonce : où sont la boutique, le marché, le centre de santé, les maisons.",
+        "Il construit avec les blocs et les boîtes-lieux. Proposez les mots : superposer, décaler, alterner, à côté de, entre, au milieu, en face de.",
+        "Quand le quartier est fini, il le fait visiter à Pilou : « Ici, c'est la boutique : on achète des chaussettes. En face, le centre de santé : on se soigne. »",
+        "« Comment tu as construit la tour de la boutique ? » L'enfant explique avec les mots d'espace.",
+        "Juste après, fête et rituel de fin (4 min) : l'enfant fait visiter son quartier à quelqu'un de la maison et chante la comptine qu'il préfère du mois. « Bravo pour ce mois d'octobre ! »"
+      ],
+      "expectedChildAction": "L'enfant annonce son plan, construit un quartier en trois dimensions, le fait visiter en nommant les lieux et leur usage, et explique sa construction avec des mots d'espace.",
+      "dialogue": [
+        {
+          "parentFr": "Avant de construire : quel est ton plan ?",
+          "expectedChild": "« La boutique au milieu, et les maisons autour. »",
+          "recastFr": "La boutique au milieu, et les maisons tout autour. Vas-y, je regarde !"
+        },
+        {
+          "parentFr": "Comment tu as construit la tour de la boutique ?",
+          "expectedChild": "« J'ai mis les boîtes l'une sur l'autre. »",
+          "recastFr": "Tu as superposé les boîtes, et tu as décalé la dernière pour faire un toit."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "observe", "competencyId": "TK-GS-TSP-EXS-01" },
+        { "tagKind": "focus", "competencyId": "TK-GS-LNG-VOC-01" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: « Va chercher juste ce qu'il faut » = fetch just what is needed, un de plus / un de moins = one more / one less, réunir = put together, superposer / décaler / en face de = stack / shift / opposite. Word games check understanding without testing: note « understands » and « says » separately."
+  },
+  "practice": "Les jours suivants, jouez à la boutique avec des commandes jusqu'à dix. Rejouez aux devinettes avec les mots du mois. Gardez la boîte à comptines : on continuera en novembre.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-GS-LNG-ORE-03",
+      "minutes": 2,
+      "how": "Dans « Les devinettes du mois » : l'adulte relit le carnet du poussin ; l'enfant suit du doigt et retrouve le mot oublié exprès."
+    },
+    {
+      "competencyId": "TK-GSB-MTH-QTY-06",
+      "minutes": 2,
+      "how": "Repère de départ au début de « La boutique de Pilou » : l'enfant compare quatre et six chaussettes en comptant chaque panier et dit lequel en a le plus."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-GS-TSP-EXS-01",
+      "watchFor": "L'enfant annonce-t-il un plan avant de construire ? Réalise-t-il un quartier en trois dimensions qui suit son plan ? L'explique-t-il avec des mots d'espace (superposer, décaler, entre, en face de) ?",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-GS-MTH-QTY-05",
+      "watchFor": "L'enfant rapporte-t-il exactement le nombre demandé (jusqu'à dix) en un seul voyage ? Fait-il dix en réunissant deux groupes ? Notez si un deuxième voyage a été nécessaire et la langue du comptage.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Commandes jusqu'à six, deux voyages permis ; « un de plus » seulement ; six cartes-devinettes que l'adulte fait deviner ; quartier de trois bâtiments.",
+    "harder": "Commandes jusqu'à douze ; deux sacs pour faire neuf ou douze ; l'enfant invente ses propres devinettes ; il dessine le plan du quartier avant de construire."
+  },
+  "printerFreeVariant": "Aucune impression : le stock vient du linge et de la cuisine, les cartes sont dessinées à la main, le carnet du poussin et les boîtes-lieux ont été faits plus tôt dans le mois.",
+  "safety": [
+    "L'enfant marche, ne court pas, entre la boutique et le stock ; sol dégagé, rien à enjamber (SR-MOVE).",
+    "Pinces et petits objets rangés hors de portée d'un enfant plus jeune (SR-SMALL).",
+    "Constructions basses et légères ; on ne monte sur rien pour construire plus haut (SR-HEIGHT).",
+    "Le français d'abord ; l'enfant peut répondre en anglais ou en mélangeant, et l'adulte redit en français sans corriger (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : allers-retours au hasard, bâillements, agitation, refus. Faites deux commandes seulement, puis les devinettes, et terminez par la fête. On laisse tomber d'abord les deux sacs, puis la relecture du carnet. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Les corpus de mots sont des propositions Teka ; un programme à la maison ne peut pas garantir le vocabulaire d'une classe. Rapporter le nombre en un seul voyage demande de le garder en mémoire : deux voyages restent une étape normale (SR-IND)."
+}

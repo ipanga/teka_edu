@@ -1,0 +1,228 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-GS-2026-10-13",
+  "academicYear": "2026-2027",
+  "level": "GS",
+  "date": "2026-10-13",
+  "contentOrigin": "canonical",
+  "title": "Le déménagement de Mina : émotions, lettres et cartons",
+  "goals": [
+    {
+      "fr": "Sans nouvel objectif, on revoit et on observe : reconnaître les émotions des personnages d'une histoire et dire à quel signe on les voit (la bouche, les sourcils, les épaules).",
+      "enParentNote": "No new skill today. Emotions are explored through fictional characters only: your child never has to talk about their own feelings or family."
+    },
+    {
+      "fr": "Nommer en français les lettres d'un mot de la maison, réussir un assemblage plus difficile, et fermer le robinet en se savonnant les mains.",
+      "enParentNote": "French letter names differ from English (e, i, j, g, r, u, y, w, h): welcome both, then use the French names."
+    }
+  ],
+  "childSentence": "Mina est triste : sa bouche descend et ses yeux regardent par terre. Puis elle est contente dans sa nouvelle maison !",
+  "competencyLinks": {
+    "focus": [],
+    "review": ["TK-GS-TSP-EXS-01", "TK-GSB-VIV-OBJ-04"],
+    "observe": ["TK-GS-EVR-CRP-01", "TK-GS-LNG-LNM-01"],
+    "readinessChecks": [
+      {
+        "competencyId": "TK-GSB-VIV-OBJ-04",
+        "ifNotYetSeen": "Si l'enfant ne ferme pas encore le robinet quand vous le montrez, refaites le geste avec lui à chaque lavage de mains cette semaine. Demain, le jeu des gestes pour l'environnement commence par ce seul geste, et l'objectif n'est pas noté comme réussi ce jour-là."
+      }
+    ]
+  },
+  "entryCheck": "Le 15 et le 24 septembre, l'enfant a nommé des émotions (content, triste, en colère, a peur). Si ces séances n'ont pas eu lieu, ce n'est pas un retard : on commence par ces quatre émotions avant les autres.",
+  "successIndicators": [],
+  "materials": [
+    {
+      "item": "Six cartes-visages dessinées par l'adulte : content, triste, en colère, a peur, fier, inquiet",
+      "qty": "6",
+      "safety": "Dessins simples ; aucune photo de la famille (SR-PRIV)."
+    },
+    {
+      "item": "Mina la souris et Pilou le hérisson",
+      "qty": "2",
+      "safety": "Sans petite décoration collée."
+    },
+    {
+      "item": "Des emballages de la maison avec des lettres (boîte de céréales, paquet de riz fermé, journal)",
+      "qty": "3 ou 4",
+      "safety": "Emballages vides ou fermés ; aucun produit ménager (SR-CHEM)."
+    },
+    {
+      "item": "Six cartes avec les lettres M, A, I, S, O, N écrites en capitales par l'adulte",
+      "qty": "6",
+      "safety": "Rien à signaler."
+    },
+    {
+      "item": "Les cinq pièces du tangram en carton (2 octobre) et deux nouveaux contours : un camion, une maison à deux étages",
+      "qty": "5 pièces + 2 feuilles",
+      "safety": "Découpe faite par l'adulte (SR-TOOLS)."
+    },
+    {
+      "item": "Du savon et un lavabo ou une bassine",
+      "qty": "1",
+      "safety": "Eau tiède ou froide ; on essuie l'eau renversée (SR-WATER)."
+    }
+  ],
+  "preparation": {
+    "minutes": 8,
+    "steps": [
+      "Lisez le guide une fois, avec l'histoire de Mina à voix haute.",
+      "Déroulé : rituel 3 min → « Le déménagement de Mina » 10 min → pause mouvement 3 min → « Les lettres de la maison » 9 min → eau 3 min → « Le camion des cartons » 9 min → rituel de fin 4 min.",
+      "Dessinez les six visages (pour fier : le menton levé, un grand sourire ; pour inquiet : les sourcils froncés, la main près de la bouche). Écrivez M, A, I, S, O, N, une lettre par carte.",
+      "Tracez les contours du camion (rectangles + roues en triangles) et de la maison à deux étages, en vérifiant avec les pièces. Rangez le téléphone hors de vue."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour, la date et la comptine de la maison", "kind": "ritual", "minutes": 3, "adultGuided": true },
+    { "name": "Pause mouvement : la danse des émotions", "kind": "movement", "minutes": 3, "adultGuided": false },
+    { "name": "Eau et pause", "kind": "transition", "minutes": 3, "adultGuided": false },
+    { "name": "Rituel de fin : qui peut aider Mina ?", "kind": "ritual", "minutes": 4, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "block",
+      "title": "Le déménagement de Mina",
+      "minutes": 10,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (3 min) : « Bonjour ! Aujourd'hui, nous sommes… » (la date du jour où vous jouez). Chantez la comptine de la maison : « Toc, toc, toc, qui est là ? / C'est Pilou, il vient chez moi ! / La cuisine, le salon, la chambre, le toit : / dans ma maison, on chante, un, deux, trois ! »",
+        "Posez les six visages. Racontez l'histoire originale Teka avec Mina : « Mina doit déménager : sa famille part dans une autre rue. Elle met ses jouets dans des cartons. » À chaque pause, l'enfant choisit le visage de Mina.",
+        "« Mina regarde sa chambre vide. Elle a une boule dans la gorge (triste). Le camion arrive avec un grand bruit (peur). Son frère prend son carton sans demander (en colère). Elle se demande si elle aura des amis là-bas (inquiète). »",
+        "« Dans la nouvelle maison, Pilou frappe : toc, toc ! “Je suis ton voisin !” (contente). Mina range seule toute sa chambre (fière). » Pour chaque visage : « Comment tu le vois ? » La bouche, les sourcils, les yeux, les épaules.",
+        "On parle seulement de Mina. Si l'enfant raconte de lui-même un souvenir, écoutez avec calme, sans poser d'autres questions.",
+        "Ensuite, pause mouvement (3 min) : la danse des émotions. Vous dites « Danse comme Mina contente… triste… fière ! » ; l'enfant change son corps et son visage."
+      ],
+      "expectedChildAction": "L'enfant choisit le visage qui montre l'émotion de Mina à chaque moment, la nomme et dit à quel signe il la reconnaît.",
+      "dialogue": [
+        {
+          "parentFr": "Mina regarde sa chambre vide. Comment elle se sent ?",
+          "expectedChild": "« Triste. » ou « sad ».",
+          "recastFr": "Elle est triste. Comment tu le vois ? Sa bouche descend, ses yeux regardent par terre."
+        },
+        {
+          "parentFr": "Mina se demande si elle aura des amis. C'est quel visage ?",
+          "expectedChild": "Il montre « peur » ou « triste ».",
+          "recastFr": "Elle est un peu inquiète : elle ne sait pas ce qui va arriver. Ses sourcils sont froncés."
+        },
+        {
+          "parentFr": "Et quand elle range seule sa chambre ?",
+          "expectedChild": "« Contente ! »",
+          "recastFr": "Contente, et même fière : elle a réussi toute seule. Regarde, elle lève le menton."
+        }
+      ],
+      "competencies": [{ "tagKind": "observe", "competencyId": "TK-GS-EVR-CRP-01" }]
+    },
+    {
+      "index": 2,
+      "kind": "block",
+      "title": "Les lettres de la maison",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "« Mina écrit MAISON sur ses cartons. » Posez les six cartes M, A, I, S, O, N en ligne. Nommez chaque lettre en français ; l'enfant répète. Attention : I se dit « i », pas « aï ».",
+        "Mélangez les cartes. « Donne-moi le S. » « Où est le O ? » Puis l'enfant remet MAISON dans l'ordre en regardant le modèle que vous avez écrit.",
+        "Chasse aux lettres : sur les emballages, l'enfant cherche un M, un A, un S… et les nomme. « Tu as trouvé un A sur la boîte de céréales ! »",
+        "L'enfant épelle MAISON avec vous, en noms de lettres français : M-A-I-S-O-N. Si une lettre vient en anglais, redites-la en français, sans corriger."
+      ],
+      "expectedChildAction": "L'enfant nomme les lettres de MAISON en français, les retrouve dans le désordre et sur des emballages, et épelle le mot avec l'adulte.",
+      "dialogue": [
+        {
+          "parentFr": "Comment s'appelle cette lettre ?",
+          "expectedChild": "« I » prononcé « aï » à l'anglaise, ou « i ».",
+          "recastFr": "En français, c'est « i ». En anglais, on dit « aï ». Ici, on dit « i »."
+        },
+        {
+          "parentFr": "Tu peux épeler MAISON ?",
+          "expectedChild": "« M… A… I… S… », avec vous.",
+          "recastFr": "M-A-I-S-O-N : maison ! Tu as épelé le mot en français."
+        }
+      ],
+      "competencies": [{ "tagKind": "observe", "competencyId": "TK-GS-LNG-LNM-01" }]
+    },
+    {
+      "index": 3,
+      "kind": "block",
+      "title": "Le camion des cartons",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après l'eau, repère de départ au lavabo : « Avant de construire, on se lave les mains. Regarde : pendant que je savonne, je ferme le robinet. » Puis l'enfant le fait. (Pas encore vu : voir le repère.)",
+        "Ressortez les cinq pièces du tangram. « Pour le déménagement de Mina, il faut un camion. » Posez le contour du camion : l'enfant le remplit, en tournant les pièces.",
+        "Puis la maison à deux étages : plus difficile, car il faut retourner une pièce. Aidez par des mots : « Et si tu la retournes ? » « Essaie en bas. »",
+        "« Comment tu as fait ? Quelle pièce était la plus difficile ? » L'enfant explique avec : tourner, retourner, à côté, au-dessus.",
+        "Juste après, rituel de fin (4 min) : « Dans la nouvelle rue, à qui Mina peut-elle parler si elle a besoin d'aide ? » L'enfant cite plusieurs personnes (sa maman, son papa, Pilou le voisin, la maîtresse, le médecin)."
+      ],
+      "expectedChildAction": "L'enfant ferme le robinet pendant qu'il se savonne, comme montré, puis remplit la silhouette du camion et celle de la maison à deux étages en tournant et retournant les pièces, et explique comment il a fait.",
+      "dialogue": [
+        {
+          "parentFr": "Pendant que tu savonnes, qu'est-ce que tu fais avec le robinet ?",
+          "expectedChild": "Il le ferme, ou dit « je le ferme ».",
+          "recastFr": "Tu fermes le robinet : on ne laisse pas couler l'eau pour rien."
+        },
+        {
+          "parentFr": "Cette pièce ne rentre pas. Et si tu la retournes ?",
+          "expectedChild": "Il la retourne et essaie.",
+          "recastFr": "Tu l'as retournée : maintenant, elle rentre ! Tourner et retourner, ce n'est pas pareil."
+        },
+        {
+          "parentFr": "Si Mina a besoin d'aide, à qui elle peut parler ?",
+          "expectedChild": "« À sa maman. »",
+          "recastFr": "À sa maman, oui. Et aussi à d'autres grands : son papa, la maîtresse, le médecin, une voisine. Elle peut en choisir plusieurs."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-GSB-VIV-OBJ-04" },
+        { "tagKind": "review", "competencyId": "TK-GS-TSP-EXS-01" },
+        { "tagKind": "observe", "competencyId": "TK-GS-EVR-CRP-01" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: content / triste / en colère / a peur / fier / inquiet = happy / sad / angry / scared / proud / worried. Talk about Mina only; never ask your child to disclose personal feelings. French letter names: I = « i », A = « a », S = « èss ». déménager = to move house."
+  },
+  "practice": "Pendant la semaine, en lisant un album, demandez : « Comment se sent ce personnage ? Comment tu le vois ? » Cherchez les lettres de MAISON sur les emballages. Fermez le robinet ensemble en vous savonnant les mains.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-GS-TSP-EXS-01",
+      "minutes": 3,
+      "how": "Dans « Le camion des cartons » : l'enfant remplit deux nouvelles silhouettes du tangram (camion, maison à deux étages) en tournant et retournant les pièces, et explique."
+    },
+    {
+      "competencyId": "TK-GSB-VIV-OBJ-04",
+      "minutes": 1,
+      "how": "Repère de départ au début de « Le camion des cartons » : au lavage des mains, l'enfant ferme le robinet pendant qu'il se savonne, comme l'adulte vient de le montrer."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-GS-EVR-CRP-01",
+      "watchFor": "L'enfant nomme-t-il l'émotion de Mina et un signe qui la montre (bouche, sourcils, épaules) ? Reconnaît-il fier ou inquiet en plus des quatre émotions de base ? Ne notez rien de personnel.",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-GS-LNG-LNM-01",
+      "watchFor": "L'enfant nomme-t-il en français les lettres de MAISON, dans l'ordre puis dans le désordre ? Lesquelles dit-il en anglais (I, A) ? Notez seulement, c'est une étape.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Quatre visages seulement (content, triste, en colère, a peur) ; trois lettres (M, A, I) ; seulement le camion, avec l'adulte qui pose la première pièce.",
+    "harder": "L'enfant invente une suite de l'histoire avec une nouvelle émotion ; il épelle aussi PORTE ou TOIT ; il invente sa propre figure et la fait reproduire à l'adulte."
+  },
+  "printerFreeVariant": "Aucune impression : visages, lettres et contours sont dessinés et écrits à la main ; les emballages viennent de la cuisine ; l'histoire est dans ce guide.",
+  "safety": [
+    "On parle seulement des émotions de Mina, personnage de fiction ; l'enfant n'a jamais à parler de ses propres sentiments ni de sa famille ; on ne promet jamais de garder un secret si la sécurité est en jeu (SR-EVAR).",
+    "L'enfant cite plusieurs adultes de confiance ; aucun n'est présenté comme le seul (SR-EVAR).",
+    "Si l'enfant dit quelque chose d'inquiétant, restez calme, écoutez, et demandez conseil à un professionnel (médecin, école) : Teka ne traite pas ces situations.",
+    "Emballages vides ou fermés ; aucun produit ménager (SR-CHEM). Eau essuyée tout de suite près du lavabo (SR-WATER).",
+    "Le français d'abord ; l'enfant peut répondre en anglais ou en mélangeant, et l'adulte redit en français sans corriger (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, refus, agitation, ou l'histoire qui rend l'enfant triste ou inquiet. Passez directement à la fin heureuse (Pilou le voisin), faites la danse « content », puis arrêtez si besoin. On laisse tomber d'abord la maison à deux étages, puis la chasse aux lettres. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Séance sans nouvel objectif. Reconnaître les émotions de personnages est l'objectif ; parler de ses propres émotions reste toujours facultatif. Connaître le nom des lettres, ce n'est pas encore lire (SR-EVAR, SR-IND)."
+}

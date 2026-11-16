@@ -1,0 +1,220 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-GS-2026-10-09",
+  "academicYear": "2026-2027",
+  "level": "GS",
+  "date": "2026-10-09",
+  "contentOrigin": "canonical",
+  "title": "Qu'est-ce qu'on fait ici ? Les lieux du quartier",
+  "goals": [
+    {
+      "fr": "Reconnaître les lieux proches de la maison et dire à quoi ils servent : au marché, on achète ; au centre de santé, on se soigne ; à l'école, on apprend.",
+      "enParentNote": "Use the places your family really knows. No address, street name or photo of your neighbourhood is recorded or shared."
+    },
+    {
+      "fr": "Placer une sortie dans la semaine, jouer avec sa voix (sirène, son long) et revoir les objets dangereux qu'on ne touche pas.",
+      "enParentNote": "Choose a weekly family event (market day, a visit) to place on the week; nothing personal is stored."
+    }
+  ],
+  "childSentence": "Au marché, on achète des fruits ; au centre de santé, on se soigne ; à la boulangerie, on achète du pain !",
+  "competencyLinks": {
+    "focus": ["TK-GS-TSP-ENV-01"],
+    "review": ["TK-GS-VIV-OBJ-06"],
+    "observe": ["TK-GS-TSP-TRP-01", "TK-GS-LNG-PHE-01"],
+    "readinessChecks": []
+  },
+  "entryCheck": "Hier, l'enfant a nommé trois choses vues dehors. S'il n'y arrivait pas encore, commencez par deux lieux qu'il connaît très bien (le marché, l'école) et ne notez pas encore l'objectif comme réussi aujourd'hui.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-GS-TSP-ENV-01",
+      "indicators": [
+        "Nomme trois lieux proches de la maison et dit à quoi sert chacun.",
+        "Explique ce que les gens font dans un lieu (« on achète », « on se soigne », « on apprend »).",
+        "Place des lieux dans une rue en boîtes et explique où va un personnage et pourquoi."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Six cartes-lieux dessinées : le marché, la boulangerie, le centre de santé, l'école, la pharmacie, le parc",
+      "qty": "6",
+      "safety": "Dessins seulement ; aucune photo du vrai quartier (SR-PRIV)."
+    },
+    {
+      "item": "Six petites boîtes vides (boîtes de thé, de céréales, de savon)",
+      "qty": "6",
+      "safety": "Boîtes vides, propres, sans arête coupante."
+    },
+    {
+      "item": "Sept cartes des jours de la semaine (celles de septembre ou nouvelles)",
+      "qty": "7",
+      "safety": "Rien à signaler."
+    },
+    {
+      "item": "Six cartes dessinées : un ballon, un livre, du verre cassé, un clou, une petite pile, une boîte de médicaments",
+      "qty": "6",
+      "safety": "Dessins seulement : aucun vrai objet dangereux n'est sorti (SR-TOOLS, SR-SMALL)."
+    },
+    {
+      "item": "Pilou le hérisson et Mina la souris",
+      "qty": "2",
+      "safety": "Sans petite décoration collée."
+    }
+  ],
+  "preparation": {
+    "minutes": 9,
+    "steps": [
+      "Lisez le guide une fois, avec l'histoire à voix haute.",
+      "Déroulé : rituel 3 min → « Qu'est-ce qu'on fait ici ? » 10 min → pause mouvement 3 min → « La rue en boîtes » 10 min → eau 3 min → « Danger dans la rue ? » 8 min → histoire et rituel de fin 6 min.",
+      "Dessinez les six lieux et les six objets, un par carte. Collez ou posez une carte-lieu sur chaque boîte. Remplacez un lieu par un autre que votre famille fréquente si vous voulez (un lieu de culte, un terrain de sport).",
+      "Choisissez un événement de la semaine de votre famille (le jour du marché, une visite) sans le noter dans Teka. Rangez le téléphone hors de vue."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour, le jour de la semaine et la comptine de la rue", "kind": "ritual", "minutes": 3, "adultGuided": true },
+    { "name": "Pause mouvement : l'ambulance et la voiture dans la rue", "kind": "movement", "minutes": 3, "adultGuided": false },
+    { "name": "Eau et pause", "kind": "transition", "minutes": 3, "adultGuided": false },
+    { "name": "Histoire et rituel de fin", "kind": "ritual", "minutes": 6, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "block",
+      "title": "Qu'est-ce qu'on fait ici ?",
+      "minutes": 10,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (3 min) : « Bonjour ! Aujourd'hui, nous sommes… » (le jour et la date où vous jouez). Chantez la comptine de la rue : « Dans ma rue, j'entends des bruits : / vroum la voiture, plic plic la pluie, / toc toc le voisin à la maison, / et moi, je chante ma chanson ! »",
+        "Montrez les cartes-lieux une par une : « C'est quel lieu ? Qu'est-ce qu'on fait ici ? » Aidez avec les phrases : « Au marché, on achète. » « Au centre de santé, on se soigne. » « À l'école, on apprend. » « Au parc, on joue. »",
+        "Jeu du mime : vous mimez une action (payer, se faire soigner, choisir du pain, faire de la balançoire) ; l'enfant trouve le lieu. Puis il mime, vous devinez.",
+        "« Toi, quels lieux tu connais près de la maison ? » L'enfant nomme ceux qu'il connaît. On ne dit pas l'adresse, seulement le genre de lieu.",
+        "Ensuite, pause mouvement (3 min) : l'ambulance roule vers le centre de santé. L'enfant fait la sirène avec sa voix, aiguë puis grave, « pin-pon, pin-pon », longue ou courte, et roule doucement dans la pièce."
+      ],
+      "expectedChildAction": "L'enfant nomme les lieux dessinés, dit ce qu'on y fait avec « on achète », « on se soigne », « on apprend », trouve un lieu à partir d'un mime et nomme des lieux qu'il connaît près de chez lui.",
+      "dialogue": [
+        {
+          "parentFr": "Au centre de santé, qu'est-ce qu'on fait ?",
+          "expectedChild": "« Le docteur. » ou « On va quand on est malade. »",
+          "recastFr": "Quand on est malade, on va au centre de santé : on se soigne. Le médecin nous aide."
+        },
+        {
+          "parentFr": "Je fais ce geste. Où je suis ?",
+          "expectedChild": "« Au marché ! »",
+          "recastFr": "Au marché : je choisis des tomates et je paie. Au marché, on achète."
+        },
+        {
+          "parentFr": "Fais la sirène de l'ambulance : d'abord aiguë, puis grave.",
+          "expectedChild": "Il fait « pin-pon » haut puis bas.",
+          "recastFr": "Pin aigu, pon grave ! Et maintenant, une sirène très longue : piiiiin-pooooon."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-GS-TSP-ENV-01" },
+        { "tagKind": "observe", "competencyId": "TK-GS-LNG-PHE-01" }
+      ]
+    },
+    {
+      "index": 2,
+      "kind": "block",
+      "title": "La rue en boîtes et la semaine de Pilou",
+      "minutes": 10,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "« Construisons la rue de Pilou avec les boîtes-lieux. » L'enfant place les boîtes en ligne et dit : « Le marché est à côté de la boulangerie. L'école est au bout. »",
+        "Faites marcher Pilou dans la rue : « Pilou a mal à la dent. Où va-t-il ? » « Mina n'a plus de pain. Où va-t-elle ? » L'enfant déplace le personnage et dit pourquoi.",
+        "Posez les cartes des jours en ligne, de lundi à dimanche. « Aujourd'hui, nous sommes… » L'enfant pose Pilou sur le bon jour.",
+        "« Pilou va au marché tous les samedis. Quel jour c'est, samedi ? Dans combien de jours ? » Comptez ensemble sur les cartes : « Dans un jour, deux jours… dans un jour, c'est samedi ! »",
+        "Avec l'événement que vous avez choisi pour votre famille : « Hier, c'était… Demain, ce sera… Le jour du marché, c'était il y a… jours. »",
+        "Ensuite, eau et pause (3 min)."
+      ],
+      "expectedChildAction": "L'enfant place les lieux dans une rue en boîtes, explique où va un personnage et pourquoi, place un événement sur le bon jour de la semaine et utilise « hier », « demain », « dans … jours » ou « il y a … jours ».",
+      "dialogue": [
+        {
+          "parentFr": "Pilou a mal à la dent. Où va-t-il ?",
+          "expectedChild": "« À la pharmacie. » ou « Chez le docteur. »",
+          "recastFr": "Il peut aller au centre de santé pour se faire soigner ; à la pharmacie, on achète les médicaments."
+        },
+        {
+          "parentFr": "Le marché, c'est samedi. Dans combien de jours ?",
+          "expectedChild": "« Demain ! » ou il compte les cartes.",
+          "recastFr": "Si nous sommes vendredi : dans un jour, c'est demain, samedi ! (Un autre jour, comptez ensemble les cartes jusqu'à samedi.)"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-GS-TSP-ENV-01" },
+        { "tagKind": "observe", "competencyId": "TK-GS-TSP-TRP-01" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "block",
+      "title": "Danger dans la rue ?",
+      "minutes": 8,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Montrez les six cartes-objets : « Pilou se promène dans la rue. Il trouve ces choses par terre. Danger ou pas danger ? » L'enfant trie, comme le 30 septembre.",
+        "Pour chaque danger, l'enfant dit pourquoi : « Le verre cassé, ça coupe. » « Le clou, ça pique. » « La pile et les médicaments, un petit peut les avaler. »",
+        "Et ce qu'on fait : « On ne touche pas. On prévient l'adulte qui est avec nous. » L'enfant redit la règle.",
+        "Juste après, histoire et rituel de fin (6 min) : histoire originale Teka « La promenade de Pilou et Mina » (étape suivante), puis l'enfant explique à quelqu'un de la maison à quoi sert un lieu du quartier.",
+        "« Samedi, Pilou et Mina vont au marché avec Grand-Mère. Devant la boulangerie, Mina voit du verre cassé qui brille. “Oh, c'est joli !” Pilou dit : “Non, ne touche pas, ça coupe !” Ils appellent Grand-Mère, qui les fait passer de l'autre côté. Au marché, ils achètent des bananes. Au retour, ils passent au parc. Quelle belle promenade ! »"
+      ],
+      "expectedChildAction": "L'enfant trie les objets trouvés dans la rue en danger et sans danger, explique un danger et dit ce qu'on fait : ne pas toucher, prévenir l'adulte.",
+      "dialogue": [
+        {
+          "parentFr": "Pilou trouve du verre cassé par terre. Qu'est-ce qu'il fait ?",
+          "expectedChild": "« Il le ramasse ! » ou « Il touche pas. »",
+          "recastFr": "Il ne le touche pas : ça coupe. Il prévient l'adulte qui est avec lui."
+        },
+        {
+          "parentFr": "Dans l'histoire, où sont allés Pilou et Mina ?",
+          "expectedChild": "« Au marché et au parc. »",
+          "recastFr": "Ils sont allés au marché, pour acheter des bananes, puis au parc, pour jouer."
+        }
+      ],
+      "competencies": [{ "tagKind": "review", "competencyId": "TK-GS-VIV-OBJ-06" }]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: on achète / on se soigne / on apprend = we buy / we get treated / we learn, le centre de santé = health centre, hier / aujourd'hui / demain = yesterday / today / tomorrow, dans trois jours / il y a trois jours = in three days / three days ago. A real walk is optional: hold hands near roads."
+  },
+  "practice": "Pendant une vraie sortie de la semaine (facultative), nommez deux lieux et ce qu'on y fait, en tenant la main de l'enfant. Chaque matin : « Aujourd'hui, nous sommes… ; demain, ce sera… »",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-GS-VIV-OBJ-06",
+      "minutes": 3,
+      "how": "Dans « Danger dans la rue ? » : l'enfant trie des dessins d'objets trouvés dans la rue, explique un danger et redit qu'on ne touche pas et qu'on prévient l'adulte."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-GS-TSP-TRP-01",
+      "watchFor": "L'enfant place-t-il un événement sur le bon jour de la semaine ? Utilise-t-il « hier », « demain », « dans … jours » ou « il y a … jours » ? Aucun détail personnel n'est noté.",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-GS-LNG-PHE-01",
+      "watchFor": "L'enfant fait-il varier sa voix (aiguë, grave) et prolonge-t-il un son à la demande (une sirène longue) ? S'il chuchote, c'est aussi une façon de jouer avec sa voix.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Trois lieux seulement (le marché, l'école, le centre de santé) ; l'adulte dit la phrase « on achète » et l'enfant montre le lieu ; trois jours seulement (hier, aujourd'hui, demain) ; trois cartes-objets.",
+    "harder": "L'enfant ajoute un lieu qu'il connaît, le dessine et explique son usage ; il dessine le plan de la rue en boîtes ; il compte « il y a trois jours » sur les cartes ; il propose une règle de sécurité pour la rue."
+  },
+  "printerFreeVariant": "Aucune impression : les lieux, les objets et les jours sont dessinés et écrits à la main ; les boîtes viennent de la cuisine ; l'histoire est dans ce guide.",
+  "safety": [
+    "Objets dangereux en dessin seulement ; aucun verre, clou, pile ni médicament n'est sorti ou touché (SR-TOOLS, SR-SMALL, SR-CHEM).",
+    "Sortie réelle facultative : main dans la main près des routes, chemin sûr et visible, eau et protection du soleil (SR-OUT).",
+    "Aucune adresse, aucun nom de lieu réel ni photo du quartier n'est noté ou partagé (SR-PRIV).",
+    "Sirène de voix à volume moyen, jamais dans l'oreille de quelqu'un (SR-SOUND).",
+    "Le français d'abord ; l'enfant peut répondre en anglais ou en mélangeant, et l'adulte redit en français sans corriger (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, regard qui se perd, refus, agitation. Faites une sirène très lente et douce pour se calmer, puis passez à l'histoire. On laisse tomber d'abord « il y a … jours », puis le mime inversé ; on garde les lieux et l'histoire. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "L'étude du quartier de l'école est remplacée par les lieux proches de la maison, selon ce que la famille connaît. Le jour de l'événement choisi dépend de chaque famille et n'est jamais enregistré (SR-PRIV, SR-IND)."
+}

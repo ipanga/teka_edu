@@ -1,0 +1,225 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-GS-2026-10-02",
+  "academicYear": "2026-2027",
+  "level": "GS",
+  "date": "2026-10-02",
+  "contentOrigin": "canonical",
+  "title": "Le quartier en carton de Pilou et Mina",
+  "goals": [
+    {
+      "fr": "Réaliser des assemblages complexes : remplir la silhouette d'une maison avec des pièces de carton, puis construire une rue prévue à l'avance et l'expliquer.",
+      "enParentNote": "A home-made tangram (you cut five cardboard pieces) and a planned block street. Planning first, then building, then explaining is the core skill."
+    },
+    {
+      "fr": "Revoir les étapes de la vie d'une plante avec le pot de haricot de septembre (ou des dessins) : la graine, le germe, la petite plante.",
+      "enParentNote": "If you planted a bean on 23 September, look at it today. If not, four drawings are enough."
+    }
+  ],
+  "childSentence": "D'abord, je dis ce que je vais construire ; ensuite, je construis ; enfin, j'explique ma rue !",
+  "competencyLinks": {
+    "focus": ["TK-GS-TSP-EXS-01"],
+    "review": ["TK-GS-VIV-ANI-02"],
+    "observe": ["TK-GS-MTH-QTY-01", "TK-GS-LNG-SYN-01"],
+    "readinessChecks": []
+  },
+  "entryCheck": "Hier, l'enfant a construit une maison avec cinq blocs. S'il n'y arrivait pas encore, commencez le tangram par la figure à deux pièces et aidez-le à poser la première pièce : on ne note pas l'assemblage complexe comme réussi aujourd'hui.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-GS-TSP-EXS-01",
+      "indicators": [
+        "Remplit au moins une silhouette du tangram en carton (maison ou bateau), en tournant les pièces pour qu'elles entrent.",
+        "Dit ce qu'il va construire avant de commencer, puis construit une rue de trois maisons au moins.",
+        "Explique sa construction avec un mot d'espace : superposer, à côté, entre, au milieu, décaler."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Deux carrés de carton fin de 20 cm de côté (boîte de céréales), découpés par l'adulte en cinq pièces",
+      "qty": "2 carrés",
+      "safety": "C'est l'adulte qui découpe ; ciseaux ou cutter rangés hors de portée avant la séance (SR-TOOLS)."
+    },
+    {
+      "item": "Trois feuilles où l'adulte trace le contour des figures : maison, bateau, sapin",
+      "qty": "3",
+      "safety": "Rien à signaler."
+    },
+    {
+      "item": "Blocs, boîtes vides et briques de lait rincées",
+      "qty": "12 à 15",
+      "safety": "Objets légers ; rien en verre ; la construction ne dépasse pas la hauteur de la poitrine de l'enfant."
+    },
+    {
+      "item": "Pilou le hérisson et Mina la souris (chaussettes-marionnettes ou peluches)",
+      "qty": "2",
+      "safety": "Sans petite décoration collée."
+    },
+    {
+      "item": "Le pot de haricot du 23 septembre, ou quatre dessins : graine, graine qui germe, petite plante, plante avec feuilles",
+      "qty": "1 pot ou 4 dessins",
+      "safety": "Pot en plastique ; graines rangées hors de portée des plus petits (SR-SMALL) ; on essuie l'eau renversée (SR-WATER)."
+    },
+    {
+      "item": "Sept bouchons ou pinces à linge pour compter",
+      "qty": "7",
+      "safety": "Rangés hors de portée d'un enfant plus jeune après la séance (SR-SMALL)."
+    }
+  ],
+  "preparation": {
+    "minutes": 10,
+    "steps": [
+      "Lisez le guide une fois, avec l'histoire à voix haute.",
+      "Déroulé : rituel 3 min → « Le tangram de la maison » 10 min → pause mouvement 3 min → « La rue de Pilou et Mina » 10 min → eau 3 min → « La vie du haricot » 8 min → histoire et rituel de fin 6 min.",
+      "Tangram : coupez un carré en deux sur la diagonale ; gardez un grand triangle ; coupez l'autre en deux depuis l'angle droit jusqu'au milieu du grand côté (deux triangles moyens). Coupez le second carré en deux rectangles. Cinq pièces.",
+      "Tracez trois contours à la même taille : une maison (carré + toit triangle), un bateau, un sapin. Essayez-les une fois vous-même. Rangez les ciseaux et le téléphone hors de vue."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour, la date et la comptine de la maison", "kind": "ritual", "minutes": 3, "adultGuided": true },
+    { "name": "Pause mouvement : « Nous marchons, nous sautons »", "kind": "movement", "minutes": 3, "adultGuided": false },
+    { "name": "Eau et pause avant le haricot", "kind": "transition", "minutes": 3, "adultGuided": false },
+    { "name": "Histoire et rituel de fin", "kind": "ritual", "minutes": 6, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "block",
+      "title": "Le tangram de la maison",
+      "minutes": 10,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (3 min) : « Bonjour ! Aujourd'hui, nous sommes… » (la date du jour où vous jouez). Chantez la comptine de la maison du 1er octobre : « Toc, toc, toc, qui est là ? / C'est Pilou, il vient chez moi ! / La cuisine, le salon, la chambre, le toit : / dans ma maison, on chante, un, deux, trois ! »",
+        "Montrez les cinq pièces : « Trois triangles, deux rectangles. » L'enfant les touche et les nomme avec vous. Posez la feuille avec le contour de la maison : « Il faut remplir la maison, sans laisser de trou et sans dépasser. »",
+        "Laissez-le chercher. Aidez par des mots, pas avec vos mains : « Tourne la pièce. » « Essaie le grand triangle en haut : c'est le toit. »",
+        "Quand la maison est remplie : « Bravo ! Comment tu as fait ? » Puis le bateau, puis le sapin s'il en a envie. Pour un enfant très à l'aise : il invente une figure, vous tracez son contour, et vous essayez de la refaire.",
+        "Ensuite, pause mouvement (3 min) : « Nous marchons, nous marchons… nous sautons ! » Vous dites « nous » ; puis : « Vous, Pilou et Mina, vous sautez ! » (l'enfant fait sauter les marionnettes)."
+      ],
+      "expectedChildAction": "L'enfant remplit au moins une silhouette avec les pièces, en les tournant et en les essayant, et dit comment il a fait.",
+      "dialogue": [
+        {
+          "parentFr": "Cette pièce n'entre pas. Qu'est-ce que tu peux faire ?",
+          "expectedChild": "« La tourner ! » ou il la tourne sans parler.",
+          "recastFr": "Tu la tournes… elle entre ! Tu as tourné le triangle."
+        },
+        {
+          "parentFr": "Comment tu as fait le toit ?",
+          "expectedChild": "« Avec le grand triangle. »",
+          "recastFr": "Tu as posé le grand triangle en haut : c'est le toit de la maison."
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-GS-TSP-EXS-01" }]
+    },
+    {
+      "index": 2,
+      "kind": "block",
+      "title": "La rue de Pilou et Mina",
+      "minutes": 10,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "« Pilou et Mina veulent une rue avec des maisons. Avant de construire, dis-moi ton plan. » L'enfant dit ce qu'il va faire : combien de maisons, où est la maison de Pilou, où est celle de Mina. Vous redites son plan.",
+        "Il construit. Proposez un mot nouveau : superposer (mettre une boîte sur une autre), décaler (pousser un peu à côté), alterner (une grande, une petite).",
+        "Quand la rue est finie, il explique : « La maison de Mina est entre… » Prenez Pilou et Mina et demandez : « Pilou et Mina, vous habitez où ? » L'enfant répond pour eux : « Nous habitons ici ! »",
+        "Le jeu du « toujours sept » : sept bouchons en ligne devant les maisons (les voitures de la rue). L'enfant compte. Écartez-les partout dans la rue : « Et maintenant, combien ? » Puis l'enfant les range autrement, et on vérifie.",
+        "Ensuite, eau et pause (3 min)."
+      ],
+      "expectedChildAction": "L'enfant annonce son plan, construit une rue d'au moins trois maisons, l'explique avec des mots d'espace, fait parler les marionnettes avec « nous » et dit qu'il y a toujours sept voitures quelle que soit leur place.",
+      "dialogue": [
+        {
+          "parentFr": "Avant de construire : qu'est-ce que tu vas faire ?",
+          "expectedChild": "« Trois maisons, et celle de Pilou au milieu. »",
+          "recastFr": "Ton plan : trois maisons, et la maison de Pilou au milieu. Vas-y !"
+        },
+        {
+          "parentFr": "Pilou et Mina, vous habitez où ?",
+          "expectedChild": "« Ici ! » ou « We live here. »",
+          "recastFr": "« Nous habitons ici, dans la rue ! » Tu peux le dire pour eux : « Nous habitons ici. »"
+        },
+        {
+          "parentFr": "J'ai écarté les voitures. Il y en a combien maintenant ?",
+          "expectedChild": "Il recompte, ou dit tout de suite « sept ».",
+          "recastFr": "C'est toujours sept : on les a seulement bougées. Il y en a autant."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-GS-TSP-EXS-01" },
+        { "tagKind": "observe", "competencyId": "TK-GS-LNG-SYN-01" },
+        { "tagKind": "observe", "competencyId": "TK-GS-MTH-QTY-01" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "block",
+      "title": "La vie du haricot",
+      "minutes": 8,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Posez le pot de haricot du 23 septembre. « Regarde : qu'est-ce qui a changé ? » L'enfant décrit (une racine, une tige, des feuilles, ou rien encore). Pas de pot ? Utilisez les quatre dessins.",
+        "Mélangez les quatre dessins. L'enfant les remet dans l'ordre : la graine, la graine qui germe, la petite plante, la plante avec des feuilles. « D'abord… ensuite… »",
+        "Mots à redire : la graine, germer, la racine, la tige, la feuille. Si le haricot n'a pas germé : « Parfois une graine ne germe pas. On peut en planter une autre. » Pas de déception.",
+        "Juste après, histoire et rituel de fin (6 min) : histoire originale Teka « Le jardin de la rue » (étape suivante), puis l'enfant montre sa rue ou son tangram à quelqu'un de la maison.",
+        "« Dans la rue de Pilou, il n'y a pas de jardin. Mina a une idée : “Nous allons planter une graine devant la maison !” Pilou arrose un peu chaque matin. D'abord, rien. Puis une petite racine sort. Ensuite, une tige verte. Enfin, deux feuilles ! Les voisins viennent voir : “Vous avez fait un jardin !” “Oui, nous l'avons fait ensemble !” »"
+      ],
+      "expectedChildAction": "L'enfant décrit ce qui a changé dans le pot ou sur les dessins et remet les étapes de la vie de la plante dans l'ordre en nommant la graine et la petite plante.",
+      "dialogue": [
+        {
+          "parentFr": "Qu'est-ce qui sort de la graine en premier ?",
+          "expectedChild": "« Une racine ! » ou « un petit truc blanc ».",
+          "recastFr": "Une petite racine blanche : la graine a germé."
+        },
+        {
+          "parentFr": "Dans l'histoire, qu'est-ce que Mina et Pilou ont fait ensemble ?",
+          "expectedChild": "« Ils ont planté une graine. »",
+          "recastFr": "Ils ont planté une graine. Mina dit : « Nous avons planté une graine. »"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-GS-VIV-ANI-02" },
+        { "tagKind": "observe", "competencyId": "TK-GS-LNG-SYN-01" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: superposer = stack, décaler = shift slightly, alterner = alternate, entre / au milieu = between / in the middle. « nous » = we (spoken French also uses « on »; model both), « vous » = you (two or more people). la graine / germer / la racine / la tige = seed / sprout / root / stem."
+  },
+  "practice": "Pendant la semaine, refaites une figure du tangram (gardez les pièces dans une enveloppe). Au repas, dites une phrase avec « nous » : « Nous mangeons ensemble. » Regardez le haricot un matin sur deux.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-GS-VIV-ANI-02",
+      "minutes": 3,
+      "how": "Dans « La vie du haricot » : l'enfant observe le pot du 23 septembre (ou les dessins) et remet dans l'ordre graine, germe, petite plante, plante avec des feuilles."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-GS-MTH-QTY-01",
+      "watchFor": "Au jeu du « toujours sept » : l'enfant dit-il qu'il y a toujours sept voitures quand on les écarte, sans recompter, ou doit-il recompter ? Notez s'il compte en français ou en anglais.",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-GS-LNG-SYN-01",
+      "watchFor": "L'enfant dit-il une phrase avec « nous » pour lui et les marionnettes, ou pour la famille ? Comprend-il « vous » adressé à deux personnes ? Notez à part « comprend » et « dit ».",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Tangram à deux pièces (deux triangles moyens qui font un grand triangle) ; rue de deux maisons ; quatre voitures au lieu de sept ; deux dessins du haricot seulement (graine, plante).",
+    "harder": "L'enfant remplit les trois silhouettes et invente la sienne ; il dessine le plan de sa rue avant de construire ; dix voitures ; il explique pourquoi une graine a besoin d'eau."
+  },
+  "printerFreeVariant": "Aucune impression : les pièces sont découpées dans un carton de céréales, les contours et les étapes du haricot sont dessinés à la main, l'histoire est dans ce guide.",
+  "safety": [
+    "Tout le découpage est fait par l'adulte avant la séance ; ciseaux et cutter sont rangés hors de portée (SR-TOOLS).",
+    "Constructions basses et légères ; on ne monte sur rien pour construire plus haut (SR-HEIGHT).",
+    "Graines et bouchons rangés hors de portée d'un enfant plus jeune ; l'enfant ne met rien à la bouche (SR-SMALL).",
+    "Pot en plastique ; on essuie tout de suite l'eau renversée pour éviter de glisser (SR-WATER).",
+    "Le français d'abord ; l'enfant peut répondre en anglais ou en mélangeant, et l'adulte redit en français sans corriger (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, pièces jetées, refus répétés, agitation. Si le tangram énerve, donnez la figure à deux pièces, puis passez à la rue. On laisse tomber d'abord le sapin et le bateau, puis le jeu des voitures ; on garde l'histoire. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Le tangram en carton remplace un jeu du commerce. Une graine peut ne pas germer : l'observation réelle varie selon les familles, et les dessins suffisent (SR-IND)."
+}

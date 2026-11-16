@@ -1,0 +1,232 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-GS-2026-10-23",
+  "academicYear": "2026-2027",
+  "level": "GS",
+  "date": "2026-10-23",
+  "contentOrigin": "canonical",
+  "title": "Le linge à compter et le docteur des animaux",
+  "goals": [
+    {
+      "fr": "Dénombrer une collection jusqu'à dix et un peu plus : compter un par un, puis « garder quatre dans sa tête » et continuer : cinq, six, sept, huit.",
+      "enParentNote": "Counting on from a known group is the new strategy. Counting in English shows the concept; French counting is recorded separately as the target."
+    },
+    {
+      "fr": "Dessiner un coureur qui plie les genoux et les coudes avant la fin du minuteur, jouer un animal malade et redire autrement quand le docteur n'a pas compris.",
+      "enParentNote": "The timer is a gentle frame, never a race. Pretend play stays light; the child chooses the animal."
+    }
+  ],
+  "childSentence": "J'ai quatre pinces dans ma tête… cinq, six, sept, huit : ça fait huit !",
+  "competencyLinks": {
+    "focus": ["TK-GS-MTH-QTY-04"],
+    "review": ["TK-GSB-ART-PRA-02", "TK-GS-LNG-DIS-03"],
+    "observe": ["TK-GS-TSP-DUR-01", "TK-GS-VIV-COR-01"],
+    "readinessChecks": [
+      {
+        "competencyId": "TK-GSB-ART-PRA-02",
+        "ifNotYetSeen": "Si l'enfant ne joue pas encore le rôle d'un animal, jouez-le avec lui (vous êtes le chat, il fait comme vous). Le 26 octobre, le théâtre commence par une marionnette qu'il fait parler avec vous, et le jeu de rôle n'est pas noté comme réussi ce jour-là."
+      }
+    ]
+  },
+  "entryCheck": "Hier, l'enfant a compté six gobelets et dit « six ». S'il comptait encore sans dire le total, commencez à six objets ici, et ne notez pas encore le dénombrement jusqu'à dix comme réussi.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-GS-MTH-QTY-04",
+      "indicators": [
+        "Compte une collection de dix objets et dit « dix » pour le total.",
+        "Compte à partir d'un groupe connu de quatre ou cinq sans tout recompter.",
+        "Explique : « ça fait huit parce que quatre et quatre font huit », ou compte en touchant chaque objet une fois."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Douze pinces à linge en bois ou en plastique",
+      "qty": "12",
+      "safety": "Rangées hors de portée d'un enfant plus jeune ; on ne pince pas les doigts ni la peau (SR-SMALL)."
+    },
+    {
+      "item": "Une corde ou un ruban tendu entre deux chaises, à hauteur de table (la corde à linge)",
+      "qty": "1",
+      "safety": "Corde basse, jamais à hauteur du cou ; on la retire à la fin."
+    },
+    {
+      "item": "Dix chaussettes ou petits linges propres",
+      "qty": "10",
+      "safety": "Rien à signaler."
+    },
+    {
+      "item": "Un dé (ou des cartes avec des points dessinés de 1 à 6)",
+      "qty": "1",
+      "safety": "Gros dé de jeu ; rangé après (SR-SMALL)."
+    },
+    {
+      "item": "Une feuille, un crayon et un minuteur de cuisine ou un sablier",
+      "qty": "1 de chaque",
+      "safety": "Minuteur manipulé par l'adulte s'il est électrique."
+    },
+    {
+      "item": "Pilou le hérisson (le docteur) et une couverture pour la salle d'attente",
+      "qty": "1 + 1",
+      "safety": "Sans petite décoration collée."
+    }
+  ],
+  "preparation": {
+    "minutes": 6,
+    "steps": [
+      "Lisez le guide une fois.",
+      "Déroulé : rituel 3 min → « Le linge de la famille » 10 min → pause mouvement 3 min → « Le coureur et le sablier » 9 min → eau 3 min → « Le docteur des animaux » 8 min → histoire et rituel de fin 6 min.",
+      "Tendez la corde à linge basse entre deux chaises lourdes. Posez les pinces et les chaussettes dans un panier.",
+      "Rangez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour, la date et la comptine des articulations", "kind": "ritual", "minutes": 3, "adultGuided": true },
+    { "name": "Pause mouvement : la statue du coureur", "kind": "movement", "minutes": 3, "adultGuided": false },
+    { "name": "Eau et pause", "kind": "transition", "minutes": 3, "adultGuided": false },
+    { "name": "Histoire et rituel de fin", "kind": "ritual", "minutes": 6, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "block",
+      "title": "Le linge de la famille",
+      "minutes": 10,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (3 min) : « Bonjour ! Aujourd'hui, nous sommes… » (la date du jour où vous jouez). Comptine du 25 septembre : « Plie la cheville, plie le genou, / plie la hanche, et hop, debout ! / Tourne l'épaule, plie le coude, / plie le poignet, et on recommence tout ! »",
+        "« On étend le linge. » L'enfant accroche dix chaussettes avec une pince chacune. Puis il compte les pinces en les touchant une par une : « … neuf, dix ». « Combien en tout ? » « Dix. »",
+        "Deux groupes : mettez quatre pinces d'un côté de la corde et quatre de l'autre. « Combien de ce côté ? » (quatre, sans recompter si possible) « Garde quatre dans ta tête, et continue avec les autres : cinq, six, sept, huit ! »",
+        "Recommencez avec cinq et trois, puis cinq et cinq. L'enfant peut aussi dire : « Quatre et quatre, ça fait huit. »",
+        "Le dé : lancez le dé ; l'enfant reconnaît la constellation sans compter les points (« cinq ! »), puis ajoute autant de pinces sur la corde et compte le total.",
+        "Ensuite, pause mouvement (3 min) : on court sur place et, au signal, on fait la statue du coureur (un genou levé, les coudes pliés)."
+      ],
+      "expectedChildAction": "L'enfant compte dix pinces en touchant chacune une fois et dit le total, puis compte à partir d'un groupe de quatre ou cinq sans tout recompter.",
+      "dialogue": [
+        {
+          "parentFr": "Il y en a quatre ici. Garde quatre dans ta tête et continue.",
+          "expectedChild": "« Un, deux, trois… » (il recommence) ou « cinq, six, sept, huit ».",
+          "recastFr": "Pas besoin de recommencer : quatre dans ta tête… cinq, six, sept, huit. Huit pinces !"
+        },
+        {
+          "parentFr": "Combien en tout ? Comment tu le sais ?",
+          "expectedChild": "« Huit, parce que quatre et quatre. »",
+          "recastFr": "Huit, parce que quatre et quatre font huit. Tu as utilisé ce que tu savais déjà !"
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-GS-MTH-QTY-04" }]
+    },
+    {
+      "index": 2,
+      "kind": "block",
+      "title": "Le coureur et le sablier",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Faites la statue du coureur devant l'enfant : un genou levé, les coudes pliés. « Regarde : qu'est-ce qui plie ? » Il touche et nomme : le genou, le coude, la hanche, la cheville.",
+        "« Tu vas dessiner un coureur. Quand le sable sera écoulé (ou quand le minuteur sonnera), ton dessin devra être fini. » Lancez trois à cinq minutes.",
+        "Rappel pendant le dessin, une fois : « Il reste la moitié du temps. » Pas de pression.",
+        "Quand le temps est fini : « Tu as eu le temps ? Comment tu as fait ? » Puis : « Montre-moi où ton coureur plie : le genou, le coude. »",
+        "Comparez avec l'histoire du pantin de septembre : « Les traits entre deux articulations, ce sont la cuisse, la jambe, le bras, l'avant-bras. »",
+        "Ensuite, eau et pause (3 min)."
+      ],
+      "expectedChildAction": "L'enfant nomme les articulations qui plient, dessine un coureur avec des genoux et des coudes pliés, termine dans le temps du minuteur et explique comment il a utilisé le temps.",
+      "dialogue": [
+        {
+          "parentFr": "Quand je cours, qu'est-ce qui plie ?",
+          "expectedChild": "« Les jambes. »",
+          "recastFr": "Le genou plie, et le coude aussi. Montre-moi ton genou."
+        },
+        {
+          "parentFr": "Le sable est écoulé. Tu as eu le temps ? Comment tu as fait ?",
+          "expectedChild": "« Oui, j'ai fait vite la tête. »",
+          "recastFr": "Tu as fait la tête vite, pour garder du temps pour les bras et les jambes. Bonne idée !"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "observe", "competencyId": "TK-GS-VIV-COR-01" },
+        { "tagKind": "observe", "competencyId": "TK-GS-TSP-DUR-01" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "block",
+      "title": "Le docteur des animaux",
+      "minutes": 8,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Repère de départ : « Tu es un animal malade qui va chez le docteur Pilou. Quel animal ? » L'enfant choisit et le joue : il marche, parle comme lui (un chat qui miaule, un chien qui boite). (Pas encore vu : voir le repère.)",
+        "Le docteur Pilou (vous) demande : « Bonjour ! Où as-tu mal ? » L'enfant répond en montrant ou en disant une partie du corps.",
+        "Une fois ou deux, Pilou dit exprès : « Je n'ai pas compris. Où ça ? » L'enfant redit autrement : un autre mot, un geste avec un mot, ou un mot anglais que vous traduisez.",
+        "Pilou soigne pour de faux : « Je mets un bandage sur ta patte. Repose-toi. » Puis on change : l'enfant est le docteur, vous êtes l'animal.",
+        "Juste après, histoire et rituel de fin (6 min) : histoire originale Teka (étape suivante), puis l'enfant explique à quelqu'un de la maison comment il a compté les huit pinces.",
+        "« Le petit chat boite. Il va chez le docteur Pilou. “Où as-tu mal ?” “À la patte !” “Laquelle ?” “Euh… celle-ci, la patte de derrière, au genou !” Pilou met un bandage. “Repose-toi trois jours.” Trois jours plus tard, le chat court de nouveau. »"
+      ],
+      "expectedChildAction": "L'enfant joue un animal malade avec sa voix et son corps, dit où il a mal, et redit autrement quand le docteur n'a pas compris.",
+      "dialogue": [
+        {
+          "parentFr": "Je n'ai pas compris. Où as-tu mal ?",
+          "expectedChild": "« Là ! » (il montre) ou « my knee ».",
+          "recastFr": "Ah, tu veux dire au genou ? Au genou de la patte de derrière. Merci, j'ai compris !"
+        },
+        {
+          "parentFr": "Quel animal tu es ? Comment il marche ?",
+          "expectedChild": "« Un chien. Il boite. »",
+          "recastFr": "Un chien qui boite : il marche sur trois pattes, la quatrième lui fait mal."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-GSB-ART-PRA-02" },
+        { "tagKind": "review", "competencyId": "TK-GS-LNG-DIS-03" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: « garde quatre dans ta tête » = keep four in your head (counting on), ça fait huit = that makes eight, la pince à linge = clothes peg, le genou / le coude = knee / elbow, boiter = to limp, « Je n'ai pas compris » invites rephrasing. Timer = gentle frame, never pressure."
+  },
+  "practice": "Pendant la semaine, en étendant le linge ou en mettant la table, comptez à partir d'un groupe : « Il y a cinq assiettes ; on en ajoute deux : six, sept. » Rejouez le docteur des animaux avec une peluche.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-GSB-ART-PRA-02",
+      "minutes": 2,
+      "how": "Repère de départ au début de « Le docteur des animaux » : l'enfant choisit un animal et le joue avec son corps et sa voix."
+    },
+    {
+      "competencyId": "TK-GS-LNG-DIS-03",
+      "minutes": 3,
+      "how": "Dans « Le docteur des animaux » : après « Je n'ai pas compris », l'enfant redit autrement où il a mal (autre mot, geste, mot anglais traduit)."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-GS-TSP-DUR-01",
+      "watchFor": "L'enfant finit-il son dessin avant la fin du minuteur ou du sablier ? Explique-t-il comment il a utilisé le temps ? Le temps n'est jamais une course.",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-GS-VIV-COR-01",
+      "watchFor": "L'enfant montre-t-il et nomme-t-il six articulations (cheville, genou, hanche, épaule, coude, poignet) ? Montre-t-il ce qui plie sur son dessin de coureur ?",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Six pinces seulement, puis huit ; groupes de trois et trois ; le dé jusqu'à quatre ; minuteur plus long ; l'adulte joue l'animal avec l'enfant.",
+    "harder": "Douze pinces ; deux groupes de cinq et quatre ; deux lancers de dé à additionner ; dessin de deux coureurs ; l'enfant docteur pose lui-même la question « Où ça ? »."
+  },
+  "printerFreeVariant": "Aucune impression : le linge, les pinces et le dé viennent de la maison (ou des points dessinés sur des cartes) ; le coureur est dessiné à la main ; l'histoire est dans ce guide.",
+  "safety": [
+    "Pinces rangées hors de portée d'un enfant plus jeune ; on ne pince ni les doigts ni la peau (SR-SMALL).",
+    "Corde à linge basse, entre deux chaises lourdes, jamais à hauteur du cou ; retirée à la fin.",
+    "Le minuteur est un repère, jamais une pression : on ne gronde pas si le temps est dépassé.",
+    "Soins pour de faux seulement : aucun vrai médicament ni objet médical n'est utilisé (SR-CHEM).",
+    "Le français d'abord ; l'enfant peut répondre en anglais ou en mélangeant, et l'adulte redit en français sans corriger (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : comptage au hasard, bâillements, agitation, refus. Arrêtez à huit pinces, faites la statue du coureur, puis le jeu du docteur, souvent apprécié. On laisse tomber d'abord le dé, puis le minuteur. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Compter en anglais montre que l'enfant comprend la quantité ; le comptage en français est noté à part et reste l'objectif. Le jeu de docteur est imaginaire : il ne donne aucun conseil médical (SR-IND)."
+}

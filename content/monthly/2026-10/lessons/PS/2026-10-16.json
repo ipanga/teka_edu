@@ -1,0 +1,251 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-PS-2026-10-16",
+  "academicYear": "2026-2027",
+  "level": "PS",
+  "date": "2026-10-16",
+  "contentOrigin": "canonical",
+  "title": "Le matin, le soir : la journée de Nounours",
+  "goals": [
+    {
+      "fr": "Dire ou montrer si une chose se passe le matin ou le soir, le jour ou la nuit.",
+      "enParentNote": "New today: the main moments of the day. Teka sessions happen in the evening: use that."
+    },
+    {
+      "fr": "Se laver les mains avant de boire, avec l'aide de l'adulte, en chantant.",
+      "enParentNote": "Observation point: following a hygiene routine when invited (help is normal at this age)."
+    }
+  ],
+  "childSentence": "Le matin, je mets mon tee-shirt. Le soir, le pyjama ! C'est la nuit, chut…",
+  "competencyLinks": {
+    "focus": ["TK-PS-TSP-TRP-02"],
+    "review": ["TK-PS-PHY-COO-03", "TK-PS-LNG-VOC-01"],
+    "observe": ["TK-PS-VIV-COR-03"],
+    "readinessChecks": []
+  },
+  "entryCheck": "Point de départ : l'enfant suit déjà « avant / après » autour du coucher (8 octobre). Les mots des vêtements, le jeu à règles (6 octobre) et la chanson des mains (16 septembre) reviennent ; si c'est nouveau, ce n'est pas un retard.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-PS-TSP-TRP-02",
+      "indicators": [
+        "Dit ou montre qu'une chose se passe le matin ou le soir (le pyjama : le soir).",
+        "Montre le jour et la nuit sur un dessin ou au jeu de la lumière.",
+        "Range un objet du matin ou du soir dans le bon panier."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Objets du matin : un tee-shirt, une chaussure, un bol",
+      "qty": "3",
+      "safety": "Objets incassables et propres (SR-SMALL)."
+    },
+    {
+      "item": "Objets du soir : un pyjama (ou un tee-shirt de nuit), une serviette de bain, un livre",
+      "qty": "3",
+      "safety": "Tissus sans cordon (SR-SMALL)."
+    },
+    {
+      "item": "Deux paniers ou deux coussins : « le matin » et « le soir »",
+      "qty": "2",
+      "safety": "Posés au sol."
+    },
+    {
+      "item": "Un drap ou une couverture légère (la nuit)",
+      "qty": "1",
+      "safety": "Jamais sur la tête de l'enfant ; tenu par l'adulte."
+    },
+    {
+      "item": "Lavabo ou bassine, savon, serviette propre",
+      "qty": "1 + 1 + 1",
+      "safety": "Eau tiède seulement ; l'adulte vérifie ; sol essuyé (SR-WATER)."
+    },
+    {
+      "item": "Nounours et Lili la tortue (une peluche, ou votre main)",
+      "qty": "1 + 1",
+      "safety": "Peluches sans petite pièce (SR-SMALL)."
+    }
+  ],
+  "preparation": {
+    "minutes": 5,
+    "steps": [
+      "Lisez le guide une fois, avec les chansons et l'histoire à voix haute.",
+      "Déroulé, à adapter : rituel d'ouverture 2 min → « Le matin ou le soir ? » 3 min → jeu libre 10 min → pause mouvement 5 min → « Le jour, la nuit, et les mains » 4 min → « La journée de Nounours » 12 min → boisson et repos 5 min → histoire 3 min → rituel de fin 1 min.",
+      "Mélangez les six objets dans un sac. Posez les deux paniers au sol. Préparez le savon et une serviette près du lavabo ou de la bassine.",
+      "Mettez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour et comptine du mois", "kind": "ritual", "minutes": 2, "adultGuided": true },
+    { "name": "Jeu libre, au choix de l'enfant (après le matin et le soir)", "kind": "free_play", "minutes": 10, "adultGuided": false },
+    { "name": "Pause mouvement : se réveiller, s'étirer, bâiller, se recoucher", "kind": "movement", "minutes": 5, "adultGuided": false },
+    { "name": "Pause boisson et repos, mains propres (avant l'histoire)", "kind": "rest", "minutes": 5, "adultGuided": false },
+    { "name": "Rituel de fin : c'est fini", "kind": "ritual", "minutes": 1, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "micro_block",
+      "title": "Le matin ou le soir ?",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (2 min) : « Bonsoir ! On commence. C'est le soir. » Comptine du mois (texte original Teka) : « Chaussette au pied, bonnet sur la tête, / manche au bras, et hop, c'est la fête ! / Je m'habille, un, deux, trois, / Nounours aussi, comme moi ! »",
+        "Sortez les objets un par un : « Donne-moi le pyjama… le tee-shirt… la chaussure. » L'enfant les sort du sac. Pour chacun : « Le pyjama, c'est le matin ou le soir ? » Il le pose dans le panier « soir » ou « matin ».",
+        "Aidez avec la vraie vie : « Le soir, on met le pyjama pour dormir. Le matin, on met ses chaussures pour sortir. » Le livre et la serviette : « le soir ». Ensuite, jeu libre (10 min) puis pause mouvement (5 min)."
+      ],
+      "expectedChildAction": "L'enfant sort les objets nommés et les range dans le panier du matin ou du soir, avec un geste ou un mot.",
+      "dialogue": [
+        {
+          "parentFr": "Le pyjama, c'est le matin ou le soir ?",
+          "expectedChild": "Il le pose dans le panier du soir, ou dit « soir » ou « night ».",
+          "recastFr": "Le soir ! Le soir, on met le pyjama."
+        },
+        {
+          "parentFr": "Donne-moi la chaussure, s'il te plaît.",
+          "expectedChild": "Il donne la chaussure, ou un autre objet.",
+          "recastFr": "Merci, la chaussure ! Le matin, on met ses chaussures."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-TSP-TRP-02" },
+        { "tagKind": "review", "competencyId": "TK-PS-LNG-VOC-01" }
+      ]
+    },
+    {
+      "index": 2,
+      "kind": "micro_block",
+      "title": "Le jour, la nuit, et les mains",
+      "minutes": 4,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement, jeu à règles : « Quand je dis “Le jour !”, on marche et on danse. Quand je dis “La nuit !”, on se couche par terre, tout calme. » Rappelez la règle : « On ne pousse pas. »",
+        "Jouez trois ou quatre fois. Pour « la nuit », tenez le drap au-dessus de vous deux, comme un ciel (jamais sur la tête de l'enfant). « Chut, c'est la nuit… »",
+        "Puis : « Avant de boire, on se lave les mains. » Allez au lavabo ensemble ; aidez-le pour le savon et le robinet. Chantez (texte original Teka) : « Frotte, frotte, les deux mains, / le savon fait des câlins ; / rince, rince, plouf, plouf, plouf, / et les mains sont toutes douces ! »",
+        "On mouille, on ferme l'eau, on savonne et on frotte environ 20 secondes (la chanson deux fois), on rince, on sèche. Ensuite, jeu « La journée de Nounours »."
+      ],
+      "expectedChildAction": "L'enfant marche au mot « le jour », se couche au mot « la nuit » sans pousser, puis se lave les mains avec l'aide de l'adulte en chantant.",
+      "dialogue": [
+        {
+          "parentFr": "La nuit !",
+          "expectedChild": "Il se couche, ou fait semblant de dormir.",
+          "recastFr": "Chut… c'est la nuit. Tout le monde dort."
+        },
+        {
+          "parentFr": "Avant de boire, on fait quoi ?",
+          "expectedChild": "Il frotte ses mains, ou dit « laver ».",
+          "recastFr": "On se lave les mains ! Je t'aide pour le savon."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-PS-PHY-COO-03" },
+        { "tagKind": "focus", "competencyId": "TK-PS-TSP-TRP-02" },
+        { "tagKind": "observe", "competencyId": "TK-PS-VIV-COR-03" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "play",
+      "title": "La journée de Nounours",
+      "minutes": 12,
+      "optional": false,
+      "adultGuided": false,
+      "steps": [
+        "Juste après les mains, laissez l'enfant jouer librement avec Nounours, Lili, les objets du matin et du soir et le drap : réveiller, habiller, faire manger, coucher… C'est lui qui décide.",
+        "Restez à côté, sans consigne et sans série de questions. De temps en temps seulement, nommez le moment : « Nounours se réveille : c'est le matin ! » « Il met son pyjama : c'est le soir. »",
+        "Une seule idée, et seulement s'il en demande une : « Lili se lave les mains avant de manger ? »",
+        "Ensuite, rangez et passez à la pause boisson et repos (5 min)."
+      ],
+      "expectedChildAction": "L'enfant joue la journée de Nounours à sa façon : réveil, habits, repas, coucher.",
+      "dialogue": [
+        {
+          "parentFr": "(S'il couche Nounours sous le drap) Bonne nuit, Nounours !",
+          "expectedChild": "Il dit « dodo » ou « chut ».",
+          "recastFr": "Chut… c'est la nuit, Nounours dort."
+        },
+        {
+          "parentFr": "(S'il le réveille) Bonjour ! C'est le matin ?",
+          "expectedChild": "Il fait oui, ou dit « matin ».",
+          "recastFr": "C'est le matin : Nounours se lève !"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-TSP-TRP-02" },
+        { "tagKind": "review", "competencyId": "TK-PS-LNG-VOC-01" }
+      ]
+    },
+    {
+      "index": 4,
+      "kind": "story",
+      "title": "Histoire : le matin et le soir de Lili",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause boisson et repos, asseyez-vous avec l'enfant, Lili, Nounours et les deux paniers. Racontez lentement (histoire originale Teka) en montrant les objets.",
+        "« Le matin, le soleil se lève. Lili ouvre les yeux. Elle met son tee-shirt et mange dans son bol. Puis elle joue toute la journée. Le soir, la lune arrive. Lili prend son bain, se lave les mains, met son pyjama. Nounours lit un livre. “Bonne nuit, Lili !” C'est la nuit. Chut… »",
+        "Racontez une deuxième fois : à chaque objet, l'enfant montre le bon panier, « le matin » ou « le soir ».",
+        "Rituel de fin (1 min) : « C'est fini. Bravo ! Maintenant, c'est le matin ou le soir ? » (C'est le soir.) Au revoir Nounours."
+      ],
+      "expectedChildAction": "L'enfant écoute et montre, pour chaque objet de l'histoire, si c'est le matin ou le soir.",
+      "dialogue": [
+        {
+          "parentFr": "Lili met son pyjama. C'est le matin ou le soir ?",
+          "expectedChild": "Il montre le panier du soir, ou dit « soir ».",
+          "recastFr": "Le soir ! Après le bain, le pyjama."
+        },
+        {
+          "parentFr": "Et maintenant, chez nous, c'est le matin ou le soir ?",
+          "expectedChild": "Il dit « soir », ou montre la fenêtre.",
+          "recastFr": "C'est le soir ! Bientôt la nuit."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-TSP-TRP-02" },
+        { "tagKind": "observe", "competencyId": "TK-PS-VIV-COR-03" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: le matin = morning, le soir = evening, le jour / la nuit = day / night, le pyjama = pyjamas, se laver les mains = wash hands. Handwashing order: wet, turn the water off, soap and rub about 20 s (the song twice), rinse, dry. Helping is normal: independence comes after four. Midday and afternoon are not targets yet."
+  },
+  "practice": "Pendant la semaine, au vrai réveil et au vrai coucher, dites : « C'est le matin ! » « C'est le soir ! » ; avant chaque repas, chantez « Frotte, frotte, les deux mains » en vous lavant les mains ensemble.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-PS-PHY-COO-03",
+      "minutes": 2,
+      "how": "Dans « Le jour, la nuit, et les mains » : jeu à règles où l'on marche au mot « le jour » et l'on se couche au mot « la nuit », sans pousser, comme le jeu du chat du 6 octobre."
+    },
+    {
+      "competencyId": "TK-PS-LNG-VOC-01",
+      "minutes": 2,
+      "how": "Dans « Le matin ou le soir ? » : l'enfant sort du sac le pyjama, le tee-shirt, la chaussure, le bol, la serviette et le livre quand l'adulte les nomme (« Donne-moi… »)."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-PS-VIV-COR-03",
+      "watchFor": "Au lavabo : se lave-t-il les mains quand vous l'invitez, avec votre aide ? Demande-t-il de l'aide pour le savon ou le robinet (« aide », un geste, un mot anglais) ? Le faire seul n'est pas attendu à cet âge.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Deux objets seulement (le pyjama, la chaussure) ; jeu du jour et de la nuit avec le geste en même temps que le mot ; lavage des mains entièrement accompagné.",
+    "harder": "L'enfant range seul les six objets ; il dit « le matin » ou « le soir » ; il dit lui-même « Le jour ! » ou « La nuit ! » pour l'adulte."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : des vêtements et objets de la maison, deux paniers, un drap et le lavabo suffisent.",
+  "safety": [
+    "Eau tiède vérifiée par l'adulte ; on ferme l'eau pendant qu'on savonne ; on essuie le sol pour ne pas glisser (SR-WATER).",
+    "Le drap est tenu par l'adulte au-dessus de vous deux ; jamais sur la tête de l'enfant.",
+    "Jeu du jour et de la nuit en marchant, sur un sol dégagé ; on ne pousse pas (SR-MOVE).",
+    "Tissus sans cordon ; objets incassables (SR-SMALL).",
+    "Le français d'abord ; un geste ou un mot anglais sont accueillis (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, yeux frottés, refus répétés, agitation, pleurs. Faites « la nuit » plus longue et calme, puis terminez par le rituel de fin. On laisse tomber d'abord le jeu du jour et de la nuit ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Nommer tous les moments (midi, après-midi) viendra après quatre ans. Se laver les mains seul n'est pas encore attendu : l'aide de l'adulte est normale (SR-IND)."
+}

@@ -1,0 +1,231 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-PS-2026-10-12",
+  "academicYear": "2026-2027",
+  "level": "PS",
+  "date": "2026-10-12",
+  "contentOrigin": "canonical",
+  "title": "Lili aime, Lili n'aime pas",
+  "goals": [
+    {
+      "fr": "Dire, pour Lili la tortue ou pour Nounours, ce qu'ils aiment et ce qu'ils n'aiment pas, et ce qu'ils savent faire.",
+      "enParentNote": "No new objective today. Feelings and likes stay with the puppets; your child may answer for themself only if they wish."
+    },
+    {
+      "fr": "Retrouver Lili sur des images, et montrer qui a plus de chaussettes, sans compter.",
+      "enParentNote": "Observation: finding a character in pictures. Comparing piles is a short revisit."
+    }
+  ],
+  "childSentence": "Lili aime le bonnet tout doux. Lili n'aime pas la chaussette mouillée !",
+  "competencyLinks": {
+    "focus": [],
+    "review": ["TK-PS-MTH-QTY-05"],
+    "observe": ["TK-PS-EVR-CRP-03", "TK-PS-LNG-CMP-01"],
+    "readinessChecks": []
+  },
+  "entryCheck": "Pas de nouvel objectif aujourd'hui : on reprend « Moi, je sais… » (10 septembre), Lili sur les images (5 octobre) et « plus / moins » sans compter (2 octobre). Si c'est nouveau, ce n'est pas un retard.",
+  "successIndicators": [],
+  "materials": [
+    {
+      "item": "Lili la tortue (une peluche, ou votre main) et Nounours",
+      "qty": "1 + 1",
+      "safety": "Peluches sans petite pièce (SR-SMALL)."
+    },
+    {
+      "item": "Vêtements de la maison : un bonnet ou une écharpe doux, une chaussette un peu humide, un tee-shirt",
+      "qty": "3",
+      "safety": "La chaussette est juste humide, pas trempée ; on essuie les mains après (SR-WATER)."
+    },
+    {
+      "item": "Chaussettes propres roulées en boule",
+      "qty": "9",
+      "safety": "Grandes boules souples (SR-SMALL)."
+    },
+    {
+      "item": "Les trois dessins de Lili du 5 octobre, ou trois nouveaux dessins (voir la préparation)",
+      "qty": "3",
+      "safety": "Feuilles sans agrafe."
+    }
+  ],
+  "preparation": {
+    "minutes": 6,
+    "steps": [
+      "Lisez le guide une fois, avec la comptine et l'histoire à voix haute.",
+      "Déroulé, à adapter : rituel d'ouverture 2 min → « Lili aime… Lili n'aime pas » 4 min → jeu libre 10 min → pause mouvement 5 min → « Le gros tas de Lili » 3 min → « Le panier des vêtements » 12 min → boisson et repos 5 min → histoire 3 min → rituel de fin 1 min.",
+      "Si vous n'avez plus les dessins du 5 octobre, dessinez Lili trois fois : 1) Lili sous la pluie (des traits qui tombent) ; 2) Lili avec un bonnet ; 3) Lili qui fait un câlin à Nounours.",
+      "Mouillez à peine une chaussette. Mettez les vêtements dans un panier ; mettez le téléphone hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour et comptine du mois", "kind": "ritual", "minutes": 2, "adultGuided": true },
+    { "name": "Jeu libre, au choix de l'enfant (après Lili)", "kind": "free_play", "minutes": 10, "adultGuided": false },
+    { "name": "Pause mouvement : marcher sous la pluie, sauter les flaques imaginaires", "kind": "movement", "minutes": 5, "adultGuided": false },
+    { "name": "Pause boisson et repos (avant l'histoire)", "kind": "rest", "minutes": 5, "adultGuided": false },
+    { "name": "Rituel de fin : c'est fini", "kind": "ritual", "minutes": 1, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "micro_block",
+      "title": "Lili aime… Lili n'aime pas",
+      "minutes": 4,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (2 min) : « Bonjour ! On commence. » Comptine du mois (texte original Teka), avec les gestes : « Chaussette au pied, bonnet sur la tête, / manche au bras, et hop, c'est la fête ! / Je m'habille, un, deux, trois, / Nounours aussi, comme moi ! »",
+        "Faites parler Lili. Elle touche le bonnet : « Mmm, c'est doux. J'aime le bonnet ! » Elle touche la chaussette humide : « Beurk, c'est mouillé. Je n'aime pas la chaussette mouillée ! »",
+        "Puis Nounours touche les vêtements : « Et Nounours, il aime ou il n'aime pas ? » L'enfant décide pour Nounours, avec un geste ou un mot. Lili ajoute : « Moi, je sais mettre mon bonnet ! » Nounours : « Moi, je sais… ? »",
+        "Si l'enfant veut parler de lui, écoutez et redites en français, sans rien noter de ses goûts. On ne pose pas la question « Et toi ? » plusieurs fois. Ensuite, jeu libre (10 min) puis pause mouvement (5 min)."
+      ],
+      "expectedChildAction": "L'enfant dit ou montre si Nounours aime ou n'aime pas un vêtement, et peut dire ce que Nounours (ou lui-même, s'il le veut) sait faire.",
+      "dialogue": [
+        {
+          "parentFr": "Nounours touche la chaussette mouillée. Il aime ou il n'aime pas ?",
+          "expectedChild": "Il fait la grimace, ou dit « non » ou « beurk ».",
+          "recastFr": "Il n'aime pas ! Nounours n'aime pas la chaussette mouillée."
+        },
+        {
+          "parentFr": "Lili sait mettre son bonnet. Et Nounours, il sait faire quoi ?",
+          "expectedChild": "Il fait sauter Nounours, ou dit « sauter ».",
+          "recastFr": "Nounours sait sauter ! « Moi, je sais sauter ! »"
+        },
+        {
+          "parentFr": "(Si l'enfant dit de lui-même : « Moi, j'aime… ») Ah, tu aimes ça ?",
+          "expectedChild": "Il précise, ou passe à autre chose.",
+          "recastFr": "Redites simplement sa phrase en français, sans la noter : « Tu aimes le bonnet. »"
+        }
+      ],
+      "competencies": [{ "tagKind": "observe", "competencyId": "TK-PS-EVR-CRP-03" }]
+    },
+    {
+      "index": 2,
+      "kind": "micro_block",
+      "title": "Le gros tas de Lili",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement : faites deux tas très différents de chaussettes roulées : sept pour Nounours, deux pour Lili. « Qui a plus de chaussettes ? » L'enfant montre, sans compter.",
+        "« Lili a quatre pattes. Une chaussette pour chaque patte ! » Posez une chaussette près de chaque patte de Lili (ou de votre main-Lili, en montrant quatre doigts) : « Il manque des chaussettes ! »",
+        "L'enfant prend des chaussettes dans le gros tas de Nounours pour Lili. « Maintenant, qui a moins de chaussettes ? » Un geste suffit."
+      ],
+      "expectedChildAction": "L'enfant montre, sans compter, le tas qui a plus de chaussettes, puis donne une chaussette pour chaque patte de Lili.",
+      "dialogue": [
+        {
+          "parentFr": "Qui a plus de chaussettes ? Nounours ou Lili ?",
+          "expectedChild": "Il montre le gros tas, ou dit « Nounours ».",
+          "recastFr": "Nounours a plus de chaussettes. Lili a moins de chaussettes."
+        },
+        {
+          "parentFr": "Une chaussette pour chaque patte ?",
+          "expectedChild": "Il pose les chaussettes une par une près des pattes.",
+          "recastFr": "Une chaussette ici, une là… Chaque patte a sa chaussette !"
+        }
+      ],
+      "competencies": [{ "tagKind": "review", "competencyId": "TK-PS-MTH-QTY-05" }]
+    },
+    {
+      "index": 3,
+      "kind": "play",
+      "title": "Le panier des vêtements",
+      "minutes": 12,
+      "optional": false,
+      "adultGuided": false,
+      "steps": [
+        "Juste après le gros tas, laissez l'enfant jouer librement avec les vêtements, les chaussettes, Lili et Nounours : habiller, déshabiller, faire des tas, faire parler les peluches… C'est lui qui décide.",
+        "Restez à côté, sans consigne et sans série de questions. De temps en temps seulement, redites en français ce qu'il fait dire aux peluches : « Lili aime le bonnet. »",
+        "Une seule idée, et seulement s'il en demande une : « Nounours a froid aux pieds ? »",
+        "Ensuite, rangez et passez à la pause boisson et repos (5 min)."
+      ],
+      "expectedChildAction": "L'enfant joue avec les vêtements et les peluches à sa façon, et fait peut-être parler Lili ou Nounours.",
+      "dialogue": [
+        {
+          "parentFr": "(S'il fait parler Lili) Oh, Lili parle !",
+          "expectedChild": "Il continue, avec un mot ou un bruit.",
+          "recastFr": "Redites en français ce que Lili a « dit » : « Lili veut le bonnet. »"
+        },
+        {
+          "parentFr": "(S'il habille Nounours) Tu l'habilles !",
+          "expectedChild": "Il continue, ou dit le nom du vêtement.",
+          "recastFr": "Le tee-shirt sur Nounours. Il est content !"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "observe", "competencyId": "TK-PS-EVR-CRP-03" },
+        { "tagKind": "review", "competencyId": "TK-PS-MTH-QTY-05" }
+      ]
+    },
+    {
+      "index": 4,
+      "kind": "story",
+      "title": "Histoire : Lili n'aime pas la pluie",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause boisson et repos, asseyez-vous côte à côte avec les trois dessins. Montrez un dessin à la fois, en cachant les autres avec la main (histoire originale Teka).",
+        "Dessin 1 : « Il pleut. Lili n'aime pas la pluie : ses pieds sont mouillés ! » Dessin 2 : « Lili met son bonnet. Elle aime son bonnet tout doux. » Dessin 3 : « Lili retrouve Nounours. Elle sait faire un câlin. Lili est contente. »",
+        "Racontez une deuxième fois ; à chaque dessin : « Où est Lili ? » L'enfant la montre et dit ou montre ce qu'elle fait.",
+        "Rituel de fin (1 min) : « C'est fini. Bravo ! Qu'est-ce que Lili aime ? » Acceptez un geste, puis au revoir Lili et Nounours."
+      ],
+      "expectedChildAction": "L'enfant écoute, montre Lili sur chaque dessin et dit ou montre ce qu'elle aime et ce qu'elle fait.",
+      "dialogue": [
+        {
+          "parentFr": "Où est Lili sur ce dessin ?",
+          "expectedChild": "Il montre Lili, ou dit « là ».",
+          "recastFr": "La voilà, Lili, sous la pluie."
+        },
+        {
+          "parentFr": "Lili aime la pluie ?",
+          "expectedChild": "Il secoue la tête, ou dit « non ».",
+          "recastFr": "Non, Lili n'aime pas la pluie. Elle aime son bonnet."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "observe", "competencyId": "TK-PS-LNG-CMP-01" },
+        { "tagKind": "observe", "competencyId": "TK-PS-EVR-CRP-03" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: J'aime / je n'aime pas = I like / I don't like, Je sais… = I can…, doux = soft, mouillé = wet, plus / moins = more / fewer. Likes are said for the puppets; your child never has to share their own. If they do, recast warmly; nothing is written down. If your child says something worrying, listen calmly and seek appropriate local help."
+  },
+  "practice": "Pendant la semaine, en habillant l'enfant, faites dire à Nounours : « J'aime ce tee-shirt ! » ou « Je sais mettre mes chaussettes ! » ; regardez un livre et cherchez le même personnage de page en page.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-PS-MTH-QTY-05",
+      "minutes": 3,
+      "how": "Dans « Le gros tas de Lili » : l'enfant montre, sans compter, le tas qui a plus de chaussettes (sept contre deux), puis donne une chaussette pour chaque patte de Lili (correspondance un pour un)."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-PS-EVR-CRP-03",
+      "watchFor": "Avec Lili et Nounours : utilise-t-il « j'aime », « je n'aime pas » ou « je sais » (pour une peluche ou pour lui, s'il le veut) ? Montre-t-il de la fierté pour une chose réussie ? Ne notez jamais ses goûts ni ce qu'il dit de lui : seulement l'usage des formules.",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-PS-LNG-CMP-01",
+      "watchFor": "Dans l'histoire : montre-t-il Lili sur chacun des trois dessins ? La nomme-t-il ? Dit-il ou montre-t-il ce qu'elle fait ? Notez à part s'il a compris « Où est Lili ? » en français.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Deux vêtements seulement (le bonnet doux, la chaussette mouillée) ; l'enfant répond par oui ou non avec la tête ; deux tas très, très différents (huit contre une).",
+    "harder": "L'enfant fait parler Lili lui-même avec « j'aime » ou « je n'aime pas » ; il ajoute un troisième vêtement ; il dit qui a moins de chaussettes avec le mot « moins »."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : trois dessins faits à la main, quelques vêtements, des chaussettes roulées et deux peluches suffisent.",
+  "safety": [
+    "Les goûts et les émotions passent par les peluches ; l'enfant n'est jamais obligé de parler de lui ; rien de ce qu'il dit n'est noté (SR-EVAR, SR-PRIV).",
+    "Si l'enfant dit quelque chose d'inquiétant, écoutez calmement et cherchez une aide professionnelle locale adaptée ; ne promettez pas de garder un secret (SR-EVAR).",
+    "Chaussette juste humide ; on essuie l'eau qui coule (SR-WATER).",
+    "Objets grands et souples seulement (SR-SMALL).",
+    "Pause mouvement sur un sol dégagé, l'adulte présent (SR-MOVE).",
+    "Le français d'abord ; un geste ou un mot anglais sont accueillis (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, yeux frottés, refus répétés, agitation, pleurs, malaise quand on parle de lui. Changez de sujet avec Nounours, chantez doucement, puis terminez par le rituel de fin. On laisse tomber d'abord « Le gros tas de Lili » ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Pas de nouvel objectif aujourd'hui ; rien n'est validé automatiquement. Parler de soi reste léger et facultatif : Teka n'enregistre aucun goût de l'enfant. Les livres de la maison peuvent remplacer les dessins (SR-IND)."
+}

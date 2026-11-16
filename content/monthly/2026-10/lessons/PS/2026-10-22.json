@@ -1,0 +1,234 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-PS-2026-10-22",
+  "academicYear": "2026-2027",
+  "level": "PS",
+  "date": "2026-10-22",
+  "contentOrigin": "canonical",
+  "title": "La boîte à comptines de Nounours",
+  "goals": [
+    {
+      "fr": "Choisir une carte dans la boîte à comptines et dire ou chanter la comptine avec l'adulte, avec les gestes.",
+      "enParentNote": "New today: building a repertoire. At least five rhymes by the end of the year is the official minimum; no pressure today."
+    },
+    {
+      "fr": "Marcher sur une ligne au sol, avancer à quatre pattes et rouler, comme Lili sur son chemin.",
+      "enParentNote": "Observation point: new balances through varied movement, at floor level only."
+    }
+  ],
+  "childSentence": "Je prends une carte : la chaussette ! Chaussette au pied, bonnet sur la tête !",
+  "competencyLinks": {
+    "focus": ["TK-PS-ART-VOX-03"],
+    "review": ["TK-PS-LNG-DIS-04"],
+    "observe": ["TK-PS-PHY-EQU-01"],
+    "readinessChecks": []
+  },
+  "entryCheck": "Point de départ : l'enfant participe déjà à une comptine connue avec les gestes (7 octobre). Les comptines de septembre et d'octobre forment la boîte ; le parcours au sol (22 septembre, 2 octobre) revient. Si c'est nouveau, ce n'est pas un retard.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-PS-ART-VOX-03",
+      "indicators": [
+        "Dit ou chante une comptine connue en même temps que l'adulte, avec les gestes.",
+        "Choisit une carte et reconnaît de quelle comptine il s'agit (il commence le geste).",
+        "Demande une comptine qu'il aime (« encore la balle ! »)."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Une boîte à chaussures (la boîte à comptines) et des cartes en papier ou en carton",
+      "qty": "1 + 6",
+      "safety": "Cartes grandes comme une main ; sans agrafe (SR-SMALL)."
+    },
+    {
+      "item": "Un gros feutre pour dessiner un petit signe sur chaque carte",
+      "qty": "1",
+      "safety": "Utilisé par l'adulte ; bouchon gardé (SR-ART, SR-SMALL)."
+    },
+    {
+      "item": "Une ligne au sol : ruban adhésif de peinture, une corde ou une écharpe à plat",
+      "qty": "1 (2 à 3 m)",
+      "safety": "Bien à plat, retirée après (SR-MOVE)."
+    },
+    {
+      "item": "Un tapis ou une couverture pliée pour rouler",
+      "qty": "1",
+      "safety": "Sol dégagé, sans coin pointu (SR-MOVE)."
+    },
+    {
+      "item": "Nounours, et Lili la tortue (une peluche, ou votre main)",
+      "qty": "1 + 1",
+      "safety": "Peluches sans petite pièce (SR-SMALL)."
+    }
+  ],
+  "preparation": {
+    "minutes": 9,
+    "steps": [
+      "Lisez le guide une fois. Relisez les comptines du mois de septembre et d'octobre que vous chantez déjà (elles sont dans les guides).",
+      "Déroulé, à adapter : rituel d'ouverture 2 min → « Une carte, une comptine » 4 min → jeu libre 10 min → pause mouvement 5 min → « Le chemin de Lili » 3 min → « Le concert de Nounours » 12 min → boisson et repos 5 min → histoire 3 min → rituel de fin 1 min.",
+      "Dessinez un signe simple par comptine : une porte (« Bonjour la porte »), une balle (« Un, deux, trois »), un pied (« Pim, pam, poum »), deux mains (« Frotte, frotte »), une chaussette (« Chaussette au pied »), une tête (« Voici la tête »). Mettez les cartes dans la boîte.",
+      "Posez la ligne au sol et le tapis au bout. Mettez le téléphone hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour et comptine du mois", "kind": "ritual", "minutes": 2, "adultGuided": true },
+    { "name": "Jeu libre, au choix de l'enfant (après les cartes)", "kind": "free_play", "minutes": 10, "adultGuided": false },
+    { "name": "Pause mouvement : danser librement sur une comptine chantée", "kind": "movement", "minutes": 5, "adultGuided": false },
+    { "name": "Pause boisson et repos (avant l'histoire)", "kind": "rest", "minutes": 5, "adultGuided": false },
+    { "name": "Rituel de fin : c'est fini", "kind": "ritual", "minutes": 1, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "micro_block",
+      "title": "Une carte, une comptine",
+      "minutes": 4,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (2 min) : « Bonjour ! On commence. » Chantez la comptine du mois (texte original Teka), en vous arrêtant avant le dernier mot de chaque ligne : « Chaussette au pied, bonnet sur la… (tête) / manche au bras, et hop, c'est la… (fête) ! / Je m'habille, un, deux… (trois), / Nounours aussi, comme… (moi) ! »",
+        "Montrez la boîte à comptines : « Dans cette boîte, il y a nos comptines ! » Montrez deux cartes et chantez chaque comptine avec les gestes, ensemble.",
+        "L'enfant tire une carte : « C'est quelle comptine ? » S'il fait le geste (taper du pied, frotter les mains), commencez la comptine avec lui. Chantez ensemble ; il dit ce qu'il peut.",
+        "Deux ou trois cartes suffisent. Ensuite, jeu libre (10 min) puis pause mouvement (5 min)."
+      ],
+      "expectedChildAction": "L'enfant dit les fins de lignes de la comptine du mois, tire une carte, reconnaît la comptine par un geste ou un mot, et la chante avec l'adulte.",
+      "dialogue": [
+        {
+          "parentFr": "Tu as tiré le pied ! C'est quelle comptine ?",
+          "expectedChild": "Il tape du pied, ou dit « pim pam ».",
+          "recastFr": "« Pim, pam, poum » ! On la chante ensemble ?"
+        },
+        {
+          "parentFr": "Je m'habille, un, deux… ?",
+          "expectedChild": "Il dit « trois », ou lève trois doigts.",
+          "recastFr": "Trois ! Nounours aussi, comme moi !"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-ART-VOX-03" },
+        { "tagKind": "review", "competencyId": "TK-PS-LNG-DIS-04" }
+      ]
+    },
+    {
+      "index": 2,
+      "kind": "micro_block",
+      "title": "Le chemin de Lili",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement : « Lili la tortue rentre chez elle par un petit chemin. » Posez Lili au bout du tapis. L'enfant marche sur la ligne, un pied devant l'autre, les bras écartés.",
+        "Puis il avance à quatre pattes comme Lili, et il roule sur le côté sur le tapis, jusqu'à elle.",
+        "Restez à côté, à portée de main. Deux ou trois passages, en changeant l'ordre si l'enfant le veut. Tout se fait au sol."
+      ],
+      "expectedChildAction": "L'enfant marche sur la ligne au sol, avance à quatre pattes, puis roule sur le tapis jusqu'à Lili.",
+      "dialogue": [
+        {
+          "parentFr": "Sur la ligne, comme un funambule… Et maintenant ?",
+          "expectedChild": "Il se met à quatre pattes, ou dit « Lili ».",
+          "recastFr": "À quatre pattes, comme Lili ! Et tu roules…"
+        },
+        {
+          "parentFr": "Tu es arrivé chez Lili ?",
+          "expectedChild": "Il touche Lili, ou dit « là ».",
+          "recastFr": "Tu es arrivé ! Lili est contente."
+        }
+      ],
+      "competencies": [{ "tagKind": "observe", "competencyId": "TK-PS-PHY-EQU-01" }]
+    },
+    {
+      "index": 3,
+      "kind": "play",
+      "title": "Le concert de Nounours",
+      "minutes": 12,
+      "optional": false,
+      "adultGuided": false,
+      "steps": [
+        "Juste après le chemin, laissez l'enfant jouer librement avec la boîte à comptines, les cartes, Nounours et Lili : tirer des cartes, faire chanter Nounours, refaire le chemin… C'est lui qui décide.",
+        "Restez à côté, sans consigne et sans série de questions. S'il commence une comptine, chantez avec lui. S'il tire une carte et vous la tend, chantez-la ensemble.",
+        "Une seule idée, et seulement s'il en demande une : « Nounours veut faire un concert pour Lili ? »",
+        "Ensuite, rangez les cartes dans la boîte et passez à la pause boisson et repos (5 min)."
+      ],
+      "expectedChildAction": "L'enfant joue avec les cartes de comptines, en commence peut-être une, et fait chanter Nounours à sa façon.",
+      "dialogue": [
+        {
+          "parentFr": "(S'il commence à frotter ses mains) Frotte, frotte, les deux mains…",
+          "expectedChild": "Il chante avec vous, ou continue le geste.",
+          "recastFr": "… le savon fait des câlins ! Tu as choisi cette comptine."
+        },
+        {
+          "parentFr": "(S'il fait chanter Nounours) Nounours chante !",
+          "expectedChild": "Il continue, ou rit.",
+          "recastFr": "Bravo, Nounours ! Quelle belle comptine."
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-ART-VOX-03" }]
+    },
+    {
+      "index": 4,
+      "kind": "story",
+      "title": "Histoire : Nounours a perdu sa chanson",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause boisson et repos, asseyez-vous avec l'enfant, Nounours et la boîte à comptines. Racontez lentement (histoire originale Teka).",
+        "« Nounours veut chanter, mais il a oublié sa chanson ! Il ouvre la boîte à comptines. Il tire une carte : une balle. “Un, deux, trois, la balle est à moi !” Non, ce n'est pas celle-là. Il tire une autre carte : une chaussette. “Chaussette au pied, bonnet sur la tête !” Oui ! C'est sa chanson préférée ! Et Lili danse. »",
+        "Racontez une deuxième fois : l'enfant tire les cartes pour Nounours et chante avec vous le début de chaque comptine.",
+        "Rituel de fin (1 min) : « C'est fini. Bravo ! On range la boîte à comptines jusqu'à la prochaine fois. » Au revoir Nounours."
+      ],
+      "expectedChildAction": "L'enfant écoute, tire les cartes pour Nounours et chante avec l'adulte le début des comptines.",
+      "dialogue": [
+        {
+          "parentFr": "Nounours tire une carte… c'est quoi ?",
+          "expectedChild": "Il dit « balle » ou « chaussette », ou fait le geste.",
+          "recastFr": "La chaussette ! Chaussette au pied…"
+        },
+        {
+          "parentFr": "C'est la chanson de Nounours ?",
+          "expectedChild": "Il fait oui ou non.",
+          "recastFr": "Oui, c'est sa chanson préférée !"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-ART-VOX-03" },
+        { "tagKind": "review", "competencyId": "TK-PS-LNG-DIS-04" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: la boîte à comptines = the rhyme box, une comptine = a nursery rhyme, la ligne = the line, à quatre pattes = on all fours, rouler = to roll. The cards only need a simple sign; your child recognises the rhyme by its gesture. Sing together; solo singing is not expected. English rhymes your child knows are welcome but are not counted."
+  },
+  "practice": "Pendant la semaine, laissez l'enfant tirer une carte de la boîte à comptines au bain ou au coucher, et chantez-la ensemble ; ajoutez une carte si une nouvelle comptine française lui plaît.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-PS-LNG-DIS-04",
+      "minutes": 2,
+      "how": "Au début de « Une carte, une comptine » : l'enfant dit avec l'adulte les fins de lignes de la comptine du mois (« tête », « fête », « trois », « moi »), comme le 7 octobre."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-PS-PHY-EQU-01",
+      "watchFor": "Dans « Le chemin de Lili » : marche-t-il quelques pas sur la ligne au sol ? Avance-t-il à quatre pattes, roule-t-il sur le côté ? Notez les façons de se déplacer réussies ; tout se fait au sol, sans matériel d'école.",
+      "evidenceScope": "home_preparatory"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Trois cartes seulement dans la boîte, les comptines les plus connues ; une ligne courte (un mètre) et seulement deux façons d'avancer.",
+    "harder": "L'enfant ajoute une carte pour une comptine qu'il aime ; il chante une comptine avec l'adulte jusqu'au bout ; il marche sur la ligne en portant Nounours."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : une boîte, des cartes dessinées à la main, une corde ou une écharpe au sol et un tapis suffisent.",
+  "safety": [
+    "Parcours au sol seulement : pas de banc, de chaise ni de lit ; l'adulte reste à portée de main (SR-HEIGHT, SR-MOVE).",
+    "Ligne bien à plat, sol dégagé, sans coin pointu (SR-MOVE).",
+    "Chants à voix normale, sans crier (SR-SOUND).",
+    "Cartes grandes, feutre utilisé par l'adulte (SR-SMALL, SR-ART).",
+    "Le français d'abord ; un geste ou un mot anglais sont accueillis (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, yeux frottés, refus répétés, chutes, agitation, pleurs. Chantez une comptine douce assis, puis terminez par le rituel de fin. On laisse tomber d'abord le chemin de Lili ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant ; aucun enregistrement n'est utilisé.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Cinq comptines au moins d'ici la fin de l'année : c'est l'objectif officiel, sans pression. Les structures d'escalade de l'école ne sont pas reproduites à la maison (SR-COLL, SR-IND)."
+}

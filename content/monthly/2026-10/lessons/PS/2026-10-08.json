@@ -1,0 +1,222 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-PS-2026-10-08",
+  "academicYear": "2026-2027",
+  "level": "PS",
+  "date": "2026-10-08",
+  "contentOrigin": "canonical",
+  "title": "Avant le pyjama, après le pyjama",
+  "goals": [
+    {
+      "fr": "Montrer ce que Nounours fait avant et après avoir mis son pyjama.",
+      "enParentNote": "No new objective today: observation points are « avant / après » and copying a short line."
+    },
+    {
+      "fr": "Refaire, juste en dessous d'un modèle entier, une file pareille : chaussette, gant, chaussette, gant.",
+      "enParentNote": "Copy only, below a full model; the line is never continued beyond the model."
+    }
+  ],
+  "childSentence": "Avant, le bain. Après, le pyjama, et au lit ! Pim, pam, poum… chut !",
+  "competencyLinks": {
+    "focus": [],
+    "review": ["TK-PS-LNG-PHM-02"],
+    "observe": ["TK-PS-TSP-TRP-01", "TK-PS-MTH-MOT-02"],
+    "readinessChecks": []
+  },
+  "entryCheck": "Pas de nouvel objectif aujourd'hui : on reprend « avant / après » (8 septembre), le coucher de Nounours (14 septembre), la file pareille (30 septembre) et « Pim, pam, poum » (11 septembre). Si c'est nouveau, ce n'est pas un retard.",
+  "successIndicators": [],
+  "materials": [
+    {
+      "item": "Nounours, une petite serviette (le bain), un tee-shirt d'enfant (le pyjama), un coussin (le lit)",
+      "qty": "1 + 1 + 1 + 1",
+      "safety": "Tissus sans cordon ; rien autour du cou (SR-SMALL)."
+    },
+    {
+      "item": "Chaussettes propres roulées en boule (modèle + copie)",
+      "qty": "4 (2 + 2), ou 6",
+      "safety": "Grandes boules souples (SR-SMALL)."
+    },
+    {
+      "item": "Gants de toilette ou petites serviettes pliées (modèle + copie)",
+      "qty": "4 (2 + 2), ou 6",
+      "safety": "Tissus propres et secs."
+    },
+    {
+      "item": "Une bassine vide (la baignoire de Nounours, sans eau)",
+      "qty": "1",
+      "safety": "Bassine vide : aujourd'hui, pas d'eau (SR-WATER)."
+    }
+  ],
+  "preparation": {
+    "minutes": 5,
+    "steps": [
+      "Lisez le guide une fois, avec la comptine et l'histoire à voix haute.",
+      "Déroulé, à adapter : rituel d'ouverture 2 min → « Avant, après : Nounours se prépare » 4 min → jeu libre 10 min → pause mouvement 5 min → « La file des vêtements » 3 min → « Le dodo de Nounours » 12 min → boisson et repos 5 min → histoire 3 min → rituel de fin 1 min.",
+      "Posez par terre, de gauche à droite : la bassine vide, le tee-shirt plié, le coussin. Gardez les chaussettes et les gants dans un panier, à part.",
+      "Mettez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour et comptine du mois", "kind": "ritual", "minutes": 2, "adultGuided": true },
+    { "name": "Jeu libre, au choix de l'enfant (après « Avant, après »)", "kind": "free_play", "minutes": 10, "adultGuided": false },
+    { "name": "Pause mouvement : s'étirer au réveil, bâiller, se recoucher", "kind": "movement", "minutes": 5, "adultGuided": false },
+    { "name": "Pause boisson et repos (avant l'histoire)", "kind": "rest", "minutes": 5, "adultGuided": false },
+    { "name": "Rituel de fin : c'est fini", "kind": "ritual", "minutes": 1, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "micro_block",
+      "title": "Avant, après : Nounours se prépare",
+      "minutes": 4,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (2 min) : « Bonjour ! On commence. » Comptine du mois (texte original Teka), avec les gestes : « Chaussette au pied, bonnet sur la tête, / manche au bras, et hop, c'est la fête ! / Je m'habille, un, deux, trois, / Nounours aussi, comme moi ! »",
+        "« C'est le soir. Nounours se prépare pour dormir. » Faites jouer Nounours dans l'ordre, en le disant : la bassine (« le bain »), le tee-shirt (« le pyjama »), le coussin (« au lit »).",
+        "Montrez le pyjama : « Avant le pyjama, Nounours prend… ? » L'enfant montre la bassine. « Après le pyjama, il va… ? » Il montre le coussin.",
+        "Puis l'enfant fait jouer Nounours lui-même, et vous dites « avant… après… ». Ensuite, jeu libre (10 min) puis pause mouvement (5 min)."
+      ],
+      "expectedChildAction": "L'enfant montre ce que Nounours fait avant le pyjama (le bain) et après (au lit), puis fait jouer les étapes.",
+      "dialogue": [
+        {
+          "parentFr": "Avant le pyjama, Nounours prend… ?",
+          "expectedChild": "Il montre la bassine, ou dit « bain » ou « bath ».",
+          "recastFr": "Son bain ! Avant le pyjama, le bain."
+        },
+        {
+          "parentFr": "Et après le pyjama ?",
+          "expectedChild": "Il montre le coussin, ou dit « dodo ».",
+          "recastFr": "Après le pyjama, au lit ! Dodo, Nounours."
+        }
+      ],
+      "competencies": [{ "tagKind": "observe", "competencyId": "TK-PS-TSP-TRP-01" }]
+    },
+    {
+      "index": 2,
+      "kind": "micro_block",
+      "title": "La file des vêtements",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement, par terre : posez d'abord le modèle en entier, de gauche à droite, en nommant chaque objet : « une chaussette, un gant, une chaussette, un gant ». Le modèle reste visible jusqu'à la fin.",
+        "Donnez à l'enfant exactement les objets de la copie : deux chaussettes et deux gants. « Tu fais pareil, juste en dessous ? » Il pose un objet à la fois, en face de celui du modèle.",
+        "Aidez avec des mots et en montrant le modèle, pas avec vos mains. « C'est pareil ! » On s'arrête au bout du modèle : on ne continue jamais la file. Si c'est facile, un nouveau modèle entier de six objets, avec six objets pour la copie."
+      ],
+      "expectedChildAction": "L'enfant pose, juste en dessous du modèle entier, une file chaussette–gant pareille, objet par objet, avec les objets donnés.",
+      "dialogue": [
+        {
+          "parentFr": "Regarde le modèle : ici, une chaussette. Et en dessous ?",
+          "expectedChild": "Il pose une chaussette, ou un gant.",
+          "recastFr": "Une chaussette, pareil ! (Ou : Regarde le modèle : c'est une chaussette.)"
+        },
+        {
+          "parentFr": "C'est pareil ?",
+          "expectedChild": "Il compare, change un objet, ou dit « pareil ».",
+          "recastFr": "C'est pareil ! Chaussette, gant, chaussette, gant."
+        }
+      ],
+      "competencies": [{ "tagKind": "observe", "competencyId": "TK-PS-MTH-MOT-02" }]
+    },
+    {
+      "index": 3,
+      "kind": "play",
+      "title": "Le dodo de Nounours",
+      "minutes": 12,
+      "optional": false,
+      "adultGuided": false,
+      "steps": [
+        "Juste après la file, laissez l'enfant jouer librement avec Nounours, la bassine vide, le tee-shirt, le coussin, les chaussettes et les gants : donner le bain, habiller, coucher, réveiller… C'est lui qui décide.",
+        "Restez à côté, sans consigne et sans série de questions. De temps en temps seulement, nommez ce qu'il fait : « Nounours est dans son bain. » « Après, au lit ! »",
+        "S'il aligne des objets à sa façon, laissez-le : on ne lui demande pas de continuer une file.",
+        "Ensuite, rangez ensemble et passez à la pause boisson et repos (5 min)."
+      ],
+      "expectedChildAction": "L'enfant joue à sa façon le bain, l'habillage et le coucher de Nounours.",
+      "dialogue": [
+        {
+          "parentFr": "(S'il couche Nounours) Chut… Nounours dort ?",
+          "expectedChild": "Il met le doigt sur la bouche, ou dit « dodo ».",
+          "recastFr": "Chut, Nounours dort sur son lit."
+        },
+        {
+          "parentFr": "(S'il le réveille) Bonjour, Nounours ! C'est le matin ?",
+          "expectedChild": "Il fait oui, ou rit.",
+          "recastFr": "Bonjour ! Après la nuit, c'est le matin."
+        }
+      ],
+      "competencies": [{ "tagKind": "observe", "competencyId": "TK-PS-TSP-TRP-01" }]
+    },
+    {
+      "index": 4,
+      "kind": "story",
+      "title": "Histoire : Pim, pam, poum, Nounours va au lit",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause boisson et repos, asseyez-vous avec l'enfant, Nounours, la bassine, le tee-shirt et le coussin. Racontez lentement (histoire originale Teka) en faisant jouer Nounours.",
+        "« C'est le soir. D'abord, Nounours prend son bain : plouf ! Après le bain, il met son pyjama. Après le pyjama, il va au lit. Mais Nounours ne dort pas ! Il tape du pied : pim, pam, poum ! Il tape des mains : bim, bam, boum ! Lili la tortue chuchote : “Pim, pam, poum… chut !” Et Nounours s'endort. »",
+        "Racontez une deuxième fois : l'enfant dit « pim, pam, poum » et « bim, bam, boum » avec vous, en tapant des pieds puis des mains, et finit par « chut ! ».",
+        "Rituel de fin (1 min) : « C'est fini. Bravo ! Après le pyjama, Nounours va… ? » Acceptez un geste, puis bonne nuit Nounours."
+      ],
+      "expectedChildAction": "L'enfant écoute, dit avec l'adulte « pim, pam, poum » et « bim, bam, boum » avec les gestes, et montre ce que fait Nounours après le pyjama.",
+      "dialogue": [
+        {
+          "parentFr": "Nounours tape du pied : pim, pam… ?",
+          "expectedChild": "Il dit « poum » en tapant du pied.",
+          "recastFr": "Poum ! Pim, pam, poum !"
+        },
+        {
+          "parentFr": "Et après le bain ?",
+          "expectedChild": "Il montre le tee-shirt, ou dit « pyjama ».",
+          "recastFr": "Après le bain, le pyjama !"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-PS-LNG-PHM-02" },
+        { "tagKind": "observe", "competencyId": "TK-PS-TSP-TRP-01" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: no new objective today. avant = before, après = after, le bain = the bath, le pyjama = pyjamas, au lit = to bed, pareil = the same. Accept pointing as an answer. Copy the line only, below a complete model, with exactly the objects needed; never ask to continue it. « Pim, pam, poum / bim, bam, boum » plays with close sounds: say it slowly first."
+  },
+  "practice": "Pendant la semaine, au vrai coucher, dites « Avant le pyjama… après le pyjama… » ; au rangement du linge, posez un petit modèle chaussette–gant et laissez l'enfant le copier juste en dessous.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-PS-LNG-PHM-02",
+      "minutes": 2,
+      "how": "Dans l'histoire : l'enfant dit avec l'adulte « pim, pam, poum » et « bim, bam, boum » (sons proches p / b / m) en tapant des pieds puis des mains, comme le 11 septembre."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-PS-TSP-TRP-01",
+      "watchFor": "Dans « Avant, après » : montre-t-il ce qui vient avant le pyjama (le bain) et après (au lit) ? Dit-il « avant » ou « après », même avec aide ? Notez à part s'il a compris la question en français ou s'il a eu besoin du geste.",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-PS-MTH-MOT-02",
+      "watchFor": "Dans « La file des vêtements » : copie-t-il juste en dessous, objet par objet, la file de quatre (ou six) objets, avec les objets donnés ? Compare-t-il avec le modèle ? Continuer la file n'est pas attendu.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Deux étapes seulement (le bain, puis le lit) ; une file modèle de deux objets avec deux objets pour la copie ; vous dites « pim, pam, poum », l'enfant tape du pied.",
+    "harder": "Trois étapes à remettre dans l'ordre (bain, pyjama, lit) ; un nouveau modèle entier de six objets copié juste en dessous ; l'enfant dit seul « bim, bam, boum »."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : Nounours, une bassine vide, un tee-shirt, un coussin, des chaussettes et des gants de toilette suffisent.",
+  "safety": [
+    "Bassine vide : pas d'eau aujourd'hui (SR-WATER).",
+    "Objets grands et souples seulement ; tissus sans cordon, rien autour du cou (SR-SMALL).",
+    "On tape doucement des pieds et des mains ; pas de cris (SR-SOUND).",
+    "Pause mouvement sur un sol dégagé, l'adulte présent (SR-MOVE).",
+    "Le français d'abord ; un geste ou un mot anglais sont accueillis (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, yeux frottés, refus répétés, agitation, pleurs. Couchez Nounours, chuchotez « chut », puis terminez par le rituel de fin. On laisse tomber d'abord la file à six objets ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Pas de nouvel objectif aujourd'hui ; rien n'est validé automatiquement. Les repères de la journée viennent de la maison, pas de l'école ; l'heure n'est pas un objectif. Continuer une file au-delà du modèle viendra après quatre ans (SR-IND)."
+}

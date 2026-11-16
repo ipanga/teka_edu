@@ -1,0 +1,209 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-GS-2026-10-07",
+  "academicYear": "2026-2027",
+  "level": "GS",
+  "date": "2026-10-07",
+  "contentOrigin": "canonical",
+  "title": "Les animaux du quartier et le pantin qui plie",
+  "goals": [
+    {
+      "fr": "Sans nouvel objectif, on revoit et on observe : classer les animaux du quartier par ce qui couvre leur corps et par leur façon de bouger, en décrivant pour faire deviner.",
+      "enParentNote": "No new skill today: revisits and observations only. Animals are pictures or seen from a distance, never handled."
+    },
+    {
+      "fr": "Reformuler quand l'autre n'a pas compris, revoir les articulations, et frapper doucement puis fort sur un tambour de cuisine.",
+      "enParentNote": "You will sometimes say « Je n'ai pas compris » on purpose: the child tries other words or a gesture. English rescue words are fine."
+    }
+  ],
+  "childSentence": "Tu n'as pas compris ? Je le dis autrement : il a des plumes, deux pattes, et il vole !",
+  "competencyLinks": {
+    "focus": [],
+    "review": ["TK-GS-VIV-COR-01", "TK-GSB-ART-INS-02"],
+    "observe": ["TK-GS-VIV-ANI-01", "TK-GS-LNG-DIS-03"],
+    "readinessChecks": [
+      {
+        "competencyId": "TK-GSB-ART-INS-02",
+        "ifNotYetSeen": "Si l'enfant ne produit pas encore un son doux puis un son fort à la demande, demain la séance commence par ce même jeu, avec vos mains sur les siennes ; le lien entre le geste et le son n'est pas noté comme réussi ce jour-là."
+      }
+    ]
+  },
+  "entryCheck": "Le 9 septembre, l'enfant a classé des animaux (poils, plumes, écailles) ; le 25, il a nommé des articulations. Si ces séances n'ont pas eu lieu, ce n'est pas un retard : les mots sont redits ici.",
+  "successIndicators": [],
+  "materials": [
+    {
+      "item": "Huit cartes dessinées par l'adulte : chat, chien, poule, pigeon, poisson, lézard, chèvre, papillon",
+      "qty": "8",
+      "safety": "Dessins seulement ; aucun animal n'est attrapé ni touché (SR-OUT)."
+    },
+    {
+      "item": "Trois feuilles pour trier : « poils », « plumes », « écailles »",
+      "qty": "3",
+      "safety": "Rien à signaler."
+    },
+    {
+      "item": "Une casserole en métal ou un seau en plastique retourné (le tambour), une cuillère en bois",
+      "qty": "1 + 1",
+      "safety": "Casserole froide et propre ; volume moyen, loin des oreilles (SR-SOUND)."
+    },
+    {
+      "item": "Pilou le hérisson",
+      "qty": "1",
+      "safety": "Sans petite décoration collée."
+    }
+  ],
+  "preparation": {
+    "minutes": 6,
+    "steps": [
+      "Lisez le guide une fois, avec l'histoire à voix haute.",
+      "Déroulé : rituel 3 min → « Devine l'animal du quartier » 10 min → pause mouvement 4 min → « Le pantin qui plie » 8 min → eau 3 min → « Le tambour doux, le tambour fort » 9 min → histoire et rituel de fin 6 min. Un peu moins de 45 minutes : on peut s'arrêter avant.",
+      "Dessinez les huit animaux, un par carte, sans écrire leur nom. Préparez le tambour et la cuillère. Rangez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour, la date et la comptine des animaux", "kind": "ritual", "minutes": 3, "adultGuided": true },
+    { "name": "Pause mouvement : marcher comme les animaux du quartier", "kind": "movement", "minutes": 4, "adultGuided": false },
+    { "name": "Eau et pause", "kind": "transition", "minutes": 3, "adultGuided": false },
+    { "name": "Histoire et rituel de fin", "kind": "ritual", "minutes": 6, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "block",
+      "title": "Devine l'animal du quartier",
+      "minutes": 10,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (3 min) : « Bonjour ! Aujourd'hui, nous sommes… » (la date du jour où vous jouez). Comptine du 9 septembre : « Le chat a des poils tout doux, / la poule a des plumes, coucou ! / Le poisson a des écailles qui brillent, / et Pilou, sur le dos, des piquants qui piquent ! »",
+        "Triez ensemble : l'enfant pose chaque carte sur « poils », « plumes » ou « écailles ». Le papillon n'entre nulle part : « Le papillon, c'est un insecte : il a des ailes fines, ni poils de chat ni plumes. » On le met à part.",
+        "Deuxième tri : comment bouge chaque animal ? « Il vole avec des ailes, il nage avec des nageoires, il marche avec des pattes. »",
+        "Jeu de devinette : l'enfant prend une carte en cachette et la décrit sans dire le nom. Une fois ou deux, dites exprès : « Je n'ai pas compris. » Il essaie d'autres mots ou un geste. Puis inversez : vous décrivez, il devine.",
+        "Ensuite, pause mouvement (4 min) : on marche comme le chat (sans bruit), le pigeon (en balançant la tête), la chèvre (à quatre pattes), on nage comme le poisson."
+      ],
+      "expectedChildAction": "L'enfant classe les animaux par poils, plumes, écailles, associe ailes, nageoires et pattes à la façon de bouger, et décrit une carte en reformulant quand l'adulte n'a pas compris.",
+      "dialogue": [
+        {
+          "parentFr": "Le pigeon, il a des poils, des plumes ou des écailles ?",
+          "expectedChild": "« Des plumes ! »",
+          "recastFr": "Des plumes. Et il vole avec ses ailes."
+        },
+        {
+          "parentFr": "Décris ton animal, sans dire son nom.",
+          "expectedChild": "« Il fait miaou. »",
+          "recastFr": "Mmm… Je n'ai pas compris. Dis-le autrement : comment est son corps ?"
+        },
+        {
+          "parentFr": "Je n'ai pas compris. Tu peux le dire autrement ?",
+          "expectedChild": "« Il a des poils, quatre pattes… » ou un mot en anglais, ou un geste.",
+          "recastFr": "Ah ! Tu veux dire qu'il a des poils et quatre pattes, et qu'il fait « miaou » ? C'est le chat !"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "observe", "competencyId": "TK-GS-VIV-ANI-01" },
+        { "tagKind": "observe", "competencyId": "TK-GS-LNG-DIS-03" }
+      ]
+    },
+    {
+      "index": 2,
+      "kind": "block",
+      "title": "Le pantin qui plie",
+      "minutes": 8,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Comptine du 25 septembre, avec les gestes : « Plie la cheville, plie le genou, / plie la hanche, et hop, debout ! / Tourne l'épaule, plie le coude, / plie le poignet, et on recommence tout ! »",
+        "Jeu du pantin : « Pilou dit : plie le genou ! » L'enfant plie seulement quand vous dites « Pilou dit ». Si vous dites seulement « Plie le coude ! », il ne bouge pas.",
+        "Inversez : l'enfant donne les ordres et vous êtes le pantin. Trompez-vous une fois (pliez le coude au lieu du genou) : il vous corrige.",
+        "Montrez une partie entre deux articulations : « Entre le coude et le poignet, c'est l'avant-bras. Entre la hanche et le genou, c'est la cuisse. » L'enfant touche et répète."
+      ],
+      "expectedChildAction": "L'enfant plie l'articulation demandée seulement au bon signal, donne des ordres avec les noms des articulations et montre une partie entre deux articulations.",
+      "dialogue": [
+        {
+          "parentFr": "Pilou dit : plie le coude !",
+          "expectedChild": "Il plie le coude.",
+          "recastFr": "Tu plies le coude : il est au milieu du bras."
+        },
+        {
+          "parentFr": "Qu'est-ce qu'il y a entre le coude et le poignet ?",
+          "expectedChild": "« Le bras. » ou il montre.",
+          "recastFr": "C'est l'avant-bras : entre le coude et le poignet."
+        }
+      ],
+      "competencies": [{ "tagKind": "review", "competencyId": "TK-GS-VIV-COR-01" }]
+    },
+    {
+      "index": 3,
+      "kind": "block",
+      "title": "Le tambour doux, le tambour fort",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après l'eau et la pause, repère de départ : posez la casserole retournée. « Fais un son tout doux… Maintenant, un son fort. » Puis dans l'autre ordre. (Pas encore vu : voir le repère.)",
+        "Jeu du chat et du chien : quand vous montrez la carte du chat, il tape tout doux avec le bout des doigts ; la carte du chien, il tape fort avec la paume. Changez de carte de plus en plus vite.",
+        "« Comment tu fais pour que ce soit doux ? » L'enfant explique : le bout des doigts, lentement. Ne faites pas encore d'autres sons : ce sera le jeu de demain.",
+        "Juste après, histoire et rituel de fin (6 min) : histoire originale Teka « Le concert du quartier » (étape suivante), puis l'enfant décrit un animal à quelqu'un de la maison, qui devine.",
+        "« Le soir, dans le quartier, les animaux font un concert. Le chat tape tout doucement sur une boîte : tap, tap. Le chien tape très fort : BOUM ! Le pigeon dit : “Trop fort, je n'ai rien compris !” Alors le chien recommence, plus doucement. Le poisson écoute, la tête hors du bocal. Et Pilou ? Il frotte ses piquants : chhh, chhh. »"
+      ],
+      "expectedChildAction": "L'enfant produit un son doux puis un son fort sur le tambour à la demande et explique quel geste il utilise.",
+      "dialogue": [
+        {
+          "parentFr": "Fais un son tout doux.",
+          "expectedChild": "Il tape doucement du bout des doigts.",
+          "recastFr": "Tout doux, avec le bout des doigts. Et maintenant, fort !"
+        },
+        {
+          "parentFr": "Dans l'histoire, pourquoi le pigeon n'a rien compris ?",
+          "expectedChild": "« Parce que le chien tape trop fort. »",
+          "recastFr": "Le chien tapait trop fort. Alors il a recommencé plus doucement."
+        }
+      ],
+      "competencies": [{ "tagKind": "review", "competencyId": "TK-GSB-ART-INS-02" }]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: les poils / les plumes / les écailles = fur / feathers / scales, les ailes / les nageoires / les pattes = wings / fins / legs, l'avant-bras / la cuisse = forearm / thigh. « Je n'ai pas compris, dis-le autrement » invites rephrasing; accept English words, then offer the French one."
+  },
+  "practice": "Pendant la semaine, en promenade, nommez les animaux vus de loin et ce qui couvre leur corps. Jouez à la devinette au repas, avec « Je n'ai pas compris » de temps en temps.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-GS-VIV-COR-01",
+      "minutes": 3,
+      "how": "Dans « Le pantin qui plie » : l'enfant plie l'articulation nommée, donne lui-même des ordres et montre l'avant-bras et la cuisse."
+    },
+    {
+      "competencyId": "TK-GSB-ART-INS-02",
+      "minutes": 2,
+      "how": "Repère de départ au début de « Le tambour doux, le tambour fort » : l'enfant produit un son doux puis un son fort sur une casserole retournée, à la demande."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-GS-VIV-ANI-01",
+      "watchFor": "L'enfant classe-t-il les animaux par poils, plumes, écailles ? Associe-t-il ailes, nageoires et pattes à voler, nager, marcher ? Notez la notion à part des mots français.",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-GS-LNG-DIS-03",
+      "watchFor": "Après « Je n'ai pas compris », l'enfant essaie-t-il d'autres mots, un geste ou un mot anglais ? Reste-t-il sur le sujet ? Le mot anglais est une aide de langue, pas une difficulté de conversation.",
+      "evidenceScope": "home_preparatory"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Cinq cartes (chat, poule, poisson, chien, pigeon) et un seul tri ; l'adulte décrit et l'enfant devine ; trois articulations seulement ; tambour : doux et fort sans changer vite.",
+    "harder": "L'enfant ajoute un animal et dit où il le classe ; il décrit sans geste ; il nomme six articulations et deux parties entre elles ; il joue un rythme doux-fort-doux."
+  },
+  "printerFreeVariant": "Aucune impression : les huit animaux sont dessinés à la main, le tambour est une casserole ou un seau, la comptine et l'histoire sont dans ce guide.",
+  "safety": [
+    "Les animaux sont dessinés ou observés de loin ; on ne touche jamais un animal inconnu ni un insecte (SR-OUT).",
+    "Tambour à volume moyen ; on ne tape pas près des oreilles de quelqu'un ; casserole froide (SR-SOUND).",
+    "Pause mouvement sur un sol dégagé ; à quatre pattes sur un tapis (SR-MOVE).",
+    "Le français d'abord ; l'enfant peut répondre en anglais ou en mélangeant, et l'adulte redit en français sans corriger (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, réponses au hasard, coups trop forts répétés, agitation. Rangez le tambour, faites une marche du chat très lente, puis l'histoire. On laisse tomber d'abord le deuxième tri, puis l'inversion des rôles. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Séance sans nouvel objectif. La conversation avec l'adulte remplace les échanges entre camarades : l'observation reste préparatoire. Le papillon (insecte) montre que tous les animaux n'entrent pas dans trois cases (SR-COLL, SR-IND)."
+}

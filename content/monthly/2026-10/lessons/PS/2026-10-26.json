@@ -1,0 +1,247 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-PS-2026-10-26",
+  "academicYear": "2026-2027",
+  "level": "PS",
+  "date": "2026-10-26",
+  "contentOrigin": "canonical",
+  "title": "Danse, Lili ! Musique lente, musique rapide",
+  "goals": [
+    {
+      "fr": "Bouger comme la musique : lentement quand elle est lente, vite quand elle est rapide, et s'arrêter quand elle s'arrête.",
+      "enParentNote": "New today: turning music into movement. Your own singing or tapping is the music; no recording is needed."
+    },
+    {
+      "fr": "Faire la voix des animaux, tout doux puis plus fort, et compter trois animaux.",
+      "enParentNote": "Observation point: playing with the voice. Counting to three is a short revisit."
+    }
+  ],
+  "childSentence": "La musique est lente : je danse comme Lili. Elle est rapide : je cours comme le chat ! Stop !",
+  "competencyLinks": {
+    "focus": ["TK-PS-ART-ECO-01"],
+    "review": ["TK-PS-LNG-CMP-01", "TK-PS-MTH-QTY-03"],
+    "observe": ["TK-PS-ART-VOX-01"],
+    "readinessChecks": []
+  },
+  "entryCheck": "Point de départ : l'enfant bouge déjà librement sur une musique (danse du torchon, 29 septembre). Lili sur les images, les voix d'animaux et « trois » reviennent ; si c'est nouveau, ce n'est pas un retard.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-PS-ART-ECO-01",
+      "indicators": [
+        "Change de mouvement quand la musique change (lent, rapide).",
+        "S'arrête quand la musique s'arrête, au moins une fois sur deux.",
+        "Invente un mouvement à lui pour une musique."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "La voix de l'adulte, et une casserole froide avec une cuillère en bois pour taper le rythme",
+      "qty": "1 + 1",
+      "safety": "On tape doucement ; jamais près des oreilles (SR-SOUND)."
+    },
+    {
+      "item": "Un foulard, un torchon ou une écharpe légère pour danser",
+      "qty": "2",
+      "safety": "Jamais noué autour du cou (SR-SMALL)."
+    },
+    {
+      "item": "Trois cartes dessinées par l'adulte : un chat, une grenouille, une vache",
+      "qty": "3",
+      "safety": "Cartes grandes, sans agrafe."
+    },
+    {
+      "item": "Trois dessins de Lili faits par l'adulte (voir la préparation)",
+      "qty": "3",
+      "safety": "Feuilles sans agrafe."
+    },
+    {
+      "item": "Nounours et Lili la tortue (une peluche, ou votre main)",
+      "qty": "1 + 1",
+      "safety": "Peluches sans petite pièce (SR-SMALL)."
+    }
+  ],
+  "preparation": {
+    "minutes": 9,
+    "steps": [
+      "Lisez le guide une fois, avec la chanson et l'histoire à voix haute.",
+      "Déroulé, à adapter : rituel d'ouverture 2 min → « Lent, rapide, stop ! » 4 min → jeu libre 10 min → pause mouvement 5 min → « Les voix des trois animaux » 3 min → « Le bal des animaux » 12 min → boisson et repos 5 min → histoire 3 min → rituel de fin 1 min.",
+      "Dessinez trois cartes d'animaux (un chat, une grenouille, une vache) et trois dessins de Lili : 1) Lili qui danse lentement ; 2) Lili à côté du chat qui court ; 3) Lili et le chat en statue.",
+      "Dégagez un espace pour danser. Mettez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour et comptine du mois", "kind": "ritual", "minutes": 2, "adultGuided": true },
+    { "name": "Jeu libre, au choix de l'enfant (après la danse)", "kind": "free_play", "minutes": 10, "adultGuided": false },
+    { "name": "Pause mouvement : s'allonger, écouter le calme, puis se relever doucement", "kind": "movement", "minutes": 5, "adultGuided": false },
+    { "name": "Pause boisson et repos (avant l'histoire)", "kind": "rest", "minutes": 5, "adultGuided": false },
+    { "name": "Rituel de fin : c'est fini", "kind": "ritual", "minutes": 1, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "micro_block",
+      "title": "Lent, rapide, stop !",
+      "minutes": 4,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (2 min) : « Bonjour ! On commence. » Comptine du mois (texte original Teka) : « Chaussette au pied, bonnet sur la tête, / manche au bras, et hop, c'est la fête ! / Je m'habille, un, deux, trois, / Nounours aussi, comme moi ! »",
+        "Donnez un foulard à l'enfant. « Écoute la musique ! » Chantez « la, la, la » très lentement, en tapant doucement la casserole : « Lent… comme Lili la tortue. » Dansez lentement avec le foulard.",
+        "Puis chantez et tapez vite : « Rapide… comme le chat ! » On bouge vite. Puis arrêtez tout d'un coup : la musique s'arrête, on fait la statue.",
+        "Changez plusieurs fois, sans prévenir. Laissez l'enfant inventer son mouvement. Ensuite, jeu libre (10 min) puis pause mouvement (5 min)."
+      ],
+      "expectedChildAction": "L'enfant danse lentement quand la musique est lente, vite quand elle est rapide, et fait la statue quand elle s'arrête.",
+      "dialogue": [
+        {
+          "parentFr": "Écoute… la musique est lente ou rapide ?",
+          "expectedChild": "Il bouge lentement, ou dit « lent » ou « slow ».",
+          "recastFr": "Lente ! Tu danses lentement, comme Lili."
+        },
+        {
+          "parentFr": "(La musique s'arrête.)",
+          "expectedChild": "Il fait la statue, ou continue en riant.",
+          "recastFr": "La musique s'arrête : statue ! Bravo."
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-ART-ECO-01" }]
+    },
+    {
+      "index": 2,
+      "kind": "micro_block",
+      "title": "Les voix des trois animaux",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement, posez les trois cartes d'animaux en ligne. « On compte les animaux ! » L'enfant touche chaque carte : « Un, deux, trois. » « Il y en a combien ? » Accueillez « trois » ou trois doigts.",
+        "Montrez une carte : « Le chat fait… miaou ! Tout doux… et plus fort ! » L'enfant fait la voix. Puis la grenouille (« croâ ») et la vache (« meuh »), tout doux puis plus fort, jamais en criant.",
+        "Si l'enfant dit le cri en anglais (« moo »), redites le cri français avec le sourire."
+      ],
+      "expectedChildAction": "L'enfant compte les trois cartes en les touchant, puis fait la voix du chat, de la grenouille et de la vache, tout doux puis plus fort.",
+      "dialogue": [
+        {
+          "parentFr": "La vache fait… ?",
+          "expectedChild": "Il dit « meuh », « moo », ou montre la carte.",
+          "recastFr": "Meuh ! La vache fait meuh. Tout doux… et plus fort : MEUH !"
+        },
+        {
+          "parentFr": "Il y a combien d'animaux ?",
+          "expectedChild": "Il dit « trois », ou montre trois doigts.",
+          "recastFr": "Trois animaux : un, deux, trois !"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "observe", "competencyId": "TK-PS-ART-VOX-01" },
+        { "tagKind": "review", "competencyId": "TK-PS-MTH-QTY-03" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "play",
+      "title": "Le bal des animaux",
+      "minutes": 12,
+      "optional": false,
+      "adultGuided": false,
+      "steps": [
+        "Juste après les voix, laissez l'enfant jouer librement avec les foulards, les cartes d'animaux, Nounours et Lili : danser, faire danser les peluches, imiter les animaux… C'est lui qui décide.",
+        "Restez à côté, sans consigne et sans série de questions. S'il vous demande la musique, chantez ou tapez le rythme qu'il veut ; s'il dit « stop », arrêtez-vous.",
+        "De temps en temps seulement, nommez ce qu'il fait : « Tu sautes comme la grenouille ! »",
+        "Ensuite, rangez et passez à la pause boisson et repos (5 min)."
+      ],
+      "expectedChildAction": "L'enfant danse et imite les animaux à sa façon, demande peut-être la musique ou le « stop ».",
+      "dialogue": [
+        {
+          "parentFr": "(S'il saute) Croâ, croâ, tu sautes comme la grenouille !",
+          "expectedChild": "Il saute encore, ou fait « croâ ».",
+          "recastFr": "Croâ ! La grenouille saute."
+        },
+        {
+          "parentFr": "(S'il dit « encore » ou « musique ») Une musique lente ou rapide ?",
+          "expectedChild": "Il choisit, avec un mot ou un geste.",
+          "recastFr": "Rapide ! Je chante vite… et stop !"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-ART-ECO-01" },
+        { "tagKind": "observe", "competencyId": "TK-PS-ART-VOX-01" }
+      ]
+    },
+    {
+      "index": 4,
+      "kind": "story",
+      "title": "Histoire : Lili danse lentement",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause boisson et repos, asseyez-vous côte à côte avec les trois dessins de Lili. Montrez un dessin à la fois, en cachant les autres avec la main (histoire originale Teka).",
+        "Dessin 1 : « Lili la tortue entend une musique lente. Elle danse… lentement. » Dessin 2 : « Le chat arrive. La musique devient rapide ! Le chat court, court, court. Lili essaie, mais elle est trop lente ! » Dessin 3 : « La musique s'arrête. Le chat et Lili font la statue. Lili rit : “La statue, ça, je sais faire !” »",
+        "Racontez une deuxième fois ; à chaque dessin : « Où est Lili ? » L'enfant la montre et fait le mouvement (lent, rapide, statue).",
+        "Rituel de fin (1 min) : « C'est fini. Bravo ! Une dernière statue… » Puis au revoir Lili et Nounours."
+      ],
+      "expectedChildAction": "L'enfant écoute, montre Lili sur chaque dessin et fait le mouvement de chaque moment de l'histoire.",
+      "dialogue": [
+        {
+          "parentFr": "Où est Lili sur ce dessin ?",
+          "expectedChild": "Il montre Lili, ou dit « là ».",
+          "recastFr": "La voilà, Lili, à côté du chat !"
+        },
+        {
+          "parentFr": "La musique s'arrête… ?",
+          "expectedChild": "Il fait la statue.",
+          "recastFr": "Statue ! Comme Lili et le chat."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-PS-LNG-CMP-01" },
+        { "tagKind": "focus", "competencyId": "TK-PS-ART-ECO-01" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: lent / lentement = slow / slowly, rapide / vite = fast, la musique s'arrête = the music stops, statue = freeze. French animal sounds: miaou (cat), croâ (frog), meuh (cow). Your voice or a pot-and-spoon rhythm is enough; Teka uses no copyrighted recording. Keep volumes moderate."
+  },
+  "practice": "Pendant la semaine, chantez une chanson lentement puis vite en dansant ensemble, et arrêtez-vous d'un coup : statue ! Au bain, faites parler les animaux tout doux, puis un peu plus fort.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-PS-LNG-CMP-01",
+      "minutes": 2,
+      "how": "Dans l'histoire : l'enfant retrouve Lili sur les trois dessins faits par l'adulte, la montre et fait ce qu'elle fait (danser lentement, la statue)."
+    },
+    {
+      "competencyId": "TK-PS-MTH-QTY-03",
+      "minutes": 1,
+      "how": "Dans « Les voix des trois animaux » : l'enfant compte les trois cartes en touchant chacune et répond « trois » (ou trois doigts) à « Il y en a combien ? »."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-PS-ART-VOX-01",
+      "watchFor": "Dans « Les voix des trois animaux » et au bal : fait-il des cris d'animaux à partir des cartes ? Change-t-il sa voix entre tout doux et plus fort ? Notez à part s'il utilise les cris français ou anglais ; aucune technique n'est attendue.",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-PS-ART-ECO-01",
+      "watchFor": "Dans « Lent, rapide, stop ! » : change-t-il de mouvement quand la musique change ? S'arrête-t-il quand elle s'arrête ? Invente-t-il un mouvement ? Observer n'est pas valider.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Seulement « lent » et « stop » ; deux cartes d'animaux ; l'enfant fait la voix avec vous, sans changer le volume.",
+    "harder": "Trois musiques (lente, rapide, sautillante) ; l'enfant chante lui-même pour que vous dansiez ; il fait une voix très grave puis très aiguë."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : votre voix, une casserole et une cuillère, des foulards et des dessins faits à la main suffisent.",
+  "safety": [
+    "Danse sur un sol dégagé, sans coin pointu ; l'adulte reste présent (SR-MOVE).",
+    "Volume modéré : on tape doucement, on ne crie pas, jamais près des oreilles (SR-SOUND).",
+    "Foulards jamais noués autour du cou ; aucun petit objet (SR-SMALL).",
+    "Aucun enregistrement protégé n'est utilisé ; si vous choisissez une musique, gardez-la courte et à faible volume (SR-SCREEN).",
+    "Le français d'abord ; un geste ou un mot anglais sont accueillis (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, yeux frottés, refus répétés, excitation qui monte, chutes, pleurs. Passez à une musique lente et une longue statue, puis terminez par le rituel de fin. On laisse tomber d'abord les voix fortes ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant ; la musique est la voix de l'adulte.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "À l'école, on écoute aussi des œuvres enregistrées ; Teka ne fournit pas d'enregistrement protégé et la voix de l'adulte les remplace. Aucune technique vocale n'est attendue (SR-IND)."
+}

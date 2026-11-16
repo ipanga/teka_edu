@@ -1,0 +1,260 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-GS-2026-10-28",
+  "academicYear": "2026-2027",
+  "level": "GS",
+  "date": "2026-10-28",
+  "contentOrigin": "canonical",
+  "title": "Un jeton par mot, et le livre des familles de Pilou",
+  "goals": [
+    {
+      "fr": "Découper l'oral : poser un jeton par mot dans une phrase courte, frapper les syllabes, et séparer quelques syllabes en deux sons (ma : m-a).",
+      "enParentNote": "Oral only, no reading. Liaison in French (les‿amis) makes word boundaries hard: help by saying the sentence slowly."
+    },
+    {
+      "fr": "Savoir qu'une quantité ne change pas avec la taille ou la place des objets (jusqu'à dix), et écouter une histoire sur des familles différentes et sur le respect du corps.",
+      "enParentNote": "The story is about fictional characters only. Never ask your child about your family or about their body; just read calmly and answer simply."
+    }
+  ],
+  "childSentence": "« Pilou met son bonnet » : quatre mots, quatre jetons ! Et « ma », ça fait m… a.",
+  "competencyLinks": {
+    "focus": ["TK-GS-LNG-ORE-01", "TK-GS-MTH-QTY-01"],
+    "review": ["TK-GSB-EVR-SOC-01", "TK-GSB-EVR-REL-04", "TK-GSB-EVR-SOC-02"],
+    "observe": ["TK-GS-VIV-OBJ-06"],
+    "readinessChecks": [
+      {
+        "competencyId": "TK-GSB-EVR-SOC-01",
+        "ifNotYetSeen": "Si l'enfant fait encore des remarques comme « c'est pour les filles » ou « pour les garçons », ne le grondez pas : redites calmement que tout le monde peut jouer à tout. Demain, le jeu du respect commence par une seule situation simple, et cet objectif n'est pas noté comme réussi ce jour-là."
+      },
+      {
+        "competencyId": "TK-GSB-EVR-REL-04",
+        "ifNotYetSeen": "Si l'enfant ne redit pas encore la règle du corps, ne posez pas de questions : relisez l'histoire un autre jour, calmement. Demain, la séance sur le respect reste centrée sur les marionnettes. Toute inquiétude se confie à un professionnel (médecin, école), pas à Teka."
+      },
+      {
+        "competencyId": "TK-GSB-EVR-SOC-02",
+        "ifNotYetSeen": "Si l'enfant ne dit pas encore que les familles peuvent être différentes, relisez simplement l'histoire, sans lui demander de décrire sa propre famille. Demain, le jeu du respect commence par une situation sans lien avec les familles, et cet objectif n'est pas noté comme réussi."
+      }
+    ]
+  },
+  "entryCheck": "Hier, l'enfant a frappé les syllabes et comparé une étiquette courte et une longue. S'il n'y arrivait pas encore, commencez par une phrase de trois mots et par les syllabes seulement, sans les sons, et ne notez pas encore le découpage comme réussi.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-GS-LNG-ORE-01",
+      "indicators": [
+        "Pose un jeton par mot pour une phrase courte et naturelle (trois à cinq mots).",
+        "Fait un pas par syllabe d'un mot connu.",
+        "Sépare une syllabe simple en deux sons (ma : m-a ; pi : p-i)."
+      ]
+    },
+    {
+      "competencyId": "TK-GS-MTH-QTY-01",
+      "indicators": [
+        "Fait une collection de huit objets qui correspond à une carte-nombre, avec des objets différents.",
+        "Dit qu'un groupe de sept étalé ou serré est toujours sept, sans recompter.",
+        "Dit qu'il y a autant de grosses que de petites cuillères quand il y en a neuf de chaque."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Huit gros jetons : bouchons de bocal, couvercles ou cartons ronds",
+      "qty": "8",
+      "safety": "Assez gros ; rangés hors de portée d'un enfant plus jeune (SR-SMALL)."
+    },
+    {
+      "item": "Neuf grandes cuillères et neuf petites cuillères (en plastique ou en bois)",
+      "qty": "9 + 9",
+      "safety": "Pas de couteau ; rien de coupant."
+    },
+    {
+      "item": "Cartes-nombres 7, 8, 9 et 10, écrites par l'adulte",
+      "qty": "4",
+      "safety": "Rien à signaler."
+    },
+    {
+      "item": "Six cartes dessinées (trousse de soins) : pansement, coton, gant, médicaments, ciseaux pointus, désinfectant",
+      "qty": "6",
+      "safety": "Dessins seulement : aucun médicament ni produit n'est sorti (SR-CHEM, SR-TOOLS)."
+    },
+    {
+      "item": "Une caisse de jouets variés : poupée, camion, dînette, outils en plastique, ballon",
+      "qty": "5",
+      "safety": "Jouets sans petites pièces."
+    },
+    {
+      "item": "Pilou le hérisson et Mina la souris",
+      "qty": "2",
+      "safety": "Sans petite décoration collée."
+    }
+  ],
+  "preparation": {
+    "minutes": 10,
+    "steps": [
+      "Lisez le guide une fois, avec l'histoire « Le livre des familles de Pilou » à voix haute, au calme, pour être à l'aise avec ses mots.",
+      "Déroulé : rituel 3 min → « Un jeton par mot » 10 min → pause mouvement 3 min → « Toujours huit ! » 9 min → eau 3 min → « Le livre des familles de Pilou » 9 min → rituel de fin 4 min.",
+      "Dessinez les six cartes de la trousse de soins. Sortez la caisse de jouets variés. Préparez les cuillères et les jetons.",
+      "Gardez une voix calme pour l'histoire : on lit, on ne pose pas de questions personnelles. Rangez le téléphone hors de vue."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour, la date et la comptine des vêtements", "kind": "ritual", "minutes": 3, "adultGuided": true },
+    { "name": "Pause mouvement : un pas par syllabe dans la maison", "kind": "movement", "minutes": 3, "adultGuided": false },
+    { "name": "Eau et jeu libre avec la caisse de jouets", "kind": "free_play", "minutes": 3, "adultGuided": false },
+    { "name": "Rituel de fin : un câlin à Pilou, si l'enfant veut", "kind": "ritual", "minutes": 4, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "block",
+      "title": "Un jeton par mot",
+      "minutes": 10,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (3 min) : « Bonjour ! Aujourd'hui, nous sommes… » (l'enfant dit la date, comme hier). Comptine des vêtements : « Mon pantalon, ma chemise, / mes chaussettes… et ma valise ? / Non ! Mon bonnet, mes souliers : / me voilà prêt, on peut jouer ! »",
+        "Dites lentement : « Pilou met son bonnet. » « Combien de mots ? Pose un jeton par mot. » L'enfant pose quatre jetons en redisant la phrase, en touchant un jeton par mot.",
+        "Autres phrases : « Mina a froid. » (3) « Le loup a mal aux dents. » (6). Si l'enfant colle deux mots (« mal aux » en un), redites très lentement.",
+        "Les syllabes : « Pantalon : un pas par syllabe. » Pan-ta-lon : trois pas. « Chemise » : che-mise, deux pas.",
+        "Les sons : « Ma : écoute, mmm… a. Deux sons : m-a. » Poussez un jeton par son. Puis « pi » (p-i), « lu » (l-u), « mi » (m-i).",
+        "Ensuite, pause mouvement (3 min) : on se promène dans la maison en faisant un pas par syllabe : « cui-sine », « sa-lon », « cou-loir »."
+      ],
+      "expectedChildAction": "L'enfant pose un jeton par mot pour une phrase courte, fait un pas par syllabe et sépare quelques syllabes simples en deux sons.",
+      "dialogue": [
+        {
+          "parentFr": "« Pilou met son bonnet » : combien de mots ?",
+          "expectedChild": "« Trois ! » ou « quatre ».",
+          "recastFr": "On vérifie, un jeton par mot : Pilou… met… son… bonnet. Quatre mots !"
+        },
+        {
+          "parentFr": "« Ma » : quels sons tu entends ?",
+          "expectedChild": "« Mmm… a ! »",
+          "recastFr": "M et a : deux sons. Ensemble, ils font « ma »."
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-GS-LNG-ORE-01" }]
+    },
+    {
+      "index": 2,
+      "kind": "block",
+      "title": "Toujours huit !",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Montrez la carte 8. « Fais une collection de huit, avec ce que tu veux. » L'enfant prend des cuillères, des jetons, mélange les tailles. Vérifiez ensemble en comptant.",
+        "Neuf grandes cuillères en ligne longue, neuf petites en tas serré. « Où il y en a le plus ? » L'enfant compte les deux : « Il y en a autant : neuf et neuf. » « La taille ne change pas le nombre. »",
+        "Sept jetons : serrés, puis très étalés. « Et maintenant ? » L'enfant dit « toujours sept » sans recompter, s'il peut.",
+        "Puis la trousse de soins : « Dans la trousse du docteur Pilou, il y a ces six choses. Danger ou pas danger pour un enfant ? » L'enfant trie les cartes : pansement, coton, gant (sans danger) ; médicaments, ciseaux pointus, désinfectant (on ne touche pas, on prévient un adulte).",
+        "Ensuite, eau et jeu libre (3 min) avec la caisse de jouets : l'enfant choisit ce qu'il veut. Observez simplement, sans commenter."
+      ],
+      "expectedChildAction": "L'enfant fait une collection de huit avec des objets variés, dit qu'il y a autant de grandes que de petites cuillères et que sept reste sept quand on étale, puis trie les objets de la trousse de soins et explique un danger.",
+      "dialogue": [
+        {
+          "parentFr": "Les petites sont en tas, les grandes en ligne. Où il y en a le plus ?",
+          "expectedChild": "« Les grandes ! » ou il compte.",
+          "recastFr": "On compte : neuf et neuf. Il y en a autant ! C'est toujours neuf, petites ou grandes."
+        },
+        {
+          "parentFr": "Les médicaments de la trousse : on peut les prendre ?",
+          "expectedChild": "« Non, c'est pour les malades. »",
+          "recastFr": "Non : on ne touche jamais les médicaments. C'est un adulte qui les donne, s'il le faut."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-GS-MTH-QTY-01" },
+        { "tagKind": "observe", "competencyId": "TK-GS-VIV-OBJ-06" },
+        { "tagKind": "review", "competencyId": "TK-GSB-EVR-SOC-01" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "block",
+      "title": "Le livre des familles de Pilou",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Asseyez-vous côte à côte avec Pilou et Mina. Lisez calmement l'histoire originale Teka (trois étapes suivantes), en montrant les marionnettes. On écoute ; on ne demande rien sur sa propre famille.",
+        "« Pilou fait un livre sur les familles du quartier. Mina vit avec sa grand-mère. Le petit chat vit avec sa maman. Les lapins sont neuf, avec papa, maman et sept petits. Le poussin a été adopté par la poule Cocotte. “Toutes les familles sont différentes, dit Pilou, et chacune mérite le respect.” »",
+        "« Chez Pilou, on joue à tout : Pilou adore la dînette et les poupées ; Mina préfère les camions et les outils. »",
+        "« Un jour, Pilou va chez le médecin avec son papa. Le médecin dit : “Ton corps est à toi. Personne n'a le droit de te faire mal ni de toucher tes parties intimes, même un grand que tu connais. Je t'examine seulement si c'est nécessaire pour te soigner, et je t'explique d'abord. Si quelque chose te gêne, tu peux me le dire tout de suite, et en parler à un autre grand de confiance.” »",
+        "Après l'histoire, deux questions seulement, sur les personnages : « Les familles du livre sont-elles toutes pareilles ? » « Qu'est-ce que le médecin a dit à Pilou ? » Redites la règle calmement.",
+        "Ajoutez : « Si quelqu'un fait quelque chose qui te gêne, tu peux le dire à un grand de confiance, et même à plusieurs : à moi, à la maîtresse, au médecin. On ne garde jamais ce genre de secret. »",
+        "Juste après, rituel de fin (4 min) : l'enfant fait un câlin à Pilou s'il le veut (il peut aussi dire non), puis montre à quelqu'un de la maison sa phrase en jetons."
+      ],
+      "expectedChildAction": "L'enfant écoute l'histoire, dit que les familles peuvent être différentes, redit avec ses mots la règle du médecin, et sait qu'il peut parler à plusieurs grands de confiance.",
+      "dialogue": [
+        {
+          "parentFr": "Les familles du livre sont-elles toutes pareilles ?",
+          "expectedChild": "« Non, elles sont différentes. »",
+          "recastFr": "Elles sont toutes différentes, et chacune mérite le respect."
+        },
+        {
+          "parentFr": "Qu'est-ce que le médecin a dit à Pilou ?",
+          "expectedChild": "« Personne a le droit de lui faire mal. »",
+          "recastFr": "Oui : son corps est à lui. Personne n'a le droit de lui faire mal ni de toucher ses parties intimes, même un grand qu'il connaît."
+        },
+        {
+          "parentFr": "Pilou aime les poupées, Mina aime les camions. C'est possible ?",
+          "expectedChild": "« Oui ! » ou « Les poupées c'est pour les filles. »",
+          "recastFr": "Oui : tout le monde peut jouer à tout, aux poupées comme aux camions."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-GSB-EVR-SOC-02" },
+        { "tagKind": "review", "competencyId": "TK-GSB-EVR-REL-04" },
+        { "tagKind": "review", "competencyId": "TK-GSB-EVR-SOC-01" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: un jeton par mot = one token per word, autant = as many. Body-safety phrasing to keep calm and factual: « Ton corps est à toi », « les parties intimes » = private parts (covered by a swimsuit), « On ne garde jamais ce genre de secret ». Never question your child; concerns go to a professional."
+  },
+  "practice": "Pendant la semaine, posez des jetons pour une phrase du repas (« Je bois de l'eau. »). Faites des collections de huit avec des objets mélangés. Relisez l'histoire des familles un autre jour si l'enfant la demande, sans questions.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-GSB-EVR-SOC-01",
+      "minutes": 2,
+      "how": "Repère pendant le jeu libre de « Toujours huit ! » puis dans l'histoire : l'enfant choisit des jouets variés ; on observe sans commenter s'il dit « c'est pour les filles / garçons »."
+    },
+    {
+      "competencyId": "TK-GSB-EVR-REL-04",
+      "minutes": 2,
+      "how": "Repère dans « Le livre des familles de Pilou » : l'enfant redit avec ses mots la règle du médecin, à partir de l'histoire seulement, sans question sur lui."
+    },
+    {
+      "competencyId": "TK-GSB-EVR-SOC-02",
+      "minutes": 2,
+      "how": "Repère dans « Le livre des familles de Pilou » : l'enfant dit que les familles de l'histoire sont différentes, sans décrire la sienne."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-GS-VIV-OBJ-06",
+      "watchFor": "L'enfant trie-t-il les objets de la trousse de soins en danger et sans danger ? Explique-t-il un danger et dit-il qu'on ne touche pas les médicaments ? On ne teste jamais avec de vrais objets.",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-GS-LNG-ORE-01",
+      "watchFor": "L'enfant pose-t-il un jeton par mot pour une phrase de trois à cinq mots ? Fait-il un pas par syllabe ? Sépare-t-il « ma » en m-a ? Notez où il colle deux mots.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Phrases de trois mots ; syllabes seulement, sans les sons ; collections de six ; trois cartes de la trousse ; l'histoire est lue en deux fois si l'enfant décroche.",
+    "harder": "Phrases de six mots ; l'enfant invente une phrase et pose les jetons ; il sépare « lu » et « mi » ; collections de dix et plus ; il trouve un nouvel objet dangereux de la salle de bains à dessiner."
+  },
+  "printerFreeVariant": "Aucune impression : les jetons, les cuillères et les jouets viennent de la maison ; les cartes sont dessinées à la main ; l'histoire est dans ce guide.",
+  "safety": [
+    "On parle seulement de personnages ; on ne demande jamais à l'enfant de décrire sa famille ou son corps ; on ne l'interroge pas (SR-EVAR, SR-PRIV).",
+    "Plusieurs adultes de confiance sont cités ; aucun n'est présenté comme le seul ; on ne promet jamais de garder un secret si la sécurité est en jeu (SR-EVAR).",
+    "Si l'enfant dit quelque chose d'inquiétant, restez calme, remerciez-le, et demandez conseil à un professionnel (médecin, école, services de protection de l'enfance) ; Teka ne traite pas ces situations.",
+    "Médicaments, ciseaux et désinfectant en dessin seulement (SR-CHEM, SR-TOOLS). Jetons assez gros, rangés après (SR-SMALL).",
+    "Le français d'abord ; l'enfant peut répondre en anglais ou en mélangeant, et l'adulte redit en français sans corriger (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, agitation, refus, ou gêne pendant l'histoire. Si l'enfant semble gêné, refermez l'histoire avec douceur (« On la finira un autre jour »), sans insister. On laisse tomber d'abord les sons (m-a), puis les grandes et petites cuillères. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Les repères de vie affective s'appuient sur une histoire, jamais sur la vie de l'enfant ; Teka ne remplace pas un professionnel. Le découpage en sons est oral : ce n'est pas encore lire (SR-EVAR, SR-IND)."
+}

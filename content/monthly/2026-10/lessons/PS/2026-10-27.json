@@ -1,0 +1,227 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-PS-2026-10-27",
+  "academicYear": "2026-2027",
+  "level": "PS",
+  "date": "2026-10-27",
+  "contentOrigin": "canonical",
+  "title": "Le défilé de Nounours : des rayures et des points",
+  "goals": [
+    {
+      "fr": "Décorer un tee-shirt en papier avec des traits et des points, en commençant et en finissant au signal.",
+      "enParentNote": "No new objective today: observation of the start and end signals; patterns and drawing come back as revisits."
+    },
+    {
+      "fr": "Trouver des rayures et des points sur les vêtements, puis faire défiler Nounours."
+    }
+  ],
+  "childSentence": "On commence ! Des traits, des points… C'est fini ! Le défilé de Nounours !",
+  "competencyLinks": {
+    "focus": [],
+    "review": ["TK-PS-ART-IMG-01", "TK-PS-LNG-GES-01"],
+    "observe": ["TK-PS-TSP-DUR-02"],
+    "readinessChecks": []
+  },
+  "entryCheck": "Pas de nouvel objectif aujourd'hui : on reprend les rayures et les points des vêtements (15 octobre), les traits et les points (13 octobre) et le signal « On commence… c'est fini » (7 octobre). Si c'est nouveau, ce n'est pas un retard.",
+  "successIndicators": [],
+  "materials": [
+    {
+      "item": "Deux tee-shirts en papier découpés par l'adulte dans une grande feuille ou un carton léger",
+      "qty": "2",
+      "safety": "Découpés par l'adulte avant la séance ; ciseaux rangés (SR-TOOLS)."
+    },
+    {
+      "item": "Gros crayons de cire ou feutres lavables",
+      "qty": "3",
+      "safety": "Lavables et non toxiques ; bouchons gardés par l'adulte (SR-ART, SR-SMALL)."
+    },
+    {
+      "item": "Vêtements à motifs de la maison (à rayures, à points ou à pois)",
+      "qty": "2 ou 3",
+      "safety": "Propres, sans cordon ni épingle (SR-SMALL)."
+    },
+    {
+      "item": "Nounours, Lili la tortue (une peluche, ou votre main), une corde ou une écharpe au sol (le chemin du défilé)",
+      "qty": "1 + 1 + 1",
+      "safety": "Corde bien à plat ; peluches sans petite pièce (SR-MOVE, SR-SMALL)."
+    }
+  ],
+  "preparation": {
+    "minutes": 7,
+    "steps": [
+      "Lisez le guide une fois, avec la chanson du rangement et l'histoire à voix haute.",
+      "Déroulé, à adapter : rituel d'ouverture 2 min → « Je vois des rayures » 3 min → jeu libre 10 min → pause mouvement 5 min → « Le tee-shirt de papier » 4 min → « Le défilé » 12 min → boisson et repos 5 min → histoire 3 min → rituel de fin 1 min.",
+      "Découpez deux tee-shirts en papier (une forme de T, grande comme une assiette). Posez au sol la corde : c'est le chemin du défilé.",
+      "Mettez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour et comptine du mois", "kind": "ritual", "minutes": 2, "adultGuided": true },
+    { "name": "Jeu libre, au choix de l'enfant (après les rayures)", "kind": "free_play", "minutes": 10, "adultGuided": false },
+    { "name": "Pause mouvement : marcher comme un mannequin, puis comme un pingouin", "kind": "movement", "minutes": 5, "adultGuided": false },
+    { "name": "Pause boisson et repos, mains lavées (avant l'histoire)", "kind": "rest", "minutes": 5, "adultGuided": false },
+    { "name": "Rituel de fin : c'est fini", "kind": "ritual", "minutes": 1, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "micro_block",
+      "title": "Je vois des rayures",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (2 min) : tapez deux fois des mains : « On commence ! » Comptine du mois (texte original Teka) : « Chaussette au pied, bonnet sur la tête, / manche au bras, et hop, c'est la fête ! / Je m'habille, un, deux, trois, / Nounours aussi, comme moi ! »",
+        "Étalez les vêtements à motifs. « Je vois, je vois… des rayures ! Où sont les rayures ? » L'enfant montre. Puis « des points ». Puis : « De quelle couleur sont les rayures ? »",
+        "À son tour : « Je vois, je vois… ? » Il montre ou dit ce qu'il voit. Ensuite, jeu libre (10 min) puis pause mouvement (5 min)."
+      ],
+      "expectedChildAction": "L'enfant trouve sur les vêtements les rayures et les points nommés, et montre ou dit ce qu'il voit.",
+      "dialogue": [
+        {
+          "parentFr": "Où sont les points ?",
+          "expectedChild": "Il montre le vêtement à pois, ou dit « là ».",
+          "recastFr": "Là ! Des points sur la robe (sur le tee-shirt)."
+        },
+        {
+          "parentFr": "De quelle couleur sont les rayures ?",
+          "expectedChild": "Il dit une couleur, en français ou en anglais, ou montre.",
+          "recastFr": "Des rayures bleues ! Bleu et blanc."
+        }
+      ],
+      "competencies": [{ "tagKind": "review", "competencyId": "TK-PS-ART-IMG-01" }]
+    },
+    {
+      "index": 2,
+      "kind": "micro_block",
+      "title": "Le tee-shirt de papier",
+      "minutes": 4,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement, posez un tee-shirt en papier devant l'enfant, l'autre devant vous. « Quand je tape deux fois des mains, on commence. Quand je dis “C'est fini”, on pose les crayons. »",
+        "Tapez deux fois : « On commence ! » Faites des rayures sur votre tee-shirt : « Un trait… encore un trait. » Puis des points : « Point, point, point. » L'enfant décore le sien comme il veut. Ne guidez jamais sa main.",
+        "Chantez une fois la chanson du rangement (texte original Teka) : « Encore un peu, encore un peu, / et puis on range, tous les deux ; / les jouets dorment dans le panier, / c'est fini, on a joué ! » Puis : « C'est fini. » On pose les crayons.",
+        "Deuxième tour très court : c'est l'enfant qui tape des mains pour commencer et qui dit « C'est fini »."
+      ],
+      "expectedChildAction": "L'enfant commence à dessiner au signal, fait des traits et des points sur son tee-shirt de papier, pose les crayons à « C'est fini », puis donne lui-même les signaux.",
+      "dialogue": [
+        {
+          "parentFr": "(Deux claps) On… ?",
+          "expectedChild": "Il prend un crayon, ou dit « commence ».",
+          "recastFr": "On commence ! Des traits, des points…"
+        },
+        {
+          "parentFr": "C'est fini ! On fait quoi ?",
+          "expectedChild": "Il pose le crayon, ou continue un peu.",
+          "recastFr": "On pose les crayons. C'est fini, bravo !"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "observe", "competencyId": "TK-PS-TSP-DUR-02" },
+        { "tagKind": "review", "competencyId": "TK-PS-LNG-GES-01" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "play",
+      "title": "Le défilé",
+      "minutes": 12,
+      "optional": false,
+      "adultGuided": false,
+      "steps": [
+        "Juste après, laissez l'enfant jouer librement avec Nounours, Lili, les tee-shirts de papier, les vêtements et le chemin : habiller, faire défiler, décorer encore… C'est lui qui décide.",
+        "Restez à côté, sans consigne et sans série de questions. S'il vous demande de « commencer le défilé », tapez deux fois des mains ; s'il dit « fini », arrêtez.",
+        "De temps en temps seulement, nommez ce que vous voyez : « Nounours porte des rayures ! »",
+        "Ensuite, rangez avec la chanson du rangement et passez à la pause boisson et repos (5 min)."
+      ],
+      "expectedChildAction": "L'enfant fait défiler les peluches à sa façon, décore encore s'il veut, et utilise peut-être les signaux du début et de la fin.",
+      "dialogue": [
+        {
+          "parentFr": "(S'il pose le tee-shirt sur Nounours) Oh, Nounours a des rayures !",
+          "expectedChild": "Il le fait défiler sur la corde.",
+          "recastFr": "Nounours défile avec son tee-shirt à rayures !"
+        },
+        {
+          "parentFr": "(S'il dit « fini ») C'est fini, le défilé ?",
+          "expectedChild": "Il fait oui.",
+          "recastFr": "C'est fini ! Bravo, Nounours."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "observe", "competencyId": "TK-PS-TSP-DUR-02" },
+        { "tagKind": "review", "competencyId": "TK-PS-ART-IMG-01" }
+      ]
+    },
+    {
+      "index": 4,
+      "kind": "story",
+      "title": "Histoire : le défilé de Nounours",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause boisson et repos, asseyez-vous avec l'enfant, Nounours, Lili et les tee-shirts de papier. Racontez lentement (histoire originale Teka).",
+        "« Ce soir, c'est le défilé ! Lili tape deux fois : clap, clap, “On commence !” Nounours marche sur le chemin, avec ses rayures. Lili marche lentement, avec ses points. Ils tournent, ils saluent. Puis Lili dit : “C'est fini !” Tout le monde applaudit. »",
+        "Racontez une deuxième fois : l'enfant tape deux fois des mains pour commencer le défilé et dit « C'est fini » à la fin.",
+        "Rituel de fin (1 min) : « C'est fini. Bravo ! » C'est l'enfant qui le dit, s'il le veut. Au revoir Nounours."
+      ],
+      "expectedChildAction": "L'enfant écoute, donne le signal du début et de la fin du défilé dans l'histoire, et applaudit.",
+      "dialogue": [
+        {
+          "parentFr": "Lili tape deux fois : clap, clap… ?",
+          "expectedChild": "Il tape deux fois, ou dit « on commence ».",
+          "recastFr": "« On commence ! » Le défilé commence."
+        },
+        {
+          "parentFr": "Et à la fin, Lili dit… ?",
+          "expectedChild": "Il dit « C'est fini », ou applaudit.",
+          "recastFr": "« C'est fini ! » Bravo !"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "observe", "competencyId": "TK-PS-TSP-DUR-02" },
+        { "tagKind": "review", "competencyId": "TK-PS-ART-IMG-01" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: no new objective today. On commence = we start, C'est fini = it's finished, des rayures = stripes, des points = dots, un trait = a line, le défilé = the parade. Keep the same signals (two claps, « C'est fini ») every day; let your child give them. Drawings are not judged; never steer the hand."
+  },
+  "practice": "Pendant la semaine, gardez les deux claps pour commencer un jeu et « C'est fini » pour l'arrêter ; laissez l'enfant donner le signal du rangement.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-PS-ART-IMG-01",
+      "minutes": 3,
+      "how": "Dans « Je vois des rayures » : l'enfant trouve sur les vêtements de la maison les rayures et les points nommés, et dit une couleur, comme le 15 octobre."
+    },
+    {
+      "competencyId": "TK-PS-LNG-GES-01",
+      "minutes": 3,
+      "how": "Dans « Le tee-shirt de papier » : l'enfant décore son tee-shirt de traits (rayures) et de points, avec un gros crayon, sans que sa main soit guidée."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-PS-TSP-DUR-02",
+      "watchFor": "Au tee-shirt de papier et au défilé : commence-t-il au signal des deux claps ? Pose-t-il les crayons à « C'est fini » ? Donne-t-il lui-même un signal ? Notez s'il a compris les mots ou seulement le geste.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Un seul motif à chercher (les rayures) ; un seul crayon ; l'adulte donne tous les signaux et chante la chanson du rangement plus tôt.",
+    "harder": "L'enfant invente un motif (des ronds) ; il donne les deux signaux à chaque fois ; il raconte le défilé à quelqu'un de la maison."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : des tee-shirts découpés dans du papier ou du carton, des crayons, des vêtements de la maison et une corde suffisent.",
+  "safety": [
+    "Tee-shirts en papier découpés par l'adulte avant la séance ; ciseaux rangés hors de portée (SR-TOOLS).",
+    "Crayons lavables, bouchons gardés par l'adulte ; mains lavées après (SR-ART, SR-SMALL).",
+    "Corde du défilé bien à plat ; sol dégagé ; l'adulte présent (SR-MOVE).",
+    "Vêtements sans cordon ni épingle (SR-SMALL).",
+    "Le français d'abord ; un geste ou un mot anglais sont accueillis (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, yeux frottés, refus répétés, crayons lancés, pleurs. Chantez la chanson du rangement, puis terminez par le rituel de fin. On laisse tomber d'abord le deuxième tour du tee-shirt ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Pas de nouvel objectif aujourd'hui ; rien n'est validé automatiquement. Le signal de début et de fin est un rituel de la famille, pas une sonnerie d'école. Le dessin n'est pas jugé (SR-IND)."
+}

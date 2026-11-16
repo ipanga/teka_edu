@@ -1,0 +1,242 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-PS-2026-10-01",
+  "academicYear": "2026-2027",
+  "level": "PS",
+  "date": "2026-10-01",
+  "contentOrigin": "canonical",
+  "title": "L'orchestre de la cuisine",
+  "goals": [
+    {
+      "fr": "Faire des sons de plusieurs façons avec des objets de la cuisine et avec son corps : taper, secouer, frotter, gratter.",
+      "enParentNote": "New today: exploring sounds. Any sound counts; there is no right rhythm."
+    },
+    {
+      "fr": "Retrouver, quand l'adulte les nomme, les objets de la maison appris en septembre.",
+      "enParentNote": "Short word check of September's home words, as a game: pointing or fetching is a full answer."
+    }
+  ],
+  "childSentence": "Je tape sur la casserole : boum ! Je secoue la bouteille : glouglou !",
+  "competencyLinks": {
+    "focus": ["TK-PS-ART-INS-01"],
+    "review": [],
+    "observe": ["TK-PS-LNG-VOC-01"],
+    "readinessChecks": []
+  },
+  "entryCheck": "Point de départ : l'enfant tape ou secoue déjà des objets en jouant, dans n'importe quelle langue. Hier, Nounours a fait un concert de bruits ; si ce jeu n'a pas eu lieu, ce n'est pas un retard : on découvre aujourd'hui.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-PS-ART-INS-01",
+      "indicators": [
+        "Fait des sons avec au moins deux gestes différents (taper, secouer, frotter ou gratter).",
+        "Fait des sons avec son corps : taper des mains, taper des pieds ou sur les genoux.",
+        "Choisit un objet et un geste pour faire « son » bruit pendant le jeu."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Une casserole (froide, vide) et son couvercle",
+      "qty": "1 + 1",
+      "safety": "Casserole froide, sortie du placard par l'adulte ; jamais près du feu (SR-TOOLS)."
+    },
+    {
+      "item": "Grandes cuillères en bois",
+      "qty": "2",
+      "safety": "Grands objets sans bord coupant (SR-SMALL)."
+    },
+    {
+      "item": "Une bouteille en plastique avec un peu d'eau, bouchon bien serré par l'adulte",
+      "qty": "1",
+      "safety": "Bouchon vérifié avant et après ; l'enfant ne l'ouvre pas ; on essuie tout de suite si ça coule (SR-SMALL, SR-WATER)."
+    },
+    {
+      "item": "Pour frotter et gratter : un morceau de carton ondulé, ou un panier en osier, ou une serviette",
+      "qty": "1",
+      "safety": "Bords du carton sans agrafe ; panier sans brin cassé."
+    },
+    {
+      "item": "Une feuille de papier à froisser",
+      "qty": "1",
+      "safety": "Le papier ne va pas à la bouche."
+    },
+    {
+      "item": "Mots de septembre : un bol en plastique, une chaussette, Nounours (peluche ou poupée de la maison)",
+      "qty": "1 + 1 + 1",
+      "safety": "Grands objets incassables (SR-SMALL) ; la porte, la table et la chaise sont seulement montrées, jamais déplacées."
+    }
+  ],
+  "preparation": {
+    "minutes": 5,
+    "steps": [
+      "Lisez le guide une fois, avec la comptine et l'histoire à voix haute.",
+      "Déroulé, à adapter : rituel d'ouverture 2 min → « Taper, secouer, frotter » 4 min → jeu libre 10 min → pause mouvement 5 min → « Donne-moi… » 3 min → « L'orchestre de la cuisine » 12 min → boisson et repos 5 min → histoire 3 min → rituel de fin 1 min.",
+      "Posez par terre, sur une serviette, la casserole, le couvercle, les cuillères, la bouteille fermée, le carton et le papier. Le bol, la chaussette et Nounours attendent dans un panier.",
+      "Mettez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour et comptine du mois", "kind": "ritual", "minutes": 2, "adultGuided": true },
+    { "name": "Jeu libre, au choix de l'enfant (après « Taper, secouer, frotter »)", "kind": "free_play", "minutes": 10, "adultGuided": false },
+    { "name": "Pause mouvement : marcher comme un géant, puis comme une souris", "kind": "movement", "minutes": 5, "adultGuided": false },
+    { "name": "Pause boisson et repos (avant l'histoire)", "kind": "rest", "minutes": 5, "adultGuided": false },
+    { "name": "Rituel de fin : c'est fini", "kind": "ritual", "minutes": 1, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "micro_block",
+      "title": "Taper, secouer, frotter",
+      "minutes": 4,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (2 min) : « Bonjour ! On commence. » Chantez la comptine du mois de septembre (texte original Teka) : « Bonjour la porte, bonjour la table, / bonjour la chaise, c'est agréable ! / Bonjour Nounours, bonjour à toi, / on joue ensemble, un, deux, trois ! »",
+        "Asseyez-vous par terre devant les objets. Montrez un geste à la fois en le disant : « Je tape » (cuillère sur la casserole), « Je secoue » (la bouteille), « Je frotte » (la cuillère sur le carton), « Je gratte » (les doigts sur le panier ou la serviette).",
+        "Après chaque geste, tendez l'objet : « À toi ! » L'enfant essaie. Puis le corps : « Je tape des mains… je tape des pieds… je tape sur mes genoux. » Il fait avec vous.",
+        "Tout son est bienvenu, il n'y a pas de bonne réponse. Ensuite, jeu libre (10 min) puis pause mouvement (5 min)."
+      ],
+      "expectedChildAction": "L'enfant imite au moins deux gestes (taper, secouer, frotter ou gratter) et fait des bruits avec ses mains et ses pieds.",
+      "dialogue": [
+        {
+          "parentFr": "Écoute : je tape sur la casserole. Boum ! À toi ?",
+          "expectedChild": "Il tape, fort ou doucement, ou dit « boum ».",
+          "recastFr": "Tu tapes : boum, boum ! Et maintenant, tu secoues la bouteille ?"
+        },
+        {
+          "parentFr": "Et avec tes mains, tu fais quel bruit ?",
+          "expectedChild": "Il tape des mains, ou montre ses pieds.",
+          "recastFr": "Tu tapes des mains : clap, clap ! Et les pieds : tap, tap !"
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-ART-INS-01" }]
+    },
+    {
+      "index": 2,
+      "kind": "micro_block",
+      "title": "Donne-moi… : les mots de la maison",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement, sortez le panier : le bol, la chaussette, Nounours, et posez à côté la casserole et une cuillère. « On joue au facteur ! »",
+        "Demandez un objet à la fois, sans le montrer du doigt : « Donne-moi la casserole. » « Donne-moi la chaussette. » Puis les meubles, sans bouger : « Montre-moi la porte. » « Montre-moi la table. »",
+        "S'il hésite, redites une fois le mot, puis montrez avec le doigt : on n'insiste pas. Quand il donne un objet : « Merci ! Tu peux le faire sonner ? » Il tape ou secoue l'objet."
+      ],
+      "expectedChildAction": "L'enfant donne ou montre plusieurs objets de la maison nommés en français, puis fait un son avec l'objet donné.",
+      "dialogue": [
+        {
+          "parentFr": "Donne-moi la cuillère, s'il te plaît.",
+          "expectedChild": "Il donne la cuillère, ou un autre objet.",
+          "recastFr": "Merci ! La cuillère. (Ou : Ça, c'est le bol. La cuillère, la voilà.)"
+        },
+        {
+          "parentFr": "Montre-moi la porte.",
+          "expectedChild": "Il montre la porte, ou dit « porte » ou « door ».",
+          "recastFr": "Oui, la porte ! Bonjour la porte !"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "observe", "competencyId": "TK-PS-LNG-VOC-01" },
+        { "tagKind": "focus", "competencyId": "TK-PS-ART-INS-01" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "play",
+      "title": "L'orchestre de la cuisine",
+      "minutes": 12,
+      "optional": false,
+      "adultGuided": false,
+      "steps": [
+        "Juste après « Donne-moi… », laissez l'enfant jouer librement avec tous les objets à sons et Nounours : taper, secouer, faire écouter Nounours, cacher un bruit… C'est lui qui décide.",
+        "Restez à côté, sans consigne et sans série de questions. De temps en temps, nommez seulement ce qu'il fait : « Tu frottes ! » « Ça gratte. » ou nommez l'objet : « la casserole ».",
+        "S'il vous tend une cuillère, jouez à votre tour, doucement, puis rendez-la. Si le bruit devient trop fort, chuchotez : « Tout doux, pour les oreilles de Nounours. »",
+        "Ensuite, rangez ensemble et passez à la pause boisson et repos (5 min)."
+      ],
+      "expectedChildAction": "L'enfant invente ses propres sons avec les objets et son corps, et joue avec Nounours à sa façon.",
+      "dialogue": [
+        {
+          "parentFr": "(S'il frotte la cuillère sur le carton) Tu frottes : scrr, scrr !",
+          "expectedChild": "Il continue, ou essaie un autre objet.",
+          "recastFr": "Scrr… le carton. Et la casserole fait boum."
+        },
+        {
+          "parentFr": "(S'il vous donne la bouteille) Merci ! Je secoue ?",
+          "expectedChild": "Il fait oui de la tête, ou secoue avec vous.",
+          "recastFr": "Glouglou ! La bouteille fait glouglou."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-ART-INS-01" },
+        { "tagKind": "observe", "competencyId": "TK-PS-LNG-VOC-01" }
+      ]
+    },
+    {
+      "index": 4,
+      "kind": "story",
+      "title": "Histoire : Nounours et la casserole qui chante",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause boisson et repos, asseyez-vous avec l'enfant, Nounours et la casserole. Racontez lentement (histoire originale Teka) en faisant chaque bruit doucement.",
+        "« Nounours entre dans la cuisine. Il voit une casserole. Il tape avec la cuillère : boum, boum ! Il voit une bouteille. Il secoue : glouglou ! Il voit un carton. Il frotte : scrr, scrr ! Puis Nounours tape des mains, clap, clap, et des pieds, tap, tap. “Voilà mon orchestre !” Lili la tortue arrive tout doucement : “Bravo, Nounours !” »",
+        "Racontez une deuxième fois : arrêtez-vous avant chaque bruit ; l'enfant le fait avec l'objet ou avec la voix.",
+        "Rituel de fin (1 min) : « C'est fini. Bravo ! Quel bruit tu as aimé ? » Acceptez un geste ou un bruit, puis au revoir Nounours."
+      ],
+      "expectedChildAction": "L'enfant écoute l'histoire, fait les bruits aux bons moments et montre les objets nommés.",
+      "dialogue": [
+        {
+          "parentFr": "Nounours voit une casserole. Il tape… ?",
+          "expectedChild": "Il tape sur la casserole, ou dit « boum ».",
+          "recastFr": "Boum, boum ! Nounours tape sur la casserole."
+        },
+        {
+          "parentFr": "Et la bouteille, qu'est-ce qu'elle fait ?",
+          "expectedChild": "Il secoue la main, ou dit « glouglou ».",
+          "recastFr": "Elle fait glouglou : Nounours secoue la bouteille."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-ART-INS-01" },
+        { "tagKind": "observe", "competencyId": "TK-PS-LNG-VOC-01" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: taper = to tap/bang, secouer = to shake, frotter = to rub, gratter = to scratch, la casserole = the pot, le couvercle = the lid. Keep sounds moderate, never near the ears. In « Donne-moi… », do not point first: wait a moment, then help. Pointing or fetching counts as understanding."
+  },
+  "practice": "Pendant la semaine, au moment de mettre la table ou de ranger, demandez un objet de la maison (« Donne-moi le bol ») ; laissez l'enfant taper doucement deux couverts en bois ensemble : « Tu tapes ! ».",
+  "embeddedRevision": [],
+  "observation": [
+    {
+      "competencyId": "TK-PS-LNG-VOC-01",
+      "watchFor": "Dans « Donne-moi… » : donne-t-il ou montre-t-il les objets nommés en français sans que vous les montriez ? Dit-il un de ces mots tout seul en jouant ? Notez à part la compréhension (il donne) et les mots dits (français, anglais, geste).",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-PS-ART-INS-01",
+      "watchFor": "Dans « L'orchestre de la cuisine » : combien de gestes différents utilise-t-il pour faire des sons (taper, secouer, frotter, gratter) ? Fait-il des sons avec son corps ? Un essai suffit ; observer n'est pas valider.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Deux gestes seulement (taper et secouer) et deux objets ; dans « Donne-moi… », deux objets posés devant lui, et vous pouvez montrer après une petite attente.",
+    "harder": "L'enfant choisit un objet et un geste, puis vous le refaites ; dans « Donne-moi… », deux objets demandés à la suite (« la cuillère et le bol »)."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : une casserole, des cuillères en bois, une bouteille fermée, un carton et du papier suffisent.",
+  "safety": [
+    "Bruits modérés, jamais près des oreilles ; on tape doucement (SR-SOUND).",
+    "Objets grands seulement ; bouchon de la bouteille serré et vérifié par l'adulte, jamais donné à l'enfant (SR-SMALL).",
+    "Casserole froide et vide ; pas de verre ni d'objet coupant (SR-TOOLS).",
+    "Si l'eau coule, on essuie tout de suite pour ne pas glisser (SR-WATER).",
+    "Pause mouvement sur un sol dégagé, l'adulte présent (SR-MOVE).",
+    "Le français d'abord ; un geste, un bruit ou un mot anglais sont accueillis (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, yeux frottés, refus répétés, agitation qui monte, pleurs, mains sur les oreilles. Baissez le bruit, chantez doucement, puis terminez par le rituel de fin. On laisse tomber d'abord le jeu « Donne-moi… » ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "À l'école, on explore aussi de petits instruments ; à la maison, des objets de la cuisine les remplacent. Le petit jeu des mots ne mesure pas tout le vocabulaire de l'enfant (SR-IND)."
+}
