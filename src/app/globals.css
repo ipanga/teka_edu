@@ -778,4 +778,30 @@ details.disclosure > .disclosure-body { padding: 0 0 16px; }
   .ed-main .say > * + *, .ed-main .list-dots > * + *, .ed-main .list-plain > * + *, .ed-main .lesson-gallery > * + *, .ed-main .notice-body > * + * { margin-top: 2mm; }
   .ed-main .card, .ed-main .say, .ed-main .notice, .ed-main .banner { background: transparent; break-inside: avoid; }
   .ed-main h2, .ed-main h3, .ed-main h4 { break-inside: avoid; }
+  /* Root finding PRINT-PAGINATION-01 (genuine September revision n°1 A4 exports: GS 09-03 and
+     GS 09-07 pages 7 and 9 held only a short competency tail, PS 09-08 page 12 only the
+     illustration provenance). Cause: every editorial card, i.e. every activity guide and long
+     section, was kept whole. A card that did not fit was pushed to the next page, which left a
+     large blank area. A card taller than one page split anyway, and its tail then sat alone,
+     because the next card, also kept whole, could not start beside it. The long editorial cards
+     now flow across pages. Each fragment keeps its own frame (clone). Atomic blocks stay whole:
+     list items, steps, dialogue lines, figures, notices, headings (with their next block), the
+     short « Compétences servies » block of an activity and the short competency lists (the
+     activity's and the slot traceability's, kept with the line that introduces them, so that no
+     competency list is left alone on the last page), the « Déroulé » time bar with its legend
+     (kept with what follows), and the two-column fact tables, which are CSS grids and so are never
+     fragmented (see the grid note above). An activity's opening (title, kind and duration line,
+     first step) stays together; the rest of the activity still flows. Scoped to the lesson body
+     (.ed-lesson) of the editorial preview only: the package, revision and dashboard prints keep
+     the rules above. No font size, image size or content changes; the block flow above (the
+     overlap fix) is unchanged. */
+  .ed-lesson .card { break-inside: auto; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  .ed-lesson :is(h2, h3, h4) + * { break-before: avoid; }
+  .ed-lesson .ed-activity > .stack:last-child, .ed-lesson .list-dots.small, .ed-lesson .kv-table, .ed-lesson .budget { break-inside: avoid; }
+  .ed-lesson .budget { break-after: avoid; }
+  .ed-lesson .list-dots.small { break-before: avoid; }
+  .ed-lesson .ed-activity > h3 + p + .stack, .ed-lesson .ed-activity > h3 + p + .stack > .steps:first-child { break-before: avoid; }
+  .ed-lesson p, .ed-lesson li, .ed-lesson dd { orphans: 3; widows: 3; }
+  /* The optional English help is one short disclosure: its title is not left alone at a page foot. */
+  .ed-lesson details.disclosure { break-inside: avoid; }
 }

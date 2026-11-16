@@ -324,6 +324,17 @@ liveTest("editorial lifecycle in French: import, review, lineage, presentation, 
   expect(printed.length).toBe(4);
   await expect(page.locator("main img:visible")).toHaveCount(4);
   expect(printed.every((i) => i.loaded)).toBe(true);
+  // PRINT-PAGINATION-01, computed by Chromium in print media: the lesson cards flow across pages, and each activity's
+  // opening (title, kind and duration line, then its guide and first step) is held together.
+  const breaks = await page.evaluate(() => ({
+    cards: [...new Set([...document.querySelectorAll(".ed-lesson .card")].map((c) => getComputedStyle(c).breakInside))],
+    openings: [...document.querySelectorAll(".ed-lesson .ed-activity")].map((a) => {
+      const guide = a.querySelector(":scope > h3 + p + .stack");
+      const steps = guide?.querySelector(":scope > .steps:first-child");
+      return [guide && getComputedStyle(guide).breakBefore, steps && getComputedStyle(steps).breakBefore];
+    }),
+  }));
+  expect(breaks).toEqual({ cards: ["auto"], openings: Array(4).fill(["avoid", "avoid"]) });
   const pdf = await page.pdf({ format: "A4", preferCSSPageSize: true });
   const pages = (pdf.toString("latin1").match(/\/Type\s*\/Page[^s]/g) ?? []).length;
   expect(pages).toBeGreaterThan(1);
@@ -333,6 +344,10 @@ liveTest("editorial lifecycle in French: import, review, lineage, presentation, 
   // Review of revision 1: submit, three declared gates (the computed one exists), ready.
   await page.goto(rev1);
   await stateIs(page, "Brouillon");
+  // The lesson-body print rules do not reach the revision page: its cards stay whole in print.
+  await page.emulateMedia({ media: "print" });
+  expect(await page.locator(".ed-main .card").evaluateAll((cs) => [...new Set(cs.map((c) => getComputedStyle(c).breakInside))])).toEqual(["avoid"]);
+  await page.emulateMedia({ media: "screen" });
   await page.getByRole("button", { name: "Envoyer en revue" }).click();
   await stateIs(page, "En revue");
   await declareGates(page);
