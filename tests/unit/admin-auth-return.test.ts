@@ -7,7 +7,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { STAFF_SESSION_ABSOLUTE_MS } from "@/server/auth/auth";
-import { loopbackAliasTarget } from "@/server/config/loopback-alias";
+import { ALIAS_QUERY_MAX_LENGTH, aliasQuery, loopbackAliasTarget } from "@/server/config/loopback-alias";
 import { mfaStepPath, RETURN_MAX_LENGTH, safeReturnPath, signInPath } from "@/shared/return-to";
 
 const ROOT = path.resolve(import.meta.dirname, "../..");
@@ -82,6 +82,31 @@ describe("loopbackAliasTarget: the other loopback host name of the SAME local ap
     expect(loopbackAliasTarget("GET", "127.0.0.1:3006", "//exemple.test/x", local)).toBeNull();
     expect(loopbackAliasTarget("GET", "bad host", "/pedagogie", local)).toBeNull();
   });
+  it("integration review 11:14: the SAME page's own query is kept on the fixed-origin alias target (family pages rely on it)", () => {
+    const foyer = "0b6f1c1e-5a3b-4c2d-9e8f-123456789abc";
+    const cases: [string, string][] = [
+      ["au=2026-10-22", "?au=2026-10-22"],
+      [`foyer=${foyer}`, `?foyer=${foyer}`],
+      ["au=2026-10-22&_rsc=abc12", "?au=2026-10-22"],
+      ["_rsc=abc12", ""],
+      ["", ""],
+      ["q=a b&x=%C3%A9", "?q=a+b&x=%C3%A9"],
+    ];
+    for (const [input, want] of cases) expect(aliasQuery(new URLSearchParams(input)), input).toBe(want);
+    // Oversized: dropped whole, never truncated.
+    expect(aliasQuery(new URLSearchParams(`x=${"a".repeat(ALIAS_QUERY_MAX_LENGTH)}`))).toBe("");
+    // Assigned to the fixed target (as the proxy does), a hostile query can never change the origin or the path.
+    for (const input of ["next=//exemple.test/x", "a=https://exemple.test/", "%2F%2Fexemple.test=1", "x=/../api&y=\\\\exemple.test"]) {
+      const t = loopbackAliasTarget("GET", "127.0.0.1:3006", "/app/compte", local)!;
+      t.search = aliasQuery(new URLSearchParams(input));
+      expect(t.origin, input).toBe("http://localhost:3006");
+      expect(t.pathname, input).toBe("/app/compte");
+      expect(t.hash, input).toBe("");
+    }
+    const t = loopbackAliasTarget("GET", "127.0.0.1:3006", "/app/enfants/abc/progression", local)!;
+    t.search = aliasQuery(new URLSearchParams("au=2026-10-22"));
+    expect(t.href).toBe("http://localhost:3006/app/enfants/abc/progression?au=2026-10-22");
+  });
 });
 
 describe("source pins: the session policy and its boundaries are unchanged", () => {
@@ -104,9 +129,12 @@ describe("source pins: the session policy and its boundaries are unchanged", () 
     expect(proxy.indexOf("loopbackAliasTarget(")).toBeLessThan(proxy.indexOf("resolveIdentity(getAuth()"));
     // Other areas keep their accepted sign-in URL exactly.
     expect(proxy).toContain(': "/connexion?etat=connexion-requise"');
-    // Pathname only: the request query never reaches the alias target or the return path.
+    // Pathname only into the alias helper and the return path; the alias target then gets the SAME page's re-serialised
+    // query (never the return path, never /connexion).
     expect(proxy).toContain("loopbackAliasTarget(request.method, request.headers.get(\"host\"), path, env)");
+    expect(proxy).toContain("alias.search = aliasQuery(request.nextUrl.searchParams);");
     expect(proxy).toContain('safeReturnPath(path)');
+    expect(proxy).not.toMatch(/navLog\([^)]*search/);
     expect(read("src/components/editorial/action.ts")).toContain('signInPath("session-expiree", window.location.pathname)');
   });
   it("integration review: the public sign-in pages perform no session lookup (no idle touch, no row deletion, no keepalive)", () => {

@@ -201,7 +201,7 @@ liveTest("A1 · MFA sign-in, ≥ 10 distinct protected pages, reload, back / for
   }
   for (const p of [`/pedagogie/paquet/${PKG}`, REV, "/pedagogie"]) {
     await page.goto(p);
-    await onEditorial(page, p);
+    await onEditorial(page, safe(p)); // the label lands in failed_checks (written to test-results): no revision id
   }
   const distinct = new Set(visited).size;
   check("distinct protected pages >= 10", distinct >= 10);

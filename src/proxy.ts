@@ -12,7 +12,8 @@
  *    is sent to the SAME path on APP_ORIGIN before any session lookup: cookies are host-only, so on the alias the
  *    valid session is invisible and every page used to end on the sign-in form. Loopback origins only (a non-loopback
  *    APP_ORIGIN, e.g. behind a reverse proxy, is never redirected), GET / HEAD only, fixed target origin and a
- *    shape-checked pathname only (query dropped; no open redirect);
+ *    shape-checked pathname (no open redirect); the page's own query is re-serialised onto that fixed target (same
+ *    page, same app: family pages read ?au= / ?foyer=), never logged and never carried into /connexion;
  * 4. on /pedagogie only, the sign-in redirect says WHY (« session-expiree » after the 30 min idle / 8 h absolute end)
  *    and carries the validated return PATH (src/shared/return-to.ts; never a query); the policy itself is unchanged.
  *    Other areas keep their accepted URLs exactly. The public /connexion pages perform no session lookup at all (no
@@ -25,7 +26,7 @@ import { resolveIdentity } from "@/server/actor/actor";
 import { getAuth } from "@/server/auth/instance";
 import { decideEditorialPage, decideStaffArea, type StaffArea } from "@/server/authz/policy";
 import { getEnv } from "@/server/config/env";
-import { loopbackAliasTarget } from "@/server/config/loopback-alias";
+import { aliasQuery, loopbackAliasTarget } from "@/server/config/loopback-alias";
 import { getDb } from "@/server/db/client";
 import { editorialPageMode } from "@/server/editorial/config";
 import { DISPLAY_HINT_HEADER } from "@/server/pages/display";
@@ -89,9 +90,11 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
   let status: number | undefined;
   if (family || staffArea) {
     const area = staffArea ?? "family";
-    // Pathname only (integration review): the query string is neither carried to APP_ORIGIN nor into /connexion.
+    // The target is APP_ORIGIN + a shape-checked pathname; the SAME page's own query is then re-serialised onto it
+    // (integration review 11:14: /app pages rely on it). The query never reaches /connexion (retour is path-only).
     const alias = loopbackAliasTarget(request.method, request.headers.get("host"), path, env);
     if (alias) {
+      alias.search = aliasQuery(request.nextUrl.searchParams);
       navLog("loopback-alias-redirect", area, "alias");
       const res = NextResponse.redirect(alias, 307);
       res.headers.set("Cache-Control", "no-store");
