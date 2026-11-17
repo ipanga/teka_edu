@@ -1,13 +1,15 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Brand } from "@/components/ui/Brand";
-import { getPageResolution } from "@/server/pages/actor";
+import { getPublicSignInStatus } from "@/server/pages/actor";
 import { LocalStrip } from "./LocalStrip";
 
-/** Public pages (landing, authentication, draft notices): Direction A public shell. */
+/**
+ * Public pages (landing, authentication, draft notices): Direction A public shell. The header's signed-in status is a
+ * READ-ONLY read (admin remediation): a public view is never staff activity and never ends a session.
+ */
 export async function PublicShell({ children }: { children: ReactNode }) {
-  const resolution = await getPageResolution();
-  const signedIn = resolution.kind === "identity";
+  const { signedIn } = await getPublicSignInStatus();
   return (
     <>
       <LocalStrip />

@@ -19,6 +19,18 @@ export async function getPageResolution(): Promise<IdentityResolution> {
   return resolution;
 }
 
+/**
+ * Admin remediation (integration review): the PUBLIC pages' signed-in status (header link only). Read only: it never
+ * counts as staff activity and never deletes an expired session, so viewing or prefetching /connexion, the landing or
+ * any other public page cannot extend or end the 30 min idle window. Not an authorisation (protected pages use
+ * getPageResolution / the editorial guard, which check and touch).
+ */
+export async function getPublicSignInStatus(): Promise<{ signedIn: boolean }> {
+  const h = new Headers(await headers());
+  const { resolution } = await resolveIdentity(getAuth(), getDb(), h, { refresh: false, mode: "read_only" });
+  return { signedIn: resolution.kind === "identity" };
+}
+
 function redirectFor(code: string): never {
   if (code === "unauthenticated") redirect("/connexion?etat=connexion-requise");
   if (code === "session_expired") redirect("/connexion?etat=session-expiree");

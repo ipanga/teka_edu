@@ -25,23 +25,34 @@ import { withRequestContext, type ContextTx } from "../db/context";
 import { editorialPageMode, expectedPurposeClass } from "../editorial/config";
 import { editorialRoles, purposeClass } from "../editorial/service";
 import type { ExecutionScope } from "@/shared/contracts/provenance";
+import { RETURN_HEADER, signInPath } from "@/shared/return-to";
 
 export type EditorialPageCtx = { actor: Actor; roles: EditorialRoleName[]; tx: ContextTx; scope: ExecutionScope };
 export type EditorialPage<T> = { kind: "closed" } | { kind: "ok"; actor: Actor; roles: EditorialRoleName[]; scope: ExecutionScope; data: T };
 export type EditorialPageAccess<T> = EditorialPage<T> | { kind: "redirect"; to: string };
 
-function signInFor(code: string): string {
-  if (code === "session_expired") return "/connexion?etat=session-expiree";
+/**
+ * Workstream A: `retour` is the page's own path, set by the proxy only (RETURN_HEADER, a client-sent one is
+ * removed there) and re-validated by signInPath; absent (direct calls, tests), the accepted URLs are unchanged.
+ */
+function signInFor(code: string, retour: string | null): string {
+  if (code === "session_expired") return signInPath("session-expiree", retour);
   if (code === "staff_access_disabled" || code === "mfa_required") return "/connexion?etat=acces-personnel";
-  return "/connexion?etat=connexion-requise";
+  return signInPath("connexion-requise", retour);
 }
 
 /** The whole page decision for the request `h` (its cookies); `load` runs only for an SQL-validated editorial adult. */
 export async function editorialPageAccess<T>(h: Headers, load: (c: EditorialPageCtx) => Promise<T>): Promise<EditorialPageAccess<T>> {
   const mode = editorialPageMode();
+  const retour = h.get(RETURN_HEADER);
   const { resolution } = await resolveIdentity(getAuth(), getDb(), h, { refresh: false });
   const d = decideEditorialPage(resolution, mode);
-  if (!d.allow) return d.code === "unauthenticated" ? { kind: "redirect", to: signInFor("unauthenticated") } : { kind: "closed" };
+  if (!d.allow) {
+    if (d.code !== "unauthenticated") return { kind: "closed" };
+    // The decision is unchanged; only the shown reason keeps the original code (30 min idle / 8 h absolute end).
+    const expired = resolution.kind === "denied" && resolution.code === "session_expired";
+    return { kind: "redirect", to: signInFor(expired ? "session_expired" : "unauthenticated", retour) };
+  }
   if (resolution.kind !== "identity" || mode === "disabled") return { kind: "closed" };
   const identity = resolution.identity;
   const scope = expectedPurposeClass(mode);
@@ -53,7 +64,7 @@ export async function editorialPageAccess<T>(h: Headers, load: (c: EditorialPage
     if (roles.length === 0) return { kind: "closed" } as const;
     return { kind: "ok", actor: a.actor, roles, scope, data: await load({ actor: a.actor, roles, tx, scope }) } as const;
   });
-  if (out.kind === "denied") return { kind: "redirect", to: signInFor(out.code) };
+  if (out.kind === "denied") return { kind: "redirect", to: signInFor(out.code, retour) };
   return out;
 }
 

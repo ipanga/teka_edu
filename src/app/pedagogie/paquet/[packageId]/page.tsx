@@ -3,9 +3,10 @@ import Link from "next/link";
 import { AvailabilityText, EditorialShell, EdTitle, Hash } from "@/components/editorial/EditorialShell";
 import { ImportRevisionForm } from "@/components/editorial/ReviewForms";
 import { ScopeNotice, ScopeTag } from "@/components/editorial/ScopeNotice";
+import { guideOfCard, WorkflowGuide } from "@/components/editorial/WorkflowGuide";
 import { StaffAreaPage } from "@/components/shell/StaffAreaDenied";
 import { Icon } from "@/components/ui/Icon";
-import { monthSlots, packageView } from "@/server/editorial/views";
+import { monthSlots, packageCards, packageView } from "@/server/editorial/views";
 import { withEditorialPage } from "@/server/pages/editorial";
 import { instantFr } from "@/shared/format-fr";
 import { DECISION_LABEL, monthFr, STATE_LABEL, VISIBILITY_LABEL } from "@/shared/i18n/editorial-fr";
@@ -24,7 +25,7 @@ export default async function PackagePage({ params }: { params: Promise<{ packag
     const pkg = await packageView(tx, packageId);
     if (!pkg) return null;
     const slots = (await monthSlots(tx)).find((m) => m.month === pkg.month) ?? { month: pkg.month, PS: 0, GS: 0 };
-    return { pkg, slots };
+    return { pkg, slots, cards: await packageCards(tx) };
   });
   if (page.kind === "closed") return <StaffAreaPage area="pedagogie" />;
   if (!page.data) {
@@ -43,10 +44,22 @@ export default async function PackagePage({ params }: { params: Promise<{ packag
       </EditorialShell>
     );
   }
-  const { pkg, slots } = page.data;
+  const { pkg, slots, cards } = page.data;
   const latest = pkg.revisions[0] ?? null;
   const admin = page.roles.includes("pedagogical_admin");
   const expected = { PS: pkg.levels.includes("PS") ? slots.PS : 0, GS: pkg.levels.includes("GS") ? slots.GS : 0 };
+  // Admin UX: the guided next step of this package's latest revision (presentation only; SQL decides).
+  const card = cards.find((c) => c.packageId === pkg.packageId);
+  const guide = card ? guideOfCard(card, page.roles) : null;
+  const rev = latest ? `/pedagogie/revision/${latest.packageRevisionId}` : null;
+  const stageLinks = {
+    import: "#importer",
+    review: rev ? `${rev}#par-date` : "#importer",
+    qa: rev ? `${rev}#controles` : "#importer",
+    prepare: rev ? `${rev}#circuit` : "#importer",
+    decision: rev ? `${rev}#decision` : "#importer",
+    publication: rev ? `${rev}#publication` : "#importer",
+  };
   return (
     <EditorialShell roles={page.roles} actor={page.actor.userId} scope={page.scope} crumbs={[{ href: "/pedagogie", label: "Paquets mensuels" }]}>
       <div className="page-head">
@@ -55,6 +68,19 @@ export default async function PackagePage({ params }: { params: Promise<{ packag
           Année {pkg.academicYear}
         </p>
         <EdTitle>Paquet de {monthFr(pkg.month)}</EdTitle>
+        {cards.length > 1 ? (
+          <nav className="ed-chips" aria-label="Autres mois">
+            <ul>
+              {cards.map((c) => (
+                <li key={c.packageId}>
+                  <Link href={`/pedagogie/paquet/${c.packageId}`} aria-current={c.packageId === pkg.packageId ? "page" : undefined}>
+                    <span className="ed-cap">{monthFr(c.month)}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ) : null}
         {pkg.contentOrigin === "canonical" ? <ScopeNotice scope={page.scope} /> : null}
         <dl className="kv-table ed-facts">
           <dt>Identifiant</dt>
@@ -74,6 +100,7 @@ export default async function PackagePage({ params }: { params: Promise<{ packag
         </dl>
       </div>
       <div className="stack-lg">
+        {guide ? <WorkflowGuide guide={guide} links={stageLinks} /> : null}
         <section className="card stack" aria-labelledby="revs-h">
           <h2 id="revs-h">Révisions ({pkg.revisions.length})</h2>
           {pkg.revisions.length === 0 ? (
@@ -111,7 +138,7 @@ export default async function PackagePage({ params }: { params: Promise<{ packag
           )}
         </section>
         {admin ? (
-          <section className="card stack" aria-labelledby="import-h">
+          <section className="card stack" id="importer" aria-labelledby="import-h">
             <h2 id="import-h">Importer une nouvelle révision</h2>
             <ImportRevisionForm
               packageId={pkg.packageId}
@@ -123,7 +150,9 @@ export default async function PackagePage({ params }: { params: Promise<{ packag
             />
           </section>
         ) : (
-          <p className="small muted">L’import d’une révision revient à l’administration pédagogique.</p>
+          <p className="small muted" id="importer">
+            L’import d’une révision revient à l’administration pédagogique.
+          </p>
         )}
       </div>
     </EditorialShell>

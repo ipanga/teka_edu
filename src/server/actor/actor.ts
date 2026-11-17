@@ -82,6 +82,12 @@ export const DENIAL_STATUS: Record<ActorDenialCode, number> = {
 export type ResolveOptions = {
   /** Allow Better Auth to extend a PARENT session (only where Set-Cookie can be returned). */
   refresh: boolean;
+  /**
+   * Admin remediation (integration review): `"read_only"` = a STATUS read for public pages only (the public shell's
+   * « Mon espace » link). The same 30 min idle / 8 h absolute rule is checked by a plain SELECT: no activity touch, no
+   * deletion, no cookie. Never an authorisation: every protected page, action and API keeps the default check-and-touch.
+   */
+  mode?: "authorize" | "read_only";
 };
 
 type SessionRow = {
@@ -106,7 +112,7 @@ export type SessionEvaluation = { ok: true; identity: Identity } | { ok: false; 
  * it locks the session row, then performs the idle/absolute check and the activity touch
  * in ONE later statement (zero rows = expired: the session is deleted).
  */
-export async function evaluateSession(db: Db | Tx, session: { id: string; userId: string }): Promise<SessionEvaluation> {
+export async function evaluateSession(db: Db | Tx, session: { id: string; userId: string }, mode: "authorize" | "read_only" = "authorize"): Promise<SessionEvaluation> {
   const r = await db.execute<SessionRow>(sql`
     select s.expires_at, s.teka_assurance, s.teka_lifetime, s.teka_authenticated_at, s.teka_credential_version::text,
       u.email, u.status, u.email_verified, st.credential_version::text,
@@ -131,6 +137,30 @@ export async function evaluateSession(db: Db | Tx, session: { id: string; userId
   let expiresAt = new Date(row.expires_at);
   if (staffRoles.length > 0) {
     if (row.teka_lifetime !== "staff_absolute" || !row.factor) return { ok: false, code: "mfa_required", staffRoles };
+    if (mode === "read_only") {
+      // Public status read: the SAME rule as the touch below, as a plain SELECT (no lock, no update, no delete).
+      const live = await db.execute<{ live: boolean }>(sql`
+        select (teka_last_activity_at > statement_timestamp() - interval '30 minutes'
+                and statement_timestamp() < teka_authenticated_at + interval '8 hours'
+                and expires_at > statement_timestamp()) as live
+        from auth_session where id = ${session.id} and user_id = ${session.userId}`);
+      if (!live.rows[0]) return { ok: false, code: "unauthenticated" };
+      if (!live.rows[0].live) return { ok: false, code: "session_expired" };
+      return {
+        ok: true,
+        identity: {
+          userId: session.userId,
+          email: row.email,
+          sessionId: session.id,
+          sessionExpiresAt: expiresAt,
+          assurance: row.teka_assurance,
+          lifetime: row.teka_lifetime,
+          authenticatedAt: new Date(row.teka_authenticated_at),
+          staffRoles,
+          mfaEnrolled: row.factor,
+        },
+      };
+    }
     // Idle (30 min) and absolute (8 h) checked BEFORE the touch. The session row is locked
     // first by a statement without clock (it may wait); the check-and-touch is a LATER
     // statement, so its statement_timestamp() is post-wait (R2): a wait can never touch,
@@ -200,7 +230,10 @@ export async function resolveIdentity(
   }
   if (!session) return { resolution: { kind: "denied", code: "unauthenticated" }, setCookies };
 
-  const evaluation = await evaluateSession(db, session);
+  const readOnly = opts.mode === "read_only";
+  const evaluation = await evaluateSession(db, session, readOnly ? "read_only" : "authorize");
+  // A read-only status read never writes: no cookie, no refresh (the caller is a public RSC render).
+  if (readOnly) return { resolution: evaluation.ok ? { kind: "identity", identity: evaluation.identity } : { kind: "denied", code: evaluation.code }, setCookies: [] };
   if (!evaluation.ok) {
     if (evaluation.code === "session_expired") setCookies = [...setCookies, ...(await clearedSessionCookies(auth))];
     return { resolution: { kind: "denied", code: evaluation.code, ...(evaluation.staffRoles ? { staffRoles: evaluation.staffRoles } : {}) }, setCookies };

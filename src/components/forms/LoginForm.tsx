@@ -12,14 +12,20 @@ import { Notice } from "@/components/ui/Notice";
 import { signInResponse } from "@/shared/contracts/auth";
 import { messageFor, NETWORK_ERROR } from "@/shared/i18n/fr";
 import { RETURN_SUITES, type ReturnSuite } from "@/shared/links";
+import { mfaStepPath, safeReturnPath } from "@/shared/return-to";
 
 const UNREADABLE_SIGN_IN =
   "La réponse du serveur n’a pas pu être lue : la connexion a peut-être abouti. Rechargez la page ; si vous n’êtes pas connecté·e, saisissez de nouveau votre mot de passe.";
 
 export type LoginNotice = { tone: "ochre" | "danger"; text: string } | null;
 
-/** `suite`: a fixed, allow-listed return target (never a URL from the request). */
-export function LoginForm({ notice, suite = null }: { notice: LoginNotice; suite?: ReturnSuite | null }) {
+/**
+ * `suite`: a fixed, allow-listed return target (never a URL from the request). `retour` (Workstream A): the
+ * server-validated PATH of an interrupted editorial page, validated again here (src/shared/return-to.ts); `suite`
+ * wins when both exist.
+ */
+export function LoginForm({ notice, suite = null, retour = null }: { notice: LoginNotice; suite?: ReturnSuite | null; retour?: string | null }) {
+  const back = suite ? null : safeReturnPath(retour);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [errors, setErrors] = useState<FormError[]>([]);
@@ -47,8 +53,8 @@ export function LoginForm({ notice, suite = null }: { notice: LoginNotice; suite
       // Full navigation: the server resolves the session and the household again. With a
       // second factor, NO session exists yet: only the limited challenge cookie, read by the
       // MFA page (the fixed return target travels with it, never a URL from the request).
-      if (r.data.status === "signed_in") window.location.assign(suite ? RETURN_SUITES[suite] : "/app");
-      else window.location.assign(suite ? `/connexion/deux-etapes?suite=${suite}` : "/connexion/deux-etapes");
+      if (r.data.status === "signed_in") window.location.assign(suite ? RETURN_SUITES[suite] : (back ?? "/app"));
+      else window.location.assign(suite ? `/connexion/deux-etapes?suite=${suite}` : mfaStepPath(back));
       return;
     }
     setBusy(false);

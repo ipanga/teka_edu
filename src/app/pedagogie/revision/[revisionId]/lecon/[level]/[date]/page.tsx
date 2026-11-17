@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { EditorialShell, EdTitle, Hash } from "@/components/editorial/EditorialShell";
 import { PrintButton } from "@/components/editorial/PrintButton";
+import { FindingForm } from "@/components/editorial/ReviewForms";
 import { printPageClass, ScopeNotice, ScopeTag } from "@/components/editorial/ScopeNotice";
 import { FixtureBanner } from "@/components/learning/FixtureBanner";
 import { ActivityGuide, DurationLine, LessonGuide, MaterialChips, shownIllustrations } from "@/components/learning/LessonGuide";
@@ -10,6 +11,7 @@ import { Icon } from "@/components/ui/Icon";
 import { editorialLesson, revisionHead, type Level } from "@/server/editorial/views";
 import { withEditorialPage } from "@/server/pages/editorial";
 import { isLearningDay } from "@/shared/contracts/learning-dates";
+import { editorialOffers } from "@/shared/editorial-offers";
 import { lessonContent } from "@/shared/contracts/lesson";
 import { dayFr } from "@/shared/format-fr";
 import { monthFr, STATE_LABEL } from "@/shared/i18n/editorial-fr";
@@ -61,6 +63,13 @@ export default async function LessonPreview({ params }: { params: Promise<{ revi
   const href = (l: { level: Level; date: string }) => `/pedagogie/revision/${head.packageRevisionId}/lecon/${l.level}/${l.date}`;
   const ill = shownIllustrations(lesson.illustrations, (sha) => `/api/v1/editorial/media/${sha}`);
   const c = parsed.success ? parsed.data : null;
+  // Admin UX: the other level's lesson of the SAME date, and a finding recorded from here (the same
+  // offer rule as the revision page; SQL re-checks the role, the latest revision and the manifest).
+  const other = head.lessons.find((l) => l.date === lesson.date && l.level !== lesson.level);
+  const canRecordFinding =
+    !!head.executionScope &&
+    editorialOffers({ roles: page.roles, latest: head.latest, state: head.state, hasOpenFinding: false, decision: null, publishedCount: 0, withdrawnCount: 0, presentationCurrent: false })
+      .recordFinding;
   return (
     <EditorialShell
       roles={page.roles}
@@ -103,7 +112,32 @@ export default async function LessonPreview({ params }: { params: Promise<{ revi
               Leçon suivante ({next.level} {dayFr(next.date)})
             </Link>
           ) : null}
+          {other ? (
+            <Link className="btn btn-secondary btn-sm" href={`${href(other)}#main`}>
+              Même jour en {other.level === "PS" ? "petite section" : "grande section"}
+            </Link>
+          ) : null}
+          <Link className="btn btn-quiet btn-sm" href={`/pedagogie/revision/${head.packageRevisionId}#par-date`}>
+            Toutes les dates
+          </Link>
         </div>
+        {c && canRecordFinding && head.executionScope ? (
+          <details className="disclosure ed-noprint">
+            <summary>
+              Signaler une remarque sur cette leçon
+              <Icon name="down" />
+            </summary>
+            <div className="disclosure-body">
+              <FindingForm
+                revisionId={head.packageRevisionId}
+                manifestSha256={head.manifestSha256}
+                scope={head.executionScope}
+                lessons={[{ level: lesson.level, date: lesson.date, label: `${lesson.level} · ${dayFr(lesson.date)}`, activities: c.activities.length }]}
+                initialLesson={`${lesson.level}:${lesson.date}`}
+              />
+            </div>
+          </details>
+        ) : null}
         <dl className="kv-table ed-facts">
           <dt>Leçon</dt>
           <dd>

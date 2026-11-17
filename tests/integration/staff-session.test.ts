@@ -86,6 +86,36 @@ describe("staff: 8 h absolute and 30 min idle, checked before the touch", () => 
     expect(await row(a.userId)).toBeUndefined();
   });
 
+  it("admin remediation: the PUBLIC read-only status never touches, deletes or revives; the authorising check still does", async () => {
+    const a = await staffAdult(h, t, "ss.readonly");
+    const { secret } = await enrol(h, a);
+    const { cookie } = await mfaSignIn(h, a.email, secret, 1);
+    const peek = () => resolveIdentity(h.auth, h.db, new Headers({ cookie }), { refresh: false, mode: "read_only" });
+    // Valid (20 min idle): signed in for the public header, but the idle clock does NOT move.
+    await age(a.userId, "1 hour", "20 minutes");
+    const v = await peek();
+    expect(v.resolution.kind).toBe("identity");
+    expect(v.setCookies).toEqual([]);
+    expect((await row(a.userId))!.idle_s).toBeGreaterThan(20 * 60 - 5);
+    // Expired (31 min idle): reported expired, the row is NOT deleted and NOT revived, no cookie written.
+    await age(a.userId, "1 hour", "31 minutes");
+    const e1 = await peek();
+    expect([e1.resolution, e1.setCookies]).toEqual([{ kind: "denied", code: "session_expired" }, []]);
+    const kept = (await row(a.userId))!;
+    expect(kept.idle_s).toBeGreaterThan(31 * 60 - 5);
+    // Absolute end (8 h) is also seen as expired by the read.
+    await age(a.userId, "8 hours 1 minute", "1 minute");
+    expect((await peek()).resolution).toEqual({ kind: "denied", code: "session_expired" });
+    expect(await row(a.userId)).toBeDefined();
+    // The authorising path (protected pages, actions, APIs) keeps its exact semantics: expired, deleted, cookies cleared.
+    await age(a.userId, "1 hour", "31 minutes");
+    const auth = await resolve(cookie);
+    expect(auth.resolution).toEqual({ kind: "denied", code: "session_expired" });
+    expect(auth.setCookies.some((c) => c.startsWith("teka3e.session_token=;") && /Max-Age=0/.test(c))).toBe(true);
+    expect(await row(a.userId)).toBeUndefined();
+    expect((await peek()).resolution.kind).toBe("denied");
+  });
+
   it("a step-up and a refresh attempt never move the anchor or the absolute expiry", async () => {
     const a = await staffAdult(h, t, "ss.stepup");
     const { secret } = await enrol(h, a);

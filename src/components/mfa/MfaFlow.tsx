@@ -26,6 +26,7 @@ import {
 import { messageFor, NETWORK_ERROR } from "@/shared/i18n/fr";
 import { RETURN_SUITES, type ReturnSuite } from "@/shared/links";
 import { recoveryInputShape } from "@/shared/recovery-code-format";
+import { RETURN_PARAM, safeReturnPath } from "@/shared/return-to";
 import { OneTimeCodes } from "./OneTimeCodes";
 import { useSecretLifetime, type SecretLifetime } from "./secret-lifetime";
 
@@ -71,10 +72,12 @@ const SETUP_TITLE: Record<SetupPurpose, string> = {
  * but never prove that nothing happened. Answers that carry one-time material are only
  * shown within the secret lifetime they were requested in (./secret-lifetime).
  */
-export function MfaFlow({ suite }: { suite: ReturnSuite | null }) {
+export function MfaFlow({ suite, retour = null }: { suite: ReturnSuite | null; retour?: string | null }) {
   const [view, setView] = useState<View>({ kind: "loading" });
   const started = useRef(false);
-  const signInHref = suite ? `/connexion?suite=${suite}` : "/connexion";
+  // Workstream A: validated again in the browser (pure, same rules as the server).
+  const back = suite ? null : safeReturnPath(retour);
+  const signInHref = suite ? `/connexion?suite=${suite}` : back ? `/connexion?${RETURN_PARAM}=${encodeURIComponent(back)}` : "/connexion";
 
   // Setup key, QR and recovery codes leave memory when the page is left or hidden; a
   // pending answer requested before that is never shown afterwards.
@@ -104,8 +107,10 @@ export function MfaFlow({ suite }: { suite: ReturnSuite | null }) {
   }, [view.kind]);
 
   function signedIn(staff: boolean) {
-    // Full navigation: the server resolves the new session; nothing of this page survives.
-    window.location.assign(suite ? RETURN_SUITES[suite] : staff ? "/app/compte" : "/app");
+    // Full navigation: the server resolves the new session; nothing of this page survives. REPLACE (Workstream A):
+    // this one-time step leaves the history, so Back never lands on a spent verification page that looks like a
+    // new sign-in request.
+    window.location.replace(suite ? RETURN_SUITES[suite] : (back ?? (staff ? "/app/compte" : "/app")));
   }
 
   function finish(replaced: boolean) {

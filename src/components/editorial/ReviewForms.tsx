@@ -351,16 +351,19 @@ export function FindingForm({
   manifestSha256,
   lessons,
   scope,
+  initialLesson,
 }: {
   revisionId: string;
   manifestSha256: string;
   lessons: { level: "PS" | "GS"; date: string; label: string; activities: number }[];
   scope: ExecutionScope;
+  /** Admin UX: the lesson the page is about (`LEVEL:DATE`), safe derived context only; never a severity, text or attribution. */
+  initialLesson?: string;
 }) {
   const a = useEditorialAction(findingRecordedShape);
   const [severity, setSeverity] = useState("");
   const [category, setCategory] = useState("");
-  const [lesson, setLesson] = useState("");
+  const [lesson, setLesson] = useState(initialLesson && lessons.some((l) => `${l.level}:${l.date}` === initialLesson) ? initialLesson : "");
   const [activity, setActivity] = useState("");
   const [body, setBody] = useState("");
   const [attribution, setAttribution] = useState("");

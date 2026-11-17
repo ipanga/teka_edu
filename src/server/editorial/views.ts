@@ -50,6 +50,13 @@ export type PackageCard = {
     everPublished: number;
     /** Lessons of this revision that a NEW session can start now (teka_lesson_revision_is_publishable). */
     availableNow: number;
+    /** Admin UX: imported lessons per level of this revision. */
+    lessonCount: Partial<Record<Level, number>>;
+    /** Admin UX: the LATEST row of each gate on this revision (the one 0018 counts); absent = never recorded. */
+    gates: Partial<Record<Gate["gate"], { outcome: Gate["outcome"]; attribution: Attribution | null }>>;
+    /** Admin UX: findings of the lineage still open relative to this revision (same rule as getRevision), and the blocking ones. */
+    openFindings: number;
+    openBlocking: number;
   } | null;
 };
 
@@ -100,7 +107,23 @@ type CardRow = {
   pointers: number | null;
   ever_published: number | null;
   available_now: number | null;
+  lesson_count: Partial<Record<Level, number>> | null;
+  gates: Partial<Record<Gate["gate"], { outcome: Gate["outcome"]; attribution: Attribution | null }>> | null;
+  open_findings: number | null;
+  open_blocking: number | null;
 };
+
+/**
+ * Admin UX: findings of the package lineage up to the revision `rev` (alias with package_id and
+ * revision_no) that are still open RELATIVE to it: exactly the `open` rule of getRevision /
+ * teka_editorial_lineage_findings (a resolution bound to a later revision does not close it here).
+ */
+const OPEN_FINDINGS = (rev: SQL, blockingOnly: boolean) => sql`(select count(*)::int
+      from package_revision fr join editorial_finding f on f.package_revision_id = fr.id
+     where fr.package_id = ${rev}.package_id and fr.revision_no <= ${rev}.revision_no
+       ${blockingOnly ? sql`and f.severity = 'blocking'` : sql``}
+       and not exists (select 1 from editorial_finding_resolution y left join package_revision b on b.id = y.resolved_in_package_revision_id
+                        where y.finding_id = f.id and (b.id is null or b.revision_no <= ${rev}.revision_no)))`;
 
 /** Monthly packages with their LATEST revision, its state, decision, publication history and current availability. */
 export async function packageCards(tx: ContextTx): Promise<PackageCard[]> {
@@ -111,7 +134,12 @@ export async function packageCards(tx: ContextTx): Promise<PackageCard[]> {
            (select e.to_state from editorial_workflow_event e where e.package_revision_id = r.id order by e.id desc limit 1) as state,
            d.decision, d.visibility_scope as visibility,
            (d.id is not null and exists (select 1 from owner_visibility_change v where v.owner_decision_id = d.id)) as made_visible,
-           ${POINTERS(sql`r.id`)} as pointers, ${EVER_PUBLISHED(sql`r.id`)} as ever_published, ${AVAILABLE(sql`r.id`)} as available_now
+           ${POINTERS(sql`r.id`)} as pointers, ${EVER_PUBLISHED(sql`r.id`)} as ever_published, ${AVAILABLE(sql`r.id`)} as available_now,
+           (select jsonb_object_agg(c.level, c.n) from (select l.level, count(*)::int as n from lesson_revision l where l.package_revision_id = r.id group by l.level) c) as lesson_count,
+           (select jsonb_object_agg(g.gate, jsonb_build_object('outcome', g.outcome, 'attribution', g.attribution))
+              from (select distinct on (q.gate) q.gate, q.outcome, (to_jsonb(q) ->> 'attribution') as attribution
+                      from editorial_qa_gate q where q.package_revision_id = r.id order by q.gate, q.id desc) g) as gates,
+           ${OPEN_FINDINGS(sql`r`, false)} as open_findings, ${OPEN_FINDINGS(sql`r`, true)} as open_blocking
       from monthly_package p
       left join lateral (select * from package_revision x where x.package_id = p.id order by x.revision_no desc limit 1) r on true
       left join owner_decision d on d.package_revision_id = r.id
@@ -136,6 +164,10 @@ export async function packageCards(tx: ContextTx): Promise<PackageCard[]> {
             publicationPointers: x.pointers ?? 0,
             everPublished: x.ever_published ?? 0,
             availableNow: x.available_now ?? 0,
+            lessonCount: x.lesson_count ?? {},
+            gates: x.gates ?? {},
+            openFindings: x.open_findings ?? 0,
+            openBlocking: x.open_blocking ?? 0,
           }
         : null,
   }));

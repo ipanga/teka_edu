@@ -7,16 +7,30 @@
  *    staff-area decision (403; for /pedagogie decideEditorialPage, closed unless the explicit
  *    editorial fixture mode is on). Pages repeat the full actor check themselves: the proxy
  *    is not the authorisation boundary.
+ * Workstream A (owner directive 2026-11-17, repeated sign-in during normal navigation):
+ * 3. a protected page opened under the OTHER loopback host name of this app (127.0.0.1 versus localhost, same port)
+ *    is sent to the SAME path on APP_ORIGIN before any session lookup: cookies are host-only, so on the alias the
+ *    valid session is invisible and every page used to end on the sign-in form. Loopback origins only (a non-loopback
+ *    APP_ORIGIN, e.g. behind a reverse proxy, is never redirected), GET / HEAD only, fixed target origin and a
+ *    shape-checked pathname only (query dropped; no open redirect);
+ * 4. on /pedagogie only, the sign-in redirect says WHY (« session-expiree » after the 30 min idle / 8 h absolute end)
+ *    and carries the validated return PATH (src/shared/return-to.ts; never a query); the policy itself is unchanged.
+ *    Other areas keep their accepted URLs exactly. The public /connexion pages perform no session lookup at all (no
+ *    idle-clock touch, no expired-row deletion from a public view or prefetch);
+ * 5. one line of safe instrumentation per refused protected navigation or alias redirect: the denial code, the area
+ *    and the host kind only (no path, identifier, cookie or address).
  */
 import { NextResponse, type NextRequest } from "next/server";
 import { resolveIdentity } from "@/server/actor/actor";
 import { getAuth } from "@/server/auth/instance";
 import { decideEditorialPage, decideStaffArea, type StaffArea } from "@/server/authz/policy";
 import { getEnv } from "@/server/config/env";
+import { loopbackAliasTarget } from "@/server/config/loopback-alias";
 import { getDb } from "@/server/db/client";
 import { editorialPageMode } from "@/server/editorial/config";
 import { DISPLAY_HINT_HEADER } from "@/server/pages/display";
 import { DISPLAY_PARAM } from "@/shared/links";
+import { RETURN_HEADER, safeReturnPath, signInPath } from "@/shared/return-to";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const FAMILY_PREFIXES = ["/app", "/bienvenue"];
@@ -27,6 +41,10 @@ const STAFF_PREFIXES: [string, StaffArea][] = [
 
 function under(path: string, prefix: string): boolean {
   return path === prefix || path.startsWith(`${prefix}/`);
+}
+
+function navLog(event: string, area: string, host: "app" | "alias"): void {
+  console.info(`[auth-nav] ${event} area=${area} host=${host}`);
 }
 
 function contentSecurityPolicy(nonce: string, secure: boolean): string {
@@ -64,16 +82,32 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
   const path = request.nextUrl.pathname;
   const family = FAMILY_PREFIXES.some((p) => under(path, p));
   const staffArea = STAFF_PREFIXES.find(([p]) => under(path, p))?.[1];
+  // The return path is set here only (never taken from the client) for the editorial page guard.
+  forwarded.delete(RETURN_HEADER);
 
   let setCookies: string[] = [];
   let status: number | undefined;
   if (family || staffArea) {
+    const area = staffArea ?? "family";
+    // Pathname only (integration review): the query string is neither carried to APP_ORIGIN nor into /connexion.
+    const alias = loopbackAliasTarget(request.method, request.headers.get("host"), path, env);
+    if (alias) {
+      navLog("loopback-alias-redirect", area, "alias");
+      const res = NextResponse.redirect(alias, 307);
+      res.headers.set("Cache-Control", "no-store");
+      return res;
+    }
+    const retour = staffArea === "pedagogie" ? safeReturnPath(path) : null;
+    if (retour) forwarded.set(RETURN_HEADER, retour);
     // Identity only (identity tables): household data is read by the page itself, inside
     // its own request-context transaction.
     const r = await resolveIdentity(getAuth(), getDb(), request.headers, { refresh: true });
     setCookies = r.setCookies;
     if (r.resolution.kind === "denied" && (r.resolution.code === "unauthenticated" || r.resolution.code === "session_expired")) {
-      const res = NextResponse.redirect(new URL("/connexion?etat=connexion-requise", env.appOrigin), 303);
+      navLog(`denied code=${r.resolution.code}`, area, "app");
+      // /pedagogie: the reason and the return path; every other area keeps its accepted URL exactly.
+      const to = staffArea === "pedagogie" ? signInPath(r.resolution.code === "session_expired" ? "session-expiree" : "connexion-requise", retour) : "/connexion?etat=connexion-requise";
+      const res = NextResponse.redirect(new URL(to, env.appOrigin), 303);
       for (const c of setCookies) res.headers.append("Set-Cookie", c);
       res.headers.set("Cache-Control", "no-store");
       return res;

@@ -295,6 +295,17 @@ liveTest("editorial lifecycle in French: import, review, lineage, presentation, 
   await expect(coverage.getByText("22 / 22")).toHaveCount(2);
   await expect(coverage).toContainText("Réussi");
   await expect(page.locator("#lecons a[href*='/lecon/']")).toHaveCount(44);
+  // Admin UX: the next step of THIS role, the six steps, the date-paired navigation (its links end in
+  // #main, so the per-level preview links above stay unique), keyboard activation of the next action.
+  const nextStep = page.getByRole("region", { name: "Prochaine étape" });
+  await expect(nextStep).toContainText("Envoyer la révision en revue");
+  await expect(nextStep).toContainText("Pour votre rôle");
+  await expect(nextStep.getByRole("list", { name: "Étapes du circuit mensuel" }).getByRole("listitem")).toHaveCount(6);
+  await expect(page.locator("#par-date a[href*='/lecon/']")).toHaveCount(44);
+  await expect(page.locator("#par-date a[href$='/lecon/GS/2026-09-03#main']")).toHaveCount(1);
+  await nextStep.getByRole("link", { name: "Aller à l’étape « Préparer la décision »" }).focus();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/#circuit$/);
   await page.locator("a[href$='/lecon/PS/2026-09-03']").click();
   await expect(page.getByRole("heading", { level: 1, name: "[FICTIF] Leçon de test PS 2026-09-03" })).toBeVisible();
   await expect(page.locator(".ed-activity")).toHaveCount(4);
@@ -314,11 +325,19 @@ liveTest("editorial lifecycle in French: import, review, lineage, presentation, 
   const act2 = page.getByRole("group", { name: "Illustrations de l’activité 2" });
   expect((await images(act2)).map((i) => i.alt)).toEqual([IMAGE_A.altFr, IMAGE_B.altFr]);
   await expect(page.getByText("Illustrations de cette leçon : provenance")).toBeVisible();
+  // Admin UX: the same date in the other level; the remarque form of the preview prefills only the
+  // lesson (safe context), never the severity or the text (it is submitted at the end, on revision 3).
+  await expect(page.getByRole("link", { name: "Même jour en grande section" })).toHaveAttribute("href", /\/lecon\/GS\/2026-09-03#main$/);
+  const fromPreview = await open(page, "Signaler une remarque sur cette leçon");
+  await expect(fromPreview.getByLabel("Leçon concernée (facultatif)")).toHaveValue("PS:2026-09-03");
+  await expect(fromPreview.getByLabel("Gravité")).toHaveValue("");
+  await expect(fromPreview.getByLabel("Remarque", { exact: true })).toHaveValue("");
   await audit4(page, "editorial-lesson-preview");
   // A4 print: chrome hidden, FICTIF stamp, EVERY image (gallery ones included), as many pages as needed.
   await page.emulateMedia({ media: "print" });
   await expect(page.locator(".print-stamp")).toBeVisible();
   await expect(page.locator(".ed-head")).toBeHidden();
+  await expect(page.locator(".ed-noprint")).toBeHidden();
   await expect(page.locator(".lesson-gallery-nav").first()).toBeHidden();
   const printed = await images(page.locator("main"));
   expect(printed.length).toBe(4);
@@ -356,13 +375,30 @@ liveTest("editorial lifecycle in French: import, review, lineage, presentation, 
   // The pedagogical administration never decides.
   await expect(page.getByText("Décision finale : réservée à la personne responsable du contenu.")).toBeVisible();
   await expect(page.getByRole("button", { name: "Ouvrir la présentation pour décision" })).toHaveCount(0);
+  // Admin UX: another role acts next; the checks alone never make the month accepted.
+  await expect(page.getByRole("region", { name: "Prochaine étape" })).toContainText("Un autre rôle agit");
+  await expect(page.getByRole("region", { name: "Prochaine étape" })).toContainText("En attente de la décision");
+  await audit4(page, "editorial-revision-ready-admin");
+  // The dashboard: the month's facts and nothing waiting for this role.
+  await page.goto("/pedagogie");
+  const sept = page.locator("#mois-2026-09");
+  for (const t of ["Prêt pour la décision", "PS 22 / 22 · GS 22 / 22", "Pédagogique : réussi (simulation)", "Aucune ouverte", "Aucune décision", "Prochaine étape : En attente de la décision"]) await expect(sept).toContainText(t);
+  await expect(page.getByRole("region", { name: "À faire maintenant" })).toContainText("Rien n’attend votre rôle");
+  await audit4(page, "editorial-dashboard-ready-admin");
+  await page.goto(rev1);
 
   /* ------------------------------------------------------------------- editorial owner */
   const op = await guardedPage(browser);
   const owner = await staff(op, request, "ed.owner", "editorial_owner");
   const ownSeen = requests(op);
+  // Admin UX: the owner's dashboard names the owner's own next action; the revision page offers it.
+  await op.goto("/pedagogie");
+  await expect(op.getByRole("region", { name: "À faire maintenant" })).toContainText("septembre 2026 · Ouvrir la présentation pour décision");
+  await audit4(op, "editorial-dashboard-ready-owner");
   await op.goto(rev1);
   await expect(op.getByRole("list", { name: "Rôle de votre session" })).toContainText("Responsable du contenu");
+  await expect(op.getByRole("region", { name: "Prochaine étape" })).toContainText("Pour votre rôle");
+  await audit4(op, "editorial-revision-ready-owner");
   await op.getByRole("button", { name: "Ouvrir la présentation pour décision" }).click();
   await expect(op.getByRole("heading", { name: "Dossier présenté pour décision" })).toBeVisible();
   await expect(op.getByText("Vous n’avez rien à recopier")).toBeVisible();
@@ -564,7 +600,19 @@ liveTest("editorial lifecycle in French: import, review, lineage, presentation, 
   await expect(op.getByText("Des éléments ont été enregistrés après cette présentation")).toBeVisible();
   const words3 = "[FICTIF] J’accepte tout le mois pour l’essai local.";
   await op.getByLabel("Votre décision", { exact: true }).selectOption({ label: "Acceptation complète" });
+  // Admin remediation: visibility has no default; an acceptance without an explicit choice is refused in the form.
+  await expect(op.getByLabel("Visibilité pour les familles")).toHaveValue("");
   await op.getByLabel("Votre décision, avec vos propres mots").fill(words3);
+  await confirmFields(op, "dec-su", owner.totp);
+  await decide.click();
+  await expect(op.locator("#dec-vis-err")).toContainText("Choisissez explicitement la visibilité pour les familles.");
+  expect(await db.decisions(3)).toBe(0);
+  await op.getByLabel("Visibilité pour les familles").selectOption({ label: "Visible dans l’application des familles" });
+  await expect(op.locator("#dec-vis-effect")).toContainText("deviennent disponibles pour les familles");
+  // No confirmation secret in the capture: the refused attempt sent nothing, so the fields are simply emptied here.
+  await op.locator("#dec-su-pw").fill("");
+  await op.locator("#dec-su-code").fill("");
+  await audit4(op, "editorial-decision-visibility-explicit");
   await confirmFields(op, "dec-su", owner.totp);
   await decide.click();
   await expect(op.locator("#dec-out")).toContainText("ouvrez une nouvelle présentation pour voir le dossier à jour");
@@ -572,6 +620,7 @@ liveTest("editorial lifecycle in French: import, review, lineage, presentation, 
   await op.getByRole("button", { name: "Ouvrir une nouvelle présentation (dossier à jour)" }).click();
   await expect(op.getByText("Des éléments ont été enregistrés après cette présentation")).toHaveCount(0);
   await op.getByLabel("Votre décision", { exact: true }).selectOption({ label: "Acceptation complète" });
+  await op.getByLabel("Visibilité pour les familles").selectOption({ label: "Visible dans l’application des familles" });
   await op.getByLabel("Votre décision, avec vos propres mots").fill(words3);
   await confirmFields(op, "dec-su", owner.totp);
   await decide.click();
@@ -684,6 +733,22 @@ liveTest("editorial lifecycle in French: import, review, lineage, presentation, 
   expect(await db.available()).toBe(44);
   await pa.goto(lessonUrl);
   await expect(pa.getByRole("heading", { level: 1, name: "[FICTIF] Leçon de test PS 2026-09-03 (r3)" })).toBeVisible();
+
+  // Admin UX: a remarque recorded directly from a lesson preview (the pedagogical administration, on
+  // the latest revision): bound to that lesson and revision, attributed to the role; published state unchanged.
+  await page.goto(`${rev3}/lecon/PS/2026-09-03`);
+  const fromPreview3 = await open(page, "Signaler une remarque sur cette leçon");
+  await fromPreview3.getByLabel("Gravité").selectOption({ label: "Mineure" });
+  await fromPreview3.getByLabel("Type", { exact: true }).selectOption({ label: "Contenu" });
+  await fromPreview3.getByLabel("Remarque", { exact: true }).fill("[FICTIF] Remarque mineure depuis l’aperçu (test).");
+  await fromPreview3.getByRole("button", { name: "Enregistrer la remarque" }).click();
+  await expect(fromPreview3.getByText("Remarque enregistrée sur cette révision.")).toBeVisible();
+  expect(await db.findings(3, "[FICTIF] Remarque mineure depuis l’aperçu (test).")).toEqual([ped.userId]);
+  await page.goto(rev3);
+  await expect(page.locator("#remarques")).toContainText("[FICTIF] Remarque mineure depuis l’aperçu (test).");
+  await expect(page.locator("#remarques")).toContainText("PS · 3 septembre 2026");
+  expect(await db.available()).toBe(44);
+  await audit4(page, "editorial-revision-published");
   await pa.context().close();
   await op.context().close();
 });

@@ -326,6 +326,8 @@ liveTest("canonical-shaped synthetic September: overview by level and date, synt
   await expect(op.getByText("ESSAI SYNTHÉTIQUE (décision simulée)")).toBeVisible();
   await expect(op.getByText("Vous n’avez rien à recopier")).toBeVisible();
   await op.getByLabel("Votre décision", { exact: true }).selectOption({ label: "Acceptation complète" });
+  // Admin remediation: visibility is an explicit choice (no default); this rehearsal publishes locally on purpose.
+  await op.getByLabel("Visibilité pour les familles").selectOption({ label: "Visible dans l’application des familles" });
   // The words are prefilled with the label; removing it is refused BEFORE any request: THE specific
   // field error (not the page's global banner), no decision, no proof requested or consumed.
   await op.getByLabel("Votre décision, avec vos propres mots").fill("D’accord pour cette répétition.");

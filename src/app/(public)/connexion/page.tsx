@@ -4,6 +4,7 @@ import { LoginForm, type LoginNotice } from "@/components/forms/LoginForm";
 import { StateCard } from "@/components/ui/StateCard";
 import { messageFor } from "@/shared/i18n/fr";
 import { returnSuite } from "@/shared/links";
+import { safeReturnPath } from "@/shared/return-to";
 
 export const metadata: Metadata = { title: "Se connecter" };
 
@@ -52,8 +53,11 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
       </StateCard>
     );
   }
+  // Workstream A: the validated return PATH of an interrupted editorial page (src/shared/return-to.ts). This public
+  // page performs NO session lookup (integration review): viewing or prefetching it never counts as staff activity.
+  const retour = suite ? null : safeReturnPath(sp.retour);
   const notice: LoginNotice =
     NOTICES[etat] ??
     (suite === "invitation" ? { tone: "ochre", text: "Connectez-vous avec l’adresse e-mail qui a reçu l’invitation : vous reviendrez ensuite à l’invitation." } : null);
-  return <LoginForm notice={notice} suite={suite} />;
+  return <LoginForm notice={notice} suite={suite} retour={retour} />;
 }

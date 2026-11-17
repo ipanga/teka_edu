@@ -6,8 +6,15 @@ import type { ZodType } from "zod";
 import type { StepUpOutcome } from "@/components/account/StepUp";
 import { useAlive } from "@/components/learning/intent";
 import { useSecretLifetime } from "@/components/mfa/secret-lifetime";
+import { signInPath } from "@/shared/return-to";
 import { useEditorialActor } from "./actor";
+
 import { deliverEditorial, type EditorialPending, type EditorialResult } from "./deliver";
+
+/** Workstream A: an editorial action that found the session ended returns to THIS page (its path only) after the new sign-in. */
+function expiredSignIn(): string {
+  return signInPath("session-expiree", window.location.pathname);
+}
 
 /**
  * Phase 3D.3 editorial mutations: the accepted 3C.4 frozen-intent rule (components/learning/
@@ -182,7 +189,7 @@ export function useEditorialAction<T>(shape: ZodType<T>, opts: { refreshOnSucces
             const failed: ActionState<T> = { kind: "confirm_failed", message: c.message };
             setState(failed);
             // Nothing was sent: the session ended during the confirmation itself.
-            if (c.signedOut) router.push("/connexion?etat=session-expiree");
+            if (c.signedOut) router.push(expiredSignIn());
             return failed;
           }
         }
@@ -193,7 +200,7 @@ export function useEditorialAction<T>(shape: ZodType<T>, opts: { refreshOnSucces
         setState(r);
         if (r.kind === "ok" && refresh) router.refresh();
         // A FIRST attempt refused for an ended session: nothing was written, sign in again.
-        if (r.kind === "expired") router.push("/connexion?etat=session-expiree");
+        if (r.kind === "expired") router.push(expiredSignIn());
         return r;
       } finally {
         inFlight.current = false;

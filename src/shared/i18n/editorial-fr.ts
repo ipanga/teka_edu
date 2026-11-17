@@ -37,6 +37,13 @@ export const ATTRIBUTION_LABEL = {
   synthetic_simulation: "Simulation synthétique (aucun travail humain réel)",
 } as const;
 export const ATTRIBUTION_LEGACY = "Historique non attribué (antérieur à la phase 3E)";
+/** Admin UX: compact attribution for summaries (the full wording above stays on the gate itself). */
+export const ATTRIBUTION_SHORT = {
+  computed_system: "calcul du serveur",
+  ai_supervisory: "supervision par l’IA",
+  human_self_attested: "auto-déclaration",
+  synthetic_simulation: "simulation",
+} as const;
 /** The trust limit, shown wherever a self-attestation is recorded or displayed. */
 export const SELF_ATTESTATION_LIMIT =
   "Une auto-déclaration engage la personne connectée sur le travail qu’elle dit avoir fait elle-même ; ce n’est ni une preuve d’identité ni une preuve de compétence. Un contrôle de l’IA ou un test automatique ne remplace jamais l’approbation pédagogique humaine.";

@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { DatePairs } from "@/components/editorial/DatePairs";
 import { DecisionForm, PresentButton, RestoreForm, VisibilityForm, WithdrawForm } from "@/components/editorial/DecisionForms";
 import { EditorialShell, EdTitle, Hash } from "@/components/editorial/EditorialShell";
 import { ReviewOverview } from "@/components/editorial/ReviewOverview";
 import { FindingForm, GateForm, ResolveFindingForm, TransitionForm } from "@/components/editorial/ReviewForms";
 import { ScopeNotice, ScopeTag } from "@/components/editorial/ScopeNotice";
+import { TONE_PILL, WorkflowGuide } from "@/components/editorial/WorkflowGuide";
 import { StaffAreaPage } from "@/components/shell/StaffAreaDenied";
 import { Icon } from "@/components/ui/Icon";
 import { reviewOverview, revisionView, type Gate, type Level, type RevisionView } from "@/server/editorial/views";
 import { withEditorialPage } from "@/server/pages/editorial";
+import { editorialGuide } from "@/shared/editorial-guide";
 import { editorialOffers } from "@/shared/editorial-offers";
 import { dayFr, instantFr } from "@/shared/format-fr";
 import {
@@ -158,6 +161,34 @@ export default async function RevisionPage({ params }: { params: Promise<{ revis
   const later = v.revisions.filter((r) => r.revisionNo > v.revisionNo).sort((a, b) => b.revisionNo - a.revisionNo)[0];
   const opt = (l: { level: Level; date: string }) => ({ level: l.level, date: l.date, label: `${l.level} · ${dayFr(l.date)}` });
   const levels = v.package.levels;
+  // Admin UX: the guided steps, from the state this page read (a presentation; SQL decides each action).
+  const guide = editorialGuide({
+    roles: page.roles,
+    hasRevision: true,
+    latest: v.latest,
+    state: v.state,
+    gates: {
+      technical: gates.technical ? { outcome: gates.technical.outcome, attribution: gates.technical.attribution } : null,
+      pedagogical: gates.pedagogical ? { outcome: gates.pedagogical.outcome, attribution: gates.pedagogical.attribution } : null,
+      linguistic: gates.linguistic ? { outcome: gates.linguistic.outcome, attribution: gates.linguistic.attribution } : null,
+      media: gates.media ? { outcome: gates.media.outcome, attribution: gates.media.attribution } : null,
+    },
+    openFindings: openFindings.length,
+    openBlocking: openFindings.filter((f) => f.severity === "blocking").length,
+    decision: v.decision ? { decision: v.decision.decision, visibility: v.decision.visibility, madeVisible: v.decision.madeVisible } : null,
+    availableNow: v.lessons.filter((l) => l.available).length,
+    presentationCurrent,
+  });
+  const stageLinks = {
+    import: `/pedagogie/paquet/${v.packageId}#importer`,
+    review: "#par-date",
+    qa: "#controles",
+    prepare: "#circuit",
+    decision: "#decision",
+    publication: "#publication",
+  };
+  const revisionsDesc = [...v.revisions].sort((a, b) => b.revisionNo - a.revisionNo);
+  const newest = revisionsDesc[0]?.revisionNo;
   return (
     <EditorialShell
       roles={page.roles}
@@ -176,22 +207,25 @@ export default async function RevisionPage({ params }: { params: Promise<{ revis
           Révision n°{v.revisionNo} · {monthFr(v.package.month)}
         </EdTitle>
         <p className="row">
-          {v.state ? <span className={`pill ${v.state === "published_local" ? "pill-ok" : "pill-warn"}`}>{STATE_LABEL[v.state]}</span> : null}
+          {v.state ? <span className={`pill ${TONE_PILL[guide.tone]}`}>{STATE_LABEL[v.state]}</span> : null}
           {v.latest ? <span className="tag">Dernière révision</span> : <span className="tag tag-outline">Remplacée</span>}
           <span className="small muted">Importée le {instantFr(v.createdAt)}</span>
         </p>
-        <p className="small">
-          Manifeste exact de cette révision : <Hash value={v.manifestSha256} />
-        </p>
+        {revisionsDesc.length > 1 ? (
+          <nav className="ed-chips" aria-label="Révisions de ce paquet">
+            <ul>
+              {revisionsDesc.map((r) => (
+                <li key={r.packageRevisionId}>
+                  <Link href={`/pedagogie/revision/${r.packageRevisionId}`} aria-current={r.packageRevisionId === v.packageRevisionId ? "page" : undefined}>
+                    Révision n°{r.revisionNo}
+                    <span className="small muted"> · {r.revisionNo === newest ? "dernière" : "remplacée"}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ) : null}
         <ScopeNotice scope={scope} />
-        <dl className="kv-table small">
-          <dt>Provenance</dt>
-          <dd>{scope ? SCOPE_LABEL[scope] : "non valable"}</dd>
-          <dt>Règles de leçon</dt>
-          <dd>{v.lessonRules ?? "teka-lesson-rules/1 (historique, manifeste antérieur à la phase 3E)"}</dd>
-          <dt>Référence</dt>
-          <dd>Calendrier et matrice de compétences 2026-2027 acceptés (projection scellée) ; spécification des leçons quotidiennes.</dd>
-        </dl>
         {!v.latest ? (
           <div className="notice notice-ochre" role="note">
             <Icon name="info" />
@@ -208,33 +242,68 @@ export default async function RevisionPage({ params }: { params: Promise<{ revis
             </div>
           </div>
         ) : null}
-        <nav className="subnav ed-subnav" aria-label="Sections de la révision">
-          <a href="#circuit">Circuit</a>
-          <a href="#couverture">Couverture</a>
-          <a href="#lecons">Leçons</a>
-          <a href="#controles">Contrôles</a>
-          <a href="#remarques">Remarques</a>
-          <a href="#illustrations">Illustrations</a>
-          <a href="#decision">Décision</a>
-          <a href="#publication">Publication</a>
-        </nav>
       </div>
 
       <div className="stack-lg">
+        {/* ------------------------------------------------------- admin UX: next step */}
+        <WorkflowGuide guide={guide} links={stageLinks} />
+
+        {/* Admin UX: section shortcuts and the technical facts, folded (audit detail, nothing to type). */}
+        <div className="stack">
+          <nav className="subnav ed-subnav" aria-label="Sections de la révision">
+            <a href="#circuit">Circuit</a>
+            <a href="#couverture">Couverture</a>
+            <a href="#par-date">Par date</a>
+            <a href="#lecons">Guides</a>
+            <a href="#controles">Contrôles</a>
+            <a href="#remarques">Remarques</a>
+            <a href="#illustrations">Illustrations</a>
+            <a href="#decision">Décision</a>
+            <a href="#publication">Publication</a>
+          </nav>
+          <details className="disclosure">
+            <summary>
+              Détails techniques de la révision
+              <Icon name="down" />
+            </summary>
+            <div className="disclosure-body stack">
+              <p className="small">
+                Manifeste exact de cette révision : <Hash value={v.manifestSha256} />
+              </p>
+              <dl className="kv-table small">
+                <dt>Provenance</dt>
+                <dd>{scope ? SCOPE_LABEL[scope] : "non valable"}</dd>
+                <dt>Règles de leçon</dt>
+                <dd>{v.lessonRules ?? "teka-lesson-rules/1 (historique, manifeste antérieur à la phase 3E)"}</dd>
+                <dt>Référence</dt>
+                <dd>Calendrier et matrice de compétences 2026-2027 acceptés (projection scellée) ; spécification des leçons quotidiennes.</dd>
+              </dl>
+            </div>
+          </details>
+        </div>
+
         {/* ------------------------------------------------------------------ circuit */}
         <section className="card stack" id="circuit" aria-labelledby="circuit-h">
           <h2 id="circuit-h">Circuit de validation</h2>
           <StateFlow state={v.state} />
-          <ol className="ed-list">
-            {v.workflow.map((e) => (
-              <li key={`${e.to}:${e.recordedAt}`} className="ed-list-row">
-                <p>
-                  <strong>{STATE_LABEL[e.to]}</strong> <span className="small muted">· {roleFr(e.actorRole)} · {instantFr(e.recordedAt)}</span>
-                </p>
-                {e.note ? <p className="small ed-words">{e.note}</p> : null}
-              </li>
-            ))}
-          </ol>
+          {v.workflow.length > 0 ? (
+            <details className="disclosure">
+              <summary>
+                Historique complet du circuit ({v.workflow.length})
+                <Icon name="down" />
+              </summary>
+              <ol className="ed-list disclosure-body">
+                {v.workflow.map((e) => (
+                  <li key={`${e.to}:${e.recordedAt}`} className="ed-list-row">
+                    <p>
+                      <strong>{STATE_LABEL[e.to]}</strong> <span className="small muted">· {roleFr(e.actorRole)} · {instantFr(e.recordedAt)}</span>
+                    </p>
+                    {e.note ? <p className="small ed-words">{e.note}</p> : null}
+                  </li>
+                ))}
+              </ol>
+            </details>
+          ) : null}
           {offers.transitions.length > 0 ? <TransitionForm revisionId={v.packageRevisionId} manifestSha256={v.manifestSha256} actions={offers.transitions} /> : null}
           {v.latest && v.state === "changes_requested" ? (
             <p className="small">Des corrections sont demandées : elles arrivent par une nouvelle révision importée (page du paquet). Les remarques restent liées à l’historique.</p>
@@ -277,6 +346,15 @@ export default async function RevisionPage({ params }: { params: Promise<{ revis
           ) : (
             <p className="small">Aucun rapport technique enregistré.</p>
           )}
+        </section>
+
+        {/* ------------------------------------------------- admin UX: lessons by date */}
+        <section className="card stack" id="par-date" aria-labelledby="pairs-h">
+          <h2 id="pairs-h">Leçons par date, petite et grande section côte à côte</h2>
+          <p className="small muted">
+            Ouvrez directement l’aperçu complet d’une leçon. Une remarque peut être enregistrée depuis l’aperçu, attribuée à votre rôle et liée à cette révision.
+          </p>
+          <DatePairs revisionId={v.packageRevisionId} overview={overview} levels={levels} />
         </section>
 
         {/* ----------------------------------------------------------------- lessons */}
@@ -442,15 +520,23 @@ export default async function RevisionPage({ params }: { params: Promise<{ revis
                     <dd>
                       {a.mediaType} · {a.width} × {a.height} px · {Math.ceil(a.byteSize / 1024)} Kio
                     </dd>
-                    <dt>Octets (SHA-256)</dt>
-                    <dd>
-                      <Hash value={a.mediaSha256} />
-                    </dd>
-                    <dt>Descripteur</dt>
-                    <dd>
-                      <Hash value={a.descriptorSha256} />
-                    </dd>
                   </dl>
+                  <details className="disclosure ed-asset-hashes">
+                    <summary>
+                      Empreintes de l’illustration
+                      <Icon name="down" />
+                    </summary>
+                    <dl className="kv-table small disclosure-body">
+                      <dt>Octets (SHA-256)</dt>
+                      <dd>
+                        <Hash value={a.mediaSha256} />
+                      </dd>
+                      <dt>Descripteur</dt>
+                      <dd>
+                        <Hash value={a.descriptorSha256} />
+                      </dd>
+                    </dl>
+                  </details>
                 </li>
               ))}
             </ul>
@@ -529,6 +615,9 @@ export default async function RevisionPage({ params }: { params: Promise<{ revis
         {/* ------------------------------------------------------------- publication */}
         <section className="card stack" id="publication" aria-labelledby="pub-h">
           <h2 id="pub-h">Publication locale et sécurité</h2>
+          <p className="small muted">
+            La publication locale est distincte de l’acceptation : une acceptation masquée ne montre rien aux familles, et la production demande toujours une autorisation séparée.
+          </p>
           <p className="small">
             <strong>{v.lessons.filter((l) => l.available).length} leçon(s) disponible(s) maintenant pour de nouvelles séances.</strong> Historique de cette révision :{" "}
             {v.lessons.filter((l) => l.published).length} leçon(s) publiée(s) au moins une fois, dont {withdrawn.length} retirée(s) par sécurité

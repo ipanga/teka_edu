@@ -134,7 +134,9 @@ export function DecisionForm({
   const a = useEditorialAction(decidedShape);
   const step = useStepUp("dec-su");
   const [decision, setDecision] = useState("");
-  const [visibility, setVisibility] = useState("family_app");
+  // Admin remediation (owner directive §5.2 step 6): local visibility is a SEPARATE, explicit choice. No default:
+  // an acceptance is never published to families because a pre-selected option was left as it was.
+  const [visibility, setVisibility] = useState("");
   const [scope, setScope] = useState<Set<string>>(new Set());
   const [words, setWords] = useState(labelOf(executionScope));
   const [errors, setErrors] = useState<FormError[]>([]);
@@ -148,6 +150,8 @@ export function DecisionForm({
     const errs: FormError[] = [];
     if (!decision) errs.push({ field: "dec-choice", message: "Choisissez explicitement votre décision." });
     if (decision === "accepted_subset" && scope.size === 0) errs.push({ field: "dec-scope", message: "Cochez les leçons acceptées." });
+    if (decision && decision !== "rejected" && vis !== "family_app" && vis !== "hidden")
+      errs.push({ field: "dec-vis", message: "Choisissez explicitement la visibilité pour les familles." });
     errs.push(...wordsErrors("dec-words", words, executionScope), ...step.errors());
     setErrors(errs);
     if (errs.length > 0) return;
@@ -194,12 +198,26 @@ export function DecisionForm({
         <SelectField
           id="dec-vis"
           label="Visibilité pour les familles"
-          hint={decision === "rejected" ? "Un refus n’est jamais visible des familles." : "Par défaut, une acceptation est publiée localement dans l’application des familles."}
+          hint={
+            decision === "rejected"
+              ? "Un refus n’est jamais visible des familles."
+              : "Choix séparé de la décision, sans valeur par défaut. « Masquée » : rien n’est montré aux familles ; vous pourrez la rendre visible plus tard (vos propres mots et une nouvelle confirmation d’identité). « Visible » : cette même action confirmée accepte ET publie localement les leçons dans l’application des familles."
+          }
           value={vis}
           onChange={setVisibility}
           disabled={decision === "rejected"}
-          options={(["family_app", "hidden"] as const).map((v) => ({ value: v, label: VISIBILITY_LABEL[v] }))}
+          placeholder={decision === "rejected" ? undefined : "Choisissez…"}
+          options={(["hidden", "family_app"] as const).map((v) => ({ value: v, label: VISIBILITY_LABEL[v] }))}
+          error={fieldError(errors, "dec-vis")}
         />
+        {decision && decision !== "rejected" && vis === "family_app" ? (
+          <div className="notice notice-ochre" role="note" id="dec-vis-effect">
+            <Icon name="info" />
+            <div className="notice-body">
+              <p className="small">Visible : à l’enregistrement, les leçons acceptées deviennent disponibles pour les familles de cet environnement local (pas la production).</p>
+            </div>
+          </div>
+        ) : null}
         <TextArea id="dec-words" label="Votre décision, avec vos propres mots" hint={wordsHint(executionScope)} value={words} onChange={setWords} error={fieldError(errors, "dec-words")} rows={4} maxLength={2000} />
         <p className="small">
           Cette décision sera liée par le serveur à la révision n°{revisionNo}, à son manifeste exact et à la présentation affichée ci-dessus. Vous n’avez aucune empreinte à

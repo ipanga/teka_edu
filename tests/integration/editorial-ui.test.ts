@@ -14,6 +14,7 @@
 import { randomUUID } from "node:crypto";
 import { NextRequest } from "next/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { guideOfCard } from "@/components/editorial/WorkflowGuide";
 import { proxy } from "@/proxy";
 import { editorialLesson, packageCards, packageView, revisionView } from "@/server/editorial/views";
 import { editorialPageAccess } from "@/server/pages/editorial";
@@ -453,5 +454,89 @@ describe("several illustrations at one place: every reference with its own descr
     }
     // Lessons without illustrations stay valid next to them.
     expect((await json<LessonView>(await api.lesson(w.parentA, "PS", "2026-09-04"))).illustrations).toEqual([]);
+  });
+});
+
+/*
+ * Admin UX (Workstream B): the dashboard card's new read fields (lessons per level, the LATEST row
+ * of each gate, lineage findings still open relative to the latest revision) equal what the
+ * revision page computes, and the guide's « no blocker » matches what SQL actually allows
+ * (mark_ready_for_owner refused while the guide lists a blocker, accepted once it lists none).
+ * Read-only views; the mutations are the ordinary fixture-world API calls.
+ */
+describe("admin UX: dashboard card facts equal the revision view; the guide's blockers match SQL", () => {
+  const PKG = "TK-PKG-2026-09-FICTIF";
+  const box = isolatedWorld("eddash", () => Promise.resolve(true));
+  const read = async (w: { ped: { cookie: string } }, rev: string) => {
+    const r = await editorialPageAccess(cookieHeaders(w.ped), async ({ tx, actor }) => ({
+      card: (await packageCards(tx)).find((c) => c.packageId === PKG)!,
+      view: (await revisionView(tx, rev, { userId: actor.userId, sessionId: actor.sessionId }))!,
+    }));
+    if (r.kind !== "ok") throw new Error("editorial page refused");
+    return r.data;
+  };
+  const consistent = ({ card, view }: Awaited<ReturnType<typeof read>>) => {
+    const l = card.latest!;
+    const latestGate = Object.fromEntries(view.gates.map((g) => [g.gate, { outcome: g.outcome, attribution: g.attribution }]));
+    const open = view.findings.filter((f) => f.open);
+    expect([l.revisionId, l.state]).toEqual([view.packageRevisionId, view.state]);
+    expect(l.lessonCount).toEqual({ PS: view.lessons.filter((x) => x.level === "PS").length, GS: view.lessons.filter((x) => x.level === "GS").length });
+    expect(l.gates).toEqual(latestGate);
+    expect([l.openFindings, l.openBlocking]).toEqual([open.length, open.filter((f) => f.severity === "blocking").length]);
+  };
+  const t = (w: { ped: Staff }, rev: Revision, action: string) => ed.post(w.ped, `/revisions/${rev.revisionId}/transitions`, { manifestSha256: rev.sha, action });
+  const declare = (w: { ped: Staff }, rev: Revision, gate: string) =>
+    ed.post(w.ped, `/revisions/${rev.revisionId}/gates`, {
+      manifestSha256: rev.sha,
+      gate,
+      outcome: "pass",
+      evidenceSha256: "0".repeat(63) + "1",
+      evidenceReference: "[FICTIF] Rapport de test",
+      declaration: `[FICTIF] Déclaration de test (${gate}) ; aucune validation réelle.`,
+    });
+
+  it("r1 with a blocking and a minor finding -> changes requested -> r2 (carried findings, four gates) -> resolution bound to r2: card = view at each step; blocker listed <=> SQL refuses", async () => {
+    const w = box.w;
+    const r1 = await importMonth(w, "2026-09");
+    expect((await t(w, r1, "submit_for_review")).status).toBe(200);
+    const fb = await ed.post(w.owner, `/revisions/${r1.revisionId}/findings`, { manifestSha256: r1.sha, severity: "blocking", category: "content", body: "[FICTIF] Bloquante (tableau de bord)" });
+    expect(fb.status).toBe(201);
+    const blockingId = (await json<{ findingId: string }>(fb)).findingId;
+    expect((await ed.post(w.ped, `/revisions/${r1.revisionId}/findings`, { manifestSha256: r1.sha, severity: "minor", category: "language", body: "[FICTIF] Mineure (tableau de bord)" })).status).toBe(201);
+
+    const s1 = await read(w, r1.revisionId);
+    consistent(s1);
+    expect([s1.card.latest!.lessonCount, s1.card.latest!.openFindings, s1.card.latest!.openBlocking, Object.keys(s1.card.latest!.gates)]).toEqual([{ PS: 22, GS: 22 }, 2, 1, ["technical"]]);
+    const g1 = guideOfCard(s1.card, ["pedagogical_admin"]);
+    expect(g1.blockers.length).toBe(4); // three declarations missing + one blocking finding
+    expect(await code(await t(w, r1, "mark_ready_for_owner"))).toEqual([409, "gates_not_passed"]);
+    expect((await t(w, r1, "request_changes")).status).toBe(200);
+    expect(guideOfCard((await read(w, r1.revisionId)).card, ["pedagogical_admin"]).next).toMatchObject({ actor: "you", stage: "import" });
+
+    // r2: findings carried (read, never copied), four gates passed: the guide still lists the blocking finding, SQL agrees.
+    const imp = await ed.post(w.ped, `/packages/${PKG}/revisions`, { expectedLatestRevisionNo: 1, lessons: await monthLessons(w.t, "2026-09"), assets: [] });
+    expect(imp.status).toBe(201);
+    const b = await json<{ packageRevisionId: string; manifestSha256: string; revisionNo: number }>(imp);
+    const r2: Revision = { packageId: PKG, revisionId: b.packageRevisionId, sha: b.manifestSha256, revisionNo: b.revisionNo };
+    expect((await t(w, r2, "submit_for_review")).status).toBe(200);
+    for (const g of ["pedagogical", "linguistic", "media"]) expect((await declare(w, r2, g)).status).toBe(201);
+    const s2 = await read(w, r2.revisionId);
+    consistent(s2);
+    expect([s2.card.latest!.revisionNo, s2.card.latest!.openFindings, s2.card.latest!.openBlocking]).toEqual([2, 2, 1]);
+    expect(guideOfCard(s2.card, ["pedagogical_admin"]).blockers.map((x) => x.stage)).toEqual(["review"]);
+    expect(await code(await t(w, r2, "mark_ready_for_owner"))).toEqual([409, "open_blocking_findings"]);
+
+    // The blocking finding resolved in r2: no blocker listed, and SQL now accepts the transition.
+    expect((await ed.post(w.ped, `/findings/${blockingId}/resolution`, { resolution: "resolved", note: "[FICTIF] Corrigé en r2", resolvedInPackageRevisionId: r2.revisionId })).status).toBe(200);
+    const s3 = await read(w, r2.revisionId);
+    consistent(s3);
+    expect([s3.card.latest!.openFindings, s3.card.latest!.openBlocking]).toEqual([1, 0]);
+    const g3 = guideOfCard(s3.card, ["pedagogical_admin"]);
+    expect([g3.blockers, g3.next.title]).toEqual([[], "Marquer la révision prête pour la décision"]);
+    expect((await t(w, r2, "mark_ready_for_owner")).status).toBe(200);
+    // Ready: only the owner acts; nothing is accepted or published by the checks themselves.
+    const s4 = await read(w, r2.revisionId);
+    consistent(s4);
+    expect([guideOfCard(s4.card, ["editorial_owner"]).next.actor, guideOfCard(s4.card, ["pedagogical_admin"]).next.actor, s4.card.latest!.decision, s4.card.latest!.availableNow]).toEqual(["you", "other", null, 0]);
   });
 });
