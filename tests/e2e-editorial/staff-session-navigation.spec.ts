@@ -267,8 +267,9 @@ liveTest("A2 · reproduction candidates: sign-in page through history with a val
   }
   const onSignIn = new URL(page.url()).pathname === "/connexion";
   const loginFormShown = onSignIn && (await page.getByRole("button", { name: "Se connecter" }).count()) > 0;
-  // Integration review: the public sign-in page performs NO session lookup. Reaching it (Back, typed, or Next's RSC
-  // prefetch) neither counts as staff activity nor deletes a row; a protected page opened next needs no new sign-in.
+  // Integration review: the public sign-in page performs no session lookup itself; its public shell reads the header
+  // status in "public_status" mode only. Reaching it (Back, typed, or Next's RSC prefetch) never counts as staff
+  // activity and never ends the session on the idle clock; a protected page opened next needs no new sign-in.
   await backdate(page, S.userId, { idleMinutes: 10 });
   const before = await lastActivity(S.userId);
   const steps: Record<string, boolean> = {};
@@ -308,7 +309,8 @@ liveTest("A2 · reproduction candidates: sign-in page through history with a val
   await page.goto(REV);
   const rowsBefore = await sessionRows(S.userId);
   await backdate(page, S.userId, { idleMinutes: 31 });
-  // A public sign-in view of the now-expired session: no lookup, so the row is neither revived nor touched.
+  // A public sign-in view of the now idle-expired session ("public_status" header read only): the row is neither
+  // revived nor touched (the library expires_at is still in the future, so no library cleanup applies here).
   const expiredAnchor = await lastActivity(S.userId);
   await page.goto("/connexion");
   check("public view leaves the expired row untouched (no resurrection)", expiredAnchor !== null && (await lastActivity(S.userId)) === expiredAnchor);

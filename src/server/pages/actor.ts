@@ -20,14 +20,16 @@ export async function getPageResolution(): Promise<IdentityResolution> {
 }
 
 /**
- * Admin remediation (integration review): the PUBLIC pages' signed-in status (header link only). Read only: it never
- * counts as staff activity and never deletes an expired session, so viewing or prefetching /connexion, the landing or
- * any other public page cannot extend or end the 30 min idle window. Not an authorisation (protected pages use
- * getPageResolution / the editorial guard, which check and touch).
+ * Admin remediation (integration review): the PUBLIC pages' signed-in status (header link only), mode "public_status".
+ * It never counts as staff activity (no teka_last_activity_at touch) and never deletes an idle-only expired session,
+ * so viewing /connexion, the landing or any other public page cannot extend or end the 30 min idle window. The pinned
+ * library getSession it starts with may still remove a session already past its absolute expiry (accepted cleanup; see
+ * ResolveOptions.mode). Not an authorisation (protected pages use getPageResolution / the editorial guard, which
+ * check and touch).
  */
 export async function getPublicSignInStatus(): Promise<{ signedIn: boolean }> {
   const h = new Headers(await headers());
-  const { resolution } = await resolveIdentity(getAuth(), getDb(), h, { refresh: false, mode: "read_only" });
+  const { resolution } = await resolveIdentity(getAuth(), getDb(), h, { refresh: false, mode: "public_status" });
   return { signedIn: resolution.kind === "identity" };
 }
 

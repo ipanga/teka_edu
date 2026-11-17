@@ -137,18 +137,27 @@ describe("source pins: the session policy and its boundaries are unchanged", () 
     expect(proxy).not.toMatch(/navLog\([^)]*search/);
     expect(read("src/components/editorial/action.ts")).toContain('signInPath("session-expiree", window.location.pathname)');
   });
-  it("integration review: the public sign-in pages perform no session lookup (no idle touch, no row deletion, no keepalive)", () => {
+  it("integration review: the public sign-in pages perform no session lookup (no idle touch, no idle-only deletion, no keepalive)", () => {
     for (const f of ["src/app/(public)/connexion/page.tsx", "src/app/(public)/connexion/deux-etapes/page.tsx", "src/components/forms/LoginForm.tsx"]) {
       const src = read(f);
       expect(src, f).not.toMatch(/getPageResolution|resolveIdentity|evaluateSession|getPageActor|headers\(\)|cookies\(\)/);
+      // No protected continuation (and so no protected prefetch) from the sign-in pages themselves.
+      expect(src, f).not.toMatch(/href="\/(app|bienvenue|admin|pedagogie)/);
     }
-    // The public shell (layout of every public page) reads the status READ ONLY; read_only is used nowhere else.
+    // The public shell (layout of every public page) reads the status in "public_status" mode; used nowhere else.
     const shell = read("src/components/shell/PublicShell.tsx");
     expect(shell).toContain("getPublicSignInStatus()");
     expect(shell).not.toContain("getPageResolution");
-    expect(read("src/server/pages/actor.ts")).toContain('{ refresh: false, mode: "read_only" }');
+    // Its protected « Mon espace » continuation is never prefetched (a prefetch would run the authorising check-and-touch).
+    expect(shell).toContain('<Link className="btn btn-secondary" href="/app" prefetch={false}>');
+    expect(shell.match(/href="\/(app|bienvenue|admin|pedagogie)[^"]*"/g)).toEqual(['href="/app"']);
+    expect(read("src/server/pages/actor.ts")).toContain('{ refresh: false, mode: "public_status" }');
     for (const f of ["src/proxy.ts", "src/server/pages/editorial.ts", "src/server/http/route.ts", "src/server/account/http.ts", "src/components/shell/StaffAreaDenied.tsx"]) {
-      expect(read(f), f).not.toContain("read_only");
+      expect(read(f), f).not.toMatch(/mode: "public_status"|getPublicSignInStatus/);
+    }
+    // The old, inaccurate name is gone: the combined reader is not claimed to be write-free.
+    for (const f of ["src/server/actor/actor.ts", "src/server/pages/actor.ts", "src/components/shell/PublicShell.tsx"]) {
+      expect(read(f), f).not.toMatch(/read_only|READ-ONLY|Read only/);
     }
     // The proxy resolves a session only for the protected areas: /connexion is in none of them.
     const proxy = read("src/proxy.ts");

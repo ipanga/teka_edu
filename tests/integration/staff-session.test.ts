@@ -86,11 +86,14 @@ describe("staff: 8 h absolute and 30 min idle, checked before the touch", () => 
     expect(await row(a.userId)).toBeUndefined();
   });
 
-  it("admin remediation: the PUBLIC read-only status never touches, deletes or revives; the authorising check still does", async () => {
-    const a = await staffAdult(h, t, "ss.readonly");
+  // Scope: age() keeps the library expires_at one hour in the future, so this exercises Teka's own 30 min idle / 8 h
+  // rule only. A session already past its library expires_at may still be removed by the pinned library getSession
+  // that public_status starts with (accepted cleanup of a dead credential; not asserted as retained here).
+  it("admin remediation: the PUBLIC public_status read never touches the idle clock, never deletes an idle/8 h-expired row, never revives; the authorising check still does", async () => {
+    const a = await staffAdult(h, t, "ss.publicstatus");
     const { secret } = await enrol(h, a);
     const { cookie } = await mfaSignIn(h, a.email, secret, 1);
-    const peek = () => resolveIdentity(h.auth, h.db, new Headers({ cookie }), { refresh: false, mode: "read_only" });
+    const peek = () => resolveIdentity(h.auth, h.db, new Headers({ cookie }), { refresh: false, mode: "public_status" });
     // Valid (20 min idle): signed in for the public header, but the idle clock does NOT move.
     await age(a.userId, "1 hour", "20 minutes");
     const v = await peek();

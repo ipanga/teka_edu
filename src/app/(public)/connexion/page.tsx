@@ -53,8 +53,9 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
       </StateCard>
     );
   }
-  // Workstream A: the validated return PATH of an interrupted editorial page (src/shared/return-to.ts). This public
-  // page performs NO session lookup (integration review): viewing or prefetching it never counts as staff activity.
+  // Workstream A: the validated return PATH of an interrupted editorial page (src/shared/return-to.ts). This page
+  // itself performs NO session lookup (integration review); its public shell only reads the "public_status" header
+  // status, so viewing or prefetching it never counts as staff activity.
   const retour = suite ? null : safeReturnPath(sp.retour);
   const notice: LoginNotice =
     NOTICES[etat] ??

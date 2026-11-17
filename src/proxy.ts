@@ -16,8 +16,9 @@
  *    page, same app: family pages read ?au= / ?foyer=), never logged and never carried into /connexion;
  * 4. on /pedagogie only, the sign-in redirect says WHY (« session-expiree » after the 30 min idle / 8 h absolute end)
  *    and carries the validated return PATH (src/shared/return-to.ts; never a query); the policy itself is unchanged.
- *    Other areas keep their accepted URLs exactly. The public /connexion pages perform no session lookup at all (no
- *    idle-clock touch, no expired-row deletion from a public view or prefetch);
+ *    Other areas keep their accepted URLs exactly. The proxy performs no session lookup for the public /connexion
+ *    pages, and those pages perform none themselves; the public shell's header status (mode "public_status") never
+ *    touches the idle clock nor deletes an idle-only expired session;
  * 5. one line of safe instrumentation per refused protected navigation or alias redirect: the denial code, the area
  *    and the host kind only (no path, identifier, cookie or address).
  */

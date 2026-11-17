@@ -83,11 +83,17 @@ export type ResolveOptions = {
   /** Allow Better Auth to extend a PARENT session (only where Set-Cookie can be returned). */
   refresh: boolean;
   /**
-   * Admin remediation (integration review): `"read_only"` = a STATUS read for public pages only (the public shell's
-   * « Mon espace » link). The same 30 min idle / 8 h absolute rule is checked by a plain SELECT: no activity touch, no
-   * deletion, no cookie. Never an authorisation: every protected page, action and API keeps the default check-and-touch.
+   * Admin remediation (integration review): `"public_status"` = the signed-in STATUS of the public pages only (the
+   * public shell's « Mon espace » link). Never an authorisation: every protected page, action and API keeps the
+   * default `"authorize"` check-and-touch. What it does and does not write:
+   * - Teka's own staff rule (30 min idle / 8 h from authentication) is evaluated by a plain SELECT: it never moves
+   *   teka_last_activity_at (a public view is never staff activity) and never deletes an idle-only or 8 h-expired row;
+   * - no cookie is returned (any Set-Cookie from the library is discarded) and no library refresh is requested;
+   * - it still starts with the pinned library's getSession (disableRefresh), which itself deletes a session that is
+   *   already past its library `expires_at` (absolute end). That established cleanup of an already-dead credential is
+   *   accepted; this mode does NOT claim "no database write".
    */
-  mode?: "authorize" | "read_only";
+  mode?: "authorize" | "public_status";
 };
 
 type SessionRow = {
@@ -112,7 +118,7 @@ export type SessionEvaluation = { ok: true; identity: Identity } | { ok: false; 
  * it locks the session row, then performs the idle/absolute check and the activity touch
  * in ONE later statement (zero rows = expired: the session is deleted).
  */
-export async function evaluateSession(db: Db | Tx, session: { id: string; userId: string }, mode: "authorize" | "read_only" = "authorize"): Promise<SessionEvaluation> {
+export async function evaluateSession(db: Db | Tx, session: { id: string; userId: string }, mode: "authorize" | "public_status" = "authorize"): Promise<SessionEvaluation> {
   const r = await db.execute<SessionRow>(sql`
     select s.expires_at, s.teka_assurance, s.teka_lifetime, s.teka_authenticated_at, s.teka_credential_version::text,
       u.email, u.status, u.email_verified, st.credential_version::text,
@@ -137,8 +143,8 @@ export async function evaluateSession(db: Db | Tx, session: { id: string; userId
   let expiresAt = new Date(row.expires_at);
   if (staffRoles.length > 0) {
     if (row.teka_lifetime !== "staff_absolute" || !row.factor) return { ok: false, code: "mfa_required", staffRoles };
-    if (mode === "read_only") {
-      // Public status read: the SAME rule as the touch below, as a plain SELECT (no lock, no update, no delete).
+    if (mode === "public_status") {
+      // Public status: the SAME rule as the touch below, as a plain SELECT (no lock, no update, no delete here).
       const live = await db.execute<{ live: boolean }>(sql`
         select (teka_last_activity_at > statement_timestamp() - interval '30 minutes'
                 and statement_timestamp() < teka_authenticated_at + interval '8 hours'
@@ -230,10 +236,11 @@ export async function resolveIdentity(
   }
   if (!session) return { resolution: { kind: "denied", code: "unauthenticated" }, setCookies };
 
-  const readOnly = opts.mode === "read_only";
-  const evaluation = await evaluateSession(db, session, readOnly ? "read_only" : "authorize");
-  // A read-only status read never writes: no cookie, no refresh (the caller is a public RSC render).
-  if (readOnly) return { resolution: evaluation.ok ? { kind: "identity", identity: evaluation.identity } : { kind: "denied", code: evaluation.code }, setCookies: [] };
+  const publicStatus = opts.mode === "public_status";
+  const evaluation = await evaluateSession(db, session, publicStatus ? "public_status" : "authorize");
+  // Public status (a public RSC render): no activity touch, no idle-only deletion, no cookie, no refresh. The library
+  // getSession above may already have removed an absolutely expired session (see ResolveOptions.mode).
+  if (publicStatus) return { resolution: evaluation.ok ? { kind: "identity", identity: evaluation.identity } : { kind: "denied", code: evaluation.code }, setCookies: [] };
   if (!evaluation.ok) {
     if (evaluation.code === "session_expired") setCookies = [...setCookies, ...(await clearedSessionCookies(auth))];
     return { resolution: { kind: "denied", code: evaluation.code, ...(evaluation.staffRoles ? { staffRoles: evaluation.staffRoles } : {}) }, setCookies };
