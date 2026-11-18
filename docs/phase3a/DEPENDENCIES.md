@@ -26,7 +26,7 @@
 | typescript | **6.0.2** | dev |
 | tailwindcss, @tailwindcss/postcss | 4.3.3 | dev (build) |
 | drizzle-kit | 0.31.11 | dev (SQL generation only) |
-| vitest | 5.0.5 (resolves vite 8.3.5) | dev |
+| vitest | 5.0.5 (resolves vite 8.3.5) | dev; *since 2026-11-18 installed only from `tools/test-runner/package-lock.json` (vite pinned 8.3.5), no longer in the root lockfile ([`../DECISIONS.md`](../DECISIONS.md) 2026-11-18)* |
 | @playwright/test | 1.64.1 | dev |
 | axe-core, @axe-core/playwright | 4.14.0 | dev |
 | eslint | **10.13.0** | dev |

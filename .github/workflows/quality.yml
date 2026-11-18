@@ -38,6 +38,12 @@
 # network, service or secret; installed dependencies only): the validator with --require-complete, a strict
 # no-emit TypeScript check of the content tools through tools/content/tsconfig.json, and the offline
 # upload-candidate assembly with its body discarded. Every earlier step, budget, service and permission is kept.
+# Phase 4 test-runner isolation (2026-11-18, owner-approved): vitest moved out of the application dependency graph
+# into tools/test-runner (its own lockfile), because better-auth's OPTIONAL peer on vitest kept the whole vitest
+# subtree in the production (--omit=dev) install and audit. Added: the separate test-runner install, an isolation
+# assertion (root install and a clean production-only install carry no vitest / vite / tinyglobby / npm picomatch)
+# and a VISIBLE test-runner audit (never reported as clean; fails on critical and on any undocumented high). The
+# production audit gate `npm audit --omit=dev --audit-level=high` is UNCHANGED. Every other step is kept.
 name: quality
 
 on:
@@ -109,6 +115,9 @@ jobs:
         with:
           node-version: 24.22.1
           cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            tools/test-runner/package-lock.json
 
       - name: Generate ephemeral secrets (masked)
         run: |
@@ -121,6 +130,28 @@ jobs:
       - name: Install dependencies from the lockfile
         run: npm ci --engine-strict
 
+      # Test-runner isolation: vitest and vite come ONLY from tools/test-runner/package-lock.json (exact pins).
+      - name: Install the test runner from its own lockfile (tools/test-runner)
+        run: npm ci --prefix tools/test-runner --engine-strict
+
+      # The root graph must not regain the test runner (e.g. through a hoisting workspace or a re-added devDependency),
+      # and a clean production-only install of the committed root lockfile must carry no vitest, vite, tinyglobby or
+      # npm picomatch. (Next.js's vendored next/dist/compiled/picomatch is not an npm package and is not matched.)
+      - name: Assert test-runner isolation (root graph and clean production-only install)
+        run: |
+          test ! -e node_modules/vitest
+          test ! -e node_modules/vite
+          test ! -e node_modules/@vitest
+          test -x tools/test-runner/node_modules/.bin/vitest
+          node -e 'const l=require("./package-lock.json").packages;const bad=Object.keys(l).filter(k=>/(^|\/)node_modules\/(vitest|vite|@vitest\/[^/]+)$/.test(k));if(bad.length){console.error("::error::root lockfile contains test-runner packages: "+bad.join(", "));process.exit(1)}'
+          prod="$(mktemp -d)"
+          cp package.json package-lock.json "$prod/"
+          npm ci --prefix "$prod" --omit=dev --ignore-scripts --engine-strict --no-audit --no-fund
+          found="$(find "$prod/node_modules" \( -path '*/node_modules/picomatch' -o -path '*/node_modules/vitest' -o -path '*/node_modules/vite' -o -path '*/node_modules/tinyglobby' -o -path '*/node_modules/@vitest' \) -prune -print)"
+          if [ -n "$found" ]; then echo "::error::production-only install contains test tooling:"; echo "$found"; exit 1; fi
+          echo "production-only install: no vitest, vite, tinyglobby or npm picomatch"
+          rm -rf "$prod"
+
       # Phase 3C.2: BEFORE any test writes private (fictional) learning rows, the ephemeral
       # PostgreSQL server stops logging failing statements, bind parameters and DETAIL /
       # CONTEXT row values; error category and SQLSTATE stay in the server log (same
@@ -130,6 +161,15 @@ jobs:
 
       - name: Security audit (production dependency tree, fails on high or critical)
         run: npm audit --omit=dev --audit-level=high
+
+      # VISIBILITY, not the production gate: the separate test-runner lockfile (CI / developer tooling, never in the
+      # application install or runtime image). The full report is printed; it is never presented as clean. Fails on
+      # any critical finding, and on any high finding that is not a documented residual (docs/RISKS.md), so new
+      # exposure gets an explicit security review instead of silent acceptance.
+      - name: Test-runner security audit (tools/test-runner lockfile; visible, not production)
+        run: |
+          npm audit --prefix tools/test-runner --audit-level=critical
+          node tools/test-runner/audit-review.mjs
 
       - name: Typecheck
         run: npm run typecheck

@@ -15,7 +15,7 @@
     "start": "next start --hostname localhost --port 3000",
     "typecheck": "tsc --noEmit",
     "lint": "eslint --max-warnings=0 .",
-    "test:unit": "vitest run --project unit",
+    "test:unit": "tools/test-runner/node_modules/.bin/vitest run --project unit",
     "test:integration": "tsx scripts/test/run-redacted.ts",
     "test:e2e": "tsx scripts/e2e/run.ts",
     "test:e2e:editorial": "tsx scripts/e2e/run.ts --editorial",
@@ -69,7 +69,6 @@
     "typescript-eslint": "8.72.0",
     "tailwindcss": "4.3.3",
     "tsx": "4.23.15",
-    "typescript": "6.0.2",
-    "vitest": "5.0.5"
+    "typescript": "6.0.2"
   }
 }

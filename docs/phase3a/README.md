@@ -51,6 +51,7 @@ Never use `docker compose down -v` unless you deliberately want to erase the loc
 ```sh
 docker compose --profile tools build tools                         # once
 docker compose --profile tools run --rm tools npm ci               # once (fills the node_modules volume)
+docker compose --profile tools run --rm tools npm ci --prefix tools/test-runner --engine-strict   # once: vitest + vite from their own lockfile (2026-11-18, test-runner isolation)
 docker compose --profile tools run --rm tools npm run typecheck
 docker compose --profile tools run --rm tools npm run lint
 docker compose --profile tools run --rm tools npm run test:unit

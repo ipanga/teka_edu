@@ -19,7 +19,10 @@ async function main(): Promise<number> {
   const registry = createRegistry(root, "integration");
   const selection = process.env.TEKA_PRIVACY_SENTINEL_RUN === "1" ? ["--config", "tests/privacy-sentinel/vitest.config.ts"] : ["--project", "integration"];
   try {
-    const child = await runCaptured("npx", ["vitest", "run", ...selection, ...process.argv.slice(2)], {
+    // The explicitly installed runner of tools/test-runner (its own lockfile); no `npx` fallback that could fetch an
+    // unpinned vitest from the registry.
+    const vitest = path.join(root, "tools/test-runner/node_modules/.bin/vitest");
+    const child = await runCaptured(vitest, ["run", ...selection, ...process.argv.slice(2)], {
       cwd: root,
       env: noColorEnv({ ...process.env, TEKA_SECRET_REGISTRY: registry.file }),
     });

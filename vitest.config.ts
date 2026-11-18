@@ -1,9 +1,10 @@
 import path from "node:path";
-import { defineConfig } from "vitest/config";
+// No runtime import from "vitest/config": vitest is installed in tools/test-runner (its own lockfile), outside the
+// application dependency graph, and `defineConfig` is only an identity helper. See docs/DECISIONS.md (2026-11-18).
 
 const alias = { "@": path.resolve(import.meta.dirname, "src") };
 
-export default defineConfig({
+export default {
   resolve: { alias },
   test: {
     projects: [
@@ -33,4 +34,4 @@ export default defineConfig({
       },
     ],
   },
-});
+};

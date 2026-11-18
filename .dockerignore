@@ -28,6 +28,9 @@ docs
 !docs/pedagogy/ANNUAL_PROGRESSION_2026_2027.md
 !docs/pedagogy/SOURCES.md
 !tools/pedagogy/fixtures/accepted_phase1_baseline.json
+# Test-runner isolation (2026-11-18): the build stage installs vitest types from this lockfile only (never runtime).
+!tools/test-runner/package.json
+!tools/test-runner/package-lock.json
 # Scratch
 scratch
 .DS_Store

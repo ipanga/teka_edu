@@ -16,7 +16,12 @@ COPY package.json package-lock.json ./
 RUN npm ci --engine-strict
 
 # Production build. No secret is needed or present at build time.
+# Test-runner isolation (2026-11-18): `next build` type-checks the whole tsconfig project, tests included, whose
+# `vitest` types now come from tools/test-runner. This BUILD stage therefore installs the pinned runner from its own
+# lockfile (as the root devDependency did before); the runtime stage below still copies only the standalone trace.
 FROM deps AS build
+COPY tools/test-runner/package.json tools/test-runner/package-lock.json ./tools/test-runner/
+RUN npm ci --prefix tools/test-runner --engine-strict
 COPY . .
 RUN npm run build
 

@@ -121,7 +121,9 @@ async function runMode(mode: Mode) {
   const staleUntouched = existsSync(stale) && readFileSync(stale, "utf8") === `${sentinel}\n`;
   const locations = new Set([...plain.matchAll(new RegExp(`${SPEC.replace(/[.]/g, "\\.")}:(\\d+):\\d+`, "g"))].map((m) => m[1]));
 
-  const control = await runCaptured("npx", ["vitest", "run", "--config", "tests/privacy-sentinel/vitest.config.ts"], { cwd: ROOT, env: base });
+  // The explicitly installed runner of tools/test-runner; no `npx` fallback.
+  const vitest = path.join(ROOT, "tools/test-runner/node_modules/.bin/vitest");
+  const control = await runCaptured(vitest, ["run", "--config", "tests/privacy-sentinel/vitest.config.ts"], { cwd: ROOT, env: base });
   const raw = stripAnsi(control.stdout + control.stderr);
   const annotations = (plain.match(/^::error /gm) ?? []).length;
   // The specs' signed cookie signature `${sentinel}g/+=`, URL-encoded, then GitHub-escaped.

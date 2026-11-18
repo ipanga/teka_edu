@@ -19,7 +19,8 @@
     "types": ["node"],
     "plugins": [{ "name": "next" }],
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "vitest": ["./tools/test-runner/node_modules/vitest"]
     }
   },
   "include": [
