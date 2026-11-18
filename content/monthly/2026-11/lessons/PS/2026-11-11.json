@@ -1,0 +1,202 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-PS-2026-11-11",
+  "academicYear": "2026-2027",
+  "level": "PS",
+  "date": "2026-11-11",
+  "contentOrigin": "canonical",
+  "title": "Tourne, retourne… ça rentre ! Le bus de Nounours",
+  "goals": [
+    {
+      "fr": "Tourner une forme en carton jusqu'à ce qu'elle rentre dans son trou, même quand elle est posée autrement.",
+      "enParentNote": "New today: a shape stays the same shape when you turn it. The child shows it by turning and fitting; no shape names needed."
+    },
+    {
+      "fr": "Compter jusqu'à trois les passagers du bus de Nounours en les déplaçant un par un, et dire combien.",
+      "enParentNote": "The last number said tells « how many ». Four only if three is easy."
+    },
+    {
+      "fr": "Dire ce qu'on fait en jouant à la cuisine : « Je mélange », « Moi, je verse ».",
+      "enParentNote": "Accept one word or an English verb, then recast « Tu mélanges ! Moi, je mélange. »"
+    }
+  ],
+  "childSentence": "Je tourne… ça rentre ! Un, deux, trois passagers. Moi, je mélange la soupe !",
+  "competencyLinks": {
+    "focus": ["TK-PS-MTH-FRM-02", "TK-PS-LNG-DIS-02", "TK-PS-MTH-QTY-03"],
+    "review": ["TK-PS-TSP-CHR-02"],
+    "observe": [],
+    "readinessChecks": []
+  },
+  "entryCheck": "Point de départ : l'enfant trie des objets par forme (2 novembre), compte jusqu'à trois en déplaçant (3 novembre) et range deux ou trois images de la soirée (30 octobre). Tourner une forme pour la faire rentrer est nouveau : on aide la main.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-PS-MTH-FRM-02",
+      "indicators": [
+        "Tourne une forme en carton jusqu'à ce qu'elle rentre dans son trou.",
+        "Met ensemble les ronds, même de couleurs et de tailles différentes."
+      ]
+    },
+    {
+      "competencyId": "TK-PS-LNG-DIS-02",
+      "indicators": [
+        "Dit un verbe pour ce qu'il fait quand on le lui demande (mélange, verse).",
+        "Dit une petite phrase « Moi, je… » ou « Je… » sur son action."
+      ]
+    },
+    {
+      "competencyId": "TK-PS-MTH-QTY-03",
+      "indicators": [
+        "Dit « trois » quand on demande « combien ? » pour trois passagers.",
+        "Déplace les passagers un par un en comptant jusqu'à trois.",
+        "Montre le bon nombre de doigts pour un, deux, trois."
+      ]
+    }
+  ],
+  "materials": [
+    { "item": "Un couvercle de boîte à chaussures avec trois trous découpés par l'adulte : un rond, un carré, un triangle", "qty": "1", "safety": "L'adulte découpe avant la séance ; cutter rangé tout de suite (SR-TOOLS)." },
+    { "item": "Les trois formes découpées, plus deux autres ronds de couleurs ou tailles différentes", "qty": "5", "safety": "Formes plus grandes que la paume de l'enfant (SR-SMALL)." },
+    { "item": "Trois coussins (les sièges du bus) et des peluches ou gobelets (les passagers)", "qty": "3 + 5", "safety": "Au sol ; peluches sans petite pièce (SR-SMALL)." },
+    { "item": "Une casserole froide, un bol, une cuillère en bois, un gobelet vide", "qty": "1 de chaque", "safety": "Tout est froid et vide ; on fait semblant (SR-FOOD)." },
+    { "item": "Trois cartes dessinées : on met la table, on mange, on se lave les mains", "qty": "3", "safety": "Dessins de Nounours, aucune photo de l'enfant (SR-PRIV)." }
+  ],
+  "preparation": {
+    "minutes": 10,
+    "steps": [
+      "Lisez le guide une fois.",
+      "Déroulé, à adapter : rituel d'ouverture 2 min → « Tourne, retourne » 4 min → jeu libre 10 min → pause mouvement 5 min → « Le bus de Nounours » 3 min → « La cuisine où on parle » 12 min → boisson et repos 5 min → histoire 3 min → rituel de fin 1 min.",
+      "Avant la séance, découpez dans du carton un rond, un carré et un triangle, et leurs trous dans le couvercle (le cutter est pour l'adulte seulement, rangé ensuite). Découpez deux ronds de plus, d'autres couleurs ou tailles.",
+      "Dessinez les trois cartes du repas de Nounours. Alignez trois coussins (le bus). Mettez le téléphone hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour et comptine du mois", "kind": "ritual", "minutes": 2, "adultGuided": true },
+    { "name": "Jeu libre, au choix de l'enfant (après les formes)", "kind": "free_play", "minutes": 10, "adultGuided": false },
+    { "name": "Pause mouvement : le bus roule, le bus s'arrête", "kind": "movement", "minutes": 5, "adultGuided": false },
+    { "name": "Pause boisson et repos (avant l'histoire)", "kind": "rest", "minutes": 5, "adultGuided": false },
+    { "name": "Rituel de fin : c'est fini", "kind": "ritual", "minutes": 1, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "micro_block",
+      "title": "Tourne, retourne… ça rentre !",
+      "minutes": 4,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (2 min) : « Bonjour ! On commence. » Chantez la comptine du mois avec les gestes.",
+        "Montrez le couvercle troué et le triangle, posé de travers : « Il rentre ? » Essayez ensemble. « Non… On tourne ! Tourne, retourne… ça rentre ! »",
+        "L'enfant essaie le carré, puis le rond. Posez-les vous-même un peu tournés pour qu'il ait à les faire tourner. Aidez sa main si besoin.",
+        "Puis : « Tous les ronds ensemble ! » Il réunit les ronds, même de couleurs ou de tailles différentes. Ensuite, jeu libre (10 min) puis pause mouvement (5 min)."
+      ],
+      "expectedChildAction": "L'enfant tourne chaque forme jusqu'à ce qu'elle rentre dans son trou, puis réunit les ronds malgré leurs couleurs et tailles différentes.",
+      "dialogue": [
+        { "parentFr": "Il ne rentre pas… Qu'est-ce qu'on fait ?", "expectedChild": "Il tourne la forme, ou pousse fort.", "recastFr": "On tourne ! Tourne, retourne… ça rentre !" },
+        { "parentFr": "Ce rond rouge et ce petit rond bleu, ils vont ensemble ?", "expectedChild": "Il les met ensemble.", "recastFr": "Oui ! Ce sont deux ronds, même s'ils ne sont pas de la même couleur." }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-MTH-FRM-02" }]
+    },
+    {
+      "index": 2,
+      "kind": "micro_block",
+      "title": "Le bus de Nounours",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement, montrez les trois coussins : « C'est le bus de Nounours. Il y a trois sièges. Va chercher juste assez de passagers ! »",
+        "Les passagers sont à l'autre bout de la pièce. Il peut faire plusieurs voyages. Il assoit un passager par siège. « Combien de passagers ? » Comptez ensemble en touchant chacun : « un, deux, trois ».",
+        "Montrez avec les doigts : « Un et un, ça fait deux. Et encore un : trois ! » Puis il montre trois doigts. Le bus part : « Vroum ! »"
+      ],
+      "expectedChildAction": "L'enfant va chercher des passagers pour les trois sièges, en assoit un par siège, compte jusqu'à trois et montre trois doigts.",
+      "dialogue": [
+        { "parentFr": "Combien de passagers dans le bus ?", "expectedChild": "Il montre trois doigts, ou dit « trois ».", "recastFr": "Un, deux, trois : trois passagers. Le bus est plein !" },
+        { "parentFr": "Il manque quelqu'un ?", "expectedChild": "Il montre le siège vide.", "recastFr": "Ce siège est vide ! Va chercher encore un passager." }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-MTH-QTY-03" }]
+    },
+    {
+      "index": 3,
+      "kind": "play",
+      "title": "La cuisine où on parle",
+      "minutes": 12,
+      "optional": false,
+      "adultGuided": false,
+      "steps": [
+        "Juste après le bus, posez la casserole froide, le bol, la cuillère et le gobelet vides. L'enfant joue à faire la cuisine pour les passagers, ou choisit un autre jeu. C'est lui qui décide.",
+        "Restez à côté et décrivez vos propres gestes : « Moi, je verse. Moi, je mélange. » Puis, de temps en temps : « Et toi, qu'est-ce que tu fais ? »",
+        "S'il répond par un seul mot ou en anglais, redites la phrase : « Tu mélanges ! Moi, je mélange. » Ne lui faites pas répéter.",
+        "Ensuite, rangez et passez à la pause boisson et repos (5 min)."
+      ],
+      "expectedChildAction": "L'enfant joue à faire la cuisine et dit ce qu'il fait avec un verbe ou une petite phrase (« je mélange », « moi, je verse »).",
+      "dialogue": [
+        { "parentFr": "Qu'est-ce que tu fais ?", "expectedChild": "« Mélange ! » ou « I stir ».", "recastFr": "Tu mélanges la soupe ! Moi aussi, je mélange." },
+        { "parentFr": "Moi, je verse. Et toi ?", "expectedChild": "« Moi, je… mange ! »", "recastFr": "Toi, tu manges ! Pour de faux. Miam !" }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-LNG-DIS-02" }]
+    },
+    {
+      "index": 4,
+      "kind": "story",
+      "title": "Histoire : le dîner de Nounours",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause boisson et repos, asseyez-vous avec l'enfant, Nounours et les trois cartes, mélangées. Racontez lentement (histoire originale Teka).",
+        "« Le soir, Nounours a faim. D'abord, il met la table : “Je mets les cuillères !” Après, il mange sa soupe : “Je mange !” Après, il se lave les mains : “Je me lave les mains !” »",
+        "Racontez une deuxième fois : l'enfant pose les cartes dans l'ordre (d'abord, après, après) et dit avec Nounours ce qu'il fait.",
+        "Rituel de fin (1 min) : « C'est fini. Bravo ! » Au revoir Nounours."
+      ],
+      "expectedChildAction": "L'enfant remet dans l'ordre deux ou trois cartes du dîner de Nounours et dit avec lui ce qu'il fait.",
+      "dialogue": [
+        { "parentFr": "D'abord, Nounours met la table. Et après ?", "expectedChild": "Il pose la carte « on mange ».", "recastFr": "Après, il mange ! « Je mange ma soupe. »" },
+        { "parentFr": "Qu'est-ce qu'il dit, Nounours ?", "expectedChild": "« Je lave ! »", "recastFr": "« Je me lave les mains. » Bravo !" }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-PS-TSP-CHR-02" },
+        { "tagKind": "focus", "competencyId": "TK-PS-LNG-DIS-02" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: tourne, retourne… ça rentre ! = turn it, turn it again… it fits!, les passagers = passengers, combien ? = how many?, je mélange / je verse = I stir / I pour, d'abord / après = first / after. Your child shows shape understanding by turning pieces, not by naming them. Accept one-word or English answers and recast the full French phrase."
+  },
+  "practice": "Pendant la semaine, au rangement, faites tourner un couvercle pour le remettre sur sa boîte ; à table, comptez trois cuillères ou trois chaises ; pendant les gestes du quotidien, dites « Moi, je… ».",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-PS-TSP-CHR-02",
+      "minutes": 2,
+      "how": "Dans l'histoire : l'enfant remet dans l'ordre les trois cartes du dîner de Nounours (mettre la table, manger, se laver les mains) avec « d'abord » et « après » (30 octobre)."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-PS-MTH-FRM-02",
+      "watchFor": "Dans « Tourne, retourne » : tourne-t-il la forme jusqu'à ce qu'elle rentre ? Réunit-il les ronds malgré la couleur ou la taille ? Nommer les formes n'est pas attendu.",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-PS-LNG-DIS-02",
+      "watchFor": "Dans « La cuisine où on parle » : dit-il un verbe pour ce qu'il fait ? Une petite phrase « Moi, je… » ? Notez la langue (français, anglais, mélange) ; la conjugaison n'est pas évaluée.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Seulement le rond et le carré ; deux sièges dans le bus ; l'adulte dit « Tu mélanges ? » et l'enfant montre.",
+    "harder": "Quatre formes et quatre trous ; quatre sièges si trois est sûr ; l'enfant raconte deux actions de suite (« Je verse, après je mélange »)."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : un couvercle de boîte et des formes découpées dans du carton, des coussins, des peluches et de la vaisselle froide suffisent.",
+  "safety": [
+    "L'adulte seul découpe le carton avant la séance ; cutter et ciseaux pointus rangés tout de suite (SR-TOOLS).",
+    "Formes et passagers plus grands que la paume de l'enfant (SR-SMALL).",
+    "Casserole froide et vide ; on fait semblant de manger (SR-FOOD).",
+    "Le bus reste au sol ; on ne monte sur aucun meuble (SR-HEIGHT, SR-MOVE).",
+    "Le français d'abord ; gestes et mots anglais accueillis, redits en français (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, yeux frottés, refus répétés, agitation, pleurs. Gardez le rond et le carré, deux passagers, puis le rituel de fin. On laisse tomber d'abord les ronds de couleurs différentes, puis la troisième carte ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Les côtés et les sommets ne sont ni nommés ni enseignés. Compter au-delà de quatre n'est pas un objectif de petite section, même si l'enfant récite plus loin. La conjugaison correcte n'est pas attendue."
+}

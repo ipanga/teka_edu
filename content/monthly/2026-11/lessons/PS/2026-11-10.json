@@ -1,0 +1,208 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-PS-2026-11-10",
+  "academicYear": "2026-2027",
+  "level": "PS",
+  "date": "2026-11-10",
+  "contentOrigin": "canonical",
+  "title": "Le camion des galettes de Lili",
+  "goals": [
+    {
+      "fr": "Rouler des boudins et des boules de pâte à modeler, faire des points et des traits avec le doigt.",
+      "enParentNote": "Fine-motor play: shaping, poking, drawing lines in the dough. Nothing is eaten."
+    },
+    {
+      "fr": "Dire ou montrer ce qu'on fait le matin et le soir, maintenant et après.",
+      "enParentNote": "Time words around real routines; a sun card for le matin, a moon card for le soir."
+    },
+    {
+      "fr": "Retrouver Lili sur trois dessins, la nommer et dire où elle est.",
+      "enParentNote": "Finding and naming the same character on several pictures, as in a picture book."
+    }
+  ],
+  "childSentence": "Je roule un boudin ! Maintenant, je pousse le camion ; après, on mange les galettes… pour de faux !",
+  "competencyLinks": {
+    "focus": ["TK-PS-LNG-GES-01", "TK-PS-LNG-CMP-01", "TK-PS-TSP-TRP-01"],
+    "review": ["TK-PS-ART-ECO-02"],
+    "observe": ["TK-PS-TSP-EXS-03"],
+    "readinessChecks": []
+  },
+  "entryCheck": "Point de départ : l'enfant tient un gros crayon, connaît Lili, et a déjà poussé une grande boîte (9 octobre). Le « matin » et le « soir » ont été vus le 16 octobre ; s'il confond encore, c'est normal.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-PS-LNG-GES-01",
+      "indicators": [
+        "Participe quelques minutes au modelage (rouler, aplatir, piquer).",
+        "Fait des traits et des points dans la pâte ou sur une feuille quand l'adulte le demande."
+      ]
+    },
+    {
+      "competencyId": "TK-PS-LNG-CMP-01",
+      "indicators": [
+        "Montre Lili sur plusieurs dessins.",
+        "Dit « Lili » en la montrant.",
+        "Dit ou montre où elle est (au lit, dans la cuisine)."
+      ]
+    },
+    {
+      "competencyId": "TK-PS-TSP-TRP-01",
+      "indicators": [
+        "Montre ce qui vient après une habitude connue (le bain, puis le lit).",
+        "Utilise « après » ou « maintenant » avec l'aide de l'adulte."
+      ]
+    }
+  ],
+  "materials": [
+    { "item": "Pâte à modeler (achetée ou faite maison par l'adulte)", "qty": "1 grosse boule", "safety": "Elle ne se mange pas ; mains lavées après (SR-ART)." },
+    { "item": "Un rouleau à pâtisserie en bois ou une bouteille vide fermée", "qty": "1", "safety": "Grande bouteille en plastique souple : avant la séance, l'adulte visse et vérifie le bouchon ; si l'enfant peut l'ouvrir, prenez le rouleau (SR-SMALL)." },
+    { "item": "Un grand carton vide (le camion), avec une ficelle courte pour le tirer", "qty": "1", "safety": "Carton léger ; ficelle courte, jamais autour du cou." },
+    { "item": "Deux cartes : un soleil (le matin) et une lune (le soir)", "qty": "2", "safety": "Rien à signaler." },
+    { "item": "Trois cartes dessinées : Lili dans la cuisine, Lili au marché, Lili au lit", "qty": "3", "safety": "Dessins seulement (SR-PRIV)." },
+    { "item": "Nounours et Lili la tortue", "qty": "2", "safety": "Peluches sans petite pièce (SR-SMALL)." }
+  ],
+  "preparation": {
+    "minutes": 9,
+    "steps": [
+      "Lisez le guide une fois.",
+      "Déroulé, à adapter : rituel d'ouverture 2 min → « Boudins, boules et galettes » 4 min → jeu libre 10 min → pause mouvement 5 min → « Le matin, le soir » 3 min → « Le camion des galettes » 12 min → boisson et repos 5 min → histoire 3 min → rituel de fin 1 min.",
+      "Dessinez deux cartes (un soleil, une lune) et trois cartes de Lili : une tortue ronde, avec une casserole (la cuisine), avec un panier de fruits (le marché), sous une couverture (le lit). Pas besoin de bien dessiner.",
+      "Dégagez un couloir pour le camion. Mettez le téléphone hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour et comptine du mois", "kind": "ritual", "minutes": 2, "adultGuided": true },
+    { "name": "Jeu libre, au choix de l'enfant (après la pâte)", "kind": "free_play", "minutes": 10, "adultGuided": false },
+    { "name": "Pause mouvement : rouler sur le tapis comme un boudin", "kind": "movement", "minutes": 5, "adultGuided": false },
+    { "name": "Pause boisson et repos (avant l'histoire)", "kind": "rest", "minutes": 5, "adultGuided": false },
+    { "name": "Rituel de fin : c'est fini", "kind": "ritual", "minutes": 1, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "micro_block",
+      "title": "Boudins, boules et galettes",
+      "minutes": 4,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (2 min) : « Bonjour ! On commence. » Chantez la comptine du mois : « Une cuillère, une assiette, / un bol de soupe, une fourchette ! / On met la table, un, deux, trois, / Nounours mange avec moi ! »",
+        "Donnez un morceau de pâte : « On roule un boudin ! » Roulez sous la paume, à plat sur la table ; il fait pareil. Puis une boule entre les mains.",
+        "Aplatissez la boule avec le rouleau : « Une galette ! » Avec le doigt, il pique des points : « Un point, un point, un point. » Puis il trace un trait avec le doigt : « Un trait ! »",
+        "On garde les galettes pour Lili. Ensuite, jeu libre (10 min) puis pause mouvement (5 min)."
+      ],
+      "expectedChildAction": "L'enfant roule un boudin et une boule, aplatit une galette, y pique des points et y trace un trait avec le doigt.",
+      "dialogue": [
+        { "parentFr": "Tu fais un boudin ou une boule ?", "expectedChild": "« Boule ! » ou il roule entre ses mains.", "recastFr": "Une boule ! Ronde comme une orange." },
+        { "parentFr": "Tu fais des points sur la galette ?", "expectedChild": "Il pique avec le doigt.", "recastFr": "Un point, un point… Plein de points !" }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-LNG-GES-01" }]
+    },
+    {
+      "index": 2,
+      "kind": "micro_block",
+      "title": "Le matin, le soir",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement, montrez le soleil : « Le matin, il fait jour. On se lève, on mange du pain. » Puis la lune : « Le soir, il fait nuit. On mange la soupe, on va au lit. »",
+        "« Et maintenant, c'est le matin ou le soir ? » Regardez par la fenêtre ensemble.",
+        "« Maintenant, on joue avec le camion. Après, on boit de l'eau. Après, l'histoire. » Il montre avec vous sur le tableau du soir (5 novembre) si vous l'avez."
+      ],
+      "expectedChildAction": "L'enfant montre le soleil ou la lune pour le matin et le soir, dit ou montre si c'est le soir maintenant, et ce qu'on fait après.",
+      "dialogue": [
+        { "parentFr": "Le soir, on fait quoi ?", "expectedChild": "Il montre la lune, ou dit « dodo ».", "recastFr": "Le soir, on va au dodo. Et on mange la soupe." },
+        { "parentFr": "Maintenant, c'est le matin ou le soir ?", "expectedChild": "« Soir ! » ou « night ».", "recastFr": "C'est le soir. Il fait nuit dehors." }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-TSP-TRP-01" }]
+    },
+    {
+      "index": 3,
+      "kind": "play",
+      "title": "Le camion des galettes",
+      "minutes": 12,
+      "optional": false,
+      "adultGuided": false,
+      "steps": [
+        "Juste après le matin et le soir, montrez le grand carton : « C'est le camion de Lili. Il apporte les galettes à Nounours ! » Mettez Lili et les galettes dedans. Nounours attend de l'autre côté de la pièce.",
+        "L'enfant pousse ou tire le camion jusqu'à Nounours. Puis c'est lui qui décide : refaire de la pâte, monter dans le carton s'il est assez grand, le pousser vide… Restez à côté.",
+        "Dites ce qu'il fait : « Tu pousses ! Tu tires ! Tu es dedans ! Tu sors ! Maintenant, Nounours mange les galettes… pour de faux. »",
+        "Ensuite, rangez et passez à la pause boisson et repos (5 min)."
+      ],
+      "expectedChildAction": "L'enfant pousse ou tire le grand carton jusqu'à Nounours, et peut-être entre et sort du carton ou refait des galettes.",
+      "dialogue": [
+        { "parentFr": "Tu pousses ou tu tires le camion ?", "expectedChild": "Il pousse, ou dit « push ».", "recastFr": "Tu pousses ! Le camion avance jusqu'à Nounours." },
+        { "parentFr": "(S'il entre dans le carton) Où es-tu ?", "expectedChild": "« Dedans ! »", "recastFr": "Dedans ! Et maintenant, tu sors : dehors !" }
+      ],
+      "competencies": [
+        { "tagKind": "observe", "competencyId": "TK-PS-TSP-EXS-03" },
+        { "tagKind": "focus", "competencyId": "TK-PS-LNG-GES-01" },
+        { "tagKind": "focus", "competencyId": "TK-PS-TSP-TRP-01" }
+      ]
+    },
+    {
+      "index": 4,
+      "kind": "story",
+      "title": "Histoire : où est Lili ?",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause boisson et repos, petit moment d'écoute : « On écoute… chut… » (dix secondes). « Qu'est-ce que tu as entendu ? » Puis montrez les trois cartes de Lili, une à une.",
+        "Racontez (histoire originale Teka) : « Le matin, Lili va au marché : elle achète des fruits. Après, Lili est dans la cuisine : elle fait des galettes. Le soir, Lili est au lit. Bonne nuit, Lili ! » À chaque carte : « Où est Lili ? »",
+        "Mélangez les cartes : « Montre-moi Lili au lit ! » Puis « Montre-moi Lili dans la cuisine ! »",
+        "Rituel de fin (1 min) : « C'est fini. Bravo ! » Au revoir Nounours, au revoir Lili."
+      ],
+      "expectedChildAction": "L'enfant reste calme quelques secondes pour écouter, puis montre et nomme Lili sur chaque carte, et dit ou montre où elle est.",
+      "dialogue": [
+        { "parentFr": "Chut… Qu'est-ce que tu as entendu ?", "expectedChild": "« Voiture ! » ou il montre la fenêtre.", "recastFr": "Une voiture, dehors. Tu as bien écouté." },
+        { "parentFr": "Où est Lili ?", "expectedChild": "Il montre la tortue au lit, « Lili dodo ».", "recastFr": "Lili est au lit. C'est le soir." }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-LNG-CMP-01" },
+        { "tagKind": "review", "competencyId": "TK-PS-ART-ECO-02" },
+        { "tagKind": "focus", "competencyId": "TK-PS-TSP-TRP-01" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: un boudin / une boule / une galette = a sausage / a ball / a flat cake (of dough), un point / un trait = a dot / a line, le matin / le soir = morning / evening, maintenant / après = now / after, pousser / tirer = push / pull, dedans / dehors = inside / outside. Play dough is not food; « pour de faux » = pretend."
+  },
+  "practice": "Pendant la semaine, dites au vrai moment « Le soir, on mange la soupe » ou « Maintenant le bain, après le lit » ; gardez les cartes de Lili et cherchez-la ensemble.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-PS-ART-ECO-02",
+      "minutes": 1,
+      "how": "Au début de l'histoire : moment « On écoute… chut… » de dix secondes, puis l'enfant dit ou montre ce qu'il a entendu (29 octobre)."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-PS-TSP-EXS-03",
+      "watchFor": "Dans « Le camion des galettes » : pousse-t-il ou tire-t-il le grand carton sans danger ? Entre-t-il et sort-il du carton ? Notez à part s'il a compris « pousse » et « tire » en français.",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-PS-LNG-CMP-01",
+      "watchFor": "Dans l'histoire : montre-t-il Lili sur les trois cartes ? Dit-il « Lili » ? Dit ou montre-t-il où elle est ? Notez s'il a eu besoin du geste.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Seulement des boules et des points ; seulement la lune (« le soir ») ; deux cartes de Lili.",
+    "harder": "Un serpent très long et des traits parallèles ; « avant / après » autour du bain ; l'enfant raconte où est Lili sur chaque carte."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : de la pâte à modeler, une bouteille vide, un grand carton et cinq cartes dessinées à la main suffisent.",
+  "safety": [
+    "La pâte à modeler ne se mange pas ; mains lavées après (SR-ART).",
+    "Avant la séance, l'adulte ferme bien la grande bouteille souple et vérifie que l'enfant ne peut pas dévisser le bouchon ; sinon, on prend le rouleau à pâtisserie ou un autre gros objet. Pas de bouchon ni de petit morceau libre (SR-SMALL).",
+    "Carton léger ; ficelle courte, jamais autour du cou ; on ne monte pas sur le carton (SR-HEIGHT).",
+    "Sol dégagé pour le camion (SR-MOVE).",
+    "Le français d'abord ; gestes et mots anglais accueillis (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, yeux frottés, refus répétés, agitation, pleurs. Gardez la boule et les points, puis le rituel de fin. On laisse tomber d'abord les cartes du matin et du soir, puis le camion ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Aucune écriture de lettre n'est attendue ; la prise du crayon ou de la pâte n'est pas corrigée. Lire l'heure n'est pas un objectif de maternelle. Seuls des cartons légers sont déplacés, jamais un meuble."
+}

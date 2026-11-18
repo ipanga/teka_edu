@@ -1,0 +1,206 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-PS-2026-11-18",
+  "academicYear": "2026-2027",
+  "level": "PS",
+  "date": "2026-11-18",
+  "contentOrigin": "canonical",
+  "title": "Ca-na-pé ! On tape les syllabes, on se lave les mains",
+  "goals": [
+    {
+      "fr": "Taper dans les mains les syllabes de mots connus avec l'adulte : Li-li, Nou-nours, ca-na-pé.",
+      "enParentNote": "New today: clapping syllables. French syllables are even, not stressed like English; one clap per syllable, together."
+    },
+    {
+      "fr": "Se laver les mains avec l'aide de l'adulte en comptant jusqu'à six, se moucher et dire « J'ai besoin d'aide ».",
+      "enParentNote": "Hygiene with help is the goal; doing it alone comes later."
+    }
+  ],
+  "childSentence": "Ca-na-pé : trois ! Je me lave les mains : un, deux, trois, quatre, cinq, six !",
+  "competencyLinks": {
+    "focus": ["TK-PS-LNG-PHM-01", "TK-PS-VIV-COR-03"],
+    "review": ["TK-PS-VIV-ANI-03", "TK-PS-VIV-MAT-02", "TK-PS-MTH-QTY-09"],
+    "observe": [],
+    "readinessChecks": []
+  },
+  "entryCheck": "Point de départ : l'enfant reconnaît des bruits et dit des comptines avec vous ; il participe déjà au lavage des mains avec aide (16 septembre). Taper les syllabes est nouveau : on tape ensemble, sans compter.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-PS-LNG-PHM-01",
+      "indicators": [
+        "Tape dans les mains avec l'adulte sur des mots familiers (Li-li, pa-pa).",
+        "Tape seul les syllabes de son prénom, dit à voix haute à la maison seulement."
+      ]
+    },
+    {
+      "competencyId": "TK-PS-VIV-COR-03",
+      "indicators": [
+        "Se lave les mains avec aide quand l'adulte l'y invite (mouiller, savon, frotter, rincer, sécher).",
+        "Demande de l'aide pour un besoin (« J'ai besoin d'aide », d'abord dans n'importe quelle langue)."
+      ]
+    }
+  ],
+  "materials": [
+    { "item": "Un bol, un éléphant en peluche ou dessiné, et le canapé de la maison (les mots à taper)", "qty": "1 + 1", "safety": "Bol incassable ; peluche sans petite pièce (SR-SMALL)." },
+    { "item": "Un lavabo ou une bassine avec un fond d'eau tiède vérifiée par l'adulte, du savon, une serviette", "qty": "1", "safety": "L'adulte vérifie l'eau, aide tout le temps ; eau essuyée tout de suite (SR-WATER)." },
+    { "item": "Des mouchoirs en papier et une poubelle", "qty": "3 + 1", "safety": "Mouchoir jeté tout de suite ; mains lavées après." },
+    { "item": "La plante du 6 novembre, un petit gobelet, l'éventail en papier", "qty": "1 + 1 + 1", "safety": "Un fond d'eau (SR-WATER) ; on évente la joue, jamais les yeux." },
+    { "item": "Nounours et Lili la tortue", "qty": "2", "safety": "Peluches sans petite pièce (SR-SMALL)." }
+  ],
+  "preparation": {
+    "minutes": 5,
+    "steps": [
+      "Lisez le guide une fois. Dites lentement les mots en tapant : Li-li (2), Nou-nours (2), ca-na-pé (3), é-lé-phant (3), bol (1). En français parlé, le e final ne se tape pas : « banane » fait deux tapes.",
+      "Déroulé, à adapter : rituel d'ouverture 2 min → « On tape les mots » 4 min → jeu libre 10 min → pause mouvement 5 min → « Les mains toutes propres » 3 min → « Les soins du soir » 12 min → boisson et repos 5 min → histoire 3 min → rituel de fin 1 min.",
+      "Préparez le lavabo (ou la bassine sur une serviette au sol), le savon et les mouchoirs. Posez la plante, le gobelet et l'éventail.",
+      "Mettez le téléphone hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour et comptine du mois", "kind": "ritual", "minutes": 2, "adultGuided": true },
+    { "name": "Jeu libre, au choix de l'enfant (après les syllabes)", "kind": "free_play", "minutes": 10, "adultGuided": false },
+    { "name": "Pause mouvement : un pas par syllabe, Nou-nours, ca-na-pé", "kind": "movement", "minutes": 5, "adultGuided": false },
+    { "name": "Pause boisson et repos (avant l'histoire)", "kind": "rest", "minutes": 5, "adultGuided": false },
+    { "name": "Rituel de fin : c'est fini", "kind": "ritual", "minutes": 1, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "micro_block",
+      "title": "On tape les mots",
+      "minutes": 4,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (2 min) : « Bonjour ! On commence. » Chantez la comptine du mois avec les gestes.",
+        "Montrez Lili et tapez dans vos mains en disant : « Li-li. » Deux tapes. Ensemble : « Li-li. » Puis « Nou-nours », « pa-pa », « ma-man ».",
+        "Montrez le canapé : « Ca-na-pé ! » Trois tapes, ensemble, sur les cuisses ou dans les mains. Puis l'éléphant : « É-lé-phant. » Puis le bol : « Bol. » Une seule tape !",
+        "Dites le prénom de l'enfant à voix haute en tapant, ensemble. On ne l'écrit pas dans Teka. Ensuite, jeu libre (10 min) puis pause mouvement (5 min)."
+      ],
+      "expectedChildAction": "L'enfant tape dans les mains ou sur les cuisses avec l'adulte, une tape par syllabe, pour Li-li, Nou-nours, ca-na-pé et son prénom.",
+      "dialogue": [
+        { "parentFr": "Ca-na-pé. On tape ensemble ?", "expectedChild": "Il tape deux ou trois fois.", "recastFr": "Ca-na-pé : trois tapes ! On recommence : ca-na-pé." },
+        { "parentFr": "Et « bol » ?", "expectedChild": "Il tape une fois, ou plusieurs.", "recastFr": "Bol : une seule tape. Bol !" }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-LNG-PHM-01" }]
+    },
+    {
+      "index": 2,
+      "kind": "micro_block",
+      "title": "Les mains toutes propres",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement, allez au lavabo ensemble. L'adulte vérifie que l'eau est tiède. « Je me lave les mains : je mouille, je mets le savon… »",
+        "On frotte en comptant ensemble, lentement : « Un, deux, trois, quatre, cinq, six ! » Une deuxième fois en frottant le dessus des mains. Puis on rince et on sèche. Coupez l'eau pendant qu'on frotte.",
+        "Puis le mouchoir : « On se mouche : on souffle par le nez, on jette, on se lave les mains. » Si l'enfant ne sait pas souffler par le nez, il essaie, sans pression. « Tu as besoin d'aide ? Dis : j'ai besoin d'aide. »"
+      ],
+      "expectedChildAction": "L'enfant se lave les mains avec aide en comptant jusqu'à six, essaie de se moucher et demande de l'aide par un mot ou un geste.",
+      "dialogue": [
+        { "parentFr": "On frotte… un, deux, trois… ?", "expectedChild": "« Quatre, cinq, six ! »", "recastFr": "Quatre, cinq, six ! Les mains sont toutes propres." },
+        { "parentFr": "Tu as besoin d'aide ?", "expectedChild": "Il tend les mains, ou dit « help ».", "recastFr": "J'ai besoin d'aide ! Je t'aide." }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-VIV-COR-03" },
+        { "tagKind": "review", "competencyId": "TK-PS-MTH-QTY-09" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "play",
+      "title": "Les soins du soir",
+      "minutes": 12,
+      "optional": false,
+      "adultGuided": false,
+      "steps": [
+        "Juste après le lavabo, posez Nounours, Lili, la plante, le gobelet et l'éventail. « Ce soir, on prend soin de tout le monde ! » L'enfant choisit.",
+        "Il peut laver les pattes de Nounours (pour de faux), moucher Lili avec un mouchoir, toucher la terre de la plante et l'arroser si elle est sèche, ou éventer la plante : « Les feuilles bougent ! »",
+        "Restez à côté, commentez en français, sans consigne : « Tu arroses : la plante a soif. Tu fais du vent : l'air fait bouger les feuilles. »",
+        "Ensuite, rangez et passez à la pause boisson et repos (5 min)."
+      ],
+      "expectedChildAction": "L'enfant prend soin des peluches et de la plante à sa façon : laver, moucher, arroser si la terre est sèche, faire bouger les feuilles avec l'éventail.",
+      "dialogue": [
+        { "parentFr": "La terre est sèche ou mouillée ?", "expectedChild": "Il touche, dit « sèche ».", "recastFr": "Sèche : elle a soif. Un petit peu d'eau, doucement." },
+        { "parentFr": "(S'il évente la plante) Qu'est-ce qui bouge ?", "expectedChild": "« Les feuilles ! »", "recastFr": "Les feuilles bougent : c'est l'air de l'éventail." }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-PS-VIV-ANI-03" },
+        { "tagKind": "review", "competencyId": "TK-PS-VIV-MAT-02" },
+        { "tagKind": "focus", "competencyId": "TK-PS-VIV-COR-03" }
+      ]
+    },
+    {
+      "index": 4,
+      "kind": "story",
+      "title": "Histoire : Lili a le nez qui coule",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause boisson et repos, asseyez-vous avec l'enfant, Nounours, Lili et un mouchoir. Racontez lentement (histoire originale Teka).",
+        "« Lili a le nez qui coule. Elle dit : “J'ai besoin d'aide !” Nounours lui donne un mou-choir (tapez : mou-choir). Lili se mouche. Elle jette le mouchoir. Après, elle se lave les mains : un, deux, trois, quatre, cinq, six ! “Merci, Nounours !” »",
+        "Racontez une deuxième fois : l'enfant dit avec Lili « J'ai besoin d'aide », tape « mou-choir » et compte jusqu'à six.",
+        "Rituel de fin (1 min) : « C'est fini. Bravo ! » Au revoir Nounours, au revoir Lili."
+      ],
+      "expectedChildAction": "L'enfant écoute, dit avec Lili « J'ai besoin d'aide », tape les syllabes de « mou-choir » et compte jusqu'à six pendant le lavage des mains.",
+      "dialogue": [
+        { "parentFr": "Lili a le nez qui coule. Qu'est-ce qu'elle dit ?", "expectedChild": "« Aide ! »", "recastFr": "« J'ai besoin d'aide ! » Nounours l'aide." },
+        { "parentFr": "Mou-choir. On tape ?", "expectedChild": "Il tape deux fois.", "recastFr": "Mou-choir : deux tapes. Bravo !" }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-VIV-COR-03" },
+        { "tagKind": "focus", "competencyId": "TK-PS-LNG-PHM-01" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: on tape les syllabes = we clap the syllables, je me lave les mains = I wash my hands, frotter / rincer / sécher = rub / rinse / dry, se moucher = to blow one's nose, j'ai besoin d'aide = I need help, un mouchoir = a tissue. Say syllables evenly (Nou-nours, ca-na-pé), no extra sound; a final silent e is not clapped (banane = 2). Say your child's name aloud at home only."
+  },
+  "practice": "Pendant la semaine, au lavage des mains, comptez jusqu'à six en frottant ; tapez les syllabes des prénoms de la famille et des peluches ; touchez la terre de la plante.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-PS-VIV-ANI-03",
+      "minutes": 2,
+      "how": "Dans « Les soins du soir » : l'enfant touche la terre de la plante du 6 novembre et l'arrose doucement si elle est sèche."
+    },
+    {
+      "competencyId": "TK-PS-VIV-MAT-02",
+      "minutes": 1,
+      "how": "Dans « Les soins du soir » : l'enfant évente la plante et voit les feuilles bouger : « C'est l'air ! » (6 novembre)."
+    },
+    {
+      "competencyId": "TK-PS-MTH-QTY-09",
+      "minutes": 1,
+      "how": "Dans « Les mains toutes propres » : on compte ensemble de un à six, mot après mot, en frottant les mains (30 octobre)."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-PS-LNG-PHM-01",
+      "watchFor": "Dans « On tape les mots » : tape-t-il avec vous sur des mots familiers ? Tape-t-il seul les syllabes de son prénom ? Compter les syllabes n'est pas attendu.",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-PS-VIV-COR-03",
+      "watchFor": "Au lavabo et dans l'histoire : se lave-t-il les mains avec aide quand vous l'invitez ? Demande-t-il de l'aide (en français, en anglais, par un geste) ? L'autonomie n'est pas attendue.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Des mots de deux syllabes seulement (Li-li, pa-pa) ; on compte jusqu'à trois en frottant ; l'adulte tient le mouchoir.",
+    "harder": "Des mots de trois syllabes (ca-na-pé, é-lé-phant) ; l'enfant tape seul ; il dit seul « J'ai besoin d'aide » au bon moment."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : un bol, une peluche, un lavabo ou une bassine, du savon, des mouchoirs, la plante et les peluches suffisent.",
+  "safety": [
+    "L'adulte vérifie que l'eau est tiède et reste à côté tout le temps ; bassine sur une serviette ; eau essuyée tout de suite ; l'adulte vide la bassine (SR-WATER).",
+    "Le savon ne va pas dans la bouche ni dans les yeux ; on rince bien.",
+    "Mouchoirs jetés tout de suite ; mains lavées après.",
+    "Le prénom de l'enfant est dit à voix haute seulement, jamais écrit dans Teka (SR-PRIV)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, yeux frottés, refus répétés, agitation, pleurs. Gardez deux mots à taper et le lavage des mains, puis le rituel de fin. On laisse tomber d'abord le mouchoir, puis les soins de la plante ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Compter ou manipuler les syllabes viendra plus tard ; ici, on tape ensemble. Se laver et se moucher seul est un objectif de moyenne section. Les élevages de la classe ne sont pas reproduits."
+}

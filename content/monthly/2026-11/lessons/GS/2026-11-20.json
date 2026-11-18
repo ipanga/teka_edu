@@ -1,0 +1,237 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-GS-2026-11-20",
+  "academicYear": "2026-2027",
+  "level": "GS",
+  "date": "2026-11-20",
+  "contentOrigin": "canonical",
+  "title": "Kiki la chenille devient papillon",
+  "goals": [
+    {
+      "fr": "Reconnaître et remettre dans l'ordre les étapes de la vie du papillon (œuf, chenille, chrysalide, papillon) et du haricot (graine, germe, plante).",
+      "enParentNote": "Deepens the bean jar (23 September) and the chick notebook (21 October)."
+    },
+    {
+      "fr": "Écouter deux musiques du patrimoine et dire ce qu'on ressent, ce qu'elles font imaginer.",
+      "enParentNote": "Audio is optional (phone face down, 1–2 minutes); singing a traditional song is a full alternative."
+    }
+  ],
+  "childSentence": "D'abord un petit œuf, puis une chenille, puis une chrysalide… dix, neuf… zéro : un papillon ! Kiki était triste, et maintenant elle est joyeuse.",
+  "competencyLinks": {
+    "focus": ["TK-GS-VIV-ANI-02"],
+    "review": ["TK-GS-LNG-SUP-01", "TK-GSB-ART-ECO-03", "TK-GSB-ART-ECO-02"],
+    "observe": ["TK-GS-MTH-QTY-04", "TK-GS-MTH-QTY-12"],
+    "readinessChecks": [
+      {
+        "competencyId": "TK-GSB-ART-ECO-03",
+        "ifNotYetSeen": "Si l'enfant n'écoute pas encore un court extrait de musique du patrimoine jusqu'au bout, lundi l'écoute sera plus courte (30 secondes) et chantée ou fredonnée par l'adulte ; repérer des éléments musicaux n'est pas noté comme réussi ce jour-là."
+      },
+      {
+        "competencyId": "TK-GSB-ART-ECO-02",
+        "ifNotYetSeen": "Si l'enfant ne dit pas encore ce qu'une musique lui fait ressentir, même avec une carte-visage, lundi on choisira d'abord entre deux cartes (joyeux ou triste) ; repérer les éléments d'une œuvre est reporté et n'est pas noté comme réussi."
+      }
+    ]
+  },
+  "entryCheck": "Le 21 octobre, l'enfant a raconté la vie de la poule (œuf, poussin, poule). S'il ne s'en souvient pas, relisez d'abord le carnet du poussin ; les étapes du papillon restent alors trois (œuf, chenille, papillon) et ne sont pas notées comme réussies.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-GS-VIV-ANI-02",
+      "indicators": [
+        "Range les quatre cartes du papillon dans l'ordre : œuf, chenille, chrysalide, papillon.",
+        "Dit ce qui change d'une étape à l'autre (« la chenille n'a pas d'ailes, le papillon vole »).",
+        "Compare avec le haricot ou la poule : « Au début, il y a toujours un œuf ou une graine. »"
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Quatre cartes dessinées par l'adulte : œuf sur une feuille, chenille, chrysalide, papillon",
+      "qty": "4",
+      "safety": "Rien à signaler."
+    },
+    {
+      "item": "Le bocal du haricot de septembre (ou un nouveau bocal), du coton ou du papier absorbant, un peu d'eau",
+      "qty": "1",
+      "safety": "Bocal en plastique de préférence ; peu d'eau, essuyée tout de suite (SR-WATER)."
+    },
+    {
+      "item": "Haricots secs ou graines de maïs",
+      "qty": "15",
+      "safety": "Comptés et rangés après, hors de portée d'un enfant plus jeune ; on ne les mange pas crus (SR-SMALL)."
+    },
+    {
+      "item": "Deux musiques du patrimoine (« Le Vol du bourdon », « Le Carnaval des animaux ») ou deux chants traditionnels",
+      "qty": "2 extraits",
+      "safety": "Volume modéré ; téléphone retourné et hors de portée, sans vidéo (SR-SOUND, SR-SCREEN)."
+    },
+    {
+      "item": "Les cartes-visages du 12 novembre, un petit livre documentaire ou un album, une étiquette et un crayon",
+      "qty": "5 + 2 + 1",
+      "safety": "Rien à signaler."
+    }
+  ],
+  "preparation": {
+    "minutes": 9,
+    "steps": [
+      "Lisez le guide et l'histoire de Kiki une fois. Dessinez les quatre cartes du papillon.",
+      "Déroulé : rituel 3 min → « Kiki la chenille » 10 min → pause mouvement 3 min → « Écouter le patrimoine » 9 min → eau 3 min → « Le bocal et l'étiquette » 9 min → rituel de fin 4 min.",
+      "Si vous utilisez un extrait audio, choisissez-le à l'avance (1 à 2 minutes chacun) ; sinon, préparez « Au clair de la lune » et « Frère Jacques » à chanter lentement.",
+      "Préparez le bocal, le coton et les graines sur une serviette. Rangez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : la date et la comptine de Zaza", "kind": "ritual", "minutes": 3, "adultGuided": true },
+    { "name": "Pause mouvement : de la chenille au papillon", "kind": "movement", "minutes": 3, "adultGuided": false },
+    { "name": "Eau et pause", "kind": "transition", "minutes": 3, "adultGuided": false },
+    { "name": "Rituel de fin : au revoir les émotions, bonjour la cuisine", "kind": "ritual", "minutes": 4, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "block",
+      "title": "Kiki la chenille",
+      "minutes": 10,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (3 min) : l'enfant dit la date avec le calendrier ; chantez la comptine de Zaza.",
+        "Histoire Teka, avec les cartes : « Sur une feuille, il y a un tout petit œuf. Un matin, il en sort Kiki, une chenille. Kiki mange des feuilles et grandit. Elle voit les papillons et elle est triste : « Moi, je ne vole pas. » »",
+        "« Kiki marche, marche… » L'enfant fait marcher deux doigts sur la table en comptant les pas de un à trente, puis repart de vingt et un quand vous l'arrêtez.",
+        "« Un jour, Kiki s'accroche à une branche et devient une chrysalide. Elle attend… » Compte à rebours ensemble : « dix, neuf… zéro ! » « Elle sort : c'est un papillon ! Kiki est surprise, puis joyeuse. »",
+        "Mélangez les cartes : l'enfant les remet dans l'ordre et raconte. « Qu'est-ce qui a changé ? » Comparez avec la poule du carnet du poussin.",
+        "Ensuite, pause mouvement (3 min) : l'enfant rampe comme la chenille, s'enroule en chrysalide immobile, puis se déplie et vole en papillon."
+      ],
+      "expectedChildAction": "L'enfant suit l'histoire, compte les pas jusqu'à trente et à rebours depuis dix, remet les étapes du papillon dans l'ordre, dit ce qui change et compare avec la poule.",
+      "dialogue": [
+        {
+          "parentFr": "Qu'est-ce qui vient après la chenille ?",
+          "expectedChild": "« Le papillon ! »",
+          "recastFr": "Pas encore : d'abord la chrysalide. La chenille s'accroche et s'enferme ; après, le papillon sort de la chrysalide."
+        },
+        {
+          "parentFr": "Kiki la chenille et Kiki le papillon, qu'est-ce qui a changé ?",
+          "expectedChild": "« Elle a des ailes. »",
+          "recastFr": "Elle a des ailes et elle vole ; la chenille rampait. C'est le même animal, à deux étapes de sa vie."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-GS-VIV-ANI-02" },
+        { "tagKind": "observe", "competencyId": "TK-GS-MTH-QTY-12" }
+      ]
+    },
+    {
+      "index": 2,
+      "kind": "block",
+      "title": "Écouter le patrimoine",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Repère de départ : « On va écouter une musique très ancienne, connue dans le monde entier. Ferme les yeux et écoute jusqu'au bout. » Premier extrait (1 à 2 min), ou « Au clair de la lune » chanté lentement. (Pas encore vu : voir le repère.)",
+        "« Ça te fait penser à quoi ? Tu te sens comment ? » L'enfant montre une carte-visage et dit un mot. (Pas encore vu : voir le repère.)",
+        "Deuxième extrait, très différent (rapide comme un bourdon, ou « Frère Jacques » chanté vite). Même questions. « C'est pareil que la première ? »",
+        "Kiki le papillon danse sur la musique qu'il préfère : l'enfant fait voler la carte du papillon au rythme.",
+        "Ensuite, eau et pause (3 min)."
+      ],
+      "expectedChildAction": "L'enfant écoute deux extraits du patrimoine jusqu'au bout, dit ou montre ce qu'il ressent et ce qu'il imagine, compare les deux musiques et choisit celle sur laquelle Kiki danse.",
+      "dialogue": [
+        {
+          "parentFr": "Cette musique te fait penser à quoi ?",
+          "expectedChild": "« Une abeille qui vole partout ! »",
+          "recastFr": "Une abeille qui vole très vite, partout : c'est justement le bourdon ! La musique va vite, elle tourne."
+        },
+        {
+          "parentFr": "Tu te sens comment avec la première musique ?",
+          "expectedChild": "Il montre la carte calme ou dit « sleepy ».",
+          "recastFr": "Elle te rend calme, un peu endormi. Elle est lente et douce."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-GSB-ART-ECO-03" },
+        { "tagKind": "review", "competencyId": "TK-GSB-ART-ECO-02" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "block",
+      "title": "Le bocal et l'étiquette",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Regardez le bocal du haricot de septembre (ou commencez-en un nouveau) : « Il est à quelle étape ? Graine, germe, petite plante ? »",
+        "Préparation d'un nouveau bocal : « Il faut douze graines. » L'enfant les compte en les posant une par une sur le coton humide ; s'il y en a trop, il retire.",
+        "Montrez un album et un livre documentaire (ou un calendrier) : « Pour savoir comment pousse un haricot, quel livre on prend ? Et pour une histoire de chenille ? »",
+        "L'étiquette du bocal : vous écrivez « HARICOTS » et la date ; l'enfant copie la date en commençant à gauche et colle l'étiquette.",
+        "Juste après, rituel de fin (4 min) : « Ce mois-ci, on a parlé des émotions des personnages. Lundi, on parlera de la cuisine et des aliments ! » L'enfant dit une émotion qu'il retient et le personnage qui l'a ressentie."
+      ],
+      "expectedChildAction": "L'enfant dit l'étape du haricot, compte douze graines une par une en ajustant, choisit le documentaire pour s'informer et l'album pour une histoire, et copie la date sur l'étiquette.",
+      "dialogue": [
+        {
+          "parentFr": "Combien de graines as-tu mises ?",
+          "expectedChild": "« Onze… non, douze ! »",
+          "recastFr": "Tu as recompté en touchant chaque graine : douze graines, juste ce qu'il faut."
+        },
+        {
+          "parentFr": "Pour savoir comment pousse le haricot, quel livre on prend ?",
+          "expectedChild": "Il montre l'album de la chenille.",
+          "recastFr": "Cet album raconte une histoire. Pour apprendre comment pousse le haricot, on prend le documentaire : il explique, avec de vraies images."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "observe", "competencyId": "TK-GS-MTH-QTY-04" },
+        { "tagKind": "review", "competencyId": "TK-GS-LNG-SUP-01" },
+        { "tagKind": "focus", "competencyId": "TK-GS-VIV-ANI-02" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: un œuf = egg, une chenille = caterpillar, une chrysalide = chrysalis, un papillon = butterfly; une graine / un germe = seed / sprout. Une musique du patrimoine = a classic piece (e.g. Rimsky-Korsakov's « Flight of the Bumblebee »). Un documentaire = non-fiction book. Kiki's story is an original Teka story."
+  },
+  "practice": "Ce week-end, regardez le bocal chaque matin : « Il est à quelle étape ? ». Comptez les graines qui germent. Écoutez ou chantez encore une musique ancienne et demandez « Ça te fait penser à quoi ? ».",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-GS-LNG-SUP-01",
+      "minutes": 2,
+      "how": "Dans « Le bocal et l'étiquette » : l'enfant choisit le documentaire pour s'informer et l'album pour une histoire, puis fait l'étiquette du bocal."
+    },
+    {
+      "competencyId": "TK-GSB-ART-ECO-03",
+      "minutes": 2,
+      "how": "Repère de départ d'« Écouter le patrimoine » : l'enfant écoute un premier extrait du patrimoine (ou un chant traditionnel) jusqu'au bout, les yeux fermés."
+    },
+    {
+      "competencyId": "TK-GSB-ART-ECO-02",
+      "minutes": 2,
+      "how": "Même bloc : après chaque écoute, l'enfant montre une carte-visage ou dit ce qu'il ressent et ce qu'il imagine."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-GS-MTH-QTY-04",
+      "watchFor": "L'enfant dénombre-t-il douze graines en touchant chacune une fois et dit-il le dernier nombre comme total ? Ajuste-t-il s'il y en a trop ou pas assez ?",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-GS-MTH-QTY-12",
+      "watchFor": "L'enfant récite-t-il jusqu'à trente, repart-il de vingt et un sans recommencer, et compte-t-il à rebours depuis dix ? Comparez avec le 9 novembre.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Trois étapes du papillon (œuf, chenille, papillon) ; comptine jusqu'à vingt ; huit graines ; une seule écoute.",
+    "harder": "Cinq cartes avec la chenille qui grandit ; l'enfant raconte l'histoire de Kiki seul ; comptine de deux en deux jusqu'à vingt ; il compare le haricot et le papillon en disant ce qui est pareil."
+  },
+  "printerFreeVariant": "Aucune impression : cartes dessinées à la main, musique chantée par l'adulte si on n'utilise pas d'extrait, bocal et graines de la cuisine.",
+  "safety": [
+    "Graines comptées et rangées hors de portée d'un enfant plus jeune ; on ne les met pas à la bouche (SR-SMALL).",
+    "Très peu d'eau dans le bocal ; on essuie tout de suite ; bocal en plastique si possible (SR-WATER).",
+    "Écoute à volume modéré ; téléphone retourné et hors de portée, pas de vidéo (SR-SOUND, SR-SCREEN).",
+    "Le français d'abord ; l'enfant peut répondre en anglais ou en mélangeant, et l'adulte redit en français sans corriger (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : agitation pendant l'écoute, graines dispersées, bâillements. Gardez l'histoire avec les cartes et une seule écoute courte, puis regardez le bocal sans en faire un nouveau. On laisse tomber d'abord la comparaison des livres, puis la deuxième musique. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire. Optionnel : l'adulte fait écouter deux extraits audio de 1 à 2 minutes, téléphone retourné, sans image ; le chant de l'adulte suffit.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant (ou retourné pour l'audio seulement).",
+  "limitations": "On n'élève pas de vraies chenilles à la maison : les étapes sont montrées par des dessins et le bocal de haricots. L'écoute à la maison prépare, sans la remplacer, une écoute de concert (SR-IND)."
+}

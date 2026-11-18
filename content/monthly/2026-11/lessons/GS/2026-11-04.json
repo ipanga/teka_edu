@@ -1,0 +1,241 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-GS-2026-11-04",
+  "academicYear": "2026-2027",
+  "level": "GS",
+  "date": "2026-11-04",
+  "contentOrigin": "canonical",
+  "title": "Le sac mystère des boîtes et les voix du loup",
+  "goals": [
+    {
+      "fr": "Décrire des solides de la maison (cube, pavé, boule, cylindre, cône) : est-ce que ça roule, est-ce qu'il y a des faces plates, une pointe ?",
+      "enParentNote": "Describing matters more than the exact name. Use real objects: dice, boxes, balls, tubes."
+    },
+    {
+      "fr": "Associer une quantité, le nom du nombre et le chiffre écrit, jusqu'à dix et un peu plus."
+    },
+    {
+      "fr": "Jouer avec sa voix (grave, aiguë, chuchotée, longue) pour faire parler le loup, la souris et le vent.",
+      "enParentNote": "Moderate volume: no shouting near ears."
+    }
+  ],
+  "childSentence": "La boule roule partout ; le cube ne roule pas, il a six faces plates. Et le loup parle avec une grosse voix grave !",
+  "competencyLinks": {
+    "focus": ["TK-GS-MTH-FRM-01", "TK-GS-MTH-QTY-10", "TK-GS-LNG-PHE-01"],
+    "review": ["TK-GS-ART-PRA-02", "TK-GSB-PHY-EXP-01"],
+    "observe": [],
+    "readinessChecks": [
+      {
+        "competencyId": "TK-GSB-PHY-EXP-01",
+        "ifNotYetSeen": "Si l'enfant ne bouge pas encore librement sur la voix ou la musique (il s'arrête ou imite seulement), demain la danse garde des gestes simples à imiter ; les nouvelles coordinations du cirque sont reportées et ne sont pas notées comme réussies ce jour-là."
+      }
+    ]
+  },
+  "entryCheck": "Le 16 octobre, l'enfant a reconnu carré, rond, triangle et rectangle. S'il les confond encore, on décrit aujourd'hui seulement le cube, la boule et le cylindre avec « ça roule / ça ne roule pas », et décrire les solides n'est pas noté comme réussi.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-GS-MTH-FRM-01",
+      "indicators": [
+        "Dit si un objet roule ou non, et pourquoi (« il est tout rond », « il a des faces plates »).",
+        "Retrouve dans le sac, au toucher, l'objet décrit par l'adulte.",
+        "Nomme au moins trois solides : cube, boule, cylindre (pavé et cône avec aide)."
+      ]
+    },
+    {
+      "competencyId": "TK-GS-MTH-QTY-10",
+      "indicators": [
+        "Pose la bonne carte-chiffre à côté d'une tour de boîtes qu'il a comptée.",
+        "Construit une tour du nombre de boîtes indiqué par un chiffre écrit.",
+        "Dit le nom du nombre quand on lui montre un chiffre jusqu'à dix."
+      ]
+    },
+    {
+      "competencyId": "TK-GS-LNG-PHE-01",
+      "indicators": [
+        "Fait une voix grave pour le loup et aiguë pour la souris.",
+        "Fait durer un son (« ouuuu » du vent) et le fait monter ou descendre.",
+        "Chuchote puis parle normalement sur demande."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Solides : cube en bois ou gros dé, boîte à chaussures (pavé), balle, rouleau en carton, cornet en papier (cône)",
+      "qty": "5 à 7",
+      "safety": "Rien de cassable ; pas de boîte de conserve à bord coupant (SR-TOOLS)."
+    },
+    {
+      "item": "Un sac en tissu ou une taie d'oreiller (le sac mystère)",
+      "qty": "1",
+      "safety": "On ne met jamais le sac sur la tête."
+    },
+    {
+      "item": "Petites boîtes vides de même taille (boîtes d'allumettes vides, petits cartons) ou blocs",
+      "qty": "12",
+      "safety": "Boîtes d'allumettes vidées et vérifiées par l'adulte ; rien de petit à portée d'un enfant plus jeune (SR-SMALL)."
+    },
+    {
+      "item": "Cartes-chiffres de 1 à 12 écrites à la main",
+      "qty": "12",
+      "safety": "Rien à signaler."
+    },
+    {
+      "item": "Une marionnette ou un doudou loup (ou un dessin de loup) et Mina la souris",
+      "qty": "2",
+      "safety": "Sans petite décoration collée."
+    }
+  ],
+  "preparation": {
+    "minutes": 7,
+    "steps": [
+      "Lisez le guide une fois.",
+      "Déroulé : rituel 3 min → « Les voix du loup chez le docteur » 10 min → pause mouvement 3 min → « Le sac mystère » 9 min → eau 3 min → « Les tours de boîtes » 9 min → rituel de fin 4 min.",
+      "Mettez les solides dans le sac. Préparez les boîtes et les cartes-chiffres. Dégagez un espace pour bouger.",
+      "Rangez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : la date et une comptine de la boîte", "kind": "ritual", "minutes": 3, "adultGuided": true },
+    { "name": "Pause mouvement : roule comme une boule, reste droit comme un cube", "kind": "movement", "minutes": 3, "adultGuided": false },
+    { "name": "Eau et pause", "kind": "transition", "minutes": 3, "adultGuided": false },
+    { "name": "Rituel de fin : au revoir le mois du corps et des vêtements", "kind": "ritual", "minutes": 4, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "block",
+      "title": "Les voix du loup chez le docteur",
+      "minutes": 10,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (3 min) : l'enfant dit la date avec le calendrier et tire une comptine de la boîte.",
+        "Repère de départ : « Danse comme le loup qui arrive chez le docteur ! » Faites une voix lente et grave : « Je… suis… le… looup. » Puis « Danse comme la petite souris ! » (voix rapide et aiguë). L'enfant invente ses gestes. (Pas encore vu : voir le repère.)",
+        "Rappelez le petit théâtre du 26 octobre : le loup avait mal aux dents. Aujourd'hui il revient : l'enfant fait le loup avec une grosse voix grave ; vous faites Mina, la docteure, avec une petite voix aiguë.",
+        "Jouez avec la voix : le loup chuchote parce qu'il a honte d'avoir peur du docteur ; le vent souffle « ouuuu » longtemps derrière la fenêtre, en montant puis en descendant.",
+        "Changez de rôle : l'enfant fait la docteure et invente une voix ; vous faites le loup.",
+        "Ensuite, pause mouvement (3 min) : « Boule ! » l'enfant roule sur le tapis ; « Cube ! » il reste droit et immobile ; « Cône ! » il joint les mains en pointe au-dessus de la tête."
+      ],
+      "expectedChildAction": "L'enfant bouge librement comme le loup et la souris, joue le loup avec une voix grave, la docteure avec une autre voix, chuchote et fait durer le son du vent.",
+      "dialogue": [
+        {
+          "parentFr": "(Mina, voix aiguë) Bonjour, monsieur le loup ! Qu'est-ce qui ne va pas ?",
+          "expectedChild": "(voix grave) « J'ai mal aux dents ! »",
+          "recastFr": "Quelle grosse voix grave ! Maintenant, le loup chuchote : il a un peu peur du docteur."
+        },
+        {
+          "parentFr": "Fais-moi le vent derrière la fenêtre : il monte… et il descend.",
+          "expectedChild": "« Ouuuuuu ! »",
+          "recastFr": "Ton vent a duré longtemps, et il est monté tout en haut, puis descendu tout doucement."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-GSB-PHY-EXP-01" },
+        { "tagKind": "focus", "competencyId": "TK-GS-LNG-PHE-01" },
+        { "tagKind": "review", "competencyId": "TK-GS-ART-PRA-02" }
+      ]
+    },
+    {
+      "index": 2,
+      "kind": "block",
+      "title": "Le sac mystère",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Sortez les solides un par un. Pour chacun : « Est-ce qu'il roule ? Essaie ! » L'enfant le pose et le pousse sur la table. « Est-ce qu'il a des faces plates ? Une pointe ? »",
+        "Nommez en montrant : « C'est un cube : toutes ses faces sont des carrés pareils. » « C'est un cylindre : il roule d'un côté, il tient debout de l'autre. » Pavé, boule, cône de la même façon.",
+        "Remettez-les dans le sac. Décrivez sans nommer : « Je cherche un objet qui roule partout et qui n'a pas de face plate. » L'enfant cherche au toucher, sans regarder.",
+        "Inversez : l'enfant touche un objet dans le sac et le décrit ; vous devinez. Accueillez un mot anglais, puis redites en français.",
+        "Ensuite, eau et pause (3 min)."
+      ],
+      "expectedChildAction": "L'enfant teste si chaque objet roule, cherche des faces plates et une pointe, retrouve au toucher l'objet décrit et décrit lui-même un objet caché.",
+      "dialogue": [
+        {
+          "parentFr": "Je cherche un objet qui roule d'un côté et qui tient debout de l'autre.",
+          "expectedChild": "Il sort le rouleau : « Ça ! »",
+          "recastFr": "Le cylindre ! Il roule couché, et debout il ne roule pas : il a deux faces plates et rondes."
+        },
+        {
+          "parentFr": "Décris-moi l'objet que tu touches, sans dire son nom.",
+          "expectedChild": "« Il a des coins… il est carré partout. »",
+          "recastFr": "Il a des coins et des faces plates, toutes pareilles : c'est le cube ? Montre-moi !"
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-GS-MTH-FRM-01" }]
+    },
+    {
+      "index": 3,
+      "kind": "block",
+      "title": "Les tours de boîtes",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Montrez une carte-chiffre : « Sept. Construis une tour de sept boîtes. » L'enfant empile et compte. Posez la carte à côté de la tour.",
+        "Inversez : vous faites une tour de neuf. L'enfant la compte et cherche la carte « 9 » parmi les cartes étalées.",
+        "Dites un nombre sans carte : « Six ! » L'enfant montre six doigts, puis trouve la carte « 6 ».",
+        "Pour finir, une tour de onze ou douze si l'enfant le veut : « Après dix, on dit onze, douze. » Montrez les cartes 11 et 12.",
+        "Juste après, rituel de fin (4 min) : l'enfant fait visiter ses tours à quelqu'un de la maison et dit un nouveau mot du jour (cube, boule ou cylindre). « C'est la fin du thème du corps et des vêtements. Demain, on parlera des émotions des personnages ! »"
+      ],
+      "expectedChildAction": "L'enfant construit une tour du nombre écrit sur la carte, trouve la carte qui correspond à une tour comptée, et montre une quantité avec ses doigts pour un nombre dit.",
+      "dialogue": [
+        {
+          "parentFr": "Voici une tour. Trouve la carte qui va avec.",
+          "expectedChild": "Il compte « un… neuf » et prend la carte 6 à l'envers.",
+          "recastFr": "Tu as compté neuf. Regarde : celle-ci, c'est le six. Le neuf a la boucle en haut. Voilà : neuf boîtes, la carte neuf."
+        },
+        {
+          "parentFr": "Après dix, qu'est-ce qu'on dit ?",
+          "expectedChild": "« Onze ! » ou « eleven ».",
+          "recastFr": "Onze ! Dix et encore une boîte : onze."
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-GS-MTH-QTY-10" }]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: cube = cube, pavé = cuboid (box shape), boule = sphere/ball, cylindre = cylinder, cône = cone; ça roule = it rolls, une face plate = a flat face, une pointe = a point. Voix grave / aiguë = low / high voice; chuchoter = to whisper. The 6/9 confusion is common: point to the loop."
+  },
+  "practice": "Pendant la semaine, cherchez des solides dans la maison (« Ce verre de plastique, il roule ? »). Écrivez un chiffre sur un papier : l'enfant apporte autant de cuillères. Racontez une histoire en changeant de voix.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-GS-ART-PRA-02",
+      "minutes": 3,
+      "how": "Dans « Les voix du loup chez le docteur » : l'enfant joue le loup (archétype) puis la docteure, avec une voix et une attitude pour chaque rôle."
+    },
+    {
+      "competencyId": "TK-GSB-PHY-EXP-01",
+      "minutes": 2,
+      "how": "Repère de départ du même bloc : l'enfant danse librement comme le loup lent puis comme la souris rapide, sur votre voix."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-GS-MTH-FRM-01",
+      "watchFor": "L'enfant dit-il si un objet roule et pourquoi ? Parle-t-il de faces plates ou de pointe ? Retrouve-t-il au toucher l'objet décrit ? Notez les noms qu'il emploie seul.",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-GS-MTH-QTY-10",
+      "watchFor": "L'enfant associe-t-il la tour comptée, le nom du nombre et le chiffre écrit jusqu'à dix ? Notez les chiffres confondus (6/9) et la langue du comptage.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Trois solides (cube, boule, cylindre) ; tours jusqu'à six ; cartes-chiffres de 1 à 6 ; on garde seulement la voix grave et la voix aiguë.",
+    "harder": "Ajouter le pavé et le cône dans le sac ; l'enfant trie les objets « qui roulent / qui ne roulent pas » ; tours jusqu'à douze ; il invente une voix pour un troisième personnage."
+  },
+  "printerFreeVariant": "Aucune impression : les solides sont des objets de la maison, les cartes-chiffres sont écrites à la main, le loup peut être un doudou ou un dessin.",
+  "safety": [
+    "Voix à volume modéré ; on ne crie pas près des oreilles (SR-SOUND).",
+    "Pas de boîte de conserve ni d'objet à bord coupant dans le sac (SR-TOOLS).",
+    "Petites boîtes rangées et recomptées après la séance, hors de portée d'un enfant plus jeune (SR-SMALL).",
+    "Pendant la pause mouvement, tapis ou sol dégagé, loin des coins de meubles (SR-MOVE)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, voix qui crie, tours renversées exprès. Gardez le sac mystère avec trois objets, puis une seule tour, et terminez. On laisse tomber d'abord le changement de rôle, puis les nombres au-delà de dix. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Les noms exacts des solides viennent avec le temps : décrire avec ses mots compte déjà. Les pyramides ne sont pas proposées faute d'objet courant à la maison ; elles viendront plus tard (SR-IND)."
+}

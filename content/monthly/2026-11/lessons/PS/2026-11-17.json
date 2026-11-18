@@ -1,0 +1,198 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-PS-2026-11-17",
+  "academicYear": "2026-2027",
+  "level": "PS",
+  "date": "2026-11-17",
+  "contentOrigin": "canonical",
+  "title": "Oui, non, stop, d'accord : Nounours demande d'abord",
+  "goals": [
+    {
+      "fr": "Dire « oui », « non », « stop » ou « d'accord » avec un geste, dans un jeu de peluches où l'on demande avant un câlin.",
+      "enParentNote": "New today (EVAR): saying yes or no, and accepting a no. Practised with the toys; you model asking before contact."
+    },
+    {
+      "fr": "Trottiner en zigzag autour de trois feuilles collées au sol et s'arrêter au signal « stop ».",
+      "enParentNote": "Deepening running: a slow trot in a zigzag, then stopping. Flat markers only; own pace; walk or stop at the first sign of fatigue."
+    }
+  ],
+  "childSentence": "Stop ! Non merci. Oui, d'accord ! Je cours autour des feuilles… stop !",
+  "competencyLinks": {
+    "focus": ["TK-PS-EVR-REL-01", "TK-PS-PHY-DEP-02"],
+    "review": ["TK-PS-LNG-SUP-01", "TK-PS-PHY-DEP-01"],
+    "observe": ["TK-PS-TSP-TRP-02"],
+    "readinessChecks": []
+  },
+  "entryCheck": "Point de départ : l'enfant a dit avec Nounours ce qu'il aime et n'aime pas (12 novembre), s'arrête déjà au « stop » du crayon qui danse (5 novembre) et connaît le tableau du soir. S'il ne dit pas encore « non », il peut faire le geste : c'est parfait.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-PS-EVR-REL-01",
+      "indicators": [
+        "Fait le geste « stop » ou dit « non » dans le jeu des peluches.",
+        "Répond « oui » ou « non » quand Nounours demande avant un câlin, dans le jeu."
+      ]
+    },
+    {
+      "competencyId": "TK-PS-PHY-DEP-02",
+      "indicators": [
+        "Trottine ou court doucement et s'arrête au signal « stop ».",
+        "Fait le zigzag autour des trois feuilles collées au sol, sans marcher dessus."
+      ]
+    }
+  ],
+  "materials": [
+    { "item": "Nounours et Lili la tortue", "qty": "2", "safety": "Peluches sans petite pièce (SR-SMALL)." },
+    { "item": "Trois grandes feuilles de papier (ou trois croix de ruban adhésif) collées à plat au sol (le slalom)", "qty": "3", "safety": "Bien collées, bords à plat ; rien en relief sur le chemin ; pas de coussin (SR-MOVE)." },
+    { "item": "Trois chaussettes roulées et un panier", "qty": "3 + 1", "safety": "Objets souples ; on vise le panier (SR-MOVE)." },
+    { "item": "Le tableau du soir (5 novembre) et deux cartes : un soleil et un bol (le matin), une lune et un lit (le soir)", "qty": "1 + 2", "safety": "Dessins seulement (SR-PRIV)." }
+  ],
+  "preparation": {
+    "minutes": 6,
+    "steps": [
+      "Lisez le guide une fois, en entier, avec l'histoire à voix haute. Choisissez le geste de chaque mot : pouce levé (oui), tête qui fait non (non), main levée (stop), hochement de tête (d'accord).",
+      "Déroulé, à adapter : rituel d'ouverture 2 min → « Nounours demande d'abord » 4 min → jeu libre 10 min → pause mouvement 5 min → « Le matin, le soir » 3 min → « Le slalom et le stop » 12 min → boisson et repos 5 min → histoire 3 min → rituel de fin 1 min.",
+      "Collez à plat au sol trois grandes feuilles en ligne, à deux grands pas d'écart, dans un espace dégagé sans meuble ni jouet sur le chemin (ou dehors, dans un endroit sûr). Dessinez les deux cartes.",
+      "Mettez le téléphone hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour et comptine du mois", "kind": "ritual", "minutes": 2, "adultGuided": true },
+    { "name": "Jeu libre, au choix de l'enfant (après les peluches)", "kind": "free_play", "minutes": 10, "adultGuided": false },
+    { "name": "Pause mouvement : marcher comme une souris, comme un éléphant", "kind": "movement", "minutes": 5, "adultGuided": false },
+    { "name": "Pause boisson et repos (avant l'histoire)", "kind": "rest", "minutes": 5, "adultGuided": false },
+    { "name": "Rituel de fin : c'est fini", "kind": "ritual", "minutes": 1, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "micro_block",
+      "title": "Nounours demande d'abord",
+      "minutes": 4,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (2 min) : « Bonjour ! On commence. » Chantez la comptine du mois avec les gestes.",
+        "Montrez les quatre gestes et dites les mots : « Oui (pouce levé). Non (tête). Stop (main levée). D'accord (hochement). » L'enfant les refait avec vous.",
+        "Jeu des peluches : Nounours demande à Lili : « Est-ce que je peux te faire un câlin ? » Lili dit : « Non merci ! » Nounours : « D'accord. » Puis : « Je peux m'asseoir à côté de toi ? » Lili : « Oui ! » Nounours s'assoit.",
+        "L'enfant fait parler Lili ou Nounours : il choisit « oui » ou « non ». Dans le jeu, la réponse de Lili est toujours respectée. Ensuite, jeu libre (10 min) puis pause mouvement (5 min)."
+      ],
+      "expectedChildAction": "L'enfant refait les gestes oui, non, stop, d'accord, fait répondre Lili ou Nounours, et voit que la réponse est toujours respectée dans le jeu.",
+      "dialogue": [
+        { "parentFr": "(Nounours) Lili, je peux te faire un câlin ?", "expectedChild": "Il fait dire « non » à Lili, ou fait le geste stop.", "recastFr": "(Nounours) D'accord, Lili. Pas de câlin. Je reste à côté." },
+        { "parentFr": "Et si Lili dit oui ?", "expectedChild": "« Oui ! » et il serre les peluches.", "recastFr": "Lili a dit oui : alors Nounours fait un câlin. On demande d'abord." }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-EVR-REL-01" }]
+    },
+    {
+      "index": 2,
+      "kind": "micro_block",
+      "title": "Le matin, le soir",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement, montrez les deux cartes : « Le matin, le soleil se lève, on prend le petit-déjeuner. Le soir, il fait nuit, on va au lit. »",
+        "« Et la soupe de Nounours, c'est le matin ou le soir ? » « Et se brosser les dents avant le dodo ? » Il pose une main sur la bonne carte.",
+        "Regardez le tableau du soir : « Teka, c'est le soir. C'est écrit ici : JEU, HISTOIRE, DODO. Qu'est-ce qu'on fait après ? » Il montre."
+      ],
+      "expectedChildAction": "L'enfant montre si une habitude se passe le matin ou le soir et montre sur le tableau du soir ce qui vient après.",
+      "dialogue": [
+        { "parentFr": "Le petit-déjeuner, c'est le matin ou le soir ?", "expectedChild": "Il montre le soleil, ou dit « morning ».", "recastFr": "Le matin ! On mange le petit-déjeuner le matin." },
+        { "parentFr": "Sur le tableau, qu'est-ce qu'on fait après ?", "expectedChild": "Il montre la case JEU.", "recastFr": "Après, on joue. C'est écrit ici : JEU." }
+      ],
+      "competencies": [
+        { "tagKind": "observe", "competencyId": "TK-PS-TSP-TRP-02" },
+        { "tagKind": "review", "competencyId": "TK-PS-LNG-SUP-01" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "play",
+      "title": "Le slalom et le stop",
+      "minutes": 12,
+      "optional": false,
+      "adultGuided": false,
+      "steps": [
+        "Juste après les cartes, montrez le slalom : « On fait le tour des feuilles, sans marcher dessus ! » Faites-le une fois en marchant, puis en trottinant doucement. L'enfant va à son rythme, en marchant ou en trottinant.",
+        "Jeu du stop : vous chantez, il trottine ; « Stop ! » il s'arrête comme une statue. Puis c'est lui qui dit « Stop ! » avec la main levée, et c'est vous qui vous arrêtez.",
+        "À la fin du slalom, il lance les trois chaussettes dans le panier, par en dessous. Puis il invente son jeu : marcher, trottiner, avancer lourdement comme un éléphant… C'est lui qui décide.",
+        "Ensuite, rangez et passez à la pause boisson et repos (5 min)."
+      ],
+      "expectedChildAction": "L'enfant trottine en zigzag autour des feuilles collées au sol, s'arrête au « stop », dit lui-même « stop » avec le geste pour arrêter l'adulte, et lance les chaussettes dans le panier.",
+      "dialogue": [
+        { "parentFr": "Stop ! Tu t'arrêtes ?", "expectedChild": "Il s'arrête net et rit.", "recastFr": "Stop ! Tu es une statue. Et on repart !" },
+        { "parentFr": "À toi de dire stop !", "expectedChild": "« Stop ! » avec la main levée.", "recastFr": "Tu as dit stop : je m'arrête. D'accord !" }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-PHY-DEP-02" },
+        { "tagKind": "review", "competencyId": "TK-PS-PHY-DEP-01" },
+        { "tagKind": "focus", "competencyId": "TK-PS-EVR-REL-01" }
+      ]
+    },
+    {
+      "index": 4,
+      "kind": "story",
+      "title": "Histoire : Lili dit « stop »",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause boisson et repos, asseyez-vous avec l'enfant, Nounours et Lili. Racontez lentement (histoire originale Teka).",
+        "« Nounours chatouille Lili. Lili rit… puis elle dit : “Stop !” Nounours s'arrête tout de suite : “D'accord, Lili.” Plus tard, Nounours demande : “Je peux te prendre la main ?” “Oui !” Ils marchent ensemble. »",
+        "« Avant de manger, Lili dit : “Non, je ne veux pas me laver les mains !” Nounours dit gentiment : “Je comprends. Mais on se lave les mains pour ne pas être malade. Je t'aide.” Et ils chantent en frottant. »",
+        "Rituel de fin (1 min) : « C'est fini. Bravo ! » Au revoir Nounours, au revoir Lili."
+      ],
+      "expectedChildAction": "L'enfant écoute, fait le geste « stop » avec Lili, dit « d'accord » avec Nounours, et entend que se laver les mains reste nécessaire.",
+      "dialogue": [
+        { "parentFr": "Lili dit… ?", "expectedChild": "« Stop ! » avec la main.", "recastFr": "Stop ! Et Nounours s'arrête tout de suite." },
+        { "parentFr": "Qu'est-ce que Nounours répond ?", "expectedChild": "« D'accord ! »", "recastFr": "« D'accord, Lili. » Il a écouté." }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-EVR-REL-01" }]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: oui / non / stop / d'accord = yes / no / stop / OK, est-ce que je peux… ? = may I…?, un câlin = a hug. EVAR: model asking before tickles or hugs this week. A « non » to necessary care (washing, safety) is heard kindly; you still do the care. If your child says something worrying, stay calm, never promise secrecy, seek local professional help."
+  },
+  "practice": "Pendant la semaine, demandez avant un câlin ou des chatouilles (« Je peux ? ») et respectez la réponse dans le jeu ; jouez au « stop » en marchant dehors ; montrez le tableau du soir.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-PS-LNG-SUP-01",
+      "minutes": 1,
+      "how": "Dans « Le matin, le soir » : l'enfant montre sur le tableau du soir (5 novembre) ce qu'on fait après, pendant que l'adulte dit « C'est écrit ici »."
+    },
+    {
+      "competencyId": "TK-PS-PHY-DEP-01",
+      "minutes": 1,
+      "how": "À la fin du slalom : l'enfant lance trois chaussettes roulées dans le panier, par en dessous (3 novembre)."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-PS-TSP-TRP-02",
+      "watchFor": "Dans « Le matin, le soir » : montre-t-il si le petit-déjeuner, la soupe ou le brossage des dents se passent le matin ou le soir ? Notez à part s'il a compris les mots ou suivi les images.",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-PS-PHY-DEP-02",
+      "watchFor": "Dans « Le slalom et le stop » : trottine-t-il et s'arrête-t-il au signal ? Contourne-t-il les trois feuilles ? La vitesse et la distance ne sont pas mesurées.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Deux gestes seulement (oui, stop) ; une seule feuille à contourner, en marchant ; l'adulte fait parler les deux peluches et l'enfant fait le geste.",
+    "harder": "L'enfant fait parler Nounours et pose lui-même la question « Je peux… ? » ; slalom aller-retour ; il trie trois cartes matin / soir."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : les peluches, trois feuilles et du ruban adhésif, des chaussettes, un panier, le tableau du soir et deux cartes dessinées à la main suffisent.",
+  "safety": [
+    "Marche ou petit trot sur un sol dégagé, repères plats collés au sol, pas de coussin ni d'objet sur le chemin, sans coin pointu ni tapis qui glisse ; dehors, seulement dans un endroit sûr et visible ; arrêt dès la fatigue (SR-MOVE, SR-OUT, SR-FAT).",
+    "EVAR : on parle par les peluches ; on ne demande jamais à l'enfant de raconter des choses sur son corps ou sa famille (SR-EVAR).",
+    "Un « non » de l'enfant à un soin nécessaire (laver les mains, sécurité) est écouté gentiment, et l'adulte fait quand même le soin (SR-EVAR).",
+    "On ne promet jamais de garder un secret si la sécurité est en jeu ; si l'enfant dit quelque chose d'inquiétant, demandez l'aide d'un professionnel local (SR-EVAR).",
+    "Le français d'abord ; gestes et mots anglais accueillis (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, yeux frottés, essoufflement, refus répétés, agitation, pleurs. Marchez au lieu de courir, gardez le jeu des peluches court, puis le rituel de fin. On laisse tomber d'abord les chaussettes, puis le slalom ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Les mots du consentement sont pratiqués en jeu ; le « non » d'un enfant de trois ans à un soin nécessaire est accueilli avec gentillesse, et l'adulte assure quand même le soin. Vitesse, distance et endurance ne sont pas mesurées."
+}

@@ -1,0 +1,199 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-PS-2026-11-16",
+  "academicYear": "2026-2027",
+  "level": "PS",
+  "date": "2026-11-16",
+  "contentOrigin": "canonical",
+  "title": "Je dessine Nounours qui mange sa soupe",
+  "goals": [
+    {
+      "fr": "Dire ce qu'on va dessiner (Nounours, la soupe), puis dessiner avec cette idée.",
+      "enParentNote": "New today: drawing with an intention. Ask before (« Tu vas dessiner quoi ? ») and write your child's own words under the drawing."
+    },
+    {
+      "fr": "Comprendre une petite histoire de repas et jouer la suite avec les objets (se laver les mains, s'asseoir, manger, s'essuyer la bouche).",
+      "enParentNote": "Pause before each step so your child can anticipate what comes next."
+    }
+  ],
+  "childSentence": "Je vais dessiner Nounours ! Voilà sa tête et son bol de soupe.",
+  "competencyLinks": {
+    "focus": ["TK-PS-ART-DES-02", "TK-PS-LNG-CMP-02"],
+    "review": ["TK-PS-MTH-GRD-01", "TK-PS-LNG-SYN-01"],
+    "observe": ["TK-PS-ART-IMG-01"],
+    "readinessChecks": []
+  },
+  "entryCheck": "Point de départ : l'enfant dessine déjà avec de grands gestes (5 novembre) et a retrouvé Lili sur trois cartes (10 novembre). Il a comparé des longueurs le 4 novembre. Si son dessin ne ressemble à rien, c'est normal : c'est l'intention qui compte.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-PS-ART-DES-02",
+      "indicators": [
+        "Dit ce que représente son dessin (avant ou après).",
+        "Dessine un élément reconnaissable de ce qu'il a annoncé (un rond pour la tête, un bol)."
+      ]
+    },
+    {
+      "competencyId": "TK-PS-LNG-CMP-02",
+      "indicators": [
+        "Joue avec les objets l'étape principale de l'histoire (manger la soupe).",
+        "Devine l'étape suivante quand l'adulte fait une pause."
+      ]
+    }
+  ],
+  "materials": [
+    { "item": "Les trois cartes de Lili du 10 novembre et Lili la tortue", "qty": "3 + 1", "safety": "Dessins seulement (SR-PRIV)." },
+    { "item": "Un livre d'images de la maison (facultatif)", "qty": "1", "safety": "Rien à signaler." },
+    { "item": "Trois cuillères de longueurs différentes, dont deux pareilles", "qty": "3", "safety": "Bouts arrondis (SR-TOOLS)." },
+    { "item": "Une feuille blanche, des feutres lavables et des craies grasses", "qty": "1 + 4", "safety": "Lavables ; capuchons gardés par l'adulte (SR-ART, SR-SMALL)." },
+    { "item": "Un bol, une cuillère, une serviette, une bassine vide (le lavabo pour de faux)", "qty": "1 de chaque", "safety": "Bol en plastique ; bassine vide (SR-WATER)." },
+    { "item": "Nounours", "qty": "1", "safety": "Peluche sans petite pièce (SR-SMALL)." }
+  ],
+  "preparation": {
+    "minutes": 5,
+    "steps": [
+      "Lisez le guide une fois, avec l'histoire à voix haute.",
+      "Déroulé, à adapter : rituel d'ouverture 2 min → « Je vois, je vois… » 4 min → jeu libre 10 min → pause mouvement 5 min → « La cuillère de Nounours » 3 min → « Je dessine Nounours » 12 min → boisson et repos 5 min → histoire 3 min → rituel de fin 1 min.",
+      "Sortez les cartes de Lili, les cuillères, la feuille et les feutres. Préparez le bol, la cuillère, la serviette et la bassine vide.",
+      "Mettez le téléphone hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour et comptine du mois", "kind": "ritual", "minutes": 2, "adultGuided": true },
+    { "name": "Jeu libre, au choix de l'enfant (après les cartes)", "kind": "free_play", "minutes": 10, "adultGuided": false },
+    { "name": "Pause mouvement : touiller la grande marmite avec tout le corps", "kind": "movement", "minutes": 5, "adultGuided": false },
+    { "name": "Pause boisson et repos (avant l'histoire)", "kind": "rest", "minutes": 5, "adultGuided": false },
+    { "name": "Rituel de fin : c'est fini", "kind": "ritual", "minutes": 1, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "micro_block",
+      "title": "Je vois, je vois…",
+      "minutes": 4,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (2 min) : « Bonjour ! On commence. » Chantez la comptine du mois avec les gestes.",
+        "Posez les trois cartes de Lili et la vraie Lili : « C'est toujours Lili ? Sur le dessin et en vrai ? » L'enfant montre Lili partout.",
+        "Jeu « Je vois, je vois… » : « Je vois, je vois… une casserole ! » Il la trouve sur la carte. « Je vois… quelque chose de vert ! » Il cherche. Puis c'est lui qui dit « Je vois… ».",
+        "Si vous avez un livre d'images, faites pareil sur une page : un personnage, une couleur. Ensuite, jeu libre (10 min) puis pause mouvement (5 min)."
+      ],
+      "expectedChildAction": "L'enfant reconnaît Lili en vrai et sur les dessins, retrouve un objet ou une couleur sur une carte, et propose lui-même un « Je vois… ».",
+      "dialogue": [
+        { "parentFr": "Je vois, je vois… un panier de fruits !", "expectedChild": "Il montre la carte du marché.", "recastFr": "Oui ! Lili a un panier de fruits. Tu as bien regardé." },
+        { "parentFr": "À toi : qu'est-ce que tu vois ?", "expectedChild": "« Lune ! » ou il montre.", "recastFr": "Tu vois la lune, au-dessus du lit de Lili." }
+      ],
+      "competencies": [{ "tagKind": "observe", "competencyId": "TK-PS-ART-IMG-01" }]
+    },
+    {
+      "index": 2,
+      "kind": "micro_block",
+      "title": "La cuillère de Nounours",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement, donnez une cuillère à l'enfant : « Nounours a perdu sa cuillère. Elle était de la même longueur que celle-ci. Il la cherche ! »",
+        "Il pose les cuillères côte à côte, les bouts au même endroit (contre le bord de la table), et trouve la pareille. « Elle a la même longueur ! »",
+        "Parlez avec « il » et « elle » : « Nounours est content : il a sa cuillère. Et Lili ? Elle veut la petite ! »"
+      ],
+      "expectedChildAction": "L'enfant aligne les cuillères au même bord et trouve celle de la même longueur, et montre Nounours pour « il » et Lili pour « elle ».",
+      "dialogue": [
+        { "parentFr": "Elle a la même longueur ?", "expectedChild": "Il aligne et dit « oui » ou « non ».", "recastFr": "Oui, la même longueur ! On a posé les bouts au même endroit." },
+        { "parentFr": "Elle veut la petite cuillère. Qui ?", "expectedChild": "Il montre Lili.", "recastFr": "Lili ! Elle veut la petite cuillère." }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-PS-MTH-GRD-01" },
+        { "tagKind": "review", "competencyId": "TK-PS-LNG-SYN-01" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "play",
+      "title": "Je dessine Nounours",
+      "minutes": 12,
+      "optional": false,
+      "adultGuided": false,
+      "steps": [
+        "Juste après les cuillères, asseyez Nounours devant l'enfant avec le bol. « Tu vas dessiner quoi ? » Laissez-le choisir : Nounours, la soupe, Lili, autre chose.",
+        "Il dessine librement. Ne dessinez pas à sa place et ne corrigez pas. Vous pouvez dire ce que vous voyez : « Un grand rond ! »",
+        "Quand il a fini : « Qu'est-ce que tu as dessiné ? » Écrivez ses mots, exactement, sous le dessin, en lettres capitales : « C'EST NOUNOURS QUI MANGE. » Lisez-les-lui en montrant les mots.",
+        "Ensuite, rangez et passez à la pause boisson et repos (5 min)."
+      ],
+      "expectedChildAction": "L'enfant annonce ce qu'il va dessiner, dessine avec cette idée, puis dit ce qu'il a dessiné pendant que l'adulte écrit ses mots.",
+      "dialogue": [
+        { "parentFr": "Tu vas dessiner quoi ?", "expectedChild": "« Nounours ! »", "recastFr": "Tu vas dessiner Nounours. Vas-y, je regarde !" },
+        { "parentFr": "Qu'est-ce que tu as dessiné ?", "expectedChild": "« La soupe ! » en montrant un rond.", "recastFr": "Le bol de soupe de Nounours ! J'écris : « C'est la soupe. »" }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-ART-DES-02" }]
+    },
+    {
+      "index": 4,
+      "kind": "story",
+      "title": "Histoire : le repas de Lili",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause boisson et repos, asseyez-vous avec l'enfant, Lili, le bol, la cuillère, la serviette et la bassine vide. Racontez lentement (histoire originale Teka), avec des pauses.",
+        "« C'est l'heure du repas. D'abord, Lili se lave les mains : frotte, frotte. Après, elle s'assoit. Après, elle mange sa soupe : miam. Après… (pause) elle s'essuie la bouche avec la serviette. Elle a bien mangé ! »",
+        "Racontez une deuxième fois : l'enfant joue chaque étape avec Lili et les objets, et devine l'étape suivante à chaque pause.",
+        "Rituel de fin (1 min) : « C'est fini. Bravo ! » Montrez encore son dessin. Au revoir Nounours, au revoir Lili."
+      ],
+      "expectedChildAction": "L'enfant joue le repas de Lili avec les objets et devine l'étape suivante quand l'adulte fait une pause.",
+      "dialogue": [
+        { "parentFr": "Elle mange sa soupe. Et après… ?", "expectedChild": "Il prend la serviette.", "recastFr": "Elle s'essuie la bouche ! Avec la serviette." },
+        { "parentFr": "Qui se lave les mains ?", "expectedChild": "Il frotte les pattes de Lili.", "recastFr": "Lili ! Elle se lave les mains avant de manger." }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-LNG-CMP-02" },
+        { "tagKind": "review", "competencyId": "TK-PS-LNG-SYN-01" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: tu vas dessiner quoi ? = what are you going to draw?, qu'est-ce que tu as dessiné ? = what did you draw?, je vois = I see, la même longueur = the same length, s'essuyer la bouche = to wipe one's mouth. Write your child's exact words under the drawing; drawings of family members stay at home."
+  },
+  "practice": "Pendant la semaine, demandez avant de dessiner « Tu vas dessiner quoi ? » et écrivez ses mots sous le dessin ; à table, rejouez le repas de Lili (d'abord… après…).",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-PS-MTH-GRD-01",
+      "minutes": 2,
+      "how": "Dans « La cuillère de Nounours » : l'enfant aligne trois cuillères, les bouts au même endroit, et trouve celle de la même longueur (4 novembre)."
+    },
+    {
+      "competencyId": "TK-PS-LNG-SYN-01",
+      "minutes": 1,
+      "how": "Dans « La cuillère de Nounours » et l'histoire : l'adulte parle avec « il » (Nounours) et « elle » (Lili) ; l'enfant montre qui fait l'action."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-PS-ART-IMG-01",
+      "watchFor": "Dans « Je vois, je vois… » : retrouve-t-il un objet ou une couleur nommée ? Reconnaît-il Lili sur des dessins différents ? Les échanges en groupe sont remplacés par la famille : observation partielle.",
+      "evidenceScope": "home_preparatory"
+    },
+    {
+      "competencyId": "TK-PS-ART-DES-02",
+      "watchFor": "Dans « Je dessine Nounours » : dit-il ce qu'il va dessiner, ou ce qu'il a dessiné ? Y a-t-il un élément reconnaissable ? Les proportions et les détails ne sont pas évalués.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Deux cartes de Lili ; deux cuillères seulement ; l'enfant dit ce qu'il a dessiné seulement après ; l'histoire a deux étapes.",
+    "harder": "« Je vois » avec deux indices (rouge et rond) ; quatre cuillères ; l'enfant dessine deux choses annoncées (Nounours et son bol) ; il raconte lui-même le repas de Lili."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : les cartes dessinées à la main, des cuillères, une feuille, des feutres et quelques objets de cuisine suffisent.",
+  "safety": [
+    "Feutres et craies lavables, non toxiques ; capuchons gardés par l'adulte ; mains lavées après (SR-ART, SR-SMALL).",
+    "Cuillères à bouts arrondis ; pas de couteau (SR-TOOLS).",
+    "Bassine vide pour l'histoire ; bol en plastique (SR-WATER).",
+    "Les dessins restent à la maison ; aucune photo n'est mise dans Teka (SR-PRIV).",
+    "Le français d'abord ; gestes et mots anglais accueillis (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, yeux frottés, refus répétés, agitation, pleurs. Gardez « Je vois » avec deux cartes et le dessin, puis le rituel de fin. On laisse tomber d'abord les cuillères, puis l'écriture sous le dessin ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Les proportions et les détails du dessin ne sont pas évalués. À l'école, on regarde les images en petit groupe ; ici, l'échange se fait avec l'adulte : c'est une adaptation partielle (SR-COLL)."
+}

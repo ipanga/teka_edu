@@ -1,0 +1,198 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-PS-2026-11-09",
+  "academicYear": "2026-2027",
+  "level": "PS",
+  "date": "2026-11-09",
+  "contentOrigin": "canonical",
+  "title": "Les fruits d'un côté, les cuillères de l'autre",
+  "goals": [
+    {
+      "fr": "Ranger de vrais objets de cuisine en deux groupes (les fruits, les couverts) et trouver celui qui ne va pas avec les autres.",
+      "enParentNote": "New today: word categories. You say the group words (les fruits, les couverts); your child may only sort."
+    },
+    {
+      "fr": "Donner exactement deux, puis trois objets quand on les demande (« Donne-moi trois cuillères »).",
+      "enParentNote": "Ask for four only if three is easy. Accept fingers as an answer."
+    },
+    {
+      "fr": "Refaire à l'identique, à côté du modèle, une ligne qui alterne : un bol, une cuillère, un bol, une cuillère.",
+      "enParentNote": "Copy beside the model, element by element. Continuing the pattern alone comes later."
+    }
+  ],
+  "childSentence": "Les bananes avec les fruits ! Voilà trois cuillères. Un bol, une cuillère, un bol, une cuillère : pareil !",
+  "competencyLinks": {
+    "focus": ["TK-PS-LNG-VOC-02", "TK-PS-MTH-QTY-04", "TK-PS-MTH-MOT-02"],
+    "review": [],
+    "observe": [],
+    "readinessChecks": []
+  },
+  "entryCheck": "Point de départ : l'enfant connaît les mots de la cuisine de la comptine du mois et compte déjà jusqu'à trois en déplaçant les objets (9 septembre). S'il donne « beaucoup » au lieu de trois, on recommence avec deux : ce n'est pas un retard.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-PS-LNG-VOC-02",
+      "indicators": [
+        "Range de vrais objets en deux groupes (les fruits, les couverts) sur une demande en français.",
+        "Montre ou dit quel objet « ne va pas avec les autres » parmi trois.",
+        "Place un nouvel objet dans le bon groupe."
+      ]
+    },
+    {
+      "competencyId": "TK-PS-MTH-QTY-04",
+      "indicators": [
+        "Donne exactement deux, puis trois objets demandés à l'oral.",
+        "Fait une collection de même quantité que les doigts montrés (deux ou trois)."
+      ]
+    },
+    {
+      "competencyId": "TK-PS-MTH-MOT-02",
+      "indicators": [
+        "Refait à côté du modèle une ligne alternée de quatre à six objets.",
+        "Refait un petit motif de deux gestes (taper, frotter, taper, frotter)."
+      ]
+    }
+  ],
+  "materials": [
+    { "item": "Des fruits entiers de la maison : bananes, oranges, pommes, mangue", "qty": "5 à 6", "safety": "Entiers, on ne les mange pas pendant le jeu ; pas de raisin ni de noix (SR-FOOD, SR-SMALL)." },
+    { "item": "Des couverts en plastique ou en bois : cuillères, louche, fourchettes à bouts ronds", "qty": "6 à 8", "safety": "Pas de couteau ; bouts arrondis (SR-TOOLS)." },
+    { "item": "Deux paniers ou deux saladiers vides", "qty": "2", "safety": "Incassables." },
+    { "item": "Bols en plastique pour la ligne", "qty": "4", "safety": "Incassables." },
+    { "item": "Nounours, Lili la tortue et un panier de pique-nique (ou un sac)", "qty": "2 + 1", "safety": "Peluches sans petite pièce (SR-SMALL)." }
+  ],
+  "preparation": {
+    "minutes": 6,
+    "steps": [
+      "Lisez le guide une fois.",
+      "Déroulé, à adapter : rituel d'ouverture 2 min → « Les fruits, les couverts » 4 min → jeu libre 10 min → pause mouvement 5 min → « Donne-moi trois… » 3 min → « La table en ligne » 12 min → boisson et repos 5 min → histoire 3 min → rituel de fin 1 min.",
+      "Mélangez fruits et couverts sur un tapis. Posez les deux paniers. Préparez la ligne modèle : bol, cuillère, bol, cuillère.",
+      "Mettez le téléphone hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour et comptine du mois", "kind": "ritual", "minutes": 2, "adultGuided": true },
+    { "name": "Jeu libre, au choix de l'enfant (après le tri)", "kind": "free_play", "minutes": 10, "adultGuided": false },
+    { "name": "Pause mouvement : taper, frotter, taper, frotter en dansant", "kind": "movement", "minutes": 5, "adultGuided": false },
+    { "name": "Pause boisson et repos (avant l'histoire)", "kind": "rest", "minutes": 5, "adultGuided": false },
+    { "name": "Rituel de fin : c'est fini", "kind": "ritual", "minutes": 1, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "micro_block",
+      "title": "Les fruits, les couverts",
+      "minutes": 4,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (2 min) : « Bonjour ! On commence. » Chantez la comptine du mois avec les gestes : « Une cuillère, une assiette, / un bol de soupe, une fourchette ! / On met la table, un, deux, trois, / Nounours mange avec moi ! »",
+        "Montrez le tapis : « Oh, tout est mélangé ! Les fruits dans ce panier, les couverts dans l'autre. » Rangez le premier objet avec lui en disant : « La banane, c'est un fruit. La cuillère, c'est un couvert. »",
+        "Il continue. Quand il a fini, montrez trois objets : deux fruits et une cuillère. « Lequel ne va pas avec les autres ? » Puis donnez un objet nouveau (une louche) : « Il va où ? »",
+        "Ensuite, jeu libre (10 min) puis pause mouvement (5 min)."
+      ],
+      "expectedChildAction": "L'enfant range les fruits et les couverts dans deux paniers, montre l'intrus parmi trois objets et place un objet nouveau dans le bon groupe.",
+      "dialogue": [
+        { "parentFr": "L'orange, elle va avec les fruits ou avec les couverts ?", "expectedChild": "Il la met avec les fruits.", "recastFr": "Avec les fruits ! L'orange, c'est un fruit." },
+        { "parentFr": "Lequel ne va pas avec les autres ?", "expectedChild": "Il montre la cuillère.", "recastFr": "La cuillère ! Elle ne va pas avec les fruits : c'est un couvert." }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-LNG-VOC-02" }]
+    },
+    {
+      "index": 2,
+      "kind": "micro_block",
+      "title": "Donne-moi trois…",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement, Nounours est au marché avec un panier vide : « Donne-moi deux bananes, s'il te plaît. » L'enfant les donne. On compte ensemble en les sortant : « une, deux ».",
+        "Puis : « Donne-moi trois cuillères. » On vérifie en comptant. S'il en donne plus ou moins, comptez avec lui et ajustez : « Trois, c'est une, deux, trois. »",
+        "Montrez deux, puis trois doigts sans rien dire : il donne autant d'objets que de doigts. Demandez quatre seulement si trois est facile."
+      ],
+      "expectedChildAction": "L'enfant donne deux, puis trois objets demandés, et autant d'objets que de doigts montrés.",
+      "dialogue": [
+        { "parentFr": "Donne-moi trois cuillères, s'il te plaît.", "expectedChild": "Il en donne trois, ou une poignée.", "recastFr": "On compte : une, deux, trois. Trois cuillères ! (Ou : Il y en a quatre ; on en remet une.)" },
+        { "parentFr": "(Vous montrez deux doigts.)", "expectedChild": "Il donne deux fruits.", "recastFr": "Deux ! Autant que mes doigts." }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-MTH-QTY-04" }]
+    },
+    {
+      "index": 3,
+      "kind": "play",
+      "title": "La table en ligne",
+      "minutes": 12,
+      "optional": false,
+      "adultGuided": false,
+      "steps": [
+        "Juste après le marché, montrez la ligne modèle : bol, cuillère, bol, cuillère. « C'est la table de Nounours. Tu fais la même juste à côté ? » Il pose ses objets un par un sous chaque objet du modèle.",
+        "Quand il a fini, regardez ensemble : « Pareil ? » S'il a fait autrement, laissez-le : on peut refaire ensemble une fois, objet par objet.",
+        "Puis jeu libre avec les fruits, les couverts, les bols, Nounours et Lili : faire manger Nounours, faire le marché… C'est lui qui décide. Restez à côté et commentez en français, sans consigne.",
+        "Ensuite, rangez dans les deux paniers et passez à la pause boisson et repos (5 min)."
+      ],
+      "expectedChildAction": "L'enfant refait la ligne alternée à côté du modèle, objet par objet, puis joue librement à la cuisine avec Nounours et Lili.",
+      "dialogue": [
+        { "parentFr": "Un bol, une cuillère… et après ?", "expectedChild": "Il pose un bol.", "recastFr": "Un bol ! Pareil que la table de Nounours." },
+        { "parentFr": "(Pendant le jeu libre) Nounours mange quoi ?", "expectedChild": "« Banane ! »", "recastFr": "Une banane ! C'est un fruit. Miam." }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-MTH-MOT-02" },
+        { "tagKind": "focus", "competencyId": "TK-PS-LNG-VOC-02" }
+      ]
+    },
+    {
+      "index": 4,
+      "kind": "story",
+      "title": "Histoire : le pique-nique de Nounours et Lili",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause boisson et repos, asseyez-vous avec l'enfant, Nounours, Lili et le panier. Racontez lentement (histoire originale Teka), avec les vrais objets.",
+        "« Nounours et Lili préparent un pique-nique. Lili met dans le panier une banane, une orange… et une cuillère ! “Oh, Lili, la cuillère n'est pas un fruit !” Lili rit. Nounours compte les fruits : une, deux, trois. “Trois fruits, et deux cuillères. On peut partir !” »",
+        "Racontez une deuxième fois : l'enfant met lui-même les fruits et les cuillères dans le panier au bon moment et compte avec Nounours.",
+        "Rituel de fin (1 min) : « C'est fini. Bravo ! » Au revoir Nounours, au revoir Lili."
+      ],
+      "expectedChildAction": "L'enfant écoute, met les objets dans le panier, dit que la cuillère n'est pas un fruit et compte trois fruits avec Nounours.",
+      "dialogue": [
+        { "parentFr": "La cuillère, c'est un fruit ?", "expectedChild": "« Non ! » en riant.", "recastFr": "Non ! La cuillère, c'est un couvert." },
+        { "parentFr": "Combien de fruits dans le panier ?", "expectedChild": "« Trois ! » ou trois doigts.", "recastFr": "Une, deux, trois : trois fruits !" }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-LNG-VOC-02" },
+        { "tagKind": "focus", "competencyId": "TK-PS-MTH-QTY-04" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: les fruits = fruit, les couverts = cutlery, lequel ne va pas avec les autres ? = which one does not belong?, donne-moi trois… = give me three…, pareil = the same, autant que = as many as. Name the group even if your child only sorts. Fruit stays whole and is not eaten during the game."
+  },
+  "practice": "Pendant la semaine, au rangement du tiroir à couverts ou des courses, triez ensemble « les fruits / pas les fruits » ; à table, demandez « Donne-moi deux cuillères ».",
+  "embeddedRevision": [],
+  "observation": [
+    {
+      "competencyId": "TK-PS-LNG-VOC-02",
+      "watchFor": "Dans « Les fruits, les couverts » : range-t-il en deux groupes sur la demande en français ? Montre-t-il l'intrus ? Place-t-il la louche ? Les mots de catégorie sont dits par l'adulte, pas exigés.",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-PS-MTH-QTY-04",
+      "watchFor": "Dans « Donne-moi trois… » : donne-t-il exactement deux, puis trois objets ? Autant que les doigts montrés ? Notez s'il compte en français, en anglais ou sans mots.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Deux sortes d'objets très différentes seulement (bananes et cuillères) ; on demande « deux » ; la ligne modèle a quatre objets.",
+    "harder": "Un troisième panier (les bols) ; on demande quatre ; la ligne a six objets ou alterne trois sortes (bol, cuillère, banane)."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : des fruits, des couverts et des bols de la cuisine, deux paniers et un sac suffisent.",
+  "safety": [
+    "Fruits entiers, pas de raisin, noix, bonbons ni petits morceaux pour la petite section ; on ne mange pas pendant le jeu (SR-FOOD, SR-SMALL).",
+    "Pas de couteau ; couverts en plastique ou en bois à bouts arrondis (SR-TOOLS).",
+    "Bols et paniers incassables.",
+    "Le français d'abord ; l'enfant peut répondre par un geste ou en anglais, et l'adulte redit en français (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, yeux frottés, refus répétés, agitation, pleurs. Gardez deux sortes d'objets et « donne-moi deux », puis le rituel de fin. On laisse tomber d'abord la ligne alternée, puis l'objet nouveau ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Les mots de catégorie (les fruits, les couverts) sont dits par l'adulte, pas exigés. Continuer seul un motif au-delà du modèle est un objectif de moyenne section. On ne demande quatre que si trois est sûr."
+}

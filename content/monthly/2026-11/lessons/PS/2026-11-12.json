@@ -1,0 +1,205 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-PS-2026-11-12",
+  "academicYear": "2026-2027",
+  "level": "PS",
+  "date": "2026-11-12",
+  "contentOrigin": "canonical",
+  "title": "Nounours devant le miroir : j'aime, je sais sauter !",
+  "goals": [
+    {
+      "fr": "Sauter à pieds joints, sans élan, par-dessus une « rivière » posée à plat sur le sol.",
+      "enParentNote": "New today: a standing two-foot jump over a flat towel or rope. Nothing raised, no jumping from furniture."
+    },
+    {
+      "fr": "Avec Nounours et Lili, dire ce qu'on aime, ce qu'on n'aime pas et ce qu'on sait faire, et nommer les parties du corps de Nounours.",
+      "enParentNote": "EVAR session 1 of 3: through the toys only. Your child may answer about themselves or not at all; nothing is recorded."
+    }
+  ],
+  "childSentence": "Nounours aime la soupe ! Moi, je sais sauter par-dessus la rivière !",
+  "competencyLinks": {
+    "focus": ["TK-PS-PHY-DEP-03", "TK-PS-EVR-CRP-03"],
+    "review": ["TK-PS-LNG-PRN-01", "TK-PS-EVR-CRP-01"],
+    "observe": ["TK-PS-TSP-EXS-07"],
+    "readinessChecks": []
+  },
+  "entryCheck": "Point de départ : l'enfant saute déjà à pieds joints sur place (30 octobre, les sauts de grenouille) et connaît les mots du corps sur Nounours (20 octobre), avec les mots choisis par votre famille. S'il ne veut pas parler de lui, c'est très bien : on reste avec Nounours.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-PS-PHY-DEP-03",
+      "indicators": [
+        "Saute à pieds joints, les deux pieds ensemble.",
+        "Traverse la « rivière » posée à plat avec un saut sans élan."
+      ]
+    },
+    {
+      "competencyId": "TK-PS-EVR-CRP-03",
+      "indicators": [
+        "Dit ou montre une chose que Nounours aime et une qu'il n'aime pas.",
+        "Montre de la fierté pour quelque chose qu'il sait faire (« Je sais sauter ! »), s'il le veut."
+      ]
+    }
+  ],
+  "materials": [
+    { "item": "Du ruban adhésif de masquage (ou deux bandes de papier scotchées) : deux lignes au sol, la rivière", "qty": "1 rouleau", "safety": "Lignes collées bien à plat, rien qui glisse ou fait trébucher ; sol non glissant, pas de serviette ni de corde (SR-HEIGHT, SR-MOVE)." },
+    { "item": "Un petit miroir incassable (facultatif)", "qty": "1", "safety": "Miroir incassable seulement ; sinon, Nounours se « regarde » sans miroir." },
+    { "item": "Deux cartes dessinées : un bol de soupe (j'aime), une oreille et des éclairs (un bruit très fort : je n'aime pas)", "qty": "2", "safety": "Dessins seulement (SR-PRIV)." },
+    { "item": "Le cube et le tube du 2 novembre, une boîte en carton, une chaise", "qty": "1 + 1 + 1 + 1", "safety": "Objets gros (SR-SMALL) ; on ne monte pas sur la chaise (SR-HEIGHT)." },
+    { "item": "Nounours et Lili la tortue", "qty": "2", "safety": "Peluches sans petite pièce (SR-SMALL)." }
+  ],
+  "preparation": {
+    "minutes": 7,
+    "steps": [
+      "Lisez le guide une fois, en entier, avec l'histoire à voix haute. Reprenez les mots du corps que votre famille a choisis le 20 octobre.",
+      "Déroulé, à adapter : rituel d'ouverture 2 min → « Dans, sur, sous : le cube et le tube » 4 min → jeu libre 10 min → pause mouvement 5 min → « Nounours devant le miroir » 3 min → « Les rivières » 12 min → boisson et repos 5 min → histoire 3 min → rituel de fin 1 min.",
+      "Dans un coin dégagé au sol non glissant, collez deux lignes parallèles de ruban adhésif, à environ deux mains d'écart : c'est la rivière. Préparez la boîte, la chaise, le cube et le tube. Dessinez les deux cartes.",
+      "Mettez le téléphone hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour et comptine du mois", "kind": "ritual", "minutes": 2, "adultGuided": true },
+    { "name": "Jeu libre, au choix de l'enfant (après le cube et le tube)", "kind": "free_play", "minutes": 10, "adultGuided": false },
+    { "name": "Pause mouvement : la grenouille saute sur place", "kind": "movement", "minutes": 5, "adultGuided": false },
+    { "name": "Pause boisson et repos (avant l'histoire)", "kind": "rest", "minutes": 5, "adultGuided": false },
+    { "name": "Rituel de fin : c'est fini", "kind": "ritual", "minutes": 1, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "micro_block",
+      "title": "Dans, sur, sous : le cube et le tube",
+      "minutes": 4,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (2 min) : « Bonjour ! On commence. » Chantez la comptine du mois avec les gestes.",
+        "Posez le cube et le tube devant l'enfant. Dites lentement, bouche bien visible : « Mets le tube dans la boîte. » Puis : « Mets le cube sur la boîte. » Puis : « Mets le tube sous la chaise. »",
+        "Changez : « Où est le cube ? » Il montre ou dit « sur ». Ajoutez « devant » et « derrière » si c'est facile : « Mets Lili derrière la boîte. »",
+        "S'il confond cube et tube, ou sur et sous, montrez simplement en redisant, sans « non ». Ensuite, jeu libre (10 min) puis pause mouvement (5 min)."
+      ],
+      "expectedChildAction": "L'enfant prend le bon objet (le cube ou le tube) et le place dans, sur ou sous, puis devant ou derrière, selon la consigne.",
+      "dialogue": [
+        { "parentFr": "Mets le tube sous la chaise.", "expectedChild": "Il met le tube sous la chaise, ou dessus.", "recastFr": "Sous la chaise ! Le tube est sous la chaise. (Ou : Il est sur la chaise ; on le met dessous.)" },
+        { "parentFr": "Où est le cube ?", "expectedChild": "« Là ! » ou « sur ».", "recastFr": "Le cube est sur la boîte." }
+      ],
+      "competencies": [
+        { "tagKind": "observe", "competencyId": "TK-PS-TSP-EXS-07" },
+        { "tagKind": "review", "competencyId": "TK-PS-LNG-PRN-01" }
+      ]
+    },
+    {
+      "index": 2,
+      "kind": "micro_block",
+      "title": "Nounours devant le miroir",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement, asseyez Nounours devant le miroir. Nounours parle avec votre voix : « Bonjour, Nounours ! Voilà ma tête, mes bras, mon ventre, mes jambes, mes pieds. » L'enfant aide Nounours à montrer chaque partie, sur Nounours.",
+        "Montrez la carte de la soupe : « Moi, Nounours, j'aime la soupe ! » Puis la carte du bruit fort : « Je n'aime pas le bruit très fort. » « Et Lili, qu'est-ce qu'elle aime ? » L'enfant fait parler Lili, s'il veut.",
+        "Demandez : « Qu'est-ce que Lili préfère : la soupe ou le bruit très fort ? » L'enfant répond pour Lili. S'il parle de lui tout seul, écoutez simplement : « Merci de me le dire. » On ne lui pose pas la question, on ne note rien, on ne juge rien."
+      ],
+      "expectedChildAction": "L'enfant montre les parties du corps sur Nounours, fait dire à Nounours ou à Lili ce qu'ils aiment, n'aiment pas ou préfèrent ; s'il parle de lui, c'est de lui-même, sans question.",
+      "dialogue": [
+        { "parentFr": "Nounours montre ses jambes. Où sont ses pieds ?", "expectedChild": "Il montre les pieds de Nounours.", "recastFr": "Ses pieds ! De la tête aux pieds." },
+        { "parentFr": "Et Lili, qu'est-ce qu'elle aime ?", "expectedChild": "« Les bananes ! »", "recastFr": "Lili aime les bananes. Elle dit : « J'aime les bananes ! »" }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-EVR-CRP-03" },
+        { "tagKind": "review", "competencyId": "TK-PS-EVR-CRP-01" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "play",
+      "title": "Les rivières",
+      "minutes": 12,
+      "optional": false,
+      "adultGuided": false,
+      "steps": [
+        "Juste après le miroir, montrez les deux lignes au sol : « C'est une rivière ! On saute par-dessus, les pieds ensemble, sans courir. » Faites-le une fois : debout tout près, genoux pliés, hop !",
+        "L'enfant saute à son tour. Puis laissez-le jouer : faire sauter Nounours, ajouter une deuxième rivière (deux autres lignes de ruban adhésif), placer Lili devant ou derrière la rivière… C'est lui qui décide.",
+        "Dites ce qu'il fait : « Tu sautes par-dessus la rivière ! Tu sais sauter ! » Restez à portée de bras.",
+        "Ensuite, rangez et passez à la pause boisson et repos (5 min)."
+      ],
+      "expectedChildAction": "L'enfant saute à pieds joints, sans élan, par-dessus la rivière tracée au sol, puis invente son propre jeu de rivières avec Nounours et Lili.",
+      "dialogue": [
+        { "parentFr": "Tu sautes par-dessus la rivière ?", "expectedChild": "Il saute, ou marche dessus.", "recastFr": "Hop ! Par-dessus ! (Ou : Tu as marché dans l'eau ! On essaie les pieds ensemble ?)" },
+        { "parentFr": "Où est Lili ?", "expectedChild": "« Derrière ! »", "recastFr": "Lili est derrière la rivière. Elle attend Nounours." }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-PHY-DEP-03" },
+        { "tagKind": "focus", "competencyId": "TK-PS-EVR-CRP-03" },
+        { "tagKind": "observe", "competencyId": "TK-PS-TSP-EXS-07" }
+      ]
+    },
+    {
+      "index": 4,
+      "kind": "story",
+      "title": "Histoire : Lili sait faire beaucoup de choses",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause boisson et repos, asseyez-vous avec l'enfant, Nounours et Lili. Racontez lentement (histoire originale Teka).",
+        "« Nounours saute par-dessus la rivière : hop ! Lili est triste : “Moi, je ne sais pas sauter.” Nounours dit : “Mais tu sais nager ! Tu sais rentrer ta tête dans ta carapace !” Lili sourit : “C'est vrai ! Et j'aime le soleil. Ma carapace, c'est à moi. Mon corps, c'est à moi.” »",
+        "Racontez une deuxième fois : l'enfant montre la tête, les pattes et la carapace de Lili, et dit avec elle « Je sais… ».",
+        "Rituel de fin (1 min) : « C'est fini. Bravo ! » Au revoir Nounours, au revoir Lili."
+      ],
+      "expectedChildAction": "L'enfant écoute, montre les parties du corps de Lili et dit avec elle ce qu'elle sait faire.",
+      "dialogue": [
+        { "parentFr": "Lili ne sait pas sauter. Mais qu'est-ce qu'elle sait faire ?", "expectedChild": "« Nager ! » ou il mime la tête qui rentre.", "recastFr": "Elle sait nager, et rentrer sa tête ! Elle est fière." },
+        { "parentFr": "Montre la tête de Lili.", "expectedChild": "Il montre la tête de la peluche.", "recastFr": "Sa tête ! Et ses pattes, et sa carapace." }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-EVR-CRP-03" },
+        { "tagKind": "review", "competencyId": "TK-PS-EVR-CRP-01" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: j'aime / je n'aime pas = I like / I don't like, je sais sauter = I can jump, par-dessus = over, la rivière = the river, dans / sur / sous / devant / derrière = in / on / under / in front / behind. EVAR: keep it light and about the toys. If your child ever says something worrying, stay calm, do not promise secrecy, and seek local professional help."
+  },
+  "practice": "Pendant la semaine, sautez ensemble par-dessus la rivière de ruban adhésif ; au rangement, dites « dans la boîte, sur la table, sous le lit ». Si l'enfant parle de ce qu'il aime, écoutez sans rien noter.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-PS-LNG-PRN-01",
+      "minutes": 2,
+      "how": "Dans « Dans, sur, sous » : l'adulte dit lentement « le cube » et « le tube » dans chaque consigne ; l'enfant prend le bon objet (2 novembre). On ne fait rien répéter."
+    },
+    {
+      "competencyId": "TK-PS-EVR-CRP-01",
+      "minutes": 2,
+      "how": "Dans « Nounours devant le miroir » et l'histoire : l'enfant montre sur Nounours et Lili la tête, les bras, le ventre, les jambes, les pieds, avec les mots calmes choisis par la famille (20 octobre)."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-PS-TSP-EXS-07",
+      "watchFor": "Dans « Dans, sur, sous » et les rivières : place-t-il l'objet dans, sur, sous ? Devant ou derrière ? Utilise-t-il seul un mot de place ? Notez à part s'il a compris la consigne en français ou avec le geste.",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-PS-PHY-DEP-03",
+      "watchFor": "Dans « Les rivières » : saute-t-il les deux pieds ensemble ? Traverse-t-il la rivière à plat sans élan ? On n'enregistre ni goûts ni réponses personnelles de l'enfant.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Seulement « dans » et « sur » ; une rivière très étroite (une seule ligne de ruban adhésif) ; Nounours dit lui-même ce qu'il aime, l'enfant écoute.",
+    "harder": "Ajoutez « devant / derrière / à côté » ; une rivière un peu plus large (lignes un peu plus écartées, toujours collées au sol) ; l'enfant fait parler Lili seul."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : du ruban adhésif, une boîte, une chaise, un cube, un tube, deux cartes dessinées et les peluches suffisent ; le miroir est facultatif.",
+  "safety": [
+    "Rivière tracée au ruban adhésif, collée à plat sur un sol non glissant : pas de serviette, de tissu ni de corde qui glisse sous les pieds ; on ne saute jamais depuis une marche, un lit ou un meuble (SR-HEIGHT, SR-MOVE).",
+    "Miroir incassable seulement ; on ne monte pas sur la chaise (SR-HEIGHT).",
+    "EVAR : on parle par Nounours et Lili ; l'enfant n'est jamais obligé de parler de lui, de son corps ou de sa famille ; on ne promet jamais de garder un secret si la sécurité est en jeu (SR-EVAR).",
+    "Rien de ce que l'enfant dit de ses goûts n'est écrit ni enregistré dans Teka (SR-PRIV).",
+    "Si l'enfant dit quelque chose d'inquiétant, restez calme et demandez l'aide d'un professionnel local (médecin, service de protection de l'enfance) (SR-EVAR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, yeux frottés, refus répétés, agitation, pleurs, gêne. Gardez une rivière et deux consignes, puis le rituel de fin. Si le miroir ou les questions gênent l'enfant, laissez-les tomber tout de suite ; on garde l'histoire s'il la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Séance EVAR spécifique 1/3, menée par le parent : les séances de classe sont adaptées en un moment à la maison avec des peluches. Les goûts de l'enfant ne sont pas enregistrés ; il peut refuser de répondre. Obstacles à plat seulement."
+}

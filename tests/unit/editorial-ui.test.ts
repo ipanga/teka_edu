@@ -25,7 +25,7 @@ import { ActivityGuide, LessonGuide } from "@/components/learning/LessonGuide";
 import type { Identity, IdentityResolution } from "@/server/actor/actor";
 import { decideEditorialPage, decideStaffArea } from "@/server/authz/policy";
 import { editorialPageMode, resetEditorialModeForTests } from "@/server/editorial/config";
-import { decisionBody, visibilityBody } from "@/shared/contracts/editorial";
+import { decisionBody, importRevisionBody, visibilityBody } from "@/shared/contracts/editorial";
 import { decidedShape, findingRecordedShape, IMPORT_FILE_MAX_BYTES, importSizeHint, parseImportFile, withdrawnShape } from "@/shared/contracts/editorial-ui";
 import type { LessonIllustration } from "@/shared/contracts/learning";
 import { editorialOffers, type OfferInput } from "@/shared/editorial-offers";
@@ -131,6 +131,19 @@ describe("parseImportFile: strict and bounded, the server's contract", () => {
     const bad = parseImportFile(JSON.stringify({ lessons: [{ ...ps, date: "2026-09-31", lessonId: "TK-LSN-PS-2026-09-31" }], assets: [] }));
     expect(bad.ok ? null : bad.issues).toContainEqual({ path: "lessons.0.date", code: "invalid_date" });
     expect(parseImportFile(JSON.stringify({ lessons: [], assets: [] })).ok).toBe(false);
+  });
+  it("browser file vs API body: the file is the API body minus expectedLatestRevisionNo, and the form's request passes the strict route contract", () => {
+    const file = { lessons: [ps, gs], assets: [] };
+    const api = { expectedLatestRevisionNo: 0, ...file };
+    expect(JSON.stringify(api)).toBe(`{"expectedLatestRevisionNo":0,${JSON.stringify(file).slice(1)}`);
+    const r = parseImportFile(JSON.stringify(file));
+    if (!r.ok) throw new Error("browser file refused");
+    // Exactly what ImportRevisionForm sends: the page's latest revision number, then the parsed file.
+    for (const expectedLatestRevisionNo of [0, 1, 9999]) {
+      const request = { expectedLatestRevisionNo, ...r.file };
+      const strict = importRevisionBody.safeParse(request);
+      expect(strict.success && strict.data).toEqual(request);
+    }
   });
 });
 

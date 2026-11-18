@@ -1,0 +1,254 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-GS-2026-11-26",
+  "academicYear": "2026-2027",
+  "level": "GS",
+  "date": "2026-11-26",
+  "contentOrigin": "canonical",
+  "title": "Le goûter partagé : la salade de fruits de Pilou, Mina et Zaza",
+  "goals": [
+    {
+      "fr": "Comprendre et réemployer les mots de la cuisine en préparant une salade de fruits : éplucher, mélanger, verser, le saladier, la recette, la peau, le noyau.",
+      "enParentNote": "Real food today: check allergies first; the adult does all the cutting."
+    },
+    {
+      "fr": "Courir vite et franchir un petit obstacle en respectant les règles de sécurité pour soi et pour les autres."
+    },
+    {
+      "fr": "Séance EVAR spécifique 1/3 : avec les marionnettes, voir l'effet des mots et des gestes sur les autres, et comment on se fait des amis en partageant.",
+      "enParentNote": "Parent-led EVAR session. Puppets only; nothing personal is asked; see the safety notes."
+    }
+  ],
+  "childSentence": "D'abord on se lave les mains, ensuite j'épluche la banane, puis on mélange. Pilou a dit « C'est à moi ! » : Mina a eu de la peine. Après, ils ont partagé, et Zaza était contente.",
+  "competencyLinks": {
+    "focus": ["TK-GS-PHY-DEP-03", "TK-GS-PHY-EQU-03", "TK-GS-LNG-VOC-01"],
+    "review": ["TK-GS-TSP-EXS-07", "TK-GS-EVR-REL-03", "TK-GSB-MTH-QTY-10"],
+    "observe": ["TK-GS-EVR-SOC-02", "TK-GS-TSP-CHR-01"],
+    "readinessChecks": [
+      {
+        "competencyId": "TK-GSB-MTH-QTY-10",
+        "ifNotYetSeen": "Si l'enfant n'écrit pas encore les chiffres de 1 à 6, même en copiant un modèle, demain l'écriture des chiffres commence par le tracé du doigt (sur la table, dans le sable) avec modèle ; écrire les chiffres de 1 à 10 n'est pas noté comme réussi."
+      }
+    ]
+  },
+  "entryCheck": "Hier, l'enfant a sauté pieds joints par-dessus trois obstacles bas. S'il n'y arrivait pas encore, la course d'aujourd'hui garde un seul obstacle posé à plat (un torchon plié), et franchir un obstacle en courant n'est pas noté comme réussi.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-GS-PHY-DEP-03",
+      "indicators": [
+        "Court vite sur une courte distance (cinq à six grands pas) et franchit l'obstacle bas sans s'arrêter.",
+        "S'arrête à la ligne d'arrivée sans tomber ni bousculer.",
+        "Franchit l'obstacle en enjambant ou en sautant, au choix, avec un pied d'appel."
+      ]
+    },
+    {
+      "competencyId": "TK-GS-PHY-EQU-03",
+      "indicators": [
+        "Vérifie que le couloir est libre avant de partir.",
+        "Attend son tour et ne part qu'au signal.",
+        "Dit à Pilou une règle de sécurité et pourquoi (« on ne pousse pas, sinon on tombe »)."
+      ]
+    },
+    {
+      "competencyId": "TK-GS-LNG-VOC-01",
+      "indicators": [
+        "Utilise au moins cinq mots de la cuisine pendant la recette (éplucher, mélanger, le saladier, la peau, le noyau).",
+        "Explique un mot avec un geste ou un exemple (« éplucher, c'est enlever la peau »).",
+        "Réemploie des mots du mois en racontant le goûter."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Fruits lavés : bananes, une mangue ou une papaye, des mandarines ou une orange",
+      "qty": "3 + 1 + 2",
+      "safety": "Vérifier les allergies d'abord ; l'adulte coupe ; pour un enfant plus jeune, petits morceaux (SR-FOOD)."
+    },
+    {
+      "item": "Un saladier, une cuillère en bois, des bols et cuillères pour chacun",
+      "qty": "1 + 1 + 4",
+      "safety": "En plastique de préférence ; le couteau reste dans les mains de l'adulte (SR-TOOLS)."
+    },
+    {
+      "item": "Une carte-recette dessinée par l'adulte, avec une case vide pour écrire chaque nombre de fruits",
+      "qty": "1",
+      "safety": "Rien à signaler."
+    },
+    {
+      "item": "Un torchon roulé ou une serviette roulée (l'obstacle) et deux rubans au sol (départ, arrivée)",
+      "qty": "1 + 2",
+      "safety": "Obstacle mou et bas ; couloir sans meuble ni objet (SR-HEIGHT, SR-MOVE)."
+    },
+    {
+      "item": "Pilou, Mina et Zaza (marionnettes)",
+      "qty": "3",
+      "safety": "Sans petite décoration collée."
+    }
+  ],
+  "preparation": {
+    "minutes": 10,
+    "steps": [
+      "Séance EVAR spécifique 1/3, menée par l'adulte : lisez le guide et l'histoire du goûter une fois, ainsi que les notes de sécurité EVAR.",
+      "Déroulé : rituel 3 min → « La recette de la salade de fruits » 10 min → pause mouvement 3 min → « La course du serveur » 9 min → eau et lavage des mains 3 min → « Le goûter partagé » 9 min → rituel de fin 4 min.",
+      "Vérifiez les allergies. Lavez les fruits. Dessinez la carte-recette : se laver les mains, éplucher, (l'adulte coupe), mélanger, servir, avec une case par fruit.",
+      "Dégagez un couloir de six grands pas, posez l'obstacle au milieu. Rangez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : la date et les mains lavées", "kind": "ritual", "minutes": 3, "adultGuided": true },
+    { "name": "Pause mouvement : le serveur qui porte le plateau", "kind": "movement", "minutes": 3, "adultGuided": false },
+    { "name": "Eau et lavage des mains", "kind": "transition", "minutes": 3, "adultGuided": false },
+    { "name": "Rituel de fin : un merci et un mot gentil", "kind": "ritual", "minutes": 4, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "block",
+      "title": "La recette de la salade de fruits",
+      "minutes": 10,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (3 min) : l'enfant dit la date ; tout le monde se lave les mains : « Première étape de toute recette ! »",
+        "Lisez la carte-recette en montrant les dessins. Nommez avec l'enfant : le saladier, la cuillère en bois, la peau, le noyau de la mangue, le jus.",
+        "Repère de départ : « Combien de bananes ? » L'enfant compte et écrit le chiffre dans la case (3), puis pour les mandarines (2). Montrez un modèle s'il le demande. (Pas encore vu : voir le repère.)",
+        "Il épluche les bananes et les mandarines ; vous coupez les fruits avec le couteau, loin de lui. Il verse les morceaux dans le saladier et mélange doucement.",
+        "Mélangez exprès les dessins de la recette : il les remet dans l'ordre et raconte avec d'abord, ensuite, puis, enfin.",
+        "Ensuite, pause mouvement (3 min) : le serveur porte un plateau imaginaire très droit, marche, tourne, s'arrête sans rien faire tomber. Le saladier attend, couvert, sur la table."
+      ],
+      "expectedChildAction": "L'enfant nomme les ustensiles et les parties des fruits, écrit le nombre de bananes et de mandarines, épluche et mélange pendant que l'adulte coupe, puis remet les étapes de la recette dans l'ordre.",
+      "dialogue": [
+        {
+          "parentFr": "Qu'est-ce que tu fais avec la banane ?",
+          "expectedChild": "« J'enlève le truc jaune. »",
+          "recastFr": "Tu épluches la banane : tu enlèves la peau. La peau, on la met à la poubelle ou au compost."
+        },
+        {
+          "parentFr": "Raconte la recette dans l'ordre.",
+          "expectedChild": "« On lave les mains, on épluche, on mélange. »",
+          "recastFr": "D'abord, on se lave les mains ; ensuite, on épluche ; puis l'adulte coupe ; enfin, on mélange et on sert."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-GS-LNG-VOC-01" },
+        { "tagKind": "review", "competencyId": "TK-GSB-MTH-QTY-10" },
+        { "tagKind": "observe", "competencyId": "TK-GS-TSP-CHR-01" }
+      ]
+    },
+    {
+      "index": 2,
+      "kind": "block",
+      "title": "La course du serveur",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "« Avant de courir, les règles de sécurité. » Demandez à l'enfant : « Qu'est-ce qu'on vérifie ? » (le couloir est libre, personne devant) « Quand on part ? » (au signal, chacun son tour) « Où on s'arrête ? » (à la ligne, sans pousser)",
+        "L'enfant explique les règles à Pilou, qui veut partir en même temps et bousculer : « Non, Pilou ! Attends ton tour : sinon, on tombe et on se fait mal. »",
+        "La course : au signal, il court vite jusqu'au bout du couloir, franchit le torchon roulé au milieu, et s'arrête sur la ligne de l'autre côté. Trois ou quatre essais, avec du repos entre chacun.",
+        "Variez avec des mots d'espace : « Pars du fond de la pièce. Arrête-toi de l'autre côté du tapis, en face de la porte. »",
+        "Ensuite, eau et lavage des mains (3 min)."
+      ],
+      "expectedChildAction": "L'enfant dit et applique les règles de sécurité (vérifier, attendre le signal, ne pas pousser, s'arrêter à la ligne), court vite en franchissant l'obstacle, et suit des consignes d'espace.",
+      "dialogue": [
+        {
+          "parentFr": "Pilou veut partir en même temps que toi et te pousser. Qu'est-ce que tu lui dis ?",
+          "expectedChild": "« Non, c'est mon tour ! »",
+          "recastFr": "« Attends ton tour, Pilou : si on se pousse, on peut tomber et se faire mal. » La règle protège tout le monde."
+        },
+        {
+          "parentFr": "Où tu t'arrêtes ?",
+          "expectedChild": "« Là-bas. »",
+          "recastFr": "De l'autre côté du tapis, sur la ligne, en face de la porte. On s'arrête bien sur la ligne."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-GS-PHY-EQU-03" },
+        { "tagKind": "focus", "competencyId": "TK-GS-PHY-DEP-03" },
+        { "tagKind": "review", "competencyId": "TK-GS-TSP-EXS-07" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "block",
+      "title": "Le goûter partagé",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Histoire avec les marionnettes : « Pilou, Mina et Zaza ont fait une salade de fruits. Pilou prend tous les morceaux de banane et crie : « C'est à moi ! Vous êtes nuls ! » Mina baisse la tête. Zaza recule. »",
+        "Arrêtez : « Comment se sent Mina ? Et Zaza ? Qu'est-ce que les mots de Pilou ont fait ? » Puis : « Qu'est-ce que Pilou pourrait dire ou faire à la place ? »",
+        "L'enfant rejoue la scène en Pilou, avec sa proposition : il partage, s'excuse, sert Zaza en premier. « Comment ils se sentent maintenant ? »",
+        "« Zaza est nouvelle. Comment Pilou et Mina peuvent l'aider à se sentir bien avec eux ? » (l'inviter, lui proposer de choisir son fruit, jouer après)",
+        "Le vrai goûter : l'enfant sert un bol à chaque personne présente (ou aux marionnettes), dit « Bon appétit ! », et chacun dit merci.",
+        "Juste après, rituel de fin (4 min) : on range ensemble ; l'enfant dit un mot gentil à la personne de son choix, s'il le veut."
+      ],
+      "expectedChildAction": "L'enfant dit l'effet des mots de Pilou sur Mina et Zaza, propose une façon respectueuse de faire, rejoue la scène avec le partage, dit comment inclure Zaza, puis sert le goûter aux autres.",
+      "dialogue": [
+        {
+          "parentFr": "Pilou a dit « Vous êtes nuls ». Comment se sent Mina ?",
+          "expectedChild": "« Triste. Elle pleure. »",
+          "recastFr": "Mina est triste : ces mots lui ont fait de la peine. Les mots peuvent faire mal, comme un geste."
+        },
+        {
+          "parentFr": "Comment Pilou peut-il réparer et faire une place à Zaza ?",
+          "expectedChild": "« Il donne des bananes. »",
+          "recastFr": "Il partage les bananes, il dit pardon, et il propose à Zaza de choisir son fruit en premier. Maintenant, tout le monde est content."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "observe", "competencyId": "TK-GS-EVR-SOC-02" },
+        { "tagKind": "review", "competencyId": "TK-GS-EVR-REL-03" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: éplucher = to peel, mélanger = to mix, verser = to pour, le saladier = salad bowl, la peau = skin/peel, le noyau = stone/pit. Règles de sécurité = safety rules; attendre son tour = wait your turn. EVAR session 1/3: puppets carry the story; never bring up your child's own behaviour or friendships."
+  },
+  "practice": "Pendant la semaine, en cuisinant, nommez les gestes (éplucher, mélanger, verser) et laissez l'enfant raconter la recette dans l'ordre. Avant un jeu de course, demandez-lui de dire les règles. Quand un personnage d'album partage, parlez-en.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-GS-TSP-EXS-07",
+      "minutes": 2,
+      "how": "Dans « La course du serveur » : l'enfant part du fond de la pièce et s'arrête de l'autre côté du tapis, en face de la porte."
+    },
+    {
+      "competencyId": "TK-GS-EVR-REL-03",
+      "minutes": 3,
+      "how": "Dans « Le goûter partagé » : l'enfant dit comment Pilou et Mina peuvent faire une place à Zaza, puis sert le goûter à chacun."
+    },
+    {
+      "competencyId": "TK-GSB-MTH-QTY-10",
+      "minutes": 2,
+      "how": "Repère de départ dans « La recette » : l'enfant écrit le nombre de bananes (3) et de mandarines (2) sur la carte-recette."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-GS-EVR-SOC-02",
+      "watchFor": "L'enfant dit-il l'effet des mots de Pilou sur Mina et Zaza et propose-t-il une parole ou un geste respectueux ? Comparez avec le 29 octobre. Rien de personnel n'est noté.",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-GS-TSP-CHR-01",
+      "watchFor": "L'enfant remet-il les étapes de la recette dans l'ordre et les raconte-t-il avec d'abord, ensuite, puis, enfin ? Notez s'il a eu besoin des dessins.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Deux fruits seulement ; trois étapes de recette ; course sans obstacle puis avec un torchon à plat ; une seule scène des marionnettes.",
+    "harder": "L'enfant dicte la recette à l'adulte pour la carte ; course avec deux obstacles bas ; il invente une autre fin de l'histoire où Zaza aide Pilou."
+  },
+  "printerFreeVariant": "Aucune impression : la carte-recette est dessinée à la main ; fruits, saladier et torchon viennent de la maison ; les marionnettes sont des doudous.",
+  "safety": [
+    "Allergies vérifiées ; mains lavées ; l'adulte seul utilise le couteau ; petits morceaux pour un enfant plus jeune (SR-FOOD, SR-TOOLS).",
+    "Course dans un couloir dégagé, obstacle mou et bas, un seul enfant à la fois (SR-MOVE, SR-HEIGHT).",
+    "Séance EVAR : on parle seulement des marionnettes ; on ne demande jamais à l'enfant de raconter sa vie ni ses disputes (SR-EVAR, SR-PRIV).",
+    "Plusieurs adultes de confiance existent (famille, enseignant, médecin) ; on ne promet jamais de garder un secret si la sécurité est en jeu ; un souci entendu se confie à un professionnel (SR-EVAR)."
+  ],
+  "fatigueAndStop": "Signes : excitation après la course, gêne pendant l'histoire, bâillements. Gardez la recette simple, une ou deux courses, puis le goûter avec seulement la fin heureuse de l'histoire. On laisse tomber d'abord les consignes d'espace, puis la scène de Zaza. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Séance EVAR menée par l'adulte avec des marionnettes ; Teka ne remplace pas un professionnel. Les liens entre enfants se vivent surtout à l'école : ici, c'est une préparation (SR-EVAR, SR-COLL, SR-IND)."
+}

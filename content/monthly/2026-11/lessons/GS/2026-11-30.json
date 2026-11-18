@@ -1,0 +1,249 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-GS-2026-11-30",
+  "academicYear": "2026-2027",
+  "level": "GS",
+  "date": "2026-11-30",
+  "contentOrigin": "canonical",
+  "title": "Le grand concert de la boîte à comptines et le restaurant du loup",
+  "goals": [
+    {
+      "fr": "Dire ou chanter au moins dix comptines et chansons apprises depuis septembre, et les annoncer avec « nous » et « vous ».",
+      "enParentNote": "Ten is the year's horizon: count what your child knows today without pressure."
+    },
+    {
+      "fr": "Dessiner un personnage ou un événement inventé : le loup cuisinier dans son restaurant.",
+      "enParentNote": "Imagination drawing, not copying a model."
+    },
+    {
+      "fr": "Se placer et placer les personnages les uns par rapport aux autres (devant, derrière, entre, à côté de), et rejouer le match avec un arbitre."
+    }
+  ],
+  "childSentence": "Nous allons chanter dix comptines ! Vous applaudissez ? Et j'ai dessiné le loup cuisinier : il fait une soupe géante pour Pilou, Mina et Zaza.",
+  "competencyLinks": {
+    "focus": ["TK-GS-ART-DES-02", "TK-GS-ART-VOX-03", "TK-GS-LNG-SYN-01"],
+    "review": ["TK-GS-PHY-COO-02", "TK-GSB-TSP-EXS-02", "TK-GSB-TSP-EXS-05"],
+    "observe": ["TK-GS-MTH-QTY-06", "TK-GS-PHY-EQU-01"],
+    "readinessChecks": [
+      {
+        "competencyId": "TK-GSB-TSP-EXS-02",
+        "ifNotYetSeen": "Si l'enfant ne place pas encore deux objets l'un par rapport à l'autre (devant, derrière, à côté de, entre), les prochains jeux de plan reprendront d'abord avec deux objets et ces mots ; la suite n'est pas notée comme réussie ce jour-là."
+      },
+      {
+        "competencyId": "TK-GSB-TSP-EXS-05",
+        "ifNotYetSeen": "Si l'enfant ne se place pas encore par rapport aux autres (devant Mina, entre Pilou et Zaza), les prochains jeux de position se feront d'abord avec une seule personne repère et l'adulte à côté ; ce n'est pas noté comme réussi."
+      }
+    ]
+  },
+  "entryCheck": "Le 2 novembre, l'enfant a employé « vous » pour deux patients et « nous » pour lui et un autre. S'il ne les employait pas encore, l'adulte annonce le concert avec « nous » et « vous » et l'enfant répète ; ces pronoms ne sont pas notés comme réussis.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-GS-ART-DES-02",
+      "indicators": [
+        "Dessine un personnage inventé avec des traits reconnaissables (le loup : oreilles pointues, grande bouche, toque de chef).",
+        "Représente un événement (le loup qui cuisine, les invités à table).",
+        "Raconte son dessin : qui, quoi, où."
+      ]
+    },
+    {
+      "competencyId": "TK-GS-ART-VOX-03",
+      "indicators": [
+        "Dit ou chante de mémoire au moins huit à dix comptines de la boîte.",
+        "Chante une comptine seul devant la famille, s'il le veut.",
+        "Reconnaît une comptine à ses premiers mots ou à son air fredonné."
+      ]
+    },
+    {
+      "competencyId": "TK-GS-LNG-SYN-01",
+      "indicators": [
+        "Annonce : « Nous allons chanter… » en parlant pour lui et Pilou.",
+        "S'adresse au public avec « vous » : « Vous applaudissez ? »",
+        "Répond à une question avec « nous » (« Qu'est-ce que vous chantez ? — Nous chantons… »)."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "La boîte à comptines et toutes ses cartes (septembre, octobre, novembre)",
+      "qty": "1",
+      "safety": "Rien à signaler."
+    },
+    {
+      "item": "Pilou, Mina, Zaza et le loup (marionnettes)",
+      "qty": "4",
+      "safety": "Sans petite décoration collée."
+    },
+    {
+      "item": "Une balle molle, deux chaises (le but), trois foulards, une ligne au sol",
+      "qty": "1 + 2 + 3 + 1",
+      "safety": "Foulards tenus à la main ou à la taille ; ligne bien collée (SR-MOVE)."
+    },
+    {
+      "item": "Une grande feuille, des crayons de couleur et des feutres",
+      "qty": "1 + 6",
+      "safety": "Lavables et non toxiques (SR-ART)."
+    }
+  ],
+  "preparation": {
+    "minutes": 7,
+    "steps": [
+      "Lisez le guide une fois. Triez les cartes de la boîte en tas par mois (septembre, octobre, novembre).",
+      "Déroulé : rituel 3 min → « Le grand concert » 10 min → pause mouvement 3 min → « Les jeux de la fête » 9 min → eau 3 min → « Le restaurant du loup » 9 min → rituel de fin 4 min.",
+      "Installez la scène au sol des semaines passées, le but, la ligne et le coin dessin.",
+      "Rangez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : la date du dernier jour de novembre", "kind": "ritual", "minutes": 3, "adultGuided": true },
+    { "name": "Pause mouvement : la danse des comptines", "kind": "movement", "minutes": 3, "adultGuided": false },
+    { "name": "Eau et pause", "kind": "transition", "minutes": 3, "adultGuided": false },
+    { "name": "Fête de fin de mois et rituel de fin", "kind": "ritual", "minutes": 4, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "block",
+      "title": "Le grand concert",
+      "minutes": 10,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (3 min) : « Aujourd'hui, nous sommes lundi trente novembre : le dernier jour du mois ! »",
+        "Comptez les cartes : « Combien de comptines en octobre ? En novembre ? Où il y en a le plus ? » L'enfant compte chaque tas, pose la carte-nombre devant et compare.",
+        "Le concert : l'enfant tire les cartes une par une et chante ou dit chaque comptine de mémoire ; vous l'aidez au premier mot si besoin. Faites une marque par comptine chantée.",
+        "Les annonces : avec Pilou, l'enfant monte sur la scène et annonce : « Nous allons chanter la comptine du docteur ! » Au public : « Vous êtes prêts ? Vous chantez avec nous ? »",
+        "Fredonnez un air sans paroles : « Laquelle est-ce ? » Puis comptez les marques : combien de comptines chantées aujourd'hui ?",
+        "Ensuite, pause mouvement (3 min) : la danse des comptines ; l'enfant danse sur sa comptine préférée et s'arrête en statue à la fin."
+      ],
+      "expectedChildAction": "L'enfant compare le nombre de comptines de deux mois en comptant, chante ou dit de mémoire les comptines de la boîte, les annonce avec « nous » et « vous », et reconnaît une comptine fredonnée.",
+      "dialogue": [
+        {
+          "parentFr": "Six comptines en octobre, quatre en novembre. Où il y en a le plus ?",
+          "expectedChild": "« Octobre ! »",
+          "recastFr": "En octobre : six, c'est plus que quatre. Et toutes ensemble, on va les chanter !"
+        },
+        {
+          "parentFr": "Annonce la prochaine comptine au public.",
+          "expectedChild": "« On va chanter Zaza ! »",
+          "recastFr": "« Nous allons chanter la comptine de Zaza ! Vous chantez avec nous ? »"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "observe", "competencyId": "TK-GS-MTH-QTY-06" },
+        { "tagKind": "focus", "competencyId": "TK-GS-ART-VOX-03" },
+        { "tagKind": "focus", "competencyId": "TK-GS-LNG-SYN-01" }
+      ]
+    },
+    {
+      "index": 2,
+      "kind": "block",
+      "title": "Les jeux de la fête",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Repère de départ : « Place les marionnettes pour le tableau de fête : Pilou à côté de Mina, Zaza derrière Pilou, le loup devant. » (Pas encore vu : voir le repère.) Puis : « Et toi, mets-toi entre Mina et Zaza ! Maintenant, devant le loup. » (Pas encore vu : voir le repère.)",
+        "Le match de fête : on rejoue le match des chaussettes du 19 novembre, avec les trois foulards. L'enfant est attaquant, puis défenseur, puis arbitre : il dit les règles et annonce les buts.",
+        "Le parcours d'équilibre de fête : sur la ligne au sol, une chaussette sur la tête, l'enfant marche, tourne, s'accroupit pour ramasser une carte de comptine, se relève, puis tient sur un pied en comptant jusqu'à cinq.",
+        "Ensuite, eau et pause (3 min)."
+      ],
+      "expectedChildAction": "L'enfant place les marionnettes et se place lui-même selon les consignes, joue les trois rôles du match en disant les règles comme arbitre, puis enchaîne les actions d'équilibre sur la ligne.",
+      "dialogue": [
+        {
+          "parentFr": "Mets-toi entre Mina et Zaza.",
+          "expectedChild": "Il se met à côté de Mina.",
+          "recastFr": "Entre, c'est au milieu : Mina d'un côté de toi, Zaza de l'autre. Voilà, tu es entre les deux !"
+        },
+        {
+          "parentFr": "Tu es l'arbitre. Quelle est la règle ?",
+          "expectedChild": "« On fait rouler, on lance pas ! »",
+          "recastFr": "On fait rouler la balle, on ne la lance pas. L'arbitre le rappelle à tout le monde."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-GSB-TSP-EXS-02" },
+        { "tagKind": "review", "competencyId": "TK-GSB-TSP-EXS-05" },
+        { "tagKind": "review", "competencyId": "TK-GS-PHY-COO-02" },
+        { "tagKind": "observe", "competencyId": "TK-GS-PHY-EQU-01" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "block",
+      "title": "Le restaurant du loup",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Racontez le début d'une histoire inventée : « Le loup en a assez qu'on ait peur de lui. Il ouvre un restaurant et prépare une soupe géante pour Pilou, Mina et Zaza… »",
+        "« Dessine le loup cuisinier dans son restaurant, comme tu l'imagines. Comment tu le reconnais ? » (oreilles pointues, grande bouche, toque, tablier)",
+        "Pendant qu'il dessine, posez des questions qui enrichissent : « Où sont les invités ? Qu'est-ce qu'il y a dans la marmite ? Comment ils se sentent ? »",
+        "Il raconte son dessin : qui, quoi, où. Écrivez sous sa dictée une phrase en bas de la feuille et relisez-la.",
+        "Juste après, fête de fin de mois et rituel de fin (4 min) : l'enfant montre son dessin à quelqu'un de la maison, chante sa comptine préférée du mois, et vous dites ensemble : « Bravo pour ce mois de novembre ! »"
+      ],
+      "expectedChildAction": "L'enfant dessine un personnage inventé et un événement imaginaire avec des traits reconnaissables, ajoute des détails en réponse aux questions, puis raconte son dessin et dicte une phrase.",
+      "dialogue": [
+        {
+          "parentFr": "Comment on reconnaît que c'est le loup ?",
+          "expectedChild": "« Il a des grandes dents. »",
+          "recastFr": "Ses grandes dents, ses oreilles pointues… et aujourd'hui, une toque de cuisinier ! On le reconnaît tout de suite."
+        },
+        {
+          "parentFr": "Raconte-moi ton dessin.",
+          "expectedChild": "« Le loup fait la soupe et Pilou mange. »",
+          "recastFr": "Le loup cuisinier prépare une soupe géante, et Pilou la goûte à table. J'écris ta phrase en bas."
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-GS-ART-DES-02" }]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: nous = we (speaking for oneself and others), vous = you (the audience). Une comptine = nursery rhyme; de mémoire = by heart. Entre / devant / derrière / à côté de = between / in front of / behind / next to. Le loup cuisinier = the wolf as a cook: a playful twist on the archetype."
+  },
+  "practice": "Pendant le mois de décembre, gardez la boîte à comptines et chantez-en une chaque jour. Laissez l'enfant dessiner d'autres histoires inventées. Annoncez les repas avec « Nous allons manger… Vous venez ? ».",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-GS-PHY-COO-02",
+      "minutes": 3,
+      "how": "Dans « Les jeux de la fête » : match des chaussettes avec trois foulards ; l'enfant est attaquant, défenseur puis arbitre."
+    },
+    {
+      "competencyId": "TK-GSB-TSP-EXS-02",
+      "minutes": 1,
+      "how": "Repère de départ des « Jeux de la fête » : l'enfant place les marionnettes (à côté de, derrière, devant) pour le tableau de fête."
+    },
+    {
+      "competencyId": "TK-GSB-TSP-EXS-05",
+      "minutes": 1,
+      "how": "Même repère : l'enfant se place lui-même entre Mina et Zaza, puis devant le loup."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-GS-MTH-QTY-06",
+      "watchFor": "L'enfant compare-t-il deux tas de cartes en comptant chacun et dit-il où il y en a le plus ? Compare-t-il les deux cartes-nombres ? Comparez avec le 2 novembre.",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-GS-PHY-EQU-01",
+      "watchFor": "L'enfant enchaîne-t-il marcher, tourner, s'accroupir et tenir sur un pied sans perdre l'équilibre ? Parcours seul à la maison, pas en salle de motricité : étape préparatoire.",
+      "evidenceScope": "home_preparatory"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Chanter cinq ou six comptines avec l'adulte ; placer deux marionnettes seulement ; dessiner seulement le loup cuisinier, sans les invités.",
+    "harder": "Chanter dix comptines et en présenter trois seul ; donner soi-même les consignes de placement à l'adulte ; dessiner deux moments de l'histoire (avant, après)."
+  },
+  "printerFreeVariant": "Aucune impression : la boîte à comptines existe depuis octobre, les marionnettes sont des doudous, le dessin se fait sur une feuille simple.",
+  "safety": [
+    "Match et parcours sur un sol dégagé, au sol seulement ; balle molle qu'on fait rouler (SR-MOVE, SR-HEIGHT).",
+    "Foulards tenus à la main ou noués à la taille, jamais au cou.",
+    "Le dessin et la phrase dictée restent à la maison ; on ne les photographie pas pour Teka (SR-PRIV).",
+    "Le français d'abord ; l'enfant peut répondre en anglais ou en mélangeant, et l'adulte redit en français sans corriger (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : voix fatiguée, agitation, refus de chanter. Chantez trois comptines seulement, gardez le placement des marionnettes, puis dessinez. On laisse tomber d'abord le match, puis l'équilibre sur un pied. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Dix comptines est l'objectif de l'année : on note ce que l'enfant sait aujourd'hui, sans exiger dix. Match et équilibre se font à deux : c'est une préparation aux jeux collectifs (SR-COLL, SR-IND)."
+}

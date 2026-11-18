@@ -1,0 +1,261 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-GS-2026-11-17",
+  "academicYear": "2026-2027",
+  "level": "GS",
+  "date": "2026-11-17",
+  "contentOrigin": "canonical",
+  "title": "Zaza la girafe arrive dans le quartier",
+  "goals": [
+    {
+      "fr": "Comprendre et employer des mots d'espace plus difficiles : au bout de, au fond de, de l'autre côté de, loin de, en face de.",
+      "enParentNote": "These words go further than « devant / derrière » practised yesterday."
+    },
+    {
+      "fr": "Dans une histoire, trouver comment Pilou devient l'ami de Zaza : aller vers elle, dire bonjour, proposer de jouer, partager.",
+      "enParentNote": "Puppets only. Your child is not asked about their own friendships."
+    },
+    {
+      "fr": "Remettre dans l'ordre les étapes de la fabrication d'un éventail, puis s'en servir."
+    }
+  ],
+  "childSentence": "Pilou va vers Zaza, il dit bonjour et il lui propose de jouer : maintenant, ils sont amis ! Le trésor est au fond du panier, de l'autre côté de la porte.",
+  "competencyLinks": {
+    "focus": ["TK-GS-TSP-EXS-07", "TK-GS-EVR-REL-03", "TK-GS-TSP-CHR-01"],
+    "review": ["TK-GS-VIV-OBJ-01", "TK-GSB-VIV-MAT-02", "TK-GSB-MTH-GRD-04"],
+    "observe": ["TK-GS-ART-DES-01", "TK-GS-LNG-DIS-01"],
+    "readinessChecks": [
+      {
+        "competencyId": "TK-GSB-VIV-MAT-02",
+        "ifNotYetSeen": "Si l'enfant ne montre pas encore que l'air existe en le faisant bouger (souffler sur un papier, agiter l'éventail), demain les expériences de l'air restent des jeux de souffle guidés par l'adulte ; percevoir l'air n'est pas noté comme réussi."
+      },
+      {
+        "competencyId": "TK-GSB-MTH-GRD-04",
+        "ifNotYetSeen": "Si l'enfant ne dit pas encore lequel de deux objets est le plus lourd en les soupesant, demain on compare seulement deux objets très différents ; ranger trois objets selon leur masse est reporté et n'est pas noté comme réussi."
+      }
+    ]
+  },
+  "entryCheck": "Hier, l'enfant a placé des objets devant, entre et à côté. S'il ne les employait pas encore, la chasse au trésor reste aujourd'hui dans une seule pièce avec ces mots connus, et le nouveau vocabulaire n'est pas noté comme réussi.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-GS-TSP-EXS-07",
+      "indicators": [
+        "Trouve le trésor grâce à « au bout du couloir » ou « au fond du panier ».",
+        "Emploie lui-même deux mots nouveaux pour cacher le trésor (de l'autre côté de, en face de).",
+        "Dit si un endroit est loin ou près de la maison de Pilou sur le plan."
+      ]
+    },
+    {
+      "competencyId": "TK-GS-EVR-REL-03",
+      "indicators": [
+        "Dit comment Pilou va vers Zaza (dire bonjour, se présenter, proposer de jouer).",
+        "Propose une autre façon de nouer l'amitié (partager, aider, attendre son tour).",
+        "Joue la scène avec la marionnette en employant une phrase pour entrer en relation."
+      ]
+    },
+    {
+      "competencyId": "TK-GS-TSP-CHR-01",
+      "indicators": [
+        "Range quatre dessins d'étapes dans l'ordre de la fabrication.",
+        "Raconte les étapes avec d'abord, ensuite, puis, enfin.",
+        "Repère une étape mise au mauvais endroit et la corrige."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Un petit trésor (un jouet) et Pilou, Mina et un doudou ou un dessin pour Zaza la girafe",
+      "qty": "1 + 3",
+      "safety": "Sans petite décoration collée."
+    },
+    {
+      "item": "Un manche à balai ou un bâton (pour attraper un jouet sous un meuble)",
+      "qty": "1",
+      "safety": "L'adulte le tient avec l'enfant ; on ne le fait pas tourner."
+    },
+    {
+      "item": "Une feuille A4 à plier en éventail, du ruban adhésif et des petits morceaux de papier léger",
+      "qty": "2 + 1 + 6",
+      "safety": "Rien de coupant ; on n'avale pas le papier."
+    },
+    {
+      "item": "Quatre petits dessins des étapes de l'éventail (faits par l'adulte)",
+      "qty": "4",
+      "safety": "Rien à signaler."
+    },
+    {
+      "item": "Un livre lourd et une plume ou une feuille sèche (à soupeser)",
+      "qty": "1 + 1",
+      "safety": "Le livre n'est pas trop lourd pour l'enfant."
+    },
+    {
+      "item": "Papier et crayons",
+      "qty": "1 feuille + 3",
+      "safety": "Crayons lavables (SR-ART)."
+    }
+  ],
+  "preparation": {
+    "minutes": 10,
+    "steps": [
+      "Lisez le guide et l'histoire de Zaza une fois.",
+      "Déroulé : rituel 3 min → « Le trésor caché loin » 10 min → pause mouvement 3 min → « Pilou et Zaza » 9 min → eau 3 min → « L'éventail de Zaza » 9 min → rituel de fin 4 min.",
+      "Dessinez les quatre étapes : 1 feuille à plat, 2 feuille pliée en accordéon, 3 bas pincé et scotché, 4 éventail ouvert.",
+      "Poussez un jouet sous un meuble bas (accessible avec le bâton). Rangez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : la date et la comptine de l'amitié", "kind": "ritual", "minutes": 3, "adultGuided": true },
+    { "name": "Pause mouvement : marche en girafe, cou tendu", "kind": "movement", "minutes": 3, "adultGuided": false },
+    { "name": "Eau et pause", "kind": "transition", "minutes": 3, "adultGuided": false },
+    { "name": "Rituel de fin : un geste gentil pour quelqu'un", "kind": "ritual", "minutes": 4, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "block",
+      "title": "Le trésor caché loin",
+      "minutes": 10,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (3 min) : l'enfant dit la date. Comptine Teka : « Bonjour, bonjour, je m'appelle Zaza, / tu veux jouer ? Viens par là ! / On partage, on rit, on se tient la main : / un ami, c'est bien, ça fait du bien ! »",
+        "Cachez le trésor pendant qu'il ferme les yeux. Donnez des indices avec les mots nouveaux : « Va au bout du couloir. De l'autre côté de la porte. Regarde au fond du panier. »",
+        "À lui de cacher, et de vous guider avec ces mots. Vous faites exactement ce qu'il dit (même une erreur : allez « tout au fond » si c'est ce qu'il a dit).",
+        "Ensuite, il raconte à Pilou ce que vous avez fait : « Tu es allé au bout du couloir, tu as ouvert la porte, puis tu as cherché au fond du panier. »",
+        "Ensuite, pause mouvement (3 min) : marche en girafe, le cou tendu vers le haut, « au bout de la pièce » puis « de l'autre côté du tapis »."
+      ],
+      "expectedChildAction": "L'enfant trouve le trésor grâce aux indices, le cache et guide l'adulte avec des mots d'espace plus complexes, puis raconte ce que l'adulte a fait, dans l'ordre.",
+      "dialogue": [
+        {
+          "parentFr": "Où est-ce que je dois chercher ?",
+          "expectedChild": "« Là-bas… derrière ! »",
+          "recastFr": "Au bout du couloir, de l'autre côté de la porte ? Dis-le-moi avec ces mots, et j'y vais."
+        },
+        {
+          "parentFr": "Raconte à Pilou ce que j'ai fait.",
+          "expectedChild": "« Tu es allé là et tu as trouvé. »",
+          "recastFr": "Tu es allé au bout du couloir, tu as passé la porte, et tu as cherché au fond du panier : tu as trouvé le trésor !"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-GS-TSP-EXS-07" },
+        { "tagKind": "observe", "competencyId": "TK-GS-LNG-DIS-01" }
+      ]
+    },
+    {
+      "index": 2,
+      "kind": "block",
+      "title": "Pilou et Zaza",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Racontez avec les marionnettes : « Zaza la girafe vient d'arriver dans le quartier. Elle reste seule près de l'arbre ; elle est timide. Pilou la regarde. Que peut-il faire ? »",
+        "L'enfant fait Pilou : il va vers Zaza, dit bonjour, se présente, propose de jouer (« Tu veux jouer au ballon avec nous ? »). Zaza sourit. Mina arrive : ils jouent à trois.",
+        "Le ballon roule sous le meuble ! « Comment l'attraper ? » L'enfant choisit le bâton avec vous : « Ça sert à attraper ce qui est loin. » Zaza dit merci.",
+        "« Qu'est-ce qui a aidé Pilou et Zaza à devenir amis ? » (aller vers elle, proposer, partager le ballon, aider)",
+        "Dessin d'après le modèle : posez Zaza (ou son dessin) debout ; l'enfant la dessine en la regardant plusieurs fois, pour lui offrir son dessin de bienvenue. Ensuite, eau et pause (3 min)."
+      ],
+      "expectedChildAction": "L'enfant joue Pilou qui va vers Zaza et propose de jouer, trouve avec le bâton une solution pour attraper le ballon, dit ce qui crée l'amitié, et dessine Zaza en regardant le modèle.",
+      "dialogue": [
+        {
+          "parentFr": "Zaza est seule et timide. Qu'est-ce que Pilou peut faire ?",
+          "expectedChild": "« Lui dire bonjour. »",
+          "recastFr": "Il peut aller vers elle et lui dire bonjour : « Bonjour, je m'appelle Pilou. Tu veux jouer avec nous ? »"
+        },
+        {
+          "parentFr": "Le ballon est sous le meuble. Comment l'attraper ?",
+          "expectedChild": "« Avec le balai ! »",
+          "recastFr": "Avec le manche à balai : il sert à attraper ce qui est trop loin pour la main."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-GS-EVR-REL-03" },
+        { "tagKind": "review", "competencyId": "TK-GS-VIV-OBJ-01" },
+        { "tagKind": "observe", "competencyId": "TK-GS-ART-DES-01" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "block",
+      "title": "L'éventail de Zaza",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Montrez les quatre dessins mélangés : « Zaza veut un éventail. Dans quel ordre on le fabrique ? » L'enfant les range et raconte : « D'abord… ensuite… puis… enfin… »",
+        "Fabriquez-le ensemble en suivant ses étapes : plier en accordéon, pincer le bas, scotcher, ouvrir. Échangez deux dessins : il repère l'erreur.",
+        "Repère de départ : l'enfant agite l'éventail au-dessus des petits papiers : « Qu'est-ce qui les fait bouger ? On ne voit rien… » (l'air) Puis il souffle sur un papier. (Pas encore vu : voir le repère.)",
+        "Repère de départ : il prend le livre dans une main et la plume dans l'autre : « Lequel est le plus lourd ? » (Pas encore vu : voir le repère.)",
+        "Juste après, rituel de fin (4 min) : l'enfant offre l'éventail ou le dessin à quelqu'un de la maison, comme Pilou à Zaza."
+      ],
+      "expectedChildAction": "L'enfant range les étapes et les raconte avec des mots d'ordre, fabrique l'éventail, corrige une étape mal placée, fait bouger les papiers avec l'air et dit lequel de deux objets est le plus lourd.",
+      "dialogue": [
+        {
+          "parentFr": "Qu'est-ce qu'on fait d'abord, ensuite, puis, enfin ?",
+          "expectedChild": "« D'abord on plie. »",
+          "recastFr": "D'abord, on plie en accordéon ; ensuite, on pince le bas ; puis on scotche ; enfin, on ouvre l'éventail."
+        },
+        {
+          "parentFr": "Les papiers bougent. Qu'est-ce qui les pousse ?",
+          "expectedChild": "« Le vent ! »",
+          "recastFr": "C'est l'air ! On ne le voit pas, mais quand on l'agite avec l'éventail, il pousse les papiers."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-GS-TSP-CHR-01" },
+        { "tagKind": "review", "competencyId": "TK-GSB-VIV-MAT-02" },
+        { "tagKind": "review", "competencyId": "TK-GSB-MTH-GRD-04" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: au bout de = at the end of, au fond de = at the bottom/back of, de l'autre côté de = on the other side of, en face de = opposite. Timide = shy; aller vers l'autre = reach out. D'abord, ensuite, puis, enfin = first, next, then, finally. L'air = air; plus lourd = heavier."
+  },
+  "practice": "Pendant la semaine, cachez un objet et donnez des indices avec « au bout de », « au fond de ». En lisant un album, demandez : « Comment ils sont devenus amis ? ». Racontez une recette ou un rangement avec d'abord, ensuite, enfin.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-GS-VIV-OBJ-01",
+      "minutes": 2,
+      "how": "Dans « Pilou et Zaza » : le ballon roule sous le meuble ; l'enfant choisit le manche à balai et dit à quoi il sert."
+    },
+    {
+      "competencyId": "TK-GSB-VIV-MAT-02",
+      "minutes": 1,
+      "how": "Repère dans « L'éventail de Zaza » : l'enfant agite l'éventail et souffle pour faire bouger les petits papiers."
+    },
+    {
+      "competencyId": "TK-GSB-MTH-GRD-04",
+      "minutes": 1,
+      "how": "Repère dans le même bloc : l'enfant soupèse le livre et la plume et dit lequel est le plus lourd."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-GS-ART-DES-01",
+      "watchFor": "En dessinant Zaza, l'enfant regarde-t-il le modèle plusieurs fois ? Respecte-t-il sa forme (long cou, taches) ? Dessin seul à la maison : étape préparatoire.",
+      "evidenceScope": "home_preparatory"
+    },
+    {
+      "competencyId": "TK-GS-LNG-DIS-01",
+      "watchFor": "L'enfant raconte-t-il ce que l'adulte a fait avec « tu » ou « il », dans l'ordre, avec des détails de lieu ? Récit à un adulte, pas devant un groupe : étape préparatoire.",
+      "evidenceScope": "home_preparatory"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Deux mots nouveaux seulement (au bout de, au fond de) ; trois étapes de l'éventail ; Pilou dit bonjour et propose de jouer, sans autre scène.",
+    "harder": "Indices en trois étapes (« au bout du couloir, puis en face de la fenêtre, au fond du panier ») ; cinq étapes avec la décoration ; l'enfant invente une nouvelle scène où Mina aide Zaza."
+  },
+  "printerFreeVariant": "Aucune impression : les étapes sont dessinées à la main, Zaza est un doudou ou un dessin, l'éventail est une feuille pliée.",
+  "safety": [
+    "On parle seulement des marionnettes ; on ne demande pas à l'enfant qui sont ses amis (SR-EVAR).",
+    "Si l'enfant raconte de lui-même quelque chose qui vous inquiète, écoutez calmement et demandez conseil à un professionnel si besoin (SR-EVAR).",
+    "Chasse au trésor dans la maison seulement, jamais dehors seul ; rien n'est caché en hauteur (SR-HEIGHT).",
+    "Le bâton reste bas, tenu avec l'adulte ; on ne le fait pas tourner (SR-MOVE)."
+  ],
+  "fatigueAndStop": "Signes : l'enfant court partout, ne revient plus, bâille. Une seule cachette, puis l'histoire de Zaza, puis l'éventail déjà plié par l'adulte. On laisse tomber d'abord le dessin de Zaza, puis la comparaison livre-plume. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Nouer des amitiés se vit surtout avec d'autres enfants : les marionnettes préparent, sans remplacer, la vie de la classe. Rien de personnel n'est demandé ni noté (SR-EVAR, SR-COLL, SR-IND)."
+}

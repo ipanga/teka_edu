@@ -1,0 +1,212 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-PS-2026-11-13",
+  "academicYear": "2026-2027",
+  "level": "PS",
+  "date": "2026-11-13",
+  "contentOrigin": "canonical",
+  "title": "La poule, la feuille et « tout de suite ! »",
+  "goals": [
+    {
+      "fr": "Montrer et nommer quelques parties d'une poule (la tête, le bec, les pattes, les plumes) et d'une plante (la feuille, la tige).",
+      "enParentNote": "New today: parts of animals and plants. Pointing counts; naming comes with time."
+    },
+    {
+      "fr": "Comprendre « maintenant », « tout de suite » et « après » dans un jeu où l'on attend le signal.",
+      "enParentNote": "New today: time words in a wait-then-go game. Use the same gestures every time."
+    },
+    {
+      "fr": "Dire avec l'adulte la comptine de la poule, avec ses sons qui se ressemblent (picoti, picota).",
+      "enParentNote": "A traditional French rhyme with close sounds. Your child joins in; accuracy of each sound is not assessed."
+    }
+  ],
+  "childSentence": "La poule a un bec et des plumes ! Picoti, picota ! Après… tout de suite !",
+  "competencyLinks": {
+    "focus": ["TK-PS-TSP-TRP-03", "TK-PS-VIV-ANI-01", "TK-PS-LNG-PHM-02"],
+    "review": ["TK-PS-MTH-QTY-05", "TK-PS-LNG-VOC-01"],
+    "observe": [],
+    "readinessChecks": []
+  },
+  "entryCheck": "Point de départ : l'enfant connaît les mots de la cuisine de la comptine du mois et a dit « chat, rat, drap » (15 octobre). « Après » a été vu le 30 octobre et le 10 novembre ; « tout de suite » est nouveau.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-PS-TSP-TRP-03",
+      "indicators": [
+        "Fait la bonne action pour « maintenant » et attend pour « après ».",
+        "Réagit à « tout de suite ! » en partant au signal.",
+        "Utilise lui-même un mot de temps (après, maintenant) pendant la semaine."
+      ]
+    },
+    {
+      "competencyId": "TK-PS-VIV-ANI-01",
+      "indicators": [
+        "Montre la tête, le bec, les pattes, les yeux de la poule dessinée.",
+        "Nomme ou montre la feuille d'une vraie plante."
+      ]
+    },
+    {
+      "competencyId": "TK-PS-LNG-PHM-02",
+      "indicators": [
+        "Dit avec l'adulte une partie de la comptine de la poule.",
+        "Répète en jouant « picoti, picota »."
+      ]
+    }
+  ],
+  "materials": [
+    { "item": "Un dessin simple de poule (grand, fait par l'adulte) avec tête, bec, yeux, pattes, ailes, plumes", "qty": "1", "safety": "Dessin seulement ; si vous voyez une vraie poule, on la regarde de loin, sans la toucher (SR-OUT)." },
+    { "item": "Une vraie feuille de salade ou de légume avec sa tige (ou une branche de plante de la maison)", "qty": "1", "safety": "Plante non toxique ; on ne la mange pas pendant le jeu (SR-FOOD)." },
+    { "item": "Deux cartes : une main ouverte (MAINTENANT) et une main qui attend (APRÈS)", "qty": "2", "safety": "Rien à signaler." },
+    { "item": "Des fruits entiers ou des bols en plastique pour deux tas", "qty": "8 à 10", "safety": "Fruits entiers, gros (SR-SMALL, SR-FOOD)." },
+    { "item": "Les objets de la comptine du mois : une cuillère, une assiette, un bol, une fourchette à bouts ronds", "qty": "1 de chaque", "safety": "Plastique ; bouts arrondis (SR-TOOLS)." },
+    { "item": "Nounours et Lili la tortue", "qty": "2", "safety": "Peluches sans petite pièce (SR-SMALL)." }
+  ],
+  "preparation": {
+    "minutes": 9,
+    "steps": [
+      "Lisez le guide une fois, avec la comptine de la poule à voix haute.",
+      "Déroulé, à adapter : rituel d'ouverture 2 min → « La poule et la feuille » 4 min → jeu libre 10 min → pause mouvement 5 min → « Maintenant ou après ? » 3 min → « Le marché de Nounours » 12 min → boisson et repos 5 min → histoire 3 min → rituel de fin 1 min.",
+      "Dessinez une grande poule : un rond pour le corps, un petit rond pour la tête, un triangle pour le bec, deux traits pour les pattes, des boucles pour les plumes. Préparez la feuille avec sa tige.",
+      "Dessinez les deux cartes de mains. Préparez les fruits et les objets de la comptine. Mettez le téléphone hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour et comptine du mois", "kind": "ritual", "minutes": 2, "adultGuided": true },
+    { "name": "Jeu libre, au choix de l'enfant (après la poule)", "kind": "free_play", "minutes": 10, "adultGuided": false },
+    { "name": "Pause mouvement : marcher comme une poule, picorer, battre des ailes", "kind": "movement", "minutes": 5, "adultGuided": false },
+    { "name": "Pause boisson et repos (avant l'histoire)", "kind": "rest", "minutes": 5, "adultGuided": false },
+    { "name": "Rituel de fin : c'est fini", "kind": "ritual", "minutes": 1, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "micro_block",
+      "title": "La poule et la feuille",
+      "minutes": 4,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (2 min) : « Bonjour ! On commence. » Chantez la comptine du mois avec les gestes.",
+        "Montrez le dessin : « C'est une poule. Voilà sa tête, son bec, ses yeux, ses pattes, ses plumes. » Montrez chaque partie en la nommant, lentement.",
+        "Jeu « Montre-moi » : « Montre-moi le bec ! Les pattes ! » Puis, sur Nounours : « Nounours a des pattes ? Il a un bec ? » (Non ! Il a une bouche.)",
+        "Montrez la vraie feuille : « Ça, c'est une feuille. Et ça, c'est la tige. » Il touche la feuille. Ensuite, jeu libre (10 min) puis pause mouvement (5 min)."
+      ],
+      "expectedChildAction": "L'enfant montre la tête, le bec, les pattes et les plumes de la poule dessinée, compare avec Nounours, et touche la feuille et la tige d'une vraie plante.",
+      "dialogue": [
+        { "parentFr": "Montre-moi le bec de la poule.", "expectedChild": "Il montre le triangle, ou dit « beak ».", "recastFr": "Le bec ! La poule mange avec son bec." },
+        { "parentFr": "Nounours a un bec ?", "expectedChild": "« Non ! » en riant.", "recastFr": "Non ! Nounours a une bouche. La poule a un bec." }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-VIV-ANI-01" }]
+    },
+    {
+      "index": 2,
+      "kind": "micro_block",
+      "title": "Maintenant ou après ?",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement, montrez la carte MAINTENANT (main ouverte) : « Maintenant, on tape dans les mains ! » Puis la carte APRÈS (main qui attend) : « Après, on saute. Pas maintenant : après ! »",
+        "Jeu de la poule qui attend : l'enfant est la poule, prête à courir chercher une feuille. « Attends… attends… » Puis : « Tout de suite ! » Il part. Recommencez deux ou trois fois.",
+        "Faites durer l'attente de plus en plus, mais très peu (quelques secondes)."
+      ],
+      "expectedChildAction": "L'enfant fait l'action « maintenant », attend pour « après », et part au signal « tout de suite ! ».",
+      "dialogue": [
+        { "parentFr": "On saute maintenant ou après ?", "expectedChild": "Il saute tout de suite, ou attend.", "recastFr": "Après ! Maintenant, on tape dans les mains. (Puis : Maintenant, on saute !)" },
+        { "parentFr": "Attends… attends… tout de suite !", "expectedChild": "Il part en riant.", "recastFr": "Tout de suite ! Tu es parti au signal. Bravo, la poule !" }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-TSP-TRP-03" }]
+    },
+    {
+      "index": 3,
+      "kind": "play",
+      "title": "Le marché de Nounours",
+      "minutes": 12,
+      "optional": false,
+      "adultGuided": false,
+      "steps": [
+        "Juste après le jeu du signal, faites deux tas : un gros tas de fruits ou de bols pour Nounours (huit) et un petit pour Lili (deux). « Qui a plus ? Qui a moins ? » L'enfant montre. Puis il joue au marché comme il veut.",
+        "Restez à côté. Pendant qu'il joue, nommez les objets de la comptine du mois avec leur article : « la cuillère, l'assiette, le bol, la fourchette ». Une ou deux fois : « Donne-moi l'assiette ! »",
+        "Laissez-le inventer : vendre à Nounours, faire la soupe, nourrir la poule dessinée… C'est lui qui décide.",
+        "Ensuite, rangez et passez à la pause boisson et repos (5 min)."
+      ],
+      "expectedChildAction": "L'enfant montre le tas qui a plus et celui qui a moins, joue au marché et donne ou nomme les objets de la comptine du mois.",
+      "dialogue": [
+        { "parentFr": "Qui a plus de fruits, Nounours ou Lili ?", "expectedChild": "Il montre le gros tas.", "recastFr": "Nounours ! Il a plus de fruits. Lili en a moins." },
+        { "parentFr": "Donne-moi l'assiette, s'il te plaît.", "expectedChild": "Il donne l'assiette, ou le bol.", "recastFr": "Merci ! L'assiette. (Ou : Ça, c'est le bol ; l'assiette est plate.)" }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-PS-MTH-QTY-05" },
+        { "tagKind": "review", "competencyId": "TK-PS-LNG-VOC-01" }
+      ]
+    },
+    {
+      "index": 4,
+      "kind": "story",
+      "title": "Comptine et histoire : la poule sur un mur",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause boisson et repos, asseyez-vous avec l'enfant et le dessin de la poule. Dites la comptine traditionnelle, avec les gestes (le doigt picore la main) : « Une poule sur un mur / qui picote du pain dur, / picoti, picota, / lève la queue et puis s'en va ! »",
+        "Puis la petite histoire (Teka) : « Maintenant, la poule mange. Après, elle boit. Après, elle dort sous son aile. Tout de suite ? Non : après ! »",
+        "Redites la comptine : l'enfant dit avec vous « picoti, picota » et lève la main à « s'en va ».",
+        "Rituel de fin (1 min) : « C'est fini. Bravo ! » Au revoir Nounours, au revoir Lili."
+      ],
+      "expectedChildAction": "L'enfant fait les gestes de la comptine, dit avec l'adulte « picoti, picota » et écoute ce que la poule fait maintenant et après.",
+      "dialogue": [
+        { "parentFr": "Picoti… ?", "expectedChild": "« Picota ! »", "recastFr": "Picoti, picota ! Lève la queue et puis s'en va !" },
+        { "parentFr": "Maintenant, la poule mange. Et après ?", "expectedChild": "Il mime boire, ou dormir.", "recastFr": "Après, elle boit. Et après, elle dort." }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-LNG-PHM-02" },
+        { "tagKind": "focus", "competencyId": "TK-PS-TSP-TRP-03" },
+        { "tagKind": "focus", "competencyId": "TK-PS-VIV-ANI-01" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: la poule = the hen, le bec / les pattes / les plumes / les ailes = beak / legs / feathers / wings, la feuille / la tige = leaf / stem, maintenant / après / tout de suite = now / later / right now, plus / moins = more / fewer. « Une poule sur un mur » is a traditional French rhyme (picoter = to peck). If you see a real hen, watch it from a distance."
+  },
+  "practice": "Pendant la semaine, utilisez « maintenant » et « après » aux vrais moments (le bain maintenant, l'histoire après) ; dites la comptine de la poule en picorant la main de l'enfant ; regardez une feuille dehors.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-PS-MTH-QTY-05",
+      "minutes": 2,
+      "how": "Au début du « Marché de Nounours » : deux tas très différents (huit et deux) ; l'enfant montre qui a plus et qui a moins, sans compter (28 octobre)."
+    },
+    {
+      "competencyId": "TK-PS-LNG-VOC-01",
+      "minutes": 2,
+      "how": "Dans « Le marché de Nounours » : l'adulte nomme la cuillère, l'assiette, le bol, la fourchette de la comptine du mois et demande une ou deux fois « Donne-moi… »."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-PS-VIV-ANI-01",
+      "watchFor": "Dans « La poule et la feuille » : montre-t-il la tête, le bec, les pattes ? Nomme-t-il une partie ? Montre-t-il la feuille ? Notez à part s'il a compris en français ou avec le geste.",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-PS-TSP-TRP-03",
+      "watchFor": "Dans « Maintenant ou après ? » : fait-il l'action « maintenant » et attend-il « après » ? Part-il au « tout de suite » ? L'attente reste très courte ; aucune punition.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Trois parties de la poule seulement (la tête, le bec, les pattes) ; seulement « maintenant / après » sans attente ; la comptine sans la dernière ligne.",
+    "harder": "Ajoutez les ailes et les plumes, et une fleur ; l'enfant donne lui-même le signal « tout de suite » à Nounours ; il dit seul « picoti, picota »."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : une poule dessinée à la main, une feuille avec sa tige, deux cartes de mains, des fruits et la vaisselle de la cuisine suffisent.",
+  "safety": [
+    "Une vraie poule ou un animal inconnu se regardent de loin, sans les toucher ; dehors, l'adulte tient la main de l'enfant (SR-OUT).",
+    "Fruits entiers et gros ; pas de raisin ni de noix ; on ne mange pas pendant le jeu (SR-FOOD, SR-SMALL).",
+    "Plante non toxique ; on se lave les mains après l'avoir touchée.",
+    "Sol dégagé pour la course de la poule (SR-MOVE).",
+    "Le français d'abord ; gestes et mots anglais accueillis (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, yeux frottés, refus répétés, agitation, pleurs. Gardez trois parties de la poule et la comptine, puis le rituel de fin. On laisse tomber d'abord la feuille, puis le jeu « tout de suite » ; on garde la comptine si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant ; un dessin fait à la main remplace les photos d'animaux.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "L'élevage d'animaux de la classe est remplacé par un dessin et l'observation de loin. Le sens exact de « tout à l'heure » se construit encore. La prononciation de chaque son de la comptine n'est pas évaluée."
+}

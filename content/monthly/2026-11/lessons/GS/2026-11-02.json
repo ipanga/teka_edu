@@ -1,0 +1,257 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-GS-2026-11-02",
+  "academicYear": "2026-2027",
+  "level": "GS",
+  "date": "2026-11-02",
+  "contentOrigin": "canonical",
+  "title": "Le cabinet du docteur Mina : nous, vous, et qui a le plus de patients ?",
+  "goals": [
+    {
+      "fr": "Compter chaque objet une seule fois, puis comparer deux collections et deux nombres écrits : dire où il y en a le plus, le moins ou autant.",
+      "enParentNote": "Comparing written numerals starts today, always with the real objects next to the cards."
+    },
+    {
+      "fr": "Employer « nous » et « vous » dans un jeu de docteur, et retrouver des rimes dans une comptine nouvelle.",
+      "enParentNote": "« Vous » is used here to talk to two patients at once (plural), not as the polite form."
+    }
+  ],
+  "childSentence": "Vous avez mal où, Pilou et Nounours ? — Nous avons mal au ventre ! Huit patients ici, six là-bas : huit, c'est plus !",
+  "competencyLinks": {
+    "focus": ["TK-GS-MTH-QTY-06", "TK-GS-MTH-QTY-03", "TK-GS-LNG-SYN-01"],
+    "review": ["TK-GS-LNG-PHM-02", "TK-GSB-LNG-PRN-01", "TK-GSB-LNG-PRN-02"],
+    "observe": [],
+    "readinessChecks": [
+      {
+        "competencyId": "TK-GSB-LNG-PRN-01",
+        "ifNotYetSeen": "Si l'enfant ne distingue pas encore chat/chant ou beau/bon, refaites deux paires en exagérant, une main sur le nez. Demain, le jeu ch/s commence seulement à l'écoute (montrer la bonne image) et sa prononciation n'est pas notée comme réussie."
+      },
+      {
+        "competencyId": "TK-GSB-LNG-PRN-02",
+        "ifNotYetSeen": "Si poule/boule ou fou/vous ne sont pas encore distingués, l'enfant pose la main sur sa gorge pour sentir la différence, sans insister. Demain, ch/j et s/z restent un jeu d'écoute ; on ne note pas leur prononciation comme réussie ce jour-là."
+      }
+    ]
+  },
+  "entryCheck": "Le 30 octobre, l'enfant a comparé quatre et six chaussettes en comptant chaque panier. S'il n'y arrivait pas encore, aujourd'hui on compare d'abord en alignant les objets un à un, sans cartes-nombres, et la comparaison des nombres écrits n'est pas notée comme réussie.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-GS-MTH-QTY-06",
+      "indicators": [
+        "Dit où il y a le plus (ou le moins) de patients après avoir compté les deux salles d'attente.",
+        "Compare deux cartes-nombres jusqu'à dix en s'appuyant sur les objets posés à côté (« huit, c'est plus que six »).",
+        "Dit « autant » quand les deux collections ont le même nombre."
+      ]
+    },
+    {
+      "competencyId": "TK-GS-MTH-QTY-03",
+      "indicators": [
+        "Déplace chaque doudou soigné vers le lit pour ne le compter qu'une fois.",
+        "Explique sa façon de faire : « Je pousse ceux que j'ai comptés. »",
+        "Ne saute aucun objet et n'en compte aucun deux fois dans une rangée de huit."
+      ]
+    },
+    {
+      "competencyId": "TK-GS-LNG-SYN-01",
+      "indicators": [
+        "Dit « vous » pour parler à deux patients à la fois (« Vous avez mal où ? »).",
+        "Répond avec « nous » quand il parle pour lui et un autre (« Nous chantons »).",
+        "Reprend « nous » ou « vous » après une reformulation de l'adulte."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Doudous, peluches ou petites figurines : les « patients »",
+      "qty": "14 environ",
+      "safety": "Sans petite pièce qui se détache."
+    },
+    {
+      "item": "Pilou le hérisson et Mina la souris (marionnettes de la maison)",
+      "qty": "2",
+      "safety": "Sans petite décoration collée."
+    },
+    {
+      "item": "Bandes de papier ou morceaux de ruban adhésif de peintre : les « pansements »",
+      "qty": "10",
+      "safety": "Pas de vrai pansement sur la peau de l'enfant ; rien à avaler."
+    },
+    {
+      "item": "Deux coussins (les salles d'attente) et une serviette (le lit)",
+      "qty": "2 + 1",
+      "safety": "Rien à signaler."
+    },
+    {
+      "item": "Cartes-nombres de 1 à 10 écrites à la main",
+      "qty": "10",
+      "safety": "Rien à signaler."
+    },
+    {
+      "item": "Un rouleau de carton (le « stéthoscope » pour de faux du docteur)",
+      "qty": "1",
+      "safety": "Posé seulement sur le doudou ; on fait semblant d'écouter, jamais contre une oreille ; on ne souffle ni ne crie dedans (SR-SOUND)."
+    }
+  ],
+  "preparation": {
+    "minutes": 8,
+    "steps": [
+      "Lisez le guide une fois, avec la comptine à voix haute.",
+      "Déroulé : rituel 3 min → « L'oreille du docteur » 10 min → pause mouvement 3 min → « Les deux salles d'attente » 9 min → eau 3 min → « La comptine du docteur » 9 min → rituel de fin 4 min.",
+      "Posez six patients sur un coussin et huit sur l'autre. Préparez les pansements et les cartes-nombres.",
+      "Rangez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : la date et la boîte à comptines", "kind": "ritual", "minutes": 3, "adultGuided": true },
+    { "name": "Pause mouvement : le docteur dit « touchez… »", "kind": "movement", "minutes": 3, "adultGuided": false },
+    { "name": "Eau et pause", "kind": "transition", "minutes": 3, "adultGuided": false },
+    { "name": "Rituel de fin : nous avons fini !", "kind": "ritual", "minutes": 4, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "block",
+      "title": "L'oreille du docteur",
+      "minutes": 10,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (3 min) : « Bonjour ! Aujourd'hui, nous sommes… » L'enfant dit la date avec le calendrier, puis tire une comptine de la boîte et vous la chantez ensemble.",
+        "Repère de départ : « Le docteur pose son stéthoscope sur le ventre de Nounours et écoute bien. Répète comme moi : chat… chant ; beau… bon ; fée… fin. » Puis : « poule… boule ; fou… vous ; seau… zoo. » L'enfant répète et dit si c'est pareil ou différent. (Pas encore vu : voir le repère.)",
+        "Le cabinet ouvre : l'enfant est le docteur. Pilou et Nounours arrivent ensemble. Soufflez-lui : « On parle aux deux à la fois : vous. » L'enfant demande : « Vous avez mal où ? »",
+        "Les patients répondent : « Nous avons mal au ventre. » Puis inversez : vous êtes le docteur, l'enfant tient deux patients et répond pour eux avec « nous ».",
+        "Ensuite, pause mouvement (3 min) : « Le docteur dit : touchez votre genou ! » L'enfant touche, puis c'est lui qui donne les ordres avec « touchez »."
+      ],
+      "expectedChildAction": "L'enfant répète des paires de sons proches et dit si elles sont pareilles, puis joue le docteur en disant « vous » à deux patients et répond pour deux avec « nous ».",
+      "dialogue": [
+        {
+          "parentFr": "Pilou et Nounours arrivent ensemble. Qu'est-ce que tu leur demandes ?",
+          "expectedChild": "« Tu as mal où ? » ou « Where does it hurt? »",
+          "recastFr": "Ils sont deux, alors on dit : « Vous avez mal où ? » Vas-y, demande-leur."
+        },
+        {
+          "parentFr": "Toi et Mina, vous avez mal où ?",
+          "expectedChild": "« On a mal à la tête. »",
+          "recastFr": "Nous avons mal à la tête. Toi et Mina, c'est « nous » !"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-GSB-LNG-PRN-01" },
+        { "tagKind": "review", "competencyId": "TK-GSB-LNG-PRN-02" },
+        { "tagKind": "focus", "competencyId": "TK-GS-LNG-SYN-01" }
+      ]
+    },
+    {
+      "index": 2,
+      "kind": "block",
+      "title": "Les deux salles d'attente",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Montrez la rangée de huit patients : « Chaque patient reçoit un pansement. Comment faire pour n'en oublier aucun ? » Laissez l'enfant proposer, puis : « Quand il est soigné, il va sur le lit. »",
+        "L'enfant colle un pansement, déplace le patient sur la serviette et compte à voix haute. Faites-lui dire sa méthode : « Je pousse ceux que j'ai comptés. »",
+        "Deux salles d'attente : six patients sur un coussin, huit sur l'autre. « Où il y a le plus de patients ? » L'enfant compte chaque salle et pose la bonne carte-nombre devant.",
+        "Comparez les cartes : « Six, huit : lequel est le plus grand ? » Vérifiez en alignant les patients face à face : deux restent seuls.",
+        "Rejouez avec cinq et cinq (« autant ! »), puis avec les cartes seules (sept et neuf), les patients à côté pour vérifier. Ensuite, eau et pause (3 min)."
+      ],
+      "expectedChildAction": "L'enfant soigne et compte chaque patient une seule fois en le déplaçant, compare deux salles en comptant, pose les cartes-nombres et dit lequel est le plus grand, ou « autant ».",
+      "dialogue": [
+        {
+          "parentFr": "Comment tu fais pour ne pas compter deux fois le même patient ?",
+          "expectedChild": "« Je le mets sur le lit. »",
+          "recastFr": "Tu le mets sur le lit quand il est compté. Comme ça, tu n'en oublies pas et tu n'en comptes pas deux fois."
+        },
+        {
+          "parentFr": "Six patients ici, huit là-bas. Où il y en a le plus ?",
+          "expectedChild": "« Là ! » (il montre) ou « eight ».",
+          "recastFr": "Là, il y en a huit. Huit, c'est plus que six. Et ici, six, c'est moins que huit."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-GS-MTH-QTY-03" },
+        { "tagKind": "focus", "competencyId": "TK-GS-MTH-QTY-06" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "block",
+      "title": "La comptine du docteur",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Dites la nouvelle comptine Teka, en montrant le cou puis le nez : « Docteur Mina, j'ai mal au cou ! / — Mets ton écharpe, petit hibou. / Docteur Mina, j'ai mal au nez ! / — Mouche-toi bien, et va jouer ! »",
+        "Redites-la lentement : « Cou… hibou : ça rime ! Nez… jouer : ça finit pareil. » L'enfant tape dans les mains sur les mots qui riment.",
+        "Inventez ensemble une nouvelle strophe : « Docteur Mina, j'ai mal au dos ! / — … » L'enfant propose un mot qui rime avec dos (beau, chaud, l'eau, gros).",
+        "Chantez-la à deux voix : « Nous chantons pour Mina ! » Puis demandez à Pilou et Mina : « Vous chantez avec nous ? » Ajoutez la carte de la comptine dans la boîte.",
+        "Juste après, rituel de fin (4 min) : l'enfant dit une chose qu'il a faite comme docteur, puis « Nous avons fini ! »"
+      ],
+      "expectedChildAction": "L'enfant repère les mots qui riment dans la comptine, propose un mot qui rime pour une nouvelle strophe et chante avec « nous » et « vous ».",
+      "dialogue": [
+        {
+          "parentFr": "Docteur Mina, j'ai mal au dos ! Qu'est-ce qui rime avec dos ?",
+          "expectedChild": "« Gros ! » ou « Lavabo ! »",
+          "recastFr": "Dos… gros : ça rime ! « Docteur Mina, j'ai mal au dos ! — Ne porte pas ce sac trop gros ! »"
+        },
+        {
+          "parentFr": "Pilou et Mina, vous chantez avec nous ?",
+          "expectedChild": "« Oui, nous chantons ! » (en faisant parler les marionnettes)",
+          "recastFr": "Oui, nous chantons tous ensemble !"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-GS-LNG-PHM-02" },
+        { "tagKind": "focus", "competencyId": "TK-GS-LNG-SYN-01" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: nous = we, vous = you (talking to two or more). Le plus / le moins / autant = the most / the fewest / the same number. Rimer = to rhyme. Sound pairs chat/chant, beau/bon are nasal vowels; poule/boule, fou/vous differ only by the voice in the throat. These prepare tomorrow's ch/s game."
+  },
+  "practice": "Pendant la semaine, comparez deux tas (cuillères, chaussettes) : « Où il y en a le plus ? Compte pour vérifier. » À table, posez des questions à deux personnes avec « vous ». Chantez la comptine du docteur.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-GS-LNG-PHM-02",
+      "minutes": 3,
+      "how": "Dans « La comptine du docteur » : l'enfant tape sur les mots qui riment (cou/hibou, nez/jouer) et propose un mot qui rime avec dos."
+    },
+    {
+      "competencyId": "TK-GSB-LNG-PRN-01",
+      "minutes": 1,
+      "how": "Repère de départ de « L'oreille du docteur » : l'enfant répète chat/chant, beau/bon, fée/fin et dit si c'est pareil ou différent."
+    },
+    {
+      "competencyId": "TK-GSB-LNG-PRN-02",
+      "minutes": 1,
+      "how": "Même repère : l'enfant répète poule/boule, fou/vous, seau/zoo, la main sur la gorge s'il le veut."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-GS-MTH-QTY-06",
+      "watchFor": "L'enfant compare-t-il deux salles en comptant chacune ? Dit-il lequel est le plus grand de deux nombres écrits, en vérifiant avec les objets ? Notez s'il a eu besoin d'aligner les objets.",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-GS-LNG-SYN-01",
+      "watchFor": "L'enfant dit-il « vous » à deux patients et « nous » pour lui et un autre, seul ou après reformulation ? Notez la langue utilisée.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Cinq et sept patients ; on aligne toujours les deux salles face à face avant de poser les cartes ; l'adulte souffle « vous » à chaque fois ; on garde une seule strophe de la comptine.",
+    "harder": "Salles de neuf et dix patients ; comparer trois cartes-nombres et les ranger du plus petit au plus grand ; l'enfant invente deux strophes avec des rimes."
+  },
+  "printerFreeVariant": "Aucune impression : les patients sont des doudous de la maison, les pansements des bandes de papier, les cartes-nombres sont écrites à la main.",
+  "safety": [
+    "On joue au docteur seulement avec des doudous et des marionnettes ; aucun examen ni pansement sur l'enfant (SR-PRIV).",
+    "Le rouleau de carton se pose seulement sur le ventre du doudou : on fait semblant d'écouter, sans jamais le mettre contre l'oreille de quelqu'un ; on ne souffle ni ne crie dedans ; les sons restent à voix normale (SR-SOUND).",
+    "Pendant « touchez… », espace dégagé, pieds nus ou chaussettes antidérapantes (SR-MOVE).",
+    "Le français d'abord ; l'enfant peut répondre en anglais ou en mélangeant, et l'adulte redit en français sans corriger (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, patients lancés au hasard, refus. Gardez une seule salle d'attente à comparer, puis chantez la comptine et terminez. On laisse tomber d'abord les cartes seules, puis la nouvelle strophe. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Les paires de sons sont un repère d'écoute, pas un diagnostic : une difficulté qui dure se signale à un professionnel. Comparer des nombres écrits sans objets viendra plus tard (SR-IND)."
+}

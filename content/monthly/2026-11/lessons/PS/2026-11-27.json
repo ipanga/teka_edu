@@ -1,0 +1,207 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-PS-2026-11-27",
+  "academicYear": "2026-2027",
+  "level": "PS",
+  "date": "2026-11-27",
+  "contentOrigin": "canonical",
+  "title": "La route de Nounours : regarde ton crayon !",
+  "goals": [
+    {
+      "fr": "Tracer avec un gros crayon sur une large route dessinée, en regardant son crayon, jusqu'à la maison de Nounours.",
+      "enParentNote": "New today: eyes guide the hand. A wide road, a thick crayon; precision is not assessed."
+    },
+    {
+      "fr": "Reconnaître le signal du début et de la fin de chaque moment, et donner soi-même le signal.",
+      "enParentNote": "Deepening start and end signals: the same words and sound every day."
+    }
+  ],
+  "childSentence": "Ding, ding, ding : on commence ! Je regarde mon crayon jusqu'à la maison. C'est fini !",
+  "competencyLinks": {
+    "focus": ["TK-PS-LNG-GES-02", "TK-PS-TSP-DUR-02"],
+    "review": ["TK-PS-EVR-REL-01", "TK-PS-MTH-QTY-03", "TK-PS-VIV-COR-01"],
+    "observe": [],
+    "readinessChecks": []
+  },
+  "entryCheck": "Point de départ : l'enfant fait des traits et des points (10 et 23 novembre) et connaît « On commence » et « C'est fini » depuis septembre. Il a joué au « oui, non, stop » le 17 novembre. Tracer sur une route est nouveau.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-PS-LNG-GES-02",
+      "indicators": [
+        "Regarde la route pendant qu'il trace.",
+        "S'arrête près de la maison dessinée au bout de la route."
+      ]
+    },
+    {
+      "competencyId": "TK-PS-TSP-DUR-02",
+      "indicators": [
+        "Commence et s'arrête au signal de l'adulte.",
+        "Dit ou montre que l'activité est « finie », et donne lui-même le signal."
+      ]
+    }
+  ],
+  "materials": [
+    { "item": "Une grande feuille avec trois larges routes dessinées par l'adulte (deux traits parallèles), de Nounours à une maison", "qty": "1", "safety": "Rien à signaler." },
+    { "item": "Gros crayons de cire ou feutres épais lavables", "qty": "3", "safety": "Capuchons gardés par l'adulte (SR-ART, SR-SMALL)." },
+    { "item": "Une casserole froide et une cuillère en bois (la cloche du début et de la fin)", "qty": "1 + 1", "safety": "Casserole froide ; trois petits coups, volume moyen (SR-SOUND)." },
+    { "item": "Une feuille et un feutre pour dessiner Nounours", "qty": "1 + 1", "safety": "Feutre lavable (SR-ART)." },
+    { "item": "Nounours et Lili la tortue", "qty": "2", "safety": "Peluches sans petite pièce (SR-SMALL)." }
+  ],
+  "preparation": {
+    "minutes": 6,
+    "steps": [
+      "Lisez le guide une fois.",
+      "Déroulé, à adapter : rituel d'ouverture 2 min → « Ding, ding, ding : on commence ! » 4 min → jeu libre 10 min → pause mouvement 5 min → « La route de Nounours » 3 min → « Le dessin de Nounours » 12 min → boisson et repos 5 min → histoire 3 min → rituel de fin 1 min.",
+      "Dessinez trois routes larges (deux traits à trois doigts d'écart) : une droite, une qui tourne, une en vague. Au début, un petit Nounours ; au bout, une maison.",
+      "Posez la casserole froide et la cuillère. Mettez le téléphone hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour et comptine du mois", "kind": "ritual", "minutes": 2, "adultGuided": true },
+    { "name": "Jeu libre, au choix de l'enfant (après la cloche)", "kind": "free_play", "minutes": 10, "adultGuided": false },
+    { "name": "Pause mouvement : marcher sur une route imaginaire, s'arrêter à la maison", "kind": "movement", "minutes": 5, "adultGuided": false },
+    { "name": "Pause boisson et repos (avant l'histoire)", "kind": "rest", "minutes": 5, "adultGuided": false },
+    { "name": "Rituel de fin : l'enfant sonne la cloche, c'est fini", "kind": "ritual", "minutes": 1, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "micro_block",
+      "title": "Ding, ding, ding : on commence !",
+      "minutes": 4,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (2 min) : tapez trois petits coups sur la casserole froide : « Ding, ding, ding : on commence ! » Chantez la comptine du mois avec les gestes.",
+        "Montrez la cloche : « Ce soir, la cloche dit quand on commence et quand c'est fini. Trois coups : un, deux, trois ! On compte ensemble ? » Il tape trois coups en comptant avec vous.",
+        "Petit jeu : vous dansez ; il sonne trois coups, tout le monde s'arrête : « C'est fini ! » Puis il sonne : « On commence ! » et on repart. Deux ou trois fois.",
+        "Ensuite, il sonne lui-même pour commencer le jeu libre (10 min), puis pour la pause mouvement (5 min)."
+      ],
+      "expectedChildAction": "L'enfant tape trois coups en comptant, commence et s'arrête au signal, et donne lui-même le signal « On commence ! » ou « C'est fini ! ».",
+      "dialogue": [
+        { "parentFr": "Trois coups : un, deux… ?", "expectedChild": "« Trois ! » en tapant.", "recastFr": "Trois ! Ding, ding, ding : on commence !" },
+        { "parentFr": "La cloche a sonné. C'est… ?", "expectedChild": "« Fini ! »", "recastFr": "C'est fini ! On s'arrête." }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-TSP-DUR-02" },
+        { "tagKind": "review", "competencyId": "TK-PS-MTH-QTY-03" }
+      ]
+    },
+    {
+      "index": 2,
+      "kind": "micro_block",
+      "title": "La route de Nounours",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement, montrez la grande feuille : « Nounours rentre à la maison. Il suit la route. Regarde ton crayon, et va jusqu'à la maison ! »",
+        "Il trace sur la route droite, en restant entre les deux traits si possible. « Stop à la maison ! » Puis la route qui tourne, puis la vague.",
+        "Ne corrigez pas s'il sort de la route : « Oups, Nounours est dans l'herbe ! On revient sur la route. »"
+      ],
+      "expectedChildAction": "L'enfant trace sur les routes larges en regardant son crayon et s'arrête près de la maison.",
+      "dialogue": [
+        { "parentFr": "Regarde ton crayon. Où va Nounours ?", "expectedChild": "Il trace et montre la maison.", "recastFr": "À la maison ! Tu regardes ton crayon, bravo." },
+        { "parentFr": "Tu t'arrêtes où ?", "expectedChild": "Il s'arrête à la maison.", "recastFr": "Stop à la maison ! Nounours est arrivé." }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-LNG-GES-02" }]
+    },
+    {
+      "index": 3,
+      "kind": "play",
+      "title": "Le dessin de Nounours",
+      "minutes": 12,
+      "optional": false,
+      "adultGuided": false,
+      "steps": [
+        "Juste après les routes, l'enfant sonne : « On commence ! » Posez Nounours à côté de la feuille blanche. Il dessine Nounours, ou autre chose qu'il choisit.",
+        "S'il dessine Nounours, regardez ensemble : « Il a une tête ? Des bras ? Des jambes ? » Il ajoute ce qu'il veut. Le dessin n'est pas corrigé.",
+        "Il peut aussi tracer d'autres routes sur la grande feuille, ou faire marcher Nounours dessus. C'est lui qui décide.",
+        "Ensuite, il sonne « C'est fini ! », on range et on passe à la pause boisson et repos (5 min)."
+      ],
+      "expectedChildAction": "L'enfant dessine Nounours ou un autre sujet, ajoute des parties du corps s'il le veut, et donne les signaux de début et de fin.",
+      "dialogue": [
+        { "parentFr": "Nounours a des bras sur ton dessin ?", "expectedChild": "Il ajoute deux traits.", "recastFr": "Deux bras ! Et des jambes ?" },
+        { "parentFr": "C'est fini ? Qui sonne la cloche ?", "expectedChild": "« Moi ! » et il sonne.", "recastFr": "Ding, ding, ding : c'est fini !" }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-PS-VIV-COR-01" },
+        { "tagKind": "focus", "competencyId": "TK-PS-TSP-DUR-02" },
+        { "tagKind": "focus", "competencyId": "TK-PS-LNG-GES-02" }
+      ]
+    },
+    {
+      "index": 4,
+      "kind": "story",
+      "title": "Histoire : on se donne la main ?",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause boisson et repos, asseyez-vous avec l'enfant, Nounours et Lili. Racontez lentement (histoire originale Teka).",
+        "« Nounours et Lili marchent sur la route. Nounours demande : “Lili, je peux te donner la main ?” Lili dit : “Non, pas maintenant.” “D'accord.” Plus loin, il y a une grande flaque. Lili demande : “Nounours, tu me donnes la main ?” “Oui !” Ils sautent la flaque ensemble et arrivent à la maison. »",
+        "Racontez une deuxième fois : l'enfant fait dire « oui » ou « non » à Lili, et Nounours répond toujours « d'accord ».",
+        "Rituel de fin (1 min) : l'enfant sonne trois coups : « C'est fini. Bravo ! » Au revoir Nounours, au revoir Lili."
+      ],
+      "expectedChildAction": "L'enfant écoute, fait répondre Lili par « oui » ou « non », entend Nounours dire « d'accord », et sonne la fin de la séance.",
+      "dialogue": [
+        { "parentFr": "Lili, je peux te donner la main ?", "expectedChild": "Il fait dire « non » ou « oui » à Lili.", "recastFr": "Lili a dit non : Nounours dit « d'accord ». (Ou : Lili a dit oui : ils se donnent la main.)" },
+        { "parentFr": "Qui sonne la fin ?", "expectedChild": "Il prend la cuillère.", "recastFr": "Toi ! Ding, ding, ding : c'est fini." }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-PS-EVR-REL-01" },
+        { "tagKind": "focus", "competencyId": "TK-PS-TSP-DUR-02" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: regarde ton crayon = look at your crayon, la route = the road, on commence / c'est fini = we start / it's finished, la cloche = the bell, je peux te donner la main ? = can I hold your hand?, d'accord = OK. Use the same start and end signal at every session from now on. If your child resists transitions, sing a one-minute warning."
+  },
+  "practice": "Pendant la semaine, utilisez la même cloche (trois coups) pour commencer et finir le bain ou le rangement ; tracez des routes à la craie ou dans le sable ; demandez avant de prendre la main.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-PS-EVR-REL-01",
+      "minutes": 1,
+      "how": "Dans l'histoire : Lili répond « oui » ou « non » quand Nounours demande à lui donner la main, et Nounours dit toujours « d'accord » (17 novembre)."
+    },
+    {
+      "competencyId": "TK-PS-MTH-QTY-03",
+      "minutes": 1,
+      "how": "Dans « Ding, ding, ding » : l'enfant tape trois coups en comptant « un, deux, trois » avec l'adulte (11 novembre)."
+    },
+    {
+      "competencyId": "TK-PS-VIV-COR-01",
+      "minutes": 2,
+      "how": "Dans « Le dessin de Nounours » : l'enfant dessine Nounours et ajoute, s'il le veut, la tête, les bras, les jambes, en les nommant (6 novembre)."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-PS-LNG-GES-02",
+      "watchFor": "Dans « La route de Nounours » : regarde-t-il la route pendant qu'il trace ? S'arrête-t-il près de la maison ? La précision n'est pas évaluée.",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-PS-TSP-DUR-02",
+      "watchFor": "Avec la cloche : commence-t-il et s'arrête-t-il au signal ? Dit-il « fini » ? Donne-t-il lui-même le signal ? Notez à part s'il a compris « on commence » en français.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Une seule route droite, très large ; deux coups de cloche ; l'adulte sonne et l'enfant s'arrête.",
+    "harder": "Une route plus étroite qui tourne deux fois ; l'enfant sonne tous les signaux de la soirée ; il dessine Nounours avec cinq parties du corps."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : une grande feuille avec des routes dessinées à la main, de gros crayons, une casserole froide et une cuillère suffisent.",
+  "safety": [
+    "Casserole froide ; petits coups à volume moyen, jamais près des oreilles (SR-SOUND).",
+    "Crayons et feutres lavables ; capuchons gardés par l'adulte (SR-ART, SR-SMALL).",
+    "Sol dégagé pour la marche sur la route imaginaire (SR-MOVE).",
+    "EVAR : dans l'histoire, la réponse de Lili est toujours respectée ; on ne demande rien de personnel à l'enfant (SR-EVAR).",
+    "Le français d'abord ; gestes et mots anglais accueillis (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, yeux frottés, refus répétés, agitation, pleurs. Gardez une route et la cloche, puis le rituel de fin sonné par l'enfant. On laisse tomber d'abord la route en vague, puis le dessin ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "La précision du tracé n'est pas évaluée. Le signal de début et de fin est un rituel de famille, pas une sonnerie d'école. Le dessin du corps n'est pas évalué."
+}

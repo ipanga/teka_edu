@@ -1,0 +1,246 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-GS-2026-11-24",
+  "academicYear": "2026-2027",
+  "level": "GS",
+  "date": "2026-11-24",
+  "contentOrigin": "canonical",
+  "title": "Les familles du marché et la table avant la fin du sablier",
+  "goals": [
+    {
+      "fr": "Ranger les mots de la cuisine en familles (les fruits, les légumes, les ustensiles), trouver le mot qui les regroupe et des mots de la même famille (cuisine, cuisiner, cuisinier).",
+      "enParentNote": "Hypernym = the « umbrella » word: la mangue, la banane → des fruits."
+    },
+    {
+      "fr": "Mettre la table pour quatre avant la fin du sablier, en s'organisant grâce aux repères de l'adulte (« la moitié », « presque fini »)."
+    },
+    {
+      "fr": "Prolonger un collier de fruits qui se répète et dire sa règle."
+    }
+  ],
+  "childSentence": "La mangue, la banane et la papaye, ce sont des fruits ! Le cuisinier cuisine dans la cuisine. Le sablier est à la moitié : je me dépêche pour les cuillères.",
+  "competencyLinks": {
+    "focus": ["TK-GS-LNG-VOC-02", "TK-GS-TSP-DUR-01"],
+    "review": ["TK-GS-MTH-GRD-01", "TK-GSB-MTH-MOT-04", "TK-GSB-MTH-MOT-03"],
+    "observe": ["TK-GS-TSP-TRP-03", "TK-GS-MTH-RNG-01"],
+    "readinessChecks": [
+      {
+        "competencyId": "TK-GSB-MTH-MOT-04",
+        "ifNotYetSeen": "Si l'enfant ne prolonge pas encore un motif simple (banane, mangue, banane, mangue…) en disant la règle, demain le motif qui grandit est reporté : on prolonge encore des motifs simples, et décrire un motif évolutif n'est pas noté comme réussi."
+      },
+      {
+        "competencyId": "TK-GSB-MTH-MOT-03",
+        "ifNotYetSeen": "Si l'enfant ne décrit pas encore avec ses mots un motif qui se répète, demain l'adulte décrit d'abord le motif à voix haute et l'enfant le complète ; la description d'un motif évolutif n'est pas notée comme réussie."
+      }
+    ]
+  },
+  "entryCheck": "Hier, l'enfant a rangé des aliments en fruits et légumes. S'il n'y arrivait pas encore, le marché d'aujourd'hui garde ces deux familles avec de vrais aliments, et les mots de la même famille (cuisiner, cuisinier) ne sont pas notés comme réussis.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-GS-LNG-VOC-02",
+      "indicators": [
+        "Range les mots du marché en au moins trois familles et dit le mot qui les regroupe (des fruits, des légumes, des ustensiles).",
+        "Trouve l'intrus dans une famille et explique pourquoi.",
+        "Propose un mot de la même famille (cuisine → cuisinier ; jardin → jardinier)."
+      ]
+    },
+    {
+      "competencyId": "TK-GS-TSP-DUR-01",
+      "indicators": [
+        "Dit son plan avant de retourner le sablier (« d'abord les assiettes, ensuite… »).",
+        "Accélère ou change d'ordre quand l'adulte dit « la moitié » ou « presque fini ».",
+        "Termine la table, ou dit ce qu'il n'a pas eu le temps de faire."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Aliments et ustensiles : mangue, banane, papaye ou orange, tomate, carotte, oignon, manioc, cuillère, louche, bol",
+      "qty": "10 environ",
+      "safety": "Rien à manger ; pas de couteau (SR-TOOLS)."
+    },
+    {
+      "item": "Le sablier du 6 octobre (ou une chanson de deux minutes)",
+      "qty": "1",
+      "safety": "Sablier en plastique ; on ne le secoue pas."
+    },
+    {
+      "item": "Quatre assiettes en plastique, quatre cuillères, quatre gobelets, une nappe ou un pagne",
+      "qty": "4 + 4 + 4 + 1",
+      "safety": "Plastique seulement, rien en verre."
+    },
+    {
+      "item": "Une ficelle et une pince à linge (pour la nappe et la table)",
+      "qty": "1 + 1",
+      "safety": "Ficelle jamais autour du cou."
+    },
+    {
+      "item": "Bouchons de deux couleurs, ou des bananes et mangues dessinées sur des cartes (le collier de fruits)",
+      "qty": "12",
+      "safety": "Rangés hors de portée d'un enfant plus jeune (SR-SMALL)."
+    }
+  ],
+  "preparation": {
+    "minutes": 8,
+    "steps": [
+      "Lisez le guide une fois.",
+      "Déroulé : rituel 3 min → « Les familles du marché » 10 min → pause mouvement 3 min → « Le collier de fruits » 9 min → eau 3 min → « La table avant la fin du sablier » 9 min → rituel de fin 4 min.",
+      "Posez les aliments et ustensiles en vrac sur une natte ou une table (le marché). Rangez la nappe pliée dans une autre pièce.",
+      "Rangez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : la date dite par l'enfant", "kind": "ritual", "minutes": 3, "adultGuided": true },
+    { "name": "Pause mouvement : le marché qui danse", "kind": "movement", "minutes": 3, "adultGuided": false },
+    { "name": "Eau et pause", "kind": "transition", "minutes": 3, "adultGuided": false },
+    { "name": "Rituel de fin : à table, Pilou !", "kind": "ritual", "minutes": 4, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "block",
+      "title": "Les familles du marché",
+      "minutes": 10,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (3 min) : sans aide, l'enfant dit la date complète : « Aujourd'hui, nous sommes mardi vingt-quatre novembre. » Vérifiez ensemble sur le calendrier.",
+        "Le marché est en désordre ! « Range ensemble ce qui va ensemble. » L'enfant fait des tas. « Comment on appelle cette famille ? » (des fruits, des légumes, des ustensiles)",
+        "L'intrus : posez une cuillère parmi les fruits. « Qu'est-ce qui ne va pas avec les autres ? Pourquoi ? »",
+        "Les familles de mots : « Dans la cuisine, celui qui cuisine, c'est le… cuisinier. » « Le pain, celui qui fait le pain, c'est le… boulanger. » « Le jardin → le jardinier. » L'enfant en propose un autre.",
+        "Ensuite, pause mouvement (3 min) : quand vous dites « fruits ! », l'enfant saute ; « légumes ! », il s'accroupit ; « ustensiles ! », il tourne."
+      ],
+      "expectedChildAction": "L'enfant dit la date, range le marché en familles, nomme chaque famille, trouve l'intrus et explique, et propose des mots de la même famille.",
+      "dialogue": [
+        {
+          "parentFr": "La mangue, la banane, la papaye : comment on appelle cette famille ?",
+          "expectedChild": "« Les choses sucrées ? »",
+          "recastFr": "Oui, elles sont sucrées : ce sont des fruits. La mangue, la banane et la papaye sont des fruits."
+        },
+        {
+          "parentFr": "Celui qui travaille dans le jardin, c'est le… ?",
+          "expectedChild": "« Le jardineur ! »",
+          "recastFr": "Presque : le jardinier ! Jardin, jardinier ; cuisine, cuisinier. Ce sont des mots de la même famille."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "observe", "competencyId": "TK-GS-TSP-TRP-03" },
+        { "tagKind": "focus", "competencyId": "TK-GS-LNG-VOC-02" }
+      ]
+    },
+    {
+      "index": 2,
+      "kind": "block",
+      "title": "Le collier de fruits",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Repère de départ : commencez un collier : banane, mangue, banane, mangue… « Continue ! Quelle est la règle ? » (Pas encore vu : voir le repère.)",
+        "« Raconte-moi ton collier avec tes mots. » L'enfant décrit : « Une banane, une mangue, et ça recommence. » (Pas encore vu : voir le repère.)",
+        "Un collier un peu plus difficile : banane, banane, mangue ; banane, banane, mangue… L'enfant continue et dit la règle.",
+        "Les rangs : « Quel est le troisième fruit ? Le septième ? » L'enfant compte depuis le début du collier. « Mets une carotte à la place du cinquième. »",
+        "Ensuite, eau et pause (3 min)."
+      ],
+      "expectedChildAction": "L'enfant prolonge deux colliers qui se répètent, dit leur règle avec ses mots, trouve le fruit qui est à un rang donné et remplace le cinquième.",
+      "dialogue": [
+        {
+          "parentFr": "Quelle est la règle de ton collier ?",
+          "expectedChild": "« Banane, mangue, banane, mangue. »",
+          "recastFr": "Une banane, une mangue, et ça recommence toujours pareil. C'est ça, la règle."
+        },
+        {
+          "parentFr": "Quel est le septième fruit ?",
+          "expectedChild": "Il compte « un, deux… sept » : « Une banane ! »",
+          "recastFr": "Premier, deuxième… septième : le septième fruit est une banane."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-GSB-MTH-MOT-04" },
+        { "tagKind": "review", "competencyId": "TK-GSB-MTH-MOT-03" },
+        { "tagKind": "observe", "competencyId": "TK-GS-MTH-RNG-01" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "block",
+      "title": "La table avant la fin du sablier",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "La nappe est dans l'autre pièce. « Est-elle assez longue pour la table ? On ne peut pas apporter la table ! » L'enfant reporte la longueur de la table sur la ficelle avec la pince, va comparer avec la nappe, revient et dit le résultat.",
+        "Défi : « Pilou, Mina, Zaza et toi venez manger. Mets la table pour quatre avant la fin du sablier. » Avant de retourner le sablier : « Quel est ton plan ? Qu'est-ce que tu fais d'abord ? »",
+        "Il commence. Donnez les repères : « La moitié du sable est tombée ! » puis « Presque fini ! » Laissez-le décider s'il accélère ou change d'ordre.",
+        "Quand le sable est tombé : « Qu'est-ce que tu as fini ? Qu'est-ce qu'il manque ? Qu'est-ce qui t'a aidé ? »",
+        "Juste après, rituel de fin (4 min) : les marionnettes s'assoient à table ; l'enfant dit la date à Pilou et le menu imaginaire du jour."
+      ],
+      "expectedChildAction": "L'enfant compare la longueur de la table et de la nappe avec une ficelle, annonce son plan, met la table en s'aidant des repères de temps de l'adulte et dit ce qu'il a fini ou non.",
+      "dialogue": [
+        {
+          "parentFr": "Le sablier est à la moitié. Qu'est-ce qu'il te reste à faire ?",
+          "expectedChild": "« Les cuillères et les gobelets ! »",
+          "recastFr": "Il reste les cuillères et les gobelets, et la moitié du temps. Tu crois que tu as le temps ?"
+        },
+        {
+          "parentFr": "La nappe est plus longue ou plus courte que la table ?",
+          "expectedChild": "« Plus longue, la ficelle est plus petite ! »",
+          "recastFr": "La ficelle de la table est plus courte que la nappe : la nappe est plus longue, elle couvrira toute la table."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-GS-MTH-GRD-01" },
+        { "tagKind": "focus", "competencyId": "TK-GS-TSP-DUR-01" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: une famille de mots = word family (cuisine, cuisinier); les fruits / les légumes / les ustensiles = fruit / vegetables / utensils; l'intrus = the odd one out. La moitié = half; presque fini = nearly done; le sablier = sand timer. Give time cues, then let your child decide what to do with them."
+  },
+  "practice": "Pendant la semaine, au marché ou à la cuisine, demandez « C'est de quelle famille ? ». Mettez la table avec le sablier ou une chanson. Faites des colliers de bouchons et demandez « Quelle est la règle ? ».",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-GS-MTH-GRD-01",
+      "minutes": 2,
+      "how": "Dans « La table avant la fin du sablier » : l'enfant reporte la longueur de la table sur une ficelle et la compare à la nappe rangée dans une autre pièce."
+    },
+    {
+      "competencyId": "TK-GSB-MTH-MOT-04",
+      "minutes": 2,
+      "how": "Repère de départ du « Collier de fruits » : l'enfant prolonge banane, mangue, banane, mangue… et dit la règle."
+    },
+    {
+      "competencyId": "TK-GSB-MTH-MOT-03",
+      "minutes": 1,
+      "how": "Même repère : l'enfant décrit son collier avec ses mots (« et ça recommence »)."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-GS-TSP-TRP-03",
+      "watchFor": "L'enfant dit-il seul la date complète (jour de la semaine, nombre, mois) ? Notez ce qu'il a dit seul et ce qu'il a vérifié sur le calendrier.",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-GS-MTH-RNG-01",
+      "watchFor": "L'enfant trouve-t-il le troisième et le septième fruit en comptant depuis le début ? Place-t-il un objet au cinquième rang ? Comparez avec le 11 novembre.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Deux familles (fruits, légumes) ; collier banane-mangue seulement ; mettre la table pour deux avec une chanson comme repère.",
+    "harder": "Quatre familles et un mot qui regroupe tout (des aliments) ; collier banane-banane-mangue-carotte ; la table pour quatre avec serviettes, et l'enfant prévoit son plan à voix haute."
+  },
+  "printerFreeVariant": "Aucune impression : les aliments et ustensiles viennent de la cuisine ; les cartes du collier, si besoin, sont dessinées à la main.",
+  "safety": [
+    "Aucun couteau ni plat chaud ; assiettes et gobelets en plastique (SR-TOOLS).",
+    "On marche, on ne court pas, entre la cuisine et la table, même pressé par le sablier (SR-MOVE).",
+    "Bouchons rangés et recomptés après, hors de portée d'un enfant plus jeune (SR-SMALL).",
+    "Le français d'abord ; l'enfant peut répondre en anglais ou en mélangeant, et l'adulte redit en français sans corriger (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : précipitation, énervement face au sablier, bâillements. Supprimez le sablier et mettez la table tranquillement ; gardez deux familles au marché. On laisse tomber d'abord le deuxième collier, puis la nappe à mesurer. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Le sablier sert de repère, pas de chronomètre : on ne compte pas les minutes et on ne note pas la vitesse. Les familles de mots sont un jeu oral, sans écriture (SR-IND)."
+}

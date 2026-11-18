@@ -1,0 +1,197 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-PS-2026-11-20",
+  "academicYear": "2026-2027",
+  "level": "PS",
+  "date": "2026-11-20",
+  "contentOrigin": "canonical",
+  "title": "Le livreur de Nounours et le goûter où l'on attend",
+  "goals": [
+    {
+      "fr": "Porter un objet dans une pièce nommée de la maison (la cuisine, la chambre), puis revenir.",
+      "enParentNote": "New today: a short route at home. Room names in French; safe rooms only, you stay close."
+    },
+    {
+      "fr": "Attendre son tour au goûter, jusqu'à ce que tout le monde soit servi, avec une petite chanson.",
+      "enParentNote": "Deepening waiting. Keep the wait very short and sing; no punishment."
+    }
+  ],
+  "childSentence": "Je porte la cuillère dans la cuisine ! J'attends… c'est à moi !",
+  "competencyLinks": {
+    "focus": ["TK-PS-TSP-EXS-05", "TK-PS-TSP-DUR-01"],
+    "review": ["TK-PS-LNG-DIS-04", "TK-PS-MTH-FRM-01"],
+    "observe": ["TK-PS-VIV-OBJ-03"],
+    "readinessChecks": []
+  },
+  "entryCheck": "Point de départ : l'enfant a trouvé des endroits avec des dessins (19 novembre) et a déjà attendu son tour (18 septembre). Les noms des pièces sont peut-être nouveaux en français : on y va ensemble la première fois.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-PS-TSP-EXS-05",
+      "indicators": [
+        "Porte un objet dans la pièce nommée (avec l'adulte, puis seul dans une pièce proche).",
+        "Suit un petit trajet dans la maison et revient."
+      ]
+    },
+    {
+      "competencyId": "TK-PS-TSP-DUR-01",
+      "indicators": [
+        "Attend un court moment son tour, avec la chanson.",
+        "Attend que Nounours, Lili et l'adulte soient servis avant de prendre son goûter."
+      ]
+    }
+  ],
+  "materials": [
+    { "item": "Trois objets à livrer : une cuillère (cuisine), un livre (chambre), une serviette (salle de bains)", "qty": "3", "safety": "Objets légers et incassables ; salle de bains : rien d'ouvert, pas d'eau (SR-WATER)." },
+    { "item": "Un petit goûter coupé par l'adulte (banane en rondelles fines, pain) et quatre assiettes en plastique", "qty": "4 parts", "safety": "Vérifiez les allergies ; pas de raisin entier, noix ou bonbons durs (SR-FOOD)." },
+    { "item": "Une spatule, une louche, une passoire, deux gobelets, une bassine vide, une boîte à goûter à fermeture éclair", "qty": "1 de chaque", "safety": "Pas de couteau ; bassine sous les gobelets ; eau essuyée tout de suite (SR-TOOLS, SR-WATER)." },
+    { "item": "Objets ronds et pas ronds pour le tri : bols, assiettes, une boîte carrée, un rouleau", "qty": "6", "safety": "Incassables, gros (SR-SMALL)." },
+    { "item": "Nounours et Lili la tortue", "qty": "2", "safety": "Peluches sans petite pièce (SR-SMALL)." }
+  ],
+  "preparation": {
+    "minutes": 9,
+    "steps": [
+      "Lisez le guide une fois.",
+      "Déroulé, à adapter : rituel d'ouverture 2 min → « Le livreur » 4 min → jeu libre 10 min → pause mouvement 5 min → « Le goûter où l'on attend » 3 min → « À quoi ça sert ? » 12 min → boisson et repos 5 min → histoire 3 min → rituel de fin 1 min.",
+      "Vérifiez le chemin vers la cuisine, la chambre et la salle de bains : rien par terre, pas d'escalier sur le trajet, portes de placards fermées, produits ménagers rangés en hauteur (SR-CHEM).",
+      "Coupez le goûter en petits morceaux fins. Préparez les objets de cuisine et la bassine. Mettez le téléphone hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour et comptine du mois", "kind": "ritual", "minutes": 2, "adultGuided": true },
+    { "name": "Jeu libre, au choix de l'enfant (après les livraisons)", "kind": "free_play", "minutes": 10, "adultGuided": false },
+    { "name": "Pause mouvement : le camion de livraison roule et s'arrête", "kind": "movement", "minutes": 5, "adultGuided": false },
+    { "name": "Pause boisson et repos (avant l'histoire)", "kind": "rest", "minutes": 5, "adultGuided": false },
+    { "name": "Rituel de fin : c'est fini", "kind": "ritual", "minutes": 1, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "micro_block",
+      "title": "Le livreur",
+      "minutes": 4,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (2 min) : « Bonjour ! On commence. » Chantez la comptine du mois avec les gestes.",
+        "« Tu es le livreur de Nounours ! Va porter la cuillère dans la cuisine. » La première fois, marchez avec lui jusqu'à la cuisine. Il pose la cuillère sur la table. « Bravo ! Et on revient. »",
+        "Puis : « Va porter le livre dans la chambre. » Il y va devant vous ; vous suivez de près. Puis la serviette dans la salle de bains.",
+        "À chaque retour, Nounours dit « Merci ! ». Ensuite, jeu libre (10 min) puis pause mouvement (5 min)."
+      ],
+      "expectedChildAction": "L'enfant porte la cuillère dans la cuisine, le livre dans la chambre et la serviette dans la salle de bains, puis revient vers Nounours.",
+      "dialogue": [
+        { "parentFr": "Va porter le livre dans la chambre.", "expectedChild": "Il part vers la chambre, ou demande « where ? ».", "recastFr": "Dans la chambre, là où tu dors. Je viens avec toi." },
+        { "parentFr": "Tu as mis la serviette où ?", "expectedChild": "« Salle de bains ! »", "recastFr": "Dans la salle de bains. Merci, livreur !" }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-TSP-EXS-05" }]
+    },
+    {
+      "index": 2,
+      "kind": "micro_block",
+      "title": "Le goûter où l'on attend",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement, lavez-vous les mains ensemble. Posez quatre assiettes : Nounours, Lili, vous, l'enfant. « On sert tout le monde, et après, on mange. »",
+        "L'enfant sert avec vous : une rondelle pour Nounours, une pour Lili, une pour vous… Pendant ce temps, chantez tout bas (texte Teka) : « J'attends, j'attends, / encore un petit moment… / Tout le monde est servi : / bon appétit ! »",
+        "À « bon appétit ! », tout le monde mange (Nounours et Lili pour de faux). Gardez l'attente très courte."
+      ],
+      "expectedChildAction": "L'enfant sert tout le monde, attend avec la petite chanson, puis mange son goûter à « bon appétit ! ».",
+      "dialogue": [
+        { "parentFr": "On attend que tout le monde soit servi…", "expectedChild": "Il tend la main vers son assiette.", "recastFr": "J'attends, j'attends… encore Lili ! Et maintenant : bon appétit !" },
+        { "parentFr": "C'est à qui maintenant ?", "expectedChild": "« À moi ! »", "recastFr": "C'est à toi ! Tu as bien attendu." }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-TSP-DUR-01" }]
+    },
+    {
+      "index": 3,
+      "kind": "play",
+      "title": "À quoi ça sert ?",
+      "minutes": 12,
+      "optional": false,
+      "adultGuided": false,
+      "steps": [
+        "Juste après le goûter, posez les objets de cuisine et la bassine. L'enfant joue librement : verser de l'eau d'un gobelet à l'autre au-dessus de la bassine, mettre la louche dans la passoire, ouvrir et fermer la boîte à goûter…",
+        "De temps en temps seulement : « La louche, ça sert à quoi ? » « Et la passoire ? » Il montre ou dit. Redites : « La passoire, ça sert à égoutter. »",
+        "S'il veut, il fait un tri : « Les choses rondes ici (les bols, les assiettes), les autres là. »",
+        "Ensuite, rangez et passez à la pause boisson et repos (5 min)."
+      ],
+      "expectedChildAction": "L'enfant utilise les objets de cuisine, verse de l'eau d'un gobelet à l'autre, montre ou dit à quoi sert un objet, et trie peut-être les objets ronds.",
+      "dialogue": [
+        { "parentFr": "La louche, ça sert à quoi ?", "expectedChild": "Il mime servir la soupe.", "recastFr": "Ça sert à servir la soupe ! Tu sers la soupe à Nounours." },
+        { "parentFr": "Ce bol, il va avec les ronds ?", "expectedChild": "Il le met avec les assiettes.", "recastFr": "Oui, il est rond, comme les assiettes." }
+      ],
+      "competencies": [
+        { "tagKind": "observe", "competencyId": "TK-PS-VIV-OBJ-03" },
+        { "tagKind": "review", "competencyId": "TK-PS-MTH-FRM-01" }
+      ]
+    },
+    {
+      "index": 4,
+      "kind": "story",
+      "title": "Comptine et histoire : le livreur pressé",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause boisson et repos, chantez la comptine du mois ; l'enfant dit les fins de lignes : « Une cuillère, une… (assiette), / un bol de soupe, une… (fourchette) ! / On met la table, un, deux… (trois), / Nounours mange avec… (moi) ! »",
+        "Puis racontez (histoire originale Teka) : « Nounours est livreur. Il veut manger tout de suite ! Mais Lili dit : “On attend, Nounours. D'abord, tu portes la soupe dans la cuisine.” Nounours porte la soupe, il attend un peu… et Lili dit : “Bon appétit !” »",
+        "Rituel de fin (1 min) : « C'est fini. Bravo ! » Au revoir Nounours, au revoir Lili."
+      ],
+      "expectedChildAction": "L'enfant dit avec l'adulte les fins de lignes de la comptine du mois et écoute l'histoire du livreur qui attend.",
+      "dialogue": [
+        { "parentFr": "Une cuillère, une… ?", "expectedChild": "« Assiette ! »", "recastFr": "Une assiette ! Un bol de soupe, une fourchette !" },
+        { "parentFr": "Nounours veut manger tout de suite. Qu'est-ce que Lili dit ?", "expectedChild": "« Attends ! »", "recastFr": "« On attend, Nounours. » Et après : bon appétit !" }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-PS-LNG-DIS-04" },
+        { "tagKind": "focus", "competencyId": "TK-PS-TSP-DUR-01" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: le livreur = the delivery person, va porter… dans la cuisine / la chambre / la salle de bains = take… to the kitchen / bedroom / bathroom, j'attends = I'm waiting, c'est à toi = it's your turn, bon appétit = enjoy your meal, ça sert à quoi ? = what is it for?, la louche / la passoire = ladle / colander. Keep waits very short and sung."
+  },
+  "practice": "Pendant la semaine, demandez à l'enfant de porter un objet dans une pièce nommée ; au repas, servez tout le monde avant de dire « bon appétit ! ».",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-PS-LNG-DIS-04",
+      "minutes": 1,
+      "how": "Au début de l'histoire : l'adulte chante la comptine du mois et s'arrête avant le dernier mot de chaque ligne ; l'enfant le dit (3 novembre)."
+    },
+    {
+      "competencyId": "TK-PS-MTH-FRM-01",
+      "minutes": 2,
+      "how": "Dans « À quoi ça sert ? » : l'enfant trie les objets de cuisine ronds (bols, assiettes) et les autres (boîte carrée, rouleau) (2 novembre)."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-PS-VIV-OBJ-03",
+      "watchFor": "Dans « À quoi ça sert ? » : nomme-t-il un objet et montre-t-il son usage ? Verse-t-il de l'eau d'un gobelet à l'autre avec contrôle ? Notez à part s'il a compris « ça sert à quoi » en français.",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-PS-TSP-DUR-01",
+      "watchFor": "Dans « Le goûter où l'on attend » : attend-il un court moment avec la chanson ? Attend-il que tout le monde soit servi ? Pas de punition ; l'attente reste très courte.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Une seule livraison, avec l'adulte ; on sert seulement Nounours avant l'enfant ; deux objets de cuisine.",
+    "harder": "Deux objets à livrer à la suite (« la cuillère dans la cuisine, puis le livre dans la chambre ») ; l'enfant sert tout le monde seul ; il explique à quoi servent trois objets."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : trois objets à livrer, un petit goûter, des objets de cuisine et une bassine suffisent.",
+  "safety": [
+    "Trajets dans des pièces sûres seulement ; pas d'escalier ; produits ménagers rangés hors de portée ; salle de bains sans eau ouverte (SR-CHEM, SR-WATER).",
+    "Goûter : vérifiez les allergies, lavez les mains, l'adulte coupe ; pas de raisin entier, noix ni bonbons durs (SR-FOOD).",
+    "Pas de couteau ; bassine sous les gobelets, eau essuyée tout de suite ; l'adulte vide la bassine (SR-TOOLS, SR-WATER).",
+    "L'adulte reste près de l'enfant pendant les livraisons.",
+    "Le français d'abord ; gestes et mots anglais accueillis (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, yeux frottés, refus répétés, agitation, pleurs. Gardez une livraison et le goûter, puis le rituel de fin. On laisse tomber d'abord le tri des objets ronds, puis la deuxième livraison ; on garde la comptine si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "À l'école, l'enfant porte un objet dans une autre classe ; ici, la maison remplace l'école : c'est une adaptation partielle (SR-COLL). La capacité d'attendre varie beaucoup à trois ans ; aucune punition."
+}

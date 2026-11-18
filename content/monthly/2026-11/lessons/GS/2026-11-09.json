@@ -1,0 +1,256 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-GS-2026-11-09",
+  "academicYear": "2026-2027",
+  "level": "GS",
+  "date": "2026-11-09",
+  "contentOrigin": "canonical",
+  "title": "Jeux d'ailleurs, fusée et collage des émotions",
+  "goals": [
+    {
+      "fr": "Participer à un jeu de doigts et à une ronde dans une autre langue, puis inviter Mina à jouer avec des mots gentils.",
+      "enParentNote": "Today another language is the goal of one game. French stays the language of everything around it."
+    },
+    {
+      "fr": "Réciter la suite des nombres jusqu'à trente, repartir d'un nombre donné, compter à rebours depuis dix et compter de deux en deux."
+    },
+    {
+      "fr": "Réaliser le portrait d'un personnage qui ressent une émotion, en choisissant et en combinant des matériaux.",
+      "enParentNote": "Your child chooses the materials; you only prepare and cut if needed."
+    }
+  ],
+  "childSentence": "Dix, neuf, huit… zéro, décollage ! Et mon Pilou content, je l'ai fait avec de la laine pour les piquants et du tissu jaune pour le soleil.",
+  "competencyLinks": {
+    "focus": ["TK-GS-ART-VOL-01", "TK-GS-LNG-DIV-01", "TK-GS-MTH-QTY-12"],
+    "review": ["TK-GS-EVR-SOC-02", "TK-GSB-TSP-EXS-04", "TK-GSB-EVR-SOC-03"],
+    "observe": ["TK-GS-MTH-QTY-01"],
+    "readinessChecks": [
+      {
+        "competencyId": "TK-GSB-TSP-EXS-04",
+        "ifNotYetSeen": "Si l'enfant ne tourne pas encore la feuille dans le bon sens ni ne commence en haut à gauche, demain la page d'écriture se fera sur une feuille avec un point vert de départ en haut à gauche et une flèche ; l'usage de la page n'est pas noté comme réussi."
+      },
+      {
+        "competencyId": "TK-GSB-EVR-SOC-03",
+        "ifNotYetSeen": "Si l'enfant ne va pas encore vers Mina pour l'inviter à jouer, même avec votre aide, demain l'histoire sur l'amitié sera seulement écoutée et commentée avec vous, sans jeu de rôle, et cette notion n'est pas notée comme réussie."
+      }
+    ]
+  },
+  "entryCheck": "Vendredi, l'enfant a touché et décrit des matériaux et fait un lit pour Mina. S'il n'y arrivait pas encore, l'adulte propose aujourd'hui trois matériaux nommés ensemble, et la composition par choix des matériaux n'est pas notée comme réussie.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-GS-ART-VOL-01",
+      "indicators": [
+        "Choisit lui-même au moins trois matériaux différents et dit pourquoi (« la laine, c'est comme les piquants »).",
+        "Combine deux techniques (déchirer et coller, plier et coller).",
+        "Explique son portrait : quelle émotion et comment il l'a montrée."
+      ]
+    },
+    {
+      "competencyId": "TK-GS-LNG-DIV-01",
+      "indicators": [
+        "Fait les gestes du jeu de doigts dans l'autre langue en suivant le rythme.",
+        "Dit ou chante quelques mots de l'autre langue avec l'adulte.",
+        "Participe à la ronde jusqu'au bout et en redemande."
+      ]
+    },
+    {
+      "competencyId": "TK-GS-MTH-QTY-12",
+      "indicators": [
+        "Récite la suite des nombres jusqu'à trente en sautant sur place.",
+        "Repart d'un nombre donné (« Commence à quatorze ») sans recommencer à un.",
+        "Compte à rebours de dix à zéro et de deux en deux jusqu'à dix avec les paires de chaussettes."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Matériaux de collage : chutes de tissu, papier coloré, laine ou ficelle, feuilles d'arbre, bouchons, carton",
+      "qty": "6 sortes",
+      "safety": "Bouchons gardés hors de portée d'un enfant plus jeune (SR-SMALL)."
+    },
+    {
+      "item": "Une feuille épaisse ou un carton, de la colle blanche lavable et des ciseaux à bouts ronds",
+      "qty": "1 + 1 + 1",
+      "safety": "Colle non toxique ; l'adulte coupe ce qui est dur (SR-ART, SR-TOOLS)."
+    },
+    {
+      "item": "Chaussettes rangées par paires",
+      "qty": "5 paires",
+      "safety": "Rien à signaler."
+    },
+    {
+      "item": "Bouchons ou petits jouets identiques pour le jeu « Toujours huit »",
+      "qty": "16",
+      "safety": "Comptés et rangés après la séance (SR-SMALL)."
+    },
+    {
+      "item": "Mina la souris et Pilou le hérisson",
+      "qty": "2",
+      "safety": "Sans petite décoration collée."
+    }
+  ],
+  "preparation": {
+    "minutes": 9,
+    "steps": [
+      "Lisez le guide une fois et choisissez le jeu dans l'autre langue (proposé : « Head, shoulders, knees and toes », chanson traditionnelle anglaise ; ou un jeu de la langue de la famille que vous connaissez bien).",
+      "Déroulé : rituel 3 min → « Les jeux d'ailleurs » 10 min → pause mouvement 3 min → « La fusée et les paires » 9 min → eau 3 min → « Le collage des émotions » 9 min → rituel de fin 4 min.",
+      "Posez les matériaux de collage dans des boîtes séparées. Protégez la table.",
+      "Rangez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : la date de la nouvelle semaine", "kind": "ritual", "minutes": 3, "adultGuided": true },
+    { "name": "Pause mouvement : la fusée qui décolle", "kind": "movement", "minutes": 3, "adultGuided": false },
+    { "name": "Eau et pause", "kind": "transition", "minutes": 3, "adultGuided": false },
+    { "name": "Rituel de fin : on range et on montre son portrait", "kind": "ritual", "minutes": 4, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "block",
+      "title": "Les jeux d'ailleurs",
+      "minutes": 10,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (3 min) : « C'est une nouvelle semaine ! Aujourd'hui, nous sommes lundi… » L'enfant dit la date avec le calendrier.",
+        "Repère de départ : Mina est toute seule dans un coin. « Mina voudrait jouer. Qu'est-ce que tu peux faire ? » L'enfant va vers elle et l'invite : « Tu veux jouer avec moi ? » (Pas encore vu : voir le repère.)",
+        "« Mina connaît un jeu dans une autre langue, l'anglais. » Faites le jeu de doigts « Head, shoulders, knees and toes » en touchant chaque partie du corps, lentement puis plus vite. L'enfant suit et chante ce qu'il peut.",
+        "Redites en français : « Head, c'est la tête ; knees, ce sont les genoux. » Puis faites une ronde à trois (vous, l'enfant, Mina) sur la même chanson.",
+        "Pendant la ronde, Pilou bouscule Mina et dit « Pousse-toi ! ». Arrêtez : « Comment se sent Mina ? Qu'est-ce que Pilou aurait pu dire ? » (« Pardon, je peux passer ? »). Reprenez la ronde.",
+        "Ensuite, pause mouvement (3 min) : accroupi, l'enfant compte à rebours avec vous « dix, neuf… un, zéro » et saute en fusée."
+      ],
+      "expectedChildAction": "L'enfant invite Mina à jouer, fait les gestes du jeu de doigts en anglais et chante quelques mots, participe à la ronde, et propose une parole respectueuse quand Pilou bouscule Mina.",
+      "dialogue": [
+        {
+          "parentFr": "Mina est toute seule. Qu'est-ce que tu peux lui dire ?",
+          "expectedChild": "« Viens jouer ! » ou « Do you want to play? »",
+          "recastFr": "« Tu veux jouer avec moi, Mina ? » Regarde, elle est contente : elle vient !"
+        },
+        {
+          "parentFr": "Pilou a dit « Pousse-toi ! ». Comment se sent Mina ?",
+          "expectedChild": "« Pas contente. »",
+          "recastFr": "Elle n'est pas contente : ces mots lui ont fait de la peine. Pilou aurait pu dire : « Pardon, je peux passer ? »"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-GSB-EVR-SOC-03" },
+        { "tagKind": "focus", "competencyId": "TK-GS-LNG-DIV-01" },
+        { "tagKind": "review", "competencyId": "TK-GS-EVR-SOC-02" }
+      ]
+    },
+    {
+      "index": 2,
+      "kind": "block",
+      "title": "La fusée et les paires",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "La grande comptine : l'enfant saute sur place à chaque nombre, de un à trente. Aidez-le après vingt si besoin : « vingt-et-un, vingt-deux… ».",
+        "« Commence à quatorze ! » « Commence à vingt-cinq ! » Il repart du nombre donné sans revenir à un.",
+        "De deux en deux : posez les paires de chaussettes une par une. « Une paire, deux chaussettes ; deux paires… quatre. » Comptez ensemble « deux, quatre, six, huit, dix ».",
+        "Toujours huit : posez huit bouchons en tas serré et huit gros jouets en ligne bien écartée. « Où il y en a le plus ? » Laissez-le répondre, puis : « Vérifie en comptant. » Écartez et resserrez le tas : « Et maintenant ? »",
+        "Ensuite, eau et pause (3 min)."
+      ],
+      "expectedChildAction": "L'enfant récite la suite jusqu'à trente en sautant, repart d'un nombre donné, compte de deux en deux avec les paires, et dit que huit reste huit même quand on écarte ou change les objets.",
+      "dialogue": [
+        {
+          "parentFr": "Commence à quatorze, et continue !",
+          "expectedChild": "« Quatorze, quinze, seize… »",
+          "recastFr": "Bravo, tu es parti de quatorze sans recommencer à un : quatorze, quinze, seize, dix-sept…"
+        },
+        {
+          "parentFr": "Huit bouchons en tas, huit jouets en ligne. Où il y en a le plus ?",
+          "expectedChild": "« Là, la ligne est plus longue ! »",
+          "recastFr": "La ligne est plus longue, mais compte : huit, et huit. C'est pareil ! La quantité ne change pas quand on écarte les objets."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-GS-MTH-QTY-12" },
+        { "tagKind": "observe", "competencyId": "TK-GS-MTH-QTY-01" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "block",
+      "title": "Le collage des émotions",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Repère de départ : donnez la feuille dans le mauvais sens. « Comment on la tourne pour faire un portrait ? Où est le haut ? Écris ton prénom en haut à gauche, là où on commence. » (Pas encore vu : voir le repère.)",
+        "« Fais le portrait d'un personnage qui ressent une émotion : Pilou fier, Mina contente, le loup en colère… Lequel tu choisis ? »",
+        "L'enfant choisit ses matériaux dans les boîtes : « Pourquoi la laine ? » « Pour les piquants. » Il déchire, plie, colle ; vous coupez seulement ce qui est dur.",
+        "« Comment on voit qu'il est fier ? » Il ajoute la bouche, les yeux, la position des bras avec un matériau choisi.",
+        "Juste après, rituel de fin (4 min) : l'enfant range les boîtes, puis montre son portrait à quelqu'un de la maison et explique : « C'est Pilou, il est fier : regarde sa bouche. » Laissez sécher à plat."
+      ],
+      "expectedChildAction": "L'enfant oriente sa feuille et écrit son prénom en haut à gauche, choisit un personnage et une émotion, choisit et combine des matériaux et des techniques, et explique son portrait.",
+      "dialogue": [
+        {
+          "parentFr": "Pourquoi tu as choisi ce matériau ?",
+          "expectedChild": "« Parce qu'il pique un peu. »",
+          "recastFr": "Ce carton ondulé est rugueux, comme des piquants. Bonne idée pour le hérisson !"
+        },
+        {
+          "parentFr": "Comment on voit que ton personnage est fier ?",
+          "expectedChild": "« Il sourit. »",
+          "recastFr": "Il sourit et il lève la tête. Tu as fait sa bouche avec un bout de laine rouge."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-GSB-TSP-EXS-04" },
+        { "tagKind": "focus", "competencyId": "TK-GS-ART-VOL-01" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: today's fingerplay is in English on purpose (« jeux dans une autre langue »); a family language game is equally good. Compter à rebours = count down, de deux en deux = in twos, une paire = a pair, le portrait = portrait, coller / déchirer / plier = glue / tear / fold. Talk about the puppets' feelings, not your child's."
+  },
+  "practice": "Pendant la semaine, comptez à rebours avant de sortir (« dix, neuf… partez ! ») et rangez les chaussettes en comptant de deux en deux. Rejouez le jeu de doigts en anglais ou dans une autre langue de la famille.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-GS-EVR-SOC-02",
+      "minutes": 2,
+      "how": "Dans « Les jeux d'ailleurs » : Pilou bouscule Mina pendant la ronde ; l'enfant dit comment elle se sent et propose une parole respectueuse."
+    },
+    {
+      "competencyId": "TK-GSB-TSP-EXS-04",
+      "minutes": 1,
+      "how": "Repère de départ du « Collage des émotions » : l'enfant tourne la feuille dans le bon sens et écrit son prénom en haut à gauche."
+    },
+    {
+      "competencyId": "TK-GSB-EVR-SOC-03",
+      "minutes": 1,
+      "how": "Repère de départ des « Jeux d'ailleurs » : l'enfant va vers Mina, seule dans un coin, et l'invite à jouer."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-GS-MTH-QTY-01",
+      "watchFor": "Quand on écarte ou resserre huit objets, ou qu'on change les objets, l'enfant dit-il que c'est toujours huit ? Le dit-il sans recompter, ou après avoir compté ?",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-GS-ART-VOL-01",
+      "watchFor": "L'enfant choisit-il seul ses matériaux et dit-il pourquoi ? Combine-t-il deux techniques ? Explique-t-il comment son portrait montre l'émotion ?",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Comptine jusqu'à vingt ; rebours depuis cinq ; trois matériaux proposés ; un seul couplet du jeu de doigts.",
+    "harder": "Comptine jusqu'à trente puis rebours depuis quinze ; de deux en deux jusqu'à vingt ; l'enfant fait deux portraits du même personnage avec deux émotions et des matériaux différents."
+  },
+  "printerFreeVariant": "Aucune impression : chutes de tissu, papiers, laine, feuilles et bouchons viennent de la maison ; le jeu de doigts se chante sans support.",
+  "safety": [
+    "Colle lavable et non toxique ; on protège la table et on se lave les mains après (SR-ART).",
+    "Ciseaux à bouts ronds pour l'enfant ; l'adulte coupe le carton dur (SR-TOOLS).",
+    "Bouchons comptés et rangés, hors de portée d'un enfant plus jeune (SR-SMALL).",
+    "Sauts de la comptine et de la fusée sur un sol dégagé, pieds nus ou chaussettes antidérapantes (SR-MOVE)."
+  ],
+  "fatigueAndStop": "Signes : sauts désordonnés, agitation, refus de coller. Comptez jusqu'à vingt assis, gardez un seul personnage simple à coller, et terminez. On laisse tomber d'abord le jeu « Toujours huit », puis la ronde. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Le portrait reste à la maison ; on ne le photographie pas pour Teka (SR-PRIV). La ronde avec Mina remplace un groupe d'enfants : c'est une étape, pas un jeu collectif complet (SR-COLL, SR-IND)."
+}

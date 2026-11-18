@@ -1,0 +1,242 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-GS-2026-11-19",
+  "academicYear": "2026-2027",
+  "level": "GS",
+  "date": "2026-11-19",
+  "contentOrigin": "canonical",
+  "title": "Le match des chaussettes et le petit spectacle des rimes",
+  "goals": [
+    {
+      "fr": "Jouer tour à tour attaquant, défenseur et arbitre dans un petit match, et noter le score en chiffres sur la feuille de match.",
+      "enParentNote": "The referee says the rules out loud: this is the new role today."
+    },
+    {
+      "fr": "Garder l'équilibre en enchaînant plusieurs actions : marcher sur la ligne avec un sac sur la tête, tourner, s'accroupir, tenir sur un pied.",
+      "enParentNote": "Everything at floor level, adult within arm's reach."
+    },
+    {
+      "fr": "Monter sur une petite scène au sol pour dire des rimes et jouer une scène d'amitié devant les marionnettes."
+    }
+  ],
+  "childSentence": "Je suis l'arbitre : tuut ! Le ballon est sorti ! Le score, c'est trois à deux : j'écris 3 et 2. Sur la scène, je salue, je dis ma rime et je sors.",
+  "competencyLinks": {
+    "focus": ["TK-GS-PHY-COO-02", "TK-GS-PHY-EQU-01"],
+    "review": ["TK-GS-TSP-EXS-05", "TK-GS-EVR-REL-01", "TK-GSB-ART-SPE-01"],
+    "observe": ["TK-GS-LNG-PHM-02", "TK-GS-MTH-QTY-10"],
+    "readinessChecks": [
+      {
+        "competencyId": "TK-GSB-ART-SPE-01",
+        "ifNotYetSeen": "Si l'enfant n'utilise pas encore la scène (entrer, se placer face au public, saluer, sortir), lundi l'exploration de la scène gardera seulement ces trois gestes, avec l'adulte à côté ; explorer l'espace scénique n'est pas noté comme réussi."
+      }
+    ]
+  },
+  "entryCheck": "Le 11 novembre, l'enfant a été attaquant puis défenseur aux quilles. S'il ne tenait pas encore ces rôles, le match garde aujourd'hui un seul rôle à la fois avec le foulard, l'adulte est l'arbitre, et le rôle d'arbitre n'est pas noté comme réussi.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-GS-PHY-COO-02",
+      "indicators": [
+        "Tient le rôle d'attaquant (marquer) puis de défenseur (protéger le but).",
+        "Comme arbitre, dit une règle et annonce un but ou une faute.",
+        "Change de rôle quand le foulard passe, sans s'arrêter de jouer."
+      ]
+    },
+    {
+      "competencyId": "TK-GS-PHY-EQU-01",
+      "indicators": [
+        "Marche sur la ligne au sol avec une chaussette roulée sur la tête, sans la faire tomber.",
+        "Enchaîne marcher, tourner sur place et s'accroupir sans perdre l'équilibre.",
+        "Tient sur un pied en comptant jusqu'à cinq."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Une balle en chaussettes ou une petite balle en mousse, deux chaises ou deux boîtes (le but)",
+      "qty": "1 + 2",
+      "safety": "Balle molle seulement (SR-MOVE)."
+    },
+    {
+      "item": "Trois foulards de couleurs (attaquant, défenseur, arbitre)",
+      "qty": "3",
+      "safety": "Tenus à la main ou noués à la taille, jamais au cou."
+    },
+    {
+      "item": "Une feuille de match et un crayon",
+      "qty": "1 + 1",
+      "safety": "Rien à signaler."
+    },
+    {
+      "item": "Une ligne de ruban adhésif au sol, une chaussette roulée (à poser sur la tête), deux coussins bas",
+      "qty": "1 + 1 + 2",
+      "safety": "Tout au sol ; adulte à portée de bras (SR-HEIGHT)."
+    },
+    {
+      "item": "Un rectangle de ruban adhésif au sol (la scène) et les marionnettes comme public",
+      "qty": "1 + 4",
+      "safety": "La scène est au sol, jamais sur une table ou un lit (SR-HEIGHT)."
+    }
+  ],
+  "preparation": {
+    "minutes": 9,
+    "steps": [
+      "Lisez le guide une fois.",
+      "Déroulé : rituel 3 min → « Le match des chaussettes » 10 min → pause mouvement 3 min → « Le parcours d'équilibre de Zaza » 9 min → eau 3 min → « Le petit spectacle des rimes » 9 min → rituel de fin 4 min.",
+      "Dans un espace dégagé : un but (deux chaises écartées), une ligne au sol, deux coussins bas, une scène au sol. Tracez une feuille de match : deux colonnes, « Pilou » et « Zaza ».",
+      "Rangez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : la date et une comptine de la boîte", "kind": "ritual", "minutes": 3, "adultGuided": true },
+    { "name": "Pause mouvement : les statues sur un pied", "kind": "movement", "minutes": 3, "adultGuided": false },
+    { "name": "Eau et pause", "kind": "transition", "minutes": 3, "adultGuided": false },
+    { "name": "Rituel de fin : saluts et applaudissements", "kind": "ritual", "minutes": 4, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "block",
+      "title": "Le match des chaussettes",
+      "minutes": 10,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (3 min) : l'enfant dit la date avec le calendrier et tire une comptine de la boîte.",
+        "Les rôles : l'attaquant veut faire rouler la balle entre les chaises ; le défenseur, à genoux devant le but, l'arrête avec les mains ; l'arbitre dit les règles : « On fait rouler, on ne lance pas. Si la balle passe, c'est un but. »",
+        "Premières manches : l'enfant attaque, vous défendez ; puis l'inverse. Pilou est l'arbitre (vous parlez pour lui).",
+        "Le foulard d'arbitre passe à l'enfant : il dit « tuut ! », annonce « But ! » ou « Faute : on a lancé ! », et rappelle la règle.",
+        "La feuille de match : après chaque but, l'arbitre écrit le score en chiffres, en commençant en haut à gauche, sous le nom de l'équipe : 1, puis 2, puis 3… « Combien de buts pour Zaza ? Montre-le avec tes doigts. »",
+        "Ensuite, pause mouvement (3 min) : statues sur un pied ; quand la musique (votre voix) s'arrête, l'enfant tient sur un pied."
+      ],
+      "expectedChildAction": "L'enfant joue attaquant puis défenseur, devient arbitre et annonce buts et fautes, écrit le score en chiffres sur la feuille de match en commençant en haut à gauche et montre le nombre avec ses doigts.",
+      "dialogue": [
+        {
+          "parentFr": "Tu es l'arbitre. Qu'est-ce que tu dois faire ?",
+          "expectedChild": "« Dire si c'est but ! »",
+          "recastFr": "L'arbitre dit les règles et dit si c'est un but ou une faute. Tout le monde l'écoute !"
+        },
+        {
+          "parentFr": "Zaza a marqué trois buts. Écris le score.",
+          "expectedChild": "Il écrit « 3 » à l'envers.",
+          "recastFr": "C'est bien trois : regarde mon modèle, les deux ventres du 3 sont tournés vers la droite. Trois buts, trois doigts."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-GS-PHY-COO-02" },
+        { "tagKind": "observe", "competencyId": "TK-GS-MTH-QTY-10" },
+        { "tagKind": "review", "competencyId": "TK-GS-TSP-EXS-05" }
+      ]
+    },
+    {
+      "index": 2,
+      "kind": "block",
+      "title": "Le parcours d'équilibre de Zaza",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "« Zaza a un long cou : elle porte des choses sur la tête sans les faire tomber. » L'enfant marche sur la ligne au sol, une chaussette roulée sur la tête.",
+        "On combine : marcher sur la ligne, s'arrêter, tourner sur place, s'accroupir pour ramasser un doudou, se relever, repartir.",
+        "Enjamber les deux coussins bas, puis tenir sur un pied en comptant jusqu'à cinq, les bras écartés comme un acrobate.",
+        "Inventez ensemble un nouvel enchaînement : l'enfant choisit trois actions et les fait dans l'ordre ; vous l'imitez.",
+        "Ensuite, eau et pause (3 min)."
+      ],
+      "expectedChildAction": "L'enfant marche sur la ligne avec une chaussette sur la tête, enchaîne marcher, tourner, s'accroupir, enjamber et tenir sur un pied, puis invente un enchaînement de trois actions.",
+      "dialogue": [
+        {
+          "parentFr": "Comment tu fais pour que la chaussette ne tombe pas ?",
+          "expectedChild": "« Je vais doucement. »",
+          "recastFr": "Tu vas doucement, la tête bien droite, et tu regardes devant toi. C'est ça, garder l'équilibre."
+        },
+        {
+          "parentFr": "Invente ton enchaînement : trois actions.",
+          "expectedChild": "« Je tourne, je m'accroupis, je saute. »",
+          "recastFr": "D'abord tu tournes, ensuite tu t'accroupis, enfin tu fais un petit saut sur place. Je t'imite !"
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-GS-PHY-EQU-01" }]
+    },
+    {
+      "index": 3,
+      "kind": "block",
+      "title": "Le petit spectacle des rimes",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Repère de départ : montrez la scène au sol et le public de marionnettes. « Sur une scène, on entre, on se place face au public, on salue, on joue, on sort. » L'enfant essaie une fois. (Pas encore vu : voir le repère.)",
+        "Les rimes : l'enfant entre et termine les rimes que vous commencez : « Docteur Mina, j'ai mal au cou ! Mets ton écharpe, petit… » (hibou) « Bonjour, je m'appelle Zaza, tu veux jouer ? Viens par… » (là)",
+        "Puis il invente une rime avec un mot que vous donnez : « Pilou… » (genou, bisou, loup) « Mina… » (chocolat, là-bas).",
+        "Scène d'amitié : sur la scène, avec les marionnettes, l'enfant joue Mina et Zaza qui deviennent amies ; puis maman souris qui fait un câlin à son bébé. « C'est de l'amitié ou de l'amour ? »",
+        "Juste après, rituel de fin (4 min) : tous les acteurs saluent ; le public applaudit. L'enfant sort de scène comme un artiste."
+      ],
+      "expectedChildAction": "L'enfant entre en scène, se place face au public, salue et sort, termine et invente des rimes, et joue une scène d'amitié et une scène d'amour familial en les nommant.",
+      "dialogue": [
+        {
+          "parentFr": "Qu'est-ce qui rime avec Pilou ?",
+          "expectedChild": "« Bisou ! »",
+          "recastFr": "Pilou… bisou : ça rime, ça finit par « ou » ! Tu en trouves un autre ?"
+        },
+        {
+          "parentFr": "Mina et Zaza jouent ensemble et s'aident. C'est quel sentiment ?",
+          "expectedChild": "« L'amitié ! »",
+          "recastFr": "C'est l'amitié. Et le câlin de maman souris à son bébé, c'est l'amour d'une maman."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-GSB-ART-SPE-01" },
+        { "tagKind": "observe", "competencyId": "TK-GS-LNG-PHM-02" },
+        { "tagKind": "review", "competencyId": "TK-GS-EVR-REL-01" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: l'attaquant / le défenseur / l'arbitre = attacker / defender / referee; un but = goal; une faute = foul; le score = score. Garder l'équilibre = keep balance; sur un pied = on one foot. La scène = stage; saluer = to bow; ça rime = it rhymes. Feelings stay with the puppets (SR-EVAR)."
+  },
+  "practice": "Pendant la semaine, rejouez le match en changeant d'arbitre, et notez le score en chiffres. Marchez sur une ligne avec un objet doux sur la tête. Cherchez des rimes aux prénoms des personnages.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-GS-TSP-EXS-05",
+      "minutes": 2,
+      "how": "Dans « Le match des chaussettes » : l'enfant écrit le score en commençant en haut à gauche de la feuille de match, sous le nom de l'équipe."
+    },
+    {
+      "competencyId": "TK-GS-EVR-REL-01",
+      "minutes": 2,
+      "how": "Dans « Le petit spectacle des rimes » : l'enfant joue une scène d'amitié (Mina et Zaza) et une scène d'amour (maman souris), et nomme chaque sentiment."
+    },
+    {
+      "competencyId": "TK-GSB-ART-SPE-01",
+      "minutes": 2,
+      "how": "Repère de départ du spectacle : l'enfant entre sur la scène au sol, se place face au public, salue et sort."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-GS-LNG-PHM-02",
+      "watchFor": "L'enfant termine-t-il les rimes des comptines connues ? Invente-t-il une rime pour un prénom, même avec un mot inventé ? Comparez avec le 22 octobre.",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-GS-MTH-QTY-10",
+      "watchFor": "L'enfant associe-t-il le nombre de buts, le mot (trois) et le chiffre écrit (3) ? Montre-t-il la même quantité avec ses doigts ? Notez les chiffres écrits à l'envers sans les corriger plus d'une fois.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Match sans arbitre (l'adulte arbitre) ; parcours avec deux actions ; finir des rimes sans en inventer.",
+    "harder": "L'enfant invente une nouvelle règle comme arbitre ; parcours en marchant à reculons sur la ligne ; il invente une strophe de deux vers qui riment."
+  },
+  "printerFreeVariant": "Aucune impression : la feuille de match est tracée à la main, la scène et la ligne sont en ruban adhésif, les foulards et chaussettes viennent de la maison.",
+  "safety": [
+    "On fait rouler la balle, on ne la lance pas fort ; le défenseur reste à genoux (SR-MOVE).",
+    "Équilibre et scène au sol seulement, jamais sur un meuble ; adulte à portée de bras (SR-HEIGHT).",
+    "Foulards tenus à la main ou noués à la taille, jamais au cou.",
+    "Les sentiments sont joués par les marionnettes ; rien de personnel n'est demandé (SR-EVAR)."
+  ],
+  "fatigueAndStop": "Signes : disputes de règles, chutes, agitation. Gardez une manche du match avec l'adulte arbitre, deux actions d'équilibre, et une seule rime sur scène. On laisse tomber d'abord l'enchaînement inventé, puis la scène d'amitié. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Les rôles de match et les équilibres se jouent à deux, sans équipe ni salle de motricité : c'est une préparation, pas l'équivalent des jeux collectifs de l'école (SR-COLL, SR-IND)."
+}

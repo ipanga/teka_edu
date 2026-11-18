@@ -2,13 +2,20 @@
  * Phase 4 OFFLINE upload-candidate assembler (pure: never writes a file, never connects to a database or network).
  *
  * Reads the month's 44 draft lesson files and its asset manifest, validates them with the EXISTING accepted code,
- * and prints ONE canonical editorial import body on stdout: { expectedLatestRevisionNo: 0, lessons, assets }, the
- * exact shape of `importRevisionBody` (src/shared/contracts/editorial.ts). Nothing else is invented: no package or
+ * and prints ONE import document on stdout, in one of two explicit formats:
+ *   - `--format browser` (DEFAULT): the /pedagogie upload FILE, exactly { lessons, assets } (`importFileShape`). The
+ *     upload form refuses a file that holds `expectedLatestRevisionNo`: the page adds the latest revision number it
+ *     showed (ReviewForms.tsx ImportRevisionForm), so the file itself never carries it.
+ *   - `--format api` (opt-in; the pre-2026-11-16 default output, byte-identical): the canonical editorial import
+ *     REQUEST body { expectedLatestRevisionNo: 0, lessons, assets }, the exact shape of `importRevisionBody`
+ *     (src/shared/contracts/editorial.ts). Not accepted by the upload form.
+ * The browser file is the API body minus its first member, every other byte identical. Nothing else is invented: no package or
  * revision id, no curriculum revision id, no manifest, digest, actor, scope or QA field (the server derives all of
  * them at a later, normal, human import). A compact JSON summary (no base64) goes to stderr.
  *
  * Checks, in order (any failure: exit 1, nothing on stdout):
- *   - strict arguments (only `--month YYYY-MM`, default 2026-09), parsed before any file is read;
+ *   - strict arguments (only `--month YYYY-MM`, default 2026-09, and `--format browser|api`, default browser; each at
+ *     most once), parsed before any file is read;
  *   - the accepted curriculum sources' pinned bytes / SHA-256, then the accepted projection (`buildProjection`);
  *   - complete coverage: exactly the month's eligible PS and GS slots, one regular file each, nothing else;
  *   - per lesson: strict `lessonContent`, real learning day, path = level / date, canonical origin, no fixture
@@ -25,8 +32,10 @@
  *   - bindings: every lesson illustration names an asset of the body, every asset is used by at least one lesson;
  *   - limits: <= 64 lessons, <= 8 assets, <= 512 KiB per asset, <= 2 MiB of assets, <= 4 MiB request body;
  *   - the body parses with the strict `importRevisionBody` and the parse result is deep-equal to the body (no
- *     trimming, no unknown key, no lost field).
- * Usage (repository root): tsx tools/content/assemble-upload.ts [--month YYYY-MM]
+ *     trimming, no unknown key, no lost field);
+ *   - `--format browser` only: the printed file passes the upload form's own `parseImportFile` losslessly (including
+ *     its file byte bound); `--format api` runs exactly the former checks, nothing more.
+ * Usage (repository root): tsx tools/content/assemble-upload.ts [--month YYYY-MM] [--format browser|api]
  * This is an OFFLINE INPUT candidate, not a database package revision: it binds to nothing until a human imports it.
  */
 import { createHash } from "node:crypto";
@@ -54,13 +63,14 @@ import {
   importRevisionBody,
   type AssetInput,
 } from "../../src/shared/contracts/editorial";
+import { parseImportFile } from "../../src/shared/contracts/editorial-ui";
 import { isLearningDay } from "../../src/shared/contracts/learning-dates";
 import { LESSON_RULES_CONSOLIDATION, isConsolidationSlot, lessonContent, validateLesson, type SlotTag } from "../../src/shared/contracts/lesson";
 import { documentHasReservedMarker, scopeTextIssue } from "../../src/shared/contracts/provenance";
 
 const ROOT = path.resolve(import.meta.dirname, "../..");
 const REAL_ROOT = realpathSync(ROOT);
-const USAGE = "usage: tsx tools/content/assemble-upload.ts [--month YYYY-MM]";
+const USAGE = "usage: tsx tools/content/assemble-upload.ts [--month YYYY-MM] [--format browser|api]";
 /** Real-path containment: `p` exists, no symlink sits anywhere between the repository root and it, and it is `dir` or below. */
 function contained(p: string, dir: string): boolean {
   if (!existsSync(p)) return false;
@@ -77,11 +87,23 @@ const sha = (b: Buffer | string) => createHash("sha256").update(b).digest("hex")
 
 // 0. Strict arguments.
 let month = "2026-09";
+let format: "browser" | "api" = "browser";
 const argv = process.argv.slice(2);
-if (argv.length === 2 && argv[0] === "--month" && argv[1] !== undefined && !argv[1].startsWith("--")) month = argv[1];
-else if (argv.length !== 0) {
-  console.error(USAGE);
-  process.exit(2);
+const seenFlags = new Set<string>();
+for (let i = 0; i < argv.length; i += 2) {
+  const flag = argv[i];
+  const value = argv[i + 1];
+  if ((flag !== "--month" && flag !== "--format") || seenFlags.has(flag) || value === undefined || value.startsWith("--")) {
+    console.error(USAGE);
+    process.exit(2);
+  }
+  seenFlags.add(flag);
+  if (flag === "--month") month = value;
+  else if (value === "browser" || value === "api") format = value;
+  else {
+    console.error(`unknown format\n${USAGE}`);
+    process.exit(2);
+  }
 }
 if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) {
   console.error(`malformed month\n${USAGE}`);
@@ -270,10 +292,20 @@ const body = { expectedLatestRevisionNo: 0, lessons, assets };
 const strict = importRevisionBody.safeParse(body);
 if (!strict.success) problems.push(...strict.error.issues.slice(0, 20).map((i) => `importRevisionBody:${i.path.join(".")}:${i.code}`));
 else if (!isDeepStrictEqual(strict.data, body)) problems.push("importRevisionBody_transformed");
-const text = JSON.stringify(body);
-const bodyBytes = Buffer.byteLength(text, "utf8");
+const apiText = JSON.stringify(body);
+const bodyBytes = Buffer.byteLength(apiText, "utf8");
 if (bodyBytes > IMPORT_MAX_BODY_BYTES) problems.push("body_too_large");
-if (!isDeepStrictEqual(JSON.parse(text), body)) problems.push("json_round_trip");
+if (!isDeepStrictEqual(JSON.parse(apiText), body)) problems.push("json_round_trip");
+// 7. Browser format only: the upload file, through the upload form's OWN parser (which also enforces the file byte
+// bound). `--format api` keeps exactly the former checks and valid range.
+let text = apiText;
+if (format === "browser") {
+  const file = { lessons, assets };
+  text = JSON.stringify(file);
+  const ui = parseImportFile(text);
+  if (!ui.ok) problems.push(`parseImportFile:${ui.reason}`, ...ui.issues.map((i) => `parseImportFile:${i.path}:${i.code}`));
+  else if (!isDeepStrictEqual(ui.file, file)) problems.push("parseImportFile_transformed");
+}
 const counts = { PS: perLesson.filter((l) => l.slot.startsWith("PS ")).length, GS: perLesson.filter((l) => l.slot.startsWith("GS ")).length };
 if (perLesson.length !== slots.length) problems.push("incomplete_coverage");
 if (problems.length > 0) fail("candidate_invalid");
@@ -296,7 +328,11 @@ console.error(
     },
     coverage: { lessons: perLesson.length, ...counts, consolidation: perLesson.filter((l) => l.consolidation).length },
     limits: { assets: `${assets.length}/${IMPORT_MAX_ASSETS}`, assetBytes: `${assetTotal}/${IMPORT_MAX_ASSET_BYTES}`, bodyBytes: `${bodyBytes}/${IMPORT_MAX_BODY_BYTES}` },
-    body: { expectedLatestRevisionNo: 0, bytes: bodyBytes, sha256: sha(text) },
+    format,
+    body:
+      format === "api"
+        ? { expectedLatestRevisionNo: 0, bytes: bodyBytes, sha256: sha(text) }
+        : { kind: "browser_upload_file (the page supplies expectedLatestRevisionNo)", bytes: Buffer.byteLength(text, "utf8"), sha256: sha(text) },
     assets: assetSummary,
     lessons: perLesson,
   }),
