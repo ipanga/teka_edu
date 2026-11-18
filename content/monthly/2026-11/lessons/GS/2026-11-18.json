@@ -1,0 +1,237 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-GS-2026-11-18",
+  "academicYear": "2026-2027",
+  "level": "GS",
+  "date": "2026-11-18",
+  "contentOrigin": "canonical",
+  "title": "L'air invisible et la balance de Zaza",
+  "goals": [
+    {
+      "fr": "Sentir, entendre et voir l'effet de l'air qu'on ne voit pas : sur le visage, dans les bulles, dans un ruban qui danse.",
+      "enParentNote": "Air is invisible: we notice it through its effects."
+    },
+    {
+      "fr": "Ranger trois objets du plus léger au plus lourd en les soupesant, puis vérifier avec une balance faite maison."
+    },
+    {
+      "fr": "Dicter un message à Zaza sur la semaine et suivre des yeux quand l'adulte le relit.",
+      "enParentNote": "Your child points word by word while you reread slowly."
+    }
+  ],
+  "childSentence": "On ne voit pas l'air, mais on le sent sur la joue et il fait des bulles ! Le livre est le plus lourd, l'éponge est la plus légère.",
+  "competencyLinks": {
+    "focus": ["TK-GS-VIV-MAT-02", "TK-GS-MTH-GRD-04"],
+    "review": ["TK-GS-ART-VOL-01", "TK-GS-LNG-PHM-01", "TK-GS-LNG-PHE-01"],
+    "observe": ["TK-GS-LNG-ORE-03", "TK-GS-TSP-TRP-01"],
+    "readinessChecks": []
+  },
+  "entryCheck": "Hier, l'enfant a fait bouger des papiers avec l'éventail et soupesé un livre et une plume. S'il n'y arrivait pas encore, aujourd'hui les expériences restent des jeux de souffle guidés et on compare seulement deux objets très différents ; rien de cela n'est noté comme réussi.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-GS-VIV-MAT-02",
+      "indicators": [
+        "Dit qu'il y a de l'air même si on ne le voit pas, et comment on le sait (on le sent, il fait bouger, il fait des bulles).",
+        "Montre l'air qui sort de la paille en faisant des bulles dans l'eau.",
+        "Explique que le papier reste sec dans le verre retourné « parce qu'il y a de l'air dedans »."
+      ]
+    },
+    {
+      "competencyId": "TK-GS-MTH-GRD-04",
+      "indicators": [
+        "Range trois objets du plus léger au plus lourd en les soupesant deux par deux.",
+        "Vérifie avec la balance du cintre : « le côté qui descend est le plus lourd ».",
+        "Dit le résultat avec les mots plus lourd, plus léger, le plus lourd des trois."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Une bassine peu profonde avec un peu d'eau, un verre transparent, une paille et un mouchoir en papier",
+      "qty": "1 + 1 + 1 + 1",
+      "safety": "Eau peu profonde, adulte à côté, on souffle sans aspirer ; on essuie tout de suite (SR-WATER)."
+    },
+    {
+      "item": "Bandes de papier léger, ruban, papier de soie, un bâton ou une cuillère en bois (la manche à air)",
+      "qty": "6 + 1",
+      "safety": "Pas de sac plastique pour jouer ; rien autour du cou (SR-SMALL)."
+    },
+    {
+      "item": "Un cintre, deux sacs en papier ou deux gobelets suspendus par une ficelle (la balance)",
+      "qty": "1 + 2",
+      "safety": "La balance est accrochée bas, à une poignée de porte ; l'enfant ne grimpe pas (SR-HEIGHT)."
+    },
+    {
+      "item": "Trois objets de masses bien différentes : une éponge, une orange, un livre",
+      "qty": "3",
+      "safety": "Livre pas trop lourd pour l'enfant."
+    },
+    {
+      "item": "Une feuille, un crayon et la bande de la semaine",
+      "qty": "1 + 1 + 1",
+      "safety": "Rien à signaler."
+    }
+  ],
+  "preparation": {
+    "minutes": 10,
+    "steps": [
+      "Lisez le guide une fois.",
+      "Déroulé : rituel 3 min → « Le message pour Zaza » 10 min → pause mouvement 3 min → « L'air invisible » 9 min → eau 3 min → « La balance de Zaza » 9 min → rituel de fin 4 min.",
+      "Fabriquez la balance : deux sacs ou gobelets attachés aux deux bouts d'un cintre, accroché bas à une poignée de porte.",
+      "Préparez la bassine (deux doigts d'eau) sur une serviette. Rangez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : la date et la comptine de Zaza", "kind": "ritual", "minutes": 3, "adultGuided": true },
+    { "name": "Pause mouvement : le vent doux, le vent fort", "kind": "movement", "minutes": 3, "adultGuided": false },
+    { "name": "Eau et pause", "kind": "transition", "minutes": 3, "adultGuided": false },
+    { "name": "Rituel de fin : la manche à air dans la maison", "kind": "ritual", "minutes": 4, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "block",
+      "title": "Le message pour Zaza",
+      "minutes": 10,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (3 min) : l'enfant dit la date avec le calendrier ; chantez la comptine de Zaza d'hier.",
+        "Sur la bande de la semaine : « Pilou a rencontré Zaza hier : quel jour ? » (mardi) « Aujourd'hui ? » (mercredi) « Dans combien de jours le week-end ? »",
+        "« Zaza ne connaît pas encore le quartier. On lui écrit un message. » L'enfant dicte deux ou trois phrases (« Bonjour Zaza. Mardi, tu es arrivée. Viens jouer au ballon. »). Écrivez lentement en disant les mots.",
+        "Relisez lentement en montrant ; puis relisez encore : l'enfant suit avec le doigt sous les mots. Oubliez un mot exprès : il le retrouve.",
+        "Jeu du robot avec Zaza : « Za-za, enlève une syllabe ! » (Za) « Pi-lou et Za-za, mélange ! » (Pi-za) « Mets ba-llon à l'envers ! » (lon-ba)",
+        "Ensuite, pause mouvement (3 min) : l'enfant fait le vent avec sa voix et son corps : « fff » doux en se balançant, « FFFF » fort en tournant, « ouuuu » qui monte et descend."
+      ],
+      "expectedChildAction": "L'enfant place la rencontre de Zaza sur la semaine, dicte un message, le suit du doigt pendant la relecture en repérant un mot oublié, et joue avec les syllabes des prénoms.",
+      "dialogue": [
+        {
+          "parentFr": "Pilou a rencontré Zaza hier. Quel jour c'était ?",
+          "expectedChild": "« Lundi ? »",
+          "recastFr": "Regarde la bande : aujourd'hui, c'est mercredi ; hier, c'était mardi. Pilou a rencontré Zaza mardi."
+        },
+        {
+          "parentFr": "Je relis : « Bonjour Zaza. Mardi, tu es… » Il manque un mot ?",
+          "expectedChild": "« Arrivée ! »",
+          "recastFr": "« Mardi, tu es arrivée. » Tu as suivi avec ton doigt et tu as vu le mot oublié."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "observe", "competencyId": "TK-GS-TSP-TRP-01" },
+        { "tagKind": "observe", "competencyId": "TK-GS-LNG-ORE-03" },
+        { "tagKind": "review", "competencyId": "TK-GS-LNG-PHM-01" },
+        { "tagKind": "review", "competencyId": "TK-GS-LNG-PHE-01" }
+      ]
+    },
+    {
+      "index": 2,
+      "kind": "block",
+      "title": "L'air invisible",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "« Est-ce qu'il y a quelque chose dans ce verre vide ? » Laissez répondre. Agitez la main près de sa joue : « Tu sens ? C'est l'air. On ne le voit pas, mais on le sent. »",
+        "Bulles : l'enfant souffle doucement dans la paille, dans la bassine. « Qu'est-ce qui sort ? » (de l'air, des bulles) Rappelez : on souffle, on n'aspire jamais.",
+        "Le verre magique : collez un mouchoir au fond du verre, retournez-le bien droit et enfoncez-le dans l'eau. Ressortez-le : « Le mouchoir est sec ! Pourquoi ? » (l'air est resté dedans)",
+        "La manche à air : l'enfant choisit les matériaux les plus légers et les combine sur la cuillère en bois (bandes, ruban, papier de soie). Il court doucement : « Qu'est-ce qui fait danser les rubans ? »",
+        "Ensuite, eau et pause (3 min) : on essuie l'eau renversée."
+      ],
+      "expectedChildAction": "L'enfant sent l'air sur sa joue, fait des bulles avec la paille, explique pourquoi le mouchoir reste sec, et compose une manche à air en choisissant des matériaux légers qui bougent avec l'air.",
+      "dialogue": [
+        {
+          "parentFr": "Le mouchoir est resté sec. Pourquoi ?",
+          "expectedChild": "« Parce que l'eau n'est pas entrée. »",
+          "recastFr": "L'eau n'est pas entrée parce que le verre était plein d'air. On ne le voit pas, mais l'air prend de la place."
+        },
+        {
+          "parentFr": "Quels matériaux tu choisis pour ta manche à air ? Pourquoi ?",
+          "expectedChild": "« Le papier tout fin, il vole. »",
+          "recastFr": "Le papier de soie est très léger : l'air le fait danser. Tu l'as combiné avec le ruban, bonne idée !"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-GS-VIV-MAT-02" },
+        { "tagKind": "review", "competencyId": "TK-GS-ART-VOL-01" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "block",
+      "title": "La balance de Zaza",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Posez l'éponge, l'orange et le livre. « Zaza veut savoir lequel est le plus lourd. » L'enfant soupèse deux objets à la fois, un dans chaque main, et dit lequel est le plus lourd.",
+        "Il range les trois du plus léger au plus lourd sur la table, en expliquant : « L'éponge est plus légère que l'orange ; le livre est le plus lourd. »",
+        "Vérification avec la balance du cintre : on met deux objets, un de chaque côté. « Quel côté descend ? » « Le côté qui descend est le plus lourd. »",
+        "Échangez les objets ; puis ajoutez un objet piège (un gros coussin léger) : « Il est gros… il est lourd ? »",
+        "Juste après, rituel de fin (4 min) : l'enfant accroche sa manche à air près d'une fenêtre, sous votre surveillance, et dit à quelqu'un de la maison ce que fait l'air."
+      ],
+      "expectedChildAction": "L'enfant soupèse les objets deux par deux, range trois objets du plus léger au plus lourd, vérifie avec la balance et découvre qu'un gros objet peut être léger.",
+      "dialogue": [
+        {
+          "parentFr": "Lequel est le plus lourd des trois ?",
+          "expectedChild": "« Le livre ! »",
+          "recastFr": "Le livre est le plus lourd des trois. L'orange est plus lourde que l'éponge, et l'éponge est la plus légère."
+        },
+        {
+          "parentFr": "Le coussin est gros. Il est plus lourd que le livre ?",
+          "expectedChild": "« Oui, il est gros ! »",
+          "recastFr": "Vérifions avec la balance… Le côté du livre descend : le coussin est gros, mais il est léger !"
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-GS-MTH-GRD-04" }]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: l'air = air, on ne le voit pas = we cannot see it, des bulles = bubbles, souffler = blow (never suck). Plus lourd / plus léger = heavier / lighter; soupeser = to weigh in the hands; une balance = scales. Reread the dictated message slowly while your child points under each word."
+  },
+  "practice": "Pendant la semaine, cherchez des signes de l'air (le linge qui sèche et bouge, les feuilles, le ventilateur regardé de loin). Soupesez trois fruits au marché ou à la cuisine et rangez-les. Relisez le message de Zaza.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-GS-ART-VOL-01",
+      "minutes": 3,
+      "how": "Dans « L'air invisible » : l'enfant choisit et combine des matériaux légers (papier de soie, ruban, bandes) pour composer sa manche à air."
+    },
+    {
+      "competencyId": "TK-GS-LNG-PHM-01",
+      "minutes": 2,
+      "how": "Dans « Le message pour Zaza » : l'enfant enlève, mélange et inverse les syllabes de Za-za, Pi-lou et ba-llon."
+    },
+    {
+      "competencyId": "TK-GS-LNG-PHE-01",
+      "minutes": 1,
+      "how": "Fin du même bloc : l'enfant fait le vent avec sa voix, doux, fort, puis un « ouuuu » qui monte et descend."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-GS-LNG-ORE-03",
+      "watchFor": "Pendant la relecture, l'enfant suit-il les mots avec le doigt, de gauche à droite et ligne par ligne ? Repère-t-il le mot oublié ? Ne notez pas le contenu du message.",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-GS-TSP-TRP-01",
+      "watchFor": "L'enfant place-t-il la rencontre de Zaza sur le bon jour de la bande ? Dit-il hier, aujourd'hui, demain avec les noms des jours ? Comparez avec le 6 novembre.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Deux objets à comparer seulement ; les bulles et la joue, sans le verre retourné ; message d'une phrase.",
+    "harder": "Ranger quatre objets ; prédire avant de vérifier avec la balance ; l'enfant explique à Pilou l'expérience du verre avec d'abord, ensuite, enfin."
+  },
+  "printerFreeVariant": "Aucune impression : la balance est un cintre, le message est écrit à la main, la manche à air est faite de papier et de ruban.",
+  "safety": [
+    "Bassine peu profonde, adulte à côté ; on souffle dans la paille, on n'aspire pas ; l'eau renversée est essuyée tout de suite (SR-WATER).",
+    "Pas de sac plastique ni de ballon de baudruche pour jouer à l'air ; rien de petit laissé à portée d'un enfant plus jeune (SR-SMALL).",
+    "La balance est accrochée bas ; l'enfant ne monte sur rien (SR-HEIGHT).",
+    "Le message reste à la maison ; on ne le photographie pas pour Teka (SR-PRIV)."
+  ],
+  "fatigueAndStop": "Signes : jeux d'eau qui débordent, agitation, bâillements. Arrêtez l'eau, gardez la joue et la manche à air, puis comparez deux objets. On laisse tomber d'abord l'objet piège, puis le verre magique. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "La balance du cintre compare, elle ne pèse pas : les grammes ne sont pas au programme. Suivre le texte des yeux n'est pas encore lire (SR-IND)."
+}

@@ -1,0 +1,195 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-PS-2026-11-30",
+  "academicYear": "2026-2027",
+  "level": "PS",
+  "date": "2026-11-30",
+  "contentOrigin": "canonical",
+  "title": "Les jouets qui roulent peignent une grande fresque",
+  "goals": [
+    {
+      "fr": "Peindre une grande fresque au sol avec deux matières (la peinture et de grands morceaux de carton ondulé) et des jouets qui roulent, et voir la différence : mouillé, sec, lisse, bosselé.",
+      "enParentNote": "New today: mixing media on a big floor support. Mess is your choice; a small format is fine."
+    },
+    {
+      "fr": "Écouter en silence quelques secondes les bruits des jouets, et montrer quel panier a le plus de jouets.",
+      "enParentNote": "Listening posture and comparing « plus / moins » without counting."
+    }
+  ],
+  "childSentence": "Chut… la voiture roule ! Ma voiture fait des traces dans la peinture. Ici, c'est mouillé ; là, c'est sec.",
+  "competencyLinks": {
+    "focus": ["TK-PS-ART-VOL-02"],
+    "review": ["TK-PS-LNG-PHM-01", "TK-PS-EVR-CRP-03", "TK-PS-LNG-GES-01"],
+    "observe": ["TK-PS-ART-ECO-02", "TK-PS-MTH-QTY-05"],
+    "readinessChecks": []
+  },
+  "entryCheck": "Point de départ : l'enfant a peint avec des outils de cuisine (19 novembre), tape les syllabes avec vous (18 novembre) et a déjà fait des moments « chut, on écoute ». Aujourd'hui commencent les jouets et les jeux qui bougent.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-PS-ART-VOL-02",
+      "indicators": [
+        "Utilise deux matières sur la même fresque (la peinture, le carton ondulé).",
+        "Montre une différence entre elles (mouillé / sec, lisse / bosselé)."
+      ]
+    }
+  ],
+  "materials": [
+    { "item": "Un grand carton ouvert ou une grande feuille posée au sol, sur une bâche ou des journaux (ou dehors)", "qty": "1", "safety": "Sol protégé ; zone dégagée (SR-ART)." },
+    { "item": "Peinture lavable (deux couleurs) dans des assiettes en plastique ; quatre grands morceaux de carton ondulé", "qty": "2 + 4", "safety": "Lavable, non toxique ; pas à la bouche ; carton coupé par l'adulte, sans agrafe ; mains lavées après (SR-ART)." },
+    { "item": "Deux petites voitures et une balle (les jouets qui roulent), et un pinceau épais", "qty": "2 + 1 + 1", "safety": "Jouets plus gros que le poing, sans petite pièce qui se détache (SR-SMALL)." },
+    { "item": "Deux paniers de jouets : un avec beaucoup de jouets (environ huit), un avec deux", "qty": "2", "safety": "Gros jouets seulement (SR-SMALL)." },
+    { "item": "Nounours et Lili la tortue", "qty": "2", "safety": "Peluches sans petite pièce (SR-SMALL)." }
+  ],
+  "preparation": {
+    "minutes": 9,
+    "steps": [
+      "Lisez le guide une fois.",
+      "Déroulé, à adapter : rituel d'ouverture 2 min → « Chut, les jouets bougent » 4 min → jeu libre 10 min → pause mouvement 5 min → « Qui en a plus ? » 3 min → « La grande fresque au sol » 12 min → boisson et repos 5 min → histoire 3 min → rituel de fin 1 min.",
+      "Protégez le sol et posez le grand carton. Versez un peu de peinture dans deux assiettes. Coupez à l'avance quatre grands morceaux de carton ondulé, sans agrafe. Préparez les deux paniers de jouets.",
+      "Mettez le téléphone hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : ding, ding, ding, on commence", "kind": "ritual", "minutes": 2, "adultGuided": true },
+    { "name": "Jeu libre, au choix de l'enfant (après l'écoute)", "kind": "free_play", "minutes": 10, "adultGuided": false },
+    { "name": "Pause mouvement : rouler sur le côté, tourner doucement comme une toupie", "kind": "movement", "minutes": 5, "adultGuided": false },
+    { "name": "Pause boisson et repos (avant l'histoire)", "kind": "rest", "minutes": 5, "adultGuided": false },
+    { "name": "Rituel de fin : c'est fini, le mois de novembre aussi", "kind": "ritual", "minutes": 1, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "micro_block",
+      "title": "Chut, les jouets bougent",
+      "minutes": 4,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (2 min) : trois coups de cloche, « On commence ! » Chantez une dernière fois en novembre la comptine du mois, avec les gestes.",
+        "« On écoute… chut. » Restez immobiles une dizaine de secondes. Puis, derrière votre dos, faites rouler la voiture sur le sol, puis la balle. « Qu'est-ce que tu as entendu ? »",
+        "Tapez les noms des jouets en syllabes, ensemble : « voi-ture » (deux tapes), « bal-lon » (deux tapes), « Nou-nours » (deux tapes), « balle » (une tape).",
+        "Ensuite, jeu libre (10 min) puis pause mouvement (5 min)."
+      ],
+      "expectedChildAction": "L'enfant reste calme quelques secondes pour écouter, devine le bruit de la voiture ou de la balle, et tape les syllabes des noms de jouets avec l'adulte.",
+      "dialogue": [
+        { "parentFr": "Chut… Qu'est-ce que tu as entendu ?", "expectedChild": "« Voiture ! » ou « car ».", "recastFr": "La voiture qui roule ! Tu as bien écouté." },
+        { "parentFr": "Voi-ture. On tape ?", "expectedChild": "Il tape deux fois.", "recastFr": "Voi-ture : deux tapes !" }
+      ],
+      "competencies": [
+        { "tagKind": "observe", "competencyId": "TK-PS-ART-ECO-02" },
+        { "tagKind": "review", "competencyId": "TK-PS-LNG-PHM-01" }
+      ]
+    },
+    {
+      "index": 2,
+      "kind": "micro_block",
+      "title": "Qui en a plus ?",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement, posez les deux paniers de jouets : un pour Nounours (beaucoup de jouets), un pour Lili (deux). « Qui a plus de jouets ? Qui en a moins ? » Il montre, sans compter.",
+        "Puis : « Lili est triste. On lui donne des jouets ? » Il en donne quelques-uns. « Et maintenant ? »",
+        "Pour vérifier, alignez les jouets de Nounours en face de ceux de Lili, un en face d'un : « Il en reste à Nounours : il en a plus. »"
+      ],
+      "expectedChildAction": "L'enfant montre le panier qui a plus et celui qui a moins, sans compter, et vérifie en mettant les jouets un en face d'un.",
+      "dialogue": [
+        { "parentFr": "Qui a plus de jouets ?", "expectedChild": "Il montre le panier de Nounours.", "recastFr": "Nounours ! Il a plus de jouets. Lili en a moins." },
+        { "parentFr": "Un jouet en face d'un jouet… il en reste ?", "expectedChild": "Il montre ceux de Nounours.", "recastFr": "Il en reste à Nounours : il en a plus." }
+      ],
+      "competencies": [{ "tagKind": "observe", "competencyId": "TK-PS-MTH-QTY-05" }]
+    },
+    {
+      "index": 3,
+      "kind": "play",
+      "title": "La grande fresque au sol",
+      "minutes": 12,
+      "optional": false,
+      "adultGuided": false,
+      "steps": [
+        "Juste après les paniers, montrez le grand carton au sol : « Les jouets qui roulent vont peindre ! » Trempez les roues d'une voiture dans la peinture et faites-la rouler : des traces !",
+        "L'enfant essaie : la voiture, la balle trempée, le pinceau épais (des traits, des points, des ronds). Puis il pose un grand morceau de carton ondulé sur la peinture mouillée et appuie : « Ça colle ! » Il le soulève : des rayures ! Il touche le carton : « C'est bosselé. » La peinture : « C'est lisse et mouillé. »",
+        "Laissez-le choisir ses matières et ses gestes. Commentez : « Ici, c'est mouillé. Là, c'est sec. Le carton est bosselé ! »",
+        "Ensuite, lavez les mains et les roues ensemble, et passez à la pause boisson et repos (5 min)."
+      ],
+      "expectedChildAction": "L'enfant peint au sol avec les jouets qui roulent et le pinceau, appuie le carton ondulé dans la peinture, et montre la différence entre mouillé et sec, lisse et bosselé.",
+      "dialogue": [
+        { "parentFr": "Le carton sur la peinture mouillée… ?", "expectedChild": "« Il colle ! »", "recastFr": "Il colle ! Et quand on le soulève, il laisse des rayures." },
+        { "parentFr": "Qu'est-ce que fait ta voiture ?", "expectedChild": "« Des traits ! »", "recastFr": "Des traits avec les roues ! Et avec le pinceau, des ronds." }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-ART-VOL-02" },
+        { "tagKind": "review", "competencyId": "TK-PS-LNG-GES-01" }
+      ]
+    },
+    {
+      "index": 4,
+      "kind": "story",
+      "title": "Histoire : ce que Nounours sait faire en novembre",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause boisson et repos, asseyez-vous avec l'enfant, Nounours, Lili et la fresque. Racontez (histoire originale Teka) : « Ce mois-ci, Nounours a appris des choses. Il dit : “Je sais sauter la rivière ! Je sais demander d'abord ! J'aime la soupe et la peinture !” Lili dit : “Moi, je sais tourner les formes et je sais goûter !” »",
+        "« Et Lili, qu'est-ce qu'elle a préféré ce mois-ci ? » L'enfant répond pour Lili. S'il parle de lui tout seul, écoutez simplement : « Merci de me le dire. » On ne lui pose pas la question ; rien n'est écrit.",
+        "Rituel de fin (1 min) : l'enfant sonne trois coups. « C'est fini. Bravo ! Le mois de novembre est fini aussi. » Au revoir Nounours, au revoir Lili."
+      ],
+      "expectedChildAction": "L'enfant écoute ce que Nounours et Lili savent faire et ce qu'ils aiment, dit ce que Lili a préféré, et sonne la fin de la séance.",
+      "dialogue": [
+        { "parentFr": "Nounours sait faire quoi ?", "expectedChild": "« Sauter ! »", "recastFr": "Il sait sauter la rivière ! Il est fier." },
+        { "parentFr": "Et Lili, qu'est-ce qu'elle a préféré ?", "expectedChild": "« La peinture ! » ou il ne répond pas.", "recastFr": "Lili a préféré la peinture. Elle dit : « J'aime la peinture ! »" }
+      ],
+      "competencies": [{ "tagKind": "review", "competencyId": "TK-PS-EVR-CRP-03" }]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: on écoute, chut = let's listen, shh, la fresque = the big floor painting, mouillé / sec = wet / dry, lisse / bosselé = smooth / bumpy, le carton ondulé = corrugated cardboard, ça colle = it sticks, plus / moins = more / fewer, je sais = I can. New theme from today: toys and games that move. Preferences are said for the toys; nothing is written down."
+  },
+  "practice": "Pendant la semaine, faites rouler une voiture sur une feuille avec un peu de peinture lavable pour voir ses traces ; faites un moment « chut, on écoute » ; comparez deux tas de jouets très différents.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-PS-LNG-PHM-01",
+      "minutes": 1,
+      "how": "Dans « Chut, les jouets bougent » : l'enfant tape avec l'adulte les syllabes des noms de jouets (voi-ture, bal-lon, Nou-nours) (18 novembre)."
+    },
+    {
+      "competencyId": "TK-PS-EVR-CRP-03",
+      "minutes": 2,
+      "how": "Dans l'histoire : Nounours et Lili disent ce qu'ils savent faire et ce qu'ils aiment ; l'enfant dit ce que Lili a préféré ; on ne lui pose pas de question personnelle ; rien n'est noté (12 novembre)."
+    },
+    {
+      "competencyId": "TK-PS-LNG-GES-01",
+      "minutes": 2,
+      "how": "Dans « La grande fresque au sol » : l'enfant fait des traits, des points et des ronds avec le pinceau épais et les roues (10 novembre)."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-PS-ART-ECO-02",
+      "watchFor": "Dans « Chut, les jouets bougent » : reste-t-il immobile et attentif quelques secondes ? Reconnaît-il le bruit de la voiture ou de la balle ? Le moment d'écoute reste très court.",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-PS-MTH-QTY-05",
+      "watchFor": "Dans « Qui en a plus ? » : montre-t-il le panier qui a plus quand la différence est grande ? Utilise-t-il « un en face d'un » pour vérifier ? Dit-il « plus » ou « moins » avec aide ?",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Une seule matière (la peinture) et une voiture ; paniers de huit et un ; écoute de quelques secondes seulement.",
+    "harder": "Trois matières (peinture, carton ondulé, grandes feuilles de papier froissé) ; l'enfant explique où c'est mouillé ou sec ; il égalise les deux paniers en donnant des jouets un par un."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : un grand carton, un peu de peinture lavable, du carton ondulé, des jouets qui roulent et deux paniers suffisent.",
+  "safety": [
+    "Peinture lavable, non toxique, jamais à la bouche ni aux yeux ; pas de sable, de terre ni de poudre ; grands morceaux de carton sans agrafe ; nourriture et boisson loin de la fresque ; sol protégé ; mains lavées après (SR-ART).",
+    "Jouets plus gros que le poing, sans petite pièce qui se détache (SR-SMALL).",
+    "Sol glissant de peinture : on reste à genoux ou assis sur la fresque, on ne court pas dessus. Pause mouvement : on roule seulement sur le côté et on tourne doucement, quelques tours (SR-MOVE).",
+    "Ce que l'enfant dit de ses goûts n'est pas noté dans Teka (SR-PRIV, SR-EVAR).",
+    "Le français d'abord ; gestes et mots anglais accueillis (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, yeux frottés, refus répétés, agitation, pleurs. Gardez l'écoute courte et la fresque avec une seule matière, puis le rituel de fin. On laisse tomber d'abord le carton ondulé, puis les paniers ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Le désordre est le choix du parent ; un petit format suffit. Compter chaque collection pour comparer est une procédure de moyenne section. Les goûts de l'enfant ne sont pas enregistrés."
+}

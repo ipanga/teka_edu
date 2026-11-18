@@ -1,0 +1,205 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-PS-2026-11-04",
+  "academicYear": "2026-2027",
+  "level": "PS",
+  "date": "2026-11-04",
+  "contentOrigin": "canonical",
+  "title": "Deux écharpes de la même longueur",
+  "goals": [
+    {
+      "fr": "Trouver un objet de même longueur qu'un autre, en posant les deux bouts au même endroit.",
+      "enParentNote": "New today: same length. The trick is to start both objects from the same edge (a wall, the table edge)."
+    },
+    {
+      "fr": "Reconnaître, les yeux fermés, quelques bruits de la maison et montrer d'où ils viennent.",
+      "enParentNote": "Listening game: name each sound in French after your child guesses."
+    },
+    {
+      "fr": "Entendre et dire « il » pour Nounours et « elle » pour Lili en jouant à les habiller.",
+      "enParentNote": "Le nounours → il, la tortue → elle: French follows the word's gender. Just recast; never correct."
+    }
+  ],
+  "childSentence": "Elle est pareille, mon écharpe ! Il a froid, Nounours ; elle a chaud, Lili.",
+  "competencyLinks": {
+    "focus": ["TK-PS-MTH-GRD-01", "TK-PS-LNG-PHE-01", "TK-PS-LNG-SYN-01"],
+    "review": ["TK-PS-TSP-EXS-04"],
+    "observe": [],
+    "readinessChecks": []
+  },
+  "entryCheck": "Point de départ : l'enfant aligne déjà des objets en jouant ; il a joué aux bruits de la maison (7 septembre) et à « il / elle » avec Nounours et Lili (2 septembre). Si « la même longueur » est nouveau, c'est normal : c'est la première fois.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-PS-MTH-GRD-01",
+      "indicators": [
+        "Pose les deux bouts au même endroit (contre le mur) avant de comparer.",
+        "Trouve, parmi trois, l'objet de même longueur qu'un objet donné.",
+        "Montre le plus long quand la différence est très grande."
+      ]
+    },
+    {
+      "competencyId": "TK-PS-LNG-PHE-01",
+      "indicators": [
+        "Reconnaît à l'oreille au moins deux bruits de la maison (l'eau, la porte).",
+        "Montre d'où vient un bruit caché.",
+        "Refait un bruit fait par l'adulte (taper deux fois)."
+      ]
+    },
+    {
+      "competencyId": "TK-PS-LNG-SYN-01",
+      "indicators": [
+        "Montre Nounours quand il entend « il », et Lili quand il entend « elle ».",
+        "Dit « il » ou « elle » à propos d'une peluche, avec l'aide de l'adulte."
+      ]
+    }
+  ],
+  "materials": [
+    { "item": "Rubans, écharpes, lacets ou bandes de tissu de longueurs différentes", "qty": "5 à 6", "safety": "Jamais autour du cou ; rangés après la séance." },
+    { "item": "Trois cuillères en bois ou bâtons de longueurs différentes, dont deux pareilles", "qty": "3", "safety": "Bouts arrondis (SR-TOOLS)." },
+    { "item": "Pour les bruits : un gobelet en plastique d'eau, des clés, une porte, une cuillère et un bol", "qty": "1 de chaque", "safety": "Les clés restent dans la main de l'adulte ; volume moyen (SR-SOUND)." },
+    { "item": "Nounours, Lili la tortue et deux petites écharpes ou chaussettes", "qty": "2 + 2", "safety": "Peluches sans petite pièce (SR-SMALL)." },
+    { "item": "Un livre d'images de la maison", "qty": "1", "safety": "Rien à signaler." }
+  ],
+  "preparation": {
+    "minutes": 7,
+    "steps": [
+      "Lisez le guide une fois.",
+      "Déroulé, à adapter : rituel d'ouverture 2 min → « La même longueur » 4 min → jeu libre 10 min → pause mouvement 5 min → « Qu'est-ce que tu entends ? » 3 min → « Il a froid, elle a chaud » 12 min → boisson et repos 5 min → histoire 3 min → rituel de fin 1 min.",
+      "Choisissez deux rubans (ou écharpes) exactement de même longueur et un plus court. Posez-les à côté d'un mur ou du bord d'une table.",
+      "Préparez les objets à bruit hors de vue. Mettez le téléphone hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour et comptine du mois", "kind": "ritual", "minutes": 2, "adultGuided": true },
+    { "name": "Jeu libre, au choix de l'enfant (après les rubans)", "kind": "free_play", "minutes": 10, "adultGuided": false },
+    { "name": "Pause mouvement : grand comme une girafe, petit comme une souris", "kind": "movement", "minutes": 5, "adultGuided": false },
+    { "name": "Pause boisson et repos (avant l'histoire)", "kind": "rest", "minutes": 5, "adultGuided": false },
+    { "name": "Rituel de fin : c'est fini", "kind": "ritual", "minutes": 1, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "micro_block",
+      "title": "La même longueur",
+      "minutes": 4,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (2 min) : « Bonjour ! On commence. » Chantez la comptine « Chaussette au pied, bonnet sur la tête… » avec les gestes.",
+        "Montrez un ruban très long et un très court : « Lequel est le plus long ? » L'enfant montre. C'est facile quand la différence est grande.",
+        "Donnez-lui un ruban : « Nounours veut une écharpe de la même longueur. » Posez les deux bouts contre le mur : « On part du même endroit, ici. » Il essaie les autres rubans à côté, jusqu'à trouver le pareil.",
+        "Même jeu avec les trois cuillères : « Trouve la cuillère de la même longueur. » Ensuite, jeu libre (10 min) puis pause mouvement (5 min)."
+      ],
+      "expectedChildAction": "L'enfant montre le plus long, pose les bouts contre le mur et trouve le ruban, puis la cuillère, de la même longueur.",
+      "dialogue": [
+        { "parentFr": "On part du même endroit : le bout contre le mur. Ils sont pareils ?", "expectedChild": "Il regarde l'autre bout, dit « oui » ou « non ».", "recastFr": "Pareils ! Ils ont la même longueur. (Ou : Celui-ci est plus long, on en cherche un autre.)" },
+        { "parentFr": "Lequel est le plus long ?", "expectedChild": "Il montre le long ruban, ou dit « big ».", "recastFr": "Celui-là est plus long. L'autre est court." }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-MTH-GRD-01" }]
+    },
+    {
+      "index": 2,
+      "kind": "micro_block",
+      "title": "Qu'est-ce que tu entends ?",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement : « Ferme les yeux… Chut ! Qu'est-ce que tu entends ? » (S'il ne veut pas fermer les yeux, il cache ses yeux avec ses mains, ou se retourne.)",
+        "Faites un bruit à la fois : l'eau versée dans le gobelet, les clés secouées, la porte qu'on ferme doucement, la cuillère dans le bol. Après chaque bruit : « C'était quoi ? » Puis : « Ça vient d'où ? Montre-moi. »",
+        "Pour finir, tapez deux fois dans vos mains : « À toi ! » Il refait le même bruit."
+      ],
+      "expectedChildAction": "L'enfant écoute, reconnaît un ou plusieurs bruits de la maison, montre d'où ils viennent et refait un bruit.",
+      "dialogue": [
+        { "parentFr": "Qu'est-ce que tu entends ?", "expectedChild": "Il dit « l'eau » ou « water », ou mime boire.", "recastFr": "L'eau ! J'ai versé de l'eau dans le gobelet." },
+        { "parentFr": "Le bruit, il vient d'où ?", "expectedChild": "Il montre la porte.", "recastFr": "De la porte ! Tu as bien écouté." }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-LNG-PHE-01" }]
+    },
+    {
+      "index": 3,
+      "kind": "play",
+      "title": "Il a froid, elle a chaud",
+      "minutes": 12,
+      "optional": false,
+      "adultGuided": false,
+      "steps": [
+        "Juste après les bruits, laissez l'enfant jouer librement avec Nounours, Lili, les petites écharpes et les rubans : les habiller, les promener, les coucher… C'est lui qui décide.",
+        "Restez à côté et racontez ce qui se passe avec « il » et « elle » : « Nounours a froid. Il met son écharpe. Lili a chaud. Elle enlève sa chaussette. »",
+        "Une ou deux fois, faites un petit jeu : « Il dort ! Qui dort ? » L'enfant montre Nounours. « Elle saute ! » Il montre Lili. S'il se trompe, redites simplement : « Lili, elle saute. »",
+        "Ensuite, rangez et passez à la pause boisson et repos (5 min)."
+      ],
+      "expectedChildAction": "L'enfant habille et fait vivre Nounours et Lili, montre qui fait l'action quand il entend « il » ou « elle », et dit peut-être « il » ou « elle ».",
+      "dialogue": [
+        { "parentFr": "Elle a chaud ! Qui a chaud ?", "expectedChild": "Il montre Lili.", "recastFr": "Lili ! Elle a chaud, la tortue." },
+        { "parentFr": "Et Nounours, qu'est-ce qu'il fait ?", "expectedChild": "« Dodo. » ou « He sleep. »", "recastFr": "Il dort ! Nounours, il dort." }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-LNG-SYN-01" },
+        { "tagKind": "focus", "competencyId": "TK-PS-MTH-GRD-01" }
+      ]
+    },
+    {
+      "index": 4,
+      "kind": "story",
+      "title": "Histoire : le livre est à l'envers !",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause boisson et repos, tendez le livre d'images à l'enfant, à l'envers : « Oh ! Il est comment, ce livre ? » Il le retourne et trouve la couverture. Il tourne la première page.",
+        "Puis racontez (histoire originale Teka), avec Nounours et Lili sur les genoux : « Il fait froid. Nounours cherche son écharpe. Il trouve une écharpe toute petite : c'est celle de Lili ! Lili trouve une écharpe très longue : c'est celle de Nounours ! Ils échangent. Il a chaud. Elle a chaud. Tout le monde est content. »",
+        "Racontez une deuxième fois : l'enfant montre Nounours pour « il », Lili pour « elle ».",
+        "Rituel de fin (1 min) : « C'est fini. Bravo ! » Au revoir Nounours, au revoir Lili."
+      ],
+      "expectedChildAction": "L'enfant remet le livre à l'endroit, trouve la couverture et tourne une page, puis montre le bon personnage pour « il » et « elle » dans l'histoire.",
+      "dialogue": [
+        { "parentFr": "Il est comment, ce livre ?", "expectedChild": "Il rit et le retourne.", "recastFr": "Il était à l'envers ! Maintenant, il est à l'endroit. Voilà la couverture." },
+        { "parentFr": "Il a chaud. Qui a chaud ?", "expectedChild": "Il montre Nounours.", "recastFr": "Nounours, il a chaud avec sa grande écharpe." }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-PS-TSP-EXS-04" },
+        { "tagKind": "focus", "competencyId": "TK-PS-LNG-SYN-01" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: la même longueur = the same length, plus long / court = longer / short, à l'envers / à l'endroit = upside down / the right way up, la couverture = the cover, il / elle = he or it / she or it (Nounours = il, la tortue Lili = elle). Recast your child's words; English answers are welcome."
+  },
+  "practice": "Pendant la semaine, comparez deux chaussettes ou deux cuillères en posant les bouts au même endroit ; à la lecture du soir, tendez une fois le livre à l'envers pour rire.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-PS-TSP-EXS-04",
+      "minutes": 1,
+      "how": "Au début de l'histoire : l'adulte tend le livre à l'envers ; l'enfant le remet à l'endroit, trouve la couverture et tourne la première page (23 octobre)."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-PS-MTH-GRD-01",
+      "watchFor": "Dans « La même longueur » : pose-t-il les deux bouts au même endroit ? Trouve-t-il le ruban ou la cuillère de même longueur ? Notez à part s'il a compris « la même longueur » en français ou s'il a eu besoin du geste.",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-PS-LNG-SYN-01",
+      "watchFor": "Dans le jeu et l'histoire : montre-t-il Nounours pour « il » et Lili pour « elle » ? Dit-il lui-même « il » ou « elle » ? Les erreurs de genre sont normales et ne sont pas notées.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Deux rubans seulement, très différents ; deux bruits seulement (l'eau, la porte), les yeux ouverts ; seulement « il » avec Nounours.",
+    "harder": "Cinq rubans dont deux pareils ; un bruit caché dans une autre pièce ; ajoutez « ils » : « Ils dorment, Nounours et Lili ! »"
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : des rubans ou écharpes, des cuillères en bois, des objets de la maison pour les bruits et un livre d'images suffisent.",
+  "safety": [
+    "Rubans, écharpes et lacets jamais autour du cou ; rangés après la séance.",
+    "Les clés restent dans la main de l'adulte ; gobelet en plastique ; eau essuyée tout de suite (SR-WATER).",
+    "Bruits à volume moyen, jamais près des oreilles (SR-SOUND).",
+    "Le français d'abord ; les réponses en anglais sont accueillies et redites en français (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, yeux frottés, refus de fermer les yeux, agitation, pleurs. Gardez deux rubans et deux bruits, puis le rituel de fin. On laisse tomber d'abord les cuillères, puis le jeu « Qui dort ? » ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Comparer des masses n'est pas un objectif de petite section. Les erreurs de genre (il / elle) sont normales à cet âge et ne sont pas évaluées. Le travail sur les sons de la parole un par un viendra plus tard."
+}

@@ -1,0 +1,198 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-PS-2026-11-23",
+  "academicYear": "2026-2027",
+  "level": "PS",
+  "date": "2026-11-23",
+  "contentOrigin": "canonical",
+  "title": "Le plateau de peinture : tapoter, frotter, gratter",
+  "goals": [
+    {
+      "fr": "Faire des gestes différents dans une fine couche de peinture (tapoter, frotter, caresser, gratter) et regarder la trace de chaque geste.",
+      "enParentNote": "New today: linking a gesture to a kind of trace. Name the gesture as your child does it."
+    },
+    {
+      "fr": "Choisir des comptines dans la boîte à comptines et les chanter avec l'adulte.",
+      "enParentNote": "Your child's repertoire is growing: count the rhymes they can sing with you."
+    }
+  ],
+  "childSentence": "Je tapote : des points ! Je gratte avec la fourchette : des traits !",
+  "competencyLinks": {
+    "focus": ["TK-PS-ART-GRA-01"],
+    "review": ["TK-PS-MTH-FRM-02", "TK-PS-LNG-PHE-01", "TK-PS-ART-DES-01"],
+    "observe": ["TK-PS-ART-VOX-03"],
+    "readinessChecks": []
+  },
+  "entryCheck": "Point de départ : l'enfant fait déjà des points et des traits dans la pâte (10 novembre) et dessine avec de grands gestes (5 novembre). La boîte à comptines contient six cartes depuis octobre ; on y ajoute aujourd'hui la comptine du mois et la poule.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-PS-ART-GRA-01",
+      "indicators": [
+        "Fait des traces différentes en tapotant (des points) et en frottant (des taches).",
+        "Refait un geste pour obtenir la même trace."
+      ]
+    }
+  ],
+  "materials": [
+    { "item": "Un grand plateau lavable (ou une plaque à four froide) et de la peinture au doigt lavable, de couleur contrastée", "qty": "1 + 1", "safety": "Peinture non toxique et lavable, fine couche ; pas à la bouche ; mains lavées après (SR-ART)." },
+    { "item": "Une fourchette en plastique à bouts arrondis et un gros pinceau ou une brosse à dents réservée au jeu", "qty": "1 + 1", "safety": "Bouts arrondis ; outils réservés à la peinture, pas pour manger ensuite (SR-TOOLS)." },
+    { "item": "La boîte à comptines et deux nouvelles cartes : un bol de soupe (comptine du mois), une poule", "qty": "1 + 2", "safety": "Cartes grandes (SR-SMALL)." },
+    { "item": "Une grande feuille au mur et des craies grasses", "qty": "1 + 3", "safety": "Feuille à hauteur de l'enfant, debout au sol (SR-HEIGHT, SR-ART)." },
+    { "item": "Le couvercle troué et les formes en carton du 11 novembre", "qty": "1 + 5", "safety": "Formes plus grandes que la paume (SR-SMALL)." },
+    { "item": "Nounours et Lili la tortue", "qty": "2", "safety": "Peluches sans petite pièce (SR-SMALL)." }
+  ],
+  "preparation": {
+    "minutes": 7,
+    "steps": [
+      "Lisez le guide une fois.",
+      "Déroulé, à adapter : rituel d'ouverture 2 min → « La boîte à comptines » 4 min → jeu libre 10 min → pause mouvement 5 min → « Tapoter, frotter, gratter » 3 min → « L'atelier des traces » 12 min → boisson et repos 5 min → histoire 3 min → rituel de fin 1 min.",
+      "Posez le plateau sur une vieille serviette ou un journal au sol, loin de la cuisine et des appareils électriques. Étalez au pinceau une fine couche de peinture, sans flaque. Dessinez deux nouvelles cartes pour la boîte à comptines.",
+      "Fixez la grande feuille au mur. Sortez le couvercle troué et les formes. Mettez le téléphone hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour, on commence", "kind": "ritual", "minutes": 2, "adultGuided": true },
+    { "name": "Jeu libre, au choix de l'enfant (après les comptines)", "kind": "free_play", "minutes": 10, "adultGuided": false },
+    { "name": "Pause mouvement : la danse des mains qui tapotent et qui frottent", "kind": "movement", "minutes": 5, "adultGuided": false },
+    { "name": "Pause boisson et repos (avant l'histoire)", "kind": "rest", "minutes": 5, "adultGuided": false },
+    { "name": "Rituel de fin : c'est fini", "kind": "ritual", "minutes": 1, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "micro_block",
+      "title": "La boîte à comptines",
+      "minutes": 4,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (2 min) : « Bonjour ! On commence. »",
+        "Ajoutez devant l'enfant les deux nouvelles cartes dans la boîte : « La comptine du mois, et la poule sur un mur ! »",
+        "L'enfant tire une carte ; vous chantez la comptine ensemble, avec les gestes. Puis une autre. Il peut choisir trois ou quatre cartes.",
+        "Comptez ensemble les cartes des comptines qu'il chante avec vous : « Une, deux, trois… Tu connais déjà beaucoup de comptines ! » Ensuite, jeu libre (10 min) puis pause mouvement (5 min)."
+      ],
+      "expectedChildAction": "L'enfant tire des cartes, reconnaît les comptines et les chante avec l'adulte, avec les gestes.",
+      "dialogue": [
+        { "parentFr": "Tu as tiré la poule ! On chante ?", "expectedChild": "« Picoti, picota ! »", "recastFr": "Une poule sur un mur, qui picote du pain dur…" },
+        { "parentFr": "Laquelle tu veux maintenant ?", "expectedChild": "Il tire la chaussette.", "recastFr": "« Chaussette au pied » ! La comptine d'octobre." }
+      ],
+      "competencies": [{ "tagKind": "observe", "competencyId": "TK-PS-ART-VOX-03" }]
+    },
+    {
+      "index": 2,
+      "kind": "micro_block",
+      "title": "Tapoter, frotter, gratter",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement, assis au sol devant le plateau de peinture. Montrez : « Je tapote avec le doigt : tap, tap, tap. Regarde : des points ! » Il tapote à son tour.",
+        "« Je frotte avec la main à plat : des taches ! » « Je caresse avec le pinceau : c'est doux. » « Je gratte avec la fourchette : des traits ! » Il essaie chaque geste.",
+        "Lissez la peinture avec la main à plat ou le pinceau. « Tu refais des points ? » Il refait le même geste pour la même trace."
+      ],
+      "expectedChildAction": "L'enfant tapote, frotte, caresse et gratte dans la peinture, regarde les traces, et refait un geste pour obtenir la même trace.",
+      "dialogue": [
+        { "parentFr": "Qu'est-ce que tu fais avec ton doigt ?", "expectedChild": "Il tapote, dit « tap tap ».", "recastFr": "Tu tapotes ! Ça fait des points." },
+        { "parentFr": "Et avec la fourchette ?", "expectedChild": "Il gratte et regarde.", "recastFr": "Tu grattes : des traits, tout droits !" }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-ART-GRA-01" }]
+    },
+    {
+      "index": 3,
+      "kind": "play",
+      "title": "L'atelier des traces",
+      "minutes": 12,
+      "optional": false,
+      "adultGuided": false,
+      "steps": [
+        "Juste après le plateau, laissez l'enfant choisir : continuer dans la peinture, dessiner debout sur la grande feuille avec de grands gestes, ou faire le puzzle des formes à tourner. C'est lui qui décide.",
+        "Restez à côté. Mettez des mots sur ses gestes : « Tu fais un grand rond avec tout le bras ! Tu tournes le carré… ça rentre ! »",
+        "S'il fait des traces dans la peinture avec une forme en carton, dites : « Le rond fait une trace ronde. »",
+        "Ensuite, lavez les mains ensemble et passez à la pause boisson et repos (5 min)."
+      ],
+      "expectedChildAction": "L'enfant fait des traces dans la peinture, dessine avec de grands gestes au mur, et/ou tourne les formes pour les faire rentrer.",
+      "dialogue": [
+        { "parentFr": "(Au mur) Tu fais un grand rond ?", "expectedChild": "Il tourne tout le bras.", "recastFr": "Un très grand rond, avec tout le bras !" },
+        { "parentFr": "(Au puzzle) Il ne rentre pas…", "expectedChild": "Il tourne la forme.", "recastFr": "Tu tournes… ça rentre ! C'est toujours un triangle." }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-ART-GRA-01" },
+        { "tagKind": "review", "competencyId": "TK-PS-ART-DES-01" },
+        { "tagKind": "review", "competencyId": "TK-PS-MTH-FRM-02" }
+      ]
+    },
+    {
+      "index": 4,
+      "kind": "story",
+      "title": "Histoire : qu'est-ce qui fait ce bruit ?",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause boisson et repos, jeu d'écoute : « Ferme les yeux… » Grattez la fourchette sur le carton, tapotez la table, frottez vos mains. « Qu'est-ce que tu entends ? » Il devine.",
+        "Puis racontez (histoire originale Teka) : « Lili marche dans la peinture : ses pattes font des points. Nounours frotte avec son ventre : une grande tache ! Puis la poule arrive et gratte : des traits ! Ils rient : “Qui a fait ça ?” »",
+        "Racontez une deuxième fois : l'enfant fait les gestes de Lili, de Nounours et de la poule sur sa main.",
+        "Rituel de fin (1 min) : « C'est fini. Bravo ! » Au revoir Nounours, au revoir Lili."
+      ],
+      "expectedChildAction": "L'enfant reconnaît les yeux fermés le bruit de la fourchette, du tapotement ou des mains qui frottent, puis fait les gestes de l'histoire.",
+      "dialogue": [
+        { "parentFr": "Qu'est-ce que tu entends ?", "expectedChild": "« Fourchette ! » ou il mime gratter.", "recastFr": "La fourchette qui gratte ! Tu as bien écouté." },
+        { "parentFr": "Qui a fait les points ?", "expectedChild": "« Lili ! »", "recastFr": "Lili, avec ses pattes. Tap, tap, tap !" }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-PS-LNG-PHE-01" },
+        { "tagKind": "focus", "competencyId": "TK-PS-ART-GRA-01" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: tapoter = to tap, frotter = to rub, caresser = to stroke, gratter = to scratch, des points / des traits / des taches = dots / lines / blobs, la boîte à comptines = the rhyme box. The official minimum is five rhymes by the end of the year; it is a goal, not a pressure. Thin washable finger paint on a tray: not for eating, hands washed after; no flour or sand."
+  },
+  "practice": "Pendant la semaine, laissez l'enfant tirer une carte de la boîte à comptines au coucher ; tracez des points et des traits avec le doigt sur une vitre embuée ou dans la peinture au doigt.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-PS-MTH-FRM-02",
+      "minutes": 2,
+      "how": "Dans « L'atelier des traces » : l'enfant peut refaire le puzzle du 11 novembre et tourner les formes pour les faire rentrer."
+    },
+    {
+      "competencyId": "TK-PS-LNG-PHE-01",
+      "minutes": 1,
+      "how": "Au début de l'histoire : les yeux fermés, l'enfant reconnaît la fourchette qui gratte, le doigt qui tapote et les mains qui frottent (4 novembre)."
+    },
+    {
+      "competencyId": "TK-PS-ART-DES-01",
+      "minutes": 2,
+      "how": "Dans « L'atelier des traces » : l'enfant dessine debout sur la grande feuille au mur, avec de grands gestes du bras (5 novembre)."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-PS-ART-VOX-03",
+      "watchFor": "Dans « La boîte à comptines » : combien de comptines chante-t-il avec vous ? Fait-il les gestes ? Le minimum officiel de cinq est un objectif de fin d'année, pas une pression ; notez à part la langue.",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-PS-ART-GRA-01",
+      "watchFor": "Dans « Tapoter, frotter, gratter » : fait-il des traces différentes selon le geste ? Refait-il un geste pour la même trace ? La précision n'est pas demandée.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Deux gestes seulement (tapoter, frotter) ; deux cartes de comptines ; pas de puzzle.",
+    "harder": "Quatre gestes à la suite (points, puis traits, puis tache) ; l'enfant choisit et chante seul le début d'une comptine ; il fait une trace avec chaque forme."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : un plateau avec un peu de peinture au doigt lavable, une fourchette en plastique, des cartes dessinées à la main et une grande feuille suffisent.",
+  "safety": [
+    "Peinture au doigt non toxique et lavable, en fine couche sur un plateau posé au sol, loin de la nourriture et des appareils électriques ; on ne la met pas à la bouche ni près des yeux ; mains lavées après (SR-ART).",
+    "Fourchette en plastique à bouts arrondis, brosse à dents réservée au jeu (SR-TOOLS).",
+    "Feuille au mur à hauteur de l'enfant, debout au sol (SR-HEIGHT).",
+    "Bruits doux, jamais près des oreilles (SR-SOUND).",
+    "Le français d'abord ; gestes et mots anglais accueillis (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, yeux frottés, refus répétés, agitation, pleurs. Gardez deux comptines et deux gestes dans la peinture, puis le rituel de fin. On laisse tomber d'abord le puzzle, puis le jeu d'écoute ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant ; aucun enregistrement de comptine n'est utilisé.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "La précision du tracé n'est pas demandée. Le minimum de cinq comptines est officiel pour la fin de l'année ; en connaître plus est bienvenu, sans pression."
+}

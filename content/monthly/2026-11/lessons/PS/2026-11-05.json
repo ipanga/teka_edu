@@ -1,0 +1,208 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-PS-2026-11-05",
+  "academicYear": "2026-2027",
+  "level": "PS",
+  "date": "2026-11-05",
+  "contentOrigin": "canonical",
+  "title": "Le restaurant de Nounours",
+  "goals": [
+    {
+      "fr": "Montrer sur le tableau du soir, avec ses dessins et ses mots écrits, ce qu'on fait après.",
+      "enParentNote": "New today: everyday « writing that helps us ». Point to the words and say « C'est écrit ici ». Reading is not expected."
+    },
+    {
+      "fr": "Demander quelque chose en français au restaurant de Nounours : « encore », « de l'eau », « s'il te plaît ».",
+      "enParentNote": "Respond to any request first (gesture, English), then model the French phrase. Never withhold the item."
+    },
+    {
+      "fr": "Dessiner avec de grands gestes du bras sur une grande feuille au mur, au rythme d'une chanson.",
+      "enParentNote": "Broad movements and fun matter, not what the drawing looks like."
+    }
+  ],
+  "childSentence": "Je voudrais de l'eau, s'il te plaît ! Après, c'est l'histoire : c'est écrit ici !",
+  "competencyLinks": {
+    "focus": ["TK-PS-LNG-SUP-01", "TK-PS-ART-DES-01", "TK-PS-LNG-DIS-01"],
+    "review": ["TK-PS-ART-ECO-01"],
+    "observe": ["TK-PS-PHY-COO-03"],
+    "readinessChecks": []
+  },
+  "entryCheck": "Point de départ : l'enfant regarde des images quand on les lui montre et dit déjà quelques mots de besoin (3 septembre). Le tableau du soir est nouveau aujourd'hui : il suffit qu'il regarde quand vous montrez.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-PS-LNG-SUP-01",
+      "indicators": [
+        "Montre sur le tableau du soir l'activité qui vient après.",
+        "Retrouve la boîte étiquetée « cuillères » quand on range.",
+        "Montre l'endroit où « c'est écrit » sur une étiquette ou un menu."
+      ]
+    },
+    {
+      "competencyId": "TK-PS-ART-DES-01",
+      "indicators": [
+        "Dessine avec de grands mouvements du bras sur une grande feuille verticale.",
+        "Utilise au moins deux outils (craie grasse, feutre, crayon épais)."
+      ]
+    },
+    {
+      "competencyId": "TK-PS-LNG-DIS-01",
+      "indicators": [
+        "Utilise au moins un mot français pour demander (encore, de l'eau, merci).",
+        "Commence lui-même un petit échange avec Nounours ou l'adulte pendant le jeu."
+      ]
+    }
+  ],
+  "materials": [
+    { "item": "Une bande de papier ou de carton pour le tableau du soir, avec quatre dessins et leur mot écrit", "qty": "1", "safety": "Dessins seulement, aucune photo de l'enfant (SR-PRIV)." },
+    { "item": "Une boîte à chaussures avec l'étiquette « cuillères » (un dessin et le mot)", "qty": "1", "safety": "Rien à signaler." },
+    { "item": "Une grande feuille (papier kraft, carton ouvert, dos d'affiche) fixée à une porte ou un mur", "qty": "1", "safety": "Fixée à hauteur de l'enfant, debout au sol (SR-HEIGHT)." },
+    { "item": "Craies grasses, gros feutres lavables et crayons épais", "qty": "3 à 5", "safety": "Lavables, non toxiques ; capuchons gardés par l'adulte (SR-ART, SR-SMALL)." },
+    { "item": "Vaisselle en plastique : assiettes, bols, cuillères, un gobelet d'eau", "qty": "2 de chaque", "safety": "Incassable ; un fond d'eau seulement, essuyé tout de suite (SR-WATER)." },
+    { "item": "Nounours et Lili la tortue", "qty": "2", "safety": "Peluches sans petite pièce (SR-SMALL)." }
+  ],
+  "preparation": {
+    "minutes": 9,
+    "steps": [
+      "Lisez le guide une fois, avec la nouvelle comptine du mois à voix haute.",
+      "Déroulé, à adapter : rituel d'ouverture 2 min → « Le tableau du soir » 4 min → jeu libre 10 min → pause mouvement 5 min → « Au restaurant de Nounours » 3 min → « Le crayon qui danse » 12 min → boisson et repos 5 min → histoire 3 min → rituel de fin 1 min.",
+      "Tableau du soir : dessinez quatre cases avec leur mot en majuscules : une bouche qui chante (COMPTINE), des cubes (JEU), un livre (HISTOIRE), un lit (DODO). Fixez-le à hauteur des yeux de l'enfant.",
+      "Fixez la grande feuille sur une porte, sans meuble devant. Préparez la vaisselle sur un tapis. Mettez le téléphone hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour et la nouvelle comptine du mois", "kind": "ritual", "minutes": 2, "adultGuided": true },
+    { "name": "Jeu libre, au choix de l'enfant (après le tableau)", "kind": "free_play", "minutes": 10, "adultGuided": false },
+    { "name": "Pause mouvement : la danse des cuillères (on tourne, on s'arrête)", "kind": "movement", "minutes": 5, "adultGuided": false },
+    { "name": "Pause boisson et repos (avant l'histoire)", "kind": "rest", "minutes": 5, "adultGuided": false },
+    { "name": "Rituel de fin : c'est fini", "kind": "ritual", "minutes": 1, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "micro_block",
+      "title": "Le tableau du soir",
+      "minutes": 4,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (2 min) : « Bonjour ! On commence. » Chantez la nouvelle comptine du mois (texte original Teka), avec les gestes : « Une cuillère, une assiette, / un bol de soupe, une fourchette ! / On met la table, un, deux, trois, / Nounours mange avec moi ! »",
+        "Montrez le tableau du soir : « Regarde, c'est notre soirée. Ici, c'est écrit COMPTINE. » Suivez les cases du doigt : « D'abord la comptine… après le jeu… après l'histoire… et le dodo. »",
+        "« On a fini la comptine. Qu'est-ce qu'on fait après ? » L'enfant montre la case JEU. Posez une grande flèche en carton sur la case du moment ; il la déplacera pendant la soirée.",
+        "Montrez la boîte « cuillères » : « Ici, c'est écrit cuillères. On range les cuillères dedans. » Ensuite, jeu libre (10 min) puis pause mouvement (5 min)."
+      ],
+      "expectedChildAction": "L'enfant suit le tableau du soir du doigt avec l'adulte, montre ce qu'on fait après, et range les cuillères dans la boîte étiquetée.",
+      "dialogue": [
+        { "parentFr": "On a chanté. Qu'est-ce qu'on fait après ?", "expectedChild": "Il montre la case des cubes.", "recastFr": "Après, on joue ! C'est écrit ici : JEU." },
+        { "parentFr": "Où on range les cuillères ?", "expectedChild": "Il montre la boîte avec le dessin.", "recastFr": "Dans la boîte « cuillères ». C'est écrit ici." }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-LNG-SUP-01" }]
+    },
+    {
+      "index": 2,
+      "kind": "micro_block",
+      "title": "Au restaurant de Nounours",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement, Nounours est le serveur, avec la vaisselle sur le tapis. Il parle avec votre voix : « Bonjour ! Qu'est-ce que tu veux ? De la soupe ou de l'eau ? »",
+        "L'enfant répond comme il peut (un geste, un mot, l'anglais). Nounours sert tout de suite, puis redit en français : « De l'eau, s'il te plaît. Voilà ! »",
+        "Nounours attend un peu, sans rien dire, pour laisser l'enfant parler le premier : « encore », « merci », « moi aussi ». Toute demande est servie.",
+        "Puis inversez : l'enfant est le serveur et vous commandez."
+      ],
+      "expectedChildAction": "L'enfant commande au restaurant de Nounours par un geste ou un mot, dit peut-être « encore », « de l'eau » ou « merci », puis joue le serveur.",
+      "dialogue": [
+        { "parentFr": "Bonjour ! De la soupe ou de l'eau ?", "expectedChild": "Il montre le gobelet, ou dit « water ».", "recastFr": "De l'eau, s'il te plaît ! Voilà ton eau." },
+        { "parentFr": "(Nounours attend, sans rien dire.)", "expectedChild": "« Encore ! »", "recastFr": "Encore de la soupe ? Bien sûr ! Voilà." }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-LNG-DIS-01" }]
+    },
+    {
+      "index": 3,
+      "kind": "play",
+      "title": "Le crayon qui danse",
+      "minutes": 12,
+      "optional": false,
+      "adultGuided": false,
+      "steps": [
+        "Juste après le restaurant, debout devant la grande feuille : « On fait la nappe du restaurant ! » L'enfant choisit ses craies et dessine avec de grands gestes du bras : des ronds, des traits, des vagues.",
+        "Petit jeu avec une règle (une ou deux fois) : vous chantez la comptine du mois, vite ou lentement ; le crayon danse vite ou lentement. Quand la chanson s'arrête : « Stop ! » Le crayon s'arrête. Puis on recommence.",
+        "Ensuite, laissez-le dessiner librement et changer d'outil. Dites ce qu'il fait : « Tu fais un grand rond avec la craie rouge ! » Ne demandez pas « c'est quoi ? ».",
+        "Ensuite, rangez et passez à la pause boisson et repos (5 min)."
+      ],
+      "expectedChildAction": "L'enfant dessine debout avec de grands gestes, change d'outil, fait danser le crayon vite ou lentement avec la chanson et s'arrête au « stop ».",
+      "dialogue": [
+        { "parentFr": "La chanson va vite… et maintenant ? Stop !", "expectedChild": "Il arrête le crayon et rit.", "recastFr": "Stop ! Le crayon s'arrête. On recommence ?" },
+        { "parentFr": "(S'il change de craie) Tu prends quelle couleur ?", "expectedChild": "« Bleu ! » ou « blue ».", "recastFr": "La craie bleue ! Un grand rond bleu." }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-ART-DES-01" },
+        { "tagKind": "review", "competencyId": "TK-PS-ART-ECO-01" },
+        { "tagKind": "observe", "competencyId": "TK-PS-PHY-COO-03" }
+      ]
+    },
+    {
+      "index": 4,
+      "kind": "story",
+      "title": "Histoire : Lili au restaurant",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause boisson et repos, déplacez la flèche sur la case HISTOIRE : « C'est écrit ici : histoire ! » Asseyez-vous avec l'enfant, Nounours et Lili. Racontez lentement (histoire originale Teka).",
+        "« Lili arrive au restaurant de Nounours. Elle a très soif, mais elle ne dit rien. Nounours attend. Lili sort la tête de sa carapace et dit tout doucement : “De l'eau, s'il te plaît.” “Voilà !” dit Nounours. Lili boit. “Encore !” “Voilà !” “Merci, Nounours !” »",
+        "Racontez une deuxième fois : l'enfant dit avec Lili « de l'eau », « encore » ou « merci ».",
+        "Rituel de fin (1 min) : l'enfant déplace la flèche sur DODO. « C'est fini. Bravo ! » Au revoir Nounours, au revoir Lili."
+      ],
+      "expectedChildAction": "L'enfant montre la case HISTOIRE, écoute, dit avec Lili un mot de demande, et déplace la flèche sur DODO à la fin.",
+      "dialogue": [
+        { "parentFr": "Lili a soif. Qu'est-ce qu'elle dit ?", "expectedChild": "« De l'eau ! »", "recastFr": "« De l'eau, s'il te plaît. » Bravo, Lili !" },
+        { "parentFr": "Et maintenant, c'est quoi sur le tableau ?", "expectedChild": "Il montre le lit.", "recastFr": "C'est écrit DODO. C'est fini pour ce soir." }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-LNG-DIS-01" },
+        { "tagKind": "focus", "competencyId": "TK-PS-LNG-SUP-01" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: le tableau du soir = our evening chart, c'est écrit ici = it is written here, une étiquette = a label, je voudrais / encore / s'il te plaît / merci = I would like / more / please / thank you, la nappe = the tablecloth. Waiting a few seconds in silence gives your child room to speak first; always serve the request, whatever language it comes in."
+  },
+  "practice": "Gardez le tableau du soir pour les séances suivantes et laissez l'enfant déplacer la flèche. Au vrai repas, attendez un petit moment pour qu'il demande « encore » ou « de l'eau » à sa façon.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-PS-ART-ECO-01",
+      "minutes": 2,
+      "how": "Dans « Le crayon qui danse » : le crayon bouge vite ou lentement selon la comptine chantée vite ou lentement, et s'arrête quand la chanson s'arrête (26 octobre)."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-PS-PHY-COO-03",
+      "watchFor": "Dans « Le crayon qui danse » : s'arrête-t-il au « stop » ? Accepte-t-il de recommencer ? Montre-t-il du plaisir dans ce jeu à règle ? Pas de punition : on observe seulement.",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-PS-LNG-SUP-01",
+      "watchFor": "Avec le tableau du soir : montre-t-il ce qui vient après ? Retrouve-t-il la boîte « cuillères » ? Lire les mots n'est pas attendu ; notez s'il a compris « après » en français.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Deux cases seulement sur le tableau (JEU, DODO) ; au restaurant, un seul choix (« de l'eau ? ») ; une seule craie.",
+    "harder": "L'enfant déplace seul la flèche à chaque moment ; il commande deux choses (« de la soupe et de l'eau ») ; il dessine avec trois outils différents."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : le tableau du soir et l'étiquette sont dessinés et écrits à la main ; un carton ouvert remplace la grande feuille.",
+  "safety": [
+    "Craies et feutres lavables, non toxiques ; l'adulte garde les capuchons ; mains lavées après (SR-ART, SR-SMALL).",
+    "La feuille est au mur à hauteur de l'enfant, debout au sol ; on ne monte sur rien (SR-HEIGHT).",
+    "Vaisselle en plastique ; un fond d'eau seulement, essuyé tout de suite (SR-WATER).",
+    "Le tableau du soir ne porte ni photo ni prénom écrit en ligne (SR-PRIV).",
+    "Le français d'abord ; toute demande est servie, même en anglais (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, yeux frottés, refus répétés, agitation, pleurs. Gardez deux cases du tableau, une seule commande au restaurant, puis le rituel de fin. On laisse tomber d'abord le jeu du « stop », puis les changements de craie ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant ; une chanson chantée par l'adulte suffit pour la danse du crayon.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Lire les mots du tableau n'est pas attendu. À l'école, l'enfant parle avec d'autres enfants ; ici, la famille et les peluches les remplacent : c'est une adaptation partielle (SR-COLL). Aucune pression pour parler."
+}

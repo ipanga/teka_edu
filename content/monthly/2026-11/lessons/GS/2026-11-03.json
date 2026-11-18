@@ -1,0 +1,225 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-GS-2026-11-03",
+  "academicYear": "2026-2027",
+  "level": "GS",
+  "date": "2026-11-03",
+  "contentOrigin": "canonical",
+  "title": "Chaud ou seau ? Le loto des sons et les chaussettes qui volent",
+  "goals": [
+    {
+      "fr": "Entendre et prononcer la différence entre ch et s, ch et j, ch et z dans des paires de mots (chaud/seau, chou/joue, chaud/zoo).",
+      "enParentNote": "Listening comes before saying. Recast gently; never ask the child to repeat a word many times."
+    },
+    {
+      "fr": "Lancer loin et viser une cible avec des chaussettes roulées, et compter celles qui sont dedans.",
+      "enParentNote": "Soft rolled socks only indoors."
+    },
+    {
+      "fr": "Expliquer quelque chose à Pilou et le redire autrement quand il dit « Je n'ai pas compris »."
+    }
+  ],
+  "childSentence": "Chaud, c'est le soleil ; seau, c'est pour l'eau ! Pilou n'a pas compris ? Je le dis autrement.",
+  "competencyLinks": {
+    "focus": ["TK-GS-LNG-PRN-01", "TK-GS-LNG-DIS-03", "TK-GS-PHY-DEP-01"],
+    "review": ["TK-GS-MTH-QTY-04"],
+    "observe": [],
+    "readinessChecks": []
+  },
+  "entryCheck": "Hier, l'enfant a répété chat/chant et poule/boule. S'il ne les distinguait pas encore, le loto reste aujourd'hui un jeu d'écoute (il montre l'image, il n'a pas à dire le mot), et la prononciation ch/s n'est pas notée comme réussie.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-GS-LNG-PRN-01",
+      "indicators": [
+        "Montre la bonne image pour la plupart des paires (chaud/seau, mouche/mousse, chou/joue, chaud/zoo).",
+        "Dit « chaud » et « seau » assez clairement pour que l'adulte montre la bonne image.",
+        "Corrige lui-même un mot après une reformulation de l'adulte."
+      ]
+    },
+    {
+      "competencyId": "TK-GS-LNG-DIS-03",
+      "indicators": [
+        "Redit son explication avec d'autres mots quand Pilou dit « Je n'ai pas compris ».",
+        "Ajoute un geste ou un détail pour se faire comprendre.",
+        "Reste sur le sujet pendant trois ou quatre échanges."
+      ]
+    },
+    {
+      "competencyId": "TK-GS-PHY-DEP-01",
+      "indicators": [
+        "Lance une chaussette roulée plus loin que la ligne d'élan.",
+        "Vise et met plusieurs chaussettes dans la bassine à deux grands pas.",
+        "Adapte son geste (par-dessus ou par-dessous l'épaule) selon la cible."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Cartes dessinées : soleil (chaud), seau, mouche, mousse, chou, joue, zoo, bijou, bisou, manche, mange",
+      "qty": "12",
+      "safety": "Rien à signaler."
+    },
+    {
+      "item": "Chaussettes roulées en boule",
+      "qty": "10 à 12",
+      "safety": "Seulement des objets mous à l'intérieur (SR-MOVE)."
+    },
+    {
+      "item": "Une bassine ou un grand panier (la cible) et deux rubans ou ficelles au sol (les lignes)",
+      "qty": "1 + 2",
+      "safety": "Lignes bien collées au sol pour ne pas trébucher."
+    },
+    {
+      "item": "Pilou le hérisson (marionnette) et une écharpe ou un mouchoir pour le jeu du malade",
+      "qty": "1 + 1",
+      "safety": "Écharpe posée sur la marionnette, jamais serrée autour du cou de l'enfant."
+    }
+  ],
+  "preparation": {
+    "minutes": 8,
+    "steps": [
+      "Lisez le guide une fois ; entraînez-vous à dire chaud/seau, chou/joue et chaud/zoo bien distinctement (zoo se dit « zo »).",
+      "Déroulé : rituel 3 min → « Le loto chaud ou seau » 10 min → pause mouvement 3 min → « Les chaussettes qui volent » 9 min → eau 3 min → « Pilou n'a pas compris » 9 min → rituel de fin 4 min.",
+      "Dessinez les cartes. Dégagez un couloir de trois mètres sans meuble ni objet fragile ; posez la bassine et les lignes.",
+      "Rangez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : la date et la comptine du docteur", "kind": "ritual", "minutes": 3, "adultGuided": true },
+    { "name": "Pause mouvement : le serpent sssss et le train chchch", "kind": "movement", "minutes": 3, "adultGuided": false },
+    { "name": "Eau et pause", "kind": "transition", "minutes": 3, "adultGuided": false },
+    { "name": "Rituel de fin : la phrase des chaussettes", "kind": "ritual", "minutes": 4, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "block",
+      "title": "Le loto chaud ou seau",
+      "minutes": 10,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (3 min) : l'enfant dit la date avec le calendrier, puis vous chantez la comptine du docteur d'hier.",
+        "Posez deux cartes face à face : soleil et seau. « Écoute bien : chaud. Montre-moi ! » Puis « seau ». Continuez avec mouche/mousse, chou/joue, chaud/zoo (dites « zo », une seule voyelle), bijou/bisou, manche/mange, dans le désordre.",
+        "Montrez votre bouche : « Pour ch, mes lèvres font un bisou en avant ; pour s, je souris et ça siffle. » L'enfant imite, sans répétition forcée.",
+        "On inverse : l'enfant dit un mot, vous montrez la carte que vous avez comprise. Si vous montrez la mauvaise, il réessaie : c'est lui qui vérifie.",
+        "Phrase rigolote : « Sacha cherche six chaussettes sous la chaise. » Dites-la lentement ensemble, puis vite, en riant.",
+        "Ensuite, pause mouvement (3 min) : quand vous dites « sssss », l'enfant ondule comme un serpent ; « chchch », il avance comme un train."
+      ],
+      "expectedChildAction": "L'enfant montre la bonne image quand il entend un mot d'une paire, puis dit les mots assez clairement pour que l'adulte montre la bonne carte, et dit la phrase rigolote.",
+      "dialogue": [
+        {
+          "parentFr": "Écoute bien : chou. Montre-moi la carte.",
+          "expectedChild": "Il montre la joue, ou hésite.",
+          "recastFr": "Chou, avec ch : c'est le légume. Joue, avec j : c'est là, sur ta figure. Écoute encore : chou… joue."
+        },
+        {
+          "parentFr": "À toi : dis-moi un mot, je montre la carte.",
+          "expectedChild": "« Sau… chaud ! »",
+          "recastFr": "Chaud ! Tu t'es corrigé tout seul : chaud, comme le soleil."
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-GS-LNG-PRN-01" }]
+    },
+    {
+      "index": 2,
+      "kind": "block",
+      "title": "Les chaussettes qui volent",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Lancer loin : debout derrière la première ligne, l'enfant lance une chaussette roulée le plus loin possible. Posez une chaussette-repère où elle tombe. « Peux-tu lancer plus loin que ta chaussette-repère ? »",
+        "Montrez deux façons : bras en haut, par-dessus l'épaule, pour lancer loin ; bras en bas, comme pour faire rouler, pour viser près.",
+        "Viser : la bassine est à deux grands pas. L'enfant lance ses chaussettes une par une. Reculez d'un pas quand c'est facile.",
+        "Compter : « Combien sont dans la bassine ? » L'enfant les sort une par une en comptant (jusqu'à dix ou plus). « Et combien sont tombées à côté ? »",
+        "Ensuite, eau et pause (3 min)."
+      ],
+      "expectedChildAction": "L'enfant lance plus loin que son repère, choisit un geste pour viser la bassine et compte les chaussettes réussies en les sortant une par une.",
+      "dialogue": [
+        {
+          "parentFr": "Tu veux lancer loin. Tu lèves le bras comment ?",
+          "expectedChild": "Il montre le bras en haut.",
+          "recastFr": "Le bras en haut, derrière la tête, et hop : par-dessus l'épaule. C'est pour lancer loin."
+        },
+        {
+          "parentFr": "Combien de chaussettes sont dans la bassine ?",
+          "expectedChild": "« Sept ! » ou « seven ».",
+          "recastFr": "Sept chaussettes dans la bassine. Tu les as sorties une par une : un, deux… sept."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-GS-PHY-DEP-01" },
+        { "tagKind": "review", "competencyId": "TK-GS-MTH-QTY-04" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "block",
+      "title": "Pilou n'a pas compris",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Pilou a une écharpe et renifle : « Atchoum ! Je suis un peu malade. Qu'est-ce que je dois faire ? » L'enfant le conseille.",
+        "Pilou fait exprès de mal comprendre : « Me moucher… dans ma chaussette ? Je n'ai pas compris ! » L'enfant redit autrement, avec un geste ou un détail : « Non, dans un mouchoir, comme ça ! »",
+        "Continuez avec trois conseils : se laver les mains, boire de l'eau, se reposer. À chaque fois, Pilou comprend de travers une fois, puis bien.",
+        "Inversez : l'enfant fait Pilou et ne comprend pas ; vous redites autrement. Demandez : « Qu'est-ce que j'ai fait pour qu'il comprenne ? »",
+        "Juste après, rituel de fin (4 min) : l'enfant raconte à quelqu'un de la maison un conseil qu'il a donné à Pilou, puis vous dites la phrase des chaussettes ensemble."
+      ],
+      "expectedChildAction": "L'enfant donne des conseils de santé simples à Pilou et, quand il ne comprend pas, les redit avec d'autres mots, un geste ou un détail.",
+      "dialogue": [
+        {
+          "parentFr": "(Pilou) Me laver les mains… avec du jus d'orange ? Je n'ai pas compris !",
+          "expectedChild": "« Non ! Avec de l'eau ! »",
+          "recastFr": "Ah ! Avec de l'eau et du savon, sous le robinet. Tu l'as dit autrement, et maintenant Pilou a compris."
+        },
+        {
+          "parentFr": "Comment tu as fait pour qu'il comprenne ?",
+          "expectedChild": "« J'ai montré. »",
+          "recastFr": "Tu as montré avec tes mains et tu as ajouté « le savon ». On peut toujours redire autrement."
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-GS-LNG-DIS-03" }]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: ch = « sh », s = « s », j = the « s » in « measure », z = « z ». Pairs: chaud/seau (hot/bucket), chou/joue (cabbage/cheek), chaud/zoo (say zoo as « zo »), bijou/bisou. Lips round for ch, smile for s. Je n'ai pas compris = I didn't understand: Pilou's mistakes invite your child to rephrase. Lancer loin / viser = throw far / aim."
+  },
+  "practice": "Pendant la semaine, jouez à « ch ou s ? » avec des objets (chaussure, sac, chapeau, savon). Quand l'enfant explique quelque chose, dites parfois « Je n'ai pas compris, dis-le autrement ». Rejouez à viser la bassine.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-GS-MTH-QTY-04",
+      "minutes": 2,
+      "how": "Dans « Les chaussettes qui volent » : l'enfant sort les chaussettes de la bassine une par une et dit combien il y en a (jusqu'à dix ou plus)."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-GS-LNG-PRN-01",
+      "watchFor": "L'enfant montre-t-il la bonne image pour la plupart des paires ch/s, ch/j, ch/z ? Dit-il chaud/seau assez clairement pour être compris ? Notez séparément « entend » et « prononce ».",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-GS-LNG-DIS-03",
+      "watchFor": "Quand Pilou n'a pas compris, l'enfant redit-il avec d'autres mots, un geste ou un détail ? Partenaire : marionnette et adulte, pas un groupe d'enfants.",
+      "evidenceScope": "home_preparatory"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Trois paires seulement (chaud/seau, chou/joue, mouche/mousse), en écoute ; bassine à un grand pas ; Pilou ne comprend de travers qu'une fois.",
+    "harder": "L'enfant invente une phrase avec ch et s ; il lance dans une bassine plus petite ou à trois grands pas ; il explique à Pilou comment s'habiller quand il fait froid, en trois étapes."
+  },
+  "printerFreeVariant": "Aucune impression : cartes dessinées à la main ou vrais objets (chaussure, sac, savon) ; chaussettes, bassine et ficelle viennent de la maison.",
+  "safety": [
+    "À l'intérieur, on lance seulement des chaussettes roulées, loin des fenêtres, des lampes et des personnes (SR-MOVE).",
+    "Dehors, seulement dans une cour sûre, loin de la rue, à l'ombre, avec de l'eau (SR-OUT).",
+    "L'écharpe reste sur la marionnette ; rien n'est serré autour du cou de l'enfant.",
+    "Le français d'abord ; l'enfant peut répondre en anglais ou en mélangeant, et l'adulte redit en français sans corriger (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : l'enfant répète au hasard, s'agace sur un son, lance n'importe où. Gardez trois paires du loto, puis les lancers, et terminez. On laisse tomber d'abord la phrase rigolote, puis le jeu inversé de Pilou. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Teka ne diagnostique pas : une difficulté de prononciation qui dure se signale à un professionnel. Lancer et converser avec un adulte et une marionnette préparent, sans les remplacer, les jeux en groupe de l'école (SR-COLL, SR-IND)."
+}

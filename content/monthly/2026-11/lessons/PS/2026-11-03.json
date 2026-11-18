@@ -1,0 +1,203 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-PS-2026-11-03",
+  "academicYear": "2026-2027",
+  "level": "PS",
+  "date": "2026-11-03",
+  "contentOrigin": "canonical",
+  "title": "Le petit spectacle et les chaussettes qui roulent",
+  "goals": [
+    {
+      "fr": "Dire avec l'adulte la fin des lignes d'une comptine connue, devant un petit public (Nounours, Lili, la famille).",
+      "enParentNote": "Joining in is the goal, not reciting alone. Your child says the last word of each line; you say the rest."
+    },
+    {
+      "fr": "Faire rouler, glisser et lancer par en dessous des chaussettes roulées en boule, vers une cible.",
+      "enParentNote": "Three ways to send an object: roll, slide, throw underarm. Soft objects only."
+    }
+  ],
+  "childSentence": "Je roule la chaussette, je la lance dans le panier : une, deux, trois !",
+  "competencyLinks": {
+    "focus": ["TK-PS-LNG-DIS-04", "TK-PS-PHY-DEP-01"],
+    "review": ["TK-PS-ART-VOX-03", "TK-PS-MTH-QTY-03"],
+    "observe": ["TK-PS-TSP-EXS-01"],
+    "readinessChecks": []
+  },
+  "entryCheck": "Point de départ : l'enfant connaît la comptine « Chaussette au pied » et la boîte à comptines (22 octobre) ; il a déjà lancé des chaussettes dans un panier (3 septembre). S'il ne dit encore aucun mot, il fait les gestes : c'est déjà participer.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-PS-LNG-DIS-04",
+      "indicators": [
+        "Fait les gestes de la comptine connue avec l'adulte.",
+        "Dit le dernier mot de plusieurs lignes avec l'adulte (tête, fête, trois, moi).",
+        "Dit une grande partie de la comptine avec l'adulte, pendant le petit spectacle."
+      ]
+    },
+    {
+      "competencyId": "TK-PS-PHY-DEP-01",
+      "indicators": [
+        "Fait rouler une chaussette roulée vers une boîte posée au sol.",
+        "Lance par en dessous dans un panier, à un ou deux pas.",
+        "Fait glisser un coussin sur le sol jusqu'à l'adulte."
+      ]
+    }
+  ],
+  "materials": [
+    { "item": "Six paires de chaussettes roulées en boule", "qty": "6", "safety": "Objets souples seulement ; on vise le panier, jamais une personne (SR-MOVE)." },
+    { "item": "Un panier à linge ou une grande bassine vide", "qty": "1", "safety": "Bassine vide (SR-WATER)." },
+    { "item": "Un petit coussin plat", "qty": "1", "safety": "On le fait glisser au sol, on ne marche pas dessus." },
+    { "item": "Blocs ou boîtes en carton légères pour construire", "qty": "6 à 8", "safety": "Gros morceaux seulement (SR-SMALL) ; construction plus basse que l'enfant." },
+    { "item": "La boîte à comptines (22 octobre), Nounours et Lili", "qty": "1 + 2", "safety": "Cartes grandes ; peluches sans petite pièce (SR-SMALL)." }
+  ],
+  "preparation": {
+    "minutes": 6,
+    "steps": [
+      "Lisez le guide une fois, avec la comptine à voix haute.",
+      "Déroulé, à adapter : rituel d'ouverture 2 min → « Le petit spectacle » 4 min → jeu libre 10 min → pause mouvement 5 min → « Rouler, glisser, lancer » 3 min → « La tour de Nounours » 12 min → boisson et repos 5 min → histoire 3 min → rituel de fin 1 min.",
+      "Dégagez un couloir au sol. Posez le panier contre un mur, à deux pas d'une ligne de départ (une chaussette au sol suffit).",
+      "Préparez trois blocs pour le modèle de Nounours. Mettez le téléphone hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour, on commence", "kind": "ritual", "minutes": 2, "adultGuided": true },
+    { "name": "Jeu libre, au choix de l'enfant (après le spectacle)", "kind": "free_play", "minutes": 10, "adultGuided": false },
+    { "name": "Pause mouvement : marcher comme un chat, puis comme un éléphant", "kind": "movement", "minutes": 5, "adultGuided": false },
+    { "name": "Pause boisson et repos (avant l'histoire)", "kind": "rest", "minutes": 5, "adultGuided": false },
+    { "name": "Rituel de fin : c'est fini", "kind": "ritual", "minutes": 1, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "micro_block",
+      "title": "Le petit spectacle",
+      "minutes": 4,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (2 min) : « Bonjour ! On commence. » Asseyez Nounours et Lili face à vous : « Ce soir, ils sont notre public ! »",
+        "Chantez la comptine d'octobre avec les gestes, en vous arrêtant avant le dernier mot : « Chaussette au pied, bonnet sur la… (tête) / manche au bras, et hop, c'est la… (fête) ! / Je m'habille, un, deux… (trois), / Nounours aussi, comme… (moi) ! »",
+        "L'enfant tire une carte de la boîte à comptines : vous chantez cette comptine ensemble, avec les gestes. Puis une deuxième carte. Comptez avec lui les comptines qu'il connaît déjà : « Une, deux, trois… cinq comptines ! »",
+        "Si une autre personne de la maison est là, elle peut être le public. Applaudissez Nounours et Lili. Ensuite, jeu libre (10 min) puis pause mouvement (5 min)."
+      ],
+      "expectedChildAction": "L'enfant fait les gestes, dit les fins de lignes de la comptine du mois et chante une ou deux comptines tirées de la boîte, avec l'adulte.",
+      "dialogue": [
+        { "parentFr": "Chaussette au pied, bonnet sur la… ?", "expectedChild": "Il dit « tête » ou touche sa tête.", "recastFr": "La tête ! Bonnet sur la tête." },
+        { "parentFr": "Tu as tiré la carte du pied. C'est quelle comptine ?", "expectedChild": "Il tape du pied, ou dit « pim pam ».", "recastFr": "« Pim, pam, poum » ! On la chante ensemble pour Nounours." }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-LNG-DIS-04" },
+        { "tagKind": "review", "competencyId": "TK-PS-ART-VOX-03" }
+      ]
+    },
+    {
+      "index": 2,
+      "kind": "micro_block",
+      "title": "Rouler, glisser, lancer",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement, à la ligne de départ : « On roule ! » Faites rouler une chaussette au sol vers le panier couché. L'enfant fait pareil.",
+        "« On glisse ! » Faites glisser le petit coussin au sol vers lui ; il le renvoie en le poussant.",
+        "« On lance par en dessous ! » Montrez le geste, bras en bas. Il lance trois chaussettes dans le panier debout. « Combien dans le panier ? » On compte en les sortant une par une : « une, deux, trois ».",
+        "Chaque lancer réussi ou non est un bon lancer. On recommence une fois."
+      ],
+      "expectedChildAction": "L'enfant fait rouler une chaussette, fait glisser le coussin, lance trois chaussettes par en dessous et compte celles qui sont dans le panier.",
+      "dialogue": [
+        { "parentFr": "Tu roules ou tu lances ?", "expectedChild": "Il lance, ou dit « throw ».", "recastFr": "Tu lances ! Par en dessous, comme ça." },
+        { "parentFr": "Il y a combien de chaussettes dans le panier ?", "expectedChild": "Il montre trois doigts, ou dit « trois ».", "recastFr": "Une, deux, trois : trois chaussettes ! Bravo." }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-PHY-DEP-01" },
+        { "tagKind": "review", "competencyId": "TK-PS-MTH-QTY-03" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "play",
+      "title": "La tour de Nounours",
+      "minutes": 12,
+      "optional": false,
+      "adultGuided": false,
+      "steps": [
+        "Juste après les lancers, posez à côté de l'enfant la tour de Nounours : trois blocs, l'un sur l'autre ou côte à côte. « Voilà la maison de Nounours. Tu peux faire la même ? » Puis laissez-le construire librement.",
+        "Restez à côté, sans consigne. Dites ce qu'il fait avec des mots de place : « Tu mets le bloc dessus. À côté. Devant. »",
+        "S'il veut, il peut faire rouler une chaussette pour faire tomber sa tour, puis la reconstruire. C'est lui qui décide.",
+        "Ensuite, rangez ensemble et passez à la pause boisson et repos (5 min)."
+      ],
+      "expectedChildAction": "L'enfant copie le modèle de trois blocs de Nounours ou construit librement, et fait peut-être rouler une chaussette pour faire tomber sa tour.",
+      "dialogue": [
+        { "parentFr": "(S'il pose un bloc sur l'autre) Tu mets le bloc dessus !", "expectedChild": "Il ajoute un bloc, ou dit « encore ».", "recastFr": "Encore un bloc, dessus. Ta tour est haute comme celle de Nounours." },
+        { "parentFr": "Elle est pareille, ta maison et celle de Nounours ?", "expectedChild": "Il regarde, montre un bloc.", "recastFr": "Oui, trois blocs, pareil ! (Ou : Regarde, Nounours a un bloc à côté.)" }
+      ],
+      "competencies": [
+        { "tagKind": "observe", "competencyId": "TK-PS-TSP-EXS-01" },
+        { "tagKind": "focus", "competencyId": "TK-PS-PHY-DEP-01" }
+      ]
+    },
+    {
+      "index": 4,
+      "kind": "story",
+      "title": "Histoire : Lili n'ose pas chanter",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause boisson et repos, asseyez-vous avec l'enfant, Nounours et Lili. Racontez lentement (histoire originale Teka).",
+        "« Ce soir, c'est le spectacle. Lili a un peu peur : elle rentre la tête dans sa carapace. Nounours lui dit : “On chante ensemble !” Il commence : “Chaussette au pied, bonnet sur la…” Et Lili sort la tête : “Tête !” Ils chantent tout doucement, puis plus fort. Tout le monde applaudit. »",
+        "Racontez une deuxième fois : l'enfant dit avec Lili les fins de lignes et fait les gestes.",
+        "Rituel de fin (1 min) : « C'est fini. Bravo ! » Au revoir Nounours, au revoir Lili."
+      ],
+      "expectedChildAction": "L'enfant écoute, dit avec Lili les fins de lignes de la comptine et applaudit à la fin.",
+      "dialogue": [
+        { "parentFr": "Lili sort la tête et dit… ?", "expectedChild": "« Tête ! »", "recastFr": "« Tête ! » Lili chante avec Nounours." },
+        { "parentFr": "On chante avec Lili ?", "expectedChild": "Il chante un mot ou fait les gestes.", "recastFr": "On chante ensemble, tout doucement. Bravo !" }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-LNG-DIS-04" }]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: le spectacle = the little show, le public = the audience, rouler / glisser / lancer = roll / slide / throw, par en dessous = underarm, dessus / à côté = on top / beside. The family or the toys are the « group ». A shy child who only does the gestures is taking part. English rhymes they know are welcome but are not counted."
+  },
+  "practice": "Pendant la semaine, au bain ou au coucher, chantez la comptine en laissant l'enfant dire les fins de lignes ; au rangement du linge, lancez les chaussettes roulées dans le panier.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-PS-ART-VOX-03",
+      "minutes": 2,
+      "how": "Dans « Le petit spectacle » : l'enfant tire une ou deux cartes de la boîte à comptines et les chante avec l'adulte ; on compte ensemble les comptines qu'il connaît déjà."
+    },
+    {
+      "competencyId": "TK-PS-MTH-QTY-03",
+      "minutes": 1,
+      "how": "Dans « Rouler, glisser, lancer » : l'enfant compte jusqu'à trois les chaussettes du panier en les sortant une par une, et dit ou montre « trois »."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-PS-TSP-EXS-01",
+      "watchFor": "Dans « La tour de Nounours » : construit-il librement ? Copie-t-il le modèle de trois blocs ? Utilise-t-il un mot de place (dessus, à côté) ? Notez à part s'il a compris « fais la même » en français.",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-PS-LNG-DIS-04",
+      "watchFor": "Dans « Le petit spectacle » et l'histoire : fait-il les gestes ? Dit-il les fins de lignes avec vous ? Notez la langue utilisée ; réciter seul n'est pas attendu. La famille remplace le groupe : observation partielle.",
+      "evidenceScope": "home_preparatory"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Seulement les gestes de la comptine ; on fait seulement rouler les chaussettes, panier tout près ; modèle de deux blocs.",
+    "harder": "L'enfant dit presque toute la comptine avec vous ; il lance de trois pas ; il copie un modèle de quatre blocs."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : des chaussettes roulées, un panier, un coussin, des blocs ou boîtes et la boîte à comptines dessinée à la main suffisent.",
+  "safety": [
+    "Chaussettes roulées et objets souples seulement ; on vise le panier, jamais une personne ; sol dégagé (SR-MOVE).",
+    "Blocs gros et légers ; tour plus basse que l'enfant ; on ne monte sur rien (SR-HEIGHT, SR-SMALL).",
+    "Bassine ou panier vides (SR-WATER).",
+    "Le français d'abord ; gestes et mots anglais accueillis (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, yeux frottés, refus de lancer, agitation, pleurs. Une seule carte de comptine, seulement « rouler », puis le rituel de fin. On laisse tomber d'abord le coussin et la tour ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "À l'école, on dit les comptines en groupe ; ici, la famille et les peluches sont le groupe : c'est une adaptation partielle (SR-COLL). Dire seul une comptine n'est pas attendu. Cerceaux et anneaux de l'école sont remplacés par des chaussettes."
+}

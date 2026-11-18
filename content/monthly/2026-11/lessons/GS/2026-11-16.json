@@ -1,0 +1,250 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-GS-2026-11-16",
+  "academicYear": "2026-2027",
+  "level": "GS",
+  "date": "2026-11-16",
+  "contentOrigin": "canonical",
+  "title": "Le loup des contes, le vrai renard et la nature morte",
+  "goals": [
+    {
+      "fr": "Dire comment sont les personnages des contes (le loup, le renard, la fée, l'ogre, la sorcière) et les comparer aux vrais animaux.",
+      "enParentNote": "Archetypes: the fairy-tale wolf is a character, not the real animal. Keep it playful, never frightening."
+    },
+    {
+      "fr": "Différencier un portrait, un paysage et une nature morte, puis composer une nature morte avec des objets de la maison."
+    },
+    {
+      "fr": "Transformer un motif (zigzag, spirale, points) en le grossissant, en le répétant ou en le tournant, et dire ce que ça change."
+    }
+  ],
+  "childSentence": "Dans les contes, le loup est rusé et il a une grosse voix. Le vrai renard a une queue touffue et des oreilles pointues. Ma nature morte : la boule est devant la boîte !",
+  "competencyLinks": {
+    "focus": ["TK-GS-ART-IMG-01", "TK-GS-ART-GRA-01", "TK-GS-LNG-CMP-01"],
+    "review": ["TK-GS-MTH-FRM-01", "TK-GS-PHY-EXP-01", "TK-GSB-TSP-EXS-06"],
+    "observe": ["TK-GS-VIV-ANI-01"],
+    "readinessChecks": [
+      {
+        "competencyId": "TK-GSB-TSP-EXS-06",
+        "ifNotYetSeen": "Si l'enfant n'emploie pas encore devant, derrière, entre, à côté de, au-dessus de, demain les nouveaux mots (loin, au bout de, de l'autre côté) attendent : on revoit d'abord ces repères avec les jouets, et le nouveau vocabulaire n'est pas noté comme réussi."
+      }
+    ]
+  },
+  "entryCheck": "Vendredi, l'enfant a décrit une illustration et vu qu'elle ne bouge pas. S'il ne nommait pas encore ce qu'il voit, on compare aujourd'hui seulement le portrait et le paysage, et différencier les types d'images n'est pas noté comme réussi.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-GS-ART-IMG-01",
+      "indicators": [
+        "Range des images en portraits (une personne ou un visage), paysages (un lieu, la nature) et natures mortes (des objets posés).",
+        "Explique son choix (« il y a juste des fruits sur une table, personne ne bouge »).",
+        "Compose une nature morte avec des objets de la maison et la nomme."
+      ]
+    },
+    {
+      "competencyId": "TK-GS-ART-GRA-01",
+      "indicators": [
+        "Transforme un motif d'au moins deux façons (plus grand, plus épais, répété, tourné, en couleur).",
+        "Dit l'effet produit (« ça fait des vagues », « on dirait des piquants »).",
+        "Choisit la transformation qu'il préfère et dit pourquoi."
+      ]
+    },
+    {
+      "competencyId": "TK-GS-LNG-CMP-01",
+      "indicators": [
+        "Donne deux traits d'un personnage archétypal (le loup : rusé, affamé, grosse voix).",
+        "Devine un personnage d'après sa description (« il a une baguette et elle est gentille » : la fée).",
+        "Distingue le loup des contes du vrai animal."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Six images de magazine, calendrier ou album : deux portraits, deux paysages, deux natures mortes (ou dessinées)",
+      "qty": "6",
+      "safety": "Aucune photo de la famille ou de l'enfant (SR-PRIV)."
+    },
+    {
+      "item": "Objets pour la nature morte : une balle, une boîte, un rouleau en carton, un fruit, un bol",
+      "qty": "5",
+      "safety": "Rien de cassable ; le fruit n'est pas coupé (SR-TOOLS)."
+    },
+    {
+      "item": "Les marionnettes de la maison (le loup, Pilou, Mina) et un foulard (la cape de la fée)",
+      "qty": "3 + 1",
+      "safety": "Foulard tenu à la main, jamais noué au cou."
+    },
+    {
+      "item": "Papier, feutres épais et fins, craies grasses",
+      "qty": "2 feuilles + 6",
+      "safety": "Lavables et non toxiques (SR-ART)."
+    },
+    {
+      "item": "Le ruban « fil » au sol du 5 novembre",
+      "qty": "1",
+      "safety": "Bien collé au sol (SR-HEIGHT)."
+    }
+  ],
+  "preparation": {
+    "minutes": 8,
+    "steps": [
+      "Lisez le guide une fois. Si vous n'avez pas d'images, dessinez vite un visage, un paysage (colline, soleil, rivière) et un bol de fruits.",
+      "Déroulé : rituel 3 min → « Les personnages des contes » 10 min → pause mouvement 3 min → « Portrait, paysage, nature morte » 9 min → eau 3 min → « Danser et transformer les motifs » 9 min → rituel de fin 4 min.",
+      "Préparez les objets de la nature morte et les images. Gardez le fil au sol.",
+      "Rangez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : la date et une comptine de la boîte", "kind": "ritual", "minutes": 3, "adultGuided": true },
+    { "name": "Pause mouvement : marche comme le loup, comme la fée", "kind": "movement", "minutes": 3, "adultGuided": false },
+    { "name": "Eau et pause", "kind": "transition", "minutes": 3, "adultGuided": false },
+    { "name": "Rituel de fin : l'exposition des dessins", "kind": "ritual", "minutes": 4, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "block",
+      "title": "Les personnages des contes",
+      "minutes": 10,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (3 min) : l'enfant dit la date avec le calendrier et tire une comptine de la boîte.",
+        "« Dans les contes, il y a des personnages qu'on retrouve souvent. » Devinettes : « Il est rusé, il a faim, il a une grosse voix. » (le loup) « Elle a une baguette, elle aide les héros. » (la fée) « Il est très grand et il mange beaucoup. » (l'ogre) « Il est malin et il a une belle queue rousse. » (le renard)",
+        "L'enfant fait deviner à son tour, avec la cape ou la marionnette. Demandez : « Le loup des contes, il se sent comment, souvent ? » (affamé, en colère, il veut tromper)",
+        "« Et le vrai renard, celui qui vit dans la nature, comment il est ? » Décrivez avec lui : oreilles pointues, museau fin, queue touffue, pelage roux. « Et la vraie poule ? » (crête, bec, plumes, pattes à griffes)",
+        "Ensuite, pause mouvement (3 min) : l'enfant marche à pas de loup (lent, sur la pointe des pieds), puis comme la fée (légère, sur le fil au sol), puis comme l'ogre (grands pas lourds, sans taper fort)."
+      ],
+      "expectedChildAction": "L'enfant devine et décrit des personnages archétypaux par leurs traits, dit comment ils se sentent dans les contes, puis décrit les traits propres au vrai renard et à la vraie poule.",
+      "dialogue": [
+        {
+          "parentFr": "Il est rusé, il a faim, il a une grosse voix. Qui est-ce ?",
+          "expectedChild": "« Le loup ! »",
+          "recastFr": "Le loup des contes ! Il est rusé : il essaie de tromper les autres. Mais c'est un personnage d'histoire."
+        },
+        {
+          "parentFr": "Et le vrai renard, comment on le reconnaît ?",
+          "expectedChild": "« Il est orange. »",
+          "recastFr": "Il est roux, il a des oreilles pointues, un museau fin et une grande queue touffue."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-GS-LNG-CMP-01" },
+        { "tagKind": "observe", "competencyId": "TK-GS-VIV-ANI-01" }
+      ]
+    },
+    {
+      "index": 2,
+      "kind": "block",
+      "title": "Portrait, paysage, nature morte",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Étalez les six images. « Sur celle-ci, qu'est-ce qu'on voit ? Une personne ? Un endroit ? Des objets posés ? » Rangez ensemble en trois tas : portrait, paysage, nature morte.",
+        "« Maintenant, toi, tu fais une nature morte avec de vrais objets. » Repère de départ : dites où poser chaque objet : « Mets la balle devant la boîte. Le rouleau entre le bol et la boîte. Le fruit à côté du bol. » (Pas encore vu : voir le repère.)",
+        "L'enfant décrit les objets de sa nature morte : « La balle roule, elle n'a pas de face plate ; la boîte a des faces plates ; le rouleau roule couché. »",
+        "Il regarde sa nature morte comme un peintre, les mains en cadre : « C'est un portrait ou une nature morte ? Pourquoi ? »",
+        "Ensuite, eau et pause (3 min)."
+      ],
+      "expectedChildAction": "L'enfant range des images en portraits, paysages et natures mortes en expliquant, place des objets selon des repères d'espace, décrit leurs formes et nomme sa composition.",
+      "dialogue": [
+        {
+          "parentFr": "Sur cette image, il y a des fruits dans un bol, sur une table. C'est quoi ?",
+          "expectedChild": "« Un tableau de fruits. »",
+          "recastFr": "C'est une nature morte : des objets posés, personne ne bouge. Un portrait, c'est une personne ; un paysage, c'est un lieu."
+        },
+        {
+          "parentFr": "Mets le rouleau entre le bol et la boîte.",
+          "expectedChild": "Il le pose à côté de la boîte.",
+          "recastFr": "Entre, c'est au milieu : le bol d'un côté, la boîte de l'autre, et le rouleau entre les deux."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-GS-ART-IMG-01" },
+        { "tagKind": "review", "competencyId": "TK-GSB-TSP-EXS-06" },
+        { "tagKind": "review", "competencyId": "TK-GS-MTH-FRM-01" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "block",
+      "title": "Danser et transformer les motifs",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Danse des motifs (2 min) : le zigzag (pas de côté en zigzag sur le fil), la spirale (on tourne en rond de plus en plus petit), les points (petits sauts sur place), la vague (bras qui ondulent).",
+        "Sur la feuille, l'enfant dessine un zigzag, une spirale et une rangée de points, comme il les a dansés.",
+        "Transformer : « Fais ton zigzag beaucoup plus grand. Maintenant épais, avec la craie. Répète-le trois fois l'un sous l'autre. Tourne-le debout. » Faites de même avec les points (gros, serrés, colorés).",
+        "« Qu'est-ce que ça fait ? » « Le zigzag répété, on dirait des montagnes ; les points serrés, on dirait les piquants de Pilou. »",
+        "Juste après, rituel de fin (4 min) : exposition ; l'enfant montre ses motifs transformés à quelqu'un de la maison et dit celui qu'il préfère."
+      ],
+      "expectedChildAction": "L'enfant danse les motifs avec des gestes du cirque, les dessine, les transforme de plusieurs façons et dit l'effet produit et celui qu'il préfère.",
+      "dialogue": [
+        {
+          "parentFr": "Ton zigzag répété trois fois, qu'est-ce que ça te fait penser ?",
+          "expectedChild": "« Des montagnes ! »",
+          "recastFr": "Des montagnes : en le répétant, tu as fait un paysage ! Le même motif change tout quand on le transforme."
+        },
+        {
+          "parentFr": "Danse la spirale !",
+          "expectedChild": "Il tourne en rond, de plus en plus petit.",
+          "recastFr": "Tu tournes de plus en plus près du centre, et tu t'arrêtes en statue au milieu. Bravo, acrobate !"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-GS-PHY-EXP-01" },
+        { "tagKind": "focus", "competencyId": "TK-GS-ART-GRA-01" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: un portrait = portrait, un paysage = landscape, une nature morte = still life; un motif = pattern, transformer = to change; rusé = cunning, une fée = fairy, un ogre = ogre, une sorcière = witch. Fairy-tale characters are archetypes; if your child is frightened, switch to the fairy or the fox."
+  },
+  "practice": "Pendant la semaine, en feuilletant un magazine ou un album, demandez « C'est un portrait, un paysage ou une nature morte ? ». Au moment du conte, demandez comment est le loup ou la fée. Transformez un motif sur le sable ou au tableau.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-GS-MTH-FRM-01",
+      "minutes": 2,
+      "how": "Dans « Portrait, paysage, nature morte » : l'enfant décrit les objets de sa nature morte (la balle roule, la boîte a des faces plates, le rouleau roule couché)."
+    },
+    {
+      "competencyId": "TK-GS-PHY-EXP-01",
+      "minutes": 2,
+      "how": "Début de « Danser et transformer les motifs » : danse du zigzag sur le fil au sol, tours de la spirale et statue finale."
+    },
+    {
+      "competencyId": "TK-GSB-TSP-EXS-06",
+      "minutes": 2,
+      "how": "Repère de départ de la nature morte : l'enfant place les objets devant, entre, à côté de, sur demande."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-GS-VIV-ANI-01",
+      "watchFor": "L'enfant cite-t-il des éléments propres au vrai renard (oreilles pointues, queue touffue, museau fin) et à la poule (crête, bec, plumes) ? Les distingue-t-il du personnage des contes ?",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-GS-ART-IMG-01",
+      "watchFor": "L'enfant range-t-il les images en portraits, paysages et natures mortes en expliquant ? Nomme-t-il sa propre composition ?",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Portraits et paysages seulement ; trois personnages (loup, fée, renard) ; deux transformations (plus grand, répété).",
+    "harder": "Ajouter un autoportrait dessiné et un paysage de la cour ; l'enfant invente un personnage nouveau avec deux traits ; il transforme un motif de quatre façons et explique chaque effet."
+  },
+  "printerFreeVariant": "Aucune impression : images découpées dans un magazine ou un calendrier, ou dessinées par l'adulte ; nature morte avec de vrais objets ; motifs aux feutres et craies.",
+  "safety": [
+    "Le loup et l'ogre restent des personnages de jeu ; si l'enfant a peur, on passe à la fée ou au renard (SR-FAT).",
+    "Pas de photo de l'enfant ou de la famille dans les images (SR-PRIV).",
+    "Danse au sol, sur le ruban collé ; on ne monte sur rien (SR-HEIGHT, SR-MOVE).",
+    "Feutres et craies lavables ; on protège la table (SR-ART)."
+  ],
+  "fatigueAndStop": "Signes : agitation, peur des personnages, griffonnage. Gardez les devinettes avec la fée et le renard, rangez quatre images, et dessinez un seul motif. On laisse tomber d'abord la danse des motifs, puis la nature morte. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Les vrais animaux sont décrits de mémoire ou en image ; on n'approche pas d'animal sauvage. Les images d'art sont des exemples de la maison, pas une visite de musée (SR-SCREEN, SR-IND)."
+}

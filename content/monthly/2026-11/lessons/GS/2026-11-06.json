@@ -1,0 +1,260 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-GS-2026-11-06",
+  "academicYear": "2026-2027",
+  "level": "GS",
+  "date": "2026-11-06",
+  "contentOrigin": "canonical",
+  "title": "La boîte à solutions de Pilou et la semaine du cirque",
+  "goals": [
+    {
+      "fr": "Choisir l'objet qui résout un problème (fermer un sac, empêcher un dessin de s'envoler, porter de l'eau) et dire à quoi il sert.",
+      "enParentNote": "« Ça sert à… » is the key phrase: object → function."
+    },
+    {
+      "fr": "Placer des moments sur la bande de la semaine : hier, aujourd'hui, demain, lundi, jeudi.",
+      "enParentNote": "Use only Teka sessions and ordinary routines; no private family events are recorded (SR-PRIV)."
+    },
+    {
+      "fr": "Reconnaître ce qui est propre à un animal : les piquants du hérisson, la longue queue de la souris, les écailles du lézard."
+    }
+  ],
+  "childSentence": "Le cirque de Pilou, c'était hier, jeudi. Aujourd'hui, c'est vendredi. Pour fermer son sac, Pilou prend une pince : ça sert à tenir !",
+  "competencyLinks": {
+    "focus": ["TK-GS-VIV-OBJ-01", "TK-GS-TSP-TRP-01", "TK-GS-VIV-ANI-01"],
+    "review": ["TK-GS-LNG-ORE-01", "TK-GSB-ART-VOL-01", "TK-GSB-ART-VOL-02"],
+    "observe": ["TK-GS-TSP-ENV-01"],
+    "readinessChecks": [
+      {
+        "competencyId": "TK-GSB-ART-VOL-01",
+        "ifNotYetSeen": "Si l'enfant ne dit pas encore comment sont les matériaux (doux, rugueux, brillant, rond, rouge), lundi le collage partira de trois matériaux choisis par l'adulte et nommés ensemble ; la composition par choix des matériaux n'est pas notée comme réussie ce jour-là."
+      },
+      {
+        "competencyId": "TK-GSB-ART-VOL-02",
+        "ifNotYetSeen": "Si l'enfant ne réalise pas encore un petit assemblage selon une idée annoncée, lundi on commencera par un projet très simple dit ensemble (« un abri pour Pilou ») ; la composition libre est reportée et n'est pas notée comme réussie."
+      }
+    ]
+  },
+  "entryCheck": "Hier, l'enfant a suivi le programme dessiné et dit la date. S'il ne connaît pas encore bien les jours, aujourd'hui la bande de la semaine ne garde que trois jours (hier, aujourd'hui, demain) et placer un moment dans la semaine n'est pas noté comme réussi.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-GS-VIV-OBJ-01",
+      "indicators": [
+        "Choisit l'objet qui résout le problème de Pilou (pince, bouton, seau à anse).",
+        "Dit à quoi sert l'objet : « ça sert à tenir », « ça sert à fermer ».",
+        "Propose une autre solution pour le même problème."
+      ]
+    },
+    {
+      "competencyId": "TK-GS-TSP-TRP-01",
+      "indicators": [
+        "Pose le dessin du cirque sur jeudi et celui du docteur sur lundi.",
+        "Dit « hier, c'était… ; demain, ce sera… » avec les noms des jours.",
+        "Retrouve aujourd'hui sur la bande et compte les jours jusqu'à lundi."
+      ]
+    },
+    {
+      "competencyId": "TK-GS-VIV-ANI-01",
+      "indicators": [
+        "Nomme un élément propre à chaque animal (piquants, longue queue, écailles, plumes).",
+        "Dit à quoi sert cet élément quand c'est simple (les piquants protègent).",
+        "Trouve l'intrus dans un groupe (« la souris n'a pas de piquants »)."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Boîte à solutions : pince à linge, tissu à bouton, ruban, seau à anse, pierre lisse ou livre (poids)",
+      "qty": "6 à 8",
+      "safety": "Pinces et petits objets rangés hors de portée d'un enfant plus jeune (SR-SMALL)."
+    },
+    {
+      "item": "Un sac qui s'ouvre, une feuille de papier, un petit ventilateur à main ou un éventail en carton",
+      "qty": "1 + 1 + 1",
+      "safety": "Pas de ventilateur électrique manipulé par l'enfant (SR-TOOLS)."
+    },
+    {
+      "item": "Matériaux à toucher : carton, tissu, papier d'aluminium, ficelle, bouchon",
+      "qty": "5",
+      "safety": "Rien de coupant ; bouchon gardé hors de portée d'un enfant plus jeune (SR-ART)."
+    },
+    {
+      "item": "Bande de la semaine : sept cases dessinées (lundi à dimanche) et quatre petits dessins (docteur, cirque, boîte, maison)",
+      "qty": "1 + 4",
+      "safety": "Rien à signaler."
+    },
+    {
+      "item": "Pilou le hérisson, Mina la souris, et un dessin de lézard (margouillat) fait par l'adulte",
+      "qty": "3",
+      "safety": "Sans petite décoration collée."
+    },
+    {
+      "item": "Jetons (bouchons ou haricots secs) pour compter les mots",
+      "qty": "8",
+      "safety": "Comptés et rangés après la séance, hors de portée d'un enfant plus jeune (SR-SMALL)."
+    }
+  ],
+  "preparation": {
+    "minutes": 9,
+    "steps": [
+      "Lisez le guide une fois.",
+      "Déroulé : rituel 3 min → « La semaine de Pilou » 10 min → pause mouvement 3 min → « La boîte à solutions » 9 min → eau 3 min → « Les animaux d'ici, de près » 9 min → rituel de fin 4 min.",
+      "Dessinez la bande de la semaine et les quatre petits dessins ; dessinez un lézard simple.",
+      "Préparez la boîte à solutions et les matériaux. Si vous sortez, choisissez une cour ou un endroit sûr, loin de la rue. Rangez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : la date et la comptine du docteur", "kind": "ritual", "minutes": 3, "adultGuided": true },
+    { "name": "Pause mouvement : bouge comme l'animal", "kind": "movement", "minutes": 3, "adultGuided": false },
+    { "name": "Eau et pause", "kind": "transition", "minutes": 3, "adultGuided": false },
+    { "name": "Rituel de fin : bon week-end, Pilou !", "kind": "ritual", "minutes": 4, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "block",
+      "title": "La semaine de Pilou",
+      "minutes": 10,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (3 min) : l'enfant dit la date avec le calendrier, puis vous chantez la comptine du docteur.",
+        "Posez la bande de la semaine. « Aujourd'hui, nous sommes vendredi : pose la maison sur vendredi. Le cirque de Pilou, c'était hier : quel jour ? » L'enfant pose le dessin sur jeudi.",
+        "Continuez : le docteur Mina, c'était lundi ; la boîte à solutions, c'est aujourd'hui. « Demain, ce sera… samedi : pas de séance. Combien de jours jusqu'à lundi ? » L'enfant compte les cases.",
+        "Un jeton par mot (comme le 28 octobre) : dites « Pilou a fait du cirque. » L'enfant pose un jeton par mot (cinq). Puis « jeudi » : combien de syllabes ? (jeu-di, deux)",
+        "Ensuite, pause mouvement (3 min) : « Marche comme le hérisson ! » (petits pas, en boule) ; « comme la souris ! » (vite, sur la pointe des pieds) ; « comme le lézard ! » (à quatre pattes, au ras du sol)."
+      ],
+      "expectedChildAction": "L'enfant place les moments des séances sur la bande de la semaine, dit hier, aujourd'hui et demain avec les noms des jours, compte les jours jusqu'à lundi, et pose un jeton par mot d'une phrase.",
+      "dialogue": [
+        {
+          "parentFr": "Le cirque de Pilou, c'était hier. Quel jour c'était ?",
+          "expectedChild": "« Jeudi ! »",
+          "recastFr": "Hier, c'était jeudi. Aujourd'hui, c'est vendredi, et demain, ce sera samedi."
+        },
+        {
+          "parentFr": "« Pilou a fait du cirque. » Combien de mots ? Pose un jeton par mot.",
+          "expectedChild": "Il pose quatre jetons.",
+          "recastFr": "Écoute : Pilou… a… fait… du… cirque. Un jeton par mot : cinq mots !"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-GS-TSP-TRP-01" },
+        { "tagKind": "review", "competencyId": "TK-GS-LNG-ORE-01" }
+      ]
+    },
+    {
+      "index": 2,
+      "kind": "block",
+      "title": "La boîte à solutions",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Repère de départ (2 min) : l'enfant touche le carton, le tissu, le papier d'aluminium, la ficelle : « Comment il est ? » (doux, rugueux, brillant, ça plie). Puis : « Avec trois de ces matériaux, fais vite un lit pour Mina. Dis-moi d'abord ton idée. » (Pas encore vu : voir le repère.)",
+        "Pilou a des problèmes. Problème 1 : son sac s'ouvre tout le temps. « Qu'est-ce qui peut le fermer ? » L'enfant cherche dans la boîte (pince, ruban) et essaie.",
+        "Problème 2 : son dessin s'envole avec l'éventail. « Comment le faire tenir ? » (une pierre, un livre posé dessus, une pince). L'enfant teste avec l'éventail.",
+        "Problème 3 : il veut porter de l'eau pour arroser. Montrez une assiette et un seau à anse (vides) : « Lequel est mieux ? Pourquoi ? »",
+        "À chaque fois : « Ça sert à quoi ? » « Ça sert à tenir, à fermer, à porter. » Ensuite, eau et pause (3 min)."
+      ],
+      "expectedChildAction": "L'enfant décrit des matériaux et fait un petit lit pour Mina selon son idée, puis choisit et teste un objet pour chaque problème de Pilou et dit à quoi il sert.",
+      "dialogue": [
+        {
+          "parentFr": "Le dessin de Pilou s'envole. Qu'est-ce qui peut le faire tenir ?",
+          "expectedChild": "« La pierre ! »",
+          "recastFr": "La pierre posée dessus : elle est lourde, elle sert à tenir le papier. Essaie avec l'éventail !"
+        },
+        {
+          "parentFr": "Pour porter de l'eau, l'assiette ou le seau ? Pourquoi ?",
+          "expectedChild": "« Le seau, il a une poignée. »",
+          "recastFr": "Le seau : il a une anse pour le porter, et des bords hauts pour garder l'eau."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-GSB-ART-VOL-01" },
+        { "tagKind": "review", "competencyId": "TK-GSB-ART-VOL-02" },
+        { "tagKind": "focus", "competencyId": "TK-GS-VIV-OBJ-01" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "block",
+      "title": "Les animaux d'ici, de près",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Posez Pilou, Mina et le dessin du lézard. « Qu'est-ce que le hérisson a, et pas la souris ? » (les piquants) « Et la souris ? » (une longue queue fine, des moustaches) « Et le lézard ? » (des écailles, une longue queue, des doigts qui s'accrochent)",
+        "« À quoi servent les piquants ? » « Quand il a peur, le hérisson se met en boule : les piquants le protègent. » Faites le lien avec l'émotion : il a peur, il se protège.",
+        "Regardez dehors, depuis la fenêtre ou dans une cour sûre, en tenant la main près de la rue : « Quels endroits on voit près d'ici ? À quoi ils servent ? » (la cour pour jouer, la boutique pour acheter, le chemin pour marcher)",
+        "Cherchez un animal ou une plante d'ici (un oiseau, un lézard, une poule, une feuille de bananier) : « Qu'est-ce qu'il a de spécial ? »",
+        "Juste après, rituel de fin (4 min) : l'enfant dit à quelqu'un de la maison un endroit proche et à quoi il sert, puis « Bon week-end, Pilou ! »"
+      ],
+      "expectedChildAction": "L'enfant nomme un élément propre à chaque animal et dit à quoi il sert, nomme des endroits proches et leur usage, et décrit un détail d'un animal ou d'une plante observé.",
+      "dialogue": [
+        {
+          "parentFr": "Qu'est-ce que le hérisson a, et pas la souris ?",
+          "expectedChild": "« Des piquants ! »",
+          "recastFr": "Des piquants sur tout le dos. Quand il a peur, il se met en boule, et ses piquants le protègent."
+        },
+        {
+          "parentFr": "Cet endroit, près d'ici, à quoi il sert ?",
+          "expectedChild": "« Pour acheter du pain. »",
+          "recastFr": "C'est la boutique : on y achète du pain. Elle est tout près de la maison."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-GS-VIV-ANI-01" },
+        { "tagKind": "observe", "competencyId": "TK-GS-TSP-ENV-01" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: ça sert à… = it is used to…; tenir / fermer / porter = hold / close / carry; hier / aujourd'hui / demain = yesterday / today / tomorrow; les piquants = spines, la queue = tail, les écailles = scales. Name places near home and their use; the observation is about the area, not about private addresses."
+  },
+  "practice": "Ce week-end, regardez la bande de la semaine le matin : « Hier, c'était… ». Quand un objet sert à quelque chose (une pince, un couvercle), demandez « ça sert à quoi ? ». Cherchez un animal dehors et son détail spécial.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-GS-LNG-ORE-01",
+      "minutes": 2,
+      "how": "Dans « La semaine de Pilou » : l'enfant pose un jeton par mot de « Pilou a fait du cirque », puis frappe les syllabes de « jeudi »."
+    },
+    {
+      "competencyId": "TK-GSB-ART-VOL-01",
+      "minutes": 1,
+      "how": "Repère de départ de « La boîte à solutions » : l'enfant touche et décrit le carton, le tissu, l'aluminium et la ficelle."
+    },
+    {
+      "competencyId": "TK-GSB-ART-VOL-02",
+      "minutes": 2,
+      "how": "Même repère : l'enfant annonce son idée puis assemble vite un lit pour Mina avec trois matériaux."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-GS-TSP-ENV-01",
+      "watchFor": "L'enfant nomme-t-il des endroits proches de la maison et dit-il à quoi ils servent (jouer, acheter, se soigner, marcher) ? Ne notez aucune adresse ni aucun nom de lieu privé.",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-GS-VIV-OBJ-01",
+      "watchFor": "L'enfant choisit-il un objet adapté à chaque problème et dit-il à quoi il sert ? Propose-t-il une autre solution ? Notez s'il a essayé avant de répondre.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Deux problèmes seulement (le sac, le dessin) ; bande de trois jours (hier, aujourd'hui, demain) ; deux animaux (hérisson, souris).",
+    "harder": "L'enfant invente un problème pour Pilou et le fait résoudre à l'adulte ; il place quatre moments sur la semaine ; il compare deux oiseaux ou deux feuilles."
+  },
+  "printerFreeVariant": "Aucune impression : la bande de la semaine et le lézard sont dessinés à la main ; les objets de la boîte et les matériaux viennent de la maison.",
+  "safety": [
+    "Dehors : seulement une cour ou un endroit sûr, main tenue près de la rue, à l'ombre avec de l'eau ; on regarde les animaux sans les toucher (SR-OUT).",
+    "Pinces, bouchons et jetons rangés et recomptés après la séance, hors de portée d'un enfant plus jeune (SR-SMALL).",
+    "Seau et assiette restent vides ; pas d'appareil électrique pour l'enfant (SR-TOOLS).",
+    "On ne note aucune adresse ni événement familial privé (SR-PRIV)."
+  ],
+  "fatigueAndStop": "Signes : l'enfant pose les dessins au hasard, s'éloigne, s'agace. Gardez la bande avec hier et aujourd'hui, un seul problème de Pilou, puis regardez par la fenêtre et terminez. On laisse tomber d'abord la sortie dans la cour, puis le lit de Mina. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Le programme parle des espaces proches de l'école : à la maison, on observe les espaces proches du logement, sans sortie de classe. Les animaux sont observés de loin ou en image (SR-OUT, SR-IND)."
+}

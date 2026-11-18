@@ -1,0 +1,241 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-GS-2026-11-27",
+  "academicYear": "2026-2027",
+  "level": "GS",
+  "date": "2026-11-27",
+  "contentOrigin": "canonical",
+  "title": "Le détective des dangers de la cuisine et le serpent qui tourne",
+  "goals": [
+    {
+      "fr": "Écrire les chiffres de 1 à 10 sur les étiquettes du marché et préparer le panier qui correspond.",
+      "enParentNote": "Show the model of each numeral; one correction at most."
+    },
+    {
+      "fr": "Repérer les dangers de la cuisine et de la maison (feu, couteau, produits, prise, sol mouillé) et dire comment on se protège.",
+      "enParentNote": "Hazard products are studied on drawings or on an empty, rinsed, closed bottle only (SR-CHEM)."
+    },
+    {
+      "fr": "Transformer un motif en spirale et voir l'air le faire tourner."
+    }
+  ],
+  "childSentence": "J'écris 8 sur l'étiquette et je mets huit mangues dans le panier. La casserole est chaude : je ne touche pas, j'appelle un adulte !",
+  "competencyLinks": {
+    "focus": ["TK-GS-MTH-QTY-11", "TK-GS-VIV-MAT-05", "TK-GS-VIV-OBJ-06"],
+    "review": ["TK-GS-VIV-MAT-02", "TK-GS-LNG-GES-01"],
+    "observe": ["TK-GS-MTH-QTY-05", "TK-GS-ART-GRA-01"],
+    "readinessChecks": []
+  },
+  "entryCheck": "Hier, l'enfant a écrit 3 et 2 sur la carte-recette. S'il n'écrivait pas encore ces chiffres, aujourd'hui on trace d'abord les chiffres du doigt sur la table avec un modèle, on s'arrête à six, et écrire jusqu'à dix n'est pas noté comme réussi.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-GS-MTH-QTY-11",
+      "indicators": [
+        "Écrit les chiffres de 1 à 10 sur les étiquettes, en regardant le modèle si besoin.",
+        "Forme les chiffres dans le bon sens (3, 6, 7, 9 sans miroir), après au plus une reformulation.",
+        "Écrit 10 avec le 1 à gauche et le 0 à droite."
+      ]
+    },
+    {
+      "competencyId": "TK-GS-VIV-MAT-05",
+      "indicators": [
+        "Repère sur les dessins des dangers de la maison (sol mouillé, escalier, fenêtre ouverte, prise électrique).",
+        "Dit comment on se protège (« on essuie », « on tient la rampe », « on n'y touche pas »).",
+        "Dit qu'on appelle un adulte quand il y a un danger."
+      ]
+    },
+    {
+      "competencyId": "TK-GS-VIV-OBJ-06",
+      "indicators": [
+        "Range des objets dessinés en « je peux utiliser » et « seulement l'adulte » (couteau, allumettes, médicaments, produit ménager).",
+        "Explique le risque d'un objet (« le couteau coupe », « le produit peut brûler la bouche »).",
+        "Montre le pictogramme de danger sur la bouteille vide et dit ce qu'il veut dire."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Dix étiquettes en papier, un crayon, et les chiffres 1 à 10 écrits par l'adulte (le modèle)",
+      "qty": "10 + 1 + 1",
+      "safety": "Rien à signaler."
+    },
+    {
+      "item": "Fruits ou bouchons (les « mangues ») et trois petits paniers ou bols",
+      "qty": "20 + 3",
+      "safety": "Bouchons rangés hors de portée d'un enfant plus jeune (SR-SMALL)."
+    },
+    {
+      "item": "Dix dessins : casserole fumante, couteau, allumettes, médicaments, produit, prise, sol mouillé, fenêtre, cuillère, livre",
+      "qty": "10",
+      "safety": "Dessins seulement : aucun vrai objet dangereux n'est sorti (SR-CHEM, SR-TOOLS)."
+    },
+    {
+      "item": "Une bouteille de produit ménager vide, rincée et bien fermée, choisie par l'adulte (le pictogramme)",
+      "qty": "1",
+      "safety": "Vide, rincée, fermée ; l'adulte la tient, puis la jette (SR-CHEM)."
+    },
+    {
+      "item": "Un cercle de papier (une assiette en carton) et des feutres ; un éventail ou votre souffle",
+      "qty": "1 + 4",
+      "safety": "L'adulte découpe la spirale ; feutres lavables (SR-ART, SR-TOOLS)."
+    }
+  ],
+  "preparation": {
+    "minutes": 10,
+    "steps": [
+      "Lisez le guide une fois.",
+      "Déroulé : rituel 3 min → « Les étiquettes du marché » 10 min → pause mouvement 3 min → « Le détective des dangers » 9 min → eau 3 min → « Le serpent qui tourne » 9 min → rituel de fin 4 min.",
+      "Faites les dix petits dessins. Rincez et fermez une bouteille de produit vide ; tous les vrais produits restent rangés en hauteur, fermés.",
+      "Écrivez le modèle des chiffres 1 à 10. Rangez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : la date et la comptine de la boîte", "kind": "ritual", "minutes": 3, "adultGuided": true },
+    { "name": "Pause mouvement : feu rouge, feu vert du détective", "kind": "movement", "minutes": 3, "adultGuided": false },
+    { "name": "Eau et pause", "kind": "transition", "minutes": 3, "adultGuided": false },
+    { "name": "Rituel de fin : la règle du détective", "kind": "ritual", "minutes": 4, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "block",
+      "title": "Les étiquettes du marché",
+      "minutes": 10,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (3 min) : l'enfant dit la date avec le calendrier et tire une comptine de la boîte.",
+        "Le crayon : « Montre-moi ta pince. » Pouce et index tiennent, le majeur porte. Faites deux grands 8 en l'air avec le bras, puis petits sur la table.",
+        "Les étiquettes : l'enfant écrit 1, 2, 3… jusqu'à 10, une étiquette chacune, en regardant le modèle. Dites le nom du nombre en même temps. Une seule reformulation par chiffre à l'envers.",
+        "Le marché : posez trois étiquettes devant trois paniers (par exemple 8, 5, 10). « Prépare chaque panier. » L'enfant met exactement le bon nombre de mangues.",
+        "Ensuite, pause mouvement (3 min) : feu rouge, feu vert ; « Feu rouge : danger, on s'arrête ! Feu vert : on avance. »"
+      ],
+      "expectedChildAction": "L'enfant tient son crayon en pince, écrit les chiffres de 1 à 10 sur les étiquettes en disant leur nom, puis prépare des paniers du nombre écrit.",
+      "dialogue": [
+        {
+          "parentFr": "Écris le sept sur cette étiquette.",
+          "expectedChild": "Il écrit un 7 à l'envers.",
+          "recastFr": "Regarde le modèle : le 7 a son trait en haut et sa barre qui descend vers la gauche. Essaie encore une fois, sur la même étiquette."
+        },
+        {
+          "parentFr": "Ce panier, c'est 8. Combien de mangues tu mets ?",
+          "expectedChild": "« Huit ! » (il compte en posant)",
+          "recastFr": "Huit mangues, juste ce que dit l'étiquette. Tu as compté en les posant une par une."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-GS-LNG-GES-01" },
+        { "tagKind": "focus", "competencyId": "TK-GS-MTH-QTY-11" },
+        { "tagKind": "observe", "competencyId": "TK-GS-MTH-QTY-05" }
+      ]
+    },
+    {
+      "index": 2,
+      "kind": "block",
+      "title": "Le détective des dangers",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "« Tu es détective : tu cherches les dangers de la cuisine et de la maison. » Étalez les dessins. L'enfant fait deux tas : « je peux l'utiliser » et « seulement l'adulte ».",
+        "Pour chaque danger : « Qu'est-ce qui peut arriver ? Comment on se protège ? » (le couteau coupe : seulement l'adulte ; le sol mouillé : on glisse, on essuie ; la prise : on n'y met jamais rien)",
+        "La bouteille vide : l'adulte la tient. « Ce dessin sur la bouteille, c'est un pictogramme : il dit danger. » L'enfant le montre. « Ces produits, on n'y touche jamais, on ne les goûte jamais. Où l'adulte les range-t-il ? » (en haut, fermés)",
+        "La règle du détective : « Quand je vois un danger, je ne touche pas et j'appelle un adulte. » L'enfant la répète et la montre avec un geste.",
+        "Ensuite, eau et pause (3 min). L'adulte range la bouteille vide hors de vue."
+      ],
+      "expectedChildAction": "L'enfant trie les objets en « je peux » et « seulement l'adulte », dit le risque et comment se protéger, reconnaît le pictogramme sur la bouteille vide et dit la règle du détective.",
+      "dialogue": [
+        {
+          "parentFr": "La casserole fume sur le feu. Qu'est-ce qui peut arriver ?",
+          "expectedChild": "« On se brûle ! »",
+          "recastFr": "Elle est très chaude : on peut se brûler. On ne la touche pas, on reste loin du feu, et on appelle un adulte."
+        },
+        {
+          "parentFr": "Ce dessin sur la bouteille, qu'est-ce qu'il veut dire ?",
+          "expectedChild": "« C'est pas bon. »",
+          "recastFr": "C'est un pictogramme de danger : ce produit peut faire mal. On n'y touche jamais, on ne le goûte jamais."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-GS-VIV-OBJ-06" },
+        { "tagKind": "focus", "competencyId": "TK-GS-VIV-MAT-05" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "block",
+      "title": "Le serpent qui tourne",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Sur le cercle de papier, l'enfant dessine une spirale, du bord vers le centre.",
+        "Transformer : « Repasse ta spirale en plus épais. Ajoute des points dans le chemin. Fais des zigzags sur un tour. Mets une couleur par tour. » Il choisit au moins deux transformations.",
+        "« Qu'est-ce que ça change ? » (« ça fait des écailles », « on dirait un serpent qui brille »)",
+        "Vous découpez la spirale (l'enfant ne tient pas le couteau ni les ciseaux pointus) : elle devient un serpent. Tenez-le par la tête : l'enfant souffle dessous ou agite l'éventail. « Il tourne ! Qu'est-ce qui le pousse ? » (l'air)",
+        "Juste après, rituel de fin (4 min) : l'enfant redit la règle du détective à quelqu'un de la maison, puis montre son serpent qui tourne."
+      ],
+      "expectedChildAction": "L'enfant dessine une spirale, la transforme d'au moins deux façons, dit l'effet produit, puis fait tourner le serpent découpé avec son souffle ou l'éventail en expliquant que c'est l'air.",
+      "dialogue": [
+        {
+          "parentFr": "Tu as ajouté des points dans ta spirale. Qu'est-ce que ça fait ?",
+          "expectedChild": "« On dirait un serpent. »",
+          "recastFr": "Avec les points, la spirale ressemble à un serpent tacheté : tu as transformé le motif."
+        },
+        {
+          "parentFr": "Le serpent tourne. Qu'est-ce qui le pousse ?",
+          "expectedChild": "« Mon souffle ! »",
+          "recastFr": "Ton souffle, c'est de l'air qui bouge : on ne le voit pas, mais il fait tourner le serpent."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "observe", "competencyId": "TK-GS-ART-GRA-01" },
+        { "tagKind": "review", "competencyId": "TK-GS-VIV-MAT-02" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: un danger = a hazard, se brûler = to get burnt, couper = to cut, glisser = to slip, une prise = power socket, un pictogramme = hazard symbol, seulement l'adulte = adults only. The detective rule: « je ne touche pas, j'appelle un adulte ». Real products stay closed and out of reach; use only an empty, rinsed bottle."
+  },
+  "practice": "Pendant la semaine, jouez au détective dans une pièce : l'enfant montre un danger et dit la règle, sans toucher. Écrivez des étiquettes de 1 à 10 pour ranger des jouets. Faites tourner le serpent près d'une fenêtre.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-GS-VIV-MAT-02",
+      "minutes": 2,
+      "how": "Dans « Le serpent qui tourne » : l'enfant souffle ou agite l'éventail sous la spirale découpée et dit que c'est l'air qui la fait tourner."
+    },
+    {
+      "competencyId": "TK-GS-LNG-GES-01",
+      "minutes": 2,
+      "how": "Au début des « Étiquettes du marché » : l'enfant montre sa pince, trace de grands 8 avec le bras puis de petits sur la table."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-GS-MTH-QTY-05",
+      "watchFor": "L'enfant met-il exactement le nombre écrit sur l'étiquette (jusqu'à dix) dans chaque panier ? Ajuste-t-il s'il y en a trop ? Comparez avec le 30 octobre.",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-GS-ART-GRA-01",
+      "watchFor": "L'enfant transforme-t-il sa spirale d'au moins deux façons (épaisseur, points, zigzags, couleurs) et dit-il l'effet produit ? Comparez avec le 16 novembre.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Étiquettes de 1 à 6 ; deux paniers ; six dessins de dangers seulement ; une transformation de la spirale.",
+    "harder": "Étiquettes jusqu'à 12 ; l'enfant écrit lui-même l'étiquette d'un panier préparé par l'adulte ; il invente un pictogramme pour un danger de la maison et explique."
+  },
+  "printerFreeVariant": "Aucune impression : étiquettes et dessins faits à la main, spirale sur une assiette en carton, bouteille vide de la maison.",
+  "safety": [
+    "Aucun vrai produit ni objet dangereux n'est sorti : dessins seulement, et une bouteille vide, rincée et fermée tenue par l'adulte (SR-CHEM).",
+    "L'adulte seul découpe la spirale ; pas de couteau ni de ciseaux pointus pour l'enfant (SR-TOOLS).",
+    "Bouchons rangés hors de portée d'un enfant plus jeune (SR-SMALL).",
+    "On ne fait peur à personne : on explique calmement le risque et la règle (SR-FAT)."
+  ],
+  "fatigueAndStop": "Signes : chiffres griffonnés, main fatiguée, inquiétude devant les dangers. Arrêtez les étiquettes à six, gardez quatre dessins et la règle du détective, puis faites tourner le serpent. On laisse tomber d'abord le troisième panier, puis les transformations. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Reconnaître un danger ne rend pas l'enfant responsable de sa sécurité : la surveillance de l'adulte reste indispensable. Un chiffre à l'envers à cet âge est fréquent (SR-CHEM, SR-IND)."
+}

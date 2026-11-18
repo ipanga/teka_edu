@@ -1,0 +1,199 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-PS-2026-11-25",
+  "academicYear": "2026-2027",
+  "level": "PS",
+  "date": "2026-11-25",
+  "contentOrigin": "canonical",
+  "title": "Toucher, sentir, goûter : le sac magique de Lili",
+  "goals": [
+    {
+      "fr": "Reconnaître en touchant un objet connu caché dans un sac, sentir deux odeurs de la cuisine et goûter un fruit doux.",
+      "enParentNote": "New today: the senses. Toucher, sentir, goûter, entendre, voir are modelled; naming the sense organs is not expected yet."
+    },
+    {
+      "fr": "Bouger comme les animaux selon la musique : lentement comme la tortue, vite comme la poule.",
+      "enParentNote": "Music into movement: change movement when the song changes, stop when it stops."
+    }
+  ],
+  "childSentence": "Je touche… c'est une cuillère ! Je sens : ça sent le citron ! La tortue danse lentement.",
+  "competencyLinks": {
+    "focus": ["TK-PS-VIV-COR-02"],
+    "review": ["TK-PS-TSP-TRP-03", "TK-PS-VIV-ANI-01", "TK-PS-LNG-CMP-01"],
+    "observe": ["TK-PS-ART-ECO-01"],
+    "readinessChecks": []
+  },
+  "entryCheck": "Point de départ : l'enfant a trouvé des formes dans le sac à toucher (2 novembre) et dansé avec la musique (26 octobre). Avant la séance, vérifiez les allergies : si un aliment pose question, l'enfant sent seulement, sans goûter.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-PS-VIV-COR-02",
+      "indicators": [
+        "Reconnaît un objet familier caché en le touchant seulement.",
+        "Dit ou montre avec quoi on sent (le nez) ou on voit (les yeux), avec l'aide de l'adulte."
+      ]
+    }
+  ],
+  "materials": [
+    { "item": "Un sac en tissu avec quatre objets connus : une cuillère, une orange, une éponge, une banane", "qty": "1 + 4", "safety": "Objets gros (SR-SMALL) ; le sac n'est jamais mis sur la tête." },
+    { "item": "Deux gobelets couverts d'un tissu : un morceau de citron, un morceau de banane", "qty": "2", "safety": "On sent de loin, sans mettre le nez dedans ; rien de piquant (SR-FOOD)." },
+    { "item": "Quelques petits morceaux de fruit doux, coupés par l'adulte (banane, mangue)", "qty": "3 à 4", "safety": "Vérifiez les allergies ; mains lavées ; morceaux fins et mous (SR-FOOD)." },
+    { "item": "Les cartes de Lili (10 novembre) et la poule dessinée (13 novembre)", "qty": "3 + 1", "safety": "Dessins seulement (SR-PRIV)." },
+    { "item": "Nounours et Lili la tortue", "qty": "2", "safety": "Peluches sans petite pièce (SR-SMALL)." }
+  ],
+  "preparation": {
+    "minutes": 8,
+    "steps": [
+      "Lisez le guide une fois. Vérifiez les allergies de l'enfant pour les fruits proposés.",
+      "Déroulé, à adapter : rituel d'ouverture 2 min → « Le sac magique » 4 min → jeu libre 10 min → pause mouvement 5 min → « Ça sent quoi ? » 3 min → « La danse des animaux » 12 min → boisson et repos 5 min → histoire 3 min → rituel de fin 1 min.",
+      "Mettez les quatre objets dans le sac. Préparez les deux gobelets à sentir, couverts d'un tissu. Coupez le fruit en petits morceaux fins.",
+      "Sortez les cartes de Lili et la poule. Mettez le téléphone hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour et comptine du mois", "kind": "ritual", "minutes": 2, "adultGuided": true },
+    { "name": "Jeu libre, au choix de l'enfant (après le sac)", "kind": "free_play", "minutes": 10, "adultGuided": false },
+    { "name": "Pause mouvement : la statue qui ne bouge plus", "kind": "movement", "minutes": 5, "adultGuided": false },
+    { "name": "Pause boisson et repos (avant l'histoire)", "kind": "rest", "minutes": 5, "adultGuided": false },
+    { "name": "Rituel de fin : c'est fini", "kind": "ritual", "minutes": 1, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "micro_block",
+      "title": "Le sac magique",
+      "minutes": 4,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (2 min) : « Bonjour ! On commence. » Chantez la comptine du mois avec les gestes.",
+        "Montrez le sac : « Dans le sac magique de Lili, il y a des choses de la cuisine. Mets ta main… on ne regarde pas ! Qu'est-ce que tu touches ? »",
+        "L'enfant touche, devine, puis sort l'objet pour vérifier avec ses yeux : « Tu as touché… et tu as vu : c'est la cuillère ! » Faites deviner trois ou quatre objets.",
+        "Dites à chaque fois : « Je touche avec mes mains. Je vois avec mes yeux. » Ensuite, jeu libre (10 min) puis pause mouvement (5 min)."
+      ],
+      "expectedChildAction": "L'enfant touche un objet caché dans le sac, le reconnaît ou le devine, puis le sort pour le voir.",
+      "dialogue": [
+        { "parentFr": "Qu'est-ce que tu touches ?", "expectedChild": "« C'est doux… banane ! »", "recastFr": "C'est la banane ! Tu l'as reconnue avec tes mains." },
+        { "parentFr": "Et maintenant, tu regardes avec quoi ?", "expectedChild": "Il montre ses yeux.", "recastFr": "Avec tes yeux ! Je vois avec mes yeux." }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-VIV-COR-02" }]
+    },
+    {
+      "index": 2,
+      "kind": "micro_block",
+      "title": "Ça sent quoi ?",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement, lavez-vous les mains. Tenez le premier gobelet couvert près du nez de l'enfant, sans le toucher : « Maintenant, on sent. Ça sent quoi ? » Puis enlevez le tissu : « Le citron ! »",
+        "Le deuxième gobelet : la banane. « Je sens avec mon nez. »",
+        "« Maintenant on sent ; après, on goûte. » Proposez un petit morceau de fruit doux : « Tu veux goûter ? » Il peut dire non. « C'est sucré ? Je goûte avec ma bouche. »"
+      ],
+      "expectedChildAction": "L'enfant sent deux odeurs de la cuisine, devine ou découvre le fruit, et goûte un morceau de fruit doux s'il le veut.",
+      "dialogue": [
+        { "parentFr": "Ça sent quoi ?", "expectedChild": "Il fronce le nez, ou dit « lemon ».", "recastFr": "Le citron ! Ça sent fort. Je sens avec mon nez." },
+        { "parentFr": "On goûte maintenant ou après ?", "expectedChild": "« Maintenant ! »", "recastFr": "D'abord on sent, après on goûte. Et voilà : maintenant !" }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-VIV-COR-02" },
+        { "tagKind": "review", "competencyId": "TK-PS-TSP-TRP-03" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "play",
+      "title": "La danse des animaux",
+      "minutes": 12,
+      "optional": false,
+      "adultGuided": false,
+      "steps": [
+        "Juste après les odeurs, chantez la comptine du mois très lentement : « La tortue danse lentement ! » L'enfant bouge lentement, sort ses « pattes » comme Lili. Puis chantez vite : « La poule danse vite ! Elle bat des ailes ! »",
+        "Arrêtez de chanter : tout le monde s'arrête comme une statue. Reprenez lentement ou vite.",
+        "Puis laissez-le inventer : un chat qui marche doucement, un oiseau qui vole… C'est lui qui décide. Vous chantez selon son animal.",
+        "Ensuite, passez à la pause boisson et repos (5 min)."
+      ],
+      "expectedChildAction": "L'enfant bouge lentement quand la musique est lente et vite quand elle est rapide, s'arrête quand elle s'arrête, et imite les parties des animaux (les pattes, les ailes).",
+      "dialogue": [
+        { "parentFr": "La musique est lente… comment danse la tortue ?", "expectedChild": "Il bouge très doucement.", "recastFr": "Lentement, comme Lili. Elle sort ses pattes." },
+        { "parentFr": "Et la poule, avec quoi elle danse ?", "expectedChild": "Il bat des bras.", "recastFr": "Avec ses ailes ! Elle bat des ailes, vite, vite !" }
+      ],
+      "competencies": [
+        { "tagKind": "observe", "competencyId": "TK-PS-ART-ECO-01" },
+        { "tagKind": "review", "competencyId": "TK-PS-VIV-ANI-01" }
+      ]
+    },
+    {
+      "index": 4,
+      "kind": "story",
+      "title": "Histoire : Lili se promène avec ses cinq sens",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause boisson et repos, posez les trois cartes de Lili. Racontez lentement (histoire originale Teka), en montrant les cartes.",
+        "« Lili va au marché : elle voit des oranges, elle sent les citrons. Après, dans la cuisine, elle touche la pâte : c'est doux. Elle goûte la soupe : miam ! Le soir, au lit, elle entend la pluie : plic, ploc. Bonne nuit, Lili ! »",
+        "Racontez une deuxième fois : l'enfant montre Lili sur chaque carte et dit avec vous « elle voit, elle sent, elle touche, elle goûte, elle entend ».",
+        "Rituel de fin (1 min) : « C'est fini. Bravo ! » Au revoir Nounours, au revoir Lili."
+      ],
+      "expectedChildAction": "L'enfant montre Lili sur chaque carte, la nomme, et mime ce qu'elle voit, sent, touche, goûte et entend.",
+      "dialogue": [
+        { "parentFr": "Où est Lili ? Qu'est-ce qu'elle fait ?", "expectedChild": "Il montre la carte du marché.", "recastFr": "Lili est au marché. Elle sent les citrons !" },
+        { "parentFr": "Au lit, elle entend quoi ?", "expectedChild": "« Plic, ploc ! »", "recastFr": "La pluie ! Elle entend avec ses oreilles." }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-PS-LNG-CMP-01" },
+        { "tagKind": "focus", "competencyId": "TK-PS-VIV-COR-02" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: toucher / sentir / goûter / entendre / voir = touch / smell / taste / hear / see, ça sent quoi ? = what does it smell like?, lentement / vite = slowly / fast, les ailes / les pattes = wings / legs. Check allergies before tasting; your child may always say no to tasting. No blindfold: eyes are simply closed or the hand goes into the bag."
+  },
+  "practice": "Pendant la semaine, au marché ou en cuisinant, faites sentir un fruit ou une herbe ; au rangement, faites deviner un objet caché dans un sac en le touchant.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-PS-TSP-TRP-03",
+      "minutes": 1,
+      "how": "Dans « Ça sent quoi ? » : « Maintenant on sent ; après, on goûte » ; l'enfant attend « après » avant de goûter (13 novembre)."
+    },
+    {
+      "competencyId": "TK-PS-VIV-ANI-01",
+      "minutes": 1,
+      "how": "Dans « La danse des animaux » : l'enfant imite les ailes de la poule et les pattes de la tortue en les nommant avec l'adulte (13 novembre)."
+    },
+    {
+      "competencyId": "TK-PS-LNG-CMP-01",
+      "minutes": 2,
+      "how": "Dans l'histoire : l'enfant montre et nomme Lili sur les trois cartes du 10 novembre et dit où elle est."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-PS-ART-ECO-01",
+      "watchFor": "Dans « La danse des animaux » : change-t-il de mouvement quand la musique change (lent, vite) ? S'arrête-t-il quand elle s'arrête ? Notez à part s'il a compris « lentement » et « vite » en français.",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-PS-VIV-COR-02",
+      "watchFor": "Dans « Le sac magique » : reconnaît-il un objet familier seulement en le touchant ? Montre-t-il avec quoi on sent ou on voit ? Nommer les organes des sens n'est pas attendu.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Deux objets très différents dans le sac (la cuillère, l'orange) ; une seule odeur ; danse lente seulement.",
+    "harder": "Quatre objets dont deux qui se ressemblent (l'orange et la banane) ; l'enfant fait deviner un objet à Nounours ; il choisit lui-même l'animal et la vitesse."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : un sac en tissu, des objets de cuisine, deux gobelets, un peu de fruit et les cartes dessinées suffisent.",
+  "safety": [
+    "Allergies vérifiées avant ; mains lavées ; l'adulte coupe ; morceaux fins et mous ; pas de raisin entier, noix ni bonbons (SR-FOOD).",
+    "Objets du sac plus gros que le poing (SR-SMALL) ; sac jamais sur la tête ; pas de bandeau sur les yeux.",
+    "On sent de loin, rien de piquant ni de produit ménager (SR-CHEM).",
+    "Danse sur un sol dégagé (SR-MOVE).",
+    "L'enfant peut toujours refuser de goûter ; le français d'abord, l'anglais accueilli (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, yeux frottés, refus répétés, agitation, pleurs. Gardez deux objets dans le sac et une odeur, puis le rituel de fin. On laisse tomber d'abord la dégustation, puis la danse rapide ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant ; l'adulte chante au lieu d'utiliser un enregistrement.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Nommer de façon systématique les organes des sens est un objectif de moyenne section. Teka n'héberge aucun enregistrement musical sous droits ; le chant de l'adulte suffit."
+}

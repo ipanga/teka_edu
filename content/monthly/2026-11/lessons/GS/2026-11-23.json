@@ -1,0 +1,257 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-GS-2026-11-23",
+  "academicYear": "2026-2027",
+  "level": "GS",
+  "date": "2026-11-23",
+  "contentOrigin": "canonical",
+  "title": "La soupe de sons et le restaurant-théâtre",
+  "goals": [
+    {
+      "fr": "Inventer avec sa voix les bruits de la cuisine (l'eau qui bout, la cuillère qui tourne, la pâte qu'on tape) et les enchaîner en petite musique.",
+      "enParentNote": "New theme from today: the kitchen, food and recipes."
+    },
+    {
+      "fr": "Écouter une œuvre musicale du patrimoine et repérer ce qui change : lent ou rapide, fort ou doux, ce qui revient.",
+      "enParentNote": "Audio optional (phone face down); a song sung in a round is a full alternative."
+    },
+    {
+      "fr": "Explorer une petite scène au sol : entrer, aller devant, au fond, se baisser, sortir, en jouant le chef et un client."
+    }
+  ],
+  "childSentence": "Blob, blob, l'eau bout ; tchic, tchic, la cuillère tourne ! Sur la scène, je suis le chef : j'entre par le côté et je viens tout devant.",
+  "competencyLinks": {
+    "focus": ["TK-GS-ART-ECO-02", "TK-GS-ART-SPE-01", "TK-GS-ART-VOX-01"],
+    "review": ["TK-GS-PHY-COO-01", "TK-GSB-LNG-VOC-02", "TK-GSB-LNG-VOC-01"],
+    "observe": ["TK-GS-ART-PRA-02", "TK-GS-EVR-CRP-01"],
+    "readinessChecks": [
+      {
+        "competencyId": "TK-GSB-LNG-VOC-02",
+        "ifNotYetSeen": "Si l'enfant ne range pas encore les aliments en deux familles (fruits, légumes), demain le jeu des catégories garde ces deux familles avec de vrais aliments ; les mots génériques et les familles de mots sont reportés et ne sont pas notés comme réussis."
+      },
+      {
+        "competencyId": "TK-GSB-LNG-VOC-01",
+        "ifNotYetSeen": "Si l'enfant ne retrouve pas encore des mots déjà connus de la cuisine (cuillère, assiette, bol), jeudi le nouveau corpus de la cuisine part de six mots montrés en vrai ; le corpus complet n'est pas noté comme réussi ce jour-là."
+      }
+    ]
+  },
+  "entryCheck": "Vendredi, l'enfant a écouté deux musiques et dit ce qu'il ressentait. S'il n'écoutait pas encore jusqu'au bout, l'écoute d'aujourd'hui dure 30 secondes, chantée par l'adulte, et repérer les éléments musicaux n'est pas noté comme réussi.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-GS-ART-ECO-02",
+      "indicators": [
+        "Dit si la musique est lente ou rapide, forte ou douce, et quand elle change.",
+        "Repère un moment qui revient (le même air, le canon qui recommence).",
+        "Bouge ou lève la main quand il entend l'élément demandé."
+      ]
+    },
+    {
+      "competencyId": "TK-GS-ART-SPE-01",
+      "indicators": [
+        "Entre par un côté, vient devant, va au fond et sort par l'autre côté.",
+        "Se place face au public pour parler.",
+        "Utilise un accessoire et un niveau (accroupi, debout) dans sa scène."
+      ]
+    },
+    {
+      "competencyId": "TK-GS-ART-VOX-01",
+      "indicators": [
+        "Invente au moins trois bruits de cuisine avec sa voix.",
+        "Varie la voix (fort, doux, long, court, aigu, grave) selon le bruit.",
+        "Enchaîne ses bruits en une petite musique et la rejoue."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Des aliments et ustensiles de la cuisine : bananes, tomate, carotte, manioc, mangue, cuillère, bol, assiette",
+      "qty": "8 environ",
+      "safety": "Rien à manger aujourd'hui ; pas de couteau (SR-TOOLS)."
+    },
+    {
+      "item": "Une œuvre du patrimoine (« Le Carnaval des animaux » : le Lion) ou le chant « Frère Jacques » en canon",
+      "qty": "1 extrait",
+      "safety": "Volume modéré ; téléphone retourné, sans vidéo (SR-SOUND, SR-SCREEN)."
+    },
+    {
+      "item": "Une scène au sol en ruban adhésif, un tablier ou un torchon (costume du chef), une casserole vide",
+      "qty": "1 + 1 + 1",
+      "safety": "Scène au sol ; casserole froide et vide (SR-TOOLS)."
+    },
+    {
+      "item": "Deux coussins pour le jeu de la musique qui s'arrête",
+      "qty": "2",
+      "safety": "Sur un sol dégagé (SR-MOVE)."
+    },
+    {
+      "item": "Les marionnettes (le loup, Pilou, Mina, Zaza) et les cartes-visages",
+      "qty": "4 + 5",
+      "safety": "Sans petite décoration collée."
+    }
+  ],
+  "preparation": {
+    "minutes": 8,
+    "steps": [
+      "Lisez le guide une fois. Si vous utilisez un extrait audio, choisissez-le à l'avance (1 à 2 minutes).",
+      "Déroulé : rituel 3 min → « La soupe de sons » 10 min → pause mouvement 3 min → « Écouter et jouer » 9 min → eau 3 min → « Le restaurant-théâtre » 9 min → rituel de fin 4 min.",
+      "Posez les aliments et ustensiles sur la table. Collez la scène au sol ; installez les marionnettes comme public.",
+      "Rangez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : la date et le nouveau thème", "kind": "ritual", "minutes": 3, "adultGuided": true },
+    { "name": "Pause mouvement : on remue la grande marmite", "kind": "movement", "minutes": 3, "adultGuided": false },
+    { "name": "Eau et pause", "kind": "transition", "minutes": 3, "adultGuided": false },
+    { "name": "Rituel de fin : le chef salue", "kind": "ritual", "minutes": 4, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "block",
+      "title": "La soupe de sons",
+      "minutes": 10,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (3 min) : l'enfant dit la date. « Nouveau thème : la cuisine, les aliments et les recettes ! »",
+        "Repère de départ : « Montre-moi ce que tu connais. » L'enfant nomme les objets (cuillère, bol, assiette) et range les aliments en deux familles : les fruits et les légumes. (Pas encore vu : voir le repère.)",
+        "« Dans la cuisine, tout fait du bruit ! » Inventez ensemble avec la voix : l'eau qui bout (« blob, blob »), la cuillère qui tourne (« tchic, tchic »), la pâte qu'on tape (« pof ! »), l'huile qui chante (« tsss »).",
+        "L'enfant invente ses propres bruits pour un aliment : « Et la mangue qui tombe de l'arbre ? » « Et la banane qu'on épluche ? » Varie fort / doux, long / court, aigu / grave.",
+        "La soupe de sons : il choisit trois bruits et les enchaîne ; vous le suivez comme un orchestre ; puis il dirige.",
+        "Ensuite, pause mouvement (3 min) : on remue la grande marmite imaginaire avec tout le corps, lentement puis vite, puis on goûte : « Mmm ! »"
+      ],
+      "expectedChildAction": "L'enfant nomme des ustensiles et range des aliments en fruits et légumes, invente des bruits de cuisine avec sa voix en la variant, puis enchaîne trois bruits en petite musique qu'il dirige.",
+      "dialogue": [
+        {
+          "parentFr": "Quel bruit fait l'eau quand elle bout ?",
+          "expectedChild": "« Bloup, bloup ! »",
+          "recastFr": "Bloup, bloup : on dirait de grosses bulles ! Tu peux le faire plus doux ? Et plus fort ?"
+        },
+        {
+          "parentFr": "La tomate, c'est un fruit ou un légume ?",
+          "expectedChild": "« Un fruit ! » ou « Je sais pas. »",
+          "recastFr": "À la cuisine, on la range avec les légumes, pour la sauce. La mangue et la banane, ce sont des fruits."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-GSB-LNG-VOC-01" },
+        { "tagKind": "review", "competencyId": "TK-GSB-LNG-VOC-02" },
+        { "tagKind": "focus", "competencyId": "TK-GS-ART-VOX-01" }
+      ]
+    },
+    {
+      "index": 2,
+      "kind": "block",
+      "title": "Écouter et jouer",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "« Écoute bien : on cherche ce qui change et ce qui revient. » Faites écouter l'extrait (le Lion : la marche, puis les rugissements) ou chantez « Frère Jacques » en canon : l'enfant commence, vous démarrez plus tard.",
+        "Pendant l'écoute : l'enfant lève la main quand c'est fort, se fait petit quand c'est doux. « Et là, c'est lent ou rapide ? »",
+        "Après : « Qu'est-ce qui revient plusieurs fois ? » (le rugissement, « Frère Jacques » qui recommence) « À quel animal ça fait penser ? Pourquoi ? »",
+        "Jeu de la musique qui s'arrête : deux coussins, vous et l'enfant dansez autour pendant que vous chantez ; quand ça s'arrête, il faut s'asseoir. « Comment faire pour gagner ? » (rester près d'un coussin, écouter quand ça ralentit)",
+        "Ensuite, eau et pause (3 min)."
+      ],
+      "expectedChildAction": "L'enfant écoute l'œuvre, réagit aux changements (fort, doux, lent, rapide), dit ce qui revient et à quoi ça fait penser, puis trouve une stratégie pour gagner au jeu de la musique qui s'arrête.",
+      "dialogue": [
+        {
+          "parentFr": "Qu'est-ce qui revient plusieurs fois dans la musique ?",
+          "expectedChild": "« Le grand bruit ! »",
+          "recastFr": "Le grand bruit grave, comme un rugissement : il revient plusieurs fois. C'est le lion !"
+        },
+        {
+          "parentFr": "Comment faire pour gagner quand la musique s'arrête ?",
+          "expectedChild": "« Courir vite ! »",
+          "recastFr": "Ou rester tout près d'un coussin et bien écouter : quand la musique ralentit, elle va peut-être s'arrêter."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-GS-ART-ECO-02" },
+        { "tagKind": "review", "competencyId": "TK-GS-PHY-COO-01" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "block",
+      "title": "Le restaurant-théâtre",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Montrez la scène : « Ici, c'est le devant, près du public ; là, le fond ; on entre par ce côté et on sort par l'autre. » L'enfant explore : il va devant, au fond, s'accroupit, se relève.",
+        "Il met le tablier : il est le chef du restaurant. Il entre par le côté, vient devant et annonce : « Bienvenue ! Aujourd'hui, c'est soupe de légumes ! »",
+        "Le client arrive : le loup, très pressé, qui tape sur la table. « Comment se sent le loup ? Comment tu le vois ? » (impatient, fâché) « Et le chef, quand le loup dit que c'est délicieux ? » (fier)",
+        "Échangez : l'enfant joue le loup avec sa voix et son corps ; vous êtes le chef. Puis il invente un autre client (Zaza timide, Pilou gourmand).",
+        "Juste après, rituel de fin (4 min) : les acteurs reviennent tout devant et saluent ; le public de marionnettes applaudit."
+      ],
+      "expectedChildAction": "L'enfant explore les zones de la scène, joue le chef puis le loup client avec voix et attitude, nomme les émotions des personnages et comment il les voit, puis invente un autre client.",
+      "dialogue": [
+        {
+          "parentFr": "Le loup tape sur la table. Comment il se sent ?",
+          "expectedChild": "« Il a faim, il est pas content. »",
+          "recastFr": "Il est impatient et un peu fâché : il tape sur la table et il fronce les sourcils. Il a très faim !"
+        },
+        {
+          "parentFr": "Où tu te mets pour parler au public ?",
+          "expectedChild": "Il va au fond.",
+          "recastFr": "Viens tout devant, face au public : comme ça, tout le monde te voit et t'entend."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-GS-ART-SPE-01" },
+        { "tagKind": "observe", "competencyId": "TK-GS-ART-PRA-02" },
+        { "tagKind": "observe", "competencyId": "TK-GS-EVR-CRP-01" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: la cuisine = kitchen/cooking, les aliments = food, une recette = recipe, le chef = cook. Musical words: lent / rapide = slow / fast, fort / doux = loud / soft, ça revient = it comes back. La scène : le devant / le fond = front / back of the stage. Emotions are the characters', not your child's."
+  },
+  "practice": "Pendant la semaine, faites la soupe de sons en préparant le repas (sans approcher du feu). Réécoutez la musique et demandez « Qu'est-ce qui revient ? ». Rejouez au restaurant avec un nouveau client.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-GS-PHY-COO-01",
+      "minutes": 3,
+      "how": "Dans « Écouter et jouer » : au jeu de la musique qui s'arrête, l'enfant propose et teste une stratégie pour gagner le coussin."
+    },
+    {
+      "competencyId": "TK-GSB-LNG-VOC-02",
+      "minutes": 1,
+      "how": "Repère de départ de « La soupe de sons » : l'enfant range les aliments en deux familles, les fruits et les légumes."
+    },
+    {
+      "competencyId": "TK-GSB-LNG-VOC-01",
+      "minutes": 1,
+      "how": "Même repère : l'enfant nomme les ustensiles déjà connus (cuillère, bol, assiette)."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-GS-ART-PRA-02",
+      "watchFor": "L'enfant tient-il le rôle du chef puis du loup avec une voix, des gestes et une attitude différents ? Invente-t-il un autre personnage ? Comparez avec le 26 octobre.",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-GS-EVR-CRP-01",
+      "watchFor": "L'enfant nomme-t-il l'émotion du loup et du chef et dit-il comment il la voit (visage, gestes) ? Rien de personnel n'est noté.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Deux bruits de cuisine ; écoute de 30 secondes avec une seule question (fort ou doux ?) ; sur scène, entrer, venir devant, sortir.",
+    "harder": "Une soupe de cinq bruits avec un moment fort et un moment doux ; repérer deux éléments qui reviennent ; une scène à trois personnages avec un début, un problème et une fin."
+  },
+  "printerFreeVariant": "Aucune impression : aliments et ustensiles de la cuisine, scène en ruban adhésif, musique chantée en canon si pas d'appareil.",
+  "safety": [
+    "Aujourd'hui, on ne cuisine pas : casserole froide et vide, pas de couteau ni de feu (SR-TOOLS).",
+    "Écoute à volume modéré ; téléphone retourné et hors de portée, pas de vidéo (SR-SOUND, SR-SCREEN).",
+    "Scène et jeu des coussins sur un sol dégagé ; on ne monte sur rien (SR-MOVE, SR-HEIGHT).",
+    "Les émotions sont celles des personnages ; rien n'est demandé sur l'enfant (SR-EVAR)."
+  ],
+  "fatigueAndStop": "Signes : voix qui crie, agitation, bâillements. Gardez trois bruits et une écoute courte, puis une seule scène du chef. On laisse tomber d'abord le jeu des coussins, puis le client inventé. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire. Optionnel : l'adulte fait écouter un extrait audio de 1 à 2 minutes, téléphone retourné, sans image ; le canon chanté suffit.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant (ou retourné pour l'audio seulement).",
+  "limitations": "La scène au sol n'est pas une vraie salle de spectacle, et l'écoute à la maison ne remplace pas un concert. Les rôles se jouent à deux avec des marionnettes comme public (SR-IND)."
+}

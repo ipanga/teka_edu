@@ -1,0 +1,248 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-GS-2026-11-10",
+  "academicYear": "2026-2027",
+  "level": "GS",
+  "date": "2026-11-10",
+  "contentOrigin": "canonical",
+  "title": "Une carte d'amitié pour Mina",
+  "goals": [
+    {
+      "fr": "Reconnaître dans une histoire deux sentiments différents : l'amitié entre Pilou et Mina, et l'amour de maman souris pour son bébé.",
+      "enParentNote": "Fiction only. Your child is never asked who they love or who their friends are."
+    },
+    {
+      "fr": "Écrire sur une carte en respectant la page : commencer en haut à gauche, aller de gauche à droite, une ligne après l'autre.",
+      "enParentNote": "Capital letters are fine. The adult writes a model; the child copies."
+    },
+    {
+      "fr": "Nommer les lettres de MINA, PILOU et AMIE, et retrouver ces lettres dans l'alphabet chanté."
+    }
+  ],
+  "childSentence": "Pilou et Mina sont amis : ils jouent ensemble et ils s'aident. J'écris POUR MINA en haut, à gauche, et je vais vers la droite.",
+  "competencyLinks": {
+    "focus": ["TK-GS-TSP-EXS-05", "TK-GS-EVR-REL-01", "TK-GS-LNG-LNM-01"],
+    "review": ["TK-GS-MTH-QTY-05", "TK-GSB-LNG-SUP-01", "TK-GSB-LNG-SUP-02"],
+    "observe": ["TK-GS-MTH-QTY-02"],
+    "readinessChecks": [
+      {
+        "competencyId": "TK-GSB-LNG-SUP-01",
+        "ifNotYetSeen": "Si l'enfant ne dit pas encore à quoi servent la liste de courses, le calendrier ou l'étiquette, demain le jeu des écrits gardera seulement ces trois écrits, montrés en vrai dans la maison ; différencier les types d'écrits n'est pas noté comme réussi."
+      },
+      {
+        "competencyId": "TK-GSB-LNG-SUP-02",
+        "ifNotYetSeen": "Si l'enfant ne dit pas encore à qui est la carte ni ce qu'elle dit, demain l'adulte écrira le message sous sa dictée en répétant « C'est pour qui ? Qu'est-ce qu'on lui dit ? » ; associer un écrit à un projet n'est pas noté comme réussi."
+      }
+    ]
+  },
+  "entryCheck": "Hier, l'enfant a tourné sa feuille et écrit son prénom en haut à gauche. S'il n'y arrivait pas encore, la carte d'aujourd'hui porte un point vert de départ en haut à gauche et une flèche vers la droite, et l'usage de la page n'est pas noté comme réussi.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-GS-TSP-EXS-05",
+      "indicators": [
+        "Commence à écrire en haut à gauche de la carte sans qu'on le lui montre.",
+        "Écrit les lettres de gauche à droite et passe à la ligne en dessous pour le deuxième mot.",
+        "Dessine sa rangée de cœurs de gauche à droite, sur une ligne."
+      ]
+    },
+    {
+      "competencyId": "TK-GS-EVR-REL-01",
+      "indicators": [
+        "Dit que Pilou et Mina sont amis et donne un signe d'amitié (ils jouent ensemble, ils s'aident).",
+        "Dit que maman souris aime son bébé et que c'est un autre sentiment que l'amitié.",
+        "Trouve un signe d'amitié dans une nouvelle petite scène des marionnettes."
+      ]
+    },
+    {
+      "competencyId": "TK-GS-LNG-LNM-01",
+      "indicators": [
+        "Nomme les lettres de MINA et de PILOU.",
+        "Retrouve une lettre nommée par l'adulte dans l'alphabet écrit.",
+        "Chante l'alphabet en montrant les lettres, avec aide après le milieu."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Pilou le hérisson, Mina la souris et un petit doudou (le bébé souris)",
+      "qty": "3",
+      "safety": "Sans petite décoration collée."
+    },
+    {
+      "item": "Quatre écrits de la maison : liste de courses, calendrier, étiquette d'un pot, carte reçue (sans adresse)",
+      "qty": "4",
+      "safety": "Aucune adresse ni nom de la famille visible (SR-PRIV)."
+    },
+    {
+      "item": "L'alphabet écrit en capitales par l'adulte sur une bande de papier",
+      "qty": "1",
+      "safety": "Rien à signaler."
+    },
+    {
+      "item": "Une carte (feuille pliée en deux), un crayon et des feutres",
+      "qty": "1 + 1 + 3",
+      "safety": "Feutres lavables (SR-ART)."
+    }
+  ],
+  "preparation": {
+    "minutes": 8,
+    "steps": [
+      "Lisez le guide et la petite histoire une fois.",
+      "Déroulé : rituel 3 min → « Des amis, une maman » 10 min → pause mouvement 3 min → « Les écrits et les lettres » 9 min → eau 3 min → « La carte pour Mina » 9 min → rituel de fin 4 min.",
+      "Écrivez l'alphabet en capitales sur une bande. Sur un papier à part, écrivez le modèle « POUR MINA » puis « DE PILOU » en dessous.",
+      "Rassemblez les quatre écrits en cachant toute adresse. Rangez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : la date et une comptine de la boîte", "kind": "ritual", "minutes": 3, "adultGuided": true },
+    { "name": "Pause mouvement : les amis miroirs", "kind": "movement", "minutes": 3, "adultGuided": false },
+    { "name": "Eau et pause", "kind": "transition", "minutes": 3, "adultGuided": false },
+    { "name": "Rituel de fin : Pilou donne la carte", "kind": "ritual", "minutes": 4, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "block",
+      "title": "Des amis, une maman",
+      "minutes": 10,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (3 min) : l'enfant dit la date avec le calendrier et tire une comptine de la boîte.",
+        "Racontez avec les marionnettes : « Pilou et Mina jouent ensemble tous les jours. Quand Pilou est tombé du vélo, Mina l'a aidé à se relever. Quand Mina avait peur du noir, Pilou lui a prêté sa lampe. Pilou et Mina sont amis. »",
+        "« Le soir, Mina rentre chez elle. Maman souris berce le bébé souris et lui fait un câlin : elle l'aime très fort. »",
+        "Demandez : « Pilou et Mina, qu'est-ce qu'ils ressentent l'un pour l'autre ? » (de l'amitié) « Et maman souris pour son bébé ? » (de l'amour) « C'est pareil ou c'est différent ? » Laissez l'enfant chercher : on peut aimer de plusieurs façons.",
+        "Nouvelle petite scène : Mina partage son goûter avec Pilou. « C'est un signe de quoi ? »",
+        "Ensuite, pause mouvement (3 min) : les amis miroirs ; l'enfant fait un geste, vous l'imitez comme un ami, puis l'inverse."
+      ],
+      "expectedChildAction": "L'enfant dit que Pilou et Mina sont amis et donne des signes d'amitié, dit que maman souris aime son bébé, et remarque que ce sont deux sentiments différents.",
+      "dialogue": [
+        {
+          "parentFr": "Pilou et Mina jouent ensemble et s'aident. Qu'est-ce qu'ils ressentent ?",
+          "expectedChild": "« Ils sont copains ! »",
+          "recastFr": "Ils sont amis : c'est de l'amitié. Les amis jouent ensemble, s'aident et partagent."
+        },
+        {
+          "parentFr": "Et maman souris, qu'est-ce qu'elle ressent pour son bébé ?",
+          "expectedChild": "« Elle l'aime. »",
+          "recastFr": "Elle l'aime très fort : c'est de l'amour, l'amour d'une maman. C'est un autre sentiment que l'amitié."
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-GS-EVR-REL-01" }]
+    },
+    {
+      "index": 2,
+      "kind": "block",
+      "title": "Les écrits et les lettres",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Repère de départ : montrez les quatre écrits. « Ça, c'est quoi ? À quoi ça sert ? » (la liste pour ne pas oublier les courses, le calendrier pour savoir la date…) Puis la carte reçue : « C'est pour qui ? Qu'est-ce qu'elle dit ? » (Pas encore vu : voir le repère.)",
+        "« Pilou veut écrire une carte à Mina. D'abord, on regarde les lettres. » Chantez l'alphabet sur l'air d'« Ah ! vous dirai-je, maman » en montrant chaque lettre de la bande.",
+        "Montrez le modèle « POUR MINA » : l'enfant nomme chaque lettre. Puis PILOU. « Le I est dans MINA et dans PILOU ! »",
+        "Chasse aux lettres : « Montre-moi le M sur la bande… le L… le A. » Puis c'est lui qui demande, vous qui cherchez.",
+        "Ensuite, eau et pause (3 min)."
+      ],
+      "expectedChildAction": "L'enfant dit à quoi servent des écrits de la maison et à qui est une carte, chante l'alphabet en montrant les lettres, nomme les lettres de MINA et PILOU et les retrouve sur la bande.",
+      "dialogue": [
+        {
+          "parentFr": "Cette liste, elle sert à quoi ?",
+          "expectedChild": "« Pour acheter. »",
+          "recastFr": "C'est la liste de courses : elle sert à ne pas oublier ce qu'on doit acheter au marché."
+        },
+        {
+          "parentFr": "Quelle est cette lettre, dans MINA ?",
+          "expectedChild": "« M ! » (il dit « em »)",
+          "recastFr": "M, comme Mina. Et après le M ? Le I, puis le N, puis le A."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-GSB-LNG-SUP-01" },
+        { "tagKind": "review", "competencyId": "TK-GSB-LNG-SUP-02" },
+        { "tagKind": "focus", "competencyId": "TK-GS-LNG-LNM-01" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "block",
+      "title": "La carte pour Mina",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Ouvrez la carte. « Où on commence à écrire ? » Montrez le coin en haut à gauche. L'enfant copie « POUR MINA » de gauche à droite, puis va à la ligne et copie « DE PILOU ».",
+        "« Pilou veut dessiner six cœurs sous les mots, en ligne, de gauche à droite. » L'enfant dessine six cœurs en commençant à gauche.",
+        "Un de plus, un de moins : « Pilou en veut un de plus : combien maintenant ? » (sept) Il dessine le septième. « Si on en barre un ? » (six) Continuez une ou deux fois.",
+        "Juste après, rituel de fin (4 min) : Pilou donne la carte à Mina ; l'enfant lit avec vous « POUR MINA, DE PILOU » en montrant les mots, puis la range dans la boîte des écrits."
+      ],
+      "expectedChildAction": "L'enfant commence en haut à gauche, copie deux mots de gauche à droite sur deux lignes, dessine une rangée de six cœurs de gauche à droite, et dit le nombre d'après ou d'avant quand on en ajoute ou enlève un.",
+      "dialogue": [
+        {
+          "parentFr": "Où est-ce qu'on commence à écrire sur la carte ?",
+          "expectedChild": "Il montre le milieu.",
+          "recastFr": "On commence ici, en haut à gauche, et on va vers la droite, comme dans les livres."
+        },
+        {
+          "parentFr": "Six cœurs. Pilou en veut un de plus : combien ?",
+          "expectedChild": "« Sept ! »",
+          "recastFr": "Six et encore un : sept. Le nombre d'après six, c'est sept."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-GS-TSP-EXS-05" },
+        { "tagKind": "review", "competencyId": "TK-GS-MTH-QTY-05" },
+        { "tagKind": "observe", "competencyId": "TK-GS-MTH-QTY-02" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: l'amitié = friendship, l'amour = love, les amis = friends. Letter names in French: A (ah), I (ee), L (el), M (em), N (en), O (oh), P (pay), U (a rounded « ü »). En haut à gauche = top left; de gauche à droite = left to right. EVAR: keep to the puppets; never ask your child who they love."
+  },
+  "practice": "Pendant la semaine, écrivez ensemble une liste de courses en commençant en haut à gauche. Chantez l'alphabet en montrant la bande. Quand un personnage d'album aide un ami, dites : « C'est un signe d'amitié. »",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-GS-MTH-QTY-05",
+      "minutes": 2,
+      "how": "Dans « La carte pour Mina » : l'enfant dessine exactement six cœurs, le nombre demandé, en ligne."
+    },
+    {
+      "competencyId": "TK-GSB-LNG-SUP-01",
+      "minutes": 1,
+      "how": "Repère de départ des « Écrits et les lettres » : l'enfant dit à quoi servent la liste, le calendrier et l'étiquette."
+    },
+    {
+      "competencyId": "TK-GSB-LNG-SUP-02",
+      "minutes": 1,
+      "how": "Même repère : devant la carte reçue, l'enfant dit à qui elle est et ce qu'elle dit, puis on prépare celle de Pilou pour Mina."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-GS-MTH-QTY-02",
+      "watchFor": "Quand on ajoute ou enlève un cœur, l'enfant dit-il le nombre d'après ou d'avant sans tout recompter ? Notez s'il recompte depuis un.",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-GS-TSP-EXS-05",
+      "watchFor": "L'enfant commence-t-il en haut à gauche, écrit-il de gauche à droite et passe-t-il à la ligne pour le deuxième mot ? Notez si le point vert a été nécessaire.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Copier seulement « MINA » ; quatre cœurs ; nommer trois lettres ; une seule scène d'amitié.",
+    "harder": "Copier « POUR MINA, TON AMI PILOU » sur trois lignes ; dix cœurs ; l'enfant invente une scène d'amitié avec les marionnettes et dit quel signe d'amitié il montre."
+  },
+  "printerFreeVariant": "Aucune impression : l'alphabet et le modèle sont écrits à la main, la carte est une feuille pliée, les écrits viennent de la maison.",
+  "safety": [
+    "On parle seulement des marionnettes ; on ne demande pas à l'enfant qui il aime ni qui sont ses amis (SR-EVAR).",
+    "Si l'enfant raconte de lui-même quelque chose qui vous inquiète, écoutez calmement et demandez conseil à un professionnel si besoin (SR-EVAR).",
+    "Les écrits de la maison ne montrent ni adresse ni nom de famille ; la carte reste à la maison (SR-PRIV).",
+    "Le français d'abord ; l'enfant peut répondre en anglais ou en mélangeant, et l'adulte redit en français sans corriger (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : lettres griffonnées, bâillements, agacement. Gardez l'histoire, chantez l'alphabet, faites copier seulement MINA, et terminez par la remise de la carte. On laisse tomber d'abord la chasse aux lettres, puis « un de moins ». Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Les sentiments sont abordés seulement à travers les personnages, sans rien demander de personnel ; Teka ne remplace pas un professionnel. Copier en capitales n'est pas encore écrire seul (SR-EVAR, SR-IND)."
+}

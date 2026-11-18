@@ -1,0 +1,260 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-GS-2026-11-12",
+  "academicYear": "2026-2027",
+  "level": "GS",
+  "date": "2026-11-12",
+  "contentOrigin": "canonical",
+  "title": "Fâché, joyeux, surpris : les visages, la musique et les trésors de Mina",
+  "goals": [
+    {
+      "fr": "Reconnaître et nommer les émotions des personnages sur leur visage et leur corps, et dire ce qui les provoque.",
+      "enParentNote": "Feelings stay with the characters. Your child is not asked about their own feelings; if they mention one spontaneously, just listen. Nothing is recorded."
+    },
+    {
+      "fr": "Trouver une stratégie pour gagner un jeu de trésors, et courir doucement un peu plus longtemps, en marchant quand il en a besoin."
+    },
+    {
+      "fr": "Dessiner ce qu'on entend : un son long devient une longue ligne, un son rapide de petits points."
+    }
+  ],
+  "childSentence": "Le loup est fâché : il fronce les sourcils. Mina est surprise : sa bouche fait un rond ! Et moi, pour gagner, je prends un trésor quand le loup a le dos tourné.",
+  "competencyLinks": {
+    "focus": ["TK-GS-PHY-COO-01", "TK-GS-PHY-DEP-02", "TK-GS-EVR-CRP-01"],
+    "review": ["TK-GS-LNG-PRN-01", "TK-GSB-MTH-GRD-01", "TK-GSB-MTH-GRD-03"],
+    "observe": ["TK-GS-ART-ECO-01"],
+    "readinessChecks": [
+      {
+        "competencyId": "TK-GSB-MTH-GRD-01",
+        "ifNotYetSeen": "Si l'enfant ne compare pas encore deux rubans en les posant côte à côte, au même départ, demain la comparaison avec une ficelle intermédiaire est reportée : on compare encore directement, et la comparaison indirecte n'est pas notée comme réussie."
+      },
+      {
+        "competencyId": "TK-GSB-MTH-GRD-03",
+        "ifNotYetSeen": "Si l'enfant ne range pas encore trois rubans du plus court au plus long, demain on compare seulement deux objets à la fois ; ranger plusieurs longueurs et comparer indirectement ne sont pas notés comme réussis ce jour-là."
+      }
+    ]
+  },
+  "entryCheck": "Hier, l'enfant a joué en équipe et changé de rôle aux quilles. S'il n'y arrivait pas encore, le jeu des trésors se joue aujourd'hui à deux contre le loup-doudou, sans rôle de loup pour l'enfant, et la stratégie n'est pas notée comme réussie.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-GS-PHY-COO-01",
+      "indicators": [
+        "Propose une façon de gagner (« je prends un trésor quand le loup ne regarde pas »).",
+        "Change de stratégie après une manche perdue.",
+        "Explique après le jeu ce qui l'a fait gagner."
+      ]
+    },
+    {
+      "competencyId": "TK-GS-PHY-DEP-02",
+      "indicators": [
+        "Trottine doucement autour du parcours pendant deux comptines, en marchant un peu si besoin, puis repart.",
+        "Règle son allure (« doucement, comme la tortue ») pour durer.",
+        "Court un peu plus longtemps qu'en septembre en pouvant encore parler, sans essoufflement fort."
+      ]
+    },
+    {
+      "competencyId": "TK-GS-EVR-CRP-01",
+      "indicators": [
+        "Nomme l'émotion d'un personnage d'après son visage ou son corps (fâché, joyeux, surpris, triste, a peur).",
+        "Dit ce qui a pu la provoquer dans l'histoire.",
+        "Montre une émotion par le visage et le corps quand on la lui demande pour un personnage."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Cinq cartes-visages dessinées par l'adulte : fâché, joyeux, surpris, triste, a peur",
+      "qty": "5",
+      "safety": "Rien à signaler."
+    },
+    {
+      "item": "Pilou, Mina et un doudou-loup (marionnettes)",
+      "qty": "3",
+      "safety": "Sans petite décoration collée."
+    },
+    {
+      "item": "Trois rubans ou bandes de papier de longueurs différentes, du papier et des feutres",
+      "qty": "3 + 2 feuilles",
+      "safety": "Feutres lavables (SR-ART)."
+    },
+    {
+      "item": "Une casserole et une cuillère en bois, ou votre voix (la musique)",
+      "qty": "1 + 1",
+      "safety": "Volume modéré, rien près des oreilles (SR-SOUND)."
+    },
+    {
+      "item": "Huit chaussettes roulées (les trésors) et deux paniers",
+      "qty": "8 + 2",
+      "safety": "Objets mous (SR-MOVE)."
+    },
+    {
+      "item": "De l'eau à boire",
+      "qty": "1 verre",
+      "safety": "À portée après la course (SR-FAT)."
+    }
+  ],
+  "preparation": {
+    "minutes": 9,
+    "steps": [
+      "Lisez le guide une fois. Dessinez les cinq visages simplement (sourcils, yeux, bouche).",
+      "Déroulé : rituel 3 min → « Les visages des personnages » 10 min → pause mouvement 3 min → « Les rubans de musique » 9 min → eau 3 min → « Les trésors de Mina » 9 min → rituel de fin 4 min.",
+      "Préparez un parcours en rond dans une cour sûre ou une grande pièce dégagée ; posez les trésors d'un côté, les paniers de l'autre.",
+      "Rangez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : la date et la comptine du docteur", "kind": "ritual", "minutes": 3, "adultGuided": true },
+    { "name": "Pause mouvement : les statues des émotions", "kind": "movement", "minutes": 3, "adultGuided": false },
+    { "name": "Eau et pause", "kind": "transition", "minutes": 3, "adultGuided": false },
+    { "name": "Rituel de fin : calme, respiration et un mot du jour", "kind": "ritual", "minutes": 4, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "block",
+      "title": "Les visages des personnages",
+      "minutes": 10,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (3 min) : l'enfant dit la date avec le calendrier ; chantez la comptine du docteur.",
+        "Étalez les cartes-visages. Dites les mots bien distinctement : « fâché » (ch), « joyeux » (j), « surpris » (s). L'enfant les redit en montrant la carte ; reformulez sans insister.",
+        "Petites scènes : le loup ne trouve pas son chapeau (fâché) ; Mina reçoit la carte de Pilou (joyeuse, puis surprise) ; Pilou entend un gros bruit la nuit (il a peur). Après chaque scène : « Comment il se sent ? Comment tu le vois ? Pourquoi ? »",
+        "Inversez : l'enfant montre une émotion de personnage avec son visage et son corps ; vous devinez et dites comment vous l'avez vue.",
+        "Pour finir : « Pilou entend un gros bruit la nuit : il se sent comment ? Montre sa carte. » L'enfant choisit la carte de Pilou. S'il parle de lui-même de ses émotions, écoutez calmement, sans commenter ni noter ; on ne lui pose pas la question.",
+        "Ensuite, pause mouvement (3 min) : les statues des émotions ; l'enfant danse, et quand vous dites « fâché ! » ou « surpris ! », il s'arrête en statue."
+      ],
+      "expectedChildAction": "L'enfant nomme l'émotion des personnages d'après le visage et le corps, dit pourquoi ils la ressentent, montre une émotion de personnage, et choisit la carte qui montre ce que ressent Pilou.",
+      "dialogue": [
+        {
+          "parentFr": "Le loup ne trouve pas son chapeau. Comment il se sent ?",
+          "expectedChild": "« Pas content ! » ou « angry ».",
+          "recastFr": "Il est fâché : regarde ses sourcils froncés et ses bras croisés. Il est fâché parce qu'il ne trouve pas son chapeau."
+        },
+        {
+          "parentFr": "Comment tu as vu que Mina était surprise ?",
+          "expectedChild": "« Sa bouche est ronde. »",
+          "recastFr": "Sa bouche fait un rond et ses yeux sont grands ouverts : elle est surprise !"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-GS-EVR-CRP-01" },
+        { "tagKind": "review", "competencyId": "TK-GS-LNG-PRN-01" }
+      ]
+    },
+    {
+      "index": 2,
+      "kind": "block",
+      "title": "Les rubans de musique",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Repère de départ : donnez les trois rubans. « Lequel est le plus long ? Comment vérifier ? » L'enfant les pose côte à côte, au même départ, puis les range du plus court au plus long. (Pas encore vu : voir le repère.)",
+        "« Le ruban le plus long, c'est pour un son très long. » Chantez un « ouuuuu » long : l'enfant trace une longue ligne. Tapez vite sur la casserole : il fait de petits points.",
+        "Faites une petite musique : lente et douce (une berceuse fredonnée), puis rapide et forte (des tapes vives), puis qui monte. L'enfant dessine ce qu'il entend, sans modèle.",
+        "« Montre-moi la partie lente sur ton dessin. Et la partie rapide ? » Il explique ses traits.",
+        "Ensuite, eau et pause (3 min)."
+      ],
+      "expectedChildAction": "L'enfant compare et range trois rubans par longueur, puis dessine la musique entendue (lignes longues, points, vagues) et explique quelle partie du dessin correspond à quel son.",
+      "dialogue": [
+        {
+          "parentFr": "Lequel est le plus long ? Comment tu vérifies ?",
+          "expectedChild": "Il les met côte à côte : « Celui-là ! »",
+          "recastFr": "Tu les as posés au même départ : le rouge dépasse, c'est le plus long. Le bleu est le plus court."
+        },
+        {
+          "parentFr": "Montre-moi la partie rapide de la musique sur ton dessin.",
+          "expectedChild": "« Là, les petits points. »",
+          "recastFr": "Les petits points serrés, c'est quand je tapais vite. Et cette longue vague, c'est la berceuse lente."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-GSB-MTH-GRD-01" },
+        { "tagKind": "review", "competencyId": "TK-GSB-MTH-GRD-03" },
+        { "tagKind": "observe", "competencyId": "TK-GS-ART-ECO-01" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "block",
+      "title": "Les trésors de Mina",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Course de la tortue (3 min) : l'enfant trottine doucement autour du parcours pendant que vous chantez deux comptines ; il peut marcher un moment, puis repartir. « Doucement, comme la tortue : on doit pouvoir parler en courant. » Si la pièce est petite, on marche vite au lieu de courir.",
+        "Règle du jeu : le loup (vous, à genoux au milieu) garde les trésors de Mina. L'enfant doit en rapporter le plus possible dans son panier. Si le loup le touche, il repose le trésor.",
+        "Après une manche : « Comment faire pour gagner plus de trésors ? » Laissez-le proposer : attendre que le loup regarde ailleurs, passer de l'autre côté, prendre un seul trésor à la fois.",
+        "Deuxième manche avec sa stratégie, puis il compte ses trésors. « Ta stratégie a marché ? »",
+        "Juste après, rituel de fin (4 min) : assis, l'enfant boit de l'eau, respire lentement trois fois, puis dit à quelqu'un de la maison comment il a gagné des trésors."
+      ],
+      "expectedChildAction": "L'enfant trottine doucement pendant deux comptines, en marchant si besoin, joue aux trésors, propose et teste une stratégie, puis explique ce qui l'a fait gagner.",
+      "dialogue": [
+        {
+          "parentFr": "Comment faire pour gagner plus de trésors ?",
+          "expectedChild": "« Courir très vite ! »",
+          "recastFr": "Courir vite, oui… et aussi attendre que le loup regarde de l'autre côté. Tu veux essayer cette stratégie ?"
+        },
+        {
+          "parentFr": "Ta stratégie a marché ?",
+          "expectedChild": "« Oui, j'en ai cinq ! »",
+          "recastFr": "Cinq trésors ! Tu as attendu que le loup tourne la tête : c'était une bonne stratégie."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-GS-PHY-DEP-02" },
+        { "tagKind": "focus", "competencyId": "TK-GS-PHY-COO-01" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: fâché = cross/angry, joyeux = joyful, surpris = surprised, avoir peur = to be afraid. Une stratégie = a plan to win. Today's EVAR moment stays with the characters; your child is not asked to pick a card for themselves, and nothing is recorded. Keep the running slow: talking while running means the pace is right."
+  },
+  "practice": "Pendant la semaine, en lisant un album, demandez : « Comment il se sent ? Comment tu le vois ? » Faites une petite course lente de deux comptines, avec des pauses en marchant si besoin. Rejouez aux trésors en cherchant une nouvelle stratégie.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-GS-LNG-PRN-01",
+      "minutes": 2,
+      "how": "Dans « Les visages des personnages » : l'enfant redit fâché, joyeux, surpris en montrant les cartes ; l'adulte reformule ch, j et s sans insister."
+    },
+    {
+      "competencyId": "TK-GSB-MTH-GRD-01",
+      "minutes": 1,
+      "how": "Repère de départ des « Rubans de musique » : l'enfant pose deux rubans côte à côte, au même départ, et dit lequel est le plus long."
+    },
+    {
+      "competencyId": "TK-GSB-MTH-GRD-03",
+      "minutes": 1,
+      "how": "Même repère : l'enfant range les trois rubans du plus court au plus long et le dit."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-GS-ART-ECO-01",
+      "watchFor": "Le dessin de l'enfant change-t-il avec la musique (lignes longues, points, vagues, traits forts) ? Explique-t-il quelle partie correspond à quel son ?",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-GS-PHY-COO-01",
+      "watchFor": "L'enfant propose-t-il une stratégie, la teste-t-il et en change-t-il après une manche ? Jeu avec l'adulte, pas en groupe : étape préparatoire.",
+      "evidenceScope": "home_preparatory"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Trois visages (joyeux, triste, fâché) ; deux rubans ; course de la tortue pendant une comptine ; le loup garde les yeux fermés pendant cinq secondes.",
+    "harder": "Ajouter « inquiet » et « fier » ; ranger quatre rubans ; trottiner trois comptines, avec une pause marchée si besoin ; le loup peut se déplacer à genoux, et l'enfant prévoit sa stratégie avant de commencer."
+  },
+  "printerFreeVariant": "Aucune impression : visages dessinés à la main, rubans ou bandes de papier découpées, musique chantée ou tapée sur une casserole, trésors en chaussettes.",
+  "safety": [
+    "On parle des émotions des personnages ; l'enfant n'est jamais obligé de dire ce qu'il ressent, et rien n'est noté sur lui (SR-EVAR).",
+    "Si l'enfant raconte de lui-même quelque chose qui vous inquiète, écoutez calmement et demandez conseil à un professionnel si besoin (SR-EVAR).",
+    "Course lente sur un sol dégagé ou dans une cour sûre, à l'ombre, avec de l'eau ; l'enfant peut toujours marcher ou s'arrêter ; à l'intérieur, dans une petite pièce, on marche vite au lieu de courir ; on regarde le souffle et on s'arrête à la première fatigue (SR-MOVE, SR-OUT, SR-FAT).",
+    "Musique à volume modéré (SR-SOUND)."
+  ],
+  "fatigueAndStop": "Signes : essoufflement fort, joues très rouges, chutes, agitation. Arrêtez la course, buvez de l'eau, jouez une seule manche des trésors en marchant. On laisse tomber d'abord la deuxième manche, puis la musique rapide. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Les émotions passent par les personnages ; Teka ne remplace pas un professionnel. Le jeu des trésors se joue à deux : il prépare, sans les remplacer, les jeux collectifs de l'école (SR-EVAR, SR-COLL, SR-IND)."
+}

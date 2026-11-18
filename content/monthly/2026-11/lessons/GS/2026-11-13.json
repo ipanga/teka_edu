@@ -1,0 +1,245 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-GS-2026-11-13",
+  "academicYear": "2026-2027",
+  "level": "GS",
+  "date": "2026-11-13",
+  "contentOrigin": "canonical",
+  "title": "La ficelle mesureuse et le Pilou qui cligne de l'œil",
+  "goals": [
+    {
+      "fr": "Comparer deux longueurs qu'on ne peut pas mettre côte à côte (la table et la porte) en utilisant une ficelle ou un bâton.",
+      "enParentNote": "The string carries one length to the other: this is indirect comparison."
+    },
+    {
+      "fr": "Tenir le crayon avec la pince des doigts et tracer avec l'épaule, le coude, le poignet et les doigts, du plus grand au plus petit."
+    },
+    {
+      "fr": "Décrire une illustration et la différencier d'une image qui bouge.",
+      "enParentNote": "No screen needed: a two-page paper « flip » makes Pilou blink."
+    }
+  ],
+  "childSentence": "Je ne peux pas porter la table jusqu'à la porte : alors je prends la ficelle ! Et quand je soulève la page vite, Pilou ferme l'œil : l'image bouge !",
+  "competencyLinks": {
+    "focus": ["TK-GS-MTH-GRD-01", "TK-GS-LNG-GES-01"],
+    "review": ["TK-GSB-ART-IMG-03", "TK-GSB-ART-IMG-01", "TK-GS-LNG-DIS-03"],
+    "observe": ["TK-GS-MTH-FRM-02", "TK-GS-MTH-QTY-03"],
+    "readinessChecks": [
+      {
+        "competencyId": "TK-GSB-ART-IMG-03",
+        "ifNotYetSeen": "Si l'enfant ne nomme pas encore ce qu'il voit dans une illustration (personnages, couleurs, traits, fond), lundi la comparaison des types d'images partira d'une seule image décrite ensemble ; différencier les types d'images n'est pas noté comme réussi."
+      },
+      {
+        "competencyId": "TK-GSB-ART-IMG-01",
+        "ifNotYetSeen": "Si l'enfant ne distingue pas encore une image qui ne bouge pas d'une image qui bouge, lundi on travaille seulement avec des images fixes (dessins, illustrations) ; la différence entre types d'images est reportée et n'est pas notée comme réussie."
+      }
+    ]
+  },
+  "entryCheck": "Hier, l'enfant a comparé et rangé trois rubans en les posant côte à côte. S'il n'y arrivait pas encore, on compare aujourd'hui d'abord deux objets transportables, côte à côte, avant la ficelle, et la comparaison indirecte n'est pas notée comme réussie.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-GS-MTH-GRD-01",
+      "indicators": [
+        "Propose d'utiliser la ficelle ou le bâton quand les objets ne peuvent pas se toucher.",
+        "Reporte la longueur de la table sur la ficelle (en marquant avec une pince) et la compare à la porte.",
+        "Dit le résultat : « La table est plus longue que la porte est large. »"
+      ]
+    },
+    {
+      "competencyId": "TK-GS-LNG-GES-01",
+      "indicators": [
+        "Tient le crayon entre le pouce et l'index, posé sur le majeur.",
+        "Fait de grands cercles avec tout le bras, puis de moyens avec le coude, puis de petits avec le poignet et les doigts.",
+        "Trace les contours de formes sans appuyer trop fort."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Une longue bande de papier (feuilles scotchées bout à bout, 2 m) ou une ficelle, deux pinces à linge, un bâton",
+      "qty": "1 + 2 + 1",
+      "safety": "Bande de papier de préférence ; la ficelle reste tendue dans les mains, jamais autour du corps ; on ne grimpe pas (SR-HEIGHT)."
+    },
+    {
+      "item": "Un album de la maison avec une grande illustration de personnage",
+      "qty": "1",
+      "safety": "Rien à signaler."
+    },
+    {
+      "item": "Deux petites feuilles agrafées ou collées en haut : Pilou les yeux ouverts dessous, les yeux fermés dessus",
+      "qty": "1",
+      "safety": "Agrafes posées par l'adulte, côté papier seulement."
+    },
+    {
+      "item": "Formes découpées dans du papier : carrés, triangles, ronds, rectangles de couleurs, tailles et positions variées",
+      "qty": "16 environ",
+      "safety": "Découpées à l'avance par l'adulte (SR-TOOLS)."
+    },
+    {
+      "item": "Une grande feuille scotchée au mur, une feuille sur la table, crayons et craies grasses",
+      "qty": "2 + 3",
+      "safety": "Craies lavables (SR-ART)."
+    }
+  ],
+  "preparation": {
+    "minutes": 10,
+    "steps": [
+      "Lisez le guide une fois. Dessinez Pilou deux fois, même place : yeux ouverts sur la feuille du dessous, yeux fermés sur celle du dessus ; fixez-les en haut.",
+      "Déroulé : rituel 3 min → « Le livre de Pilou » 10 min → pause mouvement 3 min → « La ficelle mesureuse » 9 min → eau 3 min → « Trier, compter, tracer » 9 min → rituel de fin 4 min.",
+      "Découpez environ seize formes : par exemple quatre carrés, quatre triangles, quatre ronds, quatre rectangles, de tailles et couleurs différentes.",
+      "Scotchez une grande feuille au mur à hauteur d'épaule. Rangez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : la date et la bande de la semaine", "kind": "ritual", "minutes": 3, "adultGuided": true },
+    { "name": "Pause mouvement : le bras moulin, le coude, le poignet", "kind": "movement", "minutes": 3, "adultGuided": false },
+    { "name": "Eau et pause", "kind": "transition", "minutes": 3, "adultGuided": false },
+    { "name": "Rituel de fin : bon week-end et un mot pour Pilou", "kind": "ritual", "minutes": 4, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "block",
+      "title": "Le livre de Pilou",
+      "minutes": 10,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (3 min) : l'enfant dit la date ; sur la bande de la semaine, « vendredi : demain, pas de séance ».",
+        "Repère de départ : ouvrez l'album sur une grande illustration. « Qu'est-ce que tu vois ? Les personnages, les couleurs, les traits, le fond ? » (Pas encore vu : voir le repère.)",
+        "Montrez le Pilou de papier : « Cette image bouge ou elle ne bouge pas ? » Soulevez vite la feuille du dessus plusieurs fois : Pilou cligne de l'œil ! « Et maintenant ? » Comparez avec l'album et avec un dessin animé que l'enfant connaît. (Pas encore vu : voir le repère.)",
+        "Pilou ne comprend pas l'illustration : « C'est la nuit ou le jour ? Je n'ai pas compris ! » L'enfant explique, puis redit autrement avec un détail (« Regarde, il y a la lune »).",
+        "Ensuite, pause mouvement (3 min) : debout, l'enfant fait tourner tout le bras en moulin (épaule), puis seulement l'avant-bras (coude), puis la main (poignet), puis il pianote (doigts)."
+      ],
+      "expectedChildAction": "L'enfant décrit les éléments d'une illustration, dit qu'elle ne bouge pas alors que le Pilou de papier semble cligner de l'œil, et réexplique l'image à Pilou avec d'autres mots quand il ne comprend pas.",
+      "dialogue": [
+        {
+          "parentFr": "Cette image du livre, elle bouge ?",
+          "expectedChild": "« Non. Mais Pilou, oui ! »",
+          "recastFr": "L'image du livre est fixe : elle ne bouge pas. Avec les deux feuilles, on a l'impression que Pilou bouge : c'est une image animée, comme dans un dessin animé."
+        },
+        {
+          "parentFr": "(Pilou) C'est le jour ? Je n'ai pas compris.",
+          "expectedChild": "« Non, c'est la nuit, il y a la lune ! »",
+          "recastFr": "C'est la nuit : le ciel est foncé et on voit la lune. Tu as ajouté un détail, et Pilou a compris."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-GSB-ART-IMG-03" },
+        { "tagKind": "review", "competencyId": "TK-GSB-ART-IMG-01" },
+        { "tagKind": "review", "competencyId": "TK-GS-LNG-DIS-03" }
+      ]
+    },
+    {
+      "index": 2,
+      "kind": "block",
+      "title": "La ficelle mesureuse",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "« Pilou se demande : la table est-elle plus longue que la porte n'est large ? On ne peut pas porter la table jusqu'à la porte ! Comment faire ? » Laissez chercher.",
+        "Montrez la ficelle : l'enfant la tend le long de la table avec vous ; il marque la fin avec une pince à linge.",
+        "Il porte la ficelle jusqu'à la porte et la pose en travers, du départ à la pince. « La ficelle dépasse ? Il en manque ? Alors, la table est plus longue ou plus courte ? »",
+        "Deuxième défi avec le bâton : le tapis et le lit (ou deux meubles qu'on ne déplace pas). L'enfant choisit seul l'outil.",
+        "Ensuite, eau et pause (3 min)."
+      ],
+      "expectedChildAction": "L'enfant reporte une longueur sur la ficelle avec une pince, la compare à une autre longueur à un autre endroit, dit le résultat, puis réutilise la méthode avec le bâton.",
+      "dialogue": [
+        {
+          "parentFr": "On ne peut pas porter la table. Comment comparer ?",
+          "expectedChild": "« Avec mes bras ? »",
+          "recastFr": "Bonne idée, mais les bras bougent. La ficelle, elle, garde la longueur : on la tend sur la table, on met une pince, et on l'emporte jusqu'à la porte."
+        },
+        {
+          "parentFr": "La ficelle dépasse de la porte. Qu'est-ce que ça veut dire ?",
+          "expectedChild": "« La table est plus grande. »",
+          "recastFr": "La table est plus longue que la porte n'est large : la ficelle de la table dépasse."
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-GS-MTH-GRD-01" }]
+    },
+    {
+      "index": 3,
+      "kind": "block",
+      "title": "Trier, compter, tracer",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Étalez les formes en vrac. « Range-les en familles de formes. » Si l'enfant trie par couleur, montrez un grand triangle rouge et un petit triangle bleu tourné : « Ce sont deux… ? »",
+        "Compter chaque famille : « Combien de triangles ? » L'enfant compte en poussant chaque forme une seule fois ; il dit comment il s'y prend.",
+        "Tracer : au mur, avec une craie, il fait de grands ronds avec tout le bras ; sur la feuille du mur, des ronds moyens avec le coude ; sur la table, il fait le tour de petites formes avec le crayon tenu en pince.",
+        "Montrez la pince : « Le pouce et l'index tiennent, le majeur porte le crayon. » Laissez-le essayer, sans corriger plus d'une fois.",
+        "Juste après, rituel de fin (4 min) : l'enfant montre à Pilou sa famille préférée de formes, puis « Bon week-end ! »"
+      ],
+      "expectedChildAction": "L'enfant trie les formes par famille malgré la couleur, la taille et la position, compte chaque famille sans oubli ni double compte, puis trace avec le bras, le coude, puis le crayon tenu en pince.",
+      "dialogue": [
+        {
+          "parentFr": "Ce grand triangle rouge et ce petit triangle bleu tourné, ils vont ensemble ?",
+          "expectedChild": "« Non, ils sont pas de la même couleur. »",
+          "recastFr": "Ils n'ont pas la même couleur ni la même taille, mais ils ont tous les deux trois côtés et trois pointes : ce sont deux triangles."
+        },
+        {
+          "parentFr": "Comment tu tiens ton crayon ?",
+          "expectedChild": "Il le tient dans le poing.",
+          "recastFr": "Essaie la pince : le pouce et l'index le tiennent, le majeur le porte en dessous. Voilà, comme un oiseau qui tient une brindille."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "observe", "competencyId": "TK-GS-MTH-FRM-02" },
+        { "tagKind": "observe", "competencyId": "TK-GS-MTH-QTY-03" },
+        { "tagKind": "focus", "competencyId": "TK-GS-LNG-GES-01" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: plus long / plus court = longer / shorter; la ficelle = string; une image fixe / animée = still / moving picture; l'illustration = picture in a book. Pencil grip: la pince = thumb and index hold, middle finger supports. Shapes: carré, triangle, rond, rectangle; colour and size do not change the shape."
+  },
+  "practice": "Pendant le week-end, comparez avec une ficelle deux choses qu'on ne peut pas déplacer (le lit et la fenêtre). Faites de grands ronds au mur ou dans le sable, puis de petits sur le papier. Refaites un Pilou qui cligne de l'œil.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-GSB-ART-IMG-03",
+      "minutes": 2,
+      "how": "Repère de départ du « Livre de Pilou » : l'enfant nomme les personnages, couleurs, traits et le fond d'une grande illustration."
+    },
+    {
+      "competencyId": "TK-GSB-ART-IMG-01",
+      "minutes": 2,
+      "how": "Même bloc : l'enfant compare l'illustration fixe de l'album et le Pilou de papier qui semble cligner de l'œil."
+    },
+    {
+      "competencyId": "TK-GS-LNG-DIS-03",
+      "minutes": 2,
+      "how": "Même bloc : Pilou ne comprend pas l'illustration ; l'enfant explique puis redit autrement avec un détail."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-GS-MTH-FRM-02",
+      "watchFor": "L'enfant regroupe-t-il les formes par famille, même quand la couleur, la taille ou la position changent ? Dit-il pourquoi deux formes vont ensemble ?",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-GS-MTH-QTY-03",
+      "watchFor": "En comptant une famille de formes, l'enfant passe-t-il une seule fois par chaque forme (il pousse, il pointe) ? Explique-t-il sa méthode ? Comparez avec le 6 octobre.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Comparer d'abord deux objets qu'on peut rapprocher, puis une seule comparaison avec la ficelle ; trois familles de formes ; tracer seulement au mur.",
+    "harder": "Comparer trois longueurs avec la même ficelle et deux pinces ; ajouter des losanges et des formes « pièges » ; tracer de petites boucles en pince."
+  },
+  "printerFreeVariant": "Aucune impression : formes découpées à la main, Pilou dessiné deux fois sur deux petites feuilles, ficelle et bâton de la maison.",
+  "safety": [
+    "On mesure seulement ce qui est au sol ou à hauteur de l'enfant ; on ne monte sur rien (SR-HEIGHT).",
+    "La ficelle (ou la bande de papier, plus sûre) reste tendue entre les mains : jamais autour du cou, du poignet, de la taille ni d'une autre partie du corps ; l'adulte la range hors de portée après la séance.",
+    "Les formes sont découpées par l'adulte ; agrafes posées et vérifiées par l'adulte (SR-TOOLS).",
+    "Aucun écran : le dessin animé est seulement évoqué ; le Pilou de papier suffit (SR-SCREEN)."
+  ],
+  "fatigueAndStop": "Signes : crayon serré très fort, main qui fatigue, agitation. Gardez la ficelle avec la table et la porte, triez sans compter, et tracez seulement au mur. On laisse tomber d'abord le défi du bâton, puis les petites formes. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Comparer avec une ficelle prépare la mesure ; les unités (centimètres) ne sont pas au programme de maternelle. La prise du crayon s'installe lentement : on corrige une fois, pas plus (SR-IND)."
+}

@@ -1,0 +1,199 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-PS-2026-11-19",
+  "academicYear": "2026-2027",
+  "level": "PS",
+  "date": "2026-11-19",
+  "contentOrigin": "canonical",
+  "title": "Le trésor près de la porte et la peinture à la fourchette",
+  "goals": [
+    {
+      "fr": "Retrouver dans la maison un endroit dessiné par l'adulte (la porte, la fenêtre, la table) pour trouver le trésor caché à côté.",
+      "enParentNote": "New today: using landmarks. Your drawing is the map; keep any photo private and offline."
+    },
+    {
+      "fr": "Peindre avec des outils de cuisine (une éponge, une fourchette en plastique, une vieille brosse à dents) et regarder les traces de chacun.",
+      "enParentNote": "Deepening: trying tools and looking at their effects. No right result."
+    }
+  ],
+  "childSentence": "Lili est à côté de la porte ! La fourchette fait des traits, l'éponge fait des taches.",
+  "competencyLinks": {
+    "focus": ["TK-PS-PHY-DEP-04", "TK-PS-ART-VOL-01"],
+    "review": ["TK-PS-LNG-VOC-02", "TK-PS-LNG-DIS-01"],
+    "observe": ["TK-PS-EVR-CRP-01"],
+    "readinessChecks": []
+  },
+  "entryCheck": "Point de départ : l'enfant connaît dans, sur, sous, devant, derrière (12 novembre) et a peint avec une fourchette et une éponge en octobre (19 octobre). Les mots du corps sont ceux choisis par votre famille le 20 octobre. Le plan dessiné est nouveau.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-PS-PHY-DEP-04",
+      "indicators": [
+        "Trouve un endroit de la maison à partir du dessin de l'adulte.",
+        "Trouve au moins deux endroits à partir de deux dessins."
+      ]
+    },
+    {
+      "competencyId": "TK-PS-ART-VOL-01",
+      "indicators": [
+        "Utilise au moins deux outils et regarde la trace de chacun.",
+        "Montre ou dit quel outil a fait quelle trace."
+      ]
+    }
+  ],
+  "materials": [
+    { "item": "Trois cartes dessinées par l'adulte : la porte d'entrée, la fenêtre, la table de la cuisine", "qty": "3", "safety": "Dessins seulement ; aucune photo de la maison n'est mise en ligne (SR-PRIV)." },
+    { "item": "Lili la tortue (le trésor) et Nounours", "qty": "2", "safety": "Cachée à hauteur d'enfant, au sol ; jamais en hauteur (SR-HEIGHT)." },
+    { "item": "Outils : une éponge, une fourchette en plastique, une vieille brosse à dents, une cuillère", "qty": "1 de chaque", "safety": "Fourchette à bouts ronds ; brosse à dents réservée au jeu (SR-TOOLS)." },
+    { "item": "Peinture lavable (deux couleurs) dans deux assiettes en plastique, une grande feuille, un vieux tee-shirt", "qty": "2 + 1 + 1", "safety": "Peinture lavable, non toxique ; sol protégé ; mains lavées après (SR-ART)." },
+    { "item": "Deux paniers : « pour la cuisine » et « pour peindre »", "qty": "2", "safety": "Rien à signaler." }
+  ],
+  "preparation": {
+    "minutes": 9,
+    "steps": [
+      "Lisez le guide une fois.",
+      "Déroulé, à adapter : rituel d'ouverture 2 min → « La carte au trésor » 4 min → jeu libre 10 min → pause mouvement 5 min → « Nounours de la tête aux pieds » 3 min → « La peinture à la fourchette » 12 min → boisson et repos 5 min → histoire 3 min → rituel de fin 1 min.",
+      "Dessinez trois cartes simples : une porte (un rectangle avec une poignée), une fenêtre (un carré avec une croix), une table (un trait et quatre pieds).",
+      "Protégez le sol, versez un peu de peinture dans deux assiettes, posez les outils et la feuille. Mettez le téléphone hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour et comptine du mois", "kind": "ritual", "minutes": 2, "adultGuided": true },
+    { "name": "Jeu libre, au choix de l'enfant (après le trésor)", "kind": "free_play", "minutes": 10, "adultGuided": false },
+    { "name": "Pause mouvement : aller toucher la porte, la fenêtre, la table", "kind": "movement", "minutes": 5, "adultGuided": false },
+    { "name": "Pause boisson et repos (avant l'histoire)", "kind": "rest", "minutes": 5, "adultGuided": false },
+    { "name": "Rituel de fin : c'est fini", "kind": "ritual", "minutes": 1, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "micro_block",
+      "title": "La carte au trésor",
+      "minutes": 4,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (2 min) : « Bonjour ! On commence. » Chantez la comptine du mois avec les gestes. Pendant ce temps, l'autre adulte (ou vous, avant) cache Lili au sol, à côté de la porte.",
+        "Montrez la carte de la porte : « Lili est cachée à côté de… ça ! C'est quoi ? » L'enfant reconnaît la porte et va chercher Lili. « Bravo ! Elle était à côté de la porte. »",
+        "Recommencez : cachez Lili près de la table et montrez la carte de la table. Puis près de la fenêtre (sous la fenêtre, au sol).",
+        "Ensuite, jeu libre (10 min) puis pause mouvement (5 min)."
+      ],
+      "expectedChildAction": "L'enfant reconnaît sur chaque carte un endroit de la maison, y va et trouve Lili cachée à côté.",
+      "dialogue": [
+        { "parentFr": "Lili est cachée à côté de… ça. C'est quoi ?", "expectedChild": "« La porte ! » ou « door ».", "recastFr": "La porte ! Va voir à côté de la porte." },
+        { "parentFr": "Où était Lili ?", "expectedChild": "« Là ! » en montrant la table.", "recastFr": "Elle était à côté de la table. Tu l'as trouvée !" }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-PHY-DEP-04" }]
+    },
+    {
+      "index": 2,
+      "kind": "micro_block",
+      "title": "Nounours de la tête aux pieds",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement, asseyez Nounours devant l'enfant. « Nounours veut peindre. Il prépare son corps ! Où est sa tête ? Ses épaules ? Ses bras ? Ses mains ? Son ventre ? Ses jambes ? Ses genoux ? Ses pieds ? »",
+        "L'enfant montre chaque partie sur Nounours et la nomme s'il le peut. Utilisez les mots calmes et justes choisis par votre famille le 20 octobre.",
+        "Puis inversez : l'enfant montre une partie sur Nounours et c'est vous qui la nommez."
+      ],
+      "expectedChildAction": "L'enfant montre et nomme sur Nounours la tête, les épaules, les bras, les mains, le ventre, les jambes, les genoux et les pieds.",
+      "dialogue": [
+        { "parentFr": "Où sont les genoux de Nounours ?", "expectedChild": "Il montre le milieu des jambes.", "recastFr": "Ses genoux ! Au milieu de ses jambes." },
+        { "parentFr": "(L'enfant montre le ventre.) C'est… ?", "expectedChild": "« Ventre ! » ou « tummy ».", "recastFr": "Le ventre de Nounours. Bravo !" }
+      ],
+      "competencies": [{ "tagKind": "observe", "competencyId": "TK-PS-EVR-CRP-01" }]
+    },
+    {
+      "index": 3,
+      "kind": "play",
+      "title": "La peinture à la fourchette",
+      "minutes": 12,
+      "optional": false,
+      "adultGuided": false,
+      "steps": [
+        "Juste après Nounours, montrez les outils et la peinture : « On peint avec les outils de la cuisine ! » L'enfant met le vieux tee-shirt et choisit un outil.",
+        "Il essaie librement : tamponner avec l'éponge, tirer des traits avec la fourchette, gratter avec la brosse à dents. Commentez : « La fourchette fait des traits ! L'éponge fait des taches ! » Ne lui dites pas quoi peindre.",
+        "Attendez qu'il demande avant de rajouter de la peinture : « Encore du bleu ? » S'il tend l'assiette, redites : « Encore du bleu, s'il te plaît. »",
+        "À la fin, il range les outils : « La cuillère, c'est pour la cuisine ou pour peindre ? » Puis rangez et passez à la pause boisson et repos (5 min)."
+      ],
+      "expectedChildAction": "L'enfant peint avec au moins deux outils, regarde leurs traces, demande de la peinture à sa façon et range les outils dans deux paniers.",
+      "dialogue": [
+        { "parentFr": "Quel outil a fait ces traits ?", "expectedChild": "Il montre la fourchette.", "recastFr": "La fourchette ! Elle fait des traits. Et l'éponge ?" },
+        { "parentFr": "(Il tend l'assiette vide.)", "expectedChild": "« Encore ! » ou « more ».", "recastFr": "Encore du bleu, s'il te plaît ! Voilà." }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-ART-VOL-01" },
+        { "tagKind": "review", "competencyId": "TK-PS-LNG-DIS-01" },
+        { "tagKind": "review", "competencyId": "TK-PS-LNG-VOC-02" }
+      ]
+    },
+    {
+      "index": 4,
+      "kind": "story",
+      "title": "Histoire : Nounours peint la porte… sur une feuille !",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause boisson et repos, asseyez-vous avec l'enfant, Nounours, Lili et la peinture sèche. Racontez lentement (histoire originale Teka).",
+        "« Nounours veut peindre la porte. Lili dit : “Non, pas sur la vraie porte ! Sur une feuille !” Nounours peint une porte avec l'éponge, une fenêtre avec la fourchette. Puis il cache sa peinture… à côté de la table ! Lili la trouve : “Elle est à côté de la table !” »",
+        "Racontez une deuxième fois : l'enfant montre la porte, la fenêtre et la table sur les cartes au bon moment.",
+        "Rituel de fin (1 min) : « C'est fini. Bravo ! » Au revoir Nounours, au revoir Lili."
+      ],
+      "expectedChildAction": "L'enfant écoute et montre sur les cartes la porte, la fenêtre et la table au bon moment de l'histoire.",
+      "dialogue": [
+        { "parentFr": "Nounours peint avec quoi ?", "expectedChild": "« L'éponge ! »", "recastFr": "Avec l'éponge, et avec la fourchette." },
+        { "parentFr": "Où est cachée la peinture ?", "expectedChild": "Il montre la carte de la table.", "recastFr": "À côté de la table ! Lili l'a trouvée." }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-PHY-DEP-04" },
+        { "tagKind": "focus", "competencyId": "TK-PS-ART-VOL-01" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: la carte au trésor = treasure map, à côté de = next to, la porte / la fenêtre / la table = door / window / table, une éponge / une fourchette / une brosse à dents = sponge / fork / toothbrush, des traits / des taches = lines / blobs, les genoux / les épaules = knees / shoulders. Body words on the toy only, with your family's calm, accurate words."
+  },
+  "practice": "Pendant la semaine, cachez Nounours près d'un endroit et dites « Il est à côté de la fenêtre » ; à la peinture ou au sable, essayez un nouvel outil de la cuisine.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-PS-LNG-VOC-02",
+      "minutes": 1,
+      "how": "À la fin de « La peinture à la fourchette » : l'enfant range les outils dans deux paniers, « pour la cuisine » et « pour peindre » (9 novembre)."
+    },
+    {
+      "competencyId": "TK-PS-LNG-DIS-01",
+      "minutes": 2,
+      "how": "Dans « La peinture à la fourchette » : l'adulte attend que l'enfant demande de la peinture (« encore », « du bleu ») avant d'en rajouter, puis redit la demande en français (5 novembre)."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-PS-EVR-CRP-01",
+      "watchFor": "Dans « Nounours de la tête aux pieds » : nomme-t-il plusieurs parties du corps sur Nounours ? Utilise-t-il les mots justes choisis par la famille ? Rien n'est demandé sur le corps de l'enfant.",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-PS-PHY-DEP-04",
+      "watchFor": "Dans « La carte au trésor » : trouve-t-il un endroit à partir d'un dessin ? Deux endroits ? La maison remplace la cour de l'école : observation partielle.",
+      "evidenceScope": "home_preparatory"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Une seule carte (la porte) et Lili bien visible ; deux outils seulement ; quatre parties du corps sur Nounours.",
+    "harder": "Deux cartes à la suite (d'abord la table, après la fenêtre) ; quatre outils et deux couleurs ; l'enfant cache Lili et vous donne une carte."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : trois cartes dessinées à la main, des outils de cuisine, un peu de peinture lavable et une grande feuille suffisent (ou de l'eau sur un carton pour peindre sans peinture).",
+  "safety": [
+    "Lili est cachée au sol, à hauteur d'enfant ; jamais sur un meuble ou en hauteur (SR-HEIGHT).",
+    "Peinture lavable, non toxique ; sol protégé ; vieux tee-shirt ; mains lavées après (SR-ART).",
+    "Fourchette en plastique à bouts ronds ; pas de couteau (SR-TOOLS).",
+    "Les mots du corps restent sur Nounours, calmes et justes ; aucune question sur le corps de l'enfant (SR-EVAR).",
+    "Les cartes de la maison restent à la maison ; aucune photo dans Teka (SR-PRIV)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, yeux frottés, refus répétés, agitation, pleurs. Gardez une carte au trésor et un outil, puis le rituel de fin. On laisse tomber d'abord le rangement en deux paniers, puis la deuxième couleur ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant ; les dessins remplacent les photos.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "À l'école, on se repère dans la cour ; ici, la maison remplace la cour : c'est une adaptation partielle (SR-COLL). Aucune justesse technique n'est attendue en peinture."
+}

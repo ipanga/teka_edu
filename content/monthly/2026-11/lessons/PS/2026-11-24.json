@@ -1,0 +1,207 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-PS-2026-11-24",
+  "academicYear": "2026-2027",
+  "level": "PS",
+  "date": "2026-11-24",
+  "contentOrigin": "canonical",
+  "title": "Qui peut faire la cuisine ? Tout le monde !",
+  "goals": [
+    {
+      "fr": "Dire ce que Lili ou Nounours aiment faire parmi des activités dessinées, et voir qu'une fille ou un garçon peut faire chacune.",
+      "enParentNote": "New today (EVAR): activities and jobs are not « for girls » or « for boys ». We talk about activities only, never about your family's own roles."
+    },
+    {
+      "fr": "Se déplacer de façons variées au sol : ramper, rouler, marcher à quatre pattes, marcher sur une ligne.",
+      "enParentNote": "Deepening balance with floor-level movements only."
+    }
+  ],
+  "childSentence": "Lili aime faire la cuisine ! Une fille peut jouer au ballon, un garçon peut faire la cuisine.",
+  "competencyLinks": {
+    "focus": ["TK-PS-EVR-SOC-01", "TK-PS-PHY-EQU-01"],
+    "review": ["TK-PS-PHY-DEP-03", "TK-PS-TSP-TRP-01", "TK-PS-LNG-DIS-02"],
+    "observe": ["TK-PS-TSP-EXS-04"],
+    "readinessChecks": []
+  },
+  "entryCheck": "Point de départ : l'enfant a fait dire à Nounours et Lili ce qu'ils aiment (12 novembre), a sauté la rivière de ruban adhésif (12 novembre) et dit ce qu'il fait (11 novembre). Aujourd'hui, il trie les cartes pour Lili.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-PS-EVR-SOC-01",
+      "indicators": [
+        "Dit ou montre une activité que Lili aime, parmi les cartes.",
+        "Est d'accord qu'une fille ou un garçon peut faire le métier ou l'activité de la carte."
+      ]
+    },
+    {
+      "competencyId": "TK-PS-PHY-EQU-01",
+      "indicators": [
+        "Se déplace de trois façons différentes au sol (ramper, rouler, à quatre pattes).",
+        "Marche quelques pas sur une ligne de ruban adhésif collée au sol."
+      ]
+    }
+  ],
+  "materials": [
+    { "item": "Six cartes dessinées : faire la cuisine, jouer au ballon, danser, réparer un vélo, soigner une poupée, peindre", "qty": "6", "safety": "Personnages simples, sans désigner de fille ou de garçon ; dessins seulement (SR-PRIV)." },
+    { "item": "Un livre d'images de la maison", "qty": "1", "safety": "Rien à signaler." },
+    { "item": "Une couverture sur une table basse et solide (le tunnel), un tapis antidérapant, une ligne de ruban adhésif au sol", "qty": "1 + 1 + 1", "safety": "Table stable ; on passe dessous, jamais dessus ; ligne collée à plat, pas de corde (SR-HEIGHT, SR-MOVE)." },
+    { "item": "La rivière de ruban adhésif du 12 novembre (deux lignes collées au sol)", "qty": "1", "safety": "Collée à plat sur un sol non glissant ; pas de serviette ni de tissu (SR-HEIGHT, SR-MOVE)." },
+    { "item": "Nounours et Lili la tortue", "qty": "2", "safety": "Peluches sans petite pièce (SR-SMALL)." }
+  ],
+  "preparation": {
+    "minutes": 10,
+    "steps": [
+      "Lisez le guide une fois, en entier. Dessinez six cartes simples, avec des personnages en bâtons, sans cheveux longs ni robes, pour que chaque carte puisse être « une fille ou un garçon ».",
+      "Déroulé, à adapter : rituel d'ouverture 2 min → « J'aime, je n'aime pas » 4 min → jeu libre 10 min → pause mouvement 5 min → « Le livre à l'endroit » 3 min → « Le parcours au sol » 12 min → boisson et repos 5 min → histoire 3 min → rituel de fin 1 min.",
+      "Parcours au sol : le tunnel (couverture sur la table basse), le tapis pour rouler sur le côté, une ligne de ruban adhésif collée au sol pour marcher dessus, la rivière de ruban adhésif pour sauter.",
+      "Mettez le téléphone hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour et comptine du mois", "kind": "ritual", "minutes": 2, "adultGuided": true },
+    { "name": "Jeu libre, au choix de l'enfant (après les cartes)", "kind": "free_play", "minutes": 10, "adultGuided": false },
+    { "name": "Pause mouvement : danser chacun à sa façon", "kind": "movement", "minutes": 5, "adultGuided": false },
+    { "name": "Pause boisson et repos (avant l'histoire)", "kind": "rest", "minutes": 5, "adultGuided": false },
+    { "name": "Rituel de fin : c'est fini", "kind": "ritual", "minutes": 1, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "micro_block",
+      "title": "J'aime, je n'aime pas",
+      "minutes": 4,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (2 min) : « Bonjour ! On commence. » Chantez la comptine du mois avec les gestes.",
+        "Montrez les cartes une par une : « Ici, on fait la cuisine. Ici, on joue au ballon… » Nounours trie d'abord : « Moi, j'aime faire la cuisine. Je n'aime pas réparer le vélo. »",
+        "Puis l'enfant trie pour Lili : « Qu'est-ce que Lili aime ? » Deux tas, « Lili aime » et « Lili n'aime pas ». Tous les choix sont bons. S'il parle de lui tout seul, écoutez simplement ; on ne lui demande pas, on ne note rien.",
+        "Prenez une carte : « Faire la cuisine : une fille peut ? Un garçon peut ? » « Oui ! Tout le monde peut, si on aime ça et si on apprend. » Ensuite, jeu libre (10 min) puis pause mouvement (5 min)."
+      ],
+      "expectedChildAction": "L'enfant trie les cartes d'activités en « Lili aime / Lili n'aime pas », et dit ou montre qu'une fille ou un garçon peut faire l'activité.",
+      "dialogue": [
+        { "parentFr": "Jouer au ballon, une fille peut ?", "expectedChild": "« Oui ! »", "recastFr": "Oui ! Une fille peut jouer au ballon. Et un garçon aussi." },
+        { "parentFr": "Et soigner le bébé, un garçon peut ?", "expectedChild": "Il hésite, ou dit « oui ».", "recastFr": "Oui, un garçon peut soigner un bébé. Une fille aussi. Tout le monde peut." }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-EVR-SOC-01" }]
+    },
+    {
+      "index": 2,
+      "kind": "micro_block",
+      "title": "Le livre à l'endroit",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement, posez le livre fermé, à l'envers, devant l'enfant : « Tu me montres la couverture ? » Il le tourne et montre la couverture.",
+        "« On commence au début. » Il tourne les pages une par une, du début à la fin. Laissez-le faire, même lentement.",
+        "Sur une page, cherchez ensemble une personne qui fait quelque chose : « Qu'est-ce qu'elle fait ? Qui peut le faire ? »"
+      ],
+      "expectedChildAction": "L'enfant tient le livre à l'endroit, montre la couverture, tourne les pages du début à la fin et regarde ce que font les personnages.",
+      "dialogue": [
+        { "parentFr": "Où est la couverture ?", "expectedChild": "Il retourne le livre et la montre.", "recastFr": "La couverture ! Le livre est à l'endroit maintenant." },
+        { "parentFr": "On est au début ou à la fin ?", "expectedChild": "« Fin ! » en fermant.", "recastFr": "C'est la fin du livre. Bravo, tu as tourné toutes les pages." }
+      ],
+      "competencies": [
+        { "tagKind": "observe", "competencyId": "TK-PS-TSP-EXS-04" },
+        { "tagKind": "focus", "competencyId": "TK-PS-EVR-SOC-01" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "play",
+      "title": "Le parcours au sol",
+      "minutes": 12,
+      "optional": false,
+      "adultGuided": false,
+      "steps": [
+        "Juste après le livre, montrez le parcours une fois : ramper sous le tunnel, rouler sur le côté sur le tapis, marcher à quatre pattes, marcher sur la ligne, sauter la rivière à pieds joints.",
+        "Puis l'enfant fait le parcours à sa façon, dans l'ordre qu'il veut, avec Nounours s'il veut. Restez à portée de bras.",
+        "De temps en temps : « Qu'est-ce que tu fais ? » « Je rampe ! » S'il dit un seul mot, redites : « Tu rampes sous le tunnel ! »",
+        "Ensuite, rangez et passez à la pause boisson et repos (5 min)."
+      ],
+      "expectedChildAction": "L'enfant rampe, roule sur le côté, marche à quatre pattes, marche sur la ligne et saute la rivière, et dit ce qu'il fait.",
+      "dialogue": [
+        { "parentFr": "Qu'est-ce que tu fais ?", "expectedChild": "« Rouler ! » ou « roll ».", "recastFr": "Tu roules sur le tapis ! Moi, je roule aussi." },
+        { "parentFr": "Tu marches sur la ligne ?", "expectedChild": "Il marche, les bras écartés.", "recastFr": "Tu marches sur la ligne, en équilibre !" }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-PHY-EQU-01" },
+        { "tagKind": "review", "competencyId": "TK-PS-PHY-DEP-03" },
+        { "tagKind": "review", "competencyId": "TK-PS-LNG-DIS-02" }
+      ]
+    },
+    {
+      "index": 4,
+      "kind": "story",
+      "title": "Histoire : le restaurant de Lili et Nounours",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause boisson et repos, asseyez-vous avec l'enfant, Nounours et Lili. Racontez lentement (histoire originale Teka).",
+        "« Le matin, Lili prépare la soupe : elle est cuisinière. Nounours joue au ballon dehors. Le soir, c'est le contraire : Nounours fait la cuisine et Lili joue au ballon ! Ils rient : “On peut faire tout ce qu'on aime !” Et après, ils vont au lit. »",
+        "Racontez une deuxième fois : l'enfant dit qui fait la cuisine le matin et le soir, et montre la carte de la cuisine.",
+        "Rituel de fin (1 min) : « C'est fini. Bravo ! » Au revoir Nounours, au revoir Lili."
+      ],
+      "expectedChildAction": "L'enfant écoute, dit ou montre qui fait la cuisine le matin et le soir, et ce que les personnages font après.",
+      "dialogue": [
+        { "parentFr": "Le matin, qui fait la soupe ?", "expectedChild": "« Lili ! »", "recastFr": "Le matin, Lili fait la soupe. Et le soir ?" },
+        { "parentFr": "Et après, le soir ?", "expectedChild": "« Dodo ! »", "recastFr": "Après, ils vont au lit. Bonne nuit !" }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-EVR-SOC-01" },
+        { "tagKind": "review", "competencyId": "TK-PS-TSP-TRP-01" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: j'aime / je n'aime pas = I like / I don't like, une fille peut… un garçon peut… = a girl can… a boy can…, tout le monde peut = everyone can, ramper / rouler / à quatre pattes = crawl on the belly / roll / on all fours, la couverture = the cover. EVAR: talk about activities and jobs only; never judge your own family's roles or choices."
+  },
+  "practice": "Pendant la semaine, quand vous lisez ou voyez quelqu'un faire un métier, demandez : « Une fille peut ? Un garçon peut ? » ; refaites le parcours au sol avec une couverture.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-PS-PHY-DEP-03",
+      "minutes": 1,
+      "how": "À la fin du « Parcours au sol » : l'enfant saute à pieds joints, sans élan, par-dessus la rivière de ruban adhésif (12 novembre)."
+    },
+    {
+      "competencyId": "TK-PS-TSP-TRP-01",
+      "minutes": 1,
+      "how": "Dans l'histoire : l'enfant dit ce que font Lili et Nounours le matin, le soir, et après (10 novembre)."
+    },
+    {
+      "competencyId": "TK-PS-LNG-DIS-02",
+      "minutes": 2,
+      "how": "Dans « Le parcours au sol » : l'adulte demande « Qu'est-ce que tu fais ? » ; l'enfant dit « je rampe », « je roule », et l'adulte redit la phrase (11 novembre)."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-PS-TSP-EXS-04",
+      "watchFor": "Dans « Le livre à l'endroit » : tient-il le livre à l'endroit ? Montre-t-il la couverture ? Tourne-t-il les pages du début à la fin ? L'habileté à tourner les pages varie avec l'âge.",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-PS-PHY-EQU-01",
+      "watchFor": "Dans « Le parcours au sol » : se déplace-t-il de trois façons différentes ? Marche-t-il quelques pas sur la ligne ? La salle de motricité de l'école est remplacée par la maison : observation partielle.",
+      "evidenceScope": "home_preparatory"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Trois cartes seulement (la cuisine, le ballon, danser) ; Nounours trie et l'enfant montre ; parcours de deux étapes (ramper, rouler).",
+    "harder": "L'enfant explique le choix de Lili (« Lili aime danser parce que… ») ; il invente une carte ; il fait tout le parcours en marchant sur la ligne jusqu'au bout."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : six cartes dessinées à la main, un livre de la maison, une couverture, un tapis et du ruban adhésif suffisent.",
+  "safety": [
+    "Parcours au sol seulement : on passe sous la table, jamais dessus ; table basse et stable ; tapis qui ne glisse pas, on roule seulement sur le côté, jamais de galipette ; adulte à portée de bras (SR-HEIGHT, SR-MOVE).",
+    "Ligne et rivière en ruban adhésif collé à plat : rien qui glisse ou fait trébucher ; pas de corde ni de serviette.",
+    "EVAR : on parle des activités et des métiers, jamais des rôles de votre famille ; aucun choix de l'enfant n'est jugé ni enregistré (SR-EVAR, SR-PRIV).",
+    "Arrêt dès la fatigue ou une douleur (SR-FAT).",
+    "Le français d'abord ; gestes et mots anglais accueillis (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, yeux frottés, essoufflement, refus répétés, agitation, pleurs. Gardez trois cartes et deux étapes du parcours, puis le rituel de fin. On laisse tomber d'abord la ligne, puis le livre ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "La discussion reste au niveau des activités et des métiers ; aucun jugement sur les rôles ou les choix de la famille. Les structures d'escalade de l'école ne sont pas reproduites à la maison (SR-COLL)."
+}

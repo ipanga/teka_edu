@@ -1,0 +1,241 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-GS-2026-11-25",
+  "academicYear": "2026-2027",
+  "level": "GS",
+  "date": "2026-11-25",
+  "contentOrigin": "canonical",
+  "title": "Le motif qui grandit et le parcours du cuisinier",
+  "goals": [
+    {
+      "fr": "Repérer et décrire un motif qui grandit : une banane, une mangue ; une banane, deux mangues ; une banane, trois mangues…",
+      "enParentNote": "This is a growing pattern, not a repeating one: each time, one more."
+    },
+    {
+      "fr": "Nommer des articulations (épaule, coude, poignet, hanche, genou, cheville) et les parties du bras et de la jambe qui bougent dans les gestes du cuisinier."
+    },
+    {
+      "fr": "Découper une phrase en mots, des mots en syllabes, et quelques syllabes en sons."
+    }
+  ],
+  "childSentence": "Une banane, une mangue ; une banane, deux mangues : chaque fois, il y a une mangue de plus ! Pour remuer la soupe, c'est mon poignet qui tourne.",
+  "competencyLinks": {
+    "focus": ["TK-GS-MTH-MOT-01", "TK-GS-VIV-COR-01"],
+    "review": ["TK-GS-ART-IMG-01", "TK-GSB-PHY-DEP-03", "TK-GS-LNG-DIV-01"],
+    "observe": ["TK-GS-LNG-ORE-01", "TK-GS-PHY-DEP-02"],
+    "readinessChecks": [
+      {
+        "competencyId": "TK-GSB-PHY-DEP-03",
+        "ifNotYetSeen": "Si l'enfant ne saute pas encore pieds joints, sans élan, par-dessus trois petits obstacles au sol, demain la course garde un seul obstacle très bas posé à plat ; courir vite et franchir un obstacle n'est pas noté comme réussi."
+      }
+    ]
+  },
+  "entryCheck": "Hier, l'enfant a prolongé un collier banane-mangue et dit sa règle. S'il n'y arrivait pas encore, on prolonge aujourd'hui des motifs qui se répètent, et le motif qui grandit n'est pas noté comme réussi.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-GS-MTH-MOT-01",
+      "indicators": [
+        "Continue le motif qui grandit d'une étape (une banane, quatre mangues).",
+        "Dit ce qui change : « chaque fois, il y a une mangue de plus ».",
+        "Le distingue d'un motif qui se répète toujours pareil."
+      ]
+    },
+    {
+      "competencyId": "TK-GS-VIV-COR-01",
+      "indicators": [
+        "Nomme et montre au moins quatre articulations (épaule, coude, poignet, genou).",
+        "Dit quelle articulation bouge dans un geste (remuer : le poignet ; s'accroupir : les genoux).",
+        "Montre que le bras a deux parties séparées par le coude, et la jambe deux parties séparées par le genou."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Bouchons de deux couleurs ou cartes banane et mangue dessinées",
+      "qty": "20",
+      "safety": "Rangés hors de portée d'un enfant plus jeune (SR-SMALL)."
+    },
+    {
+      "item": "Une image de marché, un portrait de cuisinier et une nature morte de fruits (magazine, calendrier ou dessin)",
+      "qty": "3",
+      "safety": "Aucune photo de l'enfant ou de la famille (SR-PRIV)."
+    },
+    {
+      "item": "Le pantin qui plie du 7 octobre (ou un pantin de carton dessiné et articulé par l'adulte)",
+      "qty": "1",
+      "safety": "Attaches posées par l'adulte, gardées hors de portée d'un enfant plus jeune (SR-SMALL)."
+    },
+    {
+      "item": "Trois petits obstacles bas et mous : des serviettes roulées serrées, posées au sol",
+      "qty": "3",
+      "safety": "Très bas et mous ; on saute par-dessus, jamais dessus ; pas de livre ni de coussin qui glisse (SR-HEIGHT, SR-MOVE)."
+    },
+    {
+      "item": "Une louche et une casserole vides (pour les gestes)",
+      "qty": "1 + 1",
+      "safety": "Froides et vides (SR-TOOLS)."
+    }
+  ],
+  "preparation": {
+    "minutes": 8,
+    "steps": [
+      "Lisez le guide une fois et la comptine « Pat-a-cake » (chanson traditionnelle anglaise).",
+      "Déroulé : rituel 3 min → « Les mots de la cuisine » 10 min → pause mouvement 3 min → « Le motif qui grandit » 9 min → eau 3 min → « Le parcours du cuisinier » 9 min → rituel de fin 4 min.",
+      "Préparez les bouchons ou cartes, les trois images et le pantin. Installez un parcours en rond et trois obstacles au sol dans un espace dégagé ou une cour sûre.",
+      "Rangez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : la date et la comptine de Zaza", "kind": "ritual", "minutes": 3, "adultGuided": true },
+    { "name": "Pause mouvement : le pantin cuisinier", "kind": "movement", "minutes": 3, "adultGuided": false },
+    { "name": "Eau et pause", "kind": "transition", "minutes": 3, "adultGuided": false },
+    { "name": "Rituel de fin : étirements et un mot du jour", "kind": "ritual", "minutes": 4, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "block",
+      "title": "Les mots de la cuisine",
+      "minutes": 10,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (3 min) : l'enfant dit la date avec le calendrier ; chantez la comptine de Zaza.",
+        "Un jeton par mot : « Pilou épluche une banane. » (quatre mots) Puis les syllabes : ba-nane (deux tapes), pa-paye (deux), a-na-nas (trois), mangue (une seule). L'enfant tape dans les mains ; le e final ne se tape pas.",
+        "Quelques sons : « Riz : r… i. Ma : m… a. » L'enfant répète en allongeant chaque son ; puis « Qu'est-ce qu'on entend au début de mangue ? » (mmm)",
+        "Les trois images : « Le marché, c'est un paysage, un portrait ou une nature morte ? Et le cuisinier ? Et le bol de fruits ? » L'enfant explique son choix.",
+        "Un jeu dans une autre langue : « Pat-a-cake, pat-a-cake, baker's man » ; on tape dans les mains l'un de l'autre comme les boulangers qui pétrissent. Redites en français : « baker, c'est le boulanger ».",
+        "Ensuite, pause mouvement (3 min) : l'enfant est un pantin cuisinier ; il plie seulement le coude, puis le poignet, puis le genou, quand vous les nommez."
+      ],
+      "expectedChildAction": "L'enfant pose un jeton par mot, tape les syllabes, allonge quelques sons, classe les trois images en paysage, portrait et nature morte, et joue le jeu de mains en anglais.",
+      "dialogue": [
+        {
+          "parentFr": "« Pilou épluche une banane. » Combien de mots ?",
+          "expectedChild": "« Trois ! »",
+          "recastFr": "Écoute : Pilou… épluche… une… banane. Un jeton par mot : quatre mots."
+        },
+        {
+          "parentFr": "Qu'est-ce qu'on entend au début de mangue ?",
+          "expectedChild": "« Man ! »",
+          "recastFr": "« Man », c'est le début du mot : mangue n'a qu'une syllabe. Et tout au début, le tout premier son : mmm, comme Mina."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "observe", "competencyId": "TK-GS-LNG-ORE-01" },
+        { "tagKind": "review", "competencyId": "TK-GS-ART-IMG-01" },
+        { "tagKind": "review", "competencyId": "TK-GS-LNG-DIV-01" }
+      ]
+    },
+    {
+      "index": 2,
+      "kind": "block",
+      "title": "Le motif qui grandit",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Commencez sous ses yeux, en ligne : une banane, une mangue ; une banane, deux mangues ; une banane, trois mangues. « Regarde bien. Qu'est-ce qui se passe ? »",
+        "Laissez-le chercher, puis : « Combien de mangues après la première banane ? Et après la deuxième ? » « Qu'est-ce qui change chaque fois ? »",
+        "L'enfant continue : une banane, quatre mangues. Puis il explique la règle à Pilou : « Chaque fois, une mangue de plus. »",
+        "Comparez avec le collier d'hier : « Celui d'hier se répétait toujours pareil ; celui-ci grandit. » Puis il invente son motif qui grandit (deux couleurs de bouchons) et vous le continuez.",
+        "Ensuite, eau et pause (3 min)."
+      ],
+      "expectedChildAction": "L'enfant observe le motif, compte les mangues à chaque étape, continue d'une étape, explique ce qui change, le compare au motif qui se répète et invente son propre motif qui grandit.",
+      "dialogue": [
+        {
+          "parentFr": "Qu'est-ce qui change chaque fois ?",
+          "expectedChild": "« Il y a plus de mangues. »",
+          "recastFr": "Chaque fois, il y a une mangue de plus : une, puis deux, puis trois. Alors après, combien ?"
+        },
+        {
+          "parentFr": "Le collier d'hier et celui-ci, c'est pareil ?",
+          "expectedChild": "« Non, celui-là il devient long. »",
+          "recastFr": "Celui d'hier recommençait toujours pareil ; celui-ci grandit : c'est un motif qui grandit."
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-GS-MTH-MOT-01" }]
+    },
+    {
+      "index": 3,
+      "kind": "block",
+      "title": "Le parcours du cuisinier",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Le cuisinier va au marché : l'enfant trottine doucement autour du parcours pendant deux comptines ; il peut marcher un moment, puis repartir. « Doucement, pour courir longtemps : on peut encore parler. » Dans une petite pièce, on marche vite.",
+        "Repère de départ : trois petits obstacles au sol, côte à côte avec un pas entre chacun. « Saute pieds joints, sans élan, par-dessus chacun. » (Pas encore vu : voir le repère.)",
+        "Le pantin : faites plier ses bras et ses jambes. « Où il plie ? » L'enfant nomme l'épaule, le coude, le poignet, la hanche, le genou, la cheville, et les montre sur lui.",
+        "Gestes du cuisinier avec la louche et la casserole vides : remuer (le poignet), porter la casserole (le coude plié), s'accroupir pour prendre une mangue (les genoux, les chevilles). « Quelle articulation travaille ? »",
+        "Juste après, rituel de fin (4 min) : étirements lents, en nommant chaque articulation ; l'enfant dit à quelqu'un de la maison le mot qu'il préfère aujourd'hui."
+      ],
+      "expectedChildAction": "L'enfant court doucement deux comptines, saute pieds joints par-dessus trois obstacles bas, nomme et montre les articulations sur le pantin et sur lui, et dit quelle articulation travaille dans chaque geste.",
+      "dialogue": [
+        {
+          "parentFr": "Pour remuer la soupe, qu'est-ce qui tourne ?",
+          "expectedChild": "« La main ! »",
+          "recastFr": "La main tourne grâce au poignet, l'articulation entre la main et le bras."
+        },
+        {
+          "parentFr": "Ton bras, il a combien de parties ?",
+          "expectedChild": "Il montre le coude : « Deux ! »",
+          "recastFr": "Deux parties : le haut du bras et l'avant-bras, et le coude au milieu pour plier."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "observe", "competencyId": "TK-GS-PHY-DEP-02" },
+        { "tagKind": "review", "competencyId": "TK-GSB-PHY-DEP-03" },
+        { "tagKind": "focus", "competencyId": "TK-GS-VIV-COR-01" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: un motif qui grandit = growing pattern; une de plus = one more. Les articulations = joints: l'épaule (shoulder), le coude (elbow), le poignet (wrist), la hanche (hip), le genou (knee), la cheville (ankle). Pieds joints = feet together; sans élan = without a run-up. « Pat-a-cake » is today's game in another language."
+  },
+  "practice": "Pendant la semaine, construisez des motifs qui grandissent avec des cuillères et des fourchettes en plastique. En cuisinant, demandez « Quelle articulation travaille ? ». Rejouez « Pat-a-cake » et une petite course lente.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-GS-ART-IMG-01",
+      "minutes": 2,
+      "how": "Dans « Les mots de la cuisine » : l'enfant classe l'image du marché, le portrait du cuisinier et la nature morte de fruits."
+    },
+    {
+      "competencyId": "TK-GSB-PHY-DEP-03",
+      "minutes": 2,
+      "how": "Repère de départ du « Parcours du cuisinier » : l'enfant saute pieds joints, sans élan, par-dessus trois obstacles bas."
+    },
+    {
+      "competencyId": "TK-GS-LNG-DIV-01",
+      "minutes": 2,
+      "how": "Dans « Les mots de la cuisine » : jeu de mains « Pat-a-cake » en anglais, puis l'adulte redit le sens en français."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-GS-LNG-ORE-01",
+      "watchFor": "L'enfant pose-t-il un jeton par mot, tape-t-il les syllabes de ba-nane et a-na-nas, et entend-il le premier son de mangue ? Notez mots, syllabes et sons séparément.",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-GS-PHY-DEP-02",
+      "watchFor": "L'enfant trottine-t-il pendant deux comptines en réglant son allure, avec peu ou pas de pauses marchées ? Comparez avec le 12 novembre ; notez tout signe de fatigue.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Motif qui grandit avec des étapes déjà posées jusqu'à trois, l'enfant ajoute seulement la mangue de plus ; quatre articulations ; un seul obstacle.",
+    "harder": "Motif ABAABBAAABBB (une banane une mangue, deux bananes deux mangues…) ; nommer aussi la cuisse et l'avant-bras ; quatre obstacles."
+  },
+  "printerFreeVariant": "Aucune impression : bouchons ou cartes dessinées, images de magazine ou dessinées, pantin en carton du 7 octobre ou dessiné.",
+  "safety": [
+    "Obstacles très bas et mous, au sol ; on saute pieds joints sur un sol non glissant (SR-HEIGHT, SR-MOVE).",
+    "Course lente dans un espace dégagé ou une cour sûre, à l'ombre, avec de l'eau ; on s'arrête à la première fatigue (SR-OUT, SR-FAT).",
+    "Louche et casserole froides et vides ; pas de couteau (SR-TOOLS).",
+    "Bouchons et attaches du pantin rangés hors de portée d'un enfant plus jeune (SR-SMALL)."
+  ],
+  "fatigueAndStop": "Signes : essoufflement fort, chutes aux obstacles, agitation. Arrêtez la course, gardez un obstacle, et nommez les articulations assis. On laisse tomber d'abord le motif inventé, puis les sons isolés. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Découper des syllabes en sons est un jeu oral : ce n'est pas encore lire. Les articulations sont nommées sur le pantin et en bougeant, sans examen du corps de l'enfant (SR-IND)."
+}

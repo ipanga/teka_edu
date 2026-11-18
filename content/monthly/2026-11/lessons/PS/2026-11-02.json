@@ -1,0 +1,197 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-PS-2026-11-02",
+  "academicYear": "2026-2027",
+  "level": "PS",
+  "date": "2026-11-02",
+  "contentOrigin": "canonical",
+  "title": "Le cube et le tube : on écoute, on trie, on fait du bruit",
+  "goals": [
+    {
+      "fr": "Entendre la différence entre deux mots proches (le cube, le tube) et montrer le bon objet.",
+      "enParentNote": "New today: close sounds t/k. Your child only points; you say the words slowly and clearly. Never ask them to repeat « correctly »."
+    },
+    {
+      "fr": "Trouver, en regardant puis en touchant dans un sac, un objet de même forme : une boule, un cube, un tube.",
+      "enParentNote": "Shape words are for you to say; your child is not expected to name the shapes."
+    }
+  ],
+  "childSentence": "Le cube, il est là ! Le tube, il fait « tou-tou » !",
+  "competencyLinks": {
+    "focus": ["TK-PS-LNG-PRN-01", "TK-PS-MTH-FRM-01"],
+    "review": ["TK-PS-VIV-OBJ-03"],
+    "observe": ["TK-PS-ART-INS-01"],
+    "readinessChecks": []
+  },
+  "entryCheck": "Point de départ : l'enfant imite déjà des sons d'animaux et a trié des formes en septembre et en octobre (4 septembre, 6 octobre). Si montrer « le tube » ou « le cube » est nouveau, ce n'est pas un retard : on montre ensemble.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-PS-LNG-PRN-01",
+      "indicators": [
+        "Montre le bon objet quand l'adulte dit « le cube » ou « le tube », pour au moins une paire.",
+        "Montre le pouce ou le pouf quand l'adulte dit le mot.",
+        "Fait entendre une petite différence entre « cube » et « tube » en jouant (sans obligation)."
+      ]
+    },
+    {
+      "competencyId": "TK-PS-MTH-FRM-01",
+      "indicators": [
+        "Trouve un objet de même forme en regardant (une autre boule, un autre cube).",
+        "Retrouve la même forme seulement en touchant, la main dans le sac.",
+        "Range les objets en deux paniers : « comme ça » et « pas comme ça »."
+      ]
+    }
+  ],
+  "materials": [
+    { "item": "Deux grands cubes (blocs ou petites boîtes en carton)", "qty": "2", "safety": "Plus gros que le poing de l'enfant (SR-SMALL)." },
+    { "item": "Deux tubes en carton (rouleaux d'essuie-tout ou de papier toilette)", "qty": "2", "safety": "Carton propre ; on souffle dedans, jamais dans l'oreille de quelqu'un (SR-SOUND)." },
+    { "item": "Deux boules : une balle souple et une orange (ou une deuxième balle)", "qty": "2", "safety": "Grosses, sans petite pièce (SR-SMALL)." },
+    { "item": "Un sac en tissu ou une taie d'oreiller (le sac à toucher)", "qty": "1", "safety": "Jamais sur la tête de l'enfant." },
+    { "item": "Un coussin bas ou un pouf, une casserole froide et une cuillère en bois", "qty": "1 + 1 + 1", "safety": "Casserole froide et vide ; volume moyen (SR-SOUND)." },
+    { "item": "Nounours et Lili la tortue", "qty": "2", "safety": "Peluches sans petite pièce (SR-SMALL)." }
+  ],
+  "preparation": {
+    "minutes": 7,
+    "steps": [
+      "Lisez le guide une fois, avec les mots « cube / tube » et « pouce / pouf » dits lentement, lèvres et langue bien visibles.",
+      "Déroulé, à adapter : rituel d'ouverture 2 min → « Le cube ou le tube ? » 4 min → jeu libre 10 min → pause mouvement 5 min → « Le sac à toucher » 3 min → « L'orchestre du cube et du tube » 12 min → boisson et repos 5 min → histoire 3 min → rituel de fin 1 min.",
+      "Posez sur un plateau ou au sol : deux cubes, deux tubes, deux boules. Mettez une boule, un cube et un tube dans le sac à toucher.",
+      "Sortez la casserole froide, la cuillère en bois et le coussin. Mettez le téléphone hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour et comptine du mois", "kind": "ritual", "minutes": 2, "adultGuided": true },
+    { "name": "Jeu libre, au choix de l'enfant (après le cube et le tube)", "kind": "free_play", "minutes": 10, "adultGuided": false },
+    { "name": "Pause mouvement : rouler sur le côté, allongé, comme un tube", "kind": "movement", "minutes": 5, "adultGuided": false },
+    { "name": "Pause boisson et repos (avant l'histoire)", "kind": "rest", "minutes": 5, "adultGuided": false },
+    { "name": "Rituel de fin : c'est fini", "kind": "ritual", "minutes": 1, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "micro_block",
+      "title": "Le cube ou le tube ?",
+      "minutes": 4,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (2 min) : « Bonjour ! On commence. » Chantez encore la comptine d'octobre : « Chaussette au pied, bonnet sur la tête, / manche au bras, et hop, c'est la fête ! / Je m'habille, un, deux, trois, / Nounours aussi, comme moi ! »",
+        "Posez un cube et un tube devant l'enfant. Nommez chacun lentement en le touchant : « Le cube. Le tube. » Laissez-le regarder votre bouche.",
+        "Jeu « Montre-moi » : « Montre-moi le tube ! » L'enfant montre ou donne. « Montre-moi le cube ! » Changez de place les objets et recommencez trois ou quatre fois.",
+        "Même jeu avec le pouce (levez votre pouce) et le pouf (le coussin) : « Montre-moi ton pouce ! Montre-moi le pouf ! » S'il se trompe, montrez simplement le bon objet en redisant le mot, sans dire « non ».",
+        "Ensuite, jeu libre (10 min) puis pause mouvement (5 min)."
+      ],
+      "expectedChildAction": "L'enfant montre ou donne le cube ou le tube, puis montre son pouce ou le pouf, selon le mot dit par l'adulte.",
+      "dialogue": [
+        { "parentFr": "Montre-moi le tube !", "expectedChild": "Il prend le tube, ou le cube.", "recastFr": "Le tube ! Le tube. (S'il prend le cube : « Ça, c'est le cube. Le tube, c'est celui-là. »)" },
+        { "parentFr": "Et le pouf ? Où est le pouf ?", "expectedChild": "Il montre le coussin, ou lève le pouce.", "recastFr": "Le pouf, c'est le coussin. Et ça, c'est ton pouce !" }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-LNG-PRN-01" }]
+    },
+    {
+      "index": 2,
+      "kind": "micro_block",
+      "title": "Le sac à toucher",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement, montrez une boule : « Trouve la même ! » L'enfant cherche sur le plateau l'autre boule. Pareil avec un cube, puis un tube.",
+        "Montrez le sac : « Dans le sac, il y a une boule, un cube, un tube. Mets ta main… sans regarder ! » Montrez-lui un cube : « Trouve le même dans le sac. » Il cherche avec la main, sort un objet, et vous regardez ensemble.",
+        "Rangement : « Les boules ici, les cubes là. » Il range ce qui est « comme ça » dans un panier et le reste à côté."
+      ],
+      "expectedChildAction": "L'enfant trouve la même forme en regardant, puis en touchant dans le sac, et range les objets en deux groupes.",
+      "dialogue": [
+        { "parentFr": "Voilà un cube. Trouve le même dans le sac !", "expectedChild": "Il sort un objet, peut-être le tube.", "recastFr": "C'est le tube : il est long, il roule. On cherche le cube : il a des coins. Encore !" },
+        { "parentFr": "Comment tu as fait pour trouver ?", "expectedChild": "Il touche les coins, ou ne répond pas.", "recastFr": "Tu as touché les coins avec tes doigts. Bravo !" }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-MTH-FRM-01" }]
+    },
+    {
+      "index": 3,
+      "kind": "play",
+      "title": "L'orchestre du cube et du tube",
+      "minutes": 12,
+      "optional": false,
+      "adultGuided": false,
+      "steps": [
+        "Juste après le sac, laissez l'enfant jouer librement avec les cubes, les tubes, les boules, la casserole froide, la cuillère en bois, Nounours et Lili. C'est lui qui décide.",
+        "Restez à côté, sans consigne. Quand il fait un son, mettez un mot dessus : « Tu tapes ! Tu frottes ! Tu souffles dans le tube : tou-tou ! » Tapez aussi dans vos mains ou frappez du pied pour lui montrer les bruits du corps.",
+        "Une fois ou deux seulement, demandez à quoi sert un objet : « La cuillère, ça sert à quoi ? » Il mime ou dit « manger ». « Ça sert à manger… et aujourd'hui, à faire de la musique ! »",
+        "Ensuite, rangez et passez à la pause boisson et repos (5 min)."
+      ],
+      "expectedChildAction": "L'enfant fait des sons avec les objets et son corps (taper, frotter, souffler, frapper du pied) et montre à quoi sert un objet de la maison.",
+      "dialogue": [
+        { "parentFr": "(S'il tape la casserole) Boum ! Tu tapes doucement ou fort ?", "expectedChild": "Il tape encore, ou dit « fort ».", "recastFr": "Tu tapes doucement. Boum, boum… Et avec tes mains ?" },
+        { "parentFr": "La cuillère, ça sert à quoi ?", "expectedChild": "Il mime manger, ou dit « eat ».", "recastFr": "Ça sert à manger ! Et maintenant, ça sert aussi à taper." }
+      ],
+      "competencies": [
+        { "tagKind": "observe", "competencyId": "TK-PS-ART-INS-01" },
+        { "tagKind": "review", "competencyId": "TK-PS-VIV-OBJ-03" }
+      ]
+    },
+    {
+      "index": 4,
+      "kind": "story",
+      "title": "Histoire : Nounours a perdu son tube",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause boisson et repos, asseyez-vous avec l'enfant, Nounours, Lili, un cube et un tube. Racontez lentement (histoire originale Teka) en montrant les objets.",
+        "« Nounours veut faire de la musique avec son tube. Mais où est le tube ? Lili lui donne… un cube. “Non, Lili, ça, c'est un cube ! Il ne roule pas.” Lili cherche encore et trouve… le tube ! Nounours souffle dedans : tou-tou ! Lili rit et lève son pouce : “Bravo, Nounours !” »",
+        "Racontez une deuxième fois : l'enfant donne le bon objet à Nounours au bon moment, et souffle dans le tube avec lui.",
+        "Rituel de fin (1 min) : « C'est fini. Bravo ! » Au revoir Nounours, au revoir Lili."
+      ],
+      "expectedChildAction": "L'enfant écoute, donne le cube ou le tube au bon moment et fait « tou-tou » dans le tube.",
+      "dialogue": [
+        { "parentFr": "Lili donne… un cube ou un tube ?", "expectedChild": "Il montre le cube.", "recastFr": "Un cube ! Mais Nounours veut le tube." },
+        { "parentFr": "Tu donnes le tube à Nounours ?", "expectedChild": "Il donne le tube.", "recastFr": "Merci ! Le tube. Tou-tou !" }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-LNG-PRN-01" },
+        { "tagKind": "observe", "competencyId": "TK-PS-ART-INS-01" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: le cube / le tube = cube / tube (cardboard roll), le pouce = thumb, le pouf = pouffe or low cushion, une boule = a ball shape, taper / frotter / souffler = tap / rub / blow. French t and k are said without a puff of air. Say the words slowly and let your child watch your mouth; just point to the right object if they mix them up."
+  },
+  "practice": "Pendant la semaine, au rangement, jouez à « Montre-moi le cube… le tube » ; au bain ou à table, faites deviner un objet caché dans un sac en le touchant.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-PS-VIV-OBJ-03",
+      "minutes": 2,
+      "how": "Dans « L'orchestre du cube et du tube » : une ou deux fois, l'adulte demande à quoi sert un objet de cuisine (la cuillère, la casserole) ; l'enfant le mime ou le dit avec « ça sert à » (21 octobre)."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-PS-ART-INS-01",
+      "watchFor": "Dans l'orchestre : fait-il des sons avec au moins deux gestes différents (taper, frotter, souffler) ? Fait-il des bruits avec son corps (mains, pieds) ? Notez à part s'il a compris les verbes en français ou s'il a imité.",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-PS-LNG-PRN-01",
+      "watchFor": "Dans « Le cube ou le tube ? » : montre-t-il le bon objet pour « cube / tube » ? Pour « pouce / pouf » ? On note ce qu'il entend, pas ce qu'il prononce.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Une seule paire (le cube, le tube) avec les vrais objets ; dans le sac, deux objets seulement (une boule, un cube).",
+    "harder": "Ajoutez la paire « la main / le nain » (le petit personnage des contes, dessiné) ; quatre objets dans le sac ; l'enfant fait lui-même deviner un objet à Nounours."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : des blocs ou petites boîtes, des rouleaux en carton, une balle, un sac en tissu, un coussin et une casserole froide suffisent.",
+  "safety": [
+    "Objets plus gros que le poing de l'enfant ; pas de petite pièce (SR-SMALL).",
+    "Casserole froide et vide ; sons à volume moyen, on ne souffle jamais dans l'oreille de quelqu'un (SR-SOUND).",
+    "Sac en tissu ou taie jamais sur la tête de l'enfant.",
+    "Pause mouvement : l'enfant, allongé, roule seulement sur le côté (bras le long du corps ou au-dessus de la tête) sur un tapis, sol dégagé, adulte à côté ; jamais de galipette ni de poids sur la tête ou le cou. S'il préfère, il fait rouler une balle ou un tube à la place (SR-MOVE).",
+    "Le français d'abord ; un geste ou un mot anglais sont accueillis, sans correction (SR-FR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, yeux frottés, refus répétés, agitation, pleurs. Gardez une seule paire de mots, laissez tomber le sac à toucher, chantez doucement la comptine, puis rituel de fin. On garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "On ne fait répéter aucun mot « correctement » : avant cinq ans, l'adulte articule et redit. Si la parole reste très difficile à comprendre, demandez l'avis d'un professionnel ; Teka ne fait pas de diagnostic. Nommer les formes n'est pas attendu."
+}

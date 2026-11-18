@@ -1,0 +1,244 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-GS-2026-11-05",
+  "academicYear": "2026-2027",
+  "level": "GS",
+  "date": "2026-11-05",
+  "contentOrigin": "canonical",
+  "title": "Le cirque de Pilou : Pilou a peur, puis il est fier !",
+  "goals": [
+    {
+      "fr": "Enrichir une petite danse avec des gestes du cirque (marcher sur un fil au sol, faire passer une balle d'une main à l'autre, tourner et s'arrêter) en suivant les sons.",
+      "enParentNote": "Everything stays at floor level: the « tightrope » is a ribbon on the floor."
+    },
+    {
+      "fr": "Jouer avec les syllabes des mots d'émotions : enlever, ajouter, inverser, mélanger (é-mo-tion, sur-pris, con-tent)."
+    },
+    {
+      "fr": "Dessiner Pilou l'acrobate en regardant un modèle, puis regarder à nouveau pour ajouter des détails.",
+      "enParentNote": "New theme from today: characters' emotions and feelings."
+    }
+  ],
+  "childSentence": "Pilou avait peur de marcher sur le fil… il a essayé, et maintenant il est fier ! Sur-pris, à l'envers, ça fait pris-sur !",
+  "competencyLinks": {
+    "focus": ["TK-GS-PHY-EXP-01", "TK-GS-LNG-PHM-01", "TK-GS-ART-DES-01"],
+    "review": ["TK-GS-TSP-TRP-03", "TK-GSB-LNG-SUP-03"],
+    "observe": ["TK-GS-ART-INS-01"],
+    "readinessChecks": [
+      {
+        "competencyId": "TK-GSB-LNG-SUP-03",
+        "ifNotYetSeen": "Si l'enfant n'utilise pas encore le programme dessiné ou le calendrier pour savoir quoi faire, gardez-les chaque jour avec votre aide. Le 11 novembre, le jeu des écrits partira seulement de ces écrits très familiers ; ce repère n'est pas noté comme réussi."
+      }
+    ]
+  },
+  "entryCheck": "Hier, l'enfant a dansé comme le loup et la souris. S'il n'osait pas encore bouger librement, la danse du cirque reste aujourd'hui une suite de gestes simples à imiter, et les nouvelles coordinations ne sont pas notées comme réussies.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-GS-PHY-EXP-01",
+      "indicators": [
+        "Enchaîne deux gestes du cirque (marcher sur le fil, puis tourner) dans sa danse.",
+        "Fait passer une chaussette roulée d'une main à l'autre en marchant.",
+        "S'arrête net et reste immobile quand le son s'arrête."
+      ]
+    },
+    {
+      "competencyId": "TK-GS-LNG-PHM-01",
+      "indicators": [
+        "Enlève la dernière syllabe d'un mot de trois syllabes (é-mo-tion → é-mo).",
+        "Inverse les deux syllabes d'un mot (sur-pris → pris-sur).",
+        "Fusionne deux syllabes de deux prénoms de personnages (Pi-lou + Mi-na → Pi-na)."
+      ]
+    },
+    {
+      "competencyId": "TK-GS-ART-DES-01",
+      "indicators": [
+        "Regarde le modèle plusieurs fois pendant qu'il dessine.",
+        "Représente la position du modèle (bras écartés, une jambe levée).",
+        "Ajoute un détail vu sur le modèle après l'avoir regardé à nouveau."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Un ruban, une ficelle ou du ruban adhésif collé au sol : le « fil » de l'acrobate (2 m)",
+      "qty": "1",
+      "safety": "Bien collé au sol ; on ne monte sur rien (SR-HEIGHT)."
+    },
+    {
+      "item": "Deux chaussettes roulées (les balles du jongleur)",
+      "qty": "2",
+      "safety": "Objets mous seulement (SR-MOVE)."
+    },
+    {
+      "item": "Une casserole retournée et une cuillère en bois (le tambour du cirque)",
+      "qty": "1 + 1",
+      "safety": "On tape doucement ; volume modéré (SR-SOUND)."
+    },
+    {
+      "item": "Pilou le hérisson (marionnette) posé en acrobate, papier et crayons de couleur",
+      "qty": "1 + 2 feuilles",
+      "safety": "Crayons lavables et non toxiques (SR-ART)."
+    },
+    {
+      "item": "Le calendrier de la maison et le programme du jour dessiné (quatre petits dessins)",
+      "qty": "1 + 1",
+      "safety": "Rien à signaler."
+    }
+  ],
+  "preparation": {
+    "minutes": 9,
+    "steps": [
+      "Lisez le guide et la petite histoire du cirque une fois. C'est une semaine de petites vacances scolaires en RDC : Teka continue, la séance reste légère.",
+      "Déroulé : rituel 3 min → « Le robot des syllabes » 10 min → pause mouvement 3 min → « La danse du cirque » 9 min → eau 3 min → « Pilou l'acrobate » 9 min → rituel de fin 4 min.",
+      "Dessinez le programme du jour (robot, cirque, eau, crayon). Collez le fil au sol dans un espace dégagé.",
+      "Posez Pilou en acrobate (bras écartés) contre un mur. Rangez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour et programme du jour", "kind": "ritual", "minutes": 3, "adultGuided": true },
+    { "name": "Pause mouvement : les émotions qui bougent", "kind": "movement", "minutes": 3, "adultGuided": false },
+    { "name": "Eau et pause", "kind": "transition", "minutes": 3, "adultGuided": false },
+    { "name": "Rituel de fin : on coche le programme et on range", "kind": "ritual", "minutes": 4, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "block",
+      "title": "Le robot des syllabes",
+      "minutes": 10,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (3 min) : « Bonjour ! Regarde le programme : qu'est-ce qu'on fait d'abord ? » Repère de départ : l'enfant suit les dessins avec le doigt et dit l'ordre ; à la fin, il cochera chaque étape. (Pas encore vu : voir le repère.)",
+        "Le robot des syllabes (comme le 12 octobre) dit la date : « Au-jour-d'hui-nous-sommes-jeu-di-cinq-no-vembre. » L'enfant la redit en robot, puis normalement, avec le calendrier.",
+        "« Aujourd'hui, on parle des émotions des personnages. » Le robot dit : « con-tent, fâ-ché, sur-pris, é-mo-tion », puis « peur » (une seule syllabe). L'enfant frappe les syllabes avec vous : deux, deux, deux, trois, une.",
+        "Opérations : « Enlève la fin du mot é-mo-tion. » (é-mo) « Mets sur-pris à l'envers. » (pris-sur) « Ajoute mé au début de con-tent. » (mé-con-tent : ça existe, ça veut dire pas content !)",
+        "Mélange de prénoms : « Prends le début de Pi-lou et la fin de Mi-na. » (Pi-na) Puis l'enfant invente un mélange et vous le devinez.",
+        "Ensuite, pause mouvement (3 min) : vous dites une émotion, l'enfant marche comme ce personnage (content : en sautillant ; triste : lentement ; en colère : en tapant des pieds doucement ; surpris : il s'arrête net)."
+      ],
+      "expectedChildAction": "L'enfant suit le programme dessiné, dit la date en syllabes puis normalement, enlève, inverse et fusionne des syllabes de mots d'émotions et de prénoms de personnages.",
+      "dialogue": [
+        {
+          "parentFr": "Le robot dit sur-pris. Mets-le à l'envers !",
+          "expectedChild": "« Pris… sur ! »",
+          "recastFr": "Pris-sur ! Tu as inversé les deux syllabes : sur-pris devient pris-sur."
+        },
+        {
+          "parentFr": "Quelle date sommes-nous aujourd'hui ?",
+          "expectedChild": "« Jeudi… novembre. »",
+          "recastFr": "Aujourd'hui, nous sommes jeudi cinq novembre. Montre le cinq sur le calendrier."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-GSB-LNG-SUP-03" },
+        { "tagKind": "review", "competencyId": "TK-GS-TSP-TRP-03" },
+        { "tagKind": "focus", "competencyId": "TK-GS-LNG-PHM-01" }
+      ]
+    },
+    {
+      "index": 2,
+      "kind": "block",
+      "title": "La danse du cirque",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Racontez (1 min) : « Au cirque du quartier, Pilou veut être acrobate. Mais le fil lui fait peur : ses pattes tremblent. Mina lui dit : essaie doucement, un pied devant l'autre. Il essaie… il réussit ! Pilou est fier. »",
+        "Gestes du cirque : marcher sur le fil au sol, bras écartés ; faire passer une chaussette d'une main à l'autre en marchant ; tourner sur soi, puis s'arrêter en statue.",
+        "Le tambour commande : tapes lentes = grands pas sur le fil ; tapes rapides = petits pas rapides ; un frottement long de la cuillère = on tourne ; silence = statue.",
+        "L'enfant enchaîne sa danse du cirque sur votre tambour, puis c'est lui qui tape et vous qui dansez : vos gestes suivent ses sons.",
+        "Ensuite, eau et pause (3 min)."
+      ],
+      "expectedChildAction": "L'enfant marche sur le fil au sol, jongle d'une main à l'autre, tourne et s'arrête en statue, adapte ses gestes aux sons du tambour, puis crée des sons pour faire danser l'adulte.",
+      "dialogue": [
+        {
+          "parentFr": "Comment se sent Pilou avant de marcher sur le fil ?",
+          "expectedChild": "« Il a peur. » ou « scared ».",
+          "recastFr": "Il a peur : ses pattes tremblent. Et après, quand il a réussi ?"
+        },
+        {
+          "parentFr": "Écoute le tambour : c'est lent ou rapide ? Tes pieds font comment ?",
+          "expectedChild": "« Rapide ! » (il fait de petits pas)",
+          "recastFr": "Le tambour va vite, alors tes pieds font de petits pas rapides. Et quand le son s'arrête… statue !"
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-GS-PHY-EXP-01" },
+        { "tagKind": "observe", "competencyId": "TK-GS-ART-INS-01" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "block",
+      "title": "Pilou l'acrobate",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Montrez Pilou posé contre le mur, bras écartés : « Voici notre modèle. Regarde bien : où sont ses bras ? sa tête ? ses piquants ? »",
+        "L'enfant dessine Pilou sur son fil. Toutes les minutes environ : « Regarde encore le modèle. Qu'est-ce qui manque ? »",
+        "Changez la pose (une patte levée) et proposez un deuxième dessin rapide, ou demandez-lui de vous dessiner, vous, immobile en statue d'acrobate.",
+        "« Ton Pilou a peur ou il est fier ? » L'enfant ajoute la bouche et les yeux qui montrent l'émotion.",
+        "Juste après, rituel de fin (4 min) : l'enfant coche toutes les étapes du programme, range les crayons à leur place, puis montre son dessin à quelqu'un de la maison."
+      ],
+      "expectedChildAction": "L'enfant observe le modèle, le dessine en respectant sa position, regarde à nouveau pour ajouter des détails, puis ajoute l'émotion du personnage.",
+      "dialogue": [
+        {
+          "parentFr": "Regarde encore le modèle. Qu'est-ce qui manque sur ton dessin ?",
+          "expectedChild": "« Les piquants ! »",
+          "recastFr": "Les piquants sur son dos : tu les as vus en regardant bien. Tu les ajoutes ?"
+        },
+        {
+          "parentFr": "Ton Pilou, il se sent comment ?",
+          "expectedChild": "« Fier ! Il sourit. »",
+          "recastFr": "Il est fier : il sourit et il lève la tête. Ton dessin le montre bien."
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-GS-ART-DES-01" }]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: content = happy, fâché = cross, surpris = surprised, une émotion = a feeling, avoir peur = to be scared, fier = proud. Syllable games: enlever (remove), inverser (swap), mélanger (blend); a silent final e is not clapped. « Regarde le modèle » = look at the model. Today starts a new theme: characters' feelings; talk about characters, not about your child's own feelings."
+  },
+  "practice": "Pendant les vacances, gardez le programme dessiné pour une activité de la journée. Rejouez au robot des syllabes avec les prénoms des personnages. Dansez sur une casserole-tambour.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-GS-TSP-TRP-03",
+      "minutes": 2,
+      "how": "Dans « Le robot des syllabes » : l'enfant dit la date en syllabes de robot, puis normalement, en montrant le jour sur le calendrier."
+    },
+    {
+      "competencyId": "TK-GSB-LNG-SUP-03",
+      "minutes": 2,
+      "how": "Repère de départ et fin : l'enfant suit le programme dessiné pour dire l'ordre des activités, puis coche chaque étape et range les crayons."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-GS-ART-INS-01",
+      "watchFor": "Les gestes de l'enfant changent-ils avec les sons (lent, rapide, long, silence) ? Quand il tape, ses sons font-ils bouger l'adulte comme il le veut ?",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-GS-PHY-EXP-01",
+      "watchFor": "L'enfant enchaîne-t-il au moins deux gestes du cirque dans sa danse (fil, jonglage, tour, statue) ? Notez s'il imite ou s'il invente.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Mots de deux syllabes seulement (con-tent, sur-pris) et une seule opération (enlever) ; danse avec deux gestes ; dessiner seulement la tête et les bras du modèle.",
+    "harder": "Enlever la syllabe du milieu (é-mo-tion → é-tion) ; jongler en tournant ; dessiner le modèle dans deux positions différentes."
+  },
+  "printerFreeVariant": "Aucune impression : le programme est dessiné à la main, le fil est un ruban au sol, le tambour une casserole, le modèle la marionnette ou un adulte immobile.",
+  "safety": [
+    "Le « fil » reste au sol : on ne marche sur aucun meuble, banc ou rebord (SR-HEIGHT).",
+    "Espace dégagé, loin des coins de meubles ; seulement des chaussettes roulées pour jongler (SR-MOVE).",
+    "On tape doucement sur la casserole, loin des oreilles (SR-SOUND).",
+    "Les émotions sont celles de Pilou ; on ne demande pas à l'enfant de parler de ses propres peurs (SR-PRIV)."
+  ],
+  "fatigueAndStop": "Signes : tours trop rapides, chutes, agacement. Arrêtez les tours, gardez la marche sur le fil et une statue, puis un seul dessin. On laisse tomber d'abord le mélange des prénoms, puis le deuxième dessin. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Le cirque est imité au sol, sans agrès. Dessiner d'après un modèle à la maison prépare, sans le remplacer, le travail en atelier de la classe (SR-COLL, SR-IND)."
+}

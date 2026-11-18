@@ -1,0 +1,247 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-GS-2026-11-11",
+  "academicYear": "2026-2027",
+  "level": "GS",
+  "date": "2026-11-11",
+  "contentOrigin": "canonical",
+  "title": "Le facteur des écrits et la file des animaux",
+  "goals": [
+    {
+      "fr": "Différencier des écrits (liste, recette, carte, calendrier, livre, affiche) et choisir le bon écrit pour un projet de Pilou.",
+      "enParentNote": "The question is always « What do we write for that? »"
+    },
+    {
+      "fr": "Dire le rang d'un animal dans une file de dix : premier, deuxième, cinquième, dernier.",
+      "enParentNote": "Rank (« le troisième ») is different from quantity (« trois »)."
+    }
+  ],
+  "childSentence": "Pour ne pas oublier les bananes, Pilou écrit une liste ! Dans la file, Mina est la troisième, et Pilou est le dernier.",
+  "competencyLinks": {
+    "focus": ["TK-GS-LNG-SUP-01", "TK-GS-MTH-RNG-01"],
+    "review": ["TK-GS-MTH-QTY-06", "TK-GSB-PHY-COO-01", "TK-GSB-PHY-COO-02"],
+    "observe": ["TK-GS-VIV-MAT-04", "TK-GS-PHY-DEP-01"],
+    "readinessChecks": [
+      {
+        "competencyId": "TK-GSB-PHY-COO-01",
+        "ifNotYetSeen": "Si l'enfant ne coopère pas encore (attendre son tour, aider son partenaire), demain le jeu commence à deux pour un but commun, sans adversaire ; chercher une stratégie pour gagner est reporté et n'est pas noté comme réussi ce jour-là."
+      },
+      {
+        "competencyId": "TK-GSB-PHY-COO-02",
+        "ifNotYetSeen": "Si l'enfant ne tient pas encore le rôle d'attaquant puis de défenseur, demain le jeu garde un seul rôle à la fois, montré par un foulard ; le changement de rôle n'est pas noté comme réussi."
+      }
+    ]
+  },
+  "entryCheck": "Hier, l'enfant a dit à quoi servent une liste et un calendrier, et à qui était une carte. S'il n'y arrivait pas encore, le facteur n'apporte aujourd'hui que ces trois écrits, et différencier les types d'écrits n'est pas noté comme réussi.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-GS-LNG-SUP-01",
+      "indicators": [
+        "Nomme au moins quatre écrits et dit à quoi ils servent.",
+        "Choisit le bon écrit pour un projet (une liste pour les courses, une recette pour un gâteau).",
+        "Explique pourquoi un écrit ne convient pas (« un calendrier, ça ne dit pas comment faire le gâteau »)."
+      ]
+    },
+    {
+      "competencyId": "TK-GS-MTH-RNG-01",
+      "indicators": [
+        "Montre le premier, le troisième et le dernier animal de la file.",
+        "Place un animal à un rang donné (« Mets Mina en cinquième »).",
+        "Dit le rang d'un animal en précisant le sens (« en partant de la porte »)."
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "item": "Six écrits de la maison ou faits par l'adulte : liste, recette, carte de Mina, calendrier, livre, petite affiche",
+      "qty": "6",
+      "safety": "Aucune adresse ni nom de la famille visible (SR-PRIV)."
+    },
+    {
+      "item": "Un sac (le sac du facteur) et quatre boîtes ou cases dessinées : acheter, cuisiner, inviter, raconter",
+      "qty": "1 + 4",
+      "safety": "Rien à signaler."
+    },
+    {
+      "item": "Dix animaux, doudous ou figurines, dont Pilou et Mina, et une boîte (la boutique)",
+      "qty": "10 + 1",
+      "safety": "Sans petite pièce qui se détache."
+    },
+    {
+      "item": "Six bouteilles en plastique vides (les quilles) et des chaussettes roulées",
+      "qty": "6 + 6",
+      "safety": "Plastique seulement, jamais de verre ; objets mous pour lancer (SR-MOVE)."
+    },
+    {
+      "item": "Un coussin (le bouclier du défenseur) et un foulard (pour montrer le rôle)",
+      "qty": "1 + 1",
+      "safety": "Le foulard se tient à la main ou se noue à la taille, jamais au cou."
+    },
+    {
+      "item": "Le sac de récupération de la maison (ou un carton pour ranger le plastique)",
+      "qty": "1",
+      "safety": "Rien de coupant ni de sale dedans."
+    }
+  ],
+  "preparation": {
+    "minutes": 9,
+    "steps": [
+      "Lisez le guide une fois. Si un écrit manque, écrivez-le vite à la main (une liste de trois mots, une recette dessinée).",
+      "Déroulé : rituel 3 min → « Le facteur des écrits » 10 min → pause mouvement 3 min → « La file de la boutique » 9 min → eau 3 min → « Attaque, défense et quilles » 9 min → rituel de fin 4 min.",
+      "Mettez les écrits dans le sac du facteur. Dégagez un couloir de trois mètres pour les quilles, loin des fenêtres.",
+      "Rangez le téléphone ou l'écran hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : la date et la carte de Mina", "kind": "ritual", "minutes": 3, "adultGuided": true },
+    { "name": "Pause mouvement : le facteur qui court sur place", "kind": "movement", "minutes": 3, "adultGuided": false },
+    { "name": "Eau et pause", "kind": "transition", "minutes": 3, "adultGuided": false },
+    { "name": "Rituel de fin : un mot sur le jeu d'équipe", "kind": "ritual", "minutes": 4, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "block",
+      "title": "Le facteur des écrits",
+      "minutes": 10,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (3 min) : l'enfant dit la date avec le calendrier ; montrez la carte d'hier : « Pilou a écrit à Mina. Aujourd'hui, le facteur apporte d'autres écrits. »",
+        "Le facteur sort les écrits un par un. Pour chacun : « C'est quoi ? À quoi ça sert ? » L'enfant le pose dans la bonne case : acheter (liste), cuisiner (recette), inviter (carte), raconter (livre), savoir le jour (calendrier).",
+        "Projets de Pilou : « Pilou veut acheter des bananes sans oublier : quel écrit ? » « Il veut faire des beignets avec sa grand-mère : quel écrit ? » « Il veut que tout le quartier sache qu'il y a un spectacle : quel écrit ? » (l'affiche)",
+        "Faites une erreur exprès : « Pour faire le gâteau, je prends le calendrier ! » L'enfant explique pourquoi ça ne va pas.",
+        "Ensuite, pause mouvement (3 min) : le facteur court sur place, s'arrête devant une « maison » imaginaire et frappe : toc, toc, toc !"
+      ],
+      "expectedChildAction": "L'enfant nomme les écrits, dit à quoi ils servent, les range selon le projet, choisit le bon écrit pour chaque projet de Pilou et explique pourquoi un écrit ne convient pas.",
+      "dialogue": [
+        {
+          "parentFr": "Pilou veut faire des beignets. Quel écrit lui faut-il ?",
+          "expectedChild": "« Le livre ? »",
+          "recastFr": "Il lui faut la recette : elle dit ce qu'il faut et comment faire, étape par étape. Le livre, c'est pour raconter une histoire."
+        },
+        {
+          "parentFr": "Pour le gâteau, je prends le calendrier ! C'est bien ?",
+          "expectedChild": "« Non ! Il n'y a pas les œufs dedans ! »",
+          "recastFr": "Tu as raison : le calendrier dit les jours, pas comment faire le gâteau. Pour ça, il faut une recette."
+        }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-GS-LNG-SUP-01" }]
+    },
+    {
+      "index": 2,
+      "kind": "block",
+      "title": "La file de la boutique",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Les dix animaux font la queue devant la boutique. « Qui est le premier, le plus près de la boutique ? Et le dernier ? » L'enfant compte les rangs avec vous : premier, deuxième, troisième…",
+        "« Mets Mina en troisième. Mets Pilou en dernier. » Puis : « Quel est le rang du lapin ? » L'enfant compte depuis la boutique.",
+        "Retournez la boutique de l'autre côté : « Maintenant, qui est le premier ? » Il découvre que le rang change si on part de l'autre bout.",
+        "Deux files : six animaux devant une boutique, quatre devant l'autre. « Où il y a le plus de monde ? Combien de plus ? » L'enfant compte les deux files et compare.",
+        "Ensuite, eau et pause (3 min)."
+      ],
+      "expectedChildAction": "L'enfant nomme le premier et le dernier, place des animaux à un rang donné, dit le rang d'un animal à partir de la boutique, et compare deux files en comptant.",
+      "dialogue": [
+        {
+          "parentFr": "Mets Mina en cinquième.",
+          "expectedChild": "Il compte « un, deux, trois, quatre, cinq » et pose Mina.",
+          "recastFr": "Premier, deuxième, troisième, quatrième, cinquième : Mina est la cinquième dans la file."
+        },
+        {
+          "parentFr": "Six ici, quatre là. Où il y a le plus de monde ?",
+          "expectedChild": "« Ici, six ! »",
+          "recastFr": "Six, c'est plus que quatre : il y a plus de monde devant cette boutique-là."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-GS-MTH-RNG-01" },
+        { "tagKind": "review", "competencyId": "TK-GS-MTH-QTY-06" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "block",
+      "title": "Attaque, défense et quilles",
+      "minutes": 9,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Repère de départ, en équipe : « Toi et moi, on est une équipe : il faut faire tomber les six quilles. » Vous lancez chacun votre tour et vous vous redonnez les chaussettes. (Pas encore vu : voir le repère.)",
+        "Rôles : l'enfant prend le foulard, il est l'attaquant ; il lance pour faire tomber les quilles. Vous êtes le défenseur avec le coussin, à genoux, sans bouger les pieds. Puis on échange le foulard et les rôles. (Pas encore vu : voir le repère.)",
+        "Lancer loin et viser : reculez la ligne d'un pas quand c'est facile ; « Comment tu lances pour aller loin ? Et pour viser ? »",
+        "À la fin, ne dites rien : laissez l'enfant décider. Pense-t-il seul à ramasser les bouteilles et à les remettre dans le sac de récupération pour une autre fois ?",
+        "Juste après, rituel de fin (4 min) : « Qu'est-ce qui était bien dans notre équipe ? » L'enfant dit une chose (on s'est passé les chaussettes, on a attendu son tour)."
+      ],
+      "expectedChildAction": "L'enfant joue en équipe en se passant les chaussettes, tient le rôle d'attaquant puis de défenseur, lance loin et vise les quilles, et range de lui-même le plastique pour le réutiliser.",
+      "dialogue": [
+        {
+          "parentFr": "Tu as le foulard : tu es l'attaquant. Qu'est-ce que tu dois faire ?",
+          "expectedChild": "« Faire tomber les bouteilles ! »",
+          "recastFr": "Oui : l'attaquant lance pour faire tomber les quilles. Et moi, le défenseur, j'essaie de les protéger avec le coussin."
+        },
+        {
+          "parentFr": "Comment tu lances pour aller loin ?",
+          "expectedChild": "Il montre le bras levé.",
+          "recastFr": "Le bras en haut, par-dessus l'épaule, et tu regardes la quille que tu veux toucher."
+        }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-GSB-PHY-COO-01" },
+        { "tagKind": "review", "competencyId": "TK-GSB-PHY-COO-02" },
+        { "tagKind": "observe", "competencyId": "TK-GS-PHY-DEP-01" },
+        { "tagKind": "observe", "competencyId": "TK-GS-VIV-MAT-04" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: une liste = list, une recette = recipe, une affiche = poster, le facteur = postman. Le premier, le deuxième, le dernier = the first, the second, the last. L'attaquant / le défenseur = attacker / defender. At the end, wait silently: the observation is whether your child tidies and reuses the plastic without being asked."
+  },
+  "practice": "Pendant la semaine, demandez « Qu'est-ce qu'on écrit pour ça ? » avant les courses ou une recette. Dans une file au marché, demandez « On est les combientièmes ? ». Rejouez aux quilles en changeant de rôle.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-GS-MTH-QTY-06",
+      "minutes": 2,
+      "how": "Dans « La file de la boutique » : l'enfant compte deux files (six et quatre) et dit où il y a le plus de monde."
+    },
+    {
+      "competencyId": "TK-GSB-PHY-COO-01",
+      "minutes": 2,
+      "how": "Repère de départ d'« Attaque, défense et quilles » : l'enfant et l'adulte, en équipe, lancent chacun leur tour et se repassent les chaussettes."
+    },
+    {
+      "competencyId": "TK-GSB-PHY-COO-02",
+      "minutes": 2,
+      "how": "Même bloc : l'enfant tient le rôle d'attaquant avec le foulard, puis de défenseur avec le coussin."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-GS-VIV-MAT-04",
+      "watchFor": "Sans qu'on le lui demande, l'enfant ramasse-t-il les bouteilles et les remet-il dans le sac de récupération pour les réutiliser ? Pense-t-il à éteindre une lumière inutile ?",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-GS-PHY-DEP-01",
+      "watchFor": "L'enfant lance-t-il plus loin et vise-t-il mieux qu'au 3 novembre ? Change-t-il de geste selon la distance ? Jeu à deux, pas en groupe : étape préparatoire.",
+      "evidenceScope": "home_preparatory"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Trois écrits (liste, carte, livre) ; file de cinq animaux ; quilles à deux grands pas, sans défenseur.",
+    "harder": "L'enfant fait deviner un écrit en disant à quoi il sert ; file de dix en partant des deux bouts ; le défenseur peut se déplacer à genoux."
+  },
+  "printerFreeVariant": "Aucune impression : les écrits sont ceux de la maison ou écrits à la main ; animaux, bouteilles et chaussettes viennent de la maison.",
+  "safety": [
+    "On lance seulement des chaussettes roulées, loin des fenêtres et des personnes ; le défenseur reste à genoux, sans bouger les pieds (SR-MOVE).",
+    "Bouteilles en plastique vides seulement, jamais de verre.",
+    "Le foulard se tient à la main ou se noue à la taille, jamais autour du cou.",
+    "Écrits sans adresse ni nom de famille ; rien n'est photographié (SR-PRIV)."
+  ],
+  "fatigueAndStop": "Signes : lancers au hasard, excitation, disputes de rôle. Gardez le jeu en équipe sans rôles, puis rangez et terminez. On laisse tomber d'abord la file vue de l'autre bout, puis l'affiche. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Les jeux d'équipe et les lancers se jouent à deux : ils préparent, sans les remplacer, les jeux collectifs de l'école (SR-COLL). Les écrits de la maison restent privés (SR-PRIV, SR-IND)."
+}

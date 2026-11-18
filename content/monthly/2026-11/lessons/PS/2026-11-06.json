@@ -1,0 +1,207 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-PS-2026-11-06",
+  "academicYear": "2026-2027",
+  "level": "PS",
+  "date": "2026-11-06",
+  "contentOrigin": "canonical",
+  "title": "L'air qui souffle et la plante qui a soif",
+  "goals": [
+    {
+      "fr": "Sentir l'air d'un éventail sur sa joue et faire bouger un papier en soufflant.",
+      "enParentNote": "New today: moving air. Paper only; no balloons for a three-year-old."
+    },
+    {
+      "fr": "Arroser une plante avec un petit gobelet et toucher la terre : sèche ou mouillée ?",
+      "enParentNote": "New today: caring for a plant. A little water, regularly; you keep any seeds."
+    },
+    {
+      "fr": "Nommer des parties du corps (la joue, le front, la main, le ventre) sur soi en jouant avec l'air, puis sur le dessin de Nounours.",
+      "enParentNote": "Deepening body words; the child points on Nounours or where the air touches them, nothing more."
+    }
+  ],
+  "childSentence": "Je souffle, le papier s'envole ! La plante a soif : je l'arrose.",
+  "competencyLinks": {
+    "focus": ["TK-PS-VIV-ANI-03", "TK-PS-VIV-MAT-02", "TK-PS-VIV-COR-01"],
+    "review": ["TK-PS-LNG-CMP-02"],
+    "observe": [],
+    "readinessChecks": []
+  },
+  "entryCheck": "Point de départ : l'enfant sait souffler sur un mouchoir et porte un petit gobelet d'eau ; il nomme déjà quelques parties du corps (9 septembre, 20 octobre). Si l'éventail est nouveau, ce n'est pas un retard.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-PS-VIV-ANI-03",
+      "indicators": [
+        "Arrose la plante avec un petit gobelet quand l'adulte l'invite.",
+        "Touche la terre et dit ou montre si elle est sèche ou mouillée."
+      ]
+    },
+    {
+      "competencyId": "TK-PS-VIV-MAT-02",
+      "indicators": [
+        "Dit ou montre qu'il sent l'air sur sa joue quand on agite l'éventail.",
+        "Fait avancer un papier léger en soufflant ou en éventant."
+      ]
+    },
+    {
+      "competencyId": "TK-PS-VIV-COR-01",
+      "indicators": [
+        "Montre plusieurs parties du corps nommées en français (la joue, le front, la main).",
+        "Ajoute ou montre une partie du corps sur le dessin de Nounours (les bras, les jambes)."
+      ]
+    }
+  ],
+  "materials": [
+    { "item": "Une feuille de papier pliée en accordéon (l'éventail)", "qty": "2", "safety": "On évente la joue ou les mains, jamais les yeux." },
+    { "item": "Boules de papier froissé (une feuille entière chacune) et un mouchoir en papier", "qty": "3 + 1", "safety": "Grosses boules et mouchoir entier, posés au sol ou sur la table ; jamais à la bouche, pas de petits morceaux ; pas de ballon (SR-SMALL)." },
+    { "item": "Une plante en pot (plante de la maison, ou pot préparé à l'avance par l'adulte)", "qty": "1", "safety": "Plante connue et non toxique ; on ne goûte ni terre ni feuille ; mains lavées après. Semences hors de portée (SR-SMALL)." },
+    { "item": "Un petit gobelet en plastique et une cuvette sous le pot", "qty": "1 + 1", "safety": "Un fond d'eau ; on essuie tout de suite (SR-WATER)." },
+    { "item": "Une grande feuille et un gros feutre ; Nounours", "qty": "1 + 1 + 1", "safety": "Feutre lavable, capuchon gardé par l'adulte (SR-ART)." }
+  ],
+  "preparation": {
+    "minutes": 8,
+    "steps": [
+      "Lisez le guide une fois, avec la comptine du mois et l'histoire à voix haute.",
+      "Déroulé, à adapter : rituel d'ouverture 2 min → « Je sens l'air » 4 min → jeu libre 10 min → pause mouvement 5 min → « La plante a soif » 3 min → « La course des papiers et le dessin de Nounours » 12 min → boisson et repos 5 min → histoire 3 min → rituel de fin 1 min.",
+      "Pliez deux éventails en accordéon. Froissez trois grosses boules de papier. Posez la plante sur sa cuvette, au sol ou sur une table basse.",
+      "Couchez Nounours sur la grande feuille et tracez son contour au feutre (sans le dessiner en détail). Mettez le téléphone hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour et comptine du mois", "kind": "ritual", "minutes": 2, "adultGuided": true },
+    { "name": "Jeu libre, au choix de l'enfant (après l'éventail)", "kind": "free_play", "minutes": 10, "adultGuided": false },
+    { "name": "Pause mouvement : danser comme les feuilles dans le vent", "kind": "movement", "minutes": 5, "adultGuided": false },
+    { "name": "Pause boisson et repos (avant l'histoire)", "kind": "rest", "minutes": 5, "adultGuided": false },
+    { "name": "Rituel de fin : c'est fini", "kind": "ritual", "minutes": 1, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "micro_block",
+      "title": "Je sens l'air",
+      "minutes": 4,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (2 min) : « Bonjour ! On commence. » Chantez la comptine du mois : « Une cuillère, une assiette, / un bol de soupe, une fourchette ! / On met la table, un, deux, trois, / Nounours mange avec moi ! »",
+        "Agitez l'éventail doucement devant la joue de l'enfant : « Tu sens ? C'est de l'air, sur ta joue ! » Puis sur sa main, sur son front. À chaque fois, nommez l'endroit.",
+        "Donnez-lui l'éventail : il évente votre joue, puis Nounours. « Tu fais de l'air sur la main de Nounours ! »",
+        "Posez le mouchoir en papier sur la table : « Souffle ! » Il bouge. « L'air pousse le mouchoir. » Ensuite, jeu libre (10 min) puis pause mouvement (5 min)."
+      ],
+      "expectedChildAction": "L'enfant sent l'air sur sa joue, sa main, son front, évente l'adulte et Nounours, et fait bouger un mouchoir en soufflant.",
+      "dialogue": [
+        { "parentFr": "Tu sens l'air ? Où ?", "expectedChild": "Il touche sa joue, ou dit « here ».", "recastFr": "Sur ta joue ! L'air est sur ta joue." },
+        { "parentFr": "Souffle sur le mouchoir !", "expectedChild": "Il souffle, le mouchoir bouge.", "recastFr": "Il bouge ! L'air pousse le mouchoir." }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-VIV-MAT-02" },
+        { "tagKind": "focus", "competencyId": "TK-PS-VIV-COR-01" }
+      ]
+    },
+    {
+      "index": 2,
+      "kind": "micro_block",
+      "title": "La plante a soif",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement, allez voir la plante ensemble. « Touche la terre avec ton doigt. Elle est sèche ou mouillée ? » Si elle est sèche : « La plante a soif ! »",
+        "Remplissez le petit gobelet d'un fond d'eau. L'enfant verse doucement au pied de la plante, pas sur les feuilles. « Doucement… stop ! C'est assez. »",
+        "Touchez de nouveau : « Maintenant, la terre est mouillée. » Décidez ensemble : « On revient la voir lundi. » Puis lavez-vous les mains tous les deux."
+      ],
+      "expectedChildAction": "L'enfant touche la terre, dit ou montre si elle est sèche, arrose avec un petit gobelet et s'arrête quand l'adulte dit « stop ».",
+      "dialogue": [
+        { "parentFr": "La terre est sèche ou mouillée ?", "expectedChild": "« Sèche ! » ou « dry ».", "recastFr": "Sèche. La plante a soif. On l'arrose ?" },
+        { "parentFr": "Et maintenant ?", "expectedChild": "Il touche, dit « mouillée ».", "recastFr": "Mouillée ! La plante a bu. Merci pour elle." }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-VIV-ANI-03" }]
+    },
+    {
+      "index": 3,
+      "kind": "play",
+      "title": "La course des papiers et le dessin de Nounours",
+      "minutes": 12,
+      "optional": false,
+      "adultGuided": false,
+      "steps": [
+        "Juste après la plante, posez au sol les boules de papier, les éventails et la grande feuille avec le contour de Nounours. L'enfant choisit son jeu. C'est lui qui décide.",
+        "Course des papiers : à genoux au sol, il souffle ou évente une boule de papier pour la faire avancer jusqu'à un coussin. Faites la course avec lui, doucement.",
+        "Dessin de Nounours : à côté du contour, Nounours en vrai. « Où sont les yeux de Nounours ? » Il peut dessiner des ronds pour les yeux, des traits pour les bras. Ne corrigez pas le dessin.",
+        "Ensuite, rangez et passez à la pause boisson et repos (5 min)."
+      ],
+      "expectedChildAction": "L'enfant fait avancer une boule de papier en soufflant ou en éventant, et/ou ajoute des parties du corps sur le contour de Nounours en les nommant ou en les montrant.",
+      "dialogue": [
+        { "parentFr": "(S'il souffle) Ta boule avance ! Avec quoi tu la pousses ?", "expectedChild": "Il souffle encore, ou montre sa bouche.", "recastFr": "Avec l'air de ta bouche ! Tu souffles fort." },
+        { "parentFr": "Tu dessines quoi sur Nounours ?", "expectedChild": "« Les yeux ! » ou montre le visage.", "recastFr": "Les yeux de Nounours. Et sa bouche ? Ses bras ?" }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-VIV-MAT-02" },
+        { "tagKind": "focus", "competencyId": "TK-PS-VIV-COR-01" }
+      ]
+    },
+    {
+      "index": 4,
+      "kind": "story",
+      "title": "Histoire : le soir où il y avait du vent",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause boisson et repos, asseyez-vous avec l'enfant, Nounours et l'éventail. Racontez lentement (histoire originale Teka), avec des pauses.",
+        "« Ce soir, il y a du vent. Le vent souffle sur la joue de Nounours : fffff ! D'abord, Nounours arrose sa plante, elle a soif. Après, il se lave les mains. Après, il met son pyjama. Et après… (pause) il va au lit ! Le vent chante doucement à la fenêtre. Bonne nuit, Nounours. »",
+        "Racontez une deuxième fois en vous arrêtant avant chaque « après… » : l'enfant dit ou mime ce qui vient ensuite, et évente la joue de Nounours avec le vent.",
+        "Rituel de fin (1 min) : « C'est fini. Bravo ! » Au revoir Nounours."
+      ],
+      "expectedChildAction": "L'enfant écoute, devine ou mime l'étape suivante de la soirée de Nounours quand l'adulte fait une pause, et fait le vent avec l'éventail.",
+      "dialogue": [
+        { "parentFr": "Il met son pyjama. Et après… ?", "expectedChild": "Il couche Nounours, ou dit « dodo ».", "recastFr": "Il va au lit ! Bonne nuit, Nounours." },
+        { "parentFr": "Le vent souffle sur quoi ?", "expectedChild": "Il évente la joue de Nounours.", "recastFr": "Sur la joue de Nounours. Fffff !" }
+      ],
+      "competencies": [
+        { "tagKind": "review", "competencyId": "TK-PS-LNG-CMP-02" },
+        { "tagKind": "focus", "competencyId": "TK-PS-VIV-MAT-02" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: l'air / le vent = air / wind, souffler = to blow, un éventail = a fan, la plante a soif = the plant is thirsty, arroser = to water, sèche / mouillée = dry / wet, la joue / le front = cheek / forehead. Paper only: no balloons for a three-year-old. A little water, and the child pours at the base of the plant."
+  },
+  "practice": "Pendant la semaine, l'enfant touche la terre de la plante chaque soir et l'arrose si elle est sèche ; dehors, regardez ensemble ce que fait le vent dans les feuilles.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-PS-LNG-CMP-02",
+      "minutes": 2,
+      "how": "Dans l'histoire : l'adulte s'arrête avant chaque « après… » de la soirée de Nounours ; l'enfant devine ou mime l'étape suivante (se laver, le pyjama, le lit)."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-PS-VIV-MAT-02",
+      "watchFor": "Avec l'éventail et la course des papiers : dit-il ou montre-t-il qu'il sent l'air ? Fait-il avancer le papier en soufflant ou en éventant ? Notez à part s'il a compris « souffle » en français.",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-PS-VIV-ANI-03",
+      "watchFor": "Avec la plante : touche-t-il la terre ? Arrose-t-il doucement quand vous l'invitez ? S'arrête-t-il au « stop » ? Notez-le, et revenez voir la plante les jours suivants.",
+      "evidenceScope": "home"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "L'adulte tient l'éventail ; l'enfant souffle seulement sur le mouchoir ; il arrose en tenant le gobelet avec l'adulte ; deux parties du corps seulement (la joue, la main).",
+    "harder": "Deux boules de papier en même temps ; l'enfant dit seul si la terre est sèche ; il ajoute trois parties du corps sur le dessin de Nounours."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : une feuille pliée en éventail, du papier froissé, une plante en pot, un gobelet et une grande feuille pour le contour de Nounours suffisent.",
+  "safety": [
+    "Pas de ballon de baudruche ni de petit morceau de papier : grosses boules froissées et mouchoir entier, qui restent au sol ou sur la table ; on souffle de loin, le papier ne va jamais à la bouche ; on le jette ou le range à la fin (SR-SMALL).",
+    "Plante de la maison connue et non toxique ; on ne goûte ni la terre ni les feuilles, doigts loin de la bouche, et on se lave les mains après avoir touché la terre. Si l'adulte sème une graine, il garde les semences hors de portée (SR-SMALL).",
+    "Un fond d'eau dans le gobelet ; cuvette sous le pot ; on essuie tout de suite (SR-WATER).",
+    "On évente la joue ou les mains, jamais les yeux ; feutre lavable, capuchon gardé par l'adulte (SR-ART).",
+    "Les mots du corps restent simples et calmes, sur l'enfant qui le veut ou sur Nounours (SR-EVAR)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, yeux frottés, refus répétés, agitation, pleurs. Gardez l'éventail sur la joue et l'arrosage, puis le rituel de fin. On laisse tomber d'abord la course des papiers, puis le dessin ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "L'élevage et les cultures de la classe ne sont pas reproduits : une plante de la maison suffit. Les ballons et petits jouets légers sont exclus pour la petite section. Le dessin du corps n'est pas évalué."
+}

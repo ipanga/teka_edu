@@ -1,0 +1,213 @@
+{
+  "schema": "teka-lesson/1",
+  "lessonId": "TK-LSN-PS-2026-11-26",
+  "academicYear": "2026-2027",
+  "level": "PS",
+  "date": "2026-11-26",
+  "contentOrigin": "canonical",
+  "title": "Frère Jacques et le coq qui parle deux langues",
+  "goals": [
+    {
+      "fr": "Écouter et chanter une chanson connue en français, puis l'entendre dans une autre langue, et remarquer que « ça se dit autrement ».",
+      "enParentNote": "New today: the same song in French and another language. French always comes first; English (your child's strong language) or a family language is a comparison and a confidence moment."
+    },
+    {
+      "fr": "Jouer avec sa voix : faire le coq, le chien, la sirène, tout doucement puis plus fort.",
+      "enParentNote": "French animal sounds differ from English ones (cocorico, ouaf). Moderate volume."
+    },
+    {
+      "fr": "Marcher en équilibre sur un chemin tracé au sol : de feuille en feuille, puis pied devant pied sur une ligne.",
+      "enParentNote": "New today: balance on soft, unusual surfaces, at floor level only."
+    }
+  ],
+  "childSentence": "Frère Jacques, dormez-vous ? En anglais, ça se dit autrement ! Cocorico !",
+  "competencyLinks": {
+    "focus": ["TK-PS-LNG-DIV-01", "TK-PS-PHY-EQU-02", "TK-PS-ART-VOX-01"],
+    "review": ["TK-PS-ART-DES-02", "TK-PS-MTH-MOT-02"],
+    "observe": [],
+    "readinessChecks": []
+  },
+  "entryCheck": "Point de départ : l'enfant chante des comptines avec vous et a dessiné « avec une idée » le 16 novembre. Il connaît peut-être déjà des chansons en anglais : c'est une force. Le chemin d'équilibre au sol est nouveau : on tient la main la première fois.",
+  "successIndicators": [
+    {
+      "competencyId": "TK-PS-LNG-DIV-01",
+      "indicators": [
+        "Montre de l'intérêt quand il entend la chanson dans l'autre langue.",
+        "Répète un mot ou un salut dans l'autre langue.",
+        "Dit ou montre qu'en français, « ça se dit autrement »."
+      ]
+    },
+    {
+      "competencyId": "TK-PS-PHY-EQU-02",
+      "indicators": [
+        "Traverse le chemin de feuilles collées au sol, puis fait quelques pas sur la ligne, un pied devant l'autre.",
+        "Tient un instant sur un pied sur un tapis qui ne glisse pas, et se relève s'il tombe."
+      ]
+    },
+    {
+      "competencyId": "TK-PS-ART-VOX-01",
+      "indicators": [
+        "Fait des cris d'animaux ou des bruits d'objets à partir de cartes.",
+        "Fait varier sa voix entre doux et plus fort."
+      ]
+    }
+  ],
+  "materials": [
+    { "item": "Cinq grandes feuilles de papier de deux couleurs, du ruban adhésif de masquage et un tapis qui ne glisse pas", "qty": "5 + 1 + 1", "safety": "Feuilles et ligne collées à plat au sol, loin des meubles ; pas de coussin ; pieds nus (SR-HEIGHT, SR-MOVE)." },
+    { "item": "Quatre cartes dessinées : un coq, un chien, un chat, une ambulance", "qty": "4", "safety": "Dessins seulement." },
+    { "item": "Une feuille et des feutres lavables", "qty": "1 + 3", "safety": "Capuchons gardés par l'adulte (SR-ART, SR-SMALL)." },
+    { "item": "Nounours et Lili la tortue", "qty": "2", "safety": "Peluches sans petite pièce (SR-SMALL)." }
+  ],
+  "preparation": {
+    "minutes": 6,
+    "steps": [
+      "Lisez le guide une fois. Révisez « Frère Jacques » (comptine traditionnelle) en français, et la version que vous connaissez dans une autre langue (en anglais : « Are you sleeping, Brother John ? », ou une langue de la famille).",
+      "Déroulé, à adapter : rituel d'ouverture 2 min → « Frère Jacques en deux langues » 4 min → jeu libre 10 min → pause mouvement 5 min → « Le concert des voix » 3 min → « Le chemin d'équilibre » 12 min → boisson et repos 5 min → histoire 3 min → rituel de fin 1 min.",
+      "Dessinez les quatre cartes. Collez à plat au sol trois feuilles en chemin, à un petit pas d'écart, puis une ligne de ruban adhésif de deux grands pas ; posez le tapis au bout. Gardez deux feuilles pour le défi.",
+      "Mettez le téléphone hors de vue de l'enfant."
+    ]
+  },
+  "segments": [
+    { "name": "Rituel d'ouverture : bonjour et comptine du mois", "kind": "ritual", "minutes": 2, "adultGuided": true },
+    { "name": "Jeu libre, au choix de l'enfant (après la chanson)", "kind": "free_play", "minutes": 10, "adultGuided": false },
+    { "name": "Pause mouvement : la cloche qui sonne, ding, dang, dong", "kind": "movement", "minutes": 5, "adultGuided": false },
+    { "name": "Pause boisson et repos (avant l'histoire)", "kind": "rest", "minutes": 5, "adultGuided": false },
+    { "name": "Rituel de fin : c'est fini", "kind": "ritual", "minutes": 1, "adultGuided": true }
+  ],
+  "activities": [
+    {
+      "index": 1,
+      "kind": "micro_block",
+      "title": "Frère Jacques en deux langues",
+      "minutes": 4,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Juste avant, rituel d'ouverture (2 min) : « Bonjour ! On commence. » Chantez la comptine du mois avec les gestes.",
+        "Chantez d'abord en français, avec les gestes (dormir, la cloche) : « Frère Jacques, frère Jacques, / dormez-vous ? Dormez-vous ? / Sonnez les matines, sonnez les matines, / ding, dang, dong ! »",
+        "Puis : « Écoute : la même chanson, dans une autre langue ! » Chantez-la en anglais ou dans une langue de la famille. « C'est pareil ? La musique est pareille, mais les mots sont différents. »",
+        "Rechantez en français : il fait les gestes et dit « ding, dang, dong ». Puis saluez Nounours en deux langues : « Bonjour ! Hello ! » Ensuite, jeu libre (10 min) puis pause mouvement (5 min)."
+      ],
+      "expectedChildAction": "L'enfant écoute la chanson en français puis dans une autre langue, fait les gestes, chante « ding, dang, dong » et salue Nounours en deux langues.",
+      "dialogue": [
+        { "parentFr": "C'est la même chanson ?", "expectedChild": "« Oui ! » ou il chante en anglais.", "recastFr": "Oui, la même musique ! En anglais, ça se dit autrement. En français : Frère Jacques." },
+        { "parentFr": "Comment on dit bonjour en anglais ?", "expectedChild": "« Hello ! »", "recastFr": "Hello ! Et en français : bonjour !" }
+      ],
+      "competencies": [{ "tagKind": "focus", "competencyId": "TK-PS-LNG-DIV-01" }]
+    },
+    {
+      "index": 2,
+      "kind": "micro_block",
+      "title": "Le concert des voix",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause mouvement, montrez la carte du coq : « En français, le coq fait cocorico ! » L'enfant fait le coq. « Et en anglais ? » Il dit peut-être le cri anglais : « Ah oui, en anglais, ça se dit autrement ! »",
+        "Le chien : « ouaf, ouaf ! », le chat : « miaou ! », l'ambulance : « pin-pon, pin-pon ! » (la voix monte et descend).",
+        "Jeu doux / fort : le chat tout doucement, puis un peu plus fort (jamais crier dans les oreilles)."
+      ],
+      "expectedChildAction": "L'enfant fait les cris des animaux et la sirène à partir des cartes, joue avec une voix douce puis plus forte, et compare peut-être avec l'anglais.",
+      "dialogue": [
+        { "parentFr": "Le coq fait… ?", "expectedChild": "« Cocorico ! » ou le cri anglais.", "recastFr": "Cocorico ! En français, le coq fait cocorico." },
+        { "parentFr": "Le chat, tout doucement…", "expectedChild": "« Miaou… » tout bas.", "recastFr": "Miaou… tout doux. Et un peu plus fort : miaou !" }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-ART-VOX-01" },
+        { "tagKind": "focus", "competencyId": "TK-PS-LNG-DIV-01" }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "play",
+      "title": "Le chemin d'équilibre",
+      "minutes": 12,
+      "optional": false,
+      "adultGuided": false,
+      "steps": [
+        "Juste après le concert, montrez le chemin : « On marche de feuille en feuille, puis sur la ligne, un pied devant l'autre, en équilibre ! » La première fois, tenez sa main. Puis il essaie seul, en marchant lentement, sans sauter.",
+        "Au bout, sur le tapis : se tenir sur un pied, marcher à genoux, faire l'arbre les bras levés. S'il tombe : « Tu tombes… tu te relèves ! »",
+        "Petit défi : sur la table, faites un modèle avec deux feuilles de couleurs : feuille rouge, feuille bleue. « Tu fais le même chemin, à côté ? » Il pose les feuilles sur la table, pas au sol. Puis il peut aussi dessiner un animal en disant d'abord ce qu'il va dessiner. C'est lui qui décide.",
+        "Ensuite, rangez et passez à la pause boisson et repos (5 min)."
+      ],
+      "expectedChildAction": "L'enfant marche en équilibre de feuille en feuille et sur la ligne, tient sur un pied sur le tapis, refait un petit chemin alterné à côté du modèle, ou dessine un animal annoncé.",
+      "dialogue": [
+        { "parentFr": "Tu marches en équilibre ?", "expectedChild": "Il marche, les bras écartés.", "recastFr": "En équilibre, doucement, un pied devant l'autre !" },
+        { "parentFr": "Tu vas dessiner quoi ?", "expectedChild": "« Le coq ! »", "recastFr": "Tu vas dessiner le coq. Vas-y ! Cocorico !" }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-PHY-EQU-02" },
+        { "tagKind": "review", "competencyId": "TK-PS-MTH-MOT-02" },
+        { "tagKind": "review", "competencyId": "TK-PS-ART-DES-02" }
+      ]
+    },
+    {
+      "index": 4,
+      "kind": "story",
+      "title": "Histoire : le coq qui parlait deux langues",
+      "minutes": 3,
+      "optional": false,
+      "adultGuided": true,
+      "steps": [
+        "Après la pause boisson et repos, asseyez-vous avec l'enfant, Nounours, Lili et la carte du coq. Racontez lentement (histoire originale Teka).",
+        "« Un matin, un coq chante : “Cocorico !” Lili ne comprend pas. Le coq chante autrement, comme les coqs d'un autre pays. Lili rit : “Ah ! C'est pareil, mais ça se dit autrement !” Nounours dort encore : “Frère Jacques, dormez-vous ?” chante Lili. Ding, dang, dong ! Nounours se réveille. »",
+        "Racontez une deuxième fois : l'enfant fait le coq et chante « ding, dang, dong » avec Lili.",
+        "Rituel de fin (1 min) : « C'est fini. Bravo ! » Au revoir Nounours, au revoir Lili."
+      ],
+      "expectedChildAction": "L'enfant écoute, fait le coq dans les deux langues avec l'adulte et chante « ding, dang, dong ».",
+      "dialogue": [
+        { "parentFr": "Le coq chante… ?", "expectedChild": "« Cocorico ! »", "recastFr": "Cocorico ! Et ailleurs, ça se dit autrement." },
+        { "parentFr": "Nounours dort. Qu'est-ce que Lili chante ?", "expectedChild": "« Frère Jacques ! »", "recastFr": "Frère Jacques, dormez-vous ? Ding, dang, dong !" }
+      ],
+      "competencies": [
+        { "tagKind": "focus", "competencyId": "TK-PS-LNG-DIV-01" },
+        { "tagKind": "focus", "competencyId": "TK-PS-ART-VOX-01" }
+      ]
+    }
+  ],
+  "englishParentBridge": {
+    "flagged": true,
+    "text": "For the parent only: ça se dit autrement = it is said differently, la même chanson = the same song, en équilibre = balancing, doucement / plus fort = softly / louder, cocorico / ouaf / miaou / pin-pon = French animal and siren sounds. « Frère Jacques » is traditional; sing it in French first, then in English or a family language. Teka does not teach English: this values languages."
+  },
+  "practice": "Pendant la semaine, chantez « Frère Jacques » en français au réveil, puis dans l'autre langue ; faites les cris des animaux en français ; refaites le chemin d'équilibre collé au sol.",
+  "embeddedRevision": [
+    {
+      "competencyId": "TK-PS-ART-DES-02",
+      "minutes": 2,
+      "how": "Dans « Le chemin d'équilibre » : l'enfant peut dessiner un animal en disant d'abord ce qu'il va dessiner ; l'adulte écrit ses mots sous le dessin (16 novembre)."
+    },
+    {
+      "competencyId": "TK-PS-MTH-MOT-02",
+      "minutes": 2,
+      "how": "Dans « Le chemin d'équilibre » : sur la table, l'enfant refait à côté du modèle un petit chemin alterné (feuille rouge, feuille bleue, feuille rouge, feuille bleue) (9 novembre)."
+    }
+  ],
+  "observation": [
+    {
+      "competencyId": "TK-PS-LNG-DIV-01",
+      "watchFor": "Dans « Frère Jacques en deux langues » : montre-t-il de l'intérêt pour l'autre version ? Répète-t-il un mot ? Dit-il que « ça se dit autrement » ? L'autre langue n'est pas évaluée.",
+      "evidenceScope": "home"
+    },
+    {
+      "competencyId": "TK-PS-PHY-EQU-02",
+      "watchFor": "Dans « Le chemin d'équilibre » : va-t-il de feuille en feuille, puis sur la ligne ? Tient-il un instant sur un pied ? Se relève-t-il seul ? La maison remplace la salle de motricité : observation partielle.",
+      "evidenceScope": "home_preparatory"
+    }
+  ],
+  "difficultyVariants": {
+    "easier": "Seulement la version française et un salut dans l'autre langue ; deux cartes de cris ; trois feuilles seulement, l'adulte tient la main.",
+    "harder": "L'enfant chante un bout de la chanson dans les deux langues ; il invente un cri d'animal ; il fait toute la ligne pied devant pied en portant Nounours."
+  },
+  "printerFreeVariant": "Aucune impression n'est nécessaire : du papier, du ruban adhésif, un tapis, quatre cartes dessinées à la main et la voix de l'adulte suffisent.",
+  "safety": [
+    "Chemin au niveau du sol : feuilles et ligne collées à plat, rien en relief, pas de coussin ni de couverture qui glisse ; loin des meubles ; on marche, on ne saute pas ; jamais sur un lit ou un canapé (SR-HEIGHT, SR-MOVE).",
+    "Pieds nus sur un sol non glissant ; tapis qui ne glisse pas ; adulte à portée de bras.",
+    "Voix à volume moyen ; on ne crie jamais dans les oreilles (SR-SOUND).",
+    "Les langues de la famille sont valorisées ; aucune n'est jugée (SR-FR).",
+    "Feutres lavables ; capuchons gardés par l'adulte (SR-ART)."
+  ],
+  "fatigueAndStop": "Signes : bâillements, yeux frottés, chutes répétées, refus, agitation, pleurs. Gardez la chanson en français et trois feuilles, puis le rituel de fin. On laisse tomber d'abord le chemin alterné et le dessin, puis la sirène ; on garde l'histoire si l'enfant la veut. Rien n'est « en retard » (SR-FAT).",
+  "screenUse": "Aucun écran n'est nécessaire pour l'enfant ; l'adulte chante les deux versions.",
+  "screenAway": "L'adulte lit le guide avant la séance ; pendant la séance, le téléphone ou l'ordinateur reste hors de vue de l'enfant.",
+  "limitations": "Teka n'enseigne pas l'anglais : il s'agit d'ouverture aux langues. Piscines, patinoires et matériel de gymnase sont des lieux collectifs hors de Teka (SR-COLL). Aucune technique vocale n'est attendue."
+}
