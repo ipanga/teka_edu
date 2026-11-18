@@ -808,38 +808,88 @@ describe("teka-lesson-rules/2 (migration 0020): SQL and Node agree on all 426 sl
    * multiplicity the accepted rules already require; the frozen four-argument helper keeps its
    * set answer (historical control). Every mutant is accepted by the FULL Zod contract first and
    * is built without mutating its witness; SQL and Node must give the same answer (as sets).
+   *
+   * Test harness only (CI run 44370760365, attempts 1 and 2: the single serial test exceeded the
+   * unchanged 60 s Vitest timeout with no assertion failure): the exhaustive enumeration is split
+   * MECHANICALLY into one test per level (PS, GS) plus one control test. The mutant builder, the
+   * witness and every per-mutant assertion are unchanged; no timeout or retry is changed. The
+   * original combined minimum (more than 426 cases over the 426 slots) is checked in the control
+   * test from the SAME pure builder over the SAME two-level partition, and each level test pins
+   * that it executed exactly the builder's planned cases for its 213 slots (no shared state).
    */
-  it("exact multiplicity: a duplicate in every constrained structure of every slot is refused by rules/2 in BOTH validators with exactly its code; the frozen helper and rules/1 keep the historical answer; order and repeated service stay accepted", async () => {
+  const MULTIPLICITY_LEVELS: readonly Level[] = ["PS", "GS"];
+  const SLOTS_PER_LEVEL = 213;
+  const dup = (xs: readonly string[]) => [...xs, xs[0]!];
+  const ifs = (id: string) => ({ competencyId: id, ifNotYetSeen: "Témoin synthétique." });
+  const rev = (id: string) => ({ competencyId: id, minutes: 2, how: "Témoin synthétique." });
+  const ind = (id: string) => ({ competencyId: id, indicators: ["Témoin synthétique 1.", "Témoin synthétique 2."] });
+  /** The duplicate-per-constrained-structure mutants of one witness (pure; never mutates `doc`). */
+  const multiplicityMutants = (doc: LessonContent): [string, LessonContent][] => {
+    const mutants: [string, LessonContent][] = [];
+    for (const kind of ["focus", "review", "observe"] as const)
+      if (doc.competencyLinks[kind].length > 0) mutants.push(["matrix_links_not_exact", { ...doc, competencyLinks: { ...doc.competencyLinks, [kind]: dup(doc.competencyLinks[kind]) } }]);
+    if (doc.competencyLinks.readinessChecks.length > 0)
+      mutants.push(["readiness_checks_not_exact", { ...doc, competencyLinks: { ...doc.competencyLinks, readinessChecks: dup(doc.competencyLinks.readinessChecks.map((r) => r.competencyId)).map(ifs) } }]);
+    if (doc.embeddedRevision.length > 0) mutants.push(["embedded_revision_not_one_per_review", { ...doc, embeddedRevision: dup(doc.embeddedRevision.map((r) => r.competencyId)).map(rev) }]);
+    if (doc.successIndicators.length > 0) mutants.push(["success_indicators_not_one_per_focus", { ...doc, successIndicators: dup(doc.successIndicators.map((r) => r.competencyId)).map(ind) }]);
+    return mutants;
+  };
+  /** The slots of one level, in the original enumeration order (level, date). */
+  const levelSlots = (all: Map<string, SlotTag[]>, level: Level) => [...all].filter(([k]) => k.split(":")[0] === level);
+  /** The planned number of mutants of one level (pure; same builder, same witnesses). */
+  const plannedCases = (g: Set<string>, slots: [string, SlotTag[]][]) =>
+    slots.reduce((n, [k, tags]) => {
+      const [level, date] = k.split(":") as [Level, string];
+      return n + multiplicityMutants(witness(g, level, date, tags)).length;
+    }, 0);
+
+  for (const lvl of MULTIPLICITY_LEVELS) {
+    it(`exact multiplicity (${lvl}, all ${SLOTS_PER_LEVEL} slots): a duplicate in every constrained structure of every ${lvl} slot is refused by rules/2 in BOTH validators with exactly its code; the frozen helper and rules/1 keep the historical answer`, async () => {
+      const crev = await crevOf();
+      const all = await slotTags(crev);
+      expect(all.size).toBe(426);
+      const slots = levelSlots(all, lvl);
+      expect(slots).toHaveLength(SLOTS_PER_LEVEL);
+      const g = await guardedOf(crev);
+      const planned = plannedCases(g, slots);
+      expect(planned).toBeGreaterThan(0);
+      const before = await count("select count(*)::int as n from lesson_revision", []);
+      let cases = 0;
+      let visited = 0;
+      for (const [k, tags] of slots) {
+        const [level, date] = k.split(":") as [Level, string];
+        const doc = witness(g, level, date, tags);
+        const snapshot = JSON.stringify(doc);
+        const legacy = validateLesson(doc, tags);
+        const mutants = multiplicityMutants(doc);
+        for (const [code, m] of mutants) {
+          expect([k, code, lessonContent.safeParse(m).success]).toEqual([k, code, true]);
+          expect([k, code, await sqlV2(crev, m), validateLesson(m, tags, RULES2)]).toEqual([k, code, [code], [code]]);
+          expect([k, code, sorted(await sqlV1(crev, m)), sorted(validateLesson(m, tags))]).toEqual([k, code, sorted(legacy), sorted(legacy)]);
+          cases++;
+        }
+        expect([k, JSON.stringify(doc) === snapshot]).toEqual([k, true]);
+        visited++;
+      }
+      expect(visited).toBe(SLOTS_PER_LEVEL);
+      expect(cases).toBe(planned);
+      expect(await count("select count(*)::int as n from lesson_revision", [])).toBe(before);
+      expect(await count("select count(*)::int as n from monthly_package where content_origin = 'canonical'", [])).toBe(0);
+    });
+  }
+
+  it("exact multiplicity (coverage and controls): the two level partitions cover all 426 slots with more than 426 cases; missing / wrong ids are refused with exactly their code; order and repeated service stay accepted", async () => {
     const crev = await crevOf();
     const all = await slotTags(crev);
     const g = await guardedOf(crev);
     const before = await count("select count(*)::int as n from lesson_revision", []);
-    const dup = (xs: readonly string[]) => [...xs, xs[0]!];
-    const ifs = (id: string) => ({ competencyId: id, ifNotYetSeen: "Témoin synthétique." });
-    const rev = (id: string) => ({ competencyId: id, minutes: 2, how: "Témoin synthétique." });
-    const ind = (id: string) => ({ competencyId: id, indicators: ["Témoin synthétique 1.", "Témoin synthétique 2."] });
-    let cases = 0;
-    for (const [k, tags] of all) {
-      const [level, date] = k.split(":") as [Level, string];
-      const doc = witness(g, level, date, tags);
-      const snapshot = JSON.stringify(doc);
-      const legacy = validateLesson(doc, tags);
-      const mutants: [string, LessonContent][] = [];
-      for (const kind of ["focus", "review", "observe"] as const)
-        if (doc.competencyLinks[kind].length > 0) mutants.push(["matrix_links_not_exact", { ...doc, competencyLinks: { ...doc.competencyLinks, [kind]: dup(doc.competencyLinks[kind]) } }]);
-      if (doc.competencyLinks.readinessChecks.length > 0)
-        mutants.push(["readiness_checks_not_exact", { ...doc, competencyLinks: { ...doc.competencyLinks, readinessChecks: dup(doc.competencyLinks.readinessChecks.map((r) => r.competencyId)).map(ifs) } }]);
-      if (doc.embeddedRevision.length > 0) mutants.push(["embedded_revision_not_one_per_review", { ...doc, embeddedRevision: dup(doc.embeddedRevision.map((r) => r.competencyId)).map(rev) }]);
-      if (doc.successIndicators.length > 0) mutants.push(["success_indicators_not_one_per_focus", { ...doc, successIndicators: dup(doc.successIndicators.map((r) => r.competencyId)).map(ind) }]);
-      for (const [code, m] of mutants) {
-        expect([k, code, lessonContent.safeParse(m).success]).toEqual([k, code, true]);
-        expect([k, code, await sqlV2(crev, m), validateLesson(m, tags, RULES2)]).toEqual([k, code, [code], [code]]);
-        expect([k, code, sorted(await sqlV1(crev, m)), sorted(validateLesson(m, tags))]).toEqual([k, code, sorted(legacy), sorted(legacy)]);
-        cases++;
-      }
-      expect([k, JSON.stringify(doc) === snapshot]).toEqual([k, true]);
-    }
-    expect(cases).toBeGreaterThan(426);
+    // Total coverage of the split: PS and GS are disjoint, 213 each, and together are exactly the 426 slots;
+    // the original combined minimum holds over the same pure builder the level tests execute.
+    expect(all.size).toBe(426);
+    const parts = MULTIPLICITY_LEVELS.map((l) => levelSlots(all, l));
+    expect(parts.map((p) => p.length)).toEqual([SLOTS_PER_LEVEL, SLOTS_PER_LEVEL]);
+    expect(new Set(parts.flatMap((p) => p.map(([k]) => k)))).toEqual(new Set(all.keys()));
+    expect(parts.reduce((n, p) => n + plannedCases(g, p), 0)).toBeGreaterThan(426);
     // Missing / wrong ids and a duplicate that also breaks the set: the same answers, each code once.
     const gs = all.get("GS:2026-09-02")!;
     const gsDoc = witness(g, "GS", "2026-09-02", gs);
