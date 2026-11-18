@@ -20,6 +20,9 @@ import { AWAITED_BUDGET_MS, BACKGROUND_BUDGET_MS, attemptOnce, deliver, freezeMa
 import type { MailLedger } from "../mail/ledger";
 import type { RenderContext } from "../mail/templates";
 import { createMailpitTransport } from "../mail/transports/mailpit";
+import type { ProductionMailConfig } from "../mail/config";
+import { createResendClient } from "../mail/resend-client";
+import { createResendTransport, type ResendLikeClient } from "../mail/transports/resend";
 
 export { SECURITY_NOTICE_KINDS, type SecurityNoticeKind } from "../mail/catalog";
 
@@ -92,4 +95,15 @@ type MailerConfig = { host: string; port: number; from: string; appOrigin: strin
 /** The local composition: Mailpit transport, local templates (with the local-inbox notice). */
 export function createMailer(cfg: MailerConfig): Mailer {
   return createMailerFromRuntime({ transport: createMailpitTransport({ host: cfg.host, port: cfg.port }), from: cfg.from, render: { origin: cfg.appOrigin, mode: "local" }, ledger: cfg.ledger });
+}
+
+/**
+ * OVH production readiness: the production composition (TEKA_ENV=production only). The reviewed Resend client is built
+ * from the VALIDATED production mail configuration (resend-client.ts: fixed API origin, fixed user agent, debug off,
+ * SDK environment overrides refused), production templates (no local notice; links must be HTTPS on the production
+ * origin). `client` is injectable for tests (a fake ResendLikeClient); nothing here sends by itself.
+ */
+export function createProductionMailer(cfg: { mail: ProductionMailConfig; ledger?: MailLedger; client?: ResendLikeClient }): Mailer {
+  const client = cfg.client ?? createResendClient(cfg.mail);
+  return createMailerFromRuntime({ transport: createResendTransport(client), from: cfg.mail.from, render: { origin: cfg.mail.appOrigin, mode: "production" }, ledger: cfg.ledger });
 }

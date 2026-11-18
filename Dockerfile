@@ -39,15 +39,43 @@ COPY tools/pedagogy/fixtures/accepted_phase1_baseline.json ./tools/pedagogy/fixt
 USER node
 CMD ["sh", "-c", "npm run db:bootstrap && npm run db:migrate && npm run db:curriculum"]
 
+# OVH production readiness: the PRODUCTION database operator image (owner-run one-shot, private egress network only).
+# Separate from `migrator` above: no db:bootstrap, no bootstrap / role / operator scripts, no admin URL; it connects
+# as teka_migrator through the pinned TLS-verified endpoint and checks the target identity before any operation
+# (scripts/db/production/). Default command is the read-only audit; migrate / curriculum are explicit arguments.
+FROM deps AS production-migrator
+ARG TEKA_RELEASE_SHA=unknown
+ENV TEKA_ENV=production \
+    NODE_ENV=production \
+    TEKA_RELEASE_SHA=${TEKA_RELEASE_SHA}
+LABEL org.opencontainers.image.revision=${TEKA_RELEASE_SHA} \
+      org.opencontainers.image.title="teka-edu-production-migrator"
+COPY tsconfig.json ./
+COPY src ./src
+COPY scripts/db/migrate-lib.ts ./scripts/db/migrate-lib.ts
+COPY scripts/db/production ./scripts/db/production
+COPY scripts/curriculum ./scripts/curriculum
+COPY docs/pedagogy/competencies.json docs/pedagogy/calendar_2026_2027.csv docs/pedagogy/COVERAGE_MATRIX_2026_2027.csv \
+     docs/pedagogy/ANNUAL_PROGRESSION_2026_2027.md docs/pedagogy/SOURCES.md ./docs/pedagogy/
+COPY tools/pedagogy/fixtures/accepted_phase1_baseline.json ./tools/pedagogy/fixtures/
+USER node
+ENTRYPOINT ["node_modules/.bin/tsx", "scripts/db/production/run.ts"]
+CMD ["verify"]
+
 # Runtime: Next standalone server, non-root, no dev dependencies, no build tools.
 # HOSTNAME=0.0.0.0 is the documented exception: inside the container the server must
 # listen on the container interface to be reachable at all; compose publishes it on
 # 127.0.0.1 only. Host-side `npm run dev` / `npm start` and the E2E server listen on
 # "localhost" (loopback, and the same host name as APP_ORIGIN).
 FROM base AS runtime
+# OVH production readiness: the release commit (public fact) for /api/health and the image label; "unknown" locally.
+ARG TEKA_RELEASE_SHA=unknown
 ENV NODE_ENV=production \
     HOSTNAME=0.0.0.0 \
-    PORT=3000
+    PORT=3000 \
+    TEKA_RELEASE_SHA=${TEKA_RELEASE_SHA}
+LABEL org.opencontainers.image.revision=${TEKA_RELEASE_SHA} \
+      org.opencontainers.image.title="teka-edu-web"
 COPY --from=build --chown=node:node /app/.next/standalone ./
 COPY --from=build --chown=node:node /app/.next/static ./.next/static
 COPY --from=build --chown=node:node /app/public ./public

@@ -80,10 +80,15 @@ export const RATE_BUCKET_FAMILY = {
 
 type RouteKey = keyof typeof RATE_BUCKET_FAMILY;
 
-/** Constant advisory-lock label of a bucket (no token, e-mail or password ever enters it). */
-export const rateBucketLockLabel = (family: string) => `teka.auth-rate:${LOCAL_CLIENT_BUCKET}|${family}`;
+/**
+ * Constant advisory-lock label of a bucket (no token, e-mail or password ever enters it). Local / test / ci always use
+ * LOCAL_CLIENT_BUCKET (unchanged). In production the bucket is the client bucket established by the edge contract
+ * (src/server/config/production.ts productionClientBucket): a client address, an IPv6 /64, or the shared untrusted
+ * sentinel. That address is used ONLY for rate limiting: sessions keep the fixed LOCAL_CLIENT_BUCKET (auth.ts).
+ */
+export const rateBucketLockLabel = (family: string, bucket: string = LOCAL_CLIENT_BUCKET) => `teka.auth-rate:${bucket}|${family}`;
 
-type Ctx = { req: Request; base: AuthBase; appOrigin: string; requestId: string; rateFamily: string };
+type Ctx = { req: Request; base: AuthBase; appOrigin: string; requestId: string; rateFamily: string; clientBucket: string };
 
 const SESSION_REFUSAL_PROBLEM: Record<string, ProblemCode> = {
   [SESSION_REFUSAL_CODES.suspended]: "account_suspended",
@@ -116,8 +121,9 @@ async function forward(
   const ua = ctx.req.headers.get("user-agent");
   if (ua) headers.set("user-agent", ua.slice(0, 160));
   // Caller-supplied X-Forwarded-For / X-Real-IP / CF-Connecting-IP / x-teka-client-ip are
-  // never copied: the only client address the library sees is this fixed bucket.
-  headers.set(CLIENT_IP_HEADER, LOCAL_CLIENT_BUCKET);
+  // never copied: the only client address the library sees is the bucket chosen by this wrapper (the fixed local
+  // bucket, or in production the edge-contract bucket).
+  headers.set(CLIENT_IP_HEADER, ctx.clientBucket);
   if (init.body) headers.set("content-type", "application/json");
   const res = await auth.handler(new Request(url, { method: init.method, headers, body: init.body ? JSON.stringify(init.body) : undefined, redirect: "manual" }));
   let code: string | null = null;
@@ -191,7 +197,7 @@ function passwordProblem(ctx: Ctx, issues: PasswordIssue[], field: string): Resp
  */
 function inTx(ctx: Ctx, fn: (t: AuthTx) => Promise<Response>): Promise<Response> {
   return runAuthTransaction(ctx.base, async (t) => {
-    await t.tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${rateBucketLockLabel(ctx.rateFamily)}, 0))`);
+    await t.tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${rateBucketLockLabel(ctx.rateFamily, ctx.clientBucket)}, 0))`);
     return fn(t);
   });
 }
@@ -456,7 +462,10 @@ function routeKey(method: string, sub: string): RouteKey | null {
 }
 
 /** Entry point used by src/app/api/v1/auth/[...all]/route.ts. */
-export async function handleAuthRequest(req: Request, deps: { base: AuthBase; onError?: (error: unknown) => void }): Promise<Response> {
+export async function handleAuthRequest(
+  req: Request,
+  deps: { base: AuthBase; onError?: (error: unknown) => void; clientBucket?: (headers: Headers) => string },
+): Promise<Response> {
   const requestId = newRequestId();
   const path = new URL(req.url).pathname;
   if (!path.startsWith(AUTH_BASE_PATH + "/")) return problem(404, "not_found", { requestId });
@@ -466,7 +475,8 @@ export async function handleAuthRequest(req: Request, deps: { base: AuthBase; on
   const handler = handlers[key];
   if (!handler) return problem(404, "not_found", { requestId });
   try {
-    return await handler({ req, base: deps.base, appOrigin: deps.base.appOrigin, requestId, rateFamily: RATE_BUCKET_FAMILY[key] }, sub);
+    const clientBucket = deps.clientBucket ? deps.clientBucket(req.headers) : LOCAL_CLIENT_BUCKET;
+    return await handler({ req, base: deps.base, appOrigin: deps.base.appOrigin, requestId, rateFamily: RATE_BUCKET_FAMILY[key], clientBucket }, sub);
   } catch (error) {
     // The request transaction has rolled back (or its COMMIT failed: outcome unknown): no
     // cookie, no mail, no success. Only the route and request id are logged (driver

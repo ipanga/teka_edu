@@ -13,8 +13,10 @@ export function LegalContent({ doc, headingLevel = 2 }: { doc: LegalDoc; heading
     <Notice tone="ochre" role="note">
       <p>
         <strong>Projet de texte, non validé juridiquement.</strong> Il résume les choix de conception retenus. Le texte final doit être
-        rédigé et relu (protection des données, données d’enfants, hébergement) avant toute mise en service publique. Cette version
-        locale sert à la préparation éditoriale et aux essais familiaux ; les données d’enfants doivent rester fictives.
+        rédigé et relu (protection des données, données d’enfants, hébergement) avant toute mise en service publique.
+        {process.env.TEKA_ENV === "production"
+          ? null
+          : " Cette version locale sert à la préparation éditoriale et aux essais familiaux ; les données d’enfants doivent rester fictives."}
       </p>
     </Notice>
   );

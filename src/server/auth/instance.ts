@@ -2,7 +2,7 @@ import { getEnv } from "../config/env";
 import { getDb } from "../db/client";
 import { createMailLedger } from "../mail/ledger";
 import { createAuth, type TekaAuth } from "./auth";
-import { createMailer, type Mailer } from "./mailer";
+import { createMailer, createProductionMailer, type Mailer } from "./mailer";
 import type { AuthBase } from "./transaction";
 
 const key = Symbol.for("teka.auth");
@@ -19,7 +19,10 @@ export function getMailer(): Mailer {
   const g = globalThis as G;
   if (!g[mailerKey]) {
     const env = getEnv();
-    g[mailerKey] = createMailer({ host: env.smtpHost, port: env.smtpPort, from: env.mailFrom, appOrigin: env.appOrigin, ledger: createMailLedger(getDb()) });
+    // OVH production readiness: production selects the reviewed Resend composition; local / test / ci keep Mailpit.
+    g[mailerKey] = env.production
+      ? createProductionMailer({ mail: env.production.mail, ledger: createMailLedger(getDb()) })
+      : createMailer({ host: env.smtpHost, port: env.smtpPort, from: env.mailFrom, appOrigin: env.appOrigin, ledger: createMailLedger(getDb()) });
   }
   return g[mailerKey];
 }

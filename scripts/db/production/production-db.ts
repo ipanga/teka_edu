@@ -1,0 +1,190 @@
+/**
+ * OVH production readiness: the production database operator path (owner-run, one-shot migrator container on the
+ * private egress network). It NEVER runs during Web start-up, never uses db:bootstrap or DATABASE_ADMIN_URL, never
+ * creates or alters roles, databases or cluster settings (those are the owner's reviewed provisioning SQL,
+ * deploy/ovh/db/). It connects as teka_migrator through the SAME pinned endpoint and Teka-CA TLS verification as the
+ * runtime (src/server/config/production.ts), then refuses to act unless the connected target proves to be the
+ * dedicated Teka production database with the reviewed least-privilege role model.
+ *
+ * Output: fixed codes and counts only; never a DSN, password, host detail beyond the pinned constants, or a driver
+ * error body.
+ */
+import pg from "pg";
+import {
+  parsePinnedDatabaseUrl,
+  pinnedPgConfig,
+  PRODUCTION_DATABASE,
+  readSecretFile,
+  refusedEnvironmentIssues,
+  validateCaBundle,
+  type SecretReader,
+} from "../../../src/server/config/production";
+
+export const MIGRATOR_SECRET_FILE = "teka_migrator_database_url";
+export const CONFIRM_VARIABLE = "TEKA_CONFIRM_DATABASE";
+const SYSID = /^[0-9]{1,20}$/;
+
+export class ProductionDbError extends Error {
+  constructor(readonly code: string, readonly issues: readonly string[] = []) {
+    super(issues.length ? `${code}: ${issues.join("; ")}` : code);
+    this.name = "ProductionDbError";
+  }
+}
+
+export type MigratorSettings = { password: string; ca: string; expectedSystemIdentifier: string | null };
+
+/** Validates the operator environment and secret files (names only in errors). */
+export function readMigratorSettings(env: Readonly<Record<string, string | undefined>>, readSecret: SecretReader = readSecretFile): MigratorSettings {
+  const issues: string[] = [];
+  if (env.TEKA_ENV !== "production") issues.push("TEKA_ENV must be production");
+  if (env[CONFIRM_VARIABLE] !== PRODUCTION_DATABASE.database) issues.push(`${CONFIRM_VARIABLE} must name the dedicated database exactly`);
+  issues.push(...refusedEnvironmentIssues(env));
+  const raw = readSecret(MIGRATOR_SECRET_FILE);
+  const dsn = parsePinnedDatabaseUrl(raw?.replace(/\r?\n$/, ""), PRODUCTION_DATABASE.migratorRole, MIGRATOR_SECRET_FILE);
+  if ("issue" in dsn) issues.push(dsn.issue);
+  const ca = validateCaBundle(readSecret("teka_db_ca.pem"));
+  if ("issue" in ca) issues.push(ca.issue);
+  // Empty means "not recorded" (Compose passes an empty default); anything else must be the decimal identifier.
+  const sysid = env.TEKA_EXPECTED_SYSTEM_IDENTIFIER === "" ? undefined : env.TEKA_EXPECTED_SYSTEM_IDENTIFIER;
+  if (sysid !== undefined && !SYSID.test(sysid)) issues.push("TEKA_EXPECTED_SYSTEM_IDENTIFIER must be the cluster's decimal system identifier");
+  if (issues.length || "issue" in dsn || "issue" in ca) throw new ProductionDbError("configuration_refused", issues);
+  return { password: dsn.password, ca: ca.ca, expectedSystemIdentifier: sysid ?? null };
+}
+
+export async function connectMigrator(s: MigratorSettings): Promise<pg.Client> {
+  const cfg = pinnedPgConfig(PRODUCTION_DATABASE.migratorRole, s.password, s.ca);
+  const client = new pg.Client({
+    host: cfg.host,
+    port: cfg.port,
+    database: cfg.database,
+    user: cfg.user,
+    password: cfg.password,
+    ssl: { ...cfg.ssl },
+    application_name: "teka-production-operator",
+    connectionTimeoutMillis: 10_000,
+  });
+  try {
+    await client.connect();
+  } catch {
+    // Never echo the driver error (it can name hosts, users or TLS details).
+    throw new ProductionDbError("connection_refused");
+  }
+  return client;
+}
+
+export type Queryable = { query: <R extends pg.QueryResultRow = pg.QueryResultRow>(text: string) => Promise<pg.QueryResult<R>> };
+
+export type TargetFacts = {
+  database: string;
+  currentUser: string;
+  sessionUser: string;
+  serverAddress: string | null;
+  serverPort: number | null;
+  ssl: boolean;
+  tlsVersion: string | null;
+  serverVersionNum: number;
+  databaseOwner: string;
+  systemIdentifier: string | null;
+  pgControlSystemDefaultAcl: boolean;
+  extraSchemas: string[];
+  roles: { name: string; login: boolean; superuser: boolean; createrole: boolean; createdb: boolean; replication: boolean; bypassrls: boolean; inherit: boolean; connlimit: number }[];
+  memberships: { role: string; member: string; inherit: boolean; set: boolean; admin: boolean }[];
+  publicConnect: boolean;
+};
+
+/** Read-only facts about the connected target. pg_control_system() may be revoked on a hardened cluster: handled. */
+export async function readTargetFacts(c: Queryable): Promise<TargetFacts> {
+  const base = await c.query<{ db: string; usr: string; su: string; addr: string | null; port: number | null; ssl: boolean | null; tls: string | null; ver: string; owner: string; acl_default: boolean; can_ctl: boolean; public_connect: boolean }>(`
+    select current_database() as db, current_user as usr, session_user as su,
+           host(inet_server_addr()) as addr, inet_server_port() as port,
+           (select s.ssl from pg_catalog.pg_stat_ssl s where s.pid = pg_catalog.pg_backend_pid()) as ssl,
+           (select s.version from pg_catalog.pg_stat_ssl s where s.pid = pg_catalog.pg_backend_pid()) as tls,
+           current_setting('server_version_num') as ver,
+           (select pg_catalog.pg_get_userbyid(d.datdba) from pg_catalog.pg_database d where d.datname = current_database()) as owner,
+           ((select p.proacl from pg_catalog.pg_proc p where p.oid = 'pg_catalog.pg_control_system()'::pg_catalog.regprocedure) is null) as acl_default,
+           pg_catalog.has_function_privilege('pg_catalog.pg_control_system()', 'EXECUTE') as can_ctl,
+           pg_catalog.has_database_privilege('public', current_database(), 'CONNECT') as public_connect`);
+  const b = base.rows[0];
+  if (!b) throw new ProductionDbError("facts_unavailable");
+  let systemIdentifier: string | null = null;
+  if (b.can_ctl) {
+    const s = await c.query<{ id: string }>("select system_identifier::text as id from pg_catalog.pg_control_system()");
+    systemIdentifier = s.rows[0]?.id ?? null;
+  }
+  const schemas = await c.query<{ n: string }>("select nspname as n from pg_catalog.pg_namespace where nspname !~ '^pg_' and nspname <> 'information_schema' order by 1");
+  const roles = await c.query<TargetFacts["roles"][number]>(`
+    select rolname as name, rolcanlogin as login, rolsuper as superuser, rolcreaterole as createrole, rolcreatedb as createdb,
+           rolreplication as replication, rolbypassrls as bypassrls, rolinherit as inherit, rolconnlimit as connlimit
+      from pg_catalog.pg_roles where rolname in ('teka_app', 'teka_migrator', 'teka_authz', 'teka_editor') order by 1`);
+  const members = await c.query<TargetFacts["memberships"][number]>(`
+    select r.rolname as role, m.rolname as member, am.inherit_option as inherit, am.set_option as set, am.admin_option as admin
+      from pg_catalog.pg_auth_members am join pg_catalog.pg_roles r on r.oid = am.roleid join pg_catalog.pg_roles m on m.oid = am.member
+     where r.rolname like 'teka\\_%' or m.rolname like 'teka\\_%' order by 1, 2`);
+  return {
+    database: b.db,
+    currentUser: b.usr,
+    sessionUser: b.su,
+    serverAddress: b.addr,
+    serverPort: b.port,
+    ssl: b.ssl === true,
+    tlsVersion: b.tls,
+    serverVersionNum: Number(b.ver),
+    databaseOwner: b.owner,
+    systemIdentifier,
+    pgControlSystemDefaultAcl: b.acl_default,
+    extraSchemas: schemas.rows.map((r) => r.n).filter((n) => n !== "public" && n !== "drizzle"),
+    roles: roles.rows,
+    memberships: members.rows,
+    publicConnect: b.public_connect,
+  };
+}
+
+/**
+ * Pure: every reason the target is NOT the dedicated Teka production database with the reviewed role model.
+ * An empty list is the only way any production operation proceeds.
+ */
+export function targetIssues(f: TargetFacts, expectedSystemIdentifier: string | null): string[] {
+  const issues: string[] = [];
+  if (f.database !== PRODUCTION_DATABASE.database) issues.push("connected database is not the dedicated production database");
+  if (f.currentUser !== PRODUCTION_DATABASE.migratorRole || f.sessionUser !== PRODUCTION_DATABASE.migratorRole) issues.push("not connected as teka_migrator");
+  if (f.serverAddress !== PRODUCTION_DATABASE.host || f.serverPort !== PRODUCTION_DATABASE.port) issues.push("server address is not the pinned private endpoint");
+  if (!f.ssl || f.tlsVersion !== "TLSv1.3") issues.push("connection is not TLS 1.3");
+  if (!(f.serverVersionNum >= 170000 && f.serverVersionNum < 180000)) issues.push("server is not PostgreSQL 17");
+  if (f.databaseOwner !== PRODUCTION_DATABASE.migratorRole) issues.push("database owner is not teka_migrator");
+  if (f.publicConnect) issues.push("PUBLIC may connect to the database");
+  if (f.extraSchemas.length) issues.push(`unexpected schemas present (${f.extraSchemas.length})`);
+  if (!f.pgControlSystemDefaultAcl) issues.push("pg_control_system() ACL is not the default (migration 0022 and the purpose seal require PUBLIC EXECUTE)");
+  if (f.systemIdentifier === null) issues.push("cluster system identifier is unreadable");
+  if (expectedSystemIdentifier !== null && f.systemIdentifier !== expectedSystemIdentifier) issues.push("cluster system identifier differs from the owner-recorded value");
+  const role = (n: string) => f.roles.find((r) => r.name === n);
+  for (const n of ["teka_app", "teka_migrator", "teka_authz", "teka_editor"]) {
+    const r = role(n);
+    if (!r) {
+      issues.push(`role ${n} is missing`);
+      continue;
+    }
+    if (r.superuser || r.createrole || r.createdb || r.replication || r.bypassrls) issues.push(`role ${n} has a forbidden attribute`);
+  }
+  const app = role("teka_app");
+  const mig = role("teka_migrator");
+  if (app && (!app.login || app.inherit || app.connlimit < 1 || app.connlimit > 20)) issues.push("teka_app must be LOGIN NOINHERIT with a connection limit of 1..20");
+  if (mig && (!mig.login || mig.connlimit < 1 || mig.connlimit > 5)) issues.push("teka_migrator must be LOGIN with a connection limit of 1..5");
+  for (const n of ["teka_authz", "teka_editor"]) {
+    const r = role(n);
+    if (r?.login) issues.push(`role ${n} must be NOLOGIN`);
+    const m = f.memberships.filter((x) => x.role === n);
+    const viaMigrator = m.find((x) => x.member === PRODUCTION_DATABASE.migratorRole);
+    if (!viaMigrator || viaMigrator.inherit || !viaMigrator.set || viaMigrator.admin) issues.push(`teka_migrator must hold ${n} with INHERIT FALSE, SET TRUE, ADMIN FALSE`);
+    if (m.some((x) => x.member !== PRODUCTION_DATABASE.migratorRole)) issues.push(`${n} has an unexpected member`);
+  }
+  if (f.memberships.some((x) => x.member === "teka_app")) issues.push("teka_app must be a member of no role");
+  if (f.memberships.some((x) => x.role === "teka_app" || x.role === "teka_migrator")) issues.push("no role may be a member of a LOGIN Teka role");
+  return issues;
+}
+
+export async function assertDedicatedTarget(c: Queryable, expectedSystemIdentifier: string | null): Promise<TargetFacts> {
+  const f = await readTargetFacts(c);
+  const issues = targetIssues(f, expectedSystemIdentifier);
+  if (issues.length) throw new ProductionDbError("target_refused", issues);
+  return f;
+}

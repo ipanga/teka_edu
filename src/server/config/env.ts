@@ -2,6 +2,7 @@ import { z } from "zod";
 import { parseEditorialMode } from "../editorial/config";
 import { assertLocalMailSelection } from "../mail/config";
 import { assertAppOrigin, assertLocalDatabaseUrl, assertLocalSmtp } from "./local-guards";
+import { loadProductionConfig, type ProductionConfig, type SecretReader } from "./production";
 
 /**
  * Runtime configuration of the web application, validated lazily (at first use, not
@@ -15,6 +16,9 @@ import { assertAppOrigin, assertLocalDatabaseUrl, assertLocalSmtp } from "./loca
  * checklist (validateProductionMailConfig) is pure and is not called here.
  * Phase 3D.2: TEKA_EDITORIAL_FEATURE is optional (disabled when absent); "fixture" is accepted
  * only in test/ci with a strictly disposable database (src/server/editorial/config.ts).
+ * OVH production readiness (2026-11-18): TEKA_ENV=production is now a SEPARATE, explicit branch validated entirely by
+ * src/server/config/production.ts (exact origin, file-only secrets, pinned private database with verified TLS,
+ * Resend only, every local / test switch refused). The local / test / ci branch below is unchanged.
  */
 const schema = z.object({
   TEKA_ENV: z.enum(["local", "test", "ci"]),
@@ -27,21 +31,46 @@ const schema = z.object({
 });
 
 export type AppEnv = {
-  tekaEnv: "local" | "test" | "ci";
+  tekaEnv: "local" | "test" | "ci" | "production";
   appOrigin: string;
   appUrl: URL;
   secureCookies: boolean;
   authSecret: string;
+  /** Local / test / ci only ("" in production: the production pool uses `production.database`). */
   databaseUrl: string;
   smtpHost: string;
   smtpPort: number;
   mailFrom: string;
+  /** Present only when tekaEnv is "production". */
+  production?: ProductionConfig;
 };
 
 let cached: AppEnv | undefined;
+let secretReaderForTests: SecretReader | undefined;
+
+function productionEnv(): AppEnv {
+  const p = loadProductionConfig(process.env, secretReaderForTests);
+  const appUrl = new URL(p.appOrigin);
+  return {
+    tekaEnv: "production",
+    appOrigin: appUrl.origin,
+    appUrl,
+    secureCookies: true,
+    authSecret: p.authSecret,
+    databaseUrl: "",
+    smtpHost: "",
+    smtpPort: 0,
+    mailFrom: p.mailFrom,
+    production: p,
+  };
+}
 
 export function getEnv(): AppEnv {
   if (cached) return cached;
+  if (process.env.TEKA_ENV === "production") {
+    cached = productionEnv();
+    return cached;
+  }
   const parsed = schema.safeParse(process.env);
   if (!parsed.success) {
     const fields = parsed.error.issues.map((i) => i.path.join(".")).join(", ");
@@ -77,5 +106,11 @@ export function getEnv(): AppEnv {
 
 /** Test helper: forget the cached configuration. */
 export function resetEnvCacheForTests(): void {
+  cached = undefined;
+}
+
+/** Test helper: read production secrets from a fake store instead of /run/secrets (undefined restores the default). */
+export function setProductionSecretReaderForTests(reader: SecretReader | undefined): void {
+  secretReaderForTests = reader;
   cached = undefined;
 }

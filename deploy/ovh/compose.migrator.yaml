@@ -1,0 +1,46 @@
+# Teka Edu production database operations (PREPARED; each run needs the owner's authorisation for that operation).
+# A SEPARATE Compose project (`teka-prod-dbops`): the Web project can never start it. One-shot only:
+#   docker compose -p teka-prod-dbops --env-file <root>/dbops.env -f compose.migrator.yaml run --rm migrator verify
+#   ... run --rm migrator migrate --fresh                  (first migration of the empty database)
+#   ... run --rm migrator migrate --backup-sha256=<hex>    (later: after a verified encrypted pre-migration dump)
+#   ... run --rm migrator curriculum
+# No bootstrap, no role or database creation, no admin credential (scripts/db/production/run.ts).
+name: teka-prod-dbops
+
+services:
+  migrator:
+    image: ${TEKA_MIGRATOR_IMAGE:?set TEKA_MIGRATOR_IMAGE to the verified production-migrator image ID}
+    pull_policy: never
+    user: "1000:1000"
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777,noexec,nosuid,nodev
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 384m
+    memswap_limit: 384m
+    cpus: 0.5
+    pids_limit: 128
+    environment:
+      TEKA_CONFIRM_DATABASE: teka_production
+      # Optional, recommended: the cluster system identifier recorded by the owner at provisioning (RUNBOOK §3).
+      TEKA_EXPECTED_SYSTEM_IDENTIFIER: ${TEKA_EXPECTED_SYSTEM_IDENTIFIER:-}
+    secrets:
+      - source: teka_migrator_database_url
+        target: teka_migrator_database_url
+      - source: teka_db_ca
+        target: teka_db_ca.pem
+    networks: [teka-prod-db-egress]
+    logging:
+      driver: json-file
+      options: { max-size: "1m", max-file: "2" }
+
+secrets:
+  teka_migrator_database_url:
+    file: ${TEKA_SECRETS_DIR:?set TEKA_SECRETS_DIR}/teka_migrator_database_url
+  teka_db_ca:
+    file: ${TEKA_SECRETS_DIR}/teka_db_ca.pem
+
+networks:
+  teka-prod-db-egress:
+    external: true

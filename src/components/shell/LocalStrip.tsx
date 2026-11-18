@@ -8,6 +8,9 @@ import { editorialPageMode } from "@/server/editorial/config";
  * SQL purpose and the role / MFA checks decide.
  */
 export function LocalStrip() {
+  // OVH production readiness: production is not a local test build, so no local strip is shown there (copy only;
+  // authority stays with the validated configuration and the sealed SQL purpose).
+  if (process.env.TEKA_ENV === "production") return null;
   const canonicalLocal = editorialPageMode() === "canonical_local";
   return (
     <p className="proto-strip">

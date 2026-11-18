@@ -1,0 +1,80 @@
+# Teka Edu, database-backed release: production Web service on the OVH WEB VPS (PREPARED; deploying it needs the
+# owner's separate authorisation). Same Compose project, service, container name, network alias and port as the legacy
+# kit (`tootiye-prod` / `web` / `tootiye-prod-web` / 3000), so the Traefik file route and the Cloudflare Tunnel stay
+# unchanged and `up -d` replaces ONLY this container. The legacy compose file and env file stay on disk for rollback.
+#
+# Run only through deploy/ovh/web/teka-release.sh (it pins the image ID, checks identity and health, and rolls back).
+# Never `down`, `-v`, `rm`, `pull`, `prune` or `--build`. This file has no migrator: the Web service never migrates,
+# bootstraps or seeds; database operations are compose.migrator.yaml, a different project, run by the owner.
+name: tootiye-prod
+
+services:
+  web:
+    image: ${TEKA_PROD_IMAGE:?set TEKA_PROD_IMAGE to the verified image ID (sha256:...)}
+    pull_policy: never
+    container_name: tootiye-prod-web
+    restart: unless-stopped
+    user: "1000:1000"
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777,noexec,nosuid,nodev
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 512m
+    memswap_limit: 512m
+    cpus: 0.75
+    pids_limit: 256
+    stop_grace_period: 20s
+    environment:
+      TEKA_ENV: production
+      NODE_ENV: production
+      APP_ORIGIN: https://edu.tootiye.com
+      MAIL_PROVIDER: resend
+      MAIL_FROM: "Teka Edu <notifications@notify.tootiye.com>"
+    # Secrets are root:1000 0440 files under the release root (never in this file, the env file, Git or the image).
+    secrets:
+      - source: teka_auth_secret
+        target: teka_auth_secret
+      - source: teka_database_url
+        target: teka_database_url
+      - source: teka_db_ca
+        target: teka_db_ca.pem
+      - source: teka_resend_api_key
+        target: teka_resend_api_key
+      - source: teka_edge_proof
+        target: teka_edge_proof
+    networks:
+      edge:
+        aliases: [tootiye-prod-web]
+      teka-prod-db-egress:
+        # Default route through the dedicated egress bridge (DB over wg0; HTTPS to the mail API), not the shared edge.
+        gw_priority: 1
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 3s
+      start_period: 30s
+      retries: 4
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+
+secrets:
+  teka_auth_secret:
+    file: ${TEKA_SECRETS_DIR:?set TEKA_SECRETS_DIR}/teka_auth_secret
+  teka_database_url:
+    file: ${TEKA_SECRETS_DIR}/teka_database_url
+  teka_db_ca:
+    file: ${TEKA_SECRETS_DIR}/teka_db_ca.pem
+  teka_resend_api_key:
+    file: ${TEKA_SECRETS_DIR}/teka_resend_api_key
+  teka_edge_proof:
+    file: ${TEKA_SECRETS_DIR}/teka_edge_proof
+
+networks:
+  # Shared, pre-existing: never created, changed or removed by this project.
+  edge:
+    external: true
+  # Dedicated Teka egress bridge, created once by the owner (RUNBOOK §4); external so Compose never deletes it.
+  teka-prod-db-egress:
+    external: true

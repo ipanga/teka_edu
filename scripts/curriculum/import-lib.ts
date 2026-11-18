@@ -303,11 +303,27 @@ export async function importCurriculum(migratorUrl: string, opts: { built?: Buil
   const target = assertMigratorUrl(migratorUrl);
   if (opts.built) assertDisposableDatabaseName(target.database);
   const built = opts.built ?? buildFromSources(readAcceptedSources());
-  const p = built.projection;
   const client = new pg.Client({ connectionString: migratorUrl, application_name: "teka-curriculum-import" });
   await client.connect();
   try {
     if (opts.built) await assertConnectedDisposable(client);
+    return await importBuiltOnClient(client, built);
+  } finally {
+    await client.end();
+  }
+}
+
+/**
+ * OVH production readiness: the accepted curriculum (ALWAYS from the verified pinned files, never a test build) on an
+ * already connected migrator client whose target identity the caller has checked (scripts/db/production/).
+ */
+export async function importCurriculumOnClient(client: pg.Client): Promise<ImportResult> {
+  return importBuiltOnClient(client, buildFromSources(readAcceptedSources()));
+}
+
+async function importBuiltOnClient(client: pg.Client, built: Built): Promise<ImportResult> {
+  const p = built.projection;
+  {
     await client.query("begin");
     try {
       await client.query("select pg_advisory_xact_lock(hashtextextended($1, 0))", [IMPORT_LOCK]);
@@ -340,7 +356,5 @@ export async function importCurriculum(migratorUrl: string, opts: { built?: Buil
       // PostgreSQL refusals (constraint, trigger, seal validation): message only, never the detail (it may echo a row).
       throw new CurriculumImportError("import_failed", e instanceof Error ? e.message : "unknown error");
     }
-  } finally {
-    await client.end();
   }
 }

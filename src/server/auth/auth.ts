@@ -45,6 +45,8 @@ import { stageNotice, type AuthScope, type AuthTestHooks } from "./scope";
 export const AUTH_BASE_PATH = "/api/v1/auth";
 /** Header set by the HTTP wrapper; caller-supplied forwarding headers are discarded. */
 export const CLIENT_IP_HEADER = "x-teka-client-ip";
+/** The only address ever stored on a session row (equal to http.ts LOCAL_CLIENT_BUCKET; no real client address). */
+export const SESSION_STORED_IP = "127.0.0.1";
 
 export const SESSION_EXPIRES_IN_SECONDS = 14 * 24 * 60 * 60; // parent sessions: 14 days, sliding
 export const SESSION_UPDATE_AGE_SECONDS = 24 * 60 * 60; // extended at most once a day
@@ -525,9 +527,13 @@ export function createAuth(deps: AuthDeps) {
           // allowlist: anything else throws (no row is created when the hook throws).
           before: async (session, context) => {
             const path = context?.path ?? "";
-            if (path === "/sign-in/email") return classifySignIn(session.userId);
-            if (path === "/change-password") return classifyChangePassword(session.userId);
-            if (path === "virtual:" && scope?.issuePermitId) return classifyIssue(session.userId, context?.body);
+            // OVH production readiness: the client bucket header may carry a real client address in production (rate
+            // limiting only). A session row never stores it: the stored address stays the fixed local bucket, exactly
+            // the value every local / test / ci session already had.
+            const pinIp = (r: { data: SessionData }) => ({ data: { ...r.data, ipAddress: SESSION_STORED_IP } });
+            if (path === "/sign-in/email") return pinIp(await classifySignIn(session.userId));
+            if (path === "/change-password") return pinIp(await classifyChangePassword(session.userId));
+            if (path === "virtual:" && scope?.issuePermitId) return pinIp(await classifyIssue(session.userId, context?.body));
             return refuse(MFA_HOOK_CODES.noProof, "Session creation not allowed on this path");
           },
         },

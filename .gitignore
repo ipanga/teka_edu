@@ -23,6 +23,9 @@ tools/pedagogy/source-cache/
 *.pem
 *.key
 *.p12
+# OVH production readiness: narrow exception for PUBLIC disposable TEST certificates only (no private key may live
+# there; tests/unit/production-config.test.ts asserts it). *.key stays ignored everywhere.
+!/tests/fixtures/production-pki/*.pem
 
 # Dependencies
 node_modules/

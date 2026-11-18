@@ -21,17 +21,26 @@ export async function runMigrations(migratorUrl: string, folder: string = MIGRAT
   const client = new pg.Client({ connectionString: migratorUrl, application_name: "teka-migrate" });
   await client.connect();
   try {
-    const db = drizzle(client);
-    const before = await countApplied(client);
-    await migrate(db, { migrationsFolder: folder, migrationsSchema: "drizzle", migrationsTable: "__drizzle_migrations" });
-    const after = await countApplied(client);
-    return { applied: after - before, total: after };
+    return await runMigrationsOnClient(client, folder);
   } finally {
     await client.end();
   }
 }
 
-async function countApplied(client: pg.Client): Promise<number> {
+/**
+ * The migration core on an already connected migrator client (OVH production readiness: the production CLI connects
+ * through the pinned, TLS-verified configuration and checks the target's identity first, scripts/db/production/).
+ * Callers own the guard: the local entry point above keeps its local-only URL checks.
+ */
+export async function runMigrationsOnClient(client: pg.Client, folder: string = MIGRATIONS_FOLDER): Promise<{ applied: number; total: number }> {
+  const db = drizzle(client);
+  const before = await countApplied(client);
+  await migrate(db, { migrationsFolder: folder, migrationsSchema: "drizzle", migrationsTable: "__drizzle_migrations" });
+  const after = await countApplied(client);
+  return { applied: after - before, total: after };
+}
+
+export async function countApplied(client: pg.Client): Promise<number> {
   const exists = await client.query<{ t: string | null }>("select to_regclass('drizzle.__drizzle_migrations')::text as t");
   if (!exists.rows[0]?.t) return 0;
   const r = await client.query<{ n: string }>("select count(*)::text as n from drizzle.__drizzle_migrations");

@@ -27,6 +27,7 @@ import { resolveIdentity } from "@/server/actor/actor";
 import { getAuth } from "@/server/auth/instance";
 import { decideEditorialPage, decideStaffArea, type StaffArea } from "@/server/authz/policy";
 import { getEnv } from "@/server/config/env";
+import { PRODUCTION_EDGE, PRODUCTION_HSTS } from "@/server/config/production";
 import { aliasQuery, loopbackAliasTarget } from "@/server/config/loopback-alias";
 import { getDb } from "@/server/db/client";
 import { editorialPageMode } from "@/server/editorial/config";
@@ -74,6 +75,8 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
   const forwarded = new Headers(request.headers);
   forwarded.set("x-nonce", nonce);
   forwarded.set("Content-Security-Policy", csp);
+  // OVH production readiness: the edge-proof secret never reaches a page or component.
+  forwarded.delete(PRODUCTION_EDGE.proofHeader);
   // Display hint of family links (?foyer=, correction R44): forwarded to the page and its
   // not-found boundary as a header only the proxy sets (a client-sent one is replaced or
   // removed). A hint, never an authorisation: pages re-validate it against memberships.
@@ -128,6 +131,8 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
     ? NextResponse.rewrite(request.nextUrl, { status, request: { headers: forwarded } })
     : NextResponse.next({ request: { headers: forwarded } });
   res.headers.set("Content-Security-Policy", csp);
+  // Production only (exact HTTPS origin): HSTS for this host, without includeSubDomains or preload (owner decision).
+  if (env.production) res.headers.set("Strict-Transport-Security", PRODUCTION_HSTS);
   for (const c of setCookies) res.headers.append("Set-Cookie", c);
   return res;
 }
