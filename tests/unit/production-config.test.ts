@@ -57,6 +57,11 @@ function files(over: Partial<Record<string, string | undefined>> = {}) {
   return (name: string) => base[name];
 }
 
+/** Removes every inherited variable for the current test (restored by vi.unstubAllEnvs in afterEach). */
+function isolateEnvironment(): void {
+  for (const k of Object.keys(process.env)) vi.stubEnv(k, undefined);
+}
+
 function refusal(fn: () => unknown): ProductionConfigError {
   try {
     fn();
@@ -112,13 +117,13 @@ describe("production configuration: valid", () => {
   });
 
   it("getEnv selects the production branch with secure cookies and no local database URL", () => {
-    // The production guard refuses the test runner's own VITEST* variables (first run proved it); a production
-    // container has none, so they are removed for this assertion only.
-    for (const k of Object.keys(process.env)) if (k.startsWith("VITEST")) vi.stubEnv(k, undefined);
+    // A production container starts from its own environment only. The production guard refuses the runner's VITEST*
+    // variables (first local run) and the CI job's local secrets (first CI run 44400310251: BETTER_AUTH_SECRET,
+    // DATABASE_ADMIN_URL, SMTP_*, ...), so every inherited variable is removed for these two assertions.
+    isolateEnvironment();
     for (const [k, v] of Object.entries(ENV)) vi.stubEnv(k, v);
     setProductionSecretReaderForTests(files());
-    // Also proven: with the runner's variables present, production refuses to start.
-    expect(Object.keys(process.env).some((k) => k.startsWith("VITEST"))).toBe(false);
+    expect(Object.keys(process.env).sort()).toEqual(Object.keys(ENV).sort());
     const env = getEnv();
     expect(env.tekaEnv).toBe("production");
     expect(env.secureCookies).toBe(true);
@@ -127,7 +132,7 @@ describe("production configuration: valid", () => {
   });
 
   it("getEnv refuses production when a file is missing, naming the file only", () => {
-    for (const k of Object.keys(process.env)) if (k.startsWith("VITEST")) vi.stubEnv(k, undefined);
+    isolateEnvironment();
     for (const [k, v] of Object.entries(ENV)) vi.stubEnv(k, v);
     setProductionSecretReaderForTests(files({ [PRODUCTION_SECRET_FILES.databaseUrl]: undefined }));
     const e = refusal(() => getEnv());
@@ -136,6 +141,16 @@ describe("production configuration: valid", () => {
 });
 
 describe("production configuration: refusals", () => {
+  it("refuses to start with an inherited CI / local environment (secrets and SMTP present)", () => {
+    for (const [k, v] of Object.entries(ENV)) vi.stubEnv(k, v);
+    vi.stubEnv("BETTER_AUTH_SECRET", "x".repeat(48));
+    vi.stubEnv("DATABASE_ADMIN_URL", "postgres://postgres:pw@localhost:5432/postgres");
+    vi.stubEnv("SMTP_HOST", "localhost");
+    setProductionSecretReaderForTests(files());
+    const e = refusal(() => getEnv());
+    for (const n of ["BETTER_AUTH_SECRET", "DATABASE_ADMIN_URL", "SMTP_HOST"]) expect(e.message).toContain(n);
+  });
+
   it.each([
     ["TEKA_ENV", "local"],
     ["APP_ORIGIN", "http://edu.tootiye.com"],
