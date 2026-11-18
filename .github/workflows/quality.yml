@@ -44,6 +44,10 @@
 # assertion (root install and a clean production-only install carry no vitest / vite / tinyglobby / npm picomatch)
 # and a VISIBLE test-runner audit (never reported as clean; fails on critical and on any undocumented high). The
 # production audit gate `npm audit --omit=dev --audit-level=high` is UNCHANGED. Every other step is kept.
+# Phase 4 November integration (2026-11-18, owner-approved): two more PURE content steps after the September ones (no
+# database, network, service or secret; existing tools only): October and November validated with every slot required,
+# and the six offline upload candidates (September, October, November; browser file and API body) bound byte-for-byte
+# to their reviewed SHA-256 (bodies hashed in memory, never printed). Every earlier step is kept unchanged.
 name: quality
 
 on:
@@ -193,6 +197,40 @@ jobs:
 
       - name: Monthly upload-candidate assembly (body discarded, summary only)
         run: node_modules/.bin/tsx tools/content/assemble-upload.ts --month 2026-09 > /dev/null
+
+      # Phase 4 November integration: October (owner-accepted, published locally) and November (draft, owner review
+      # pending) with every slot required, using the same accepted validator. Structural validity is not approval.
+      - name: Monthly content validation (October and November 2026, all slots required)
+        run: |
+          node_modules/.bin/tsx tools/content/validate-september.ts --month 2026-10 --require-complete
+          node_modules/.bin/tsx tools/content/validate-september.ts --month 2026-11 --require-complete
+
+      # Each offline upload candidate must equal the reviewed bytes: September and October are the reviewed import
+      # bodies (October's API body 731f426e... is the body the canonical revision-1 manifest was rebuilt from), November
+      # is the reviewed browser upload file and API body. A content or exporter change fails here until it is re-reviewed
+      # and the expected digest is updated deliberately. Bodies go straight into sha256sum and are never printed.
+      - name: Monthly upload candidates bound to their reviewed SHA-256 (browser and API, bodies never printed)
+        shell: bash
+        run: |
+          set -euo pipefail
+          fail=0
+          while read -r month format expected; do
+            got="$(node_modules/.bin/tsx tools/content/assemble-upload.ts --month "$month" --format "$format" | sha256sum | cut -d' ' -f1)"
+            if [ "$got" = "$expected" ]; then
+              echo "ok ${month} ${format} ${got}"
+            else
+              echo "::error::${month} ${format}: sha256 ${got} != reviewed ${expected}"
+              fail=1
+            fi
+          done <<'EOF'
+          2026-09 browser 667e573c60836f5b81a1272647d95e30661627a35a6952bb14b0527df4941e0a
+          2026-09 api 1c7ee1019ffc01c3a5546e7a14eaddc394b81db809a97a6ba52d6f682d208122
+          2026-10 browser ea7bacc01da43c66a34c86fe600e5e1a17e1732a76d1a400d43dea2515f28bce
+          2026-10 api 731f426e563a18783a6ef8fa7f46876a2aaca783fabc6a310594dc03ffa848d0
+          2026-11 browser d881ba061e120f16ae25b2b5b567285256bba26f48c7b7bb7afeff4836c97d41
+          2026-11 api 926b0ebd890f913e255d36f8d548100fb7cb6263bc3c99414f38ddf9d51f6f89
+          EOF
+          exit "$fail"
 
       - name: Migrations on a clean database (and idempotent re-run)
         run: |
