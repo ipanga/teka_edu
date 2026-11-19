@@ -48,6 +48,10 @@
 # database, network, service or secret; existing tools only): October and November validated with every slot required,
 # and the six offline upload candidates (September, October, November; browser file and API body) bound byte-for-byte
 # to their reviewed SHA-256 (bodies hashed in memory, never printed). Every earlier step is kept unchanged.
+# OVH production readiness (2026-11-19, owner directive): the `quality` job is UNCHANGED (every step, budget, service,
+# image and permission). Two more MANDATORY jobs run beside it: `production-purpose-lab` (the 21 lab-only migration-0023
+# cases on a separate disposable cluster, cluster_name=teka_s3_lab) and `release-ops-tests` (pure release, backup and
+# network tests, offline). A release candidate is eligible only if all three jobs and their named steps succeeded.
 name: quality
 
 on:
@@ -296,3 +300,154 @@ jobs:
           path: test-results/*.json
           if-no-files-found: ignore
           retention-days: 7
+
+  # OVH production readiness (owner directive 2026-11-19, QA #14): the 21 lab-only production-purpose cases of
+  # tests/integration/production-purpose.test.ts (migration 0023 canonical_production: seal, first role, production
+  # editorial workflow at the SQL boundary, family visibility, restore / rename closure), MANDATORY on every quality
+  # run. A SEPARATE runner and a SEPARATE disposable PostgreSQL 17 cluster: started with cluster_name=teka_s3_lab, data on
+  # tmpfs, published on a screened loopback port only, removed by name + label at the end. The regular CI cluster of
+  # the `quality` job never gets a teka_production database (its suite skips this file by design). Mailpit only, no
+  # Resend key, no production credential; lab-only credentials generated per run and masked. Release eligibility
+  # requires this job and its named steps (deploy/ovh/web/teka_release.py QUALITY_REQUIRED_STEPS).
+  production-purpose-lab:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    services:
+      mailpit:
+        image: axllent/mailpit:v1.32.0@sha256:0790692be935ea4420d085694f7985b1f692ca6a8771ab0e0bd8ba75ac180498
+        env:
+          MP_DISABLE_VERSION_CHECK: "true"
+        ports:
+          - 1025:1025
+          - 8025:8025
+    env:
+      TEKA_ENV: ci
+      NEXT_TELEMETRY_DISABLED: "1"
+      BETTER_AUTH_TELEMETRY: "0"
+      NPM_CONFIG_UPDATE_NOTIFIER: "false"
+      SMTP_HOST: localhost
+      SMTP_PORT: "1025"
+      MAILPIT_API: http://localhost:8025
+      LAB_IMAGE: postgres:17.11-bookworm@sha256:858bb5e98eed02eb8cafbcdc007f9a65d1b613972028944a8ec2133ccaf80d27
+      LAB_CONTAINER: teka-s3lab-pg
+      LAB_LABEL: teka.lab=s3-production-purpose
+      LAB_PORT: "55432"
+      LAB_ADMIN: teka_lab_admin
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js 24.22.1
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24.22.1
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            tools/test-runner/package-lock.json
+
+      - name: Generate ephemeral lab secrets (masked)
+        run: |
+          for name in TEKA_DB_MIGRATOR_PASSWORD TEKA_DB_APP_PASSWORD BETTER_AUTH_SECRET TEKA_LAB_ADMIN_PASSWORD; do
+            value="$(openssl rand -base64 48 | tr -d '\n=+/' | cut -c1-48)"
+            echo "::add-mask::${value}"
+            echo "${name}=${value}" >> "$GITHUB_ENV"
+          done
+
+      - name: Install dependencies from the lockfile
+        run: npm ci --engine-strict
+
+      - name: Install the test runner from its own lockfile (tools/test-runner)
+        run: npm ci --prefix tools/test-runner --engine-strict
+
+      # The password reaches `docker run` through the environment (`-e NAME` without a value), never through argv.
+      - name: Start the dedicated disposable lab cluster (cluster_name=teka_s3_lab, tmpfs, screened loopback port)
+        run: |
+          set -euo pipefail
+          if [ -n "$(ss -Hltn "( sport = :$LAB_PORT )")" ]; then echo "::error::lab port $LAB_PORT is already in use"; exit 1; fi
+          if [ -n "$(docker ps -aq --filter "name=^${LAB_CONTAINER}\$")" ]; then echo "::error::a $LAB_CONTAINER container already exists"; exit 1; fi
+          POSTGRES_PASSWORD="$TEKA_LAB_ADMIN_PASSWORD" POSTGRES_USER="$LAB_ADMIN" docker run -d --name "$LAB_CONTAINER" \
+            --label "$LAB_LABEL" -e POSTGRES_PASSWORD -e POSTGRES_USER -e POSTGRES_DB=postgres \
+            --tmpfs /var/lib/postgresql/data:rw,size=1024m -p "127.0.0.1:$LAB_PORT:5432" \
+            "$LAB_IMAGE" -c cluster_name=teka_s3_lab > /dev/null
+          for i in $(seq 1 60); do
+            if docker exec "$LAB_CONTAINER" pg_isready -q -h 127.0.0.1 -U "$LAB_ADMIN" -d postgres; then break; fi
+            sleep 1
+          done
+          docker exec "$LAB_CONTAINER" pg_isready -q -h 127.0.0.1 -U "$LAB_ADMIN" -d postgres
+          echo "DATABASE_ADMIN_URL=postgres://$LAB_ADMIN:$TEKA_LAB_ADMIN_PASSWORD@127.0.0.1:$LAB_PORT/postgres" >> "$GITHUB_ENV"
+          echo "lab cluster started on 127.0.0.1:$LAB_PORT (tmpfs data)"
+
+      - name: Lab cluster identity guard (teka_s3_lab, no teka_dev / teka_ci / teka_production yet)
+        run: |
+          set -euo pipefail
+          got="$(docker exec "$LAB_CONTAINER" psql -X -At -U "$LAB_ADMIN" -d postgres -c "select current_setting('cluster_name') || '|' || (select count(*) from pg_database where datname in ('teka_dev', 'teka_ci', 'teka_production'))")"
+          [ "$got" = "teka_s3_lab|0" ] || { echo "::error::not the fresh dedicated lab cluster"; exit 1; }
+          echo "cluster_name=teka_s3_lab, no Teka database yet"
+
+      - name: PostgreSQL error-log privacy on the lab cluster (no statement, parameter or row values)
+        run: npm run db:log-privacy
+
+      # The file's own guard re-checks cluster_name = teka_s3_lab and the absence of teka_dev before creating
+      # teka_production. Exactly 21 cases must run and pass (a skipped or missing case fails); the JSON summary stays in
+      # RUNNER_TEMP (never uploaded) and only its counts are printed.
+      - name: Production-purpose lab suite (exactly 21 cases, all passed)
+        env:
+          TEKA_PRODUCTION_PURPOSE_LAB: "1"
+        run: |
+          set -euo pipefail
+          npm run test:integration -- tests/integration/production-purpose.test.ts --reporter=default --reporter=json --outputFile.json="$RUNNER_TEMP/lab-results.json"
+          node -e 'const r=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"));const c={total:r.numTotalTests,passed:r.numPassedTests,failed:r.numFailedTests,pending:r.numPendingTests,todo:r.numTodoTests};console.log("lab suite",JSON.stringify(c));process.exit(c.total===21&&c.passed===21&&c.failed===0&&c.pending===0&&c.todo===0&&r.success===true?0:1)' "$RUNNER_TEMP/lab-results.json"
+          rm -f "$RUNNER_TEMP/lab-results.json"
+
+      - name: Remove the lab cluster (scoped to its name and label)
+        if: always()
+        run: |
+          if [ "$(docker container inspect -f '{{ index .Config.Labels "teka.lab" }}' "$LAB_CONTAINER" 2>/dev/null)" = "s3-production-purpose" ]; then
+            docker rm -f -v "$LAB_CONTAINER" > /dev/null
+            echo "lab cluster removed"
+          else
+            echo "no lab cluster to remove"
+          fi
+
+  # OVH production readiness (owner directive 2026-11-19): the PURE release, backup / restore and network tests. Offline
+  # and local only: no service, secret, network endpoint, registry, GitHub API call, Docker socket for the tests or real
+  # age / zstd (the backup suites use the labelled MOCK tools). This is NOT a GitHub execution of the release workflows
+  # (Gate D stays unverified). Release eligibility requires this job and its named steps.
+  release-ops-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Shell syntax of every deploy/ovh script (bash -n)
+        run: |
+          set -euo pipefail
+          n=0
+          while IFS= read -r -d '' f; do bash -n "$f"; n=$((n + 1)); done < <(git ls-files -z 'deploy/ovh/*.sh')
+          [ "$n" -ge 7 ] || { echo "::error::expected at least 7 deploy/ovh shell scripts, found $n"; exit 1; }
+          echo "bash -n: $n scripts"
+
+      - name: Release evidence tool and workflow policy tests (teka_release.py)
+        run: |
+          set -euo pipefail
+          python3 -I deploy/ovh/web/tests/test_teka_release.py
+          python3 -I deploy/ovh/web/tests/test_workflows.py
+
+      - name: Backup, restore and network unit tests (MOCK age / zstd; offline)
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/backup-tests"
+          python3 -I deploy/ovh/backup/tests/run_all.py --tmp "$RUNNER_TEMP/backup-tests" --with-network-suites
+
+      # The suite refuses to run outside a disposable container, with a Docker socket or with a real docker / python3.
+      - name: WEB release tool shell suite (disposable container, no network, fake docker)
+        run: >-
+          docker run --rm --network none --hostname vps-test -v "$PWD:/src:ro" --entrypoint bash
+          postgres:17.11-bookworm@sha256:858bb5e98eed02eb8cafbcdc007f9a65d1b613972028944a8ec2133ccaf80d27
+          /src/deploy/ovh/web/tests/test-teka-release.sh

@@ -1,0 +1,30 @@
+# Teka Edu: PROPOSED addition to the Teka-only Traefik route file /srv/docker/traefik/dynamic/tootiye.yaml
+# (OWNER APPROVAL; not applied anywhere). Purpose: the DB-backed readiness probe /api/health/ready is answered only
+# privately (WEB host -> container, README §4.3); through Cloudflare -> cloudflared -> Traefik it gets 403.
+#
+# - Merge these keys into tootiye.yaml ONLY (never 00-rdc-common.yaml or another tenant's file). Back the file up
+#   first; the file provider (watch=true) reloads it without a Traefik restart.
+# - <TEKA_SERVICE> and <TEKA_TLS_BLOCK> are NOT VERIFIED placeholders: copy the service name and the `tls:` block
+#   (certResolver acturdc-dns, options) of the existing edu.tootiye.com router in tootiye.yaml, byte for byte.
+# - ipAllowList with no ipStrategy checks the TCP peer (cloudflared 172.30.10.3), not X-Forwarded-For, so no header
+#   can unlock it. 127.0.0.1/32 never matches tunnel traffic: every public request is rejected (403).
+# - Priority 1000 beats the main Host() router (Traefik's default priority = rule length).
+http:
+  middlewares:
+    teka-ready-private:
+      ipAllowList:
+        sourceRange:
+          - "127.0.0.1/32"
+  routers:
+    teka-ready-private:
+      rule: "Host(`edu.tootiye.com`) && PathPrefix(`/api/health/ready`)"
+      entryPoints:
+        - websecure
+      priority: 1000
+      middlewares:
+        - teka-ready-private
+      service: <TEKA_SERVICE>
+      # tls: <TEKA_TLS_BLOCK>
+# Read-only verification after the reload (owner's Mac):
+#   python3 -I deploy/ovh/network/verify_public_edge.py      -> "readiness NOT public (403/404)" PASS
+# Rollback: restore the backed-up tootiye.yaml (no restart).

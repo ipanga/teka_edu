@@ -1,0 +1,265 @@
+# Teka Edu - PRODUCTION APPROVAL record for one release candidate (no deployment, no remote command, no secret).
+#
+# Manual only (workflow_dispatch on the protected branch release/ovh-production, whose head, workflow file and input
+# must be the release commit). It produces approval-record.json binding: repository (+ id), commit, candidate run
+# (+ attempt), candidate artifact id and GitHub-recorded artifact digest, release-manifest SHA-256, BOTH image archives'
+# SHA-256, config and manifest digests, the environment-protection proof and the approver GitHub recorded for THIS run.
+#
+#   prerequisites : BEFORE the environment is referenced, prove `production` is CONFIGURED: it exists; exactly one
+#                   required-reviewers rule naming the owner as an individual reviewer; admins cannot bypass; branch
+#                   policy = protected branches or exactly release/ovh-production; the release branch is protected and
+#                   its head is the commit. A missing, auto-created or unprotected environment fails HERE, so `approve`
+#                   never runs and nothing can count as approval. Then the candidate run (dispatched on the release
+#                   branch, exact commit, success; jobs gate/build/recheck) and its artifact (same run and commit, not
+#                   expired) are proven, the artifact is downloaded by id (digest-checked) and verified offline against
+#                   the four identifiers the owner typed from the candidate summary.
+#   approve       : `environment: production`; waits for the required reviewer. No permission, no secret, no command
+#                   beyond printing the bound identifiers. (Keep the production environment WITHOUT secrets/variables.)
+#   record        : reads GitHub's recorded approvals of this run (/actions/runs/{id}/approvals); without the owner's
+#                   approval for `production` it FAILS ("NOT an approval") even if the job above ran. Re-verifies, writes
+#                   approval-record.json, uploads it immutably and prints its SHA-256 (the WEB tool requires it).
+#
+# Gate D prerequisites (owner, NOT VERIFIED here): required reviewers for environments in PRIVATE repositories need a
+# plan that offers them; the workflow must exist on the default branch to be dispatchable; the release branch and the
+# environment must be configured by the owner. Without them this workflow refuses; it never substitutes an unprotected
+# dispatch for approval. The record authorises deploying the web image and loading the migrator image only; database
+# provisioning, migration, seal, secrets, networks, proxy and every server step stay separate owner authorisations.
+name: release-approval
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_sha:
+        description: "Exact 40-hex release commit (head of release/ovh-production)"
+        required: true
+        type: string
+      candidate_run_id:
+        description: "Run ID of the successful dispatched release-candidate run for that commit"
+        required: true
+        type: string
+      candidate_artifact_id:
+        description: "Artifact ID of teka-release-candidate-<commit> from that run"
+        required: true
+        type: string
+      web_archive_sha256:
+        description: "Web archive SHA-256 (64 hex), from the candidate summary"
+        required: true
+        type: string
+      web_image_id:
+        description: "Web image config digest (sha256:<64 hex>), from the candidate summary"
+        required: true
+        type: string
+      migrator_archive_sha256:
+        description: "Migrator archive SHA-256 (64 hex), from the candidate summary"
+        required: true
+        type: string
+      migrator_image_id:
+        description: "Migrator image config digest (sha256:<64 hex>), from the candidate summary"
+        required: true
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: release-approval
+  cancel-in-progress: false
+
+env:
+  RELEASE_BRANCH: release/ovh-production
+  PRODUCTION_ENVIRONMENT: production
+  PRODUCTION_APPROVER: ipanga
+  TOOL: deploy/ovh/web/teka_release.py
+
+jobs:
+  prerequisites:
+    name: prerequisites
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      release_sha: ${{ steps.dispatch.outputs.release_sha }}
+      candidate_run_id: ${{ steps.dispatch.outputs.candidate_run_id }}
+      candidate_artifact_id: ${{ steps.dispatch.outputs.candidate_artifact_id }}
+      artifact_digest: ${{ steps.proof.outputs.artifact_digest }}
+      manifest_sha256: ${{ steps.bundle.outputs.manifest_sha256 }}
+      web_archive_sha256: ${{ steps.bundle.outputs.web_archive_sha256 }}
+      web_config_digest: ${{ steps.bundle.outputs.web_config_digest }}
+      web_manifest_digest: ${{ steps.bundle.outputs.web_manifest_digest }}
+      migrator_archive_sha256: ${{ steps.bundle.outputs.migrator_archive_sha256 }}
+      migrator_config_digest: ${{ steps.bundle.outputs.migrator_config_digest }}
+      migrator_manifest_digest: ${{ steps.bundle.outputs.migrator_manifest_digest }}
+    steps:
+      - name: Validate the dispatch (inputs via env only)
+        id: dispatch
+        env:
+          INPUT_RELEASE_SHA: ${{ inputs.release_sha }}
+          INPUT_CANDIDATE_RUN_ID: ${{ inputs.candidate_run_id }}
+          INPUT_ARTIFACT_ID: ${{ inputs.candidate_artifact_id }}
+        run: |
+          set -euo pipefail
+          [[ "$INPUT_RELEASE_SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::release_sha invalid"; exit 1; }
+          [[ "$INPUT_CANDIDATE_RUN_ID" =~ ^[1-9][0-9]{0,19}$ ]] || { echo "::error::candidate_run_id invalid"; exit 1; }
+          [[ "$INPUT_ARTIFACT_ID" =~ ^[1-9][0-9]{0,19}$ ]] || { echo "::error::candidate_artifact_id invalid"; exit 1; }
+          [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] || { echo "::error::manual dispatch only"; exit 1; }
+          [ "$GITHUB_REF" = "refs/heads/$RELEASE_BRANCH" ] || { echo "::error::dispatch on $RELEASE_BRANCH only"; exit 1; }
+          [ "$GITHUB_SHA" = "$INPUT_RELEASE_SHA" ] || { echo "::error::the release branch head is not the release commit"; exit 1; }
+          [ "$GITHUB_WORKFLOW_SHA" = "$INPUT_RELEASE_SHA" ] || { echo "::error::workflow file is not from the release commit"; exit 1; }
+          [ "$GITHUB_API_URL" = "https://api.github.com" ] || { echo "::error::unexpected API host"; exit 1; }
+          {
+            echo "release_sha=$INPUT_RELEASE_SHA"
+            echo "candidate_run_id=$INPUT_CANDIDATE_RUN_ID"
+            echo "candidate_artifact_id=$INPUT_ARTIFACT_ID"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Check out the exact release commit (tooling)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Prove environment protection, branch protection, candidate run and artifact (read-only API)
+        id: proof
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_SHA: ${{ steps.dispatch.outputs.release_sha }}
+          CANDIDATE_RUN_ID: ${{ steps.dispatch.outputs.candidate_run_id }}
+          ARTIFACT_ID: ${{ steps.dispatch.outputs.candidate_artifact_id }}
+        run: >-
+          test "$(git rev-parse HEAD)" = "$RELEASE_SHA" &&
+          python3 -I "$TOOL" check-approval-prerequisites
+          --repo "$GITHUB_REPOSITORY" --repo-id "$GITHUB_REPOSITORY_ID" --sha "$RELEASE_SHA"
+          --candidate-run-id "$CANDIDATE_RUN_ID" --artifact-id "$ARTIFACT_ID"
+          --environment "$PRODUCTION_ENVIRONMENT" --approver "$PRODUCTION_APPROVER"
+          --out "$RUNNER_TEMP/prerequisites.json" --github-output "$GITHUB_OUTPUT"
+
+      - name: Download the candidate artifact by id from the candidate run (digest checked)
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ steps.dispatch.outputs.candidate_artifact_id }}
+          run-id: ${{ steps.dispatch.outputs.candidate_run_id }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/candidate
+          merge-multiple: true
+          digest-mismatch: error
+
+      - name: Verify the candidate offline against the four identifiers typed by the owner
+        id: bundle
+        env:
+          RELEASE_SHA: ${{ steps.dispatch.outputs.release_sha }}
+          INPUT_WEB_ARCHIVE: ${{ inputs.web_archive_sha256 }}
+          INPUT_WEB_ID: ${{ inputs.web_image_id }}
+          INPUT_MIG_ARCHIVE: ${{ inputs.migrator_archive_sha256 }}
+          INPUT_MIG_ID: ${{ inputs.migrator_image_id }}
+        run: >-
+          python3 -I "$TOOL" verify-bundle "$RUNNER_TEMP/candidate" --sha "$RELEASE_SHA" --repo "$GITHUB_REPOSITORY"
+          --web-archive-sha256 "$INPUT_WEB_ARCHIVE" --web-image-id "$INPUT_WEB_ID"
+          --migrator-archive-sha256 "$INPUT_MIG_ARCHIVE" --migrator-image-id "$INPUT_MIG_ID"
+          --github-output "$GITHUB_OUTPUT" > /dev/null
+
+  approve:
+    name: approve
+    needs: prerequisites
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    environment: production
+    permissions: {}
+    steps:
+      - name: Identifiers presented for approval (no command is executed anywhere)
+        env:
+          RELEASE_SHA: ${{ needs.prerequisites.outputs.release_sha }}
+          CANDIDATE_RUN_ID: ${{ needs.prerequisites.outputs.candidate_run_id }}
+          ARTIFACT_ID: ${{ needs.prerequisites.outputs.candidate_artifact_id }}
+          ARTIFACT_DIGEST: ${{ needs.prerequisites.outputs.artifact_digest }}
+          MANIFEST_SHA256: ${{ needs.prerequisites.outputs.manifest_sha256 }}
+          WEB_ARCHIVE: ${{ needs.prerequisites.outputs.web_archive_sha256 }}
+          WEB_ID: ${{ needs.prerequisites.outputs.web_config_digest }}
+          WEB_MANIFEST: ${{ needs.prerequisites.outputs.web_manifest_digest }}
+          MIG_ARCHIVE: ${{ needs.prerequisites.outputs.migrator_archive_sha256 }}
+          MIG_ID: ${{ needs.prerequisites.outputs.migrator_config_digest }}
+          MIG_MANIFEST: ${{ needs.prerequisites.outputs.migrator_manifest_digest }}
+        run: |
+          {
+            echo "### Production approval request (Teka Edu: deploy web image, load migrator image)"
+            echo "| field | value |"
+            echo "|---|---|"
+            echo "| commit | \`$RELEASE_SHA\` |"
+            echo "| candidate run / artifact | $CANDIDATE_RUN_ID / $ARTIFACT_ID |"
+            echo "| artifact digest | \`$ARTIFACT_DIGEST\` |"
+            echo "| manifest sha256 | \`$MANIFEST_SHA256\` |"
+            echo "| web archive / config / manifest | \`$WEB_ARCHIVE\` / \`$WEB_ID\` / \`$WEB_MANIFEST\` |"
+            echo "| migrator archive / config / manifest | \`$MIG_ARCHIVE\` / \`$MIG_ID\` / \`$MIG_MANIFEST\` |"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  record:
+    name: record
+    needs: [prerequisites, approve]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
+    env:
+      RELEASE_SHA: ${{ needs.prerequisites.outputs.release_sha }}
+      CANDIDATE_RUN_ID: ${{ needs.prerequisites.outputs.candidate_run_id }}
+      ARTIFACT_ID: ${{ needs.prerequisites.outputs.candidate_artifact_id }}
+      EXPECTED_ARTIFACT_DIGEST: ${{ needs.prerequisites.outputs.artifact_digest }}
+      EXPECTED_MANIFEST_SHA256: ${{ needs.prerequisites.outputs.manifest_sha256 }}
+    steps:
+      - name: Check out the exact release commit (tooling)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Download the candidate artifact again (digest checked)
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.prerequisites.outputs.candidate_artifact_id }}
+          run-id: ${{ needs.prerequisites.outputs.candidate_run_id }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/candidate
+          merge-multiple: true
+          digest-mismatch: error
+
+      - name: Require GitHub's recorded approval and write the approval record
+        id: record
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$RELEASE_SHA" =~ ^[0-9a-f]{40}$ ]] && [ "$(git rev-parse HEAD)" = "$RELEASE_SHA" ]
+          mkdir -p "$RUNNER_TEMP/approval"
+          python3 -I "$TOOL" record-approval \
+            --repo "$GITHUB_REPOSITORY" --repo-id "$GITHUB_REPOSITORY_ID" --bundle-dir "$RUNNER_TEMP/candidate" \
+            --sha "$RELEASE_SHA" --candidate-run-id "$CANDIDATE_RUN_ID" --artifact-id "$ARTIFACT_ID" \
+            --environment "$PRODUCTION_ENVIRONMENT" --approver "$PRODUCTION_APPROVER" \
+            --approval-run-id "$GITHUB_RUN_ID" --approval-run-attempt "$GITHUB_RUN_ATTEMPT" \
+            --approval-workflow-sha "$GITHUB_WORKFLOW_SHA" --out "$RUNNER_TEMP/approval/approval-record.json"
+          python3 -I -c 'import json,sys; r=json.load(open(sys.argv[1])); sys.exit(0 if r["candidate"]["artifact_digest"]==sys.argv[2] and r["manifest_sha256"]==sys.argv[3] else 1)' \
+            "$RUNNER_TEMP/approval/approval-record.json" "$EXPECTED_ARTIFACT_DIGEST" "$EXPECTED_MANIFEST_SHA256"
+          echo "record_sha256=$(sha256sum "$RUNNER_TEMP/approval/approval-record.json" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+
+      - name: Upload the immutable approval record
+        id: upload
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: teka-release-approval-${{ needs.prerequisites.outputs.release_sha }}
+          path: ${{ runner.temp }}/approval/approval-record.json
+          if-no-files-found: error
+          retention-days: 90
+          overwrite: false
+
+      - name: Summary (identifiers only)
+        env:
+          RECORD_SHA256: ${{ steps.record.outputs.record_sha256 }}
+          APPROVAL_ARTIFACT_ID: ${{ steps.upload.outputs.artifact-id }}
+          APPROVAL_ARTIFACT_DIGEST: ${{ steps.upload.outputs.artifact-digest }}
+        run: |
+          {
+            echo "### Approval recorded for \`$RELEASE_SHA\`"
+            echo "- approval record SHA-256: \`$RECORD_SHA256\` (WEB: \`teka-release.sh load ... --approval-record-sha256=<this>\`)"
+            echo "- approval artifact id: $APPROVAL_ARTIFACT_ID"
+            echo "- approval artifact digest: \`$APPROVAL_ARTIFACT_DIGEST\` (Mac: \`teka_release.py unpack --approval-artifact-digest\`)"
+          } >> "$GITHUB_STEP_SUMMARY"

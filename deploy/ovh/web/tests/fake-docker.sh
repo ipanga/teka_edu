@@ -1,0 +1,121 @@
+#!/usr/bin/env bash
+# FAKE `docker` for tests/test-teka-release.sh. Installed as /usr/local/bin/docker ONLY inside a disposable, offline
+# test container (no Docker socket is mounted). State lives in the fixed directory /tmp/fake-docker because the tool
+# under test calls docker with an EMPTY environment. Every call is logged; any verb the release tool must never use is
+# recorded in $F/forbidden and fails.
+#
+# State:  img/<hex>       "ARCH OS USER REVISION TITLE" of a local image (local ID = sha256:<hex>)
+#         tag/<tag>       local ID the tag resolves to ("/" and ":" replaced by "_")
+#         behave/<hex>    optional: UP=ok|fail HEALTH=healthy|unhealthy|starting READY=200|503 RELEASE=<sha|any>
+#         ctr/{image,status,health,owner,release}   the single container tootiye-prod-web
+#         load-ids        optional "tag id" overrides applied by `load` (simulate a wrong archive)
+#         services        optional override of `compose config --services`
+set -u
+F=/tmp/fake-docker
+mkdir -p "$F"
+printf '%s\n' "$*" >> "$F/calls.log"
+env | sort | grep -E '^(DOCKER_|COMPOSE_|TEKA_PROD_IMAGE|TEKA_SECRETS_DIR|TEKA_HEALTH)' >> "$F/env.log" || true
+
+forbid() { printf '%s\n' "$*" >> "$F/forbidden"; echo "fake-docker: forbidden: $*" >&2; exit 97; }
+key() { printf '%s' "$1" | tr '/:' '__'; }
+resolve() { # ref -> sha256:<hex> or fail
+  local ref=$1
+  if [[ "$ref" =~ ^sha256:[0-9a-f]{64}$ ]]; then [ -f "$F/img/${ref#sha256:}" ] && { echo "$ref"; return 0; }; return 1; fi
+  [ -f "$F/tag/$(key "$ref")" ] && { cat "$F/tag/$(key "$ref")"; return 0; }
+  return 1
+}
+behave() { # hex field default
+  local v
+  v=$(tr ' ' '\n' < "$F/behave/$1" 2>/dev/null | grep -E "^$2=" | head -n1 | cut -d= -f2-)
+  printf '%s' "${v:-$3}"
+}
+
+case "${1:-}" in
+  image)
+    [ "${2:-}" = inspect ] || forbid "$*"
+    if [ "${3:-}" = -f ]; then fmt=$4 ref=$5; else fmt="" ref=$3; fi
+    id=$(resolve "$ref") || { echo "Error: No such image: $ref" >&2; exit 1; }
+    case "$fmt" in
+      "") echo "[{\"Id\":\"$id\"}]" ;;
+      "{{.Id}}") echo "$id" ;;
+      *Architecture*) cat "$F/img/${id#sha256:}" ;;
+      *) forbid "image inspect format $fmt" ;;
+    esac ;;
+
+  container)
+    [ "${2:-}" = inspect ] && [ "${3:-}" = -f ] || forbid "$*"
+    fmt=$4 name=$5
+    [ "$name" = tootiye-prod-web ] || forbid "inspect of another container $name"
+    [ -f "$F/ctr/image" ] || { echo "Error: No such container: $name" >&2; exit 1; }
+    img=$(cat "$F/ctr/image") st=$(cat "$F/ctr/status") hl=$(cat "$F/ctr/health")
+    case "$fmt" in
+      "{{.Image}}") echo "$img" ;;
+      *State.Status*) echo "$st $hl" ;;
+      *com.docker.compose.project*) cat "$F/ctr/owner" ;;
+      *StartedAt*) echo "/tootiye-prod-web image=$img $st health=$hl started=2026-11-19T00:00:00Z" ;;
+      *) forbid "container inspect format $fmt" ;;
+    esac ;;
+
+  exec)
+    [ "${2:-}" = tootiye-prod-web ] && [ "${3:-}" = node ] && [ "${4:-}" = -e ] || forbid "$*"
+    case "$5" in *"/api/health/ready"*) ;; *) forbid "exec of another command" ;; esac
+    [ "$(cat "$F/ctr/status" 2>/dev/null)" = running ] || { echo "Error: container not running" >&2; exit 1; }
+    hex=$(cut -d: -f2 < "$F/ctr/image")
+    ready=$(behave "$hex" READY 200) rel=$(cat "$F/ctr/release")
+    if [ "$ready" = 200 ]; then echo "200 ready $rel"; else echo "503 not_ready $rel"; fi ;;
+
+  load)
+    [ "${2:-}" = -i ] && [ -f "${3:-}" ] || forbid "$*"
+    [ -f "$F/load-fail" ] && { echo "Error: load failed" >&2; exit 1; }
+    # Fake archives hold lines: LOAD <tag> <sha256:id> <arch> <os> <user> <revision> <title>
+    while read -r word tag id arch os user rev title; do
+      [ "$word" = LOAD ] || continue
+      override=$(grep -E "^$tag " "$F/load-ids" 2>/dev/null | cut -d' ' -f2)
+      id=${override:-$id}
+      mkdir -p "$F/img" "$F/tag"
+      echo "$arch $os $user $rev $title" > "$F/img/${id#sha256:}"
+      echo "$id" > "$F/tag/$(key "$tag")"
+      echo "Loaded image: $tag"
+    done < "$3" ;;
+
+  compose)
+    shift
+    envfile="" file="" project=""
+    while [ $# -gt 0 ]; do
+      case "$1" in
+        -p) project=$2; shift 2 ;;
+        --env-file) envfile=$2; shift 2 ;;
+        -f) file=$2; shift 2 ;;
+        *) break ;;
+      esac
+    done
+    [ "$project" = tootiye-prod ] || forbid "compose project $project"
+    [ -f "$file" ] || { echo "compose: file missing" >&2; exit 1; }
+    image_var=""
+    if [ -n "$envfile" ]; then image_var=$(grep -E '^[A-Z_]*IMAGE=' "$envfile" | head -n1 | cut -d= -f2-); fi
+    # Like real Compose: an exported variable WINS over the --env-file value (the hazard the tool must neutralise).
+    if [ -n "${TEKA_PROD_IMAGE:-}" ] && { [ -z "$envfile" ] || grep -q '^TEKA_PROD_IMAGE=' "$envfile"; }; then
+      image_var=$TEKA_PROD_IMAGE
+    fi
+    case "$*" in
+      "config --services") if [ -f "$F/services" ]; then cat "$F/services"; else echo web; fi ;;
+      "config --images") echo "$image_var" ;;
+      "up -d --no-build --no-deps --pull never web")
+        id=$(resolve "$image_var") || { echo "compose: image $image_var missing (pull_policy never)" >&2; exit 1; }
+        hex=${id#sha256:}
+        if [ "$(behave "$hex" UP ok)" = fail ]; then
+          echo exited > "$F/ctr/status"; echo none > "$F/ctr/health"; echo "compose: start failed" >&2; exit 1
+        fi
+        mkdir -p "$F/ctr"
+        echo "$id" > "$F/ctr/image"; echo running > "$F/ctr/status"
+        behave "$hex" HEALTH healthy > "$F/ctr/health"
+        rel=$(behave "$hex" RELEASE "")
+        [ -n "$rel" ] || rel=$(cut -d' ' -f4 < "$F/img/$hex")
+        echo "$rel" > "$F/ctr/release"
+        echo "tootiye-prod web" > "$F/ctr/owner" ;;
+      *) forbid "compose $*" ;;
+    esac ;;
+
+  *) forbid "$*" ;;
+esac
+exit 0

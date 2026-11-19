@@ -27,8 +27,9 @@
  * answers a generic 500 with no cookie. Cookies are returned only after COMMIT.
  *
  * Rate limiting: the app is reached directly on loopback in Phase 3A, so all clients
- * share one bucket per path ("local-direct"). A trusted proxy configuration must
- * replace this before any deployment (docs/phase3a/SECURITY.md). The FIRST statement of
+ * share one bucket per path ("local-direct"). In production (OVH readiness) the bucket is
+ * the client established by the edge contract, and an untrusted request is refused before
+ * any of this runs (handleAuthRequest `ingress`). The FIRST statement of
  * every request transaction is a transaction-scoped advisory lock on that library bucket
  * family (L0, B3-RATE-LIMIT-FIRST-INSERT-RACE): same-family requests consume their bucket
  * one at a time, before any session, per-adult or proof lock. The bucket row itself is
@@ -43,6 +44,7 @@ import { changePasswordBody, emailOnlyBody, emptyBody, resetPasswordBody, signIn
 import { checkPassword, normalizePassword, type PasswordIssue } from "@/shared/password-policy";
 import type { ProblemCode } from "@/shared/contracts/problem";
 import type { Tx } from "../db/client";
+import type { IngressDecision } from "../config/production";
 import { evaluateSession } from "../actor/actor";
 import { consumeStepUp } from "../account/step-up";
 import { mfaCookie } from "../mfa/challenge";
@@ -461,10 +463,18 @@ function routeKey(method: string, sub: string): RouteKey | null {
   return key in handlers ? (key as RouteKey) : null;
 }
 
-/** Entry point used by src/app/api/v1/auth/[...all]/route.ts. */
+/**
+ * Entry point used by src/app/api/v1/auth/[...all]/route.ts.
+ *
+ * `ingress` (production only, src/server/config/production.ts productionIngress): an UNTRUSTED request (missing or
+ * malformed edge proof or forwarding chain) is refused with the shared fixed 403 right here, BEFORE the body is read
+ * and before any transaction, bucket lock, rate-limit row, audit row, user / session write or mail. A trusted request
+ * is rate-limited on its established client bucket. Without `ingress` (local / test / ci) the fixed local bucket is
+ * used exactly as before.
+ */
 export async function handleAuthRequest(
   req: Request,
-  deps: { base: AuthBase; onError?: (error: unknown) => void; clientBucket?: (headers: Headers) => string },
+  deps: { base: AuthBase; onError?: (error: unknown) => void; ingress?: (headers: Headers) => IngressDecision },
 ): Promise<Response> {
   const requestId = newRequestId();
   const path = new URL(req.url).pathname;
@@ -474,8 +484,16 @@ export async function handleAuthRequest(
   if (!key) return problem(404, "not_found", { requestId });
   const handler = handlers[key];
   if (!handler) return problem(404, "not_found", { requestId });
+  let clientBucket = LOCAL_CLIENT_BUCKET;
+  if (deps.ingress) {
+    const decision = deps.ingress(req.headers);
+    if (!decision.trusted) {
+      console.warn(`[ingress] refused area=auth reason=${decision.reason}`);
+      return problem(403, "forbidden", { requestId });
+    }
+    clientBucket = decision.bucket;
+  }
   try {
-    const clientBucket = deps.clientBucket ? deps.clientBucket(req.headers) : LOCAL_CLIENT_BUCKET;
     return await handler({ req, base: deps.base, appOrigin: deps.base.appOrigin, requestId, rateFamily: RATE_BUCKET_FAMILY[key], clientBucket }, sub);
   } catch (error) {
     // The request transaction has rolled back (or its COMMIT failed: outcome unknown): no

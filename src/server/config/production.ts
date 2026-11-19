@@ -39,8 +39,9 @@ export const PRODUCTION_DATABASE = Object.freeze({
  * Shared-edge contract (Cloudflare Tunnel -> cloudflared -> Traefik -> app). Traefik trusts X-Forwarded-For only from
  * cloudflared (forwardedHeaders.trustedIPs) and appends its direct peer, so a request that really came through the
  * tunnel has cloudflared's address as the LAST X-Forwarded-For entry. The Teka-only Traefik route also adds a secret
- * edge-proof header, which other containers on the shared `edge` network cannot know. Both are required before the
- * client address is used; otherwise every such request shares one strict "untrusted" bucket.
+ * edge-proof header, which other containers on the shared `edge` network cannot know. Both (plus a public client hop)
+ * are required: otherwise the production request is REFUSED before any session, database or mail activity
+ * (productionIngress, src/server/http/ingress.ts, src/proxy.ts and the authentication handler).
  */
 export const PRODUCTION_EDGE = Object.freeze({
   cloudflaredAddress: "172.30.10.3",
@@ -321,16 +322,59 @@ export function normaliseClientAddress(raw: string): string | null {
 }
 
 /**
- * The client bucket of a request in production: the edge proof must match AND the last X-Forwarded-For hop must be
- * cloudflared; the entry immediately before it (appended by Cloudflare's edge) is the client. Anything else, including
- * a missing or spoofed chain, yields the shared UNTRUSTED bucket. CF-Connecting-IP / X-Real-IP are never read.
+ * A client hop appended by Cloudflare's edge is a PUBLIC address. Loopback, unspecified, RFC 1918, CGNAT, link-local,
+ * IPv6 unique-local and link-local entries can only come from internal traffic (another container on the shared
+ * networks, a mis-routed hop): they are never upgraded to a trusted client (QA #7). Input: normaliseClientAddress output.
+ */
+export function isPublicClientAddress(normalised: string): boolean {
+  if (isIP(normalised) === 4) {
+    const [a = 0, b = 0] = normalised.split(".").map(Number);
+    if (a === 0 || a === 10 || a === 127) return false;
+    if (a === 100 && b >= 64 && b <= 127) return false;
+    if (a === 169 && b === 254) return false;
+    if (a === 172 && b >= 16 && b <= 31) return false;
+    if (a === 192 && b === 168) return false;
+    if (a >= 224) return false; // multicast / reserved / broadcast
+    return true;
+  }
+  const first = Number.parseInt(normalised.split(":")[0] || "0", 16);
+  if (normalised === "0:0:0:0::") return false; // ::/64 holds :: and ::1
+  if ((first & 0xfe00) === 0xfc00) return false; // fc00::/7 unique local
+  if ((first & 0xffc0) === 0xfe80) return false; // fe80::/10 link local
+  if ((first & 0xff00) === 0xff00) return false; // multicast
+  return true;
+}
+
+/** Why a production request is not accepted as coming through the Teka edge (logged as the reason word only). */
+export type IngressRefusalReason = "proof_missing" | "proof_invalid" | "chain_missing" | "chain_untrusted" | "client_invalid";
+export type IngressDecision = { readonly trusted: true; readonly bucket: string } | { readonly trusted: false; readonly reason: IngressRefusalReason };
+
+/**
+ * The production ingress decision: the edge proof must match AND the last X-Forwarded-For hop must be cloudflared; the
+ * entry immediately before it (appended by Cloudflare's edge) is the client and must be a public address. Anything
+ * else (missing / malformed proof, missing / spoofed / internal chain) is UNTRUSTED. CF-Connecting-IP / X-Real-IP are
+ * never read. Production callers REFUSE untrusted requests before any session, database, rate-limit or mail activity
+ * (src/server/http/ingress.ts); nothing here ever echoes a header value.
+ */
+export function productionIngress(headers: Headers, edgeProofDigest: Buffer): IngressDecision {
+  const proof = headers.get(PRODUCTION_EDGE.proofHeader);
+  if (proof === null || proof === "") return { trusted: false, reason: "proof_missing" };
+  if (!edgeProofMatches(proof, edgeProofDigest)) return { trusted: false, reason: "proof_invalid" };
+  const xff = headers.get("x-forwarded-for");
+  if (!xff) return { trusted: false, reason: "chain_missing" };
+  if (xff.length > 2048) return { trusted: false, reason: "chain_untrusted" };
+  const hops = xff.split(",").map((h) => h.trim());
+  if (hops.length < 2 || hops[hops.length - 1] !== PRODUCTION_EDGE.cloudflaredAddress) return { trusted: false, reason: "chain_untrusted" };
+  const client = normaliseClientAddress(hops[hops.length - 2] ?? "");
+  if (client === null || !isPublicClientAddress(client)) return { trusted: false, reason: "client_invalid" };
+  return { trusted: true, bucket: client };
+}
+
+/**
+ * The client bucket of a request in production (rate limiting only): the trusted client of productionIngress, else the
+ * shared UNTRUSTED sentinel. Kept as the bucket contract; production routes no longer forward untrusted requests at all.
  */
 export function productionClientBucket(headers: Headers, edgeProofDigest: Buffer): string {
-  if (!edgeProofMatches(headers.get(PRODUCTION_EDGE.proofHeader), edgeProofDigest)) return UNTRUSTED_CLIENT_BUCKET;
-  const xff = headers.get("x-forwarded-for");
-  if (!xff || xff.length > 2048) return UNTRUSTED_CLIENT_BUCKET;
-  const hops = xff.split(",").map((h) => h.trim());
-  if (hops.length < 2 || hops[hops.length - 1] !== PRODUCTION_EDGE.cloudflaredAddress) return UNTRUSTED_CLIENT_BUCKET;
-  const client = normaliseClientAddress(hops[hops.length - 2] ?? "");
-  return client ?? UNTRUSTED_CLIENT_BUCKET;
+  const d = productionIngress(headers, edgeProofDigest);
+  return d.trusted ? d.bucket : UNTRUSTED_CLIENT_BUCKET;
 }

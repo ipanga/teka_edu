@@ -33,10 +33,24 @@ Internet → Cloudflare (edu.tootiye.com) → Cloudflare Tunnel → ovh-cloudfla
 | Effort per release | `docker pull` | download artifact, `scp`, `teka-release.sh load` |
 | Matches existing practice | no (no registry today) | yes ("route L", owner decision 23 Oct) |
 
-**Recommendation: B for the first production releases.** The `release-candidate` workflow builds linux/amd64 archives
-off-server with SBOM and provenance for an exact commit that passed `quality`, and uploads a 7-day artifact. It does not
-push, deploy, use secrets or create environments. GHCR (A) can be adopted later by owner decision; it would need a
-separate publish job behind a protected environment, which this branch does not create.
+**Recommendation: B for the first production releases.** The `release-candidate` workflow builds two linux/amd64 image
+archives off-server (web = Dockerfile target `runtime`, migrator = target `production-migrator`), with an SBOM and SLSA
+provenance each. It does this for an exact commit whose `quality` push run passed ALL mandatory jobs:
+- `quality` (unchanged gates);
+- `production-purpose-lab` (the 21 migration-0023 cases on a separate `teka_s3_lab` cluster);
+- `release-ops-tests`.
+
+It then uploads a 7-day artifact (`teka-release-candidate-<sha>`). It does not push, deploy, use secrets or create
+environments. A push on `codex/phase4-ovh-production-readiness` builds a REHEARSAL candidate that can never be approved.
+
+**Approval is a separate act:** the manual `release-approval` workflow (protected environment `production`, GitHub's
+recorded approval of the owner) writes `approval-record.json`. That record binds the commit, the candidate run, the
+artifact digest and every archive / config / manifest digest. One evidence tool, `deploy/ovh/web/teka_release.py`,
+checks all of this in CI, on the owner's Mac (`unpack`) and on WEB (`verify-bundle`, through `teka-release.sh`).
+Prerequisites that are NOT VERIFIED and fail closed: §11.
+
+GHCR (A) can be adopted later by owner decision; it would need a separate publish job behind a protected environment,
+which this branch does not create.
 
 ## 3. Database provisioning (OWNER, DB VPS)
 
@@ -53,9 +67,15 @@ separate publish job behind a protected environment, which this branch does not 
    output and `select system_identifier from pg_control_system()`.
 4. **Access.** Back up `pg_hba.conf`, insert `db/pg_hba.teka.conf` above broader rules, `select pg_reload_conf()`, run
    `db/verify-hba.sql` (0 errors).
-5. **Backups.** Add `teka_production` to `POSTGRES_DATABASES` in `/usr/local/sbin/ovh-db-backup.sh`. That gives the
-   existing age encryption, OVH S3 upload, size check and Better Stack heartbeat. Age-key custody is unchanged (owner).
-   Proposed retention for Teka: 35 days (draft privacy text).
+5. **Backups.** Add `teka_production` to `POSTGRES_DATABASES` in `/usr/local/sbin/ovh-db-backup.sh` (exactly one
+   array entry; the shared script is not otherwise edited). Follow `deploy/ovh/backup/README.md` §2–4:
+   - the proposed diff;
+   - `teka_backup_include.py plan` / `preflight` / guarded `apply` / `rollback`;
+   - state hygiene of the shared timer before and after.
+
+   This gives the existing age encryption, OVH S3 upload, size check and Better Stack heartbeat. Age-key custody is
+   unchanged (owner). Proposed retention for Teka: 35 days (draft privacy text; a per-prefix lifecycle rule is an owner
+   decision).
 
 ## 4. WEB preparation (OWNER)
 
@@ -67,25 +87,57 @@ sudo install -d -m 0750 -o root -g 1000 /srv/tootiye/production/secrets
 # teka_database_url / teka_migrator_database_url (postgresql://ROLE:PW@10.20.0.2:5432/teka_production),
 # teka_db_ca.pem (the Teka CA certificate), teka_resend_api_key (only when mail is authorised).
 sudo install -d -m 0700 /srv/tootiye/production/kit-teka /srv/tootiye/production/releases
-# copy compose.production.yaml, compose.migrator.yaml, web/teka-release.sh (verify SHA-256 against the commit)
-# teka-release-target.conf (root 0600):
-#   TARGET_NAME=teka-edu-production  TARGET_HOSTNAME=vps-fd370808  TARGET_ARCH=amd64
+# kit-teka/ (root-owned, not group/world writable; verify each SHA-256 against the release commit):
+#   compose.production.yaml, compose.migrator.yaml, teka-release.sh (0700) and teka_release.py (0600) side by side
+#   (the shell tool runs its verifier from its own directory). The WEB host needs python3 (Ubuntu default; NOT VERIFIED).
+# teka-release-target.conf (root 0600; strict key=value, one line per key, never sourced):
+#   TARGET_NAME=teka-edu-production
+#   TARGET_HOSTNAME=vps-fd370808
+#   TARGET_ARCH=amd64
 #   LEGACY_COMPOSE=/srv/tootiye/production/kit/compose.production.yaml
 #   LEGACY_ENV=/srv/tootiye/production/production.env
+#   RELEASE_REPOSITORY=<owner>/<repo>
+#   HEALTH_TIMEOUT_SECONDS=150      (optional, 9..900; an invalid value is refused, never defaulted)
+# The tool ignores every ambient TEKA_* / DOCKER_* / COMPOSE_* variable (TEKA_HEALTH_TIMEOUT no longer exists).
 ```
 
-**Egress (proposed `DOCKER-USER` rules for `br-teka-p`, OWNER).** Allow tcp 10.20.0.2:5432. Allow DNS to the Docker
-resolver and tcp/443 to public addresses (Resend API). Drop all other RFC 1918, link-local and 10.20.0.2:3306 (MariaDB)
-destinations. Until those rules exist, the container can reach any destination the host routes; this is a known gap.
+**Egress (OWNER):** `deploy/ovh/network/README.md` §2 (`teka_egress.py` plan / render / test / check, `DOCKER-USER`
+rules scoped to `br-teka-p`):
+- allowed: tcp 10.20.0.2:5432, DNS to the Docker resolver, tcp/443 to public addresses (Resend API);
+- dropped: every other RFC 1918 / link-local destination, and 10.20.0.2:3306 (MariaDB).
+
+Until those rules exist, the container can reach any destination the host routes; this is a known gap.
 
 ## 5. Shared edge contract (OWNER, Teka-only route file)
 
-The app trusts a client address only when both hold:
-1. the request carries `x-teka-edge-proof: <teka_edge_proof>`;
-2. the **last** `X-Forwarded-For` hop is cloudflared (`172.30.10.3`).
+In production the app accepts a page, prefetch or `/api/v1` request only when ALL of these hold
+(`src/server/config/production.ts` `productionIngress`):
+1. the request carries `x-teka-edge-proof: <teka_edge_proof>` (constant-time digest comparison);
+2. the **last** `X-Forwarded-For` hop is cloudflared (`172.30.10.3`);
+3. the hop before it (appended by Cloudflare) is a PUBLIC address. Loopback, RFC 1918, CGNAT, link-local and IPv6
+   ULA / link-local entries are refused, so internal traffic is never upgraded to a trusted client.
 
-Otherwise every such client shares one strict rate-limit bucket (fail-safe, never a bypass). Add to
-`/srv/docker/traefik/dynamic/tootiye.yaml` only (back it up first; the file provider reloads it without a restart):
+**Contract (fail-closed, tested):** any other request gets ONE fixed `403 {"code":"forbidden"}` (no-store, no cookie).
+This covers a direct request from a container on the shared networks, a missing / empty / wrong / oversized proof, a
+missing, one-hop or spoofed chain, and an internal or garbage client hop. The refusal happens:
+- in `src/proxy.ts`, before any session lookup or database work;
+- again in the authentication handler, before the body is read and before any transaction, rate-limit row, audit row,
+  user / session write or mail.
+
+One log line carries only `area=` and `reason=` (`proof_missing`, `proof_invalid`, `chain_missing`, `chain_untrusted`,
+`client_invalid`), never a header value or an address. A trusted request is rate-limited on its own client (IPv4
+address or IPv6 /64). Tests: `tests/unit/production-ingress.test.ts` and `tests/integration/production-ingress.test.ts`
+(real PostgreSQL: no row, mail or rate-limit write on refusal).
+
+**Not gated:**
+- liveness `GET /api/health` (no database; container healthcheck and the external monitor);
+- readiness `GET /api/health/ready`, which is PRIVATE: in production a request carrying the proof header or a
+  non-loopback forwarding chain gets a fixed 404 before the database probe. Use `docker exec … 127.0.0.1:3000`, as the
+  release tool does. The Teka-only Traefik deny rule `deploy/ovh/network/traefik-teka-readiness-private.yaml` is the
+  network boundary; the in-app rule is defence in depth.
+
+Add to `/srv/docker/traefik/dynamic/tootiye.yaml` only (back it up first; the file provider reloads it without a
+restart):
 
 ```yaml
 http:
@@ -97,37 +149,112 @@ http:
   # add `teka-edge-proof` to the middlewares of the edu.tootiye.com router
 ```
 
-The exact XFF shape through cloudflared → Traefik must be confirmed read-only at cutover (§10).
+The header must be added by the edu.tootiye.com router that serves the application. Without it, every page and API
+request is refused (403); liveness stays 200. The exact XFF shape through cloudflared → Traefik is NOT VERIFIED and must be
+confirmed read-only at cutover (§10), for example with `deploy/ovh/network/verify_public_edge.py` against a release.
+If the shape differs, the app refuses (403); it never trusts more. The fix is a reviewed change to the pinned contract,
+never a weaker check.
 
 ## 6. Release and database sequence (OWNER)
 
-1. Download the run's artifact and verify `SHA256SUMS` and `release-manifest-<sha>.json`: commit, quality run, archive
-   SHA-256, image IDs, linux/amd64. `scp` the archives to WEB.
-2. `teka-release.sh --root /srv/tootiye/production load <web.tar> <sha256> <image-id>`, and the same for the migrator.
-3. Migrator (`compose.migrator.yaml`, project `teka-prod-dbops`): `verify`, then `migrate --fresh`, then `curriculum`,
-   then (S3, migration 0023) `seal` (dry run: `eligibleNow: true`, no blocker) and `seal --execute` with the
-   owner-recorded `TEKA_EXPECTED_SYSTEM_IDENTIFIER`, then `verify`. The seal is one-time and only possible on the FRESH
-   database (before any account). Later releases use `migrate --backup-sha256=<digest of a verified encrypted dump>`
-   (an audit reference the command records; the dump itself is verified by the owner beforehand, §7).
-   Since 0023, `/api/health/ready` is 200 ONLY on the sealed `teka_production` at the code's exact schema level as
-   `teka_app` (`deploy/ovh/PRODUCTION_PURPOSE.md`): an unsealed or incompletely migrated database blocks step 4.
-4. `teka-release.sh ... deploy <image-id> <commit> --confirm=<first 12 hex of the image ID>`. The script records the
-   previous image, starts only `web`, and waits for `healthy` plus `/api/health/ready` = `200 ready <commit>`. If that
-   fails it rolls back automatically to the previous Teka image or, on the first release, the legacy compose/env.
-5. Public smoke (November report §9 step 10), the Better Stack monitor, and FootRDC / ActuRDC / SportRDC returning 200.
+Prerequisite: an APPROVED candidate. The owner dispatches `release-candidate` on `release/ovh-production` (input `sha`
+= the branch head, which passed `quality` with all mandatory jobs), then `release-approval` with the four values typed
+from the candidate summary (web / migrator archive SHA-256 and image IDs). It records the approval only after
+GitHub's recorded approval of the protected `production` environment. NOT VERIFIED prerequisites: §11.
+
+1. **Owner's Mac.**
+   - Download the candidate artifact zip and the approval artifact zip.
+   - Run:
+     `python3 -I deploy/ovh/web/teka_release.py unpack --candidate-zip <candidate.zip> --approval-zip <approval.zip>`
+     `--approval-artifact-digest <sha256:… shown by the approval run> --out-dir <new empty dir>`
+
+   `unpack` checks the approval zip against GitHub's digest, then the candidate zip against the digest bound by the
+   record. It then extracts both safely and verifies the whole bundle: every blob, the SBOM / provenance binding and
+   the approval record. Then `scp -r <dir> <WEB>:/home/ubuntu/teka-incoming/<sha>` (the drop zone; never verified in
+   place).
+2. **WEB, load (dry run first).**
+   `sudo /srv/tootiye/production/kit-teka/teka-release.sh --root /srv/tootiye/production load`
+   `/home/ubuntu/teka-incoming/<sha> <sha> --approval-record-sha256=<from the approval run summary> [--dry-run]`
+
+   The bundle is copied into root-only `releases/bundles/<sha>` and THAT copy is verified. Then both images are loaded,
+   and each tag must resolve to the verified config or manifest digest (classic or containerd store). Evidence goes to
+   `releases/approved/<sha>.env`, and the web image ID to deploy is printed. The old form
+   `load <tar> <sha256> <image-id>` is refused.
+3. **DB operations (separate OWNER authorisations),** with the migrator image ID from `releases/approved/<sha>.env`
+   (`MIGRATOR_IMAGE_ID`). The command form is:
+   `sudo TEKA_MIGRATOR_IMAGE=<id> TEKA_SECRETS_DIR=/srv/tootiye/production/secrets docker compose -p teka-prod-dbops`
+   `--env-file /dev/null -f /srv/tootiye/production/kit-teka/compose.migrator.yaml run --rm -T`
+   `-e TEKA_EXPECTED_SYSTEM_IDENTIFIER=<owner-recorded> migrator <command>`
+
+   The commands, in order:
+   1. `verify`
+   2. `migrate --fresh`
+   3. `curriculum`
+   4. (S3, migration 0023) `seal` (dry run: `eligibleNow: true`, no blocker)
+   5. `seal --execute`
+   6. `verify`
+
+   The seal is one-time and only possible on the FRESH database (before any account). Later releases use
+   `migrate --backup-sha256=<hex>` ONLY after `teka_backup_receipt.py validate` printed `RECEIPT VALID` for that exact
+   ciphertext (`deploy/ovh/backup/README.md` §5). The receipt checks:
+   - the fresh hash and size of the stored object;
+   - the database and cluster binding;
+   - the restore evidence.
+
+   `run.ts` only RECORDS the digest it is given (an audit reference); it verifies nothing. Since 0023,
+   `/api/health/ready` is 200 ONLY on the sealed `teka_production` at the code's exact schema level as `teka_app`
+   (`deploy/ovh/PRODUCTION_PURPOSE.md`): an unsealed or incompletely migrated database blocks step 4.
+4. **WEB, deploy (dry run first).**
+   `sudo …/teka-release.sh --root /srv/tootiye/production deploy <web image id printed by load> <sha>`
+   `--confirm=<first 12 hex of that ID> [--dry-run]`
+
+   Pre-state: Compose project `tootiye-prod` / service `web`, running AND healthy, with no drift from the recorded
+   release. The tool records the rollback target, starts only `web`, and waits (`HEALTH_TIMEOUT_SECONDS`) for:
+   - the exact image;
+   - `healthy`;
+   - private readiness `200 ready <sha>`.
+
+   Exit codes:
+   - **0:** deployed and verified;
+   - **1:** refused, nothing changed;
+   - **3:** the release failed and the previous application (previous Teka release, or the legacy compose/env on the
+     first release) was restored AND verified;
+   - **4:** `ROLLBACK FAILED`; the application is NOT verified. Act manually with `status`; the rollback record is
+     kept.
+
+   Exits 3 and 4 never touch the database.
+5. **Smoke.**
+   - Public: November report §9 step 10, plus `python3 -I deploy/ovh/network/verify_public_edge.py`:
+     - liveness 200 with the release;
+     - readiness NOT public (403/404);
+     - HSTS for the exact host only.
+   - The Better Stack monitor on `/api/health`.
+   - FootRDC / ActuRDC / SportRDC returning 200.
+   - Mail stays inactive until separately authorised (the Resend key file may hold a placeholder only if the owner
+     accepts that sign-up mail fails until then).
 
 **Never:** `db:bootstrap`, the local `migrator` image, migrations during Web start-up, `down` / `-v` / `prune` / `rm` of
 anything else, an automatic database restore.
 
 ## 7. Rollback and recovery
 
-- **Application:** `teka-release.sh ... rollback --confirm=rollback`. This goes back to the previous Teka image or the
-  legacy release. Database data is preserved, because rollback never touches the database.
-- **Database (separate OWNER decision):** restore the encrypted dump into a **new** database
-  (`teka_restore_check_<date>`), verify it, then decide. The purpose seal (0022 / 0023) binds the database name and
-  cluster: a restore under another name or onto another cluster reads `closed` (expected, fail-closed; tested in the
-  S3 lab). It is never re-sealed, repaired or re-bound by any command. Promotion back to `teka_production` is a
-  separate, reviewed owner operation, never automatic; see `deploy/ovh/PRODUCTION_PURPOSE.md` §4.
+- **Application:** `teka-release.sh --root /srv/tootiye/production rollback --confirm=rollback [--dry-run]`. It goes
+  back to the recorded rollback target (the previous Teka image, or the legacy compose/env), then verifies:
+  - the exact image;
+  - `healthy`;
+  - for a Teka release, private readiness `200 ready <sha>`.
+
+  Exit **0** = restored and verified; **1** = refused (e.g. nothing recorded); **4** = `ROLLBACK FAILED`, NOT verified
+  (act manually; `status` is read-only and flags drift). A failed `deploy` already rolls back automatically (exit
+  3 / 4, §6). The rollback is APPLICATION-ONLY: the tool has no database, restore, `rm` / `rmi` / `pull` / `push` /
+  `build` / `down` / `prune`, network or volume verb (static tests). Post-deployment database data is preserved.
+- **Database (separate OWNER decision; never automatic):** use `deploy/ovh/backup/teka_restore_rehearsal.py` and
+  `deploy/ovh/backup/README.md` §6. It restores the encrypted dump into a **new** database on a disposable cluster
+  (`teka_restore_check_<date>`) and verifies it, then the owner decides. The purpose seal (0022 / 0023) binds the
+  database name and cluster: a restore under another name or onto another cluster reads `closed` (expected,
+  fail-closed). This was tested in the S3 lab and in the backup Docker rehearsal (other cluster, other name). The seal
+  is never re-sealed, repaired or re-bound by any command. Promotion back to `teka_production` is a separate, reviewed
+  owner operation; see `deploy/ovh/PRODUCTION_PURPOSE.md` §4.
 
 ## 8. Legacy Teka Edu inventory and replacement
 
@@ -171,13 +298,47 @@ domain / SPF / DKIM / DMARC; the Better Stack monitor URL (switch to `/api/healt
 
 ## 11. Open items and GO / NO-GO (production stays NO-GO)
 
-- **Implementation gaps:** the production purpose seal and production editorial mode (forward migration 0023, staged
-  next); seal-aware restore-verify script; the production Superadmin / staff first-boot procedure (no MFA bypass;
-  all-factor-loss recovery stays disabled; B1 deferred); `teka-release.sh` and `rehearse.sh` executions in an
-  approval-capable session; the egress rules.
+- **Implemented on this branch (no production effect):**
+  - the production purpose seal and production editorial mode (migration 0023, `PRODUCTION_PURPOSE.md`);
+  - the first staff role procedure (`run.ts provision-role`; no MFA bypass; all-factor-loss recovery stays disabled;
+    B1 deferred);
+  - the production ingress gate (§5);
+  - the seal-aware restore rehearsal and pre-migration receipt (`deploy/ovh/backup/`);
+  - the egress / edge verification tools (`deploy/ovh/network/`);
+  - the converged release candidate / approval / WEB tool.
+- **Superadmin surface:** `/admin` is the read-only, MFA-gated status page.
+  - An MFA-qualified Superadmin sees « Espace en préparation » with no data, grant, configuration, action or
+    impersonation (`STAFF_FUNCTIONS_AVAILABLE = false`, a constant).
+  - Everyone else gets 401 / 403 `mfa_required` / 403 `forbidden`.
+  - Any real administration function is a separate owner decision.
+- **Remaining gaps:**
+  - `rehearse.sh` as a script and `teka-release.sh` against a real Docker daemon: both need a disposable Linux host as
+    root, and steps 7–10 need a genuine approved bundle;
+  - a real-age restore of a real Teka object (backup README §5);
+  - the egress rules on WEB.
+- **Gate D (NOT VERIFIED; everything fails closed without it):**
+  - a GitHub plan that offers required reviewers on this private repository;
+  - environment `production` (the owner as the single required reviewer, `can_admins_bypass=false`, branch policy
+    exactly `release/ovh-production` or protected branches, no secrets or variables) and a protected
+    `release/ovh-production` branch;
+  - the `workflow_dispatch` workflows registered on the default branch (`codex/approved-pedagogy`, unchanged by
+    design; enabling them is a separate owner decision);
+  - the `GITHUB_TOKEN` read access to the environment, approval and compare endpoints the tools assume;
+  - private-repository artifact attestation eligibility (none is used; integrity rests on the artifact digest, the
+    approval record and the owner's independent re-typing of the digests).
+
+  An environment name, a job that ran or a dispatch is never treated as approval.
 - **Owner decisions:** November acceptance (Gate B); GHCR vs offline (B recommended); the database name; HSTS policy
   (currently `max-age=31536000`, no subdomains, no preload); the risk decisions on R28 (esbuild via drizzle-kit,
   moderate), R99 (picomatch advisory discrepancy) and Next's vendored picomatch; the qualified legal / privacy text
   (still "non validé juridiquement"); mail activation and controlled recipient; the legacy localStorage treatment.
-- **GO requires all of:** an exact-head CI pass on the final commit; Codex review; the items above closed or accepted;
-  the §10 re-checks; the owner's explicit authorisation naming the commit, image IDs, hosts and steps.
+- **Main production cutover: NO-GO.** It stays NO-GO pending:
+  - the owner's November QA / acceptance (Gate B);
+  - the Gate D prerequisites above (protected GitHub environment, plan, workflow registration);
+  - the actual host-specific read-only probes (§10, `network/README.md` §7, `backup/README.md` §1).
+- **GO requires all of:**
+  - an exact-head `quality` pass with all three mandatory jobs on the final commit;
+  - an approvable candidate and a recorded approval;
+  - Codex review;
+  - the items above closed or accepted;
+  - the owner's explicit authorisation naming the commit, image IDs, hosts and steps.

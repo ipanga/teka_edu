@@ -30,6 +30,7 @@ import { getEnv } from "@/server/config/env";
 import { PRODUCTION_EDGE, PRODUCTION_HSTS } from "@/server/config/production";
 import { aliasQuery, loopbackAliasTarget } from "@/server/config/loopback-alias";
 import { getDb } from "@/server/db/client";
+import { ingressRefusal } from "@/server/http/ingress";
 import { editorialPageMode } from "@/server/editorial/config";
 import { DISPLAY_HINT_HEADER } from "@/server/pages/display";
 import { DISPLAY_PARAM } from "@/shared/links";
@@ -68,8 +69,21 @@ function contentSecurityPolicy(nonce: string, secure: boolean): string {
   ].join("; ");
 }
 
+/** Requests the proxy did not handle before the production ingress gate (API routes, router prefetches). */
+function passThrough(request: NextRequest): boolean {
+  const path = request.nextUrl.pathname;
+  return path.startsWith("/api/") || request.headers.has("next-router-prefetch") || request.headers.get("purpose") === "prefetch";
+}
+
 export async function proxy(request: NextRequest): Promise<NextResponse> {
   const env = getEnv();
+  // 0. OVH production readiness (QA #7): in production, every page, prefetch and /api/v1 request must come through the
+  //    Teka edge (valid proof + trusted chain) BEFORE any session lookup or database work; otherwise the shared fixed
+  //    403. Local / test / ci: no-op. Liveness / readiness (/api/health*) are not matched.
+  const refused = ingressRefusal(request.headers, env.production, request.nextUrl.pathname.startsWith("/api/") ? "api" : "page");
+  if (refused) return new NextResponse(refused.body, { status: refused.status, headers: refused.headers });
+  // Exactly the previous behaviour for what the earlier matcher excluded: untouched, no header added or removed.
+  if (passThrough(request)) return NextResponse.next();
   const nonce = Buffer.from(crypto.randomUUID()).toString("base64");
   const csp = contentSecurityPolicy(nonce, env.secureCookies);
   const forwarded = new Headers(request.headers);
@@ -137,6 +151,10 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
   return res;
 }
 
+// The first entry is the unchanged page matcher (non-prefetch pages: full proxy). The next three exist ONLY so the
+// production ingress gate also sees /api/v1 requests and page prefetches; in every other case the proxy passes them
+// through untouched (passThrough), exactly as when they were not matched. Next.js parses this object statically: every
+// value must be a literal (no shared constant).
 export const config = {
   matcher: [
     {
@@ -146,5 +164,8 @@ export const config = {
         { type: "header", key: "purpose", value: "prefetch" },
       ],
     },
+    { source: "/((?!api/|_next/static|_next/image|media/|favicon.ico).*)", has: [{ type: "header", key: "next-router-prefetch" }] },
+    { source: "/((?!api/|_next/static|_next/image|media/|favicon.ico).*)", has: [{ type: "header", key: "purpose", value: "prefetch" }] },
+    { source: "/api/v1/:path*" },
   ],
 };

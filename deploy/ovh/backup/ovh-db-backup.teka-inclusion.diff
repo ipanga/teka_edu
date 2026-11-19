@@ -1,0 +1,7 @@
+# PROPOSED (OWNER APPROVAL) one-line change to the SHARED /usr/local/sbin/ovh-db-backup.sh on the DB VPS.
+# Not a patch(1) input: the line number and surrounding context are not known off-host (the script is root 0700 and
+# owned by the OVH migration project). `teka_backup_include.py plan` renders the exact unified diff on the host and
+# `apply --confirm=include:<12 hex of the current script SHA-256>` performs it. Evidence: handoff 2026-11-18 §5
+# ("POSTGRES_DATABASES=() is empty", VERIFIED); quoting style of the MARIADB_DATABASES entries (A9 receipts).
+-POSTGRES_DATABASES=()
++POSTGRES_DATABASES=("teka_production")
