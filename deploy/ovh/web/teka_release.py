@@ -25,13 +25,18 @@ Exit codes: 0 ok, 2 refused (fail closed), 64 usage error.
 """
 
 import argparse
+import base64
+import calendar
 import hashlib
 import io
 import json
 import os
 import re
+import stat
+import subprocess
 import sys
 import tarfile
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -80,6 +85,41 @@ SBOM_PERSONAL_KEYS = ("author", "authors", "email", "contact", "supplier", "orig
                       "maintainers")
 SUMS_FILE = "SHA256SUMS"
 APPROVAL_FILE = "approval-record.json"
+
+# Owner-signed OFFLINE approval (P3; owner directive « Final launch unblocking » §3). A SEPARATE approval kind for the
+# first OVHcloud release only: an owner-held, passphrase-protected ed25519 key signs the exact record bytes with
+# `ssh-keygen -Y sign`; the WEB host verifies them against a root-owned, SHA-256-pinned allowed_signers before
+# `docker load` AND again before `deploy`. It is NEVER a GitHub Environment reviewer approval and never claims to be.
+OFFLINE_APPROVAL_FILE = "offline-approval.json"
+OFFLINE_SIG_FILE = "offline-approval.json.sig"
+OFFLINE_FILES = (OFFLINE_APPROVAL_FILE, OFFLINE_SIG_FILE)
+OFFLINE_SCHEMA = "teka-owner-offline-approval/1"
+OFFLINE_KIND = "owner_offline_signed"
+OFFLINE_NAMESPACE = "teka-release-approval@v1"
+OFFLINE_PRINCIPAL = "teka-release-owner"
+OFFLINE_RELEASE_SCOPE = "first-ovh-production"
+OFFLINE_TARGET_NAME = "teka-edu-production"
+OFFLINE_OPERATIONS = (["load"], ["deploy", "load"])
+OFFLINE_MAX_VALIDITY_SECONDS = 24 * 3600
+OFFLINE_CLOCK_SKEW_SECONDS = 300
+OFFLINE_RECORD_LIMIT = 64 * 1024
+OFFLINE_SIG_LIMIT = 8 * 1024
+SSH_KEYGEN = "/usr/bin/ssh-keygen"
+QUALITY_WORKFLOW_PATH = ".github/workflows/quality.yml"
+# Same value as QUALITY_BRANCH_PATTERN in release-candidate.yml (tests/test_workflows.py pins the agreement).
+QUALITY_BRANCH_PATTERN = r"^codex/phase4[A-Za-z0-9._-]*\Z"
+# The 1991c13 push-rehearsal artifact: never approvable, refused by identity as well as by its manifest flag.
+REHEARSAL_ONLY_ARTIFACT_IDS = (14508553283,)
+REHEARSAL_ONLY_ARTIFACT_DIGESTS = ("sha256:f2c9b233616a3658ac27e9aa4dc416af6b2a654aa1d10eff31c441d0865263bd",)
+APPROVAL_ID_RE = re.compile(r"^[0-9a-f]{32}\Z")
+UTC_RE = re.compile(r"^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z\Z")
+HOSTNAME_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,62}\Z")
+FINGERPRINT_RE = re.compile(r"^SHA256:[A-Za-z0-9+/]{43}\Z")
+ALLOWED_SIGNERS_RE = re.compile(r'^teka-release-owner namespaces="teka-release-approval@v1" ssh-ed25519 '
+                                r'([A-Za-z0-9+/]{68})(?: [A-Za-z0-9@._-]{1,64})?\n?\Z')
+ED25519_BLOB_PREFIX = b"\x00\x00\x00\x0bssh-ed25519\x00\x00\x00\x20"
+SIGNATURE_RE = re.compile(r"^-----BEGIN SSH SIGNATURE-----\n(?:[A-Za-z0-9+/=]{1,76}\n){1,40}"
+                          r"-----END SSH SIGNATURE-----\n?\Z")
 
 # Mandatory quality gates of a release candidate (owner directive 2026-11-19, QA #14). Every listed job must exist in
 # the quality run and succeed, and every listed step must appear exactly once in its job with conclusion `success`
@@ -794,11 +834,13 @@ def _find_sha(directory):
 
 
 def verify_bundle(directory, expect_sha=None, expect=None, require_approval=False, repo=None,
-                  approval_record_sha256=None):
+                  approval_record_sha256=None, offline=None, now=None):
     """Verify a candidate bundle directory (and, when present or required, its approval record).
 
     ``expect`` maps an image name to owner-supplied values {"archive_sha256": hex, "image_id": "sha256:..."};
     ``approval_record_sha256`` is the record hash the owner read in the protected approval run summary.
+    ``offline`` (a dict, see verify_offline_approval) selects the SEPARATE owner-signed offline approval kind instead;
+    the two kinds are mutually exclusive and the GitHub path below is unchanged.
     """
     need(os.path.isdir(directory) and not os.path.islink(directory), "bundle directory missing")
     sha = expect_sha if expect_sha is not None else _find_sha(directory)
@@ -806,6 +848,23 @@ def verify_bundle(directory, expect_sha=None, expect=None, require_approval=Fals
     present = set(os.listdir(directory))
     expected = bundle_files(sha)
     need(manifest_name(sha) in present, "bundle is for another commit (manifest missing)")
+    in_dir_offline = present & set(OFFLINE_FILES)
+    if offline is not None:
+        need(not require_approval and approval_record_sha256 is None,
+             "a GitHub approval and an offline approval were both requested (ambiguous)")
+        need(APPROVAL_FILE not in present, "bundle carries a GitHub approval record: an offline approval is ambiguous")
+        approval_dir = offline.get("approval_dir")
+        need(isinstance(approval_dir, str) and os.path.isdir(approval_dir) and not os.path.islink(approval_dir),
+             "offline approval directory missing")
+        if in_dir_offline:
+            need(in_dir_offline == set(OFFLINE_FILES) and os.path.abspath(approval_dir)
+                 == os.path.abspath(directory), "an offline approval in the bundle is not the one being verified")
+        else:
+            need(set(os.listdir(approval_dir)) == set(OFFLINE_FILES),
+                 "offline approval directory must hold exactly %s" % " and ".join(OFFLINE_FILES))
+    else:
+        need(not in_dir_offline, "bundle carries an offline approval: verify it in offline-approval mode")
+    present -= in_dir_offline
     need(present <= expected | {APPROVAL_FILE}, "unexpected file in bundle")
     need(expected <= present, "bundle file missing")
     for name in present:
@@ -867,6 +926,9 @@ def verify_bundle(directory, expect_sha=None, expect=None, require_approval=Fals
         "images": result_images,
         "approved": False,
     }
+    if offline is not None:
+        result.update(verify_offline_approval(offline, result, manifest, now=now))
+        return result
     approval_path = os.path.join(directory, APPROVAL_FILE)
     if approval_record_sha256 is not None:
         valid(HEX64_RE, approval_record_sha256, "approval record SHA-256")
@@ -914,6 +976,376 @@ def verify_approval_record(record, bundle):
     for item in approvers:
         valid(LOGIN_RE, item.get("login"), "approver login")
         need(item.get("login") in reviewers, "approver is not a required reviewer")
+
+
+# --------------------------------------------------------------------------------------------- offline approval (P3)
+
+
+def utc_text(seconds):
+    return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(int(seconds)))
+
+
+def utc_seconds(text, what):
+    valid(UTC_RE, text, what)
+    try:
+        return calendar.timegm(time.strptime(text, "%Y-%m-%dT%H:%M:%SZ"))
+    except ValueError:
+        raise Refused("invalid %s" % what)
+
+
+def _no_duplicate_keys(pairs):
+    seen = {}
+    for key, value in pairs:
+        need(key not in seen, "duplicate key in offline approval record")
+        seen[key] = value
+    return seen
+
+
+def _refuse_constant(_name):
+    raise Refused("non-finite number in offline approval record")
+
+
+def exact_keys(obj, keys, what):
+    need(isinstance(obj, dict) and set(obj) == set(keys), "%s fields are not exactly the expected set" % what)
+    return obj
+
+
+def parse_offline_record(data):
+    """Strict parse: UTF-8 JSON object, no duplicate keys, bytes EXACTLY the canonical encoding that was signed."""
+    try:
+        record = json.loads(data.decode("utf-8"), object_pairs_hook=_no_duplicate_keys,
+                            parse_constant=_refuse_constant)
+    except (UnicodeDecodeError, ValueError):
+        raise Refused("unparseable offline approval record")
+    need(isinstance(record, dict), "offline approval record is not an object")
+    need(canonical_json(record) == data, "offline approval record is not in canonical form (ambiguous bytes)")
+    return record
+
+
+def _regular_file(path, what, limit, owner_uid=None):
+    try:
+        info = os.lstat(path)
+    except OSError:
+        raise Refused("%s missing" % what)
+    need(stat.S_ISREG(info.st_mode), "%s is not a regular file (symlink or special file refused)" % what)
+    need(info.st_size <= limit, "%s too large" % what)
+    if owner_uid is not None:
+        need(info.st_uid == owner_uid, "%s is not owned by the operator" % what)
+        need(info.st_mode & 0o022 == 0, "%s is group- or world-writable" % what)
+    return info
+
+
+def read_allowed_signers(path, pin_sha256):
+    """The root-owned, SHA-256-pinned allowed_signers: exactly ONE ed25519 key for the dedicated principal and namespace.
+
+    Owner = the effective user running the verifier (root on WEB, enforced by teka-release.sh); the containing
+    directory must be owned by that user and not group/world-writable. Returns the key's SHA256 fingerprint.
+    """
+    valid(HEX64_RE, pin_sha256, "allowed_signers SHA-256 pin")
+    uid = os.geteuid()
+    parent = os.path.dirname(os.path.abspath(path))
+    parent_info = os.lstat(parent)
+    need(stat.S_ISDIR(parent_info.st_mode) and parent_info.st_uid == uid and parent_info.st_mode & 0o022 == 0,
+         "allowed_signers directory is not operator-owned or is group/world-writable")
+    _regular_file(path, "allowed_signers", 4096, owner_uid=uid)
+    with open(path, "rb") as handle:
+        data = handle.read(4097)
+    need(hashlib.sha256(data).hexdigest() == pin_sha256,
+         "allowed_signers does not match its pinned SHA-256 (owner key changed or corrupted)")
+    try:
+        text = data.decode("ascii")
+    except UnicodeDecodeError:
+        raise Refused("allowed_signers is not ASCII")
+    match = ALLOWED_SIGNERS_RE.match(text)
+    need(match is not None, "allowed_signers must be exactly one line: %s namespaces=\"%s\" ssh-ed25519 <key>"
+         % (OFFLINE_PRINCIPAL, OFFLINE_NAMESPACE))
+    try:
+        blob = base64.b64decode(match.group(1), validate=True)
+    except (ValueError, TypeError):
+        raise Refused("allowed_signers key is not valid base64")
+    need(len(blob) == len(ED25519_BLOB_PREFIX) + 32 and blob.startswith(ED25519_BLOB_PREFIX),
+         "allowed_signers key is not an ed25519 public key")
+    return "SHA256:" + base64.b64encode(hashlib.sha256(blob).digest()).decode("ascii").rstrip("=")
+
+
+def verify_ssh_signature(data, sig_path, signers_path, fingerprint):
+    """`ssh-keygen -Y verify` over the EXACT record bytes (stdin): dedicated principal and namespace, empty environment,
+    no shell. Success needs exit 0 AND the pinned key's fingerprint in ssh-keygen's report."""
+    _regular_file(sig_path, "offline approval signature", OFFLINE_SIG_LIMIT)
+    with open(sig_path, "rb") as handle:
+        sig = handle.read(OFFLINE_SIG_LIMIT + 1)
+    try:
+        sig_text = sig.decode("ascii")
+    except UnicodeDecodeError:
+        raise Refused("offline approval signature is not ASCII armor")
+    need(SIGNATURE_RE.match(sig_text) is not None and sig_text.count("-----BEGIN") == 1,
+         "offline approval signature must be exactly one SSH SIGNATURE block (ambiguous signature refused)")
+    need(os.path.isfile(SSH_KEYGEN) and not os.path.islink(SSH_KEYGEN), "%s missing on this host" % SSH_KEYGEN)
+    try:
+        proc = subprocess.run([SSH_KEYGEN, "-Y", "verify", "-f", signers_path, "-I", OFFLINE_PRINCIPAL,
+                               "-n", OFFLINE_NAMESPACE, "-s", sig_path],
+                              input=data, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                              env={"PATH": "/usr/bin:/bin", "LC_ALL": "C"}, timeout=30, check=False)
+    except (OSError, subprocess.SubprocessError):
+        raise Refused("ssh-keygen could not verify the offline approval signature")
+    report = (proc.stdout + proc.stderr).decode("utf-8", "replace")
+    need(proc.returncode == 0 and ("key " + fingerprint) in report,
+         "owner signature does not verify (key, principal, namespace or record bytes differ)")
+
+
+def check_offline_record(record, bundle, manifest, target_name, target_hostname, operation, now):
+    """Every binding of the signed record against the verified bundle, its manifest and the WEB target."""
+    need(isinstance(record.get("schema"), str) and record.get("schema") == OFFLINE_SCHEMA,
+         "unknown offline approval schema (no other version or downgrade is accepted)")
+    exact_keys(record, ("schema", "approval_kind", "github_environment_approval", "approval_id", "repository",
+                        "repository_id", "release_branch", "release_branch_protection", "release_scope", "target",
+                        "web_operations", "commit", "candidate", "quality", "manifest_sha256", "images", "signer",
+                        "statement", "created_utc", "expires_utc"), "offline approval record")
+    need(record["approval_kind"] == OFFLINE_KIND, "approval kind is not %s" % OFFLINE_KIND)
+    need(record["github_environment_approval"] is False,
+         "an offline record never claims a GitHub Environment reviewer approval")
+    valid(APPROVAL_ID_RE, record["approval_id"], "approval id")
+    sha = bundle["release_sha"]
+    need(bundle["rehearsal"] is False and manifest.get("rehearsal") is False,
+         "a rehearsal candidate can never be approved")
+    need(manifest.get("event") == "workflow_dispatch" and manifest.get("candidate_branch") == RELEASE_BRANCH,
+         "candidate was not dispatched on %s" % RELEASE_BRANCH)
+    need(record["repository"] == bundle["repository"], "approval is for another repository")
+    need(record["repository_id"] == manifest.get("repository_id") and isinstance(record["repository_id"], int),
+         "approval is for another repository id")
+    need(record["release_branch"] == RELEASE_BRANCH, "approval is for another release branch")
+    protection = exact_keys(record["release_branch_protection"], ("protected", "allow_force_pushes",
+                            "allow_deletions", "enforce_admins", "required_checks"), "branch protection")
+    need(protection["protected"] is True and protection["allow_force_pushes"] is False
+         and protection["allow_deletions"] is False and protection["enforce_admins"] is True,
+         "approval does not attest a protected release branch")
+    checks = protection["required_checks"]
+    need(isinstance(checks, list) and checks == sorted(set(checks)) and set(QUALITY_REQUIRED_JOBS) <= set(checks),
+         "approval does not attest the mandatory quality checks on the release branch")
+    need(record["release_scope"] == OFFLINE_RELEASE_SCOPE, "approval is not for %s" % OFFLINE_RELEASE_SCOPE)
+    target = exact_keys(record["target"], ("name", "hostname"), "target")
+    need(target["name"] == OFFLINE_TARGET_NAME and target_name == OFFLINE_TARGET_NAME,
+         "approval is for another target")
+    valid(HOSTNAME_RE, target_hostname, "target hostname")
+    need(target["hostname"] == target_hostname, "approval is for another host")
+    need(record["web_operations"] in OFFLINE_OPERATIONS, "approval web operations invalid")
+    need(operation in record["web_operations"], "approval does not allow the WEB operation %s" % operation)
+    need(record["commit"] == sha, "approval is for another commit")
+    candidate = exact_keys(record["candidate"], ("run_id", "run_attempt", "workflow_path", "event", "head_branch",
+                           "jobs", "artifact_id", "artifact_name", "artifact_digest"), "candidate")
+    built = manifest.get("candidate") or {}
+    need(candidate["run_id"] == built.get("run_id") and candidate["run_id"] == bundle["candidate_run_id"],
+         "approval is for another candidate run")
+    need(candidate["run_attempt"] == built.get("run_attempt"), "approval is for another candidate run attempt")
+    need(candidate["workflow_path"] == CANDIDATE_WORKFLOW_PATH and candidate["event"] == "workflow_dispatch"
+         and candidate["head_branch"] == RELEASE_BRANCH and candidate["jobs"] == sorted(CANDIDATE_JOBS),
+         "approval candidate run facts invalid")
+    as_int(candidate["artifact_id"], "artifact id")
+    need(candidate["artifact_id"] not in REHEARSAL_ONLY_ARTIFACT_IDS, "the rehearsal artifact is never approvable")
+    need(candidate["artifact_name"] == ARTIFACT_PREFIX + sha, "approval artifact name invalid")
+    valid(DIGEST_RE, candidate["artifact_digest"], "approval artifact digest")
+    need(candidate["artifact_digest"] not in REHEARSAL_ONLY_ARTIFACT_DIGESTS,
+         "the rehearsal artifact is never approvable")
+    quality = exact_keys(record["quality"], ("run_id", "run_attempt", "workflow_path", "head_branch", "jobs"),
+                         "quality")
+    tested = manifest.get("quality") or {}
+    need(quality["run_id"] == tested.get("run_id"), "approval is for another quality run")
+    need(quality["run_attempt"] == tested.get("run_attempt"), "approval is for another quality run attempt")
+    need(quality["workflow_path"] == QUALITY_WORKFLOW_PATH == tested.get("workflow_path")
+         and quality["head_branch"] == tested.get("head_branch")
+         and isinstance(quality["head_branch"], str) and re.match(QUALITY_BRANCH_PATTERN, quality["head_branch"])
+         and quality["jobs"] == sorted(QUALITY_REQUIRED_JOBS), "approval quality run facts invalid")
+    need(record["manifest_sha256"] == bundle["manifest_sha256"], "approval is for another manifest")
+    images = exact_keys(record["images"], [name for name, _t, _l in IMAGES], "images")
+    for name, facts in bundle["images"].items():
+        approved = exact_keys(images[name], ("archive_sha256", "config_digest", "manifest_digest"), name)
+        need(approved["archive_sha256"] == facts["archive_sha256"], "approval is for another %s archive" % name)
+        need(approved["config_digest"] == facts["config_digest"], "approval is for another %s image config" % name)
+        need(approved["manifest_digest"] == facts["manifest_digest"], "approval is for another %s image manifest" % name)
+    signer = exact_keys(record["signer"], ("principal", "namespace", "key_fingerprint"), "signer")
+    need(signer["principal"] == OFFLINE_PRINCIPAL and signer["namespace"] == OFFLINE_NAMESPACE,
+         "approval signer principal or namespace invalid")
+    valid(FINGERPRINT_RE, signer["key_fingerprint"], "signer key fingerprint")
+    statement = record["statement"]
+    need(isinstance(statement, str) and 0 < len(statement) <= 500 and statement.isprintable()
+         and sha[:12] in statement, "approval statement must name the first 12 hex of the commit")
+    created = utc_seconds(record["created_utc"], "approval creation time")
+    expires = utc_seconds(record["expires_utc"], "approval expiry time")
+    need(0 < expires - created <= OFFLINE_MAX_VALIDITY_SECONDS, "approval validity must be > 0 and at most 24 h")
+    need(created <= now + OFFLINE_CLOCK_SKEW_SECONDS, "approval was created in the future (clock or record invalid)")
+    need(now < expires, "approval expired")
+    return signer["key_fingerprint"]
+
+
+def verify_offline_approval(offline, bundle, manifest, now=None):
+    """Verify the owner-signed offline approval for ONE WEB operation. ``offline`` keys: approval_dir, record_sha256,
+    allowed_signers, allowed_signers_sha256, target_name, target_hostname, operation."""
+    exact_keys(offline, ("approval_dir", "record_sha256", "allowed_signers", "allowed_signers_sha256", "target_name",
+                         "target_hostname", "operation"), "offline verification request")
+    need(offline["operation"] in ("load", "deploy"), "unknown WEB operation")
+    valid(HEX64_RE, offline["record_sha256"], "offline approval record SHA-256")
+    directory = offline["approval_dir"]
+    need(isinstance(directory, str) and os.path.isdir(directory) and not os.path.islink(directory),
+         "offline approval directory missing")
+    record_path = os.path.join(directory, OFFLINE_APPROVAL_FILE)
+    sig_path = os.path.join(directory, OFFLINE_SIG_FILE)
+    _regular_file(record_path, "offline approval record", OFFLINE_RECORD_LIMIT)
+    with open(record_path, "rb") as handle:
+        data = handle.read(OFFLINE_RECORD_LIMIT + 1)
+    record_hash = hashlib.sha256(data).hexdigest()
+    need(record_hash == offline["record_sha256"], "offline approval record is not the one the owner named")
+    fingerprint = read_allowed_signers(offline["allowed_signers"], offline["allowed_signers_sha256"])
+    verify_ssh_signature(data, sig_path, offline["allowed_signers"], fingerprint)
+    record = parse_offline_record(data)
+    now = int(time.time()) if now is None else int(now)
+    signed_by = check_offline_record(record, bundle, manifest, offline["target_name"], offline["target_hostname"],
+                                     offline["operation"], now)
+    need(signed_by == fingerprint, "approval names another signing key than the pinned allowed_signers key")
+    return {"approved": True, "approval_kind": OFFLINE_KIND, "offline_approval_sha256": record_hash,
+            "approval_id": record["approval_id"], "approval_expires_utc": record["expires_utc"],
+            "web_operation": offline["operation"], "web_operations": list(record["web_operations"])}
+
+
+def check_release_branch_protection(api, repo, sha):
+    """Owner-side, read-only proof that release/ovh-production is protected at exactly ``sha`` (classic branch
+    protection object). Any unreadable or weaker state refuses: branch protection must be PROVED, not assumed."""
+    ancestry = check_ancestry(api, repo, sha, RELEASE_BRANCH)
+    need(ancestry["protected"], "release branch %s is not protected" % RELEASE_BRANCH)
+    need(ancestry["head_sha"] == sha, "the release branch head is not the release commit")
+    try:
+        protection = api.get(repo_path(repo, "/branches/%s/protection" % urllib.parse.quote(RELEASE_BRANCH, safe="/")))
+    except Refused as error:
+        raise Refused("branch protection cannot be proved (%s)" % error)
+
+    def enabled(key):
+        value = (protection.get(key) or {}).get("enabled") if isinstance(protection.get(key), dict) else None
+        need(isinstance(value, bool), "branch protection cannot be proved (%s unreadable)" % key)
+        return value
+
+    need(enabled("allow_force_pushes") is False, "release branch allows force pushes")
+    need(enabled("allow_deletions") is False, "release branch allows deletion")
+    need(enabled("enforce_admins") is True, "release branch protection is not enforced for administrators")
+    status = protection.get("required_status_checks")
+    need(isinstance(status, dict), "release branch requires no status checks")
+    names = set(name for name in (status.get("contexts") or []) if isinstance(name, str))
+    names.update(item.get("context") for item in (status.get("checks") or [])
+                 if isinstance(item, dict) and isinstance(item.get("context"), str))
+    need(set(QUALITY_REQUIRED_JOBS) <= names, "release branch does not require every mandatory quality check")
+    return {"protected": True, "allow_force_pushes": False, "allow_deletions": False, "enforce_admins": True,
+            "required_checks": sorted(names)}
+
+
+def unpack_candidate(candidate_zip, artifact_digest, out_dir):
+    """Owner's Mac: the candidate zip downloaded from GitHub, checked against the artifact digest GitHub shows, extracted
+    safely into a NEW directory and verified. A rehearsal candidate is refused."""
+    valid(DIGEST_RE, artifact_digest, "artifact digest")
+    need(artifact_digest not in REHEARSAL_ONLY_ARTIFACT_DIGESTS, "the rehearsal artifact is never approvable")
+    need(not os.path.exists(out_dir), "output directory must not exist (a new empty directory is created)")
+    need(not os.path.islink(candidate_zip) and os.path.isfile(candidate_zip), "candidate zip missing")
+    need("sha256:" + sha256_file(candidate_zip) == artifact_digest,
+         "candidate zip does not match the artifact digest from GitHub")
+    with zipfile.ZipFile(candidate_zip) as archive:
+        manifests = [n for n in archive.namelist() if re.match(r"^release-manifest-[0-9a-f]{40}\.json\Z", n)]
+    need(len(manifests) == 1, "candidate zip must hold exactly one release manifest")
+    sha = manifests[0][len("release-manifest-"):-len(".json")]
+    os.makedirs(out_dir, mode=0o700)
+    safe_extract_zip(candidate_zip, out_dir, sorted(bundle_files(sha)))
+    result = verify_bundle(out_dir, expect_sha=sha)
+    need(result["rehearsal"] is False, "a rehearsal candidate can never be approved")
+    return result
+
+
+def write_offline_approval(api, args, now=None):
+    """Owner's Mac: re-verify the bundle, read the OFFICIAL GitHub metadata read-only with the owner's own token, and
+    write the unsigned record (new file). The owner then signs it with ``ssh-keygen -Y sign``; no tool ever holds the
+    key or its passphrase."""
+    sha = valid(SHA_RE, args.sha, "commit")
+    expect = {}
+    for name in ("web", "migrator"):
+        expect[name] = {"archive_sha256": valid(HEX64_RE, getattr(args, name + "_archive_sha256"),
+                                                name + " archive sha256"),
+                        "image_id": valid(DIGEST_RE, getattr(args, name + "_image_id"), name + " image id")}
+    bundle = verify_bundle(args.bundle_dir, expect_sha=sha, expect=expect, repo=args.repo)
+    need(bundle["rehearsal"] is False, "a rehearsal candidate can never be approved")
+    need(bundle["approved"] is False, "candidate bundle already carries an approval")
+    manifest = load_json_file(os.path.join(args.bundle_dir, manifest_name(sha)))
+    need(manifest.get("event") == "workflow_dispatch" and manifest.get("candidate_branch") == RELEASE_BRANCH,
+         "candidate was not dispatched on %s" % RELEASE_BRANCH)
+    candidate_run_id = parse_id(args.candidate_run_id, "candidate run id")
+    candidate_attempt = parse_id(args.candidate_run_attempt, "candidate run attempt")
+    quality_run_id = parse_id(args.quality_run_id, "quality run id")
+    quality_attempt = parse_id(args.quality_run_attempt, "quality run attempt")
+    artifact_id = parse_id(args.artifact_id, "artifact id")
+    need(artifact_id not in REHEARSAL_ONLY_ARTIFACT_IDS, "the rehearsal artifact is never approvable")
+    artifact_digest = valid(DIGEST_RE, args.artifact_digest, "artifact digest")
+    built, tested = manifest.get("candidate") or {}, manifest.get("quality") or {}
+    need(built.get("run_id") == candidate_run_id and built.get("run_attempt") == candidate_attempt,
+         "bundle was produced by another candidate run or attempt")
+    need(tested.get("run_id") == quality_run_id and tested.get("run_attempt") == quality_attempt,
+         "bundle names another quality run or attempt")
+    target_hostname = valid(HOSTNAME_RE, args.target_hostname, "target hostname")
+    operations = sorted(set(args.web_operations.split(",")))
+    need(operations in OFFLINE_OPERATIONS, "web operations must be load or load,deploy")
+    hours = parse_id(args.valid_hours, "validity hours")
+    need(hours <= OFFLINE_MAX_VALIDITY_SECONDS // 3600, "validity above 24 h refused")
+    fingerprint = valid(FINGERPRINT_RE, args.signer_fingerprint, "signer key fingerprint")
+    statement = args.statement
+    need(isinstance(statement, str) and 0 < len(statement) <= 500 and statement.isprintable()
+         and sha[:12] in statement, "statement must name the first 12 hex of the commit")
+    # The zip the owner downloaded is the immutable input: its digest must be the one GitHub records for the artifact.
+    need("sha256:" + sha256_file(args.candidate_zip) == artifact_digest,
+         "downloaded candidate zip does not match the typed artifact digest")
+    repository = api.get(repo_path(args.repo, ""))
+    repo_id = repository.get("id")
+    need(repository.get("full_name") == args.repo and isinstance(repo_id, int)
+         and repo_id == manifest.get("repository_id"), "repository identity mismatch")
+    protection = check_release_branch_protection(api, args.repo, sha)
+    candidate = check_candidate_run(api, args.repo, repo_id, sha, candidate_run_id)
+    need(candidate["run_attempt"] == candidate_attempt, "candidate run attempt changed (re-run since build)")
+    quality = check_quality_run(api, args.repo, repo_id, sha, quality_run_id, RELEASE_BRANCH, QUALITY_WORKFLOW_PATH,
+                                "quality", QUALITY_BRANCH_PATTERN, expect_attempt=quality_attempt)
+    need(quality["head_branch"] == tested.get("head_branch"), "quality run branch differs from the manifest")
+    artifact = check_artifact(api, args.repo, artifact_id, candidate_run_id, sha)
+    need(artifact["artifact_digest"] == artifact_digest, "GitHub records another digest for this artifact")
+    now = int(time.time()) if now is None else int(now)
+    record = {
+        "schema": OFFLINE_SCHEMA,
+        "approval_kind": OFFLINE_KIND,
+        "github_environment_approval": False,
+        "approval_id": os.urandom(16).hex(),
+        "repository": args.repo,
+        "repository_id": repo_id,
+        "release_branch": RELEASE_BRANCH,
+        "release_branch_protection": protection,
+        "release_scope": OFFLINE_RELEASE_SCOPE,
+        "target": {"name": OFFLINE_TARGET_NAME, "hostname": target_hostname},
+        "web_operations": operations,
+        "commit": sha,
+        "candidate": {"run_id": candidate_run_id, "run_attempt": candidate_attempt,
+                      "workflow_path": CANDIDATE_WORKFLOW_PATH, "event": "workflow_dispatch",
+                      "head_branch": RELEASE_BRANCH, "jobs": sorted(CANDIDATE_JOBS), "artifact_id": artifact_id,
+                      "artifact_name": artifact["artifact_name"], "artifact_digest": artifact_digest},
+        "quality": {"run_id": quality_run_id, "run_attempt": quality_attempt, "workflow_path": QUALITY_WORKFLOW_PATH,
+                    "head_branch": quality["head_branch"], "jobs": sorted(QUALITY_REQUIRED_JOBS)},
+        "manifest_sha256": bundle["manifest_sha256"],
+        "images": {name: {"archive_sha256": facts["archive_sha256"], "config_digest": facts["config_digest"],
+                          "manifest_digest": facts["manifest_digest"]} for name, facts in bundle["images"].items()},
+        "signer": {"principal": OFFLINE_PRINCIPAL, "namespace": OFFLINE_NAMESPACE, "key_fingerprint": fingerprint},
+        "statement": statement,
+        "created_utc": utc_text(now),
+        "expires_utc": utc_text(now + hours * 3600),
+    }
+    out = args.out or os.path.join(args.bundle_dir, OFFLINE_APPROVAL_FILE)
+    data = canonical_json(record)
+    try:
+        fd = os.open(out, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o644)
+    except OSError:
+        raise Refused("offline approval output must be a new file (never overwritten)")
+    with os.fdopen(fd, "wb") as handle:
+        handle.write(data)
+    return {"offline_approval": out, "offline_approval_sha256": hashlib.sha256(data).hexdigest(),
+            "approval_id": record["approval_id"], "expires_utc": record["expires_utc"], "commit": sha,
+            "sign_with": "ssh-keygen -Y sign -f <owner key> -n %s %s" % (OFFLINE_NAMESPACE, out)}
 
 
 # --------------------------------------------------------------------------------------------- owner unpack (Mac)
@@ -987,7 +1419,12 @@ def emit(payload, out_path=None, github_output=None, outputs=None, outputs_file=
 def bundle_outputs(result):
     outputs = {"release_sha": result["release_sha"], "manifest_sha256": result["manifest_sha256"],
                "rehearsal": str(result["rehearsal"]).lower(), "approved": str(result["approved"]).lower()}
-    if result["approved"]:
+    if result.get("approval_kind") == OFFLINE_KIND:
+        # Offline kind: its own keys only (never approval_record_sha256, which names a GitHub-recorded approval).
+        for key in ("approval_kind", "offline_approval_sha256", "approval_id", "approval_expires_utc",
+                    "web_operation"):
+            outputs[key] = result[key]
+    elif result["approved"]:
         outputs["approval_record_sha256"] = result["approval_record_sha256"]
     for name, facts in sorted(result["images"].items()):
         outputs[name + "_archive_sha256"] = facts["archive_sha256"]
@@ -1057,11 +1494,45 @@ def build_parser():
         p.add_argument("--%s-image-id" % name)
     p.add_argument("--github-output")
     p.add_argument("--outputs-file")
+    # Offline owner-signed approval (all seven together, never with --require-approval / --approval-record-sha256).
+    for name in OFFLINE_CLI:
+        p.add_argument(name)
 
     p = sub.add_parser("unpack")
     for name in ("--candidate-zip", "--approval-zip", "--approval-artifact-digest", "--out-dir"):
         p.add_argument(name, required=True)
+
+    p = sub.add_parser("unpack-candidate")
+    for name in ("--candidate-zip", "--artifact-digest", "--out-dir"):
+        p.add_argument(name, required=True)
+
+    p = sub.add_parser("write-offline-approval")
+    p.add_argument("bundle_dir")
+    for name in ("--sha", "--repo", "--candidate-zip", "--artifact-id", "--artifact-digest", "--candidate-run-id",
+                 "--candidate-run-attempt", "--quality-run-id", "--quality-run-attempt", "--target-hostname",
+                 "--web-operations", "--valid-hours", "--signer-fingerprint", "--statement",
+                 "--web-archive-sha256", "--web-image-id", "--migrator-archive-sha256", "--migrator-image-id"):
+        p.add_argument(name, required=True)
+    p.add_argument("--out")
     return parser
+
+
+OFFLINE_CLI = ("--offline-approval-dir", "--offline-approval-sha256", "--allowed-signers", "--allowed-signers-sha256",
+               "--target-name", "--target-hostname", "--web-operation")
+
+
+def offline_request(args):
+    """The seven offline options of verify-bundle: all or none (a partial request is refused, never defaulted)."""
+    values = {name: getattr(args, name[2:].replace("-", "_")) for name in OFFLINE_CLI}
+    given = [name for name, value in values.items() if value is not None]
+    if not given:
+        return None
+    need(len(given) == len(OFFLINE_CLI), "offline approval needs all of %s" % " ".join(OFFLINE_CLI))
+    return {"approval_dir": values["--offline-approval-dir"], "record_sha256": values["--offline-approval-sha256"],
+            "allowed_signers": values["--allowed-signers"],
+            "allowed_signers_sha256": values["--allowed-signers-sha256"],
+            "target_name": values["--target-name"], "target_hostname": values["--target-hostname"],
+            "operation": values["--web-operation"]}
 
 
 def main(argv=None, api=None):
@@ -1167,13 +1638,24 @@ def dispatch(args, api):
             if archive_sha is not None or image_id is not None:
                 expect[name] = {"archive_sha256": valid(HEX64_RE, archive_sha, name + " archive sha256"),
                                 "image_id": valid(DIGEST_RE, image_id, name + " image id")}
+        offline = offline_request(args)
+        if offline is not None:
+            need(args.sha is not None and args.repo is not None, "offline approval needs --sha and --repo")
         result = verify_bundle(args.bundle_dir, args.sha, expect or None, args.require_approval, args.repo,
-                               args.approval_record_sha256)
+                               args.approval_record_sha256, offline=offline)
         want_outputs = args.github_output or args.outputs_file
         emit(result, None, args.github_output, bundle_outputs(result) if want_outputs else None, args.outputs_file)
         return 0
     if command == "unpack":
         emit(unpack(args.candidate_zip, args.approval_zip, args.approval_artifact_digest, args.out_dir))
+        return 0
+    if command == "unpack-candidate":
+        emit(unpack_candidate(args.candidate_zip, args.artifact_digest, args.out_dir))
+        return 0
+    if command == "write-offline-approval":
+        valid(REPO_RE, args.repo, "repository")
+        api = api or api_from_env()
+        emit(write_offline_approval(api, args))
         return 0
     raise Refused("unknown command")
 

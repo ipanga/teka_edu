@@ -354,6 +354,203 @@ rel deploy "$WEB_B" "$SHA_B" "--confirm=${WEB_B:7:12}"; ok "drift refused" [ "$R
 rel status; ok "status flags drift" has "WARNING"
 end_scenario drift
 
+# ---------------------------------------------------------------------------------------------- offline signed approval
+# The fake verifier stands in for teka_release.py; the REAL signature / pin / expiry / binding checks are covered by
+# tests/test_offline_approval.py with disposable fictional ed25519 keys. Here: the WEB tool's own gates, ordering,
+# single use, concurrency and interruption behaviour.
+OFFH=$(h 1 64); OFFH2=$(h 2 64)
+offline_setup() { # a FICTIONAL allowed_signers line (never a real key) and its pin
+  printf 'teka-release-owner namespaces="teka-release-approval@v1" ssh-ed25519 %s fixture\n' \
+    "AAAAC3NzaC1lZDI1NTE5AAAAIA$(h A 43)" > "$R/kit-teka/allowed_signers"
+  chmod 0444 "$R/kit-teka/allowed_signers"
+  echo "ALLOWED_SIGNERS_SHA256=$(sha256sum "$R/kit-teka/allowed_signers" | cut -d' ' -f1)" >> "$R/teka-release-target.conf"
+}
+obundle() { # sha web_id web_man mig_id mig_man : a drop zone with the 8 candidate files and the 2 offline files
+  local sha=$1 d="$IN/$1" f
+  mkdir -p "$d"
+  echo "LOAD teka-edu-web:$sha $2 amd64 linux node $sha teka-edu-web" > "$d/teka-web-$sha.docker.tar"
+  echo "LOAD teka-edu-production-migrator:$sha $4 amd64 linux node $sha teka-edu-production-migrator" > "$d/teka-migrator-$sha.docker.tar"
+  for f in "release-manifest-$sha.json" SHA256SUMS "teka-web-$sha.sbom.spdx.json" "teka-web-$sha.provenance.json" \
+           "teka-migrator-$sha.sbom.spdx.json" "teka-migrator-$sha.provenance.json" offline-approval.json \
+           offline-approval.json.sig; do
+    echo fixture > "$d/$f"
+  done
+  ooutputs "$@"
+}
+ooutputs() { # sha web_id web_man mig_id mig_man [approved] [rehearsal] [offline hash] [kind]
+  cat > "$F/verifier.offline.outputs" <<OFFLINE
+approval_expires_utc=2026-11-20T10:00:00Z
+approval_id=$(h 0 32)
+approval_kind=${9:-owner_offline_signed}
+approved=${6:-true}
+manifest_sha256=$(h 9 64)
+migrator_archive_sha256=$(h 8 64)
+migrator_config_digest=$4
+migrator_manifest_digest=$5
+offline_approval_sha256=${8:-$OFFH}
+rehearsal=${7:-false}
+release_sha=$1
+web_archive_sha256=$(h 8 64)
+web_config_digest=$2
+web_manifest_digest=$3
+web_operation=load
+OFFLINE
+  rm -f "$F/verifier.exit" "$F/verifier.exit.load" "$F/verifier.exit.deploy"
+}
+oload() { rel load "$IN/$1" "$1" "--offline-approval-sha256=${2:-$OFFH}" ${3:-}; }
+odeploy() { rel deploy "$WEB_A" "$SHA_A" "--confirm=${WEB_A:7:12}" ${1:-}; }
+C=/srv/tootiye/production/releases/consumed
+loads() { grep -c '^load ' "$F/calls.log" 2>/dev/null || true; }
+
+scenario "offline: refusals before any work (allowed_signers, pin, drop zone, arguments)"
+reset; obundle "$SHA_A" "$WEB_A" "$WEB_A_MAN" "$MIG_A" "$MIG_A_MAN"
+oload "$SHA_A"; ok "no allowed_signers: refused" [ "$RC" = 1 ]
+offline_setup; chmod 0666 "$R/kit-teka/allowed_signers"
+oload "$SHA_A"; ok "world-writable allowed_signers refused" [ "$RC" = 1 ]
+chmod 0444 "$R/kit-teka/allowed_signers"; cp "$R/teka-release-target.conf" /tmp/conf.good
+sed -i '/^ALLOWED_SIGNERS_SHA256=/d' "$R/teka-release-target.conf"
+oload "$SHA_A"; ok "missing allowed_signers pin refused" [ "$RC" = 1 ]
+echo "ALLOWED_SIGNERS_SHA256=xyz" >> "$R/teka-release-target.conf"
+oload "$SHA_A"; ok "malformed pin refused" [ "$RC" = 1 ]
+cp /tmp/conf.good "$R/teka-release-target.conf"; chmod 0600 "$R/teka-release-target.conf"
+rm "$IN/$SHA_A/offline-approval.json.sig"
+oload "$SHA_A"; ok "missing signature refused" [ "$RC" = 1 ]
+echo fixture > "$IN/$SHA_A/offline-approval.json.sig"; echo fixture > "$IN/$SHA_A/approval-record.json"
+oload "$SHA_A"; ok "both approval kinds in the drop zone refused" [ "$RC" = 1 ]
+rm "$IN/$SHA_A/approval-record.json"
+rel load "$IN/$SHA_A" "$SHA_A" "--offline-approval-sha256=xyz"; ok "malformed offline hash refused" [ "$RC" = 1 ]
+ok "verifier never ran" [ ! -s "$F/python.log" ]
+ok "nothing loaded" no_load; ok "nothing consumed" [ ! -e "$C" ]
+end_scenario offline-refusals
+
+scenario "offline: load and deploy, verified before each, single use"
+reset; offline_setup; obundle "$SHA_A" "$WEB_A" "$WEB_A_MAN" "$MIG_A" "$MIG_A_MAN"
+oload "$SHA_A"
+ok "offline load ok" [ "$RC" = 0 ]
+ok "load consumed once" [ -f "$C/$OFFH.load/receipt" ]
+ok "verified the root-only bundle copy" grep -q "verify-bundle $R/releases/bundles/$SHA_A " "$F/python.log"
+ok "verified the root-only approval copy" grep -q -- "--offline-approval-dir $R/releases/approvals/$OFFH " "$F/python.log"
+ok "pinned allowed_signers passed" grep -q -- "--allowed-signers $R/kit-teka/allowed_signers --allowed-signers-sha256 [0-9a-f]\{64\} " "$F/python.log"
+ok "target host passed" grep -q -- "--target-name teka-edu-production --target-hostname vps-test " "$F/python.log"
+ok "operation load verified" grep -q -- "--web-operation load" "$F/python.log"
+ok "bundle copy holds exactly the 8 candidate files" bash -c "[ \$(ls $R/releases/bundles/$SHA_A | wc -l) = 8 ] && [ ! -e $R/releases/bundles/$SHA_A/offline-approval.json ]"
+ok "approval copy holds exactly the 2 approval files" bash -c "[ \$(ls $R/releases/approvals/$OFFH | wc -l) = 2 ]"
+ok "evidence: offline kind" [ "$(kv "$R/releases/approved/$SHA_A.env" APPROVAL_KIND)" = owner_offline_signed ]
+ok "evidence: record hash" [ "$(kv "$R/releases/approved/$SHA_A.env" OFFLINE_APPROVAL_SHA256)" = "$OFFH" ]
+ok "evidence: no GitHub approval claim" bash -c "! grep -q APPROVAL_RECORD_SHA256 $R/releases/approved/$SHA_A.env"
+ok "load never started a container" no_up
+odeploy
+ok "offline deploy ok" [ "$RC" = 0 ]; ok "A runs" ctr_is "$WEB_A"
+ok "deploy re-verified for the deploy operation" grep -q -- "--web-operation deploy" "$F/python.log"
+ok "deploy consumed once" [ -f "$C/$OFFH.deploy/receipt" ]
+ok "audit records both consumptions" bash -c "grep -q 'approval consumed action=load' $R/releases/audit.log && grep -q 'approval consumed action=deploy' $R/releases/audit.log"
+end_scenario offline-ok
+
+scenario "offline: dry runs verify but never consume"
+reset; offline_setup; obundle "$SHA_A" "$WEB_A" "$WEB_A_MAN" "$MIG_A" "$MIG_A_MAN"
+oload "$SHA_A" "$OFFH" --dry-run
+ok "dry-run load ok" [ "$RC" = 0 ]; ok "dry-run load: no state" [ ! -e "$R/releases" ]; ok "dry-run load: nothing loaded" no_load
+ok "dry-run load still verified" grep -q -- "--web-operation load" "$F/python.log"
+oload "$SHA_A"; ok "real load after dry run ok" [ "$RC" = 0 ]
+odeploy --dry-run
+ok "dry-run deploy ok" [ "$RC" = 0 ]; ok "dry-run deploy: not consumed" [ ! -e "$C/$OFFH.deploy" ]
+ok "dry-run deploy: no compose up" no_up; ok "dry-run deploy still verified" grep -q -- "--web-operation deploy" "$F/python.log"
+odeploy; ok "real deploy after dry run ok" [ "$RC" = 0 ]
+end_scenario offline-dry-run
+
+scenario "offline: replay refused; rollback never resets it"
+reset; offline_setup; obundle "$SHA_A" "$WEB_A" "$WEB_A_MAN" "$MIG_A" "$MIG_A_MAN"
+oload "$SHA_A"; before=$(loads)
+oload "$SHA_A"; ok "second load with the same approval refused" [ "$RC" = 1 ]; ok "replay message" has "already consumed"
+ok "no second docker load" [ "$(loads)" = "$before" ]
+odeploy; ok "deploy ok" [ "$RC" = 0 ]
+rel rollback --confirm=rollback; ok "rollback ok" [ "$RC" = 0 ]; ok "legacy runs" ctr_is "$LEGACY_ID"
+ok "rollback kept both markers" bash -c "[ -d $C/$OFFH.load ] && [ -d $C/$OFFH.deploy ]"
+odeploy; ok "redeploy with the consumed approval refused" [ "$RC" = 1 ]; ok "deploy replay message" has "already consumed for deploy"
+odeploy --dry-run; ok "dry run also refuses a consumed approval" [ "$RC" = 1 ]
+ok "legacy still runs" ctr_is "$LEGACY_ID"
+end_scenario offline-replay
+
+scenario "offline: a genuinely fresh approval after rollback; history kept"
+reset; offline_setup; obundle "$SHA_A" "$WEB_A" "$WEB_A_MAN" "$MIG_A" "$MIG_A_MAN"
+oload "$SHA_A"; odeploy; rel rollback --confirm=rollback
+echo fresh > "$IN/$SHA_A/offline-approval.json"; echo fresh > "$IN/$SHA_A/offline-approval.json.sig"
+ooutputs "$SHA_A" "$WEB_A" "$WEB_A_MAN" "$MIG_A" "$MIG_A_MAN" true false "$OFFH2"
+oload "$SHA_A" "$OFFH2"; ok "load with a fresh approval ok" [ "$RC" = 0 ]
+odeploy; ok "deploy with the fresh approval ok" [ "$RC" = 0 ]; ok "A runs again" ctr_is "$WEB_A"
+ok "four single-use markers kept" [ "$(ls "$C" | wc -l)" = 4 ]
+ok "both approvals kept" bash -c "[ -d $R/releases/approvals/$OFFH ] && [ -d $R/releases/approvals/$OFFH2 ]"
+ok "fresh approval copied, not overwritten" [ "$(cat "$R/releases/approvals/$OFFH/offline-approval.json")" = fixture ]
+end_scenario offline-fresh
+
+scenario "offline: first-release scope only"
+reset; offline_setup; obundle "$SHA_A" "$WEB_A" "$WEB_A_MAN" "$MIG_A" "$MIG_A_MAN"; oload "$SHA_A"; odeploy
+obundle "$SHA_B" "$WEB_B" "$WEB_B_MAN" "$MIG_B" "$MIG_B_MAN"
+ooutputs "$SHA_B" "$WEB_B" "$WEB_B_MAN" "$MIG_B" "$MIG_B_MAN" true false "$OFFH2"
+oload "$SHA_B" "$OFFH2"; ok "offline load refused once a Teka release is current" [ "$RC" = 1 ]
+ok "scope message" has "FIRST OVHcloud release only"; ok "not consumed" [ ! -e "$C/$OFFH2.load" ]
+end_scenario offline-scope
+
+scenario "offline: verifier refusals (signature, expiry, target, rehearsal...) change nothing"
+reset; offline_setup; obundle "$SHA_A" "$WEB_A" "$WEB_A_MAN" "$MIG_A" "$MIG_A_MAN"
+echo 2 > "$F/verifier.exit.load"; oload "$SHA_A"
+ok "refused at load" [ "$RC" = 1 ]; ok "nothing loaded" no_load; ok "not consumed" [ ! -e "$C/$OFFH.load" ]
+ok "refused approval copy moved aside" bash -c "ls $R/releases/rejected | grep -q approval-$OFFH"
+rm -f "$F/verifier.exit.load"; oload "$SHA_A"; ok "retry after a refused verification ok" [ "$RC" = 0 ]
+echo 2 > "$F/verifier.exit.deploy"; odeploy   # e.g. expired between load and deploy, or allowed_signers replaced
+ok "refused at deploy" [ "$RC" = 1 ]; ok "deploy-time message" has "verification failed at deploy"
+ok "no compose up" no_up; ok "legacy still runs" ctr_is "$LEGACY_ID"
+ok "deploy not consumed" [ ! -e "$C/$OFFH.deploy" ]; ok "no previous record" [ ! -e "$R/releases/previous" ]
+ooutputs "$SHA_A" "$WEB_A" "$WEB_A_MAN" "$MIG_A" "$MIG_A_MAN" true false "$(h 0 64)"
+odeploy; ok "verifier naming another record refused" [ "$RC" = 1 ]
+ooutputs "$SHA_A" "$WEB_A" "$WEB_A_MAN" "$MIG_A" "$MIG_A_MAN" true false "$OFFH" github_environment
+odeploy; ok "another approval kind refused" [ "$RC" = 1 ]
+ooutputs "$SHA_A" "$WEB_A" "$WEB_A_MAN" "$MIG_A" "$MIG_A_MAN" true true
+odeploy; ok "rehearsal refused at deploy" [ "$RC" = 1 ]
+ooutputs "$SHA_A" "$WEB_B" "$WEB_B_MAN" "$MIG_A" "$MIG_A_MAN"
+odeploy; ok "approval naming another web image refused" [ "$RC" = 1 ]
+ok "still nothing deployed or consumed" bash -c "[ ! -e $C/$OFFH.deploy ] && [ \"\$(cat $F/ctr/image)\" = $LEGACY_ID ]"
+ooutputs "$SHA_A" "$WEB_A" "$WEB_A_MAN" "$MIG_A" "$MIG_A_MAN"
+rm -rf "$C/$OFFH.load"; odeploy
+ok "deploy without this approval's load refused" [ "$RC" = 1 ]; ok "load-binding message" has "was not loaded under offline approval"
+end_scenario offline-refusals-verifier
+
+scenario "offline: concurrent deliveries consume at most once"
+reset; offline_setup; obundle "$SHA_A" "$WEB_A" "$WEB_A_MAN" "$MIG_A" "$MIG_A_MAN"
+for i in 1 2; do
+  ( rc=0; "$T" --root "$R" load "$IN/$SHA_A" "$SHA_A" "--offline-approval-sha256=$OFFH" > "/tmp/cl$i" 2>&1 || rc=$?; echo "$rc" > "/tmp/cl$i.rc" ) &
+done
+wait
+ok "exactly one concurrent load succeeded" [ "$(cat /tmp/cl1.rc /tmp/cl2.rc | grep -cx 0)" = 1 ]
+ok "the other was refused, not failed" [ "$(cat /tmp/cl1.rc /tmp/cl2.rc | grep -cx 1)" = 1 ]
+ok "images loaded by one delivery only" [ "$(loads)" = 2 ]
+for i in 1 2; do
+  ( rc=0; "$T" --root "$R" deploy "$WEB_A" "$SHA_A" "--confirm=${WEB_A:7:12}" > "/tmp/cd$i" 2>&1 || rc=$?; echo "$rc" > "/tmp/cd$i.rc" ) &
+done
+wait
+ok "exactly one concurrent deploy succeeded" [ "$(cat /tmp/cd1.rc /tmp/cd2.rc | grep -cx 0)" = 1 ]
+ok "one deploy recorded" [ "$(grep -c 'deploy ok' "$R/releases/audit.log")" = 1 ]; ok "A runs" ctr_is "$WEB_A"
+ok "lock released" [ ! -e "$R/releases/.lock" ]
+end_scenario offline-concurrency
+
+scenario "offline: interrupted delivery never re-opens the approval"
+reset; offline_setup; obundle "$SHA_A" "$WEB_A" "$WEB_A_MAN" "$MIG_A" "$MIG_A_MAN"
+touch "$F/load-fail"; oload "$SHA_A"
+ok "load failing after consumption refused" [ "$RC" = 1 ]; ok "approval consumed before the mutation" [ -d "$C/$OFFH.load" ]
+ok "no evidence after the partial load" [ ! -e "$R/releases/approved/$SHA_A.env" ]
+rm -f "$F/load-fail"; oload "$SHA_A"; ok "retry with the same approval refused" [ "$RC" = 1 ]
+echo fresh > "$IN/$SHA_A/offline-approval.json"
+ooutputs "$SHA_A" "$WEB_A" "$WEB_A_MAN" "$MIG_A" "$MIG_A_MAN" true false "$OFFH2"
+oload "$SHA_A" "$OFFH2"; ok "fresh approval loads (identity re-checked)" [ "$RC" = 0 ]
+mkdir "$R/releases/.lock"   # a run killed while holding the lock
+rel deploy "$WEB_A" "$SHA_A" "--confirm=${WEB_A:7:12}"
+ok "stale lock refuses (fail-closed)" [ "$RC" = 1 ]; ok "lock message" has "interrupted"
+ok "stale lock: not consumed" [ ! -e "$C/$OFFH2.deploy" ]; ok "stale lock: no compose up" no_up
+rel status; ok "status reports the held lock" has "WARNING: $R/releases/.lock is held"
+rmdir "$R/releases/.lock"
+rel deploy "$WEB_A" "$SHA_A" "--confirm=${WEB_A:7:12}"; ok "deploy after the owner cleared the stale lock" [ "$RC" = 0 ]
+end_scenario offline-interrupted
+
 scenario "static: the tool contains no database, removal or image-transfer verb"
 grep -vE '^[[:space:]]*#' "$SRC/deploy/ovh/web/teka-release.sh" > /tmp/tool-code.sh
 ok "no database command" bash -c "! grep -nE '\\b(psql|pg_restore|pg_dump|migrate|db:bootstrap|drizzle)\\b' /tmp/tool-code.sh"

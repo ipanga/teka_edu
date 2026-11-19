@@ -236,6 +236,70 @@ GitHub's recorded approval of the protected `production` environment. NOT VERIFI
 **Never:** `db:bootstrap`, the local `migrator` image, migrations during Web start-up, `down` / `-v` / `prune` / `rm` of
 anything else, an automatic database restore.
 
+## 6b. Owner-signed offline approval (P3; first OVHcloud release only)
+
+Owner directive « Final launch unblocking » §3 and the dated `PROJECT_CONTEXT.md` §9 amendment (P1). This is a
+**separate approval kind** (`owner_offline_signed`). It is never a GitHub Environment reviewer approval and the tools
+never present it as one. The GitHub path of §6 is unchanged and still fails closed without its prerequisites. No step
+below is authorised by this document: each needs the owner's own act and, for the WEB / DB steps, the owner's GO.
+
+**Prerequisites (owner).**
+- GitHub Pro (or higher) and a **classic branch protection** on `release/ovh-production` that the owner's token can
+  read: force pushes and deletion disabled, enforced for administrators, required status checks including `quality`,
+  `production-purpose-lab` and `release-ops-tests`. A ruleset-only setup, an unreadable protection (403 / 404) or any
+  weaker field is refused: protection must be **proved**, not assumed.
+- `release-candidate.yml` registered on the default branch (P2), then dispatched on `release/ovh-production`.
+- One dedicated, passphrase-protected ed25519 key on the owner's Mac (never on a server, in GitHub, in an image or in a
+  report; never handled by an agent):
+  `ssh-keygen -t ed25519 -C teka-release-approval -f ~/.ssh/teka_release_approval_ed25519`.
+- On WEB: `/srv/tootiye/production/kit-teka/allowed_signers` (root:root 0444, exactly one line,
+  `teka-release-owner namespaces="teka-release-approval@v1" ssh-ed25519 AAAA… <comment>`), its SHA-256 as
+  `ALLOWED_SIGNERS_SHA256=<64 hex>` in `teka-release-target.conf`, and `/usr/bin/ssh-keygen` present (not yet
+  observed on WEB).
+
+**Per release.**
+1. **Mac, download and unpack** (new empty directory):
+   `gh api repos/<owner>/<repo>/actions/artifacts/<id>/zip > candidate.zip`, then
+   `python3 -I deploy/ovh/web/teka_release.py unpack-candidate --candidate-zip candidate.zip --artifact-digest sha256:<digest shown by GitHub> --out-dir <new dir>`
+   (zip digest = GitHub's, safe extraction, full bundle verification, rehearsal refused).
+2. **Mac, write the record** with live read-only GitHub checks made with the owner's own token
+   (`GH_TOKEN=$(gh auth token)`):
+   `python3 -I deploy/ovh/web/teka_release.py write-offline-approval <new dir> --sha <sha> --repo <owner>/<repo> --candidate-zip candidate.zip --artifact-id <id> --artifact-digest sha256:<digest> --candidate-run-id <run> --candidate-run-attempt <n> --quality-run-id <run> --quality-run-attempt <n> --target-hostname vps-fd370808 --web-operations load,deploy --valid-hours <1..24> --signer-fingerprint SHA256:<ssh-keygen -lf key.pub> --statement "J'approuve la mise en production de <first 12 hex>" --web-archive-sha256 <hex> --web-image-id sha256:<…> --migrator-archive-sha256 <hex> --migrator-image-id sha256:<…>`.
+   It refuses unless: the release branch is protected **at exactly that SHA** with the protection above; the candidate
+   run is a successful `workflow_dispatch` on the release branch at the typed attempt; the quality run passed all
+   mandatory jobs at the typed attempt; the artifact (id, name, run, SHA, not expired) has the typed digest, which is
+   also the SHA-256 of the downloaded zip; the bundle's manifest names the same runs and attempts; the typed image
+   identifiers match. It prints the record's SHA-256.
+3. **Mac, sign** (owner, passphrase):
+   `ssh-keygen -Y sign -f ~/.ssh/teka_release_approval_ed25519 -n teka-release-approval@v1 <new dir>/offline-approval.json`.
+4. **Transfer** the whole directory to `/home/ubuntu/teka-incoming/<sha>` (the drop zone is never verified in place).
+5. **WEB, load** (dry run first; a dry run never consumes):
+   `sudo …/kit-teka/teka-release.sh --root /srv/tootiye/production load /home/ubuntu/teka-incoming/<sha> <sha> --offline-approval-sha256=<record sha256> [--dry-run]`.
+   The candidate files and the approval are copied into separate root-only stores (`releases/bundles/<sha>`,
+   `releases/approvals/<record sha256>`), the signature and every binding are verified (pinned signer, principal,
+   namespace, exact bytes, schema, commit, runs and attempts, artifact, images, manifest, target host, operation,
+   expiry), then `releases/consumed/<record sha256>.load` is created and only then are the images loaded.
+6. **DB steps** as in §6 step 3 (separate owner authorisations).
+7. **WEB, deploy** (dry run first): the same `deploy … --confirm=…` command. For an offline-approved release the
+   tool verifies **again** (expiry included), requires the `.load` marker of the same record, creates `.deploy`,
+   then replaces the container (rollback behaviour unchanged).
+
+**Single use and replay.** Each record is usable once for `load` and once for `deploy`. Markers are created with an
+atomic `mkdir` before the mutation and are never removed: not by a refusal, a failure, an automatic restore (exit 3 / 4)
+or `rollback`. After a rollback the same approval cannot deploy again. The route is refused once a Teka release is
+recorded as current (first release only).
+
+**Genuinely fresh approval (history kept).** Repeat steps 2–4 into a **new** directory: a new `approval_id`, new
+times, fresh live checks, a new signature, hence a new record SHA-256 and new markers. Never delete `consumed/`,
+`approvals/`, `approved/`, `rejected/` or `audit.log`; they are the history. Under P1 the route's scope ends when the
+first release is accepted or rolled back: a retry after a rollback needs the owner's new decision first.
+
+**Interruption.** A run killed while holding `releases/.lock` leaves the lock: every later mutation is refused and
+`status` prints a warning. The owner confirms no `teka-release.sh` process is running (`pgrep -fa teka-release.sh`),
+reads `status` and `audit.log`, then removes the lock with `rmdir /srv/tootiye/production/releases/.lock`. An approval
+consumed by an interrupted `load` or `deploy` stays consumed; issue a fresh approval. A half-finished deploy is
+recovered with `rollback` exactly as in §7.
+
 ## 7. Rollback and recovery
 
 - **Application:** `teka-release.sh --root /srv/tootiye/production rollback --confirm=rollback [--dry-run]`. It goes
