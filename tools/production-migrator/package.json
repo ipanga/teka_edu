@@ -1,0 +1,17 @@
+{
+  "name": "teka-edu-production-migrator-deps",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Exact run-time dependency set of the production-migrator image ONLY (Dockerfile stage migrator-deps). Versions and lock entries must equal the root package-lock.json (checked by check-lock.mjs). Install with: npm ci --prefix tools/production-migrator --omit=dev --engine-strict",
+  "license": "UNLICENSED",
+  "type": "module",
+  "engines": {
+    "node": ">=24.22.1 <25",
+    "npm": ">=11"
+  },
+  "dependencies": {
+    "drizzle-orm": "0.45.4",
+    "pg": "8.23.1",
+    "tsx": "4.23.15"
+  }
+}

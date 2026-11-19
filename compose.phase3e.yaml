@@ -20,7 +20,7 @@
 # compose.yaml hard-codes its volume names (volumes.*.name), so overriding the project name alone
 # would reuse the Phase 3A volumes: every name is re-declared below. Published ports and the tools
 # mounts are replaced (!override), not merged, so no 3A-3D port or volume can appear.
-# Tooling (Node 24.22.1, pinned base image of the Dockerfile): the source is mounted at /work,
+# Tooling (Node 24.22.3, pinned base image of the Dockerfile): the source is mounted at /work,
 # while node_modules AND the Next.js generated directory /work/.next are this stack's OWN volumes,
 # so the host's Node 22 node_modules and its stale generated .next/types are neither used nor
 # modified by E checks.

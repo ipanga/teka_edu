@@ -31,6 +31,9 @@ docs
 # Test-runner isolation (2026-11-18): the build stage installs vitest types from this lockfile only (never runtime).
 !tools/test-runner/package.json
 !tools/test-runner/package-lock.json
+# Security image remediation (2026-11-19): the production-migrator image installs ONLY this manifest and lockfile.
+!tools/production-migrator/package.json
+!tools/production-migrator/package-lock.json
 # Scratch
 scratch
 .DS_Store

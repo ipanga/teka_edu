@@ -52,6 +52,9 @@
 # image and permission). Two more MANDATORY jobs run beside it: `production-purpose-lab` (the 21 lab-only migration-0023
 # cases on a separate disposable cluster, cluster_name=teka_s3_lab) and `release-ops-tests` (pure release, backup and
 # network tests, offline). A release candidate is eligible only if all three jobs and their named steps succeeded.
+# Security image remediation (2026-11-19, owner directive 7196d5f5 §5E/§7): ONE added step in `quality`, the mandatory
+# production-migrator dependency gate (lock parity with the root lock, clean install, `npm audit --audit-level=high`).
+# The root production audit, the test-runner audit and every other step are unchanged.
 name: quality
 
 on:
@@ -169,6 +172,21 @@ jobs:
 
       - name: Security audit (production dependency tree, fails on high or critical)
         run: npm audit --omit=dev --audit-level=high
+
+      # Security image remediation (2026-11-19, owner directive 7196d5f5 §5E/§7): the production-migrator image installs
+      # ONLY tools/production-migrator/package-lock.json. MANDATORY gate at the same high threshold, no exclusion: every
+      # entry must equal the root lock (no new package or version), no drizzle-kit / @esbuild-kit / test tooling, a clean
+      # production-only install must succeed, and its audit must report no high or critical finding.
+      - name: Production-migrator dependency gate (lock parity with root, install, audit fails on high or critical)
+        run: |
+          set -euo pipefail
+          node tools/production-migrator/check-lock.mjs
+          npm ci --prefix tools/production-migrator --omit=dev --ignore-scripts --engine-strict --no-audit --no-fund
+          test ! -e tools/production-migrator/node_modules/drizzle-kit
+          test ! -e tools/production-migrator/node_modules/@esbuild-kit
+          test -x tools/production-migrator/node_modules/.bin/tsx
+          npm audit --prefix tools/production-migrator --omit=dev --audit-level=high
+          rm -rf tools/production-migrator/node_modules
 
       # VISIBILITY, not the production gate: the separate test-runner lockfile (CI / developer tooling, never in the
       # application install or runtime image). The full report is printed; it is never presented as clean. Fails on

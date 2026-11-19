@@ -281,7 +281,10 @@ describe("the production first-role procedure (pure validation)", () => {
     expect(run).toContain("if (!process.stdin.isTTY || !process.stdout.isTTY)");
     expect(run).not.toMatch(/--email|console\.\w+\([^)]*email/);
     const docker = read("Dockerfile");
-    const prod = docker.slice(docker.indexOf("FROM deps AS production-migrator"));
+    const start = docker.indexOf("FROM base AS production-migrator");
+    expect(start).toBeGreaterThan(0);
+    const prod = docker.slice(start);
+    expect(prod).toContain("COPY --from=migrator-deps /app/node_modules ./node_modules");
     expect(prod).toContain("COPY scripts/operator/provision-editorial-lib.ts scripts/operator/seal-purpose-lib.ts scripts/operator/safe-output.ts scripts/operator/tty.ts ./scripts/operator/");
     expect(prod).not.toMatch(/COPY scripts\/operator\/(provision-editorial|provision-staff|seal-purpose|authorize-mfa-replacement|prepare-rehearsal-db)\.ts/);
     expect(prod).not.toMatch(/COPY scripts\/operator \.|db:bootstrap|scripts\/db\/bootstrap/);
