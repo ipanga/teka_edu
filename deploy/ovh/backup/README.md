@@ -139,6 +139,12 @@ restorable, correctly bound copy, not that the migration is safe.
   incident decision by the owner; the original database preserved untouched (no drop, no overwrite, no rename without
   its own review); a written, reviewed procedure covering the seal (a copy cannot be re-bound by design), roles, RLS,
   secrets and the app's readiness gate; then the owner's explicit authorisation naming the database, cluster and steps.
+- **2026-11-19 update (prepared, lab-tested, not authorised):** that written procedure now exists for ONE lane only,
+  [`RECOVERY_RUNBOOK.md`](RECOVERY_RUNBOOK.md) + `teka_db_recovery.py`: a **fenced** source (machine-attested write
+  exclusion with equal digests before and after its custom-format dump) adopted into a NEW, EMPTY `teka_production` on
+  another cluster with a FRESH seal derived by the unchanged 0023 guard — still never a copy of the old seal row.
+  Everything else (unplanned total loss, unknown interval, attested-only evidence) is HOLD: this rehearsal tool and
+  its closed quarantine remain the only supported use of such a backup. This tool above is unchanged.
 
 ## 7. Tests and evidence (this preparation)
 
