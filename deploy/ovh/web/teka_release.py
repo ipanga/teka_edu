@@ -133,6 +133,7 @@ QUALITY_REQUIRED_STEPS = (
         "Assert test-runner isolation (root graph and clean production-only install)",
         "PostgreSQL error-log privacy (no statement, parameter or row values)",
         "Security audit (production dependency tree, fails on high or critical)",
+        "Production-migrator dependency gate (lock parity with root, install, audit fails on high or critical)",
         "Test-runner security audit (tools/test-runner lockfile; visible, not production)",
         "Typecheck",
         "Lint",
