@@ -1,0 +1,234 @@
+# Teka Edu release CANDIDATE (OVH production readiness). Builds immutable linux/amd64 image archives with an SBOM and
+# SLSA provenance for an EXACT commit that already passed the unchanged `quality` workflow, and uploads them as a
+# short-lived Actions artifact for the owner's offline transfer (deploy/ovh/RUNBOOK.md). It does NOT push to any
+# registry, deploy, use an environment, read a secret, hold a deploy key or SSH identity, or touch any server.
+#
+# Two images per release, from the same commit and BuildKit inputs:
+#   web       Dockerfile target `runtime`              (the only image the WEB tool ever deploys)
+#   migrator  Dockerfile target `production-migrator`  (loaded and identity-checked; run only by separate owner act)
+#
+# Candidates:
+#   push on codex/phase4-ovh-production-readiness  -> REHEARSAL (manifest `rehearsal: true`; never approvable)
+#   workflow_dispatch on release/ovh-production   -> approvable candidate; the branch head, the workflow file and the
+#                                                    `sha` input must all be the same commit
+# Approval is a separate, protected act: .github/workflows/release-approval.yml. All evidence checks use ONE tool,
+# deploy/ovh/web/teka_release.py (the same code verifies the bundle on the owner's Mac and on the WEB host).
+name: release-candidate
+
+on:
+  push:
+    branches:
+      - "codex/phase4-ovh-production-readiness"
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: "Exact 40-hex commit = head of release/ovh-production, which passed `quality` on a push"
+        required: true
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: release-candidate-${{ github.ref }}-${{ inputs.sha || github.sha }}
+  cancel-in-progress: false
+
+env:
+  BUILDKIT_IMAGE: moby/buildkit:buildx-stable-1@sha256:c5f8862f52499773af85bc07695b2379ef08e8002352b0df2c4864c91d78dabe
+  # Separately pulled build dependency of `--sbom=true`: pinned (index digest read 2026-11-19).
+  SBOM_GENERATOR: docker/buildkit-syft-scanner:stable-1@sha256:873a7458c3c8ac8e32c7b796c10e1600b07b963d2aa000a72a2d97aaaa2d6315
+  RELEASE_BRANCH: release/ovh-production
+  REHEARSAL_BRANCH: codex/phase4-ovh-production-readiness
+  QUALITY_WORKFLOW_PATH: .github/workflows/quality.yml
+  QUALITY_JOB: quality
+  QUALITY_BRANCH_PATTERN: '^codex/phase4[A-Za-z0-9._-]*\Z'
+  TOOL: deploy/ovh/web/teka_release.py
+
+jobs:
+  gate:
+    name: gate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      sha: ${{ steps.sha.outputs.sha }}
+      branch: ${{ steps.sha.outputs.branch }}
+      quality_run_id: ${{ steps.quality.outputs.quality_run_id }}
+      quality_run_attempt: ${{ steps.quality.outputs.quality_run_attempt }}
+      quality_head_branch: ${{ steps.quality.outputs.quality_head_branch }}
+    steps:
+      - name: Resolve and bind the candidate commit (inputs via env only)
+        id: sha
+        env:
+          INPUT_SHA: ${{ inputs.sha }}
+        run: |
+          set -euo pipefail
+          [ "$GITHUB_API_URL" = "https://api.github.com" ] || { echo "::error::unexpected API host"; exit 1; }
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+            sha="$INPUT_SHA"; branch="$RELEASE_BRANCH"
+            [ "$GITHUB_REF" = "refs/heads/$RELEASE_BRANCH" ] || { echo "::error::dispatch on $RELEASE_BRANCH only"; exit 1; }
+          elif [ "$GITHUB_EVENT_NAME" = push ]; then
+            sha="$GITHUB_SHA"; branch="$REHEARSAL_BRANCH"
+            [ "$GITHUB_REF" = "refs/heads/$REHEARSAL_BRANCH" ] || { echo "::error::push rehearsal on $REHEARSAL_BRANCH only"; exit 1; }
+          else
+            echo "::error::unexpected event"; exit 1
+          fi
+          [[ "$sha" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::candidate must be a 40-hex commit"; exit 1; }
+          [ "$GITHUB_SHA" = "$sha" ] || { echo "::error::the branch head is not the candidate commit"; exit 1; }
+          [ "$GITHUB_WORKFLOW_SHA" = "$sha" ] || { echo "::error::workflow file is not from the candidate commit"; exit 1; }
+          { echo "sha=$sha"; echo "branch=$branch"; } >> "$GITHUB_OUTPUT"
+
+      - name: Checkout the exact candidate commit (tooling)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ steps.sha.outputs.sha }}
+          persist-credentials: false
+
+      - name: Require a successful quality push run on exactly this commit, then prove it strictly
+        id: quality
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ steps.sha.outputs.sha }}
+          BRANCH: ${{ steps.sha.outputs.branch }}
+        run: |
+          set -euo pipefail
+          [ "$(git rev-parse HEAD)" = "$SHA" ] || { echo "::error::checkout is not the candidate"; exit 1; }
+          # The quality workflow runs in parallel on a push: wait for it (bounded), never accept another commit's run.
+          run=""
+          for i in $(seq 1 100); do
+            runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/quality.yml/runs?head_sha=$SHA&event=push&per_page=20" \
+              --jq '[.workflow_runs[] | select(.head_sha == env.SHA and .head_repository.full_name == env.GITHUB_REPOSITORY)]')
+            run=$(jq -r '[.[] | select(.status == "completed" and .conclusion == "success")] | first | .id // empty' <<<"$runs")
+            [ -n "$run" ] && break
+            pending=$(jq -r '[.[] | select(.status != "completed")] | length' <<<"$runs")
+            failed=$(jq -r '[.[] | select(.status == "completed" and .conclusion != "success")] | length' <<<"$runs")
+            if [ "$pending" = 0 ] && [ "$failed" != 0 ]; then echo "::error::quality failed on $SHA"; exit 1; fi
+            sleep 60
+          done
+          [ -n "$run" ] || { echo "::error::no successful quality run on $SHA within the wait budget"; exit 1; }
+          # Strict proof: same repository id (no fork), workflow path + id + active, push event, exact head_sha, every
+          # job and step of the latest attempt successful, approved quality branch, commit contained in $BRANCH.
+          python3 -I "$TOOL" check-quality-run --repo "$GITHUB_REPOSITORY" --repo-id "$GITHUB_REPOSITORY_ID" \
+            --sha "$SHA" --run-id "$run" --branch "$BRANCH" --workflow-path "$QUALITY_WORKFLOW_PATH" \
+            --job "$QUALITY_JOB" --branch-pattern "$QUALITY_BRANCH_PATTERN" \
+            --out "$RUNNER_TEMP/quality.json" --github-output "$GITHUB_OUTPUT"
+
+  build:
+    name: build
+    needs: gate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    env:
+      SHA: ${{ needs.gate.outputs.sha }}
+      BRANCH: ${{ needs.gate.outputs.branch }}
+    steps:
+      - name: Checkout the exact candidate commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.gate.outputs.sha }}
+          persist-credentials: false
+      - name: Bind the checkout to the candidate
+        run: |
+          set -euo pipefail
+          [ "$(git rev-parse HEAD)" = "$SHA" ] || { echo "::error::checkout is not the candidate"; exit 1; }
+          [ -z "$(git status --porcelain)" ] || { echo "::error::dirty checkout"; exit 1; }
+          echo "SOURCE_DATE_EPOCH=$(git log -1 --format=%ct "$SHA")" >> "$GITHUB_ENV"
+      - name: Pinned BuildKit builder
+        run: |
+          set -euo pipefail
+          docker buildx create --name teka-release --driver docker-container --driver-opt "image=$BUILDKIT_IMAGE" --use
+          docker buildx inspect --bootstrap teka-release
+      - name: Build (loadable docker archives + attested OCI archives, same inputs)
+        run: |
+          set -euo pipefail
+          mkdir -p out "$RUNNER_TEMP/oci"
+          for target in runtime production-migrator; do
+            if [ "$target" = runtime ]; then name=web; title=teka-edu-web; else name=migrator; title=teka-edu-production-migrator; fi
+            common=(--builder teka-release --platform linux/amd64 --target "$target" --build-arg "TEKA_RELEASE_SHA=$SHA" --build-arg SOURCE_DATE_EPOCH --pull=false)
+            docker buildx build "${common[@]}" --provenance=false --sbom=false --tag "$title:$SHA" \
+              --output "type=docker,dest=out/teka-$name-$SHA.docker.tar" .
+            # The attested export stays OUTSIDE out/: only the extracted statements are uploaded.
+            docker buildx build "${common[@]}" --sbom="generator=$SBOM_GENERATOR" --provenance=mode=max \
+              --output "type=oci,dest=$RUNNER_TEMP/oci/teka-$name-$SHA.oci.tar" .
+          done
+      - name: Verify both archives offline, extract SBOM / provenance, write the release manifest and SHA256SUMS
+        id: manifest
+        env:
+          QUALITY_RUN_ID: ${{ needs.gate.outputs.quality_run_id }}
+          QUALITY_RUN_ATTEMPT: ${{ needs.gate.outputs.quality_run_attempt }}
+          QUALITY_HEAD_BRANCH: ${{ needs.gate.outputs.quality_head_branch }}
+        run: |
+          set -euo pipefail
+          python3 -I "$TOOL" write-manifest --repo "$GITHUB_REPOSITORY" --repo-id "$GITHUB_REPOSITORY_ID" \
+            --out-dir out --sha "$SHA" --event "$GITHUB_EVENT_NAME" --ref-branch "$BRANCH" \
+            --web-docker "out/teka-web-$SHA.docker.tar" --web-oci "$RUNNER_TEMP/oci/teka-web-$SHA.oci.tar" \
+            --migrator-docker "out/teka-migrator-$SHA.docker.tar" --migrator-oci "$RUNNER_TEMP/oci/teka-migrator-$SHA.oci.tar" \
+            --quality-workflow-path "$QUALITY_WORKFLOW_PATH" --quality-job "$QUALITY_JOB" \
+            --quality-run-id "$QUALITY_RUN_ID" --quality-run-attempt "$QUALITY_RUN_ATTEMPT" \
+            --quality-head-branch "$QUALITY_HEAD_BRANCH" --workflow-ref "$GITHUB_WORKFLOW_REF" \
+            --workflow-sha "$GITHUB_WORKFLOW_SHA" --run-id "$GITHUB_RUN_ID" --run-attempt "$GITHUB_RUN_ATTEMPT" \
+            --buildkit-image "$BUILDKIT_IMAGE" --sbom-generator "$SBOM_GENERATOR" \
+            --source-date-epoch "$SOURCE_DATE_EPOCH" --github-output "$GITHUB_OUTPUT" > /dev/null
+      - name: Upload the candidate (immutable, short-lived artifact; no registry)
+        id: upload
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: teka-release-candidate-${{ needs.gate.outputs.sha }}
+          path: out/
+          retention-days: 7
+          if-no-files-found: error
+          overwrite: false
+      - name: Summary (identifiers the owner types into release-approval)
+        env:
+          REHEARSAL: ${{ steps.manifest.outputs.rehearsal }}
+          MANIFEST_SHA256: ${{ steps.manifest.outputs.manifest_sha256 }}
+          WEB_ARCHIVE: ${{ steps.manifest.outputs.web_archive_sha256 }}
+          WEB_ID: ${{ steps.manifest.outputs.web_config_digest }}
+          WEB_MANIFEST: ${{ steps.manifest.outputs.web_manifest_digest }}
+          MIG_ARCHIVE: ${{ steps.manifest.outputs.migrator_archive_sha256 }}
+          MIG_ID: ${{ steps.manifest.outputs.migrator_config_digest }}
+          MIG_MANIFEST: ${{ steps.manifest.outputs.migrator_manifest_digest }}
+          ARTIFACT_ID: ${{ steps.upload.outputs.artifact-id }}
+          ARTIFACT_DIGEST: ${{ steps.upload.outputs.artifact-digest }}
+        run: |
+          {
+            echo "### Release candidate \`$SHA\` (rehearsal: $REHEARSAL; nothing published or deployed)"
+            echo "| field | value |"
+            echo "|---|---|"
+            echo "| candidate run / artifact id | $GITHUB_RUN_ID / $ARTIFACT_ID |"
+            echo "| artifact digest (as reported by upload-artifact) | \`$ARTIFACT_DIGEST\` |"
+            echo "| manifest sha256 | \`$MANIFEST_SHA256\` |"
+            echo "| web archive sha256 / image config / manifest | \`$WEB_ARCHIVE\` / \`$WEB_ID\` / \`$WEB_MANIFEST\` |"
+            echo "| migrator archive sha256 / image config / manifest | \`$MIG_ARCHIVE\` / \`$MIG_ID\` / \`$MIG_MANIFEST\` |"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  recheck:
+    name: recheck
+    needs: [gate, build]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - name: Checkout the exact candidate commit (tooling)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.gate.outputs.sha }}
+          persist-credentials: false
+      - name: Re-prove the quality run AFTER the upload (a re-run or force-push in between fails the candidate)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ needs.gate.outputs.sha }}
+          BRANCH: ${{ needs.gate.outputs.branch }}
+          QUALITY_RUN_ID: ${{ needs.gate.outputs.quality_run_id }}
+          QUALITY_RUN_ATTEMPT: ${{ needs.gate.outputs.quality_run_attempt }}
+        run: >-
+          test "$(git rev-parse HEAD)" = "$SHA" &&
+          python3 -I "$TOOL" check-quality-run --repo "$GITHUB_REPOSITORY" --repo-id "$GITHUB_REPOSITORY_ID"
+          --sha "$SHA" --run-id "$QUALITY_RUN_ID" --branch "$BRANCH" --workflow-path "$QUALITY_WORKFLOW_PATH"
+          --job "$QUALITY_JOB" --branch-pattern "$QUALITY_BRANCH_PATTERN" --expect-attempt "$QUALITY_RUN_ATTEMPT"
+          > /dev/null
