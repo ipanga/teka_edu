@@ -118,7 +118,8 @@ describe("authored migration 0016 (static review aids; NOT applied by this suite
     expect(journal.entries[16]).toMatchObject({ idx: 16, tag: "0016_mail_outbox" });
     // Phase 3D.2: nothing between 0016 and the two editorial migrations and their forward 0019; Phase 3E E1: the
     // reviewed forward 0020 (lesson rules v2, authored); Phase 3E A2: the forward 0021 (effective rules, authored);
-    // Phase 3E B/C/D: the forward 0022 (canonical readiness, authored), nothing after it.
+    // Phase 3E B/C/D: the forward 0022 (canonical readiness, authored); OVH S3: the forward 0023 (production purpose),
+    // nothing after it.
     expect(journal.entries.slice(17).map((e) => e.tag)).toEqual([
       "0017_editorial_workflow",
       "0018_editorial_roles_and_functions",
@@ -126,6 +127,7 @@ describe("authored migration 0016 (static review aids; NOT applied by this suite
       "0020_editorial_lesson_rules_v2",
       "0021_editorial_lesson_rules_effective",
       "0022_editorial_canonical_readiness",
+      "0023_production_purpose",
     ]);
   });
 });

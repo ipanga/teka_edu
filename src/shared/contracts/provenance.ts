@@ -13,9 +13,22 @@
  *   "fictif" (e.g. a pretend character in a story) is NOT a marker and stays allowed.
  * These helpers MIRROR the SQL rules for fast, readable 422 answers and for the data-derived UI
  * notices; SQL (teka_editorial_marker / teka_editorial_doc_marker and the 0022 guards) decides.
+ *
+ * OVH production readiness (migration 0023): 'canonical_production' is genuine content of the
+ * dedicated production database teka_production, decided only by the genuine owner's
+ * 'owner_acceptance' IN that database. It takes the canonical_local content rules (no reserved
+ * marker, stated attribution) and never a fixture or rehearsal exception; a local, rehearsal or
+ * fixture decision never counts for it (the manifest scope differs).
  */
-export const EXECUTION_SCOPES = ["fictional_fixture", "canonical_rehearsal", "canonical_local"] as const;
+export const EXECUTION_SCOPES = ["fictional_fixture", "canonical_rehearsal", "canonical_local", "canonical_production"] as const;
 export type ExecutionScope = (typeof EXECUTION_SCOPES)[number];
+
+/** The scopes of GENUINE content (owner_acceptance; no reserved marker; attribution stated). */
+export const GENUINE_SCOPES = ["canonical_local", "canonical_production"] as const;
+export type GenuineScope = (typeof GENUINE_SCOPES)[number];
+export function isGenuineScope(scope: ExecutionScope | null | undefined): scope is GenuineScope {
+  return scope === "canonical_local" || scope === "canonical_production";
+}
 
 export const REHEARSAL_LABEL = "[ESSAI SYNTHÉTIQUE]";
 /** Required at the START of rehearsal titles, asset descriptions, declarations and owner words. */
@@ -46,7 +59,9 @@ export function manifestScope(manifest: unknown): ExecutionScope | null {
   if (manifest === null || typeof manifest !== "object" || Array.isArray(manifest)) return null;
   const m = manifest as Record<string, unknown>;
   if (m.contentOrigin === "fictional_fixture" && !("executionScope" in m)) return "fictional_fixture";
-  if (m.contentOrigin === "canonical" && (m.executionScope === "canonical_local" || m.executionScope === "canonical_rehearsal")) return m.executionScope;
+  if (m.contentOrigin === "canonical" && (m.executionScope === "canonical_local" || m.executionScope === "canonical_rehearsal" || m.executionScope === "canonical_production")) {
+    return m.executionScope;
+  }
   return null;
 }
 
@@ -59,8 +74,9 @@ export type ScopeTextIssue = "rehearsal_label_required" | "reserved_marker";
 
 /**
  * The scope rule for one free-text field: `labelled` fields (rehearsal declarations and words) must
- * START with the rehearsal label; every rehearsal text refuses [FICTIF]; every canonical_local text
- * refuses both reserved markers. Fixture texts keep their own Phase 3D [FICTIF] rules (SQL).
+ * START with the rehearsal label; every rehearsal text refuses [FICTIF]; every genuine
+ * (canonical_local / canonical_production) text refuses both reserved markers. Fixture texts keep
+ * their own Phase 3D [FICTIF] rules (SQL).
  */
 export function scopeTextIssue(scope: ExecutionScope, text: string | null | undefined, labelled: boolean): ScopeTextIssue | null {
   if (text === null || text === undefined) return null;
@@ -68,6 +84,6 @@ export function scopeTextIssue(scope: ExecutionScope, text: string | null | unde
     if (labelled && !text.startsWith(REHEARSAL_PREFIX)) return "rehearsal_label_required";
     return hasReservedMarker(text, true) ? "rehearsal_label_required" : null;
   }
-  if (scope === "canonical_local") return hasReservedMarker(text) ? "reserved_marker" : null;
+  if (isGenuineScope(scope)) return hasReservedMarker(text) ? "reserved_marker" : null;
   return null;
 }

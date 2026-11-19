@@ -578,7 +578,11 @@ export default async function RevisionPage({ params }: { params: Promise<{ revis
                   </>
                 ) : null}
               </dl>
-              <p className="small muted">Exécution en production : NON autorisée par cet enregistrement.</p>
+              <p className="small muted">
+                {scope === "canonical_production"
+                  ? "Décision enregistrée dans la base de production, liée à ce manifeste exact."
+                  : "Exécution en production : NON autorisée par cet enregistrement."}
+              </p>
             </div>
           ) : page.roles.includes("editorial_owner") ? (
             <div className="stack">
@@ -614,10 +618,19 @@ export default async function RevisionPage({ params }: { params: Promise<{ revis
 
         {/* ------------------------------------------------------------- publication */}
         <section className="card stack" id="publication" aria-labelledby="pub-h">
-          <h2 id="pub-h">Publication locale et sécurité</h2>
-          <p className="small muted">
-            La publication locale est distincte de l’acceptation : une acceptation masquée ne montre rien aux familles, et la production demande toujours une autorisation séparée.
-          </p>
+          {scope === "canonical_production" ? (
+            <>
+              <h2 id="pub-h">Publication et sécurité</h2>
+              <p className="small muted">La publication est distincte de l’acceptation : une acceptation masquée ne montre rien aux familles.</p>
+            </>
+          ) : (
+            <>
+              <h2 id="pub-h">Publication locale et sécurité</h2>
+              <p className="small muted">
+                La publication locale est distincte de l’acceptation : une acceptation masquée ne montre rien aux familles, et la production demande toujours une autorisation séparée.
+              </p>
+            </>
+          )}
           <p className="small">
             <strong>{v.lessons.filter((l) => l.available).length} leçon(s) disponible(s) maintenant pour de nouvelles séances.</strong> Historique de cette révision :{" "}
             {v.lessons.filter((l) => l.published).length} leçon(s) publiée(s) au moins une fois, dont {withdrawn.length} retirée(s) par sécurité

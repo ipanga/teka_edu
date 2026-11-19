@@ -72,6 +72,11 @@ export default async function EditorialHome() {
               ici est une autorisation SIMULÉE, jamais l’acceptation réelle d’un mois par la personne responsable du contenu. La publication en production demande toujours une
               autorisation séparée.
             </p>
+          ) : page.scope === "canonical_production" ? (
+            <p>
+              Espace de <strong>production</strong> du contenu réel. Seule la personne responsable du contenu, connectée avec son propre compte et sa vérification en deux étapes, peut
+              accepter un mois, ici et dans l’ordre du calendrier ; ses mots sont enregistrés tels quels. Une acceptation faite dans un environnement local ne compte jamais ici.
+            </p>
           ) : (
             <p>
               Espace local du <strong>contenu réel</strong>. Seule la personne responsable du contenu, connectée avec son propre compte et sa vérification en deux étapes, peut accepter un

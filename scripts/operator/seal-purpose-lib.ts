@@ -109,7 +109,7 @@ export function checkSealTarget(purpose: string, database: string): SealablePurp
 }
 
 /** The seal guard's freshness preconditions, read now (constant identifiers only; no caller input). */
-const ELIGIBILITY_SQL = `select (select r.id from public.curriculum_revision r where r.sealed order by r.imported_at desc limit 1) is not null as sealed_curriculum,
+export const ELIGIBILITY_SQL = `select (select r.id from public.curriculum_revision r where r.sealed order by r.imported_at desc limit 1) is not null as sealed_curriculum,
        (select count(g.id) from public.staff_guard g) = 1 as staff_guard_singleton,
        ${SEAL_EMPTY_TABLES.map((t) => `exists (select 1 from public.${t}) as ${t}`).join(",\n       ")}`;
 

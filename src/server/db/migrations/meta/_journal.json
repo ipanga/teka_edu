@@ -162,6 +162,13 @@
       "when": 1793315520000,
       "tag": "0022_editorial_canonical_readiness",
       "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1795040260942,
+      "tag": "0023_production_purpose",
+      "breakpoints": true
     }
   ]
 }

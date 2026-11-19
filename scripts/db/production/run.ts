@@ -5,61 +5,96 @@
  *   run.ts verify                         read-only identity + role-model audit (no write)
  *   run.ts migrate --fresh                first migration of an EMPTY database (no journal, no public table)
  *   run.ts migrate --backup-sha256=<hex>  later migrations: only with the owner-recorded digest of a verified
- *                                         encrypted pre-migration dump (recorded in the output, never checked remotely)
+ *                                         encrypted pre-migration dump (an AUDIT REFERENCE recorded in the output; this
+ *                                         command does not and cannot verify it: the owner runbook gates it)
  *   run.ts curriculum                     import or idempotently re-verify the accepted curriculum
- * Every operation first proves the target identity (production-db.ts). Output: codes and counts only.
+ *   run.ts seal [--execute]               S3 (0023): the one-time canonical_production purpose seal of the FRESH database
+ *                                         (dry run by default; --execute needs TEKA_EXPECTED_SYSTEM_IDENTIFIER)
+ *   run.ts provision-role --role <r> --reason <text> --operator <label> [--execute]
+ *                                         S3: the audited first-role procedure (TTY only; the address is typed masked)
+ * Every operation first proves the target identity (production-db.ts). Parsing and failure output: run-lib.ts.
  */
 import { importCurriculumOnClient } from "../../curriculum/import-lib";
 import { countApplied, runMigrationsOnClient } from "../migrate-lib";
+import { EditorialProvisionRefused, PARTICIPATION_STATEMENT } from "../../operator/provision-editorial-lib";
+import { askAll } from "../../operator/tty";
 import { assertDedicatedTarget, connectMigrator, ProductionDbError, readMigratorSettings } from "./production-db";
-
-const HEX64 = /^[0-9a-f]{64}$/;
+import { productionProvisionRole, productionSeal } from "./purpose-lib";
+import { failureLine, parseCommand } from "./run-lib";
 
 async function main(argv: string[]): Promise<void> {
-  const [op, ...rest] = argv;
-  if (op !== "verify" && op !== "migrate" && op !== "curriculum") throw new ProductionDbError("usage", ["operation must be verify, migrate or curriculum"]);
-  const fresh = rest.includes("--fresh");
-  const backup = rest.find((a) => a.startsWith("--backup-sha256="))?.slice("--backup-sha256=".length);
-  if (rest.some((a) => a !== "--fresh" && !a.startsWith("--backup-sha256="))) throw new ProductionDbError("usage", ["unknown argument"]);
-  if (op !== "migrate" && (fresh || backup !== undefined)) throw new ProductionDbError("usage", ["--fresh and --backup-sha256 apply to migrate only"]);
-  if (op === "migrate" && fresh === (backup !== undefined)) throw new ProductionDbError("usage", ["migrate needs exactly one of --fresh or --backup-sha256=<64 hex>"]);
-  if (backup !== undefined && !HEX64.test(backup)) throw new ProductionDbError("usage", ["--backup-sha256 must be 64 lower-case hex characters"]);
+  const cmd = parseCommand(argv);
+  let typed: { email: string; confirm?: string; participation?: string } = { email: "" };
+  if (cmd.op === "provision-role") {
+    // Before any connection: TTY only; the address is typed masked, never argv, never printed.
+    if (!process.stdin.isTTY || !process.stdout.isTTY) throw new EditorialProvisionRefused("tty_required", "interactive terminal required");
+    const [email = "", confirm] = await askAll([
+      { text: "Adresse du compte existant choisi par la personne (la saisie reste masquée) : ", hidden: true },
+      ...(cmd.execute ? [{ text: "Retapez la même adresse (saisie masquée) : ", hidden: true }] : []),
+    ]);
+    let participation: string | undefined;
+    if (cmd.execute) {
+      process.stdout.write(`\nRecopiez exactement la déclaration suivante, uniquement si la personne est présente et a choisi ce compte :\n  ${PARTICIPATION_STATEMENT}\n`);
+      [participation] = await askAll([{ text: "> ", hidden: false }]);
+    }
+    typed = { email, confirm, participation };
+  }
 
   const settings = readMigratorSettings(process.env);
   const client = await connectMigrator(settings);
   try {
     const facts = await assertDedicatedTarget(client, settings.expectedSystemIdentifier);
     console.info(`[production-db] target ok: ${facts.database} as ${facts.currentUser}, ${facts.tlsVersion}, PostgreSQL ${facts.serverVersionNum}, system ${facts.systemIdentifier}`);
-    if (op === "verify") {
-      const n = await countApplied(client);
-      console.info(`[production-db] verify ok: ${n} migration(s) recorded`);
-      return;
-    }
-    if (op === "migrate") {
-      const before = await countApplied(client);
-      if (fresh) {
-        const t = await client.query<{ n: string }>("select count(*)::text as n from pg_catalog.pg_tables where schemaname = 'public'");
-        if (before !== 0 || t.rows[0]?.n !== "0") throw new ProductionDbError("not_fresh", ["--fresh is refused: the database already holds migrations or tables"]);
-      } else if (before === 0) {
-        throw new ProductionDbError("usage", ["an empty database is migrated with --fresh"]);
-      } else {
-        console.info(`[production-db] pre-migration backup digest recorded by the owner: ${backup}`);
+    switch (cmd.op) {
+      case "verify": {
+        const n = await countApplied(client);
+        console.info(`[production-db] verify ok: ${n} migration(s) recorded`);
+        return;
       }
-      const r = await runMigrationsOnClient(client);
-      console.info(`[production-db] migrate ok: applied ${r.applied}, ${r.total} recorded`);
-      return;
+      case "migrate": {
+        const before = await countApplied(client);
+        if (cmd.fresh) {
+          const t = await client.query<{ n: string }>("select count(*)::text as n from pg_catalog.pg_tables where schemaname = 'public'");
+          if (before !== 0 || t.rows[0]?.n !== "0") throw new ProductionDbError("not_fresh", ["--fresh is refused: the database already holds migrations or tables"]);
+        } else if (before === 0) {
+          throw new ProductionDbError("usage", ["an empty database is migrated with --fresh"]);
+        } else {
+          console.info(`[production-db] owner-recorded pre-migration backup reference (audit only, not verified here): ${cmd.backup}`);
+        }
+        const r = await runMigrationsOnClient(client);
+        console.info(`[production-db] migrate ok: applied ${r.applied}, ${r.total} recorded`);
+        return;
+      }
+      case "curriculum": {
+        const r = await importCurriculumOnClient(client);
+        console.info(`[production-db] curriculum ${r.status}: ${r.revisionId}, manifest ${r.manifestSha256.slice(0, 12)}, projection ${r.projectionSha256.slice(0, 12)}`);
+        return;
+      }
+      case "seal": {
+        const out = await productionSeal(client, { execute: cmd.execute, expectedSystemIdentifier: settings.expectedSystemIdentifier });
+        console.info(`[production-db] seal ${JSON.stringify(out)}`);
+        if (out.status === "dry_run") console.info("[production-db] dry run: nothing changed.");
+        return;
+      }
+      case "provision-role": {
+        const out = await productionProvisionRole(client, { ...typed, role: cmd.role, reason: cmd.reason, operator: cmd.operator, execute: cmd.execute });
+        // Pseudonymous ids, role, counts only: never the address.
+        console.info(`[production-db] provision-role ${JSON.stringify(out)}`);
+        if (out.status === "dry_run") console.info("[production-db] dry run: nothing changed.");
+        if (out.status === "granted") {
+          console.info(
+            "[production-db] next, by the person only: sign in with their own password, enrol their authenticator (TOTP) and keep the recovery codes; the role stays unusable until then.",
+          );
+        }
+        return;
+      }
     }
-    const r = await importCurriculumOnClient(client);
-    console.info(`[production-db] curriculum ${r.status}: ${r.revisionId}, manifest ${r.manifestSha256.slice(0, 12)}, projection ${r.projectionSha256.slice(0, 12)}`);
   } finally {
     await client.end().catch(() => undefined);
   }
 }
 
 main(process.argv.slice(2)).catch((e: unknown) => {
-  // ProductionDbError carries names and rules only. Other errors (a migration's own RAISE, a curriculum refusal) keep
-  // their bounded message, as the local db:migrate does; never a DETAIL, query, parameter or connection field.
-  if (e instanceof ProductionDbError) console.error(`[production-db] refused: ${e.message}`);
-  else console.error(`[production-db] failed: ${e instanceof Error ? `${e.name}: ${e.message.slice(0, 300)}` : "unknown error"}`);
+  console.error(failureLine(e));
   process.exit(1);
 });

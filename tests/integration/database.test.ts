@@ -76,10 +76,11 @@ describe("migrations", () => {
     // 0017-0018 (3D.2 editorial workflow records; teka_editor functions and grants), 0019 (3D.2 forward
     // correction of the safety withdrawal, R86), 0020 (3E E1 forward: the teka-lesson-rules/2 helper), 0021 (3E A2
     // forward: the effective lesson rules of every new revision, stamped in its manifest), 0022 (3E B/C/D forward:
-    // the once-sealed database purpose, execution scopes, rehearsal decisions, attribution).
-    expect(applied.rows[0]!.n).toBe(23);
+    // the once-sealed database purpose, execution scopes, rehearsal decisions, attribution), 0023 (OVH S3 forward: the
+    // canonical_production purpose, the attestation scope guard, the readiness schema constant).
+    expect(applied.rows[0]!.n).toBe(24);
     const again = await runMigrations(t.migratorUrl);
-    expect(again).toEqual({ applied: 0, total: 23 });
+    expect(again).toEqual({ applied: 0, total: 24 });
     const tables = await owner.query<{ tablename: string; tableowner: string }>("select tablename, tableowner from pg_tables where schemaname = 'public' order by 1");
     expect(tables.rows.map((r) => r.tablename).sort()).toEqual([
       "academic_year",

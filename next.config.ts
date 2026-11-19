@@ -20,6 +20,11 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   // No image optimisation endpoint: illustrations are pre-generated WebP files.
   images: { unoptimized: true },
+  // OVH production readiness: the Resend SDK (reached only by the production mailer, src/server/mail/resend-client.ts)
+  // is loaded from node_modules at runtime instead of being bundled into .next/server. The standalone output traces it
+  // (.next/standalone/node_modules/resend); the mail-bundle gate keeps refusing any SDK code in .next/static AND in
+  // .next/server, and additionally requires that trace (scripts/test/mail-bundle-scan.ts).
+  serverExternalPackages: ["resend"],
   headers: () => Promise.resolve([{ source: "/:path*", headers: securityHeaders }]),
 };
 

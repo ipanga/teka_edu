@@ -130,7 +130,7 @@ export function decideEditorialAction(roles: readonly string[], action: Editoria
  * Phase 3E: the canonical_rehearsal and canonical_local modes take the same FAST check; the page
  * then requires the SQL database class of the mode (src/server/pages/editorial.ts).
  */
-export function decideEditorialPage(resolution: ActorResolution | IdentityResolution, mode: "disabled" | "fixture" | "canonical_rehearsal" | "canonical_local"): Decision {
+export function decideEditorialPage(resolution: ActorResolution | IdentityResolution, mode: "disabled" | "fixture" | "canonical_rehearsal" | "canonical_local" | "canonical_production"): Decision {
   if (mode === "disabled" || resolution.kind === "denied") return decideStaffArea(resolution, "pedagogie");
   const roles = resolution.kind === "identity" ? resolution.identity.staffRoles : resolution.actor.staffRoles;
   return roles.some((r) => r === "pedagogical_admin" || r === "editorial_owner") ? ALLOW : decideStaffArea(resolution, "pedagogie");

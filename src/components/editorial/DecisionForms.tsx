@@ -52,6 +52,23 @@ function wordsHint(scope: ExecutionScope): ReactNode {
   return "Le texte est enregistré exactement tel quel. Un contenu réel ne contient ni « [FICTIF] » ni « [ESSAI SYNTHÉTIQUE] ».";
 }
 
+/**
+ * Where an accepted, visible revision is published (data-derived from the presented revision's scope). Every
+ * non-production scope keeps the Phase 3E local wording verbatim; only a canonical_production revision (migration
+ * 0023, a database sealed for production) says it is published to the families of the production application.
+ */
+function placeOf(scope: ExecutionScope): { publish: string; families: string; done: string; production: string } {
+  if (scope === "canonical_production") {
+    return {
+      publish: "en production",
+      families: "de l’application de production",
+      done: "en production",
+      production: " Production : seule votre acceptation explicite, confirmée ici, rend ces leçons visibles des familles.",
+    };
+  }
+  return { publish: "localement", families: "de cet environnement local (pas la production)", done: "localement", production: " Exécution en production : NON autorisée par cet enregistrement." };
+}
+
 function wordsErrors(field: string, words: string, scope: ExecutionScope): FormError[] {
   if (words.trim() === "") return [{ field, message: "Écrivez votre décision avec vos propres mots." }];
   if (scope === "fictional_fixture" && !words.startsWith(FICTIF)) return [{ field, message: "Contenu fictif : le texte doit commencer par « [FICTIF] » suivi d’une espace." }];
@@ -143,6 +160,7 @@ export function DecisionForm({
   const [attempt, setAttempt] = useState(0);
   const locked = a.locked;
   const vis = decision === "rejected" ? "hidden" : visibility;
+  const where = placeOf(executionScope);
 
   async function submit() {
     if (locked) return;
@@ -201,7 +219,7 @@ export function DecisionForm({
           hint={
             decision === "rejected"
               ? "Un refus n’est jamais visible des familles."
-              : "Choix séparé de la décision, sans valeur par défaut. « Masquée » : rien n’est montré aux familles ; vous pourrez la rendre visible plus tard (vos propres mots et une nouvelle confirmation d’identité). « Visible » : cette même action confirmée accepte ET publie localement les leçons dans l’application des familles."
+              : `Choix séparé de la décision, sans valeur par défaut. « Masquée » : rien n’est montré aux familles ; vous pourrez la rendre visible plus tard (vos propres mots et une nouvelle confirmation d’identité). « Visible » : cette même action confirmée accepte ET publie ${where.publish} les leçons dans l’application des familles.`
           }
           value={vis}
           onChange={setVisibility}
@@ -214,14 +232,14 @@ export function DecisionForm({
           <div className="notice notice-ochre" role="note" id="dec-vis-effect">
             <Icon name="info" />
             <div className="notice-body">
-              <p className="small">Visible : à l’enregistrement, les leçons acceptées deviennent disponibles pour les familles de cet environnement local (pas la production).</p>
+              <p className="small">Visible : à l’enregistrement, les leçons acceptées deviennent disponibles pour les familles {where.families}.</p>
             </div>
           </div>
         ) : null}
         <TextArea id="dec-words" label="Votre décision, avec vos propres mots" hint={wordsHint(executionScope)} value={words} onChange={setWords} error={fieldError(errors, "dec-words")} rows={4} maxLength={2000} />
         <p className="small">
           Cette décision sera liée par le serveur à la révision n°{revisionNo}, à son manifeste exact et à la présentation affichée ci-dessus. Vous n’avez aucune empreinte à
-          saisir. Exécution en production : NON autorisée par cet enregistrement.
+          saisir.{where.production}
           {executionScope === "canonical_rehearsal" ? " Répétition : la décision enregistrée sera une autorisation SIMULÉE, jamais une acceptation réelle." : ""}
         </p>
         <p className="small muted">
@@ -243,7 +261,7 @@ export function DecisionForm({
         success={(d) => (
           <p>
             Décision enregistrée : {DECISION_LABEL[d.decision]} ({DECISION_KIND_LABEL[d.decisionKind]}) ; {VISIBILITY_LABEL[d.visibility].toLowerCase()} ; {d.publishedLessons} leçon(s) publiée(s)
-            localement.
+            {where.done}.
           </p>
         )}
         pending={<PendingWords body={a.pendingBody()} />}
@@ -322,7 +340,11 @@ export function VisibilityForm({ revisionId, manifestSha256, scope }: { revision
         state={a.state}
         frozen={a.frozen}
         onRetry={() => void a.retry()}
-        success={(d) => <p>Révision rendue visible : {d.publishedLessons} leçon(s) publiée(s) localement.</p>}
+        success={(d) => (
+          <p>
+            Révision rendue visible : {d.publishedLessons} leçon(s) publiée(s) {placeOf(scope).done}.
+          </p>
+        )}
         pending={<PendingWords body={a.pendingBody()} />}
       />
     </ClientForm>

@@ -237,8 +237,10 @@ describe("forward migration 0022 (AUTHORED, NOT APPLIED: static review aids only
     const prefix = JSON.stringify({ ...j, entries: j.entries.slice(0, 22) }, null, 2);
     expect(createHash("sha256").update(prefix).digest("hex")).toBe("33d1ca5613ee6049525295f417656cbc29ae42d46ac607817de571557f8794fb");
     expect(read(`${M}meta/_journal.json`).startsWith(prefix.slice(0, prefix.lastIndexOf("\n  ]")))).toBe(true);
-    expect(j.entries).toHaveLength(23);
+    // OVH S3 appends exactly the reviewed forward 0023 after it (pinned in tests/unit/production-purpose.test.ts).
+    expect(j.entries).toHaveLength(24);
     expect(j.entries[22]).toEqual({ idx: 22, version: "7", when: j.entries[22]!.when, tag: "0022_editorial_canonical_readiness", breakpoints: true });
+    expect(j.entries[23]!.tag).toBe("0023_production_purpose");
     expect(j.entries[22]!.when).toBeGreaterThan(j.entries[21]!.when);
   });
 

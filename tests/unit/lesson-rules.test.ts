@@ -506,9 +506,11 @@ describe("SQL mirror: forward migration 0020 (AUTHORED, NOT applied by this suit
     ]);
     const j = (JSON.parse(read(`${M}meta/_journal.json`)) as { version: string; dialect: string; entries: { idx: number; version: string; when: number; tag: string; breakpoints: boolean }[] }).entries;
     // Phase 3E B/C/D appends the forward 0022 (canonical readiness, authored; pinned in
-    // tests/unit/phase3e-canonical.test.ts). The 22-entry prefix below stays exact.
-    expect(j).toHaveLength(23);
+    // tests/unit/phase3e-canonical.test.ts), OVH S3 the forward 0023 (production purpose; pinned in
+    // tests/unit/production-purpose.test.ts). The 22-entry prefix below stays exact.
+    expect(j).toHaveLength(24);
     expect(j[22]!.tag).toBe("0022_editorial_canonical_readiness");
+    expect(j[23]!.tag).toBe("0023_production_purpose");
     expect(j.slice(0, 20).map((e) => [e.idx, e.version, e.when, e.tag, e.breakpoints])).toEqual([
       [0, "7", 1792970591053, "0000_foundation_schema", true],
       [1, "7", 1792970635058, "0001_security_invariants_and_grants", true],

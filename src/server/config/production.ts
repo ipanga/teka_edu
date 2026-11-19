@@ -15,7 +15,8 @@
  * - libpq-style PG* variables and Node TLS / proxy overrides are refused (pg reads PGOPTIONS, PGSSLMODE... from the
  *   environment for fields it is not given; Node honours NODE_TLS_REJECT_UNAUTHORIZED / NODE_EXTRA_CA_CERTS);
  * - mail is the reviewed Resend path only (validateProductionMailConfig); Mailpit / SMTP settings are refused;
- * - the editorial feature, local canonical confirmations and every test or fixture switch are refused.
+ * - every local / test / fixture editorial mode, local canonical confirmation and test switch is refused; the ONLY
+ *   accepted editorial setting is the exact production pair (productionEditorialIssues, migration 0023), default off.
  */
 import { X509Certificate, createHash, timingSafeEqual } from "node:crypto";
 import { readFileSync } from "node:fs";
@@ -143,9 +144,35 @@ function oneToken(raw: string | undefined): string | undefined {
   return v;
 }
 
-export function refusedEnvironmentIssues(env: Readonly<Record<string, string | undefined>>): string[] {
+/**
+ * The production editorial switch (migration 0023): BOTH variables absent (disabled, the default), or EXACTLY
+ * TEKA_EDITORIAL_FEATURE=canonical_production with TEKA_EDITORIAL_CANONICAL_CONFIRM=production-canonical-teka_production.
+ * Anything else (a local / test / fixture mode, "off", an empty value, a lone or different confirmation) is refused.
+ * Values are never echoed. The SQL class of the database still decides every request (src/server/editorial).
+ */
+export const PRODUCTION_EDITORIAL = Object.freeze({
+  feature: "canonical_production",
+  confirmation: `production-canonical-${PRODUCTION_DATABASE.database}`,
+});
+
+export function productionEditorialIssues(env: Readonly<Record<string, string | undefined>>): string[] {
+  const f = env.TEKA_EDITORIAL_FEATURE;
+  const c = env.TEKA_EDITORIAL_CANONICAL_CONFIRM;
+  if (f === undefined && c === undefined) return [];
+  if (f === PRODUCTION_EDITORIAL.feature && c === PRODUCTION_EDITORIAL.confirmation) return [];
+  return ["TEKA_EDITORIAL_FEATURE / TEKA_EDITORIAL_CANONICAL_CONFIRM must both be absent or be exactly the production editorial pair"];
+}
+
+/**
+ * `allowProductionEditorial`: the Web runtime only (loadProductionConfig), which validates the two editorial variables
+ * with productionEditorialIssues instead. Every other production caller (the migrator / operator path) refuses them.
+ */
+export function refusedEnvironmentIssues(env: Readonly<Record<string, string | undefined>>, opts: { allowProductionEditorial?: boolean } = {}): string[] {
   const issues: string[] = [];
-  for (const name of REFUSED_VARIABLES) if (env[name] !== undefined) issues.push(`${name} must not be set in production`);
+  for (const name of REFUSED_VARIABLES) {
+    if (opts.allowProductionEditorial && (name === "TEKA_EDITORIAL_FEATURE" || name === "TEKA_EDITORIAL_CANONICAL_CONFIRM")) continue;
+    if (env[name] !== undefined) issues.push(`${name} must not be set in production`);
+  }
   for (const name of Object.keys(env)) {
     if (env[name] === undefined) continue;
     if (REFUSED_PREFIXES.some((p) => name.startsWith(p))) issues.push(`${name} must not be set in production`);
@@ -232,7 +259,8 @@ export function loadProductionConfig(env: Readonly<Record<string, string | undef
   if (env.MAIL_PROVIDER !== "resend") issues.push("MAIL_PROVIDER must be resend");
   if (env.MAIL_FROM !== PRODUCTION_MAIL_FROM) issues.push(`MAIL_FROM must be exactly ${PRODUCTION_MAIL_FROM}`);
   if (env.NODE_ENV !== "production") issues.push("NODE_ENV must be production");
-  issues.push(...refusedEnvironmentIssues(env));
+  issues.push(...refusedEnvironmentIssues(env, { allowProductionEditorial: true }));
+  issues.push(...productionEditorialIssues(env));
 
   const authSecret = oneToken(readSecret(PRODUCTION_SECRET_FILES.authSecret));
   if (!authSecret) issues.push(`${PRODUCTION_SECRET_FILES.authSecret} is missing or malformed`);

@@ -1,4 +1,6 @@
+import type { Pool } from "pg";
 import { getEnv } from "./config/env";
+import { PRODUCTION_DATABASE } from "./config/production";
 import { getDbHandle } from "./db/client";
 
 const SHA = /^[0-9a-f]{40}$/;
@@ -9,25 +11,141 @@ export function releaseSha(env: Readonly<Record<string, string | undefined>> = p
   return v && SHA.test(v) ? v : "unknown";
 }
 
-export const READINESS_TIMEOUT_MS = 2_000;
+/**
+ * The schema level this code expects (migration 0023 public.teka_schema_release(); unit-pinned to the last journal
+ * tag). A later migration that changes the schema replaces the SQL constant and this value together.
+ */
+export const EXPECTED_SCHEMA_RELEASE = "0023_production_purpose";
 
-/** True when the configuration validates and `select 1` answers within the budget. Never throws, never logs details. */
-export async function checkReadiness(timeoutMs = READINESS_TIMEOUT_MS): Promise<boolean> {
+/** Client-side bound of one probe; the SQL statement_timeout below bounds the server side. */
+export const READINESS_TIMEOUT_MS = 2_000;
+const READINESS_STATEMENT_TIMEOUT_MS = 1_500;
+/** A completed result is reused for this long: a burst of probes costs at most one database round trip. */
+export const READINESS_REUSE_MS = 1_000;
+
+export type ReadinessFacts = {
+  database: string | null;
+  currentUser: string | null;
+  sessionUser: string | null;
+  privileged: boolean | null;
+  purposeClass: string | null;
+  schemaRelease: string | null;
+};
+
+/**
+ * PURE (unit-tested): whether the facts of the runtime connection prove a READY production deployment: the pinned
+ * database, the runtime role in both session and current position, no superuser / BYPASSRLS, a VALID production purpose
+ * seal (class canonical_production: a missing, copied, renamed or restored seal reads 'closed'), and exactly the schema
+ * level this code expects (an incomplete or newer migration state is not ready).
+ */
+export function productionReady(f: ReadinessFacts): boolean {
+  return (
+    f.database === PRODUCTION_DATABASE.database &&
+    f.currentUser === PRODUCTION_DATABASE.runtimeRole &&
+    f.sessionUser === PRODUCTION_DATABASE.runtimeRole &&
+    f.privileged === false &&
+    f.purposeClass === "canonical_production" &&
+    f.schemaRelease === EXPECTED_SCHEMA_RELEASE
+  );
+}
+
+/**
+ * The production probe: one read-only transaction with a LOCAL statement timeout (the server cancels a slow statement
+ * itself; a client-side race alone would leave it running). Catalog-guarded so that an older schema answers "not
+ * ready" without calling an undefined function. Constant SQL, no parameter.
+ */
+export const PRODUCTION_PROBE = `select current_database() as database, current_user as cur_user, session_user as ses_user,
+  (select r.rolsuper or r.rolbypassrls from pg_catalog.pg_roles r where r.rolname = current_user) as privileged,
+  case when to_regprocedure('public.teka_database_purpose_class()') is not null then public.teka_database_purpose_class() end as purpose_class,
+  case when to_regprocedure('public.teka_schema_release()') is not null then public.teka_schema_release() end as schema_release`;
+
+async function probe(pool: Pool, production: boolean): Promise<boolean> {
+  const client = await pool.connect();
+  let broken = false;
   try {
-    getEnv();
-    const { pool } = getDbHandle();
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    const timeout = new Promise<false>((resolve) => {
-      timer = setTimeout(() => resolve(false), timeoutMs);
-    });
-    const probe = pool.query<{ ok: number }>("select 1 as ok").then(
-      (r) => r.rows[0]?.ok === 1,
-      () => false,
-    );
-    const ok = await Promise.race([probe, timeout]);
-    if (timer) clearTimeout(timer);
+    await client.query("begin read only");
+    await client.query(`set local statement_timeout = ${READINESS_STATEMENT_TIMEOUT_MS}`);
+    let ok: boolean;
+    if (production) {
+      const r = await client.query<{ database: string; cur_user: string; ses_user: string; privileged: boolean | null; purpose_class: string | null; schema_release: string | null }>(
+        PRODUCTION_PROBE,
+      );
+      const x = r.rows[0];
+      ok =
+        x !== undefined &&
+        productionReady({
+          database: x.database,
+          currentUser: x.cur_user,
+          sessionUser: x.ses_user,
+          privileged: x.privileged,
+          purposeClass: x.purpose_class,
+          schemaRelease: x.schema_release,
+        });
+    } else {
+      const r = await client.query<{ ok: number }>("select 1 as ok");
+      ok = r.rows[0]?.ok === 1;
+    }
+    await client.query("commit");
     return ok;
   } catch {
+    broken = true;
     return false;
+  } finally {
+    // A failed probe's connection is discarded (never returned to the pool mid-transaction).
+    client.release(broken);
   }
+}
+
+/** The answer shared by concurrent callers (cleared when the answer is known, possibly by the timeout). */
+let inFlight: Promise<boolean> | null = null;
+/** The database work itself (cleared only when the probe really ends: a timed-out probe still blocks new ones). */
+let running: Promise<boolean> | null = null;
+let last: { at: number; ok: boolean } | null = null;
+
+/**
+ * True when the configuration validates and the bounded probe succeeds. In production the probe proves the pinned
+ * database, the runtime role, the production purpose seal and the expected schema level (productionReady); elsewhere
+ * it is the Phase S1 reachability probe (`select 1`). Bounded database work: concurrent callers share ONE answer; a
+ * finished result is reused for READINESS_REUSE_MS; while an earlier probe is still running after its answer timed out,
+ * callers get "not ready" at once without a new checkout. So a burst never queues more than one pool checkout. Never
+ * throws, never logs details.
+ */
+export async function checkReadiness(timeoutMs = READINESS_TIMEOUT_MS, now: () => number = Date.now): Promise<boolean> {
+  if (last && now() - last.at < READINESS_REUSE_MS) return last.ok;
+  if (inFlight) return inFlight;
+  if (running) return false;
+  inFlight = (async () => {
+    let ok: boolean;
+    try {
+      const env = getEnv();
+      const { pool } = getDbHandle();
+      const work = probe(pool, env.tekaEnv === "production").catch(() => false);
+      running = work;
+      void work.finally(() => {
+        if (running === work) running = null;
+      });
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      const timeout = new Promise<false>((resolve) => {
+        timer = setTimeout(() => resolve(false), timeoutMs);
+      });
+      // The race only bounds the ANSWER; the statement is bounded server-side by statement_timeout and the pool
+      // checkout by connectionTimeoutMillis.
+      ok = await Promise.race([work, timeout]);
+      if (timer) clearTimeout(timer);
+    } catch {
+      ok = false;
+    }
+    last = { at: now(), ok };
+    return ok;
+  })().finally(() => {
+    inFlight = null;
+  });
+  return inFlight;
+}
+
+/** Test helper: forget the coalesced state. */
+export function resetReadinessForTests(): void {
+  inFlight = null;
+  running = null;
+  last = null;
 }

@@ -50,6 +50,8 @@ let secretReaderForTests: SecretReader | undefined;
 
 function productionEnv(): AppEnv {
   const p = loadProductionConfig(process.env, secretReaderForTests);
+  // Migration 0023: the production editorial mode is validated with the rest (disabled by default; refused otherwise).
+  parseEditorialMode(process.env);
   const appUrl = new URL(p.appOrigin);
   return {
     tekaEnv: "production",

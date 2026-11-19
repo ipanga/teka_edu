@@ -26,6 +26,8 @@ const STRIP: Record<ExecutionScope, string> = {
   canonical_rehearsal:
     "Répétition synthétique locale · contenus « [ESSAI SYNTHÉTIQUE] » uniquement · décisions simulées, aucune acceptation réelle par la personne responsable du contenu",
   canonical_local: "Environnement local, hors production · contenu réel : seule une décision explicite de la personne responsable du contenu le rend visible aux familles de cet environnement",
+  canonical_production:
+    "Production · contenu réel : seule une décision explicite de la personne responsable du contenu, confirmée par sa vérification en deux étapes, le rend visible aux familles",
 };
 
 export function EditorialShell({

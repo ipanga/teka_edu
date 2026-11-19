@@ -168,7 +168,7 @@ export const restorationBody = z.strictObject({
 });
 
 export type EditorialRole = "pedagogical_admin" | "editorial_owner";
-/** Phase 3E: owner_acceptance (genuine, canonical_local only) / rehearsal_authorization (simulated) / fixture_authorization (legacy fixtures). */
+/** Phase 3E: owner_acceptance (genuine: canonical_local, or canonical_production since 0023, each in its own database) / rehearsal_authorization (simulated) / fixture_authorization (legacy fixtures). */
 export type DecisionKind = "owner_acceptance" | "fixture_authorization" | "rehearsal_authorization";
 /** Phase 3E attribution of a gate or finding; null = legacy / unattributed (rows before migration 0022). */
 export type Attribution = "computed_system" | "ai_supervisory" | "human_self_attested" | "synthetic_simulation";

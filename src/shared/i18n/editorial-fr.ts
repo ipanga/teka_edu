@@ -51,6 +51,7 @@ export const SCOPE_LABEL = {
   fictional_fixture: "Données fictives de test [FICTIF]",
   canonical_rehearsal: "Répétition synthétique [ESSAI SYNTHÉTIQUE] — aucune décision réelle",
   canonical_local: "Contenu réel local",
+  canonical_production: "Contenu réel de production",
 } as const;
 export const OUTCOME_LABEL = { pass: "Réussi", fail: "Échoué" } as const;
 

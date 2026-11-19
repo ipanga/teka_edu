@@ -20,7 +20,7 @@ import {
   type ImportParse,
 } from "@/shared/contracts/editorial-ui";
 import { DECLARED_ATTRIBUTIONS } from "@/shared/contracts/editorial";
-import { REHEARSAL_PREFIX, scopeTextIssue, type ExecutionScope } from "@/shared/contracts/provenance";
+import { isGenuineScope, REHEARSAL_PREFIX, scopeTextIssue, type ExecutionScope } from "@/shared/contracts/provenance";
 import {
   ATTRIBUTION_LABEL,
   CATEGORY_LABEL,
@@ -42,12 +42,13 @@ const FICTIF = "[FICTIF] ";
 const labelOf = (scope: ExecutionScope) => (scope === "fictional_fixture" ? FICTIF : scope === "canonical_rehearsal" ? REHEARSAL_PREFIX : "");
 
 /**
- * Phase 3E: who the declared work is attributed to. Genuine content (canonical_local) asks the
+ * Phase 3E: who the declared work is attributed to. Genuine content (canonical_local, and
+ * canonical_production since migration 0023) asks the
  * signed-in person to choose explicitly; fixture and rehearsal content are always recorded by the
  * server as a synthetic simulation, whatever is chosen, so no choice is offered there.
  */
 function AttributionChoice({ id, scope, value, onChange, error }: { id: string; scope: ExecutionScope; value: string; onChange: (v: string) => void; error?: string }) {
-  if (scope !== "canonical_local") {
+  if (!isGenuineScope(scope)) {
     return <p className="small muted">Attribution enregistrée par le serveur : {ATTRIBUTION_LABEL.synthetic_simulation.toLowerCase()} (contenu de test ou de répétition).</p>;
   }
   return (
@@ -379,7 +380,7 @@ export function FindingForm({
     if (!category) errs.push({ field: `${p}-cat`, message: "Choisissez le type de remarque." });
     if (body.trim() === "") errs.push({ field: `${p}-body`, message: "Décrivez la remarque." });
     else errs.push(...scopeError(`${p}-body`, scope, body, false));
-    if (scope === "canonical_local" && !attribution) errs.push({ field: `${p}-attr`, message: editorialMessage("attribution_required") });
+    if (isGenuineScope(scope) && !attribution) errs.push({ field: `${p}-attr`, message: editorialMessage("attribution_required") });
     setErrors(errs);
     if (errs.length > 0) return;
     void a
@@ -391,7 +392,7 @@ export function FindingForm({
         date: chosen?.date ?? null,
         activityIndex: chosen && activity ? Number(activity) : null,
         body,
-        ...(scope === "canonical_local" ? { attribution } : {}),
+        ...(isGenuineScope(scope) ? { attribution } : {}),
       })
       .then((r) => {
         if (r.kind === "ok") {
@@ -591,7 +592,7 @@ export function GateForm({ revisionId, manifestSha256, scope }: { revisionId: st
     if (declaration.trim() === "") errs.push({ field: `${p}-decl`, message: "Rédigez la déclaration." });
     else if (fixture && !declaration.startsWith(FICTIF)) errs.push({ field: `${p}-decl`, message: "Contenu fictif : la déclaration commence par « [FICTIF] » suivi d’une espace." });
     else errs.push(...scopeError(`${p}-decl`, scope, declaration, true));
-    if (scope === "canonical_local" && !attribution) errs.push({ field: `${p}-attr`, message: editorialMessage("attribution_required") });
+    if (isGenuineScope(scope) && !attribution) errs.push({ field: `${p}-attr`, message: editorialMessage("attribution_required") });
     setErrors(errs);
     if (errs.length > 0) return;
     void a.send(
@@ -605,7 +606,7 @@ export function GateForm({ revisionId, manifestSha256, scope }: { revisionId: st
             declaration,
             work,
             externalReference: reference.trim() === "" ? null : reference,
-            ...(scope === "canonical_local" ? { attribution } : {}),
+            ...(isGenuineScope(scope) ? { attribution } : {}),
           },
     );
   }

@@ -41,7 +41,7 @@ import type { EditorialRoleName } from "../authz/policy";
 import { IMPORT_MAX_ASSET_BYTES, type DeclaredAttribution, type FixtureGateInput, type ImportRevisionBody, type ReviewedGateInput } from "@/shared/contracts/editorial";
 import { LESSON_RULES_CONSOLIDATION, validateLesson, type SlotTag } from "@/shared/contracts/lesson";
 import type { FieldError } from "@/shared/contracts/problem";
-import { documentHasReservedMarker, REHEARSAL_PREFIX, scopeTextIssue, type ExecutionScope, type ScopeTextIssue } from "@/shared/contracts/provenance";
+import { documentHasReservedMarker, isGenuineScope, REHEARSAL_PREFIX, scopeTextIssue, type ExecutionScope, type ScopeTextIssue } from "@/shared/contracts/provenance";
 
 export type EditorialCtx = { tx: ContextTx; actor: Actor; requestId: string; key: string | null; scope: ExecutionScope };
 
@@ -98,7 +98,7 @@ export async function purposeClass(tx: ContextTx): Promise<PurposeClass> {
   }
   const r = await tx.execute<{ c: string | null }>(sql`select public.teka_database_purpose_class() as c`);
   const c = r.rows[0]?.c;
-  return c === "fictional_fixture" || c === "canonical_rehearsal" || c === "canonical_local" ? c : "closed";
+  return c === "fictional_fixture" || c === "canonical_rehearsal" || c === "canonical_local" || c === "canonical_production" ? c : "closed";
 }
 
 /** A scope-rule refusal of free text (422; nothing is sent to SQL). */
@@ -215,7 +215,7 @@ async function lessonIssues(tx: ContextTx, packageId: string, body: ImportRevisi
     );
     for (const issue of issues) errors.push({ field: `lessons.${i}`, code: issue });
     if (scope === "canonical_rehearsal" && (!l.title.startsWith(REHEARSAL_PREFIX) || documentHasReservedMarker(l, true))) errors.push({ field: `lessons.${i}`, code: "rehearsal_title_label" });
-    if (scope === "canonical_local" && documentHasReservedMarker(l)) errors.push({ field: `lessons.${i}`, code: "reserved_marker" });
+    if (isGenuineScope(scope) && documentHasReservedMarker(l)) errors.push({ field: `lessons.${i}`, code: "reserved_marker" });
   }
   return errors;
 }

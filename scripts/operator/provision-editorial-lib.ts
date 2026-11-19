@@ -140,52 +140,80 @@ export async function provisionEditorialRole(input: EditorialProvisionInput): Pr
       }
       if (purpose === "canonical_rehearsal" && !FICTIONAL.test(email)) throw new EditorialProvisionRefused("rehearsal_fictional_only", "A rehearsal database accepts fictional .test accounts only");
       if (purpose === "canonical_local" && FICTIONAL.test(email)) throw new EditorialProvisionRefused("fictional_in_canonical", "A fictional .test account cannot hold a genuine editorial role");
-      // L2 first: the adult's row (this locking statement decides nothing).
-      const u = await tx.execute<{ id: string; status: string; email_verified: boolean }>(sql`
-        select id, status, email_verified from auth_user where email = ${email} for update`);
-      const user = u.rows[0];
-      if (!user) throw new EditorialProvisionRefused("adult_not_found", "No existing adult account has this address (the person creates and verifies it first)");
-      if (user.status !== "active") throw new EditorialProvisionRefused("adult_not_active", "The adult account is not active");
-      if (!user.email_verified) throw new EditorialProvisionRefused("adult_not_verified", "The adult's e-mail address is not verified");
-      // Then L1, the shared staff guard; everything below is read after both waits.
-      await tx.execute(sql`select id from staff_guard where id = 1 for update`);
-      const held = await tx.execute<{ id: string; role: string }>(sql`
-        select id::text as id, role from staff_role_grant where user_id = ${user.id}::uuid and revoked_at is null order by role`);
-      const heldRoles = held.rows.map((r) => r.role);
-      const existing = held.rows.find((r) => r.role === role);
-      if (existing) return { status: "already_granted", grantId: existing.id, userId: user.id, role, purpose, heldRoles } as const;
-      const live = await tx.execute<{ n: number }>(sql`select count(*)::int as n from auth_session where user_id = ${user.id}::uuid`);
-      if (!input.execute) return { status: "dry_run", userId: user.id, role, purpose, wouldRevokeSessions: live.rows[0]?.n ?? 0, heldRoles } as const;
-      // Sessions first (the real count), then the grant: its 0008 trigger bumps the security epoch.
-      const revoked = await tx.execute(sql`delete from auth_session where user_id = ${user.id}::uuid returning id`);
-      const g = await tx.execute<{ id: string }>(sql`
-        insert into staff_role_grant (user_id, role, granted_by_operator, reason) values (${user.id}::uuid, ${role}, ${operator}, ${reason}) returning id::text as id`);
-      const grantId = g.rows[0]?.id;
-      if (!grantId) throw new Error("grant insert returned no row");
-      await tx.insert(schema.auditEvent).values({
-        actorType: "operator",
-        actorLabel: operator,
-        action: "staff.editorial_role.provisioned",
-        outcome: "success",
-        targetType: "adult",
-        targetId: user.id,
+      // Native05b gate item 7: only a genuine canonical_local grant records the real operator's
+      // self-attestation of the person's participation; a rehearsal grant (fictional .test
+      // account, typed statement simulated by tests) is a synthetic simulation, never a claim
+      // that a human was present.
+      const out = await grantStaffRoleOnTx(tx, {
+        email,
+        role,
         reason,
+        operator,
+        execute: input.execute,
+        action: "staff.editorial_role.provisioned",
         metadata: {
-          role,
           purpose,
-          activation: "pending_mfa_enrollment",
-          sessionsRevoked: revoked.rows.length,
-          // Native05b gate item 7: only a genuine canonical_local grant records the real operator's
-          // self-attestation of the person's participation; a rehearsal grant (fictional .test
-          // account, typed statement simulated by tests) is a synthetic simulation, never a claim
-          // that a human was present.
           participation: purpose === "canonical_local" ? "attested_by_operator" : "synthetic_simulation",
         },
       });
-      await tx.execute(sql`update staff_guard set updated_at = now() where id = 1`);
-      return { status: "granted", grantId, userId: user.id, role, purpose, sessionsRevoked: revoked.rows.length, heldRoles: [...heldRoles, role].sort() } as const;
+      return { ...out, purpose } as EditorialProvisionOutcome;
     });
   } finally {
     await client.end();
   }
+}
+
+type GrantTx = Parameters<Parameters<ReturnType<typeof drizzle<typeof schema>>["transaction"]>[0]>[0];
+
+export type GrantResult =
+  | { status: "dry_run"; userId: string; role: string; wouldRevokeSessions: number; heldRoles: string[] }
+  | { status: "granted"; grantId: string; userId: string; role: string; sessionsRevoked: number; heldRoles: string[] }
+  | { status: "already_granted"; grantId: string; userId: string; role: string; heldRoles: string[] };
+
+/**
+ * The grant itself, inside the caller's transaction (shared by the local command above and the production operator
+ * path, scripts/db/production/purpose-lib.ts; the CALLER has already checked the database purpose and the address
+ * rule). ADULT FIRST: the adult's row FOR UPDATE (L2), then the shared staff_guard (L1, the 0008 order); grants read
+ * after both waits; idempotent; sessions revoked BEFORE the insert (the real count), the 0008 trigger bumps the
+ * security epoch; the grant starts 'pending_mfa_enrollment'; one audit event naming the adult by id only.
+ */
+export async function grantStaffRoleOnTx(
+  tx: GrantTx,
+  a: { email: string; role: string; reason: string; operator: string; execute: boolean; action: string; metadata: Record<string, string> },
+): Promise<GrantResult> {
+  const { email } = a;
+  // L2 first: the adult's row (this locking statement decides nothing).
+  const u = await tx.execute<{ id: string; status: string; email_verified: boolean }>(sql`
+    select id, status, email_verified from auth_user where email = ${email} for update`);
+  const user = u.rows[0];
+  if (!user) throw new EditorialProvisionRefused("adult_not_found", "No existing adult account has this address (the person creates and verifies it first)");
+  if (user.status !== "active") throw new EditorialProvisionRefused("adult_not_active", "The adult account is not active");
+  if (!user.email_verified) throw new EditorialProvisionRefused("adult_not_verified", "The adult's e-mail address is not verified");
+  // Then L1, the shared staff guard; everything below is read after both waits.
+  await tx.execute(sql`select id from staff_guard where id = 1 for update`);
+  const held = await tx.execute<{ id: string; role: string }>(sql`
+    select id::text as id, role from staff_role_grant where user_id = ${user.id}::uuid and revoked_at is null order by role`);
+  const heldRoles = held.rows.map((r) => r.role);
+  const existing = held.rows.find((r) => r.role === a.role);
+  if (existing) return { status: "already_granted", grantId: existing.id, userId: user.id, role: a.role, heldRoles };
+  const live = await tx.execute<{ n: number }>(sql`select count(*)::int as n from auth_session where user_id = ${user.id}::uuid`);
+  if (!a.execute) return { status: "dry_run", userId: user.id, role: a.role, wouldRevokeSessions: live.rows[0]?.n ?? 0, heldRoles };
+  // Sessions first (the real count), then the grant: its 0008 trigger bumps the security epoch.
+  const revoked = await tx.execute(sql`delete from auth_session where user_id = ${user.id}::uuid returning id`);
+  const g = await tx.execute<{ id: string }>(sql`
+    insert into staff_role_grant (user_id, role, granted_by_operator, reason) values (${user.id}::uuid, ${a.role}, ${a.operator}, ${a.reason}) returning id::text as id`);
+  const grantId = g.rows[0]?.id;
+  if (!grantId) throw new Error("grant insert returned no row");
+  await tx.insert(schema.auditEvent).values({
+    actorType: "operator",
+    actorLabel: a.operator,
+    action: a.action,
+    outcome: "success",
+    targetType: "adult",
+    targetId: user.id,
+    reason: a.reason,
+    metadata: { role: a.role, ...a.metadata, activation: "pending_mfa_enrollment", sessionsRevoked: revoked.rows.length },
+  });
+  await tx.execute(sql`update staff_guard set updated_at = now() where id = 1`);
+  return { status: "granted", grantId, userId: user.id, role: a.role, sessionsRevoked: revoked.rows.length, heldRoles: [...heldRoles, a.role].sort() };
 }

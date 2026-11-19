@@ -16,20 +16,31 @@
  *   second, deliberately redundant variable: one accidental flip is not enough); every request
  *   requires the SQL class 'canonical_local', i.e. a purpose sealed by the operator on a fresh
  *   database and still bound to THIS database name and PostgreSQL system identifier.
- * Any other value, a mode outside its environment, or the confirmation without its mode is a
- * configuration error (the app refuses to run; no value is printed). There is no production
- * TEKA_ENV at all (src/server/config/env.ts), and no environment variable is authoritative: the
- * sealed SQL purpose is (src/server/editorial/service.ts purposeClass, migration 0022).
+ * - "canonical_production" (OVH production readiness, migration 0023): ONLY with TEKA_ENV
+ *   production AND the explicit confirmation
+ *   TEKA_EDITORIAL_CANONICAL_CONFIRM=production-canonical-teka_production. The database is not
+ *   named by any variable in production (DATABASE_URL is refused there; the pool targets the
+ *   database PINNED in src/server/config/production.ts, teka_production). Every request requires
+ *   the SQL class 'canonical_production': a purpose sealed by teka_migrator on the fresh
+ *   teka_production database and still bound to THIS name and cluster system identifier. Default
+ *   DISABLED: the owner switches it on deliberately for the production editorial work.
+ * Any other value, a mode outside its environment, or a confirmation that is not exactly its mode's
+ * is a configuration error (the app refuses to run; no value is printed). No environment variable
+ * is authoritative: the sealed SQL purpose is (src/server/editorial/service.ts purposeClass,
+ * migrations 0022 / 0023).
  */
 import { describeDatabaseUrl } from "../config/local-guards";
 
-export type EditorialMode = "disabled" | "fixture" | "canonical_rehearsal" | "canonical_local";
-/** The SQL database class (migration 0022 teka_database_purpose_class). */
-export type PurposeClass = "fictional_fixture" | "canonical_rehearsal" | "canonical_local" | "closed";
+export type EditorialMode = "disabled" | "fixture" | "canonical_rehearsal" | "canonical_local" | "canonical_production";
+/** The SQL database class (migrations 0022 / 0023 teka_database_purpose_class). */
+export type PurposeClass = "fictional_fixture" | "canonical_rehearsal" | "canonical_local" | "canonical_production" | "closed";
 
 const DISPOSABLE = /^teka_(test|e2e)_[a-z0-9_]{6,48}$/;
 export const CANONICAL_LOCAL_DATABASE = "teka_dev";
 export const CANONICAL_LOCAL_CONFIRMATION = `local-canonical-${CANONICAL_LOCAL_DATABASE}`;
+/** The dedicated production database (unit-pinned equal to PRODUCTION_DATABASE.database in production.ts). */
+export const CANONICAL_PRODUCTION_DATABASE = "teka_production";
+export const CANONICAL_PRODUCTION_CONFIRMATION = `production-canonical-${CANONICAL_PRODUCTION_DATABASE}`;
 
 export class EditorialConfigError extends Error {
   constructor(message: string) {
@@ -53,6 +64,11 @@ export function parseEditorialMode(env: Record<string, string | undefined>): Edi
     if (confirm !== undefined) throw new EditorialConfigError("Invalid environment configuration: TEKA_EDITORIAL_CANONICAL_CONFIRM without canonical_local");
     return "disabled";
   }
+  // OVH production readiness: in production, the ONLY editorial mode is canonical_production (every local, test or
+  // fixture mode is refused there by its own TEKA_ENV rule below, and this explicit check states it first).
+  if (env.TEKA_ENV === "production" && v !== "canonical_production") {
+    throw new EditorialConfigError("Invalid environment configuration: TEKA_EDITORIAL_FEATURE is not a production mode");
+  }
   if (v === "fixture" || v === "canonical_rehearsal") {
     if (confirm !== undefined) throw new EditorialConfigError("Invalid environment configuration: TEKA_EDITORIAL_CANONICAL_CONFIRM without canonical_local");
     if (env.TEKA_ENV !== "test" && env.TEKA_ENV !== "ci") {
@@ -70,6 +86,20 @@ export function parseEditorialMode(env: Record<string, string | undefined>): Edi
     }
     if (confirm !== CANONICAL_LOCAL_CONFIRMATION) {
       throw new EditorialConfigError("Invalid environment configuration: TEKA_EDITORIAL_FEATURE=canonical_local requires TEKA_EDITORIAL_CANONICAL_CONFIRM");
+    }
+    return v;
+  }
+  if (v === "canonical_production") {
+    if (env.TEKA_ENV !== "production") {
+      throw new EditorialConfigError("Invalid environment configuration: TEKA_EDITORIAL_FEATURE=canonical_production requires TEKA_ENV production");
+    }
+    // The production database is pinned in reviewed source; a DATABASE_URL naming anything is refused here as well
+    // (src/server/config/production.ts refuses the variable itself).
+    if (env.DATABASE_URL !== undefined) {
+      throw new EditorialConfigError("Invalid environment configuration: TEKA_EDITORIAL_FEATURE=canonical_production uses the pinned production database only");
+    }
+    if (confirm !== CANONICAL_PRODUCTION_CONFIRMATION) {
+      throw new EditorialConfigError("Invalid environment configuration: TEKA_EDITORIAL_FEATURE=canonical_production requires TEKA_EDITORIAL_CANONICAL_CONFIRM");
     }
     return v;
   }

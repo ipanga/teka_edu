@@ -12,6 +12,7 @@ export function ScopeTag({ scope }: { scope: ExecutionScope | null }) {
   if (scope === "fictional_fixture") return <span className="tag tag-clay">FICTIF</span>;
   if (scope === "canonical_rehearsal") return <span className="tag tag-clay">ESSAI SYNTHÉTIQUE</span>;
   if (scope === "canonical_local") return <span className="tag">Contenu réel local</span>;
+  if (scope === "canonical_production") return <span className="tag">Contenu réel de production</span>;
   return <span className="tag tag-outline">Provenance non valable</span>;
 }
 

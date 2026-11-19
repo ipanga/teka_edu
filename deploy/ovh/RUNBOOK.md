@@ -105,7 +105,12 @@ The exact XFF shape through cloudflared → Traefik must be confirmed read-only 
    SHA-256, image IDs, linux/amd64. `scp` the archives to WEB.
 2. `teka-release.sh --root /srv/tootiye/production load <web.tar> <sha256> <image-id>`, and the same for the migrator.
 3. Migrator (`compose.migrator.yaml`, project `teka-prod-dbops`): `verify`, then `migrate --fresh`, then `curriculum`,
-   then `verify`. Later releases use `migrate --backup-sha256=<digest of a verified encrypted dump>`.
+   then (S3, migration 0023) `seal` (dry run: `eligibleNow: true`, no blocker) and `seal --execute` with the
+   owner-recorded `TEKA_EXPECTED_SYSTEM_IDENTIFIER`, then `verify`. The seal is one-time and only possible on the FRESH
+   database (before any account). Later releases use `migrate --backup-sha256=<digest of a verified encrypted dump>`
+   (an audit reference the command records; the dump itself is verified by the owner beforehand, §7).
+   Since 0023, `/api/health/ready` is 200 ONLY on the sealed `teka_production` at the code's exact schema level as
+   `teka_app` (`deploy/ovh/PRODUCTION_PURPOSE.md`): an unsealed or incompletely migrated database blocks step 4.
 4. `teka-release.sh ... deploy <image-id> <commit> --confirm=<first 12 hex of the image ID>`. The script records the
    previous image, starts only `web`, and waits for `healthy` plus `/api/health/ready` = `200 ready <commit>`. If that
    fails it rolls back automatically to the previous Teka image or, on the first release, the legacy compose/env.
@@ -119,9 +124,10 @@ anything else, an automatic database restore.
 - **Application:** `teka-release.sh ... rollback --confirm=rollback`. This goes back to the previous Teka image or the
   legacy release. Database data is preserved, because rollback never touches the database.
 - **Database (separate OWNER decision):** restore the encrypted dump into a **new** database
-  (`teka_restore_check_<date>`), verify it, then decide. The purpose seal (0022) binds the database name and cluster:
-  a restore under another name reads `closed` (expected, fail-closed). Promotion back to `teka_production` is a
-  reviewed owner operation, never automatic.
+  (`teka_restore_check_<date>`), verify it, then decide. The purpose seal (0022 / 0023) binds the database name and
+  cluster: a restore under another name or onto another cluster reads `closed` (expected, fail-closed; tested in the
+  S3 lab). It is never re-sealed, repaired or re-bound by any command. Promotion back to `teka_production` is a
+  separate, reviewed owner operation, never automatic; see `deploy/ovh/PRODUCTION_PURPOSE.md` §4.
 
 ## 8. Legacy Teka Edu inventory and replacement
 

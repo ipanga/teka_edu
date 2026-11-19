@@ -55,6 +55,10 @@ COPY src ./src
 COPY scripts/db/migrate-lib.ts ./scripts/db/migrate-lib.ts
 COPY scripts/db/production ./scripts/db/production
 COPY scripts/curriculum ./scripts/curriculum
+# S3 (0023): the seal eligibility and the shared grant routine are LIBRARY modules imported by scripts/db/production/
+# purpose-lib.ts; the local operator command entry points (provision-*.ts, seal-purpose.ts, authorize-*.ts,
+# prepare-rehearsal-db.ts) are NOT copied.
+COPY scripts/operator/provision-editorial-lib.ts scripts/operator/seal-purpose-lib.ts scripts/operator/safe-output.ts scripts/operator/tty.ts ./scripts/operator/
 COPY docs/pedagogy/competencies.json docs/pedagogy/calendar_2026_2027.csv docs/pedagogy/COVERAGE_MATRIX_2026_2027.csv \
      docs/pedagogy/ANNUAL_PROGRESSION_2026_2027.md docs/pedagogy/SOURCES.md ./docs/pedagogy/
 COPY tools/pedagogy/fixtures/accepted_phase1_baseline.json ./tools/pedagogy/fixtures/
