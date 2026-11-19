@@ -376,6 +376,12 @@ recovered with `rollback` exactly as in §7.
   fail-closed). This was tested in the S3 lab and in the backup Docker rehearsal (other cluster, other name). The seal
   is never re-sealed, repaired or re-bound by any command. Promotion back to `teka_production` is a separate, reviewed
   owner operation; see `deploy/ovh/PRODUCTION_PURPOSE.md` §4.
+- **Cross-cluster adoption (another PostgreSQL cluster):** the only prepared lane, and the authoritative text where it
+  differs from this section, is `deploy/ovh/backup/RECOVERY_RUNBOOK.md` (prepared and lab-tested only, not
+  authorised): a **fenced** source adopted into a new, empty `teka_production` with a fresh seal. Opening requires the
+  **reachable**, still-fenced source to sign the generation-bound `T_open`, and the 24 h e-mail token TTL wait is
+  mandatory (no waiver). Unplanned total loss, or a source that can no longer sign `T_open`, is **HOLD**: no rescue,
+  no override; shared-cluster WAL / PITR is not a recommended or default answer (RECOVERY_RUNBOOK §9).
 
 ## 8. Legacy Teka Edu inventory and replacement
 

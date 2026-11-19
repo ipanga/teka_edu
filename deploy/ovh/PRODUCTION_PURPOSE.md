@@ -56,6 +56,12 @@ real admin function is a separate owner decision and review.
 - Recovery onto a NEW cluster (DB VPS loss) is a fresh start, not a copy: `migrate --fresh`, `curriculum`, `seal`,
   owner re-registration and re-acceptance in production. No automatic copy of the legacy seal, accounts, grants or
   decisions. Bringing old data back is a separate reviewed owner decision (out of scope here).
+- **Superseding pointer (2026-11-19):** the one prepared way to bring old data onto a NEW cluster is the FENCED lane
+  of [`backup/RECOVERY_RUNBOOK.md`](backup/RECOVERY_RUNBOOK.md) (lab-tested only, not authorised; that file governs
+  where it differs from the bullet above). The source seal row is still never copied: the unchanged 0023 guard derives
+  a fresh seal on the new cluster. It needs a **reachable**, still-fenced source to sign the generation-bound
+  `T_open`, and the mandatory 24 h token TTL wait; an unplanned total loss, or a source that can no longer sign
+  `T_open`, stays **HOLD** (no rescue, no override): the options remain the fresh start above or keeping the service suspended.
 - Promotion of a restored database back to the name `teka_production` on the SAME cluster (identifier unchanged) is a
   separate reviewed owner operation, never automatic.
 

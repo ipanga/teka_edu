@@ -13,6 +13,14 @@
  *                             through the app's own insert statements under the parent's RLS context.
  *
  * Prints one JSON line (counts, statuses, the class); never a row.
+ *
+ * Preflight (before ANY write, in each mode, re-read on the very connections that write): the harness starts the
+ * disposable source with a unique per-run `cluster_name` (`teka_dbrec_src_<24 hex>`), writes a per-run 64-hex token
+ * into `postgres.public.teka_dbrec_lab_sentinel` and passes both, with the cluster's `system_identifier`, in
+ * TEKA_DBREC_SEED_CLUSTER_NAME / _SENTINEL / _SYSID. The seed refuses unless all three match exactly, the server is
+ * the loopback one, and teka_production is in the state the mode expects (base: no user relation at all; editorial:
+ * sealed here as canonical_production and holding the synthetic fixture's marker household). The env boolean alone
+ * is never enough, and nothing here is wired into any production command.
  */
 import pg from "pg";
 import { importCurriculumOnClient } from "../../scripts/curriculum/import-lib";
@@ -21,18 +29,60 @@ import { productionSeal } from "../../scripts/db/production/purpose-lib";
 import { rehearsalLesson } from "../fixtures/editorial/rehearsal";
 import type { SlotTag } from "@/shared/contracts/lesson";
 
-const conn = (user: string) => new pg.Client({ host: "127.0.0.1", port: 5432, user, database: "teka_production", application_name: "teka-dbrec-seed" });
+const conn = (user: string, database = "teka_production") =>
+  new pg.Client({ host: "127.0.0.1", port: 5432, user, database, application_name: "teka-dbrec-seed" });
 type Who = { userId: string; sessionId: string };
 const PED: Who = { userId: "a0000000-0000-4000-8000-000000000005", sessionId: "40000000-0000-4000-8000-000000000005" };
 const OWNER: Who = { userId: "a0000000-0000-4000-8000-000000000004", sessionId: "40000000-0000-4000-8000-000000000004" };
 const PARENT: Who = { userId: "a0000000-0000-4000-8000-000000000001", sessionId: "40000000-0000-4000-8000-000000000001" };
 const CHILD = "f0000000-0000-4000-8000-000000000001";
+const HOUSEHOLD = "d0000000-0000-4000-8000-000000000001";
+
+type LabIdentity = { clusterName: string; sentinel: string; sysid: string };
+
+function expectedLab(): LabIdentity {
+  const env = process.env;
+  if (env.TEKA_DBREC_SEED_DISPOSABLE !== "1") throw new Error("disposable seed only");
+  const clusterName = env.TEKA_DBREC_SEED_CLUSTER_NAME ?? "";
+  const sentinel = env.TEKA_DBREC_SEED_SENTINEL ?? "";
+  const sysid = env.TEKA_DBREC_SEED_SYSID ?? "";
+  if (!/^teka_dbrec_src_[0-9a-f]{24}$/.test(clusterName) || !/^[0-9a-f]{64}$/.test(sentinel) || !/^[1-9][0-9]{5,19}$/.test(sysid)) {
+    throw new Error("lab identity missing or malformed");
+  }
+  return { clusterName, sentinel, sysid };
+}
+
+/** Re-read on `client` (a connection that is about to write): same server, same per-run cluster, same sentinel. */
+async function assertLab(lab: LabIdentity, client: pg.Client): Promise<void> {
+  const r = (await client.query<{ cn: string; addr: string | null; port: number | null }>(
+    "select current_setting('cluster_name') as cn, host(inet_server_addr()) as addr, inet_server_port() as port",
+  )).rows[0]!;
+  if (r.cn !== lab.clusterName || r.addr !== "127.0.0.1" || r.port !== 5432) throw new Error("lab cluster identity mismatch");
+  const probe = conn("postgres", "postgres");
+  await probe.connect();
+  try {
+    const p = (await probe.query<{ cn: string; s: string; t: string[] }>(
+      `select current_setting('cluster_name') as cn, (select system_identifier::text from pg_catalog.pg_control_system()) as s,
+              array(select token from public.teka_dbrec_lab_sentinel) as t`,
+    )).rows[0]!;
+    if (p.cn !== lab.clusterName || p.s !== lab.sysid || p.t.length !== 1 || p.t[0] !== lab.sentinel) throw new Error("lab sentinel mismatch");
+  } finally {
+    await probe.end();
+  }
+}
 
 async function base(): Promise<Record<string, unknown>> {
+  const lab = expectedLab();
   const client = conn("teka_migrator");
   await client.connect();
   try {
+    await assertLab(lab, client);
+    const empty = (await client.query<{ n: string }>(
+      "select count(*)::text as n from pg_catalog.pg_class c join pg_catalog.pg_namespace n on n.oid = c.relnamespace where n.nspname not in ('pg_catalog', 'information_schema', 'pg_toast') and n.nspname not like 'pg_temp%' and n.nspname not like 'pg_toast_temp%'",
+    )).rows[0]!.n;
+    if (empty !== "0") throw new Error("lab teka_production is not fresh");
     const sysid = (await client.query<{ s: string }>("select system_identifier::text as s from pg_catalog.pg_control_system()")).rows[0]!.s;
+    if (sysid !== lab.sysid) throw new Error("lab cluster identity mismatch");
     const migrated = await runMigrationsOnClient(client);
     const curriculum = await importCurriculumOnClient(client);
     const seal = await productionSeal(client, { execute: true, expectedSystemIdentifier: sysid });
@@ -60,11 +110,21 @@ async function inCtx<T>(app: pg.Client, who: Who, statement: string, params: unk
 }
 
 async function editorial(): Promise<Record<string, unknown>> {
+  const lab = expectedLab();
   const admin = conn("postgres");
   const app = conn("teka_app");
   await admin.connect();
   await app.connect();
   try {
+    await assertLab(lab, admin);
+    await assertLab(lab, app);
+    const state = (await admin.query<{ c: string; bound: boolean; marker: boolean }>(
+      `select public.teka_database_purpose_class() as c,
+              (select bool_and(system_identifier = $1) from database_purpose) as bound,
+              exists (select 1 from household where id = $2::uuid) as marker`,
+      [lab.sysid, HOUSEHOLD],
+    )).rows[0]!;
+    if (state.c !== "canonical_production" || state.bound !== true || state.marker !== true) throw new Error("lab teka_production is not the seeded synthetic source");
     const call = <T = Record<string, unknown>>(who: Who, expr: string, params: unknown[] = []) => inCtx<T>(app, who, `select ${expr} as r`, params);
     const month = "2026-09";
     const slots = (await admin.query<{ level: "PS" | "GS"; date: string }>(
@@ -144,7 +204,7 @@ async function editorial(): Promise<Record<string, unknown>> {
 }
 
 async function main(): Promise<void> {
-  if (process.env.TEKA_DBREC_SEED_DISPOSABLE !== "1") throw new Error("disposable seed only");
+  expectedLab();
   const mode = process.argv[2] ?? "base";
   const out = mode === "editorial" ? await editorial() : await base();
   console.info(JSON.stringify({ mode, ...out }));

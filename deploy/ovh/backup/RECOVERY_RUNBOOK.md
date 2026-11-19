@@ -10,7 +10,7 @@ Tool: `deploy/ovh/backup/teka_db_recovery.py` (Python stdlib, `python3 -I`). Tes
 |---|---|---|
 | **FENCED**: the source is write-excluded (§3) and machine-attested at `T_dump` and `T_final` with **equal** catalog, globals, journal and content digests, and a custom-format dump was taken between them | **ADOPTABLE** | A new, empty `teka_production` on another PostgreSQL 17 cluster receives the exact content, a fresh seal derived by the unchanged 0023 guard, and every bearer credential invalidated (§7), in ONE transaction |
 | Fence evidence missing, unfenced, unequal, owner-attested only, or the source changed after the dump | **HOLD** | No adoption. The backup is used only in the existing closed quarantine rehearsal (`teka_restore_rehearsal.py`, class `closed`, container removed) |
-| **Unplanned total loss** (source unreadable, no `T_final`) | **HOLD** | **Not solved.** No off-cluster continuous evidence (WAL archive or ledger) exists, so the interval between the last backup and the loss is unknown. §9 records the scoped design that would be needed; nothing here pretends a stale snapshot is a complete recovery |
+| **Unplanned total loss** (source unreadable, no `T_final`) | **HOLD** | **Not solved, no rescue.** No Teka-only independently durable evidence exists, so the interval between the last backup and the loss is unknown. §9 states why shared-cluster WAL / PITR is not a solution and what a separate future design would have to be; nothing here pretends a stale snapshot is a complete recovery |
 | Adopted, but the source can no longer produce a signed `T_open` (lost after `T_final`) | **HOLD (open refused)** | **Live use is prohibited.** `open-check` cannot prove the fence held after the adoption, so it never answers `OPEN_READY`. The tool offers no override. Any decision to open anyway is outside this tool and outside this runbook |
 | Any existing nightly backup on its own | **Never eligible** | The archive must be the one whose SHA-256 the source custodian attested in the signed `T_final` (§3) |
 
@@ -123,7 +123,9 @@ compares the printed binding with the S2 they signed (`sha256sum auth.json`, the
 target system identifier) and refuses to open on any difference. Then: add the `teka_app` HBA line, put the new
 database URL / passwords in the web's secrets through the separately authorised cutover, keep the web's
 `teka_auth_secret` unchanged (TOTP ciphertext depends on it), switch the web, and power the source off (or remove
-its `teka_app` HBA line). If the source cannot produce `T_open` any more, the answer stays HOLD (§1).
+its `teka_app` HBA line). **Prerequisite as implemented: the source must still be reachable and fenced** after the
+adoption so that it can sign the generation-bound `T_open`. If the source cannot produce `T_open` any more, the
+answer stays HOLD (§1, §9); there is no permanent-loss rescue and no override.
 
 ## 5. What the adoption transaction does (one `psql` session as `teka_migrator`, explicit BEGIN … COMMIT)
 
@@ -210,7 +212,8 @@ Mail (`teka-recovery-reconcile/2`, `src/server/mail/outbox.ts` semantics, nothin
 - `cookieCache` is disabled, so an emptied `auth_session` signs every user out at the next request.
 - Stateless e-mail verification JWTs are not stored: no secret is rotated (rotation could break TOTP decryption,
   G3). Instead `open-check` requires the 24 h token TTL to have elapsed since `T_dump`; none can be minted while the
-  source is fenced (the web cannot read or write the database).
+  source is fenced (the web cannot read or write the database). This wait is **mandatory and not waivable**: an old
+  verification bearer must never reach the adopted database, so no shorter window, owner decision or flag exists.
 - The new cluster's role passwords are new; the old cluster's credentials only work against the old cluster, which
   stays fenced and is then retired.
 
@@ -222,30 +225,41 @@ Mail (`teka-recovery-reconcile/2`, `src/server/mail/outbox.ts` semantics, nothin
 - Lab timings (synthetic dataset: 5 adults, 2 households, 3 children, 1 month of 44 accepted lessons, real curriculum;
   PostgreSQL 17.11 in Docker on the owner Mac; `TIMINGS` of the integration run): bundle (reference + quarantine +
   extraction) 11–17 s; adoption transaction 7–18 s and verify about 1–20 s, depending on host load. RTO in production additionally includes:
-  fence, dump, transfer, the owner's two signatures, the 24 h token-TTL wait before opening (unless the owner
-  separately decides otherwise), and the web cutover. No production extrapolation is claimed.
+  fence, dump, transfer, the owner's two signatures, the **mandatory** 24 h token-TTL wait before opening (§7; it is
+  a gate of `open-check`, not a default: there is no waiver, flag or owner override, and opening earlier is
+  prohibited), and the web cutover. No production extrapolation is claimed.
 - **Skip path for an unknown safety window**: if any fence record is missing or unequal, `assess` / `write-recovery-point`
   / `adopt` answer HOLD. The owner's options are then outside this tool: keep the service suspended, or take a
   separate, explicit decision about a quarantine-reviewed snapshot with a declared data-loss window.
 
-## 9. Scoped design (NOT implemented): interval evidence for unplanned loss
+## 9. Unplanned loss: no implemented or recommended solution (HOLD)
 
-What would close the unplanned case with existing building blocks, and why it is not done in this session:
+As implemented, **every** path to `OPEN_READY` needs a **reachable, still-fenced source** that signs the
+generation-bound `T_open` after the adoption (§4). The tool does **not** rescue a permanently lost source: an
+unplanned total loss, or a loss after `T_final` but before a valid `T_open`, stays HOLD with no override, and no
+statement here claims a recovery point, data-loss bound or ready procedure for that case. There is likewise no
+implemented alternative for a legitimate source decommission (e.g. a signed independent seal witness plus proven
+permanent exclusion of the old source); any such path would itself be future design and stays HOLD while absent.
 
-1. Continuous WAL archiving from the source cluster to the existing OVH object storage (`archive_mode = on`,
-   `archive_command` writing age-encrypted, SHA-256-evidenced segments, plus a periodic signed base backup). This is a
-   **production infrastructure change** (DB VPS configuration, storage, retention, monitoring) and is out of scope.
-2. Recovery would then be PITR into a disposable cluster up to the last archived segment, followed by this tool's
-   fenced-equal checks **against the recovered cluster** (it is, by construction, fenced), and an explicit statement
-   of the residual window (the unarchived tail since the last segment, bounded by `archive_timeout`).
-3. Without (1), the window between the last nightly dump and an unplanned loss is unknowable, so HOLD stays correct.
+Explicitly **not** recommended, and not a default:
+
+- **Cluster-level WAL archiving / PITR of the shared DB cluster.** The DB VPS cluster also hosts sister databases: its
+  WAL and base backups would carry their data too, so it does not isolate Teka. It also does not close the unknown
+  tail: segments not yet archived at the loss are gone, and `archive_timeout` is a switch interval, **not** a
+  guarantee of what was durably archived. A replay up to an unverified tail cannot prove that nothing (including
+  deletions or revocations) happened after it, so it would not satisfy the fenced-equal evidence this tool requires.
+
+At most, a separate future design could study a **Teka-only, independently durable** change ledger or data proof
+(scoped to `teka_production`, durably acknowledged off the source before the write is considered committed, and
+independently verifiable). That needs its own reviewed design, owner decision and production change; it does not
+exist, no bound is claimed for it, and **HOLD remains the only answer while it is absent**.
 
 ## 10. Tests and evidence
 
 | Suite | Command | Result |
 |---|---|---|
 | Recovery unit (offline; real `ssh-keygen`) | `python3 -I -W error::ResourceWarning tests/test_db_recovery_unit.py` (also in `tests/run_all.py`) | 48/48 OK (all offline suites 85/85, 0 leftovers), 2026-11-19 |
-| Two-cluster recovery lab (Docker, offline, REAL age / zstd / Ed25519 owner + source-custodian keys, REAL migrator / curriculum / productionSeal / editorial definers) | `python3 -I tests/integration_recovery_docker.py --work <scratch> --node-modules <repo node_modules>` | 129/129 checks PASS, 2026-11-19 (local only; not yet in CI) |
+| Two-cluster recovery lab (Docker, offline, REAL age / zstd / Ed25519 owner + source-custodian keys, REAL migrator / curriculum / productionSeal / editorial definers) | `python3 -I tests/integration_recovery_docker.py --work <scratch> --node-modules <repo node_modules>` | 131/131 checks PASS, 2026-11-19 (local only; not yet in CI; the unit suite runs in CI via `run_all.py`, job `release-ops-tests`) |
 
 Added by the 2026-11-19 correction: test-mode runner boundary (non-disposable, absent container, no fallback);
 source-signed fences, owner-signed or edited fence refused, nightly-like dump never eligible; HBA `+group` / `all` /
@@ -257,7 +271,13 @@ to another outcome, edited, stale, before the TTL, after a source write, after t
 with all gates and the printed binding equal to the signed S2.
 
 The lab seed `tests/recovery/recovery_source_seed.ts` is bundled with the repository's own esbuild and run with the
-real `drizzle-orm` / `pg` packages; the `--node-modules` directory must match `package-lock.json`.
+real `drizzle-orm` / `pg` packages; the `--node-modules` directory must match `package-lock.json`. Before any write,
+in each mode and on the very connections that write, the seed re-reads a per-run lab identity given by the harness:
+a unique `cluster_name` fixed at server start, a per-run 64-hex sentinel in `postgres.public.teka_dbrec_lab_sentinel`
+and the cluster's `system_identifier`, plus the loopback server address and the expected `teka_production` state
+(fresh for `base`; sealed here with the synthetic marker household for `editorial`). Any mismatch or absence refuses
+(exit 3) with nothing written (lab: wrong sentinel, wrong cluster_name, wrong sysid, missing token). The env boolean
+alone is never sufficient; no production command references the seed or its variables.
 
 The lab covers: the fenced happy path; post-dump revocation / deletion / archive / ACL change → HOLD; owner-attested
 evidence → HOLD; the HOLD lane through the existing closed quarantine; wrong key, P3 namespace, pin, bytes, expiry,

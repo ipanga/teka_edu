@@ -55,9 +55,10 @@ class Cluster:
     def __init__(self, label):
         self.name = "teka-dbrec-it-%s-%s" % (label, secrets.token_hex(3))
 
-    def start(self):
+    def start(self, server_args=()):
         r = sh(["docker", "run", "-d", "--pull", "never", "--name", self.name, "--label", "teka.disposable=dbrec-it", "--network", "none",
-                "--tmpfs", "/var/lib/postgresql/data:rw,size=1g", "--memory", "1g", "-e", "POSTGRES_HOST_AUTH_METHOD=trust", IMAGE_ID])
+                "--tmpfs", "/var/lib/postgresql/data:rw,size=1g", "--memory", "1g", "-e", "POSTGRES_HOST_AUTH_METHOD=trust", IMAGE_ID]
+               + (["postgres"] + list(server_args) if server_args else []))
         assert r.returncode == 0, "cluster start failed"
         for _ in range(120):
             lg = sh(["docker", "logs", self.name])
@@ -117,7 +118,16 @@ def main(argv):
     try:
         # ------------------------------------------------------------------ the synthetic source (real code)
         t0 = time.monotonic()
-        S.start()
+        # Per-run lab identity: a unique cluster_name fixed at server start, a per-run sentinel token in the maintenance
+        # database (never in teka_production, so no content digest sees it) and the system identifier. The seed
+        # re-reads all three on its own writing connections and refuses any mismatch before its first write.
+        lab_cluster = "teka_dbrec_src_" + secrets.token_hex(12)
+        lab_sentinel = secrets.token_hex(32)
+        S.start(["-c", "cluster_name=" + lab_cluster])
+        check("source: per-run lab identity (cluster_name + sentinel) in place",
+              S.q("postgres", "CREATE TABLE public.teka_dbrec_lab_sentinel (token text PRIMARY KEY); INSERT INTO public.teka_dbrec_lab_sentinel VALUES ('%s');" % lab_sentinel) == ""
+              and S.q("postgres", "SELECT current_setting('cluster_name')") == lab_cluster)
+        lab_env = {"TEKA_DBREC_SEED_CLUSTER_NAME": lab_cluster, "TEKA_DBREC_SEED_SENTINEL": lab_sentinel, "TEKA_DBREC_SEED_SYSID": S.sysid()}
         check("source: reviewed role model provisioned", S.q("postgres", "\n".join(broker.PROVISION_SQL)) == "")
         seed_js = os.path.join(root, "seed", "seed.cjs")
         os.makedirs(os.path.dirname(seed_js))
@@ -128,12 +138,27 @@ def main(argv):
         node_image = sh(["docker", "image", "inspect", "--format", "{{.Id}}", argv[argv.index("--node-image") + 1] if "--node-image" in argv else
                          "sha256:0e2646ab57e77b7a384a0cb59b6815b182c77e1f9c3ba36bd8435bd9c4e6680e"]).stdout.decode().strip()
 
-        def seed(mode):
+        def seed(mode, **override):
+            ident = []
+            for k, v in dict(lab_env, **override).items():
+                ident += ["-e", "%s=%s" % (k, v)]
             r = sh(["docker", "run", "--rm", "--pull", "never", "--network", "container:" + S.name, "-v", REPO + ":/w:ro", "-v", nm + ":/node_modules:ro",
-                    "-v", os.path.dirname(seed_js) + ":/seed:ro", "-w", "/w", "-e", "TEKA_DBREC_SEED_DISPOSABLE=1", "--read-only", "--tmpfs", "/tmp",
+                    "-v", os.path.dirname(seed_js) + ":/seed:ro", "-w", "/w", "-e", "TEKA_DBREC_SEED_DISPOSABLE=1"] + ident + ["--read-only", "--tmpfs", "/tmp",
                     "--label", "teka.disposable=dbrec-it", node_image, "node", "/seed/seed.cjs", mode])
             lines = [l for l in r.stdout.decode().splitlines() if l.startswith("{")]
             return r.returncode, json.loads(lines[-1]) if lines else {"err": r.stderr.decode()[-300:]}
+
+        def relations():
+            return S.q("teka_production", "SELECT count(*) FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace "
+                       "WHERE n.nspname NOT IN ('pg_catalog', 'information_schema', 'pg_toast') AND n.nspname NOT LIKE 'pg_temp%' AND n.nspname NOT LIKE 'pg_toast_temp%'")
+        refusals = [seed("base", TEKA_DBREC_SEED_SENTINEL=secrets.token_hex(32)),
+                    seed("base", TEKA_DBREC_SEED_CLUSTER_NAME="teka_dbrec_src_" + secrets.token_hex(12)),
+                    seed("base", TEKA_DBREC_SEED_SYSID="7000000000000000001"),
+                    seed("base", TEKA_DBREC_SEED_SENTINEL="")]
+        check("seed refuses a mismatched / missing lab identity before any write (sentinel, cluster_name, sysid, absent)",
+              all(rc == 3 and ("lab sentinel mismatch" in o.get("err", "") or "lab cluster identity mismatch" in o.get("err", "")
+                               or "lab identity missing or malformed" in o.get("err", "")) for rc, o in refusals) and relations() == "0",
+              [(rc, o.get("err", "")[-80:]) for rc, o in refusals])
         rc, out = seed("base")
         check("source: REAL migrator (24), accepted curriculum, productionSeal -> canonical_production",
               rc == 0 and out.get("migrated", {}).get("total") == 24 and out.get("seal") == "sealed" and out.get("class") == "canonical_production", out)
