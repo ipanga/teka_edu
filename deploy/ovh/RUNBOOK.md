@@ -98,7 +98,12 @@ sudo install -d -m 0700 /srv/tootiye/production/kit-teka /srv/tootiye/production
 #   LEGACY_ENV=/srv/tootiye/production/production.env
 #   RELEASE_REPOSITORY=<owner>/<repo>
 #   HEALTH_TIMEOUT_SECONDS=150      (optional, 9..900; an invalid value is refused, never defaulted)
-# The tool ignores every ambient TEKA_* / DOCKER_* / COMPOSE_* variable (TEKA_HEALTH_TIMEOUT no longer exists).
+#   RELEASE_APPROVAL_MODE=owner_offline_signed   (REQUIRED, exactly one line; first release: this value only, §6b)
+#   ALLOWED_SIGNERS_SHA256=<64 hex>              (required in owner_offline_signed mode, §6b)
+# A key that appears twice, a missing / unknown RELEASE_APPROVAL_MODE or a malformed second line refuses load and
+# deploy before any work. The mode is the ONLY approval authority: never inferred from the evidence present, never set
+# by an argument or the environment. The tool ignores every ambient TEKA_* / DOCKER_* / COMPOSE_* / RELEASE_* variable
+# (TEKA_HEALTH_TIMEOUT no longer exists).
 ```
 
 **Egress (OWNER):** `deploy/ovh/network/README.md` §2 (`teka_egress.py` plan / render / test / check, `DOCKER-USER`
@@ -161,6 +166,15 @@ Prerequisite: an APPROVED candidate. The owner dispatches `release-candidate` on
 = the branch head, which passed `quality` with all mandatory jobs), then `release-approval` with the four values typed
 from the candidate summary (web / migrator archive SHA-256 and image IDs). It records the approval only after
 GitHub's recorded approval of the protected `production` environment. NOT VERIFIED prerequisites: §11.
+
+**Approval mode.** This GitHub-environment path runs only when the root-owned `teka-release-target.conf` says
+`RELEASE_APPROVAL_MODE=github_environment`. It is **not** the mode of the first OVHcloud release, which is
+`owner_offline_signed` (§6b), and a reviewed configuration edit is the only way to switch. In each mode the other kind
+is refused outright, including in a dry run, with no fallback or downgrade. Evidence loaded under one mode never
+deploys under the other. Evidence from before this change (no `APPROVAL_KIND` line) deploys only in explicit
+`github_environment` mode. Known limitation of this unused mode: its branch check still reads the classic `.protected`
+flag. With the ruleset-only release branch (§6b) that flag reads `false`, so this path refuses until it is re-reviewed
+for rulesets. Until that review, it is no detached cryptographic authority.
 
 1. **Owner's Mac.**
    - Download the candidate artifact zip and the approval artifact zip.
@@ -244,10 +258,22 @@ never present it as one. The GitHub path of §6 is unchanged and still fails clo
 below is authorised by this document: each needs the owner's own act and, for the WEB / DB steps, the owner's GO.
 
 **Prerequisites (owner).**
-- GitHub Pro (or higher) and a **classic branch protection** on `release/ovh-production` that the owner's token can
-  read: force pushes and deletion disabled, enforced for administrators, required status checks including `quality`,
-  `production-purpose-lab` and `release-ops-tests`. A ruleset-only setup, an unreadable protection (403 / 404) or any
-  weaker field is refused: protection must be **proved**, not assumed.
+- GitHub Pro (or higher) and the ONE reviewed, repository-owned, exact-ref **repository ruleset**
+  `release-ovh-production` (id **27648102**, applied 2026-11-19 before the branch existed, so the branch is never
+  unprotected). It has to stay exactly as reviewed:
+  - `enforcement: active`, no bypass actors, `current_user_can_bypass: never`;
+  - scope exactly `refs/heads/release/ovh-production`;
+  - rules exactly `deletion`, `non_fast_forward` and `required_status_checks`, with `quality`,
+    `production-purpose-lab` and `release-ops-tests`, each pinned to the GitHub Actions app (integration id 15368);
+  - `strict_required_status_checks_policy: false` and `do_not_enforce_on_create: false`.
+
+  The tool proves this with read-only GETs from `api.github.com` using the owner's token: the ruleset list, the
+  ruleset detail and the effective rules of the ref. Unrelated rulesets that do not touch the ref are tolerated.
+  These are refused: a second ruleset with that name, any extra or overlapping effective rule on the ref, a disabled
+  or evaluate-only ruleset, any bypass, another scope or app, and an unreadable answer (403 / 404). Classic branch
+  protection is **not** a fallback: the classic `/protection` endpoint and the branch `.protected` flag are never
+  used, because the ruleset-only branch reports `protected: false`. Changing or recreating the ruleset needs a
+  reviewed code change (the id is pinned in `teka_release.py`).
 - `release-candidate.yml` registered on the default branch (P2), then dispatched on `release/ovh-production`.
 - One dedicated, passphrase-protected ed25519 key on the owner's Mac (never on a server, in GitHub, in an image or in a
   report; never handled by an agent):
@@ -256,6 +282,12 @@ below is authorised by this document: each needs the owner's own act and, for th
   `teka-release-owner namespaces="teka-release-approval@v1" ssh-ed25519 AAAA… <comment>`), its SHA-256 as
   `ALLOWED_SIGNERS_SHA256=<64 hex>` in `teka-release-target.conf`, and `/usr/bin/ssh-keygen` present (not yet
   observed on WEB).
+- On WEB, `RELEASE_APPROVAL_MODE=owner_offline_signed` in the same root-owned `teka-release-target.conf` (exactly
+  one line). In this mode a GitHub JSON approval record (`--approval-record-sha256`) is never accepted, not even in a
+  dry run, and cached evidence must carry `APPROVAL_KIND=owner_offline_signed`. Switch to `github_environment` only
+  after the first release, by a reviewed edit. Never keep both. At load **and** deploy the shell re-hashes
+  `allowed_signers` against the pin before the verifier runs. This proves which **public** key is trusted. It proves
+  nothing about who holds the private key or its passphrase: key custody stays the owner's responsibility.
 
 **Per release.**
 1. **Mac, download and unpack** (new empty directory):
@@ -264,12 +296,24 @@ below is authorised by this document: each needs the owner's own act and, for th
    (zip digest = GitHub's, safe extraction, full bundle verification, rehearsal refused).
 2. **Mac, write the record** with live read-only GitHub checks made with the owner's own token
    (`GH_TOKEN=$(gh auth token)`):
-   `python3 -I deploy/ovh/web/teka_release.py write-offline-approval <new dir> --sha <sha> --repo <owner>/<repo> --candidate-zip candidate.zip --artifact-id <id> --artifact-digest sha256:<digest> --candidate-run-id <run> --candidate-run-attempt <n> --quality-run-id <run> --quality-run-attempt <n> --target-hostname vps-fd370808 --web-operations load,deploy --valid-hours <1..24> --signer-fingerprint SHA256:<ssh-keygen -lf key.pub> --statement "J'approuve la mise en production de <first 12 hex>" --web-archive-sha256 <hex> --web-image-id sha256:<…> --migrator-archive-sha256 <hex> --migrator-image-id sha256:<…>`.
-   It refuses unless: the release branch is protected **at exactly that SHA** with the protection above; the candidate
-   run is a successful `workflow_dispatch` on the release branch at the typed attempt; the quality run passed all
-   mandatory jobs at the typed attempt; the artifact (id, name, run, SHA, not expired) has the typed digest, which is
-   also the SHA-256 of the downloaded zip; the bundle's manifest names the same runs and attempts; the typed image
-   identifiers match. It prints the record's SHA-256.
+   `python3 -I deploy/ovh/web/teka_release.py write-offline-approval <new dir> --sha <sha> --repo <owner>/<repo> --candidate-zip candidate.zip --artifact-id <id> --artifact-digest sha256:<digest> --candidate-run-id <run> --candidate-run-attempt <n> --quality-run-id <run> --quality-run-attempt <n> --target-hostname vps-fd370808 --web-operations load,deploy --valid-hours <1..24> --signer-fingerprint SHA256:<ssh-keygen -lf key.pub> --statement "J'approuve la mise en production de <first 12 hex>" --web-archive-sha256 <hex> --web-image-id sha256:<…> --migrator-archive-sha256 <hex> --migrator-image-id sha256:<…> --ruleset-id 27648102`.
+   It refuses unless all of the following hold:
+   - The release branch head is **exactly that SHA** under the ruleset above.
+   - The three required checks are GitHub's **latest** GitHub Actions check runs of each name on the SHA
+     (`filter=latest`), each `completed` / `success`, and they are the check runs of the typed quality run attempt.
+     An earlier failed or cancelled attempt superseded by that successful re-run does not block. A later, pending or
+     unsuccessful run of the same check, or an ambiguous answer, refuses.
+   - Every file of `<new dir>` is byte-identical to its member in `candidate.zip`. The zip is streamed and hashed,
+     never extracted: no separately edited manifest, SBOM, provenance or `SHA256SUMS` can be signed.
+   - The candidate run is a successful `workflow_dispatch` on the release branch at the typed attempt.
+   - The quality run passed all mandatory jobs, and every mandatory named step in them, at the typed attempt. Those
+     steps include the audits, privacy, pedagogy and monthly content coverage / hash steps.
+   - The artifact (id, name, run, SHA, not expired) has the typed digest, which is also the SHA-256 of the downloaded
+     zip.
+   - The bundle's manifest names the same runs and attempts, and the typed image identifiers match.
+
+   The record signs the ruleset id, the issuer (`https://api.github.com`, app 15368), the branch head and the three
+   check-run ids. WEB re-checks that exact shape. It prints the record's SHA-256.
 3. **Mac, sign** (owner, passphrase):
    `ssh-keygen -Y sign -f ~/.ssh/teka_release_approval_ed25519 -n teka-release-approval@v1 <new dir>/offline-approval.json`.
 4. **Transfer** the whole directory to `/home/ubuntu/teka-incoming/<sha>` (the drop zone is never verified in place).
@@ -288,6 +332,19 @@ below is authorised by this document: each needs the owner's own act and, for th
 atomic `mkdir` before the mutation and are never removed: not by a refusal, a failure, an automatic restore (exit 3 / 4)
 or `rollback`. After a rollback the same approval cannot deploy again. The route is refused once a Teka release is
 recorded as current (first release only).
+
+The order of operations is fixed:
+- A real `load`, `deploy` or `rollback` takes `releases/.lock` **before** it reads the authoritative state. That state
+  is the evidence, the running image, `current` / `previous`, the legacy files, the first-release gate and the
+  consumed markers. So two different signed approvals cannot interleave, and the rollback target is always the image
+  the deploy actually replaced.
+- Dry runs take no lock and are advisory only. The real run re-checks everything under the lock.
+- The consumed receipt is written atomically, then the marker, `consumed/` and `releases/` are fsynced. If the fsync
+  fails, the run is refused before any change and the marker is kept.
+
+If WEB state is lost, or the host is restored from a snapshot taken before consumption, the markers are gone. Treat
+every outstanding offline approval as void and issue fresh ones (expiry and host binding still limit a replay).
+Backups and recovery are not part of the signed WEB approval.
 
 **Genuinely fresh approval (history kept).** Repeat steps 2–4 into a **new** directory: a new `approval_id`, new
 times, fresh live checks, a new signature, hence a new record SHA-256 and new markers. Never delete `consumed/`,

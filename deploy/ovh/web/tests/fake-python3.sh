@@ -4,8 +4,9 @@
 # /tmp/fake-docker/verifier.outputs (the same key set the REAL verifier writes; test_teka_release.py
 # ContractTest checks that set against the keys this shell tool reads). Exit code from verifier.exit (default 0).
 # Offline owner-signed mode (--offline-approval-sha256 ...): every offline option must be present and the GitHub options
-# absent; outputs come from verifier.offline.outputs with web_operation set to the requested operation; the exit code
-# comes from verifier.exit.<operation> (else verifier.exit). The real signature checks are test_offline_approval.py's.
+# absent; outputs come from verifier.offline.outputs.<record sha256> when present (several genuine approvals in one
+# scenario), else verifier.offline.outputs, with web_operation set to the requested operation; the exit code comes from
+# verifier.exit.<operation> (else verifier.exit). The real signature checks are test_offline_approval.py's.
 set -u
 F=/tmp/fake-docker
 printf '%s\n' "$*" >> "$F/python.log"
@@ -23,9 +24,11 @@ case " $* " in
     done
     WANT=--web-operation; op=$(arg "$@")
     case "$op" in load|deploy) ;; *) echo "fake-python3: bad operation" >&2; exit 97 ;; esac
+    WANT=--offline-approval-sha256; rec=$(arg "$@")
     code=$(cat "$F/verifier.exit.$op" 2>/dev/null || cat "$F/verifier.exit" 2>/dev/null || echo 0)
     if [ "$code" != 0 ]; then echo "REFUSED: fixture refusal ($op)" >&2; exit "$code"; fi
-    sed "s/^web_operation=.*/web_operation=$op/" "$F/verifier.offline.outputs" > "$out"
+    src="$F/verifier.offline.outputs"; [ -f "$src.$rec" ] && src="$src.$rec"
+    sed "s/^web_operation=.*/web_operation=$op/" "$src" > "$out"
     echo '{"fixture": true}'
     exit 0 ;;
 esac

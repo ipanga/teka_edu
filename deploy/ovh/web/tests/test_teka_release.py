@@ -573,4 +573,12 @@ from test_offline_approval import (  # noqa: E402,F401
 
 
 if __name__ == "__main__":
+    # P3 QA suite (tests/test_offline_qa.py: ruleset proof, official-ZIP binding, named mandatory gates) runs in the
+    # SAME unchanged quality.yml step. Imported here (it imports base_routes from this file as a module, so a top-level
+    # import would be circular) and its test classes are added by explicit name (a wildcard import would replace this
+    # module's T / FakeApi globals).
+    import test_offline_qa  # noqa: E402
+    for _name in ("RulesetProofTest", "SignedProtectionEvidenceTest", "OfficialZipEquivalenceTest",
+                  "NamedQualityGateTest"):
+        globals()[_name] = getattr(test_offline_qa, _name)
     unittest.main(verbosity=1)

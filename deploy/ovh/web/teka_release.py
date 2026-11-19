@@ -125,12 +125,25 @@ SIGNATURE_RE = re.compile(r"^-----BEGIN SSH SIGNATURE-----\n(?:[A-Za-z0-9+/=]{1,
 # the quality run and succeed, and every listed step must appear exactly once in its job with conclusion `success`
 # (never skipped). Removing or renaming one in quality.yml makes EVERY candidate ineligible; every OTHER job and step
 # of the run must still succeed too (check_jobs). tests/test_workflows.py pins the agreement with quality.yml.
+# P3 QA (owner directive 7196d5f5): the audit, privacy / diagnostic, pedagogy and monthly content coverage + reviewed
+# SHA-256 gates are named explicitly too, so a candidate whose run lacks or skips any of them is never approvable.
 QUALITY_REQUIRED_STEPS = (
     ("quality", (
+        "Pedagogy baseline check (accepted files, both validators; pinned-PDF hashes SKIPPED)",
+        "Assert test-runner isolation (root graph and clean production-only install)",
+        "PostgreSQL error-log privacy (no statement, parameter or row values)",
+        "Security audit (production dependency tree, fails on high or critical)",
+        "Test-runner security audit (tools/test-runner lockfile; visible, not production)",
         "Typecheck",
         "Lint",
         "Unit tests",
+        "Monthly content validation (September 2026, all slots required)",
+        "Monthly content tools strict typecheck (tools/content/tsconfig.json)",
+        "Monthly upload-candidate assembly (body discarded, summary only)",
+        "Monthly content validation (October and November 2026, all slots required)",
+        "Monthly upload candidates bound to their reviewed SHA-256 (browser and API, bodies never printed)",
         "Migrations on a clean database (and idempotent re-run)",
+        "Curriculum import on the clean database (and verified idempotent re-run)",
         "Integration tests (real PostgreSQL 17, row-level security as teka_app)",
         "Production build",
         "Mail provider bundle scan (client chunks)",
@@ -142,6 +155,7 @@ QUALITY_REQUIRED_STEPS = (
     ("production-purpose-lab", (
         "Start the dedicated disposable lab cluster (cluster_name=teka_s3_lab, tmpfs, screened loopback port)",
         "Lab cluster identity guard (teka_s3_lab, no teka_dev / teka_ci / teka_production yet)",
+        "PostgreSQL error-log privacy on the lab cluster (no statement, parameter or row values)",
         "Production-purpose lab suite (exactly 21 cases, all passed)",
     )),
     ("release-ops-tests", (
@@ -152,6 +166,30 @@ QUALITY_REQUIRED_STEPS = (
     )),
 )
 QUALITY_REQUIRED_JOBS = tuple(job for job, _steps in QUALITY_REQUIRED_STEPS)
+
+# Release-branch protection (P3 QA, owner directive 7196d5f5, Codex resolution of the GitHub Pro finding): ONE exact,
+# repository-owned, ACTIVE ruleset created before the release branch exists. It is the ONLY accepted protection kind
+# for the offline approval: no classic branch protection fallback, no `.protected` flag, no
+# `/branches/{b}/protection` call. Shape = G_PRO_POST_SUBSCRIPTION.md §2 / live receipt of ruleset 27648102.
+PROTECTION_KIND = "repository_ruleset"
+RULESET_NAME = "release-ovh-production"
+RULESET_REF = "refs/heads/" + RELEASE_BRANCH
+GITHUB_ACTIONS_APP_ID = 15368
+RULESET_RULE_TYPES = ("deletion", "non_fast_forward", "required_status_checks")
+RULESET_REQUIRED_CHECKS = tuple({"context": job, "integration_id": GITHUB_ACTIONS_APP_ID}
+                                for job in sorted(QUALITY_REQUIRED_JOBS))
+RULESET_STATUS_PARAMETERS = {
+    "strict_required_status_checks_policy": False,
+    "do_not_enforce_on_create": False,
+    "required_status_checks": [dict(item) for item in RULESET_REQUIRED_CHECKS],
+}
+# The applied ruleset (G_RULESET_APPLIED.md: POST 201 at 2026-11-19T15:04:15Z, live GET /rulesets/27648102 identical,
+# effective rules all from 27648102). The owner types it on the Mac; the Mac AND the WEB verifier refuse any other id.
+# Recreating the ruleset (new id) therefore needs a reviewed code change: there is no unpinned mode.
+APPROVED_RULESET_ID = 27648102
+# Official artifact ZIP read on the owner's Mac (never on WEB): bounded, stored / deflated members only.
+ZIP_MEMBER_LIMIT = 8 * 1024 * 1024 * 1024
+ZIP_TOTAL_LIMIT = 16 * 1024 * 1024 * 1024
 
 
 class Refused(Exception):
@@ -1114,14 +1152,7 @@ def check_offline_record(record, bundle, manifest, target_name, target_hostname,
     need(record["repository_id"] == manifest.get("repository_id") and isinstance(record["repository_id"], int),
          "approval is for another repository id")
     need(record["release_branch"] == RELEASE_BRANCH, "approval is for another release branch")
-    protection = exact_keys(record["release_branch_protection"], ("protected", "allow_force_pushes",
-                            "allow_deletions", "enforce_admins", "required_checks"), "branch protection")
-    need(protection["protected"] is True and protection["allow_force_pushes"] is False
-         and protection["allow_deletions"] is False and protection["enforce_admins"] is True,
-         "approval does not attest a protected release branch")
-    checks = protection["required_checks"]
-    need(isinstance(checks, list) and checks == sorted(set(checks)) and set(QUALITY_REQUIRED_JOBS) <= set(checks),
-         "approval does not attest the mandatory quality checks on the release branch")
+    check_protection_evidence(record["release_branch_protection"], record["repository"], sha)
     need(record["release_scope"] == OFFLINE_RELEASE_SCOPE, "approval is not for %s" % OFFLINE_RELEASE_SCOPE)
     target = exact_keys(record["target"], ("name", "hostname"), "target")
     need(target["name"] == OFFLINE_TARGET_NAME and target_name == OFFLINE_TARGET_NAME,
@@ -1203,36 +1234,256 @@ def verify_offline_approval(offline, bundle, manifest, now=None):
     need(signed_by == fingerprint, "approval names another signing key than the pinned allowed_signers key")
     return {"approved": True, "approval_kind": OFFLINE_KIND, "offline_approval_sha256": record_hash,
             "approval_id": record["approval_id"], "approval_expires_utc": record["expires_utc"],
-            "web_operation": offline["operation"], "web_operations": list(record["web_operations"])}
+            "web_operation": offline["operation"], "web_operations": list(record["web_operations"]),
+            "release_protection_kind": PROTECTION_KIND,
+            "release_ruleset_id": record["release_branch_protection"]["ruleset_id"]}
 
 
-def check_release_branch_protection(api, repo, sha):
-    """Owner-side, read-only proof that release/ovh-production is protected at exactly ``sha`` (classic branch
-    protection object). Any unreadable or weaker state refuses: branch protection must be PROVED, not assumed."""
-    ancestry = check_ancestry(api, repo, sha, RELEASE_BRANCH)
-    need(ancestry["protected"], "release branch %s is not protected" % RELEASE_BRANCH)
-    need(ancestry["head_sha"] == sha, "the release branch head is not the release commit")
+def same_json(left, right):
+    """Type-exact structural equality (JSON `false` never equals `0`, `1` never equals `true`)."""
+    return canonical_json(left) == canonical_json(right)
+
+
+def protection_evidence(repo, sha, ruleset_id, check_run_ids):
+    """The ONLY release-branch protection evidence an offline record may carry (signed, then re-checked on WEB).
+    ``evidence_issuer`` names exactly where it was read: the GitHub REST host and the GitHub Actions app."""
+    return {
+        "kind": PROTECTION_KIND,
+        "evidence_issuer": {"api_url": API_URL, "check_app_id": GITHUB_ACTIONS_APP_ID},
+        "ruleset_id": ruleset_id,
+        "ruleset_name": RULESET_NAME,
+        "source_type": "Repository",
+        "source": repo,
+        "target": "branch",
+        "enforcement": "active",
+        "bypass_actors": [],
+        "current_user_can_bypass": "never",
+        "ref_include": [RULESET_REF],
+        "ref_exclude": [],
+        "rules": list(RULESET_RULE_TYPES),
+        "effective_rules": list(RULESET_RULE_TYPES),
+        "required_status_checks": [dict(item) for item in RULESET_REQUIRED_CHECKS],
+        "strict_required_status_checks_policy": False,
+        "do_not_enforce_on_create": False,
+        "branch_head": sha,
+        "required_check_runs": [{"context": job, "check_run_id": check_run_ids[job],
+                                 "app_id": GITHUB_ACTIONS_APP_ID, "conclusion": "success"}
+                                for job in sorted(QUALITY_REQUIRED_JOBS)],
+    }
+
+
+def check_protection_evidence(protection, repo, sha):
+    """WEB (and Mac self-check): the signed protection object is EXACTLY the approved ruleset shape for this commit."""
+    need(isinstance(protection, dict) and protection.get("kind") == PROTECTION_KIND,
+         "approval does not attest the approved release ruleset (classic or other protection kinds are refused)")
+    ruleset_id = as_int(protection.get("ruleset_id"), "release ruleset id")
+    need(ruleset_id == APPROVED_RULESET_ID, "approval names another ruleset than the approved one")
+    runs = protection.get("required_check_runs")
+    need(isinstance(runs, list) and len(runs) == len(QUALITY_REQUIRED_JOBS)
+         and all(isinstance(item, dict) for item in runs), "approval required check runs invalid")
+    ids = {}
+    for item in runs:
+        ids[item.get("context")] = as_int(item.get("check_run_id"), "required check run id")
+    need(sorted(ids, key=str) == sorted(QUALITY_REQUIRED_JOBS), "approval required check runs invalid")
+    need(same_json(protection, protection_evidence(repo, sha, ruleset_id, ids)),
+         "approval does not attest exactly the approved release ruleset (issuer, scope, enforcement, bypass, rules, "
+         "checks, app or branch head differ)")
+    return ruleset_id
+
+
+def _protection_get(api, path, query=None):
     try:
-        protection = api.get(repo_path(repo, "/branches/%s/protection" % urllib.parse.quote(RELEASE_BRANCH, safe="/")))
+        return api.get(path, query)
     except Refused as error:
-        raise Refused("branch protection cannot be proved (%s)" % error)
+        raise Refused("release branch protection cannot be proved (%s)" % error)
 
-    def enabled(key):
-        value = (protection.get(key) or {}).get("enabled") if isinstance(protection.get(key), dict) else None
-        need(isinstance(value, bool), "branch protection cannot be proved (%s unreadable)" % key)
-        return value
 
-    need(enabled("allow_force_pushes") is False, "release branch allows force pushes")
-    need(enabled("allow_deletions") is False, "release branch allows deletion")
-    need(enabled("enforce_admins") is True, "release branch protection is not enforced for administrators")
-    status = protection.get("required_status_checks")
-    need(isinstance(status, dict), "release branch requires no status checks")
-    names = set(name for name in (status.get("contexts") or []) if isinstance(name, str))
-    names.update(item.get("context") for item in (status.get("checks") or [])
-                 if isinstance(item, dict) and isinstance(item.get("context"), str))
-    need(set(QUALITY_REQUIRED_JOBS) <= names, "release branch does not require every mandatory quality check")
-    return {"protected": True, "allow_force_pushes": False, "allow_deletions": False, "enforce_admins": True,
-            "required_checks": sorted(names)}
+def _sorted_status_parameters(parameters):
+    """Required-check parameters with the check list in context order (GitHub keeps insertion order)."""
+    need(isinstance(parameters, dict), "release ruleset required_status_checks parameters missing")
+    checks = parameters.get("required_status_checks")
+    need(isinstance(checks, list) and all(isinstance(item, dict) for item in checks),
+         "release ruleset required status checks unreadable")
+    copy_ = dict(parameters)
+    copy_["required_status_checks"] = sorted(checks, key=lambda item: str(item.get("context")))
+    return copy_
+
+
+def check_release_ruleset(api, repo, repo_id, sha, ruleset_id, quality_run_id, quality_attempt):
+    """Owner's Mac, read-only: release/ovh-production is governed by EXACTLY the approved repository ruleset, the
+    effective rules GitHub enforces on that ref are exactly its three rules (an overlapping ruleset adds rules and
+    refuses), its head is ``sha``, and the three required checks are the latest GitHub Actions check runs of the exact
+    verified quality run attempt. Unrelated rulesets that do not touch the ref are tolerated. No classic protection,
+    `/protection` call or `.protected` fallback."""
+    ruleset_id = as_int(ruleset_id, "release ruleset id")
+    need(ruleset_id == APPROVED_RULESET_ID, "ruleset %d is not the approved release ruleset" % ruleset_id)
+    # 1. Exactly one listed ruleset (own or inherited) is the reviewed one, by id AND by name; it is repository-owned.
+    listing = _protection_get(api, repo_path(repo, "/rulesets"), {"includes_parents": "true", "per_page": "100"})
+    need(isinstance(listing, list) and len(listing) < 100 and all(isinstance(item, dict) for item in listing),
+         "release branch protection cannot be proved (ruleset listing unreadable or truncated)")
+    by_id = [item for item in listing if item.get("id") == ruleset_id]
+    by_name = [item for item in listing if item.get("name") == RULESET_NAME]
+    need(len(by_id) == 1 and len(by_name) == 1 and by_id[0] is by_name[0],
+         "release branch protection cannot be proved (exactly one reviewed release ruleset is required)")
+    summary = by_id[0]
+    need(summary.get("target") == "branch" and summary.get("source_type") == "Repository"
+         and summary.get("source") == repo, "the repository ruleset is not the approved release ruleset")
+    need(summary.get("enforcement") == "active", "the release ruleset is not active")
+    # 2. Its exact definition (repository-level endpoint, so current_user_can_bypass is reported).
+    detail = _protection_get(api, repo_path(repo, "/rulesets/%d" % ruleset_id), {"includes_parents": "true"})
+    need(isinstance(detail, dict) and detail.get("id") == ruleset_id and detail.get("name") == RULESET_NAME
+         and detail.get("target") == "branch" and detail.get("source_type") == "Repository"
+         and detail.get("source") == repo, "release ruleset lookup mismatch")
+    need(detail.get("enforcement") == "active", "the release ruleset is not active")
+    need("bypass_actors" in detail and same_json(detail.get("bypass_actors"), []),
+         "the release ruleset has bypass actors (or they cannot be read)")
+    need(detail.get("current_user_can_bypass") == "never", "the release ruleset can be bypassed")
+    need(same_json(detail.get("conditions"), {"ref_name": {"include": [RULESET_REF], "exclude": []}}),
+         "the release ruleset scope is not exactly %s" % RULESET_REF)
+    rules = detail.get("rules")
+    need(isinstance(rules, list) and all(isinstance(rule, dict) for rule in rules),
+         "release ruleset rules unreadable")
+    need(sorted(str(rule.get("type")) for rule in rules) == list(RULESET_RULE_TYPES),
+         "the release ruleset rules are not exactly %s" % ", ".join(RULESET_RULE_TYPES))
+    for rule in rules:
+        if rule["type"] == "required_status_checks":
+            need(set(rule) == {"type", "parameters"}
+                 and same_json(_sorted_status_parameters(rule["parameters"]), RULESET_STATUS_PARAMETERS),
+                 "the release ruleset required checks are not exactly %s (GitHub Actions app %d, strict false, "
+                 "enforced on create)" % (", ".join(sorted(QUALITY_REQUIRED_JOBS)), GITHUB_ACTIONS_APP_ID))
+        else:
+            need(set(rule) == {"type"}, "release ruleset rule %s carries unexpected parameters" % rule["type"])
+    # 3. The rules GitHub actually enforces on the branch: exactly these three, all from this ruleset.
+    effective = _protection_get(api, repo_path(repo, "/rules/branches/%s"
+                                               % urllib.parse.quote(RELEASE_BRANCH, safe="")), {"per_page": "100"})
+    need(isinstance(effective, list) and all(isinstance(rule, dict) for rule in effective),
+         "effective release branch rules unreadable")
+    need(sorted(str(rule.get("type")) for rule in effective) == list(RULESET_RULE_TYPES),
+         "the effective rules of %s are not exactly %s" % (RELEASE_BRANCH, ", ".join(RULESET_RULE_TYPES)))
+    origin = {"ruleset_source_type": "Repository", "ruleset_source": repo, "ruleset_id": ruleset_id}
+    for rule in effective:
+        need(all(rule.get(key) == value for key, value in origin.items()),
+             "effective rule %s does not come from the approved ruleset" % rule["type"])
+        if rule["type"] == "required_status_checks":
+            need(set(rule) == set(origin) | {"type", "parameters"}
+                 and same_json(_sorted_status_parameters(rule["parameters"]), RULESET_STATUS_PARAMETERS),
+                 "the effective required checks of %s are not the approved ones" % RELEASE_BRANCH)
+        else:
+            need(set(rule) == set(origin) | {"type"}, "effective rule %s carries unexpected parameters" % rule["type"])
+    # 4. Exact branch head from the ordinary branch endpoint (its `protected` flag is deliberately NOT used).
+    ancestry = check_ancestry(api, repo, sha, RELEASE_BRANCH)
+    need(ancestry["head_sha"] == sha, "the release branch head is not the release commit")
+    # 5. The required checks that satisfy the ruleset are the check runs of the exact verified quality run.
+    check_run_ids = check_required_check_runs(api, repo, repo_id, sha, quality_run_id, quality_attempt)
+    evidence = protection_evidence(repo, sha, ruleset_id, check_run_ids)
+    check_protection_evidence(evidence, repo, sha)
+    return evidence
+
+
+def check_required_check_runs(api, repo, repo_id, sha, run_id, run_attempt):
+    """Each mandatory quality job's check run (from the job listing of the exact run attempt) is GitHub's LATEST
+    GitHub Actions (app 15368) check run of that name on ``sha`` (documented ``filter=latest``, exactly one), completed
+    and successful, in that run's check suite. A historical failed attempt superseded by this successful attempt does
+    not block; an ambiguous, pending, unsuccessful or foreign latest result refuses."""
+    run = api.get(repo_path(repo, "/actions/runs/%d" % run_id))
+    need(run.get("id") == run_id and run.get("head_sha") == sha and run.get("run_attempt") == run_attempt,
+         "quality run changed since verification")
+    check_same_repository(run, repo, repo_id)
+    suite_id = as_int(run.get("check_suite_id"), "quality run check suite id")
+    jobs = api.get(repo_path(repo, "/actions/runs/%d/attempts/%d/jobs" % (run_id, run_attempt)), {"per_page": "100"})
+    listed = jobs.get("jobs") if isinstance(jobs, dict) else None
+    need(isinstance(listed, list), "unexpected job listing")
+    url_re = re.compile(r"^%s/repos/%s/check-runs/([1-9][0-9]{0,19})\Z" % (re.escape(API_URL), re.escape(repo)))
+    wanted = {}
+    for job in listed:
+        if isinstance(job, dict) and job.get("name") in QUALITY_REQUIRED_JOBS:
+            need(job["name"] not in wanted, "duplicate quality job %s" % job["name"])
+            need(job.get("run_attempt") in (None, run_attempt), "quality job %s is from another attempt" % job["name"])
+            match = url_re.match(str(job.get("check_run_url")))
+            need(match is not None, "quality job %s has no check run of this repository" % job["name"])
+            wanted[job["name"]] = int(match.group(1))
+    need(sorted(wanted) == sorted(QUALITY_REQUIRED_JOBS), "a mandatory quality job has no check run")
+    for context, check_run_id in sorted(wanted.items()):
+        listing = api.get(repo_path(repo, "/commits/%s/check-runs" % sha),
+                          {"check_name": context, "app_id": str(GITHUB_ACTIONS_APP_ID), "filter": "latest",
+                           "per_page": "100"})
+        runs = listing.get("check_runs") if isinstance(listing, dict) else None
+        need(isinstance(runs, list) and all(isinstance(item, dict) for item in runs)
+             and listing.get("total_count") == len(runs), "unexpected check run listing")
+        same_name = [item for item in runs if item.get("name") == context
+                     and (item.get("app") or {}).get("id") == GITHUB_ACTIONS_APP_ID]
+        need(len(same_name) == 1, "the latest required check %s on the commit is missing or ambiguous" % context)
+        item = same_name[0]
+        need(item.get("id") == check_run_id,
+             "the latest required check %s is not the check run of the verified quality attempt" % context)
+        need(item.get("head_sha") == sha and (item.get("check_suite") or {}).get("id") == suite_id,
+             "required check %s belongs to another commit or run" % context)
+        need(item.get("status") == "completed" and item.get("conclusion") == "success",
+             "required check %s is not successful on the commit" % context)
+    return wanted
+
+
+def official_zip_members(zip_path, artifact_digest, sha):
+    """Owner's Mac: hash the official artifact ZIP once (it must be the digest GitHub records) and stream every member
+    through SHA-256 from the SAME open file. Exactly the candidate bundle files, flat names, regular, unencrypted,
+    stored / deflated, size-bounded; nothing is extracted. Returns {name: (sha256 hex, size)}."""
+    valid(DIGEST_RE, artifact_digest, "artifact digest")
+    need(not os.path.islink(zip_path) and os.path.isfile(zip_path), "candidate zip missing")
+    expected = bundle_files(sha)
+    members = {}
+    with open(zip_path, "rb") as handle:
+        whole = hashlib.sha256()
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            whole.update(chunk)
+        need("sha256:" + whole.hexdigest() == artifact_digest,
+             "downloaded candidate zip does not match the typed artifact digest")
+        handle.seek(0)
+        try:
+            with zipfile.ZipFile(handle) as archive:
+                infos = archive.infolist()
+                names = [info.filename for info in infos]
+                need(len(names) == len(set(names)) and set(names) == expected,
+                     "official artifact zip does not hold exactly the candidate bundle files")
+                total = 0
+                for info in infos:
+                    name = info.filename
+                    need(not info.is_dir() and "/" not in name and "\\" not in name, "unsafe artifact zip member")
+                    need((info.external_attr >> 16) & 0o170000 in (0, 0o100000),
+                         "artifact zip member is not a regular file")
+                    need(info.flag_bits & 0x1 == 0, "encrypted artifact zip member")
+                    need(info.compress_type in (zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED),
+                         "unsupported artifact zip compression")
+                    need(0 <= info.file_size <= ZIP_MEMBER_LIMIT, "artifact zip member too large")
+                    total += info.file_size
+                    need(total <= ZIP_TOTAL_LIMIT, "artifact zip too large")
+                    digest, size = hashlib.sha256(), 0
+                    with archive.open(info) as source:
+                        for chunk in iter(lambda: source.read(1024 * 1024), b""):
+                            size += len(chunk)
+                            need(size <= info.file_size, "artifact zip member larger than declared")
+                            digest.update(chunk)
+                    need(size == info.file_size, "artifact zip member shorter than declared")
+                    members[name] = (digest.hexdigest(), size)
+        except (zipfile.BadZipFile, zipfile.LargeZipFile, EOFError, OSError, NotImplementedError, RuntimeError,
+                ValueError):
+            raise Refused("official artifact zip unreadable or corrupt")
+    return members
+
+
+def check_bundle_is_official_zip(bundle_dir, members, bundle, sha):
+    """Every candidate file the owner is about to approve is byte-identical to the official artifact ZIP member, and
+    the values the record signs (manifest hash, archive hashes) are the ZIP's own."""
+    for name in sorted(bundle_files(sha)):
+        path = os.path.join(bundle_dir, name)
+        _regular_file(path, name, ZIP_MEMBER_LIMIT)
+        want_hex, want_size = members[name]
+        need(os.path.getsize(path) == want_size and sha256_file(path) == want_hex,
+             "bundle file %s is not byte-identical to the official artifact zip" % name)
+    need(members[manifest_name(sha)][0] == bundle["manifest_sha256"],
+         "bundle manifest is not the official artifact's manifest")
+    for name, facts in bundle["images"].items():
+        need(members[archive_name(name, sha)][0] == facts["archive_sha256"],
+             "bundle %s archive is not the official artifact's archive" % name)
 
 
 def unpack_candidate(candidate_zip, artifact_digest, out_dir):
@@ -1292,19 +1543,22 @@ def write_offline_approval(api, args, now=None):
     statement = args.statement
     need(isinstance(statement, str) and 0 < len(statement) <= 500 and statement.isprintable()
          and sha[:12] in statement, "statement must name the first 12 hex of the commit")
-    # The zip the owner downloaded is the immutable input: its digest must be the one GitHub records for the artifact.
-    need("sha256:" + sha256_file(args.candidate_zip) == artifact_digest,
-         "downloaded candidate zip does not match the typed artifact digest")
+    ruleset_id = parse_id(args.ruleset_id, "release ruleset id")
+    # The zip the owner downloaded is the immutable input: its digest must be the one GitHub records for the artifact,
+    # and EVERY bundle file being approved must be byte-identical to its member (no separately supplied tree with a
+    # self-consistent alternate manifest / SBOM / provenance / SHA256SUMS is ever signed).
+    members = official_zip_members(args.candidate_zip, artifact_digest, sha)
+    check_bundle_is_official_zip(args.bundle_dir, members, bundle, sha)
     repository = api.get(repo_path(args.repo, ""))
     repo_id = repository.get("id")
     need(repository.get("full_name") == args.repo and isinstance(repo_id, int)
          and repo_id == manifest.get("repository_id"), "repository identity mismatch")
-    protection = check_release_branch_protection(api, args.repo, sha)
     candidate = check_candidate_run(api, args.repo, repo_id, sha, candidate_run_id)
     need(candidate["run_attempt"] == candidate_attempt, "candidate run attempt changed (re-run since build)")
     quality = check_quality_run(api, args.repo, repo_id, sha, quality_run_id, RELEASE_BRANCH, QUALITY_WORKFLOW_PATH,
                                 "quality", QUALITY_BRANCH_PATTERN, expect_attempt=quality_attempt)
     need(quality["head_branch"] == tested.get("head_branch"), "quality run branch differs from the manifest")
+    protection = check_release_ruleset(api, args.repo, repo_id, sha, ruleset_id, quality_run_id, quality_attempt)
     artifact = check_artifact(api, args.repo, artifact_id, candidate_run_id, sha)
     need(artifact["artifact_digest"] == artifact_digest, "GitHub records another digest for this artifact")
     now = int(time.time()) if now is None else int(now)
@@ -1511,7 +1765,8 @@ def build_parser():
     for name in ("--sha", "--repo", "--candidate-zip", "--artifact-id", "--artifact-digest", "--candidate-run-id",
                  "--candidate-run-attempt", "--quality-run-id", "--quality-run-attempt", "--target-hostname",
                  "--web-operations", "--valid-hours", "--signer-fingerprint", "--statement",
-                 "--web-archive-sha256", "--web-image-id", "--migrator-archive-sha256", "--migrator-image-id"):
+                 "--web-archive-sha256", "--web-image-id", "--migrator-archive-sha256", "--migrator-image-id",
+                 "--ruleset-id"):
         p.add_argument(name, required=True)
     p.add_argument("--out")
     return parser

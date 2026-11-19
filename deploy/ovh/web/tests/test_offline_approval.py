@@ -49,14 +49,50 @@ class FakeApi(object):
         return copy.deepcopy(self.routes[path])
 
 
+CHECK_IDS = {"quality": 7001, "production-purpose-lab": 7002, "release-ops-tests": 7003}
+SUITE = 5550
+
+
 def quality_jobs(attempt=1):
     listed = []
     for job, names in T.QUALITY_REQUIRED_STEPS:
         steps = [{"name": "Check out", "status": "completed", "conclusion": "success"}]
         steps += [{"name": n, "status": "completed", "conclusion": "success"} for n in names]
+        check_id = CHECK_IDS[job] + 100 * (attempt - 1)
         listed.append({"name": job, "status": "completed", "conclusion": "success", "run_attempt": attempt,
+                       "id": check_id, "check_run_url": "https://api.github.com/repos/%s/check-runs/%d" % (R, check_id),
                        "steps": steps})
     return {"total_count": len(listed), "jobs": listed}
+
+
+def release_ruleset_routes(table, sha=SHA, ruleset_id=None):
+    """Official GET shapes (fictional values) of the applied exact-ref ruleset (G_RULESET_APPLIED.md), a ruleset-only
+    release branch (`protected: false`, deliberately never relied on) and the latest check runs of quality run 111."""
+    ruleset_id = T.APPROVED_RULESET_ID if ruleset_id is None else ruleset_id
+    p = "/repos/%s" % R
+    params = {"strict_required_status_checks_policy": False, "do_not_enforce_on_create": False,
+              "required_status_checks": [{"context": c, "integration_id": T.GITHUB_ACTIONS_APP_ID}
+                                         for c in ("quality", "production-purpose-lab", "release-ops-tests")]}
+    common = {"id": ruleset_id, "name": T.RULESET_NAME, "target": "branch", "source_type": "Repository",
+              "source": R, "enforcement": "active"}
+    table[p + "/rulesets"] = [dict(common)]
+    table[p + "/rulesets/%d" % ruleset_id] = dict(
+        common, bypass_actors=[], current_user_can_bypass="never",
+        conditions={"ref_name": {"include": [T.RULESET_REF], "exclude": []}},
+        rules=[{"type": "deletion"}, {"type": "non_fast_forward"},
+               {"type": "required_status_checks", "parameters": copy.deepcopy(params)}])
+    origin = {"ruleset_source_type": "Repository", "ruleset_source": R, "ruleset_id": ruleset_id}
+    table[p + "/rules/branches/release%2Fovh-production"] = [
+        dict(origin, type="deletion"), dict(origin, type="non_fast_forward"),
+        dict(origin, type="required_status_checks", parameters=copy.deepcopy(params))]
+    table[p + "/branches/release/ovh-production"] = {"name": "release/ovh-production", "commit": {"sha": sha},
+                                                     "protected": False}
+    table[p + "/actions/runs/111"]["check_suite_id"] = SUITE
+    actions = {"id": T.GITHUB_ACTIONS_APP_ID, "slug": "github-actions"}
+    runs = [{"id": CHECK_IDS[n], "name": n, "head_sha": sha, "status": "completed", "conclusion": "success",
+             "app": actions, "check_suite": {"id": SUITE}} for n in sorted(CHECK_IDS)]
+    table[p + "/commits/%s/check-runs" % sha] = {"total_count": len(runs), "check_runs": runs}
+    return table
 
 
 def candidate_jobs(attempt=1):
@@ -66,17 +102,9 @@ def candidate_jobs(attempt=1):
 
 def routes(artifact_digest):
     repo = {"full_name": R, "id": RID}
-    branch = "/repos/%s/branches/release/ovh-production" % R
-    return {
+    table = {
         "/repos/%s" % R: {"full_name": R, "id": RID, "private": True, "owner": {"email": "person@example.test"}},
         "/repos/%s/compare/%s...release/ovh-production" % (R, SHA): {"status": "identical", "behind_by": 0},
-        branch: {"name": "release/ovh-production", "commit": {"sha": SHA}, "protected": True},
-        branch + "/protection": {
-            "allow_force_pushes": {"enabled": False}, "allow_deletions": {"enabled": False},
-            "enforce_admins": {"enabled": True},
-            "required_status_checks": {"strict": False, "contexts": ["quality"],
-                                       "checks": [{"context": "production-purpose-lab", "app_id": 15368},
-                                                  {"context": "release-ops-tests", "app_id": 15368}]}},
         "/repos/%s/actions/runs/111" % R: {
             "id": 111, "repository": repo, "head_repository": repo, "path": ".github/workflows/quality.yml",
             "workflow_id": 9, "event": "push", "head_sha": SHA, "status": "completed", "conclusion": "success",
@@ -94,6 +122,7 @@ def routes(artifact_digest):
             "id": 333, "name": "teka-release-candidate-" + SHA, "expired": False,
             "workflow_run": {"id": 222, "head_sha": SHA}, "digest": artifact_digest, "size_in_bytes": 1000},
     }
+    return release_ruleset_routes(table)
 
 
 def read_bytes(path):
@@ -177,7 +206,8 @@ class OfflineBase(unittest.TestCase):
             signer_fingerprint=self.fingerprint, statement="J'approuve la mise en production de %s" % SHA[:12],
             web_archive_sha256=self.facts["web"]["archive_sha256"], web_image_id=self.facts["web"]["config_digest"],
             migrator_archive_sha256=self.facts["migrator"]["archive_sha256"],
-            migrator_image_id=self.facts["migrator"]["config_digest"], out=None)
+            migrator_image_id=self.facts["migrator"]["config_digest"], ruleset_id=str(T.APPROVED_RULESET_ID),
+            out=None)
         values.update(over)
         return types.SimpleNamespace(**values)
 
@@ -246,8 +276,15 @@ class PositiveTest(OfflineBase):
         self.assertIs(record["github_environment_approval"], False)
         self.assertEqual(record["approval_kind"], "owner_offline_signed")
         self.assertEqual(record["release_scope"], "first-ovh-production")
-        self.assertEqual(record["release_branch_protection"]["required_checks"],
+        protection = record["release_branch_protection"]
+        self.assertEqual(protection["kind"], "repository_ruleset")
+        self.assertEqual(protection["ruleset_id"], 27648102)
+        self.assertEqual(protection["evidence_issuer"], {"api_url": "https://api.github.com", "check_app_id": 15368})
+        self.assertEqual([c["context"] for c in protection["required_status_checks"]],
                          sorted(["quality", "production-purpose-lab", "release-ops-tests"]))
+        self.assertEqual(protection["branch_head"], SHA)
+        for classic in ("protected", "allow_force_pushes", "allow_deletions", "enforce_admins", "required_checks"):
+            self.assertNotIn(classic, protection)
         self.assertEqual(record["candidate"]["artifact_digest"], self.digest)
         self.assertEqual((record["candidate"]["run_attempt"], record["quality"]["run_attempt"]), (1, 1))
         text = read_text(self.record_path())
@@ -447,11 +484,17 @@ class RecordTest(OfflineBase):
             "repository": lambda r: r.update(repository="other/repo"),
             "repository id": lambda r: r.update(repository_id=1),
             "release branch": lambda r: r.update(release_branch="main"),
-            "branch unprotected": lambda r: r["release_branch_protection"].update(protected=False),
-            "force pushes": lambda r: r["release_branch_protection"].update(allow_force_pushes=True),
-            "deletions": lambda r: r["release_branch_protection"].update(allow_deletions=True),
-            "admins not enforced": lambda r: r["release_branch_protection"].update(enforce_admins=False),
-            "check missing": lambda r: r["release_branch_protection"].update(required_checks=["quality"]),
+            "classic protection shape": lambda r: r.update(release_branch_protection={
+                "protected": True, "allow_force_pushes": False, "allow_deletions": False, "enforce_admins": True,
+                "required_checks": sorted(CHECK_IDS)}),
+            "ruleset evaluate only": lambda r: r["release_branch_protection"].update(enforcement="evaluate"),
+            "ruleset bypass": lambda r: r["release_branch_protection"].update(current_user_can_bypass="always"),
+            "ruleset rule missing": lambda r: r["release_branch_protection"].update(rules=["deletion"]),
+            "ruleset other id": lambda r: r["release_branch_protection"].update(ruleset_id=27648103),
+            "issuer other host": lambda r: r["release_branch_protection"]["evidence_issuer"].update(
+                api_url="https://github.example.test/api/v3"),
+            "issuer other app": lambda r: r["release_branch_protection"]["evidence_issuer"].update(check_app_id=1),
+            "check missing": lambda r: r["release_branch_protection"]["required_check_runs"].pop(),
             "release scope": lambda r: r.update(release_scope="any-release"),
             "target name": lambda r: r["target"].update(name="other"),
             "target host": lambda r: r["target"].update(hostname="vps-other"),
@@ -548,23 +591,39 @@ class OwnerLiveEvidenceTest(OfflineBase):
         return T.write_offline_approval(self.api(edit), self.args(**over), now=self.now)
 
     def test_branch_protection_must_be_proved(self):
-        branch = "/repos/%s/branches/release/ovh-production" % R
-        prot = branch + "/protection"
+        # The release ref is protected ONLY by the exact-ref repository ruleset (no classic fallback): the
+        # ruleset-only branch reports `protected: false`, the classic endpoint is never called.
+        p = "/repos/%s" % R
+        branch = p + "/branches/release/ovh-production"
+        detail = p + "/rulesets/%d" % T.APPROVED_RULESET_ID
+        effective = p + "/rules/branches/release%2Fovh-production"
+        api = self.api()
+        T.write_offline_approval(api, self.args(), now=self.now)  # control (live() removes the record again)
+        self.assertFalse(any(call.endswith("/protection") for call in api.calls), api.calls)
+
+        def classic_only(t):
+            t.pop(p + "/rulesets")
+            t[branch]["protected"] = True
+            t[branch + "/protection"] = {"allow_force_pushes": {"enabled": False},
+                                         "allow_deletions": {"enabled": False}, "enforce_admins": {"enabled": True}}
+
         cases = {
-            "unprotected": (lambda t: t[branch].update(protected=False), "not protected"),
-            "protection 403 / 404": (lambda t: t.pop(prot), "cannot be proved"),
-            "protection field missing": (lambda t: t[prot].pop("allow_deletions"), "cannot be proved"),
-            "force pushes": (lambda t: t[prot].update(allow_force_pushes={"enabled": True}), "force pushes"),
-            "deletion": (lambda t: t[prot].update(allow_deletions={"enabled": True}), "deletion"),
-            "admins bypass": (lambda t: t[prot].update(enforce_admins={"enabled": False}), "administrators"),
-            "no status checks": (lambda t: t[prot].pop("required_status_checks"), "no status checks"),
-            "a mandatory check missing": (lambda t: t[prot]["required_status_checks"].update(checks=[]),
-                                          "every mandatory"),
+            "classic protection only (no fallback)": (classic_only, "cannot be proved"),
+            "ruleset list 403 / 404": (lambda t: t.pop(p + "/rulesets"), "cannot be proved"),
+            "ruleset detail 404": (lambda t: t.pop(detail), "cannot be proved"),
+            "effective rules 404": (lambda t: t.pop(effective), "cannot be proved"),
+            "ruleset evaluate only": (lambda t: t[detail].update(enforcement="evaluate"), "not active"),
+            "ruleset bypass actor": (lambda t: t[detail].update(bypass_actors=[{"actor_id": 5}]), "bypass"),
+            "no deletion rule": (lambda t: t[detail].update(rules=t[detail]["rules"][1:]), "not exactly"),
+            "overlapping ruleset adds a rule": (lambda t: t[effective].append(
+                {"type": "update", "ruleset_source_type": "Repository", "ruleset_source": R, "ruleset_id": 1}),
+                "effective rules"),
             "branch head moved": (lambda t: t[branch]["commit"].update(sha="2" * 40), "head"),
         }
         for label, (edit, message) in cases.items():
             with self.subTest(label):
                 self.assertIn(message, self.refused(self.live, edit))
+        self.assertIn("not the approved", self.refused(self.live, ruleset_id="27648103"))
 
     def test_runs_attempts_artifact_and_downloaded_zip(self):
         def rerun_candidate(t):
@@ -624,7 +683,8 @@ class OwnerLiveEvidenceTest(OfflineBase):
              "--web-archive-sha256", self.facts["web"]["archive_sha256"],
              "--web-image-id", self.facts["web"]["config_digest"],
              "--migrator-archive-sha256", self.facts["migrator"]["archive_sha256"],
-             "--migrator-image-id", self.facts["migrator"]["config_digest"]], api=self.api())
+             "--migrator-image-id", self.facts["migrator"]["config_digest"],
+             "--ruleset-id", str(T.APPROVED_RULESET_ID)], api=self.api())
         self.assertEqual(code, 0, err)
         written = json.loads(out)
         sign(self.owner, written["offline_approval"])

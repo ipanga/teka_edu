@@ -10,11 +10,25 @@
 #         ctr/{image,status,health,owner,release}   the single container tootiye-prod-web
 #         load-ids        optional "tag id" overrides applied by `load` (simulate a wrong archive)
 #         services        optional override of `compose config --services`
+#         pause.on        optional ONE-SHOT pause (concurrency tests): the first call whose arguments start with the
+#                         file's content takes the token (atomic rename), touches $F/paused and waits (bounded, 30 s)
+#                         for $F/resume. Lets a test run a second operation while the first is between two steps.
 set -u
 F=/tmp/fake-docker
 mkdir -p "$F"
 printf '%s\n' "$*" >> "$F/calls.log"
 env | sort | grep -E '^(DOCKER_|COMPOSE_|TEKA_PROD_IMAGE|TEKA_SECRETS_DIR|TEKA_HEALTH)' >> "$F/env.log" || true
+
+if [ -f "$F/pause.on" ]; then
+  pat=$(cat "$F/pause.on" 2>/dev/null || true)
+  case "$*" in
+    "$pat"*)
+      if [ -n "$pat" ] && mv "$F/pause.on" "$F/pause.taken" 2>/dev/null; then
+        touch "$F/paused"; n=0
+        while [ ! -e "$F/resume" ] && [ "$n" -lt 600 ]; do /bin/sleep 0.05; n=$((n + 1)); done
+      fi ;;
+  esac
+fi
 
 forbid() { printf '%s\n' "$*" >> "$F/forbidden"; echo "fake-docker: forbidden: $*" >&2; exit 97; }
 key() { printf '%s' "$1" | tr '/:' '__'; }
@@ -107,6 +121,7 @@ case "${1:-}" in
           echo exited > "$F/ctr/status"; echo none > "$F/ctr/health"; echo "compose: start failed" >&2; exit 1
         fi
         mkdir -p "$F/ctr"
+        echo "$(cat "$F/ctr/image" 2>/dev/null || echo none) -> $id" >> "$F/ups.log"   # what this `up` replaced
         echo "$id" > "$F/ctr/image"; echo running > "$F/ctr/status"
         behave "$hex" HEALTH healthy > "$F/ctr/health"
         rel=$(behave "$hex" RELEASE "")

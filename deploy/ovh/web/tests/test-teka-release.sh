@@ -7,7 +7,7 @@
 #
 # (any Debian-based image with bash + coreutils + findutils works; no Python is needed: the verifier is replaced by
 # tests/fake-python3.sh, whose output contract is checked against the real verifier by test_teka_release.py).
-# It installs fakes at /usr/local/bin/{docker,python3,sleep} and writes /srv/tootiye/production INSIDE the container.
+# It installs fakes at /usr/local/bin/{docker,python3,sleep,sync} and writes /srv/tootiye/production INSIDE the container.
 set -euo pipefail
 
 [ -f /.dockerenv ] || { echo "refusing: not inside a disposable container" >&2; exit 2; }
@@ -23,6 +23,7 @@ done
 install -m 0755 "$SRC/deploy/ovh/web/tests/fake-docker.sh" /usr/local/bin/docker
 install -m 0755 "$SRC/deploy/ovh/web/tests/fake-python3.sh" /usr/local/bin/python3
 install -m 0755 "$SRC/deploy/ovh/web/tests/fake-sleep.sh" /usr/local/bin/sleep
+install -m 0755 "$SRC/deploy/ovh/web/tests/fake-sync.sh" /usr/local/bin/sync
 
 R=/srv/tootiye/production
 F=/tmp/fake-docker
@@ -51,6 +52,7 @@ reset() {
   install -d -m 0700 "$R/kit"
   printf 'name: tootiye-prod\n' > "$R/kit/compose.production.yaml"
   printf 'TOOTIYE_WEB_IMAGE=tootiye-web:81b759ff\n' > "$R/production.env"; chmod 0600 "$R/production.env"
+  # GitHub-environment mode is the EXPLICIT default of these legacy scenarios; offline scenarios switch it (offline_setup)
   cat > "$R/teka-release-target.conf" <<EOF
 TARGET_NAME=teka-edu-production
 TARGET_HOSTNAME=vps-test
@@ -59,6 +61,7 @@ LEGACY_COMPOSE=$R/kit/compose.production.yaml
 LEGACY_ENV=$R/production.env
 RELEASE_REPOSITORY=example-owner/teka_edu
 HEALTH_TIMEOUT_SECONDS=30
+RELEASE_APPROVAL_MODE=github_environment
 EOF
   chmod 0600 "$R/teka-release-target.conf"
   # legacy application running and healthy
@@ -66,6 +69,10 @@ EOF
   echo "$LEGACY_ID" > "$F/tag/tootiye-web_81b759ff"
   echo "$LEGACY_ID" > "$F/ctr/image"; echo running > "$F/ctr/status"; echo healthy > "$F/ctr/health"
   echo "tootiye-prod web" > "$F/ctr/owner"; echo legacy > "$F/ctr/release"
+}
+set_mode() { # value | "" (remove): the root-owned approval authority
+  sed -i '/^RELEASE_APPROVAL_MODE=/d' "$R/teka-release-target.conf"
+  [ -z "$1" ] || echo "RELEASE_APPROVAL_MODE=$1" >> "$R/teka-release-target.conf"
 }
 
 bundle() { # sha web_id web_man mig_id mig_man [loaded-web-id]
@@ -113,6 +120,26 @@ load_ok() { # sha web mig ... -> loads through the tool
   rel load "$IN/$1" "$1" "--approval-record-sha256=$APPROVAL"
 }
 
+# Concurrency helpers: start the tool in the background and hold it (fake-docker pause.on) at the first Docker call
+# whose arguments start with PATTERN; the test then runs a second operation and finally releases the first.
+bg_paused() { # pattern tool-args...
+  rm -f "$F/paused" "$F/resume" "$F/pause.taken" /tmp/bg.rc /tmp/bg.out; printf '%s' "$1" > "$F/pause.on"; shift
+  ( rc=0; "$T" --root "$R" "$@" > /tmp/bg.out 2>&1 || rc=$?; echo "$rc" > /tmp/bg.rc ) &
+  BG=$!
+  local n=0
+  while [ ! -e "$F/paused" ] && [ ! -e /tmp/bg.rc ] && [ "$n" -lt 400 ]; do /bin/sleep 0.05; n=$((n + 1)); done
+  [ -e "$F/paused" ]
+}
+bg_resume() {
+  touch "$F/resume"; wait "$BG" || true
+  BG_RC=$(cat /tmp/bg.rc 2>/dev/null || echo none); BG_OUT=$(cat /tmp/bg.out 2>/dev/null || true)
+  rm -f "$F/pause.on" "$F/resume" "$F/paused"
+}
+deploys_started() { grep -c 'deploy start' "$R/releases/audit.log" 2>/dev/null || true; }
+# the rollback target must be exactly the image the last successful `up` replaced (fake-docker ups.log)
+target_is_replaced() { local last; last=$(tail -n 1 "$F/ups.log"); [ "${last%% -> *}" = "$(kv "$R/releases/previous" IMAGE)" ]; }
+current_is_running() { [ "$(kv "$R/releases/current" IMAGE)" = "$(cat "$F/ctr/image")" ]; }
+
 # ---------------------------------------------------------------------------------------------- refusals before work
 scenario "usage and target identity"
 reset
@@ -137,6 +164,7 @@ scenario "status is read-only"
 reset
 rel status
 ok "status ok" [ "$RC" = 0 ]; ok "status shows legacy" has "recorded current: legacy"
+ok "status shows the configured approval mode" has "approval mode: github_environment"
 ok "status created no state directory" [ ! -e "$R/releases" ]
 ok "status used inspect verbs only" bash -c "! grep -vE '^(container inspect|image inspect)' $F/calls.log"
 end_scenario status
@@ -176,6 +204,7 @@ ok "verifier ran isolated with approval required" grep -q -- "-I $R/kit-teka/tek
 ok "evidence records web image" [ "$(kv "$R/releases/approved/$SHA_A.env" WEB_IMAGE_ID)" = "$WEB_A" ]
 ok "evidence records migrator image" [ "$(kv "$R/releases/approved/$SHA_A.env" MIGRATOR_IMAGE_ID)" = "$MIG_A" ]
 ok "evidence records approval hash" [ "$(kv "$R/releases/approved/$SHA_A.env" APPROVAL_RECORD_SHA256)" = "$APPROVAL" ]
+ok "evidence is explicitly marked github_environment" [ "$(kv "$R/releases/approved/$SHA_A.env" APPROVAL_KIND)" = github_environment ]
 ok "bundle copy is root-only" [ "$(stat -c %a "$R/releases/bundles")" = 700 ]
 ok "load never started a container" no_up
 end_scenario load-ok
@@ -227,8 +256,11 @@ rel deploy "$WEB_A" "$SHA_A" "--confirm=${WEB_A:7:12}"; ok "compose with extra s
 rm -f "$F/services"; mv "$R/production.env" "$R/production.env.away"
 rel deploy "$WEB_A" "$SHA_A" "--confirm=${WEB_A:7:12}"; ok "missing legacy rollback path refused" [ "$RC" = 1 ]
 mv "$R/production.env.away" "$R/production.env"
-mkdir "$R/releases/.lock"
+ok "refusals released the lock" [ ! -e "$R/releases/.lock" ]
+ok "no compose up during refusals so far" no_up
+: > "$F/calls.log"; mkdir "$R/releases/.lock"
 rel deploy "$WEB_A" "$SHA_A" "--confirm=${WEB_A:7:12}"; ok "held lock refused" [ "$RC" = 1 ]
+ok "held lock refused before any pre-state read" bash -c "! grep -q '^container inspect' $F/calls.log"
 rmdir "$R/releases/.lock"
 ok "no compose up during refusals" no_up; ok "still the legacy container" ctr_is "$LEGACY_ID"
 rel deploy "$WEB_A" "$SHA_A" "--confirm=${WEB_A:7:12}" --dry-run
@@ -236,17 +268,19 @@ ok "deploy dry-run passes" [ "$RC" = 0 ]; ok "dry-run names the rollback target"
 ok "dry-run: no compose up" no_up; ok "dry-run: no previous record" [ ! -e "$R/releases/previous" ]
 end_scenario deploy-refusals
 
-scenario "ambient overrides are ignored (TEKA_PROD_IMAGE, DOCKER_HOST, COMPOSE_FILE, TEKA_HEALTH_TIMEOUT)"
+scenario "ambient overrides are ignored (TEKA_PROD_IMAGE, DOCKER_HOST, COMPOSE_FILE, TEKA_HEALTH_TIMEOUT, RELEASE_APPROVAL_MODE)"
 reset; bundle "$SHA_A" "$WEB_A" "$WEB_A_MAN" "$MIG_A" "$MIG_A_MAN"; load_ok "$SHA_A"
 EVIL="sha256:$(h 0 64)"; echo "amd64 linux node $SHA_A teka-edu-web" > "$F/img/$(h 0 64)"
 set +e
 OUT=$(TEKA_PROD_IMAGE=$EVIL DOCKER_HOST=tcp://198.51.100.7:2375 DOCKER_CONTEXT=evil COMPOSE_FILE=/tmp/evil.yaml \
-      COMPOSE_PROJECT_NAME=evil TEKA_HEALTH_TIMEOUT=1 "$T" --root "$R" deploy "$WEB_A" "$SHA_A" "--confirm=${WEB_A:7:12}" 2>&1); RC=$?
+      COMPOSE_PROJECT_NAME=evil TEKA_HEALTH_TIMEOUT=1 RELEASE_APPROVAL_MODE=owner_offline_signed \
+      "$T" --root "$R" deploy "$WEB_A" "$SHA_A" "--confirm=${WEB_A:7:12}" 2>&1); RC=$?
 set -e
 ok "deploy with hostile environment ok" [ "$RC" = 0 ]
 ok "the PINNED image runs, not the ambient one" ctr_is "$WEB_A"
 ok "no ambient Docker/Compose variable reached docker" bash -c "! grep -qE '^(DOCKER_|COMPOSE_)' $F/env.log"
 ok "ambient image never reached docker" bash -c "! grep -q $(h 0 64) $F/env.log"
+ok "ambient approval mode ignored (root-owned config wins)" grep -q "deploy start .*approval_kind=github_environment" "$R/releases/audit.log"
 end_scenario ambient
 
 # ---------------------------------------------------------------------------------------------- cutover and rollback
@@ -359,7 +393,8 @@ end_scenario drift
 # tests/test_offline_approval.py with disposable fictional ed25519 keys. Here: the WEB tool's own gates, ordering,
 # single use, concurrency and interruption behaviour.
 OFFH=$(h 1 64); OFFH2=$(h 2 64)
-offline_setup() { # a FICTIONAL allowed_signers line (never a real key) and its pin
+offline_setup() { # signed mode + a FICTIONAL allowed_signers line (never a real key) and its pin
+  set_mode owner_offline_signed
   printf 'teka-release-owner namespaces="teka-release-approval@v1" ssh-ed25519 %s fixture\n' \
     "AAAAC3NzaC1lZDI1NTE5AAAAIA$(h A 43)" > "$R/kit-teka/allowed_signers"
   chmod 0444 "$R/kit-teka/allowed_signers"
@@ -397,15 +432,16 @@ web_operation=load
 OFFLINE
   rm -f "$F/verifier.exit" "$F/verifier.exit.load" "$F/verifier.exit.deploy"
 }
+oo_for() { cp "$F/verifier.offline.outputs" "$F/verifier.offline.outputs.$1"; } # pin the current outputs to record $1
 oload() { rel load "$IN/$1" "$1" "--offline-approval-sha256=${2:-$OFFH}" ${3:-}; }
 odeploy() { rel deploy "$WEB_A" "$SHA_A" "--confirm=${WEB_A:7:12}" ${1:-}; }
 C=/srv/tootiye/production/releases/consumed
 loads() { grep -c '^load ' "$F/calls.log" 2>/dev/null || true; }
 
 scenario "offline: refusals before any work (allowed_signers, pin, drop zone, arguments)"
-reset; obundle "$SHA_A" "$WEB_A" "$WEB_A_MAN" "$MIG_A" "$MIG_A_MAN"
-oload "$SHA_A"; ok "no allowed_signers: refused" [ "$RC" = 1 ]
-offline_setup; chmod 0666 "$R/kit-teka/allowed_signers"
+reset; set_mode owner_offline_signed; obundle "$SHA_A" "$WEB_A" "$WEB_A_MAN" "$MIG_A" "$MIG_A_MAN"
+oload "$SHA_A"; ok "no allowed_signers: refused" [ "$RC" = 1 ]; ok "signer message" has "allowed_signers"
+set_mode ""; offline_setup; chmod 0666 "$R/kit-teka/allowed_signers"
 oload "$SHA_A"; ok "world-writable allowed_signers refused" [ "$RC" = 1 ]
 chmod 0444 "$R/kit-teka/allowed_signers"; cp "$R/teka-release-target.conf" /tmp/conf.good
 sed -i '/^ALLOWED_SIGNERS_SHA256=/d' "$R/teka-release-target.conf"
@@ -550,6 +586,196 @@ rel status; ok "status reports the held lock" has "WARNING: $R/releases/.lock is
 rmdir "$R/releases/.lock"
 rel deploy "$WEB_A" "$SHA_A" "--confirm=${WEB_A:7:12}"; ok "deploy after the owner cleared the stale lock" [ "$RC" = 0 ]
 end_scenario offline-interrupted
+
+# ================================================================================ P3 shell QA: approval authority
+scenario "QA mode: RELEASE_APPROVAL_MODE is required, exact and single for load/deploy"
+reset; bundle "$SHA_A" "$WEB_A" "$WEB_A_MAN" "$MIG_A" "$MIG_A_MAN"; set_mode ""
+load_ok "$SHA_A"; ok "missing mode: load refused" [ "$RC" = 1 ]; ok "missing mode message" has "RELEASE_APPROVAL_MODE"
+rel deploy "$WEB_A" "$SHA_A" "--confirm=${WEB_A:7:12}"; ok "missing mode: deploy refused" [ "$RC" = 1 ]
+rel status; ok "status still works without a mode" [ "$RC" = 0 ]; ok "status says unset" has "approval mode: unset"
+set_mode auto; load_ok "$SHA_A"; ok "unknown mode refused (no auto/fallback)" [ "$RC" = 1 ]
+set_mode github_environment; echo "RELEASE_APPROVAL_MODE=owner_offline_signed" >> "$R/teka-release-target.conf"
+load_ok "$SHA_A"; ok "two modes configured refused" [ "$RC" = 1 ]
+set_mode github_environment; echo "RELEASE_APPROVAL_MODE=owner offline" >> "$R/teka-release-target.conf"
+load_ok "$SHA_A"; ok "a second, malformed mode line refused (no first-valid-wins)" [ "$RC" = 1 ]
+ok "verifier never ran" [ ! -s "$F/python.log" ]; ok "no state written" [ ! -e "$R/releases" ]; ok "nothing loaded" no_load
+end_scenario qa-mode-required
+
+scenario "QA mode: signed mode refuses the GitHub JSON record; GitHub mode refuses the offline kind (no fall-through)"
+reset; offline_setup; obundle "$SHA_A" "$WEB_A" "$WEB_A_MAN" "$MIG_A" "$MIG_A_MAN"
+outputs "$SHA_A" "$WEB_A" "$WEB_A_MAN" "$MIG_A" "$MIG_A_MAN"
+rel load "$IN/$SHA_A" "$SHA_A" "--approval-record-sha256=$APPROVAL"
+ok "signed mode: GitHub approval record refused" [ "$RC" = 1 ]; ok "no-downgrade message" has "never accepted (no downgrade)"
+rel load "$IN/$SHA_A" "$SHA_A" "--approval-record-sha256=$APPROVAL" --dry-run
+ok "signed mode: GitHub record refused in dry run too" [ "$RC" = 1 ]
+set_mode github_environment
+oload "$SHA_A"; ok "GitHub mode: offline approval refused" [ "$RC" = 1 ]; ok "authority message" has "not the configured authority"
+ok "verifier never ran" [ ! -s "$F/python.log" ]; ok "nothing consumed" [ ! -e "$C" ]; ok "nothing loaded" no_load
+end_scenario qa-mode-exclusive
+
+scenario "QA mode: cached evidence must carry the configured kind (mode switched after load)"
+reset; bundle "$SHA_A" "$WEB_A" "$WEB_A_MAN" "$MIG_A" "$MIG_A_MAN"; load_ok "$SHA_A"; ok "GitHub-mode load ok" [ "$RC" = 0 ]
+offline_setup
+odeploy; ok "signed mode: GitHub-loaded evidence refused at deploy" [ "$RC" = 1 ]; ok "kind message" has "not marked owner_offline_signed"
+odeploy --dry-run; ok "signed mode: refused in dry run too" [ "$RC" = 1 ]
+ok "nothing deployed" no_up; ok "legacy runs" ctr_is "$LEGACY_ID"
+sed -i '/^APPROVAL_KIND=/d' "$R/releases/approved/$SHA_A.env"
+odeploy; ok "signed mode: pre-change (unmarked) evidence refused" [ "$RC" = 1 ]
+reset; offline_setup; obundle "$SHA_A" "$WEB_A" "$WEB_A_MAN" "$MIG_A" "$MIG_A_MAN"; oload "$SHA_A"; ok "signed load ok" [ "$RC" = 0 ]
+set_mode github_environment
+odeploy; ok "GitHub mode: offline evidence refused at deploy" [ "$RC" = 1 ]; ok "GitHub kind message" has "not github_environment"
+ok "offline deploy marker not consumed" [ ! -e "$C/$OFFH.deploy" ]
+set_mode owner_offline_signed; EV="$R/releases/approved/$SHA_A.env"; cp "$EV" /tmp/ev.good
+sed -i '/^APPROVAL_KIND=/d' "$EV"
+odeploy; ok "signed mode: evidence whose kind line was removed refused" [ "$RC" = 1 ]
+cp /tmp/ev.good "$EV"; echo "APPROVAL_KIND=github_environment" >> "$EV"
+odeploy; ok "signed mode: evidence with two kind lines refused" [ "$RC" = 1 ]
+cp /tmp/ev.good "$EV"; echo "APPROVAL_RECORD_SHA256=$APPROVAL" >> "$EV"
+odeploy; ok "signed mode: evidence also naming a GitHub record refused" [ "$RC" = 1 ]; ok "ambiguity message" has "ambiguous"
+rm -f "$EV"; odeploy; ok "signed mode: missing evidence refused" [ "$RC" = 1 ]
+ok "still nothing deployed or consumed" bash -c "[ ! -e $C/$OFFH.deploy ] && ! grep -q ' up ' $F/calls.log"
+ok "refusals left no lock" [ ! -e "$R/releases/.lock" ]
+reset; bundle "$SHA_A" "$WEB_A" "$WEB_A_MAN" "$MIG_A" "$MIG_A_MAN"; load_ok "$SHA_A"
+sed -i '/^APPROVAL_KIND=/d' "$R/releases/approved/$SHA_A.env"
+rel deploy "$WEB_A" "$SHA_A" "--confirm=${WEB_A:7:12}"
+ok "GitHub mode (explicit): pre-change unmarked GitHub evidence still deploys" [ "$RC" = 0 ]
+end_scenario qa-evidence-kind
+
+scenario "QA mode: verifier output of the other kind is refused (no fall-through)"
+reset; bundle "$SHA_A" "$WEB_A" "$WEB_A_MAN" "$MIG_A" "$MIG_A_MAN"
+echo "approval_kind=owner_offline_signed" >> "$F/verifier.outputs"
+load_ok "$SHA_A"; ok "GitHub mode: output with an offline kind refused" [ "$RC" = 1 ]; ok "fall-through message" has "no fall-through"
+ok "nothing loaded" no_load
+reset; offline_setup; obundle "$SHA_A" "$WEB_A" "$WEB_A_MAN" "$MIG_A" "$MIG_A_MAN"
+echo "approval_record_sha256=$APPROVAL" >> "$F/verifier.offline.outputs"
+oload "$SHA_A"; ok "signed mode: output also naming a GitHub record refused" [ "$RC" = 1 ]
+ok "nothing loaded" no_load; ok "not consumed" [ ! -e "$C/$OFFH.load" ]
+end_scenario qa-output-kind
+
+scenario "QA signer: signed mode needs the protected, pinned signer at load AND deploy"
+reset; offline_setup; obundle "$SHA_A" "$WEB_A" "$WEB_A_MAN" "$MIG_A" "$MIG_A_MAN"
+cp "$R/kit-teka/allowed_signers" /tmp/signers.good
+printf 'attacker namespaces="teka-release-approval@v1" ssh-ed25519 %s x\n' "AAAAC3NzaC1lZDI1NTE5AAAAIA$(h B 43)" >> "$R/kit-teka/allowed_signers"
+oload "$SHA_A"; ok "allowed_signers bytes differing from the pin refused" [ "$RC" = 1 ]; ok "pin message" has "does not match ALLOWED_SIGNERS_SHA256"
+ok "refused before the verifier" [ ! -s "$F/python.log" ]; ok "not consumed" [ ! -e "$C" ]
+cp /tmp/signers.good "$R/kit-teka/allowed_signers"
+oload "$SHA_A"; ok "pinned signer: load ok" [ "$RC" = 0 ]
+printf '\n' >> "$R/kit-teka/allowed_signers"
+odeploy; ok "signer changed after load: deploy refused" [ "$RC" = 1 ]
+ok "deploy not consumed" [ ! -e "$C/$OFFH.deploy" ]; ok "no compose up" no_up
+cp /tmp/signers.good "$R/kit-teka/allowed_signers"; chown 1000 "$R/kit-teka/allowed_signers"
+odeploy; ok "signer not owned by the operator refused" [ "$RC" = 1 ]
+chown 0 "$R/kit-teka/allowed_signers"; odeploy; ok "restored pinned signer: deploy ok" [ "$RC" = 0 ]
+end_scenario qa-signer
+
+# ================================================================================ P3 shell QA: lock before state
+scenario "QA lock: two different signed approvals, other candidates (first-release gate, rollback target)"
+reset; offline_setup
+obundle "$SHA_A" "$WEB_A" "$WEB_A_MAN" "$MIG_A" "$MIG_A_MAN"; oo_for "$OFFH"; oload "$SHA_A" "$OFFH"; ok "A loaded under X" [ "$RC" = 0 ]
+obundle "$SHA_B" "$WEB_B" "$WEB_B_MAN" "$MIG_B" "$MIG_B_MAN"
+ooutputs "$SHA_B" "$WEB_B" "$WEB_B_MAN" "$MIG_B" "$MIG_B_MAN" true false "$OFFH2"; oo_for "$OFFH2"
+oload "$SHA_B" "$OFFH2"; ok "B loaded under Y (both first-release loads)" [ "$RC" = 0 ]
+odeploy; ok "A deployed under X" [ "$RC" = 0 ]
+rel deploy "$WEB_B" "$SHA_B" "--confirm=${WEB_B:7:12}"
+ok "B under Y refused: not the first release any more" [ "$RC" = 1 ]; ok "scope message" has "FIRST OVHcloud release only"
+rel deploy "$WEB_B" "$SHA_B" "--confirm=${WEB_B:7:12}" --dry-run; ok "dry run agrees" [ "$RC" = 1 ]
+ok "Y not consumed for deploy" [ ! -e "$C/$OFFH2.deploy" ]; ok "A runs" ctr_is "$WEB_A"
+ok "rollback target = the application A replaced" target_is_replaced
+ok "rollback target is legacy" [ "$(kv "$R/releases/previous" MODE)" = legacy ]
+end_scenario qa-two-approvals-sequential
+
+scenario "QA lock: signed deploy of B held between its reads and its change; signed deploy of A attempted meanwhile"
+reset; offline_setup
+obundle "$SHA_A" "$WEB_A" "$WEB_A_MAN" "$MIG_A" "$MIG_A_MAN"; oo_for "$OFFH"; oload "$SHA_A" "$OFFH"
+obundle "$SHA_B" "$WEB_B" "$WEB_B_MAN" "$MIG_B" "$MIG_B_MAN"
+ooutputs "$SHA_B" "$WEB_B" "$WEB_B_MAN" "$MIG_B" "$MIG_B_MAN" true false "$OFFH2"; oo_for "$OFFH2"; oload "$SHA_B" "$OFFH2"
+: > "$F/calls.log"
+ok "deploy B paused after its legacy pre-state read" bg_paused "compose -p tootiye-prod --env-file $R/production.env" \
+  deploy "$WEB_B" "$SHA_B" "--confirm=${WEB_B:7:12}"
+odeploy; P1_RC=$RC
+bg_resume
+ok "exactly one first-release deploy started" [ "$(deploys_started)" = 1 ]
+ok "exactly one deploy marker consumed" [ "$(ls "$C" | grep -c '\.deploy$')" = 1 ]
+ok "exactly one of the two deploys succeeded" [ "$(printf '%s\n%s\n' "$P1_RC" "$BG_RC" | grep -cx 0)" = 1 ]
+ok "rollback target = the image the deploy actually replaced" target_is_replaced
+ok "recorded current = running container" current_is_running
+rel deploy "$WEB_A" "$SHA_A" "--confirm=${WEB_A:7:12}"; ok "retry of the losing approval refused afterwards" [ "$RC" = 1 ]
+ok "lock released" [ ! -e "$R/releases/.lock" ]
+end_scenario qa-two-approvals-interleaved
+
+scenario "QA lock: GitHub-mode deploy held between its reads and its change; another approved deploy attempted"
+reset; bundle "$SHA_A" "$WEB_A" "$WEB_A_MAN" "$MIG_A" "$MIG_A_MAN"; load_ok "$SHA_A"
+bundle "$SHA_B" "$WEB_B" "$WEB_B_MAN" "$MIG_B" "$MIG_B_MAN"; load_ok "$SHA_B"
+ok "deploy B paused after its legacy pre-state read" bg_paused "compose -p tootiye-prod --env-file $R/production.env" \
+  deploy "$WEB_B" "$SHA_B" "--confirm=${WEB_B:7:12}"
+rel deploy "$WEB_A" "$SHA_A" "--confirm=${WEB_A:7:12}"
+ok "concurrent deploy A refused by the held lock" [ "$RC" = 1 ]; ok "lock message" has "holds $R/releases/.lock"
+bg_resume
+ok "deploy B completed" [ "$BG_RC" = 0 ]
+ok "only one deploy started" [ "$(deploys_started)" = 1 ]
+ok "rollback target = the image B actually replaced" target_is_replaced
+ok "recorded current = running container" current_is_running
+end_scenario qa-github-interleaved
+
+scenario "QA lock: rollback takes the lock before reading its target"
+reset; bundle "$SHA_A" "$WEB_A" "$WEB_A_MAN" "$MIG_A" "$MIG_A_MAN"; load_ok "$SHA_A"
+rel deploy "$WEB_A" "$SHA_A" "--confirm=${WEB_A:7:12}"; ok "A deployed" [ "$RC" = 0 ]
+bundle "$SHA_B" "$WEB_B" "$WEB_B_MAN" "$MIG_B" "$MIG_B_MAN"; load_ok "$SHA_B"
+ok "rollback paused after reading its target" bg_paused "image inspect -f {{.Id}} $LEGACY_ID" rollback --confirm=rollback
+rel deploy "$WEB_B" "$SHA_B" "--confirm=${WEB_B:7:12}"
+ok "deploy refused while the rollback holds the lock" [ "$RC" = 1 ]
+bg_resume
+ok "rollback completed" [ "$BG_RC" = 0 ]
+ok "rollback restored exactly the target it announced" bash -c "printf '%s' \"\$0\" | grep -qF 'only to legacy $LEGACY_ID' && [ \"\$(cat $F/ctr/image)\" = $LEGACY_ID ]" "$BG_OUT"
+ok "no current record after rollback to legacy" [ ! -e "$R/releases/current" ]
+end_scenario qa-rollback-lock
+
+scenario "QA lock: a second approval's load cannot interleave with a deploy holding the lock"
+reset; offline_setup
+obundle "$SHA_A" "$WEB_A" "$WEB_A_MAN" "$MIG_A" "$MIG_A_MAN"; oo_for "$OFFH"; oload "$SHA_A" "$OFFH"
+obundle "$SHA_B" "$WEB_B" "$WEB_B_MAN" "$MIG_B" "$MIG_B_MAN"
+ooutputs "$SHA_B" "$WEB_B" "$WEB_B_MAN" "$MIG_B" "$MIG_B_MAN" true false "$OFFH2"; oo_for "$OFFH2"
+ok "deploy A paused" bg_paused "compose -p tootiye-prod --env-file $R/production.env" deploy "$WEB_A" "$SHA_A" "--confirm=${WEB_A:7:12}"
+oload "$SHA_B" "$OFFH2"; ok "load of B under Y refused while deploy holds the lock" [ "$RC" = 1 ]
+ok "Y not consumed for load" [ ! -e "$C/$OFFH2.load" ]
+bg_resume; ok "deploy A completed" [ "$BG_RC" = 0 ]
+oload "$SHA_B" "$OFFH2"; ok "Y load refused afterwards (first release done)" [ "$RC" = 1 ]; ok "scope message" has "FIRST OVHcloud release only"
+ok "Y still unconsumed" [ ! -e "$C/$OFFH2.load" ]
+end_scenario qa-load-interleave
+
+scenario "QA lock: dry runs stay read-only and lock-free"
+reset; bundle "$SHA_A" "$WEB_A" "$WEB_A_MAN" "$MIG_A" "$MIG_A_MAN"; load_ok "$SHA_A"
+rel deploy "$WEB_A" "$SHA_A" "--confirm=${WEB_A:7:12}"
+bundle "$SHA_B" "$WEB_B" "$WEB_B_MAN" "$MIG_B" "$MIG_B_MAN"; load_ok "$SHA_B"
+mkdir "$R/releases/.lock"
+rel deploy "$WEB_B" "$SHA_B" "--confirm=${WEB_B:7:12}" --dry-run; ok "deploy dry run while locked: ok (advisory)" [ "$RC" = 0 ]
+rel rollback --confirm=rollback --dry-run; ok "rollback dry run while locked: ok" [ "$RC" = 0 ]
+rel rollback --confirm=rollback; ok "real rollback while locked: refused" [ "$RC" = 1 ]
+ok "lock left untouched by dry runs and refusals" [ -d "$R/releases/.lock" ]
+rmdir "$R/releases/.lock"; ok "A still runs" ctr_is "$WEB_A"
+end_scenario qa-dry-run-lock-free
+
+scenario "QA lock: application-only rollback does not depend on the approval mode"
+reset; bundle "$SHA_A" "$WEB_A" "$WEB_A_MAN" "$MIG_A" "$MIG_A_MAN"; load_ok "$SHA_A"
+rel deploy "$WEB_A" "$SHA_A" "--confirm=${WEB_A:7:12}"; set_mode ""
+rel rollback --confirm=rollback; ok "rollback with no mode configured ok" [ "$RC" = 0 ]; ok "legacy runs" ctr_is "$LEGACY_ID"
+end_scenario qa-rollback-mode-free
+
+# ================================================================================ P3 shell QA: irreversible markers
+scenario "QA durability: consumed marker is fsynced (receipt, marker, parents) before the mutation"
+reset; offline_setup; obundle "$SHA_A" "$WEB_A" "$WEB_A_MAN" "$MIG_A" "$MIG_A_MAN"
+oload "$SHA_A"; ok "load ok" [ "$RC" = 0 ]
+ok "receipt, marker dir, consumed/ and releases/ synced" grep -qxF "$C/$OFFH.load/receipt $C/$OFFH.load $C $R/releases" "$F/sync.log"
+ok "no temporary receipt left" [ ! -e "$C/$OFFH.load/receipt.tmp" ]
+reset; offline_setup; obundle "$SHA_A" "$WEB_A" "$WEB_A_MAN" "$MIG_A" "$MIG_A_MAN"
+touch "$F/sync-fail"; oload "$SHA_A"
+ok "fsync failure refuses before docker load" [ "$RC" = 1 ]; ok "nothing loaded" no_load
+ok "marker kept (fail-closed)" [ -d "$C/$OFFH.load" ]; rm -f "$F/sync-fail"
+oload "$SHA_A"; ok "same approval refused afterwards" [ "$RC" = 1 ]
+reset; offline_setup; obundle "$SHA_A" "$WEB_A" "$WEB_A_MAN" "$MIG_A" "$MIG_A_MAN"
+mkdir -p -m 0700 "$R/releases/consumed/$OFFH.load"   # crash between marker creation and receipt write
+oload "$SHA_A"; ok "receipt-less marker still blocks replay" [ "$RC" = 1 ]; ok "nothing loaded" no_load
+end_scenario qa-durability
 
 scenario "static: the tool contains no database, removal or image-transfer verb"
 grep -vE '^[[:space:]]*#' "$SRC/deploy/ovh/web/teka-release.sh" > /tmp/tool-code.sh

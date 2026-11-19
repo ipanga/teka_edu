@@ -6,18 +6,34 @@
 # prunes or removes images or containers, and never edits Traefik, cloudflared, networks or other projects.
 #
 #   teka-release.sh --root DIR status
-#   teka-release.sh --root DIR load BUNDLE_DIR RELEASE_SHA --approval-record-sha256=<64 hex> [--dry-run]
-#   teka-release.sh --root DIR load BUNDLE_DIR RELEASE_SHA --offline-approval-sha256=<64 hex> [--dry-run]
+#   teka-release.sh --root DIR load BUNDLE_DIR RELEASE_SHA --offline-approval-sha256=<64 hex> [--dry-run]   (mode owner_offline_signed)
+#   teka-release.sh --root DIR load BUNDLE_DIR RELEASE_SHA --approval-record-sha256=<64 hex> [--dry-run]    (mode github_environment)
 #   teka-release.sh --root DIR deploy IMAGE_ID RELEASE_SHA --confirm=<first 12 hex of IMAGE_ID> [--dry-run]
 #   teka-release.sh --root DIR rollback --confirm=rollback [--dry-run]
+#
+# Approval authority (P3 shell QA): teka-release-target.conf (root-owned, reviewed) MUST name exactly one
+# RELEASE_APPROVAL_MODE for `load` and `deploy`; nothing falls through from one kind to the other:
+#   owner_offline_signed  the FIRST OVHcloud release (mandated by RUNBOOK §6b). Only --offline-approval-sha256 is
+#                         accepted; a GitHub approval record (JSON) is refused at load, and cached evidence that does not
+#                         carry APPROVAL_KIND=owner_offline_signed is refused at deploy (no downgrade).
+#   github_environment    an explicitly configured FUTURE GitHub protection mode. Only --approval-record-sha256 is
+#                         accepted; offline-signed evidence or verifier output is refused. Evidence written before this
+#                         change (no APPROVAL_KIND line) is accepted ONLY in this mode.
+# A missing, duplicated or unknown mode refuses load/deploy. `status` and the application-only `rollback` do not depend on it.
 #
 # Owner-signed OFFLINE approval (P3, first OVHcloud release only; a separate approval kind, never a GitHub Environment
 # approval): BUNDLE_DIR also holds offline-approval.json and offline-approval.json.sig. The record and the candidate are
 # copied into separate root-only stores (releases/approvals/<record sha256>, releases/bundles/<sha>) and the signature is
 # verified against $ROOT/kit-teka/allowed_signers (operator-owned, SHA-256 pinned by ALLOWED_SIGNERS_SHA256 in
-# teka-release-target.conf) before `docker load` AND again before `deploy`. Each approval is SINGLE USE per action:
-# releases/consumed/<record sha256>.load and .deploy are created atomically before the mutation, never removed (not by
-# rollback either); a dry run never consumes. A new attempt needs a genuinely fresh signed approval (RUNBOOK §6b).
+# teka-release-target.conf, re-hashed here) before `docker load` AND again before `deploy`. Each approval is SINGLE USE
+# per action: releases/consumed/<record sha256>.load and .deploy are created atomically before the mutation and fsynced,
+# never removed (not by rollback either); a dry run never consumes. A new attempt needs a genuinely fresh signed approval
+# (RUNBOOK §6b).
+#
+# Serialisation: a real (non-dry-run) load, deploy or rollback takes releases/.lock BEFORE it reads any authoritative
+# production state (running image, current/previous records, approved evidence, legacy files, consumed markers and the
+# first-release gate), so a different, genuinely approved operation can never complete between those reads and the
+# change. A dry run takes no lock and changes nothing; its answer is advisory only.
 #
 # DIR (production: /srv/tootiye/production) holds teka-release-target.conf (written once by the owner, root 0600), the
 # reviewed compose file kit-teka/compose.production.yaml, secrets/ (root:1000 0440) and releases/ (root-only state,
@@ -25,9 +41,9 @@
 # (kit-teka/, root-owned, not group/world writable).
 #
 # Release evidence: `load` copies the bundle into releases/bundles/<sha> (root-only) and has teka_release.py verify THAT
-# copy: SHA256SUMS, manifest, both archives (every blob), SBOM/provenance binding, and the approval record whose SHA-256
-# the owner read in the protected `release-approval` run summary (--approval-record-sha256). Only then are the two
-# images loaded and their local identity checked. `deploy` accepts only an image recorded by a verified `load`.
+# copy: SHA256SUMS, manifest, both archives (every blob), SBOM/provenance binding, and the approval. Only then are the two
+# images loaded and their local identity checked. `deploy` accepts only an image recorded by a verified `load` of the
+# configured approval kind.
 #
 # Exit codes: 0 done (or dry run passed) | 1 refused, nothing changed | 3 deploy failed, previous application restored
 # AND verified (image + health + readiness) | 4 deploy or rollback failed and the restore is NOT verified: the
@@ -41,7 +57,7 @@ umask 077
 SAFE_PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 for _var in $(compgen -e); do
   case "$_var" in
-    COMPOSE_*|DOCKER_*|BUILDX_*|BUILDKIT_*|TEKA_*|PYTHON*|LD_*|BASH_ENV|ENV|CDPATH|GLOBIGNORE) unset "$_var" ;;
+    COMPOSE_*|DOCKER_*|BUILDX_*|BUILDKIT_*|TEKA_*|PYTHON*|LD_*|BASH_ENV|ENV|CDPATH|GLOBIGNORE|RELEASE_*) unset "$_var" ;;
   esac
 done
 unset _var
@@ -55,6 +71,8 @@ WEB_TITLE=teka-edu-web
 MIGRATOR_TITLE=teka-edu-production-migrator
 IMAGE_USER=node
 SECRET_FILES="teka_auth_secret teka_database_url teka_db_ca.pem teka_resend_api_key teka_edge_proof"
+OFFLINE_KIND=owner_offline_signed
+GITHUB_KIND=github_environment
 
 die() { printf 'teka-release: REFUSED: %s\n' "$*" >&2; exit 1; }
 log() { printf 'teka-release: %s\n' "$*"; }
@@ -91,6 +109,8 @@ conf_get() {
   local key=$1 lines
   lines=$(grep -E "^${key}=[A-Za-z0-9_./:-]+$" "$CONF" || true)
   [ -n "$lines" ] && [ "$(printf '%s\n' "$lines" | wc -l | tr -d ' ')" = 1 ] || die "target configuration: ${key} missing or invalid"
+  # a second, malformed line for the same key is refused too (never "first valid line wins")
+  [ "$(grep -cE "^${key}=" "$CONF")" = 1 ] || die "target configuration: ${key} appears more than once"
   printf '%s' "${lines#*=}"
 }
 conf_opt() { # key default (a present but invalid value is refused, never defaulted)
@@ -108,6 +128,17 @@ HEALTH_TIMEOUT=$(conf_opt HEALTH_TIMEOUT_SECONDS 150)
 [[ "$HEALTH_TIMEOUT" =~ ^[0-9]{1,3}$ ]] && [ "$HEALTH_TIMEOUT" -ge 9 ] && [ "$HEALTH_TIMEOUT" -le 900 ] \
   || die "HEALTH_TIMEOUT_SECONDS must be 9..900"
 [ "$(hostname -s 2>/dev/null || hostname)" = "$TARGET_HOSTNAME" ] || die "this host is not the recorded target"
+
+# The ONE approval authority for load/deploy, from the root-owned reviewed configuration only (never an argument,
+# never the environment, never inferred from which evidence happens to be present).
+approval_mode() {
+  local m
+  m=$(conf_get RELEASE_APPROVAL_MODE)
+  case "$m" in
+    "$OFFLINE_KIND"|"$GITHUB_KIND") printf '%s' "$m" ;;
+    *) die "RELEASE_APPROVAL_MODE must be exactly $OFFLINE_KIND or $GITHUB_KIND" ;;
+  esac
+}
 
 COMPOSE_FILE="$ROOT/kit-teka/compose.production.yaml"
 SECRETS="$ROOT/secrets"
@@ -127,6 +158,7 @@ kv_get() { # file key
   [ -n "$lines" ] && [ "$(printf '%s\n' "$lines" | wc -l | tr -d ' ')" = 1 ] || return 1
   printf '%s' "${lines#*=}"
 }
+kv_has() { grep -qE "^$2=" "$1" 2>/dev/null; } # file key: the key is present at all (valid or not)
 write_kv() { # file key=value... (atomic replace)
   local f=$1; shift
   printf '%s\n' "$@" > "$f.tmp"
@@ -146,17 +178,25 @@ begin_mutation() { # idempotent within one run; an interrupted run leaves the lo
 # --- Offline owner-signed approval (P3) -----------------------------------------------------------------------------
 SIGNERS="$ROOT/kit-teka/allowed_signers"
 CONSUMED="$STATE/consumed"
-offline_prereqs() { # refuse before any work: pinned, trusted allowed_signers; first-release scope
+offline_signer_ok() { # the protected signer: trusted, pinned, and the bytes on disk ARE the pinned ones (no state read)
   [ -f "$SIGNERS" ] && trusted "$SIGNERS" || die "allowed_signers missing, or not operator-owned / group- or world-writable"
   SIGNERS_PIN=$(conf_get ALLOWED_SIGNERS_SHA256)
   is_hex64 "$SIGNERS_PIN" || die "ALLOWED_SIGNERS_SHA256 must be 64 lowercase hex"
-  [ ! -f "$STATE/current" ] || die "the offline approval route is for the FIRST OVHcloud release only (a Teka release is already current)"
+  [ "$(sha256sum < "$SIGNERS" | cut -d' ' -f1)" = "$SIGNERS_PIN" ] || die "allowed_signers does not match ALLOWED_SIGNERS_SHA256"
 }
-consumed() { [ -e "$CONSUMED/$1.$2" ]; } # record-sha256 action
-consume() { # record-sha256 action release: atomic single use (mkdir), durable before the mutation
+first_release_gate() { # authoritative only under the lock (a dry run reads it advisory, unlocked)
+  [ ! -e "$STATE/current" ] || die "the offline approval route is for the FIRST OVHcloud release only (a Teka release is already current)"
+}
+consumed() { [ -e "$CONSUMED/$1.$2" ]; } # record-sha256 action (a marker without receipt still counts: crash-safe)
+consume() { # record-sha256 action release: atomic single use (mkdir), durable (fsync) before the mutation
+  local m="$CONSUMED/$1.$2"
   mkdir -p -m 0700 "$CONSUMED"
-  mkdir -m 0700 "$CONSUMED/$1.$2" 2>/dev/null || die "approval $1 already consumed for $2 (replay refused): issue a fresh approval"
-  printf 'ACTION=%s\nRELEASE=%s\nAT=%s\n' "$2" "$3" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > "$CONSUMED/$1.$2/receipt"
+  mkdir -m 0700 "$m" 2>/dev/null || die "approval $1 already consumed for $2 (replay refused): issue a fresh approval"
+  printf 'ACTION=%s\nRELEASE=%s\nAT=%s\n' "$2" "$3" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > "$m/receipt.tmp"
+  mv -f "$m/receipt.tmp" "$m/receipt"
+  # fsync the receipt, the marker directory and every parent entry, then a global sync; a failure stops here,
+  # before any mutation (the marker stays: fail-closed)
+  sync "$m/receipt" "$m" "$CONSUMED" "$STATE" || die "cannot make the consumed marker durable (marker kept; issue a fresh approval)"
   sync
   audit "approval consumed action=$2 release=$3 offline_approval_sha256=$1"
 }
@@ -185,9 +225,33 @@ offline_outputs_ok() { # outputs-dir sha record-sha256 operation: the verifier's
   [ "$(kv_get "$f" approved || true)" = true ] || die "offline approval not verified"
   [ "$(kv_get "$f" rehearsal || true)" = false ] || die "a rehearsal candidate is never deployable"
   [ "$(kv_get "$f" release_sha || true)" = "$2" ] || die "bundle is for another commit"
-  [ "$(kv_get "$f" approval_kind || true)" = owner_offline_signed ] || die "approval kind is not owner_offline_signed"
+  [ "$(kv_get "$f" approval_kind || true)" = "$OFFLINE_KIND" ] || die "approval kind is not $OFFLINE_KIND"
   [ "$(kv_get "$f" offline_approval_sha256 || true)" = "$3" ] || die "offline approval record is not the one given"
   [ "$(kv_get "$f" web_operation || true)" = "$4" ] || die "verifier did not check the $4 operation"
+  ! kv_has "$f" approval_record_sha256 || die "verifier output also names a GitHub approval record (ambiguous kind)"
+}
+github_outputs_ok() { # outputs-file: a GitHub-mode verification must not carry any offline-kind statement
+  local k
+  for k in approval_kind offline_approval_sha256 approval_id approval_expires_utc web_operation; do
+    ! kv_has "$1" "$k" || die "verifier output carries offline-approval key $k in $GITHUB_KIND mode (no fall-through)"
+  done
+}
+# Cached evidence written by `load` must be of the configured kind, explicitly (never inferred from what is present).
+evidence_kind_ok() { # evidence-file mode -> prints the approval hash it carries
+  local ev=$1 mode=$2 kind h
+  if kv_has "$ev" APPROVAL_KIND; then kind=$(kv_get "$ev" APPROVAL_KIND) || die "evidence APPROVAL_KIND invalid"; else kind=""; fi
+  case "$mode" in
+    "$OFFLINE_KIND")
+      [ "$kind" = "$OFFLINE_KIND" ] || die "evidence for this release is not marked $OFFLINE_KIND (configured mode): reload under a signed approval"
+      ! kv_has "$ev" APPROVAL_RECORD_SHA256 || die "evidence also names a GitHub approval record (ambiguous kind)"
+      h=$(kv_get "$ev" OFFLINE_APPROVAL_SHA256) && is_hex64 "$h" || die "evidence lacks the offline approval hash" ;;
+    "$GITHUB_KIND")
+      # pre-change evidence has no APPROVAL_KIND line: accepted ONLY in the explicitly configured GitHub mode
+      [ -z "$kind" ] || [ "$kind" = "$GITHUB_KIND" ] || die "evidence for this release is $kind, not $GITHUB_KIND (configured mode)"
+      ! kv_has "$ev" OFFLINE_APPROVAL_SHA256 || die "evidence also names an offline approval (ambiguous kind)"
+      h=$(kv_get "$ev" APPROVAL_RECORD_SHA256) && is_hex64 "$h" || die "evidence lacks the GitHub approval record hash" ;;
+  esac
+  printf '%s' "$h"
 }
 
 # --- 2. Docker facts ------------------------------------------------------------------------------------------------
@@ -297,6 +361,7 @@ case "$CMD" in
   status)
     # Read-only: no lock, no write, no non-inspect Docker verb.
     [ $# -eq 0 ] || die "usage: status"
+    log "approval mode: $(conf_opt RELEASE_APPROVAL_MODE unset || echo invalid)"
     log "container: $(dk container inspect -f '{{.Name}} image={{.Image}} {{.State.Status}} health={{if .State.Health}}{{.State.Health.Status}}{{else}}none{{end}} started={{.State.StartedAt}}' "$CONTAINER" 2>/dev/null || echo "$CONTAINER missing")"
     log "compose owner: $(ctr_owner)"
     if [ -f "$STATE/current" ]; then
@@ -320,24 +385,37 @@ case "$CMD" in
 
   load)
     take_dry_run "$@"
-    [ $# -eq $((3 + DRY_RUN)) ] || die "usage: load BUNDLE_DIR RELEASE_SHA --approval-record-sha256=<64 hex> | --offline-approval-sha256=<64 hex> [--dry-run] (the former 'load ARCHIVE SHA256 IMAGE_ID' form is refused: unauthenticated evidence)"
+    [ $# -eq $((3 + DRY_RUN)) ] || die "usage: load BUNDLE_DIR RELEASE_SHA --offline-approval-sha256=<64 hex> | --approval-record-sha256=<64 hex> [--dry-run] (the former 'load ARCHIVE SHA256 IMAGE_ID' form is refused: unauthenticated evidence)"
     src=$1 sha=$2
     is_sha "$sha" || die "invalid release SHA"
+    MODE=$(approval_mode)
+    case "$MODE:$3" in
+      "$OFFLINE_KIND":--offline-approval-sha256=*) KIND=offline; approval=${3#--offline-approval-sha256=} ;;
+      "$GITHUB_KIND":--approval-record-sha256=*)   KIND=github;  approval=${3#--approval-record-sha256=} ;;
+      "$OFFLINE_KIND":--approval-record-sha256=*)
+        die "RELEASE_APPROVAL_MODE=$OFFLINE_KIND: a GitHub approval record is never accepted (no downgrade); use --offline-approval-sha256" ;;
+      "$GITHUB_KIND":--offline-approval-sha256=*)
+        die "RELEASE_APPROVAL_MODE=$GITHUB_KIND: an offline approval is not the configured authority" ;;
+      *) die "--offline-approval-sha256=<64 hex> or --approval-record-sha256=<64 hex> (per RELEASE_APPROVAL_MODE) is required" ;;
+    esac
+    is_hex64 "$approval" || die "the approval hash must be 64 lowercase hex"
     [ -d "$src" ] && [ ! -L "$src" ] || die "bundle directory missing"
-    case "$3" in
-      --offline-approval-sha256=*)
-        approval=${3#--offline-approval-sha256=}
-        is_hex64 "$approval" || die "--offline-approval-sha256=<64 hex> (sha256 of the signed offline-approval.json) is required"
-        offline_prereqs
-        consumed "$approval" load && die "approval $approval already consumed for load (replay refused): issue a fresh approval"
+    if [ "$KIND" = offline ]; then
+        offline_signer_ok
         for f in offline-approval.json offline-approval.json.sig; do
           [ -f "$src/$f" ] && [ ! -L "$src/$f" ] || die "drop zone lacks $f"
         done
         [ ! -e "$src/approval-record.json" ] || die "drop zone also carries a GitHub approval record (ambiguous approval kind)"
         if [ "$DRY_RUN" = 1 ]; then
+          # advisory (unlocked, read-only)
+          first_release_gate
+          consumed "$approval" load && die "approval $approval already consumed for load (replay refused): issue a fresh approval"
           vdir=$src adir=$src; outs=$(mktemp -d); trap 'rm -rf "$outs"' EXIT
         else
           begin_mutation
+          # authoritative, under the lock: first-release scope and single use
+          first_release_gate
+          consumed "$approval" load && die "approval $approval already consumed for load (replay refused): issue a fresh approval"
           mkdir -p -m 0700 "$STATE/bundles" "$STATE/approvals" "$STATE/approved" "$STATE/rejected"
           vdir="$STATE/bundles/$sha" adir="$STATE/approvals/$approval"
           # separate root-only copies: the candidate files only, and this approval only (never the drop zone)
@@ -356,7 +434,7 @@ case "$CMD" in
         fi
         offline_outputs_ok "$outs" "$sha" "$approval" load
         o() { kv_get "$outs/outputs" "$1" || die "verifier output lacks $1"; }
-        evidence=("RELEASE=$sha" "APPROVAL_KIND=owner_offline_signed" "OFFLINE_APPROVAL_SHA256=$approval"
+        evidence=("RELEASE=$sha" "APPROVAL_KIND=$OFFLINE_KIND" "OFFLINE_APPROVAL_SHA256=$approval"
                   "MANIFEST_SHA256=$(o manifest_sha256)")
         # tag identity pre-check for BOTH images before the approval is consumed (a clash refuses without burning it)
         for name in web migrator; do
@@ -368,15 +446,7 @@ case "$CMD" in
           fi
         done
         [ "$DRY_RUN" = 1 ] || consume "$approval" load "$sha"
-        KIND=offline
-        ;;
-      *)
-        approval=${3#--approval-record-sha256=}
-        [ "$3" != "$approval" ] && is_hex64 "$approval" || die "--approval-record-sha256=<64 hex> (from the protected approval run summary) is required"
-        KIND=github
-        ;;
-    esac
-    if [ "$KIND" = github ]; then
+    else
     if [ "$DRY_RUN" = 1 ]; then
       # Verify the bundle where it is (read-only), check the tags, change nothing.
       vdir=$src; outs=$(mktemp -d); trap 'rm -rf "$outs"' EXIT
@@ -400,11 +470,12 @@ case "$CMD" in
       die "bundle verification failed (see the REFUSED line above); nothing was loaded"
     fi
     o() { kv_get "$outs/outputs" "$1" || die "verifier output lacks $1"; }
+    github_outputs_ok "$outs/outputs"
     [ "$(o approved)" = true ] || die "bundle is not approved"
     [ "$(o rehearsal)" = false ] || die "a rehearsal candidate is never deployable"
     [ "$(o release_sha)" = "$sha" ] || die "bundle is for another commit"
     [ "$(o approval_record_sha256)" = "$approval" ] || die "approval record is not the one given"
-    evidence=("RELEASE=$sha" "APPROVAL_RECORD_SHA256=$approval" "MANIFEST_SHA256=$(o manifest_sha256)")
+    evidence=("RELEASE=$sha" "APPROVAL_KIND=$GITHUB_KIND" "APPROVAL_RECORD_SHA256=$approval" "MANIFEST_SHA256=$(o manifest_sha256)")
     fi
     for name in web migrator; do
       if [ "$name" = web ]; then title=$WEB_TITLE; else title=$MIGRATOR_TITLE; fi
@@ -432,9 +503,9 @@ case "$CMD" in
     cp "$outs/verify.json" "$STATE/approved/$sha.verify.json"
     write_kv "$STATE/approved/$sha.env" "${evidence[@]}"
     if [ "$KIND" = offline ]; then
-      audit "load ok release=$sha web=$(kv_get "$STATE/approved/$sha.env" WEB_IMAGE_ID) migrator=$(kv_get "$STATE/approved/$sha.env" MIGRATOR_IMAGE_ID) approval_kind=owner_offline_signed offline_approval_sha256=$approval"
+      audit "load ok release=$sha web=$(kv_get "$STATE/approved/$sha.env" WEB_IMAGE_ID) migrator=$(kv_get "$STATE/approved/$sha.env" MIGRATOR_IMAGE_ID) approval_kind=$OFFLINE_KIND offline_approval_sha256=$approval"
     else
-    audit "load ok release=$sha web=$(kv_get "$STATE/approved/$sha.env" WEB_IMAGE_ID) migrator=$(kv_get "$STATE/approved/$sha.env" MIGRATOR_IMAGE_ID) approval_record_sha256=$approval"
+    audit "load ok release=$sha web=$(kv_get "$STATE/approved/$sha.env" WEB_IMAGE_ID) migrator=$(kv_get "$STATE/approved/$sha.env" MIGRATOR_IMAGE_ID) approval_kind=$GITHUB_KIND approval_record_sha256=$approval"
     fi
     log "release $sha verified, approved and loaded; deploy with: deploy $(kv_get "$STATE/approved/$sha.env" WEB_IMAGE_ID) $sha --confirm=<first 12 hex>"
     ;;
@@ -445,8 +516,17 @@ case "$CMD" in
     id=$1 sha=$2 confirm=${3#--confirm=}
     is_image_id "$id" && is_sha "$sha" || die "invalid image ID or release SHA"
     [ "$confirm" = "${id:7:12}" ] || die "confirmation does not match the image ID"
+    MODE=$(approval_mode)
+    [ "$MODE" != "$OFFLINE_KIND" ] || offline_signer_ok
+    # Real run: take the lock BEFORE reading any authoritative state (evidence, running image, current/previous,
+    # legacy files, consumed markers, first-release gate). A dry run reads the same facts unlocked, advisory only.
+    if [ "$DRY_RUN" = 0 ]; then
+      [ -d "$STATE" ] || die "release $sha was not loaded through a verified, approved bundle"
+      begin_mutation
+    fi
     ev="$STATE/approved/$sha.env"
     [ -f "$ev" ] && trusted "$ev" || die "release $sha was not loaded through a verified, approved bundle"
+    approval=$(evidence_kind_ok "$ev" "$MODE") || exit 1
     [ "$(kv_get "$ev" WEB_IMAGE_ID || true)" = "$id" ] || die "image $id is not the verified web image of $sha"
     [ "$(image_local_id "$WEB_TITLE:$sha" || true)" = "$id" ] || die "$WEB_TITLE:$sha no longer resolves to $id"
     check_image "$id" "$sha" "$WEB_TITLE"
@@ -458,7 +538,7 @@ case "$CMD" in
     [ "$(ctr_state)" = "running healthy" ] || die "the current application is not running and healthy: no known-good rollback state"
     prev=$(ctr_image) && is_image_id "$prev" || die "cannot read the current image"
     [ "$prev" != "$id" ] || die "$id is already running"
-    if [ -f "$STATE/current" ]; then
+    if [ -e "$STATE/current" ]; then
       [ "$(kv_get "$STATE/current" IMAGE || true)" = "$prev" ] || die "running image differs from the recorded current release (drift): investigate"
       prev_mode=teka; prev_rel=$(kv_get "$STATE/current" RELEASE) || die "current record invalid"
       [ "$(kv_get "$STATE/teka.env" TEKA_PROD_IMAGE || true)" = "$prev" ] || die "teka.env does not pin the running image"
@@ -468,11 +548,10 @@ case "$CMD" in
         || die "legacy compose/env files missing: no rollback path"
       [ "$(legacy_compose config --services 2>/dev/null | grep -cx "$SERVICE" || true)" = 1 ] || die "legacy compose has no service web"
     fi
-    if [ "$(kv_get "$ev" APPROVAL_KIND || true)" = owner_offline_signed ]; then
+    if [ "$MODE" = "$OFFLINE_KIND" ]; then
       # Offline approval: verify AGAIN (bundle copy, record, pinned signer, signature, expiry, target, operation)
       # under the lock, then consume the deploy action once. Never relies on load-time evidence alone.
-      approval=$(kv_get "$ev" OFFLINE_APPROVAL_SHA256) && is_hex64 "$approval" || die "evidence lacks the offline approval hash"
-      offline_prereqs
+      first_release_gate
       consumed "$approval" load || die "release $sha was not loaded under offline approval $approval"
       consumed "$approval" deploy && die "approval $approval already consumed for deploy (replay refused): issue a fresh approval"
       adir="$STATE/approvals/$approval"
@@ -480,9 +559,7 @@ case "$CMD" in
       if [ "$DRY_RUN" = 1 ]; then
         outs=$(mktemp -d); trap 'rm -rf "$outs"' EXIT
       else
-        begin_mutation
         outs=$(mktemp -d "$STATE/.verify.XXXXXX"); trap 'rm -rf "$outs"; rmdir "$STATE/.lock" 2>/dev/null || true' EXIT
-        consumed "$approval" deploy && die "approval $approval already consumed for deploy (replay refused)"
       fi
       offline_verify "$STATE/bundles/$sha" "$adir" "$sha" "$approval" deploy "$outs" \
         || die "offline approval verification failed at deploy (see the REFUSED line above); nothing changed"
@@ -496,12 +573,12 @@ case "$CMD" in
       exit 0
     fi
 
-    begin_mutation
+    [ "$LOCKED" = 1 ] || die "internal: deploy reached the mutation without the lock"
     write_kv "$STATE/previous" "MODE=$prev_mode" "IMAGE=$prev" "RELEASE=$prev_rel"
     if [ "$prev_mode" = teka ]; then cp -p "$STATE/teka.env" "$STATE/teka.env.prev"; else rm -f "$STATE/teka.env.prev"; fi
     next="$STATE/teka.env.next"
     write_kv "$next" "TEKA_PROD_IMAGE=$id" "TEKA_SECRETS_DIR=$SECRETS"
-    audit "deploy start image=$id release=$sha previous=$prev_mode:$prev"
+    audit "deploy start image=$id release=$sha previous=$prev_mode:$prev approval_kind=$MODE"
     if teka_compose "$next" up -d --no-build --no-deps --pull never "$SERVICE" && wait_verified "$id" "$sha"; then
       mv -f "$next" "$STATE/teka.env"
       write_kv "$STATE/current" "MODE=teka" "IMAGE=$id" "RELEASE=$sha"
@@ -523,13 +600,17 @@ case "$CMD" in
     ;;
 
   rollback)
+    # Application only, independent of RELEASE_APPROVAL_MODE (no approval is consumed or re-opened by a rollback).
     take_dry_run "$@"
     [ $# -eq $((1 + DRY_RUN)) ] && [ "$1" = "--confirm=rollback" ] || die "usage: rollback --confirm=rollback [--dry-run]"
+    if [ "$DRY_RUN" = 0 ]; then
+      [ -d "$STATE" ] || die "no previous application state recorded"
+      begin_mutation   # before reading the rollback target
+    fi
     [ -f "$STATE/previous" ] || die "no previous application state recorded"
     mode=$(kv_get "$STATE/previous" MODE) && image=$(kv_get "$STATE/previous" IMAGE) || die "previous-state record invalid"
     image_local_id "$image" >/dev/null || die "previous image $image is not present locally"
     if [ "$DRY_RUN" = 1 ]; then log "DRY RUN: would restore $mode $image (application only)"; exit 0; fi
-    begin_mutation
     audit "manual rollback start target=$mode:$image"
     if restore_previous; then
       audit "manual rollback verified image=$image mode=$mode"
