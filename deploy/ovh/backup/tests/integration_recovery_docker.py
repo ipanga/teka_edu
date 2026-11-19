@@ -164,12 +164,18 @@ def main(argv):
             p = os.path.join(keys, name)
             assert sh(["ssh-keygen", "-q", "-t", "ed25519", "-N", "", "-C", "lab", "-f", p]).returncode == 0
             return p
-        owner_key, wrong_key = keygen("owner"), keygen("wrong")
+        owner_key, wrong_key, source_key = keygen("owner"), keygen("wrong"), keygen("source-custodian")
         pub = open(owner_key + ".pub").read().split()
         signers = os.path.join(root, "allowed_signers")
         open(signers, "w").write('teka-db-recovery-owner namespaces="teka-db-recovery-point@v1,teka-db-recovery-target@v1" ssh-ed25519 %s\n' % pub[1])
+        ssigners = os.path.join(root, "source_signers")
+        open(ssigners, "w").write('teka-db-source-custodian namespaces="teka-db-source-fence@v1" ssh-ed25519 %s\n'
+                                  % open(source_key + ".pub").read().split()[1])
         conf = os.path.join(root, "recovery.conf")
-        open(conf, "w").write("ALLOWED_SIGNERS=%s\nALLOWED_SIGNERS_SHA256=%s\n" % (signers, broker.sha256_file(signers)))
+        conf_text = ("ALLOWED_SIGNERS=%s\nALLOWED_SIGNERS_SHA256=%s\nSOURCE_SIGNERS=%s\nSOURCE_SIGNERS_SHA256=%s\nSOURCE_FENCE_KEY=%s\n"
+                     % (signers, broker.sha256_file(signers), ssigners, broker.sha256_file(ssigners), source_key))
+        open(conf, "w").write(conf_text)
+        os.chmod(conf, 0o600)
 
         def sign(path, ns, key=owner_key):
             if os.path.exists(path + ".sig"):
@@ -181,28 +187,44 @@ def main(argv):
                "TEKA_DBREC_TEST_PSQL_SOURCE": " ".join(S.psql_argv()), "TEKA_DBREC_TEST_PSQL_ADMIN": " ".join(T.psql_argv()),
                "TEKA_DBREC_TEST_PSQL_MIGRATOR": " ".join(T.psql_argv(user="teka_migrator")), "TEKA_DBREC_TEST_STAGE_CONTAINER": T.name,
                "TEKA_DBREC_TEST_HOSTNAME": "teka-db-recovery-lab"}
-        if "--diag" in argv:  # lab diagnostics: verbose psql errors kept under the disposable root, copied to <work>/diag
-            env["TEKA_DBREC_TEST_KEEP_STDERR"] = "1"
+
+        def fence(phase, name, *extra, e2=None):
+            p = os.path.join(files, name)
+            rc, out, ref = run_broker(e2 or env, "fence-identity", "--phase=" + phase, "--out=" + p, *extra)
+            return rc, out, ref, p, p + ".sig"
+
+        # ------------------------------------------------------------------ test-mode boundary (no real runner)
+        rc, out, ref = run_broker(dict(env, TEKA_DBREC_TEST_PSQL_ADMIN="psql -h /var/run/postgresql -U postgres -d teka_production"), "status")
+        check("test mode refuses a non-disposable database runner", rc == 3 and ref == "test_runner_not_disposable", ref)
+        rc, out, ref = run_broker(dict(env, TEKA_DBREC_TEST_PSQL_ADMIN="docker exec -i teka-dbrec-absent-0 psql -U postgres"), "status")
+        check("test mode refuses a runner whose container is not an inspected offline disposable", rc == 3 and ref == "test_runner_not_disposable", ref)
+        rc, out, ref = run_broker({k: v for k, v in env.items() if k != "TEKA_DBREC_TEST_PSQL_ADMIN"}, "status")
+        check("test mode never falls back to the real local cluster", rc == 3 and ref == "test_mode_requires_disposable_runner", ref)
 
         # ------------------------------------------------------------------ fence, dump, fence (FENCED lane)
-        rc, out, ref = run_broker(env, "fence-identity", "--phase=t_dump", "--out=" + os.path.join(files, "unfenced.json"))
-        check("fence-identity on an UNFENCED source reports fenced=false (exit 3)", rc == 3 and '"fenced": false' in out, ref)
-        rc, out, _ = run_broker(env, "assess", "--t-dump=" + os.path.join(files, "unfenced.json"))
+        rc, out, ref, unf, unf_sig = fence("t_dump", "unfenced.json")
+        check("fence-identity on an UNFENCED source reports fenced=false (exit 3), still signed by the source custodian",
+              rc == 3 and '"fenced": false' in out and os.path.isfile(unf_sig), ref)
+        rc, out, _ = run_broker(env, "assess", "--t-dump=" + unf, "--t-dump-sig=" + unf_sig)
         check("assess: unfenced evidence -> HOLD", rc == 3 and '"HOLD"' in out)
         S.q("postgres", "ALTER DATABASE teka_production CONNECTION LIMIT 0; ALTER ROLE teka_app NOLOGIN; ALTER ROLE teka_migrator NOLOGIN;")
-        t_dump = os.path.join(files, "t_dump.json")
-        rc, out, ref = run_broker(env, "fence-identity", "--phase=t_dump", "--out=" + t_dump)
-        check("fence-identity T_dump: fenced (connection limit 0, both login roles NOLOGIN, no backend)", rc == 0 and '"fenced": true' in out, ref)
+        rc, out, ref, t_dump, t_dump_sig = fence("t_dump", "t_dump.json")
+        check("fence-identity T_dump: fenced (connection limit 0, both login roles NOLOGIN, no backend), source-signed", rc == 0 and '"fenced": true' in out, ref)
         plain = os.path.join(files, "teka_production.dump")
         r = subprocess.run(["docker", "exec", S.name, "pg_dump", "-U", "postgres", "-d", "teka_production", "-Fc"], stdin=subprocess.DEVNULL, capture_output=True)
         open(plain, "wb").write(r.stdout)
         check("custom-format dump of the fenced source", r.returncode == 0 and r.stdout[:5] == b"PGDMP")
         time.sleep(1.2)
-        t_final = os.path.join(files, "t_final.json")
-        rc, out, ref = run_broker(env, "fence-identity", "--phase=t_final", "--out=" + t_final)
-        check("fence-identity T_final: still fenced", rc == 0, ref)
-        rc, out, _ = run_broker(env, "assess", "--t-dump=" + t_dump, "--t-final=" + t_final)
+        rc, out, ref, t_final, t_final_sig = fence("t_final", "t_final.json", "--archive=" + plain)
+        check("fence-identity T_final: still fenced; the dump's SHA-256 attested AT SOURCE", rc == 0
+              and json.load(open(t_final))["archive"]["plaintext_sha256"] == broker.sha256_file(plain), ref)
+        rc, out, _ = run_broker(env, "assess", "--t-dump=" + t_dump, "--t-dump-sig=" + t_dump_sig, "--t-final=" + t_final, "--t-final-sig=" + t_final_sig)
         check("assess T_dump == T_final -> ADOPTABLE", rc == 0 and '"ADOPTABLE"' in out)
+        # Another dump of the SAME fenced source (a nightly-like copy): different bytes, never attested -> refused.
+        time.sleep(1.2)
+        other = os.path.join(files, "other.dump")
+        open(other, "wb").write(subprocess.run(["docker", "exec", S.name, "pg_dump", "-U", "postgres", "-d", "teka_production", "-Fc"],
+                                               stdin=subprocess.DEVNULL, capture_output=True).stdout)
         identity = os.path.join(keys, "age-identity.txt")
         r = sh(["age-keygen", "-o", identity])
         recipient = [l for l in r.stderr.decode().splitlines() if l.startswith("Public key:")][0].split()[-1]
@@ -212,9 +234,28 @@ def main(argv):
         os.unlink(zst)
         point = os.path.join(files, "point.json")
         release_sha = sh(["git", "-C", REPO, "rev-parse", "HEAD"]).stdout.decode().strip()
-        rc, out, ref = run_broker(env, "write-recovery-point", "--t-dump=" + t_dump, "--t-final=" + t_final, "--archive=" + plain, "--ciphertext=" + enc,
-                                  "--release-sha=" + release_sha, "--out=" + point, "--object-key=postgresql/teka_production/teka_production_20261119T000000Z.dump.zst.age")
-        check("S1 recovery point written (interval evidence derived: fenced_equal)", rc == 0, ref)
+
+        def write_point(out_path, td=t_dump, tds=t_dump_sig, tf=t_final, tfs=t_final_sig, archive=plain):
+            return run_broker(env, "write-recovery-point", "--t-dump=" + td, "--t-dump-sig=" + tds, "--t-final=" + tf, "--t-final-sig=" + tfs,
+                              "--archive=" + archive, "--ciphertext=" + enc, "--release-sha=" + release_sha, "--out=" + out_path,
+                              "--object-key=postgresql/teka_production/teka_production_20261119T000000Z.dump.zst.age")
+        rc, out, ref = write_point(os.path.join(files, "p-other.json"), archive=other)
+        check("PROVENANCE: a dump not attested at source by T_final (nightly-like copy of the same source) is never eligible",
+              rc == 3 and ref == "archive_not_attested_by_source_fence" and broker.sha256_file(other) != broker.sha256_file(plain), ref)
+        forged = os.path.join(files, "t_final-forged.json")
+        shutil.copy(t_final, forged)
+        rc, out, ref = write_point(os.path.join(files, "p-forged.json"), tf=forged, tfs=sign(forged, broker.NS_FENCE, owner_key))
+        check("PROVENANCE: a fence record signed by the OWNER key (not the pinned source custodian) refused", rc == 3 and ref == "signature_invalid", ref)
+        edited = json.load(open(t_final))
+        edited["fence"]["other_backends"] = 0
+        edited["captured_at"] = edited["fence"]["captured_at"] = "2099-01-01T00:00:00Z"
+        os.unlink(forged)
+        open(forged, "wb").write(broker.canonical_json(edited))
+        shutil.copy(t_final_sig, forged + ".sig2")
+        rc, out, ref = write_point(os.path.join(files, "p-edited.json"), tf=forged, tfs=forged + ".sig2")
+        check("PROVENANCE: an edited fence record with the original source signature refused", rc == 3 and ref == "signature_invalid", ref)
+        rc, out, ref = write_point(point)
+        check("S1 recovery point written (interval evidence derived: fenced_equal; both fences source-signed; archive attested)", rc == 0, ref)
         os.unlink(plain)
         point_sig = sign(point, broker.NS_POINT)
         plain2 = os.path.join(files, "decrypted.dump")
@@ -224,8 +265,11 @@ def main(argv):
         # ------------------------------------------------------------------ bundle (reference + quarantine)
         bundle = os.path.join(files, "bundle")
         t0 = time.monotonic()
-        rc, out, ref = run_broker(env, "build-bundle", "--point=" + point, "--point-sig=" + point_sig, "--archive=" + plain2, "--t-dump=" + t_dump,
-                                  "--t-final=" + t_final, "--migrations=" + os.path.join(REPO, "src/server/db/migrations"), "--out=" + bundle)
+        def build(p, psig, archive, tf, tfs, out_dir):
+            return run_broker(env, "build-bundle", "--point=" + p, "--point-sig=" + psig, "--archive=" + archive, "--t-dump=" + t_dump,
+                              "--t-dump-sig=" + t_dump_sig, "--t-final=" + tf, "--t-final-sig=" + tfs,
+                              "--migrations=" + os.path.join(REPO, "src/server/db/migrations"), "--out=" + out_dir)
+        rc, out, ref = build(point, point_sig, plain2, t_final, t_final_sig, bundle)
         TIMINGS["bundle_seconds"] = round(time.monotonic() - t0, 1)
         check("bundle: reference from the exact migrations == source catalog; archive inventory exact; quarantine content == S1", rc == 0, ref or out[-300:])
         if rc != 0:
@@ -239,8 +283,27 @@ def main(argv):
             rc, out, ref = run_broker(env, "prepare-target")
             return rc, (json.loads(out.splitlines()[0]) if rc == 0 else {}), ref
 
+        def write_hba(text, reload=True):
+            sh(["docker", "exec", "-i", T.name, "sh", "-c", 'cat > "$PGDATA/pg_hba.conf"'], data=text.encode())
+            if reload:
+                T.q("postgres", "SELECT pg_reload_conf();")
+                time.sleep(0.5)
+
+        def app_can_login():
+            return sh(T.psql_argv(user="teka_app") + ["-c", "SELECT 1"]).returncode == 0
+
+        for label, extra in (("+group", "local teka_production +teka_authz trust\n"), ("all users", "local all all reject\nlocal teka_production all trust\n"),
+                             ("host path for the migrator", "host teka_production teka_migrator 127.0.0.1/32 trust\n")):
+            write_hba(hba + extra)
+            rc, _, ref = prepare()
+            check("HBA fail-closed: %s rule -> prepare-target refused" % label, rc == 3 and ref == "target_not_preparable", ref)
+        # File closed but the LOADED rules open (edited without reload): prepare reloads, after which teka_app is out.
+        write_hba(hba + "local teka_production teka_app trust\n")
+        loaded_open = app_can_login()
+        write_hba(hba, reload=False)
         rc, prep, ref = prepare()
-        check("prepare-target: empty DB, role model, closed HBA, fresh nonce", rc == 0 and prep.get("system_identifier") == t_sysid, ref)
+        check("prepare-target: empty DB, role model, closed HBA RELOADED (loaded-open file-closed case closed), fresh nonce",
+              loaded_open and rc == 0 and prep.get("system_identifier") == t_sysid and not app_can_login(), ref)
 
         def authorize(nonce, sysid=t_sysid, host="teka-db-recovery-lab", statement=broker.TARGET_STATEMENT, b=bundle, name="auth.json", key=owner_key,
                       ns=broker.NS_TARGET):
@@ -298,7 +361,7 @@ def main(argv):
         check("T4 expired authorization refused", rc == 3 and ref == "target_expired_or_future", ref)
         open(os.path.join(root, "pin-bad.conf"), "w").write("x")
         good_conf = open(conf).read()
-        open(conf, "w").write("ALLOWED_SIGNERS=%s\nALLOWED_SIGNERS_SHA256=%s\n" % (signers, "0" * 64))
+        open(conf, "w").write(conf_text.replace(broker.sha256_file(signers), "0" * 64))
         rc, out, ref = adopt(a, s)
         check("T4 allowed_signers pin mismatch refused", rc == 3 and ref == "signers_pin_mismatch", ref)
         open(conf, "w").write(good_conf)
@@ -336,10 +399,14 @@ def main(argv):
         a, s = authorize(prep["nonce"], name="auth-timeout.json")
         rc, out, ref = adopt(a, s, extra_env={"TEKA_DBREC_TEST_INJECT": "sleep:40:60"}, extra=("--max-seconds=12",))
         res = json.loads(out.splitlines()[0]) if out.strip().startswith("{") else {}
-        check("T7 wall-clock timeout -> backend terminated, ROLLED_BACK, target empty",
-              rc == 3 and res.get("adopt") == "ROLLED_BACK" and res.get("code") == "timeout" and target_empty(), res)
+        check("T7 wall-clock timeout (12 s) -> process group killed, tagged backend terminated, ROLLED_BACK, target empty, bounded wall time",
+              rc == 3 and res.get("adopt") == "ROLLED_BACK" and res.get("code") == "timeout" and target_empty()
+              and isinstance(res.get("seconds"), (int, float)) and res["seconds"] < 12 + 30, res)
+        check("T7 no recovery backend left on the target", T.q("postgres", "SELECT count(*) FROM pg_stat_activity WHERE application_name LIKE 'teka-db-recovery-%'") == "0")
         rc, out, _ = run_broker(env, "status")
-        check("status after the timeout resolves to 'empty' (no ambiguous state)", '"status": "empty"' in out, out[:200])
+        st = json.loads(out.splitlines()[0]) if out.strip().startswith("{") else {}
+        check("status after the timeout: target 'empty', every generation resolved (ROLLED_BACK), none UNRESOLVED / AMBIGUOUS",
+              st.get("status") == "empty" and st.get("generations") and all(g["result"] == "ROLLED_BACK" for g in st["generations"]), out[:300])
 
         # ------------------------------------------------------------------ happy path (with source-file replacement)
         rc, prep, ref = prepare()
@@ -377,10 +444,24 @@ def main(argv):
         for t in ("auth_user", "auth_account", "auth_two_factor", "auth_mfa_state", "auth_security_state", "staff_role_grant", "household",
                   "household_membership", "child_profile", "child_grant", "child_enrollment", "invitation_child_grant", "learning_session",
                   "activity_event", "session_day_binding", "monthly_package", "package_revision", "lesson_revision", "owner_decision",
-                  "owner_decision_attestation", "editorial_presentation", "editorial_qa_gate", "published_lesson", "audit_event", "mail_outbox",
+                  "owner_decision_attestation", "editorial_presentation", "editorial_qa_gate", "published_lesson", "audit_event",
                   "curriculum_revision", "lesson_slot"):
             sql = "SET TimeZone='UTC'; SELECT count(*) || ':' || coalesce(md5(string_agg(x::text, '' ORDER BY x::text)), '') FROM %s x" % t
             check("content preserved exactly: %s" % t, src_digest(sql) == q(sql) and not q(sql).startswith("ERROR"))
+        # Mail: history kept; the jobs active at the fence finished natively, never re-sent nor re-queued.
+        hist = ("SET TimeZone='UTC'; SELECT count(*) || ':' || coalesce(md5(string_agg(x::text, '' ORDER BY x::text)), '') FROM mail_outbox x "
+                "WHERE id NOT IN ('61000000-0000-4000-8000-000000000001', '61000000-0000-4000-8000-000000000002')")
+        check("mail: every other outbox / ledger row preserved exactly; same row count", src_digest(hist) == q(hist)
+              and src_digest("SELECT count(*) FROM mail_outbox") == q("SELECT count(*) FROM mail_outbox"))
+        check("mail: source held one PENDING and one CLAIMED job at the fence",
+              src_digest("SELECT string_agg(status, ',' ORDER BY id) FROM mail_outbox WHERE id::text LIKE '61000000-%'") == "pending,claimed")
+        mail = q("SELECT string_agg(concat_ws(':', status, uncertain, attempts, completed_at IS NOT NULL, claim_token IS NULL AND lease_until IS NULL, last_outcome), ',' ORDER BY id) "
+                 "FROM mail_outbox WHERE id::text LIKE '61000000-%'")
+        check("mail: pending -> abandoned_not_accepted (certain, never sent); claimed -> abandoned_unknown (uncertain, lease cleared); no new attempt",
+              mail == "abandoned_not_accepted:f:0:t:t:window_expired,abandoned_unknown:t:1:t:t:lease_expired", mail)
+        check("mail: no job left pending or claimed, nothing marked accepted by the recovery",
+              q("SELECT count(*) FROM mail_outbox WHERE status IN ('pending', 'claimed')") == "0"
+              and q("SELECT count(*) FROM mail_outbox WHERE status = 'accepted'") == src_digest("SELECT count(*) FROM mail_outbox WHERE status = 'accepted'"))
         check("editorial hashes preserved (manifest / content SHA-256 bound and recomputable)",
               q("SELECT bool_and(manifest_sha256 = teka_jsonb_sha256(manifest)) FROM package_revision") == "t"
               and q("SELECT bool_and(content_sha256 = teka_jsonb_sha256(content)) FROM lesson_revision") == "t")
@@ -398,6 +479,94 @@ def main(argv):
               and q("SELECT count(*) FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace WHERE n.nspname = 'public' AND relrowsecurity AND relforcerowsecurity") == "12")
         check("no CREATE on public for teka_authz / teka_editor / teka_app after COMMIT",
               q("SELECT has_schema_privilege('teka_authz','public','CREATE') OR has_schema_privilege('teka_editor','public','CREATE') OR has_schema_privilege('teka_app','public','CREATE')") == "f")
+        check("unrelated sister database unchanged", T.q("sister_sentinel", "SELECT md5(string_agg(s::text, ',')) FROM sentinel s") == sister0)
+        check("teka_app cannot log in before the owner opens HBA (no-op start)", sh(T.psql_argv(user="teka_app") + ["-c", "SELECT 1"]).returncode != 0)
+
+        # ------------------------------------------------------------------ replay (T5)
+        rc, out, ref = adopt(auth_ok, sig_ok)
+        check("T5 replay of the consumed authorization refused", rc == 3 and ref == "authorization_already_consumed", ref)
+        cdir = os.path.join(root, "state", "consumed")
+        os.rename(cdir, cdir + ".aside")
+        os.makedirs(cdir, mode=0o700)
+        rc, out, ref = adopt(auth_ok, sig_ok)
+        check("T5 marker deleted: still refused (single-use preparation used, target not empty)", rc == 3 and ref in ("target_not_prepared", "target_not_preparable"), ref)
+        os.rmdir(cdir)
+        os.rename(cdir + ".aside", cdir)
+        rc, out, ref = prepare()
+        check("prepare-target refuses a non-empty target", rc == 3 and ref == "target_not_preparable", ref)
+
+        # ------------------------------------------------------------------ verify / open-check: signed, bound, live
+        open_bind = first.get("open_binding", "")
+        check("adopt printed the open binding of its committed outcome", isinstance(open_bind, str) and len(open_bind) == 64, open_bind)
+        signed = ["--point=" + point, "--point-sig=" + point_sig, "--authorization=" + auth_ok, "--authorization-sig=" + sig_ok, "--bundle=" + bundle]
+        rc, out, ref = run_broker(env, "verify", *signed)
+        check("verify (standalone): signed S1 + S2 of the committed generation, recomputed live -> PASS", rc == 0 and "RECOVERY_VERIFY=PASS" in out, ref or out[-200:])
+        rc, out, ref = run_broker(env, "verify", *(signed[:2] + ["--authorization=" + os.path.join(files, "auth-f10.json"),
+                                                               "--authorization-sig=" + os.path.join(files, "auth-f10.json.sig")] + signed[4:]))
+        check("verify with a ROLLED_BACK generation's authorization refused (old unrelated generation never qualifies)",
+              rc == 3 and ref == "generation_not_committed", ref)
+        rc, out, ref = run_broker(env, "verify", *(signed[:3] + ["--authorization-sig=" + os.path.join(files, "auth-f10.json.sig"), signed[4]]))
+        check("verify with a signature of another record refused", rc == 3 and ref == "signature_invalid", ref)
+        rc, out, ref = run_broker(env, "verify", *(signed[:4] + ["--bundle=" + tampered]))
+        check("verify with a substituted bundle refused", rc == 3 and ref in ("bundle_file_sha_mismatch", "bundle_not_of_this_generation"), ref)
+        oc = signed + ["--t-final=" + t_final, "--t-final-sig=" + t_final_sig]
+        rc, out, _ = run_broker(env, "open-check", *oc)
+        check("open-check without a T_open fence record -> HOLD", rc == 3 and "t_open_missing_or_invalid:record_missing" in out, out[-200:])
+        later = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time() + 25 * 3600))
+        env_later = dict(env, TEKA_DBREC_TEST_NOW=later)
+        _, _, _, t_wrong, t_wrong_sig = fence("t_open", "t_open-wrong.json", "--binding=" + "0" * 64, e2=env_later)
+        rc, out, _ = run_broker(env_later, "open-check", *(oc + ["--t-open=" + t_wrong, "--t-open-sig=" + t_wrong_sig]))
+        check("open-check with a T_open bound to another outcome -> HOLD", rc == 3 and "t_open_not_bound_to_this_outcome" in out, out[-200:])
+        rc, _, ref, t_open_now, t_open_now_sig = fence("t_open", "t_open-now.json", "--binding=" + open_bind)
+        rc, out, _ = run_broker(env, "open-check", *(oc + ["--t-open=" + t_open_now, "--t-open-sig=" + t_open_now_sig]))
+        check("open-check before the e-mail verification TTL elapsed since the fence -> HOLD", rc == 3 and "email_verification_ttl_not_elapsed" in out
+              and "t_open_" not in out.split('"reasons"')[1].split("]")[0], out[-300:])
+        _, _, _, t_open, t_open_sig = fence("t_open", "t_open.json", "--binding=" + open_bind, e2=env_later)
+        ed = json.load(open(t_open))
+        ed["fence"]["app_login"] = False
+        ed["catalog_digest"] = "0" * 64
+        t_ed = os.path.join(files, "t_open-edited.json")
+        open(t_ed, "wb").write(broker.canonical_json(ed))
+        rc, out, _ = run_broker(env_later, "open-check", *(oc + ["--t-open=" + t_ed, "--t-open-sig=" + t_open_sig]))
+        check("open-check with an edited T_open (source signature no longer matches) -> HOLD", rc == 3 and "t_open_missing_or_invalid:signature_invalid" in out, out[-200:])
+        too_late = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time() + 27 * 3600))
+        rc, out, _ = run_broker(dict(env, TEKA_DBREC_TEST_NOW=too_late), "open-check", *(oc + ["--t-open=" + t_open, "--t-open-sig=" + t_open_sig]))
+        check("open-check with a stale T_open (> 1 h old) -> HOLD", rc == 3 and "t_open_stale_or_future" in out, out[-200:])
+        rc, out, _ = run_broker(env_later, "open-check", *(oc + ["--t-open=" + t_open, "--t-open-sig=" + t_open_sig]))
+        res = json.loads(out.splitlines()[0]) if out.strip().startswith("{") else {}
+        check("open-check: signed T_open bound to this outcome, fresh, == T_final, TTL elapsed, live verify PASS -> OPEN_READY + binding to compare",
+              rc == 0 and "RECOVERY_OPEN=OPEN_READY" in out and res.get("open_binding") == open_bind
+              and res.get("authorization_sha256") == broker.sha256_file(auth_ok) and res.get("target_system_identifier") == t_sysid, out[-300:])
+        write_hba(hba + "local teka_production teka_app trust\n")
+        rc, out, _ = run_broker(env_later, "open-check", *(oc + ["--t-open=" + t_open, "--t-open-sig=" + t_open_sig]))
+        check("open-check after the HBA was opened -> HOLD (gate only before opening)", rc == 3 and "hba_already_open" in out, out[-200:])
+        check("owner opens HBA (separate act): teka_app logs in, class canonical_production",
+              T.q("teka_production", "SELECT teka_database_purpose_class()", user="teka_app") == "canonical_production")
+
+        # ------------------------------------------------------------------ T8 hostile / divergent archives (defence in depth)
+        # Even an archive that the (fenced, unchanged) source custodian attested in a T_final is never trusted as
+        # SQL: the native TOC inventory and the quarantine content proof still refuse it.
+        def hostile_case(n, prep_sql):
+            S.q("postgres", "CREATE DATABASE teka_hostile TEMPLATE teka_production;")
+            S.q("teka_hostile", prep_sql)
+            hostile = os.path.join(files, "hostile-%d.dump" % n)
+            open(hostile, "wb").write(subprocess.run(["docker", "exec", S.name, "pg_dump", "-U", "postgres", "-d", "teka_hostile", "-Fc"],
+                                                     stdin=subprocess.DEVNULL, capture_output=True).stdout)
+            S.q("postgres", "DROP DATABASE teka_hostile;")
+            rc, _, ref, tfh, tfh_sig = fence("t_final", "t_final-hostile-%d.json" % n, "--archive=" + hostile)
+            assert rc == 0, ref
+            hp = dict(json.load(open(point)))
+            hp["archive"] = dict(hp["archive"], plaintext_sha256=broker.sha256_file(hostile), plaintext_bytes=os.path.getsize(hostile))
+            hp["fence"] = dict(hp["fence"], t_final_sha256=broker.sha256_file(tfh), t_final_captured_at=json.load(open(tfh))["captured_at"])
+            hpath = os.path.join(files, "point-hostile-%d.json" % n)
+            open(hpath, "wb").write(broker.canonical_json(hp))
+            return build(hpath, sign(hpath, broker.NS_POINT), hostile, tfh, tfh_sig, os.path.join(files, "bundle-h%d" % n))
+        rc, out, ref = hostile_case(1, "SELECT lo_create(0);")
+        check("T8 archive with an extra data category (large object) refused by the native TOC inventory", rc == 3 and ref == "archive_data_entry_refused", ref)
+        rc, out, ref = hostile_case(2, "UPDATE child_profile SET preferred_name = 'RCANARY changed', version = version + 1 WHERE id = 'f0000000-0000-4000-8000-000000000002'")
+        check("T8 archive whose content differs from the fenced source refused (quarantine manifest != S1)", rc == 3 and ref == "hold_archive_content_differs_from_fenced_source", ref)
+
+        # ------------------------------------------------------------------ after the owner opened: fresh sign-in, RLS
         # RLS: real context with a NEW session (the old ones no longer exist).
         new_sid = q("INSERT INTO auth_session (token, user_id, expires_at, teka_assurance, teka_lifetime, teka_authenticated_at, teka_last_activity_at, teka_credential_version, teka_proof_security_epoch) "
                     "SELECT 'fresh-lab-token', st.user_id, now() + interval '1 hour', 'password', 'parent_sliding', statement_timestamp(), statement_timestamp(), st.credential_version, st.security_epoch "
@@ -413,78 +582,25 @@ def main(argv):
         stale = q(ctx % ("40000000-0000-4000-8000-000000000004", "a0000000-0000-4000-8000-000000000004",
                          "public.teka_editorial_create_package('2026-10', array['PS','GS'])"))
         check("old staff session + its step-up cannot act (editorial definer refuses with its own code)", stale == "ERROR TKE01", stale)
-        check("unrelated sister database unchanged", T.q("sister_sentinel", "SELECT md5(string_agg(s::text, ',')) FROM sentinel s") == sister0)
-        check("teka_app cannot log in before the owner opens HBA (no-op start)", sh(T.psql_argv(user="teka_app") + ["-c", "SELECT 1"]).returncode != 0)
-
-        # ------------------------------------------------------------------ replay (T5)
-        rc, out, ref = adopt(auth_ok, sig_ok)
-        check("T5 replay of the consumed authorization refused", rc == 3 and ref == "authorization_already_consumed", ref)
-        shutil.rmtree(os.path.join(root, "state", "consumed"))
-        os.makedirs(os.path.join(root, "state", "consumed"), mode=0o700)
-        rc, out, ref = adopt(auth_ok, sig_ok)
-        check("T5 marker deleted: still refused (single-use preparation used, target not empty)", rc == 3 and ref in ("target_not_prepared", "target_not_preparable"), ref)
-        rc, out, ref = prepare()
-        check("prepare-target refuses a non-empty target", rc == 3 and ref == "target_not_preparable", ref)
-
-        # ------------------------------------------------------------------ open-check
-        rc, out, _ = run_broker(env, "open-check", "--point=" + point, "--t-final=" + t_final)
-        check("open-check without a T_open fence record -> HOLD", rc == 3 and "t_open_missing" in out)
-        t_open = os.path.join(files, "t_open.json")
-        run_broker(env, "fence-identity", "--phase=t_open", "--out=" + t_open)
-        rc, out, _ = run_broker(env, "open-check", "--point=" + point, "--t-final=" + t_final, "--t-open=" + t_open)
-        check("open-check before the e-mail verification TTL elapsed since the fence -> HOLD", rc == 3 and "email_verification_ttl_not_elapsed" in out)
-        later = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time() + 25 * 3600))
-        rc, out, _ = run_broker(dict(env, TEKA_DBREC_TEST_NOW=later), "open-check", "--point=" + point, "--t-final=" + t_final, "--t-open=" + t_open)
-        check("open-check with T_open == T_final, still fenced, TTL elapsed -> OPEN_READY", rc == 0 and "RECOVERY_OPEN=OPEN_READY" in out, out[-300:])
-        sh(["docker", "exec", "-i", T.name, "sh", "-c", 'cat >> "$PGDATA/pg_hba.conf"'], data=b"local teka_production teka_app trust\n")
-        T.q("postgres", "SELECT pg_reload_conf();")
-        check("owner opens HBA (separate act): teka_app logs in, class canonical_production",
-              T.q("teka_production", "SELECT teka_database_purpose_class()", user="teka_app") == "canonical_production")
-
-        # ------------------------------------------------------------------ T2 post-dump writes on the source -> HOLD
+        # ------------------------------------------------------------------ T2 source writes after the dump -> HOLD
         def mutate_and_assess(label, sql):
             S.q("postgres", "ALTER ROLE teka_migrator LOGIN;")
             S.q("teka_production", sql)
             S.q("postgres", "ALTER ROLE teka_migrator NOLOGIN;")
-            p = os.path.join(files, "t_final-%s.json" % label)
-            rc, out, ref = run_broker(env, "fence-identity", "--phase=t_final", "--out=" + p)
-            rc2, out2, _ = run_broker(env, "assess", "--t-dump=" + t_dump, "--t-final=" + p)
-            rc3, out3, ref3 = run_broker(env, "write-recovery-point", "--t-dump=" + t_dump, "--t-final=" + p, "--archive=" + plain2, "--ciphertext=" + enc,
-                                         "--release-sha=" + release_sha, "--out=" + os.path.join(files, "p-%s.json" % label))
+            rc, out, ref, p, psig = fence("t_final", "t_final-%s.json" % label, "--archive=" + plain2)
+            rc2, out2, _ = run_broker(env, "assess", "--t-dump=" + t_dump, "--t-dump-sig=" + t_dump_sig, "--t-final=" + p, "--t-final-sig=" + psig)
+            rc3, out3, ref3 = write_point(os.path.join(files, "p-%s.json" % label), tf=p, tfs=psig, archive=plain2)
             check("T2 post-dump %s -> HOLD (assess) and no recovery point" % label,
                   rc == 0 and rc2 == 3 and "source_changed_between_fences" in out2 and rc3 == 3 and ref3 == "hold_source_changed_between_fences", ref3)
         mutate_and_assess("child-grant-revoke", "UPDATE child_grant SET revoked_at = now(), revoked_by_user_id = 'a0000000-0000-4000-8000-000000000001' WHERE id = '30000000-0000-4000-8000-000000000001'")
+        # The same write seen at OPEN time (after an adoption): the signed T_open differs from T_final -> HOLD.
+        _, _, _, t_open2, t_open2_sig = fence("t_open", "t_open-after-write.json", "--binding=" + open_bind, e2=env_later)
+        rc, out, _ = run_broker(env_later, "open-check", *(oc + ["--t-open=" + t_open2, "--t-open-sig=" + t_open2_sig]))
+        check("open-check: a source write after T_final (signed T_open differs) -> HOLD", rc == 3 and "hold_source_changed_after_t_final" in out, out[-200:])
         mutate_and_assess("staff-grant-revoke", "UPDATE staff_role_grant SET revoked_at = now(), revoked_by_operator = 'lab', revoke_reason = 'lab' WHERE id = 'c0000000-0000-4000-8000-000000000005'")
         mutate_and_assess("session-deletion", "DELETE FROM auth_session WHERE id = '40000000-0000-4000-8000-000000000002'")
         mutate_and_assess("child-archive", "UPDATE child_profile SET archived_at = now(), version = version + 1 WHERE id = 'f0000000-0000-4000-8000-000000000003'")
         mutate_and_assess("acl-change", "GRANT SELECT ON public.academic_year TO teka_authz")
-
-        # ------------------------------------------------------------------ T8 hostile / divergent archives
-        S.q("postgres", "ALTER DATABASE teka_production CONNECTION LIMIT 16;")
-        S.q("postgres", "CREATE DATABASE teka_hostile TEMPLATE teka_production;")
-        S.q("teka_hostile", "SELECT lo_create(0);")
-        hostile = os.path.join(files, "hostile.dump")
-        open(hostile, "wb").write(subprocess.run(["docker", "exec", S.name, "pg_dump", "-U", "postgres", "-d", "teka_hostile", "-Fc"], stdin=subprocess.DEVNULL, capture_output=True).stdout)
-        hp = dict(json.load(open(point)))
-        hp["archive"] = dict(hp["archive"], plaintext_sha256=broker.sha256_file(hostile), plaintext_bytes=os.path.getsize(hostile))
-        hpath = os.path.join(files, "point-hostile.json")
-        open(hpath, "wb").write(broker.canonical_json(hp))
-        hsig = sign(hpath, broker.NS_POINT)
-        rc, out, ref = run_broker(env, "build-bundle", "--point=" + hpath, "--point-sig=" + hsig, "--archive=" + hostile, "--t-dump=" + t_dump,
-                                  "--t-final=" + t_final, "--migrations=" + os.path.join(REPO, "src/server/db/migrations"), "--out=" + os.path.join(files, "bundle-h1"))
-        check("T8 archive with an extra data category (large object) refused by the native TOC inventory", rc == 3 and ref == "archive_data_entry_refused", ref)
-        S.q("postgres", "DROP DATABASE teka_hostile;")
-        S.q("postgres", "CREATE DATABASE teka_hostile TEMPLATE teka_production;")
-        S.q("teka_hostile", "UPDATE child_profile SET preferred_name = 'RCANARY changed', version = version + 1 WHERE id = 'f0000000-0000-4000-8000-000000000002'")
-        open(hostile, "wb").write(subprocess.run(["docker", "exec", S.name, "pg_dump", "-U", "postgres", "-d", "teka_hostile", "-Fc"], stdin=subprocess.DEVNULL, capture_output=True).stdout)
-        hp["archive"] = dict(hp["archive"], plaintext_sha256=broker.sha256_file(hostile), plaintext_bytes=os.path.getsize(hostile))
-        os.unlink(hpath)
-        open(hpath, "wb").write(broker.canonical_json(hp))
-        hsig = sign(hpath, broker.NS_POINT)
-        rc, out, ref = run_broker(env, "build-bundle", "--point=" + hpath, "--point-sig=" + hsig, "--archive=" + hostile, "--t-dump=" + t_dump,
-                                  "--t-final=" + t_final, "--migrations=" + os.path.join(REPO, "src/server/db/migrations"), "--out=" + os.path.join(files, "bundle-h2"))
-        check("T8 archive whose content differs from the fenced source refused (quarantine manifest != S1)", rc == 3 and ref == "hold_archive_content_differs_from_fenced_source", ref)
-        S.q("postgres", "DROP DATABASE teka_hostile;")
 
         # ------------------------------------------------------------------ HOLD lane: closed quarantine only (existing tool)
         hold_env = {"PATH": env["PATH"], "HOME": root, "TMPDIR": root, "TEKA_BKEG_TEST_ROOT": root}
@@ -503,7 +619,7 @@ def main(argv):
               not any(c in blob for c in CANARIES), [c.decode() for c in CANARIES if c in blob])
         check("T11 receipts are codes / counts / digests only", all(set(json.loads(l)) <= {"schema", "at", "verb", "result", "test_mode", "authorization_sha256", "recovery_point_sha256",
                                                                                          "bundle_sha256", "code", "last_phase", "seconds", "workdir_removed", "problems",
-                                                                                         "catalog_digest", "reasons", "system_identifier"}
+                                                                                         "catalog_digest", "reasons", "system_identifier", "open_binding"}
                                                                      for l in open(os.path.join(root, "state", "receipts.jsonl"))))
     finally:
         S.remove()
@@ -517,11 +633,6 @@ def main(argv):
                "checks": len(RESULTS), "failed": [r["check"] for r in RESULTS if not r["ok"]], "timings": TIMINGS, "results": RESULTS}
     with open(os.path.join(work, "recovery-integration-summary.json"), "w") as fh:
         json.dump(summary, fh, indent=1)
-    if "--diag" in argv:
-        os.makedirs(os.path.join(work, "diag"), exist_ok=True)
-        for f in os.listdir(root):
-            if f.startswith("psql-stderr-"):
-                shutil.copy(os.path.join(root, f), os.path.join(work, "diag", f))
     shutil.rmtree(root)
     print("TIMINGS: %s" % json.dumps(TIMINGS, sort_keys=True))
     print("RECOVERY INTEGRATION: %d/%d checks passed" % (len(RESULTS) - len(summary["failed"]), len(RESULTS)))

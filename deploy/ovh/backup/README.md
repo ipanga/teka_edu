@@ -140,11 +140,14 @@ restorable, correctly bound copy, not that the migration is safe.
   its own review); a written, reviewed procedure covering the seal (a copy cannot be re-bound by design), roles, RLS,
   secrets and the app's readiness gate; then the owner's explicit authorisation naming the database, cluster and steps.
 - **2026-11-19 update (prepared, lab-tested, not authorised):** that written procedure now exists for ONE lane only,
-  [`RECOVERY_RUNBOOK.md`](RECOVERY_RUNBOOK.md) + `teka_db_recovery.py`: a **fenced** source (machine-attested write
-  exclusion with equal digests before and after its custom-format dump) adopted into a NEW, EMPTY `teka_production` on
+  [`RECOVERY_RUNBOOK.md`](RECOVERY_RUNBOOK.md) + `teka_db_recovery.py`: a **fenced** source (write exclusion with
+  equal digests before and after its custom-format dump, each fence record signed by a separately pinned source-
+  custodian machine key, the dump's SHA-256 attested at source) adopted into a NEW, EMPTY `teka_production` on
   another cluster with a FRESH seal derived by the unchanged 0023 guard — still never a copy of the old seal row.
-  Everything else (unplanned total loss, unknown interval, attested-only evidence) is HOLD: this rehearsal tool and
-  its closed quarantine remain the only supported use of such a backup. This tool above is unchanged.
+  Opening needs a signed post-adoption `T_open`. Everything else (unplanned total loss, unknown interval, attested-only
+  evidence, a nightly dump on its own, a source that can no longer sign `T_open`) is HOLD: this rehearsal tool and
+  its closed quarantine remain the only supported use of such a backup. Until the custodian key is provisioned and
+  pinned (owner prerequisite), live use answers HOLD by construction. This tool above is unchanged.
 
 ## 7. Tests and evidence (this preparation)
 

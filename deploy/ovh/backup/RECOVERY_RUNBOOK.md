@@ -11,19 +11,30 @@ Tool: `deploy/ovh/backup/teka_db_recovery.py` (Python stdlib, `python3 -I`). Tes
 | **FENCED**: the source is write-excluded (§3) and machine-attested at `T_dump` and `T_final` with **equal** catalog, globals, journal and content digests, and a custom-format dump was taken between them | **ADOPTABLE** | A new, empty `teka_production` on another PostgreSQL 17 cluster receives the exact content, a fresh seal derived by the unchanged 0023 guard, and every bearer credential invalidated (§7), in ONE transaction |
 | Fence evidence missing, unfenced, unequal, owner-attested only, or the source changed after the dump | **HOLD** | No adoption. The backup is used only in the existing closed quarantine rehearsal (`teka_restore_rehearsal.py`, class `closed`, container removed) |
 | **Unplanned total loss** (source unreadable, no `T_final`) | **HOLD** | **Not solved.** No off-cluster continuous evidence (WAL archive or ledger) exists, so the interval between the last backup and the loss is unknown. §9 records the scoped design that would be needed; nothing here pretends a stale snapshot is a complete recovery |
+| Adopted, but the source can no longer produce a signed `T_open` (lost after `T_final`) | **HOLD (open refused)** | **Live use is prohibited.** `open-check` cannot prove the fence held after the adoption, so it never answers `OPEN_READY`. The tool offers no override. Any decision to open anyway is outside this tool and outside this runbook |
+| Any existing nightly backup on its own | **Never eligible** | The archive must be the one whose SHA-256 the source custodian attested in the signed `T_final` (§3) |
 
 An owner signature is **never** interval evidence: the S1 record's `interval_evidence` is derived by the tool from two
-machine-produced fence records and refused unless it is `fenced_equal` (test: owner-signed `owner_attested` → HOLD).
-Timestamps and transaction counters are recorded only as supplementary facts; the decision rests on digest equality
-and the fence state.
+**source-custodian-signed** fence records and refused unless it is `fenced_equal` (test: owner-signed
+`owner_attested` → HOLD; fence record signed by the owner key → refused; edited fence record → refused).
+Timestamps and transaction counters are recorded only as supplementary facts; the decision rests on digest equality,
+the fence state and the signatures.
+
+**Exact limit (owner-held prerequisite).** Fence evidence is only as good as the source custodian key. That key must
+be generated on the source DB VPS, held root-only (0600) there, and its public key pinned on the owner Mac and the
+target (`SOURCE_SIGNERS` + SHA-256) **before** any incident. It does not exist yet. Until it does, every live use of
+this tool answers HOLD (`conf_incomplete` / `signers_missing`), which is the intended fail-closed behaviour. The key
+proves which host produced a record; it cannot exclude a root compromise of that host (§11).
 
 ## 2. Roles, keys and files (operator-held prerequisites for a real incident)
 
 | Item | Where | Notes |
 |---|---|---|
 | Owner recovery key `teka_db_recovery_ed25519` (passphrase) | Owner Mac only | Separate from the P3 release key. Principal `teka-db-recovery-owner`, namespaces `teka-db-recovery-point@v1` (S1) and `teka-db-recovery-target@v1` (S2). The P3 key / namespace is refused, and vice versa |
-| `allowed_signers` (one line, both namespaces) | Target host `/etc/teka-db-recovery/`, root, not group/world-writable | Pinned by `ALLOWED_SIGNERS_SHA256` in `recovery.conf` |
-| `recovery.conf` (`ALLOWED_SIGNERS`, `ALLOWED_SIGNERS_SHA256`, `MIGRATOR_PASSFILE`, `TARGET_SOCKET_DIR`, `WORK_PARENT`) | Target host `/etc/teka-db-recovery/recovery.conf`, root 0600 | `WORK_PARENT` = a root 0700 tmpfs (private bundle copy) |
+| Source custodian key `teka_db_source_fence_ed25519` (no passphrase: machine key) | **Source DB VPS** only, root 0600, path in the source's `recovery.conf` as `SOURCE_FENCE_KEY` | Principal `teka-db-source-custodian`, namespace `teka-db-source-fence@v1` only. Signs fence records, nothing else. Generated and pinned **before** an incident |
+| `source_signers` (one line, the custodian public key) | Owner Mac and target host `/etc/teka-db-recovery/`, root, not group/world-writable | Pinned by `SOURCE_SIGNERS_SHA256`. The owner key is refused here and the custodian key is refused for S1 / S2 |
+| `allowed_signers` (one line, both namespaces) | Owner Mac and target host `/etc/teka-db-recovery/`, root, not group/world-writable | Pinned by `ALLOWED_SIGNERS_SHA256` in `recovery.conf` |
+| `recovery.conf` (`ALLOWED_SIGNERS`, `ALLOWED_SIGNERS_SHA256`, `SOURCE_SIGNERS`, `SOURCE_SIGNERS_SHA256`, `MIGRATOR_PASSFILE`, `TARGET_SOCKET_DIR`, `WORK_PARENT`) | Target host and owner Mac `/etc/teka-db-recovery/recovery.conf`, root 0600; on the source only `SOURCE_FENCE_KEY` | Every path component root-owned and not group/world-writable (checked; symlinks only if root-owned). `WORK_PARENT` (required on the target) = a root 0700 tmpfs (private bundle copy) |
 | `MIGRATOR_PASSFILE` (pgpass for the NEW target's `teka_migrator`) | Target host, root 0600 | New passwords at target provisioning; the old cluster's credentials are never reused |
 | age identity of the backups | Owner Mac (`~/.config/ovh-db-backup/identity.txt`) | Read in place by `age -d -i`; never copied |
 | Docker + `postgres:17.11-bookworm` (image id pinned in the tool) | Owner Mac | Offline (`--network none`), tmpfs-only reference and quarantine containers |
@@ -51,21 +62,25 @@ separate decision). Residual: a superuser can still write; the superuser is the 
 ## 4. Procedure
 
 ```sh
-# SOURCE (root): T_dump, then the backup system's custom-format dump (pg_dump -Fc) of the fenced database, then T_final.
+# SOURCE (root): T_dump, then a custom-format dump (pg_dump -Fc) of the FENCED database, then T_final, which hashes
+# that dump AT SOURCE. Each record is signed at once by the source custodian key (<out>.sig).
 python3 -I teka_db_recovery.py fence-identity --phase=t_dump  --out=t_dump.json
-#   ... dump (existing ovh-db-backup custom format, encrypted with age) ...
-python3 -I teka_db_recovery.py fence-identity --phase=t_final --out=t_final.json
-# Copy both JSON files off the source (they hold digests, counts and settings only).
+#   ... pg_dump -Fc of the fenced teka_production -> teka_production.dump (then zstd + age as the backup system does) ...
+python3 -I teka_db_recovery.py fence-identity --phase=t_final --archive=teka_production.dump --out=t_final.json
+# Copy the JSON files and their .sig off the source (digests, counts and settings only), with the ciphertext.
 
 # OWNER MAC: plaintext archive (age -d | zstd -d), then the unsigned S1, then sign it.
-python3 -I teka_db_recovery.py assess --t-dump=t_dump.json --t-final=t_final.json          # ADOPTABLE or HOLD (+ reasons)
-python3 -I teka_db_recovery.py write-recovery-point --t-dump=t_dump.json --t-final=t_final.json \
+python3 -I teka_db_recovery.py assess --t-dump=t_dump.json --t-dump-sig=t_dump.json.sig \
+    --t-final=t_final.json --t-final-sig=t_final.json.sig                                  # ADOPTABLE or HOLD (+ reasons)
+python3 -I teka_db_recovery.py write-recovery-point --t-dump=t_dump.json --t-dump-sig=t_dump.json.sig \
+    --t-final=t_final.json --t-final-sig=t_final.json.sig \
     --archive=teka_production.dump --ciphertext=<object>.dump.zst.age --release-sha=<40 hex> --out=point.json
 ssh-keygen -Y sign -f ~/.ssh/teka_db_recovery_ed25519 -n teka-db-recovery-point@v1 point.json
 python3 -I teka_db_recovery.py decrypt --point=point.json --point-sig=point.json.sig \
     --encrypted=<object>.dump.zst.age --identity=<age identity> --out=verified.dump        # SHA-bound re-decryption
 python3 -I teka_db_recovery.py build-bundle --point=point.json --point-sig=point.json.sig --archive=verified.dump \
-    --t-dump=t_dump.json --t-final=t_final.json --migrations=<release checkout>/src/server/db/migrations --out=bundle/
+    --t-dump=t_dump.json --t-dump-sig=t_dump.json.sig --t-final=t_final.json --t-final-sig=t_final.json.sig \
+    --migrations=<release checkout>/src/server/db/migrations --out=bundle/
 
 # TARGET (root): new cluster provisioned with deploy/ovh/db/provision-teka-production.sql (NEW passwords), HBA with
 # NO teka_app line, only `local teka_production teka_migrator scram-sha-256` (+ postgres peer); psql >= 17.6.
@@ -82,19 +97,33 @@ ssh-keygen -Y sign -f ~/.ssh/teka_db_recovery_ed25519 -n teka-db-recovery-target
 # TARGET (root):
 python3 -I teka_db_recovery.py adopt --point=point.json --point-sig=point.json.sig \
     --authorization=auth.json --authorization-sig=auth.json.sig --bundle=bundle/ [--max-seconds=3600]
-#   -> COMMITTED + RECOVERY_VERIFY=PASS, or ROLLED_BACK / REFUSED (target untouched; §6)
+#   -> COMMITTED + "open_binding" + RECOVERY_VERIFY=PASS, or ROLLED_BACK / AMBIGUOUS / REFUSED (§6)
+SIGNED="--point=point.json --point-sig=point.json.sig --authorization=auth.json --authorization-sig=auth.json.sig --bundle=bundle/"
+python3 -I teka_db_recovery.py verify $SIGNED                                                # re-verifiable at any time
 
-# SOURCE (root), still fenced, after verify: T_open. TARGET (root): readiness.
-python3 -I teka_db_recovery.py fence-identity --phase=t_open --out=t_open.json
-python3 -I teka_db_recovery.py open-check --point=point.json --t-final=t_final.json --t-open=t_open.json
+# SOURCE (root), still fenced, after the adoption: T_open, bound to the committed outcome (open_binding).
+python3 -I teka_db_recovery.py fence-identity --phase=t_open --binding=<open_binding> --out=t_open.json
+# TARGET (root), within 1 h of T_open:
+python3 -I teka_db_recovery.py open-check $SIGNED --t-final=t_final.json --t-final-sig=t_final.json.sig \
+    --t-open=t_open.json --t-open-sig=t_open.json.sig
 ```
 
-`open-check` prints `OPEN_READY` only when: the last adopt is `COMMITTED`, the last verify is `PASS`, the target
-reads `canonical_production`, `T_open` is fenced and equal to `T_final` (no write since), 24 h (the e-mail
-verification token TTL, `auth.ts`) have elapsed since `T_dump`, and the HBA is still closed for `teka_app`.
-**Opening is the owner's separate act** (not automated): add the `teka_app` HBA line, put the new database URL /
-passwords in the web's secrets through the separately authorised cutover, keep the web's `teka_auth_secret` unchanged
-(TOTP ciphertext depends on it), switch the web, and power the source off (or remove its `teka_app` HBA line).
+`open-check` prints `OPEN_READY` only when, under the state lock and recomputed **live** (no earlier receipt or PASS
+counts): S1 and S2 verify in their own namespaces; S2 is the consumed generation and its outcome is committed; no
+other generation is committed, ambiguous or unresolved; `T_final` is the one S1 binds; `T_open` is signed by the
+source custodian, fenced, equal to `T_final`, carries this outcome's `open_binding` (so it postdates the adoption),
+is at most 1 h old and not in the future (5 min skew); the live verification passes (catalog, globals, journal,
+content, reconciled invariants, seal bound to this cluster after S2 was issued, RLS probe); 24 h (the e-mail
+verification token TTL, `auth.ts`) have elapsed since `T_dump`; and the HBA is still closed with no non-admin
+client connected. It prints the binding: `authorization_sha256`, `recovery_point_sha256`, `bundle_sha256`,
+`target_system_identifier`, `open_binding`.
+
+**Opening is the owner's separate act** (not automated), and only directly after a live `OPEN_READY`: the owner
+compares the printed binding with the S2 they signed (`sha256sum auth.json`, the bundle SHA they authorised, the
+target system identifier) and refuses to open on any difference. Then: add the `teka_app` HBA line, put the new
+database URL / passwords in the web's secrets through the separately authorised cutover, keep the web's
+`teka_auth_secret` unchanged (TOTP ciphertext depends on it), switch the web, and power the source off (or remove
+its `teka_app` HBA line). If the source cannot produce `T_open` any more, the answer stays HOLD (§1).
 
 ## 5. What the adoption transaction does (one `psql` session as `teka_migrator`, explicit BEGIN … COMMIT)
 
@@ -111,7 +140,9 @@ passwords in the web's secrets through the separately authorised cutover, keep t
 5. Binary `\copy` of every other table (statements built from reference identifiers only), `setval` of sequences.
 6. Content proof: per table `count` + SHA-256 over sorted row hashes (canonical settings) == the signed S1 manifest;
    sequences and the migration journal equal. Any difference raises `TR020/TR021/TR022` → ROLLBACK.
-7. Reconciliation `teka-recovery-reconcile/1` (fixed, parameter-free, hash-bound in S2; §7).
+7. Reconciliation `teka-recovery-reconcile/2` (fixed, parameter-free, hash-bound in S2; §7), then its invariants
+   (no session / step-up / permit / challenge / pending factor / verification value, no pending invitation, no
+   pending or claimed mail job) proven before ENABLE RLS exists.
 8. Trusted post-data (constraints validated, indexes, triggers, ENABLE RLS, policies), then the trusted ACL entries
    (replayed last so the non-superuser owner can create triggers on definer-owned functions first), then
    `REVOKE CREATE` from the two definer owners.
@@ -130,13 +161,28 @@ catalog edit, no migration, and nothing of the suspect archive's SQL runs agains
 ## 6. Failure, timeout, replay and discard
 
 - Every failure before COMMIT leaves the target **empty** (tested at every phase). Receipts hold the SQLSTATE /
-  `TRxxx` code and the last phase only; never stderr text, SQL or values.
-- `--max-seconds`: the tool kills psql, terminates the recovery backend by its `application_name`, waits until it is
-  gone, then resolves the state read-only (`ROLLED_BACK` or `COMMITTED_AFTER_TIMEOUT`). `status` gives the same answer.
-- S2 is consumed **before** any mutation (atomic `mkdir consumed/<sha>` + receipt + fsync; never removed) and the
-  `prepared.json` nonce is retired at the same moment. A consumed or failed S2 is never retried: run
-  `prepare-target` again (new nonce) and sign a new S2. Even with the marker deleted, a replay fails (nonce retired,
-  target not empty).
+  `TRxxx` code and the last phase only; never stderr text, SQL or values. Receipt fields are allow-listed and every
+  value is checked against a code / digest shape before it is written; refusal details that are not such tokens are
+  replaced by `redacted`; any unexpected exception becomes `RECOVERY_REFUSED=internal_error_<class>` (no traceback).
+- `adopt` holds the state lock for its **whole** run: every gate (consumption, preparation, target facts, HBA
+  closure), the transaction, the outcome and the verification. A parallel broker is refused, never interleaved.
+- HBA closure: before preparing and again before adopting, the HBA **file** must be closed (every non-`reject` rule
+  is a `local` rule naming only `postgres` or `teka_migrator`; `all`, `+group`, `@file`, regex, `teka_app`, other
+  roles and every `host*` path count as open) and error-free; the tool then reloads it and waits for a newer
+  `pg_conf_load_time`, so the **loaded** rules are the closed ones; no non-admin client may remain connected.
+- Wall deadline (`--max-seconds`, default 3600): psql reads the script from a private **file** (no pipe a writer
+  could block on), runs in its own process group, and is killed (`SIGKILL` to the group) at the deadline. The
+  recovery backend carrying this run's exact tag (`teka-db-recovery-<S2 sha prefix>-<random>`, in
+  `teka_production`, as `teka_migrator`) is terminated; the state is then resolved read-only within a fixed 90 s
+  budget: `ROLLED_BACK` (empty), `COMMITTED_AFTER_TIMEOUT` / `COMMITTED_AMBIGUOUS` (committed; run `verify`), or
+  `AMBIGUOUS` (could not be resolved: the target stays closed, nothing else may be adopted or opened on this host
+  until the owner investigates). The outcome is written once per generation; `status` reports it.
+- S2 is consumed **before** any mutation (`consumed/<sha>/consumed.json`: the S1, S2, bundle, broker and plan
+  digests, the target and the time; fsync; never removed) and the `prepared.json` nonce is retired at the same
+  moment. A consumed or failed S2 is never retried: run `prepare-target` again (new nonce) and sign a new S2. Even
+  with the marker deleted, a replay fails (nonce retired, target not empty).
+- `verify`, `open-check` and `status` read only these generation records (strict shape, binding and time order),
+  never the receipt log. A generation without an outcome (crash) blocks any further adoption on the host.
 - The bundle is copied into a private 0700 work dir and every file is verified **on the copy**; later replacement
   of the source files has no effect (tested). The work dir is deleted at the end (best effort for plaintext).
 - **Discard after a failed or doubtful adoption**: leave the target closed (HBA) and run `status`. A committed target
@@ -146,7 +192,20 @@ catalog edit, no migration, and nothing of the suspect archive's SQL runs agains
 
 | Kept verbatim (proven equal to the fenced source) | Invalidated by the fixed plan |
 |---|---|
-| accounts, password hashes, TOTP factors (`auth_two_factor`), A2 recovery-code bank and counters (`auth_mfa_state`), security epochs, e-mail verification replay ledger, rate limits, staff grants (incl. revocations), households, memberships, children, grants, enrolments, learning and observation history, all editorial history (packages, revisions, gates, decisions, attestations, publications), audit events, mail outbox, curriculum, migration journal | **deleted**: sessions, step-ups, session permits, MFA challenges (incl. A2 recovery challenges), pending factors, verification values (password reset); **expired** (native terminal state): pending household invitations. Must already be empty or the transaction refuses: operator factor-replacement authorisations, the learning test clock |
+| accounts, password hashes, TOTP factors (`auth_two_factor`), A2 recovery-code bank and counters (`auth_mfa_state`), security epochs, e-mail verification replay ledger, rate limits, staff grants (incl. revocations), households, memberships, children, grants, enrolments, learning and observation history, all editorial history (packages, revisions, gates, decisions, attestations, publications), audit events, every mail row (finished jobs and ledger byte-equal), curriculum, migration journal | **deleted**: sessions, step-ups, session permits, MFA challenges (incl. A2 recovery challenges), pending factors, verification values (password reset); **expired** (native terminal state): pending household invitations; **finished, never sent** (native terminal state): outbox jobs active at the fence (below). Must already be empty or the transaction refuses: operator factor-replacement authorisations, the learning test clock |
+
+Mail (`teka-recovery-reconcile/2`, `src/server/mail/outbox.ts` semantics, nothing is enqueued or sent):
+
+- a **claimed** job may already have been handed to the provider: it becomes `abandoned_unknown`, `uncertain = true`,
+  lease and claim cleared, `last_outcome = lease_expired` — the reaper's never-resend rule;
+- a **pending** job becomes `abandoned_unknown` if already uncertain, else `abandoned_not_accepted`, with
+  `last_outcome = window_expired` — the sweep's expiry rule. Its notice (token-free) is not delivered; the user
+  re-authenticates anyway and later security notices are new jobs;
+- the table's CHECK constraints (certainty, completion, lease pairing) are live during the step; the transaction
+  proves that no job is left `pending` / `claimed`; `verify` checks the same and the row count;
+- token-bearing mail never sits in the outbox (verification, reset and invitation are ledger-only, already final):
+  reset values are deleted, pending invitations expired, and stateless e-mail verification links are covered by
+  the 24 h TTL wait before opening (below).
 
 - `cookieCache` is disabled, so an emptied `auth_session` signs every user out at the next request.
 - Stateless e-mail verification JWTs are not stored: no secret is rotated (rotation could break TOTP decryption,
@@ -185,8 +244,17 @@ What would close the unplanned case with existing building blocks, and why it is
 
 | Suite | Command | Result |
 |---|---|---|
-| Recovery unit (offline; real `ssh-keygen`) | `python3 -I tests/test_db_recovery_unit.py` (also in `tests/run_all.py`) | 31/31 OK (all offline suites 68/68), 2026-11-19 |
-| Two-cluster recovery lab (Docker, offline, REAL age / zstd / Ed25519, REAL migrator / curriculum / productionSeal / editorial definers) | `python3 -I tests/integration_recovery_docker.py --work <scratch> --node-modules <repo node_modules>` | 106/106 checks PASS, 2026-11-19 (local only; not yet in CI) |
+| Recovery unit (offline; real `ssh-keygen`) | `python3 -I -W error::ResourceWarning tests/test_db_recovery_unit.py` (also in `tests/run_all.py`) | 48/48 OK (all offline suites 85/85, 0 leftovers), 2026-11-19 |
+| Two-cluster recovery lab (Docker, offline, REAL age / zstd / Ed25519 owner + source-custodian keys, REAL migrator / curriculum / productionSeal / editorial definers) | `python3 -I tests/integration_recovery_docker.py --work <scratch> --node-modules <repo node_modules>` | 129/129 checks PASS, 2026-11-19 (local only; not yet in CI) |
+
+Added by the 2026-11-19 correction: test-mode runner boundary (non-disposable, absent container, no fallback);
+source-signed fences, owner-signed or edited fence refused, nightly-like dump never eligible; HBA `+group` / `all` /
+`host` rules refused and the loaded-open / file-closed case closed by the reload; wall deadline with process-group
+kill, no tagged backend left, every generation resolved; mail pending → `abandoned_not_accepted`, claimed →
+`abandoned_unknown` (uncertain), history byte-equal; standalone `verify` bound to the committed generation (rolled-back
+generation, foreign signature, substituted bundle refused); `open-check` HOLD without `T_open`, with a `T_open` bound
+to another outcome, edited, stale, before the TTL, after a source write, after the HBA was opened; `OPEN_READY` only
+with all gates and the printed binding equal to the signed S2.
 
 The lab seed `tests/recovery/recovery_source_seed.ts` is bundled with the repository's own esbuild and run with the
 real `drizzle-orm` / `pg` packages; the `--node-modules` directory must match `package-lock.json`.
@@ -202,8 +270,16 @@ outputs and receipts.
 
 ## 11. Residual risks
 
-- The fence and its records rely on the source operator's root chain; a forged fence record would need the owner to
-  sign it. Superuser writes are not excluded by the fence.
+- Fence records are signed by the source custodian machine key (separately pinned) and S1 / S2 by the owner key:
+  forging fence evidence needs root on the SOURCE host (custodian key) — the owner signature alone is never enough,
+  and the owner key cannot sign fences. A root compromise of the source host can still produce false fence records;
+  that is outside what any record signed on that host can exclude. Superuser writes are not excluded by the fence.
+- Source and target clocks are compared with a 5 min skew allowance; `T_open` ordering after the adoption does not
+  rely on clocks (it carries the outcome's binding), only its 1 h freshness does.
+- Test mode exists only for disposable labs: never as root, only under a private marker root, only with runners that
+  are `docker exec` into an inspected offline `teka-dbrec-*` container labelled `teka.disposable`, no remote Docker.
+  `TEKA_DBREC_TEST_NOW` re-stamps `captured_at` of lab fence records (test key, test receipts) so the 24 h wait and
+  the 1 h freshness can both be exercised; every `TEKA_DBREC_TEST_*` variable is refused outside test mode.
 - Split-brain if the source were re-opened after adoption: the fence must hold until the source is retired.
 - The plaintext archive and bundle exist on the owner Mac and in the target's tmpfs during the operation.
 - The broker's reference build re-implements drizzle's migrate loop; its fidelity is not assumed but **proven per

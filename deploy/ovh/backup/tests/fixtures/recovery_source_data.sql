@@ -91,6 +91,13 @@ INSERT INTO public.auth_verification (identifier, value, expires_at) VALUES
   ('reset-password:RCANARY-reset-token', 'a0000000-0000-4000-8000-000000000002', pg_catalog.now() + interval '30 minutes');
 INSERT INTO public.audit_event (actor_type, action, outcome, target_type, target_id, metadata) VALUES
   ('system', 'recovery_lab.synthetic', 'success', 'household', 'd0000000-0000-4000-8000-000000000001', '{"lab": "RCANARY"}');
-INSERT INTO public.mail_outbox (record_kind, message_kind, template_version, user_id, recipient_digest, payload_digest) VALUES
-  ('outbox', 'password_changed', 'teka-mail-v1', 'a0000000-0000-4000-8000-000000000002', repeat('c3', 32), repeat('d4', 32));
+INSERT INTO public.mail_outbox (id, record_kind, message_kind, notice_kind, template_version, user_id, recipient_digest, payload_digest) VALUES
+  ('61000000-0000-4000-8000-000000000001', 'outbox', 'password_changed', NULL, 'teka-mail-v1', 'a0000000-0000-4000-8000-000000000002', repeat('c3', 32), repeat('d4', 32)),
+  ('61000000-0000-4000-8000-000000000002', 'outbox', 'security_notice', 'sessions_revoked', 'teka-mail-v1', 'a0000000-0000-4000-8000-000000000004', repeat('c5', 32), repeat('d6', 32));
+COMMIT;
+-- A job claimed by a worker at the fence (it may have been handed to the provider): through the live claim guard.
+BEGIN;
+UPDATE public.mail_outbox SET status = 'claimed', attempts = 1, provider = 'mailpit', claim_token = gen_random_uuid(),
+       lease_until = clock_timestamp() + interval '60 seconds'
+ WHERE id = '61000000-0000-4000-8000-000000000002';
 COMMIT;

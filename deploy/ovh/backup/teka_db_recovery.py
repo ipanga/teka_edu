@@ -11,24 +11,31 @@ supported use of such a backup. Nothing here claims that an unplanned total loss
 
 Verbs (deploy/ovh/backup/RECOVERY_RUNBOOK.md has the full procedure):
   fence-identity   SOURCE DB VPS, root -> `runuser -u postgres -- psql` (peer), READ ONLY: fence state, catalog,
-                   globals, journal and content digests. Run at T_dump, T_final (and T_open). Counts/digests only.
-  write-recovery-point   OWNER MAC: unsigned S1 record from two fence records + the plaintext custom archive + the
-                   ciphertext. Refuses unless both are fenced and every digest is equal (HOLD otherwise).
-  decrypt          OWNER MAC: ciphertext SHA-256 == S1 BEFORE `age -d`; `zstd -d`; plaintext SHA-256 == S1.
+                   globals, journal and content digests. Run at T_dump, T_final (with --archive: the custom dump
+                   taken under the fence is hashed AT SOURCE) and T_open (with --binding: the committed outcome).
+                   The record is signed at once by the SOURCE-CUSTODIAN machine key (own principal / namespace,
+                   pinned on the owner Mac and the target): the owner never asserts fence evidence.
+  write-recovery-point   OWNER MAC: unsigned S1 record from two SIGNED fence records + the plaintext custom archive
+                   (its SHA-256 must be the one attested at source in T_final) + the ciphertext. Refuses unless both
+                   are fenced and every digest is equal (HOLD otherwise). A nightly dump alone is never eligible.
+  decrypt          OWNER MAC: private copy; ciphertext SHA-256 == S1 BEFORE `age -d`; plaintext SHA-256 == S1.
   build-bundle     OWNER MAC (local Docker, offline containers): trusted reference schema from the exact migrations,
                    archive inventory check, data-only quarantine restore as a non-superuser, data extraction.
-  prepare-target   TARGET DB host, root: empty teka_production, role model, closed HBA; emits sysid + fresh nonce.
+  prepare-target   TARGET DB host, root: empty teka_production, role model, closed + reloaded HBA; sysid + nonce.
   write-target-authorization   OWNER MAC: unsigned S2 record (single use, <= 6 h, bound to everything above).
-  adopt            TARGET DB host, root: verifies S1 + S2 (pinned owner Ed25519, dedicated namespaces), private
-                   copy of the bundle, consumes S2 durably, then ONE psql transaction as teka_migrator.
-  verify           TARGET, read-only: committed digests, seal binding, RLS probe without context, closed HBA.
-  open-check       TARGET, read-only: verify PASS + a T_open fence record equal to T_final + token TTLs elapsed.
-                   It only prints OPEN_READY or HOLD; opening the HBA line / switching the web is the owner's act.
-  status           read-only: receipts, consumed markers and the committed / empty state of the target.
+  adopt            TARGET DB host, root, under the state lock for its whole run: verifies S1 + S2 (pinned owner
+                   Ed25519, dedicated namespaces), private copy of the bundle, consumes S2 durably (generation
+                   record), then ONE psql transaction as teka_migrator; writes the generation outcome; verifies.
+  verify           TARGET, read-only: signed S1 + S2 of the COMMITTED generation; digests recomputed live.
+  open-check       TARGET, read-only: the committed generation re-verified live + a SIGNED T_open bound to its
+                   outcome, fresh, equal to T_final + token TTLs elapsed + HBA still closed. Prints OPEN_READY with
+                   the binding the owner compares before opening, or HOLD. Opening is the owner's separate act.
+  status           read-only: generations (consumed / outcome) and the committed / empty state of the target.
 
 Exit: 0 PASS / ADOPTABLE / OPEN_READY | 2 usage | 3 refused, FAIL or HOLD.
-Test mode (disposable only): TEKA_DBREC_TEST_ROOT=<dir holding .teka-dbrec-disposable> allows non-root, a state dir
-and config under that root, injected psql runners and fault injection; every receipt says test_mode=true.
+Test mode (disposable only): TEKA_DBREC_TEST_ROOT=<private dir holding .teka-dbrec-disposable>, never as root;
+state and config under that root; database runners MUST be `docker exec -i <teka-dbrec-* container>` of an
+offline container labelled teka.disposable (verified); fault injection; every receipt says test_mode=true.
 """
 from __future__ import annotations
 
@@ -43,6 +50,7 @@ import re
 import secrets
 import shlex
 import shutil
+import signal
 import socket
 import stat
 import subprocess
@@ -59,13 +67,24 @@ ROLES = ("teka_app", "teka_authz", "teka_editor", "teka_migrator")
 PRINCIPAL = "teka-db-recovery-owner"
 NS_POINT = "teka-db-recovery-point@v1"
 NS_TARGET = "teka-db-recovery-target@v1"
-SCHEMA_FENCE = "teka-db-fence-identity/1"
+# The source custodian: a machine key held root-only on the SOURCE DB VPS, provisioned and pinned BEFORE any
+# incident. It signs fence records only; it can never sign S1 / S2 and the owner key can never sign a fence.
+SOURCE_PRINCIPAL = "teka-db-source-custodian"
+NS_FENCE = "teka-db-source-fence@v1"
+SCHEMA_FENCE = "teka-db-fence-identity/2"
 SCHEMA_POINT = "teka-db-recovery-point/1"
 SCHEMA_TARGET = "teka-db-recovery-target/1"
 SCHEMA_BUNDLE = "teka-db-recovery-bundle/1"
 SCHEMA_PREPARED = "teka-db-recovery-prepared/1"
 SCHEMA_RECEIPT = "teka-db-recovery-receipt/1"
-PLAN_ID = "teka-recovery-reconcile/1"
+SCHEMA_GENERATION = "teka-db-recovery-generation/1"
+SCHEMA_OUTCOME = "teka-db-recovery-outcome/1"
+COMMITTED_RESULTS = ("COMMITTED", "COMMITTED_AFTER_TIMEOUT", "COMMITTED_AMBIGUOUS")
+OUTCOME_RESULTS = COMMITTED_RESULTS + ("ROLLED_BACK", "NOT_STARTED", "AMBIGUOUS")
+CLOCK_SKEW_SECONDS = 5 * 60
+T_OPEN_MAX_AGE_SECONDS = 60 * 60
+RESOLVE_SECONDS = 90  # fixed budget, after the --max-seconds deadline, to kill / terminate / resolve read-only
+PLAN_ID = "teka-recovery-reconcile/2"
 INTERVAL_FENCED = "fenced_equal"
 TARGET_STATEMENT = "I authorise one adoption of this fenced recovery point into this empty target."
 IMAGE = "postgres:17.11-bookworm"
@@ -94,6 +113,12 @@ TOC_DATA = re.compile(r"^(TABLE DATA|SEQUENCE SET) (public|drizzle) ([a-z_][a-z0
 DATA_LIKE = re.compile(r"^(TABLE DATA|SEQUENCE SET|BLOB|BLOBS|BLOB DATA|LARGE OBJECT|LARGE OBJECTS|MATERIALIZED VIEW DATA) ")
 ALLOWED_SIGNERS_RE = re.compile(r'^teka-db-recovery-owner namespaces="teka-db-recovery-point@v1,teka-db-recovery-target@v1" '
                                 r'ssh-ed25519 ([A-Za-z0-9+/]{68})(?: [A-Za-z0-9@._-]{1,64})?\n?\Z')
+SOURCE_SIGNERS_RE = re.compile(r'^teka-db-source-custodian namespaces="teka-db-source-fence@v1" '
+                               r'ssh-ed25519 ([A-Za-z0-9+/]{68})(?: [A-Za-z0-9@._-]{1,64})?\n?\Z')
+# Which signer file, principal and pattern verify which namespace (never interchangeable).
+TRUST = {NS_POINT: ("ALLOWED_SIGNERS", PRINCIPAL, ALLOWED_SIGNERS_RE), NS_TARGET: ("ALLOWED_SIGNERS", PRINCIPAL, ALLOWED_SIGNERS_RE),
+         NS_FENCE: ("SOURCE_SIGNERS", SOURCE_PRINCIPAL, SOURCE_SIGNERS_RE)}
+DETAIL_SAFE = re.compile(r"^[a-z0-9_.,:=@/-]{0,200}\Z")
 ED25519_BLOB_PREFIX = b"\x00\x00\x00\x0bssh-ed25519\x00\x00\x00\x20"
 SIGNATURE_RE = re.compile(r"^-----BEGIN SSH SIGNATURE-----\n(?:[A-Za-z0-9+/=]{1,76}\n){1,40}-----END SSH SIGNATURE-----\n?\Z")
 SIG_LIMIT = 8 * 1024
@@ -106,13 +131,19 @@ OWNER_ROLE = {"teka_migrator": None, "pg_database_owner": None, "teka_authz": "t
 # singleton and refuses any account, session, grant, content, decision, mail or audit row).
 PRE_SEAL_TABLES = ("public.curriculum_revision", "public.staff_guard")
 SEAL_TABLE = "public.database_purpose"
-# The fixed reconciliation plan teka-recovery-reconcile/1 (parameter-free; runs BEFORE any trigger, policy or FK
+# The fixed reconciliation plan teka-recovery-reconcile/2 (parameter-free; runs BEFORE any trigger, policy or FK
 # exists, after the loaded content was proven equal to the signed recovery point).
 EMPTIED_TABLES = ("public.auth_mfa_pending_factor", "public.auth_session_permit", "public.auth_step_up",
                   "public.auth_mfa_challenge", "public.auth_session", "public.auth_verification")
 MUST_BE_EMPTY = ("public.auth_mfa_operator_authorization", "public.learning_test_clock")
-RECONCILED_TABLES = EMPTIED_TABLES + ("public.household_invitation",)
-RECONCILE_SQL = """-- teka-recovery-reconcile/1 (fixed; no parameter; reviewed with the broker)
+RECONCILED_TABLES = EMPTIED_TABLES + ("public.household_invitation", "public.mail_outbox")
+# Mail: every row (history, ledger, digests) is kept. An outbox job still active at the fence is finished in a
+# NATIVE terminal status, never re-sent and never enqueued: a CLAIMED job may have been handed to the provider, so it
+# becomes abandoned_unknown (uncertain), exactly the reaper's SMTP rule; a PENDING job becomes the window-expiry
+# status (abandoned_unknown if already uncertain, else abandoned_not_accepted), the sweep's own rule. The guard
+# triggers do not exist yet at this step, so completion time, lease and claim are set as they would set them; the
+# table's CHECK constraints (certainty, completion and lease pairing) are live and enforce the result.
+RECONCILE_SQL = """-- teka-recovery-reconcile/2 (fixed; no parameter; reviewed with the broker)
 DO $teka_reconcile$
 BEGIN
   IF EXISTS (SELECT 1 FROM public.auth_mfa_operator_authorization) OR EXISTS (SELECT 1 FROM public.learning_test_clock) THEN
@@ -127,6 +158,8 @@ DELETE FROM public.auth_mfa_challenge;
 DELETE FROM public.auth_session;
 DELETE FROM public.auth_verification;
 UPDATE public.household_invitation SET status = 'expired', retired_at = pg_catalog.now() WHERE status = 'pending';
+UPDATE public.mail_outbox SET status = 'abandoned_unknown', uncertain = true, claim_token = NULL, lease_until = NULL, last_outcome = 'lease_expired', completed_at = pg_catalog.now() WHERE record_kind = 'outbox' AND status = 'claimed';
+UPDATE public.mail_outbox SET status = CASE WHEN uncertain THEN 'abandoned_unknown' ELSE 'abandoned_not_accepted' END, last_outcome = 'window_expired', completed_at = pg_catalog.now() WHERE record_kind = 'outbox' AND status = 'pending';
 """
 
 # Provisioning statements replayed in the disposable reference / quarantine clusters. Each line is asserted (unit
@@ -329,12 +362,13 @@ FENCE_SQL = ("SELECT pg_catalog.json_build_object("
 
 
 class Refused(Exception):
-    """A refusal with a stable, non-secret code."""
+    """A refusal with a stable, non-secret code. The detail is kept only when it is an allow-listed token string
+    (codes, section / table names, SQLSTATEs); anything else is replaced, so no untrusted text reaches an output."""
 
     def __init__(self, code: str, detail: str = ""):
         super().__init__(code)
-        self.code = code
-        self.detail = detail
+        self.code = code if DETAIL_SAFE.match(code) else "invalid_code"
+        self.detail = detail if DETAIL_SAFE.match(detail or "") else "redacted"
 
 
 def need(cond: bool, code: str, detail: str = "") -> None:
@@ -367,6 +401,30 @@ def sha256_file(path: str) -> str:
     return h.hexdigest()
 
 
+def sha256_file_once(path: str, copy_to: Optional[str] = None) -> Tuple[str, int]:
+    """(sha256, size) from ONE O_NOFOLLOW read; with copy_to, the same bytes are written to a new private file, so
+    the caller then uses the copy whose hash it holds (no hash-then-reopen race on an owner-writable path)."""
+    try:
+        fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)
+    except OSError:
+        raise Refused("input_missing")
+    h, n = hashlib.sha256(), 0
+    out = os.open(copy_to, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600) if copy_to else -1
+    try:
+        with os.fdopen(fd, "rb") as fh:
+            need(stat.S_ISREG(os.fstat(fh.fileno()).st_mode), "input_missing")
+            for b in iter(lambda: fh.read(1 << 20), b""):
+                h.update(b)
+                n += len(b)
+                if out >= 0:
+                    os.write(out, b)
+    finally:
+        if out >= 0:
+            os.fsync(out)
+            os.close(out)
+    return h.hexdigest(), n
+
+
 def canonical_json(obj: object) -> bytes:
     return (json.dumps(obj, indent=2, sort_keys=True, ensure_ascii=True) + "\n").encode("ascii")
 
@@ -380,20 +438,32 @@ def plan_sha256() -> str:
 
 
 # --------------------------------------------------------------------------------------------------- environment
+DISPOSABLE_NAME = re.compile(r"^teka-dbrec-[a-z0-9-]{1,60}\Z")
+
+
 class Env:
-    """Production vs disposable test mode. Test mode can only be entered with a marker file in a test root."""
+    """Production vs disposable test mode. Test mode can only be entered with a marker file in a private test root,
+    never as root, and every database runner it accepts is a verified offline disposable container."""
 
     def __init__(self, env: Dict[str, str]):
         self.env = env
         root = env.get("TEKA_DBREC_TEST_ROOT", "")
         self.test = bool(root)
+        self._verified: Dict[str, bool] = {}
         if self.test:
-            need(os.path.isabs(root) and os.path.isfile(os.path.join(root, TEST_MARKER)), "test_root_without_marker")
+            need(os.geteuid() != 0, "test_mode_as_root_refused")
+            need(not env.get("DOCKER_HOST") and not env.get("DOCKER_CONTEXT"), "docker_host_set")  # local daemon only
+            need(os.path.isabs(root), "test_root_without_marker")
+            root = os.path.realpath(root)
+            info = os.lstat(root) if os.path.isdir(root) else None
+            need(info is not None and info.st_uid == os.geteuid() and (info.st_mode & 0o077) == 0, "test_root_not_private")  # type: ignore[union-attr]
+            m = os.path.join(root, TEST_MARKER)
+            need(os.path.isfile(m) and not os.path.islink(m), "test_root_without_marker")
             self.state_dir = os.path.join(root, "state")
             self.conf_path = os.path.join(root, "recovery.conf")
         else:
             bad = sorted(k for k in env if k.startswith("TEKA_DBREC_TEST_"))
-            need(not bad, "test_variables_refused", ",".join(bad))
+            need(not bad, "test_variables_refused", ",".join(b.lower() for b in bad))
             self.state_dir = STATE_DIR
             self.conf_path = CONF_PATH
         self.root = root
@@ -402,11 +472,31 @@ class Env:
         if not self.test:
             need(os.geteuid() == 0, "root_required")
 
+    def disposable(self, name: str) -> str:
+        """Test mode: `name` must be an offline container labelled teka.disposable=dbrec-* (docker inspect)."""
+        need(self.test and bool(DISPOSABLE_NAME.match(name)), "test_runner_not_disposable")
+        if name not in self._verified:
+            try:
+                r = subprocess.run(["docker", "inspect", "-f", '{{index .Config.Labels "teka.disposable"}}|{{.HostConfig.NetworkMode}}', name],
+                                   stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=30)
+            except (OSError, subprocess.SubprocessError):
+                raise Refused("test_runner_not_disposable")
+            label, _, net = r.stdout.decode("ascii", "replace").strip().partition("|")
+            need(r.returncode == 0 and label.startswith("dbrec") and net == "none", "test_runner_not_disposable")
+            self._verified[name] = True
+        return name
+
     def argv(self, key: str, default: Sequence[str]) -> List[str]:
-        """An injected command prefix (test mode only)."""
-        if self.test and self.env.get(key):
-            return shlex.split(self.env[key])
-        return list(default)
+        """Production: the fixed default. Test mode: an injected `docker exec -i <disposable> psql ...` ONLY; the
+        default (a real local cluster) is refused, so no test-mode run can reach a real database."""
+        if not self.test:
+            return list(default)
+        raw = self.env.get(key, "")
+        need(bool(raw), "test_mode_requires_disposable_runner")
+        a = shlex.split(raw)
+        need(len(a) >= 5 and a[:3] == ["docker", "exec", "-i"] and a[4] == "psql", "test_runner_not_disposable")
+        self.disposable(a[3])
+        return a
 
     def hostname(self) -> str:
         if self.test and self.env.get("TEKA_DBREC_TEST_HOSTNAME"):
@@ -427,87 +517,148 @@ class Env:
         return (m.group(1), int(m.group(2)), int(m.group(3) or 0))
 
 
-def read_conf(e: Env) -> Dict[str, str]:
-    """recovery.conf: KEY=VALUE lines, root-owned 0600 in production."""
-    info = os.lstat(e.conf_path) if os.path.lexists(e.conf_path) else None
-    need(info is not None and stat.S_ISREG(info.st_mode), "conf_missing")
-    if not e.test:
-        need(info.st_uid == 0 and (info.st_mode & 0o077) == 0, "conf_permissions")  # type: ignore[union-attr]
+def secure_path(e: Env, path: str, kind: str) -> str:
+    """Refuses a path an unprivileged user could redirect or alter. Production: every component of the given path
+    and of its resolved path is root-owned, directories are not group/world-writable, symlinks only root-owned
+    (e.g. macOS /etc), the target is root-owned and (private kinds) not group/world-accessible. Test mode: the
+    resolved path lies under the private test root, is owned by the test user and is not a symlink itself.
+    kind: file_private | file_readable | dir_private. Returns the resolved path, which callers then use."""
+    need(isinstance(path, str) and os.path.isabs(path) and "\x00" not in path, "path_not_absolute")
+    real = os.path.realpath(path)
+    try:
+        info = os.lstat(real)
+        if e.test:
+            need(os.path.commonpath([real, e.root]) == e.root and not os.path.islink(path), "path_outside_test_root")
+            need(info.st_uid == os.geteuid(), "path_owner")
+        else:
+            for p in (os.path.abspath(path), real):
+                cur = "/"
+                for comp in [c for c in p.split("/") if c]:
+                    cur = os.path.join(cur, comp)
+                    ci = os.lstat(cur)
+                    need(ci.st_uid == 0, "path_component_not_root_owned")
+                    if stat.S_ISDIR(ci.st_mode) and cur != p:
+                        need((ci.st_mode & 0o022) == 0, "path_component_writable")
+            need(info.st_uid == 0, "path_owner")
+    except OSError:
+        raise Refused("path_missing")
+    if kind == "dir_private":
+        need(stat.S_ISDIR(info.st_mode) and (info.st_mode & 0o077) == 0, "path_mode")
+    else:
+        need(stat.S_ISREG(info.st_mode), "path_not_regular")
+        need((info.st_mode & (0o077 if kind == "file_private" else 0o022)) == 0, "path_mode")
+    return real
+
+
+def read_conf(e: Env, required: Sequence[str] = ("ALLOWED_SIGNERS", "ALLOWED_SIGNERS_SHA256", "SOURCE_SIGNERS", "SOURCE_SIGNERS_SHA256")) -> Dict[str, str]:
+    """recovery.conf: KEY=VALUE lines, root-owned 0600 in a root-owned path (production)."""
+    need(os.path.lexists(e.conf_path), "conf_missing")
+    real = secure_path(e, e.conf_path, "file_private")
     out: Dict[str, str] = {}
-    with open(e.conf_path, "r", encoding="ascii") as fh:
-        for line in fh:
-            line = line.strip()
-            if not line or line.startswith("#"):
-                continue
-            k, _, v = line.partition("=")
-            need(re.match(r"^[A-Z][A-Z0-9_]{0,39}\Z", k) is not None and k not in out, "conf_syntax")
-            out[k] = v
-    for k in ("ALLOWED_SIGNERS", "ALLOWED_SIGNERS_SHA256"):
-        need(k in out, "conf_incomplete", k)
-    need(bool(HEX64.match(out["ALLOWED_SIGNERS_SHA256"])), "conf_pin")
+    fd = os.open(real, os.O_RDONLY | os.O_NOFOLLOW)
+    with os.fdopen(fd, "rb") as fh:
+        raw = fh.read(65537)
+    need(len(raw) <= 65536, "conf_syntax")
+    try:
+        text = raw.decode("ascii")
+    except UnicodeDecodeError:
+        raise Refused("conf_syntax")
+    for line in text.splitlines():
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        k, _, v = line.partition("=")
+        need(re.match(r"^[A-Z][A-Z0-9_]{0,39}\Z", k) is not None and k not in out, "conf_syntax")
+        out[k] = v
+    for k in required:
+        need(k in out, "conf_incomplete", k.lower())
+    for k in ("ALLOWED_SIGNERS_SHA256", "SOURCE_SIGNERS_SHA256"):
+        if k in out:
+            need(bool(HEX64.match(out[k])), "conf_pin")
     return out
 
 
 # --------------------------------------------------------------------------------------------------- signatures
-def read_allowed_signers(path: str, pin: str, e: Env) -> str:
+def read_once(path: str, limit: int, code: str) -> bytes:
+    """One O_NOFOLLOW read of a regular file (callers hash and parse THESE bytes; the path is never reopened)."""
+    try:
+        fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)
+    except OSError:
+        raise Refused(code)
+    with os.fdopen(fd, "rb") as fh:
+        need(stat.S_ISREG(os.fstat(fh.fileno()).st_mode), code)
+        data = fh.read(limit + 1)
+    need(len(data) <= limit, code)
+    return data
+
+
+def read_signers(path: str, pin: str, e: Env, pattern: "re.Pattern[str]" = ALLOWED_SIGNERS_RE) -> Tuple[str, bytes]:
+    """(fingerprint, exact pinned bytes). The bytes are later given to ssh-keygen from a private copy."""
     need(bool(HEX64.match(pin)), "signers_pin_shape")
-    info = os.lstat(path) if os.path.lexists(path) else None
-    need(info is not None and stat.S_ISREG(info.st_mode) and info.st_size <= 4096, "signers_missing")
-    if not e.test:
-        parent = os.lstat(os.path.dirname(os.path.abspath(path)))
-        need(info.st_uid == 0 and info.st_mode & 0o022 == 0 and parent.st_uid == 0 and parent.st_mode & 0o022 == 0,  # type: ignore[union-attr]
-             "signers_permissions")
-    with open(path, "rb") as fh:
-        data = fh.read(4097)
+    need(os.path.lexists(path), "signers_missing")
+    real = secure_path(e, path, "file_readable")
+    data = read_once(real, 4096, "signers_missing")
     need(sha256_bytes(data) == pin, "signers_pin_mismatch")
     try:
         text = data.decode("ascii")
     except UnicodeDecodeError:
         raise Refused("signers_not_ascii")
-    m = ALLOWED_SIGNERS_RE.match(text)
+    m = pattern.match(text)
     need(m is not None, "signers_shape")
     try:
         blob = base64.b64decode(m.group(1), validate=True)  # type: ignore[union-attr]
     except (ValueError, TypeError):
         raise Refused("signers_base64")
     need(len(blob) == len(ED25519_BLOB_PREFIX) + 32 and blob.startswith(ED25519_BLOB_PREFIX), "signers_not_ed25519")
-    return "SHA256:" + base64.b64encode(hashlib.sha256(blob).digest()).decode("ascii").rstrip("=")
+    return "SHA256:" + base64.b64encode(hashlib.sha256(blob).digest()).decode("ascii").rstrip("="), data
 
 
-def verify_signature(data: bytes, sig_path: str, signers: str, fingerprint: str, namespace: str) -> None:
-    need(namespace in (NS_POINT, NS_TARGET), "namespace_unknown")
-    info = os.lstat(sig_path) if os.path.lexists(sig_path) else None
-    need(info is not None and stat.S_ISREG(info.st_mode) and info.st_size <= SIG_LIMIT, "signature_missing")
-    with open(sig_path, "rb") as fh:
-        sig = fh.read(SIG_LIMIT + 1)
+def read_allowed_signers(path: str, pin: str, e: Env) -> str:
+    return read_signers(path, pin, e, ALLOWED_SIGNERS_RE)[0]
+
+
+def verify_signature(data: bytes, sig_path: str, signers: bytes, fingerprint: str, namespace: str) -> None:
+    """ssh-keygen -Y verify over `data` (stdin) with PRIVATE copies of the pinned signers bytes and of the
+    signature bytes read once: nothing is reopened from an owner-writable path after it was checked."""
+    need(namespace in TRUST, "namespace_unknown")
+    principal = TRUST[namespace][1]
+    sig = read_once(sig_path, SIG_LIMIT, "signature_missing")
     try:
         sig_text = sig.decode("ascii")
     except UnicodeDecodeError:
         raise Refused("signature_not_ascii")
     need(SIGNATURE_RE.match(sig_text) is not None and sig_text.count("-----BEGIN") == 1, "signature_shape")
     need(os.path.isfile(SSH_KEYGEN) and not os.path.islink(SSH_KEYGEN), "ssh_keygen_missing")
+    d = tempfile.mkdtemp(prefix="teka-dbrec-sig.")
     try:
-        p = subprocess.run([SSH_KEYGEN, "-Y", "verify", "-f", signers, "-I", PRINCIPAL, "-n", namespace, "-s", sig_path],
-                           input=data, stdout=subprocess.PIPE, stderr=subprocess.PIPE, env={"PATH": "/usr/bin:/bin", "LC_ALL": "C"},
-                           timeout=30, check=False)
-    except (OSError, subprocess.SubprocessError):
-        raise Refused("signature_verify_error")
+        sp, kp = os.path.join(d, "s.sig"), os.path.join(d, "allowed_signers")
+        write_new(sp, sig)
+        write_new(kp, signers)
+        try:
+            p = subprocess.run([SSH_KEYGEN, "-Y", "verify", "-f", kp, "-I", principal, "-n", namespace, "-s", sp],
+                               input=data, stdout=subprocess.PIPE, stderr=subprocess.PIPE, env={"PATH": "/usr/bin:/bin", "LC_ALL": "C"},
+                               timeout=30, check=False)
+        except (OSError, subprocess.SubprocessError):
+            raise Refused("signature_verify_error")
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
     report = (p.stdout + p.stderr).decode("utf-8", "replace")
     need(p.returncode == 0 and ("key " + fingerprint) in report, "signature_invalid")
 
 
-def load_record(path: str) -> Tuple[bytes, Dict[str, object]]:
-    info = os.lstat(path) if os.path.lexists(path) else None
-    need(info is not None and stat.S_ISREG(info.st_mode) and info.st_size <= RECORD_LIMIT, "record_missing")
-    with open(path, "rb") as fh:
-        data = fh.read(RECORD_LIMIT + 1)
+def parse_record(data: bytes) -> Dict[str, object]:
     try:
         obj = json.loads(data.decode("ascii"))
     except (UnicodeDecodeError, ValueError):
         raise Refused("record_not_json")
     need(isinstance(obj, dict), "record_not_object")
     need(canonical_json(obj) == data, "record_not_canonical")
-    return data, obj
+    return obj
+
+
+def load_record(path: str) -> Tuple[bytes, Dict[str, object]]:
+    data = read_once(path, RECORD_LIMIT, "record_missing")
+    return data, parse_record(data)
 
 
 def exact_keys(obj: object, keys: Iterable[str], code: str) -> Dict[str, object]:
@@ -516,15 +667,26 @@ def exact_keys(obj: object, keys: Iterable[str], code: str) -> Dict[str, object]
 
 
 def verified_record(path: str, sig_path: str, namespace: str, e: Env, conf: Dict[str, str]) -> Tuple[str, Dict[str, object]]:
+    """Reads the record ONCE, verifies the signature over exactly those bytes with the namespace's own pinned trust
+    anchor (owner key for S1 / S2, source-custodian key for fence records), returns (sha256 of those bytes, record)."""
+    need(namespace in TRUST, "namespace_unknown")
+    key = TRUST[namespace][0]
+    need(key in conf and key + "_SHA256" in conf, "conf_incomplete", key.lower())
     data, obj = load_record(path)
-    fp = read_allowed_signers(conf["ALLOWED_SIGNERS"], conf["ALLOWED_SIGNERS_SHA256"], e)
-    verify_signature(data, sig_path, conf["ALLOWED_SIGNERS"], fp, namespace)
+    fp, signers = read_signers(conf[key], conf[key + "_SHA256"], e, TRUST[namespace][2])
+    verify_signature(data, sig_path, signers, fp, namespace)
     return sha256_bytes(data), obj
+
+
+def verified_fence(path: str, sig_path: str, phase: str, e: Env, conf: Dict[str, str]) -> Tuple[str, Dict[str, object]]:
+    sha, rec = verified_record(path, sig_path, NS_FENCE, e, conf)
+    check_fence(rec, phase)
+    return sha, rec
 
 
 # --------------------------------------------------------------------------------------------------- record checks
 FENCE_KEYS = ("schema", "phase", "tool", "database", "system_identifier", "server_version_num", "captured_at", "fence", "fenced",
-              "catalog_digest", "catalog_sections", "globals_digest", "journal", "manifest", "manifest_digest")
+              "catalog_digest", "catalog_sections", "globals_digest", "journal", "manifest", "manifest_digest", "archive", "binding")
 FENCE_STATE_KEYS = ("datconnlimit", "datallowconn", "app_login", "migrator_login", "other_backends", "non_admin_backends_cluster",
                     "prepared_xacts", "logical_slots", "transaction_read_only", "system_identifier", "server_version_num", "database", "captured_at")
 
@@ -562,6 +724,19 @@ def check_fence(rec: Dict[str, object], phase: str) -> None:
     need(sha256_bytes(canonical_json(rec["manifest"])) == rec["manifest_digest"], "fence_manifest_digest")
     need(rec["fenced"] is True and fence_predicate(rec["fence"]), "source_not_fenced")  # type: ignore[arg-type]
     need(rec["fence"]["system_identifier"] == rec["system_identifier"], "fence_shape")  # type: ignore[index]
+    parse_utc(rec["captured_at"], "fence_shape")
+    # T_final attests, AT SOURCE, the custom archive dumped under the fence; T_open carries the committed outcome's
+    # binding (so it cannot predate the adoption); T_dump carries neither.
+    if phase == "t_final":
+        arc = exact_keys(rec["archive"], ("plaintext_sha256", "plaintext_bytes"), "fence_archive_missing")
+        need(isinstance(arc["plaintext_sha256"], str) and bool(HEX64.match(arc["plaintext_sha256"]))  # type: ignore[arg-type]
+             and isinstance(arc["plaintext_bytes"], int) and arc["plaintext_bytes"] > 0, "fence_archive_missing")  # type: ignore[operator]
+    else:
+        need(rec["archive"] is None, "fence_shape")
+    if phase == "t_open":
+        need(isinstance(rec["binding"], str) and bool(HEX64.match(rec["binding"])), "fence_binding_missing")  # type: ignore[arg-type]
+    else:
+        need(rec["binding"] == "", "fence_shape")
 
 
 def equal_states(a: Dict[str, object], b: Dict[str, object]) -> bool:
@@ -581,6 +756,7 @@ def check_point(p: Dict[str, object]) -> None:
     need(src["database"] == DATABASE and isinstance(src["system_identifier"], str) and bool(SYSID.match(src["system_identifier"])), "point_shape")  # type: ignore[arg-type]
     arc = exact_keys(p["archive"], ("format", "plaintext_sha256", "plaintext_bytes", "ciphertext_sha256", "ciphertext_bytes", "object_key"), "point_shape")
     need(arc["format"] == "custom", "archive_format_not_custom")
+    need(isinstance(arc["object_key"], str) and bool(re.match(r"^[A-Za-z0-9/_.-]{0,200}\Z", arc["object_key"])), "point_shape")  # type: ignore[arg-type]
     for k in ("plaintext_sha256", "ciphertext_sha256"):
         need(isinstance(arc[k], str) and bool(HEX64.match(arc[k])), "point_shape")  # type: ignore[arg-type]
     fen = exact_keys(p["fence"], ("t_dump_sha256", "t_final_sha256", "t_dump_captured_at", "t_final_captured_at"), "point_shape")
@@ -621,8 +797,14 @@ class Psql:
         self.env = env
 
     def run(self, script: str, timeout: int = 600) -> str:
-        p = subprocess.run(self.argv + ["-X", "-q", "-A", "-t", "-v", "ON_ERROR_STOP=1", "-v", "VERBOSITY=sqlstate"],
-                           input=script.encode("utf-8"), stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=self.env, timeout=timeout)
+        try:
+            p = subprocess.run(self.argv + ["-X", "-q", "-A", "-t", "-v", "ON_ERROR_STOP=1", "-v", "VERBOSITY=sqlstate"],
+                               input=script.encode("utf-8"), stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=self.env,
+                               timeout=max(1, int(timeout)))
+        except subprocess.TimeoutExpired:
+            raise Refused("psql_timeout")
+        except OSError:
+            raise Refused("psql_unavailable")
         if p.returncode != 0:
             raise Refused("psql_failed", ",".join(sqlstates(p.stderr)) or "rc=%d" % p.returncode)
         return p.stdout.decode("utf-8")
@@ -714,24 +896,69 @@ def snapshot(ps: Psql, with_fence: bool) -> Dict[str, object]:
 
 # psql prints rows as "a|b" with -A; the section queries return (section, digest) rows.
 # --------------------------------------------------------------------------------------------------- verbs: source
+def archive_attestation(path: str) -> Dict[str, object]:
+    """SOURCE: SHA-256 and size of the custom-format dump taken under the fence, from ONE O_NOFOLLOW read."""
+    try:
+        fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)
+    except OSError:
+        raise Refused("archive_missing")
+    h, n = hashlib.sha256(), 0
+    with os.fdopen(fd, "rb") as fh:
+        need(stat.S_ISREG(os.fstat(fh.fileno()).st_mode), "archive_missing")
+        first = True
+        for b in iter(lambda: fh.read(1 << 20), b""):
+            if first:
+                need(b[:5] == b"PGDMP", "archive_format_not_custom")
+                first = False
+            h.update(b)
+            n += len(b)
+    need(n > 0, "archive_format_not_custom")
+    return {"plaintext_sha256": h.hexdigest(), "plaintext_bytes": n}
+
+
+def sign_fence(e: Env, conf: Dict[str, str], out: str) -> None:
+    """The source-custodian machine key signs the fence record in place (out + '.sig'). Root-only key, no prompt."""
+    key = secure_path(e, conf["SOURCE_FENCE_KEY"], "file_private")
+    need(os.path.isfile(SSH_KEYGEN) and not os.path.islink(SSH_KEYGEN), "ssh_keygen_missing")
+    need(not os.path.lexists(out + ".sig"), "out_exists")
+    try:
+        p = subprocess.run([SSH_KEYGEN, "-q", "-Y", "sign", "-f", key, "-n", NS_FENCE, out], stdin=subprocess.DEVNULL,
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env={"PATH": "/usr/bin:/bin", "LC_ALL": "C"}, timeout=30)
+    except (OSError, subprocess.SubprocessError):
+        raise Refused("fence_sign_failed")
+    need(p.returncode == 0 and os.path.isfile(out + ".sig"), "fence_sign_failed")
+
+
 def cmd_fence_identity(e: Env, opts: Dict[str, str]) -> int:
-    """SOURCE, root -> postgres peer, read only. Output: the fence record (stdout, or --out new file 0600)."""
+    """SOURCE, root -> postgres peer, read only. Writes the fence record (--out, new file 0600) and its source-
+    custodian signature (--out + '.sig'). --archive (t_final only, required) attests the dump taken under the fence;
+    --binding (t_open only, required) is the open binding printed by the target's adopt / status."""
     e.require_root()
     phase = opts.get("phase", "")
     need(phase in ("t_dump", "t_final", "t_open"), "usage_phase")
+    need(bool(opts.get("archive")) == (phase == "t_final"), "usage_archive_only_at_t_final")
+    need(bool(opts.get("binding")) == (phase == "t_open"), "usage_binding_only_at_t_open")
+    if phase == "t_open":
+        need(bool(HEX64.match(opts["binding"])), "usage_binding")
+    conf = read_conf(e, ("SOURCE_FENCE_KEY",))
+    out = opts["out"]
+    need(not os.path.lexists(out), "out_exists")
     ps = Psql(e.argv("TEKA_DBREC_TEST_PSQL_SOURCE", ["runuser", "-u", "postgres", "--", "psql", "-d", DATABASE]))
     snap = snapshot(ps, with_fence=True)
     fs = snap.pop("fence_state")
     need(isinstance(fs, dict), "fence_output_shape")
     exact_keys(fs, FENCE_STATE_KEYS, "fence_output_shape")
+    if e.test and e.env.get("TEKA_DBREC_TEST_NOW"):
+        fs["captured_at"] = utc_text(e.now())  # type: ignore[index]  # disposable lab clock only (test key, test receipts)
+    arc = archive_attestation(opts["archive"]) if phase == "t_final" else None
     rec = {"schema": SCHEMA_FENCE, "phase": phase, "tool": TOOL, "database": fs["database"],  # type: ignore[index]
            "system_identifier": fs["system_identifier"], "server_version_num": fs["server_version_num"],  # type: ignore[index]
            "captured_at": fs["captured_at"], "fence": fs, "fenced": fence_predicate(fs),  # type: ignore[index, arg-type]
-           **snap}
+           "archive": arc, "binding": opts.get("binding", ""), **snap}
     data = canonical_json(rec)
-    if opts.get("out"):
-        write_new(opts["out"], data)
-    sys.stdout.write(json.dumps({"fence_identity": phase, "fenced": rec["fenced"], "sha256": sha256_bytes(data),
+    write_new(out, data)
+    sign_fence(e, conf, out)
+    sys.stdout.write(json.dumps({"fence_identity": phase, "fenced": rec["fenced"], "sha256": sha256_bytes(data), "signed": True,
                                  "manifest_digest": rec["manifest_digest"], "catalog_digest": rec["catalog_digest"],
                                  "tables": len(snap["manifest"]["tables"])}, sort_keys=True) + "\n")  # type: ignore[index]
     return 0 if rec["fenced"] else 3
@@ -748,22 +975,21 @@ def write_new(path: str, data: bytes, mode: int = 0o600) -> None:
 # --------------------------------------------------------------------------------------------------- verbs: owner Mac
 def cmd_write_recovery_point(e: Env, opts: Dict[str, str]) -> int:
     """Unsigned S1. The interval evidence is DERIVED: fenced_equal only when both fence records are fenced, of the
-    same cluster, with equal catalog / globals / journal / content digests; otherwise it refuses (HOLD)."""
-    _, d = load_record(opts["t-dump"])
-    _, f = load_record(opts["t-final"])
-    check_fence(d, "t_dump")
-    check_fence(f, "t_final")
+    same cluster, with equal catalog / globals / journal / content digests, both signed by the pinned source
+    custodian, and the archive is byte-identical to the one T_final attested at source; otherwise it refuses."""
+    conf = read_conf(e)
+    d_sha, d = verified_fence(opts["t-dump"], opts["t-dump-sig"], "t_dump", e, conf)
+    f_sha, f = verified_fence(opts["t-final"], opts["t-final-sig"], "t_final", e, conf)
     need(equal_states(d, f), "hold_source_changed_between_fences")
     need(parse_utc(d["captured_at"], "fence_shape") < parse_utc(f["captured_at"], "fence_shape"), "fence_order")
-    arch = opts["archive"]
-    with open(arch, "rb") as fh:
-        need(fh.read(5) == b"PGDMP", "archive_format_not_custom")
+    arc = archive_attestation(opts["archive"])
+    need(arc == f["archive"], "archive_not_attested_by_source_fence")
+    ct_sha, ct_n = sha256_file_once(opts["ciphertext"])
     rec = {"schema": SCHEMA_POINT, "kind": "recovery_point", "interval_evidence": INTERVAL_FENCED, "recovery_point_id": secrets.token_hex(16),
            "source": {"database": DATABASE, "system_identifier": d["system_identifier"]},
-           "archive": {"format": "custom", "plaintext_sha256": sha256_file(arch), "plaintext_bytes": os.path.getsize(arch),
-                       "ciphertext_sha256": sha256_file(opts["ciphertext"]), "ciphertext_bytes": os.path.getsize(opts["ciphertext"]),
-                       "object_key": opts.get("object-key", "")},
-           "fence": {"t_dump_sha256": sha256_file(opts["t-dump"]), "t_final_sha256": sha256_file(opts["t-final"]),
+           "archive": {"format": "custom", "plaintext_sha256": arc["plaintext_sha256"], "plaintext_bytes": arc["plaintext_bytes"],
+                       "ciphertext_sha256": ct_sha, "ciphertext_bytes": ct_n, "object_key": opts.get("object-key", "")},
+           "fence": {"t_dump_sha256": d_sha, "t_final_sha256": f_sha,
                      "t_dump_captured_at": d["captured_at"], "t_final_captured_at": f["captured_at"]},
            "manifest_digest": d["manifest_digest"], "catalog_digest": d["catalog_digest"], "globals_digest": d["globals_digest"],
            "journal": d["journal"], "release_sha": opts["release-sha"], "issued_at": utc_text(e.now())}
@@ -782,20 +1008,32 @@ def cmd_decrypt(e: Env, opts: Dict[str, str]) -> int:
     _, point = verified_record(opts["point"], opts["point-sig"], NS_POINT, e, conf)
     check_point(point)
     arc = point["archive"]
-    need(sha256_file(opts["encrypted"]) == arc["ciphertext_sha256"], "ciphertext_sha_mismatch")  # type: ignore[index]
     out = opts["out"]
     need(not os.path.lexists(out), "out_exists")
-    age = e.argv("TEKA_DBREC_TEST_AGE", ["age"])
-    zstd = e.argv("TEKA_DBREC_TEST_ZSTD", ["zstd"])
-    fd = os.open(out, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
-    with os.fdopen(fd, "wb") as fh:
-        a = subprocess.Popen(age + ["-d", "-i", opts["identity"], opts["encrypted"]], stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
-                             stderr=subprocess.DEVNULL)
-        z = subprocess.Popen(zstd + ["-dcq"], stdin=a.stdout, stdout=fh, stderr=subprocess.DEVNULL)
-        assert a.stdout is not None
-        a.stdout.close()
-        zrc, arc_rc = z.wait(), a.wait()
-    if zrc != 0 or arc_rc != 0 or sha256_file(out) != arc["plaintext_sha256"]:  # type: ignore[index]
+    priv = tempfile.mkdtemp(prefix="teka-dbrec-dec.")
+    try:
+        ct = os.path.join(priv, "ct.age")
+        sha, _ = sha256_file_once(opts["encrypted"], copy_to=ct)  # decrypt exactly the bytes that were hashed
+        need(sha == arc["ciphertext_sha256"], "ciphertext_sha_mismatch")  # type: ignore[index]
+        fd = os.open(out, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+        with os.fdopen(fd, "wb") as fh:
+            try:
+                a = subprocess.Popen(["age", "-d", "-i", opts["identity"], ct], stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                                     stderr=subprocess.DEVNULL)
+                z = subprocess.Popen(["zstd", "-dcq"], stdin=a.stdout, stdout=fh, stderr=subprocess.DEVNULL)
+            except OSError:
+                raise Refused("decrypt_tools_missing")
+            assert a.stdout is not None
+            a.stdout.close()
+            try:
+                zrc, arc_rc = z.wait(timeout=3600), a.wait(timeout=60)
+            except subprocess.TimeoutExpired:
+                a.kill()
+                z.kill()
+                zrc, arc_rc = 1, 1
+    finally:
+        shutil.rmtree(priv, ignore_errors=True)
+    if zrc != 0 or arc_rc != 0 or sha256_file_once(out)[0] != arc["plaintext_sha256"]:  # type: ignore[index]
         os.unlink(out)
         raise Refused("decrypt_or_plaintext_mismatch")
     print(json.dumps({"decrypt": "PASS", "plaintext_sha256": arc["plaintext_sha256"]}, sort_keys=True))  # type: ignore[index]
@@ -961,14 +1199,14 @@ def cmd_build_bundle(e: Env, opts: Dict[str, str]) -> int:
     conf = read_conf(e)
     point_sha, point = verified_record(opts["point"], opts["point-sig"], NS_POINT, e, conf)
     check_point(point)
-    arch = opts["archive"]
-    need(sha256_file(arch) == point["archive"]["plaintext_sha256"], "archive_sha_mismatch")  # type: ignore[index]
-    for k, phase in (("t-dump", "t_dump"), ("t-final", "t_final")):
-        need(sha256_file(opts[k]) == point["fence"][k.replace("-", "_") + "_sha256"], "fence_record_sha_mismatch")  # type: ignore[index]
-    _, fd_ = load_record(opts["t-dump"])
-    _, ff_ = load_record(opts["t-final"])
-    check_fence(fd_, "t_dump")
-    check_fence(ff_, "t_final")
+    # The archive is read ONCE; these exact bytes are hashed and later handed to the quarantine (no reopen).
+    archive_bytes = read_once(opts["archive"], 1 << 34, "archive_missing")
+    need(sha256_bytes(archive_bytes) == point["archive"]["plaintext_sha256"], "archive_sha_mismatch")  # type: ignore[index]
+    dsha, fd_ = verified_fence(opts["t-dump"], opts["t-dump-sig"], "t_dump", e, conf)
+    fsha, ff_ = verified_fence(opts["t-final"], opts["t-final-sig"], "t_final", e, conf)
+    need(dsha == point["fence"]["t_dump_sha256"] and fsha == point["fence"]["t_final_sha256"], "fence_record_sha_mismatch")  # type: ignore[index]
+    need(ff_["archive"] == {"plaintext_sha256": point["archive"]["plaintext_sha256"],  # type: ignore[index]
+                            "plaintext_bytes": point["archive"]["plaintext_bytes"]}, "archive_not_attested_by_source_fence")  # type: ignore[index]
     need(equal_states(fd_, ff_), "hold_source_changed_between_fences")
     need(fd_["manifest_digest"] == point["manifest_digest"] and fd_["catalog_digest"] == point["catalog_digest"], "point_fence_mismatch")
     chain = migration_chain(opts["migrations"])
@@ -1045,8 +1283,7 @@ def cmd_build_bundle(e: Env, opts: Dict[str, str]) -> int:
         qps.run("\\set ON_ERROR_STOP on\nGRANT USAGE, CREATE ON SCHEMA public TO teka_authz, teka_editor;\n"
                 + trusted_segments_script(out, segments["pre"]) + "\nREVOKE CREATE ON SCHEMA public FROM teka_authz, teka_editor;\n")
         before = snapshot(qua.psql(qdb), with_fence=False)
-        with open(arch, "rb") as fh:
-            qua.put("/work/archive.dump", fh.read())
+        qua.put("/work/archive.dump", archive_bytes)
         listing = qua.exec(["pg_restore", "-l", "/work/archive.dump"])
         need(listing.returncode == 0, "archive_not_readable_custom")
         keep = select_archive_data(listing.stdout.decode("utf-8", "strict"), ref_tables, ref_seqs)
@@ -1125,17 +1362,56 @@ PREPARE_SQL = ("SELECT pg_catalog.json_build_object("
                "'migrator_sets', (SELECT pg_catalog.count(*) FROM pg_catalog.pg_auth_members m WHERE m.member = 'teka_migrator'::regrole "
                "AND m.roleid IN ('teka_authz'::regrole, 'teka_editor'::regrole) AND m.set_option AND NOT m.inherit_option AND NOT m.admin_option), "
                "'db_owner', (SELECT pg_catalog.pg_get_userbyid(d.datdba) FROM pg_catalog.pg_database d WHERE d.datname = pg_catalog.current_database()), "
+               # Fail closed: while the target is not opened, EVERY non-reject rule must be a `local` (Unix socket)
+               # rule naming only postgres or teka_migrator, literally. 'all', '+group', '@file', '/regex', teka_app,
+               # any other role and every host/hostssl/hostgssenc/hostnossl path count as OPEN.
                "'hba_open_for_app', (SELECT pg_catalog.count(*) > 0 FROM pg_catalog.pg_hba_file_rules h WHERE h.error IS NULL AND h.auth_method <> 'reject' "
-               "AND (h.user_name && ARRAY['teka_app', 'all']::text[]) AND (h.database && ARRAY['teka_production', 'all', 'sameuser', 'samerole']::text[])), "
+               "AND NOT (h.type = 'local' AND h.user_name <@ ARRAY['postgres', 'teka_migrator']::text[] AND pg_catalog.cardinality(h.user_name) > 0)), "
+               "'hba_rules', (SELECT pg_catalog.count(*) FROM pg_catalog.pg_hba_file_rules h WHERE h.error IS NULL), "
                "'hba_errors', (SELECT pg_catalog.count(*) FROM pg_catalog.pg_hba_file_rules h WHERE h.error IS NOT NULL), "
+               "'conf_load_time', pg_catalog.to_char(pg_catalog.pg_conf_load_time() AT TIME ZONE 'UTC', 'YYYY-MM-DD\"T\"HH24:MI:SS.US'), "
                "'app_backends', (SELECT pg_catalog.count(*) FROM pg_catalog.pg_stat_activity a WHERE a.usename = 'teka_app'), "
+               "'other_db_backends', (SELECT pg_catalog.count(*) FROM pg_catalog.pg_stat_activity a WHERE a.datname = 'teka_production' "
+               "AND a.pid <> pg_catalog.pg_backend_pid() AND a.backend_type = 'client backend'), "
+               "'non_admin_backends', (SELECT pg_catalog.count(*) FROM pg_catalog.pg_stat_activity a WHERE a.backend_type = 'client backend' "
+               "AND a.usename IS DISTINCT FROM 'postgres'), "
                "'extensions', (SELECT pg_catalog.string_agg(x.extname, ',' ORDER BY x.extname) FROM pg_catalog.pg_extension x))")
 
 
-def target_facts(e: Env) -> Dict[str, object]:
-    out = lines_of(target_admin(e).run(ro_wrap(PREPARE_SQL + ";\n")))
+def target_facts(e: Env, timeout: int = 120) -> Dict[str, object]:
+    out = lines_of(target_admin(e).run(ro_wrap(PREPARE_SQL + ";\n"), timeout=timeout))
     need(len(out) == 1, "target_facts_shape")
-    return json.loads(out[0])
+    try:
+        f = json.loads(out[0])
+    except ValueError:
+        raise Refused("target_facts_shape")
+    need(isinstance(f, dict), "target_facts_shape")
+    return f
+
+
+def hba_closed(f: Dict[str, object]) -> bool:
+    return (f.get("hba_open_for_app") is False and f.get("hba_errors") == 0 and isinstance(f.get("hba_rules"), int)
+            and f["hba_rules"] > 0 and f.get("app_backends") == 0)  # type: ignore[operator]
+
+
+def close_hba(e: Env) -> Dict[str, object]:
+    """pg_hba_file_rules shows the FILE; the server uses what it LOADED at the last reload. When the file is closed
+    and error-free, reload it and wait until a new session reports a newer pg_conf_load_time: from then on the
+    loaded rules are the closed ones. Then no teka_app / non-admin client may remain connected. Refuses otherwise."""
+    f = target_facts(e)
+    need(hba_closed(f), "hba_not_closed")
+    t0 = f.get("conf_load_time")
+    target_admin(e).run("SELECT pg_catalog.pg_reload_conf();\n", timeout=30)
+    deadline = time.monotonic() + 20
+    while True:
+        f = target_facts(e, timeout=30)
+        if f.get("conf_load_time") != t0:
+            break
+        need(time.monotonic() < deadline, "hba_reload_not_observed")
+        time.sleep(0.5)
+    need(hba_closed(f), "hba_not_closed")
+    need(f.get("non_admin_backends") == 0 and f.get("other_db_backends") == 0, "target_has_connections")
+    return f
 
 
 def target_is_preparable(f: Dict[str, object]) -> List[str]:
@@ -1148,8 +1424,10 @@ def target_is_preparable(f: Dict[str, object]) -> List[str]:
         problems.append("target_not_empty")
     if f.get("roles_ok") is not True or f.get("app_member_of") != 0 or f.get("migrator_sets") != 2:
         problems.append("role_model_unexpected")
-    if f.get("hba_open_for_app") is not False or f.get("hba_errors") != 0 or f.get("app_backends") != 0:
+    if not hba_closed(f):
         problems.append("hba_open_for_app")
+    if f.get("other_db_backends") != 0 or f.get("non_admin_backends") != 0:
+        problems.append("target_has_connections")
     if f.get("extensions") != "plpgsql":
         problems.append("extensions_unexpected")
     return problems
@@ -1157,12 +1435,14 @@ def target_is_preparable(f: Dict[str, object]) -> List[str]:
 
 def cmd_prepare_target(e: Env, opts: Dict[str, str]) -> int:
     e.require_root()
-    f = target_facts(e)
-    problems = target_is_preparable(f)
-    need(not problems, "target_not_preparable", ",".join(problems))
-    os.makedirs(e.state_dir, mode=0o700, exist_ok=True)
-    os.makedirs(os.path.join(e.state_dir, "consumed"), mode=0o700, exist_ok=True)
     with StateLock(e):
+        f = target_facts(e)
+        problems = target_is_preparable(f)
+        need(not problems, "target_not_preparable", ",".join(problems))
+        f = close_hba(e)
+        need(not target_is_preparable(f), "target_not_preparable")
+        os.makedirs(os.path.join(e.state_dir, "consumed"), mode=0o700, exist_ok=True)
+        secure_path(e, os.path.join(e.state_dir, "consumed"), "dir_private")
         path = os.path.join(e.state_dir, "prepared.json")
         need(not os.path.lexists(path), "already_prepared_use_status")
         rec = {"schema": SCHEMA_PREPARED, "hostname": e.hostname(), "system_identifier": f["system_identifier"], "database": DATABASE,
@@ -1193,8 +1473,14 @@ def cmd_write_target_authorization(e: Env, opts: Dict[str, str]) -> int:
 
 
 class StateLock:
+    """Exclusive, non-blocking lock of the state dir (root-owned 0700, no symlink in its path). Every verb that
+    reads or changes recovery state holds it for its WHOLE run, so gate checks, consumption, the transaction, the
+    outcome and the verification cannot interleave with a parallel broker."""
+
     def __init__(self, e: Env):
-        os.makedirs(e.state_dir, mode=0o700, exist_ok=True)
+        if not os.path.lexists(e.state_dir):
+            os.makedirs(e.state_dir, mode=0o700)
+        secure_path(e, e.state_dir, "dir_private")
         self.path = os.path.join(e.state_dir, ".lock")
         self.fd = -1
 
@@ -1220,9 +1506,31 @@ def fsync_dir(path: str) -> None:
         os.close(fd)
 
 
+RECEIPT_FIELDS = ("authorization_sha256", "recovery_point_sha256", "bundle_sha256", "code", "last_phase", "seconds", "workdir_removed",
+                  "problems", "catalog_digest", "reasons", "system_identifier", "open_binding")
+
+
+def safe_value(v: object) -> bool:
+    if isinstance(v, bool) or v is None:
+        return True
+    if isinstance(v, (int, float)):
+        return True
+    if isinstance(v, str):
+        return bool(DETAIL_SAFE.match(v))
+    if isinstance(v, list):
+        return all(isinstance(x, str) and bool(DETAIL_SAFE.match(x)) for x in v)
+    return False
+
+
 def receipt(e: Env, verb: str, result: str, fields: Dict[str, object]) -> None:
-    """Append-only JSON line: codes, counts, digests, durations. Never row content, SQL text or stderr."""
-    os.makedirs(e.state_dir, mode=0o700, exist_ok=True)
+    """Append-only JSON line: allow-listed keys whose values are codes, counts, digests, durations (checked here).
+    Never row content, SQL text, stderr or any other untrusted text."""
+    need(set(fields) <= set(RECEIPT_FIELDS) and all(safe_value(v) for v in fields.values())
+         and bool(re.match(r"^[a-z-]{1,40}\Z", verb)) and bool(re.match(r"^[A-Z_]{1,40}\Z", result)),
+         "receipt_field_refused")
+    if not os.path.lexists(e.state_dir):
+        os.makedirs(e.state_dir, mode=0o700)
+    secure_path(e, e.state_dir, "dir_private")
     rec = {"schema": SCHEMA_RECEIPT, "at": utc_text(utc_now()), "verb": verb, "result": result, "test_mode": e.test, **fields}
     line = (json.dumps(rec, sort_keys=True) + "\n").encode("ascii")
     fd = os.open(os.path.join(e.state_dir, "receipts.jsonl"), os.O_WRONLY | os.O_APPEND | os.O_CREAT | os.O_NOFOLLOW, 0o600)
@@ -1291,10 +1599,8 @@ def adopt_script(bundle: Dict[str, object], work: str, stage: str, target_sysid:
     need(bool(re.match(r"^[A-Za-z0-9/_.-]{1,200}\Z", stage)), "stage_path_shape")
     inj_kind, inj_phase, inj_secs = e.injection()
 
-    need(bool(re.match(r"^teka-db-recovery(-[0-9a-f]{12})?\Z", app_name)), "app_name_shape")
-    lab_diag = e.test and e.env.get("TEKA_DBREC_TEST_KEEP_STDERR") == "1"
-    out: List[str] = ["\\set ON_ERROR_STOP on", "\\set VERBOSITY %s" % ("verbose" if lab_diag else "sqlstate"),
-                      "\\set SHOW_CONTEXT %s" % ("errors" if lab_diag else "never"),
+    need(bool(re.match(r"^teka-db-recovery(-[0-9a-f]{12}-[0-9a-f]{8})?\Z", app_name)), "app_name_shape")
+    out: List[str] = ["\\set ON_ERROR_STOP on", "\\set VERBOSITY sqlstate", "\\set SHOW_CONTEXT never",
                       "SET application_name = %s;" % sql_literal(app_name)]
 
     def phase(n: int) -> None:
@@ -1393,7 +1699,8 @@ $teka_seal$;""" % (sql_literal(target_sysid), sql_literal(issued_at), tr("TR010"
 BEGIN
   IF EXISTS (SELECT 1 FROM public.auth_session) OR EXISTS (SELECT 1 FROM public.auth_step_up) OR EXISTS (SELECT 1 FROM public.auth_session_permit)
      OR EXISTS (SELECT 1 FROM public.auth_mfa_challenge) OR EXISTS (SELECT 1 FROM public.auth_mfa_pending_factor) OR EXISTS (SELECT 1 FROM public.auth_verification)
-     OR EXISTS (SELECT 1 FROM public.household_invitation WHERE status = 'pending') THEN %s END IF;
+     OR EXISTS (SELECT 1 FROM public.household_invitation WHERE status = 'pending')
+     OR EXISTS (SELECT 1 FROM public.mail_outbox WHERE status IN ('pending', 'claimed')) THEN %s END IF;
 END
 $teka_inv$;""" % tr("TR050"))
     phase(70)
@@ -1425,10 +1732,128 @@ $teka_final$;""" % (overall_sql(CATALOG_SECTIONS), sql_literal(ref["catalog_dige
     return "\n".join(out) + "\n"
 
 
+# --------------------------------------------------------------------------------------------------- generations
+# A generation is one consumed S2: consumed/<S2 sha>/consumed.json (written BEFORE any mutation) and outcome.json
+# (written once, after the transaction resolved). verify / open-check / status trust nothing else: never a receipt
+# line, never a record handed in by the operator without its signature.
+GEN_KEYS = ("schema", "authorization_sha256", "recovery_point_sha256", "bundle_sha256", "broker_sha256", "plan_id", "plan_sha256", "target",
+            "authorization_issued_at", "consumed_at")
+OUTCOME_KEYS = ("schema", "authorization_sha256", "generation_sha256", "result", "code", "last_phase", "resolved_at")
+PREPARED_KEYS = ("schema", "hostname", "system_identifier", "database", "nonce", "prepared_at")
+
+
+def generation_dir(e: Env, auth_sha: str) -> str:
+    need(bool(HEX64.match(auth_sha)), "generation_name_shape")
+    return os.path.join(e.state_dir, "consumed", auth_sha)
+
+
+def load_generation(e: Env, auth_sha: str) -> Tuple[Dict[str, object], str, Optional[Dict[str, object]], Optional[str]]:
+    """(generation, its sha256, outcome or None, outcome sha256 or None), every field checked; malformed refuses."""
+    d = generation_dir(e, auth_sha)
+    need(os.path.isdir(d) and not os.path.islink(d), "generation_missing")
+    secure_path(e, d, "dir_private")
+    try:
+        gdata, gen = load_record(os.path.join(d, "consumed.json"))
+    except Refused:
+        raise Refused("generation_malformed")
+    exact_keys(gen, GEN_KEYS, "generation_malformed")
+    need(gen["schema"] == SCHEMA_GENERATION and gen["authorization_sha256"] == auth_sha and gen["plan_id"] == PLAN_ID, "generation_malformed")
+    for k in ("recovery_point_sha256", "bundle_sha256", "broker_sha256", "plan_sha256"):
+        need(isinstance(gen[k], str) and bool(HEX64.match(gen[k])), "generation_malformed")  # type: ignore[arg-type]
+    tg = exact_keys(gen["target"], ("hostname", "system_identifier", "nonce"), "generation_malformed")
+    need(isinstance(tg["system_identifier"], str) and bool(SYSID.match(tg["system_identifier"]))  # type: ignore[arg-type]
+         and isinstance(tg["nonce"], str) and bool(HEX32.match(tg["nonce"])), "generation_malformed")  # type: ignore[arg-type]
+    issued = parse_utc(gen["authorization_issued_at"], "generation_malformed")
+    consumed = parse_utc(gen["consumed_at"], "generation_malformed")
+    need(issued - dt.timedelta(seconds=CLOCK_SKEW_SECONDS) <= consumed <= e.now() + dt.timedelta(seconds=CLOCK_SKEW_SECONDS), "generation_time")
+    op = os.path.join(d, "outcome.json")
+    if not os.path.lexists(op):
+        return gen, sha256_bytes(gdata), None, None
+    try:
+        odata, out = load_record(op)
+    except Refused:
+        raise Refused("outcome_malformed")
+    exact_keys(out, OUTCOME_KEYS, "outcome_malformed")
+    need(out["schema"] == SCHEMA_OUTCOME and out["authorization_sha256"] == auth_sha and out["generation_sha256"] == sha256_bytes(gdata)
+         and out["result"] in OUTCOME_RESULTS and isinstance(out["code"], str) and bool(DETAIL_SAFE.match(out["code"]))  # type: ignore[arg-type]
+         and isinstance(out["last_phase"], int), "outcome_malformed")
+    resolved = parse_utc(out["resolved_at"], "outcome_malformed")
+    need(consumed <= resolved <= e.now() + dt.timedelta(seconds=CLOCK_SKEW_SECONDS), "outcome_time")
+    return gen, sha256_bytes(gdata), out, sha256_bytes(odata)
+
+
+def other_generations(e: Env, auth_sha: str) -> List[str]:
+    """Other generations that are committed, unresolved or malformed (any of them forbids a new adoption and
+    makes a verification of this one ambiguous)."""
+    base = os.path.join(e.state_dir, "consumed")
+    if not os.path.isdir(base):
+        return []
+    bad = []
+    for name in sorted(os.listdir(base)):
+        if name == auth_sha:
+            continue
+        try:
+            _, _, out, _ = load_generation(e, name)
+            if out is None or out["result"] in COMMITTED_RESULTS or out["result"] == "AMBIGUOUS":
+                bad.append(name[:12])
+        except Refused:
+            bad.append(name[:12])
+    return bad
+
+
+def write_outcome(e: Env, auth_sha: str, gen_sha: str, result: str, code: str, last_phase: int) -> str:
+    d = generation_dir(e, auth_sha)
+    rec = {"schema": SCHEMA_OUTCOME, "authorization_sha256": auth_sha, "generation_sha256": gen_sha, "result": result,
+           "code": code if DETAIL_SAFE.match(code) else "redacted", "last_phase": int(last_phase), "resolved_at": utc_text(utc_now())}
+    data = canonical_json(rec)
+    write_new(os.path.join(d, "outcome.json"), data)
+    fsync_dir(d)
+    return sha256_bytes(data)
+
+
+def open_binding(outcome_sha: str) -> str:
+    """The value fence-identity --phase=t_open --binding=<this> must carry: it exists only after the outcome."""
+    return outcome_sha
+
+
+def check_target_shape(t: Dict[str, object]) -> None:
+    exact_keys(t, TARGET_KEYS, "target_shape")
+    need(t["schema"] == SCHEMA_TARGET and t["kind"] == "target_authorization" and t["operation"] == "adopt", "target_shape")
+
+
+def generation_binds(gen: Dict[str, object], auth_sha: str, auth: Dict[str, object], point_sha: str) -> None:
+    tg = auth["target"]
+    need(gen["authorization_sha256"] == auth_sha and gen["recovery_point_sha256"] == point_sha == auth["recovery_point_sha256"]
+         and gen["bundle_sha256"] == auth["bundle_sha256"] and gen["plan_sha256"] == auth["plan_sha256"] == plan_sha256()
+         and gen["broker_sha256"] == auth["broker_sha256"] == broker_sha256() and gen["authorization_issued_at"] == auth["issued_at"]
+         and gen["target"] == {"hostname": tg["hostname"], "system_identifier": tg["system_identifier"], "nonce": tg["nonce"]},  # type: ignore[index]
+         "generation_binding_mismatch")
+
+
+def work_dir(e: Env, conf: Dict[str, str]) -> str:
+    parent = conf.get("WORK_PARENT", "")
+    if not e.test:
+        need(bool(parent), "conf_incomplete", "work_parent")
+    if parent:
+        parent = secure_path(e, parent, "dir_private")
+    work = tempfile.mkdtemp(prefix="teka-dbrec.", dir=parent or None)
+    os.chmod(work, 0o700)
+    return work
+
+
+# --------------------------------------------------------------------------------------------------- adopt
 def cmd_adopt(e: Env, opts: Dict[str, str]) -> int:
     e.require_root()
     t0 = time.monotonic()
+    need(bool(re.match(r"^[0-9]{2,5}\Z", opts.get("max-seconds", "3600"))), "usage_max_seconds")
+    max_s = int(opts.get("max-seconds", "3600"))
+    need(10 <= max_s <= 86400, "usage_max_seconds")
     conf = read_conf(e)
+    with StateLock(e):
+        return adopt_locked(e, opts, conf, t0, t0 + max_s)
+
+
+def adopt_locked(e: Env, opts: Dict[str, str], conf: Dict[str, str], t0: float, deadline: float) -> int:
     now = e.now()
     point_sha, point = verified_record(opts["point"], opts["point-sig"], NS_POINT, e, conf)
     check_point(point)
@@ -1438,21 +1863,30 @@ def cmd_adopt(e: Env, opts: Dict[str, str]) -> int:
     need(auth["broker_sha256"] == broker_sha256(), "authorization_binds_other_broker")
     need(auth["plan_sha256"] == plan_sha256(), "authorization_binds_other_plan")
     tg = auth["target"]
-    marker = os.path.join(e.state_dir, "consumed", auth_sha)
-    need(not os.path.lexists(marker), "authorization_already_consumed")
+    gdir = generation_dir(e, auth_sha)
+    need(not os.path.lexists(gdir), "authorization_already_consumed")
     need(tg["hostname"] == e.hostname(), "authorization_binds_other_host")  # type: ignore[index]
+    need(not other_generations(e, auth_sha), "another_generation_committed_or_unresolved")
     prepared_path = os.path.join(e.state_dir, "prepared.json")
-    need(os.path.isfile(prepared_path), "target_not_prepared")
+    need(os.path.isfile(prepared_path) and not os.path.islink(prepared_path), "target_not_prepared")
     _, prepared = load_record(prepared_path)
+    exact_keys(prepared, PREPARED_KEYS, "prepared_malformed")
     need(prepared.get("nonce") == tg["nonce"] and prepared.get("system_identifier") == tg["system_identifier"]  # type: ignore[index]
          and prepared.get("hostname") == tg["hostname"], "authorization_binds_other_preparation")  # type: ignore[index]
     facts = target_facts(e)
     need(facts["system_identifier"] == tg["system_identifier"], "authorization_binds_other_cluster")  # type: ignore[index]
     problems = target_is_preparable(facts)
     need(not problems, "target_not_preparable", ",".join(problems))
-    work =tempfile.mkdtemp(prefix="teka-dbrec.", dir=conf.get("WORK_PARENT") or None)
-    os.chmod(work, 0o700)
-    result, code, last_phase = "FAIL", "", -1
+    close_hba(e)  # the LOADED rules are the closed ones, nobody else is connected (gate, under the lock)
+    if not e.test:
+        need(bool(conf.get("MIGRATOR_PASSFILE")), "conf_incomplete", "migrator_passfile")
+        passfile = secure_path(e, conf["MIGRATOR_PASSFILE"], "file_private")
+    work = work_dir(e, conf)
+    app = "teka-db-recovery-%s-%s" % (auth_sha[:12], secrets.token_hex(4))
+    consumed, started, written = False, False, False
+    gen_sha = ""
+    result, code, last_phase = "NOT_STARTED", "", -1
+    stage_container = ""
     try:
         bundle = private_bundle_copy(opts["bundle"], work)
         need(bundle["_sha256"] == auth["bundle_sha256"], "authorization_binds_other_bundle")
@@ -1460,104 +1894,145 @@ def cmd_adopt(e: Env, opts: Dict[str, str]) -> int:
         need(bundle["plan_sha256"] == plan_sha256() and bundle["plan_id"] == PLAN_ID, "bundle_binds_other_plan")
         stage = work
         if e.test and e.env.get("TEKA_DBREC_TEST_STAGE_CONTAINER"):
+            stage_container = e.disposable(e.env["TEKA_DBREC_TEST_STAGE_CONTAINER"])
             stage = "/tmp/teka-dbrec-stage"
-        script = adopt_script(bundle, work, stage, str(tg["system_identifier"]), str(auth["issued_at"]), e,  # type: ignore[index]
-                              app_name="teka-db-recovery-" + auth_sha[:12])
-        # Durable single use BEFORE any mutation: atomic mkdir + receipt + fsync (never removed by this tool).
-        with StateLock(e):
-            need(not os.path.lexists(marker), "authorization_already_consumed")
-            os.mkdir(marker, 0o700)
-            write_new(os.path.join(marker, "consumed.json"), canonical_json({"authorization_sha256": auth_sha, "at": utc_text(utc_now()),
-                                                                             "nonce": tg["nonce"]}))  # type: ignore[index]
-            fsync_dir(marker)
-            fsync_dir(os.path.dirname(marker))
-            os.rename(prepared_path, os.path.join(e.state_dir, "prepared.used." + str(tg["nonce"])))  # type: ignore[index]
-            fsync_dir(e.state_dir)
-        receipt(e, "adopt", "STARTED", {"authorization_sha256": auth_sha, "recovery_point_sha256": point_sha, "bundle_sha256": bundle["_sha256"]})
-        if stage != work:
-            stage_into_test_container(e, work, stage)
+        script = adopt_script(bundle, work, stage, str(tg["system_identifier"]), str(auth["issued_at"]), e, app_name=app)  # type: ignore[index]
+        script_path = os.path.join(work, "script.sql")
+        write_new(script_path, script.encode("utf-8"))
         mig = e.argv("TEKA_DBREC_TEST_PSQL_MIGRATOR", ["psql", "-h", conf.get("TARGET_SOCKET_DIR", "/var/run/postgresql"), "-U", MIGRATOR, "-d", DATABASE])
-        env = {"PATH": "/usr/bin:/bin:/usr/local/bin:/opt/homebrew/bin", "LC_ALL": "C", "PGAPPNAME": "teka-db-recovery-" + auth_sha[:12]}
-        if not e.test:
-            env["PGPASSFILE"] = conf.get("MIGRATOR_PASSFILE", "")
-            need(os.path.isfile(env["PGPASSFILE"]), "migrator_passfile_missing")
-        max_s = int(opts.get("max-seconds", "3600"))
-        need(10 <= max_s <= 86400, "usage_max_seconds")
-        with open(os.path.join(work, "psql.err"), "wb") as err, open(os.path.join(work, "psql.out"), "wb") as so:
-            p = subprocess.Popen(mig + ["-X", "-q", "-A", "-t"], stdin=subprocess.PIPE, stdout=so, stderr=err, env=env)
-            assert p.stdin is not None
+        env = {"PATH": "/usr/bin:/bin:/usr/local/bin:/opt/homebrew/bin", "LC_ALL": "C", "PGAPPNAME": app}
+        if e.test:
+            mig = mig[:2] + ["-e", "PGAPPNAME=" + app] + mig[2:]  # the disposable's psql gets the tag from its first byte
+        else:
+            env["PGPASSFILE"] = passfile
+        # Durable single use BEFORE any mutation: generation record + fsync (never removed by this tool); the
+        # preparation's nonce is retired at the same moment.
+        os.mkdir(gdir, 0o700)
+        consumed = True
+        gen = {"schema": SCHEMA_GENERATION, "authorization_sha256": auth_sha, "recovery_point_sha256": point_sha, "bundle_sha256": bundle["_sha256"],
+               "broker_sha256": broker_sha256(), "plan_id": PLAN_ID, "plan_sha256": plan_sha256(),
+               "target": {"hostname": tg["hostname"], "system_identifier": tg["system_identifier"], "nonce": tg["nonce"]},  # type: ignore[index]
+               "authorization_issued_at": auth["issued_at"], "consumed_at": utc_text(utc_now())}
+        gdata = canonical_json(gen)
+        write_new(os.path.join(gdir, "consumed.json"), gdata)
+        gen_sha = sha256_bytes(gdata)
+        fsync_dir(gdir)
+        fsync_dir(os.path.dirname(gdir))
+        os.rename(prepared_path, os.path.join(e.state_dir, "prepared.used." + str(tg["nonce"])))  # type: ignore[index]
+        fsync_dir(e.state_dir)
+        receipt(e, "adopt", "STARTED", {"authorization_sha256": auth_sha, "recovery_point_sha256": point_sha, "bundle_sha256": bundle["_sha256"]})
+        if stage_container:
+            stage_into_test_container(e, stage_container, work, stage)
+        need(time.monotonic() < deadline - 5, "deadline_before_start")
+        # psql reads the script from a FILE (no pipe that could block a writer); its own process group is killed on
+        # the deadline; stdout / stderr go to private files (phase markers and SQLSTATEs are the only things read).
+        with open(script_path, "rb") as sin, open(os.path.join(work, "psql.out"), "wb") as so, open(os.path.join(work, "psql.err"), "wb") as err:
+            try:
+                p = subprocess.Popen(mig + ["-X", "-q", "-A", "-t"], stdin=sin, stdout=so, stderr=err, env=env, start_new_session=True)
+            except OSError:
+                raise Refused("psql_unavailable")
+            started = True
             timed_out = False
             try:
-                p.stdin.write(script.encode("utf-8"))
-                p.stdin.close()
-                p.wait(timeout=max(1, max_s - int(time.monotonic() - t0)))
+                p.wait(timeout=max(1.0, deadline - time.monotonic()))
             except subprocess.TimeoutExpired:
                 timed_out = True
-                p.kill()
-                p.wait()
-            except BrokenPipeError:
-                p.wait()
+                kill_group(p)
         with open(os.path.join(work, "psql.out"), "rb") as fh:
             phases = [int(m) for m in re.findall(rb"^teka_phase:([0-9]{1,3})$", fh.read(), flags=re.M)]
         last_phase = phases[-1] if phases else -1
         with open(os.path.join(work, "psql.err"), "rb") as fh:
-            err_bytes = fh.read()
-            codes = sqlstates(err_bytes)
-        if e.test and e.env.get("TEKA_DBREC_TEST_KEEP_STDERR") == "1":
-            # Disposable lab diagnostics only (synthetic data): never available outside test mode.
-            write_new(os.path.join(e.root, "psql-stderr-%s.txt" % secrets.token_hex(3)), err_bytes)
-        if timed_out:
-            terminate_recovery_backend(e, auth_sha)
-            state = committed_state(e)
-            result, code = ("COMMITTED_AFTER_TIMEOUT" if state == "committed" else "ROLLED_BACK"), "timeout"
-        elif p.returncode == 0 and last_phase == 100:
+            codes = sqlstates(fh.read())
+        resolve_by = time.monotonic() + RESOLVE_SECONDS
+        if not timed_out and p.returncode == 0 and last_phase == 100:
             result, code = "COMMITTED", ""
         else:
-            state = committed_state(e)
-            result = "COMMITTED_AMBIGUOUS" if state == "committed" else "ROLLED_BACK"
-            code = codes[-1] if codes else "rc=%d" % p.returncode
+            code = "timeout" if timed_out else (codes[-1] if codes else "rc=%d" % (p.returncode or 0))
+            try:
+                terminate_recovery_backend(e, app, resolve_by)
+                state = committed_state(e, max(1, int(resolve_by - time.monotonic())))
+                if state == "committed":
+                    result = "COMMITTED_AFTER_TIMEOUT" if timed_out else "COMMITTED_AMBIGUOUS"
+                elif state == "empty":
+                    result = "ROLLED_BACK"
+                else:
+                    result = "AMBIGUOUS"
+            except Refused as r:
+                result, code = "AMBIGUOUS", code + ":" + r.code
+        write_outcome(e, auth_sha, gen_sha, result, code, last_phase)
+        written = True
     except Refused as r:
         code = r.code
-        result = "REFUSED"
+        if started:
+            result = "AMBIGUOUS"
+        raise
+    except Exception:
+        code = "internal_error"
+        if started:
+            result = "AMBIGUOUS"
         raise
     finally:
         shutil.rmtree(work, ignore_errors=True)
-        if e.test and e.env.get("TEKA_DBREC_TEST_STAGE_CONTAINER"):
-            subprocess.run(["docker", "exec", e.env["TEKA_DBREC_TEST_STAGE_CONTAINER"], "rm", "-rf", "/tmp/teka-dbrec-stage"],
-                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        if os.path.lexists(marker):
-            receipt(e, "adopt", result, {"authorization_sha256": auth_sha, "code": code, "last_phase": last_phase,
-                                         "seconds": round(time.monotonic() - t0, 1), "workdir_removed": not os.path.exists(work)})
-    print(json.dumps({"adopt": result, "code": code, "last_phase": last_phase, "seconds": round(time.monotonic() - t0, 1)}, sort_keys=True))
+        if stage_container:
+            subprocess.run(["docker", "exec", stage_container, "rm", "-rf", "/tmp/teka-dbrec-stage"], stdin=subprocess.DEVNULL,
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=60)
+        if consumed and not written:
+            try:
+                write_outcome(e, auth_sha, gen_sha, result, code, last_phase)
+            except (Refused, OSError):
+                pass  # status then reports the generation as UNRESOLVED (fail closed)
+        if consumed:
+            receipt(e, "adopt", result, {"authorization_sha256": auth_sha, "code": code if DETAIL_SAFE.match(code) else "redacted",
+                                         "last_phase": last_phase, "seconds": round(time.monotonic() - t0, 1),
+                                         "workdir_removed": not os.path.exists(work)})
+    _, _, _, osha = load_generation(e, auth_sha)
+    print(json.dumps({"adopt": result, "code": code, "last_phase": last_phase, "seconds": round(time.monotonic() - t0, 1),
+                      "open_binding": open_binding(osha) if result in COMMITTED_RESULTS else ""}, sort_keys=True))  # type: ignore[arg-type]
     if result != "COMMITTED":
         return 3
-    return cmd_verify(e, {"bundle": opts["bundle"], "point": opts["point"], "point-sig": opts["point-sig"]})
+    # Verified against the SAME bundle object the transaction used (proven from the private copy), never re-read
+    # from the operator's path.
+    gen, _, _, _ = load_generation(e, auth_sha)
+    return report_verify(e, gen, auth, point_sha, bundle, t0)
 
 
-def stage_into_test_container(e: Env, work: str, stage: str) -> None:
-    c = e.env["TEKA_DBREC_TEST_STAGE_CONTAINER"]
-    r = subprocess.run(["docker", "exec", c, "mkdir", "-p", stage], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+def kill_group(p: "subprocess.Popen[bytes]") -> None:
+    try:
+        os.killpg(p.pid, signal.SIGKILL)
+    except (ProcessLookupError, PermissionError):
+        pass
+    try:
+        p.wait(timeout=10)
+    except subprocess.TimeoutExpired:
+        pass
+
+
+def stage_into_test_container(e: Env, c: str, work: str, stage: str) -> None:
+    r = subprocess.run(["docker", "exec", c, "mkdir", "-p", stage], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=60)
     need(r.returncode == 0, "test_stage_failed")
-    for sub in ("data",):
-        r = subprocess.run(["docker", "cp", os.path.join(work, sub), "%s:%s/" % (c, stage)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        need(r.returncode == 0, "test_stage_failed")
+    r = subprocess.run(["docker", "cp", os.path.join(work, "data"), "%s:%s/" % (c, stage)], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                       stderr=subprocess.DEVNULL, timeout=600)
+    need(r.returncode == 0, "test_stage_failed")
 
 
-def terminate_recovery_backend(e: Env, auth_sha: str) -> None:
-    """After a wall-clock timeout: the server must not keep the transaction; terminate the recovery backend (by its
-    unique application_name) and wait until it is gone, so the committed / empty state is then unambiguous."""
+def terminate_recovery_backend(e: Env, app: str, resolve_by: float) -> None:
+    """The server must not keep the transaction: terminate the recovery backend(s) carrying this run's EXACT tag in
+    teka_production as teka_migrator, until none is left; bounded by resolve_by (then AMBIGUOUS, target closed)."""
+    need(bool(re.match(r"^teka-db-recovery-[0-9a-f]{12}-[0-9a-f]{8}\Z", app)), "app_name_shape")
     adm = target_admin(e)
-    app = "teka-db-recovery-" + auth_sha[:12]
-    for _ in range(60):
-        out = lines_of(adm.run("SELECT pg_catalog.count(*) FROM pg_catalog.pg_stat_activity WHERE application_name = %s;\n" % sql_literal(app)))
+    where = ("FROM pg_catalog.pg_stat_activity WHERE application_name = %s AND datname = 'teka_production' AND usename = 'teka_migrator'"
+             % sql_literal(app))
+    while True:
+        left = max(1, int(resolve_by - time.monotonic()))
+        out = lines_of(adm.run("SELECT pg_catalog.count(*) %s;\n" % where, timeout=min(30, left)))
         if out and out[0] == "0":
             return
-        adm.run("SELECT pg_catalog.pg_terminate_backend(pid) FROM pg_catalog.pg_stat_activity WHERE application_name = %s;\n" % sql_literal(app))
-        time.sleep(1)
-    raise Refused("recovery_backend_still_running")
+        need(time.monotonic() < resolve_by, "recovery_backend_still_running")
+        adm.run("SELECT pg_catalog.pg_terminate_backend(pid, 5000) %s;\n" % where, timeout=min(30, left))
+        time.sleep(0.5)
 
 
-def committed_state(e: Env) -> str:
+def committed_state(e: Env, timeout: int = 120) -> str:
     """'committed' when the target holds a valid production seal of THIS cluster; 'empty' when it holds no user
     relation; anything else is 'inconsistent' (never expected: the recovery is one transaction)."""
     adm = target_admin(e)
@@ -1565,34 +2040,35 @@ def committed_state(e: Env) -> str:
     out = lines_of(adm.run(ro_wrap(
         "SELECT CASE WHEN pg_catalog.to_regprocedure('public.teka_database_purpose_class()') IS NOT NULL THEN 'has_class' "
         "WHEN EXISTS (SELECT 1 FROM pg_catalog.pg_class c JOIN pg_catalog.pg_namespace n ON n.oid = c.relnamespace WHERE n.nspname NOT IN "
-        + SYSTEM_SCHEMAS_SQL + " AND n.nspname !~ '^pg_(toast_)?temp_') THEN 'inconsistent' ELSE 'empty' END;\n")))
+        + SYSTEM_SCHEMAS_SQL + " AND n.nspname !~ '^pg_(toast_)?temp_') THEN 'inconsistent' ELSE 'empty' END;\n"), timeout=timeout))
     if not out or out[0] != "has_class":
-        return out[0] if out else "unknown"
+        return out[0] if out and out[0] in ("empty", "inconsistent") else "unknown"
     out = lines_of(adm.run(ro_wrap("SELECT CASE WHEN public.teka_database_purpose_class() = 'canonical_production' THEN 'committed' "
-                                   "ELSE 'inconsistent' END;\n")))
-    return out[0] if out else "unknown"
+                                   "ELSE 'inconsistent' END;\n"), timeout=timeout))
+    return out[0] if out and out[0] in ("committed", "inconsistent") else "unknown"
 
 
-def cmd_verify(e: Env, opts: Dict[str, str]) -> int:
-    """Read-only, after COMMIT (also usable alone): catalog / globals == the reference; content == the signed point
-    except the reconciled tables (their invariants instead) and the new seal; RLS denies teka_app without context."""
-    e.require_root()
-    t0 = time.monotonic()
-    with open(os.path.join(opts["bundle"], "bundle.json"), "rb") as fh:
-        raw = fh.read()
-    bundle = json.loads(raw)
-    need(canonical_json(bundle) == raw, "bundle_shape")
+# --------------------------------------------------------------------------------------------------- verify
+def verify_core(e: Env, gen: Dict[str, object], auth: Dict[str, object], point_sha: str, bundle: Dict[str, object]) -> List[str]:
+    """Recomputed LIVE against the committed generation: catalog / globals / journal == the reference; content ==
+    the signed point except the reconciled tables (their invariants instead) and the new seal; the seal is bound to
+    THIS cluster after the authorization was issued; RLS denies teka_app without context; HBA still closed."""
+    need(bundle["_sha256"] == gen["bundle_sha256"] and bundle["recovery_point_sha256"] == point_sha == gen["recovery_point_sha256"]
+         and bundle["plan_sha256"] == plan_sha256() and bundle["plan_id"] == PLAN_ID, "bundle_not_of_this_generation")
+    sysid = str(gen["target"]["system_identifier"])  # type: ignore[index]
+    need(bool(SYSID.match(sysid)), "generation_malformed")
+    issued = utc_text(parse_utc(auth["issued_at"], "target_shape"))
     adm = target_admin(e)
     snap = snapshot(adm, with_fence=False)
     ref = bundle["reference"]
     problems = []
-    if snap["catalog_digest"] != ref["catalog_digest"]:
-        problems.append("catalog_differs:" + diff_sections(snap["catalog_sections"], ref.get("catalog_sections") or {}))  # type: ignore[arg-type]
-    if snap["globals_digest"] != ref["globals_digest"]:
+    if snap["catalog_digest"] != ref["catalog_digest"]:  # type: ignore[index]
+        problems.append("catalog_differs:" + diff_sections(snap["catalog_sections"], ref.get("catalog_sections") or {}))  # type: ignore[arg-type, union-attr]
+    if snap["globals_digest"] != ref["globals_digest"]:  # type: ignore[index]
         problems.append("globals_differ")
-    if snap["journal"] != ref["journal"]:
+    if snap["journal"] != ref["journal"]:  # type: ignore[index]
         problems.append("journal_differs")
-    exp = bundle["expected"]["tables"]
+    exp = bundle["expected"]["tables"]  # type: ignore[index]
     got = snap["manifest"]["tables"]  # type: ignore[index]
     for t in sorted(exp):
         if t == SEAL_TABLE or t in RECONCILED_TABLES:
@@ -1604,89 +2080,143 @@ def cmd_verify(e: Env, opts: Dict[str, str]) -> int:
     for t in EMPTIED_TABLES:
         if got.get(t, [None])[0] != 0:
             problems.append("not_emptied:" + t)
-    if got.get("public.household_invitation", [None])[0] != exp["public.household_invitation"][0]:
-        problems.append("invitations_count_differs")
+    for t in ("public.household_invitation", "public.mail_outbox"):
+        if got.get(t, [None])[0] != exp[t][0]:
+            problems.append("row_count_differs:" + t)
     probe = lines_of(adm.run(ro_wrap(
         "SELECT public.teka_database_purpose_class();\n"
-        "SELECT (SELECT p.system_identifier = (SELECT c.system_identifier::text FROM pg_catalog.pg_control_system() c) AND p.sealed_by = 'teka_migrator' "
-        "AND p.database_name = 'teka_production' FROM public.database_purpose p);\n"
+        "SELECT (SELECT p.system_identifier = (SELECT c.system_identifier::text FROM pg_catalog.pg_control_system() c) AND p.system_identifier = %s "
+        "AND p.sealed_by = 'teka_migrator' AND p.database_name = 'teka_production' AND p.sealed_at > %s::timestamptz FROM public.database_purpose p);\n"
         "SELECT pg_catalog.count(*) FROM public.household_invitation WHERE status = 'pending';\n"
+        "SELECT pg_catalog.count(*) FROM public.mail_outbox WHERE status IN ('pending', 'claimed');\n"
         "SET LOCAL ROLE teka_app;\n"
         "SELECT (SELECT pg_catalog.count(*) FROM public.child_profile) + (SELECT pg_catalog.count(*) FROM public.household) "
         "+ (SELECT pg_catalog.count(*) FROM public.household_membership) + (SELECT pg_catalog.count(*) FROM public.learning_session);\n"
-        "RESET ROLE;\n")))
-    if probe != ["canonical_production", "t", "0", "0"]:
-        problems.append("probe_failed:" + ",".join(probe[:1]))
+        "RESET ROLE;\n" % (sql_literal(sysid), sql_literal(issued)))))
+    if probe != ["canonical_production", "t", "0", "0", "0"]:
+        problems.append("probe_failed")
     f = target_facts(e)
-    if f.get("hba_open_for_app") is not False:
+    if f.get("system_identifier") != sysid:
+        problems.append("cluster_differs")
+    if not hba_closed(f):
         problems.append("hba_open_before_owner_open")
+    return problems
+
+
+def report_verify(e: Env, gen: Dict[str, object], auth: Dict[str, object], point_sha: str, bundle: Dict[str, object], t0: float) -> int:
+    problems = verify_core(e, gen, auth, point_sha, bundle)
     result = "PASS" if not problems else "FAIL"
-    receipt(e, "verify", result, {"problems": problems, "seconds": round(time.monotonic() - t0, 1), "catalog_digest": snap["catalog_digest"],
-                                  "bundle_sha256": sha256_bytes(raw)})
+    receipt(e, "verify", result, {"authorization_sha256": str(gen["authorization_sha256"]), "problems": problems,
+                                  "seconds": round(time.monotonic() - t0, 1), "bundle_sha256": str(bundle["_sha256"])})
     print(json.dumps({"verify": result, "problems": problems, "seconds": round(time.monotonic() - t0, 1)}, sort_keys=True))
     print("RECOVERY_VERIFY=%s" % result)
     return 0 if result == "PASS" else 3
 
 
-def last_receipt(e: Env, verb: str) -> Optional[Dict[str, object]]:
-    path = os.path.join(e.state_dir, "receipts.jsonl")
-    if not os.path.isfile(path):
-        return None
-    last = None
-    with open(path, "rb") as fh:
-        for line in fh:
-            r = json.loads(line)
-            if r.get("verb") == verb:
-                last = r
-    return last
-
-
-def cmd_open_check(e: Env, opts: Dict[str, str]) -> int:
-    """Read-only readiness to OPEN the target (the owner opens it; nothing is changed here)."""
-    e.require_root()
-    reasons = []
-    v = last_receipt(e, "verify")
-    a = last_receipt(e, "adopt")
-    if not v or v.get("result") != "PASS":
-        reasons.append("verify_not_passed")
-    if not a or a.get("result") != "COMMITTED":
-        reasons.append("adopt_not_committed")
-    if committed_state(e) != "committed":
-        reasons.append("target_not_committed")
-    _, point = load_record(opts["point"])
+def committed_generation(e: Env, opts: Dict[str, str], conf: Dict[str, str]) -> Tuple[str, Dict[str, object], str, Dict[str, object], Dict[str, object], str]:
+    """Signed S1 + S2 (each in its own namespace), the consumed generation they bind and its COMMITTED outcome;
+    no other generation may be committed or unresolved. Returns (point_sha, point, auth_sha, auth, gen, outcome_sha)."""
+    point_sha, point = verified_record(opts["point"], opts["point-sig"], NS_POINT, e, conf)
     check_point(point)
-    _, final = load_record(opts["t-final"])
-    need(sha256_file(opts["t-final"]) == point["fence"]["t_final_sha256"], "fence_record_sha_mismatch")  # type: ignore[index]
-    try:
-        need(bool(opts.get("t-open")), "record_missing")
-        _, op = load_record(opts["t-open"])
-        check_fence(op, "t_open")
-        if not equal_states(final, op):
-            reasons.append("hold_source_changed_after_t_final")
-        if parse_utc(op["captured_at"], "fence_shape") <= parse_utc(final["captured_at"], "fence_shape"):
-            reasons.append("t_open_not_after_t_final")
-    except Refused as r:
-        reasons.append("t_open_missing_or_not_fenced:" + r.code)
-    t_dump = parse_utc(point["fence"]["t_dump_captured_at"], "point_shape")  # type: ignore[index]
-    if e.now() < t_dump + dt.timedelta(seconds=EMAIL_VERIFICATION_TTL_SECONDS):
-        reasons.append("email_verification_ttl_not_elapsed_since_fence")
-    f = target_facts(e)
-    if f.get("hba_open_for_app") is not False:
-        reasons.append("hba_already_open")
-    verdict = "OPEN_READY" if not reasons else "HOLD"
-    receipt(e, "open-check", verdict, {"reasons": reasons})
-    print(json.dumps({"open_check": verdict, "reasons": reasons}, sort_keys=True))
+    auth_sha, auth = verified_record(opts["authorization"], opts["authorization-sig"], NS_TARGET, e, conf)
+    check_target_shape(auth)
+    gen, _, out, osha = load_generation(e, auth_sha)
+    generation_binds(gen, auth_sha, auth, point_sha)
+    need(out is not None and out["result"] in COMMITTED_RESULTS and osha is not None, "generation_not_committed")
+    need(not other_generations(e, auth_sha), "another_generation_committed_or_unresolved")
+    return point_sha, point, auth_sha, auth, gen, osha  # type: ignore[return-value]
+
+
+def cmd_verify(e: Env, opts: Dict[str, str]) -> int:
+    e.require_root()
+    t0 = time.monotonic()
+    conf = read_conf(e)
+    with StateLock(e):
+        point_sha, _, _, auth, gen, _ = committed_generation(e, opts, conf)
+        work = work_dir(e, conf)
+        try:
+            bundle = private_bundle_copy(opts["bundle"], work)
+            return report_verify(e, gen, auth, point_sha, bundle, t0)
+        finally:
+            shutil.rmtree(work, ignore_errors=True)
+
+
+# --------------------------------------------------------------------------------------------------- open-check
+def cmd_open_check(e: Env, opts: Dict[str, str]) -> int:
+    """Read-only readiness to OPEN the target (the owner opens it; nothing is changed here). Every input is signed
+    and bound: S1 / S2 of the committed generation, T_final (bound by S1) and T_open (source custodian, bound to
+    THIS generation's outcome, fresh). The verification is recomputed live; no earlier PASS counts."""
+    e.require_root()
+    t0 = time.monotonic()
+    conf = read_conf(e)
+    with StateLock(e):
+        point_sha, point, auth_sha, auth, gen, osha = committed_generation(e, opts, conf)
+        now = e.now()
+        reasons: List[str] = []
+        fsha, final = verified_fence(opts["t-final"], opts["t-final-sig"], "t_final", e, conf)
+        need(fsha == point["fence"]["t_final_sha256"], "fence_record_sha_mismatch")  # type: ignore[index]
+        binding = open_binding(osha)
+        _, _, out, _ = load_generation(e, auth_sha)
+        resolved = parse_utc(out["resolved_at"], "outcome_malformed")  # type: ignore[index]
+        try:
+            need(bool(opts.get("t-open")) and bool(opts.get("t-open-sig")), "record_missing")
+            _, op = verified_fence(opts["t-open"], opts["t-open-sig"], "t_open", e, conf)
+            if op["binding"] != binding:
+                reasons.append("t_open_not_bound_to_this_outcome")
+            if op["system_identifier"] != point["source"]["system_identifier"] or not equal_states(final, op):  # type: ignore[index]
+                reasons.append("hold_source_changed_after_t_final")
+            t_open = parse_utc(op["captured_at"], "fence_shape")
+            if t_open <= parse_utc(final["captured_at"], "fence_shape") or t_open < resolved - dt.timedelta(seconds=CLOCK_SKEW_SECONDS):
+                reasons.append("t_open_not_after_commit")
+            if t_open > now + dt.timedelta(seconds=CLOCK_SKEW_SECONDS) or now - t_open > dt.timedelta(seconds=T_OPEN_MAX_AGE_SECONDS):
+                reasons.append("t_open_stale_or_future")
+        except Refused as r:
+            reasons.append("t_open_missing_or_invalid:" + r.code)
+        t_dump = parse_utc(point["fence"]["t_dump_captured_at"], "point_shape")  # type: ignore[index]
+        if now < t_dump + dt.timedelta(seconds=EMAIL_VERIFICATION_TTL_SECONDS):
+            reasons.append("email_verification_ttl_not_elapsed_since_fence")
+        if committed_state(e) != "committed":
+            reasons.append("target_not_committed")
+        work = work_dir(e, conf)
+        try:
+            bundle = private_bundle_copy(opts["bundle"], work)
+            problems = verify_core(e, gen, auth, point_sha, bundle)
+        finally:
+            shutil.rmtree(work, ignore_errors=True)
+        if problems:
+            reasons.append("verify_failed")
+            reasons.extend(problems)
+        f = target_facts(e)
+        if not hba_closed(f):
+            reasons.append("hba_already_open")
+        if f.get("non_admin_backends") != 0:
+            reasons.append("target_has_connections")
+        verdict = "OPEN_READY" if not reasons else "HOLD"
+        receipt(e, "open-check", verdict, {"reasons": reasons, "authorization_sha256": auth_sha, "recovery_point_sha256": point_sha,
+                                           "bundle_sha256": str(gen["bundle_sha256"]), "open_binding": binding,
+                                           "seconds": round(time.monotonic() - t0, 1)})
+    # What the owner compares with the S2 they signed BEFORE adding the teka_app HBA line.
+    print(json.dumps({"open_check": verdict, "reasons": reasons, "authorization_sha256": auth_sha, "recovery_point_sha256": point_sha,
+                      "bundle_sha256": gen["bundle_sha256"], "target_system_identifier": gen["target"]["system_identifier"],  # type: ignore[index]
+                      "open_binding": binding}, sort_keys=True))
     print("RECOVERY_OPEN=%s" % verdict)
     return 0 if verdict == "OPEN_READY" else 3
 
 
 def cmd_status(e: Env, opts: Dict[str, str]) -> int:
-    consumed = sorted(os.listdir(os.path.join(e.state_dir, "consumed"))) if os.path.isdir(os.path.join(e.state_dir, "consumed")) else []
-    state = committed_state(e)
-    a = last_receipt(e, "adopt")
-    v = last_receipt(e, "verify")
-    print(json.dumps({"status": state, "consumed_authorizations": len(consumed), "last_adopt": a and {k: a.get(k) for k in ("result", "code", "last_phase")},
-                      "last_verify": v and v.get("result")}, sort_keys=True))
+    """Read-only: every generation (its outcome, or UNRESOLVED / MALFORMED) and the target's committed / empty state."""
+    with StateLock(e):
+        gens = []
+        base = os.path.join(e.state_dir, "consumed")
+        for name in (sorted(os.listdir(base)) if os.path.isdir(base) else []):
+            try:
+                _, _, out, osha = load_generation(e, name)
+                res = out["result"] if out else "UNRESOLVED"
+                gens.append({"authorization": name[:12], "result": res, "open_binding": osha if out and res in COMMITTED_RESULTS else ""})
+            except Refused:
+                gens.append({"authorization": name[:12] if HEX64.match(name) else "invalid", "result": "MALFORMED", "open_binding": ""})
+        state = committed_state(e)
+    print(json.dumps({"status": state, "generations": gens}, sort_keys=True))
     return 0
 
 
@@ -1694,13 +2224,13 @@ def cmd_assess(e: Env, opts: Dict[str, str]) -> int:
     """Classifies the available evidence: ADOPTABLE (fenced_equal) or HOLD with the precise reason. Never mutates."""
     reasons = []
     recs = {}
+    conf = read_conf(e, ("SOURCE_SIGNERS", "SOURCE_SIGNERS_SHA256"))
     for k, phase in (("t-dump", "t_dump"), ("t-final", "t_final")):
-        if not opts.get(k):
+        if not opts.get(k) or not opts.get(k + "-sig"):
             reasons.append("missing_" + phase)
             continue
         try:
-            _, r = load_record(opts[k])
-            check_fence(r, phase)
+            _, r = verified_fence(opts[k], opts[k + "-sig"], phase, e, conf)
             recs[phase] = r
         except Refused as x:
             reasons.append("%s_%s" % (phase, x.code))
@@ -1712,17 +2242,19 @@ def cmd_assess(e: Env, opts: Dict[str, str]) -> int:
 
 
 VERBS = {
-    "fence-identity": (cmd_fence_identity, ("phase",), ("out",)),
-    "assess": (cmd_assess, (), ("t-dump", "t-final")),
-    "write-recovery-point": (cmd_write_recovery_point, ("t-dump", "t-final", "archive", "ciphertext", "release-sha", "out"), ("object-key",)),
+    "fence-identity": (cmd_fence_identity, ("phase", "out"), ("archive", "binding")),
+    "assess": (cmd_assess, (), ("t-dump", "t-dump-sig", "t-final", "t-final-sig")),
+    "write-recovery-point": (cmd_write_recovery_point, ("t-dump", "t-dump-sig", "t-final", "t-final-sig", "archive", "ciphertext", "release-sha", "out"),
+                             ("object-key",)),
     "decrypt": (cmd_decrypt, ("point", "point-sig", "encrypted", "identity", "out"), ()),
-    "build-bundle": (cmd_build_bundle, ("point", "point-sig", "archive", "t-dump", "t-final", "migrations", "out"), ()),
+    "build-bundle": (cmd_build_bundle, ("point", "point-sig", "archive", "t-dump", "t-dump-sig", "t-final", "t-final-sig", "migrations", "out"), ()),
     "prepare-target": (cmd_prepare_target, (), ()),
     "write-target-authorization": (cmd_write_target_authorization, ("point", "bundle", "target-hostname", "target-system-identifier", "nonce",
                                                                     "statement", "out"), ("valid-hours",)),
     "adopt": (cmd_adopt, ("point", "point-sig", "authorization", "authorization-sig", "bundle"), ("max-seconds",)),
-    "verify": (cmd_verify, ("bundle",), ("point", "point-sig")),
-    "open-check": (cmd_open_check, ("point", "t-final"), ("t-open",)),
+    "verify": (cmd_verify, ("point", "point-sig", "authorization", "authorization-sig", "bundle"), ()),
+    "open-check": (cmd_open_check, ("point", "point-sig", "authorization", "authorization-sig", "bundle", "t-final", "t-final-sig"),
+                   ("t-open", "t-open-sig")),
     "status": (cmd_status, (), ()),
 }
 
@@ -1743,7 +2275,7 @@ def main(argv: Sequence[str], environ: Optional[Dict[str, str]] = None) -> int:
             return 2
         k, v = a[2:].split("=", 1)
         if (k not in required and k not in optional) or k in opts:
-            print("unknown or duplicate option --%s" % k, file=sys.stderr)
+            print("unknown or duplicate option", file=sys.stderr)
             return 2
         opts[k] = v
     missing = [k for k in required if k not in opts]
@@ -1756,6 +2288,12 @@ def main(argv: Sequence[str], environ: Optional[Dict[str, str]] = None) -> int:
     except Refused as r:
         print(json.dumps({"refused": r.code, "detail": r.detail[:200]}, sort_keys=True))
         print("RECOVERY_REFUSED=%s" % r.code)
+        return 3
+    except Exception as x:  # fail closed with a structured, text-free answer (no traceback, path or value)
+        code = "internal_error_" + type(x).__name__.lower()
+        code = code if DETAIL_SAFE.match(code) else "internal_error"
+        print(json.dumps({"refused": code, "detail": ""}, sort_keys=True))
+        print("RECOVERY_REFUSED=%s" % code)
         return 3
 
 

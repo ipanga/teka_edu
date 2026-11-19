@@ -64,10 +64,51 @@ class TestStaticSafety(unittest.TestCase):
     def test_reconcile_plan_touches_only_listed_tables(self):
         targets = set(re.findall(r"(?:DELETE FROM|UPDATE) (public\.[a-z_]+)", b.RECONCILE_SQL))
         self.assertEqual(targets, set(b.RECONCILED_TABLES))
-        self.assertNotIn("mail_outbox", b.RECONCILE_SQL)
         self.assertNotIn("audit_event", b.RECONCILE_SQL)
         self.assertNotIn("auth_two_factor", b.RECONCILE_SQL)
         self.assertNotIn("staff_role_grant", b.RECONCILE_SQL)
+
+    def test_mail_outbox_is_finished_natively_never_sent_or_deleted(self):
+        """Claimed -> abandoned_unknown + uncertain (may have been handed to the provider); pending -> the sweep's
+        window-expiry status; no row deleted, inserted, re-queued or marked accepted; ledger rows untouched."""
+        mail = [l for l in b.RECONCILE_SQL.splitlines() if "mail_outbox" in l]
+        self.assertEqual(len(mail), 2)
+        self.assertTrue(all(l.startswith("UPDATE public.mail_outbox SET ") and "WHERE record_kind = 'outbox' AND status = " in l for l in mail))
+        claimed = [l for l in mail if l.endswith("status = 'claimed';")][0]
+        for frag in ("status = 'abandoned_unknown'", "uncertain = true", "claim_token = NULL", "lease_until = NULL", "completed_at = pg_catalog.now()"):
+            self.assertIn(frag, claimed)
+        pending = [l for l in mail if l.endswith("status = 'pending';")][0]
+        self.assertIn("CASE WHEN uncertain THEN 'abandoned_unknown' ELSE 'abandoned_not_accepted' END", pending)
+        self.assertIn("completed_at = pg_catalog.now()", pending)
+        for bad in ("DELETE FROM public.mail_outbox", "INSERT INTO public.mail_outbox", "'accepted'", "status = 'pending',", "not_before"):
+            self.assertNotIn(bad, b.RECONCILE_SQL)
+        # Claimed first: the pending rule never sees a row the claimed rule just finished (disjoint WHERE clauses).
+        self.assertLess(b.RECONCILE_SQL.index("record_kind = 'outbox' AND status = 'claimed'"), b.RECONCILE_SQL.index("record_kind = 'outbox' AND status = 'pending'"))
+        # Never-sent semantics come from the application's own rules (outbox.ts reaper and expiry statements).
+        src = rd(os.path.join(REPO, "src/server/mail/outbox.ts"))
+        self.assertIn("else 'abandoned_unknown' end", src)
+        self.assertIn("set status = case when uncertain then 'abandoned_unknown' else 'abandoned_not_accepted' end, last_outcome = 'window_expired'", src)
+
+    def test_hba_predicate_fails_closed(self):
+        """Every non-reject rule must be `local` and name only postgres / teka_migrator; anything else is OPEN."""
+        self.assertIn("NOT (h.type = 'local' AND h.user_name <@ ARRAY['postgres', 'teka_migrator']::text[]", b.PREPARE_SQL)
+        ok = {"hba_open_for_app": False, "hba_errors": 0, "hba_rules": 2, "app_backends": 0}
+        self.assertTrue(b.hba_closed(ok))
+        for k, v in (("hba_open_for_app", True), ("hba_errors", 1), ("hba_rules", 0), ("app_backends", 1), ("hba_open_for_app", None)):
+            self.assertFalse(b.hba_closed(dict(ok, **{k: v})), k)
+        self.assertIn("pg_reload_conf", BROKER_SRC.split("def close_hba")[1].split("def target_is_preparable")[0])
+
+    def test_adopt_runner_has_no_pipe_and_a_process_group(self):
+        body = BROKER_SRC.split("def adopt_locked")[1].split("def kill_group")[0]
+        self.assertIn("stdin=sin", body)
+        self.assertIn("start_new_session=True", body)
+        self.assertNotIn("stdin=subprocess.PIPE", body)
+        self.assertIn("os.killpg(p.pid, signal.SIGKILL)", BROKER_SRC)
+        self.assertIn("application_name = %s AND datname = 'teka_production' AND usename = 'teka_migrator'", BROKER_SRC)
+
+    def test_no_raw_stderr_switch(self):
+        self.assertNotIn("KEEP_STDERR", BROKER_SRC)
+        self.assertNotIn("VERBOSITY verbose", BROKER_SRC)
 
     def test_plan_sha_is_stable_and_bound(self):
         self.assertEqual(b.plan_sha256(), b.sha256_bytes(b.RECONCILE_SQL.encode()))
@@ -130,6 +171,40 @@ class TestRecords(unittest.TestCase):
                      ("non_admin_backends_cluster", 2), ("prepared_xacts", 1), ("logical_slots", 1), ("transaction_read_only", "off")):
             self.assertFalse(b.fence_predicate(self.fence(**{k: v})), k)
 
+    def fence_record(self, ph, **over):
+        phase = ph
+        manifest = {"tables": {"public.a": [1, "a" * 64]}, "sequences": {}}
+        r = {"schema": b.SCHEMA_FENCE, "phase": phase, "tool": b.TOOL, "database": "teka_production", "system_identifier": "7700000000000000001",
+             "server_version_num": 170011, "captured_at": "2026-11-19T10:00:00Z", "fence": self.fence(), "fenced": True, "catalog_digest": "1" * 64,
+             "catalog_sections": {}, "globals_digest": "2" * 64, "journal": "j", "manifest": manifest,
+             "manifest_digest": b.sha256_bytes(b.canonical_json(manifest)),
+             "archive": {"plaintext_sha256": "3" * 64, "plaintext_bytes": 9} if phase == "t_final" else None,
+             "binding": "4" * 64 if phase == "t_open" else ""}
+        r.update(over)
+        return r
+
+    def test_fence_phase_fields(self):
+        """T_final must attest the archive at source; T_open must carry a binding; T_dump neither."""
+        for ph in ("t_dump", "t_final", "t_open"):
+            b.check_fence(self.fence_record(ph), ph)
+        cases = [("t_final", {"archive": None}, "fence_archive_missing"), ("t_dump", {"archive": {"plaintext_sha256": "3" * 64, "plaintext_bytes": 9}}, "fence_shape"),
+                 ("t_open", {"binding": ""}, "fence_binding_missing"), ("t_final", {"binding": "4" * 64}, "fence_shape"),
+                 ("t_dump", {"fenced": False}, "source_not_fenced"), ("t_open", {"phase": "t_final"}, "fence_shape")]
+        for ph, over, code in cases:
+            with self.assertRaises(b.Refused) as c:
+                b.check_fence(self.fence_record(ph, **over), ph)
+            self.assertEqual(c.exception.code, code, (ph, over))
+
+    def test_archive_attestation_is_custom_format_and_single_read(self):
+        p = self.write("a.dump", b"PGDMP" + b"x" * 100)
+        self.assertEqual(b.archive_attestation(p), {"plaintext_sha256": b.sha256_bytes(b"PGDMP" + b"x" * 100), "plaintext_bytes": 105})
+        with self.assertRaises(b.Refused) as c:
+            b.archive_attestation(self.write("plain.sql", b"-- plain SQL dump\n"))
+        self.assertEqual(c.exception.code, "archive_format_not_custom")
+        os.symlink(p, os.path.join(self.d, "l.dump"))
+        with self.assertRaises(b.Refused):
+            b.archive_attestation(os.path.join(self.d, "l.dump"))
+
     def point(self, **over):
         p = {"schema": b.SCHEMA_POINT, "kind": "recovery_point", "interval_evidence": "fenced_equal", "recovery_point_id": "a" * 32,
              "source": {"database": "teka_production", "system_identifier": "7700000000000000001"},
@@ -189,50 +264,88 @@ class TestSignatures(unittest.TestCase):
     def setUp(self):
         if not os.path.isfile(b.SSH_KEYGEN):
             self.skipTest("ssh-keygen absent")
-        self.d = tempfile.mkdtemp(prefix="teka-dbrec-unit.")
+        self.d = os.path.realpath(tempfile.mkdtemp(prefix="teka-dbrec-unit."))
         self.root = os.path.join(self.d, "root")
-        os.makedirs(self.root)
+        os.makedirs(self.root, mode=0o700)
         wr(os.path.join(self.root, b.TEST_MARKER), "")
         self.e = b.Env({"TEKA_DBREC_TEST_ROOT": self.root})
-        self.key = os.path.join(self.d, "k")
-        subprocess.run([b.SSH_KEYGEN, "-q", "-t", "ed25519", "-N", "", "-C", "unit", "-f", self.key], check=True)
-        pub = rd(self.key + ".pub").split()[1]
-        self.signers = os.path.join(self.d, "allowed_signers")
-        wr(self.signers, 'teka-db-recovery-owner namespaces="teka-db-recovery-point@v1,teka-db-recovery-target@v1" ssh-ed25519 %s\n' % pub)
+        self.key = self.keygen("k")
+        self.skey = self.keygen("source")
+        self.signers = os.path.join(self.root, "allowed_signers")
+        wr(self.signers, 'teka-db-recovery-owner namespaces="teka-db-recovery-point@v1,teka-db-recovery-target@v1" ssh-ed25519 %s\n' % self.pub(self.key))
+        self.ssigners = os.path.join(self.root, "source_signers")
+        wr(self.ssigners, 'teka-db-source-custodian namespaces="teka-db-source-fence@v1" ssh-ed25519 %s\n' % self.pub(self.skey))
         self.pin = b.sha256_file(self.signers)
+        self.conf = {"ALLOWED_SIGNERS": self.signers, "ALLOWED_SIGNERS_SHA256": self.pin, "SOURCE_SIGNERS": self.ssigners,
+                     "SOURCE_SIGNERS_SHA256": b.sha256_file(self.ssigners)}
         self.rec = os.path.join(self.d, "rec.json")
         wr(self.rec, b.canonical_json({"x": 1}))
+
+    def keygen(self, name):
+        p = os.path.join(self.d, name)
+        subprocess.run([b.SSH_KEYGEN, "-q", "-t", "ed25519", "-N", "", "-C", "unit", "-f", p], check=True)
+        return p
+
+    def pub(self, key):
+        return rd(key + ".pub").split()[1]
 
     def tearDown(self):
         shutil.rmtree(self.d)
 
-    def sign(self, ns):
+    def sign(self, ns, key=None):
         sig = self.rec + ".sig"
         if os.path.exists(sig):
             os.unlink(sig)
-        subprocess.run([b.SSH_KEYGEN, "-q", "-Y", "sign", "-f", self.key, "-n", ns, self.rec], check=True)
+        subprocess.run([b.SSH_KEYGEN, "-q", "-Y", "sign", "-f", key or self.key, "-n", ns, self.rec], check=True)
         return sig
 
     def test_valid_and_namespace_separation(self):
-        fp = b.read_allowed_signers(self.signers, self.pin, self.e)
+        fp, signers = b.read_signers(self.signers, self.pin, self.e)
         data = rd(self.rec, "rb")
-        b.verify_signature(data, self.sign(b.NS_POINT), self.signers, fp, b.NS_POINT)
+        b.verify_signature(data, self.sign(b.NS_POINT), signers, fp, b.NS_POINT)
         with self.assertRaises(b.Refused):
-            b.verify_signature(data, self.sign(b.NS_POINT), self.signers, fp, b.NS_TARGET)
+            b.verify_signature(data, self.sign(b.NS_POINT), signers, fp, b.NS_TARGET)
         with self.assertRaises(b.Refused):
-            b.verify_signature(data, self.sign("teka-release-approval@v1"), self.signers, fp, b.NS_POINT)
+            b.verify_signature(data, self.sign("teka-release-approval@v1"), signers, fp, b.NS_POINT)
         with self.assertRaises(b.Refused):
-            b.verify_signature(data + b" ", self.sign(b.NS_POINT), self.signers, fp, b.NS_POINT)
+            b.verify_signature(data + b" ", self.sign(b.NS_POINT), signers, fp, b.NS_POINT)
 
     def test_pin_and_p3_signers_refused(self):
         with self.assertRaises(b.Refused):
             b.read_allowed_signers(self.signers, "0" * 64, self.e)
-        p3 = os.path.join(self.d, "p3")
+        p3 = os.path.join(self.root, "p3")
         wr(p3, rd(self.signers).replace('teka-db-recovery-owner namespaces="teka-db-recovery-point@v1,teka-db-recovery-target@v1"',
-                                                                  'teka-release-owner namespaces="teka-release-approval@v1"'))
+                                        'teka-release-owner namespaces="teka-release-approval@v1"'))
         with self.assertRaises(b.Refused) as c:
             b.read_allowed_signers(p3, b.sha256_file(p3), self.e)
         self.assertEqual(c.exception.code, "signers_shape")
+
+    def test_source_custodian_and_owner_are_separate_trust_anchors(self):
+        """Fence evidence verifies ONLY against the pinned source custodian; S1 / S2 ONLY against the owner key.
+        The owner cannot sign a fence record and the source key cannot sign S1 / S2."""
+        sha, _ = b.verified_record(self.rec, self.sign(b.NS_FENCE, self.skey), b.NS_FENCE, self.e, self.conf)
+        self.assertEqual(sha, b.sha256_file(self.rec))
+        for ns, key in ((b.NS_FENCE, self.key), (b.NS_POINT, self.skey), (b.NS_TARGET, self.skey)):
+            with self.assertRaises(b.Refused) as c:
+                b.verified_record(self.rec, self.sign(ns, key), ns, self.e, self.conf)
+            self.assertEqual(c.exception.code, "signature_invalid", ns)
+        # A source-signers file naming the owner principal (or the owner namespaces) is not a source trust anchor.
+        with self.assertRaises(b.Refused) as c:
+            b.read_signers(self.signers, self.pin, self.e, b.SOURCE_SIGNERS_RE)
+        self.assertEqual(c.exception.code, "signers_shape")
+        with self.assertRaises(b.Refused):
+            b.verified_record(self.rec, self.sign(b.NS_FENCE, self.skey), "teka-other@v1", self.e, self.conf)
+
+    def test_signers_path_outside_test_root_or_symlink_refused(self):
+        outside = os.path.join(self.d, "outside_signers")
+        shutil.copy(self.signers, outside)
+        with self.assertRaises(b.Refused) as c:
+            b.read_signers(outside, self.pin, self.e)
+        self.assertEqual(c.exception.code, "path_outside_test_root")
+        link = os.path.join(self.root, "link_signers")
+        os.symlink(self.signers, link)
+        with self.assertRaises(b.Refused):
+            b.read_signers(link, self.pin, self.e)
 
 
 class TestArchiveInventory(unittest.TestCase):
@@ -313,8 +426,8 @@ class TestAdoptScript(unittest.TestCase):
         self.assertLess(pos("-- trusted purpose_triggers"), pos("INSERT INTO public.database_purpose"))
         self.assertLess(pos("INSERT INTO public.database_purpose"), pos("\\copy \"public\".\"child_profile\""))
         self.assertLess(pos("\\copy \"public\".\"child_profile\""), pos("$teka_m$"))
-        self.assertLess(pos("$teka_m$"), pos("teka-recovery-reconcile/1"))
-        self.assertLess(pos("teka-recovery-reconcile/1"), pos("$teka_inv$"))
+        self.assertLess(pos("$teka_m$"), pos("teka-recovery-reconcile/2"))
+        self.assertLess(pos("teka-recovery-reconcile/2"), pos("$teka_inv$"))
         self.assertLess(pos("$teka_inv$"), pos("-- trusted post"))  # invariants proven before ENABLE RLS exists
         self.assertLess(pos("-- trusted post"), pos("-- trusted acl"))
         self.assertLess(pos("-- trusted acl"), pos("REVOKE CREATE ON SCHEMA public"))
@@ -362,13 +475,85 @@ class TestEnvAndPrivacy(unittest.TestCase):
             b.Env({"TEKA_DBREC_TEST_PSQL_ADMIN": "sh -c evil"})
         self.assertEqual(c.exception.code, "test_variables_refused")
 
-    def test_test_root_requires_marker(self):
-        d = tempfile.mkdtemp(prefix="teka-dbrec-unit.")
+    def test_test_root_requires_marker_and_privacy(self):
+        d = os.path.realpath(tempfile.mkdtemp(prefix="teka-dbrec-unit."))
         try:
-            with self.assertRaises(b.Refused):
+            os.chmod(d, 0o700)
+            with self.assertRaises(b.Refused) as c:
                 b.Env({"TEKA_DBREC_TEST_ROOT": d})
+            self.assertEqual(c.exception.code, "test_root_without_marker")
+            wr(os.path.join(d, b.TEST_MARKER), "")
+            b.Env({"TEKA_DBREC_TEST_ROOT": d})
+            os.chmod(d, 0o755)
+            with self.assertRaises(b.Refused) as c:
+                b.Env({"TEKA_DBREC_TEST_ROOT": d})
+            self.assertEqual(c.exception.code, "test_root_not_private")
         finally:
             shutil.rmtree(d)
+
+    def test_test_mode_never_as_root(self):
+        d = os.path.realpath(tempfile.mkdtemp(prefix="teka-dbrec-unit."))
+        real = os.geteuid
+        try:
+            os.chmod(d, 0o700)
+            wr(os.path.join(d, b.TEST_MARKER), "")
+            b.os.geteuid = lambda: 0
+            with self.assertRaises(b.Refused) as c:
+                b.Env({"TEKA_DBREC_TEST_ROOT": d})
+            self.assertEqual(c.exception.code, "test_mode_as_root_refused")
+        finally:
+            b.os.geteuid = real
+            shutil.rmtree(d)
+
+    def test_test_runners_must_be_verified_disposables(self):
+        """Test mode never falls back to the real runuser/psql default, and only accepts
+        `docker exec -i teka-dbrec-* psql` (the container is then inspected: label + offline)."""
+        d = os.path.realpath(tempfile.mkdtemp(prefix="teka-dbrec-unit."))
+        try:
+            os.chmod(d, 0o700)
+            wr(os.path.join(d, b.TEST_MARKER), "")
+            base = {"TEKA_DBREC_TEST_ROOT": d}
+            with self.assertRaises(b.Refused) as c:
+                b.Env(base).argv("TEKA_DBREC_TEST_PSQL_ADMIN", ["runuser", "-u", "postgres", "--", "psql"])
+            self.assertEqual(c.exception.code, "test_mode_requires_disposable_runner")
+            for raw in ("psql -h /var/run/postgresql -U postgres", "sh -c psql", "docker exec -i prod-db psql -U postgres",
+                        "docker exec -i teka-dbrec-x sh -c psql", "docker -H tcp://x exec -i teka-dbrec-x psql"):
+                with self.assertRaises(b.Refused) as c:
+                    b.Env(dict(base, TEKA_DBREC_TEST_PSQL_ADMIN=raw)).argv("TEKA_DBREC_TEST_PSQL_ADMIN", ["psql"])
+                self.assertEqual(c.exception.code, "test_runner_not_disposable", raw)
+            # Production ignores nothing silently: any TEKA_DBREC_TEST_* variable is refused outright.
+            with self.assertRaises(b.Refused):
+                b.Env({"TEKA_DBREC_TEST_NOW": "2030-01-01T00:00:00Z"})
+            self.assertEqual(b.Env({}).argv("X", ["runuser", "psql"]), ["runuser", "psql"])
+        finally:
+            shutil.rmtree(d)
+
+    def test_refusal_detail_and_cli_output_are_text_free(self):
+        self.assertEqual(b.Refused("x", "rcanary@x.invalid has 'quotes'").detail, "redacted")
+        self.assertEqual(b.Refused("x", "catalog_differs:relations,policies").detail, "catalog_differs:relations,policies")
+        self.assertEqual(b.Refused("Bad Code").code, "invalid_code")
+        import io
+        import contextlib
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = b.main(["status"], {"TEKA_DBREC_TEST_ROOT": "relative/path"})
+        self.assertEqual(rc, 3)
+        self.assertIn("RECOVERY_REFUSED=test_root_without_marker", buf.getvalue())
+
+    def test_unexpected_exception_is_structured(self):
+        import io
+        import contextlib
+        real = b.cmd_status
+        b.VERBS["status"] = (lambda e, o: (_ for _ in ()).throw(KeyError("rcanary@x.invalid")), (), ())
+        try:
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                rc = b.main(["status"], {})
+        finally:
+            b.VERBS["status"] = (real, (), ())
+        self.assertEqual(rc, 3)
+        self.assertIn("RECOVERY_REFUSED=internal_error_keyerror", buf.getvalue())
+        self.assertNotIn("rcanary", buf.getvalue())
 
     def test_sqlstates_only(self):
         err = (b"psql:<stdin>:12: ERROR:  23505\nDETAIL:  Key (email)=(rcanary@x.invalid) already exists.\n"
@@ -379,6 +564,100 @@ class TestEnvAndPrivacy(unittest.TestCase):
         self.assertEqual(b.main([], {}), 2)
         self.assertEqual(b.main(["adopt", "--bogus=1"], {}), 2)
         self.assertEqual(b.main(["adopt", "--point=x"], {}), 2)
+
+
+class TestGenerationsAndReceipts(unittest.TestCase):
+    """The committed generation is the only thing verify / open-check / status trust; every field is checked."""
+
+    def setUp(self):
+        self.d = os.path.realpath(tempfile.mkdtemp(prefix="teka-dbrec-unit."))
+        os.chmod(self.d, 0o700)
+        wr(os.path.join(self.d, b.TEST_MARKER), "")
+        self.e = b.Env({"TEKA_DBREC_TEST_ROOT": self.d})
+        os.makedirs(os.path.join(self.e.state_dir, "consumed"), mode=0o700)
+        os.chmod(self.e.state_dir, 0o700)
+        self.auth = {"schema": b.SCHEMA_TARGET, "kind": "target_authorization", "operation": "adopt", "recovery_point_sha256": "1" * 64,
+                     "bundle_sha256": "2" * 64, "broker_sha256": b.broker_sha256(), "plan_id": b.PLAN_ID, "plan_sha256": b.plan_sha256(),
+                     "target": {"hostname": "db2.example", "system_identifier": "7711111111111111111", "database": "teka_production", "nonce": "c" * 32},
+                     "issued_at": "2026-11-19T10:00:00Z", "expires_at": "2026-11-19T12:00:00Z", "statement": b.TARGET_STATEMENT}
+        self.auth_sha = "a" * 64
+
+    def tearDown(self):
+        shutil.rmtree(self.d)
+
+    def make(self, name=None, result="COMMITTED", **over):
+        name = name or self.auth_sha
+        g = os.path.join(self.e.state_dir, "consumed", name)
+        os.mkdir(g, 0o700)
+        gen = {"schema": b.SCHEMA_GENERATION, "authorization_sha256": name, "recovery_point_sha256": "1" * 64, "bundle_sha256": "2" * 64,
+               "broker_sha256": b.broker_sha256(), "plan_id": b.PLAN_ID, "plan_sha256": b.plan_sha256(),
+               "target": {"hostname": "db2.example", "system_identifier": "7711111111111111111", "nonce": "c" * 32},
+               "authorization_issued_at": "2026-11-19T10:00:00Z", "consumed_at": "2026-11-19T10:10:00Z"}
+        gen.update(over)
+        gdata = b.canonical_json(gen)
+        wr(os.path.join(g, "consumed.json"), gdata)
+        if result:
+            b.write_outcome(self.e, name, b.sha256_bytes(gdata), result, "", 100)
+        return g
+
+    def test_committed_generation_binds_exactly(self):
+        self.make()
+        gen, gsha, out, osha = b.load_generation(self.e, self.auth_sha)
+        self.assertEqual(out["result"], "COMMITTED")
+        self.assertEqual(osha, b.sha256_file(os.path.join(self.e.state_dir, "consumed", self.auth_sha, "outcome.json")))
+        b.generation_binds(gen, self.auth_sha, self.auth, "1" * 64)
+        for k, v in (("bundle_sha256", "9" * 64), ("recovery_point_sha256", "9" * 64), ("issued_at", "2026-11-19T10:00:01Z")):
+            with self.assertRaises(b.Refused) as c:
+                b.generation_binds(gen, self.auth_sha, dict(self.auth, **{k: v}), "1" * 64)
+            self.assertEqual(c.exception.code, "generation_binding_mismatch", k)
+        with self.assertRaises(b.Refused):
+            b.generation_binds(gen, self.auth_sha, dict(self.auth, target=dict(self.auth["target"], nonce="d" * 32)), "1" * 64)
+        with self.assertRaises(b.Refused):
+            b.generation_binds(gen, "b" * 64, self.auth, "1" * 64)
+
+    def test_outcome_must_belong_to_its_generation(self):
+        g = self.make()
+        op = os.path.join(g, "outcome.json")
+        o = json.loads(rd(op))
+        os.unlink(op)
+        wr(op, b.canonical_json(dict(o, generation_sha256="0" * 64)))
+        with self.assertRaises(b.Refused) as c:
+            b.load_generation(self.e, self.auth_sha)
+        self.assertEqual(c.exception.code, "outcome_malformed")
+        os.unlink(op)
+        wr(op, b.canonical_json(dict(o, result="PASS")))
+        with self.assertRaises(b.Refused):
+            b.load_generation(self.e, self.auth_sha)
+        os.unlink(op)
+        wr(op, b.canonical_json(dict(o, resolved_at="2026-11-19T10:09:59Z")))  # before consumption
+        with self.assertRaises(b.Refused) as c:
+            b.load_generation(self.e, self.auth_sha)
+        self.assertEqual(c.exception.code, "outcome_time")
+
+    def test_other_generations_block_adoption_and_verification(self):
+        self.make()
+        self.assertEqual(b.other_generations(self.e, self.auth_sha), [])
+        self.make(name="b" * 64, result="ROLLED_BACK")
+        self.assertEqual(b.other_generations(self.e, self.auth_sha), [])
+        self.make(name="c" * 64, result="")  # consumed, never resolved (crash): unresolved blocks
+        self.assertEqual(b.other_generations(self.e, self.auth_sha), ["c" * 12])
+        self.make(name="d" * 64, result="AMBIGUOUS")
+        self.assertEqual(b.other_generations(self.e, self.auth_sha), ["c" * 12, "d" * 12])
+
+    def test_outcome_written_once(self):
+        g = self.make()
+        with self.assertRaises(OSError):
+            b.write_outcome(self.e, self.auth_sha, "0" * 64, "ROLLED_BACK", "", -1)
+        self.assertEqual(json.loads(rd(os.path.join(g, "outcome.json")))["result"], "COMMITTED")
+
+    def test_receipts_are_allow_listed(self):
+        b.receipt(self.e, "verify", "PASS", {"problems": ["content_differs:public.a"], "seconds": 1.5})
+        for fields in ({"row": "x"}, {"code": "rcanary@x.invalid has spaces"}, {"problems": ["DETAIL: Key (email)=(a@b)"]}, {"code": {"a": 1}}):
+            with self.assertRaises(b.Refused) as c:
+                b.receipt(self.e, "verify", "PASS", fields)
+            self.assertEqual(c.exception.code, "receipt_field_refused", fields)
+        with self.assertRaises(b.Refused):
+            b.receipt(self.e, "verify", "pass; rm", {})
 
 
 class TestPrivateCopy(unittest.TestCase):
