@@ -1,4 +1,4 @@
-# Teka Edu — cross-cluster PostgreSQL recovery runbook (FENCED lane + HOLD)
+# Teka Edu — cross-cluster PostgreSQL recovery runbook (FENCED lane, LOST-SOURCE lane, HOLD)
 
 **Status: PREPARED AND LAB-TESTED ON DISPOSABLE CLUSTERS ONLY.** Nothing here has been run against production. Every
 real use needs the owner's separate authorisation for that incident, naming the source, the target and the steps.
@@ -10,9 +10,9 @@ Tool: `deploy/ovh/backup/teka_db_recovery.py` (Python stdlib, `python3 -I`). Tes
 |---|---|---|
 | **FENCED**: the source is write-excluded (§3) and machine-attested at `T_dump` and `T_final` with **equal** catalog, globals, journal and content digests, and a custom-format dump was taken between them | **ADOPTABLE** | A new, empty `teka_production` on another PostgreSQL 17 cluster receives the exact content, a fresh seal derived by the unchanged 0023 guard, and every bearer credential invalidated (§7), in ONE transaction |
 | Fence evidence missing, unfenced, unequal, owner-attested only, or the source changed after the dump | **HOLD** | No adoption. The backup is used only in the existing closed quarantine rehearsal (`teka_restore_rehearsal.py`, class `closed`, container removed) |
-| **Unplanned total loss** (source unreadable, no `T_final`) | **HOLD** in production | **Not solved in production, no rescue.** The required infrastructure does not exist: a dedicated Teka-only primary, an off-host synchronous standby, the barrier and the witness. §9.2 describes a design proven on disposable labs only. It has owner prerequisites and leaves app integration open. Until those exist, the interval between the last backup and the loss is unknown and the answer is HOLD. §9.1 states why shared-cluster WAL / PITR is not a solution |
+| **Complete loss of the source DB host** (owner decision 2026-11-20, DR option B) | **ADOPTABLE in the LOST-SOURCE lane (§12)**, with data loss | The newest complete **snapshot-bound** set from the Teka bucket (digests + `pg_dump` in ONE exported snapshot, custodian-signed by the 15-minute job) is adopted with an owner-signed **loss declaration** and the fixed fail-safe reset `teka-recovery-lost-reset/1` (every password cleared, every staff grant revoked, every caregiver membership ended; factors kept). **Every write after the snapshot is lost (RPO > 0, never zero).** Opening waits 24 h after the committed adoption. The zero-loss standby design of §9.2 was not chosen and stays lab-only |
 | Adopted, but the source can no longer produce a signed `T_open` (lost after `T_final`) | **HOLD (open refused)** | **Live use is prohibited.** `open-check` cannot prove the fence held after the adoption, so it never answers `OPEN_READY`. The tool offers no override. Any decision to open anyway is outside this tool and outside this runbook |
-| Any existing nightly backup on its own | **Never eligible** | The archive must be the one whose SHA-256 the source custodian attested in the signed `T_final` (§3) |
+| Any existing nightly backup on its own | **Never eligible** | The archive must be the one whose SHA-256 the source custodian attested, in the signed `T_final` (§3) or in the signed snapshot-identity record of the same object set (§12) |
 
 An owner signature is **never** interval evidence: the S1 record's `interval_evidence` is derived by the tool from two
 **source-custodian-signed** fence records and refused unless it is `fenced_equal` (test: owner-signed
@@ -236,7 +236,8 @@ Mail (`teka-recovery-reconcile/2`, `src/server/mail/outbox.ts` semantics, nothin
 
 ### 9.1 What exists today
 
-As implemented, **every** path to `OPEN_READY` needs a **reachable, still-fenced source** that signs the
+**Superseded for a complete source loss by the LOST-SOURCE lane (§12, owner decision 2026-11-20).** The text below
+stays true of the FENCED lane: there, every path to `OPEN_READY` needs a **reachable, still-fenced source** that signs the
 generation-bound `T_open` after the adoption (§4). The tool does **not** rescue a permanently lost source: an
 unplanned total loss, or a loss after `T_final` but before a valid `T_open`, stays HOLD with no override, and no
 statement here claims a recovery point, data-loss bound or ready procedure for that case. There is likewise no
@@ -441,3 +442,106 @@ outputs and receipts.
   run** (reference catalog digest must equal the source's, built by the real migrator; tested equal).
 - TOTP ciphertext needs the unchanged web `teka_auth_secret`; if it is lost too, staff MFA cannot be decrypted and the
   all-factor-loss policy (privileged recovery disabled) applies.
+
+## 12. LOST-SOURCE lane (DR option B, owner decision 2026-11-20)
+
+**Status: PREPARED AND LAB-TESTED ON DISPOSABLE CLUSTERS ONLY; NOT INSTALLED.** The owner chose this lane for the first
+production launch (about 50 users) over the dedicated standby of §9.2: no additional VPS, Teka-only off-host storage.
+Installing it (§12.2) and every real restore (§12.3) are production operations that need the owner's explicit
+authorisation for that operation.
+
+### 12.1 Claim and limits
+
+- **For a complete loss of the source DB host only.** A reachable source still uses the FENCED lane (§4), which loses
+  nothing.
+- **Data loss is real and bounded only by the backup cadence.** Every write after the recovery point's `captured_at`
+  is lost. With the 15-minute timer healthy, that is at most about 15 min + the job's own duration + up to 60 s timer
+  jitter; if jobs failed, it is the time since the last good set (§12.2 item 6 makes that visible). **Never zero.**
+- **What a restore cannot know, it resets for everyone** (`teka-recovery-lost-reset/1`, fixed SQL, inside the single
+  adoption transaction, before triggers/policies exist; invariant `TR051` and `verify` prove it):
+
+  | Possibly stale after a restore | Fail-safe effect on the new cluster | Way back |
+  |---|---|---|
+  | Password changed after the snapshot (an old or stolen password would be valid again) | **Every** credential verifier cleared; `credential_version` +1, `security_epoch` +1 (the live trigger's effect). Better Auth 1.7.13 refuses a sign-in on a null password with the same timing as a wrong one | « Mot de passe oublié »: a fresh single-use e-mail reset writes a new verifier |
+  | Staff grant revoked after the snapshot | **Every** active staff grant revoked (`revoked_by_operator = teka-db-recovery:lost-source`); final under the 0001 guard | The owner re-provisions each confirmed grant as a NEW row (reviewed operator CLI) |
+  | Caregiver removed after the snapshot | **Every** active caregiver membership ended (`removed`); RLS needs an active membership for any child read/record | Household owners re-invite |
+  | TOTP replaced after the snapshot | Factors and A2 banks **kept** (all-factor-loss recovery is disabled, so removing them could lock staff out for good). Without a password and a grant, a resurrected factor opens nothing | Staff who changed a factor re-enrol it; all staff regenerate A2 codes |
+  | Deletion requested after the snapshot | The account is restored but has **no verifier** and so cannot be used; nothing is deleted by the tool | The owner re-applies the request from off-host evidence (§12.4) |
+  | Sessions, step-ups, permits, challenges, reset values | Deleted (§7, unchanged) | Normal sign-in |
+  | E-mail verification links minted before the loss (stateless) | Opening is refused until **24 h after the committed adoption** (`open-check-lost`): the source kept minting after the snapshot until it disappeared, so the snapshot time is not a safe bound | Wait |
+
+- **Not covered:** root on the DB VPS can forge custodian signatures or alter data before a snapshot (§11); losing the
+  OVH account loses servers and bucket together (offline copy, §12.2 item 8); losing the WEB VPS too also loses the
+  TOTP key unless escrowed (§12.2 item 7).
+- **RTO:** lab, synthetic data: owner Mac 16.2 s, adopt + verify 1.5 s. Production adds the target cluster (a Teka-only
+  container on the WEB VPS or an on-demand VPS, each a separately approved operation with the network/TLS runbook),
+  transfers, the owner's two signatures and **the mandatory 24 h wait before opening**. No production RTO is claimed.
+
+### 12.2 Owner prerequisites (each a production change needing explicit authorisation)
+
+1. **Teka-only bucket** (not the shared `ovh-vps-db-backups-2026`), same region, created with **Object Lock enabled**
+   and versioning on. Lifecycle: expire `teka_production/snap15/` after 3 days and `teka_production/daily/` after
+   36 days (both longer than the lock), noncurrent versions after 1 day. Evidence: a dated screenshot or API read.
+2. **Teka-only S3 user for the job:** `PutObject`, `PutObjectRetention`, `GetObject` (HEAD) on that bucket only; no
+   `Delete*`, no bucket configuration, no other bucket. Files `/etc/teka-db-snapshot/aws-{config,credentials}`,
+   root 0600. A **separate read-only key** for restores, held by the owner off the server.
+3. **age:** a Teka recipient in `/etc/teka-db-snapshot/age-recipients`; its identity only off the server with the owner
+   (plus an escrowed copy). A dated decryption test of one stored object.
+4. **Source-custodian key** generated on the DB VPS (root 0600, `SOURCE_FENCE_KEY` in
+   `/etc/teka-db-recovery/recovery.conf`); its public key pinned in `SOURCE_SIGNERS` (+ SHA-256) on the owner Mac.
+5. **Install** (DB VPS, root): `teka_db_recovery.py` → `/usr/local/lib/teka-edu-ops/backup/` (0644, SHA-256 per
+   commit); `teka-db-snapshot-job.sh` → `/usr/local/sbin/teka-db-snapshot-job` (0700); `systemd/teka-db-snapshot.{service,timer}`
+   → `/etc/systemd/system/`; `snapshot.conf` (0600, keys in the job header). `systemd-analyze verify`, one manual
+   `systemctl start teka-db-snapshot.service`, check the three objects and their lock, then `systemctl enable --now
+   teka-db-snapshot.timer`. The shared `ovh-db-backup` script, timer, recipients and bucket are **not touched**.
+6. **Monitoring:** a Better Stack heartbeat on success (alert when no success for 45 min).
+7. **Escrow** the WEB `teka_auth_secret` offline (staff TOTP ciphertext depends on it).
+8. **Monthly offline copy:** the owner downloads one `daily/` set to storage outside OVH.
+
+### 12.3 Restore after a complete loss (each step authorised for the incident)
+
+```sh
+# 0. OWNER: declare the loss. Stop the Teka web container only (Teka-only rollback/stop procedure); the old DB endpoint
+#    is unreachable and is never reconnected (its role passwords die with it). Record the time.
+# OWNER MAC (read-only bucket key): the newest COMPLETE set = <stem>.dump.zst.age + <stem>.snap.json + <stem>.snap.json.sig
+age -d -i <owner identity> <stem>.dump.zst.age | zstd -q -d -o teka.dump
+python3 -I teka_db_recovery.py write-lost-recovery-point --t-snap=<stem>.snap.json --t-snap-sig=<stem>.snap.json.sig \
+  --archive=teka.dump --ciphertext=<stem>.dump.zst.age --release-sha=<deployed sha> --declare-source-lost=yes \
+  --object-key=<stem>.dump.zst.age --out=point.json
+ssh-keygen -Y sign -f <owner recovery key> -n teka-db-recovery-point@v1 point.json
+python3 -I teka_db_recovery.py build-lost-bundle --point=point.json --point-sig=point.json.sig --archive=teka.dump \
+  --t-snap=<stem>.snap.json --t-snap-sig=<stem>.snap.json.sig --migrations=src/server/db/migrations --out=bundle
+# TARGET (root): a NEW Teka-only PostgreSQL 17 cluster, provisioned with provision-teka-production.sql (NEW passwords),
+#   HBA without a teka_app line; then:
+python3 -I teka_db_recovery.py prepare-target                                   # prints hostname, sysid, nonce
+# OWNER MAC: S2 = the loss declaration, typed exactly (the tool refuses any other statement for this lane):
+python3 -I teka_db_recovery.py write-target-authorization --point=point.json --bundle=bundle --target-hostname=<h> \
+  --target-system-identifier=<sysid> --nonce=<nonce> --out=auth.json \
+  --statement="I declare the source database host lost and authorise one adoption of this snapshot-bound recovery point into this empty target, accepting that every write after it is lost."
+ssh-keygen -Y sign -f <owner recovery key> -n teka-db-recovery-target@v1 auth.json
+# TARGET (root):
+python3 -I teka_db_recovery.py adopt  --point=point.json --point-sig=point.json.sig --authorization=auth.json --authorization-sig=auth.json.sig --bundle=bundle
+python3 -I teka_db_recovery.py open-check-lost --point=point.json --point-sig=point.json.sig --authorization=auth.json --authorization-sig=auth.json.sig --bundle=bundle
+#   HOLD until "open_not_before" (committed outcome + 24 h); then OPEN_READY. Opening (teka_app HBA line, web secrets
+#   with the new DATABASE_URL, web start) is the owner's separate act.
+```
+
+### 12.4 Owner checklist after opening
+
+1. Reset your own password by e-mail (Resend must work), sign in with TOTP, regenerate your A2 codes.
+2. Re-provision each confirmed staff grant through the reviewed operator path (`scripts/operator/provision-*.ts`, new
+   rows); staff who changed a factor after `captured_at` re-enrol it.
+3. Tell every adult (approved mail) that a reset is required; household owners re-invite caregivers.
+4. Re-apply every deletion request, revocation or removal made after `captured_at` that you know of, from off-host
+   evidence (support mailbox, the Resend log of security notices sent in that window).
+5. Record the RPO actually incurred (loss time − `captured_at`) and the restore timings with the incident receipts.
+
+### 12.5 Evidence
+
+- `tests/integration_lost_source_docker.py`: **52/52** on disposable offline clusters, synthetic data, real code: the
+  real 15-minute job twice (real age + zstd, a COMPLIANCE-lock bucket stand-in, one run racing a concurrent write),
+  six post-snapshot security changes, destruction of the source cluster and its custodian private key, restore from the
+  bucket objects alone, provenance and plan-binding refusals, and the security outcome on the new cluster (Better Auth
+  `verifyPassword`, live triggers and guards, RLS as the caregiver / revoked staff / parent). Timings 45 s total.
+- `tests/test_lost_source_unit.py`: 11 offline tests (run by `release-ops-tests` through `tests/run_all.py`), including
+  the pinned FENCED plan hash `8684b43f…387a`, unchanged since `2c308db`.

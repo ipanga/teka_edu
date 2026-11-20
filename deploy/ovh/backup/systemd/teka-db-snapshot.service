@@ -1,0 +1,26 @@
+# Teka Edu 15-minute snapshot-bound encrypted backup (DR option B). PREPARED, NOT INSTALLED: installing it on the DB VPS
+# is a production change that needs the owner's explicit authorisation (RECOVERY_RUNBOOK §12.2).
+# Teka-only: separate from ovh-db-backup.service (shared, other tenants), its timer, recipients, bucket and credentials.
+[Unit]
+Description=Teka Edu snapshot-bound encrypted backup of teka_production
+After=postgresql.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+ExecStart=/usr/local/sbin/teka-db-snapshot-job
+Nice=10
+IOSchedulingClass=idle
+TimeoutStartSec=10min
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/teka-db-snapshot
+NoNewPrivileges=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+UMask=0077

@@ -13,7 +13,7 @@ import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SUITES = [os.path.join(HERE, n) for n in ("test_include.py", "test_receipt.py", "test_restore_unit.py", "test_db_recovery_unit.py",
-                                                "test_total_loss_gate.py")]
+                                                "test_total_loss_gate.py", "test_lost_source_unit.py")]
 NET = os.path.join(HERE, "..", "..", "network", "tests")
 
 

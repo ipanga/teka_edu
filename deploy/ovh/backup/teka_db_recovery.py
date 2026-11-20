@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Teka Edu: cross-cluster PostgreSQL recovery broker, FENCED lane only (python3 -I, stdlib only).
+"""Teka Edu: cross-cluster PostgreSQL recovery broker, FENCED lane + LOST-SOURCE lane (python3 -I, stdlib only).
 
 PREPARED AND LAB-TESTED ONLY. Every real use needs the owner's separate authorisation for that incident. The bounded
 claim is: a FENCED source (write-excluded and machine-attested before AND after its custom-format dump, with equal
 digests) can be adopted into a NEW, EMPTY teka_production on another PostgreSQL 17 cluster with its exact content,
 schema, ACLs, RLS and history, a FRESH seal derived by the unchanged 0023 guard, and every bearer session, step-up,
-challenge and reset invalidated. Anything else (unplanned total loss, unknown interval, missing / unequal / attested-
-only evidence) is HOLD: no adoption; the existing closed quarantine rehearsal (teka_restore_rehearsal.py) is the only
-supported use of such a backup. Nothing here claims that an unplanned total loss is recoverable without data loss.
+challenge and reset invalidated. A COMPLETE loss of the source host uses the separate LOST-SOURCE lane below (signed
+snapshot-bound evidence, a fail-safe security reset, an explicit owner loss declaration); anything else (unknown
+interval, missing / unequal / attested-only evidence, an unsigned or unattested dump such as a plain nightly copy) is
+HOLD: no adoption. Nothing here claims that an unplanned total loss is recoverable without data loss.
 
 Verbs (deploy/ovh/backup/RECOVERY_RUNBOOK.md has the full procedure):
   fence-identity   SOURCE DB VPS, root -> `runuser -u postgres -- psql` (peer), READ ONLY: fence state, catalog,
@@ -31,6 +32,20 @@ Verbs (deploy/ovh/backup/RECOVERY_RUNBOOK.md has the full procedure):
                    outcome, fresh, equal to T_final + token TTLs elapsed + HBA still closed. Prints OPEN_READY with
                    the binding the owner compares before opening, or HOLD. Opening is the owner's separate act.
   status           read-only: generations (consumed / outcome) and the committed / empty state of the target.
+
+LOST-SOURCE lane (owner decision 2026-11-20, DR option B; RECOVERY_RUNBOOK §12). For a COMPLETE loss of the source
+host only. It never claims zero data loss: every write after the recovery point is lost (RPO = time since the last
+good 15-minute snapshot), and the fixed plan teka-recovery-lost-reset/1 treats every restored security state as
+possibly stale (all passwords cleared, all staff grants revoked, all caregiver memberships ended; factors kept).
+  snapshot-identity           SOURCE, root, read only (the 15-minute job): digests + pg_dump -Fc in ONE exported
+                              snapshot, signed by the source custodian. Never a fenced point.
+  write-lost-recovery-point   OWNER MAC: unsigned S1 (interval evidence snapshot_bound_lost_source) from the signed
+                              snapshot record + the archive it attests + the ciphertext; --declare-source-lost=yes.
+  build-lost-bundle           OWNER MAC: build-bundle with the snapshot record in place of the fence records.
+  prepare-target / write-target-authorization / adopt / verify   unchanged verbs; the lane, plan and the exact owner
+                              statement (a loss declaration) are DERIVED from the signed point.
+  open-check-lost             TARGET, read-only: committed generation re-verified live + HBA closed + 24 h TTL
+                              elapsed since the committed outcome. OPEN_READY or HOLD.
 
 Exit: 0 PASS / ADOPTABLE / OPEN_READY | 2 usage | 3 refused, FAIL or HOLD.
 Test mode (disposable only): TEKA_DBREC_TEST_ROOT=<private dir holding .teka-dbrec-disposable>, never as root;
@@ -87,6 +102,17 @@ RESOLVE_SECONDS = 90  # fixed budget, after the --max-seconds deadline, to kill 
 PLAN_ID = "teka-recovery-reconcile/2"
 INTERVAL_FENCED = "fenced_equal"
 TARGET_STATEMENT = "I authorise one adoption of this fenced recovery point into this empty target."
+# LOST-SOURCE lane (owner decision 2026-11-20, DR option B): the source DB host is gone, so it can neither be fenced
+# nor attest T_final / T_open. The recovery point is instead SNAPSHOT-BOUND: the 15-minute job computed the digests
+# and ran pg_dump inside ONE exported repeatable-read snapshot, and the source custodian signed that record at once.
+# Every write after the snapshot is LOST (RPO = the gap between the last good snapshot and the loss; never zero), and
+# which security changes it contained is unknowable, so the fixed reset plan below applies fail-safe to EVERY adult.
+INTERVAL_LOST = "snapshot_bound_lost_source"
+PLAN_ID_LOST = "teka-recovery-lost-reset/1"
+TARGET_STATEMENT_LOST = ("I declare the source database host lost and authorise one adoption of this snapshot-bound recovery point "
+                         "into this empty target, accepting that every write after it is lost.")
+SCHEMA_SNAPSHOT = "teka-db-snapshot-identity/1"
+SNAPSHOT_ID = re.compile(r"^[0-9A-F]{8}-[0-9A-F]{8}-[0-9]{1,10}\Z")
 IMAGE = "postgres:17.11-bookworm"
 IMAGE_ID = "sha256:858bb5e98eed02eb8cafbcdc007f9a65d1b613972028944a8ec2133ccaf80d27"
 STATE_DIR = "/var/lib/teka-db-recovery"
@@ -161,6 +187,42 @@ UPDATE public.household_invitation SET status = 'expired', retired_at = pg_catal
 UPDATE public.mail_outbox SET status = 'abandoned_unknown', uncertain = true, claim_token = NULL, lease_until = NULL, last_outcome = 'lease_expired', completed_at = pg_catalog.now() WHERE record_kind = 'outbox' AND status = 'claimed';
 UPDATE public.mail_outbox SET status = CASE WHEN uncertain THEN 'abandoned_unknown' ELSE 'abandoned_not_accepted' END, last_outcome = 'window_expired', completed_at = pg_catalog.now() WHERE record_kind = 'outbox' AND status = 'pending';
 """
+
+# The fixed LOST-SOURCE reset teka-recovery-lost-reset/1, appended to RECONCILE_SQL for a snapshot_bound_lost_source
+# point only (same phase: before any trigger, policy or FK exists, after the content was proven equal to the signed
+# snapshot). A change made after the snapshot (a new password, a replaced factor, a revocation, a deletion request, a
+# caregiver removal) is LOST and cannot be known, so each restored security state is treated as possibly stale:
+#   - passwords: every credential verifier is cleared. Better Auth 1.7.13 refuses a sign-in on a null password (same
+#     timing as a wrong one) and its reset writes a new verifier into the same credential row: access returns only
+#     through a fresh single-use e-mail reset after opening. Old, resurrected and stolen passwords all stop working.
+#     credential_version +1 and security_epoch +1, exactly what the live teka_bump_on_credential trigger would do.
+#   - staff: every active grant is revoked (final, per the 0001 guard), so a resurrected grant or a resurrected
+#     factor confers nothing; the owner re-provisions each confirmed grant as a NEW row through the reviewed operator
+#     path. security_epoch +1 per affected adult (the staff_role_grant trigger's effect).
+#   - caregivers: every active caregiver membership ends ('removed'); RLS requires an active membership for every
+#     child read / record (0004), so a resurrected grant reads nothing; household owners re-invite. Grant rows are
+#     left as recorded: the reset has no real actor to name as their revoker.
+#   - factors (TOTP, A2 bank) are KEPT: all-factor-loss recovery is disabled, so removing them could lock staff out
+#     for good; without a password and a grant a resurrected factor opens nothing.
+#   - deletion requests made after the snapshot are lost: the account stays inaccessible (no verifier) until the owner
+#     re-applies the request from the off-host evidence (RECOVERY_RUNBOOK §12). Nothing is deleted here.
+LOST_RESET_SQL = """-- teka-recovery-lost-reset/1 (fixed; no parameter; snapshot_bound_lost_source only; reviewed with the broker)
+UPDATE public.auth_security_state s SET credential_version = s.credential_version + 1, security_epoch = s.security_epoch + 1, changed_at = pg_catalog.now()
+ WHERE EXISTS (SELECT 1 FROM public.auth_account a WHERE a.user_id = s.user_id AND a.password IS NOT NULL);
+UPDATE public.auth_account SET password = NULL, updated_at = pg_catalog.now() WHERE password IS NOT NULL;
+UPDATE public.auth_security_state s SET security_epoch = s.security_epoch + 1, changed_at = pg_catalog.now()
+ WHERE EXISTS (SELECT 1 FROM public.staff_role_grant g WHERE g.user_id = s.user_id AND g.revoked_at IS NULL);
+UPDATE public.staff_role_grant SET revoked_at = pg_catalog.now(), revoked_by_operator = 'teka-db-recovery:lost-source',
+       revoke_reason = 'lost-source restore: suspended until the owner re-confirms this grant' WHERE revoked_at IS NULL;
+UPDATE public.household_membership SET status = 'removed', ended_at = pg_catalog.now() WHERE role = 'caregiver' AND status = 'active';
+"""
+LOST_RESET_TABLES = ("public.auth_account", "public.auth_security_state", "public.staff_role_grant", "public.household_membership")
+LOST_INVARIANT_SQL = ("NOT EXISTS (SELECT 1 FROM public.auth_account WHERE password IS NOT NULL) "
+                      "AND NOT EXISTS (SELECT 1 FROM public.staff_role_grant WHERE revoked_at IS NULL) "
+                      "AND NOT EXISTS (SELECT 1 FROM public.household_membership WHERE role = 'caregiver' AND status = 'active')")
+# plan id -> the exact SQL its plan_sha256 covers; the lane is DERIVED from the signed point, never chosen freely.
+PLAN_SQL = {PLAN_ID: RECONCILE_SQL, PLAN_ID_LOST: RECONCILE_SQL + LOST_RESET_SQL}
+LANES = {INTERVAL_FENCED: (PLAN_ID, TARGET_STATEMENT), INTERVAL_LOST: (PLAN_ID_LOST, TARGET_STATEMENT_LOST)}
 
 # Provisioning statements replayed in the disposable reference / quarantine clusters. Each line is asserted (unit
 # test) to appear verbatim in deploy/ovh/db/provision-teka-production.sql, so the reference role model IS the
@@ -433,8 +495,15 @@ def broker_sha256() -> str:
     return sha256_file(os.path.abspath(__file__))
 
 
-def plan_sha256() -> str:
-    return sha256_bytes(RECONCILE_SQL.encode("utf-8"))
+def plan_sha256(plan_id: str = PLAN_ID) -> str:
+    need(plan_id in PLAN_SQL, "unknown_plan")
+    return sha256_bytes(PLAN_SQL[plan_id].encode("utf-8"))
+
+
+def lane_of(point: Dict[str, object]) -> Tuple[str, str]:
+    """(plan id, exact owner statement) of a CHECKED recovery point's lane."""
+    need(point.get("interval_evidence") in LANES, "hold_interval_evidence_not_fenced")
+    return LANES[str(point["interval_evidence"])]
 
 
 # --------------------------------------------------------------------------------------------------- environment
@@ -486,15 +555,17 @@ class Env:
             self._verified[name] = True
         return name
 
-    def argv(self, key: str, default: Sequence[str]) -> List[str]:
-        """Production: the fixed default. Test mode: an injected `docker exec -i <disposable> psql ...` ONLY; the
-        default (a real local cluster) is refused, so no test-mode run can reach a real database."""
+    def argv(self, key: str, default: Sequence[str], tool: str = "psql") -> List[str]:
+        """Production: the fixed default. Test mode: an injected `docker exec -i <disposable> <tool> ...` ONLY (tool
+        psql, or pg_dump for snapshot-identity); the default (a real local cluster) is refused, so no test-mode run
+        can reach a real database."""
         if not self.test:
             return list(default)
+        need(tool in ("psql", "pg_dump"), "test_runner_not_disposable")
         raw = self.env.get(key, "")
         need(bool(raw), "test_mode_requires_disposable_runner")
         a = shlex.split(raw)
-        need(len(a) >= 5 and a[:3] == ["docker", "exec", "-i"] and a[4] == "psql", "test_runner_not_disposable")
+        need(len(a) >= 5 and a[:3] == ["docker", "exec", "-i"] and a[4] == tool, "test_runner_not_disposable")
         self.disposable(a[3])
         return a
 
@@ -739,6 +810,33 @@ def check_fence(rec: Dict[str, object], phase: str) -> None:
         need(rec["binding"] == "", "fence_shape")
 
 
+SNAPSHOT_KEYS = ("schema", "phase", "tool", "database", "system_identifier", "server_version_num", "captured_at", "snapshot_bound",
+                 "catalog_digest", "catalog_sections", "globals_digest", "journal", "manifest", "manifest_digest", "archive")
+
+
+def check_snapshot_record(rec: Dict[str, object]) -> None:
+    """A snapshot-identity record: digests and the custom archive's SHA-256 taken in ONE exported snapshot, signed
+    by the source custodian. Its schema differs from every fence record, so neither can stand in for the other."""
+    exact_keys(rec, SNAPSHOT_KEYS, "snapshot_shape")
+    need(rec["schema"] == SCHEMA_SNAPSHOT and rec["phase"] == "t_snap" and rec["tool"] == TOOL and rec["snapshot_bound"] is True, "snapshot_shape")
+    need(rec["database"] == DATABASE and isinstance(rec["system_identifier"], str) and bool(SYSID.match(rec["system_identifier"])), "snapshot_shape")  # type: ignore[arg-type]
+    for k in ("catalog_digest", "globals_digest", "manifest_digest"):
+        need(isinstance(rec[k], str) and bool(HEX64.match(rec[k])), "snapshot_shape")  # type: ignore[arg-type]
+    need(isinstance(rec["catalog_sections"], dict) and overall_digest(rec["catalog_sections"]) == rec["catalog_digest"], "snapshot_shape")  # type: ignore[arg-type]
+    check_manifest_shape(rec["manifest"])
+    need(sha256_bytes(canonical_json(rec["manifest"])) == rec["manifest_digest"], "snapshot_manifest_digest")
+    arc = exact_keys(rec["archive"], ("plaintext_sha256", "plaintext_bytes"), "snapshot_archive_missing")
+    need(isinstance(arc["plaintext_sha256"], str) and bool(HEX64.match(arc["plaintext_sha256"]))  # type: ignore[arg-type]
+         and isinstance(arc["plaintext_bytes"], int) and arc["plaintext_bytes"] > 0, "snapshot_archive_missing")  # type: ignore[operator]
+    parse_utc(rec["captured_at"], "snapshot_shape")
+
+
+def verified_snapshot(path: str, sig_path: str, e: "Env", conf: Dict[str, str]) -> Tuple[str, Dict[str, object]]:
+    sha, rec = verified_record(path, sig_path, NS_FENCE, e, conf)
+    check_snapshot_record(rec)
+    return sha, rec
+
+
 def equal_states(a: Dict[str, object], b: Dict[str, object]) -> bool:
     return all(a[k] == b[k] for k in ("system_identifier", "catalog_digest", "catalog_sections", "globals_digest", "journal", "manifest_digest"))
 
@@ -750,7 +848,7 @@ POINT_KEYS = ("schema", "kind", "interval_evidence", "recovery_point_id", "sourc
 def check_point(p: Dict[str, object]) -> None:
     exact_keys(p, POINT_KEYS, "point_shape")
     need(p["schema"] == SCHEMA_POINT and p["kind"] == "recovery_point", "point_shape")
-    need(p["interval_evidence"] == INTERVAL_FENCED, "hold_interval_evidence_not_fenced")
+    need(p["interval_evidence"] in (INTERVAL_FENCED, INTERVAL_LOST), "hold_interval_evidence_not_fenced")
     need(isinstance(p["recovery_point_id"], str) and bool(HEX32.match(p["recovery_point_id"])), "point_shape")  # type: ignore[arg-type]
     src = exact_keys(p["source"], ("database", "system_identifier"), "point_shape")
     need(src["database"] == DATABASE and isinstance(src["system_identifier"], str) and bool(SYSID.match(src["system_identifier"])), "point_shape")  # type: ignore[arg-type]
@@ -759,10 +857,15 @@ def check_point(p: Dict[str, object]) -> None:
     need(isinstance(arc["object_key"], str) and bool(re.match(r"^[A-Za-z0-9/_.-]{0,200}\Z", arc["object_key"])), "point_shape")  # type: ignore[arg-type]
     for k in ("plaintext_sha256", "ciphertext_sha256"):
         need(isinstance(arc[k], str) and bool(HEX64.match(arc[k])), "point_shape")  # type: ignore[arg-type]
-    fen = exact_keys(p["fence"], ("t_dump_sha256", "t_final_sha256", "t_dump_captured_at", "t_final_captured_at"), "point_shape")
-    for k in ("t_dump_sha256", "t_final_sha256"):
-        need(isinstance(fen[k], str) and bool(HEX64.match(fen[k])), "point_shape")  # type: ignore[arg-type]
-    need(parse_utc(fen["t_dump_captured_at"], "point_shape") < parse_utc(fen["t_final_captured_at"], "point_shape"), "fence_order")
+    if p["interval_evidence"] == INTERVAL_LOST:
+        fen = exact_keys(p["fence"], ("t_snap_sha256", "t_snap_captured_at"), "point_shape")
+        need(isinstance(fen["t_snap_sha256"], str) and bool(HEX64.match(fen["t_snap_sha256"])), "point_shape")  # type: ignore[arg-type]
+        parse_utc(fen["t_snap_captured_at"], "point_shape")
+    else:
+        fen = exact_keys(p["fence"], ("t_dump_sha256", "t_final_sha256", "t_dump_captured_at", "t_final_captured_at"), "point_shape")
+        for k in ("t_dump_sha256", "t_final_sha256"):
+            need(isinstance(fen[k], str) and bool(HEX64.match(fen[k])), "point_shape")  # type: ignore[arg-type]
+        need(parse_utc(fen["t_dump_captured_at"], "point_shape") < parse_utc(fen["t_final_captured_at"], "point_shape"), "fence_order")
     for k in ("manifest_digest", "catalog_digest", "globals_digest"):
         need(isinstance(p[k], str) and bool(HEX64.match(p[k])), "point_shape")  # type: ignore[arg-type]
     parse_utc(p["issued_at"], "point_shape")
@@ -777,7 +880,7 @@ def check_target_record(t: Dict[str, object], now: dt.datetime) -> None:
     need(t["schema"] == SCHEMA_TARGET and t["kind"] == "target_authorization" and t["operation"] == "adopt", "target_shape")
     for k in ("recovery_point_sha256", "bundle_sha256", "broker_sha256", "plan_sha256"):
         need(isinstance(t[k], str) and bool(HEX64.match(t[k])), "target_shape")  # type: ignore[arg-type]
-    need(t["plan_id"] == PLAN_ID and t["statement"] == TARGET_STATEMENT, "target_shape")
+    need((t["plan_id"], t["statement"]) in LANES.values(), "target_shape")
     tg = exact_keys(t["target"], ("hostname", "system_identifier", "database", "nonce"), "target_shape")
     need(isinstance(tg["hostname"], str) and bool(HOSTNAME.match(tg["hostname"])) and tg["database"] == DATABASE, "target_shape")  # type: ignore[arg-type]
     need(isinstance(tg["system_identifier"], str) and bool(SYSID.match(tg["system_identifier"])), "target_shape")  # type: ignore[arg-type]
@@ -820,9 +923,15 @@ def sqlstates(stderr: bytes) -> List[str]:
     return out
 
 
-def ro_wrap(body: str) -> str:
+def ro_wrap(body: str, snapshot_id: str = "") -> str:
+    """Read-only repeatable-read transaction; with snapshot_id it first IMPORTS that exported snapshot (it must be
+    the first statement), so several round trips and pg_dump --snapshot all see one and the same database state."""
     sets = "".join("SET LOCAL %s;\n" % s for s in CANONICAL_SETTINGS)
-    return ("\\set ON_ERROR_STOP on\n\\set VERBOSITY sqlstate\nBEGIN TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY;\n"
+    imp = ""
+    if snapshot_id:
+        need(bool(SNAPSHOT_ID.match(snapshot_id)), "snapshot_id_shape")
+        imp = "SET TRANSACTION SNAPSHOT %s;\n" % sql_literal(snapshot_id)
+    return ("\\set ON_ERROR_STOP on\n\\set VERBOSITY sqlstate\nBEGIN TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY;\n" + imp +
             "SET LOCAL statement_timeout = '600s';\nSET LOCAL lock_timeout = '10s';\n" + sets + body + "\nCOMMIT;\n")
 
 
@@ -830,11 +939,12 @@ def lines_of(out: str) -> List[str]:
     return [l for l in out.splitlines() if l != ""]
 
 
-def snapshot(ps: Psql, with_fence: bool) -> Dict[str, object]:
+def snapshot(ps: Psql, with_fence: bool, snapshot_id: str = "") -> Dict[str, object]:
     """Catalog, globals, journal and content digests in ONE read-only repeatable-read snapshot (two round trips:
     the inventory first, then the per-table digests built from it; the catalog digest is re-taken in the second
-    snapshot and must be equal, so a DDL between them is detected)."""
-    inv = lines_of(ps.run(ro_wrap(INVENTORY_SQL + ";\n")))
+    snapshot and must be equal, so a DDL between them is detected). With snapshot_id both round trips import the
+    same exported snapshot, i.e. they see exactly the state pg_dump --snapshot=<id> dumps."""
+    inv = lines_of(ps.run(ro_wrap(INVENTORY_SQL + ";\n", snapshot_id)))
     tables, seqs = [], []
     for l in inv:
         kind, _, name = l.partition("|")
@@ -852,7 +962,7 @@ def snapshot(ps: Psql, with_fence: bool) -> Dict[str, object]:
         body.append("\\echo @seq %s\n%s;" % (s, sequence_select(s)))
     if with_fence:
         body.append("\\echo @fence\n" + FENCE_SQL + ";")
-    out = ps.run(ro_wrap("\n".join(body) + "\n"))
+    out = ps.run(ro_wrap("\n".join(body) + "\n", snapshot_id))
     cur = ""
     cat: Dict[str, str] = {}
     glo: Dict[str, str] = {}
@@ -962,6 +1072,113 @@ def cmd_fence_identity(e: Env, opts: Dict[str, str]) -> int:
                                  "manifest_digest": rec["manifest_digest"], "catalog_digest": rec["catalog_digest"],
                                  "tables": len(snap["manifest"]["tables"])}, sort_keys=True) + "\n")  # type: ignore[index]
     return 0 if rec["fenced"] else 3
+
+
+SNAPSHOT_HOLD_SQL = ("BEGIN TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY;\n"
+                     "SELECT pg_catalog.pg_export_snapshot() || '|' || (SELECT c.system_identifier::text FROM pg_catalog.pg_control_system() c)"
+                     " || '|' || pg_catalog.current_setting('server_version_num') || '|' || pg_catalog.current_database()"
+                     " || '|' || pg_catalog.to_char(pg_catalog.statement_timestamp() AT TIME ZONE 'UTC', 'YYYY-MM-DD\"T\"HH24:MI:SS\"Z\"');\n")
+
+
+def read_line_within(fh: object, seconds: float) -> bytes:
+    """One line from a pipe, or Refused after `seconds` (the holder must answer; never block the job)."""
+    import select
+    fd = fh.fileno()  # type: ignore[attr-defined]
+    buf = b""
+    end = time.monotonic() + seconds
+    while not buf.endswith(b"\n"):
+        left = end - time.monotonic()
+        need(left > 0, "snapshot_holder_timeout")
+        r, _, _ = select.select([fd], [], [], left)
+        if r:
+            b = os.read(fd, 4096)
+            need(bool(b), "snapshot_holder_failed")
+            buf += b
+            need(len(buf) < 4096, "snapshot_holder_failed")
+    return buf
+
+
+def cmd_snapshot_identity(e: Env, opts: Dict[str, str]) -> int:
+    """SOURCE (the Teka 15-minute backup job), root -> postgres peer, READ ONLY. One holder transaction exports a
+    repeatable-read snapshot and stays open while (1) the digests are computed in two round trips that IMPORT it and
+    (2) pg_dump -Fc --snapshot=<id> dumps teka_production into --archive-out (new file, 0600). Concurrent writes go on
+    (no fence, no outage) but are, by construction, in neither the digests nor the archive. The source custodian then
+    signs the record (--out + '.sig'). This is evidence for the LOST-SOURCE lane only: it never makes a fenced point."""
+    e.require_root()
+    conf = read_conf(e, ("SOURCE_FENCE_KEY",))
+    out, arc_out = opts["out"], opts["archive-out"]
+    need(not os.path.lexists(out) and not os.path.lexists(out + ".sig") and not os.path.lexists(arc_out), "out_exists")
+    base = e.argv("TEKA_DBREC_TEST_PSQL_SOURCE", ["runuser", "-u", "postgres", "--", "psql", "-d", DATABASE])
+    dump = e.argv("TEKA_DBREC_TEST_PG_DUMP_SOURCE", ["runuser", "-u", "postgres", "--", "pg_dump", "-d", DATABASE], tool="pg_dump")
+    try:
+        holder = subprocess.Popen(base + ["-X", "-q", "-A", "-t", "-v", "ON_ERROR_STOP=1", "-v", "VERBOSITY=sqlstate"],
+                                  stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+    except OSError:
+        raise Refused("psql_unavailable")
+    try:
+        holder.stdin.write(SNAPSHOT_HOLD_SQL.encode("ascii"))  # type: ignore[union-attr]
+        holder.stdin.flush()  # type: ignore[union-attr]
+        parts = read_line_within(holder.stdout, 60).decode("ascii", "replace").strip().split("|")
+        need(len(parts) == 5 and bool(SNAPSHOT_ID.match(parts[0])) and bool(SYSID.match(parts[1])) and bool(INT.match(parts[2]))
+             and parts[3] == DATABASE and bool(UTC_TS.match(parts[4])), "snapshot_holder_shape")
+        sid, sysid, version, _, captured = parts
+        if e.test and e.env.get("TEKA_DBREC_TEST_SNAPSHOT_PAUSE"):
+            time.sleep(min(30, int(e.env["TEKA_DBREC_TEST_SNAPSHOT_PAUSE"])))  # disposable lab: lets writes race the snapshot
+        snap = snapshot(Psql(base), with_fence=False, snapshot_id=sid)
+        fd = os.open(arc_out, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+        with os.fdopen(fd, "wb") as fh:
+            try:
+                r = subprocess.run(dump + ["-Fc", "--snapshot=" + sid], stdin=subprocess.DEVNULL, stdout=fh, stderr=subprocess.DEVNULL, timeout=3600)
+            except (OSError, subprocess.SubprocessError):
+                raise Refused("snapshot_dump_failed")
+            need(r.returncode == 0, "snapshot_dump_failed")
+            fh.flush()
+            os.fsync(fh.fileno())
+        need(holder.poll() is None, "snapshot_holder_failed")  # the snapshot was held for the whole dump
+        holder.stdin.write(b"COMMIT;\n")  # type: ignore[union-attr]
+        holder.stdin.close()  # type: ignore[union-attr]
+        need(holder.wait(timeout=60) == 0, "snapshot_holder_failed")
+    finally:
+        if holder.poll() is None:
+            holder.kill()
+            holder.wait(timeout=10)
+    arc = archive_attestation(arc_out)
+    rec = {"schema": SCHEMA_SNAPSHOT, "phase": "t_snap", "tool": TOOL, "database": DATABASE, "system_identifier": sysid,
+           "server_version_num": version, "captured_at": captured, "snapshot_bound": True, "archive": arc, **snap}
+    check_snapshot_record(rec)
+    data = canonical_json(rec)
+    write_new(out, data)
+    sign_fence(e, conf, out)
+    sys.stdout.write(json.dumps({"snapshot_identity": "t_snap", "sha256": sha256_bytes(data), "signed": True, "captured_at": captured,
+                                 "manifest_digest": rec["manifest_digest"], "archive_sha256": arc["plaintext_sha256"],
+                                 "tables": len(snap["manifest"]["tables"])}, sort_keys=True) + "\n")  # type: ignore[index]
+    return 0
+
+
+def cmd_write_lost_recovery_point(e: Env, opts: Dict[str, str]) -> int:
+    """OWNER MAC, after the source host is LOST: unsigned S1 of the snapshot_bound_lost_source lane from a SIGNED
+    snapshot-identity record + the decrypted archive it attests + the ciphertext. Writes after the snapshot are lost;
+    --declare-source-lost=yes is the explicit acknowledgement (the S2 statement repeats it under the owner's key)."""
+    need(opts.get("declare-source-lost") == "yes", "usage_declare_source_lost")
+    conf = read_conf(e)
+    s_sha, s = verified_snapshot(opts["t-snap"], opts["t-snap-sig"], e, conf)
+    arc = archive_attestation(opts["archive"])
+    need(arc == s["archive"], "archive_not_attested_by_source_snapshot")
+    ct_sha, ct_n = sha256_file_once(opts["ciphertext"])
+    need(bool(re.match(r"^[0-9a-f]{40}\Z", opts["release-sha"])), "usage_release_sha")
+    rec = {"schema": SCHEMA_POINT, "kind": "recovery_point", "interval_evidence": INTERVAL_LOST, "recovery_point_id": secrets.token_hex(16),
+           "source": {"database": DATABASE, "system_identifier": s["system_identifier"]},
+           "archive": {"format": "custom", "plaintext_sha256": arc["plaintext_sha256"], "plaintext_bytes": arc["plaintext_bytes"],
+                       "ciphertext_sha256": ct_sha, "ciphertext_bytes": ct_n, "object_key": opts.get("object-key", "")},
+           "fence": {"t_snap_sha256": s_sha, "t_snap_captured_at": s["captured_at"]},
+           "manifest_digest": s["manifest_digest"], "catalog_digest": s["catalog_digest"], "globals_digest": s["globals_digest"],
+           "journal": s["journal"], "release_sha": opts["release-sha"], "issued_at": utc_text(e.now())}
+    check_point(rec)
+    write_new(opts["out"], canonical_json(rec))
+    print(json.dumps({"recovery_point": "written_unsigned", "interval_evidence": INTERVAL_LOST, "sha256": sha256_file(opts["out"]),
+                      "recovery_point_captured_at": s["captured_at"],
+                      "sign_with": "ssh-keygen -Y sign -f <owner recovery key> -n %s <file>" % NS_POINT}, sort_keys=True))
+    return 0
 
 
 def write_new(path: str, data: bytes, mode: int = 0o600) -> None:
@@ -1199,6 +1416,7 @@ def cmd_build_bundle(e: Env, opts: Dict[str, str]) -> int:
     conf = read_conf(e)
     point_sha, point = verified_record(opts["point"], opts["point-sig"], NS_POINT, e, conf)
     check_point(point)
+    need(point["interval_evidence"] == INTERVAL_FENCED, "point_lane_mismatch")
     # The archive is read ONCE; these exact bytes are hashed and later handed to the quarantine (no reopen).
     archive_bytes = read_once(opts["archive"], 1 << 34, "archive_missing")
     need(sha256_bytes(archive_bytes) == point["archive"]["plaintext_sha256"], "archive_sha_mismatch")  # type: ignore[index]
@@ -1209,6 +1427,33 @@ def cmd_build_bundle(e: Env, opts: Dict[str, str]) -> int:
                             "plaintext_bytes": point["archive"]["plaintext_bytes"]}, "archive_not_attested_by_source_fence")  # type: ignore[index]
     need(equal_states(fd_, ff_), "hold_source_changed_between_fences")
     need(fd_["manifest_digest"] == point["manifest_digest"] and fd_["catalog_digest"] == point["catalog_digest"], "point_fence_mismatch")
+    return build_bundle_core(e, opts, t0, point_sha, point, archive_bytes, fd_)
+
+
+def cmd_build_lost_bundle(e: Env, opts: Dict[str, str]) -> int:
+    """Owner Mac, LOST-SOURCE lane: as build-bundle, with the signed snapshot-identity record (bound by S1, attesting
+    these exact archive bytes) in place of the two fence records. Every later check is the same."""
+    t0 = time.monotonic()
+    conf = read_conf(e)
+    point_sha, point = verified_record(opts["point"], opts["point-sig"], NS_POINT, e, conf)
+    check_point(point)
+    need(point["interval_evidence"] == INTERVAL_LOST, "point_lane_mismatch")
+    archive_bytes = read_once(opts["archive"], 1 << 34, "archive_missing")
+    need(sha256_bytes(archive_bytes) == point["archive"]["plaintext_sha256"], "archive_sha_mismatch")  # type: ignore[index]
+    ssha, s = verified_snapshot(opts["t-snap"], opts["t-snap-sig"], e, conf)
+    need(ssha == point["fence"]["t_snap_sha256"], "snapshot_record_sha_mismatch")  # type: ignore[index]
+    need(s["archive"] == {"plaintext_sha256": point["archive"]["plaintext_sha256"],  # type: ignore[index]
+                          "plaintext_bytes": point["archive"]["plaintext_bytes"]}, "archive_not_attested_by_source_snapshot")  # type: ignore[index]
+    need(all(s[k] == point[k] for k in ("manifest_digest", "catalog_digest", "globals_digest", "journal"))
+         and s["system_identifier"] == point["source"]["system_identifier"], "point_snapshot_mismatch")  # type: ignore[index]
+    return build_bundle_core(e, opts, t0, point_sha, point, archive_bytes, s)
+
+
+def build_bundle_core(e: Env, opts: Dict[str, str], t0: float, point_sha: str, point: Dict[str, object], archive_bytes: bytes,
+                      fd_: Dict[str, object]) -> int:
+    """Shared by both lanes once the source evidence (fd_: a T_dump fence record or a snapshot-identity record, both
+    proven equal to the signed point) is established."""
+    plan_id = lane_of(point)[0]
     chain = migration_chain(opts["migrations"])
     need(journal_text(chain) == point["journal"], "hold_release_journal_differs")
     out = opts["out"]
@@ -1313,7 +1558,7 @@ def cmd_build_bundle(e: Env, opts: Dict[str, str]) -> int:
                             "schema_release": release, "image_id": IMAGE_ID},
               "inventory": {"tables": ref_tables, "sequences": ref_seqs, "copy_columns": copy_cols},
               "segments": segments, "data": data_files, "sequences": after["manifest"]["sequences"],  # type: ignore[index]
-              "expected": fd_["manifest"], "plan_id": PLAN_ID, "plan_sha256": plan_sha256(), "timings": timings}
+              "expected": fd_["manifest"], "plan_id": plan_id, "plan_sha256": plan_sha256(plan_id), "timings": timings}
     data = canonical_json(bundle)
     write_new(os.path.join(out, "bundle.json"), data)
     print(json.dumps({"bundle": "PASS", "bundle_sha256": sha256_bytes(data), "tables": len(ref_tables), "segments": n,
@@ -1459,9 +1704,12 @@ def cmd_write_target_authorization(e: Env, opts: Dict[str, str]) -> int:
     issued = e.now()
     hours = int(opts.get("valid-hours", "2"))
     need(1 <= hours <= MAX_AUTH_HOURS, "usage_valid_hours")
+    _, point = load_record(opts["point"])  # unsigned here: it only selects the lane; adopt verifies S1 and binds it by SHA
+    check_point(point)
+    plan_id = lane_of(point)[0]
     rec = {"schema": SCHEMA_TARGET, "kind": "target_authorization", "operation": "adopt",
            "recovery_point_sha256": sha256_file(opts["point"]), "bundle_sha256": sha256_file(os.path.join(opts["bundle"], "bundle.json")),
-           "broker_sha256": broker_sha256(), "plan_id": PLAN_ID, "plan_sha256": plan_sha256(),
+           "broker_sha256": broker_sha256(), "plan_id": plan_id, "plan_sha256": plan_sha256(plan_id),
            "target": {"hostname": opts["target-hostname"], "system_identifier": opts["target-system-identifier"], "database": DATABASE,
                       "nonce": opts["nonce"]},
            "issued_at": utc_text(issued), "expires_at": utc_text(issued + dt.timedelta(hours=hours)), "statement": opts["statement"]}
@@ -1577,7 +1825,8 @@ def tr(code: str) -> str:
     return "RAISE EXCEPTION USING ERRCODE = '%s', MESSAGE = 'teka_recovery:%s';" % (code, code)
 
 
-def adopt_script(bundle: Dict[str, object], work: str, stage: str, target_sysid: str, issued_at: str, e: Env, app_name: str = "teka-db-recovery") -> str:
+def adopt_script(bundle: Dict[str, object], work: str, stage: str, target_sysid: str, issued_at: str, e: Env, app_name: str = "teka-db-recovery",
+                 plan_id: str = PLAN_ID) -> str:
     """The single recovery transaction (psql, ON_ERROR_STOP, explicit BEGIN/COMMIT). Every SQL text is either the
     trusted reference's native pg_restore output, a fixed statement of this file, or a statement built here from
     reference identifiers and integer / hex values validated above. Nothing comes from the suspect archive or from
@@ -1692,7 +1941,10 @@ $teka_seal$;""" % (sql_literal(target_sysid), sql_literal(issued_at), tr("TR010"
         out.append("DO $teka_s$ BEGIN IF (%s) <> %s THEN %s END IF; END $teka_s$;" % (sequence_select(s), sql_literal(expected["sequences"][s]), tr("TR021")))  # type: ignore[index]
     out.append("DO $teka_j$ BEGIN IF (%s) <> %s THEN %s END IF; END $teka_j$;" % (JOURNAL_SQL, sql_literal(ref["journal"]), tr("TR022")))  # type: ignore[index]
     phase(60)
-    out.append(RECONCILE_SQL)
+    need(plan_id in PLAN_SQL, "unknown_plan")
+    out.append(PLAN_SQL[plan_id])
+    if plan_id == PLAN_ID_LOST:
+        out.append("DO $teka_lost$ BEGIN IF NOT (%s) THEN %s END IF; END $teka_lost$;" % (LOST_INVARIANT_SQL, tr("TR051")))
     # Post-reconcile invariants are proven HERE, before ENABLE RLS exists: afterwards the owner's reads of FORCE-RLS
     # tables fail closed (row_security = off from the trusted segments), and no later step writes any row.
     out.append("""DO $teka_inv$
@@ -1757,7 +2009,7 @@ def load_generation(e: Env, auth_sha: str) -> Tuple[Dict[str, object], str, Opti
     except Refused:
         raise Refused("generation_malformed")
     exact_keys(gen, GEN_KEYS, "generation_malformed")
-    need(gen["schema"] == SCHEMA_GENERATION and gen["authorization_sha256"] == auth_sha and gen["plan_id"] == PLAN_ID, "generation_malformed")
+    need(gen["schema"] == SCHEMA_GENERATION and gen["authorization_sha256"] == auth_sha and gen["plan_id"] in PLAN_SQL, "generation_malformed")
     for k in ("recovery_point_sha256", "bundle_sha256", "broker_sha256", "plan_sha256"):
         need(isinstance(gen[k], str) and bool(HEX64.match(gen[k])), "generation_malformed")  # type: ignore[arg-type]
     tg = exact_keys(gen["target"], ("hostname", "system_identifier", "nonce"), "generation_malformed")
@@ -1824,7 +2076,8 @@ def check_target_shape(t: Dict[str, object]) -> None:
 def generation_binds(gen: Dict[str, object], auth_sha: str, auth: Dict[str, object], point_sha: str) -> None:
     tg = auth["target"]
     need(gen["authorization_sha256"] == auth_sha and gen["recovery_point_sha256"] == point_sha == auth["recovery_point_sha256"]
-         and gen["bundle_sha256"] == auth["bundle_sha256"] and gen["plan_sha256"] == auth["plan_sha256"] == plan_sha256()
+         and gen["bundle_sha256"] == auth["bundle_sha256"]
+         and gen["plan_id"] == auth["plan_id"] and gen["plan_sha256"] == auth["plan_sha256"] == plan_sha256(str(gen["plan_id"]))
          and gen["broker_sha256"] == auth["broker_sha256"] == broker_sha256() and gen["authorization_issued_at"] == auth["issued_at"]
          and gen["target"] == {"hostname": tg["hostname"], "system_identifier": tg["system_identifier"], "nonce": tg["nonce"]},  # type: ignore[index]
          "generation_binding_mismatch")
@@ -1861,7 +2114,8 @@ def adopt_locked(e: Env, opts: Dict[str, str], conf: Dict[str, str], t0: float, 
     check_target_record(auth, now)
     need(auth["recovery_point_sha256"] == point_sha, "authorization_binds_other_point")
     need(auth["broker_sha256"] == broker_sha256(), "authorization_binds_other_broker")
-    need(auth["plan_sha256"] == plan_sha256(), "authorization_binds_other_plan")
+    plan_id, statement = lane_of(point)
+    need(auth["plan_id"] == plan_id and auth["statement"] == statement and auth["plan_sha256"] == plan_sha256(plan_id), "authorization_binds_other_plan")
     tg = auth["target"]
     gdir = generation_dir(e, auth_sha)
     need(not os.path.lexists(gdir), "authorization_already_consumed")
@@ -1891,12 +2145,12 @@ def adopt_locked(e: Env, opts: Dict[str, str], conf: Dict[str, str], t0: float, 
         bundle = private_bundle_copy(opts["bundle"], work)
         need(bundle["_sha256"] == auth["bundle_sha256"], "authorization_binds_other_bundle")
         need(bundle["recovery_point_sha256"] == point_sha and bundle["manifest_digest"] == point["manifest_digest"], "bundle_binds_other_point")
-        need(bundle["plan_sha256"] == plan_sha256() and bundle["plan_id"] == PLAN_ID, "bundle_binds_other_plan")
+        need(bundle["plan_sha256"] == plan_sha256(plan_id) and bundle["plan_id"] == plan_id, "bundle_binds_other_plan")
         stage = work
         if e.test and e.env.get("TEKA_DBREC_TEST_STAGE_CONTAINER"):
             stage_container = e.disposable(e.env["TEKA_DBREC_TEST_STAGE_CONTAINER"])
             stage = "/tmp/teka-dbrec-stage"
-        script = adopt_script(bundle, work, stage, str(tg["system_identifier"]), str(auth["issued_at"]), e, app_name=app)  # type: ignore[index]
+        script = adopt_script(bundle, work, stage, str(tg["system_identifier"]), str(auth["issued_at"]), e, app_name=app, plan_id=plan_id)  # type: ignore[index]
         script_path = os.path.join(work, "script.sql")
         write_new(script_path, script.encode("utf-8"))
         mig = e.argv("TEKA_DBREC_TEST_PSQL_MIGRATOR", ["psql", "-h", conf.get("TARGET_SOCKET_DIR", "/var/run/postgresql"), "-U", MIGRATOR, "-d", DATABASE])
@@ -1910,7 +2164,7 @@ def adopt_locked(e: Env, opts: Dict[str, str], conf: Dict[str, str], t0: float, 
         os.mkdir(gdir, 0o700)
         consumed = True
         gen = {"schema": SCHEMA_GENERATION, "authorization_sha256": auth_sha, "recovery_point_sha256": point_sha, "bundle_sha256": bundle["_sha256"],
-               "broker_sha256": broker_sha256(), "plan_id": PLAN_ID, "plan_sha256": plan_sha256(),
+               "broker_sha256": broker_sha256(), "plan_id": plan_id, "plan_sha256": plan_sha256(plan_id),
                "target": {"hostname": tg["hostname"], "system_identifier": tg["system_identifier"], "nonce": tg["nonce"]},  # type: ignore[index]
                "authorization_issued_at": auth["issued_at"], "consumed_at": utc_text(utc_now())}
         gdata = canonical_json(gen)
@@ -2053,8 +2307,10 @@ def verify_core(e: Env, gen: Dict[str, object], auth: Dict[str, object], point_s
     """Recomputed LIVE against the committed generation: catalog / globals / journal == the reference; content ==
     the signed point except the reconciled tables (their invariants instead) and the new seal; the seal is bound to
     THIS cluster after the authorization was issued; RLS denies teka_app without context; HBA still closed."""
+    plan_id = str(gen["plan_id"])
     need(bundle["_sha256"] == gen["bundle_sha256"] and bundle["recovery_point_sha256"] == point_sha == gen["recovery_point_sha256"]
-         and bundle["plan_sha256"] == plan_sha256() and bundle["plan_id"] == PLAN_ID, "bundle_not_of_this_generation")
+         and bundle["plan_sha256"] == plan_sha256(plan_id) and bundle["plan_id"] == plan_id, "bundle_not_of_this_generation")
+    lost = plan_id == PLAN_ID_LOST
     sysid = str(gen["target"]["system_identifier"])  # type: ignore[index]
     need(bool(SYSID.match(sysid)), "generation_malformed")
     issued = utc_text(parse_utc(auth["issued_at"], "target_shape"))
@@ -2073,8 +2329,14 @@ def verify_core(e: Env, gen: Dict[str, object], auth: Dict[str, object], point_s
     for t in sorted(exp):
         if t == SEAL_TABLE or t in RECONCILED_TABLES:
             continue
+        if lost and t in LOST_RESET_TABLES:  # reset by the fixed plan: same row count, invariants below instead
+            if got.get(t, [None])[0] != exp[t][0]:
+                problems.append("row_count_differs:" + t)
+            continue
         if got.get(t) != exp[t]:
             problems.append("content_differs:" + t)
+    if lost and lines_of(adm.run(ro_wrap("SELECT (%s)::text;\n" % LOST_INVARIANT_SQL))) != ["true"]:
+        problems.append("lost_reset_invariant_failed")
     if snap["manifest"]["sequences"] != bundle["expected"]["sequences"]:  # type: ignore[index]
         problems.append("sequences_differ")
     for t in EMPTIED_TABLES:
@@ -2203,6 +2465,53 @@ def cmd_open_check(e: Env, opts: Dict[str, str]) -> int:
     return 0 if verdict == "OPEN_READY" else 3
 
 
+def cmd_open_check_lost(e: Env, opts: Dict[str, str]) -> int:
+    """LOST-SOURCE lane, read-only readiness to OPEN (the owner opens it). No source can sign T_open, so in its place:
+    the committed generation re-verified live (incl. the lost-reset invariants), the HBA still closed with nobody
+    connected, and the 24 h e-mail verification TTL elapsed since the COMMITTED OUTCOME. Stateless verification links
+    could still be minted until the source actually disappeared (after the snapshot, at an unknown time), and the
+    outcome is machine-recorded after the loss, so it is the earliest instant that bounds every one of them."""
+    e.require_root()
+    t0 = time.monotonic()
+    conf = read_conf(e)
+    with StateLock(e):
+        point_sha, point, auth_sha, auth, gen, osha = committed_generation(e, opts, conf)
+        need(point["interval_evidence"] == INTERVAL_LOST and gen["plan_id"] == PLAN_ID_LOST, "point_lane_mismatch")
+        now = e.now()
+        reasons: List[str] = []
+        _, _, out, _ = load_generation(e, auth_sha)
+        resolved = parse_utc(out["resolved_at"], "outcome_malformed")  # type: ignore[index]
+        if now < resolved + dt.timedelta(seconds=EMAIL_VERIFICATION_TTL_SECONDS):
+            reasons.append("email_verification_ttl_not_elapsed_since_adoption")
+        if committed_state(e) != "committed":
+            reasons.append("target_not_committed")
+        work = work_dir(e, conf)
+        try:
+            bundle = private_bundle_copy(opts["bundle"], work)
+            problems = verify_core(e, gen, auth, point_sha, bundle)
+        finally:
+            shutil.rmtree(work, ignore_errors=True)
+        if problems:
+            reasons.append("verify_failed")
+            reasons.extend(problems)
+        f = target_facts(e)
+        if not hba_closed(f):
+            reasons.append("hba_already_open")
+        if f.get("non_admin_backends") != 0:
+            reasons.append("target_has_connections")
+        verdict = "OPEN_READY" if not reasons else "HOLD"
+        binding = open_binding(osha)
+        receipt(e, "open-check-lost", verdict, {"reasons": reasons, "authorization_sha256": auth_sha, "recovery_point_sha256": point_sha,
+                                                "bundle_sha256": str(gen["bundle_sha256"]), "open_binding": binding,
+                                                "seconds": round(time.monotonic() - t0, 1)})
+    print(json.dumps({"open_check": verdict, "reasons": reasons, "authorization_sha256": auth_sha, "recovery_point_sha256": point_sha,
+                      "bundle_sha256": gen["bundle_sha256"], "target_system_identifier": gen["target"]["system_identifier"],  # type: ignore[index]
+                      "recovery_point_captured_at": point["fence"]["t_snap_captured_at"], "open_binding": binding,  # type: ignore[index]
+                      "open_not_before": utc_text(resolved + dt.timedelta(seconds=EMAIL_VERIFICATION_TTL_SECONDS))}, sort_keys=True))
+    print("RECOVERY_OPEN=%s" % verdict)
+    return 0 if verdict == "OPEN_READY" else 3
+
+
 def cmd_status(e: Env, opts: Dict[str, str]) -> int:
     """Read-only: every generation (its outcome, or UNRESOLVED / MALFORMED) and the target's committed / empty state."""
     with StateLock(e):
@@ -2256,6 +2565,12 @@ VERBS = {
     "open-check": (cmd_open_check, ("point", "point-sig", "authorization", "authorization-sig", "bundle", "t-final", "t-final-sig"),
                    ("t-open", "t-open-sig")),
     "status": (cmd_status, (), ()),
+    # LOST-SOURCE lane (DR option B): snapshot-bound evidence from the 15-minute job; see RECOVERY_RUNBOOK §12.
+    "snapshot-identity": (cmd_snapshot_identity, ("out", "archive-out"), ()),
+    "write-lost-recovery-point": (cmd_write_lost_recovery_point, ("t-snap", "t-snap-sig", "archive", "ciphertext", "release-sha", "declare-source-lost",
+                                                                  "out"), ("object-key",)),
+    "build-lost-bundle": (cmd_build_lost_bundle, ("point", "point-sig", "archive", "t-snap", "t-snap-sig", "migrations", "out"), ()),
+    "open-check-lost": (cmd_open_check_lost, ("point", "point-sig", "authorization", "authorization-sig", "bundle"), ()),
 }
 
 
