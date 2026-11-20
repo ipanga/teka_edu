@@ -212,7 +212,7 @@ export async function register(page: Page, email: string, password = PASSWORD): 
   await page.getByLabel("Adresse e-mail").fill(email);
   await page.getByLabel("Mot de passe", { exact: true }).fill(password);
   await page.locator("label.choice", { hasText: "Je suis un adulte" }).click();
-  await page.locator("label.choice", { hasText: "J’ai lu le projet de politique" }).click();
+  await page.locator("label.choice", { hasText: "J’ai lu la politique de confidentialité" }).click();
   await page.getByRole("button", { name: "Créer mon compte" }).click();
   await expect(page.getByRole("heading", { name: "Vérifiez votre boîte mail" })).toBeVisible();
 }

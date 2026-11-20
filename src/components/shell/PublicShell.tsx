@@ -41,8 +41,8 @@ export async function PublicShell({ children }: { children: ReactNode }) {
         <footer className="pub-foot">
           <span>Teka Edu · version locale de développement, octobre 2026</span>
           <nav aria-label="Pied de page">
-            <Link href="/confidentialite">Confidentialité (projet)</Link>
-            <Link href="/conditions">Conditions d’utilisation (projet)</Link>
+            <Link href="/confidentialite">Confidentialité</Link>
+            <Link href="/conditions">Conditions d’utilisation</Link>
           </nav>
         </footer>
       </div>

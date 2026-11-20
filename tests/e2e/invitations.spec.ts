@@ -120,7 +120,7 @@ test("invitation end to end: per-child access (none by default), mail without fa
   await pi.getByLabel("Adresse e-mail").fill(invitee);
   await pi.getByLabel("Mot de passe", { exact: true }).fill(PASSWORD);
   await pi.locator("label.choice", { hasText: "Je suis un adulte" }).click();
-  await pi.locator("label.choice", { hasText: "J’ai lu le projet de politique" }).click();
+  await pi.locator("label.choice", { hasText: "J’ai lu la politique de confidentialité" }).click();
   await pi.getByRole("button", { name: "Créer mon compte" }).click();
   await expect(pi.getByRole("heading", { name: "Vérifiez votre boîte mail" })).toBeVisible();
   await pi.goto(await linkFromInbox(request, invitee, "Confirmez"));
@@ -1030,7 +1030,7 @@ test("household and invitation screens at 4 viewports: axe, no overflow, structu
   await pi.getByLabel("Adresse e-mail").fill(inviteeEmail);
   await pi.getByLabel("Mot de passe", { exact: true }).fill(PASSWORD);
   await pi.locator("label.choice", { hasText: "Je suis un adulte" }).click();
-  await pi.locator("label.choice", { hasText: "J’ai lu le projet de politique" }).click();
+  await pi.locator("label.choice", { hasText: "J’ai lu la politique de confidentialité" }).click();
   await pi.getByRole("button", { name: "Créer mon compte" }).click();
   await expect(pi.getByRole("heading", { name: "Vérifiez votre boîte mail" })).toBeVisible();
   await pi.goto(await linkFromInbox(request, inviteeEmail, "Confirmez"));
@@ -1058,7 +1058,7 @@ test("household and invitation screens at 4 viewports: axe, no overflow, structu
   await pl.getByLabel("Adresse e-mail").fill(late);
   await pl.getByLabel("Mot de passe", { exact: true }).fill(PASSWORD);
   await pl.locator("label.choice", { hasText: "Je suis un adulte" }).click();
-  await pl.locator("label.choice", { hasText: "J’ai lu le projet de politique" }).click();
+  await pl.locator("label.choice", { hasText: "J’ai lu la politique de confidentialité" }).click();
   await pl.getByRole("button", { name: "Créer mon compte" }).click();
   await expect(pl.getByRole("heading", { name: "Vérifiez votre boîte mail" })).toBeVisible();
   await pl.goto(await linkFromInbox(request, late, "Confirmez"));

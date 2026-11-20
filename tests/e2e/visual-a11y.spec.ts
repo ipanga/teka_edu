@@ -124,13 +124,13 @@ test("keyboard: skip link first, visible focus, error summary focused and linked
   await expect(page.getByRole("button", { name: /Masquer le mot de passe/ })).toHaveAttribute("aria-pressed", "true");
 
   // The draft privacy notice opens in a modal dialog before consent and returns focus.
-  await page.getByRole("button", { name: "Lire la politique de confidentialité (projet)" }).click();
-  const dialog = page.getByRole("dialog", { name: "Politique de confidentialité (projet)" });
+  await page.getByRole("button", { name: "Lire la politique de confidentialité" }).click();
+  const dialog = page.getByRole("dialog", { name: "Politique de confidentialité" });
   await expect(dialog).toBeVisible();
-  await expect(dialog.getByText("Projet de texte, non validé juridiquement.")).toBeVisible();
+  await expect(dialog.getByText("Hébergement et prestataires, hors de la RDC")).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
-  await expect(page.getByRole("button", { name: "Lire la politique de confidentialité (projet)" })).toBeFocused();
+  await expect(page.getByRole("button", { name: "Lire la politique de confidentialité" })).toBeFocused();
 });
 
 test("loading state: the submit button is disabled and busy while the request runs", async ({ page }) => {

@@ -29,7 +29,7 @@ test("registration success: focus moves to the confirmation heading at the top, 
   await page.getByLabel("Adresse e-mail").fill(email);
   await page.getByLabel("Mot de passe", { exact: true }).fill(PASSWORD);
   await page.getByRole("checkbox", { name: /Je suis un adulte/ }).press("Space");
-  await page.getByRole("checkbox", { name: /J’ai lu le projet de politique/ }).press("Space");
+  await page.getByRole("checkbox", { name: /J’ai lu la politique de confidentialité/ }).press("Space");
   const submit = page.getByRole("button", { name: "Créer mon compte" });
   await submit.focus();
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
@@ -61,7 +61,7 @@ test("household success: focus moves to the confirmation heading, visible on mob
   await page.getByLabel("Adresse e-mail").fill(email);
   await page.getByLabel("Mot de passe", { exact: true }).fill(PASSWORD);
   await page.locator("label.choice", { hasText: "Je suis un adulte" }).click();
-  await page.locator("label.choice", { hasText: "J’ai lu le projet de politique" }).click();
+  await page.locator("label.choice", { hasText: "J’ai lu la politique de confidentialité" }).click();
   await page.getByRole("button", { name: "Créer mon compte" }).click();
   await page.goto(await linkFromInbox(request, email, "Confirmez"));
   await login(page, email);
@@ -93,7 +93,7 @@ test("sign-out: HTTP 500 and 429 keep the page and say the session may still be 
   await page.getByLabel("Adresse e-mail").fill(email);
   await page.getByLabel("Mot de passe", { exact: true }).fill(PASSWORD);
   await page.locator("label.choice", { hasText: "Je suis un adulte" }).click();
-  await page.locator("label.choice", { hasText: "J’ai lu le projet de politique" }).click();
+  await page.locator("label.choice", { hasText: "J’ai lu la politique de confidentialité" }).click();
   await page.getByRole("button", { name: "Créer mon compte" }).click();
   await page.goto(await linkFromInbox(request, email, "Confirmez"));
   await login(page, email);

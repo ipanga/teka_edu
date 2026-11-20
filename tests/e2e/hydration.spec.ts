@@ -103,7 +103,7 @@ test("registration: every control disabled until hydrated, then the typed addres
       page.getByLabel("Adresse e-mail"),
       page.getByLabel("Mot de passe", { exact: true }),
       page.getByRole("checkbox", { name: /Je suis un adulte/ }),
-      page.getByRole("checkbox", { name: /J’ai lu le projet de politique/ }),
+      page.getByRole("checkbox", { name: /J’ai lu la politique de confidentialité/ }),
       page.getByRole("button", { name: "Créer mon compte" }),
     ];
     for (const c of controls) await expect(c).toBeDisabled();
@@ -115,7 +115,7 @@ test("registration: every control disabled until hydrated, then the typed addres
     // support.ts register() from its first fill on, unchanged.
     await page.getByLabel("Mot de passe", { exact: true }).fill(PASSWORD);
     await page.locator("label.choice", { hasText: "Je suis un adulte" }).click();
-    await page.locator("label.choice", { hasText: "J’ai lu le projet de politique" }).click();
+    await page.locator("label.choice", { hasText: "J’ai lu la politique de confidentialité" }).click();
     await page.getByRole("button", { name: "Créer mon compte" }).click();
     await expect(page.getByRole("heading", { name: "Vérifiez votre boîte mail" })).toBeVisible();
     // Nothing typed was lost: the real confirmation e-mail went to exactly that address.

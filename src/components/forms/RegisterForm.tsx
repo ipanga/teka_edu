@@ -38,7 +38,7 @@ export function RegisterForm({ suite = null }: { suite?: ReturnSuite | null }) {
     const issues = checkPassword(password, { email: cleanEmail });
     if (issues[0]) errs.push({ field: "reg-pw", message: PASSWORD_MESSAGES[`password_${issues[0]}`] });
     if (!adult) errs.push({ field: "reg-adult", message: "Confirmez que vous êtes un adulte." });
-    if (!privacy) errs.push({ field: "reg-privacy", message: "Confirmez avoir lu le projet de politique de confidentialité." });
+    if (!privacy) errs.push({ field: "reg-privacy", message: "Confirmez avoir lu la politique de confidentialité et accepté l’hébergement hors de la RDC." });
     setAttempt((a) => a + 1);
     setErrors(errs);
     if (errs.length) return;
@@ -133,12 +133,12 @@ export function RegisterForm({ suite = null }: { suite?: ReturnSuite | null }) {
               Je suis un adulte (parent ou responsable de l’enfant).
             </CheckboxChoice>
             <CheckboxChoice id="reg-privacy" checked={privacy} onChange={setPrivacy} error={fieldError(errors, "reg-privacy")} disabled={busy}>
-              J’ai lu le projet de politique de confidentialité et je comprends qu’il s’agit d’une version locale de test.
+              J’ai lu la politique de confidentialité et j’accepte que mes données et celles des enfants que j’ajoute soient hébergées au Canada (OVHcloud) et transmises à Cloudflare et Resend, hors de la RDC, dans des pays qui peuvent ne pas offrir un niveau de protection équivalent.
             </CheckboxChoice>
             <p className="small">
-              <LegalDialogButton doc="confidentialite">Lire la politique de confidentialité (projet)</LegalDialogButton>
+              <LegalDialogButton doc="confidentialite">Lire la politique de confidentialité</LegalDialogButton>
               {" · "}
-              <LegalDialogButton doc="conditions">Lire les conditions (projet)</LegalDialogButton>
+              <LegalDialogButton doc="conditions">Lire les conditions d’utilisation</LegalDialogButton>
             </p>
           </fieldset>
           <Button type="submit" size="lg" loading={busy} loadingLabel="Création du compte…">
