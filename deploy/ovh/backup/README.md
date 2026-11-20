@@ -10,7 +10,7 @@ migration receipts. Re-check them read-only before use.
 | `teka_backup_include.py` | DB VPS, root | `apply`/`rollback` change ONE line of the shared script (owner-confirmed); `plan`/`preflight` are read-only |
 | `teka_backup_receipt.py` | DB VPS (`object-evidence`, `db-identity`); anywhere (`validate`) | No. Read-only S3 GET into a 0700 temp dir that is deleted; read-only SQL transaction |
 | `teka_restore_rehearsal.py` | owner's Mac | Only its own disposable offline container, removed on exit |
-| `teka-db-snapshot-job.sh` + `systemd/teka-db-snapshot.{service,timer}` (DR option B) | DB VPS, root, every 15 min | Uploads Teka-only, COMPLIANCE-locked objects to the Teka bucket; read-only on the database; never touches the shared `ovh-db-backup`. **PREPARED, NOT INSTALLED** (RECOVERY_RUNBOOK §12.2) |
+| `teka-db-snapshot-job.sh` + `systemd/teka-db-snapshot.{service,timer}` (DR option B) | DB VPS, root, every 15 min | Uploads COMPLIANCE-retained objects under `postgresql/teka_production/` of the EXISTING bucket with the existing profile, recipient and heartbeat hook; read-only on the database; never edits or locks against the shared `ovh-db-backup`. **PREPARED, NOT INSTALLED** (RECOVERY_RUNBOOK §12.2) |
 
 All three are Python 3 standard library, run with `python3 -I` (Ubuntu 26.04 and macOS ship it). They print codes,
 counts, digests and non-secret bindings, never a credential, recipient, row or e-mail address.

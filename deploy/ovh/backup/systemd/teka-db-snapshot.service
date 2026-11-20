@@ -1,6 +1,8 @@
 # Teka Edu 15-minute snapshot-bound encrypted backup (DR option B). PREPARED, NOT INSTALLED: installing it on the DB VPS
 # is a production change that needs the owner's explicit authorisation (RECOVERY_RUNBOOK §12.2).
-# Teka-only: separate from ovh-db-backup.service (shared, other tenants), its timer, recipients, bucket and credentials.
+# Reuses the shared bucket, profile (/root/.aws, read-only here), age recipient (/etc/db-backup/recipient.txt) and the
+# ovh-heartbeat hook (drop-in heartbeat.conf), but NOT the shared lock and NOT ovh-db-backup.sh: it never delays or
+# fails the nightly 02:00 job (its timer avoids that window) and a MariaDB failure never skips it.
 [Unit]
 Description=Teka Edu snapshot-bound encrypted backup of teka_production
 After=postgresql.service network-online.target
@@ -14,7 +16,7 @@ Nice=10
 IOSchedulingClass=idle
 TimeoutStartSec=10min
 PrivateTmp=yes
-ProtectHome=yes
+ProtectHome=read-only
 ProtectSystem=strict
 ReadWritePaths=/var/lib/teka-db-snapshot
 NoNewPrivileges=yes

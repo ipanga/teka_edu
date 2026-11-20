@@ -133,7 +133,7 @@ export function RegisterForm({ suite = null }: { suite?: ReturnSuite | null }) {
               Je suis un adulte (parent ou responsable de l’enfant).
             </CheckboxChoice>
             <CheckboxChoice id="reg-privacy" checked={privacy} onChange={setPrivacy} error={fieldError(errors, "reg-privacy")} disabled={busy}>
-              J’ai lu la politique de confidentialité et j’accepte que mes données et celles des enfants que j’ajoute soient hébergées au Canada (OVHcloud) et transmises à Cloudflare et Resend, hors de la RDC, dans des pays qui peuvent ne pas offrir un niveau de protection équivalent.
+              J’ai lu la politique de confidentialité et j’accepte que mes données et celles des enfants que j’ajoute soient hébergées au Canada et sauvegardées en France (OVHcloud), et transmises à Cloudflare et Resend, hors de la RDC, dans des pays qui peuvent ne pas offrir un niveau de protection équivalent.
             </CheckboxChoice>
             <p className="small">
               <LegalDialogButton doc="confidentialite">Lire la politique de confidentialité</LegalDialogButton>

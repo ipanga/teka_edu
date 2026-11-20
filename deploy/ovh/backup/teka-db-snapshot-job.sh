@@ -6,17 +6,17 @@
 #   1. teka_db_recovery.py snapshot-identity: digests + pg_dump -Fc of teka_production in ONE exported snapshot,
 #      signed by the source-custodian key (no fence, no outage; concurrent writes are simply not in this snapshot);
 #   2. zstd, then age to the Teka recipient(s); the plaintext is removed at once (0700 work dir, deleted on exit);
-#   3. upload to the TEKA-ONLY bucket with a Teka-only key that can put objects but never delete them, each object
-#      under COMPLIANCE object lock: <prefix>/snap15/ for 2 days, the first snapshot of each UTC day <prefix>/daily/
-#      for 35 days (the bucket lifecycle then expires them); HEAD verifies the stored size;
+#   3. upload to the EXISTING backup bucket (versioned, Object Lock) under the Teka prefix, each object with an explicit
+#      COMPLIANCE retention: <prefix>/snap15/ for 2 days, the first snapshot of each UTC day <prefix>/daily/ for
+#      35 days (a Teka-prefix lifecycle rule then expires them); HEAD verifies the stored size;
 #   4. prints one line of codes, keys, sizes and digests. Never a credential, recipient, row or e-mail address.
 # Exit 0 only when the ciphertext, the signed record and its signature are all stored and verified.
 #
 # Config (root 0600, KEY=VALUE, only these keys): /etc/teka-db-snapshot/snapshot.conf
-#   BROKER=/usr/local/lib/teka-edu-ops/backup/teka_db_recovery.py   AGE_RECIPIENTS_FILE=/etc/teka-db-snapshot/age-recipients
-#   S3_BUCKET=<teka bucket>   S3_ENDPOINT=https://s3.<region>.io.cloud.ovh.net   S3_PREFIX=teka_production
-#   AWS_CONFIG_FILE=/etc/teka-db-snapshot/aws-config   AWS_SHARED_CREDENTIALS_FILE=/etc/teka-db-snapshot/aws-credentials
-#   AWS_PROFILE_NAME=teka-snapshot   STATE_DIR=/var/lib/teka-db-snapshot   WORK_PARENT=/var/lib/teka-db-snapshot/work
+#   BROKER=/usr/local/lib/teka-edu-ops/backup/teka_db_recovery.py   AGE_RECIPIENTS_FILE=/etc/db-backup/recipient.txt
+#   S3_BUCKET=ovh-vps-db-backups-2026   S3_ENDPOINT=https://s3.eu-west-par.io.cloud.ovh.net   S3_PREFIX=postgresql/teka_production
+#   AWS_CONFIG_FILE=/root/.aws/config   AWS_SHARED_CREDENTIALS_FILE=/root/.aws/credentials
+#   AWS_PROFILE_NAME=ovh-db-backup   STATE_DIR=/var/lib/teka-db-snapshot   WORK_PARENT=/var/lib/teka-db-snapshot/work
 #   RETAIN_SNAP_DAYS=2   RETAIN_DAILY_DAYS=35
 # Disposable lab only: TEKA_SNAP_CONF=<conf in a TEKA_DBREC_TEST_ROOT> (the broker then enforces its own test mode).
 set -euo pipefail

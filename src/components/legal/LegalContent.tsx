@@ -8,7 +8,8 @@ export const LEGAL_VERSION = "20 novembre 2026";
 /**
  * Production privacy notice and terms (owner decision 2026-11-20: public, free, operated personally by its founder; no
  * company is named because none is incorporated). Every statement describes the deployed system as built: hosting
- * (OVHcloud, Canada), Cloudflare, Resend, Option B backups (15-minute sets kept 3 days, daily sets up to 36 days),
+ * (OVHcloud: servers in Canada, encrypted backups in France), Cloudflare, Resend, Option B backups (15-minute sets kept
+ * 3 days, daily sets up to 36 days),
  * requests by e-mail answered within 60 days (Code du numérique, art. 210). It claims no exemption and no completed
  * formality. Headings start at h2 inside a page or dialog.
  */
@@ -68,14 +69,14 @@ export function LegalContent({ doc, headingLevel = 2 }: { doc: LegalDoc; heading
       </ul>
       <H>Hébergement et prestataires, hors de la RDC</H>
       <ul className="list-dots">
-        <li>Les serveurs et la base de données sont hébergés par OVHcloud au Canada.</li>
+        <li>Les serveurs et la base de données sont hébergés par OVHcloud au Canada ; les sauvegardes chiffrées sont conservées par OVHcloud en France.</li>
         <li>Cloudflare protège et achemine le trafic du site ; Resend envoie les e-mails du service (vérification, réinitialisation, avis de sécurité) et reçoit pour cela votre adresse e-mail.</li>
         <li>Vos données sont donc hébergées et transmises hors de la République démocratique du Congo, dans des pays qui peuvent ne pas offrir un niveau de protection équivalent. L’inscription vous demande d’y consentir expressément.</li>
       </ul>
       <H>Conservation et sauvegardes</H>
       <ul className="list-dots">
         <li>Vos données sont conservées tant que votre compte existe.</li>
-        <li>La base est sauvegardée, chiffrée, chez OVHcloud : toutes les 15 minutes (copies gardées 3 jours) et chaque jour (copies gardées au plus 36 jours). Après une suppression, les données disparaissent des sauvegardes à leur expiration.</li>
+        <li>La base est sauvegardée, chiffrée, chez OVHcloud en France : toutes les 15 minutes (copies gardées 3 jours) et chaque jour (copies gardées au plus 36 jours). Après une suppression, les données disparaissent des sauvegardes à leur expiration.</li>
         <li>Après une restauration exceptionnelle depuis une sauvegarde, il peut vous être demandé de redéfinir votre mot de passe, et les changements des dernières minutes peuvent être perdus.</li>
       </ul>
       <H>Vos droits</H>

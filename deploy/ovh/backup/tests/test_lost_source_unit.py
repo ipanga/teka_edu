@@ -139,6 +139,16 @@ class TestCliAndModes(unittest.TestCase):
         self.assertIn("--object-lock-mode COMPLIANCE", code)
         self.assertTrue(re.search(r"snapshot-identity --out=", code))
 
+    def test_units_reuse_shared_hook_and_avoid_the_nightly_window(self):
+        d = os.path.join(BK, "systemd")
+        timer = open(os.path.join(d, "teka-db-snapshot.timer")).read()
+        self.assertIn("OnCalendar=*:07/15\n", timer)  # :07/:22/:37/:52, never 02:00
+        unit = open(os.path.join(d, "teka-db-snapshot.service")).read()
+        self.assertNotIn("flock", unit)
+        self.assertIn("ProtectHome=read-only", unit)  # reads the shared /root/.aws profile, writes nothing there
+        hb = open(os.path.join(d, "teka-db-snapshot.service.d", "heartbeat.conf")).read()
+        self.assertIn("ExecStopPost=-/usr/local/sbin/ovh-heartbeat teka-db-snapshot", hb)
+
 
 if __name__ == "__main__":
     unittest.main()

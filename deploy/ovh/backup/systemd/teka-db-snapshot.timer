@@ -1,9 +1,10 @@
-# Every 15 minutes. A oneshot service is never started again while it is still active, so runs cannot overlap.
+# Every 15 minutes at :07 / :22 / :37 / :52 (+ <= 60 s): never in the shared nightly job's 02:00 window, so the two
+# never run together. A oneshot service is never started again while it is still active, so runs cannot overlap.
 [Unit]
 Description=Teka Edu snapshot-bound encrypted backup every 15 minutes
 
 [Timer]
-OnCalendar=*:0/15
+OnCalendar=*:07/15
 RandomizedDelaySec=60
 Persistent=true
 AccuracySec=30s

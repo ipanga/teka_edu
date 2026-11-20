@@ -10,7 +10,7 @@ Tool: `deploy/ovh/backup/teka_db_recovery.py` (Python stdlib, `python3 -I`). Tes
 |---|---|---|
 | **FENCED**: the source is write-excluded (§3) and machine-attested at `T_dump` and `T_final` with **equal** catalog, globals, journal and content digests, and a custom-format dump was taken between them | **ADOPTABLE** | A new, empty `teka_production` on another PostgreSQL 17 cluster receives the exact content, a fresh seal derived by the unchanged 0023 guard, and every bearer credential invalidated (§7), in ONE transaction |
 | Fence evidence missing, unfenced, unequal, owner-attested only, or the source changed after the dump | **HOLD** | No adoption. The backup is used only in the existing closed quarantine rehearsal (`teka_restore_rehearsal.py`, class `closed`, container removed) |
-| **Complete loss of the source DB host** (owner decision 2026-11-20, DR option B) | **ADOPTABLE in the LOST-SOURCE lane (§12)**, with data loss | The newest complete **snapshot-bound** set from the Teka bucket (digests + `pg_dump` in ONE exported snapshot, custodian-signed by the 15-minute job) is adopted with an owner-signed **loss declaration** and the fixed fail-safe reset `teka-recovery-lost-reset/1` (every password cleared, every staff grant revoked, every caregiver membership ended; factors kept). **Every write after the snapshot is lost (RPO > 0, never zero).** Opening waits 24 h after the committed adoption. The zero-loss standby design of §9.2 was not chosen and stays lab-only |
+| **Complete loss of the source DB host** (owner decision 2026-11-20, DR option B) | **ADOPTABLE in the LOST-SOURCE lane (§12)**, with data loss | The newest complete **snapshot-bound** set under the Teka prefix of the backup bucket (digests + `pg_dump` in ONE exported snapshot, custodian-signed by the 15-minute job) is adopted with an owner-signed **loss declaration** and the fixed fail-safe reset `teka-recovery-lost-reset/1` (every password cleared, every staff grant revoked, every caregiver membership ended; factors kept). **Every write after the snapshot is lost (RPO > 0, never zero).** Opening waits 24 h after the committed adoption. The zero-loss standby design of §9.2 was not chosen and stays lab-only |
 | Adopted, but the source can no longer produce a signed `T_open` (lost after `T_final`) | **HOLD (open refused)** | **Live use is prohibited.** `open-check` cannot prove the fence held after the adoption, so it never answers `OPEN_READY`. The tool offers no override. Any decision to open anyway is outside this tool and outside this runbook |
 | Any existing nightly backup on its own | **Never eligible** | The archive must be the one whose SHA-256 the source custodian attested, in the signed `T_final` (§3) or in the signed snapshot-identity record of the same object set (§12) |
 
@@ -456,7 +456,7 @@ authorisation for that operation.
   nothing.
 - **Data loss is real and bounded only by the backup cadence.** Every write after the recovery point's `captured_at`
   is lost. With the 15-minute timer healthy, that is at most about 15 min + the job's own duration + up to 60 s timer
-  jitter; if jobs failed, it is the time since the last good set (§12.2 item 6 makes that visible). **Never zero.**
+  jitter; if jobs failed, it is the time since the last good set (the §12.2 heartbeat makes that visible). **Never zero.**
 - **What a restore cannot know, it resets for everyone** (`teka-recovery-lost-reset/1`, fixed SQL, inside the single
   adoption transaction, before triggers/policies exist; invariant `TR051` and `verify` prove it):
 
@@ -471,32 +471,48 @@ authorisation for that operation.
   | E-mail verification links minted before the loss (stateless) | Opening is refused until **24 h after the committed adoption** (`open-check-lost`): the source kept minting after the snapshot until it disappeared, so the snapshot time is not a safe bound | Wait |
 
 - **Not covered:** root on the DB VPS can forge custodian signatures or alter data before a snapshot (§11); losing the
-  OVH account loses servers and bucket together (offline copy, §12.2 item 8); losing the WEB VPS too also loses the
-  TOTP key unless escrowed (§12.2 item 7).
+  OVH account loses servers and bucket together (an occasional offline copy of one `daily/` set, owner-held, recommended); losing the WEB VPS too also loses the
+  TOTP key unless escrowed (§12.2 item 5).
 - **RTO:** lab, synthetic data: owner Mac 16.2 s, adopt + verify 1.5 s. Production adds the target cluster (a Teka-only
   container on the WEB VPS or an on-demand VPS, each a separately approved operation with the network/TLS runbook),
   transfers, the owner's two signatures and **the mandatory 24 h wait before opening**. No production RTO is claimed.
 
-### 12.2 Owner prerequisites (each a production change needing explicit authorisation)
+### 12.2 Prerequisites: reuse of the existing OVH backup system (2026-11-20)
 
-1. **Teka-only bucket** (not the shared `ovh-vps-db-backups-2026`), same region, created with **Object Lock enabled**
-   and versioning on. Lifecycle: expire `teka_production/snap15/` after 3 days and `teka_production/daily/` after
-   36 days (both longer than the lock), noncurrent versions after 1 day. Evidence: a dated screenshot or API read.
-2. **Teka-only S3 user for the job:** `PutObject`, `PutObjectRetention`, `GetObject` (HEAD) on that bucket only; no
-   `Delete*`, no bucket configuration, no other bucket. Files `/etc/teka-db-snapshot/aws-{config,credentials}`,
-   root 0600. A **separate read-only key** for restores, held by the owner off the server.
-3. **age:** a Teka recipient in `/etc/teka-db-snapshot/age-recipients`; its identity only off the server with the owner
-   (plus an escrowed copy). A dated decryption test of one stored object.
-4. **Source-custodian key** generated on the DB VPS (root 0600, `SOURCE_FENCE_KEY` in
-   `/etc/teka-db-recovery/recovery.conf`); its public key pinned in `SOURCE_SIGNERS` (+ SHA-256) on the owner Mac.
-5. **Install** (DB VPS, root): `teka_db_recovery.py` → `/usr/local/lib/teka-edu-ops/backup/` (0644, SHA-256 per
-   commit); `teka-db-snapshot-job.sh` → `/usr/local/sbin/teka-db-snapshot-job` (0700); `systemd/teka-db-snapshot.{service,timer}`
-   → `/etc/systemd/system/`; `snapshot.conf` (0600, keys in the job header). `systemd-analyze verify`, one manual
-   `systemctl start teka-db-snapshot.service`, check the three objects and their lock, then `systemctl enable --now
-   teka-db-snapshot.timer`. The shared `ovh-db-backup` script, timer, recipients and bucket are **not touched**.
-6. **Monitoring:** a Better Stack heartbeat on success (alert when no success for 45 min).
-7. **Escrow** the WEB `teka_auth_secret` offline (staff TOTP ciphertext depends on it).
-8. **Monthly offline copy:** the owner downloads one `daily/` set to storage outside OVH.
+Per the OVHcloud backup handoff (`migration_ovhcloud/docs/handoffs/OVHCLOUD_BACKUP_AND_DISASTER_RECOVERY_HANDOFF_FOR_TEKA_EDU.md`),
+nothing that exists is recreated:
+
+| Reused as is | Teka-specific (new, Teka-only) |
+|---|---|
+| Bucket `ovh-vps-db-backups-2026` (`eu-west-par`, Paris; versioning on; Object Lock, default GOVERNANCE 30 d) | Prefix `postgresql/teka_production/{snap15,daily}/` |
+| Profile `ovh-db-backup` (`/root/.aws`, DB VPS) | Unit `teka-db-snapshot.{service,timer}` at :07/:22/:37/:52 (+<= 60 s) |
+| age recipient `/etc/db-backup/recipient.txt`; the owner's offline identity | Per-object COMPLIANCE retention 2 d (snap15) / 35 d (daily) |
+| Heartbeat hook `/usr/local/sbin/ovh-heartbeat` + drop-in pattern | One new Better Stack heartbeat (15 min / grace 30 min), URL in `/etc/ovh-heartbeat/teka-db-snapshot.url` |
+
+Deliberately **not** reused: `ovh-db-backup.sh` (Teka is not added to `POSTGRES_DATABASES`: that path dumps
+`--no-owner --no-acl`, runs only nightly and is skipped by any MariaDB failure; the Teka job already writes the daily
+set) and the shared lock `/run/lock/ovh-db-backup.lock` (the nightly job takes it with `flock -n` and would fail if a
+Teka run held it; the Teka timer never runs in the 02:00 window instead). Restores never depend on dump ACLs: the
+broker rebuilds schema, ownership and grants from the trusted migrations (§5).
+
+Owner steps (each part of the bounded GO; production changes):
+1. **Lifecycle (Teka prefixes only).** The bucket has NO lifecycle configuration today
+   (`NoSuchLifecycleConfiguration`, handoff §12). Re-read it immediately before; if any rule exists, MERGE (a put replaces
+   the whole configuration). Rules: `postgresql/teka_production/snap15/` expire 3 d; `postgresql/teka_production/daily/`
+   expire 36 d; non-current versions of both after 1 d.
+2. **Source-custodian key** on the DB VPS (root 0600; `/etc/teka-db-recovery/recovery.conf`); its public key pinned on
+   the owner Mac (`SOURCE_SIGNERS` + SHA-256).
+3. **Install** (DB VPS, root): broker → `/usr/local/lib/teka-edu-ops/backup/` (0644); job →
+   `/usr/local/sbin/teka-db-snapshot-job` (0700); units + `teka-db-snapshot.service.d/heartbeat.conf` →
+   `/etc/systemd/system/`; `/etc/teka-db-snapshot/snapshot.conf` (0600) with the reuse values of the job header.
+   `systemd-analyze verify`, one manual start, HEAD of the three objects, then `enable --now` the timer.
+4. **Heartbeat:** the owner creates the Better Stack heartbeat and installs its URL file (never printed).
+5. **Escrow** of the WEB `teka_auth_secret` offline; a second offline copy of the age identity (handoff R, still open).
+6. **After a complete DB-VPS loss** the shared S3 credentials are lost with it: download the newest complete set from
+   the OVH Control Panel, or with S3 credentials newly created there, then §12.3.
+
+Before a later release's migration: `systemctl start teka-db-snapshot.service` and record the object key in the release
+receipt. Never deploy or migrate between 01:45 and 02:15 UTC.
 
 ### 12.3 Restore after a complete loss (each step authorised for the incident)
 
