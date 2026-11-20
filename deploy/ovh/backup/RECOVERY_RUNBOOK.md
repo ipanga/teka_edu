@@ -10,7 +10,7 @@ Tool: `deploy/ovh/backup/teka_db_recovery.py` (Python stdlib, `python3 -I`). Tes
 |---|---|---|
 | **FENCED**: the source is write-excluded (§3) and machine-attested at `T_dump` and `T_final` with **equal** catalog, globals, journal and content digests, and a custom-format dump was taken between them | **ADOPTABLE** | A new, empty `teka_production` on another PostgreSQL 17 cluster receives the exact content, a fresh seal derived by the unchanged 0023 guard, and every bearer credential invalidated (§7), in ONE transaction |
 | Fence evidence missing, unfenced, unequal, owner-attested only, or the source changed after the dump | **HOLD** | No adoption. The backup is used only in the existing closed quarantine rehearsal (`teka_restore_rehearsal.py`, class `closed`, container removed) |
-| **Unplanned total loss** (source unreadable, no `T_final`) | **HOLD** | **Not solved, no rescue.** No Teka-only independently durable evidence exists, so the interval between the last backup and the loss is unknown. §9 states why shared-cluster WAL / PITR is not a solution and what a separate future design would have to be; nothing here pretends a stale snapshot is a complete recovery |
+| **Unplanned total loss** (source unreadable, no `T_final`) | **HOLD** in production | **Not solved in production, no rescue.** The required infrastructure does not exist: a dedicated Teka-only primary, an off-host synchronous standby, the barrier and the witness. §9.2 describes a design proven on disposable labs only. It has owner prerequisites and leaves app integration open. Until those exist, the interval between the last backup and the loss is unknown and the answer is HOLD. §9.1 states why shared-cluster WAL / PITR is not a solution |
 | Adopted, but the source can no longer produce a signed `T_open` (lost after `T_final`) | **HOLD (open refused)** | **Live use is prohibited.** `open-check` cannot prove the fence held after the adoption, so it never answers `OPEN_READY`. The tool offers no override. Any decision to open anyway is outside this tool and outside this runbook |
 | Any existing nightly backup on its own | **Never eligible** | The archive must be the one whose SHA-256 the source custodian attested in the signed `T_final` (§3) |
 
@@ -232,7 +232,9 @@ Mail (`teka-recovery-reconcile/2`, `src/server/mail/outbox.ts` semantics, nothin
   / `adopt` answer HOLD. The owner's options are then outside this tool: keep the service suspended, or take a
   separate, explicit decision about a quarantine-reviewed snapshot with a declared data-loss window.
 
-## 9. Unplanned loss: no implemented or recommended solution (HOLD)
+## 9. Unplanned loss: HOLD in production; lab-proven target design (§9.2)
+
+### 9.1 What exists today
 
 As implemented, **every** path to `OPEN_READY` needs a **reachable, still-fenced source** that signs the
 generation-bound `T_open` after the adoption (§4). The tool does **not** rescue a permanently lost source: an
@@ -249,10 +251,125 @@ Explicitly **not** recommended, and not a default:
   guarantee of what was durably archived. A replay up to an unverified tail cannot prove that nothing (including
   deletions or revocations) happened after it, so it would not satisfy the fenced-equal evidence this tool requires.
 
-At most, a separate future design could study a **Teka-only, independently durable** change ledger or data proof
-(scoped to `teka_production`, durably acknowledged off the source before the write is considered committed, and
-independently verifiable). That needs its own reviewed design, owner decision and production change; it does not
-exist, no bound is claimed for it, and **HOLD remains the only answer while it is absent**.
+- **An S3 / object-store or outbox journal.** A PostgreSQL commit and an object PUT are two independent commits with
+  no shared prepare/commit, so a crash between them leaves one without the other in either order. Conditional
+  writes (`If-None-Match`) give create-once per key, not a gap-free total order. An outbox inside the transaction
+  dies with the source. A safe version would be a hand-built two-phase coordinator plus a parallel redo log covering
+  every app, auth, role and admin write path and every trigger side effect. That is not a small, existing-systems
+  solution. The bucket's capability, immutability and IAM are unverified, and none was used.
+
+### 9.2 Target design: Teka-only off-host synchronous standby as the independent journal (LAB ONLY)
+
+**Status: design proven on disposable Docker clusters with synthetic data**
+(`tests/integration_total_loss_docker.py`, §10).
+
+- Nothing here is deployable, and no production control or command exists for it.
+- The production topology does not exist. Building it is a separate owner decision and authorisation.
+- **No production RPO / RTO is claimed.**
+
+**Topology.**
+- P is a dedicated Teka-only PostgreSQL 17 primary: only `teka_production` and the maintenance DB, no sister database.
+- R is a dedicated hot standby in a **separate failure domain**.
+- R is booted from an **age-encrypted `pg_basebackup` of P**:
+  - an owner-signed enrolment record binds the ciphertext, `base.tar` and `backup_manifest` SHA-256, P's system
+    identifier, timeline and start LSN, and the replica custodian's public-key pin;
+  - R checks the signature, then the ciphertext SHA **before** decryption, then the tar SHA, then
+    `pg_verifybackup` against the bound manifest;
+  - P's TLS key lives outside PGDATA, so it is never in the backup.
+- Replication:
+  - `hostssl replication` for a dedicated `REPLICATION` role, `cert` auth (client CN = role, private CA, TLS 1.3);
+  - physical slot;
+  - `synchronous_standby_names = 'FIRST 1 (dr_r1)'`, `synchronous_commit = remote_apply`.
+
+**Why the static settings are not enough.** These were verified in the lab against stock PostgreSQL 17.11 and match
+the PostgreSQL 17 documentation and `syncrep.c` `SyncRepWaitForLSN`:
+- **Cancel during the wait.** A cancel (`pg_cancel_backend`) returns `COMMIT` with `WARNING: canceling wait for
+  synchronous replication … The transaction has already committed locally, but might not have been replicated`. psql
+  exits 0, and the row is visible on P.
+- **Termination during the wait.** The connection is lost after the local commit.
+- **`statement_timeout` does not end the wait.**
+- **Any role can weaken durability.** `synchronous_commit` is USERSET, so any role can `SET LOCAL
+  synchronous_commit = local|off`, and such a commit returns at once without the standby.
+- **The standby name is self-declared.** `application_name` is chosen by the client. In the lab, a client claiming
+  `dr_r1` without the replica certificate is refused by P's HBA.
+- **No fallback.** With the standby lost, commits wait in `SyncRep` indefinitely. No fallback may be configured.
+
+**Operating contract (the actual trust basis).**
+- Every acknowledged write goes through a **replica-confirmed acknowledgment barrier**:
+  1. read the top-level xid inside the transaction;
+  2. after a `COMMIT` **without any WARNING**, read `L = pg_current_wal_insert_lsn()` (≥ the commit record's end);
+  3. ask **R** over TLS `verify-full`, with a probe-role certificate and database `postgres` only (no privilege in
+     `teka_production`, so the catalog digests are unchanged), and require all of:
+     - in recovery;
+     - the enrolled system identifier and timeline;
+     - `pg_last_wal_replay_lsn() >= L`;
+     - `pg_xact_status(xid) = 'committed'`;
+  4. then append the ACK to an off-DB-host, append-only, hash-chained **high-water witness**, genesis = the
+     enrolment SHA-256, with fsync;
+  5. only then send the success response.
+- Every WARNING, error, lost connection, timeout, unreachable standby or mismatch is **UNCERTAIN**: no success
+  response, never "rolled back". This does not depend on `synchronous_commit`.
+- WAL is applied in prefix order, so an ACK implies that every earlier commit is on R.
+
+**Guarantee and its limits.**
+- Every **acknowledged** write is applied on R.
+- An **unacknowledged** write (the user saw "uncertain") may be present or absent after recovery. The lab shows both.
+- Progress stops while R is unreachable. That is a bounded-progress, not a wall-clock, guarantee.
+- No hard RPO in seconds is claimed.
+
+**Recovery after total loss of P (lab sequence).**
+1. P, its data and its host directory (including the source custodian key) are removed. Nothing contacts P again.
+2. R is stopped and restarted from its own data volume with **no network** (`--network none`).
+3. **Gate (HOLD on any failure).** Conditions:
+   - the candidate is isolated;
+   - enrolled sysid and timeline, still in recovery;
+   - only `postgres` and `teka_production`;
+   - witness chain intact from the enrolment genesis;
+   - every witness entry has the same sysid and timeline;
+   - replay LSN ≥ the witness high-water;
+   - every acknowledged xid is `committed` on R;
+   - an owner-signed old-primary exclusion statement for this sysid and enrolment exists;
+   - the externally persisted, write-once generation is unused.
+
+   HOLD cases tested:
+   - stale standby;
+   - other cluster;
+   - missing, altered or gap witness;
+   - missing or foreign exclusion;
+   - replayed generation.
+4. The generation is consumed (O_EXCL, fsync) **before** `pg_promote`, then R is promoted under isolation (timeline 2).
+5. The **unchanged** FENCED lane (§3–§7) runs with the promoted R as the source:
+   - the **pre-enrolled replica custodian key** (generated on R, pinned in `SOURCE_SIGNERS`, never P's key) signs
+     `T_dump`, `T_final` and `T_open`;
+   - the broker adopts into a **newly initialised target with a distinct system identifier**;
+   - the mandatory 24 h token-TTL wait still applies: `T_dump` is taken after the loss, so every pre-loss e-mail
+     verification JWT has expired by `OPEN_READY`.
+
+   **Limitation:** the promoted R itself shares P's system identifier. Only the new target is opened.
+
+**Not covered (open, owner decisions required).**
+- **App integration is not done.**
+  - No production route passes through the barrier. The lab writer calls the real `removeMember` / `setArchived`
+    services under `withRequestContext`.
+  - Password and MFA changes use the app's exact SQL statements as `teka_app` (real triggers), not the Better Auth
+    HTTP routes.
+  - Wrapping every write path (including Better Auth internals, the mail worker and editorial definers) is a
+    separate, reviewed code change.
+- **Owner prerequisites.** None of these exist:
+  - the dedicated P and R in separate failure domains;
+  - a private CA, server and client certificates and keys;
+  - the replica custodian key on R, pinned in advance;
+  - the owner-signed enrolment;
+  - a durable witness location off both DB hosts;
+  - the topology change itself.
+- **Residuals:**
+  - root on R can forge;
+  - a witness tail truncated **together with** an R rollback is undetected (a double fault);
+  - a superuser on P can still write outside the barrier;
+  - clocks are compared with 5 min skew;
+  - the plaintext dump exists transiently, as in §11.
+
+**HOLD remains the only production answer until the above exists and is separately authorised.**
 
 ## 10. Tests and evidence
 
@@ -260,6 +377,8 @@ exist, no bound is claimed for it, and **HOLD remains the only answer while it i
 |---|---|---|
 | Recovery unit (offline; real `ssh-keygen`) | `python3 -I -W error::ResourceWarning tests/test_db_recovery_unit.py` (also in `tests/run_all.py`) | 48/48 OK (all offline suites 85/85, 0 leftovers), 2026-11-19 |
 | Two-cluster recovery lab (Docker, offline, REAL age / zstd / Ed25519 owner + source-custodian keys, REAL migrator / curriculum / productionSeal / editorial definers) | `python3 -I tests/integration_recovery_docker.py --work <scratch> --node-modules <repo node_modules>` | 131/131 checks PASS, 2026-11-19 (local only; not yet in CI; the unit suite runs in CI via `run_all.py`, job `release-ops-tests`) |
+| Total-loss gate unit (offline; real `ssh-keygen`) | `python3 -I -W error::ResourceWarning tests/test_total_loss_gate.py` (also in `tests/run_all.py`) | 6/6 OK (all offline suites 91/91, 0 leftovers), 2026-11-20 |
+| Total-loss lab (§9.2; Docker internal network, then `--network none`; REAL TLS 1.3 lab CA, age / zstd, Ed25519 lab keys; the unchanged broker; controlled writer `tests/recovery/total_loss_writer.ts` with the real `removeMember` / `setArchived` services) | `python3 -I tests/integration_total_loss_docker.py --work <scratch> --node-modules <repo node_modules>` | 94/94 checks PASS, 2026-11-20, 275 s total (local only; not in CI) |
 
 Added by the 2026-11-19 correction: test-mode runner boundary (non-disposable, absent container, no fallback);
 source-signed fences, owner-signed or edited fence refused, nightly-like dump never eligible; HBA `+group` / `all` /
