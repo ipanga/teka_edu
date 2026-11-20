@@ -134,7 +134,7 @@ class TestCliAndModes(unittest.TestCase):
         self.assertEqual(subprocess.run(["bash", "-n", job], capture_output=True).returncode, 0)
         text = open(job).read()
         code = "\n".join(l for l in text.splitlines() if not l.lstrip().startswith("#"))
-        for forbidden in ("ovh-db-backup", "delete-object", "rm -rf /", "pg_dumpall", "--no-verify"):
+        for forbidden in ("ovh-db-backup", "delete-object", "rm -rf /", "pg_dumpall", "--no-verify", "--only-show-errors"):
             self.assertNotIn(forbidden, code)
         self.assertIn("--object-lock-mode COMPLIANCE", code)
         self.assertTrue(re.search(r"snapshot-identity --out=", code))

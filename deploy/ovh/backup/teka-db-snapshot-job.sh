@@ -45,7 +45,8 @@ SNAP_DAYS=${C_RETAIN_SNAP_DAYS:-2}; DAILY_DAYS=${C_RETAIN_DAILY_DAYS:-35}
 [[ "$SNAP_DAYS" =~ ^[0-9]{1,3}$ && "$DAILY_DAYS" =~ ^[0-9]{1,3}$ && $SNAP_DAYS -ge 1 && $DAILY_DAYS -ge $SNAP_DAYS ]] || fail retention_shape
 export AWS_CONFIG_FILE=${C_AWS_CONFIG_FILE} AWS_SHARED_CREDENTIALS_FILE=${C_AWS_SHARED_CREDENTIALS_FILE}
 unset AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_SESSION_TOKEN AWS_PROFILE
-S3=(aws --profile "${C_AWS_PROFILE_NAME}" --endpoint-url "${C_S3_ENDPOINT}" --only-show-errors s3api)
+# No --only-show-errors: it is an `aws s3` option and `aws s3api` refuses it (found at the first production run).
+S3=(aws --profile "${C_AWS_PROFILE_NAME}" --endpoint-url "${C_S3_ENDPOINT}" s3api)
 
 mkdir -p "${C_STATE_DIR}" "${C_WORK_PARENT}"
 WORK=$(mktemp -d "${C_WORK_PARENT}/teka-snap.XXXXXX")
@@ -53,7 +54,8 @@ trap 'rm -rf "$WORK"' EXIT
 TS=$(date -u +%Y%m%dT%H%M%SZ)
 DAY=${TS%%T*}
 
-python3 -I "${C_BROKER}" snapshot-identity --out="$WORK/snap.json" --archive-out="$WORK/teka.dump" > "$WORK/broker.out" || fail snapshot_identity
+python3 -I "${C_BROKER}" snapshot-identity --out="$WORK/snap.json" --archive-out="$WORK/teka.dump" > "$WORK/broker.out" \
+  || { echo "broker: $(grep -o 'RECOVERY_REFUSED=[a-z0-9_]*' "$WORK/broker.out" | head -1)"; fail snapshot_identity; }
 zstd -q -T1 -10 "$WORK/teka.dump" -o "$WORK/teka.dump.zst" || fail compress
 rm -f "$WORK/teka.dump"
 age -R "${C_AGE_RECIPIENTS_FILE}" -o "$WORK/teka.dump.zst.age" "$WORK/teka.dump.zst" || fail encrypt
