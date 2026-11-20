@@ -35,7 +35,7 @@ import { EXPECTED_SCHEMA_RELEASE, PRODUCTION_PROBE, productionReady } from "@/se
 import type { SlotTag } from "@/shared/contracts/lesson";
 import { createHarness, GOOD_PASSWORD, type Harness } from "./helpers/auth-harness";
 import { advanceTotp } from "./helpers/editorial";
-import { resetRateLimits, resolutionFor, verifiedAdult } from "./helpers/flows";
+import { SIGN_UP_CONSENT, resetRateLimits, resolutionFor, verifiedAdult } from "./helpers/flows";
 import { codeAt, enrol, mfaSignIn } from "./helpers/mfa";
 import { setContext } from "./helpers/rls";
 import { requireEnv, type TestDb } from "./helpers/test-db";
@@ -266,7 +266,7 @@ describe.skipIf(!LAB)("migration 0023 in the dedicated disposable lab cluster: c
       await expect(provision(e, "editorial_owner", true, { confirm: e })).rejects.toMatchObject({ code: "participation_not_attested" });
       await resetRateLimits(h);
       const u = labEmail("unverified");
-      expect((await h.call("POST", "/api/v1/auth/sign-up/email", { body: { email: u, password: GOOD_PASSWORD } })).status).toBe(200);
+      expect((await h.call("POST", "/api/v1/auth/sign-up/email", { body: { email: u, password: GOOD_PASSWORD, consent: SIGN_UP_CONSENT } })).status).toBe(200);
       await expect(provision(u, "editorial_owner", false)).rejects.toMatchObject({ code: "adult_not_verified" });
     });
 

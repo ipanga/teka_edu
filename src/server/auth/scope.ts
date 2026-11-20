@@ -21,6 +21,7 @@
 import type { Tx } from "../db/client";
 import type { MfaChallengePurpose } from "../db/schema";
 import type { NoticeIntent, NoticeOutbox } from "../mail/outbox";
+import type { SignUpConsent } from "@/shared/contracts/auth";
 
 export type LockedPasswordState = {
   userId: string;
@@ -48,10 +49,12 @@ export type AuthScope = {
   afterCommit: (() => Promise<void>)[];
   /** Phase 3D.1: where token-free notices of this request are staged (null: none possible). */
   notices: NoticeOutbox | null;
+  /** Sign-up: the validated consent, recorded with the new account by the user.create.after hook (null otherwise). */
+  signUpConsent: SignUpConsent | null;
 };
 
 export function newAuthScope(tx: Tx, notices: NoticeOutbox | null = null): AuthScope {
-  return { tx, passwordPath: null, verifiedHashes: [], locked: null, rotation: null, issuePermitId: null, issuedChallenge: null, afterCommit: [], notices };
+  return { tx, passwordPath: null, verifiedHashes: [], locked: null, rotation: null, issuePermitId: null, issuedChallenge: null, afterCommit: [], notices, signUpConsent: null };
 }
 
 /**

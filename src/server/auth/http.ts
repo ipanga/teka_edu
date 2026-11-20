@@ -208,10 +208,11 @@ const handlers: Record<RouteKey, (ctx: Ctx, sub: string) => Promise<Response>> =
   "POST /sign-up/email": async (ctx) => {
     const v = await jsonBody(ctx, signUpBody);
     if (!v.ok) return v.response;
-    const { email, password } = v.data;
+    const { email, password, consent } = v.data;
     const pw = passwordProblem(ctx, checkPassword(password, { email }), "password");
     if (pw) return pw;
-    return inTx(ctx, async ({ auth, tx }) => {
+    return inTx(ctx, async ({ auth, tx, scope }) => {
+      scope.signUpConsent = consent; // recorded with the new account, in this transaction (auth.ts user.create.after)
       const { res, code } = await forward(ctx, auth, "/sign-up/email", {
         method: "POST",
         withCookies: false,

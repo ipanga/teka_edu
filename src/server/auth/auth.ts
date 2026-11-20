@@ -516,8 +516,18 @@ export function createAuth(deps: AuthDeps) {
     databaseHooks: {
       user: {
         create: {
-          after: async (user) => {
+          after: async (user, context) => {
             await recordAudit(db, { actorType: "adult", actorUserId: user.id, action: "auth.account.created", outcome: "success", targetType: "adult", targetId: user.id });
+            // Public sign-up: the consent validated by the wrapper is recorded with the account, in the same transaction
+            // (append-only). A library sign-up without it fails closed: the whole request rolls back, no account exists.
+            if (context?.path === "/sign-up/email") {
+              const consent = scope?.signUpConsent;
+              if (!consent) throw new Error("sign-up without a recorded consent");
+              await recordAudit(db, {
+                actorType: "adult", actorUserId: user.id, action: "account.consent_recorded", outcome: "success", targetType: "adult", targetId: user.id,
+                metadata: { notice_version: consent.version, adult: consent.adult, privacy_notice: consent.privacy, transfer_outside_drc: consent.transfer },
+              });
+            }
           },
         },
       },

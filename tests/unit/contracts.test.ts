@@ -1,17 +1,27 @@
 import { describe, expect, it } from "vitest";
 import { emailOnlyBody, resetPasswordBody, signInBody, signUpBody } from "@/shared/contracts/auth";
+import { LEGAL_NOTICE_VERSION } from "@/shared/legal";
 import { createHouseholdBody } from "@/shared/contracts/households";
 import { validate } from "@/server/http/request";
 
+const consent = { adult: true, privacy: true, transfer: true, version: LEGAL_NOTICE_VERSION } as const;
+
 describe("auth request contracts (strict)", () => {
+  it("require the exact sign-up consent (all true, current notice version, no extra field)", () => {
+    expect(signUpBody.safeParse({ email: "a@exemple.test", password: "x", consent }).success).toBe(true);
+    for (const c of [undefined, { ...consent, transfer: false }, { ...consent, privacy: false }, { ...consent, adult: false }, { ...consent, version: "2000-01-01" }, { ...consent, extra: true }]) {
+      expect(signUpBody.safeParse({ email: "a@exemple.test", password: "x", consent: c }).success).toBe(false);
+    }
+  });
+
   it("normalise the e-mail address", () => {
-    expect(signUpBody.parse({ email: "  Nadia.Parent@Exemple.TEST ", password: "x" }).email).toBe("nadia.parent@exemple.test");
+    expect(signUpBody.parse({ email: "  Nadia.Parent@Exemple.TEST ", password: "x", consent }).email).toBe("nadia.parent@exemple.test");
   });
 
   it.each([["role"], ["name"], ["emailVerified"], ["status"], ["registrationOrigin"], ["callbackURL"], ["image"], ["rememberMe"]])(
     "reject the extra sign-up field %s",
     (field) => {
-      const r = signUpBody.safeParse({ email: "a.parent@exemple.test", password: "x", [field]: "superadmin" });
+      const r = signUpBody.safeParse({ email: "a.parent@exemple.test", password: "x", consent, [field]: "superadmin" });
       expect(r.success).toBe(false);
     },
   );
@@ -23,7 +33,7 @@ describe("auth request contracts (strict)", () => {
   });
 
   it("report unknown fields as 422 unknown_field", async () => {
-    const r = validate(signUpBody, { email: "a@exemple.test", password: "x", role: "superadmin" });
+    const r = validate(signUpBody, { email: "a@exemple.test", password: "x", consent, role: "superadmin" });
     expect(r.ok).toBe(false);
     if (!r.ok) {
       expect(r.response.status).toBe(422);

@@ -3,7 +3,7 @@ export type LegalDoc = "confidentialite" | "conditions";
 /** Public contact of the operator (owner decision 2026-11-20). */
 export const LEGAL_CONTACT = "tekaedu@tootiye.com";
 /** Version shown on both notices; change it with every material change of their content. */
-export const LEGAL_VERSION = "20 novembre 2026";
+export const LEGAL_VERSION = "20 novembre 2026"; // displayed; machine id: LEGAL_NOTICE_VERSION in src/shared/legal.ts
 
 /**
  * Production privacy notice and terms (owner decision 2026-11-20: public, free, operated personally by its founder; no
@@ -22,7 +22,7 @@ export function LegalContent({ doc, headingLevel = 2 }: { doc: LegalDoc; heading
         <p>Version du {LEGAL_VERSION}.</p>
         <H>Le service</H>
         <ul className="list-dots">
-          <li>Teka Edu est un complément éducatif gratuit, en français, pour les enfants de petite et de grande section, guidé par un adulte à la maison. Il est exploité à titre personnel par son fondateur, sans activité commerciale ni publicité.</li>
+          <li>Teka Edu est un complément éducatif gratuit, en français, pour les enfants de petite et de grande section, guidé par un adulte à la maison. Il est exploité à titre personnel par son fondateur, une personne physique, et non par une société, sans activité commerciale ni publicité.</li>
           <li>Ce n’est ni une école ni un service officiel, et il ne garantit aucun résultat scolaire.</li>
           <li>Les leçons sont publiées mois par mois après validation éditoriale. Le service peut évoluer, être interrompu ou s’arrêter.</li>
         </ul>
@@ -42,7 +42,7 @@ export function LegalContent({ doc, headingLevel = 2 }: { doc: LegalDoc; heading
       <p>Version du {LEGAL_VERSION}.</p>
       <H>Qui traite vos données</H>
       <p>
-        Teka Edu est un service éducatif gratuit, sans publicité ni exploitation commerciale, exploité à titre personnel par son fondateur. Contact pour
+        Teka Edu est un service éducatif gratuit, sans publicité ni exploitation commerciale, exploité à titre personnel par son fondateur, une personne physique, et non par une société. Contact pour
         toute question ou demande : {contact}.
       </p>
       <H>Pourquoi</H>
@@ -71,7 +71,7 @@ export function LegalContent({ doc, headingLevel = 2 }: { doc: LegalDoc; heading
       <ul className="list-dots">
         <li>Les serveurs et la base de données sont hébergés par OVHcloud au Canada ; les sauvegardes chiffrées sont conservées par OVHcloud en France.</li>
         <li>Cloudflare protège et achemine le trafic du site ; Resend envoie les e-mails du service (vérification, réinitialisation, avis de sécurité) et reçoit pour cela votre adresse e-mail.</li>
-        <li>Vos données sont donc hébergées et transmises hors de la République démocratique du Congo, dans des pays qui peuvent ne pas offrir un niveau de protection équivalent. L’inscription vous demande d’y consentir expressément.</li>
+        <li>Vos données sont donc hébergées et transmises hors de la République démocratique du Congo, dans des pays qui peuvent ne pas offrir un niveau de protection équivalent. L’inscription vous demande d’y consentir expressément ; ce consentement, avec la version de cette politique, est enregistré avec votre compte.</li>
       </ul>
       <H>Conservation et sauvegardes</H>
       <ul className="list-dots">

@@ -3,6 +3,10 @@ import { expect } from "vitest";
 import { resolveActor, type Actor } from "@/server/actor/actor";
 import { withRequestContext, type ContextTx } from "@/server/db/context";
 import { cookieJar, GOOD_PASSWORD, ORIGIN, type Harness } from "./auth-harness";
+import { LEGAL_NOTICE_VERSION } from "@/shared/legal";
+
+/** The consent every public sign-up must carry (src/shared/contracts/auth.ts signUpConsent). */
+export const SIGN_UP_CONSENT = { adult: true, privacy: true, transfer: true, version: LEGAL_NOTICE_VERSION } as const;
 
 /** Path + query of an e-mailed link (always same-origin). */
 export function linkPath(url: string | undefined): string {
@@ -18,7 +22,7 @@ export async function resetRateLimits(h: Harness): Promise<void> {
 }
 
 export async function signUp(h: Harness, email: string, password = GOOD_PASSWORD): Promise<Response> {
-  return h.call("POST", "/api/v1/auth/sign-up/email", { body: { email, password } });
+  return h.call("POST", "/api/v1/auth/sign-up/email", { body: { email, password, consent: SIGN_UP_CONSENT } });
 }
 
 export async function verifyFromMail(h: Harness, email: string): Promise<Response> {

@@ -12,7 +12,7 @@ import { SESSION_COOKIE } from "@/server/config/cookies";
 import { authSession, authUser, authVerification } from "@/server/db/schema";
 import { cookieJar, createHarness, GOOD_PASSWORD, ORIGIN, uniqueEmail, type Harness } from "./helpers/auth-harness";
 import { registerResponseSecrets } from "./helpers/secrets";
-import { actorFor, linkPath, resetRateLimits, resolutionFor, signIn, signUp, verifiedAdult, verifyFromMail } from "./helpers/flows";
+import { SIGN_UP_CONSENT, actorFor, linkPath, resetRateLimits, resolutionFor, signIn, signUp, verifiedAdult, verifyFromMail } from "./helpers/flows";
 import { rawSession } from "./helpers/rls";
 import { createTestDb, requireEnv, type TestDb } from "./helpers/test-db";
 
@@ -66,10 +66,47 @@ describe("registration", () => {
     [{ image: "https://evil.example/x.png" }],
   ])("rejects the privileged or unknown field %o (422, nothing created)", async (extra) => {
     const email = uniqueEmail("extra");
-    const r = await h.call("POST", "/api/v1/auth/sign-up/email", { body: { email, password: GOOD_PASSWORD, ...extra } });
+    const r = await h.call("POST", "/api/v1/auth/sign-up/email", { body: { email, password: GOOD_PASSWORD, consent: SIGN_UP_CONSENT, ...extra } });
     expect(r.status).toBe(422);
     expect((await json(r)).code).toBe("unknown_field");
     expect(await h.db.select().from(authUser).where(eq(authUser.email, email))).toHaveLength(0);
+  });
+
+  // Public-launch consent (Code du numérique art. 196): validated server-side and recorded with the account, in the same
+  // transaction, in the append-only audit log; refused without it; never recorded for an existing address.
+  it.each([
+    ["missing", undefined],
+    ["privacy not given", { ...SIGN_UP_CONSENT, privacy: false }],
+    ["transfer not given", { ...SIGN_UP_CONSENT, transfer: false }],
+    ["adult not confirmed", { ...SIGN_UP_CONSENT, adult: false }],
+    ["stale notice version", { ...SIGN_UP_CONSENT, version: "2026-01-01" }],
+    ["extra consent field", { ...SIGN_UP_CONSENT, marketing: true }],
+  ])("refuses a sign-up whose consent is %s (422, no account, no consent row)", async (_label, consent) => {
+    const email = uniqueEmail("consent.bad");
+    const body = consent === undefined ? { email, password: GOOD_PASSWORD } : { email, password: GOOD_PASSWORD, consent };
+    const r = await h.call("POST", "/api/v1/auth/sign-up/email", { body });
+    expect(r.status).toBe(422);
+    expect(await h.db.select().from(authUser).where(eq(authUser.email, email))).toHaveLength(0);
+  });
+
+  it("records exactly one consent row with the new account (notice version, no personal data); none for an existing address", async () => {
+    const email = uniqueEmail("consent.ok");
+    expect((await signUp(h, email)).status).toBe(200);
+    const [u] = await h.db.select().from(authUser).where(eq(authUser.email, email));
+    const fx = t.fixtureHandle(); // ground truth: the app role cannot read the audit log at all
+    const rows = async () =>
+      (await fx.db.execute<{ actor_type: string; outcome: string; target_id: string; metadata: unknown }>(
+        sql`select actor_type, outcome, target_id, metadata from audit_event where action = 'account.consent_recorded' and actor_user_id = ${u!.id}`,
+      )).rows;
+    const first = await rows();
+    expect(first).toEqual([{ actor_type: "adult", outcome: "success", target_id: u!.id,
+      metadata: { notice_version: SIGN_UP_CONSENT.version, adult: true, privacy_notice: true, transfer_outside_drc: true } }]);
+    expect(JSON.stringify(first)).not.toContain(email);
+    // Same enumeration-safe answer for an existing address, and no second consent row (no account was created).
+    expect((await signUp(h, email)).status).toBe(200);
+    expect(await rows()).toHaveLength(1);
+    // Append-only (0001 trigger): even a privileged role cannot alter or remove the consent record.
+    await expect(fx.db.execute(sql`update audit_event set metadata = '{}'::jsonb where action = 'account.consent_recorded' and actor_user_id = ${u!.id}`)).rejects.toThrow();
   });
 
   it.each([
@@ -78,13 +115,13 @@ describe("registration", () => {
     ["whitespace only", " ".repeat(20), "password_blank"],
     ["common", "motdepasse123456789", "password_blocklisted"],
   ])("enforces the password policy server-side: %s", async (_label, password, code) => {
-    const r = await h.call("POST", "/api/v1/auth/sign-up/email", { body: { email: uniqueEmail("pw"), password } });
+    const r = await h.call("POST", "/api/v1/auth/sign-up/email", { body: { email: uniqueEmail("pw"), password, consent: SIGN_UP_CONSENT } });
     expect(r.status).toBe(422);
     expect((await json(r)).code).toBe(code);
   });
 
   it("refuses a password containing the e-mail local part", async () => {
-    const r = await h.call("POST", "/api/v1/auth/sign-up/email", { body: { email: "camille.essai@exemple.test", password: "camille.essai aime la lecture" } });
+    const r = await h.call("POST", "/api/v1/auth/sign-up/email", { body: { email: "camille.essai@exemple.test", password: "camille.essai aime la lecture", consent: SIGN_UP_CONSENT } });
     expect((await json(r)).code).toBe("password_blocklisted");
   });
 
@@ -95,7 +132,7 @@ describe("registration", () => {
     ["the service name with digits", "TekaEdu 2026 2026 !!"],
   ])("refuses a trivial password server-side: %s (422, no account)", async (_label, password) => {
     const email = uniqueEmail("triv");
-    const r = await h.call("POST", "/api/v1/auth/sign-up/email", { body: { email, password } });
+    const r = await h.call("POST", "/api/v1/auth/sign-up/email", { body: { email, password, consent: SIGN_UP_CONSENT } });
     expect(r.status).toBe(422);
     expect((await json(r)).code).toBe("password_blocklisted");
     expect(await h.db.select().from(authUser).where(eq(authUser.email, email))).toHaveLength(0);

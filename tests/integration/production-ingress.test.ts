@@ -15,7 +15,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vites
 import { handleAuthRequest, rateBucketLockLabel } from "@/server/auth/http";
 import { productionIngress, PRODUCTION_EDGE } from "@/server/config/production";
 import { createHarness, GOOD_PASSWORD, ORIGIN, uniqueEmail, type Harness } from "./helpers/auth-harness";
-import { resetRateLimits } from "./helpers/flows";
+import { SIGN_UP_CONSENT, resetRateLimits } from "./helpers/flows";
 import { createTestDb, type TestDb } from "./helpers/test-db";
 
 const PROOF = "edge_" + "p".repeat(43);
@@ -85,7 +85,7 @@ describe("production ingress gate on the authentication surface (real PostgreSQL
     });
     try {
       for (const [path, body] of [
-        ["/api/v1/auth/sign-up/email", { email, password: GOOD_PASSWORD }],
+        ["/api/v1/auth/sign-up/email", { email, password: GOOD_PASSWORD, consent: SIGN_UP_CONSENT }],
         ["/api/v1/auth/sign-in/email", { email, password: GOOD_PASSWORD }],
         ["/api/v1/auth/request-password-reset", { email }],
         ["/api/v1/auth/send-verification-email", { email }],
@@ -116,7 +116,7 @@ describe("production ingress gate on the authentication surface (real PostgreSQL
   it("a trusted request registers exactly as before and is rate-limited on its own client bucket", async () => {
     const email = uniqueEmail("trusted");
     const before = await counts();
-    const res = await handleAuthRequest(request("/api/v1/auth/sign-up/email", TRUSTED, { email, password: GOOD_PASSWORD }), { base: h.base, ingress });
+    const res = await handleAuthRequest(request("/api/v1/auth/sign-up/email", TRUSTED, { email, password: GOOD_PASSWORD, consent: SIGN_UP_CONSENT }), { base: h.base, ingress });
     expect(res.status).toBe(200);
     expect(await res.json()).toEqual({ status: "accepted" });
     const after = await counts();
@@ -143,7 +143,7 @@ describe("production ingress gate on the authentication surface (real PostgreSQL
 
   it("without an ingress decision (local / test / ci) the fixed local bucket is used exactly as before", async () => {
     expect(rateBucketLockLabel("/sign-up/email")).toBe("teka.auth-rate:127.0.0.1|/sign-up/email");
-    const res = await handleAuthRequest(request("/api/v1/auth/sign-up/email", {}, { email: uniqueEmail("local"), password: GOOD_PASSWORD }), { base: h.base });
+    const res = await handleAuthRequest(request("/api/v1/auth/sign-up/email", {}, { email: uniqueEmail("local"), password: GOOD_PASSWORD, consent: SIGN_UP_CONSENT }), { base: h.base });
     expect(res.status).toBe(200);
   });
 });

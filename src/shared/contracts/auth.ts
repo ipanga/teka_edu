@@ -5,6 +5,7 @@
  * flag, a registration origin, a name, a callback URL or a redirect target.
  */
 import { z } from "zod";
+import { LEGAL_NOTICE_VERSION } from "@/shared/legal";
 
 export const emailField = z
   .string()
@@ -16,7 +17,19 @@ export const emailField = z
 /** Passwords are length-checked by the Teka policy (code points), not here. */
 export const passwordField = z.string().min(1).max(1024);
 
-export const signUpBody = z.strictObject({ email: emailField, password: passwordField });
+/**
+ * Sign-up consent (Code du numérique art. 196: the controller must be able to demonstrate consent). Every field must be
+ * true and the version must be the published notice's; the server records it in the append-only audit log, in the
+ * same transaction as the account (src/server/auth/auth.ts, user.create.after). Anything else is refused (422).
+ */
+export const signUpConsent = z.strictObject({
+  adult: z.literal(true),
+  privacy: z.literal(true),
+  transfer: z.literal(true),
+  version: z.literal(LEGAL_NOTICE_VERSION),
+});
+export type SignUpConsent = z.infer<typeof signUpConsent>;
+export const signUpBody = z.strictObject({ email: emailField, password: passwordField, consent: signUpConsent });
 export const signInBody = z.strictObject({ email: emailField, password: passwordField });
 export const emailOnlyBody = z.strictObject({ email: emailField });
 export const resetPasswordBody = z.strictObject({

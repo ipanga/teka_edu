@@ -14,6 +14,7 @@ import { Icon } from "@/components/ui/Icon";
 import { checkPassword } from "@/shared/password-policy";
 import { maskEmail, messageFor, NETWORK_ERROR, PASSWORD_MESSAGES } from "@/shared/i18n/fr";
 import type { ReturnSuite } from "@/shared/links";
+import { LEGAL_NOTICE_VERSION } from "@/shared/legal";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -44,7 +45,11 @@ export function RegisterForm({ suite = null }: { suite?: ReturnSuite | null }) {
     if (errs.length) return;
 
     setBusy(true);
-    const r = await postJson<{ status: "accepted" }>("/api/v1/auth/sign-up/email", { email: cleanEmail, password });
+    const r = await postJson<{ status: "accepted" }>("/api/v1/auth/sign-up/email", {
+      email: cleanEmail,
+      password,
+      consent: { adult, privacy, transfer: privacy, version: LEGAL_NOTICE_VERSION },
+    });
     setBusy(false);
     if (r.ok) {
       setPassword("");
