@@ -145,6 +145,7 @@ class TestCliAndModes(unittest.TestCase):
         self.assertIn("OnCalendar=*:07/15\n", timer)  # :07/:22/:37/:52, never 02:00
         unit = open(os.path.join(d, "teka-db-snapshot.service")).read()
         self.assertNotIn("flock", unit)
+        self.assertNotRegex(unit, r"(?m)^User=")  # User=root + NoNewPrivileges + RestrictSUIDSGID breaks runuser
         self.assertIn("ProtectHome=read-only", unit)  # reads the shared /root/.aws profile, writes nothing there
         hb = open(os.path.join(d, "teka-db-snapshot.service.d", "heartbeat.conf")).read()
         self.assertIn("ExecStopPost=-/usr/local/sbin/ovh-heartbeat teka-db-snapshot", hb)

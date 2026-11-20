@@ -10,7 +10,8 @@ Wants=network-online.target
 
 [Service]
 Type=oneshot
-User=root
+# No explicit User=: a system service already runs as root, and `User=root` together with NoNewPrivileges +
+# RestrictSUIDSGID makes `runuser -u postgres` fail ("cannot set user id"), found at the first production run.
 ExecStart=/usr/local/sbin/teka-db-snapshot-job
 Nice=10
 IOSchedulingClass=idle
