@@ -294,50 +294,59 @@ the PostgreSQL 17 documentation and `syncrep.c` `SyncRepWaitForLSN`:
   `dr_r1` without the replica certificate is refused by P's HBA.
 - **No fallback.** With the standby lost, commits wait in `SyncRep` indefinitely. No fallback may be configured.
 
-**Operating contract (the actual trust basis).**
-- Every acknowledged write goes through a **replica-confirmed acknowledgment barrier**:
-  1. read the top-level xid inside the transaction;
-  2. after a `COMMIT` **without any WARNING**, read `L = pg_current_wal_insert_lsn()` (≥ the commit record's end);
-  3. ask **R** over TLS `verify-full`, with a probe-role certificate and database `postgres` only (no privilege in
-     `teka_production`, so the catalog digests are unchanged), and require all of:
-     - in recovery;
-     - the enrolled system identifier and timeline;
-     - `pg_last_wal_replay_lsn() >= L`;
-     - `pg_xact_status(xid) = 'committed'`;
-  4. then append the ACK to an off-DB-host, append-only, hash-chained **high-water witness**, genesis = the
-     enrolment SHA-256, with fsync;
-  5. only then send the success response.
-- Every WARNING, error, lost connection, timeout, unreachable standby or mismatch is **UNCERTAIN**: no success
-  response, never "rolled back". This does not depend on `synchronous_commit`.
-- WAL is applied in prefix order, so an ACK implies that every earlier commit is on R.
+**Operating contract (the actual trust basis): an independent durable witness.** The witness runs off both DB hosts
+(lab: the "web host") and keeps a **transactional journal** (lab: one SQLite file, rollback journal,
+`synchronous=FULL`; each event and the head row change in ONE transaction; genesis = the enrolment SHA-256; every
+event bound to the enrolled sysid and timeline, hash-chained). For every controlled write attempt:
+  1. `intent` is journalled **before** the write is dispatched to P;
+  2. inside the transaction, after its statements, the writer reads the top-level xid and hands it to the witness,
+     which journals `bound` **before** the writer sends `COMMIT` (lab: stdin handshake, `GO` only after the commit);
+  3. after a `COMMIT` **without any WARNING** the writer reports `L = pg_current_wal_insert_lsn()` (≥ the commit end);
+  4. the **witness itself** asks **R** over TLS `verify-full` (pinned CA, probe-role client certificate, database
+     `postgres` only: no privilege in `teka_production`, catalog digests unchanged) and requires: TLS, in recovery,
+     enrolled sysid and timeline, `pg_last_wal_replay_lsn() >= L`, `pg_xact_status(xid) = 'committed'`;
+  5. only then is the terminal `applied` (`ack`, with R's observed replay LSN) journalled and success allowed.
+- Every WARNING, error, lost connection, timeout, unreachable standby or mismatch journals `uncertain`, which is
+  **not terminal**: no success response, never "rolled back". This does not depend on `synchronous_commit`.
+- An open attempt can only be closed by the same witness-side standby proof later (`applied`, reason `resolved`).
+  There is **no rollback disposition**: a rollback is never inferred from a crash, timeout or refusal.
+- After each journal commit the witness signs (own key, namespace `teka-dr-witness-tip@v1`, principal
+  `teka-dr-witness`, owner-pinned) an **expected tip** — role, key epoch, enrolment, count, last seq / prev / h and
+  the digest of every event line — and publishes it atomically (tmp + sig fsynced → rename → fsync directory) into a
+  **separately protected tip store**. A crash between the two leaves journal ≠ tip, which is HOLD.
 
 **Guarantee and its limits.**
 - Every **acknowledged** write is applied on R.
-- An **unacknowledged** write (the user saw "uncertain") may be present or absent after recovery. The lab shows both.
+- An **unresolved** attempt blocks promotion (HOLD), even when its WAL did reach R later; it must be resolved by
+  witness-side proof first. The lab resolves all four of its UNCERTAIN attempts that way before the loss.
 - Progress stops while R is unreachable. That is a bounded-progress, not a wall-clock, guarantee.
 - No hard RPO in seconds is claimed.
 
 **Recovery after total loss of P (lab sequence).**
 1. P, its data and its host directory (including the source custodian key) are removed. Nothing contacts P again.
 2. R is stopped and restarted from its own data volume with **no network** (`--network none`).
-3. **Gate (HOLD on any failure).** Conditions:
-   - the candidate is isolated;
-   - enrolled sysid and timeline, still in recovery;
-   - only `postgres` and `teka_production`;
-   - witness chain intact from the enrolment genesis;
-   - every witness entry has the same sysid and timeline;
-   - replay LSN ≥ the witness high-water;
-   - every acknowledged xid is `committed` on R;
+3. **Gate, production-mode decision FIRST (HOLD on any failure; the lab aborts on HOLD before any promotion,
+   generation, adoption or opening).** Conditions:
+   - the candidate is isolated; enrolled sysid and timeline, still in recovery; only `postgres` and `teka_production`;
+     candidate facts strictly typed;
+   - the journal reads cleanly (read-only; no hot `-journal` / `-wal`; integrity check; contiguous seq; canonical,
+     strictly typed events; prev chain and recomputed h from the enrolment genesis; head row = last event);
+   - the expected tip verifies (pinned witness key, namespace, principal), is canonical and strictly shaped, has a
+     supported role and exactly the pinned epoch, and equals the journal (count, seq, prev, h, line digest);
+   - per attempt: one intent first, at most one bound, terminal only after bound with the same xid, nothing after
+     terminal; **no unresolved attempt**;
+   - replay LSN ≥ the witness high-water; every applied xid is `committed` on R;
    - an owner-signed old-primary exclusion statement for this sysid and enrolment exists;
    - the externally persisted, write-once generation is unused.
 
-   HOLD cases tested:
-   - stale standby;
-   - other cluster;
-   - missing, altered or gap witness;
-   - missing or foreign exclusion;
-   - replayed generation.
-4. The generation is consumed (O_EXCL, fsync) **before** `pg_promote`, then R is promoted under isolation (timeline 2).
+   HOLD cases tested, each also proving the generation marker was NOT created: on the **same live candidate**, a
+   pending-intent journal (whose xids ARE committed on R), an unbound intent, a removed complete tail line with a
+   rewritten head, a crash before tip publication, a stale validly signed tip, a tip from a non-pinned key, an
+   unsupported epoch or role, a missing tip or journal, a missing or foreign exclusion; plus a stale standby and
+   another cluster; and a replayed generation after promotion.
+4. The generation is consumed **before** `pg_promote`: exclusive lock in the generation directory → pre-state
+   (absent) → the full decision re-run → `O_EXCL` create → fsync(file) → fsync(directory). Then R is promoted under
+   isolation (timeline 2).
 5. The **unchanged** FENCED lane (§3–§7) runs with the promoted R as the source:
    - the **pre-enrolled replica custodian key** (generated on R, pinned in `SOURCE_SIGNERS`, never P's key) signs
      `T_dump`, `T_final` and `T_open`;
@@ -348,11 +357,14 @@ the PostgreSQL 17 documentation and `syncrep.c` `SyncRepWaitForLSN`:
    **Limitation:** the promoted R itself shares P's system identifier. Only the new target is opened.
 
 **Not covered (open, owner decisions required).**
-- **App integration is not done.**
-  - No production route passes through the barrier. The lab writer calls the real `removeMember` / `setArchived`
-    services under `withRequestContext`.
-  - Password and MFA changes use the app's exact SQL statements as `teka_app` (real triggers), not the Better Auth
-    HTTP routes.
+- **App integration is not done.** The proof covers controlled writers only.
+  - No production route passes through the witness. The lab writer calls the real `removeMember` / `setArchived`
+    services under `withRequestContext`, and one bounded lab-operator deletion of a fictional unreferenced adult
+    (superuser session, every guard live; no new application deletion power).
+  - Password changes store Better Auth's own `hashPassword` verifier via the app's SQL as `teka_app`; after recovery
+    the library's `verifyPassword` is run directly against the recovered verifiers. The HTTP sign-in / change-password
+    routes are **not** exercised; lab sessions on the target are created only after a successful verifier check.
+  - MFA changes use the app's exact SQL statements as `teka_app` (real triggers).
   - Wrapping every write path (including Better Auth internals, the mail worker and editorial definers) is a
     separate, reviewed code change.
 - **Owner prerequisites.** None of these exist:
@@ -360,11 +372,15 @@ the PostgreSQL 17 documentation and `syncrep.c` `SyncRepWaitForLSN`:
   - a private CA, server and client certificates and keys;
   - the replica custodian key on R, pinned in advance;
   - the owner-signed enrolment;
-  - a durable witness location off both DB hosts;
+  - a durable witness location off both DB hosts, its signing key, and a separately protected tip store;
+  - authoritative external fencing of the old primary with a scoped owner confirmation (the lab only proves its own
+    disposable primary destroyed; that is not production evidence);
   - the topology change itself.
 - **Residuals:**
   - root on R can forge;
-  - a witness tail truncated **together with** an R rollback is undetected (a double fault);
+  - an attacker able to roll back the journal **and** the separately protected tip together (to an older, mutually
+    consistent pair) is outside the model; the tip store must be inaccessible to the journal's writers by design;
+  - an attempt that crashed before any xid was bound can never be resolved and keeps the gate at HOLD (by design);
   - a superuser on P can still write outside the barrier;
   - clocks are compared with 5 min skew;
   - the plaintext dump exists transiently, as in §11.
@@ -377,8 +393,8 @@ the PostgreSQL 17 documentation and `syncrep.c` `SyncRepWaitForLSN`:
 |---|---|---|
 | Recovery unit (offline; real `ssh-keygen`) | `python3 -I -W error::ResourceWarning tests/test_db_recovery_unit.py` (also in `tests/run_all.py`) | 48/48 OK (all offline suites 85/85, 0 leftovers), 2026-11-19 |
 | Two-cluster recovery lab (Docker, offline, REAL age / zstd / Ed25519 owner + source-custodian keys, REAL migrator / curriculum / productionSeal / editorial definers) | `python3 -I tests/integration_recovery_docker.py --work <scratch> --node-modules <repo node_modules>` | 131/131 checks PASS, 2026-11-19 (local only; not yet in CI; the unit suite runs in CI via `run_all.py`, job `release-ops-tests`) |
-| Total-loss gate unit (offline; real `ssh-keygen`) | `python3 -I -W error::ResourceWarning tests/test_total_loss_gate.py` (also in `tests/run_all.py`) | 6/6 OK (all offline suites 91/91, 0 leftovers), 2026-11-20 |
-| Total-loss lab (§9.2; Docker internal network, then `--network none`; REAL TLS 1.3 lab CA, age / zstd, Ed25519 lab keys; the unchanged broker; controlled writer `tests/recovery/total_loss_writer.ts` with the real `removeMember` / `setArchived` services) | `python3 -I tests/integration_total_loss_docker.py --work <scratch> --node-modules <repo node_modules>` | 94/94 checks PASS, 2026-11-20, 275 s total (local only; not in CI) |
+| Total-loss witness + gate unit (offline; real `ssh-keygen`, SQLite journal `tests/total_loss_witness.py`) | `python3 -I -W error::ResourceWarning tests/test_total_loss_gate.py` (also in `tests/run_all.py`) | 21/21 OK (all offline suites 106/106, 0 leftovers), 2026-11-20 |
+| Total-loss lab (§9.2; Docker internal network, then `--network none`; REAL TLS 1.3 lab CA, age / zstd, Ed25519 lab keys, Better Auth `hashPassword` / `verifyPassword`; the unchanged broker; independent witness; controlled writer `tests/recovery/total_loss_writer.ts` with the real `removeMember` / `setArchived` services) | `python3 -I tests/integration_total_loss_docker.py --work <scratch> --node-modules <repo node_modules>` | 110/110 checks PASS, 2026-11-20, 300 s total (local only; not in CI) |
 
 Added by the 2026-11-19 correction: test-mode runner boundary (non-disposable, absent container, no fallback);
 source-signed fences, owner-signed or edited fence refused, nightly-like dump never eligible; HBA `+group` / `all` /

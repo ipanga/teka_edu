@@ -7,10 +7,20 @@ isolated, gated, promoted, and the UNCHANGED reviewed FENCED broker adopts it in
 Local Docker only, synthetic data only, no real key / owner statement / infrastructure. Containers, the volumes and the
 internal network are labelled `teka.disposable=dbrec-tl` and removed at the end. Prints check names, codes, counts and
 timings only; never a row. Crypto is REAL (openssl Ed25519 lab CA + TLS 1.3 certificates, age + zstd, ssh-keygen
-Ed25519 lab keys). See RECOVERY_RUNBOOK.md §9 for what this does and does not prove.
+Ed25519 lab keys, Better Auth's own hashPassword / verifyPassword). See RECOVERY_RUNBOOK.md §9 for what this does and
+does not prove.
+
+Gate order (fail early): every controlled write is journalled by the INDEPENDENT witness (intent before dispatch,
+bound xid before COMMIT, applied only after the witness itself verified the standby). UNCERTAIN attempts are RESOLVED
+before the primary is destroyed, by the witness's own standby proof (never an assumed rollback). After the loss the
+production-mode decision runs FIRST on the isolated standby and aborts the lab on HOLD (no promotion, no generation,
+no adoption). Negatives then run on witness SNAPSHOTS (pending intents, unbound intent, removed tail line, crash
+before tip publication, stale / foreign-key / unsupported tips) against the same live candidate facts, and each
+proves the generation marker was NOT created.
 """
 import json
 import os
+import re
 import secrets
 import shutil
 import subprocess
@@ -36,10 +46,16 @@ sys.path.insert(0, BK)
 sys.path.insert(0, HERE)
 import teka_db_recovery as broker  # noqa: E402
 import total_loss_gate as gate  # noqa: E402
+import total_loss_witness as twit  # noqa: E402
 
 TAG = secrets.token_hex(3)
 NET = "teka-dbrec-tl-net-" + TAG
+P1 = "a0000000-0000-4000-8000-000000000001"
+P2 = "a0000000-0000-4000-8000-000000000002"
 CARER = "a0000000-0000-4000-8000-000000000003"
+DELETABLE = "a0000000-0000-4000-8000-000000000006"
+WITNESS_EPOCH = 1
+SECRETS = []  # per-run fictional passwords + their verifiers: must never appear in any output, receipt or record
 
 
 def sh(args, data=None, env=None, timeout=1800):
@@ -153,7 +169,8 @@ def main(argv):
     os.makedirs(root, mode=0o700)
     open(os.path.join(root, ".teka-dbrec-disposable"), "w").close()
     # Host stand-ins, each a separate private directory: P host, R host, web host (witness), owner Mac, target host.
-    d = {k: os.path.join(root, k) for k in ("p_host", "r_host", "web_host", "owner", "files", "generations", "pki", "seed")}
+    # web_host = the independent witness (journal + its signing key); tips = the separately protected expected-tip store.
+    d = {k: os.path.join(root, k) for k in ("p_host", "r_host", "web_host", "tips", "owner", "files", "generations", "pki", "seed", "attacker", "snap")}
     for p in d.values():
         os.makedirs(p, mode=0o700)
     before = docker_state()
@@ -161,6 +178,7 @@ def main(argv):
     P, R, T = Node("p"), Node("r", volume=vol_r), Node("t")
     R2 = Node("r2", volume=vol_r2)
     Riso = Node("riso", volume=vol_r)
+    WEB = Node("web")  # the witness's network probe (TLS client of the standby only)
     t_all = time.monotonic()
     try:
         assert sh(["docker", "network", "create", "--internal", "--label", LABEL, NET]).returncode == 0
@@ -181,6 +199,10 @@ def main(argv):
         open(signers, "w").write('teka-db-recovery-owner namespaces="teka-db-recovery-point@v1,teka-db-recovery-target@v1" ssh-ed25519 %s\n' % owner_pub)
         dr_signers = os.path.join(d["owner"], "dr_allowed_signers")  # lab enrolment / exclusion records only
         open(dr_signers, "w").write('teka-db-recovery-owner namespaces="%s,%s" ssh-ed25519 %s\n' % (gate.NS_ENROLMENT, gate.NS_EXCLUSION, owner_pub))
+        witness_key = keygen(d["web_host"], "witness-signer")  # the witness's tip key (lab); its PUBLIC key is pinned by the owner
+        attacker_key = keygen(d["attacker"], "attacker")
+        witness_signers = os.path.join(d["owner"], "witness_signers")
+        open(witness_signers, "w").write('%s namespaces="%s" ssh-ed25519 %s\n' % (gate.PRINCIPAL_WITNESS, gate.NS_TIP, open(witness_key + ".pub").read().split()[1]))
         r_pub = open(r_custodian + ".pub").read().split()[1]
         ssigners = os.path.join(d["owner"], "source_signers")
         open(ssigners, "w").write('teka-db-source-custodian namespaces="teka-db-source-fence@v1" ssh-ed25519 %s\n' % r_pub)
@@ -226,31 +248,56 @@ def main(argv):
         check("seed + controlled writer bundled with the repository esbuild", ok1 and ok2, e1 + e2)
         node_image = sh(["docker", "image", "inspect", "--format", "{{.Id}}", NODE_IMAGE]).stdout.decode().strip()
 
-        def node(script, args, extra_env=(), mounts=(), detach=False):
-            a = ["docker", "run", "--rm", "--pull", "never", "--network", "container:" + P.name, "-v", REPO + ":/w:ro", "-v", nm + ":/node_modules:ro",
-                 "-v", d["seed"] + ":/seed:ro", "-w", "/w", "-e", "TEKA_DBREC_SEED_DISPOSABLE=1", "--read-only", "--tmpfs", "/tmp", "--label", LABEL]
+        def node(script, args, extra_env=(), detach=False, network=None, stdin_obj=None):
+            a = ["docker", "run", "--rm", "-i", "--pull", "never", "--network", network or ("container:" + P.name), "-v", REPO + ":/w:ro",
+                 "-v", nm + ":/node_modules:ro", "-v", d["seed"] + ":/seed:ro", "-w", "/w", "-e", "TEKA_DBREC_SEED_DISPOSABLE=1", "--read-only",
+                 "--tmpfs", "/tmp", "--label", LABEL]
             for k, v in list(lab_env.items()) + list(extra_env):
                 a += ["-e", "%s=%s" % (k, v)]
-            for m in mounts:
-                a += ["-v", m]
             a += [node_image, "node", "/seed/" + script] + list(args)
             if detach:
-                return subprocess.Popen(a, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-            r = sh(a, timeout=600)
+                return subprocess.Popen(a, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+            r = sh(a, data=(json.dumps(stdin_obj) + "\n").encode() if stdin_obj is not None else b"", timeout=600)
             lines = [l for l in r.stdout.decode().splitlines() if l.startswith("{")]
             return r.returncode, json.loads(lines[-1]) if lines else {"err": r.stderr.decode()[-300:]}
+
+        def helper(op, obj):
+            """Better Auth's hashPassword / verifyPassword in a node container with NO network; secrets on stdin."""
+            rc, out = node("writer.cjs", [op], network="none", stdin_obj=obj)
+            return out if rc == 0 else {"err": "helper_failed"}
 
         rc, out = node("seed.cjs", ["base"])
         check("P: REAL migrator (24), accepted curriculum, productionSeal -> canonical_production",
               rc == 0 and out.get("migrated", {}).get("total") == 24 and out.get("class") == "canonical_production", out)
-        r = sh(P.psql_argv() + ["-X", "-q", "-v", "ON_ERROR_STOP=1"], data=open(FIXTURE, "rb").read())
-        check("P: synthetic households / staff / sessions with every guard live", r.returncode == 0, r.stderr.decode()[-200:])
+        # Fictional per-run passwords (never printed). The OLD ones are real Better Auth verifiers in the base backup.
+        pw = {k: "lab-" + secrets.token_urlsafe(24) for k in ("p1_old", "p2_old", "carer_old", "p2_new", "carer_new", "p1_cancel", "p1_local", "p1_term")}
+        hs = helper("hash", {"passwords": [pw["p1_old"], pw["p2_old"], pw["carer_old"]]}).get("hashes") or []
+        SECRETS.extend(list(pw.values()) + hs)
+        fixture = open(FIXTURE, "rb").read()
+        subst_ok = len(hs) == 3
+        for i, h in enumerate(hs, start=1):  # the fixture file is unchanged on disk; only this run's stream carries real verifiers
+            lit = b"'scrypt:RCANARY-not-a-real-hash-%d'" % i
+            subst_ok = subst_ok and fixture.count(lit) == 1 and re.match(r"^[0-9a-f]{32}:[0-9a-f]{128}\Z", h) is not None
+            fixture = fixture.replace(lit, ("'%s'" % h).encode())
+        r = sh(P.psql_argv() + ["-X", "-q", "-v", "ON_ERROR_STOP=1"], data=fixture)
+        check("P: synthetic households / staff / sessions with every guard live; parents one/two + caregiver hold REAL Better Auth "
+              "hashPassword verifiers of fictional per-run passwords", subst_ok and r.returncode == 0, r.stderr.decode()[-200:])
+        check("P: one fictional UNREFERENCED adult (no membership / household / grant / staff role) for the deletion proof",
+              P.q("teka_production", "BEGIN; INSERT INTO auth_user (id, name, email, email_verified, display_name) VALUES ('%s', 'RCANARY deletable', "
+                  "'rcanary.deletable@recovery-lab.invalid', true, 'RCANARY D6'); INSERT INTO auth_account (account_id, provider_id, user_id, password) "
+                  "VALUES ('%s', 'credential', '%s', 'scrypt:RCANARY-not-a-real-hash-6'); COMMIT;" % (DELETABLE, DELETABLE, DELETABLE)) == ""
+              and P.q("teka_production", "SELECT (SELECT count(*) FROM auth_user WHERE id = '%s') || '|' || (SELECT count(*) FROM auth_account WHERE user_id = '%s')"
+                      % (DELETABLE, DELETABLE)) == "1|1")
+        v_old = helper("verify", {"hash": P.q("teka_production", "SELECT password FROM auth_account WHERE user_id = '%s'" % P2),
+                                  "candidates": [pw["p2_old"], pw["p2_new"]]}).get("ok")
+        check("P (pre-backup): Better Auth verifyPassword accepts parent two's OLD password, refuses the future one", v_old == [True, False], v_old)
         rc, out = node("seed.cjs", ["editorial"])
         check("P: September owner_acceptance (44 synthetic lessons) via the reviewed definers + learning progress",
               rc == 0 and out.get("decision") == "owner_acceptance" and out.get("counts", {}).get("published_lesson") == 44, out)
         base_state = {k: P.q("teka_production", s) for k, s in (
             ("p1_pw", "SELECT md5(password) FROM auth_account WHERE user_id = 'a0000000-0000-4000-8000-000000000001'"),
             ("p2_pw", "SELECT md5(password) FROM auth_account WHERE user_id = 'a0000000-0000-4000-8000-000000000002'"),
+            ("carer_pw", "SELECT md5(password) FROM auth_account WHERE user_id = '%s'" % CARER),
             ("p2_cv", "SELECT credential_version FROM auth_security_state WHERE user_id = 'a0000000-0000-4000-8000-000000000002'"),
             ("p2_ep", "SELECT security_epoch FROM auth_security_state WHERE user_id = 'a0000000-0000-4000-8000-000000000002'"),
             ("staff_epoch", "SELECT security_epoch FROM auth_security_state WHERE user_id = 'a0000000-0000-4000-8000-000000000004'"),
@@ -371,37 +418,98 @@ def main(argv):
         spoof.remove()
         TIMINGS["standby_enrol_seconds"] = round(time.monotonic() - t0, 1)
 
-        # ------------------------------------------------------------------ controlled writer + barrier (post-backup)
-        witness = os.path.join(d["web_host"], "witness.jsonl")
-        tls_dir = os.path.join(d["web_host"], "tls")
-        os.makedirs(tls_dir, mode=0o755)
+        # ------------------------------------------------------------------ independent witness + controlled writer (post-backup)
+        W = twit.Witness.create(os.path.join(d["web_host"], "witness.db"), d["tips"], witness_key, enrol_sha, p_sysid, 1, WITNESS_EPOCH)
+        WEB.run(NET, entry="sleep", args=["infinity"])
+        assert sh(["docker", "exec", "-u", "root", WEB.name, "mkdir", "-p", "/tls"]).returncode == 0
         for f in ("ca.crt", "probe.crt", "probe.key"):
-            shutil.copy(pki(f), os.path.join(tls_dir, f))
-            os.chmod(os.path.join(tls_dir, f), 0o644)  # lab: the node user in the container must read them
-        os.chmod(d["web_host"], 0o777)  # lab: the container's node user appends the witness
+            WEB.put(pki(f), "/tls/" + f)
+        probe_conn = ("host=dr-r port=5432 dbname=postgres user=dr_probe sslmode=verify-full sslrootcert=/tls/ca.crt sslcert=/tls/probe.crt "
+                      "sslkey=/tls/probe.key connect_timeout=2 application_name=teka-tl-witness")
+        hard = ("standby_not_tls", "standby_not_in_recovery", "standby_wrong_cluster", "standby_wrong_timeline")
 
-        def writer(op, deadline_ms=8000, sync=None, detach=False):
-            ev = [("TEKA_TL_WITNESS", "/witness/witness.jsonl"), ("TEKA_TL_ENROLMENT_SHA256", enrol_sha), ("TEKA_TL_BARRIER_MS", str(deadline_ms)),
-                  ("TEKA_TL_STANDBY_HOST", "dr-r"), ("TEKA_TL_SYSID", p_sysid), ("TEKA_TL_TIMELINE", "1")] + ([("TEKA_TL_SYNC", sync)] if sync else [])
-            return node("writer.cjs", [op], extra_env=ev, mounts=(d["web_host"] + ":/witness", tls_dir + ":/tls:ro"), detach=detach)
+        def standby_proof(xid, min_lsn):
+            """The WITNESS's own authenticated read of the standby (TLS verify-full against the pinned lab CA, probe
+            client certificate, database postgres only): (replay_lsn, '') once xid is committed there and replay >= min_lsn."""
+            sql_ = ("SELECT (SELECT ssl FROM pg_stat_ssl WHERE pid = pg_backend_pid()), pg_is_in_recovery(), (SELECT system_identifier FROM pg_control_system()), "
+                    "(SELECT timeline_id FROM pg_control_checkpoint()), pg_last_wal_replay_lsn(), coalesce(pg_last_wal_replay_lsn() >= '%s'::pg_lsn, false), "
+                    "pg_xact_status('%s'::xid8)" % (min_lsn, xid))
+            r_ = sh(["docker", "exec", "-u", "postgres", WEB.name, "psql", probe_conn, "-X", "-q", "-A", "-t", "-F", "|", "-v", "ON_ERROR_STOP=1", "-c", sql_], timeout=30)
+            if r_.returncode != 0:
+                return None, "standby_unreachable_or_error"
+            row = r_.stdout.decode().strip().split("|")
+            if len(row) != 7:
+                return None, "standby_reply_shape"
+            if row[0] != "t":
+                return None, "standby_not_tls"
+            if row[1] != "t":
+                return None, "standby_not_in_recovery"
+            if row[2] != p_sysid:
+                return None, "standby_wrong_cluster"
+            if row[3] != "1":
+                return None, "standby_wrong_timeline"
+            if row[5] == "t" and row[6] == "committed":
+                return row[4].upper(), ""
+            return None, "standby_not_yet_applied"
 
-        acks = {}
-        for op in ("revoke_member", "archive_child"):
-            rc, res = writer(op)
-            acks[op] = res
-            check("ACK %s: real service under withRequestContext; committed, then standby replay >= commit LSN and pg_xact_status = committed" % op,
-                  rc == 0 and res.get("result") == "ACK", res)
-        # An unacknowledged-but-possibly-applied write: sync off + zero barrier window -> UNCERTAIN, never success.
-        rc, res = writer("password_carer_present", deadline_ms=0, sync="off")
-        check("synchronous_commit=off + no barrier window -> UNCERTAIN (no success response even though it may be applied)",
-              rc == 0 and res.get("result") == "UNCERTAIN", res)
-        for op in ("password_p2_new", "mfa_staff"):
-            rc, res = writer(op)
-            acks[op] = res
-            check("ACK %s: app statements as teka_app (real credential / epoch triggers), standby-confirmed" % op, rc == 0 and res.get("result") == "ACK", res)
-        w_entries, w_why = gate.verify_witness(witness, enrol_sha)
-        check("witness: 4 hash-chained ACKs (genesis = enrolment SHA-256), none for the UNCERTAIN write",
-              w_why == "" and [e["op"] for e in w_entries] == ["revoke_member", "archive_child", "password_p2_new", "mfa_staff"], w_why)
+        def witness_verify(xid, min_lsn, deadline_s):
+            end = time.monotonic() + deadline_s
+            while True:
+                lsn, why = standby_proof(xid, min_lsn)
+                if lsn or why in hard or time.monotonic() >= end:
+                    return lsn, why
+                time.sleep(0.2)
+
+        n_attempt = [0]
+
+        def attempt(op, deadline_s=8.0, sync=None, secret=None, during=None):
+            """intent (journalled BEFORE dispatch) -> writer -> bound xid journalled BEFORE its COMMIT -> GO -> outcome
+            -> the WITNESS verifies the standby itself -> applied(ack), or uncertain (non-terminal, stays open)."""
+            n_attempt[0] += 1
+            a = ("a%02d-%s" % (n_attempt[0], op.replace("_", "-")))[:64]
+            W.append("intent", a, op)
+            proc = node("writer.cjs", [op], extra_env=[("TEKA_TL_SYNC", sync)] if sync else [], detach=True)
+            proc.stdin.write((json.dumps({"pw": secret} if secret else {}) + "\n").encode())
+            proc.stdin.flush()
+            first = proc.stdout.readline()
+            try:
+                xid = str(json.loads(first).get("bound") or "") if first.startswith(b'{"bound"') else ""
+            except ValueError:
+                xid = ""
+            if xid:
+                W.append("bound", a, op, xid=xid)
+                proc.stdin.write(b"GO\n")
+                proc.stdin.flush()
+            if during:
+                during()
+            out, _ = proc.communicate(timeout=180)
+            res_lines = [l for l in ([] if xid else [first.decode()]) + out.decode().splitlines() if l.startswith("{")]
+            res = json.loads(res_lines[-1]) if res_lines else {"result": "NO_RESULT", "exit": proc.returncode}
+            if res.get("result") == "COMMITTED" and xid and res.get("xid") == xid:
+                lsn, why = witness_verify(xid, res["lsn"], deadline_s) if deadline_s > 0 else (None, "barrier_deadline")
+                if lsn:
+                    W.append("applied", a, op, xid=xid, lsn=lsn, reason="ack")
+                    return a, dict(res, witness="ACK")
+                res = dict(res, witness_reason=why)
+            reason = re.sub(r"[^a-z0-9_]", "_", str(res.get("witness_reason") or res.get("reason") or "no_result"))[:64]
+            W.append("uncertain", a, op, xid=xid, reason=reason)
+            return a, dict(res, witness="UNCERTAIN")
+
+        def journal():
+            return gate.attempt_states(W.events())
+
+        brief = lambda res: {k: res.get(k) for k in ("result", "reason", "witness", "witness_reason")}  # noqa: E731
+        for op, secret in (("revoke_member", None), ("archive_child", None), ("operator_delete_adult", None), ("password_p2_new", pw["p2_new"]), ("mfa_staff", None)):
+            _, res = attempt(op, secret=secret)
+            check("ACK %s: intent journalled before dispatch, xid bound before COMMIT, `applied` only after the WITNESS itself saw it committed + "
+                  "replayed on the standby over authenticated TLS" % op, res.get("result") == "COMMITTED" and res.get("witness") == "ACK", brief(res))
+        _, res = attempt("password_carer_new", deadline_s=0, sync="off", secret=pw["carer_new"])
+        check("synchronous_commit=off + no verification window -> COMMITTED on P, but the witness journals UNCERTAIN (open), never success",
+              res.get("result") == "COMMITTED" and res.get("witness") == "UNCERTAIN", brief(res))
+        applied0, open0, why0 = journal()
+        check("witness journal: 5 terminal ACKs + 1 open attempt; the separately stored signed tip equals the journal",
+              len(applied0) == 5 and len(open0) == 1 and why0 == ["unresolved_intent"]
+              and gate.assess_witness(W.db_path, enrol_sha, *W.tip_paths(), witness_signers, WITNESS_EPOCH)[1] == ["unresolved_intent"], (len(applied0), open0, why0))
 
         # ------------------------------------------------------------------ standby loss: stock server behaviours
         assert sh(["docker", "network", "disconnect", NET, R.name]).returncode == 0
@@ -414,34 +522,72 @@ def main(argv):
                 time.sleep(0.25)
             return ""
 
-        def collect(proc):
-            out, err = proc.communicate(timeout=120)
-            lines = [l for l in out.decode().splitlines() if l.startswith("{")]
-            if lines:
-                return json.loads(lines[-1])
-            errl = [l for l in err.decode().splitlines() if l.startswith("{")]
-            return {"result": "NO_RESULT", "exit": proc.returncode, "err": (json.loads(errl[-1]) if errl else err.decode()[-200:])}
-
         def p1_pw():
-            return P.q("teka_production", "SELECT md5(password) FROM auth_account WHERE user_id = 'a0000000-0000-4000-8000-000000000001'")
-        proc = writer("password_p1_cancel", detach=True)
-        pid = waiting_backend("password_p1_cancel")
-        check("standby lost: the commit waits in SyncRep (no automatic fallback to local)", pid != "", pid)
-        P.q("postgres", "SELECT pg_cancel_backend(%s)" % (pid or "0"))
-        res = collect(proc)
-        check("cancel during the synchronous wait: stock server returns COMMIT + WARNING; the writer reports UNCERTAIN (commit_warning)",
-              res.get("result") == "UNCERTAIN" and res.get("reason") == "commit_warning", res)
+            return P.q("teka_production", "SELECT md5(password) FROM auth_account WHERE user_id = '%s'" % P1)
+        seen = {}
+
+        def cancel_during():
+            seen["cancel"] = waiting_backend("password_p1_cancel")
+            P.q("postgres", "SELECT pg_cancel_backend(%s)" % (seen["cancel"] or "0"))
+        _, res = attempt("password_p1_cancel", secret=pw["p1_cancel"], during=cancel_during)
+        check("standby lost: the commit waits in SyncRep (no automatic fallback to local)", seen.get("cancel", "") != "", seen)
+        check("cancel during the synchronous wait: stock server returns COMMIT + WARNING; the witness journals UNCERTAIN (commit_warning)",
+              res.get("result") == "UNCERTAIN" and res.get("reason") == "commit_warning" and res.get("witness") == "UNCERTAIN", brief(res))
         check("... and the write IS committed locally on P (visible), yet never acknowledged", p1_pw() != base_state["p1_pw"])
-        rc, res = writer("password_p1_local", deadline_ms=3000, sync="local")
-        check("role's own SET LOCAL synchronous_commit=local: COMMIT returns at once, but the barrier cannot see it on R -> UNCERTAIN",
-              rc == 0 and res.get("result") == "UNCERTAIN" and res.get("reason") in ("barrier_unreachable", "barrier_deadline"), res)
-        proc = writer("password_p1_term", detach=True)
-        pid = waiting_backend("password_p1_term")
-        P.q("postgres", "SELECT pg_terminate_backend(%s)" % (pid or "0"))
-        res = collect(proc)
+        _, res = attempt("password_p1_local", deadline_s=3, sync="local", secret=pw["p1_local"])
+        check("role's own SET LOCAL synchronous_commit=local: COMMIT returns at once, but the witness cannot see it on R -> UNCERTAIN",
+              res.get("result") == "COMMITTED" and res.get("witness") == "UNCERTAIN"
+              and res.get("witness_reason") in ("standby_unreachable_or_error", "standby_not_yet_applied"), brief(res))
+
+        def term_during():
+            seen["term"] = waiting_backend("password_p1_term")
+            P.q("postgres", "SELECT pg_terminate_backend(%s)" % (seen["term"] or "0"))
+        _, res = attempt("password_p1_term", secret=pw["p1_term"], during=term_during)
         check("backend terminated during the synchronous wait (lost connection) -> UNCERTAIN (commit_outcome_unknown), never 'rolled back'",
-              pid != "" and res.get("result") == "UNCERTAIN" and res.get("reason") == "commit_outcome_unknown", res)
-        check("witness unchanged by every UNCERTAIN outcome", gate.verify_witness(witness, enrol_sha)[0] == w_entries)
+              seen.get("term", "") != "" and res.get("result") == "UNCERTAIN" and res.get("reason") == "commit_outcome_unknown", brief(res))
+        applied1, open1, why1 = journal()
+        check("witness: the 4 UNCERTAIN attempts are OPEN (intent + bound xid, no terminal disposition); the 5 ACKs unchanged",
+              len(applied1) == 5 and len(open1) == 4 and applied1 == applied0 and why1 == ["unresolved_intent"], (open1, why1))
+
+        # Negative evidence prepared NOW from the real journal, each in its OWN snapshot + tip store (the real journal
+        # and the real tip are never edited).
+        sn = lambda n: (os.path.join(d["snap"], n + ".db"), os.path.join(d["snap"], n + "-tips"))  # noqa: E731
+        W.snapshot(*sn("pending"))                          # the 4 open attempts, consistently signed
+        W.copy_tip_to(sn("stale")[1])                        # validly signed now, STALE once the attempts are resolved
+        W.snapshot(*sn("unbound")).append("intent", "a99-dispatch-lost", "password_p1_lost")  # dispatcher died before any xid
+        pending_xids = sorted({str(e["xid"]) for e in W.events() if e["kind"] == "bound" and e["attempt"] in open1})
+
+        # ------------------------------------------------------------------ resolution BEFORE the loss (witness-side standby proof only)
+        assert sh(["docker", "network", "connect", "--alias", "dr-r", NET, R.name]).returncode == 0
+        resolved = []
+        for e in [e for e in W.events() if e["kind"] == "bound" and e["attempt"] in open1]:
+            lsn, why = witness_verify(str(e["xid"]), "0/0", 90)
+            if lsn:
+                W.append("applied", str(e["attempt"]), str(e["op"]), xid=str(e["xid"]), lsn=lsn, reason="resolved")
+                resolved.append(str(e["attempt"]))
+        applied2, open2, why2 = journal()
+        check("RESOLVED before the loss: standby back; the WITNESS proves each open xid committed + replayed on R and journals `resolved` (4/4); "
+              "no rollback is ever assumed; no open attempt remains", sorted(resolved) == sorted(open1) and open2 == [] and why2 == [] and len(applied2) == 9,
+              (resolved, open2, why2))
+        for _ in range(60):
+            if P.q("postgres", "SELECT coalesce((SELECT sync_state FROM pg_stat_replication WHERE application_name = 'dr_r1'), '')") == "sync":
+                break
+            time.sleep(1)
+        check("R streams again and is 'sync'", P.q("postgres", "SELECT coalesce((SELECT sync_state FROM pg_stat_replication WHERE application_name = 'dr_r1'), '')") == "sync")
+        w_trunc = W.snapshot(*sn("trunc"), publish=False)
+        W.copy_tip_to(sn("trunc")[1])
+        w_trunc.drop_last_event_reheaded()                   # removed COMPLETE tail line, head rewritten: a valid prefix
+        w_crash = W.snapshot(*sn("crash"), publish=False)
+        W.copy_tip_to(sn("crash")[1])
+        w_crash.append("intent", "a98-crash", "mfa_staff", publish=False)  # journal committed, tip never published
+        cur = W.tip_record()
+        W.publish_tip(cur, tip_dir=sn("foreign")[1], key=attacker_key)
+        W.publish_tip(W.tip_record(epoch=WITNESS_EPOCH + 1), tip_dir=sn("epoch")[1])
+        W.publish_tip(W.tip_record(role="writer"), tip_dir=sn("role")[1])
+        os.unlink(witness_key)
+        check("the witness's PRIVATE tip key is removed before any gate: verification uses only the owner-pinned public key",
+              not os.path.exists(witness_key) and os.path.exists(witness_signers))
+        WEB.remove()
 
         # ------------------------------------------------------------------ total loss of the primary
         P.remove()
@@ -478,44 +624,58 @@ def main(argv):
         excl_sig = sign(excl_path, gate.NS_EXCLUSION)
         gen_path = os.path.join(d["generations"], enrol_sha + ".json")
 
-        def run_gate(n, wpath=witness, xpath=excl_path, xsig=excl_sig):
+        def run_gate(n, wdb=None, tipdir=None, xpath=excl_path, xsig=excl_sig):
             rec, rsha, why = gate.load_signed(enrol_path, enrol_sig, dr_signers, gate.NS_ENROLMENT)
             assert rec is not None, why
-            entries, _ = gate.verify_witness(wpath, rsha)
+            tp = os.path.join(tipdir or d["tips"], "tip.json")
+            applied, wr = gate.assess_witness(wdb or W.db_path, rsha, tp, tp + ".sig", witness_signers, WITNESS_EPOCH)
             x, _, _ = gate.load_signed(xpath, xsig, dr_signers, gate.NS_EXCLUSION)
-            return gate.gate(rec, rsha, entries, facts(n), statuses(n, entries), x, gen_path)
+            return gate.gate(rec, rsha, applied, wr, facts(n), statuses(n, applied), x, gen_path)
 
-        v, why = run_gate(R2)
-        check("HOLD: stale standby (base backup only, never streamed) -> replay below the witness high-water, ACKed xacts absent",
-              v == "HOLD" and "replay_below_high_water" in why and "acknowledged_xact_not_committed" in why, why)
-        v, why = run_gate(T)
-        check("HOLD: another cluster as candidate -> wrong cluster / not in recovery / wrong timeline", v == "HOLD" and "wrong_cluster" in why, why)
-        v, why = run_gate(Riso, wpath=os.path.join(d["web_host"], "absent.jsonl"))
-        check("HOLD: witness missing", v == "HOLD" and "witness_missing_or_invalid" in why, why)
-        lines = open(witness, "rb").read().split(b"\n")
-        e2 = json.loads(lines[1])
-        e2["lsn"] = "0/1"
-        tw = os.path.join(d["web_host"], "tampered.jsonl")
-        open(tw, "wb").write(b"\n".join([lines[0], gate.canonical(e2)] + lines[2:]))
-        v, why = run_gate(Riso, wpath=tw)
-        check("HOLD: witness entry altered (chain broken)", v == "HOLD" and "witness_missing_or_invalid" in why, why)
-        tw2 = os.path.join(d["web_host"], "gap.jsonl")
-        open(tw2, "wb").write(b"\n".join([lines[0]] + lines[2:]))
-        v, why = run_gate(Riso, wpath=tw2)
-        check("HOLD: witness entry removed from the middle (gap)", v == "HOLD" and "witness_missing_or_invalid" in why, why)
-        v, why = run_gate(Riso, xpath=os.path.join(d["files"], "absent.json"))
-        check("HOLD: no owner-signed old-primary exclusion", v == "HOLD" and why == ["old_primary_exclusion_missing"], why)
-        xbad = os.path.join(d["files"], "exclusion-other.json")
-        open(xbad, "wb").write(gate.canonical(dict(excl, primary_system_identifier="7000000000000000001")))
-        v, why = run_gate(Riso, xpath=xbad, xsig=sign(xbad, gate.NS_EXCLUSION))
-        check("HOLD: exclusion statement for another cluster", v == "HOLD" and "old_primary_exclusion_invalid" in why, why)
+        # PRODUCTION-MODE DECISION FIRST. On HOLD the lab aborts here: nothing promoted, consumed, adopted or opened.
         f0 = facts(Riso)
         v, why = run_gate(Riso)
-        check("GATE_PASS on the isolated standby: network none, enrolled sysid + timeline, in recovery, replay >= high-water, all 4 ACKed xacts committed, "
-              "only postgres + teka_production, exclusion signed, generation unused", v == "GATE_PASS" and f0["network"] == "none", (why, f0))
-        gen_sha = gate.consume_generation(gen_path, {"enrolment_sha256": enrol_sha, "candidate": "isolated-standby", "replay_lsn": f0["replay_lsn"],
-                                                     "witness_high_water": max(w_entries, key=lambda e: gate.lsn_value(e["lsn"]))["lsn"],
-                                                     "witness_entries": len(w_entries), "consumed_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
+        if not check("PRODUCTION-MODE DECISION FIRST on the isolated standby: GATE_PASS (network none, enrolled sysid + timeline, in recovery, journal == "
+                     "signed expected tip, 0 unresolved attempts, replay >= high-water, all 9 applied xacts committed, only postgres + teka_production, "
+                     "exclusion signed, generation unused)", v == "GATE_PASS" and f0["network"] == "none" and not os.path.lexists(gen_path), (why, f0)):
+            raise AssertionError("positive gate HOLD: aborted before any promotion / generation / adoption")
+
+        def neg(name, v_why, code):
+            v_, why_ = v_why
+            check("HOLD, generation NOT consumed: " + name, v_ == "HOLD" and code in why_ and not os.path.lexists(gen_path), why_)
+        st_pending = statuses(Riso, [{"xid": x} for x in pending_xids])
+        check("the 4 formerly-UNCERTAIN xids ARE committed on the isolated candidate (their WAL reached it after the uncertain outcome)",
+              len(pending_xids) == 4 and sorted(st_pending.values()) == ["committed"] * 4, st_pending)
+        neg("pending-intent journal (consistently signed) on the SAME live candidate facts: the open attempts control although their WAL is applied",
+            run_gate(Riso, *sn("pending")), "unresolved_intent")
+        neg("unknown unfinished intent (no xid was ever bound)", run_gate(Riso, *sn("unbound")), "unresolved_intent_without_xid")
+        neg("removed COMPLETE tail line (valid prefix, head rewritten) vs the current signed expected tip", run_gate(Riso, *sn("trunc")), "witness_tip_mismatch")
+        neg("crash between journal commit and tip publication (journal ahead of the tip)", run_gate(Riso, *sn("crash")), "witness_tip_mismatch")
+        neg("STALE but validly signed tip vs the current journal", run_gate(Riso, tipdir=sn("stale")[1]), "witness_tip_mismatch")
+        neg("tip signed by a non-pinned key", run_gate(Riso, tipdir=sn("foreign")[1]), "tip_signature_invalid")
+        neg("validly signed tip with an unsupported key epoch", run_gate(Riso, tipdir=sn("epoch")[1]), "tip_epoch_unsupported")
+        neg("validly signed tip with an unsupported role", run_gate(Riso, tipdir=sn("role")[1]), "tip_role_unsupported")
+        neg("expected tip missing", run_gate(Riso, tipdir=os.path.join(d["snap"], "no-tips")), "tip_missing")
+        neg("witness journal missing", run_gate(Riso, wdb=os.path.join(d["snap"], "absent.db")), "witness_missing")
+        neg("no owner-signed old-primary exclusion", run_gate(Riso, xpath=os.path.join(d["files"], "absent.json")), "old_primary_exclusion_missing")
+        xbad = os.path.join(d["files"], "exclusion-other.json")
+        open(xbad, "wb").write(gate.canonical(dict(excl, primary_system_identifier="7000000000000000001")))
+        neg("exclusion statement for another cluster", run_gate(Riso, xpath=xbad, xsig=sign(xbad, gate.NS_EXCLUSION)), "old_primary_exclusion_invalid")
+        v, why = run_gate(R2)
+        check("HOLD: stale standby (base backup only, never streamed) -> replay below the witness high-water, applied xacts absent",
+              v == "HOLD" and "replay_below_high_water" in why and "acknowledged_xact_not_committed" in why and not os.path.lexists(gen_path), why)
+        check("deletion precondition: the fictional adult IS in the encrypted base backup (the base-only standby R2 holds it)",
+              R2.q("teka_production", "SELECT (SELECT count(*) FROM auth_user WHERE id = '%s') || '|' || (SELECT count(*) FROM auth_account WHERE user_id = '%s')"
+                   % (DELETABLE, DELETABLE)) == "1|1")
+        v, why = run_gate(T)
+        check("HOLD: another cluster as candidate -> wrong cluster / not in recovery / wrong timeline", v == "HOLD" and "wrong_cluster" in why and not os.path.lexists(gen_path), why)
+        applied_f, wr_f = gate.assess_witness(W.db_path, enrol_sha, *W.tip_paths(), witness_signers, WITNESS_EPOCH)
+        gen_rec = {"enrolment_sha256": enrol_sha, "candidate": "isolated-standby", "replay_lsn": f0["replay_lsn"],
+                   "witness_high_water": max(applied_f, key=lambda e: gate.lsn_value(e["lsn"]))["lsn"], "witness_count": len(applied_f),
+                   "tip_h": W.tip_record()["h"], "consumed_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+        gate.consume_generation(gen_path, gen_rec, lambda: run_gate(Riso))
+        check("generation consumed ONCE: exclusive lock, pre-state absent, full decision re-run = GATE_PASS, O_EXCL marker fsynced + its directory fsynced",
+              wr_f == [] and os.path.isfile(gen_path) and gate.generation_shape(json.loads(open(gen_path, "rb").read())))
         Riso.q("postgres", "ALTER SYSTEM RESET primary_conninfo; ALTER SYSTEM RESET primary_slot_name; SELECT pg_reload_conf();")
         promoted = Riso.q("postgres", "SELECT pg_promote(true, 60)")
         Riso.q("postgres", "CHECKPOINT")
@@ -526,11 +686,11 @@ def main(argv):
         check("REPLAY: a second gate on the same enrolment -> HOLD (generation consumed; promoted copy is no longer the enrolled timeline)",
               v == "HOLD" and "generation_already_consumed" in why and "candidate_not_in_recovery" in why, why)
         try:
-            gate.consume_generation(gen_path, {"x": 1})
+            gate.consume_generation(gen_path, gen_rec, lambda: ("GATE_PASS", []))
             replay_refused = False
         except FileExistsError:
             replay_refused = True
-        check("REPLAY: the external generation record is write-once", replay_refused)
+        check("REPLAY: the external generation record is write-once (refused at the locked pre-state, even with a permissive re-check)", replay_refused)
         R2.remove()
 
         # ------------------------------------------------------------------ what the recovered copy holds
@@ -539,9 +699,12 @@ def main(argv):
               rq("SELECT status FROM household_membership WHERE id = 'e0000000-0000-4000-8000-000000000003'") == "removed"
               and rq("SELECT revoked_at IS NOT NULL FROM child_grant WHERE id = '30000000-0000-4000-8000-000000000001'") == "t")
         check("recovered: child two archived (setArchived, ACKed)", rq("SELECT archived_at IS NOT NULL FROM child_profile WHERE id = 'f0000000-0000-4000-8000-000000000002'") == "t")
-        check("recovered: parent two's new password hash + credential_version bumped by the trigger (ACKed)",
-              rq("SELECT md5(password) FROM auth_account WHERE user_id = 'a0000000-0000-4000-8000-000000000002'") != base_state["p2_pw"]
-              and int(rq("SELECT credential_version FROM auth_security_state WHERE user_id = 'a0000000-0000-4000-8000-000000000002'")) == int(base_state["p2_cv"]) + 1)
+        check("recovered: the fictional adult is DELETED (bounded operator transaction, ACKed): user, credential and security rows absent",
+              rq("SELECT (SELECT count(*) FROM auth_user WHERE id = '%s') || '|' || (SELECT count(*) FROM auth_account WHERE user_id = '%s') || '|' || "
+                 "(SELECT count(*) FROM auth_security_state WHERE user_id = '%s')" % (DELETABLE, DELETABLE, DELETABLE)) == "0|0|0")
+        check("recovered: parent two's new verifier + credential_version bumped by the trigger (ACKed)",
+              rq("SELECT md5(password) FROM auth_account WHERE user_id = '%s'" % P2) != base_state["p2_pw"]
+              and int(rq("SELECT credential_version FROM auth_security_state WHERE user_id = '%s'" % P2)) == int(base_state["p2_cv"]) + 1)
         check("recovered: staff TOTP counter advanced, recovery-code bank rotated, security epoch bumped (ACKed)",
               rq("SELECT last_totp_counter FROM auth_mfa_state WHERE user_id = 'a0000000-0000-4000-8000-000000000004'") == "59000123"
               and rq("SELECT md5(backup_codes) FROM auth_two_factor WHERE user_id = 'a0000000-0000-4000-8000-000000000004'") != base_state["staff_bank"]
@@ -550,15 +713,12 @@ def main(argv):
                 "set_config('teka.ctx_xact', pg_current_xact_id()::text, true) \\g /dev/null\n SELECT %s; COMMIT;")
         exists = rq("SELECT (SELECT count(*) FROM auth_session WHERE id = '40000000-0000-4000-8000-000000000002') || '|' || "
                     "(SELECT count(*) FROM auth_session WHERE id = '40000000-0000-4000-8000-000000000001')")
-        pre = rq(rctx % ("40000000-0000-4000-8000-000000000002", "a0000000-0000-4000-8000-000000000002",
-                         "(SELECT count(*) FROM household) || '|' || (SELECT count(*) FROM child_profile)"))
-        check("recovered copy (BEFORE the broker deletes sessions): parent two's pre-change session was deleted by the ACKed password-change "
-              "transaction itself (0008 trigger) and is refused at use (0|0); parent one's session (no ACKed change) still exists",
-              exists == "0|1" and pre == "0|0", (exists, pre))
-        check("UNACKNOWLEDGED writes never applied off-host are absent (parent one's password = the pre-loss value; 3 UNCERTAIN attempts)",
-              rq("SELECT md5(password) FROM auth_account WHERE user_id = 'a0000000-0000-4000-8000-000000000001'") == base_state["p1_pw"])
-        check("UNACKNOWLEDGED write that WAS applied off-host before a later ACK is present (WAL prefix order) — uncertain by contract, both outcomes allowed",
-              rq("SELECT password LIKE '%%-present' FROM auth_account WHERE user_id = '%s'" % CARER) == "t")
+        pre = rq(rctx % ("40000000-0000-4000-8000-000000000002", P2, "(SELECT count(*) FROM household) || '|' || (SELECT count(*) FROM child_profile)"))
+        check("recovered copy (BEFORE the broker deletes sessions): parents two's and one's pre-change sessions were deleted by their own password-change "
+              "transactions (0008 trigger) and are refused at use (0|0)", exists == "0|0" and pre == "0|0", (exists, pre))
+        check("recovered: every formerly UNCERTAIN attempt (resolved by witness proof before the loss) is present: parent one's and the caregiver's verifiers changed",
+              rq("SELECT md5(password) FROM auth_account WHERE user_id = '%s'" % P1) != base_state["p1_pw"]
+              and rq("SELECT md5(password) FROM auth_account WHERE user_id = '%s'" % CARER) != base_state["carer_pw"])
 
         # ------------------------------------------------------------------ the UNCHANGED FENCED lane: R -> new T
         t0 = time.monotonic()
@@ -657,11 +817,12 @@ def main(argv):
               and q("SELECT bool_and(content_sha256 = teka_jsonb_sha256(content)) FROM lesson_revision") == "t")
         check("T: every session / step-up / permit / challenge / reset value invalidated",
               q("SELECT (SELECT count(*) FROM auth_session) + (SELECT count(*) FROM auth_step_up) + (SELECT count(*) FROM auth_session_permit) + (SELECT count(*) FROM auth_mfa_challenge) + (SELECT count(*) FROM auth_verification)") == "0")
-        check("T: removed membership, revoked grant, archived child, new password + credential_version, MFA counter/bank/epoch = the ACKed state",
+        check("T: removed membership, revoked grant, archived child, deleted fictional adult, new verifier, MFA counter = the ACKed state",
               q("SELECT status FROM household_membership WHERE id = 'e0000000-0000-4000-8000-000000000003'") == "removed"
               and q("SELECT revoked_at IS NOT NULL FROM child_grant WHERE id = '30000000-0000-4000-8000-000000000001'") == "t"
               and q("SELECT archived_at IS NOT NULL FROM child_profile WHERE id = 'f0000000-0000-4000-8000-000000000002'") == "t"
-              and q("SELECT md5(password) FROM auth_account WHERE user_id = 'a0000000-0000-4000-8000-000000000002'") != base_state["p2_pw"]
+              and q("SELECT (SELECT count(*) FROM auth_user WHERE id = '%s') || '|' || (SELECT count(*) FROM auth_account WHERE user_id = '%s')" % (DELETABLE, DELETABLE)) == "0|0"
+              and q("SELECT md5(password) FROM auth_account WHERE user_id = '%s'" % P2) != base_state["p2_pw"]
               and q("SELECT last_totp_counter FROM auth_mfa_state WHERE user_id = 'a0000000-0000-4000-8000-000000000004'") == "59000123")
         check("T: unrelated sister database unchanged; no sibling database came from the lost cluster",
               T.q("sister_sentinel", "SELECT md5(string_agg(s::text, ',')) FROM sentinel s") == sister0
@@ -672,15 +833,30 @@ def main(argv):
         ctx = ("BEGIN; SET LOCAL ROLE teka_app; SELECT set_config('teka.session_id', '%s', true), set_config('teka.user_id', '%s', true), "
                "set_config('teka.ctx_xact', pg_current_xact_id()::text, true) \\g /dev/null\n SELECT %s; COMMIT;")
 
-        def fresh_session(uid):
+        def verifier(uid):  # captured, never printed
+            return q("SELECT password FROM auth_account WHERE user_id = '%s' AND provider_id = 'credential'" % uid)
+        vr = {k: helper("verify", {"hash": verifier(uid), "candidates": c}).get("ok") for k, uid, c in (
+            ("p1", P1, [pw["p1_old"], pw["p1_cancel"], pw["p1_local"], pw["p1_term"]]),
+            ("p2", P2, [pw["p2_old"], pw["p2_new"]]),
+            ("carer", CARER, [pw["carer_old"], pw["carer_new"]]))}
+        check("T: Better Auth verifyPassword against the RECOVERED verifiers (the library primitive the sign-in uses; the HTTP sign-in route is NOT "
+              "exercised): parent two OLD refused / NEW accepted; caregiver OLD refused / NEW accepted; parent one only its LAST resolved change accepted",
+              vr == {"p1": [False, False, False, True], "p2": [False, True], "carer": [False, True]}, vr)
+
+        def sign_in(uid, k, idx):
+            """A session row ONLY after the real verifier accepted a known password (what sign-in does after
+            verifyPassword); the live session guard stamps credential_version / epoch. No session is minted otherwise."""
+            if not (vr.get(k) or [])[idx:idx + 1] == [True]:
+                return "00000000-0000-4000-8000-000000000000"
             return q("INSERT INTO auth_session (token, user_id, expires_at, teka_assurance, teka_lifetime, teka_authenticated_at, teka_last_activity_at, teka_credential_version, teka_proof_security_epoch) "
-                     "SELECT 'fresh-lab-%s', st.user_id, now() + interval '1 hour', 'password', 'parent_sliding', statement_timestamp(), statement_timestamp(), st.credential_version, st.security_epoch "
+                     "SELECT 'verified-lab-%s', st.user_id, now() + interval '1 hour', 'password', 'parent_sliding', statement_timestamp(), statement_timestamp(), st.credential_version, st.security_epoch "
                      "FROM auth_security_state st WHERE st.user_id = '%s' RETURNING id" % (secrets.token_hex(4), uid))
-        own = q(ctx % (fresh_session("a0000000-0000-4000-8000-000000000001"), "a0000000-0000-4000-8000-000000000001",
+        own = q(ctx % (sign_in(P1, "p1", 3), P1,
                        "(SELECT count(*) FROM child_profile WHERE archived_at IS NULL) || '|' || (SELECT count(*) FROM child_profile WHERE household_id = 'd0000000-0000-4000-8000-000000000002') || '|' || (SELECT count(*) FROM learning_session)"))
-        check("RLS positive on T: H1 owner (fresh sign-in) sees 1 active child (the other archived), 0 of H2, its progress", own == "1|0|1", own)
-        carer = q(ctx % (fresh_session(CARER), CARER, "(SELECT count(*) FROM child_profile) || '|' || (SELECT count(*) FROM household)"))
-        check("REVOKED caregiver, even with a fresh valid sign-in on T: 0 children, 0 households (permission refused)", carer == "0|0", carer)
+        check("RLS positive on T: H1 owner (session only after verifier accepted its current password) sees 1 active child (the other archived), 0 of H2, its progress",
+              own == "1|0|1", own)
+        carer = q(ctx % (sign_in(CARER, "carer", 1), CARER, "(SELECT count(*) FROM child_profile) || '|' || (SELECT count(*) FROM household)"))
+        check("REVOKED caregiver, even after its verifier accepted its current password: 0 children, 0 households (permission refused by RLS)", carer == "0|0", carer)
         old = q(ctx % ("40000000-0000-4000-8000-000000000001", "a0000000-0000-4000-8000-000000000001", "(SELECT count(*) FROM child_profile)"))
         check("pre-loss parent session id -> no access on T", old == "0", old)
         stale = q(ctx % ("40000000-0000-4000-8000-000000000004", "a0000000-0000-4000-8000-000000000004", "public.teka_editorial_create_package('2026-10', array['PS','GS'])"))
@@ -688,20 +864,22 @@ def main(argv):
         stale_ep = q("INSERT INTO auth_session (token, user_id, expires_at, teka_assurance, teka_lifetime, teka_authenticated_at, teka_last_activity_at, teka_credential_version, teka_proof_security_epoch) "
                      "SELECT 'stale-ep', st.user_id, now() + interval '1 hour', 'password', 'parent_sliding', statement_timestamp(), statement_timestamp(), st.credential_version, %s "
                      "FROM auth_security_state st WHERE st.user_id = 'a0000000-0000-4000-8000-000000000002' RETURNING id" % base_state["p2_ep"])
-        p2 = "a0000000-0000-4000-8000-000000000002"
-        cv_new = q(ctx % (fresh_session(p2), p2, "(SELECT count(*) FROM household) || '|' || (SELECT count(*) FROM child_profile)"))
-        check("T: a sign-in proof carrying parent two's PRE-CHANGE security epoch is refused by the live session guard (TK001); a current proof works (1|1)",
-              stale_ep == "ERROR TK001" and cv_new == "1|1", (stale_ep, cv_new))
+        cv_new = q(ctx % (sign_in(P2, "p2", 1), P2, "(SELECT count(*) FROM household) || '|' || (SELECT count(*) FROM child_profile)"))
+        check("T: a session row carrying parent two's PRE-CHANGE security epoch is refused by the live session guard (TK001); after the verifier "
+              "accepted the NEW password a current session works (1|1)", stale_ep == "ERROR TK001" and cv_new == "1|1", (stale_ep, cv_new))
         replay = q("BEGIN; UPDATE auth_mfa_state SET last_totp_counter = 59000100 WHERE user_id = 'a0000000-0000-4000-8000-000000000004' AND (last_totp_counter IS NULL OR last_totp_counter < 59000100) RETURNING user_id; ROLLBACK;", user="teka_app")
         check("a TOTP slot used before the loss (counter < recovered high-water) cannot be claimed again on T (replay refused)", replay == "", replay)
-        check("pre-loss password hash of parent two is not accepted state on T (hash differs)", q("SELECT md5(password) FROM auth_account WHERE user_id = 'a0000000-0000-4000-8000-000000000002'") != base_state["p2_pw"])
 
         # ------------------------------------------------------------------ privacy
-        blob = b"".join(OUTPUTS) + open(os.path.join(root, "state", "receipts.jsonl"), "rb").read() + open(witness, "rb").read()
-        check("broker outputs, receipts and the witness carry no row content, address, key or credential canary",
-              not any(c in blob for c in CANARIES), [c.decode() for c in CANARIES if c in blob])
+        tip_bytes = b"".join(open(os.path.join(dp, f), "rb").read() for dp, _, fs in os.walk(d["tips"]) for f in fs)
+        blob = (b"".join(OUTPUTS) + open(os.path.join(root, "state", "receipts.jsonl"), "rb").read() + open(W.db_path, "rb").read() + tip_bytes
+                + json.dumps(RESULTS).encode())
+        secrets_b = [s.encode() for s in SECRETS]
+        check("broker outputs, receipts, the witness journal + tips and every check detail carry no row content, address, key, credential "
+              "canary, lab password or verifier", len(secrets_b) == 11 and not any(c in blob for c in CANARIES) and not any(s in blob for s in secrets_b),
+              [c.decode() for c in CANARIES if c in blob])
     finally:
-        for n in (P, R, R2, Riso, T):
+        for n in (P, R, R2, Riso, T, WEB):
             n.remove()
         sh(["docker", "rm", "-fv"] + [l for l in sh(["docker", "ps", "-aq", "--filter", "label=" + LABEL]).stdout.decode().split()])
         for v in (vol_r, vol_r2):
