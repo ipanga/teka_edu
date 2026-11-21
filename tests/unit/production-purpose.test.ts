@@ -300,3 +300,17 @@ describe("the mail SDK stays out of the bundles and is traced for the standalone
     );
   });
 });
+
+describe("production compose: the editorial pair (owner decision 2026-11-21)", () => {
+  it("passes exactly the pair productionEditorialIssues accepts, once each, in the web service environment", () => {
+    const text = readFileSync(new URL("../../deploy/ovh/compose.production.yaml", import.meta.url), "utf8");
+    const env: Record<string, string> = {};
+    for (const m of text.matchAll(/^ {6}(TEKA_EDITORIAL_[A-Z_]+): (.+)$/gm)) {
+      expect(env[m[1]!]).toBeUndefined();
+      env[m[1]!] = m[2]!;
+    }
+    expect(Object.keys(env).sort()).toEqual(["TEKA_EDITORIAL_CANONICAL_CONFIRM", "TEKA_EDITORIAL_FEATURE"]);
+    expect(env).toEqual({ TEKA_EDITORIAL_FEATURE: PRODUCTION_EDITORIAL.feature, TEKA_EDITORIAL_CANONICAL_CONFIRM: PRODUCTION_EDITORIAL.confirmation });
+    expect(productionEditorialIssues(env)).toEqual([]);
+  });
+});

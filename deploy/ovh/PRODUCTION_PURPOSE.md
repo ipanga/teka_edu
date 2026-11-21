@@ -38,7 +38,9 @@ under a separate authorisation. Migration 0023 was reviewed by Codex at SHA-256 
    password + TOTP. A `pedagogical_admin` grant (for the person who imports and declares QA) follows the same step 5.
 7. Enable the editorial area deliberately: `TEKA_EDITORIAL_FEATURE=canonical_production` AND
    `TEKA_EDITORIAL_CANONICAL_CONFIRM=production-canonical-teka_production` in the Web environment (both or neither;
-   any other value refuses to start). Every request still re-reads the SQL class.
+   any other value refuses to start). Every request still re-reads the SQL class. **Since 2026-11-21 (owner decision,
+   option B) the reviewed `compose.production.yaml` sets exactly this pair**, so the first release starts with the area
+   available; access still needs the step 5 grant, MFA and step-up.
 8. In `/pedagogie`: create September, import the released browser file, declare the QA gates with an explicit
    attribution, mark ready, present, step up, decide. Local decisions are cited as provenance text only; they are never
    copied and never count. Then October, then November, in that order.

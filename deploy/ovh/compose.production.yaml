@@ -31,6 +31,11 @@ services:
       APP_ORIGIN: https://edu.tootiye.com
       MAIL_PROVIDER: resend
       MAIL_FROM: "Teka Edu <notifications@notify.tootiye.com>"
+      # Production editorial area (owner decision 2026-11-21, PRODUCTION_PURPOSE.md §2 step 7): exactly the pair
+      # src/server/config/production.ts accepts (anything else refuses to start). It only makes /pedagogie available:
+      # every request still re-reads the sealed SQL class, and acting needs an audited provision-role grant, MFA and step-up.
+      TEKA_EDITORIAL_FEATURE: canonical_production
+      TEKA_EDITORIAL_CANONICAL_CONFIRM: production-canonical-teka_production
     # Secrets are root:1000 0440 files under the release root (never in this file, the env file, Git or the image).
     secrets:
       - source: teka_auth_secret
