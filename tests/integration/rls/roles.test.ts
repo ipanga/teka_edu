@@ -104,14 +104,14 @@ describe("ownership, row-level security flags and privileges", () => {
     );
     expect(priv.rows).toEqual([]);
     for (const table of ["household", "household_membership", "child_profile", "child_enrollment", "child_grant", "academic_year", "household_invitation", "invitation_child_grant"]) {
-      const d = await app.query<{ d: boolean }>("select has_table_privilege('teka_app', $1, 'DELETE') as d", [table]);
+      const d = await app.query<{ d: boolean }>("select has_table_privilege('teka_app', $1, 'DELETE') as d", [`public.${table}`]);
       expect([table, d.rows[0]!.d]).toEqual([table, false]);
     }
     // Table-level grants on the child zone and the Phase 3B.2 invitation tables are exactly
     // these (UPDATE only column-level; household_invitation SELECT only column-level).
     const g = await app.query<{ table_name: string; privilege_type: string }>(
       `select table_name, privilege_type from information_schema.role_table_grants
-        where grantee = 'teka_app' and table_name in ('academic_year', 'child_profile', 'child_enrollment', 'child_grant', 'household_invitation', 'invitation_child_grant') order by 1, 2`,
+        where grantee = 'teka_app' and table_schema = 'public' and table_name in ('academic_year', 'child_profile', 'child_enrollment', 'child_grant', 'household_invitation', 'invitation_child_grant') order by 1, 2`,
     );
     expect(g.rows.map((x) => `${x.table_name}:${x.privilege_type}`)).toEqual([
       "academic_year:SELECT",
@@ -128,7 +128,7 @@ describe("ownership, row-level security flags and privileges", () => {
     const cols = await app.query<{ c: string }>(
       `select table_name || '.' || column_name as c from information_schema.column_privileges
         where grantee = 'teka_app' and privilege_type = 'UPDATE'
-          and table_name in ('child_profile', 'child_enrollment', 'child_grant', 'household_membership', 'household_invitation', 'invitation_child_grant') order by 1`,
+          and table_schema = 'public' and table_name in ('child_profile', 'child_enrollment', 'child_grant', 'household_membership', 'household_invitation', 'invitation_child_grant') order by 1`,
     );
     expect(cols.rows.map((x) => x.c)).toEqual([
       "child_enrollment.close_reason",
@@ -166,7 +166,7 @@ describe("ownership, row-level security flags and privileges", () => {
       ["child_grant", "permission"],
       ["child_grant", "membership_id"],
     ]) {
-      const u = await app.query<{ u: boolean }>("select has_column_privilege('teka_app', $1, $2, 'UPDATE') as u", [table, column]);
+      const u = await app.query<{ u: boolean }>("select has_column_privilege('teka_app', $1, $2, 'UPDATE') as u", [`public.${table}`, column]);
       expect([table, column, u.rows[0]!.u]).toEqual([table, column, false]);
     }
     // The runtime role reads every invitation column except the token hash.
@@ -176,7 +176,7 @@ describe("ownership, row-level security flags and privileges", () => {
     // observations is column-level and never includes "id" (database-issued private ids).
     const lg = await app.query<{ table_name: string; privilege_type: string }>(
       `select table_name, privilege_type from information_schema.role_table_grants
-        where grantee = 'teka_app' and table_name in ('learning_session', 'session_day_binding', 'activity_event', 'observation') order by 1, 2`,
+        where grantee = 'teka_app' and table_schema = 'public' and table_name in ('learning_session', 'session_day_binding', 'activity_event', 'observation') order by 1, 2`,
     );
     expect(lg.rows.map((x) => `${x.table_name}:${x.privilege_type}`)).toEqual([
       "activity_event:SELECT",
@@ -197,7 +197,7 @@ describe("ownership, row-level security flags and privileges", () => {
     expect((await app.query("select has_column_privilege('teka_app', 'public.observation', 'recorded_at', 'INSERT') as r")).rows).toEqual([{ r: false }]);
     const lu = await app.query<{ c: string }>(
       `select table_name || '.' || column_name as c from information_schema.column_privileges
-        where grantee = 'teka_app' and privilege_type = 'UPDATE' and table_name in ('learning_session', 'session_day_binding', 'activity_event', 'observation') order by 1`,
+        where grantee = 'teka_app' and privilege_type = 'UPDATE' and table_schema = 'public' and table_name in ('learning_session', 'session_day_binding', 'activity_event', 'observation') order by 1`,
     );
     expect(lu.rows.map((x) => x.c)).toEqual([
       "learning_session.closed_local_date",
@@ -207,8 +207,8 @@ describe("ownership, row-level security flags and privileges", () => {
       "learning_session.version",
     ]);
     const inv = await app.query<{ c: string; s: boolean }>(
-      `select a.attname as c, has_column_privilege('teka_app', c.oid, a.attnum, 'SELECT') as s from pg_attribute a join pg_class c on c.oid = a.attrelid
-        where c.relname = 'household_invitation' and a.attnum > 0 and not a.attisdropped order by 1`,
+      `select a.attname as c, has_column_privilege('teka_app', c.oid, a.attnum, 'SELECT') as s from pg_attribute a join pg_class c on c.oid = a.attrelid join pg_namespace n on n.oid = c.relnamespace
+        where n.nspname = 'public' and c.relname = 'household_invitation' and a.attnum > 0 and not a.attisdropped order by 1`,
     );
     expect(inv.rows.filter((x) => !x.s).map((x) => x.c)).toEqual(["token_hash"]);
     expect(inv.rows.length).toBe(18);
@@ -389,7 +389,7 @@ describe("ownership, row-level security flags and privileges", () => {
       ["auth_mfa_pending_factor", "secret_ciphertext"],
       ["auth_mfa_challenge", "token_hash"],
     ]) {
-      const s = await app.query<{ s: boolean }>("select has_column_privilege('teka_authz', $1, $2, 'SELECT') as s", [table, column]);
+      const s = await app.query<{ s: boolean }>("select has_column_privilege('teka_authz', $1, $2, 'SELECT') as s", [`public.${table}`, column]);
       expect([table, column, s.rows[0]!.s]).toEqual([table, column, false]);
     }
     const schemaCreate = await app.query<{ a: boolean; r: boolean }>("select has_schema_privilege('teka_authz', 'public', 'CREATE') as a, has_schema_privilege('teka_app', 'public', 'CREATE') as r");
