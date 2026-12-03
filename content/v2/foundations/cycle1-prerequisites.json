@@ -1,0 +1,41 @@
+{
+  "schema": "teka-v2-prerequisites/1",
+  "releaseId": "fr-cycle1-2026-2027",
+  "version": 1,
+  "rule": "An edge is added only where the dependent family's verbatim entry note names the prerequisite family code. Within one grade it links the first-introduced objective of the named family (.01) to the first-introduced objective of the dependent family (.01), and only when the prerequisite is introduced in a strictly earlier month. Each entryNote quotes the dependent's note exactly and stays a note. Other entry notes name no family code and give no edge. All edges are provisional pending preschool educator review.",
+  "edges": [
+    { "prerequisiteId": "LAN.SYN.PS.01", "dependentId": "LAN.DISC.PS.01", "basis": "entry_note_family_reference", "entryNote": "LAN.SYN, contextual facts", "review": { "status": "provisional_educator_pending", "note": "provisional; preschool educator review pending" } },
+    { "prerequisiteId": "LAN.SYN.MS.01", "dependentId": "LAN.DISC.MS.01", "basis": "entry_note_family_reference", "entryNote": "LAN.SYN, contextual facts", "review": { "status": "provisional_educator_pending", "note": "provisional; preschool educator review pending" } },
+    { "prerequisiteId": "LAN.SYN.GS.01", "dependentId": "LAN.DISC.GS.01", "basis": "entry_note_family_reference", "entryNote": "LAN.SYN, contextual facts", "review": { "status": "provisional_educator_pending", "note": "provisional; preschool educator review pending" } },
+
+    { "prerequisiteId": "LAN.VOC.PS.01", "dependentId": "LAN.PHON.PS.01", "basis": "entry_note_family_reference", "entryNote": "LAN.VOC; accessible sound", "review": { "status": "provisional_educator_pending", "note": "provisional; preschool educator review pending" } },
+    { "prerequisiteId": "LAN.VOC.MS.01", "dependentId": "LAN.PHON.MS.01", "basis": "entry_note_family_reference", "entryNote": "LAN.VOC; accessible sound", "review": { "status": "provisional_educator_pending", "note": "provisional; preschool educator review pending" } },
+    { "prerequisiteId": "LAN.VOC.GS.01", "dependentId": "LAN.PHON.GS.01", "basis": "entry_note_family_reference", "entryNote": "LAN.VOC; accessible sound", "review": { "status": "provisional_educator_pending", "note": "provisional; preschool educator review pending" } },
+
+    { "prerequisiteId": "LAN.PHON.PS.01", "dependentId": "LAN.LET.PS.01", "basis": "entry_note_family_reference", "entryNote": "LAN.PHON plus visual identity", "review": { "status": "provisional_educator_pending", "note": "provisional; preschool educator review pending" } },
+    { "prerequisiteId": "LAN.PHON.MS.01", "dependentId": "LAN.LET.MS.01", "basis": "entry_note_family_reference", "entryNote": "LAN.PHON plus visual identity", "review": { "status": "provisional_educator_pending", "note": "provisional; preschool educator review pending" } },
+
+    { "prerequisiteId": "LAN.VOC.PS.01", "dependentId": "LAN.STORY.PS.01", "basis": "entry_note_family_reference", "entryNote": "LAN.VOC and sequence", "review": { "status": "provisional_educator_pending", "note": "provisional; preschool educator review pending" } },
+    { "prerequisiteId": "LAN.VOC.MS.01", "dependentId": "LAN.STORY.MS.01", "basis": "entry_note_family_reference", "entryNote": "LAN.VOC and sequence", "review": { "status": "provisional_educator_pending", "note": "provisional; preschool educator review pending" } },
+    { "prerequisiteId": "LAN.VOC.GS.01", "dependentId": "LAN.STORY.GS.01", "basis": "entry_note_family_reference", "entryNote": "LAN.VOC and sequence", "review": { "status": "provisional_educator_pending", "note": "provisional; preschool educator review pending" } },
+
+    { "prerequisiteId": "LAN.STORY.PS.01", "dependentId": "LAN.WRITE.PS.01", "basis": "entry_note_family_reference", "entryNote": "LAN.STORY and LAN.DISC", "review": { "status": "provisional_educator_pending", "note": "provisional; preschool educator review pending" } },
+    { "prerequisiteId": "LAN.DISC.PS.01", "dependentId": "LAN.WRITE.PS.01", "basis": "entry_note_family_reference", "entryNote": "LAN.STORY and LAN.DISC", "review": { "status": "provisional_educator_pending", "note": "provisional; preschool educator review pending" } },
+    { "prerequisiteId": "LAN.STORY.MS.01", "dependentId": "LAN.WRITE.MS.01", "basis": "entry_note_family_reference", "entryNote": "LAN.STORY and LAN.DISC", "review": { "status": "provisional_educator_pending", "note": "provisional; preschool educator review pending" } },
+    { "prerequisiteId": "LAN.DISC.MS.01", "dependentId": "LAN.WRITE.MS.01", "basis": "entry_note_family_reference", "entryNote": "LAN.STORY and LAN.DISC", "review": { "status": "provisional_educator_pending", "note": "provisional; preschool educator review pending" } },
+    { "prerequisiteId": "LAN.STORY.GS.01", "dependentId": "LAN.WRITE.GS.01", "basis": "entry_note_family_reference", "entryNote": "LAN.STORY and LAN.DISC", "review": { "status": "provisional_educator_pending", "note": "provisional; preschool educator review pending" } },
+    { "prerequisiteId": "LAN.DISC.GS.01", "dependentId": "LAN.WRITE.GS.01", "basis": "entry_note_family_reference", "entryNote": "LAN.STORY and LAN.DISC", "review": { "status": "provisional_educator_pending", "note": "provisional; preschool educator review pending" } },
+
+    { "prerequisiteId": "PHY.MOVE.PS.01", "dependentId": "PHY.BAL.PS.01", "basis": "entry_note_family_reference", "entryNote": "PHY.MOVE", "review": { "status": "provisional_educator_pending", "note": "provisional; preschool educator review pending" } },
+    { "prerequisiteId": "PHY.MOVE.MS.01", "dependentId": "PHY.BAL.MS.01", "basis": "entry_note_family_reference", "entryNote": "PHY.MOVE", "review": { "status": "provisional_educator_pending", "note": "provisional; preschool educator review pending" } },
+    { "prerequisiteId": "PHY.MOVE.GS.01", "dependentId": "PHY.BAL.GS.01", "basis": "entry_note_family_reference", "entryNote": "PHY.MOVE", "review": { "status": "provisional_educator_pending", "note": "provisional; preschool educator review pending" } },
+
+    { "prerequisiteId": "MAT.CARD.PS.01", "dependentId": "MAT.PROB.PS.01", "basis": "entry_note_family_reference", "entryNote": "MAT.CARD, comprehension of situation", "review": { "status": "provisional_educator_pending", "note": "provisional; preschool educator review pending" } },
+    { "prerequisiteId": "MAT.CARD.MS.01", "dependentId": "MAT.PROB.MS.01", "basis": "entry_note_family_reference", "entryNote": "MAT.CARD, comprehension of situation", "review": { "status": "provisional_educator_pending", "note": "provisional; preschool educator review pending" } },
+    { "prerequisiteId": "MAT.CARD.GS.01", "dependentId": "MAT.PROB.GS.01", "basis": "entry_note_family_reference", "entryNote": "MAT.CARD, comprehension of situation", "review": { "status": "provisional_educator_pending", "note": "provisional; preschool educator review pending" } }
+  ],
+  "deferred": [
+    { "dependentFamily": "LAN.SYN", "prerequisiteFamily": "LAN.VOC", "grades": ["PS", "MS", "GS"], "reason": "Entry note names LAN.VOC, but LAN.VOC.01 and LAN.SYN.01 are both introduced in 2026-09 in every grade: no strictly earlier placement. Educator decision pending." },
+    { "dependentFamily": "LAN.LET", "prerequisiteFamily": "LAN.PHON", "grades": ["GS"], "reason": "Entry note names LAN.PHON, but LAN.PHON.GS.01 and LAN.LET.GS.01 are both introduced in 2026-10: no strictly earlier placement. Educator decision pending." }
+  ]
+}

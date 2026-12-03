@@ -1,0 +1,30 @@
+{
+  "schema": "teka-v2-curriculum-release/1",
+  "releaseId": "fr-cycle1-2026-2027",
+  "releaseVersion": "fr-cycle1-2026-2027/v0.2-objectives-draft.1",
+  "academicYear": "2026-2027",
+  "window": { "start": "2026-09", "end": "2027-07" },
+  "status": "provisional",
+  "reviewNote": "provisional; preschool educator review pending",
+  "gradeCodes": ["PS", "MS", "GS"],
+  "monthPolicy": "Stages may share a closing month, with distinct planned exposures. Later source subobjectives use available later placement within the family. Draft for educator reassignment and splitting against official objective tables.",
+  "sources": [
+    {
+      "key": "C1",
+      "citationVersion": 1,
+      "url": "https://eduscol.education.gouv.fr/sites/default/files/document/programme-cycle-1-consolide-127565.pdf",
+      "pagination": "official printed pages",
+      "sha256": "15f244ef5937eaead0a4eb85cb11fceb34cb8a0ac0453ec0a6df5b12006bee8a"
+    },
+    {
+      "key": "EVAR",
+      "citationVersion": 1,
+      "url": "https://www.education.gouv.fr/bo/2025/Hebdo6/MENE2503064A",
+      "anchor": "Annexe, maternelle, three strands and age bands"
+    }
+  ],
+  "documents": {
+    "objectives": "content/v2/foundations/cycle1-objectives.json",
+    "prerequisites": "content/v2/foundations/cycle1-prerequisites.json"
+  }
+}

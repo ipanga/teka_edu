@@ -1,0 +1,9 @@
+{
+  "schema": "teka-v2-grade-registry/1",
+  "version": 1,
+  "grades": [
+    { "code": "PS", "labelFr": "Petite section", "cycle": "cycle-1", "ordinal": 1, "developmentalBand": "before-four", "status": "active" },
+    { "code": "MS", "labelFr": "Moyenne section", "cycle": "cycle-1", "ordinal": 2, "developmentalBand": "from-four", "status": "active" },
+    { "code": "GS", "labelFr": "Grande section", "cycle": "cycle-1", "ordinal": 3, "developmentalBand": "from-five", "status": "active" }
+  ]
+}

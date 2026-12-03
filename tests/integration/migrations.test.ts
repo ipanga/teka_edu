@@ -129,7 +129,7 @@ afterAll(() => {
 });
 
 describe("the reviewed journal", () => {
-  it("keeps the Phase 3A and 3B entries unchanged and appends 0009 and 0010 (Phase 3C.1), 0011 and 0012 (Phase 3C.2), 0013-0015 (Phase 3C.3), 0016 (Phase 3D.1), then 0017, 0018 and the forward 0019 (Phase 3D.2), then the forwards 0020 (Phase 3E E1), 0021 (Phase 3E A2), 0022 (Phase 3E B/C/D) and 0023 (OVH S3)", () => {
+  it("keeps the Phase 3A and 3B entries unchanged and appends 0009 and 0010 (Phase 3C.1), 0011 and 0012 (Phase 3C.2), 0013-0015 (Phase 3C.3), 0016 (Phase 3D.1), then 0017, 0018 and the forward 0019 (Phase 3D.2), then the forwards 0020 (Phase 3E E1), 0021 (Phase 3E A2), 0022 (Phase 3E B/C/D), 0023 (OVH S3) and the additive 0024 (V2 Phase 02)", () => {
     expect(journal.entries.map((e) => [e.idx, e.tag, e.when])).toEqual([
       [0, "0000_foundation_schema", 1792970591053],
       [1, "0001_security_invariants_and_grants", 1792970635058],
@@ -157,8 +157,12 @@ describe("the reviewed journal", () => {
       [22, "0022_editorial_canonical_readiness", journal.entries[22]!.when],
       // OVH S3: the forward 0023 (production purpose, Codex-reviewed).
       [23, "0023_production_purpose", journal.entries[23]!.when],
+      // V2 Phase 02: exactly ONE additive 0024 (the separate V2 schema; exact tag pinned in tests/unit/production-purpose.test.ts).
+      [24, journal.entries[24]?.tag, journal.entries[24]?.when],
     ]);
-    expect(ALL).toBe(24);
+    expect(journal.entries[24]!.tag).toMatch(/^0024_[a-z0-9_]*v2[a-z0-9_]*$/);
+    // Every general upgrade / atomicity block below uses ALL, so it now applies the reviewed 0024 too.
+    expect(ALL).toBe(25);
     for (let i = 1; i < ALL; i++) expect(journal.entries[i]!.when).toBeGreaterThan(journal.entries[i - 1]!.when);
   });
 });

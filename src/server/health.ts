@@ -12,8 +12,11 @@ export function releaseSha(env: Readonly<Record<string, string | undefined>> = p
 }
 
 /**
- * The schema level this code expects (migration 0023 public.teka_schema_release(); unit-pinned to the last journal
- * tag). A later migration that changes the schema replaces the SQL constant and this value together.
+ * The schema level this code expects (migration 0023 public.teka_schema_release(); unit-pinned to the 0023 journal
+ * tag and SQL constant). This is the LEGACY schema marker: V2 Phase 02 migration 0024 is additive and only introduces
+ * the separate V2 schema, so it neither redefines the SQL constant nor changes this value (pinned in
+ * tests/unit/production-purpose.test.ts). A later migration that changes the legacy schema replaces the SQL constant
+ * and this value together.
  */
 export const EXPECTED_SCHEMA_RELEASE = "0023_production_purpose";
 

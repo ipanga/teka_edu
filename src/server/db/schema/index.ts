@@ -9,3 +9,4 @@ export * from "./mail";
 export * from "./mfa";
 export * from "./observation";
 export * from "./platform";
+export * from "./v2";

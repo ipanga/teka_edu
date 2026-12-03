@@ -118,9 +118,13 @@ describe("authored migration 0016 (static review aids; NOT applied by this suite
     expect(journal.entries[16]).toMatchObject({ idx: 16, tag: "0016_mail_outbox" });
     // Phase 3D.2: nothing between 0016 and the two editorial migrations and their forward 0019; Phase 3E E1: the
     // reviewed forward 0020 (lesson rules v2, authored); Phase 3E A2: the forward 0021 (effective rules, authored);
-    // Phase 3E B/C/D: the forward 0022 (canonical readiness, authored); OVH S3: the forward 0023 (production purpose),
+    // Phase 3E B/C/D: the forward 0022 (canonical readiness, authored); OVH S3: the forward 0023 (production purpose);
+    // V2 Phase 02: exactly one additive 0024 (separate V2 schema; pinned in tests/unit/production-purpose.test.ts),
     // nothing after it.
-    expect(journal.entries.slice(17).map((e) => e.tag)).toEqual([
+    expect(journal.entries).toHaveLength(25);
+    expect(journal.entries[24]).toMatchObject({ idx: 24 });
+    expect(journal.entries[24]!.tag).toMatch(/^0024_[a-z0-9_]*v2[a-z0-9_]*$/);
+    expect(journal.entries.slice(17, 24).map((e) => e.tag)).toEqual([
       "0017_editorial_workflow",
       "0018_editorial_roles_and_functions",
       "0019_editorial_withdraw_record_variable",
