@@ -27,14 +27,43 @@ export function pilotInstantFr(iso: string): string {
 
 export const FAMILY_COPY = {
   // Entry page (/app/pilote).
-  entryTitle: "Pilote V2 : le jardin d’Oka",
+  entryTitle: "Qui joue aujourd’hui ?",
+  chooserLead: "Choisissez l’enfant : ses jeux de la journée de démonstration l’attendent dans le jardin d’Oka.",
+  pilotTag: "Pilote V2 · données de démonstration",
+  helpHeading: "Conseils pour accompagner",
+  helpTips: [
+    "Restez à côté de l’enfant. Il peut s’arrêter quand il veut avec « Arrêter pour aujourd’hui » : la séance est gardée.",
+    "Une erreur n’a aucune conséquence : un nouvel essai est proposé.",
+    "Pendant le jeu, le son peut être coupé : la consigne reste écrite à l’écran.",
+  ],
+
+  // Child home (Phase 01 composition).
+  greeting: (name: string) => `Bonjour ${name} ! Je suis Oka. Touche le gros bouton vert pour jouer avec moi.`,
+  greetingDone: (name: string) => `Bravo ${name} ! Tes jeux du jour sont finis.`,
+  greetingEmpty: (name: string) => `Bonjour ${name} ! Il n’y a pas de jeu aujourd’hui.`,
+  today: "Jeux du jour",
+  play: "Jouer",
+  playAgain: "Rejouer",
+  // Accessible name of the big button, whose visible label is always « Jouer ».
+  playName: (action: string, title: string) => (action === "Jouer" ? `Jouer : ${title}` : `Jouer : ${title} — ${action}`),
+  listenIntro: (title: string) => `Écouter la présentation : ${title}`,
+  soundOn: "Son",
+  // Accessible names of the « Son » button: they start with its visible label.
+  soundListen: "Son : écouter le jeu proposé",
+  soundStop: "Son : arrêter la lecture",
+  soundRegion: "Sans le son",
+  soundFailed: "Le son ne marche pas pour le moment.",
+  soundRetry: "Remettre le son",
+  switchChild: "Changer d’enfant",
+  parentZone: "Pour les parents",
+  parentZoneHeading: (name: string) => `Pour les parents : ${name}`,
+  backToHome: "Revenir à l’écran de jeu",
   entryLede: "Choisissez l’enfant qui va jouer : ses leçons pilotes de la journée de démonstration l’attendent dans le jardin.",
   entryFixture: "Données de démonstration : rien de ce qui est fait ici ne modifie les séances, le calendrier ou la progression habituels.",
   entryEmptyOwner: "Aucun profil d’enfant actif dans ce foyer. Ajoutez d’abord un enfant depuis « Mes enfants ».",
   entryEmptyCaregiver: "Aucun profil actif ne vous a été confié dans ce foyer.",
   entryChildrenHeading: "Qui va jouer ?",
-  entryOpen: (name: string) => `Ouvrir le pilote de ${name}`,
-  entryOpenVisible: "Ouvrir",
+  entryOpenVisible: "Commencer",
   accessOwner: "Vous gérez ce profil",
   accessRecord: "Confié en lecture et enregistrement",
   accessRead: "Confié en lecture seule",

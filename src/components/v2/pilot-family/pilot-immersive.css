@@ -1,20 +1,20 @@
-/* TEKA-V2-P03 immersive child session « Le jardin d’Oka ».
+/* TEKA-V2-P03 shell adjustments of the family pilot.
    GLOBAL on purpose: a CSS module cannot reach the family shell (AppShell). Next keeps a global
-   stylesheet after client navigation, so EVERY rule below is keyed on [data-pilot-immersive],
-   which only the child mode of PilotFamilyChild.tsx renders. Without that element (any other
-   page, the parent mode, a browser without :has()) nothing here applies.
-   While the child plays: no family navigation (sidebar, top bar, tab bar), no account e-mail, no
-   child header links; the page keeps its <main id="main"> (skip link target), its single h1 (the
-   child's name, kept for assistive tech only) and the session bar's exit and parent controls.
-   No fullscreen, no overlay, no focus trap: the document scrolls and tabs as usual. */
+   stylesheet after client navigation, so EVERY rule below is keyed on a pilot attribute.
+   - [data-pilot-immersive] (child home and play): no family navigation, account e-mail or top bar.
+   - [data-pilot-parent] (chooser, parent zone): the cream canvas and the white parent bar run edge
+     to edge. The parent zone keeps the family navigation.
+   - [data-pilot-chooser] (« Qui joue ? » only): no sidebar, top bar or tab bar; the way back is the
+     page's own « Mes enfants » link.
+   The page keeps its <main id="main"> and its single h1. No fullscreen, overlay or focus trap. */
 
-body:has([data-pilot-immersive]) {
+body:has([data-pilot-immersive]),
+body:has([data-pilot-parent]) {
   background: #fff7e8;
 }
 
 body:has([data-pilot-immersive]) .app {
   grid-template-columns: minmax(0, 1fr);
-  background: linear-gradient(180deg, #ddf0ff 0, #fff7e8 22rem);
 }
 
 body:has([data-pilot-immersive]) .sidebar,
@@ -23,33 +23,30 @@ body:has([data-pilot-immersive]) .tabbar {
   display: none;
 }
 
-body:has([data-pilot-immersive]) main {
-  max-width: 1240px;
-  padding: clamp(12px, 2.4vw, 28px) clamp(10px, 2.4vw, 32px) calc(clamp(20px, 3vw, 40px) + env(safe-area-inset-bottom));
-}
-
-html:has([data-pilot-immersive]) {
-  scroll-padding-bottom: 24px;
-}
-
-/* The child page header (src/app/app/pilote/[childId]/page.tsx): links and notices removed from
-   view and from the Tab order; the h1 stays in the accessibility tree, visually hidden. */
-body:has([data-pilot-immersive]) [data-pilot-chrome] {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
+body:has([data-pilot-immersive]) main,
+body:has([data-pilot-parent]) main {
+  max-width: none;
+  margin: 0;
   padding: 0;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-  border: 0;
 }
 
-body:has([data-pilot-immersive]) [data-pilot-chrome] > :not(.page-head),
-body:has([data-pilot-immersive]) [data-pilot-chrome] .back-link,
-body:has([data-pilot-immersive]) [data-pilot-chrome] .row,
-body:has([data-pilot-immersive]) [data-pilot-chrome] .avatar,
-body:has([data-pilot-immersive]) [data-pilot-chrome] .kid-id {
+/* The tab bar of small screens stays clear of the parent content. */
+body:has([data-pilot-parent]) main {
+  padding-bottom: calc(72px + env(safe-area-inset-bottom));
+}
+
+/* Chooser: the original screen, edge to edge (after the rules above, which it overrides). */
+body:has([data-pilot-chooser]) .app {
+  grid-template-columns: minmax(0, 1fr);
+  background: none;
+}
+
+body:has([data-pilot-chooser]) .sidebar,
+body:has([data-pilot-chooser]) .topbar,
+body:has([data-pilot-chooser]) .tabbar {
   display: none;
+}
+
+body:has([data-pilot-chooser]) main {
+  padding-bottom: 0;
 }

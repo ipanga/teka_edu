@@ -579,7 +579,12 @@ describe("PilotPlayer markup", () => {
     s = step(s, { type: "advance", activityKey: "ecoute-chat" });
     s = step(s, { type: "start", activityKey: "range-fruits-legumes" });
     const html = decode(render(s));
-    expect(count(html, `aria-pressed="false"`)).toBe(3);
+    // Scoped to the item selection buttons: the game bar's « Son » toggle also carries aria-pressed.
+    const itemButtons = html.match(/<button\b[^>]*class="discover-card [^"]*"[^>]*>/g) ?? [];
+    expect(itemButtons).toHaveLength(3);
+    for (const button of itemButtons) expect(button).toContain(`aria-pressed="false"`);
+    const soundToggle = html.match(/<button\b[^>]*class="ctl ctl--mute"[^>]*>/)?.[0];
+    expect(soundToggle).toContain(`aria-pressed="false"`);
     expect(html).toContain(`aria-label="${COPY.sortPlaceIn("les fruits")}"`);
     expect(html).toContain(`aria-label="${COPY.sortPlaceIn("les légumes")}"`);
     expect(html).toContain(COPY.sortTray);

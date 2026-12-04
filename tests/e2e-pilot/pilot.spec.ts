@@ -5,11 +5,15 @@
  * Against an EXISTING local app (V2 fixture gate on) with a REAL adult account and three fictional
  * children read from the private JSON named by TEKA_V2_FAMILY_FIXTURE:
  *   { email, password, cookie, household, children: [{ id, grade: "PS"|"MS"|"GS", placed }] }
+ * Family UI (Phase 01 composition): a placed, writable child lands on the child home; the day's plans
+ * are behind « Pour les parents »; a game is left with « Pause » then « Quitter le jeu » (back to the
+ * child home, run kept); the child's profile is linked from the parent zone and the completion screen.
+ * Each grade also checks chooser -> child home -> play in two activations.
  * One whole lesson per grade, through the real family page (src/components/v2/pilot-family/**) and
  * the real player (src/components/v2/pilot/**), every answer chosen from the authored descriptors
  * content/v2/pilot/*.json:
- *   - PS, pointer: help, a sampled retry, reload at an introduction and in practice, pause (child
- *     exit) and resume, completion, reload, replay from the plans, parent exit;
+ *   - PS, pointer: help, a sampled retry, reload at an introduction and in practice, pause / quit
+ *     and resume, completion, reload, replay from the plans, parent exit (profile);
  *   - MS, keyboard only (Tab / Shift+Tab, Enter, Space, arrows, Escape): owner placement when
  *     unplaced, sorting with focus follow-up, a sampled retry keeping placements, Escape put-down,
  *     completion, reload, replay from the completion screen, child exit;
@@ -552,10 +556,21 @@ const button = (scope: Locator | Page, name: string) => scope.getByRole("button"
 const heading = (scope: Locator | Page, name: string) => scope.getByRole("heading", { name, exact: true });
 const playerRegion = (page: Page) => page.getByRole("region", { name: COPY.playerRegion, exact: true });
 
+const childHome = (page: Page) => page.locator(".teka-phase01 > .screen.screen--home");
+const parentZone = (page: Page) => page.locator(".teka-phase01 > .screen.screen--parent");
+const playButton = (page: Page) => childHome(page).locator(".hero__action > button.play-btn");
+/** Parent-zone plan entry only (the child home's day tiles are also list items with the title). */
 function planItem(page: Page, title: string): Locator {
-  return page.locator("li").filter({ has: page.getByRole("heading", { level: 3, name: title, exact: true }) });
+  return parentZone(page)
+    .locator("li")
+    .filter({ has: page.getByRole("heading", { level: 3, name: title, exact: true }) });
 }
 const planStatus = (plan: Locator) => plan.locator("strong");
+/** Child-home day tile of one lesson. */
+const dayTile = (page: Page, title: string) =>
+  childHome(page)
+    .locator("section.today li.act-item")
+    .filter({ has: page.getByRole("heading", { level: 3, name: title, exact: true }) });
 /** « Commencer / Reprendre / Recommencer » + a screen-reader suffix (lesson title and child's name). */
 const planButton = (plan: Locator, label: string) => plan.getByRole("button", { name: new RegExp(`^${esc(label)}(\\s|$)`) });
 /** compare_quantities: named by the label, followed by the described count. */
@@ -637,7 +652,18 @@ async function expectProgress(r: Locator, i: number, n: number): Promise<void> {
   await expect(r.getByText(COPY.progress(i + 1, n), { exact: true })).toBeAttached();
 }
 
+/** The Phase 01 lesson composition: game bar, one dot per activity, stage, Oka's footer. */
+async function expectPlayerShell(r: Locator, n: number): Promise<void> {
+  const screen = r.locator(".screen.screen--player.grade-ps");
+  await expect(screen).toBeVisible();
+  for (const c of [".ctl--pause", ".ctl--replay", ".ctl--mute"]) await expect(screen.locator(`header.player-bar button${c}`)).toBeVisible();
+  await expect(screen.locator("ol.dots > li.dot")).toHaveCount(n);
+  await expect(screen.locator("section.stage")).toBeVisible();
+  await expect(screen.locator("footer.player-foot")).toBeVisible();
+}
+
 async function expectIntro(r: Locator, a: Act, i: number, n: number, focus = false): Promise<void> {
+  await expectPlayerShell(r, n);
   await expectProgress(r, i, n);
   const h = heading(r, COPY.introHeading);
   await expect(h).toBeVisible();
@@ -686,6 +712,7 @@ async function expectCompletion(r: Locator, lesson: AuthoredLesson, focus: boole
 async function audioControl(r: Locator, sum: Summary): Promise<void> {
   const speaker = button(r, COPY.listen);
   await expect(speaker).toBeVisible();
+  await expect(speaker).toHaveClass(/(^|\s)ctl--replay(\s|$)/);
   await expect(speaker).toHaveAttribute("data-audio-status", "idle");
   if ((await speaker.getAttribute("aria-disabled")) === "true") {
     sum.audio.missing++;
@@ -808,15 +835,101 @@ async function drainToCompletion(k: Kit, start: { stage: string; activityIndex: 
   await expectCompletion(k.r, k.lesson, true);
 }
 
-async function openChildPage(k: Kit): Promise<void> {
+/** The child home, default screen of a placed child: Phase 01 composition, no family shell, no parent plans. */
+async function expectChildHome(k: Kit): Promise<void> {
+  const home = childHome(k.page);
+  await expect(home).toBeVisible();
+  await expect(home).toHaveClass(k.child.grade === "GS" ? /(^|\s)grade-gs(\s|$)/ : /(^|\s)grade-ps(\s|$)/);
+  await expect(home.locator("header.child-bar .who .who__name")).toBeVisible();
+  await expect(home.locator("header.child-bar .who .chip")).toHaveText(GRADE_LABEL_FR[k.child.grade]);
+  await expect(home.locator("section.hero .mascot.mascot--lg .bubble")).toBeVisible();
+  await expect(playButton(k.page)).toBeVisible();
+  await expect(dayTile(k.page, k.lesson.titleFr).locator("button.act-card")).toBeVisible();
+  await expect(home.locator("nav.home-nav").getByRole("button", { name: C.parentZone, exact: true })).toBeVisible();
+  await expect(parentZone(k.page)).toHaveCount(0);
+  await expect(heading(k.page, C.placementHeading)).toHaveCount(0);
+  await expect(k.page.locator(".sidebar:visible, .topbar:visible, .tabbar:visible")).toHaveCount(0);
+}
+
+/** Child home with this lesson's stored state: the big button and the day tile agree. */
+async function expectHomeRun(k: Kit, status: string, label: string): Promise<void> {
+  await expectChildHome(k);
+  await expect(dayTile(k.page, k.lesson.titleFr).locator("strong")).toHaveText(status);
+  await expect(playButton(k.page)).toHaveAccessibleName(C.playName(label, k.lesson.titleFr));
+  await expect(playButton(k.page).getByText("Jouer", { exact: true })).toBeVisible();
+}
+
+/** « Pour les parents »: from the child home to the placement and the day's plans. */
+async function openParentZone(k: Kit): Promise<void> {
+  await k.d.activate(button(childHome(k.page), C.parentZone));
+  await expect(parentZone(k.page)).toBeVisible();
+  await expect(childHome(k.page)).toHaveCount(0);
+  await expect(k.page.getByRole("heading", { level: 2, name: C.placementHeading, exact: true })).toBeVisible();
+}
+
+/** Leaves the game: « Pause » then « Quitter le jeu », back to the child home. */
+async function quitGame(k: Kit): Promise<void> {
+  await expect(button(k.page, C.childExit)).toHaveCount(0);
+  await k.d.activate(button(k.r, COPY.pauseTitle));
+  const dialog = k.r.getByRole("dialog", { name: COPY.pauseTitle, exact: true });
+  await expect(dialog).toBeVisible();
+  await expect(button(dialog, COPY.resume)).toBeFocused();
+  await k.d.activate(button(dialog, COPY.quit));
+  await expect(childHome(k.page)).toBeVisible();
+  await expect(k.r).toHaveCount(0);
+}
+
+/** One activation on the chooser: the fixture child's card. */
+async function chooseChild(k: Kit): Promise<void> {
   await k.page.goto("/app/pilote");
   await expect(k.page.getByRole("heading", { level: 1, name: C.entryTitle, exact: true })).toBeVisible();
   expect(await markChildLink(k.page, k.child.id), "the fixture child is listed exactly once on /app/pilote").toBe(true);
   await k.d.activate(k.page.locator("a[data-e2e-pilot-target]"));
   const want = `/app/pilote/${k.child.id}`;
   await k.page.waitForURL((u) => u.pathname.toLowerCase() === want);
-  await expect(k.page.getByRole("heading", { level: 2, name: C.placementHeading, exact: true })).toBeVisible();
-  registerPrivate(((await k.page.getByRole("heading", { level: 1 }).textContent()) ?? "").trim());
+}
+
+/** Ends in the parent zone, whichever screen is the child's default. */
+async function openChildPage(k: Kit): Promise<void> {
+  await chooseChild(k);
+  const name = k.page.getByRole("heading", { level: 1 });
+  await expect(name).toBeAttached();
+  registerPrivate(((await name.textContent()) ?? "").trim());
+  const v = await childView(k.page, k.child.id);
+  const placed = v.placement.source === "v2_enrollment" || v.placement.source === "v1_level_mapping";
+  const homeByDefault = v.enabled && v.access.canWrite && placed;
+  if (k.child.placed) expect(homeByDefault, "a child marked placed lands on the child home").toBe(true);
+  if (homeByDefault) {
+    await expect(childHome(k.page)).toBeVisible();
+    await expect(parentZone(k.page)).toHaveCount(0);
+    await expect(heading(k.page, C.placementHeading)).toHaveCount(0);
+    await openParentZone(k);
+  } else {
+    await expect(parentZone(k.page)).toBeVisible();
+    await expect(childHome(k.page)).toHaveCount(0);
+    await expect(k.page.getByRole("heading", { level: 2, name: C.placementHeading, exact: true })).toBeVisible();
+  }
+}
+
+/**
+ * Chooser -> child home -> play in exactly two activations, on the fresh run: it is resumed, not
+ * recreated, and stays at the first introduction.
+ */
+async function verifyTwoActivationsToPlay(k: Kit): Promise<void> {
+  const n = k.lesson.activities.length;
+  const before = (await childView(k.page, k.child.id, k.lessonVersionId)).session?.history.length ?? 0;
+  await chooseChild(k); // activation 1
+  await expectHomeRun(k, C.runProgress(0, n), C.resume);
+  await expect(playButton(k.page)).toBeFocused();
+  await axeScan(k.page, `${k.child.grade} child home`, k.sum);
+  const res = await withPost(k.page, k.apiPath, "open", () => k.d.activate(playButton(k.page))); // activation 2
+  inc(k.sum.openStatuses, res.status);
+  expectPostOk(res, "play from the child home");
+  expect(res.status, "playing from the home reopens the stored run").toBe(200);
+  await expectIntro(k.r, nth(k.lesson.activities, 0), 0, n);
+  const session = (await childView(k.page, k.child.id, k.lessonVersionId)).session;
+  expect(session?.history.length === before, "playing from the home adds no attempt").toBe(true);
+  expect(session?.snapshot?.stage === "intro" && session.snapshot.activityIndex === 0, "the run is still at the first introduction").toBe(true);
 }
 
 /** The owner places the child (fixture calendar, through the real form) only when it has no V2 placement yet. */
@@ -914,6 +1027,10 @@ async function verifyCompletionAndReplay(k: Kit, via: "plan" | "completion", fin
 
   await secretStep("completion summary, stored as complete, still shown after a reload", async () => {
     await expectCompletion(r, k.lesson, true);
+    const profile = r.getByRole("link", { name: C.parentExit, exact: true });
+    await expect(profile).toBeVisible();
+    const profilePath = await profile.evaluate((el) => new URL((el as HTMLAnchorElement).href).pathname.toLowerCase());
+    expect(profilePath === `/app/enfants/${k.child.id}`, "the completion screen links to the child's profile").toBe(true);
     await axeScan(page, `${k.child.grade} completion`, k.sum);
     const session = (await childView(page, k.child.id, k.lessonVersionId)).session;
     expect(session !== null && session.snapshot?.stage === "complete", "the run is stored as complete").toBe(true);
@@ -932,6 +1049,8 @@ async function verifyCompletionAndReplay(k: Kit, via: "plan" | "completion", fin
       res = await withPost(page, k.apiPath, "open", () => d.activate(button(r, C.completionReplay)));
     } else {
       await d.activate(button(r, C.completionBack));
+      await expectHomeRun(k, C.runComplete, C.playAgain);
+      await openParentZone(k);
       await expect(planStatus(plan)).toHaveText(C.runComplete);
       await axeScan(page, `${k.child.grade} parent plans (complete)`, k.sum);
       res = await withPost(page, k.apiPath, "open", () => d.activate(planButton(plan, C.replay)));
@@ -958,12 +1077,13 @@ async function verifyCompletionAndReplay(k: Kit, via: "plan" | "completion", fin
   });
 
   await secretStep(`${finalExit} exit keeps the replay run`, async () => {
-    if (finalExit === "child") {
-      await d.activate(button(page, C.childExit));
-      await expect(planStatus(plan)).toHaveText(C.runProgress(0, n));
-      await expect(planButton(plan, C.resume)).toBeVisible();
-    } else {
-      await d.activate(page.getByRole("link", { name: C.parentExit, exact: true }));
+    await quitGame(k);
+    await expectHomeRun(k, C.runProgress(0, n), C.resume);
+    await openParentZone(k);
+    await expect(planStatus(plan)).toHaveText(C.runProgress(0, n));
+    await expect(planButton(plan, C.resume)).toBeVisible();
+    if (finalExit === "parent") {
+      await d.activate(parentZone(page).getByRole("link", { name: C.childProfile, exact: true }));
       const want = `/app/enfants/${k.child.id}`;
       await page.waitForURL((u) => u.pathname.toLowerCase() === want);
     }
@@ -1012,8 +1132,10 @@ async function psFlow(k: Kit): Promise<void> {
     k.sum.reloads++;
     await expectPractice(r, a, 1, n, false);
 
-    // Pause: the child exit keeps the run; the plans show where it stopped.
-    await d.activate(button(page, C.childExit));
+    // Pause then quit keeps the run; the home and the plans show where it stopped.
+    await quitGame(k);
+    await expectHomeRun(k, C.runProgress(1, n), C.resume);
+    await openParentZone(k);
     const plan = planItem(page, k.lesson.titleFr);
     await expect(planStatus(plan)).toHaveText(C.runProgress(1, n));
     const s = (await childView(page, k.child.id, k.lessonVersionId)).session?.snapshot ?? null;
@@ -1057,6 +1179,7 @@ async function sortByKeyboard(k: Kit, a: SortAct, opts: { wrongFirst?: boolean; 
     await expect(s.item(first.key)).toHaveAttribute("aria-pressed", "true");
     await d.press("Escape");
     await expect(s.item(first.key)).toHaveAttribute("aria-pressed", "false");
+    await expect(r.getByRole("dialog")).toHaveCount(0); // Escape put the image down; it did not pause
     k.sum.escapeChecks++;
   }
 
@@ -1185,6 +1308,7 @@ async function runGrade(browser: Browser, info: TestInfo, grade: PilotGrade, mod
     await secretStep("open the child's pilot page from the entry list", () => openChildPage(k));
     await secretStep("placement (the owner places the child only if unplaced)", () => ensurePlacement(k));
     await secretStep("start a fresh run (start, replay, or finish-then-replay on a reused fixture)", () => prepareFreshRun(k));
+    await secretStep("chooser, child home, play: two activations", () => verifyTwoActivationsToPlay(k));
     await flow(k);
     sum.result = "passed";
   } finally {

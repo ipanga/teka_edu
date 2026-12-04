@@ -18,7 +18,7 @@ export interface PilotAudioButtonProps {
   audio: MediaRef;
   /** "large": the main speaker of a stage; "small": secondary (help, feedback). */
   size?: "large" | "small";
-  /** Caption when idle: "Écouter" (default) or "Réécouter". */
+  /** Caption when idle: "Réécouter" by default. */
   idleLabel?: string;
 }
 
@@ -50,24 +50,17 @@ export function PilotAudioButton({ clipId, audio, size = "small", idleLabel = CO
     <div className={styles.audioControl}>
       <button
         type="button"
-        className={[styles.audioButton, size === "large" ? styles.audioButtonLarge : "", active ? styles.audioButtonActive : "", status === "blocked" ? styles.audioButtonInvite : ""].join(" ")}
+        className={["ctl", size === "large" ? "" : "ctl--small", "ctl--replay"].join(" ")}
         onClick={onClick}
         aria-describedby={message ? statusId : undefined}
         aria-disabled={asset === null ? true : undefined}
         data-audio-status={status}
       >
-        <PilotIcon name={active ? "pause" : status !== "paused" && idleLabel === COPY.listenAgain ? "replay" : "speaker"} className={styles.audioIcon} />
-        {active ? (
-          <span className={styles.waves} aria-hidden="true">
-            <span />
-            <span />
-            <span />
-          </span>
-        ) : null}
-        <span className={styles.audioCaption}>{caption}</span>
+        <PilotIcon name={active ? "pause" : status === "paused" ? "speaker" : "replay"} className="icon icon--lg" />
+        <span>{caption}</span>
       </button>
       {message ? (
-        <p id={statusId} className={styles.audioStatus}>
+        <p id={statusId} className="muted">
           {message}
         </p>
       ) : null}

@@ -1,24 +1,28 @@
 "use client";
 
 /**
- * TEKA-V2-P03 child player for one immutable pilot lesson version (« Le jardin d’Oka »).
+ * TEKA-V2-P03 child player for one immutable pilot lesson version (« Le jardin d’Oka »), in the
+ * Phase 01 lesson composition: game bar (pause, progress, replay, mute), stage, Oka's bubble.
  *
  * Inputs are plain server data (lesson version, resolved media, persisted run snapshot) plus ONE
  * operation, `onTransition`, which a routed page binds to its API or a Server Action. The player
  * never decides correctness: it sends the answer and shows the stored outcome. See
  * docs/v2-phase03/PLAYER.md for props, rendering, focus, audio and keyboard semantics.
  */
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from "react";
+import "@/components/v2/pilot-phase01/phase01.css";
 import { createPilotAudioController, type PilotAudioController } from "./audio";
 import { COPY } from "./copy";
 import { PilotCompletion } from "./PilotCompletion";
 import { PilotPlayerProvider } from "./PilotContext";
 import { feedbackClipId } from "./PilotFeedback";
+import { OkaContext, OkaFigure } from "./PilotFoot";
 import { PilotIcon } from "./PilotIcon";
+import { PilotImage } from "./PilotImage";
 import { introClipId, PilotIntro } from "./PilotIntro";
-import { PilotPractice, promptClipId } from "./PilotPractice";
+import { helpClipId, PilotPractice, promptClipId } from "./PilotPractice";
 import { isNewerSnapshot, isSnapshotCoherent, isSnapshotForLesson } from "./snapshot";
-import { mediaRefKey } from "@/shared/contracts/v2/media";
+import { mediaRefKey, type MediaRef } from "@/shared/contracts/v2/media";
 import type { PilotAnswer } from "@/shared/contracts/v2/pilot";
 import type {
   PilotMediaAssets,
@@ -42,25 +46,48 @@ export interface PilotPlayerProps {
   onTransition: PilotTransitionHandler;
   /** Told about every snapshot the player adopts (e.g. to refresh a routed parent view). */
   onSnapshotChange?: (snapshot: PilotRunSnapshot) => void;
-  /** Routed actions shown in the parent part of the completion screen. */
+  /** Routed actions shown on the completion screen. */
   completionActions?: ReactNode;
   /** Heading level of the lesson title (1 when the player is the page, 2 inside a page). */
   titleLevel?: 1 | 2;
   /** Injected audio channel (tests); one is created per player otherwise. */
   audio?: PilotAudioController;
+  /** Same-origin picture of Oka, supplied by the routed page. Without it only the bubble is drawn. */
+  mascotSrc?: string;
+  /**
+   * Leave the game (run kept). Adds « Quitter le jeu » to the pause dialog, and is what « Terminer »
+   * of the no-sound panel does; without it the dialog only resumes and « Terminer » just pauses.
+   */
+  onExit?: () => void;
 }
 
-export function PilotPlayer({ lesson, snapshot, media, onTransition, onSnapshotChange, completionActions, titleLevel = 1, audio: injectedAudio }: PilotPlayerProps) {
+type Clip = { id: string; src: string };
+
+export function PilotPlayer({ lesson, snapshot, media, onTransition, onSnapshotChange, completionActions, titleLevel = 1, audio: injectedAudio, mascotSrc, onExit }: PilotPlayerProps) {
   const [audio] = useState(() => injectedAudio ?? createPilotAudioController());
   const [shown, setShown] = useState(snapshot);
   const [received, setReceived] = useState(snapshot);
   const [pending, setPending] = useState<PilotTransitionRequest | null>(null);
   const [failed, setFailed] = useState<PilotTransitionRequest | null>(null);
   const [live, setLive] = useState("");
-  const stageRef = useRef<HTMLDivElement>(null);
+  const [paused, setPaused] = useState(false);
+  const [muted, setMuted] = useState(false);
+  const [helpFor, setHelpFor] = useState<string | null>(null);
+  const [exampleOpen, setExampleOpen] = useState(false);
+  const replayHintId = useId();
+  const exampleId = useId();
+  const sound = useSyncExternalStore(audio.subscribe, audio.getState, audio.getState);
+  const screenRef = useRef<HTMLDivElement>(null);
+  const pauseRef = useRef<HTMLButtonElement>(null);
+  const overlayRef = useRef<HTMLDivElement>(null);
   const focusAfterRender = useRef(false);
   const latestRequest = useRef(0);
   const mounted = useRef(false);
+  // Read after an await (a transition being saved), so they are refs beside the state.
+  const pausedRef = useRef(false);
+  const mutedRef = useRef(false);
+  const wasPaused = useRef(false);
+  const lastClip = useRef<Clip | null>(null);
 
   // A newer server snapshot passed as a prop (router refresh) replaces the one shown.
   if (snapshot !== received) {
@@ -80,39 +107,161 @@ export function PilotPlayer({ lesson, snapshot, media, onTransition, onSnapshotC
   useEffect(() => {
     if (!focusAfterRender.current) return;
     focusAfterRender.current = false;
-    stageRef.current?.querySelector<HTMLElement>("[data-pilot-focus]")?.focus();
+    screenRef.current?.querySelector<HTMLElement>("[data-pilot-focus]")?.focus();
   }, [shown]);
 
   const announce = useCallback((text: string) => {
     // A no-break space toggles so that the same sentence twice is announced twice.
-    setLive((prev) => (prev === text ? `${text} ` : text));
+    setLive((prev) => (prev === text ? `${text} ` : text));
   }, []);
 
   const content = lesson.content;
   const activity = shown.stage === "complete" ? undefined : content.activities[shown.activityIndex];
+  const complete = shown.stage === "complete";
+
+  const clipOf = (id: string, ref: MediaRef): Clip | null => {
+    const asset = media.audio[mediaRefKey(ref)];
+    return asset ? { id, src: asset.src } : null;
+  };
+
+  /** Plays from the start. Stopping first reloads the source, so a clip that failed can be retried. */
+  const playClip = (clip: Clip) => {
+    lastClip.current = clip;
+    audio.stop();
+    void audio.play(clip.id, clip.src);
+  };
 
   /** Clip that follows a stored transition (the child's tap is the gesture that allows it). */
   const autoPlay = (next: PilotRunSnapshot) => {
     const a = next.stage === "complete" ? undefined : content.activities[next.activityIndex];
-    if (!a) return;
-    const ref =
+    if (!a || mutedRef.current || pausedRef.current) return;
+    const clip =
       next.stage === "intro"
-        ? { id: introClipId(a.key), audio: a.introAudio }
+        ? clipOf(introClipId(a.key), a.introAudio)
         : next.stage === "solved"
-          ? { id: feedbackClipId(a.key, "correct"), audio: a.positiveAudio }
+          ? clipOf(feedbackClipId(a.key, "correct"), a.positiveAudio)
           : next.lastResult === "retry"
-            ? { id: feedbackClipId(a.key, "retry"), audio: a.retryAudio }
+            ? clipOf(feedbackClipId(a.key, "retry"), a.retryAudio)
             : next.lastResult === null
-              ? { id: promptClipId(a.key), audio: a.promptAudio }
+              ? clipOf(promptClipId(a.key), a.promptAudio)
               : null;
-    const asset = ref ? media.audio[mediaRefKey(ref.audio)] : undefined;
-    if (ref && asset) void audio.play(ref.id, asset.src);
+    if (clip) playClip(clip);
+  };
+
+  /** What « Réécouter » says in the current phase: introduction, praise, the open help or the prompt. */
+  const phaseClip: Clip | null = !activity
+    ? null
+    : shown.stage === "intro"
+      ? clipOf(introClipId(activity.key), activity.introAudio)
+      : shown.stage === "solved"
+        ? clipOf(feedbackClipId(activity.key, "correct"), activity.positiveAudio)
+        : helpFor === activity.key
+          ? clipOf(helpClipId(activity.key), activity.helpAudio)
+          : clipOf(promptClipId(activity.key), activity.promptAudio);
+
+  const setSound = (on: boolean) => {
+    if (on) setExampleOpen(false);
+    mutedRef.current = !on;
+    setMuted(!on);
+  };
+
+  /** An explicit request to hear something also turns the sound back on. */
+  const listen = (clip: Clip) => {
+    setSound(true);
+    playClip(clip);
+  };
+
+  const toggleMute = () => {
+    if (!muted) {
+      audio.stop();
+      setSound(false);
+    } else if (phaseClip) {
+      listen(phaseClip);
+    } else {
+      setSound(true);
+    }
+  };
+
+  const toggleHelp = (open: boolean) => {
+    if (!activity) return;
+    setHelpFor(open ? activity.key : null);
+    const clip = clipOf(helpClipId(activity.key), activity.helpAudio);
+    if (open) {
+      if (clip && !muted) playClip(clip);
+    } else if (audio.getState().clipId === helpClipId(activity.key)) {
+      audio.stop();
+    }
+  };
+
+  const pause = useCallback(() => {
+    audio.stop();
+    pausedRef.current = true;
+    setPaused(true);
+  }, [audio]);
+
+  /** « Terminer » without sound: leave as the pause dialog does. The run is already stored. */
+  const stopPlaying = () => {
+    if (!onExit) {
+      pause();
+      return;
+    }
+    audio.stop();
+    onExit();
+  };
+
+  const resume = () => {
+    pausedRef.current = false;
+    setPaused(false);
+    if (phaseClip && !muted) playClip(phaseClip);
+  };
+
+  useEffect(() => {
+    const onHidden = () => {
+      if (document.hidden && !complete) pause();
+    };
+    document.addEventListener("visibilitychange", onHidden);
+    return () => document.removeEventListener("visibilitychange", onHidden);
+  }, [complete, pause]);
+
+  // While paused everything behind the dialog is inert; focus returns to the control that opened it.
+  useEffect(() => {
+    for (const el of screenRef.current?.children ?? []) {
+      if (el !== overlayRef.current) el.toggleAttribute("inert", paused);
+    }
+    if (paused && !wasPaused.current) overlayRef.current?.querySelector<HTMLButtonElement>("button")?.focus();
+    if (!paused && wasPaused.current) pauseRef.current?.focus();
+    wasPaused.current = paused;
+  }, [paused, shown]);
+
+  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    // The sorting board consumes Escape first (it puts the picked image down).
+    if (e.key === "Escape" && !e.defaultPrevented && !paused && !complete) {
+      e.preventDefault();
+      pause();
+    }
+  };
+
+  const onDialogKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === "Escape") {
+      e.preventDefault();
+      e.stopPropagation();
+      resume();
+    } else if (e.key === "Tab") {
+      const f = [...e.currentTarget.querySelectorAll<HTMLButtonElement>("button")];
+      const i = f.indexOf(document.activeElement as HTMLButtonElement);
+      e.preventDefault();
+      f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length]?.focus();
+    }
   };
 
   const send = async (request: PilotTransitionRequest) => {
     const id = ++latestRequest.current;
     audio.stop(); // a stale clip never talks over the next stage
     setFailed(null);
+    if (request.transition.type !== "answer") {
+      setHelpFor(null);
+      setExampleOpen(false);
+    }
     setPending(request); // aria-busy on the player; no spoken "saving" for a sub-second write
     let outcome: PilotTransitionOutcome;
     try {
@@ -146,6 +295,9 @@ export function PilotPlayer({ lesson, snapshot, media, onTransition, onSnapshotC
   const Title = titleLevel === 1 ? "h1" : "h2";
   const total = content.activities.length;
   const current = Math.min(shown.activityIndex + 1, total);
+  const playable = isSnapshotForLesson(lesson, shown) && isSnapshotCoherent(content, shown);
+  const onIntro = playable && shown.stage === "intro" && activity !== undefined;
+  const firstPicture = content.activities[0]?.introIllustration;
 
   let body: ReactNode;
   if (!isSnapshotForLesson(lesson, shown)) {
@@ -153,9 +305,29 @@ export function PilotPlayer({ lesson, snapshot, media, onTransition, onSnapshotC
   } else if (!isSnapshotCoherent(content, shown)) {
     body = <StateNotice text={COPY.incoherent} />;
   } else if (shown.stage === "complete" || !activity) {
-    body = <PilotCompletion lesson={content} actions={completionActions} />;
+    body = (
+      <PilotCompletion
+        lesson={content}
+        actions={completionActions}
+        art={
+          firstPicture && media.illustrations[mediaRefKey(firstPicture)] ? (
+            <span className={["visual", "visual--image", styles.block].join(" ")}>
+              <PilotImage image={firstPicture} fallbackFr={content.titleFr} decorative />
+            </span>
+          ) : null
+        }
+      />
+    );
   } else if (shown.stage === "intro") {
-    body = <PilotIntro key={`intro:${activity.key}`} activity={activity} busy={pending !== null} onStart={() => transition({ type: "start", activityKey: activity.key })} />;
+    body = (
+      <PilotIntro
+        key={`intro:${activity.key}`}
+        activity={activity}
+        busy={pending !== null}
+        onStart={() => transition({ type: "start", activityKey: activity.key })}
+        title={<Title className="step-title">{content.titleFr}</Title>}
+      />
+    );
   } else {
     body = (
       <PilotPractice
@@ -168,62 +340,173 @@ export function PilotPlayer({ lesson, snapshot, media, onTransition, onSnapshotC
         busy={pending !== null}
         onAnswer={(answer: PilotAnswer) => transition({ type: "answer", activityKey: activity.key, answer })}
         onAdvance={() => transition({ type: "advance", activityKey: activity.key })}
+        onHelpToggle={toggleHelp}
       />
     );
   }
 
+  const soundFailed = sound.status === "error";
+  const silent = !complete && (muted || soundFailed);
+
   return (
     <PilotPlayerProvider media={media} announce={announce} audio={audio}>
-      <div className={styles.player} role="region" aria-label={COPY.playerRegion} aria-busy={pending !== null || undefined}>
-        <header className={styles.header}>
-          <p className={styles.brand}>
-            <PilotIcon name="sprout" className={styles.brandIcon} />
-            {COPY.brand}
-          </p>
-          <Title className={styles.title}>{content.titleFr}</Title>
-          {shown.stage !== "complete" ? (
-            <div className={styles.progress}>
-              <span className={styles.srOnly}>{COPY.progress(current, total)}</span>
-              <ol className={styles.progressDots} aria-hidden="true">
-                {content.activities.map((a, i) => (
-                  <li
-                    key={a.key}
-                    className={[styles.progressDot, i < shown.activityIndex ? styles.progressDotDone : "", i === shown.activityIndex ? styles.progressDotCurrent : ""].join(" ")}
-                  />
-                ))}
-              </ol>
-            </div>
-          ) : null}
-        </header>
+      <OkaContext value={{ src: mascotSrc, speaking: sound.status === "playing" }}>
+        <div className="teka-phase01" role="region" aria-label={COPY.playerRegion} aria-busy={pending !== null || undefined}>
+          {/* One grade-ps class for every level: the reference's yellow game bar. */}
+          <div ref={screenRef} className="screen screen--player grade-ps" data-silent={silent || failed !== null} onKeyDown={onKeyDown}>
+            <p className="sr-only">{COPY.brand}</p>
+            {onIntro ? null : <Title className="sr-only">{content.titleFr}</Title>}
+            <header className="player-bar">
+              <button ref={pauseRef} type="button" className="ctl ctl--pause" aria-label={COPY.pauseTitle} disabled={complete || !playable} onClick={pause}>
+                <PilotIcon name="pause" className="icon icon--lg" />
+                <span className="ctl__label">{COPY.pauseTitle}</span>
+              </button>
+              <div>
+                {complete ? null : <span className="sr-only">{COPY.progress(current, total)}</span>}
+                <ol className="dots" aria-hidden="true">
+                  {content.activities.map((a, i) => (
+                    <li
+                      key={a.key}
+                      className={[
+                        "dot",
+                        complete || i < shown.activityIndex || (i === shown.activityIndex && shown.stage === "solved") ? "is-done" : "",
+                        // As in the reference, nothing is current on the opening introduction.
+                        !complete && i === shown.activityIndex && !(shown.stage === "intro" && i === 0) ? "is-current" : "",
+                      ].join(" ")}
+                    />
+                  ))}
+                </ol>
+              </div>
+              <div className="ctl-group">
+                {complete || !playable ? null : (
+                  <button
+                    type="button"
+                    className="ctl ctl--replay"
+                    aria-label={COPY.listen}
+                    aria-describedby={replayHintId}
+                    aria-disabled={phaseClip === null ? true : undefined}
+                    data-audio-status={phaseClip && sound.clipId === phaseClip.id ? sound.status : "idle"}
+                    onClick={() => (phaseClip ? listen(phaseClip) : announce(COPY.audioMissing))}
+                  >
+                    <PilotIcon name="replay" className="icon icon--lg" />
+                    <span className="ctl__label">{COPY.listen}</span>
+                  </button>
+                )}
+                <span id={replayHintId} className="sr-only">
+                  {COPY.listenDescription}
+                </span>
+                <button type="button" className="ctl ctl--mute" aria-pressed={muted} aria-label={muted ? COPY.soundOff : COPY.muteSound} onClick={toggleMute}>
+                  <PilotIcon name={muted ? "mute" : "speaker"} className="icon icon--lg" />
+                  <span className="ctl__label">{muted ? COPY.soundOff : COPY.sound}</span>
+                </button>
+              </div>
+            </header>
 
-        {failed ? (
-          <div className={styles.notice}>
-            <PilotIcon name="alert" className={styles.inlineIcon} />
-            <p>{COPY.unavailable}</p>
-            <button type="button" className={[styles.action, styles.actionSoft, styles.actionCompact].join(" ")} onClick={() => void send(failed)}>
-              <PilotIcon name="retry" className={styles.actionIcon} />
-              <span className={styles.actionCaption}>{COPY.resend}</span>
-            </button>
+            {/* One panel at most: both use the reference's second grid row. */}
+            {failed ? (
+              <div className="nosound">
+                <span className="nosound__icon" aria-hidden="true">
+                  <PilotIcon name="alert" className="icon icon--lg" />
+                </span>
+                <p className="nosound__text">{COPY.unavailable}</p>
+                <div className="nosound__actions">
+                  <button type="button" className="btn btn--soft" onClick={() => void send(failed)}>
+                    <PilotIcon name="retry" className="icon icon--lg" />
+                    <span>{COPY.resend}</span>
+                  </button>
+                </div>
+              </div>
+            ) : silent ? (
+              <div className="nosound" role="region" aria-label={COPY.noSoundRegion}>
+                <span className="nosound__icon" aria-hidden="true">
+                  <PilotIcon name="mute" className="icon icon--xl" />
+                </span>
+                <p className="nosound__text" role="status">
+                  {muted ? COPY.soundMuted : COPY.audioError}
+                </p>
+                <div className="nosound__actions">
+                  <button
+                    type="button"
+                    className="btn btn--primary"
+                    onClick={() => {
+                      // A failed clip is retried; after a mute the current phase is said again.
+                      const clip = soundFailed ? lastClip.current : phaseClip;
+                      if (clip) listen(clip);
+                      else setSound(true);
+                    }}
+                  >
+                    <PilotIcon name="speaker" className="icon icon--lg" />
+                    <span>{COPY.restoreSound}</span>
+                  </button>
+                  {activity ? (
+                    <button type="button" className="btn btn--soft" aria-expanded={exampleOpen} aria-controls={exampleId} onClick={() => setExampleOpen((open) => !open)}>
+                      <PilotIcon name="books" className="icon icon--lg" />
+                      <span>{COPY.example}</span>
+                    </button>
+                  ) : null}
+                  <button type="button" className="btn btn--soft" aria-label={COPY.stopName} onClick={stopPlaying}>
+                    <PilotIcon name="home" className="icon icon--lg" />
+                    <span>{COPY.stop}</span>
+                  </button>
+                </div>
+                {activity ? (
+                  // The activity's own worked introduction, shown again: nothing is saved or advanced.
+                  <div id={exampleId} className={["nosound__example", styles.example].join(" ")} role="group" aria-label={COPY.exampleRegion} hidden={!exampleOpen}>
+                    {exampleOpen ? (
+                      <>
+                        <div className="visual visual--image">
+                          <PilotImage image={activity.introIllustration} fallbackFr={activity.introFr} />
+                        </div>
+                        {media.illustrations[mediaRefKey(activity.introIllustration)] ? <p className={styles.bubbleText}>{activity.introFr}</p> : null}
+                      </>
+                    ) : null}
+                  </div>
+                ) : null}
+              </div>
+            ) : null}
+
+            {body}
+
+            <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+              {live}
+            </p>
+
+            {paused ? (
+              <div ref={overlayRef} className="overlay" role="dialog" aria-modal="true" aria-label={COPY.pauseTitle} onKeyDown={onDialogKeyDown}>
+                <div className="overlay__card">
+                  <OkaFigure />
+                  <h2>{COPY.pauseTitle}</h2>
+                  <p className="overlay__text">{COPY.pauseText}</p>
+                  <div className="overlay__actions">
+                    <button type="button" className="btn btn--primary btn--xl" onClick={resume}>
+                      <PilotIcon name="play" className="icon icon--lg" />
+                      <span>{COPY.resume}</span>
+                    </button>
+                    {onExit ? (
+                      <button type="button" className="btn btn--quiet btn--xl" onClick={onExit}>
+                        <PilotIcon name="home" className="icon icon--lg" />
+                        <span>{COPY.quit}</span>
+                      </button>
+                    ) : null}
+                  </div>
+                </div>
+              </div>
+            ) : null}
           </div>
-        ) : null}
-
-        <div ref={stageRef} className={styles.stageWrap}>
-          {body}
         </div>
-
-        <p className={styles.srOnly} role="status" aria-live="polite" aria-atomic="true">
-          {live}
-        </p>
-      </div>
+      </OkaContext>
     </PilotPlayerProvider>
   );
 }
 
+/** A run that cannot be played: said in the stage, where the activity would be. */
 function StateNotice({ text }: { text: string }) {
   return (
-    <div className={styles.notice} role="alert">
-      <PilotIcon name="alert" className={styles.inlineIcon} />
-      <p>{text}</p>
+    <div className="stage" role="alert">
+      <div className="step">
+        <PilotIcon name="alert" className="icon icon--xl" />
+        <p>{text}</p>
+      </div>
     </div>
   );
 }

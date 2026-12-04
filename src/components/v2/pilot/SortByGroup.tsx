@@ -114,13 +114,15 @@ export function SortByGroup({ activity, disabled, onAnswer }: PilotMechanicProps
         <button
           ref={(el) => assignButton(buttons, itemKey, el)}
           type="button"
-          className={[styles.sortItem, picked ? styles.sortItemPicked : ""].join(" ")}
+          className={["discover-card", styles.sortItem, picked ? `is-playing ${styles.sortItemPicked}` : ""].join(" ")}
           aria-pressed={picked}
           aria-disabled={disabled ? true : undefined}
           onClick={() => pick(itemKey)}
         >
-          <PilotImage image={item.illustration} fallbackFr={item.labelFr} decorative className={styles.sortItemImage} />
-          <span className={styles.sortItemLabel}>{item.labelFr}</span>
+          <span className={["visual", "visual--image", styles.block].join(" ")}>
+            <PilotImage image={item.illustration} fallbackFr={item.labelFr} decorative />
+          </span>
+          <span className="discover-card__label">{item.labelFr}</span>
         </button>
       </li>
     );
@@ -129,8 +131,7 @@ export function SortByGroup({ activity, disabled, onAnswer }: PilotMechanicProps
   return (
     <div className={styles.sortBoard} onKeyDown={onKeyDown}>
       <section className={styles.tray} aria-labelledby={trayId}>
-        <h3 id={trayId} className={styles.trayHeading}>
-          <PilotIcon name="tray" className={styles.inlineIcon} />
+        <h3 id={trayId} className="sr-only">
           {COPY.sortTray}
         </h3>
         {tray.length > 0 ? (
@@ -138,27 +139,35 @@ export function SortByGroup({ activity, disabled, onAnswer }: PilotMechanicProps
             {tray.map((k) => itemButton(k))}
           </ul>
         ) : (
-          <p className={styles.trayEmpty}>{COPY.sortTrayEmpty}</p>
+          <p className="muted">{COPY.sortTrayEmpty}</p>
         )}
         {pickedIsPlaced ? (
-          <button type="button" className={styles.backToTray} onClick={unplace} aria-disabled={disabled ? true : undefined}>
-            <PilotIcon name="tray" className={styles.inlineIcon} />
+          <button type="button" className="btn btn--soft" onClick={unplace} aria-disabled={disabled ? true : undefined}>
+            <PilotIcon name="tray" className="icon" />
             {COPY.sortBackToTray}
           </button>
         ) : null}
       </section>
 
-      <ul className={[styles.groups, groups.length === 3 ? styles.groupsThree : ""].join(" ")} role="list">
+      <ul className={["options", `n-${groups.length}`, styles.list].join(" ")} role="list">
         {groups.map((g) => {
           const inside = itemsIn(state, g.key);
           return (
-            <li key={g.key} className={[styles.group, state.selected !== null ? styles.groupReady : ""].join(" ")}>
-              <button type="button" className={styles.groupTarget} aria-label={COPY.sortPlaceIn(g.labelFr)} aria-disabled={disabled ? true : undefined} onClick={() => place(g.key)}>
-                <PilotImage image={g.illustration} fallbackFr={g.labelFr} decorative className={styles.groupImage} />
-                <span className={styles.groupLabel}>{g.labelFr}</span>
+            <li key={g.key} className="option-cell">
+              <button
+                type="button"
+                className={["option", state.selected !== null ? styles.groupReady : ""].join(" ")}
+                aria-label={COPY.sortPlaceIn(g.labelFr)}
+                aria-disabled={disabled ? true : undefined}
+                onClick={() => place(g.key)}
+              >
+                <span className={["visual", "visual--image", styles.block].join(" ")}>
+                  <PilotImage image={g.illustration} fallbackFr={g.labelFr} decorative />
+                </span>
+                <span className="option__label">{g.labelFr}</span>
               </button>
               {inside.length > 0 ? (
-                <ul className={styles.sortItems} role="list" aria-label={COPY.sortInGroup(g.labelFr)}>
+                <ul className={["stimulus__cell", styles.sortItems].join(" ")} role="list" aria-label={COPY.sortInGroup(g.labelFr)}>
                   {inside.map((k) => itemButton(k))}
                 </ul>
               ) : null}
@@ -167,16 +176,16 @@ export function SortByGroup({ activity, disabled, onAnswer }: PilotMechanicProps
         })}
       </ul>
 
-      <div className={styles.actionRow}>
+      <div className="step-actions">
         <button
           ref={(el) => assignButton(buttons, CHECK, el)}
           type="button"
-          className={[styles.action, styles.actionPrimary].join(" ")}
+          className={["btn", "btn--primary", "btn--next", complete && !disabled ? "is-ready" : "", styles.check].join(" ")}
           aria-disabled={disabled || !complete ? true : undefined}
           onClick={check}
         >
-          <PilotIcon name="check" className={styles.actionIcon} />
-          <span className={styles.actionCaption}>{COPY.check}</span>
+          <span>{COPY.check}</span>
+          <PilotIcon name="check" className="icon icon--lg" />
         </button>
       </div>
     </div>

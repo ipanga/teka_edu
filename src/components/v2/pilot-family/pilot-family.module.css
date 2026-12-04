@@ -1,486 +1,97 @@
-/* TEKA-V2-P03 family pilot pages (entry chooser, session bar, parent lesson picker).
-   Oka palette of the owner's V2 reference (prototypes/v2-phase01): warm cream, ink text, heavy
-   cocoa outlines, sky / sun / mint surfaces, rounded type, tactile controls (solid offset shadow,
-   pressed on :active). Ink #22304A and cocoa #4A3426 are ≥ 9:1 on every surface used here;
-   muted #5C4A3B ≥ 6.5:1. Decoration is gradients only (no image, no extra element, no overflow).
-   Scoped: every selector starts from a local class; the shell is handled by pilot-immersive.css. */
+/* TEKA-V2-P03 family pilot: only what the Phase 01 stylesheet (pilot-phase01/phase01.css, scope
+   .teka-phase01) does not cover: links used as prototype buttons, and the Phase 03 parent data. */
 
-.landing,
-.chrome,
-.session,
-.parent {
-  --oka-cream: #fff7e8;
-  --oka-ink: #22304a;
-  --oka-cocoa: #4a3426;
-  --oka-muted: #5c4a3b;
-  --oka-sky: #d6ecff;
-  --oka-sky-deep: #8ccbf5;
-  --oka-sun: #ffd35c;
-  --oka-sun-hover: #ffc83a;
-  --oka-sun-soft: #ffefc4;
-  /* Primary CTA leaf green, white label: #22603C 7.5:1, hover #1A4D30 9.8:1 (WCAG AA/AAA). */
-  --oka-leaf: #22603c;
-  --oka-leaf-hover: #1a4d30;
-  --oka-mint: #cbf0dc;
-  --oka-mint-deep: #63c79e;
-  --oka-hill: #a8e2c6;
-  --oka-hill-deep: #86d4b0;
-  --oka-panel-shadow: 0 6px 0 rgba(74, 52, 38, 0.16);
-  --oka-round: ui-rounded, "SF Pro Rounded", "Nunito", "Varela Round", "Arial Rounded MT Bold", var(--font-sans);
+.cardLink {
+  color: inherit;
+  text-decoration: none;
 }
 
-/* ================================================================ entry (/app/pilote) */
-
-.landing {
-  display: grid;
-  gap: clamp(20px, 3vw, 36px);
+.linkButton {
+  color: inherit;
+  text-decoration: none;
 }
 
-.hero {
-  margin-bottom: 0;
-}
-
-.heroBody {
-  display: flex;
-  align-items: center;
-  gap: clamp(16px, 3vw, 28px);
-  padding: clamp(20px, 3.4vw, 36px) clamp(20px, 3.4vw, 40px) clamp(32px, 4.6vw, 52px);
-  background:
-    radial-gradient(circle at calc(100% - 3.5rem) 3rem, var(--oka-sun) 0 2.6rem, transparent 2.7rem),
-    radial-gradient(ellipse 46% 30% at 14% 108%, var(--oka-hill) 0 98%, transparent 100%),
-    radial-gradient(ellipse 52% 26% at 74% 112%, var(--oka-hill-deep) 0 98%, transparent 100%),
-    var(--oka-sky);
-  border: 3px solid var(--oka-cocoa);
-  border-radius: 36px;
-  box-shadow: var(--oka-panel-shadow);
-  color: var(--oka-ink);
-}
-
-.heroMark {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 5.5rem;
-  height: 5.5rem;
-  border-radius: 50%;
-  background: var(--oka-cream);
-  border: 3px solid var(--oka-cocoa);
-  box-shadow: 0 5px 0 var(--oka-cocoa);
-  color: #2e7d5b;
-}
-
-.heroMark svg {
-  width: 2.75rem;
-  height: 2.75rem;
-}
-
-.heroText {
-  display: grid;
-  gap: 8px;
-  min-width: 0;
-  padding-right: clamp(0px, 6vw, 4rem); /* clear of the sun */
-}
-
-.heroText :global(.eyebrow) {
-  color: var(--oka-ink);
-}
-
-.heroTitle {
-  margin: 0;
-  font-family: var(--oka-round);
-  font-weight: 800;
-  font-size: clamp(1.875rem, 1.3rem + 2vw, 2.75rem);
-  line-height: 1.1;
-  letter-spacing: -0.01em;
-  color: var(--oka-ink);
-  text-wrap: balance;
-}
-
-.heroLede {
-  margin: 0;
-  max-width: 52ch;
-  font-size: var(--fs-lg, 1.125rem);
-  color: var(--oka-ink);
-}
-
-.chooser {
-  display: grid;
-  gap: clamp(14px, 2vw, 20px);
-}
-
-.chooserHead {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 14px;
-}
-
-/* Optional garden artwork (chooser-art.ts), decorative. */
-.chooserHead img {
-  display: block;
-  width: auto;
-  height: clamp(2.5rem, 2rem + 1.6vw, 3.5rem);
-}
-
-.chooserHead .accessNote {
-  margin-left: auto;
-}
-
-.chooserHead h2 {
-  margin: 0;
-  font-family: var(--oka-round);
-  font-weight: 800;
-  font-size: var(--fs-2xl, 1.75rem);
-  color: var(--oka-ink);
-}
-
-.accessNote {
-  margin: 0;
-  font-size: var(--fs-sm, 0.9375rem);
-  color: var(--oka-muted);
-}
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-  gap: clamp(16px, 2.4vw, 28px);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-@media (min-width: 900px) {
-  .cards {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-.card {
-  --tone: var(--oka-sky);
-  position: relative;
-  display: grid;
-  grid-template-rows: auto 1fr;
-  min-width: 0;
-  overflow: hidden;
-  background: #fff;
-  border: 3px solid var(--oka-cocoa);
-  border-radius: 32px;
-  box-shadow: 0 6px 0 var(--oka-cocoa);
-  transition: transform var(--dur, 160ms) var(--ease, ease-out), box-shadow var(--dur, 160ms) var(--ease, ease-out);
-}
-
-.card[data-tone="sun"] {
-  --tone: #ffe5a0;
-}
-
-.card[data-tone="mint"] {
-  --tone: var(--oka-mint);
-}
-
-.card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 9px 0 var(--oka-cocoa);
-}
-
-.card:active {
-  transform: translateY(3px);
-  box-shadow: 0 3px 0 var(--oka-cocoa);
-}
-
-/* Portrait: the child's initial on a little garden (decorative, aria-hidden). */
+/* The ring of a chooser portrait (the fallback initial has the same one). */
 .portrait {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 4 / 3;
-  background:
-    radial-gradient(circle at 84% 20%, var(--oka-sun) 0 1.6rem, transparent 1.7rem),
-    radial-gradient(ellipse 62% 26% at 18% 104%, var(--oka-hill) 0 98%, transparent 100%),
-    radial-gradient(ellipse 58% 22% at 88% 104%, var(--oka-hill-deep) 0 98%, transparent 100%),
-    var(--tone);
-  border-bottom: 3px solid var(--oka-cocoa);
-}
-
-.card[data-tone="sun"] .portrait {
-  background:
-    radial-gradient(circle at 16% 22%, #fff 0 1.1rem, transparent 1.2rem),
-    radial-gradient(ellipse 62% 26% at 18% 104%, var(--oka-hill) 0 98%, transparent 100%),
-    radial-gradient(ellipse 58% 22% at 88% 104%, var(--oka-hill-deep) 0 98%, transparent 100%),
-    var(--tone);
-}
-
-/* Portrait artwork (chooser-art.ts) or, without it, the child's initial: the same framed disc. */
-.portrait img {
-  display: block;
-  box-sizing: border-box;
-  width: clamp(5.5rem, 42%, 8.5rem);
-  height: auto;
-  aspect-ratio: 1;
-  /* Fixed, not a percentage: % padding resolves against the (wide) parent and shrank the drawing. */
-  padding: 9px;
-  object-fit: contain;
-  background: var(--oka-cream);
-  border: 4px solid var(--oka-cocoa);
+  border: 4px solid #4a3426;
   border-radius: 50%;
-  box-shadow: 0 5px 0 var(--oka-cocoa);
-  user-select: none;
+  background: #fff;
+  object-fit: contain;
+}
+
+/* The child-bar portrait: the ring is an SVG circle (150 units, 4 wide) so it scales with the
+   reference sizes (60px, 46px); the picture sits inside it. */
+.avatar {
+  position: relative;
+  display: block;
+  flex: none;
+}
+
+.avatar > svg,
+.avatar > img {
+  position: absolute;
+  display: block;
+}
+
+.avatar > svg {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.avatar > img {
+  top: 2.6667%;
+  left: 2.6667%;
+  width: 94.6667%;
+  height: 94.6667%;
+  border-radius: 50%;
+  object-fit: contain;
 }
 
 .initial {
   display: grid;
   place-items: center;
-  width: clamp(5.5rem, 42%, 8.5rem);
-  aspect-ratio: 1;
+  border: 4px solid #4a3426;
   border-radius: 50%;
-  background: var(--oka-cream);
-  border: 4px solid var(--oka-cocoa);
-  box-shadow: 0 5px 0 var(--oka-cocoa);
-  font-family: var(--oka-round);
+  background: #fff;
+  font-size: 4rem;
   font-weight: 800;
-  font-size: clamp(2.75rem, 2rem + 2.6vw, 4.25rem);
-  line-height: 1;
-  color: var(--oka-ink);
 }
 
-.cardBody {
-  display: grid;
-  align-content: start;
-  gap: 10px;
-  min-width: 0;
-  padding: 18px 20px 22px;
+.smallInitial {
+  composes: initial;
+  font-size: 1.75rem;
 }
 
-.cardName {
-  margin: 0;
-  font-family: var(--oka-round);
-  font-weight: 800;
-  font-size: clamp(1.5rem, 1.3rem + 0.6vw, 1.875rem);
-  line-height: 1.15;
-  color: var(--oka-ink);
-  overflow-wrap: anywhere;
-}
-
-.cardAccess {
-  margin: 0;
-  font-size: var(--fs-sm, 0.9375rem);
-  color: var(--oka-muted);
-}
-
-.cardGo {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  min-height: 56px;
-  margin-top: 4px;
-  padding: 0 24px;
-  background: var(--oka-leaf);
-  color: #fff;
-  border: 3px solid var(--oka-cocoa);
-  border-radius: 999px;
-  box-shadow: 0 4px 0 var(--oka-cocoa);
-  font-family: var(--oka-round);
-  font-weight: 800;
-  font-size: var(--fs-lg, 1.125rem);
-  text-decoration: none;
-}
-
-.cardGo:hover {
-  background: var(--oka-leaf-hover);
-}
-
-/* The whole card is the link's hit area (still ONE link per child). */
-.cardGo::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 29px;
-}
-
-.cardGo:focus-visible {
-  outline: 4px solid var(--focus, #1d5c9e);
-  outline-offset: 3px;
-}
-
-@media (max-width: 599px) {
-  .heroBody {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .heroMark {
-    width: 4rem;
-    height: 4rem;
-  }
-
-  .heroMark svg {
-    width: 2rem;
-    height: 2rem;
-  }
-
-  /* Narrow: portrait beside the name, so three children fit without a long scroll. */
-  .card {
-    grid-template-columns: 7.5rem minmax(0, 1fr);
-    grid-template-rows: auto;
-  }
-
-  .portrait {
-    aspect-ratio: auto;
-    min-height: 100%;
-    border-bottom: 0;
-    border-right: 3px solid var(--oka-cocoa);
-  }
-
-  .initial,
-  .portrait img {
-    width: 4.5rem;
-    border-width: 3px;
-    box-shadow: 0 4px 0 var(--oka-cocoa);
-    font-size: 2.25rem;
-  }
-
-  .portrait img {
-    padding: 5px;
-  }
-
-  .cardBody {
-    padding: 14px 16px 18px;
-  }
-}
-
-/* ================================================================ child page: shared */
-
-.chrome {
-  display: grid;
-  gap: 16px;
-}
-
-/* ================================================================ child mode: session bar */
-
-.session {
-  display: grid;
-  gap: clamp(12px, 2vw, 18px);
-  color: var(--oka-ink);
-}
-
-.sessionBar {
+.row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px 16px;
+  gap: 12px;
 }
 
-.sessionExit,
-.sessionParent {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--oka-round);
-  font-weight: 800;
-  font-size: var(--fs-md, 1rem);
-  line-height: 1.2;
-  color: var(--oka-ink);
-  text-decoration: none;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  touch-action: manipulation;
+.center {
+  justify-content: center;
 }
 
-.sessionExit {
-  min-height: 52px;
-  padding: 0 22px 0 16px;
+.stack {
+  display: grid;
+  gap: 18px;
+}
+
+.panel {
+  display: grid;
+  gap: 12px;
+  padding: 20px;
   background: #fff;
-  border: 3px solid var(--oka-cocoa);
-  border-radius: 999px;
-  box-shadow: 0 4px 0 var(--oka-cocoa);
-}
-
-.sessionExit:hover {
-  background: var(--oka-sun-soft);
-}
-
-.sessionExit:active {
-  transform: translateY(2px);
-  box-shadow: 0 2px 0 var(--oka-cocoa);
-}
-
-.sessionNote {
-  flex: 1 1 14rem;
-  margin: 0;
-  font-size: var(--fs-sm, 0.9375rem);
-  color: var(--oka-muted);
-}
-
-.sessionParent {
-  min-height: 48px;
-  padding: 0 16px;
-  border: 2px solid var(--oka-cocoa);
-  border-radius: 999px;
-  background: transparent;
-}
-
-.sessionParent:hover {
-  background: #fff;
-}
-
-.sessionExit:focus-visible,
-.sessionParent:focus-visible {
-  outline: 4px solid var(--focus, #1d5c9e);
-  outline-offset: 3px;
-}
-
-/* ================================================================ parent mode */
-
-.parent :global(.btn) {
-  border-radius: 999px;
-  font-weight: 700;
-}
-
-.parent :global(.btn-primary) {
-  background: var(--oka-sun);
-  color: var(--oka-ink);
-  border: 3px solid var(--oka-cocoa);
-  box-shadow: 0 4px 0 var(--oka-cocoa);
-  font-family: var(--oka-round);
-  font-weight: 800;
-}
-
-.parent :global(.btn-primary:hover) {
-  background: var(--oka-sun-hover);
-}
-
-.parent :global(.btn-primary:focus-visible) {
-  box-shadow: 0 4px 0 var(--oka-cocoa);
-}
-
-.parent :global(.btn-primary:active:not([disabled])) {
-  transform: translateY(2px);
-  box-shadow: 0 2px 0 var(--oka-cocoa);
-}
-
-.parent :global(.btn-secondary) {
-  background: #fff;
-  color: var(--oka-ink);
-  border: 2px solid var(--oka-cocoa);
-}
-
-.parent :global(.btn-secondary:hover) {
-  background: var(--oka-sun-soft);
-}
-
-.placement,
-.follow {
-  background: #fff;
-  border: 2px solid #d9c2a3;
+  border: 3px solid #e6d9c4;
   border-radius: 28px;
-  box-shadow: var(--oka-panel-shadow);
 }
 
-.placement h2,
-.follow h2,
-.plans h2 {
-  font-family: var(--oka-round);
-  font-weight: 800;
-  color: var(--oka-ink);
+.panel h2,
+.panel h3,
+.panel p {
+  margin: 0;
 }
 
 .gradeSet {
@@ -495,145 +106,27 @@
   gap: 10px;
   min-height: 52px;
   padding: 0 20px 0 14px;
-  background: #fff;
-  color: var(--oka-ink);
-  border: 2px solid var(--oka-cocoa);
+  border: 3px solid #4a3426;
   border-radius: 999px;
-  font-family: var(--oka-round);
-  font-weight: 700;
+  font-weight: 800;
   cursor: pointer;
 }
 
-.gradeOption:hover {
-  background: var(--oka-sun-soft);
-}
-
 .gradeOption:has(input:checked) {
-  background: var(--oka-mint);
-  box-shadow: inset 0 0 0 2px var(--oka-cocoa);
-}
-
-.gradeOption:has(input:disabled) {
-  cursor: not-allowed;
-}
-
-.gradeOption input {
-  width: 1.25rem;
-  height: 1.25rem;
-  margin: 0;
-  accent-color: var(--oka-ink);
-}
-
-.plans {
-  gap: clamp(14px, 2vw, 20px);
-}
-
-.plansEmpty {
-  margin: 0;
-  padding: 20px;
-  border: 2px dashed #c9ad8a;
-  border-radius: 24px;
-  background: #fff;
+  background: #e3f6e5;
 }
 
 .planList {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
-  gap: clamp(16px, 2.4vw, 24px);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: 22px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.plan {
-  --tone: var(--oka-sun);
-  display: grid;
-  grid-template-rows: auto auto 1fr auto auto;
-  gap: 10px;
-  min-width: 0;
-  padding: 30px 22px 22px;
-  background: linear-gradient(var(--tone) 0 14px, #fff 14px);
-  color: var(--oka-ink);
-  border: 3px solid var(--oka-cocoa);
-  border-radius: 28px;
-  box-shadow: var(--oka-panel-shadow);
-}
-
-.plan:nth-child(3n + 2) {
-  --tone: var(--oka-mint-deep);
-}
-
-.plan:nth-child(3n) {
-  --tone: var(--oka-sky-deep);
-}
-
-.plan h3 {
-  margin: 0;
-  font-family: var(--oka-round);
-  font-weight: 800;
-  font-size: var(--fs-xl, 1.375rem);
-  line-height: 1.2;
-  color: var(--oka-ink);
-}
-
-.plan > p {
-  margin: 0;
-}
-
-.planSummary {
-  color: var(--oka-ink);
-}
-
-/* Status chip (the <strong> inside is the state QA reads). */
-.planStatus {
-  justify-self: start;
-  display: inline-flex;
-  align-items: center;
-  min-height: 32px;
-  padding: 2px 14px;
-  background: var(--oka-cream);
-  border: 2px solid var(--oka-cocoa);
-  border-radius: 999px;
-  font-size: var(--fs-sm, 0.9375rem);
-  color: var(--oka-ink);
-}
-
-.plan[data-run="progress"] .planStatus {
-  background: var(--oka-sun-soft);
-}
-
-.plan[data-run="complete"] .planStatus {
-  background: var(--oka-mint);
-}
-
-.planActions {
-  margin-top: 4px;
-}
-
-.planActions :global(.btn) {
-  flex: 1 1 auto;
-  justify-content: center;
-  min-height: 52px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .card,
-  .card:hover,
-  .card:active,
-  .sessionExit:active,
-  .parent :global(.btn-primary:active:not([disabled])) {
-    transform: none;
-    transition: none;
-  }
-}
-
 @media (forced-colors: active) {
   .gradeOption:has(input:checked) {
     outline: 3px solid Highlight;
-  }
-
-  .heroMark,
-  .initial {
-    forced-color-adjust: auto;
   }
 }

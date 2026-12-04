@@ -1,18 +1,19 @@
 "use client";
 
 /**
- * TEKA-V2-P03 practice stage of one activity: the French prompt (large speaker + text), help on
- * request (never a penalty), the mechanic, and the feedback of the last answer. The same element
- * stays mounted from practice to solved, so the child still sees what they chose next to « Bravo ! ».
+ * TEKA-V2-P03 practice stage of one activity (Phase 01 « choice » composition): help on request
+ * (never a penalty), the mechanic, and Oka's bubble with the written prompt or the feedback of the
+ * last answer. The mechanic stays mounted from practice to solved, so the child still sees what
+ * they chose next to « Bravo ! ».
  */
 import { useId, useRef, useState } from "react";
 import type { PilotActivity, PilotAnswer, PilotResult } from "@/shared/contracts/v2/pilot";
 import { CompareQuantities } from "./CompareQuantities";
 import { COPY } from "./copy";
 import { ListenAndChoose } from "./ListenAndChoose";
-import { useAudioAsset, usePilotPlayer } from "./PilotContext";
-import { PilotAudioButton } from "./PilotAudioButton";
+import { usePilotPlayer } from "./PilotContext";
 import { PilotFeedback } from "./PilotFeedback";
+import { OkaFigure, PilotAudioHint, useOkaClass } from "./PilotFoot";
 import { PilotIcon } from "./PilotIcon";
 import { SortByGroup } from "./SortByGroup";
 import styles from "./pilot.module.css";
@@ -31,11 +32,12 @@ export interface PilotPracticeProps {
   busy: boolean;
   onAnswer: (answer: PilotAnswer) => void;
   onAdvance: () => void;
+  /** The help panel opened or closed. The owner of the sound decides what to play. */
+  onHelpToggle?: (open: boolean) => void;
 }
 
-export function PilotPractice({ activity, lastResult, feedbackKey, solved, isLast, busy, onAnswer, onAdvance }: PilotPracticeProps) {
+export function PilotPractice({ activity, lastResult, feedbackKey, solved, isLast, busy, onAnswer, onAdvance, onHelpToggle }: PilotPracticeProps) {
   const { audio } = usePilotPlayer();
-  const helpAsset = useAudioAsset(activity.helpAudio);
   const headingId = useId();
   const helpId = useId();
   const [helpOpen, setHelpOpen] = useState(false);
@@ -44,16 +46,13 @@ export function PilotPractice({ activity, lastResult, feedbackKey, solved, isLas
 
   const showRetry = !solved && (lastResult === "retry" || lastResult === "invalid") && dismissed !== feedbackKey;
   const disabled = busy || solved;
+  const okaClass = useOkaClass(solved ? "cheer" : showRetry ? "think" : "neutral");
 
   const toggleHelp = () => {
     const open = !helpOpen;
     setHelpOpen(open);
     // The panel's text is reachable right after the button (aria-expanded); no announcement over the audio.
-    if (open) {
-      if (helpAsset) void audio.play(helpClipId(activity.key), helpAsset.src);
-    } else if (audio.getState().clipId === helpClipId(activity.key)) {
-      audio.stop();
-    }
+    onHelpToggle?.(open);
   };
 
   const backToActivity = () => {
@@ -63,41 +62,50 @@ export function PilotPractice({ activity, lastResult, feedbackKey, solved, isLas
   };
 
   const mechanic = { disabled, lastResult, onAnswer };
+  const prompt = <p className={styles.bubbleText}>{activity.promptFr}</p>;
 
   return (
-    <section className={styles.stage} aria-labelledby={headingId}>
-      <h2 id={headingId} className={styles.stageHeading} tabIndex={-1} data-pilot-focus={solved || showRetry ? undefined : ""}>
-        {COPY.practiceHeading}
-      </h2>
+    <>
+      <section className="stage" aria-labelledby={headingId}>
+        <div className="step step--choice">
+          <h2 id={headingId} className="sr-only" tabIndex={-1} data-pilot-focus={solved || showRetry ? undefined : ""}>
+            {COPY.practiceHeading}
+          </h2>
 
-      <div className={styles.prompt}>
-        <PilotAudioButton clipId={promptClipId(activity.key)} audio={activity.promptAudio} size="large" />
-        <p className={[styles.text, styles.promptText].join(" ")}>{activity.promptFr}</p>
-        <button type="button" className={styles.helpButton} aria-expanded={helpOpen} aria-controls={helpId} onClick={toggleHelp}>
-          <PilotIcon name="help" className={styles.actionIcon} />
-          <span className={styles.actionCaption}>{COPY.help}</span>
-        </button>
-      </div>
+          <button type="button" className="link-btn describe-btn" aria-expanded={helpOpen} aria-controls={helpId} onClick={toggleHelp}>
+            <PilotIcon name="help" className="icon" />
+            <span>{COPY.help}</span>
+          </button>
+          <div id={helpId} className={["support", styles.support].join(" ")} hidden={!helpOpen}>
+            <h3 className="sr-only">{COPY.helpHeading}</h3>
+            <p className={styles.bubbleText}>{activity.helpFr}</p>
+          </div>
+          <PilotAudioHint clipId={promptClipId(activity.key)} audio={activity.promptAudio} />
 
-      <div id={helpId} className={styles.helpPanel} hidden={!helpOpen}>
-        <h3 className={styles.helpHeading}>{COPY.helpHeading}</h3>
-        <p className={styles.text}>{activity.helpFr}</p>
-        <PilotAudioButton clipId={helpClipId(activity.key)} audio={activity.helpAudio} idleLabel={COPY.listenAgain} />
-      </div>
-
-      {showRetry && lastResult ? <PilotFeedback activity={activity} result={lastResult} isLast={isLast} busy={false} onAction={backToActivity} /> : null}
-
-      <div ref={mechanicRef} className={styles.mechanic}>
-        {activity.kind === "listen_and_choose" ? (
-          <ListenAndChoose activity={activity} {...mechanic} />
-        ) : activity.kind === "sort_by_group" ? (
-          <SortByGroup activity={activity} {...mechanic} />
-        ) : (
-          <CompareQuantities activity={activity} {...mechanic} />
-        )}
-      </div>
-
-      {solved ? <PilotFeedback activity={activity} result="correct" isLast={isLast} busy={busy} onAction={onAdvance} /> : null}
-    </section>
+          <div ref={mechanicRef} className={styles.mechanic}>
+            {activity.kind === "listen_and_choose" ? (
+              <ListenAndChoose activity={activity} {...mechanic} />
+            ) : activity.kind === "sort_by_group" ? (
+              <SortByGroup activity={activity} {...mechanic} />
+            ) : (
+              <CompareQuantities activity={activity} {...mechanic} />
+            )}
+          </div>
+        </div>
+      </section>
+      <footer className={["player-foot", styles.foot].join(" ")}>
+        <div className={okaClass}>
+          <OkaFigure />
+          {solved || showRetry ? null : <div className="bubble">{prompt}</div>}
+        </div>
+        {solved ? (
+          <PilotFeedback activity={activity} result="correct" isLast={isLast} busy={busy} onAction={onAdvance} />
+        ) : showRetry && lastResult ? (
+          <PilotFeedback activity={activity} result={lastResult} isLast={isLast} busy={false} onAction={backToActivity}>
+            {prompt}
+          </PilotFeedback>
+        ) : null}
+      </footer>
+    </>
   );
 }

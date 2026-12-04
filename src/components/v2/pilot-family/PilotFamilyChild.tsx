@@ -6,19 +6,28 @@
  * pilot API through the shared transport (src/shared/contracts/v2/pilot-transport.ts), parsed, so
  * nothing the API might add (adults, other children, households) is rendered.
  *
- * - Parent mode: fixed pilot day, placement (owner may choose PS / MS / GS through the existing
- *   Phase 02 enrollment route, fixture calendar only), the server's plans, read-only follow-up.
- * - Child mode: the shared player (src/components/v2/pilot/PilotPlayer.tsx) with a child exit
- *   (back to the plans, run kept) and a parent exit (the child's profile).
+ * - Child home (default for a placed child the adult may run): the Phase 01 composition (child bar,
+ *   Oka and bubble, the large Jouer / Reprendre button, the day tiles). The DOM classes are the
+ *   prototype's; their style is pilot-phase01/phase01.css.
+ * - Parent zone (« Pour les parents »; default when there is nothing to play yet: unplaced,
+ *   unavailable, disabled or read-only): fixed pilot day, placement (owner may choose PS / MS / GS
+ *   through the existing Phase 02 enrollment route, fixture calendar only), the server's plans,
+ *   read-only follow-up.
+ * - Play: the shared player (src/components/v2/pilot/PilotPlayer.tsx), which owns the game bar
+ *   (pause, replay, mute); its « Quitter le jeu » returns to the child home (run kept). The
+ *   completion actions hold the parent exit (the child's profile).
  * - Reload / resume: the open lesson is kept in "?lecon=" (history.replaceState); a reload reads
  *   the run with GET and resumes it without writing anything.
  */
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { Notice } from "@/components/ui/Notice";
+import { createPilotAudioController } from "@/components/v2/pilot/audio";
+import { CoverFrame } from "@/components/v2/pilot/PilotIntro";
 import { PilotPlayer } from "@/components/v2/pilot/PilotPlayer";
 import type { PilotTransitionHandler } from "@/components/v2/pilot/types";
+import { mediaRefKey } from "@/shared/contracts/v2/media";
 import {
   createPilotTransport,
   pilotEnrollmentBody,
@@ -28,9 +37,11 @@ import {
   type PilotRefusal,
   type PilotSessionWire,
 } from "@/shared/contracts/v2/pilot-transport";
+import "@/components/v2/pilot-phase01/phase01.css";
 import { FAMILY_COPY as C, GRADE_LABEL_FR, pilotDayFr, pilotInstantFr } from "./copy";
+import { Brand, Mascot, OriginalIcon } from "./original";
 import f from "./pilot-family.module.css";
-// Global on purpose (a CSS module cannot reach the shell): every rule is keyed on [data-pilot-immersive].
+// Global on purpose (a CSS module cannot reach the shell): every rule is keyed on a pilot attribute.
 import "./pilot-immersive.css";
 
 export interface PilotFamilyChildProps {
@@ -40,10 +51,18 @@ export interface PilotFamilyChildProps {
   initialLesson: string | null;
   /** Server-built links (they carry the displayed household). */
   hrefs: { pilot: string; profile: string };
+  /** Server-read decorative artwork (data: URLs), each with a fallback. */
+  avatarSrc?: string | null;
+  mascotSrc?: string;
+  /** Shown in the parent zone when the page switched the displayed household to the child's. */
+  householdNote?: string | null;
 }
 
 type Phase = { kind: "loading" } | { kind: "refused"; refusal: PilotRefusal } | { kind: "ready"; view: PilotChildViewWire };
 type Open = { mode: "play" | "follow"; session: PilotSessionWire };
+type Cover = { src: string; widthPx: number; heightPx: number };
+/** What a planned lesson's first introduction offers the child home: its picture and its voice. */
+type Preview = { cover: Cover | null; intro: { src: string; transcriptFr: string } | null };
 
 const LECON_PARAM = "lecon";
 
@@ -56,13 +75,19 @@ function setLessonInUrl(lesson: string | null): void {
   window.history.replaceState(window.history.state, "", `${url.pathname}${url.search}`);
 }
 
-export function PilotFamilyChild({ childId, childName, initialLesson, hrefs }: PilotFamilyChildProps) {
+export function PilotFamilyChild({ childId, childName, initialLesson, hrefs, avatarSrc = null, mascotSrc, householdNote = null }: PilotFamilyChildProps) {
   const [phase, setPhase] = useState<Phase>({ kind: "loading" });
   const [open, setOpen] = useState<Open | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const [message, setMessage] = useState<{ tone: "sage" | "ochre" | "danger"; text: string } | null>(null);
   const [stopped, setStopped] = useState<PilotRefusal | null>(null);
-  const headingRef = useRef<HTMLHeadingElement>(null);
+  /** True once the adult asked for the parent zone (or used its placement form). */
+  const [parentAsked, setParentAsked] = useState(false);
+  const [previews, setPreviews] = useState<Record<string, Preview>>({});
+  /** The child home's own audio channel (the player has its own). A clip's id is its lesson version id. */
+  const [homeAudio] = useState(() => createPilotAudioController());
+  const heard = useSyncExternalStore(homeAudio.subscribe, homeAudio.getState, homeAudio.getState);
+  const rootRef = useRef<HTMLDivElement>(null);
   const firstLoad = useRef(true);
 
   const transport = useMemo(() => createPilotTransport({ childId, onRefused: (r) => setStopped(r) }), [childId]);
@@ -80,7 +105,7 @@ export function PilotFamilyChild({ childId, childName, initialLesson, hrefs }: P
       const s = view.enabled ? view.session : null;
       if (s && lesson && (s.snapshot !== null || !view.access.canWrite)) {
         // Resume after a reload: a run that exists is shown as stored; nothing is written.
-        // (A writer whose run was never opened just sees the plans and taps « Commencer ».)
+        // (A writer whose run was never opened just sees the child home and taps « Jouer ».)
         setOpen({ mode: view.access.canWrite ? "play" : "follow", session: s });
       } else {
         setOpen(null);
@@ -96,12 +121,42 @@ export function PilotFamilyChild({ childId, childName, initialLesson, hrefs }: P
     void load(initialLesson);
   }, [load, initialLesson]);
 
-  // Move focus to the section heading when switching between parent and child mode.
-  useEffect(() => {
-    headingRef.current?.focus();
-  }, [open?.mode, open?.session.lessonVersionId]);
-
   const view = phase.kind === "ready" ? phase.view : null;
+  const childHomeAvailable =
+    view !== null && view.enabled && view.access.canWrite && (view.placement.source === "v2_enrollment" || view.placement.source === "v1_level_mapping");
+  const screen = phase.kind !== "ready" ? phase.kind : open?.mode === "play" ? "play" : parentAsked || !childHomeAvailable ? "parent" : "home";
+  const openLesson = open?.session.lessonVersionId ?? null;
+
+  // Move focus to the screen's own target when the screen (or the followed lesson) changes.
+  useEffect(() => {
+    rootRef.current?.querySelector<HTMLElement>("[data-autofocus]")?.focus({ preventScroll: true });
+  }, [screen, openLesson]);
+
+  // Pictures and voice of the day's games: a pure read of each planned lesson; without them, text only.
+  const planIds = view?.enabled ? view.plans.map((p) => p.lessonVersionId).join(" ") : "";
+  useEffect(() => {
+    if (planIds === "") return;
+    let live = true;
+    for (const id of planIds.split(" ")) {
+      void transport.load(id).then((r) => {
+        if (!live || !r.ok || !r.data.session) return;
+        const { lesson, media } = r.data.session;
+        const first = lesson.content.activities[0];
+        if (!first) return;
+        const preview: Preview = {
+          cover: media.illustrations[mediaRefKey(first.introIllustration)] ?? null,
+          intro: media.audio[mediaRefKey(first.introAudio)] ?? null,
+        };
+        setPreviews((p) => ({ ...p, [id]: preview }));
+      });
+    }
+    return () => {
+      live = false;
+    };
+  }, [planIds, transport]);
+
+  // Nothing said on the child home carries over to another screen.
+  useEffect(() => () => homeAudio.stop(), [homeAudio, screen]);
 
   /**
    * Opens a plan's lesson. `replayFromKey`: the key of the COMPLETED run the parent asked to restart (the plan's
@@ -142,8 +197,10 @@ export function PilotFamilyChild({ childId, childName, initialLesson, hrefs }: P
     }
   };
 
-  /** Child exit and completion "back": the run stays stored; the plans are read again. */
+  /** Child exit, completion "back" and parent-zone return: the run stays stored; the view is read again. */
   const backToPlans = async () => {
+    setParentAsked(false);
+    setMessage(null);
     setOpen(null);
     setStopped(null);
     setLessonInUrl(null);
@@ -165,104 +222,12 @@ export function PilotFamilyChild({ childId, childName, initialLesson, hrefs }: P
 
   /* ------------------------------------------------------------------ render */
 
-  if (phase.kind === "loading") {
-    return (
-      <p className="muted" role="status">
-        {C.loading}
-      </p>
-    );
-  }
-
-  if (phase.kind === "refused") {
-    return (
-      <div className="stack-lg">
-        <Notice tone="danger" icon="alert" role="alert">
-          <p>{C.refusal[phase.refusal.kind]}</p>
-        </Notice>
-        <div className="row">
-          <button type="button" className="btn btn-secondary" onClick={() => void load(null)}>
-            <Icon name="refresh" />
-            {C.reload}
-          </button>
-          <Link className="btn btn-secondary" href={hrefs.pilot}>
-            <Icon name="back" />
-            {C.childBack}
-          </Link>
-        </div>
-      </div>
-    );
-  }
-
-  const v = phase.view;
-  const dayFr = pilotDayFr(v.date.day);
-
-  /* ---------------- child mode */
-  if (open && open.mode === "play" && open.session.snapshot) {
-    const s = open.session;
-    const snapshot = s.snapshot!;
-    return (
-      // data-pilot-immersive: while this section is mounted, pilot-immersive.css hides the family shell
-      // (navigation, account e-mail, child header). Nothing else changes: no fullscreen, no focus trap.
-      <section className={f.session} aria-label={C.childModeRegion} data-pilot-immersive="">
-        <h2 className="sr-only" tabIndex={-1} ref={headingRef}>
-          {C.childModeRegion} : {s.lesson.content.titleFr}
-        </h2>
-        <div className={f.sessionBar}>
-          <button type="button" className={f.sessionExit} onClick={() => void backToPlans()}>
-            <Icon name="back" />
-            {C.childExit}
-          </button>
-          <p className={f.sessionNote}>{C.childExitNote}</p>
-          <Link className={f.sessionParent} href={hrefs.profile}>
-            <Icon name="user" />
-            {C.parentExit}
-          </Link>
-        </div>
-        {stopped ? (
-          <Notice tone="danger" icon="alert" role="alert">
-            <p>
-              {C.playerStopped} {C.refusal[stopped.kind]}
-            </p>
-          </Notice>
-        ) : (
-          <PilotPlayer
-            key={`${s.lessonVersionId}:${snapshot.key}`}
-            lesson={s.lesson}
-            snapshot={snapshot}
-            media={s.media}
-            onTransition={onTransition}
-            titleLevel={2}
-            completionActions={
-              <div className="row">
-                <button type="button" className="btn btn-primary" onClick={() => void backToPlans()}>
-                  {C.completionBack}
-                </button>
-                {v.access.canWrite ? (
-                  <button type="button" className="btn btn-secondary" disabled={busy !== null} onClick={() => void replayOpen()}>
-                    <Icon name="refresh" />
-                    {C.completionReplay}
-                  </button>
-                ) : null}
-                <Link className="btn btn-secondary" href={hrefs.profile}>
-                  {C.parentExit}
-                </Link>
-              </div>
-            }
-          />
-        )}
-      </section>
-    );
-  }
-
-  /* ---------------- parent mode */
-  return (
-    <div className={`stack-lg ${f.parent}`}>
-      <Notice tone="ochre" icon="calendar" role="note">
-        <p>
-          <strong>{C.fixtureDay(dayFr)}</strong> {C.fixtureDayNote}
-        </p>
-      </Notice>
-
+  const gradeCode = view?.placement.gradeCode ?? null;
+  // The prototype has two grade colours: sky for GS, sun for the younger sections.
+  const gradeClass = gradeCode === "GS" ? "grade-gs" : "grade-ps";
+  const mascot = mascotSrc ?? null;
+  const notices = (
+    <>
       {message ? (
         <Notice tone={message.tone} icon={message.tone === "sage" ? "info" : "alert"} role={message.tone === "danger" ? "alert" : "status"}>
           <p>{message.text}</p>
@@ -273,75 +238,412 @@ export function PilotFamilyChild({ childId, childName, initialLesson, hrefs }: P
           {busy}
         </p>
       ) : null}
+    </>
+  );
 
-      {!v.enabled ? (
-        <Notice tone="sage" icon="info" role="status">
-          <p>{C.disabled}</p>
-        </Notice>
-      ) : (
-        <>
-          {!v.access.canWrite ? (
-            <Notice tone="sage" icon="lock" role="note">
-              <p>{C.readOnlyNotice}</p>
-            </Notice>
-          ) : !v.access.canEnroll ? (
-            <Notice tone="sage" icon="lock" role="note">
-              <p>{C.recordNotice}</p>
-            </Notice>
+  if (phase.kind === "loading" || phase.kind === "refused") {
+    return (
+      <div className="teka-phase01" ref={rootRef} data-pilot-parent="">
+        <div className="screen screen--loading">
+          {phase.kind === "loading" ? (
+            <p role="status">{C.loading}</p>
+          ) : (
+            <div className={f.stack}>
+              <Notice tone="danger" icon="alert" role="alert">
+                <p>{C.refusal[phase.refusal.kind]}</p>
+              </Notice>
+              <div className={`${f.row} ${f.center}`}>
+                <button type="button" className="btn btn--soft" onClick={() => void load(null)}>
+                  <Icon name="refresh" />
+                  {C.reload}
+                </button>
+                <Link className={`btn btn--soft ${f.linkButton}`} href={hrefs.pilot}>
+                  <OriginalIcon name="back" />
+                  {C.childBack}
+                </Link>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  const v = phase.view;
+  const dayFr = pilotDayFr(v.date.day);
+
+  /* ---------------- play */
+  if (open && open.mode === "play" && open.session.snapshot) {
+    const s = open.session;
+    const snapshot = s.snapshot!;
+    return (
+      // data-pilot-immersive: while this screen is mounted, pilot-immersive.css hides the family shell.
+      // The player brings its own .teka-phase01 wrapper and game bar.
+      <div ref={rootRef} data-pilot-immersive="">
+        <section aria-label={C.childModeRegion}>
+          <h2 className="sr-only" tabIndex={-1} data-autofocus="">
+            {C.childModeRegion} : {s.lesson.content.titleFr}
+          </h2>
+          {stopped ? (
+            <div className="teka-phase01">
+              <div className="screen screen--error">
+                <Notice tone="danger" icon="alert" role="alert">
+                  <p>
+                    {C.playerStopped} {C.refusal[stopped.kind]}
+                  </p>
+                </Notice>
+                <button type="button" className="btn btn--soft" onClick={() => void backToPlans()}>
+                  <OriginalIcon name="back" />
+                  {C.childExit}
+                </button>
+              </div>
+            </div>
+          ) : (
+            <PilotPlayer
+              key={`${s.lessonVersionId}:${snapshot.key}`}
+              lesson={s.lesson}
+              snapshot={snapshot}
+              media={s.media}
+              onTransition={onTransition}
+              titleLevel={2}
+              mascotSrc={mascotSrc}
+              onExit={() => void backToPlans()}
+              completionActions={
+                <div className={`${f.row} ${f.center}`}>
+                  <button type="button" className="btn btn--primary" onClick={() => void backToPlans()}>
+                    {C.completionBack}
+                  </button>
+                  {v.access.canWrite ? (
+                    <button type="button" className="btn btn--soft" disabled={busy !== null} onClick={() => void replayOpen()}>
+                      <OriginalIcon name="restart" />
+                      {C.completionReplay}
+                    </button>
+                  ) : null}
+                  <Link className="btn btn--soft" href={hrefs.profile}>
+                    {C.parentExit}
+                  </Link>
+                </div>
+              }
+            />
+          )}
+        </section>
+      </div>
+    );
+  }
+
+  /* ---------------- child home */
+  if (screen === "home") {
+    // A run to resume first, then a new lesson, else a replay of the first finished one.
+    const next = v.plans.find((p) => p.run !== null && p.run.stage !== "complete") ?? v.plans.find((p) => p.run === null) ?? v.plans[0] ?? null;
+    const done = next?.run?.stage === "complete";
+    const label = next === null ? "" : done ? C.playAgain : next.run === null ? C.play : C.resume;
+    const greeting = next === null ? C.greetingEmpty(childName) : done ? C.greetingDone(childName) : C.greeting(childName);
+    const preview = next ? previews[next.lessonVersionId] : undefined;
+    const nextCover = preview?.cover;
+    const intro = preview?.intro ?? null;
+    // The clip last asked for (« Son » or a card): the bubble, the fallback and the retry follow it.
+    const heardId = heard.clipId;
+    const heardIntro = heardId === null ? null : (previews[heardId]?.intro ?? null);
+    const speaking = heardIntro !== null && (heard.status === "loading" || heard.status === "playing");
+    // A real failure only: never while idle, and never when there is no clip to hear.
+    const failedIntro = heard.status === "error" || heard.status === "blocked" ? heardIntro : null;
+    // Stopping first reloads the source, so that a failed clip can be tried again.
+    const playIntro = (lesson: string) => {
+      const clip = previews[lesson]?.intro;
+      if (!clip) return;
+      homeAudio.stop();
+      void homeAudio.play(lesson, clip.src);
+    };
+    return (
+      <div className="teka-phase01" ref={rootRef} data-pilot-immersive="">
+        <div className={`screen screen--home ${gradeClass}`}>
+          <header className="child-bar">
+            <div className="who">
+              {avatarSrc ? (
+                <span className={`who__avatar ${f.avatar}`}>
+                  <svg viewBox="0 0 150 150" aria-hidden="true" focusable="false">
+                    <circle cx="75" cy="75" r="73" fill="#fff" stroke="#4A3426" strokeWidth="4" />
+                  </svg>
+                  <img src={avatarSrc} alt="" draggable={false} />
+                </span>
+              ) : (
+                <span className={`who__avatar ${f.smallInitial}`} aria-hidden="true">
+                  {(Array.from(childName)[0] ?? "?").toLocaleUpperCase("fr-FR")}
+                </span>
+              )}
+              <span className="who__name">{childName}</span>
+              {gradeCode ? <span className="chip">{GRADE_LABEL_FR[gradeCode]}</span> : null}
+            </div>
+            <div className="bar-actions">
+              <button
+                type="button"
+                className="ctl"
+                aria-label={speaking ? C.soundStop : C.soundListen}
+                disabled={!speaking && intro === null}
+                onClick={() => {
+                  if (speaking) homeAudio.stop();
+                  else if (next) playIntro(next.lessonVersionId);
+                }}
+              >
+                <OriginalIcon name={speaking ? "mute" : "sound"} className="icon icon--lg" />
+                <span className="ctl__label">{C.soundOn}</span>
+              </button>
+              <Link className="btn btn--parent" href={hrefs.pilot} aria-label={C.switchChild}>
+                <OriginalIcon name="people" />
+                <span>{C.switchChild}</span>
+              </Link>
+            </div>
+          </header>
+          {failedIntro && heardId !== null ? (
+            <div className="nosound" role="region" aria-label={C.soundRegion}>
+              <span className="nosound__icon" aria-hidden="true">
+                <OriginalIcon name="mute" className="icon icon--xl" />
+              </span>
+              {/* The words of the clip, written, so the instruction does not depend on hearing it. */}
+              <p className="nosound__text" role="status">
+                {C.soundFailed} {failedIntro.transcriptFr}
+              </p>
+              <div className="nosound__actions">
+                <button type="button" className="btn btn--primary" onClick={() => playIntro(heardId)}>
+                  <OriginalIcon name="sound" className="icon icon--lg" />
+                  <span>{C.soundRetry}</span>
+                </button>
+              </div>
+            </div>
           ) : null}
-
-          <Placement
-            key={`${v.placement.source}:${v.placement.gradeCode ?? "-"}:${v.placement.enrollmentId ?? "-"}`}
-            view={v}
-            busy={busy !== null}
-            onEnroll={async (grade) => {
-              const body = pilotEnrollmentBody(v.enrollmentOffer, v.placement, grade);
-              if (!body) {
-                setMessage({ tone: "danger", text: C.enrollRefusedCalendar });
-                return;
-              }
-              setMessage(null);
-              setBusy(C.enrollSaving);
-              try {
-                const r = await transport.enroll(body);
-                if (!r.ok) {
-                  const text = r.refusal.fields.includes("v2_enrollment_unavailable") ? C.enrollUnavailable : C.refusal[r.refusal.kind];
-                  setMessage({ tone: "danger", text });
-                  // Unknown outcome or changed facts: read the current state again (never re-send).
-                  if (r.refusal.kind === "unavailable" || r.refusal.kind === "conflict") await load(null);
-                  return;
-                }
-                await load(null);
-                setMessage({ tone: "sage", text: r.data.outcome === "unchanged" ? C.enrollUnchanged : C.enrollDone });
-              } finally {
-                setBusy(null);
-              }
-            }}
-          />
-
-          {open && open.mode === "follow" ? <FollowUp session={open.session} headingRef={headingRef} onClose={() => void backToPlans()} /> : null}
-
-          <section className={`stack ${f.plans}`} aria-labelledby="pilot-plans-h">
-            <h2 id="pilot-plans-h" tabIndex={-1} ref={open ? undefined : headingRef}>
-              {C.plansHeading(dayFr)}
-            </h2>
-            {v.plans.length === 0 ? (
-              <p className={`muted ${f.plansEmpty}`}>{v.placement.source === "none" || v.placement.source === "unavailable" ? C.plansNeedPlacement : C.plansEmpty}</p>
-            ) : (
-              <ul className={f.planList} role="list" aria-label={C.plansHeading(dayFr)}>
+          {notices}
+          <section className="hero">
+            {/* While the voice plays, the bubble shows what it says. */}
+            <Mascot src={mascot} text={speaking ? heardIntro.transcriptFr : greeting} />
+            <div className="hero__action">
+              {next ? (
+                <>
+                  <button
+                    type="button"
+                    className="play-btn"
+                    data-autofocus=""
+                    disabled={busy !== null}
+                    aria-label={C.playName(label, next.titleFr)}
+                    onClick={() => void choosePlan(next, done && next.run ? next.run.key : null)}
+                  >
+                    <OriginalIcon name="play" className="icon play-btn__icon" />
+                    <span className="play-btn__label">{C.play}</span>
+                  </button>
+                  <p className="hero__next">
+                    {nextCover ? <img src={nextCover.src} alt="" /> : null}
+                    {next.titleFr}
+                  </p>
+                </>
+              ) : (
+                <p className="empty-note">{C.plansEmpty}</p>
+              )}
+            </div>
+          </section>
+          {v.plans.length > 0 ? (
+            <section className="today" aria-labelledby="pilot-today-h">
+              <h2 id="pilot-today-h">{C.today}</h2>
+              <ul className="act-list" role="list">
                 {v.plans.map((p) => (
-                  <PlanItem key={p.lessonVersionId} plan={p} canWrite={v.access.canWrite} busy={busy !== null} childName={childName} onChoose={(replayFromKey) => void choosePlan(p, replayFromKey)} />
+                  <DayTile
+                  key={p.lessonVersionId}
+                  plan={p}
+                  cover={previews[p.lessonVersionId]?.cover ?? null}
+                  busy={busy !== null}
+                  onChoose={(key) => void choosePlan(p, key)}
+                  onListen={previews[p.lessonVersionId]?.intro ? () => playIntro(p.lessonVersionId) : null}
+                />
                 ))}
               </ul>
-            )}
-          </section>
-        </>
-      )}
+            </section>
+          ) : null}
+          <nav className="home-nav" aria-label={C.parentZone}>
+            <button
+              type="button"
+              className="tile"
+              onClick={() => {
+                setMessage(null);
+                setParentAsked(true);
+              }}
+            >
+              <OriginalIcon name="people" className="icon tile__icon" />
+              <span>{C.parentZone}</span>
+            </button>
+            <span className="proto-tag">{C.pilotTag}</span>
+          </nav>
+        </div>
+      </div>
+    );
+  }
+
+  /* ---------------- parent zone */
+  return (
+    <div className="teka-phase01" ref={rootRef} data-pilot-parent="">
+      <div className="screen screen--parent">
+        <header className="parent-bar">
+          <Brand mascotSrc={mascot} />
+          <span className="proto-tag">{C.pilotTag}</span>
+        </header>
+        <div className={`parent-body ${f.stack}`}>
+          <h2 tabIndex={-1} data-autofocus={open ? undefined : ""}>
+            {C.parentZoneHeading(childName)}
+          </h2>
+          <div className={f.row}>
+            {childHomeAvailable ? (
+              <button type="button" className="btn btn--primary" onClick={() => void backToPlans()}>
+                <OriginalIcon name="play" />
+                {C.backToHome}
+              </button>
+            ) : null}
+            <Link className={`btn btn--soft ${f.linkButton}`} href={hrefs.pilot}>
+              <OriginalIcon name="people" />
+              {C.switchChild}
+            </Link>
+            <Link className={`btn btn--soft ${f.linkButton}`} href={hrefs.profile}>
+              <Icon name="user" />
+              {C.childProfile}
+            </Link>
+          </div>
+          {householdNote ? (
+            <Notice tone="sage" icon="home" role="status">
+              <p>{householdNote}</p>
+            </Notice>
+          ) : null}
+          <Notice tone="ochre" icon="calendar" role="note">
+            <p>
+              <strong>{C.fixtureDay(dayFr)}</strong> {C.fixtureDayNote}
+            </p>
+            <p>{C.entryFixture}</p>
+          </Notice>
+          {notices}
+
+          {!v.enabled ? (
+            <Notice tone="sage" icon="info" role="status">
+              <p>{C.disabled}</p>
+            </Notice>
+          ) : (
+            <>
+              {!v.access.canWrite ? (
+                <Notice tone="sage" icon="lock" role="note">
+                  <p>{C.readOnlyNotice}</p>
+                </Notice>
+              ) : !v.access.canEnroll ? (
+                <Notice tone="sage" icon="lock" role="note">
+                  <p>{C.recordNotice}</p>
+                </Notice>
+              ) : null}
+
+              <Placement
+                key={`${v.placement.source}:${v.placement.gradeCode ?? "-"}:${v.placement.enrollmentId ?? "-"}`}
+                view={v}
+                busy={busy !== null}
+                onEnroll={async (grade) => {
+                  const body = pilotEnrollmentBody(v.enrollmentOffer, v.placement, grade);
+                  // Stay in the parent zone so that the outcome is read here.
+                  setParentAsked(true);
+                  if (!body) {
+                    setMessage({ tone: "danger", text: C.enrollRefusedCalendar });
+                    return;
+                  }
+                  setMessage(null);
+                  setBusy(C.enrollSaving);
+                  try {
+                    const r = await transport.enroll(body);
+                    if (!r.ok) {
+                      const text = r.refusal.fields.includes("v2_enrollment_unavailable") ? C.enrollUnavailable : C.refusal[r.refusal.kind];
+                      setMessage({ tone: "danger", text });
+                      // Unknown outcome or changed facts: read the current state again (never re-send).
+                      if (r.refusal.kind === "unavailable" || r.refusal.kind === "conflict") await load(null);
+                      return;
+                    }
+                    await load(null);
+                    setMessage({ tone: "sage", text: r.data.outcome === "unchanged" ? C.enrollUnchanged : C.enrollDone });
+                  } finally {
+                    setBusy(null);
+                  }
+                }}
+              />
+
+              {open && open.mode === "follow" ? <FollowUp session={open.session} onClose={() => void backToPlans()} /> : null}
+
+              <section className={f.stack} aria-labelledby="pilot-plans-h">
+                <h2 id="pilot-plans-h">{C.plansHeading(dayFr)}</h2>
+                {v.plans.length === 0 ? (
+                  <p className="muted">{v.placement.source === "none" || v.placement.source === "unavailable" ? C.plansNeedPlacement : C.plansEmpty}</p>
+                ) : (
+                  <ul className={f.planList} role="list" aria-label={C.plansHeading(dayFr)}>
+                    {v.plans.map((p) => (
+                      <PlanItem key={p.lessonVersionId} plan={p} canWrite={v.access.canWrite} busy={busy !== null} childName={childName} onChoose={(replayFromKey) => void choosePlan(p, replayFromKey)} />
+                    ))}
+                  </ul>
+                )}
+              </section>
+            </>
+          )}
+        </div>
+      </div>
     </div>
   );
 }
 
 /* ------------------------------------------------------------------ parts */
+
+function runStatus(plan: PilotPlanWire): string {
+  const run = plan.run;
+  return run === null ? C.runNone : run.stage === "complete" ? C.runComplete : C.runProgress(run.activityIndex, plan.activityCount);
+}
+
+/** The prototype's activity card for one planned lesson of the day (real title, resolved picture). */
+function DayTile({
+  plan,
+  cover,
+  busy,
+  onChoose,
+  onListen,
+}: {
+  plan: PilotPlanWire;
+  cover: Cover | null;
+  busy: boolean;
+  onChoose: (replayFromKey: string | null) => void;
+  /** null: no local intro clip for this lesson, so no listen button. */
+  onListen: (() => void) | null;
+}) {
+  const run = plan.run;
+  const complete = run?.stage === "complete";
+  const label = complete ? C.replay : run === null ? C.start : C.resume;
+  const badge = complete ? "completed" : run === null ? "new" : "in-progress";
+  const status = runStatus(plan);
+  return (
+    <li className="act-item">
+      <h3 className="sr-only">{plan.titleFr}</h3>
+      <button
+        type="button"
+        className="act-card"
+        disabled={busy}
+        onClick={() => onChoose(complete && run ? run.key : null)}
+      >
+        {/* Named by its content (no aria-label): the hidden action, then the visible title and status. */}
+        <span className="sr-only">{label}</span>{" "}
+        <span className="act-card__art">
+          {cover ? (
+            <CoverFrame>
+              <img src={cover.src} alt="" width={cover.widthPx} height={cover.heightPx} />
+            </CoverFrame>
+          ) : null}
+        </span>
+        <span className="act-card__title">{plan.titleFr}</span>{" "}
+        <strong className={`badge badge--${badge}`}>
+          {complete ? <OriginalIcon name="check" /> : null}
+          {status}
+        </strong>
+      </button>
+      {onListen ? (
+        <button type="button" className="ctl ctl--small act-card__listen" aria-label={C.listenIntro(plan.titleFr)} onClick={onListen}>
+          <OriginalIcon name="sound" />
+        </button>
+      ) : null}
+    </li>
+  );
+}
 
 function Placement({ view, busy, onEnroll }: { view: PilotChildViewWire; busy: boolean; onEnroll: (grade: PilotGrade) => Promise<void> }) {
   const p = view.placement;
@@ -349,20 +651,20 @@ function Placement({ view, busy, onEnroll }: { view: PilotChildViewWire; busy: b
   const [grade, setGrade] = useState<PilotGrade | null>(p.gradeCode);
   const gradeLabel = p.gradeCode ? GRADE_LABEL_FR[p.gradeCode] : null;
   return (
-    <section className={`card stack ${f.placement}`} aria-labelledby="pilot-placement-h">
+    <section className={f.panel} aria-labelledby="pilot-placement-h">
       <h2 id="pilot-placement-h">{C.placementHeading}</h2>
       <p>{C.placement(p.source, gradeLabel)}</p>
-      {p.calendar && p.academicYearId ? <p className="small muted">{C.placementCalendar(p.calendar.profileId, p.calendar.versionNo, p.academicYearId)}</p> : null}
+      {p.calendar && p.academicYearId ? <p className="muted">{C.placementCalendar(p.calendar.profileId, p.calendar.versionNo, p.academicYearId)}</p> : null}
       {offer ? (
         <form
-          className="stack"
+          className={f.stack}
           onSubmit={(e) => {
             e.preventDefault();
             if (grade) void onEnroll(grade);
           }}
         >
-          <p className="small muted">{C.placementOwnerHint}</p>
-          <fieldset className="stack" disabled={busy}>
+          <p className="muted">{C.placementOwnerHint}</p>
+          <fieldset className={f.stack} disabled={busy}>
             <legend>{C.enrollLegend}</legend>
             <div className={f.gradeSet}>
               {offer.gradeCodes.map((g) => (
@@ -373,14 +675,14 @@ function Placement({ view, busy, onEnroll }: { view: PilotChildViewWire; busy: b
               ))}
             </div>
           </fieldset>
-          <div className="row">
-            <button type="submit" className="btn btn-primary" disabled={busy || grade === null || (p.source === "v2_enrollment" && grade === p.gradeCode)}>
+          <div className={f.row}>
+            <button type="submit" className="btn btn--primary" disabled={busy || grade === null || (p.source === "v2_enrollment" && grade === p.gradeCode)}>
               {p.source === "v2_enrollment" ? C.enrollChange : C.enrollSubmit}
             </button>
           </div>
         </form>
       ) : !view.access.canEnroll && (p.source === "none" || p.source === "v1_level_mapping") ? (
-        <p className="small muted">{C.placementReadOnly}</p>
+        <p className="muted">{C.placementReadOnly}</p>
       ) : null}
     </section>
   );
@@ -401,33 +703,32 @@ function PlanItem({
   onChoose: (replayFromKey: string | null) => void;
 }) {
   const run = plan.run;
-  const status = run === null ? C.runNone : run.stage === "complete" ? C.runComplete : C.runProgress(run.activityIndex, plan.activityCount);
   const headingId = `pilot-plan-${plan.slot}`;
   return (
-    <li className={f.plan} aria-labelledby={headingId} data-run={run === null ? "none" : run.stage === "complete" ? "complete" : "progress"}>
+    <li className={f.panel} aria-labelledby={headingId}>
       <h3 id={headingId}>{plan.titleFr}</h3>
-      <p className="small muted">{C.planMeta(GRADE_LABEL_FR[plan.gradeCode], pilotDayFr(plan.date), plan.activityCount)}</p>
-      <p className={f.planSummary}>{plan.summaryFr}</p>
-      <p className={f.planStatus}>
-        <strong>{status}</strong>
+      <p className="muted">{C.planMeta(GRADE_LABEL_FR[plan.gradeCode], pilotDayFr(plan.date), plan.activityCount)}</p>
+      <p>{plan.summaryFr}</p>
+      <p>
+        <strong>{runStatus(plan)}</strong>
       </p>
-      <div className={`row ${f.planActions}`}>
+      <div className={f.row}>
         {canWrite ? (
           run?.stage === "complete" ? (
-            <button type="button" className="btn btn-primary" disabled={busy} onClick={() => onChoose(run.key)}>
+            <button type="button" className="btn btn--primary" disabled={busy} onClick={() => onChoose(run.key)}>
               <Icon name="refresh" />
               {C.replay}
               <span className="sr-only"> : {plan.titleFr}, avec {childName}</span>
             </button>
           ) : (
-            <button type="button" className="btn btn-primary" disabled={busy} onClick={() => onChoose(null)}>
+            <button type="button" className="btn btn--primary" disabled={busy} onClick={() => onChoose(null)}>
               <Icon name="sun" />
               {run === null ? C.start : C.resume}
               <span className="sr-only"> : {plan.titleFr}, avec {childName}</span>
             </button>
           )
         ) : (
-          <button type="button" className="btn btn-secondary" disabled={busy} onClick={() => onChoose(null)}>
+          <button type="button" className="btn btn--soft" disabled={busy} onClick={() => onChoose(null)}>
             <Icon name="book" />
             {C.view}
             <span className="sr-only"> : {plan.titleFr}</span>
@@ -438,13 +739,13 @@ function PlanItem({
   );
 }
 
-function FollowUp({ session, headingRef, onClose }: { session: PilotSessionWire; headingRef: RefObject<HTMLHeadingElement | null>; onClose: () => void }) {
+function FollowUp({ session, onClose }: { session: PilotSessionWire; onClose: () => void }) {
   const lesson = session.lesson.content;
   const count = lesson.activities.length;
   const s = session.snapshot;
   return (
-    <section className={`card stack ${f.follow}`} aria-labelledby="pilot-follow-h">
-      <h2 id="pilot-follow-h" tabIndex={-1} ref={headingRef}>
+    <section className={f.panel} aria-labelledby="pilot-follow-h">
+      <h2 id="pilot-follow-h" tabIndex={-1} data-autofocus="">
         {C.followHeading} : {lesson.titleFr}
       </h2>
       <p>{lesson.parentSummaryFr}</p>
@@ -464,9 +765,9 @@ function FollowUp({ session, headingRef, onClose }: { session: PilotSessionWire;
           ))}
         </ul>
       )}
-      <p className="small muted">{C.historyNote}</p>
-      <div className="row">
-        <button type="button" className="btn btn-secondary" onClick={onClose}>
+      <p className="muted">{C.historyNote}</p>
+      <div className={f.row}>
+        <button type="button" className="btn btn--soft" onClick={onClose}>
           <Icon name="back" />
           {C.followClose}
         </button>

@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AppShell, householdLabel } from "@/components/shell/AppShell";
-import { Icon } from "@/components/ui/Icon";
-import { Notice } from "@/components/ui/Notice";
 import { PilotChildList } from "@/components/v2/pilot-family/PilotChildList";
 import { FAMILY_COPY as C } from "@/components/v2/pilot-family/copy";
+import { loadMascotSrc } from "@/components/v2/pilot-family/mascot-art";
+import { Brand, OriginalIcon } from "@/components/v2/pilot-family/original";
 import f from "@/components/v2/pilot-family/pilot-family.module.css";
+import "@/components/v2/pilot-family/pilot-immersive.css";
+import "@/components/v2/pilot-phase01/phase01.css";
 import { canUseV2Foundations } from "@/server/v2/feature";
 import { familyHref } from "@/shared/links";
 
@@ -14,7 +16,8 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Pilote V2" };
 
 /**
- * TEKA-V2-P03 family pilot entry (fixture only; docs/v2-phase03/PAGES.md).
+ * TEKA-V2-P03 family pilot entry (fixture only; docs/v2-phase03/PAGES.md), in the Phase 01
+ * « Qui joue ? » composition (white parent bar, cream canvas, child cards).
  * Gate FIRST: with canUseV2Foundations() false the page is the generic 404, decided before the
  * search params, the session, the actor, the database or any family module (dynamic imports on
  * the enabled branch only). Enabled: the existing family context of the displayed household and
@@ -34,42 +37,35 @@ export default async function PilotEntryPage({ searchParams }: { searchParams: P
       access: c.access,
       href: familyHref(`/app/pilote/${c.id}`, hid),
     }));
+  const mascotSrc = await loadMascotSrc();
   return (
     <AppShell current="enfants" email={actor.email} household={household} households={households}>
-      <div className={f.landing}>
-        <div className={`page-head ${f.hero}`}>
-          <Link className="back-link" href={familyHref("/app", hid)}>
-            <Icon name="back" />
-            {C.backToChildren}
-          </Link>
-          <div className={f.heroBody}>
-            <span className={f.heroMark} aria-hidden="true">
-              <Icon name="sprout" />
-            </span>
-            <div className={f.heroText}>
-              <p className="eyebrow">
-                <Icon name="home" />
-                {householdLabel(household)}
-              </p>
-              <h1 className={f.heroTitle}>{C.entryTitle}</h1>
-              <p className={f.heroLede}>{C.entryLede}</p>
-            </div>
+      <div className="teka-phase01" data-pilot-parent="" data-pilot-chooser="">
+        <div className="screen screen--parent">
+          <header className="parent-bar">
+            <Brand mascotSrc={mascotSrc} />
+            <span className="proto-tag">{C.pilotTag}</span>
+          </header>
+          <div className="parent-body">
+            <h1 tabIndex={-1}>{C.entryTitle}</h1>
+            <p className="lead">{C.chooserLead}</p>
+            {entries.length > 0 ? <PilotChildList entries={entries} /> : <p className="empty-note">{owner ? C.entryEmptyOwner : C.entryEmptyCaregiver}</p>}
+            <details className="parent-help">
+              <summary>{C.helpHeading}</summary>
+              <ul>
+                {C.helpTips.map((t) => (
+                  <li key={t}>{t}</li>
+                ))}
+              </ul>
+            </details>
+            <p className="muted" role="note">
+              {householdLabel(household)} · {C.entryFixture}
+            </p>
+            <Link className={`btn btn--soft ${f.linkButton}`} href={familyHref("/app", hid)}>
+              <OriginalIcon name="back" />
+              {C.backToChildren}
+            </Link>
           </div>
-        </div>
-        <div className="stack-lg">
-          {entries.length > 0 ? (
-            <PilotChildList entries={entries} />
-          ) : (
-            <section className="empty" aria-labelledby="pilot-empty-h">
-              <span className="empty-icon">
-                <Icon name="users" />
-              </span>
-              <h2 id="pilot-empty-h">{owner ? C.entryEmptyOwner : C.entryEmptyCaregiver}</h2>
-            </section>
-          )}
-          <Notice tone="ochre" icon="info" role="note">
-            <p>{C.entryFixture}</p>
-          </Notice>
         </div>
       </div>
     </AppShell>

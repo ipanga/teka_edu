@@ -1,55 +1,65 @@
 "use client";
 
 /**
- * TEKA-V2-P03 end of the lesson. A short celebration for the child, then a calm part for the
- * parent: the lesson's own summary and the activities done. It states that the activities were
- * done, never that anything is mastered, acquired or scored.
+ * TEKA-V2-P03 end of the lesson (Phase 01 « complete » composition): a short celebration for the
+ * child, the routed actions, then the parent note. It states that the activities were done, never
+ * that anything is mastered, acquired or scored.
  */
 import { useId, type ReactNode } from "react";
 import type { PilotLesson } from "@/shared/contracts/v2/pilot";
 import { COPY } from "./copy";
+import { OkaFigure, useOkaClass } from "./PilotFoot";
 import { PilotIcon } from "./PilotIcon";
 import styles from "./pilot.module.css";
 
 export interface PilotCompletionProps {
   lesson: Pick<PilotLesson, "titleFr" | "parentSummaryFr" | "activities">;
-  /** Routed actions (back to the child's day, replay…), rendered after the parent note. */
+  /** Routed actions (back to the child's day, replay…), shown above the parent note. */
   actions?: ReactNode;
+  /** Decorative picture shown as the finished sticker. */
+  art?: ReactNode;
 }
 
-export function PilotCompletion({ lesson, actions }: PilotCompletionProps) {
+export function PilotCompletion({ lesson, actions, art }: PilotCompletionProps) {
   const headingId = useId();
-  const parentId = useId();
+  const okaClass = useOkaClass("cheer");
   return (
-    <section className={[styles.stage, styles.completion].join(" ")} aria-labelledby={headingId}>
-      <div className={styles.completionChild}>
-        <span className={styles.completionBadge} aria-hidden="true">
-          <PilotIcon name="sprout" />
-        </span>
-        <h2 id={headingId} className={styles.completionHeading} tabIndex={-1} data-pilot-focus="">
-          {COPY.completeHeading}
-        </h2>
-        <p className={styles.completionChildMessage}>{COPY.completeChildMessage}</p>
-      </div>
-
-      <div className={styles.completionParent} aria-labelledby={parentId} role="group">
-        <p id={parentId} className={styles.completionLead}>
-          {COPY.completeLead}
-        </p>
-        <h3 className={styles.completionSubheading}>{COPY.completeSummaryHeading}</h3>
-        <p>{lesson.parentSummaryFr}</p>
-        <h3 className={styles.completionSubheading}>{COPY.completeActivitiesHeading}</h3>
-        <ol className={styles.completionList}>
-          {lesson.activities.map((a) => (
-            <li key={a.key}>
-              <PilotIcon name="check" className={styles.inlineIcon} />
-              <span>{a.promptFr}</span>
-            </li>
-          ))}
-        </ol>
-        <p className={styles.completionNote}>{COPY.completeNote}</p>
-        {actions ? <div className={styles.completionActions}>{actions}</div> : null}
-      </div>
-    </section>
+    <>
+      <section className="stage" aria-labelledby={headingId}>
+        <div className={["step", "step--complete", styles.complete].join(" ")}>
+          <h2 id={headingId} className="step-title" tabIndex={-1} data-pilot-focus="">
+            {COPY.completeHeading}
+          </h2>
+          {art ? (
+            <div className="complete-art" aria-hidden="true">
+              <div className={["sticker", styles.sticker].join(" ")}>{art}</div>
+            </div>
+          ) : null}
+          {actions ? <div className={["step-actions", "step-actions--wrap", styles.completionActions].join(" ")}>{actions}</div> : null}
+          <details className="parent-note" open>
+            <summary>{COPY.completeParent}</summary>
+            <p>{COPY.completeLead}</p>
+            <h3 className={styles.noteHeading}>{COPY.completeSummaryHeading}</h3>
+            <p>{lesson.parentSummaryFr}</p>
+            <h3 className={styles.noteHeading}>{COPY.completeActivitiesHeading}</h3>
+            <ol className={styles.noteList}>
+              {lesson.activities.map((a) => (
+                <li key={a.key}>
+                  <PilotIcon name="check" className="icon" />
+                  <span>{a.promptFr}</span>
+                </li>
+              ))}
+            </ol>
+            <p className="muted">{COPY.completeNote}</p>
+          </details>
+        </div>
+      </section>
+      <footer className="player-foot">
+        <div className={okaClass}>
+          <OkaFigure />
+          <p className="bubble">{COPY.completeChildMessage}</p>
+        </div>
+      </footer>
+    </>
   );
 }

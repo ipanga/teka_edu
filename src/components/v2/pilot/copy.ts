@@ -10,9 +10,10 @@ export const COPY = {
   playerRegion: "Lecteur d’activités",
   progress: (current: number, total: number) => `Activité ${current} sur ${total}`,
 
-  // Audio controls (the visible caption is the accessible name).
-  listen: "Écouter",
-  listenAgain: "Réécouter",
+  // Audio controls. `listen` is the replay control's visible caption and name; the longer
+  // sentence is its description.
+  listen: "Réécouter",
+  listenDescription: "Réécouter la consigne",
   pause: "Pause",
   resume: "Reprendre",
   audioLoading: "Chargement du son…",
@@ -20,8 +21,25 @@ export const COPY = {
   audioError: "Le son ne marche pas pour le moment. Le texte est affiché.",
   audioMissing: "Pas de son pour ce passage. Le texte est affiché.",
 
+  // Game bar, pause and sound panel (Phase 01 composition).
+  pauseTitle: "Pause",
+  pauseText: "Le son est arrêté. Oka t’attend.",
+  quit: "Quitter le jeu",
+  // Mute toggle (aria-pressed): visible caption by state; the name contains the caption.
+  sound: "Son",
+  muteSound: "Couper le son",
+  soundOff: "Son coupé",
+  restoreSound: "Remettre le son",
+  soundMuted: "Le son est coupé. Le texte est affiché.",
+  noSoundRegion: "Sans le son",
+  example: "Exemple",
+  exampleRegion: "Exemple du jeu",
+  stop: "Terminer",
+  stopName: "Terminer le jeu",
+  answers: "Réponses",
+
   // Stage controls.
-  start: "Commencer",
+  start: "C’est parti !",
   help: "Aide",
   check: "Vérifier",
   tryAgain: "Réessayer",
@@ -67,6 +85,7 @@ export const COPY = {
 
   // Parent completion (never a mastery claim, never a score).
   completeHeading: "Séance terminée",
+  completeParent: "Pour le parent",
   completeLead: "Votre enfant a parcouru toutes les activités de cette leçon.",
   completeSummaryHeading: "Ce qui a été pratiqué",
   completeActivitiesHeading: "Les activités",
