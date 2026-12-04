@@ -1,0 +1,136 @@
+/**
+ * TEKA-V2-P03 French copy of the family pilot pages (entry list, child page, transport states).
+ * The child player has its own copy (src/components/v2/pilot/copy.ts); lesson text comes from the
+ * descriptor. Typography: U+202F narrow no-break space before ; : ? ! and inside « ».
+ */
+import type { PilotGrade, PilotPlacementSource, PilotRefusalKind } from "@/shared/contracts/v2/pilot-transport";
+
+export const GRADE_LABEL_FR: Record<PilotGrade, string> = {
+  PS: "Petite section",
+  MS: "Moyenne section",
+  GS: "Grande section",
+};
+
+const DAY_FR = new Intl.DateTimeFormat("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const DATETIME_FR = new Intl.DateTimeFormat("fr-FR", { dateStyle: "long", timeStyle: "short", timeZone: "Africa/Kinshasa" });
+
+/** "2026-09-03" -> "jeudi 3 septembre 2026" (a civil day, no time zone shift). */
+export function pilotDayFr(day: string): string {
+  return DAY_FR.format(new Date(`${day}T00:00:00Z`));
+}
+
+/** An ISO instant from the server, or the raw text if unreadable. */
+export function pilotInstantFr(iso: string): string {
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime()) ? iso : DATETIME_FR.format(d);
+}
+
+export const FAMILY_COPY = {
+  // Entry page (/app/pilote).
+  entryTitle: "Pilote V2 : le jardin d’Oka",
+  entryLede: "Choisissez l’enfant qui va jouer : ses leçons pilotes de la journée de démonstration l’attendent dans le jardin.",
+  entryFixture: "Données de démonstration : rien de ce qui est fait ici ne modifie les séances, le calendrier ou la progression habituels.",
+  entryEmptyOwner: "Aucun profil d’enfant actif dans ce foyer. Ajoutez d’abord un enfant depuis « Mes enfants ».",
+  entryEmptyCaregiver: "Aucun profil actif ne vous a été confié dans ce foyer.",
+  entryChildrenHeading: "Qui va jouer ?",
+  entryOpen: (name: string) => `Ouvrir le pilote de ${name}`,
+  entryOpenVisible: "Ouvrir",
+  accessOwner: "Vous gérez ce profil",
+  accessRecord: "Confié en lecture et enregistrement",
+  accessRead: "Confié en lecture seule",
+  // Shown ONCE above the cards when every listed child has the same access.
+  accessAllOwner: "Vous gérez ces profils.",
+  accessAllRecord: "Ces profils vous sont confiés en lecture et enregistrement.",
+  accessAllRead: "Ces profils vous sont confiés en lecture seule.",
+  backToChildren: "Mes enfants",
+  childLinkLabel: "Pilote V2 (démonstration)",
+  childLinkNote: "Environnement de test : un essai des leçons pilotes « Le jardin d’Oka » est disponible.",
+
+  // Child page (/app/pilote/[childId]).
+  childBack: "Pilote V2",
+  childProfile: "Profil de l’enfant",
+  fixtureDay: (day: string) => `Journée pilote fixe : ${day}.`,
+  fixtureDayNote:
+    "Le pilote utilise toujours ce même jour de démonstration, quelle que soit la date réelle. Les leçons proposées sont choisies par le serveur selon le calendrier enregistré et le niveau pilote de l’enfant.",
+  loading: "Chargement du pilote…",
+  reload: "Recharger",
+  disabled: "Le pilote n’est pas activé dans cette base de démonstration. Rien n’est proposé pour le moment.",
+
+  // Placement.
+  placementHeading: "Niveau pilote",
+  placement: (source: PilotPlacementSource, grade: string | null): string => {
+    switch (source) {
+      case "v2_enrollment":
+        return grade ? `${grade}, choisi pour le pilote.` : "Niveau choisi pour le pilote.";
+      case "v1_level_mapping":
+        return grade
+          ? `${grade}, repris de l’inscription actuelle de l’enfant (correspondance de démonstration).`
+          : "Repris de l’inscription actuelle de l’enfant (correspondance de démonstration).";
+      case "none":
+        return "Aucun niveau pilote pour l’instant.";
+      case "unavailable":
+        return "Le calendrier de ce profil n’est pas utilisable pour le pilote pour le moment.";
+    }
+  },
+  placementCalendar: (profileId: string, versionNo: number, year: string) => `Calendrier ${profileId}, version ${versionNo}, année ${year}.`,
+  placementOwnerHint: "Vous pouvez choisir le niveau pilote de l’enfant. Cela ne change pas son inscription habituelle.",
+  placementReadOnly: "Seul le propriétaire du foyer peut choisir le niveau pilote.",
+  enrollLegend: "Choisir le niveau pilote",
+  enrollSubmit: "Enregistrer le niveau pilote",
+  enrollChange: "Changer le niveau pilote",
+  enrollSaving: "Enregistrement du niveau…",
+  enrollDone: "Niveau pilote enregistré.",
+  enrollUnchanged: "Ce niveau était déjà enregistré.",
+  enrollRefusedCalendar: "Le calendrier proposé n’est pas celui du pilote. Rien n’a été envoyé.",
+  enrollUnavailable: "L’inscription pilote n’est pas ouverte dans cette base de démonstration.",
+
+  // Access.
+  readOnlyNotice:
+    "Ce profil vous a été confié en lecture seule : vous voyez les leçons pilotes et leur historique, sans pouvoir lancer de séance.",
+  recordNotice: "Ce profil vous a été confié : vous pouvez lancer les séances pilotes. Seul le propriétaire du foyer choisit le niveau pilote.",
+
+  // Plans.
+  plansHeading: (day: string) => `Leçons pilotes du ${day}`,
+  plansEmpty: "Aucune leçon pilote n’est prévue ce jour-là pour ce niveau.",
+  plansNeedPlacement: "Les leçons pilotes apparaîtront une fois le niveau pilote choisi.",
+  planMeta: (grade: string, day: string, count: number) => `${grade} · ${day} · ${count} activité${count > 1 ? "s" : ""}`,
+  runNone: "Pas encore commencée",
+  runProgress: (index: number, count: number) => `En cours : activité ${Math.min(index + 1, count)} sur ${count}`,
+  runComplete: "Terminée",
+  start: "Commencer",
+  resume: "Reprendre",
+  replay: "Recommencer",
+  view: "Voir le suivi",
+  opening: "Ouverture de la leçon…",
+
+  // Child mode (player).
+  childModeRegion: "Séance de l’enfant",
+  childExit: "Arrêter pour aujourd’hui",
+  childExitNote: "La séance est gardée : elle reprendra là où elle en est.",
+  parentExit: "Espace parent",
+  completionBack: "Revenir aux leçons du jour",
+  completionReplay: "Recommencer cette leçon",
+
+  // Read-only follow-up.
+  followHeading: "Suivi de la leçon",
+  followNotStarted: "Cette leçon n’a pas encore été commencée.",
+  followClose: "Fermer le suivi",
+  historyHeading: "Historique",
+  historyEmpty: "Aucune séance enregistrée pour cette leçon.",
+  historyEntry: (started: string, done: string | null, replay: boolean) =>
+    `${replay ? "Reprise depuis le début" : "Séance"} commencée le ${started}${done ? `, terminée le ${done}` : ", pas encore terminée"}`,
+  historyNote: "Ce suivi indique seulement les activités parcourues : ce n’est ni une note ni une évaluation.",
+
+  // Refusals (never the server's text).
+  refusal: {
+    signed_out: "Votre session a pris fin. Rechargez la page pour vous reconnecter.",
+    forbidden: "Cette action est réservée au propriétaire du foyer.",
+    not_found: "Ce profil ou ce pilote n’est pas accessible.",
+    archived: "Ce profil est archivé : le pilote n’est plus disponible pour lui.",
+    conflict: "Les informations ont changé entre-temps. Rechargez la page pour voir l’état à jour.",
+    invalid: "Cette demande n’a pas pu être traitée.",
+    busy: "Trop de demandes à la fois. Patientez un instant, puis réessayez.",
+    unavailable: "Le serveur ne répond pas pour le moment. Vérifiez la connexion, puis réessayez.",
+  } satisfies Record<PilotRefusalKind, string>,
+  playerStopped: "La séance a été interrompue.",
+} as const;

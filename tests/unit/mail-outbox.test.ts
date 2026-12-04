@@ -120,10 +120,12 @@ describe("authored migration 0016 (static review aids; NOT applied by this suite
     // reviewed forward 0020 (lesson rules v2, authored); Phase 3E A2: the forward 0021 (effective rules, authored);
     // Phase 3E B/C/D: the forward 0022 (canonical readiness, authored); OVH S3: the forward 0023 (production purpose);
     // V2 Phase 02: exactly one additive 0024 (separate V2 schema; pinned in tests/unit/production-purpose.test.ts),
-    // nothing after it.
-    expect(journal.entries).toHaveLength(25);
+    // then V2 Phase 03: exactly one additive 0025_v2_pilot (separate schema teka_v2_pilot), nothing after it.
+    expect(journal.entries).toHaveLength(26);
     expect(journal.entries[24]).toMatchObject({ idx: 24 });
     expect(journal.entries[24]!.tag).toMatch(/^0024_[a-z0-9_]*v2[a-z0-9_]*$/);
+    expect(journal.entries[24]!.tag).toBe("0024_v2_foundations");
+    expect(journal.entries[25]).toMatchObject({ idx: 25, tag: "0025_v2_pilot" });
     expect(journal.entries.slice(17, 24).map((e) => e.tag)).toEqual([
       "0017_editorial_workflow",
       "0018_editorial_roles_and_functions",

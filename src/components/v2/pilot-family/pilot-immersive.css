@@ -1,0 +1,55 @@
+/* TEKA-V2-P03 immersive child session « Le jardin d’Oka ».
+   GLOBAL on purpose: a CSS module cannot reach the family shell (AppShell). Next keeps a global
+   stylesheet after client navigation, so EVERY rule below is keyed on [data-pilot-immersive],
+   which only the child mode of PilotFamilyChild.tsx renders. Without that element (any other
+   page, the parent mode, a browser without :has()) nothing here applies.
+   While the child plays: no family navigation (sidebar, top bar, tab bar), no account e-mail, no
+   child header links; the page keeps its <main id="main"> (skip link target), its single h1 (the
+   child's name, kept for assistive tech only) and the session bar's exit and parent controls.
+   No fullscreen, no overlay, no focus trap: the document scrolls and tabs as usual. */
+
+body:has([data-pilot-immersive]) {
+  background: #fff7e8;
+}
+
+body:has([data-pilot-immersive]) .app {
+  grid-template-columns: minmax(0, 1fr);
+  background: linear-gradient(180deg, #ddf0ff 0, #fff7e8 22rem);
+}
+
+body:has([data-pilot-immersive]) .sidebar,
+body:has([data-pilot-immersive]) .topbar,
+body:has([data-pilot-immersive]) .tabbar {
+  display: none;
+}
+
+body:has([data-pilot-immersive]) main {
+  max-width: 1240px;
+  padding: clamp(12px, 2.4vw, 28px) clamp(10px, 2.4vw, 32px) calc(clamp(20px, 3vw, 40px) + env(safe-area-inset-bottom));
+}
+
+html:has([data-pilot-immersive]) {
+  scroll-padding-bottom: 24px;
+}
+
+/* The child page header (src/app/app/pilote/[childId]/page.tsx): links and notices removed from
+   view and from the Tab order; the h1 stays in the accessibility tree, visually hidden. */
+body:has([data-pilot-immersive]) [data-pilot-chrome] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+body:has([data-pilot-immersive]) [data-pilot-chrome] > :not(.page-head),
+body:has([data-pilot-immersive]) [data-pilot-chrome] .back-link,
+body:has([data-pilot-immersive]) [data-pilot-chrome] .row,
+body:has([data-pilot-immersive]) [data-pilot-chrome] .avatar,
+body:has([data-pilot-immersive]) [data-pilot-chrome] .kid-id {
+  display: none;
+}

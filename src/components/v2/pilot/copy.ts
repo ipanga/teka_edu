@@ -1,0 +1,76 @@
+/**
+ * TEKA-V2-P03 French interface copy of the child player (controls, statuses, announcements).
+ * Lesson content (prompts, feedback, labels) comes from the descriptor, never from here.
+ * Typography: U+202F narrow no-break space before ; : ? ! and inside « ».
+ */
+export const PILOT_BRAND_FR = "Le jardin d’Oka";
+
+export const COPY = {
+  brand: PILOT_BRAND_FR,
+  playerRegion: "Lecteur d’activités",
+  progress: (current: number, total: number) => `Activité ${current} sur ${total}`,
+
+  // Audio controls (the visible caption is the accessible name).
+  listen: "Écouter",
+  listenAgain: "Réécouter",
+  pause: "Pause",
+  resume: "Reprendre",
+  audioLoading: "Chargement du son…",
+  audioBlocked: "Touche le haut-parleur pour entendre.",
+  audioError: "Le son ne marche pas pour le moment. Le texte est affiché.",
+  audioMissing: "Pas de son pour ce passage. Le texte est affiché.",
+
+  // Stage controls.
+  start: "Commencer",
+  help: "Aide",
+  check: "Vérifier",
+  tryAgain: "Réessayer",
+  next: "Continuer",
+  finish: "Terminer",
+
+  // Headings (visually small; mainly for parents and screen readers).
+  introHeading: "Découverte",
+  practiceHeading: "À toi !",
+  feedbackPositiveHeading: "Bravo !",
+  feedbackRetryHeading: "On essaie encore",
+  feedbackInvalidHeading: "Petit souci",
+  invalidFr: "Cette réponse n’a pas pu être lue. Essaie encore.",
+  helpHeading: "Un indice",
+
+  // Sorting.
+  sortTray: "Images à ranger",
+  sortTrayEmpty: "Toutes les images sont rangées.",
+  sortPlaceIn: (group: string) => `Ranger dans ${group}`,
+  sortBackToTray: "Remettre avec les images à ranger",
+  // Labels carry their own article (« le chat », « la pomme »): the agreement is on « image ».
+  sortPicked: (item: string) => `Image choisie : ${item}. Choisis maintenant où la ranger.`,
+  sortPutDown: (item: string) => `Image reposée : ${item}.`,
+  sortPlaced: (item: string, group: string) => `Image rangée dans ${group} : ${item}.`,
+  sortReturned: (item: string) => `Image remise avec les images à ranger : ${item}.`,
+  sortPickFirst: "Choisis d’abord une image.",
+  sortAllPlaced: "Tout est rangé. Appuie sur Vérifier.",
+  sortNotDone: "Range d’abord toutes les images.",
+  sortInGroup: (group: string) => `Rangées dans ${group}`,
+
+  // Quantities: the accessible equivalent of counting the drawing.
+  quantityDescription: (count: number, alt: string) => `${count} fois la même image : ${alt}`,
+
+  // Choice.
+  choiceSelected: (label: string) => `Réponse choisie : ${label}.`,
+
+  // Persistence.
+  unavailable: "La réponse n’a pas pu être enregistrée. Vérifie la connexion, puis réessaie.",
+  resend: "Réessayer l’envoi",
+  conflict: "La leçon a repris là où elle en était.",
+  mismatch: "Cette leçon a été mise à jour. Recharge la page pour continuer.",
+  incoherent: "Cette leçon ne peut pas être reprise pour le moment.",
+
+  // Parent completion (never a mastery claim, never a score).
+  completeHeading: "Séance terminée",
+  completeLead: "Votre enfant a parcouru toutes les activités de cette leçon.",
+  completeSummaryHeading: "Ce qui a été pratiqué",
+  completeActivitiesHeading: "Les activités",
+  completeNote:
+    "Ce n’est ni une note ni une évaluation : c’est un moment d’entraînement. Refaire la leçon un autre jour, ou en parler ensemble, aide à s’en souvenir.",
+  completeChildMessage: "Bravo pour ta séance !",
+} as const;

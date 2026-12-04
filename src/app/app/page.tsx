@@ -4,9 +4,11 @@ import { ChildCards } from "@/components/children/ChildCards";
 import { AppShell, householdLabel } from "@/components/shell/AppShell";
 import { Icon } from "@/components/ui/Icon";
 import { Notice } from "@/components/ui/Notice";
+import { FAMILY_COPY } from "@/components/v2/pilot-family/copy";
 import { hasSameLevelSiblings, toCard } from "@/server/pages/children";
 import { loadFamilyContext } from "@/server/pages/family";
 import { listChildren } from "@/server/services/children";
+import { canUseV2Foundations } from "@/server/v2/feature";
 import { familyHref } from "@/shared/links";
 
 export const metadata: Metadata = { title: "Mes enfants" };
@@ -18,6 +20,8 @@ export default async function ChildrenPage({ searchParams }: { searchParams: Pro
   const active = all.filter((c) => c.archivedAt === null);
   const archivedCount = all.length - active.length;
   const hid = household.id;
+  // TEKA-V2-P03: one fixture-only link to the pilot; absent (nothing rendered) whenever the V2 gate is off.
+  const pilot = canUseV2Foundations();
   return (
     <AppShell current="enfants" email={actor.email} household={household} households={households}>
       <div className="page-head">
@@ -73,6 +77,13 @@ export default async function ChildrenPage({ searchParams }: { searchParams: Pro
             ) : null}
           </section>
         )}
+        {pilot && active.length > 0 ? (
+          <Notice tone="ochre" icon="sprout" role="note">
+            <p>
+              {FAMILY_COPY.childLinkNote} <Link href={familyHref("/app/pilote", hid)}>{FAMILY_COPY.childLinkLabel}</Link>
+            </p>
+          </Notice>
+        ) : null}
         {hasSameLevelSiblings(active) ? (
           <Notice tone="sage" icon="users" role="note">
             <p>

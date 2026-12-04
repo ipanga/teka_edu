@@ -238,11 +238,18 @@ describe("forward migration 0022 (AUTHORED, NOT APPLIED: static review aids only
     expect(createHash("sha256").update(prefix).digest("hex")).toBe("33d1ca5613ee6049525295f417656cbc29ae42d46ac607817de571557f8794fb");
     expect(read(`${M}meta/_journal.json`).startsWith(prefix.slice(0, prefix.lastIndexOf("\n  ]")))).toBe(true);
     // OVH S3 appends exactly the reviewed forward 0023 after it (pinned in tests/unit/production-purpose.test.ts); V2
-    // Phase 02 then exactly ONE additive 0024 (separate V2 schema; tag discovered and pinned in the same file).
-    expect(j.entries).toHaveLength(25);
+    // Phase 02 then exactly ONE additive 0024 (separate V2 schema; pinned exactly in the same file), V2 Phase 03 then
+    // exactly ONE additive 0025_v2_pilot (separate schema teka_v2_pilot); nothing after it.
+    expect(j.entries).toHaveLength(26);
     expect(j.entries[22]).toEqual({ idx: 22, version: "7", when: j.entries[22]!.when, tag: "0022_editorial_canonical_readiness", breakpoints: true });
     expect(j.entries[23]!.tag).toBe("0023_production_purpose");
     expect(j.entries[24]!.tag).toMatch(/^0024_[a-z0-9_]*v2[a-z0-9_]*$/);
+    expect(j.entries[24]).toEqual({ idx: 24, version: "7", when: 1796336400000, tag: "0024_v2_foundations", breakpoints: true });
+    expect(j.entries[25]).toEqual({ idx: 25, version: "7", when: j.entries[25]!.when, tag: "0025_v2_pilot", breakpoints: true });
+    expect(j.entries[25]!.when).toBeGreaterThan(j.entries[24]!.when);
+    // The 25-entry 0000-0024 journal (the Phase 02 accepted release) is a strict textual prefix of this journal.
+    const prefix25 = JSON.stringify({ ...j, entries: j.entries.slice(0, 25) }, null, 2);
+    expect(read(`${M}meta/_journal.json`).startsWith(prefix25.slice(0, prefix25.lastIndexOf("\n  ]")))).toBe(true);
     expect(j.entries[22]!.when).toBeGreaterThan(j.entries[21]!.when);
   });
 

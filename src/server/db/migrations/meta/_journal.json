@@ -176,6 +176,13 @@
       "when": 1796336400000,
       "tag": "0024_v2_foundations",
       "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1796940000000,
+      "tag": "0025_v2_pilot",
+      "breakpoints": true
     }
   ]
 }

@@ -1,0 +1,1229 @@
+/* TEKA-V2-P03 child player « Le jardin d’Oka ».
+   Visual language of the owner's V2 reference (prototypes/v2-phase01): warm cream ground, ink
+   text, heavy cocoa outlines, sky / sun / mint surfaces, rounded type, tactile controls (a solid
+   cocoa offset shadow, pressed on :active). Surfaces that are NOT controls get a soft shadow only,
+   so what can be pressed always looks pressable.
+   Contrast: ink #22304A and cocoa #4A3426 are >= 9:1 on cream, white, sky, sun and mint; muted
+   #5C4A3B >= 6.5:1; the focus ring #1D5C9E >= 5:1 on every surface it can sit on.
+   Restrained: no confetti, no score, no reward animation; motion only where it carries feedback,
+   none with prefers-reduced-motion, and never an opacity fade on feedback text. Sizes in rem so
+   enlarged text scales; child controls >= 64 px. No inline style (the CSP forbids it). */
+
+.player {
+  --oka-cream: #fff7e8;
+  --oka-board: #fffbf2;
+  --oka-paper: #ffffff;
+  --oka-ink: #22304a;
+  --oka-cocoa: #4a3426;
+  --oka-muted: #5c4a3b;
+  --oka-sky: #d6ecff;
+  --oka-sky-deep: #8ccbf5;
+  --oka-sun: #ffd35c;
+  --oka-sun-hover: #ffc83a;
+  --oka-sun-soft: #ffefc4;
+  /* Primary CTA leaf green, white label: #22603C 7.5:1, hover #1A4D30 9.8:1 (WCAG AA/AAA). */
+  --oka-leaf: #22603c;
+  --oka-leaf-hover: #1a4d30;
+  --oka-mint: #cbf0dc;
+  --oka-mint-soft: #e8f8ef;
+  --oka-mint-deep: #63c79e;
+  --oka-focus: var(--focus, #1d5c9e);
+  --oka-press: 0 5px 0 var(--oka-cocoa);
+  --oka-pressed: 0 2px 0 var(--oka-cocoa);
+  --oka-panel-shadow: 0 6px 0 rgba(74, 52, 38, 0.14);
+  --oka-line: 3px solid var(--oka-cocoa);
+  --oka-touch: 64px;
+  --oka-dur: var(--dur, 160ms);
+  --oka-ease: var(--ease, ease-out);
+  --oka-round: ui-rounded, "SF Pro Rounded", "Nunito", "Varela Round", "Arial Rounded MT Bold", var(--font-sans);
+
+  position: relative;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: clamp(14px, 3vw, 36px) clamp(12px, 3vw, 36px) clamp(36px, 6vw, 64px);
+  /* Grade-neutral garden accents: a sun in the corner, two hills at the foot (gradients only). */
+  background:
+    radial-gradient(circle at 100% 0, var(--oka-sun-soft) 0 5.5rem, transparent 5.6rem),
+    radial-gradient(ellipse 48% 3.25rem at 12% 100%, var(--oka-mint) 0 98%, transparent 100%),
+    radial-gradient(ellipse 44% 2.75rem at 86% 100%, var(--oka-mint-soft) 0 98%, transparent 100%),
+    var(--oka-board);
+  color: var(--oka-ink);
+  border: var(--oka-line);
+  border-radius: 36px;
+  box-shadow: 0 8px 0 rgba(74, 52, 38, 0.16);
+  font-family: var(--oka-round);
+  line-height: var(--lh-body, 1.55);
+}
+
+.srOnly {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.inlineIcon {
+  display: inline-block;
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+  vertical-align: -0.25em;
+}
+
+.player :focus-visible {
+  outline: 4px solid var(--oka-focus);
+  outline-offset: 3px;
+}
+
+/* ---------------------------------------------------------------- header */
+
+.header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "brand progress" "title progress";
+  align-items: center;
+  gap: 4px 20px;
+  padding-bottom: clamp(14px, 2vw, 20px);
+  margin-bottom: clamp(16px, 2.6vw, 28px);
+  border-bottom: 3px dashed rgba(74, 52, 38, 0.35);
+}
+
+.brand {
+  grid-area: brand;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--oka-cocoa);
+  font-size: var(--fs-md, 1rem);
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.brandIcon {
+  box-sizing: content-box;
+  width: 1.25em;
+  height: 1.25em;
+  padding: 4px;
+  border-radius: 50%;
+  background: var(--oka-mint);
+  border: 2px solid var(--oka-cocoa);
+  color: #1f6b4c;
+}
+
+/* Global h1–h3 rules set a display face directly, which beats the inherited .player stack: name
+   the rounded stack explicitly on every player heading. */
+.player .title,
+.player .stageHeading,
+.player .feedbackHeading,
+.player .completionHeading {
+  font-family: var(--oka-round);
+}
+
+.title {
+  grid-area: title;
+  margin: 0;
+  font-weight: 800;
+  font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.5rem);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.progress {
+  grid-area: progress;
+}
+
+/* Steps: done (mint), current (a long sun pill), to come (open). Read as "Activité n sur N". */
+.progressDots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 8px 12px;
+  list-style: none;
+  background: var(--oka-paper);
+  border: var(--oka-line);
+  border-radius: 999px;
+}
+
+.progressDot {
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 999px;
+  border: 3px solid var(--oka-cocoa);
+  background: var(--oka-paper);
+}
+
+.progressDotDone {
+  background: var(--oka-mint-deep);
+}
+
+.progressDotCurrent {
+  width: 2.75rem;
+  background: var(--oka-sun);
+}
+
+/* ---------------------------------------------------------------- notices */
+
+.notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 20px;
+  padding: 14px 18px;
+  background: var(--oka-sun-soft);
+  border: var(--oka-line);
+  border-radius: 22px;
+  color: var(--oka-ink);
+  font-weight: 600;
+}
+
+.notice p {
+  flex: 1 1 16rem;
+  margin: 0;
+}
+
+/* ---------------------------------------------------------------- stages */
+
+.stageWrap {
+  min-height: 320px;
+}
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 2.4vw, 24px);
+}
+
+/* The stage heading names the step (focus target for parents and screen readers): a small tag. */
+.stageHeading {
+  align-self: flex-start;
+  margin: 0;
+  padding: 4px 16px;
+  background: var(--oka-sky);
+  border: 2px solid var(--oka-cocoa);
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: var(--fs-lg, 1.125rem);
+  line-height: 1.3;
+  color: var(--oka-ink);
+}
+
+.text {
+  margin: 0;
+  font-size: var(--fs-lg, 1.125rem);
+  max-width: 60ch;
+}
+
+/* Introduction: the worked example beside its sentence (stacked on narrow screens). */
+.figure {
+  display: grid;
+  gap: clamp(14px, 2.4vw, 28px);
+  justify-items: center;
+  align-items: center;
+  margin: 0;
+  padding: clamp(14px, 2.4vw, 24px);
+  background: var(--oka-paper);
+  border: var(--oka-line);
+  border-radius: 32px;
+  box-shadow: var(--oka-panel-shadow);
+  text-align: center;
+}
+
+.figure figcaption {
+  font-weight: 700;
+  font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.625rem);
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
+.figureImage {
+  width: min(100%, 520px);
+  height: auto;
+  aspect-ratio: auto;
+  border-radius: 22px;
+  background: var(--oka-cream);
+}
+
+@media (min-width: 860px) {
+  .figure {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    justify-items: stretch;
+    text-align: start;
+  }
+
+  .figureImage {
+    justify-self: center;
+  }
+}
+
+.image {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Unresolved illustration: its French label in a calm frame, never a broken image. */
+.imageFallback {
+  display: grid;
+  place-items: center;
+  min-height: 96px;
+  padding: 12px;
+  border: 3px dashed rgba(74, 52, 38, 0.45);
+  border-radius: 18px;
+  background: var(--oka-cream);
+  color: var(--oka-ink);
+  font-weight: 700;
+  font-size: var(--fs-lg, 1.125rem);
+  text-align: center;
+}
+
+/* ---------------------------------------------------------------- actions */
+
+.actionRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px 28px;
+}
+
+.action,
+.helpButton,
+.audioButton {
+  min-width: var(--oka-touch);
+  min-height: var(--oka-touch);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--oka-ink);
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* Stage actions (Commencer, Vérifier, Continuer, Terminer, Réessayer): a chunky pill, icon + word. */
+.action {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 28px 8px 10px;
+  background: var(--oka-paper);
+  border: var(--oka-line);
+  border-radius: 999px;
+  box-shadow: var(--oka-press);
+  transition: transform var(--oka-dur) var(--oka-ease), box-shadow var(--oka-dur) var(--oka-ease), background-color var(--oka-dur) var(--oka-ease);
+}
+
+.action .actionIcon {
+  box-sizing: content-box;
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 9px;
+  border-radius: 50%;
+  border: 2px solid var(--oka-cocoa);
+  background: var(--oka-paper);
+}
+
+.action .actionCaption {
+  font-size: var(--fs-xl, 1.375rem);
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+/* Primary: leaf green pill, white label; the icon badge keeps a white disc with ink glyph. */
+.actionPrimary {
+  background: var(--oka-leaf);
+  color: #fff;
+}
+
+.actionPrimary:hover {
+  background: var(--oka-leaf-hover);
+}
+
+.actionPrimary .actionIcon {
+  background: var(--oka-paper);
+  color: var(--oka-ink);
+}
+
+.actionSoft .actionIcon {
+  background: var(--oka-sky);
+}
+
+.actionSoft:hover {
+  background: var(--oka-cream);
+}
+
+.actionCompact {
+  min-height: 52px;
+  padding: 4px 20px 4px 6px;
+}
+
+.actionCompact .actionIcon {
+  width: 1.25rem;
+  height: 1.25rem;
+  padding: 7px;
+}
+
+.actionCompact .actionCaption {
+  font-size: var(--fs-md, 1rem);
+}
+
+.action:active:not([aria-disabled="true"]) {
+  transform: translateY(3px);
+  box-shadow: var(--oka-pressed);
+}
+
+/* Round controls (speaker, help): a big disc with its caption under it. */
+.helpButton,
+.audioButton {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.helpButton .actionIcon,
+.audioIcon {
+  box-sizing: content-box;
+  width: 2rem;
+  height: 2rem;
+  padding: 16px;
+  border-radius: 50%;
+  border: var(--oka-line);
+  box-shadow: var(--oka-press);
+  transition: transform var(--oka-dur) var(--oka-ease), box-shadow var(--oka-dur) var(--oka-ease), background-color var(--oka-dur) var(--oka-ease);
+}
+
+.helpButton .actionCaption,
+.audioCaption {
+  font-size: var(--fs-md, 1rem);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.helpButton:active .actionIcon,
+.audioButton:active:not([aria-disabled="true"]) .audioIcon {
+  transform: translateY(3px);
+  box-shadow: var(--oka-pressed);
+}
+
+.action[aria-disabled="true"],
+.helpButton[aria-disabled="true"],
+.audioButton[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+/* Saving: no fade (the caption stays at full contrast), the pressed look and a progress cursor. */
+.action[aria-busy="true"] {
+  cursor: progress;
+  opacity: 1;
+  transform: translateY(3px);
+  box-shadow: var(--oka-pressed);
+}
+
+/* ---------------------------------------------------------------- audio */
+
+.audioControl {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  max-width: 16rem;
+}
+
+.audioIcon {
+  background: var(--oka-sky);
+  color: var(--oka-ink);
+}
+
+.audioButtonLarge .audioIcon {
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 22px;
+}
+
+.audioButton:hover .audioIcon {
+  background: var(--oka-sky-deep);
+}
+
+/* Playing: dark disc with the pause sign, and the three bars under it. */
+.audioButtonActive .audioIcon,
+.audioButtonActive:hover .audioIcon {
+  background: var(--oka-ink);
+  color: var(--oka-cream);
+}
+
+/* Paused: a sun disc (the caption reads « Reprendre »). */
+.audioButton[data-audio-status="paused"] .audioIcon {
+  background: var(--oka-sun);
+}
+
+/* play() was refused (no gesture yet): a gentle pulse invites the child to touch the speaker. */
+.audioButtonInvite .audioIcon {
+  animation: okaInvite 1.6s var(--oka-ease) infinite;
+}
+
+.waves {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 14px;
+}
+
+.waves span {
+  width: 5px;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--oka-ink);
+  transform-origin: bottom;
+  animation: okaWave 0.9s ease-in-out infinite;
+}
+
+.waves span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.waves span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.audioStatus {
+  margin: 0;
+  font-size: var(--fs-sm, 0.9375rem);
+  font-weight: 600;
+  color: var(--oka-muted);
+  text-align: center;
+}
+
+/* ---------------------------------------------------------------- prompt and help */
+
+.prompt {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px clamp(16px, 2.4vw, 28px);
+  padding: clamp(14px, 2vw, 20px) clamp(16px, 2.4vw, 26px);
+  background: var(--oka-sky);
+  border: var(--oka-line);
+  border-radius: 32px;
+  box-shadow: var(--oka-panel-shadow);
+}
+
+.promptText {
+  font-weight: 800;
+  font-size: clamp(1.375rem, 1.1rem + 1vw, 1.875rem);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.helpButton .actionIcon {
+  background: var(--oka-paper);
+  color: var(--oka-ink);
+}
+
+.helpButton:hover .actionIcon {
+  background: var(--oka-sun-soft);
+}
+
+.helpButton[aria-expanded="true"] .actionIcon {
+  background: var(--oka-sun);
+}
+
+.helpPanel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  padding: 16px 22px;
+  background: var(--oka-sun-soft);
+  border: var(--oka-line);
+  border-radius: 26px;
+}
+
+.helpPanel[hidden] {
+  display: none;
+}
+
+.helpHeading {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: var(--fs-md, 1rem);
+  font-weight: 800;
+  color: var(--oka-cocoa);
+}
+
+.helpPanel .text {
+  flex: 1 1 18rem;
+  font-weight: 600;
+}
+
+.mechanic {
+  display: grid;
+}
+
+/* ---------------------------------------------------------------- choices (listen, compare) */
+
+.choiceGrid,
+.quantityGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 2.4vw, 28px);
+  margin: 0;
+  padding: 0 0 6px; /* room for the pressable shadow */
+  list-style: none;
+}
+
+.choiceGrid > li,
+.quantityGrid > li {
+  display: grid;
+  min-width: 0;
+}
+
+/* Three ordinary pictures stay on one row from a small tablet up. */
+@media (min-width: 600px) {
+  .choiceGridThree,
+  .quantityGridThree {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .choiceGridFour {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.choice {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  justify-items: center;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 11rem;
+  padding: 14px 14px 16px;
+  background: var(--oka-paper);
+  color: var(--oka-ink);
+  border: var(--oka-line);
+  border-radius: 30px;
+  box-shadow: var(--oka-press);
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: transform var(--oka-dur) var(--oka-ease), box-shadow var(--oka-dur) var(--oka-ease), background-color var(--oka-dur) var(--oka-ease);
+}
+
+.choice:hover:not([aria-disabled="true"]) {
+  background: var(--oka-cream);
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 var(--oka-cocoa);
+}
+
+.choice:active:not([aria-disabled="true"]) {
+  transform: translateY(3px);
+  box-shadow: var(--oka-pressed);
+}
+
+/* The child's pick: sky card, thick ink ring (shape, not colour alone). */
+.choiceChosen,
+.choiceChosen:hover:not([aria-disabled="true"]) {
+  background: var(--oka-sky);
+  box-shadow: var(--oka-press), 0 0 0 5px var(--oka-sky-deep);
+}
+
+.choice[aria-disabled="true"] {
+  cursor: default;
+}
+
+.choiceImage {
+  width: 100%;
+  max-width: 240px;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+.choiceLabel {
+  padding: 4px 16px;
+  background: var(--oka-cream);
+  border: 2px solid var(--oka-cocoa);
+  border-radius: 999px;
+  font-size: var(--fs-lg, 1.125rem);
+  font-weight: 800;
+  line-height: 1.25;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+/* Compare: every group in the same square canvas. */
+.quantityChoice {
+  padding: 12px 12px 16px;
+}
+
+.quantityCanvas {
+  display: block;
+  width: 100%;
+  max-width: 260px;
+  aspect-ratio: 1;
+  background: var(--oka-cream);
+  border: 2px solid rgba(74, 52, 38, 0.25);
+  border-radius: 20px;
+}
+
+.quantityDot {
+  fill: var(--oka-cocoa);
+}
+
+/* ---------------------------------------------------------------- sorting */
+
+.sortBoard {
+  display: grid;
+  gap: clamp(16px, 2.4vw, 24px);
+}
+
+.tray {
+  display: grid;
+  gap: 12px;
+  padding: 16px 18px 20px;
+  background: var(--oka-sun-soft);
+  border: 3px dashed var(--oka-cocoa);
+  border-radius: 28px;
+}
+
+.trayHeading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: var(--fs-md, 1rem);
+  font-weight: 800;
+  color: var(--oka-cocoa);
+}
+
+.trayEmpty {
+  margin: 0;
+  font-weight: 600;
+  color: var(--oka-muted);
+}
+
+.sortItems {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 0;
+  padding: 0 0 4px;
+  list-style: none;
+}
+
+.sortItem {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 6px;
+  width: 7.5rem;
+  min-height: 8.5rem;
+  padding: 8px;
+  background: var(--oka-paper);
+  color: var(--oka-ink);
+  border: var(--oka-line);
+  border-radius: 24px;
+  box-shadow: 0 4px 0 var(--oka-cocoa);
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: transform var(--oka-dur) var(--oka-ease), box-shadow var(--oka-dur) var(--oka-ease), background-color var(--oka-dur) var(--oka-ease);
+}
+
+.sortItem:hover {
+  background: var(--oka-cream);
+}
+
+/* Picked: lifted sky card with a ring (state also exposed as aria-pressed). */
+.sortItemPicked,
+.sortItemPicked:hover {
+  background: var(--oka-sky);
+  box-shadow: 0 8px 0 var(--oka-cocoa), 0 0 0 5px var(--oka-sky-deep);
+  transform: translateY(-4px);
+}
+
+.sortItemImage {
+  width: 5.5rem;
+  height: 5.5rem;
+  object-fit: contain;
+}
+
+.sortItemLabel {
+  font-size: var(--fs-sm, 0.9375rem);
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.backToTray {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 0 20px;
+  background: var(--oka-paper);
+  color: var(--oka-ink);
+  border: var(--oka-line);
+  border-radius: 999px;
+  box-shadow: 0 4px 0 var(--oka-cocoa);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.backToTray:active {
+  transform: translateY(2px);
+  box-shadow: var(--oka-pressed);
+}
+
+.groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 2.4vw, 24px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 760px) {
+  .groupsThree {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .groups {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.group {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  min-width: 0;
+  padding: 12px 12px 16px;
+  background: var(--oka-mint-soft);
+  border: var(--oka-line);
+  border-radius: 30px;
+  box-shadow: var(--oka-panel-shadow);
+  transition: background-color var(--oka-dur) var(--oka-ease);
+}
+
+/* An item is picked: every basket invites the tap (dashed edge + sky, not colour alone). */
+.groupReady {
+  border-style: dashed;
+  background: var(--oka-sky);
+}
+
+.groupTarget {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 140px;
+  padding: 10px;
+  background: transparent;
+  color: var(--oka-ink);
+  border: 0;
+  border-radius: 22px;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.groupTarget:hover {
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.groupImage {
+  width: 7rem;
+  height: 7rem;
+  object-fit: contain;
+}
+
+.groupLabel {
+  font-size: var(--fs-xl, 1.375rem);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.group .sortItems {
+  justify-content: center;
+}
+
+/* ---------------------------------------------------------------- feedback */
+
+.feedback {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 16px 22px;
+  padding: clamp(16px, 2.4vw, 24px) clamp(16px, 2.6vw, 28px);
+  border: var(--oka-line);
+  border-radius: 30px;
+  box-shadow: var(--oka-panel-shadow);
+  /* Motion only, never opacity: the text is at full contrast from the first frame. */
+  animation: okaArrive 320ms var(--oka-ease) both;
+}
+
+.feedback .actionRow {
+  grid-column: 1 / -1;
+  justify-content: flex-start;
+}
+
+.feedbackPositive {
+  background: var(--oka-mint);
+}
+
+.feedbackRetry {
+  background: var(--oka-sun-soft);
+}
+
+.feedbackBadge {
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 50%;
+  border: var(--oka-line);
+  color: var(--oka-ink);
+}
+
+.feedbackBadge svg {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.feedbackPositive .feedbackBadge {
+  background: var(--oka-mint-deep);
+  animation: okaBloom 520ms var(--oka-ease) both;
+}
+
+.feedbackRetry .feedbackBadge {
+  background: var(--oka-sun);
+}
+
+.feedbackBody {
+  display: grid;
+  gap: 4px;
+}
+
+.feedbackHeading {
+  margin: 0;
+  font-weight: 800;
+  font-size: clamp(1.625rem, 1.3rem + 1.2vw, 2.25rem);
+  line-height: 1.15;
+}
+
+.feedbackBody .text {
+  font-weight: 600;
+}
+
+/* ---------------------------------------------------------------- completion */
+
+.completion {
+  gap: clamp(20px, 3vw, 32px);
+}
+
+.completionChild {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: clamp(24px, 4vw, 40px) 16px;
+  background:
+    radial-gradient(circle at 50% 0, var(--oka-sun-soft) 0 38%, transparent 38.5%),
+    var(--oka-mint);
+  border: var(--oka-line);
+  border-radius: 32px;
+  box-shadow: var(--oka-panel-shadow);
+  text-align: center;
+}
+
+.completionBadge {
+  display: grid;
+  place-items: center;
+  width: 6rem;
+  height: 6rem;
+  border-radius: 50%;
+  background: var(--oka-sun);
+  border: var(--oka-line);
+  box-shadow: var(--oka-press);
+  color: #1f6b4c;
+  animation: okaBloom 620ms var(--oka-ease) both;
+}
+
+.completionBadge svg {
+  width: 3.25rem;
+  height: 3.25rem;
+}
+
+.completionHeading {
+  margin: 0;
+  font-weight: 800;
+  font-size: clamp(1.875rem, 1.4rem + 2vw, 2.75rem);
+  line-height: 1.1;
+}
+
+.completionChildMessage {
+  margin: 0;
+  font-size: var(--fs-xl, 1.375rem);
+  font-weight: 700;
+}
+
+/* The parent part: calm, readable, in the ordinary sans for longer text. */
+.completionParent {
+  display: grid;
+  gap: 10px;
+  max-width: 70ch;
+  width: 100%;
+  margin: 0 auto;
+  padding: clamp(18px, 2.6vw, 26px) clamp(18px, 3vw, 30px);
+  background: var(--oka-paper);
+  border: 2px solid var(--oka-cocoa);
+  border-radius: 26px;
+  font-family: var(--font-sans);
+}
+
+.completionParent p {
+  margin: 0;
+}
+
+.completionLead {
+  margin: 0;
+  font-family: var(--oka-round);
+  font-weight: 800;
+  font-size: var(--fs-lg, 1.125rem);
+}
+
+.completionSubheading {
+  margin: 8px 0 0;
+  font-family: var(--oka-round);
+  font-size: var(--fs-md, 1rem);
+  font-weight: 800;
+  color: var(--oka-cocoa);
+}
+
+.completionList {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.completionList li {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+}
+
+.completionList .inlineIcon {
+  box-sizing: content-box;
+  padding: 2px;
+  border-radius: 50%;
+  background: var(--oka-mint);
+  color: #1f6b4c;
+}
+
+.completionNote {
+  margin: 8px 0 0;
+  color: var(--oka-muted);
+  font-size: var(--fs-sm, 0.9375rem);
+}
+
+.completionActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+/* Routed actions (family page): the same tactile pills as the stage actions. */
+.completionActions :global(.row) {
+  gap: 12px;
+}
+
+.completionActions :global(.btn) {
+  min-height: 52px;
+  padding: 0 22px;
+  border-radius: 999px;
+  font-family: var(--oka-round);
+  font-weight: 800;
+  color: var(--oka-ink);
+  background: var(--oka-paper);
+  border: var(--oka-line);
+  box-shadow: 0 4px 0 var(--oka-cocoa);
+}
+
+.completionActions :global(.btn-primary) {
+  background: var(--oka-sun);
+}
+
+.completionActions :global(.btn:hover) {
+  background: var(--oka-cream);
+}
+
+.completionActions :global(.btn-primary:hover) {
+  background: var(--oka-sun-hover);
+}
+
+.completionActions :global(.btn:focus-visible) {
+  box-shadow: 0 4px 0 var(--oka-cocoa);
+}
+
+.completionActions :global(.btn:active:not([disabled])) {
+  transform: translateY(2px);
+  box-shadow: var(--oka-pressed);
+}
+
+/* ---------------------------------------------------------------- responsive */
+
+@media (max-width: 640px) {
+  .player {
+    border-radius: 28px;
+  }
+
+  .header {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "brand" "title" "progress";
+  }
+
+  .progress {
+    justify-self: start;
+  }
+
+  .prompt {
+    grid-template-columns: auto minmax(0, 1fr);
+    border-radius: 26px;
+  }
+
+  .prompt .promptText {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .prompt .helpButton {
+    justify-self: end;
+  }
+
+  .choice {
+    min-height: 9.5rem;
+    padding: 10px 10px 12px;
+    border-radius: 24px;
+  }
+
+  .choiceLabel {
+    padding: 3px 12px;
+    font-size: var(--fs-md, 1rem);
+  }
+
+  .feedback {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+  }
+
+  .feedbackBadge {
+    width: 3.5rem;
+    height: 3.5rem;
+  }
+
+  .feedbackBadge svg {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .action {
+    padding-right: 22px;
+  }
+
+  .action .actionCaption {
+    font-size: var(--fs-lg, 1.125rem);
+  }
+
+  .sortItem {
+    width: 6.75rem;
+  }
+
+  .sortItemImage {
+    width: 4.5rem;
+    height: 4.5rem;
+  }
+}
+
+/* ---------------------------------------------------------------- motion */
+
+@keyframes okaWave {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+
+@keyframes okaInvite {
+  0%, 100% { box-shadow: 0 5px 0 #4a3426, 0 0 0 0 rgba(255, 200, 58, 0.7); }
+  50% { box-shadow: 0 5px 0 #4a3426, 0 0 0 12px rgba(255, 200, 58, 0); }
+}
+
+/* Entrance is motion only, never an opacity fade: text inside the feedback panel must meet its
+   final contrast from the first frame (axe measured 2.77:1 mid-fade on the retry panel). */
+@keyframes okaArrive {
+  from { transform: translateY(6px); }
+  to { transform: none; }
+}
+
+@keyframes okaBloom {
+  0% { transform: scale(0.6); }
+  70% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .player *,
+  .player *::before,
+  .player *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .sortItemPicked,
+  .choice:hover:not([aria-disabled="true"]) {
+    transform: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .choiceChosen,
+  .sortItemPicked {
+    outline: 3px solid Highlight;
+  }
+
+  .progressDotDone,
+  .progressDotCurrent {
+    background: CanvasText;
+  }
+
+  .audioButtonActive .audioIcon {
+    outline: 3px solid Highlight;
+  }
+}

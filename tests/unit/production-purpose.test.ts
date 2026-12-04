@@ -28,8 +28,9 @@ describe("migration 0023: the exact reviewed file, its journal entry and snapsho
 
   it("the journal appends exactly 0023 after 0022 (historical S3 pin; frozen since the 2026-11-21 release); its snapshot is 0022's schema with a new id chained to it", () => {
     const j = (JSON.parse(read(`${M}meta/_journal.json`)) as { entries: { idx: number; version: string; when: number; tag: string; breakpoints: boolean }[] }).entries;
-    // V2 Phase 02 appends exactly ONE additive entry (0024, pinned in the block below); 0000-0023 stay exact.
-    expect(j).toHaveLength(25);
+    // V2 Phase 02 appends exactly ONE additive entry (0024, pinned in the block below), V2 Phase 03 exactly ONE more
+    // (0025_v2_pilot, separate schema teka_v2_pilot; pinned there too); 0000-0023 stay exact.
+    expect(j).toHaveLength(26);
     // 0021-0023 are now released history: their exact authoring times are pinned (0000-0020 in lesson-rules.test.ts).
     expect(j[21]).toEqual({ idx: 21, version: "7", when: 1793310066000, tag: "0021_editorial_lesson_rules_effective", breakpoints: true });
     expect(j[22]).toEqual({ idx: 22, version: "7", when: 1793315520000, tag: "0022_editorial_canonical_readiness", breakpoints: true });
@@ -59,7 +60,12 @@ describe("migration 0024 (V2 Phase 02): one additive journal entry; the legacy r
   type Entry = { idx: number; version: string; when: number; tag: string; breakpoints: boolean };
   const journal = () => JSON.parse(read(`${M}meta/_journal.json`)) as { version: string; dialect: string; entries: Entry[] };
   const V2_TAG = /^0024_[a-z0-9_]*v2[a-z0-9_]*$/;
+  /** The Phase 02 accepted tag and authoring time (no longer the journal tail since V2 Phase 03 0025). */
+  const V2_EXACT = { idx: 24, version: "7", when: 1796336400000, tag: "0024_v2_foundations", breakpoints: true };
+  /** V2 Phase 03: the one additive pilot entry after 0024 (separate schema teka_v2_pilot). */
+  const PILOT_TAG = "0025_v2_pilot";
   const tail = () => journal().entries[24];
+  const pilot = () => journal().entries[25];
   /** A migration's SQL without line comments (prose may name the markers; code may not redefine them). */
   const codeOf = (tag: string) =>
     read(`${M}${tag}.sql`)
@@ -68,37 +74,58 @@ describe("migration 0024 (V2 Phase 02): one additive journal entry; the legacy r
       .join("\n");
   const code0024 = () => codeOf(tail()!.tag);
 
-  it("the journal shape is unchanged and ends with exactly ONE new entry, idx 24, tag 0024_…v2…, later than 0023", () => {
+  it("the journal shape is unchanged: exactly ONE entry idx 24 (the accepted 0024_v2_foundations, later than 0023), then exactly ONE idx 25 0025_v2_pilot (V2 Phase 03), nothing after", () => {
     const j = journal();
     expect(Object.keys(j).sort()).toEqual(["dialect", "entries", "version"]);
     expect([j.version, j.dialect]).toEqual(["7", "postgresql"]);
-    expect(j.entries).toHaveLength(25);
+    expect(j.entries).toHaveLength(26);
     j.entries.forEach((e, i) => expect([i, Object.keys(e).sort(), e.idx, e.version, e.breakpoints]).toEqual([i, ["breakpoints", "idx", "tag", "version", "when"], i, "7", true]));
     const e = tail()!;
     expect([e.tag, V2_TAG.test(e.tag)]).toEqual([e.tag, true]);
-    expect(e).toEqual({ idx: 24, version: "7", when: e.when, tag: e.tag, breakpoints: true });
+    expect(e).toEqual(V2_EXACT);
     expect(Number.isSafeInteger(e.when)).toBe(true);
     expect(e.when).toBeGreaterThan(j.entries[23]!.when);
     expect(j.entries.filter((x) => x.tag.startsWith("0024_"))).toHaveLength(1);
+    const p = pilot()!;
+    expect(p).toEqual({ idx: 25, version: "7", when: p.when, tag: PILOT_TAG, breakpoints: true });
+    expect(Number.isSafeInteger(p.when)).toBe(true);
+    expect(p.when).toBeGreaterThan(e.when);
+    expect(j.entries.filter((x) => x.tag.startsWith("0025_"))).toHaveLength(1);
   });
 
-  it("the migration folder holds exactly the 25 journal SQL files and 25 chained snapshots (0024 chained to 0023)", () => {
+  it("the migration folder holds exactly the 26 journal SQL files and the 26 snapshots 0000-0025 (0024 chained to 0023, 0025 chained to 0024, all ids unique)", () => {
     const tags = journal().entries.map((e) => e.tag);
     const files = readdirSync(path.join(ROOT, M)).filter((f) => f.endsWith(".sql")).sort();
     expect(files).toEqual(tags.map((t) => `${t}.sql`).sort());
     const snaps = readdirSync(path.join(ROOT, M, "meta")).filter((f) => f.endsWith("_snapshot.json")).sort();
+    expect(snaps).toHaveLength(26);
     expect(snaps).toEqual(tags.map((t) => `${t.slice(0, 4)}_snapshot.json`).sort());
-    const s23 = JSON.parse(read(`${M}meta/0023_snapshot.json`)) as { id: string };
-    const s24 = JSON.parse(read(`${M}meta/0024_snapshot.json`)) as { id: string; prevId: string };
-    expect([s24.prevId === s23.id, s24.id !== s23.id]).toEqual([true, true]);
+    type Snap = { id: string; prevId: string; version: string; dialect: string; tables: Record<string, unknown> };
+    const all = snaps.map((f) => JSON.parse(read(`${M}meta/${f}`)) as Snap);
+    const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+    for (const s of all) expect([s.id, UUID.test(s.id), UUID.test(s.prevId), s.version, s.dialect]).toEqual([s.id, true, true, "7", "postgresql"]);
+    expect(new Set(all.map((s) => s.id)).size).toBe(26);
+    const [s23, s24, s25] = all.slice(23) as [Snap, Snap, Snap];
+    // The known exact chain 0023 -> 0024 -> 0025 (0025 independently generated by drizzle-kit and chained to 0024).
+    expect([s23.id, s24.prevId, s24.id, s25.prevId, s25.id]).toEqual([
+      "378d5921-432a-40ef-aa30-f1b07d8fbf29",
+      "378d5921-432a-40ef-aa30-f1b07d8fbf29",
+      "a4baa607-787c-44fc-8993-adb46248a8b0",
+      "a4baa607-787c-44fc-8993-adb46248a8b0",
+      "d4dce0bd-a969-4f99-abd0-6977e47a555f",
+    ]);
+    // 0025 is additive: every table 0024 knew is preserved with identical metadata.
+    for (const [name, table] of Object.entries(s24.tables)) expect([name, s25.tables[name]]).toEqual([name, table]);
+    expect(Object.keys(s25.tables).length).toBeGreaterThan(Object.keys(s24.tables).length);
   });
 
-  it("0024 never creates, replaces, alters, drops, grants or revokes the legacy readiness markers", () => {
-    const code = code0024();
-    expect(code.trim().length).toBeGreaterThan(0);
-    for (const fn of ["teka_schema_release", "teka_database_purpose_class"]) {
-      expect([fn, new RegExp(`\\b(CREATE|ALTER|DROP)\\s+(OR\\s+REPLACE\\s+)?FUNCTION\\s+("?public"?\\.)?"?${fn}\\b`, "i").test(code)]).toEqual([fn, false]);
-      expect([fn, new RegExp(`\\b(GRANT|REVOKE)\\b[^;]*\\bON\\s+FUNCTION\\s+("?public"?\\.)?"?${fn}\\b`, "i").test(code)]).toEqual([fn, false]);
+  it("0024 (and the V2 Phase 03 0025) never creates, replaces, alters, drops, grants or revokes the legacy readiness markers", () => {
+    for (const code of [code0024(), codeOf(PILOT_TAG)]) {
+      expect(code.trim().length).toBeGreaterThan(0);
+      for (const fn of ["teka_schema_release", "teka_database_purpose_class"]) {
+        expect([fn, new RegExp(`\\b(CREATE|ALTER|DROP)\\s+(OR\\s+REPLACE\\s+)?FUNCTION\\s+("?public"?\\.)?"?${fn}\\b`, "i").test(code)]).toEqual([fn, false]);
+        expect([fn, new RegExp(`\\b(GRANT|REVOKE)\\b[^;]*\\bON\\s+FUNCTION\\s+("?public"?\\.)?"?${fn}\\b`, "i").test(code)]).toEqual([fn, false]);
+      }
     }
     // No other file states a schema-release constant: the only definition is 0023's.
     const definers = journal().entries.filter((e) => /\bFUNCTION\s+("?public"?\.)?"?teka_schema_release\b/i.test(codeOf(e.tag)));
@@ -107,10 +134,11 @@ describe("migration 0024 (V2 Phase 02): one additive journal entry; the legacy r
 
   it("readiness: ready only at the legacy marker; the V2 tail tag (or any later tag) as schema level is NOT ready", () => {
     expect(EXPECTED_SCHEMA_RELEASE).not.toBe(tail()!.tag);
+    expect(EXPECTED_SCHEMA_RELEASE).not.toBe(pilot()!.tag);
     expect(EXPECTED_SCHEMA_RELEASE).toBe(journal().entries[23]!.tag);
     const good: ReadinessFacts = { database: "teka_production", currentUser: "teka_app", sessionUser: "teka_app", privileged: false, purposeClass: "canonical_production", schemaRelease: "0023_production_purpose" };
     expect(productionReady(good)).toBe(true);
-    for (const s of [tail()!.tag, "0024_future", "0022_editorial_canonical_readiness", "0023_production_purpose ", ""]) expect([s, productionReady({ ...good, schemaRelease: s })]).toEqual([s, false]);
+    for (const s of [tail()!.tag, pilot()!.tag, "0024_future", "0022_editorial_canonical_readiness", "0023_production_purpose ", ""]) expect([s, productionReady({ ...good, schemaRelease: s })]).toEqual([s, false]);
   });
 });
 

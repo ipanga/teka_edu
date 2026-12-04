@@ -1,0 +1,911 @@
+/**
+ * TEKA-V2-P03 family pilot: the child view, the run opening and the player transitions of the
+ * fixture pilot (server-only; docs/v2-phase03/FAMILY_API.md). Storage: migration 0025
+ * (teka_v2_pilot, docs/v2-phase03/STORAGE.md); wire shapes: src/shared/contracts/v2/pilot-transport.ts;
+ * transition semantics: src/components/v2/pilot/transitions.ts (the pure reference, reused here).
+ *
+ * Only the route src/app/api/v2/pilot/children/[childId]/route.ts imports this module, and only AFTER
+ * canUseV2Foundations() is true. Every function runs inside the ONE request-context transaction of
+ * withActor, as teka_app, with NO privileged role: the row-level security of 0025 (household zone FORCE
+ * RLS, teka_rls_can_read_child / teka_rls_can_record_child, the pilot gate family_open(), the sidecar's
+ * own policies) is the authority on every statement. The explicit predicates here (household, child,
+ * enrollment, route) are a second, independent filter: the editorial family-read policies of 0025 are
+ * scoped to ANY open enrollment the adult can see, not to the path's child, so every editorial read
+ * below is additionally pinned to THIS child's open enrollment route.
+ *
+ * Authorisation (V1 decisions on current facts, services/learning.ts):
+ *   - view: child:read (owner, caregiver with a read or record grant); unknown / other household /
+ *     no grant / revoked grant: the same 404; archived: 409 child_archived;
+ *   - open / transition: child:record (owner, caregiver with a RECORD grant; read grant: 403).
+ * Gate: canUseV2Foundations() (route), then the database gate teka_v2_pilot.family_open(read | write)
+ * (toggles family_read / family_progress AND a fictional_fixture database: canonical and production
+ * databases are always closed) plus the Phase 02 published_read toggle.
+ *
+ * Date: the pilot day is the explicit fixture override PILOT_FIXTURE_DAY ("2026-09-03", the packaged
+ * plannedDate of content/v2/pilot/*.json), validated as a civil date; it is never derived from a client
+ * value or the clock. Plans are the visible editions routed to (the child's open V2 enrollment's
+ * calendar profile version, its grade, that day), provided the published calendar config of that
+ * version makes the day an eligible learning day on or after the enrollment's start date.
+ *
+ * Runs: one teka_v2_pilot.lesson_attempt row per run; a replay is a NEW row bound to the completed run it
+ * starts from (replayFromKey), the completed row is never written again. snapshot.key = the attempt id; snapshot.revision =
+ * the row's revision (compare-and-set, +1 per write, the guard's rule); snapshot.sequence / stage /
+ * lastResult / transition live in progress.snapshot; cursor = activityIndex (monotonic, completed =
+ * activity count). The client's revision, sequence, cursor and answer are never trusted: the stored
+ * snapshot is loaded under a row lock and the pure applyPilotTransition re-checks everything (the
+ * answer with checkPilotAnswer). An identical resend is recognised by the SQL digest
+ * public.teka_jsonb_sha256 of the request (= last_mutation_sha256), never by comparing client JSON.
+ * No answer content is stored (only its digest): progress and summary carry no score, no mastery.
+ */
+import { sql } from "drizzle-orm";
+import { z } from "zod";
+import { applyPilotTransition, initialPilotSnapshot } from "@/components/v2/pilot/transitions";
+import type { PilotPlayerLesson, PilotRunSnapshot } from "@/components/v2/pilot/types";
+import type { Identity } from "../../actor/actor";
+import { decideChildAction } from "../../authz/policy";
+import type { ContextTx } from "../../db/context";
+import { problemBody, PRIVATE_HEADERS } from "../../http/problem";
+import { normalizeUuid } from "../../services/ids";
+import { authorizeRead, iso, pgError, recordFactsNow, refuse, requireLiveContext } from "../../services/learning";
+import { v2CatalogReadable } from "../application/lookup";
+import { calendarDayOn, expandCalendar } from "../planning/calendar";
+import { PilotMediaError, resolvePilotMedia } from "./media";
+import { calendarConfig, type CalendarConfig } from "@/shared/contracts/v2/calendar";
+import { isIsoCivilDate } from "@/shared/contracts/v2/common";
+import { PILOT_RESULTS, pilotLesson, type PilotLesson } from "@/shared/contracts/v2/pilot";
+import {
+  PILOT_FIXTURE_ACADEMIC_YEAR,
+  PILOT_FIXTURE_CALENDAR_PROFILE_ID,
+  PILOT_FIXTURE_DAY,
+  PILOT_GRADES,
+  PILOT_MAX_PLANS,
+  PILOT_STAGES,
+  PILOT_TRANSITION_TYPES,
+  PILOT_TRANSPORT_VERSION,
+  type PilotAction,
+  type PilotChildViewWire,
+  type PilotEnrollmentOfferWire,
+  type PilotGrade,
+  type PilotHistoryEntryWire,
+  type PilotMediaWire,
+  type PilotPlacementWire,
+  type PilotPlanWire,
+  type PilotSessionWire,
+  type PilotTransitionRequestWire,
+} from "@/shared/contracts/v2/pilot-transport";
+import type { FieldError, ProblemCode } from "@/shared/contracts/problem";
+
+/* ------------------------------------------------------------------ constants */
+
+const PROGRESS_SCHEMA = "teka-v2-pilot-progress/1" as const;
+const SUMMARY_SCHEMA = "teka-v2-pilot-summary/1" as const;
+const HISTORY_MAX = 50;
+
+/* ------------------------------------------------------------------ refusals */
+
+type RefusalStatus = 403 | 404 | 409 | 422;
+
+/** A pilot refusal decided on current facts, THROWN so that the request transaction rolls back (nothing kept). */
+export class PilotRefusal extends Error {
+  constructor(
+    readonly status: RefusalStatus,
+    readonly code: ProblemCode,
+    readonly errors: FieldError[] = [],
+  ) {
+    super(`v2 pilot refused: ${code}`);
+    this.name = "PilotRefusal";
+  }
+}
+
+function deny(status: RefusalStatus, code: ProblemCode, errors: FieldError[] = []): never {
+  throw new PilotRefusal(status, code, errors);
+}
+
+/** Maps a thrown PilotRefusal to its no-store problem response (null: not ours). */
+export function pilotAbort(e: unknown, requestId: string): Response | null {
+  if (!(e instanceof PilotRefusal)) return null;
+  return pilotProblem(e.status, e.code, e.errors, requestId);
+}
+
+export function pilotProblem(status: number, code: ProblemCode, errors: FieldError[], requestId: string): Response {
+  const body = problemBody(status, code, { requestId, ...(errors.length > 0 ? { errors } : {}) });
+  const headers = new Headers(PRIVATE_HEADERS);
+  headers.set("Content-Type", "application/problem+json; charset=utf-8");
+  headers.set("X-Request-Id", requestId);
+  return new Response(JSON.stringify(body), { status, headers });
+}
+
+/** The database gate is off for this request (toggles, database class, or 0025 absent): nothing is claimed. */
+function unavailable(): never {
+  deny(404, "not_found", [{ field: "pilot", code: "v2_pilot_unavailable" }]);
+}
+
+/* ------------------------------------------------------------------ results */
+
+/** A decided refusal AFTER a committed write (an attempt ended as-is): answered without rolling back. */
+export type PilotCommittedRefusal = { kind: "refused"; status: 409; code: ProblemCode; errors: FieldError[] };
+export type PilotOk<T> = { kind: "ok"; status: 200 | 201; body: T; replayed?: boolean };
+export type PilotResult<T> = PilotOk<T> | PilotCommittedRefusal;
+
+export type PilotOpenBody = { session: PilotSessionWire };
+export type PilotTransitionBody = { outcome: { status: "applied" | "conflict"; snapshot: PilotRunSnapshot } };
+
+/* ------------------------------------------------------------------ gate */
+
+type Gate = { read: boolean; write: boolean; enrollmentWrite: boolean };
+
+const CLOSED: Gate = { read: false, write: false, enrollmentWrite: false };
+
+/**
+ * 0025 present and usable by this role (asked through the catalog so an absent schema is "closed",
+ * never a 3F000 abort), the Phase 02 catalog readable with published_read on, then family_open().
+ */
+async function pilotGate(tx: ContextTx): Promise<Gate> {
+  const s = await tx.execute<{ ok: boolean }>(sql`
+    select coalesce((
+      select case when has_schema_privilege(n.oid, 'USAGE')
+                  then to_regprocedure('teka_v2_pilot.family_open(boolean)') is not null
+                       and has_function_privilege(to_regprocedure('teka_v2_pilot.family_open(boolean)'), 'EXECUTE')
+                  else false end
+        from pg_catalog.pg_namespace n where n.nspname = 'teka_v2_pilot'), false) as ok`);
+  if (s.rows[0]?.ok !== true) return CLOSED;
+  if (!(await v2CatalogReadable(tx))) return CLOSED;
+  const t = await tx.execute<{ published_read: boolean; family_enrollment_write: boolean }>(sql`
+    select published_read, family_enrollment_write from teka_v2.runtime_toggle where id = 1`);
+  const v2 = t.rows[0];
+  if (v2?.published_read !== true) return CLOSED;
+  const f = await tx.execute<{ r: boolean; w: boolean }>(sql`select teka_v2_pilot.family_open(false) as r, teka_v2_pilot.family_open(true) as w`);
+  const read = f.rows[0]?.r === true;
+  return { read, write: read && f.rows[0]?.w === true, enrollmentWrite: v2.family_enrollment_write === true };
+}
+
+/* ------------------------------------------------------------------ placement */
+
+type Scope = { householdId: string; childId: string };
+
+type Route = { enrollmentId: string; calendarVersionId: string; gradeCode: PilotGrade; academicYearId: string; startDate: string | null; config: CalendarConfig };
+
+type Placement = { wire: PilotPlacementWire; route: Route | null };
+
+const NO_PLACEMENT = (source: PilotPlacementWire["source"]): PilotPlacementWire => ({ source, gradeCode: null, academicYearId: null, calendar: null, enrollmentId: null });
+
+function isPilotGrade(v: unknown): v is PilotGrade {
+  return typeof v === "string" && (PILOT_GRADES as readonly string[]).includes(v);
+}
+
+function configOf(settings: unknown, academicYearId: string): CalendarConfig | null {
+  const parsed = calendarConfig.safeParse(settings);
+  return parsed.success && parsed.data.academicYear === academicYearId ? parsed.data : null;
+}
+
+type EnrollmentRow = {
+  id: string;
+  grade_code: string;
+  calendar_profile_version_id: string;
+  academic_year_id: string;
+  start_date: string | null;
+  profile_id: string | null;
+  version_no: number | null;
+  settings: unknown;
+  calendar_year: string | null;
+  published: boolean | null;
+};
+
+/** The child's open V2 sidecar enrollment (explicit household + child; the sidecar's RLS filters as well). */
+async function openEnrollment(tx: ContextTx, scope: Scope): Promise<EnrollmentRow | null> {
+  const r = await tx.execute<EnrollmentRow>(sql`
+    select e.id::text as id, e.grade_code, e.calendar_profile_version_id::text as calendar_profile_version_id, e.academic_year_id,
+           e.start_date::text as start_date, v.profile_id, v.version_no, v.settings, v.academic_year_id as calendar_year,
+           (r.status = 'published') as published
+      from teka_v2.child_grade_enrollment e
+      left join teka_v2.calendar_profile_version v on v.id = e.calendar_profile_version_id
+      left join teka_v2.curriculum_release r on r.id = v.release_id
+     where e.household_id = ${scope.householdId}::uuid and e.child_id = ${scope.childId}::uuid and e.closed_at is null
+     limit 2`);
+  if (r.rows.length > 1) throw new Error("more than one open V2 enrollment is visible");
+  return r.rows[0] ?? null;
+}
+
+/**
+ * Where the child is placed: the open V2 enrollment (its calendar must be a published version whose config
+ * passes the contract for the same year, and a pilot grade), else the V1 level (shown, but no run can be
+ * stored without a V2 enrollment: lesson_attempt.enrollment_id references the sidecar), else none.
+ */
+async function placementOf(tx: ContextTx, scope: Scope, v1: { level: string; academicYearId: string } | null, mayEnroll: boolean): Promise<Placement> {
+  const e = await openEnrollment(tx, scope);
+  if (e) {
+    const config = e.published === true && e.calendar_year === e.academic_year_id ? configOf(e.settings, e.academic_year_id) : null;
+    if (!config || !isPilotGrade(e.grade_code) || e.profile_id === null || e.version_no === null) return { wire: NO_PLACEMENT("unavailable"), route: null };
+    return {
+      wire: {
+        source: "v2_enrollment",
+        gradeCode: e.grade_code,
+        academicYearId: e.academic_year_id,
+        calendar: { profileId: e.profile_id, versionNo: e.version_no },
+        enrollmentId: mayEnroll ? e.id : null,
+      },
+      route: { enrollmentId: e.id, calendarVersionId: e.calendar_profile_version_id, gradeCode: e.grade_code, academicYearId: e.academic_year_id, startDate: e.start_date, config },
+    };
+  }
+  if (v1 && isPilotGrade(v1.level)) {
+    return { wire: { source: "v1_level_mapping", gradeCode: v1.level, academicYearId: v1.academicYearId, calendar: null, enrollmentId: null }, route: null };
+  }
+  return { wire: NO_PLACEMENT("none"), route: null };
+}
+
+/**
+ * What the owner may submit to the Phase 02 enrollment route: the NEWEST published version of the configured
+ * fixture calendar profile for the fixture year (its year holding a published release pointer, its config
+ * valid), and the active pilot grades. null when any of it is missing.
+ */
+async function fixtureOffer(tx: ContextTx): Promise<PilotEnrollmentOfferWire | null> {
+  const c = await tx.execute<{ version_no: number; settings: unknown; academic_year_id: string }>(sql`
+    select v.version_no, v.settings, v.academic_year_id
+      from teka_v2.calendar_profile_version v
+      join teka_v2.curriculum_release r on r.id = v.release_id and r.status = 'published'
+     where v.profile_id = ${PILOT_FIXTURE_CALENDAR_PROFILE_ID} and v.academic_year_id = ${PILOT_FIXTURE_ACADEMIC_YEAR}
+       and exists (select 1 from teka_v2.published_release p
+                     join teka_v2.curriculum_release pr on pr.id = p.release_id and pr.academic_year_id = p.academic_year_id and pr.status = 'published'
+                    where p.academic_year_id = v.academic_year_id)
+     order by v.version_no desc
+     limit 1`);
+  const cal = c.rows[0];
+  if (!cal || !configOf(cal.settings, cal.academic_year_id)) return null;
+  const g = await tx.execute<{ code: string }>(sql`
+    select code from teka_v2.grade where active and code in (${sql.join(
+      PILOT_GRADES.map((x) => sql`${x}`),
+      sql`, `,
+    )}) order by sort_order, code`);
+  const gradeCodes = g.rows.map((r) => r.code).filter(isPilotGrade);
+  if (gradeCodes.length === 0) return null;
+  return { academicYear: cal.academic_year_id, calendar: { profileId: PILOT_FIXTURE_CALENDAR_PROFILE_ID, versionNo: cal.version_no }, gradeCodes };
+}
+
+/* ------------------------------------------------------------------ the fixture day */
+
+/** The explicit fixture day, when the route's published calendar makes it an eligible day on or after the start date. */
+function pilotDayFor(route: Route): string | null {
+  const day = PILOT_FIXTURE_DAY;
+  if (!isIsoCivilDate(day)) throw new Error("the pilot fixture day is not a civil date");
+  if (route.startDate !== null && day < route.startDate) return null;
+  const d = calendarDayOn(expandCalendar(route.config), day);
+  return d && d.eligible ? day : null;
+}
+
+/* ------------------------------------------------------------------ stored rows */
+
+type EditionRow = {
+  id: string;
+  lesson_key: string;
+  version_no: number;
+  grade_code: string;
+  calendar_profile_version_id: string;
+  assignment_date: string;
+  slot: number;
+  content: unknown;
+  activity_count: number;
+  digest_ok: boolean;
+  visible: boolean;
+};
+
+/** Editions by id, as RLS lets this adult see them (visible, or one of their children's attempts). Digest re-derived in SQL. */
+async function editionsById(tx: ContextTx, ids: readonly string[]): Promise<Map<string, EditionRow>> {
+  if (ids.length === 0) return new Map();
+  const r = await tx.execute<EditionRow>(sql`
+    select e.id::text as id, e.lesson_key, e.version_no, e.grade_code, e.calendar_profile_version_id::text as calendar_profile_version_id,
+           e.assignment_date::text as assignment_date, e.slot, e.content, e.activity_count,
+           (public.teka_jsonb_sha256(e.content) = e.content_sha256) as digest_ok,
+           exists (select 1 from teka_v2_pilot.visible_edition v where v.edition_id = e.id) as visible
+      from teka_v2_pilot.lesson_edition e
+     where e.id in (${sql.join(
+       ids.map((id) => sql`${id}::uuid`),
+       sql`, `,
+     )})`);
+  return new Map(r.rows.map((row) => [row.id, row]));
+}
+
+/** The pinned player lesson of an edition, or null if it is not a valid, digest-bound pilot descriptor. */
+function playerLessonOf(e: EditionRow): PilotPlayerLesson | null {
+  if (e.digest_ok !== true) return null;
+  const parsed = pilotLesson.safeParse(e.content);
+  if (!parsed.success || parsed.data.activities.length !== e.activity_count) return null;
+  if (!/^[A-Za-z0-9][A-Za-z0-9._:-]{0,95}$/.test(e.lesson_key)) return null;
+  return { lessonId: e.lesson_key, version: e.version_no, content: parsed.data };
+}
+
+type AttemptRow = {
+  id: string;
+  enrollment_id: string;
+  edition_id: string;
+  slot: number;
+  revision: number;
+  state: "in_progress" | "completed" | "ended";
+  cursor: number;
+  progress: unknown;
+  summary: unknown;
+  started_at: string | Date;
+  finished_at: string | Date | null;
+  last_mutation_sha256: string;
+};
+
+const attemptCols = sql`a.id::text as id, a.enrollment_id::text as enrollment_id, a.edition_id::text as edition_id, a.slot, a.revision, a.state,
+  a.cursor, a.progress, a.summary, a.started_at, a.finished_at, a.last_mutation_sha256`;
+
+/** This child's attempts (explicit household + child; FORCE RLS filters as well), newest first. */
+async function attemptsOf(tx: ContextTx, scope: Scope, filter: { editionId?: string; enrollmentId?: string } = {}): Promise<AttemptRow[]> {
+  const r = await tx.execute<AttemptRow>(sql`
+    select ${attemptCols}
+      from teka_v2_pilot.lesson_attempt a
+     where a.household_id = ${scope.householdId}::uuid and a.child_id = ${scope.childId}::uuid
+       ${filter.editionId ? sql`and a.edition_id = ${filter.editionId}::uuid` : sql``}
+       ${filter.enrollmentId ? sql`and a.enrollment_id = ${filter.enrollmentId}::uuid` : sql``}
+     order by a.started_at desc, a.id desc`);
+  return r.rows;
+}
+
+/* ------------------------------------------------------------------ progress / summary */
+
+const storedSnapshot = z.strictObject({
+  sequence: z.number().int().min(0),
+  activityIndex: z.number().int().min(0),
+  stage: z.enum(PILOT_STAGES),
+  lastResult: z.enum(PILOT_RESULTS).nullable(),
+  transition: z.enum(PILOT_TRANSITION_TYPES).nullable(),
+});
+
+const storedProgress = z.strictObject({
+  schema: z.literal(PROGRESS_SCHEMA),
+  /** 1 for the first run of this (enrollment, edition), n + 1 for the replay successor of completed run n. */
+  run: z.number().int().min(1).max(1000),
+  snapshot: storedSnapshot,
+});
+type StoredProgress = z.output<typeof storedProgress>;
+
+function progressOf(a: AttemptRow): StoredProgress {
+  const p = storedProgress.safeParse(a.progress);
+  if (!p.success) throw new Error("a stored pilot attempt has an unreadable progress document");
+  return p.data;
+}
+
+function progressDoc(run: number, s: PilotRunSnapshot): StoredProgress {
+  return { schema: PROGRESS_SCHEMA, run, snapshot: { sequence: s.sequence, activityIndex: s.activityIndex, stage: s.stage, lastResult: s.lastResult, transition: s.transition } };
+}
+
+/**
+ * De-identified parent summary of a finished run, derived from the completed actions only: how many
+ * activities were completed out of how many, the lesson's objectives, the run number. No score, no
+ * mastery, no retry count, no timing, no adult.
+ */
+function summaryDoc(outcome: "completed" | "ended", run: number, lesson: PilotLesson, activitiesCompleted: number) {
+  return {
+    schema: SUMMARY_SCHEMA,
+    outcome,
+    run,
+    replay: run > 1,
+    activityCount: lesson.activities.length,
+    activitiesCompleted,
+    objectiveIds: [...lesson.objectiveIds],
+  };
+}
+
+/** The player's snapshot of a stored attempt (key = attempt id, revision = row revision). */
+function snapshotOf(a: AttemptRow, lesson: Pick<PilotPlayerLesson, "lessonId" | "version">): PilotRunSnapshot {
+  const p = progressOf(a);
+  if (p.snapshot.activityIndex !== a.cursor) throw new Error("a stored pilot attempt's cursor and snapshot disagree");
+  return { key: a.id, lessonId: lesson.lessonId, lessonVersion: lesson.version, revision: a.revision, ...p.snapshot };
+}
+
+function historyEntry(a: AttemptRow): PilotHistoryEntryWire {
+  const p = progressOf(a);
+  return {
+    startedAt: iso(a.started_at),
+    completedAt: a.state === "completed" && a.finished_at !== null ? iso(a.finished_at) : null,
+    stage: p.snapshot.stage,
+    activityIndex: p.snapshot.activityIndex,
+    replay: p.run > 1,
+  };
+}
+
+/* ------------------------------------------------------------------ media */
+
+const NO_MEDIA = (): PilotMediaWire => ({ illustrations: {}, audio: {} });
+
+/**
+ * PilotMediaError codes meaning "this fixture has no usable media for this lesson" (documented fallback:
+ * the player shows the French text of every prompt; an absent entry never breaks it):
+ *   disabled / root_unset / root_invalid / manifest_* : no fixture media root or manifest is usable
+ *     (e.g. a synthetic test without a manifest);
+ *   unresolved : the manifest does not hold every pinned ref with the pinned digest, kind and transcript
+ *     (all-or-nothing: a partial map is never sent).
+ * lesson_invalid / child_invalid / src_invalid cannot happen for a re-validated edition and a normalised
+ * child id: they are server faults and are rethrown, like any non-PilotMediaError (generic 500 by the route).
+ */
+const MEDIA_FALLBACK_CODES: ReadonlySet<PilotMediaError["code"]> = new Set([
+  "disabled",
+  "root_unset",
+  "root_invalid",
+  "manifest_unreadable",
+  "manifest_too_large",
+  "manifest_invalid",
+  "unresolved",
+]);
+
+/**
+ * Media of a session: resolvePilotMedia (./media) over the pinned, re-validated lesson content for THIS child.
+ * Shape (docs/v2-phase03/FAMILY_API.md "Media"): { illustrations: { "<mediaRefKey>": { src, altFr, widthPx,
+ * heightPx } }, audio: { "<mediaRefKey>": { src, transcriptFr } } } with every src exactly
+ * /api/v2/pilot/media/<sha256>?child=<childId>; the bytes are authorised and verified by that route on each fetch.
+ * Never returns a filesystem path, file name or issue list; a fallback carries no reason on the wire.
+ * Reads only the bounded fixture manifest (no media bytes).
+ */
+async function mediaFor(lesson: PilotLesson, childId: string): Promise<PilotMediaWire> {
+  try {
+    const m = await resolvePilotMedia(lesson, childId);
+    return { illustrations: { ...m.illustrations }, audio: { ...m.audio } };
+  } catch (e) {
+    if (e instanceof PilotMediaError && MEDIA_FALLBACK_CODES.has(e.code)) return NO_MEDIA();
+    throw e;
+  }
+}
+
+/* ------------------------------------------------------------------ plans */
+
+type Plan = { edition: EditionRow; lesson: PilotPlayerLesson; slot: number; date: string; latest: AttemptRow | null };
+
+/**
+ * The child's plans for the fixture day on its route: per slot, an IN-PROGRESS run of this enrollment on
+ * a no-longer-visible edition (a withdrawn / superseded one: continuation is decided by the attempt guard
+ * on the next write) or else the route's visible edition. Invalid descriptors, digest mismatches and slots
+ * beyond PILOT_MAX_PLANS are not offered.
+ */
+async function plansFor(tx: ContextTx, scope: Scope, route: Route, day: string): Promise<Plan[]> {
+  const visible = await tx.execute<{ edition_id: string; slot: number }>(sql`
+    select v.edition_id::text as edition_id, v.slot
+      from teka_v2_pilot.visible_edition v
+     where v.calendar_profile_version_id = ${route.calendarVersionId}::uuid and v.grade_code = ${route.gradeCode}
+       and v.assignment_date = ${day}::date
+     order by v.slot`);
+  const attempts = await attemptsOf(tx, scope, { enrollmentId: route.enrollmentId });
+  const bySlot = new Map<number, string>();
+  for (const v of visible.rows) bySlot.set(v.slot, v.edition_id);
+  for (const a of attempts) {
+    // Continuation of a run on a route edition that is no longer the visible one.
+    if (a.state === "in_progress" && bySlot.get(a.slot) !== a.edition_id) bySlot.set(a.slot, a.edition_id);
+  }
+  const editions = await editionsById(tx, [...new Set(bySlot.values())]);
+  const plans: Plan[] = [];
+  for (const [slot, editionId] of [...bySlot.entries()].sort((x, y) => x[0] - y[0])) {
+    const e = editions.get(editionId);
+    if (!e || slot > PILOT_MAX_PLANS || e.slot !== slot) continue;
+    // Pinned to THIS child's route (the editorial family-read policies are not child-scoped).
+    if (e.calendar_profile_version_id !== route.calendarVersionId || e.grade_code !== route.gradeCode || e.assignment_date !== day) continue;
+    const lesson = playerLessonOf(e);
+    if (!lesson) continue;
+    plans.push({ edition: e, lesson, slot, date: day, latest: attempts.find((a) => a.edition_id === editionId) ?? null });
+  }
+  return plans;
+}
+
+function planWire(p: Plan, gradeCode: PilotGrade): PilotPlanWire {
+  const run = p.latest ? progressOf(p.latest).snapshot : null;
+  return {
+    lessonVersionId: p.edition.id,
+    slot: p.slot,
+    gradeCode,
+    date: p.date,
+    titleFr: p.lesson.content.titleFr,
+    summaryFr: p.lesson.content.parentSummaryFr,
+    activityCount: p.lesson.content.activities.length,
+    // key: the latest run's key, i.e. the replayFromKey of a « Recommencer » from the plans.
+    run: run && p.latest ? { key: p.latest.id, stage: run.stage, activityIndex: run.activityIndex } : null,
+  };
+}
+
+/**
+ * One lesson's session: the pinned lesson, its media, a run's snapshot (`focus`, else the latest run), and every
+ * run of this child (newest first). `focus` is the successor answered to a resent replay intent, which may no
+ * longer be the latest run once a later replay exists.
+ */
+async function sessionOf(tx: ContextTx, scope: Scope, edition: EditionRow, lesson: PilotPlayerLesson, focus: AttemptRow | null = null): Promise<PilotSessionWire> {
+  const runs = await attemptsOf(tx, scope, { editionId: edition.id });
+  if (focus !== null && focus.edition_id !== edition.id) throw new Error("a focused pilot run belongs to another edition");
+  const shown = focus ?? runs[0] ?? null;
+  return {
+    lessonVersionId: edition.id,
+    lesson: { lessonId: lesson.lessonId, version: lesson.version, content: lesson.content },
+    media: await mediaFor(lesson.content, scope.childId),
+    snapshot: shown ? snapshotOf(shown, lesson) : null,
+    history: runs.slice(0, HISTORY_MAX).map(historyEntry),
+  };
+}
+
+/* ------------------------------------------------------------------ GET view */
+
+/** One optional `lessonVersionId` query value: null = absent; undefined = invalid or repeated. */
+export function lessonVersionParam(url: URL): string | null | undefined {
+  const all = url.searchParams.getAll("lessonVersionId");
+  if (all.length === 0) return null;
+  if (all.length !== 1) return undefined;
+  const v = all[0]!;
+  return v.length <= 96 && /^[A-Za-z0-9][A-Za-z0-9._:-]{0,95}$/.test(v) ? v : undefined;
+}
+
+/**
+ * GET /api/v2/pilot/children/{childId}[?lessonVersionId=…]: a pure read (nothing is created).
+ * `session` is the named lesson when it is one of `plans`, or (history) an edition this child already
+ * has a run on and that RLS still lets the adult read; otherwise null.
+ */
+export async function pilotChildView(tx: ContextTx, actor: Identity, childId: string, lessonVersionId: string | null): Promise<PilotChildViewWire> {
+  const cid = normalizeUuid(childId) ?? refuse(404, "not_found");
+  const f = await authorizeRead(tx, actor, cid);
+  if (f.archived) refuse(409, "child_archived");
+  const scope: Scope = { householdId: f.householdId, childId: cid };
+  const gate = await pilotGate(tx);
+
+  const base = {
+    pilot: "v2_pilot_child" as const,
+    pilotVersion: PILOT_TRANSPORT_VERSION,
+    childId: cid,
+    date: { day: PILOT_FIXTURE_DAY, source: "fixture" as const },
+  };
+  if (!gate.read) {
+    return { ...base, enabled: false, access: { canWrite: false, canEnroll: false }, placement: NO_PLACEMENT("unavailable"), enrollmentOffer: null, plans: [], session: null };
+  }
+
+  const canWrite = gate.write && decideChildAction("child:record", f).allow;
+  const offer = canWrite && gate.enrollmentWrite && decideChildAction("child:enrollment_change", f).allow ? await fixtureOffer(tx) : null;
+  const canEnroll = offer !== null;
+  const placement = await placementOf(tx, scope, f.enrollment ? { level: f.enrollment.level, academicYearId: f.enrollment.academicYearId } : null, canEnroll);
+
+  const route = placement.route;
+  const day = route ? pilotDayFor(route) : null;
+  const plans = route && day ? await plansFor(tx, scope, route, day) : [];
+
+  let session: PilotSessionWire | null = null;
+  if (lessonVersionId !== null) {
+    const plan = plans.find((p) => p.edition.id === lessonVersionId);
+    if (plan) session = await sessionOf(tx, scope, plan.edition, plan.lesson);
+    else {
+      const editionId = normalizeUuid(lessonVersionId);
+      // History: an edition this child has a run on (RLS decides whether it is still readable).
+      if (editionId && (await attemptsOf(tx, scope, { editionId })).length > 0) {
+        const e = (await editionsById(tx, [editionId])).get(editionId);
+        const lesson = e ? playerLessonOf(e) : null;
+        if (e && lesson) session = await sessionOf(tx, scope, e, lesson);
+      }
+    }
+  }
+
+  return {
+    ...base,
+    enabled: true,
+    access: { canWrite, canEnroll },
+    placement: placement.wire,
+    enrollmentOffer: offer,
+    plans: route ? plans.map((p) => planWire(p, route.gradeCode)) : [],
+    session,
+  };
+}
+
+/* ------------------------------------------------------------------ writes: shared */
+
+type WriteScope = Scope & { route: Route; day: string; userId: string };
+
+/** child:record on current facts (context first), the write gate, the open V2 enrollment route and the fixture day. */
+async function writeScope(tx: ContextTx, actor: Identity, cid: string): Promise<WriteScope> {
+  const f = await recordFactsNow(tx, actor, cid);
+  if (f.archived) refuse(409, "child_archived");
+  const gate = await pilotGate(tx);
+  if (!gate.write) unavailable();
+  const scope: Scope = { householdId: f.householdId, childId: cid };
+  const placement = await placementOf(tx, scope, null, false);
+  if (!placement.route) deny(409, "enrollment_closed", [{ field: "placement", code: "v2_enrollment_required" }]);
+  const day = pilotDayFor(placement.route);
+  if (!day) deny(404, "not_found", [{ field: "lessonVersionId", code: "lesson_not_offered" }]);
+  return { ...scope, route: placement.route, day, userId: actor.userId };
+}
+
+/** Why a pilot write did not happen, on current facts (fresh statements). Never returns. */
+async function diagnose(tx: ContextTx, actor: Identity, cid: string): Promise<never> {
+  await requireLiveContext(tx);
+  await writeScope(tx, actor, cid);
+  throw new Error("v2 pilot write refused without a diagnosable cause");
+}
+
+/** The authoritative digest of a JSON payload (public.teka_jsonb_sha256: canonical jsonb, key order irrelevant). */
+async function digestOf(tx: ContextTx, payload: unknown): Promise<string> {
+  const r = await tx.execute<{ sha: string }>(sql`select public.teka_jsonb_sha256(${JSON.stringify(payload)}::jsonb) as sha`);
+  const sha = r.rows[0]?.sha;
+  if (typeof sha !== "string" || !/^[0-9a-f]{64}$/.test(sha)) throw new Error("teka_jsonb_sha256 returned no digest");
+  return sha;
+}
+
+/**
+ * A deterministic mutation / start key ([A-Za-z0-9_-]{16,80}) from a prefix, a counter and the request digest.
+ * o: first run of (enrollment, edition); r: the replay successor of one completed run; t: transition; e: end as-is.
+ */
+function keyOf(prefix: "o" | "r" | "t" | "e", n: number, sha: string): string {
+  return `${prefix}${n}-${sha.slice(0, 40)}`;
+}
+
+/** One write in a savepoint; the PostgreSQL error (code, constraint) when it is refused, else the value. */
+async function savepoint<T>(tx: ContextTx, write: (sp: ContextTx) => Promise<T>): Promise<{ ok: true; value: T } | { ok: false; code: string; constraint: string | null }> {
+  try {
+    return { ok: true, value: await tx.transaction(async (sp) => write(sp as ContextTx)) };
+  } catch (e) {
+    const pg = pgError(e);
+    if (!pg) throw e;
+    return { ok: false, code: pg.code ?? "", constraint: pg.constraint ?? null };
+  }
+}
+
+/**
+ * Ends an in-progress attempt AS-IS (state 'ended', cursor and progress unchanged; the only change the
+ * attempt guard accepts on a closed edition). Compare-and-set on the revision.
+ */
+async function endAsIs(tx: ContextTx, ws: WriteScope, a: AttemptRow, lesson: PilotLesson | null): Promise<boolean> {
+  const p = progressOf(a);
+  const sha = await digestOf(tx, { op: "end", attempt: a.id, revision: a.revision });
+  const summary = lesson
+    ? summaryDoc("ended", p.run, lesson, a.cursor)
+    : { schema: SUMMARY_SCHEMA, outcome: "ended", run: p.run, replay: p.run > 1, activitiesCompleted: a.cursor };
+  const r = await savepoint(tx, (sp) =>
+    sp.execute(sql`
+      update teka_v2_pilot.lesson_attempt
+         set revision = revision + 1, state = 'ended', summary = ${JSON.stringify(summary)}::jsonb,
+             last_mutation_key = ${keyOf("e", a.revision + 1, sha)}, last_mutation_sha256 = ${sha}, last_updated_by_user_id = ${ws.userId}::uuid
+       where id = ${a.id}::uuid and household_id = ${ws.householdId}::uuid and child_id = ${ws.childId}::uuid
+         and revision = ${a.revision} and state = 'in_progress'
+      returning id`),
+  );
+  return r.ok && r.value.rows.length === 1;
+}
+
+async function lockAttempt(tx: ContextTx, ws: Scope, id: string): Promise<AttemptRow | null> {
+  const r = await tx.execute<AttemptRow>(sql`
+    select ${attemptCols}
+      from teka_v2_pilot.lesson_attempt a
+     where a.id = ${id}::uuid and a.household_id = ${ws.householdId}::uuid and a.child_id = ${ws.childId}::uuid
+       for update`);
+  return r.rows[0] ?? null;
+}
+
+/* ------------------------------------------------------------------ POST open */
+
+/** This child's attempt by id (explicit household + child; FORCE RLS filters as well). */
+async function attemptById(tx: ContextTx, scope: Scope, id: string): Promise<AttemptRow | null> {
+  const r = await tx.execute<AttemptRow>(sql`
+    select ${attemptCols}
+      from teka_v2_pilot.lesson_attempt a
+     where a.id = ${id}::uuid and a.household_id = ${scope.householdId}::uuid and a.child_id = ${scope.childId}::uuid`);
+  return r.rows[0] ?? null;
+}
+
+/** The attempt holding an idempotent start key of this enrollment (0025 lesson_attempt_idempotency_key), if any. */
+async function attemptByStartKey(tx: ContextTx, scope: Scope, enrollmentId: string, startKey: string): Promise<AttemptRow | null> {
+  const r = await tx.execute<AttemptRow>(sql`
+    select ${attemptCols}
+      from teka_v2_pilot.lesson_attempt a
+     where a.enrollment_id = ${enrollmentId}::uuid and a.start_key = ${startKey}
+       and a.household_id = ${scope.householdId}::uuid and a.child_id = ${scope.childId}::uuid`);
+  return r.rows[0] ?? null;
+}
+
+/**
+ * Serialises every open of one (enrollment, fixture day, slot), i.e. one route: the double start, the replay
+ * and a concurrent end-as-is of an older edition's run all queue here. Transaction-scoped.
+ */
+async function lockRoute(tx: ContextTx, enrollmentId: string, day: string, slot: number): Promise<void> {
+  await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${`teka.v2pilot.family:${enrollmentId}/${day}/${slot}`}, 0))`);
+}
+
+/** Another in-progress run of this enrollment on the plan's route (an older edition): ended as-is before a new start. */
+async function endOtherRuns(tx: ContextTx, ws: WriteScope, plan: Plan): Promise<void> {
+  const others = (await attemptsOf(tx, ws, { enrollmentId: ws.route.enrollmentId })).filter((a) => a.state === "in_progress" && a.slot === plan.slot && a.edition_id !== plan.edition.id);
+  for (const o of others) {
+    const locked = await lockAttempt(tx, ws, o.id);
+    if (locked && locked.state === "in_progress" && !(await endAsIs(tx, ws, locked, null))) deny(409, "version_conflict", [{ field: "lessonVersionId", code: "route_busy" }]);
+  }
+}
+
+/** Inserts run `run` of the plan's edition, keyed by `startKey` (the guard requires last_mutation_key = start_key). */
+async function insertRun(tx: ContextTx, ws: WriteScope, plan: Plan, run: number, startKey: string, startSha: string) {
+  const progress = progressDoc(run, initialPilotSnapshot("pending", plan.lesson));
+  return savepoint(tx, (sp) =>
+    sp.execute<{ id: string }>(sql`
+      insert into teka_v2_pilot.lesson_attempt
+             (household_id, child_id, enrollment_id, edition_id, grade_code, calendar_profile_version_id, assignment_date, slot,
+              start_key, progress, last_mutation_key, last_mutation_sha256, created_by_user_id, last_updated_by_user_id)
+      values (${ws.householdId}::uuid, ${ws.childId}::uuid, ${ws.route.enrollmentId}::uuid, ${plan.edition.id}::uuid, ${plan.edition.grade_code},
+              ${plan.edition.calendar_profile_version_id}::uuid, ${plan.edition.assignment_date}::date, ${plan.edition.slot},
+              ${startKey}, ${JSON.stringify(progress)}::jsonb, ${startKey}, ${startSha}, ${ws.userId}::uuid, ${ws.userId}::uuid)
+      returning id::text as id`),
+  );
+}
+
+type InsertRefusal = { ok: false; code: string; constraint: string | null };
+
+/** The decided refusals of a start insert other than the idempotency key (handled by each caller). Never returns. */
+async function insertRefused(tx: ContextTx, actor: Identity, cid: string, ins: InsertRefusal): Promise<never> {
+  if (ins.code === "23505" && ins.constraint === "lesson_attempt_one_open_uq") deny(409, "version_conflict", [{ field: "lessonVersionId", code: "route_busy" }]);
+  if (ins.code === "23514" && ins.constraint === "teka_v2_pilot_edition_not_startable") deny(409, "lesson_not_available", [{ field: "lessonVersionId", code: "edition_not_startable" }]);
+  if (ins.code === "42501" || ins.code === "23503") return diagnose(tx, actor, cid);
+  throw new Error(`pilot attempt insert refused (${ins.code}${ins.constraint ? ` ${ins.constraint}` : ""})`);
+}
+
+/**
+ * { type: "open", lessonVersionId } — start or resume (unchanged by replay):
+ *   the latest run of (enrollment, edition) is answered as-is (resume, or the finished run: 200); none: run 1 is
+ *   inserted (201) under the deterministic start key o1-<digest(enrollment, edition)>, so a double start or a lost
+ *   race meets lesson_attempt_idempotency_key and answers the existing run (200). Another in-progress run on the
+ *   same route (an older edition) is ended as-is first.
+ * { type: "open", lessonVersionId, replay: true, replayFromKey } — see replayPilotRun.
+ * Serialised per (enrollment, route) by a transaction advisory lock; the unique keys of 0025 are the backstop.
+ */
+export async function openPilotRun(tx: ContextTx, actor: Identity, childId: string, action: Extract<PilotAction, { type: "open" }>): Promise<PilotResult<PilotOpenBody>> {
+  const cid = normalizeUuid(childId) ?? refuse(404, "not_found");
+  const first = await writeScope(tx, actor, cid);
+  if (action.replay === true || action.replayFromKey !== undefined) return replayPilotRun(tx, actor, cid, first, action);
+  const notOffered = () => deny(404, "not_found", [{ field: "lessonVersionId", code: "lesson_not_offered" }]);
+  const firstPlan = (await plansFor(tx, first, first.route, first.day)).find((p) => p.edition.id === action.lessonVersionId) ?? notOffered();
+
+  await lockRoute(tx, first.route.enrollmentId, first.day, firstPlan.slot);
+  // Fresh statements after the wait: facts, gate, enrollment and plans as a new request would see them.
+  const ws = await writeScope(tx, actor, cid);
+  if (ws.route.enrollmentId !== first.route.enrollmentId) deny(409, "enrollment_closed", [{ field: "placement", code: "v2_enrollment_changed" }]);
+  const plan = (await plansFor(tx, ws, ws.route, ws.day)).find((p) => p.edition.id === action.lessonVersionId) ?? notOffered();
+
+  const answer = async (status: 200 | 201): Promise<PilotOk<PilotOpenBody>> => ({ kind: "ok", status, body: { session: await sessionOf(tx, ws, plan.edition, plan.lesson) } });
+  const latest = (await attemptsOf(tx, ws, { editionId: plan.edition.id, enrollmentId: ws.route.enrollmentId }))[0] ?? null;
+  if (latest) return answer(200);
+
+  await endOtherRuns(tx, ws, plan);
+  const startSha = await digestOf(tx, { op: "open", enrollment: ws.route.enrollmentId, edition: plan.edition.id, run: 1 });
+  const ins = await insertRun(tx, ws, plan, 1, keyOf("o", 1, startSha), startSha);
+  if (ins.ok) {
+    if (ins.value.rows.length !== 1) throw new Error("the pilot attempt insert did not write exactly one row");
+    return answer(201);
+  }
+  if (ins.code === "23505" && ins.constraint === "lesson_attempt_idempotency_key") return answer(200); // the same run 1 exists (lost race)
+  return insertRefused(tx, actor, cid, ins);
+}
+
+/**
+ * { type: "open", lessonVersionId, replay: true, replayFromKey }: ONE fresh run after the completed run P named by
+ * replayFromKey (its snapshot / plan run key = its attempt id). The intent is bound to P, not to the request:
+ *   start key = r<n+1>-<digest(enrollment, edition, P)>, unique per enrollment (0025 lesson_attempt_idempotency_key),
+ *   so P has at most one successor S, ever.
+ * Under the route lock, with fresh statements:
+ *   1. S exists (a concurrent or delayed resend, whether S is in progress, completed or ended, even once its edition
+ *      is no longer the visible one): 200 with S's snapshot, Idempotent-Replay, nothing written;
+ *   2. otherwise P must be completed (409 replay_requires_complete) and still the latest run of (enrollment,
+ *      edition) (409 replay_stale: a replay is asked from the run the client last saw), the edition must be offered
+ *      (404 lesson_not_offered), then S (run n + 1) is INSERTED as a new row (201). P is never written: its row,
+ *      summary and history stay as completed.
+ * P unknown to this child: 404 run_not_found; P of another edition or enrollment: 409 replay_run_mismatch.
+ */
+async function replayPilotRun(
+  tx: ContextTx,
+  actor: Identity,
+  cid: string,
+  first: WriteScope,
+  action: Extract<PilotAction, { type: "open" }>,
+): Promise<PilotResult<PilotOpenBody>> {
+  // The wire schema already pairs them; a direct caller is held to the same rule.
+  if (action.replay !== true || action.replayFromKey === undefined) deny(422, "validation_failed", [{ field: "replayFromKey", code: "replay_from_key_required" }]);
+  const notOffered = (): never => deny(404, "not_found", [{ field: "lessonVersionId", code: "lesson_not_offered" }]);
+  const runNotFound = (): never => deny(404, "not_found", [{ field: "replayFromKey", code: "run_not_found" }]);
+  const mismatch = (): never => deny(409, "version_conflict", [{ field: "replayFromKey", code: "replay_run_mismatch" }]);
+  const editionId = normalizeUuid(action.lessonVersionId) ?? notOffered();
+  const fromId = normalizeUuid(action.replayFromKey) ?? runNotFound();
+
+  const p0 = (await attemptById(tx, first, fromId)) ?? runNotFound();
+  if (p0.edition_id !== editionId || p0.enrollment_id !== first.route.enrollmentId) mismatch();
+  await lockRoute(tx, first.route.enrollmentId, first.day, p0.slot);
+  // Fresh statements after the wait.
+  const ws = await writeScope(tx, actor, cid);
+  if (ws.route.enrollmentId !== first.route.enrollmentId) deny(409, "enrollment_closed", [{ field: "placement", code: "v2_enrollment_changed" }]);
+  const pred = (await attemptById(tx, ws, fromId)) ?? runNotFound();
+  if (pred.edition_id !== editionId || pred.enrollment_id !== ws.route.enrollmentId) mismatch();
+
+  const run = progressOf(pred).run + 1;
+  const startSha = await digestOf(tx, { op: "replay", enrollment: pred.enrollment_id, edition: pred.edition_id, from: pred.id });
+  const startKey = keyOf("r", run, startSha);
+
+  /** The one successor of P, answered as-is (200, nothing written). */
+  const successorAnswer = async (s: AttemptRow): Promise<PilotOk<PilotOpenBody>> => {
+    if (s.edition_id !== pred.edition_id || s.enrollment_id !== pred.enrollment_id) throw new Error("a pilot replay start key names another edition");
+    const e = (await editionsById(tx, [s.edition_id])).get(s.edition_id);
+    const lesson = e ? playerLessonOf(e) : null;
+    if (!e || !lesson) return notOffered();
+    return { kind: "ok", status: 200, body: { session: await sessionOf(tx, ws, e, lesson, s) }, replayed: true };
+  };
+
+  const existing = await attemptByStartKey(tx, ws, ws.route.enrollmentId, startKey);
+  if (existing) return successorAnswer(existing);
+
+  if (pred.state !== "completed") deny(409, "version_conflict", [{ field: "replay", code: "replay_requires_complete" }]);
+  const latest = (await attemptsOf(tx, ws, { editionId: pred.edition_id, enrollmentId: ws.route.enrollmentId }))[0] ?? null;
+  if (latest?.id !== pred.id) deny(409, "version_conflict", [{ field: "replayFromKey", code: "replay_stale" }]);
+  if (run > 1000) deny(409, "version_conflict", [{ field: "replay", code: "replay_limit" }]);
+  const plan = (await plansFor(tx, ws, ws.route, ws.day)).find((p) => p.edition.id === editionId) ?? notOffered();
+
+  await endOtherRuns(tx, ws, plan);
+  const ins = await insertRun(tx, ws, plan, run, startKey, startSha);
+  if (ins.ok) {
+    const id = ins.value.rows[0]?.id;
+    if (ins.value.rows.length !== 1 || !id) throw new Error("the pilot attempt insert did not write exactly one row");
+    const created = (await attemptById(tx, ws, id)) ?? null;
+    if (!created) throw new Error("a just-inserted pilot attempt is not readable");
+    return { kind: "ok", status: 201, body: { session: await sessionOf(tx, ws, plan.edition, plan.lesson, created) } };
+  }
+  if (ins.code === "23505" && ins.constraint === "lesson_attempt_idempotency_key") {
+    // Backstop (the route lock already serialises): the successor committed meanwhile; it is the answer.
+    const s = await attemptByStartKey(tx, ws, ws.route.enrollmentId, startKey);
+    if (s) return successorAnswer(s);
+    throw new Error("a pilot replay start key conflicts without a readable successor");
+  }
+  return insertRefused(tx, actor, cid, ins);
+}
+
+/* ------------------------------------------------------------------ POST transition */
+
+/**
+ * { type: "transition", request }: one player transition on the run named by request.key.
+ * The run row is locked FOR UPDATE; an identical resend (same SQL request digest as the last mutation and
+ * the same sequence) is "applied" with the current snapshot and writes nothing; anything else is decided by
+ * applyPilotTransition on the STORED snapshot ("conflict" = 200 with the current snapshot, nothing written).
+ * An applied snapshot is written with compare-and-set on the revision (the trigger appends the history row).
+ * On a closed edition (withdrawn / superseded with resume policy "closed") the attempt is ended as-is and
+ * the answer is 409 lesson_not_available, committed.
+ */
+export async function pilotTransition(tx: ContextTx, actor: Identity, childId: string, request: PilotTransitionRequestWire): Promise<PilotResult<PilotTransitionBody>> {
+  const cid = normalizeUuid(childId) ?? refuse(404, "not_found");
+  const runNotFound = (): never => deny(404, "not_found", [{ field: "key", code: "run_not_found" }]);
+  const attemptId = normalizeUuid(request.key) ?? runNotFound();
+  const scope0 = await writeScope(tx, actor, cid);
+  const locked = (await lockAttempt(tx, scope0, attemptId)) ?? runNotFound();
+  // Fresh statements after the lock wait.
+  const ws = await writeScope(tx, actor, cid);
+  if (locked.enrollment_id !== ws.route.enrollmentId) deny(409, "enrollment_closed", [{ field: "key", code: "run_of_closed_enrollment" }]);
+
+  const edition = (await editionsById(tx, [locked.edition_id])).get(locked.edition_id) ?? runNotFound();
+  const lesson = playerLessonOf(edition);
+  if (!lesson) throw new Error("a started pilot edition is no longer a valid descriptor");
+  const current = snapshotOf(locked, lesson);
+  const sha = await digestOf(tx, { op: "transition", key: request.key.toLowerCase(), revision: request.revision, sequence: request.sequence, transition: request.transition });
+
+  // Optimistic retry of the very last mutation: same answer, nothing written.
+  if (sha === locked.last_mutation_sha256 && request.sequence === current.sequence) {
+    return { kind: "ok", status: 200, body: { outcome: { status: "applied", snapshot: current } }, replayed: true };
+  }
+  if (locked.state === "ended") deny(409, "lesson_not_available", [{ field: "key", code: "run_ended" }]);
+
+  const outcome = applyPilotTransition(lesson, current, { ...request, key: current.key }, null);
+  if (outcome.status !== "applied") return { kind: "ok", status: 200, body: { outcome: { status: "conflict", snapshot: current } } };
+
+  const next = outcome.snapshot;
+  const p = progressOf(locked);
+  const complete = next.stage === "complete";
+  const summary = complete ? summaryDoc("completed", p.run, lesson.content, next.activityIndex) : null;
+  const upd = await savepoint(tx, (sp) =>
+    sp.execute<{ revision: number }>(sql`
+      update teka_v2_pilot.lesson_attempt
+         set revision = ${next.revision}, state = ${complete ? "completed" : "in_progress"}, cursor = ${next.activityIndex},
+             progress = ${JSON.stringify(progressDoc(p.run, next))}::jsonb, summary = ${summary === null ? null : JSON.stringify(summary)}::jsonb,
+             last_mutation_key = ${keyOf("t", next.revision, sha)}, last_mutation_sha256 = ${sha}, last_updated_by_user_id = ${ws.userId}::uuid
+       where id = ${locked.id}::uuid and household_id = ${ws.householdId}::uuid and child_id = ${ws.childId}::uuid
+         and revision = ${current.revision} and state = 'in_progress'
+      returning revision`),
+  );
+  if (upd.ok) {
+    if (upd.value.rows.length !== 1 || upd.value.rows[0]!.revision !== next.revision) throw new Error("the pilot attempt compare-and-set did not hold under the row lock");
+    return { kind: "ok", status: 200, body: { outcome: { status: "applied", snapshot: next } } };
+  }
+  if (upd.code === "23514" && upd.constraint === "teka_v2_pilot_edition_closed") {
+    if (!(await endAsIs(tx, ws, locked, lesson.content))) throw new Error("a closed pilot attempt could not be ended as-is");
+    return { kind: "refused", status: 409, code: "lesson_not_available", errors: [{ field: "key", code: "edition_closed" }] };
+  }
+  if (upd.code === "42501" || upd.code === "23503") return diagnose(tx, actor, cid);
+  throw new Error(`pilot attempt update refused (${upd.code}${upd.constraint ? ` ${upd.constraint}` : ""})`);
+}

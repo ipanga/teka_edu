@@ -1,0 +1,86 @@
+{
+  "fixture": "teka-v2-pilot-fixture/1",
+  "provisional": true,
+  "grade": "GS",
+  "plannedDate": "2026-09-03",
+  "mediaPinning": "unpinned",
+  "lesson": {
+    "schema": "teka-v2-pilot/1",
+    "titleFr": "Les coquillages d’Oka",
+    "parentSummaryFr": "Objectif travaillé : comparer des collections, ici de 2 à 8 coquillages. Votre enfant cherche le groupe qui en a le plus, ou le moins, même quand les coquillages sont serrés ou écartés : il faut compter, pas regarder la place prise. Si vous le souhaitez, comparez ensemble deux petits tas de cailloux en les comptant. C’est facultatif.",
+    "objectiveIds": ["MAT.CARD.GS.01"],
+    "activities": [
+      {
+        "key": "compare-1",
+        "kind": "compare_quantities",
+        "objectiveId": "MAT.CARD.GS.01",
+        "introFr": "Oka ramasse des coquillages. Écoute comment je compare. Regarde deux coquillages bien écartés et quatre coquillages tout serrés. Les écartés prennent plus de place, mais je compte : un, deux. Puis un, deux, trois, quatre. Quatre, c’est plus que deux.",
+        "introAudio": { "mediaId": "MED2-PILOT-VOICE-GS-COMPARE-1-INTRO", "version": 1 },
+        "introIllustration": { "mediaId": "MED2-PILOT-ART-DEMO-GS-2-4", "version": 1 },
+        "promptFr": "Touche le groupe qui a le plus de coquillages.",
+        "promptAudio": { "mediaId": "MED2-PILOT-VOICE-GS-COMPARE-1-PROMPT", "version": 1 },
+        "helpFr": "Compte les coquillages du premier groupe, un par un, puis ceux du deuxième groupe. Attention : la place qu’ils prennent ne compte pas.",
+        "helpAudio": { "mediaId": "MED2-PILOT-VOICE-GS-COMPARE-1-HELP", "version": 1 },
+        "positiveFr": "Oui ! Ce groupe a six coquillages, et l’autre en a trois. Même serrés, six, c’est plus que trois.",
+        "positiveAudio": { "mediaId": "MED2-PILOT-VOICE-GS-COMPARE-1-POS", "version": 1 },
+        "retryFr": "Pas encore. Des coquillages écartés prennent plus de place, mais ils ne sont pas forcément plus nombreux. Compte chaque groupe.",
+        "retryAudio": { "mediaId": "MED2-PILOT-VOICE-GS-COMPARE-1-RETRY", "version": 1 },
+        "params": {
+          "target": "most",
+          "groups": [
+            { "key": "groupe-1", "labelFr": "le premier groupe", "illustration": { "mediaId": "MED2-PILOT-ART-GROUP-3-SPREAD", "version": 1 }, "quantity": 3, "distribution": "spread" },
+            { "key": "groupe-2", "labelFr": "le deuxième groupe", "illustration": { "mediaId": "MED2-PILOT-ART-GROUP-6-COMPACT", "version": 1 }, "quantity": 6, "distribution": "compact" }
+          ]
+        }
+      },
+      {
+        "key": "compare-2",
+        "kind": "compare_quantities",
+        "objectiveId": "MAT.CARD.GS.01",
+        "introFr": "Maintenant, on cherche le groupe qui a le moins de coquillages. Un exemple : trois coquillages écartés et sept coquillages serrés. Je compte : trois, c’est moins que sept. Le moins, c’est le plus petit nombre.",
+        "introAudio": { "mediaId": "MED2-PILOT-VOICE-GS-COMPARE-2-INTRO", "version": 1 },
+        "introIllustration": { "mediaId": "MED2-PILOT-ART-DEMO-GS-3-7", "version": 1 },
+        "promptFr": "Touche le groupe qui a le moins de coquillages.",
+        "promptAudio": { "mediaId": "MED2-PILOT-VOICE-GS-COMPARE-2-PROMPT", "version": 1 },
+        "helpFr": "Compte chaque groupe, un coquillage à la fois. Le groupe qui a le moins, c’est celui où tu t’arrêtes le plus vite.",
+        "helpAudio": { "mediaId": "MED2-PILOT-VOICE-GS-COMPARE-2-HELP", "version": 1 },
+        "positiveFr": "Bravo ! Ce groupe n’a que deux coquillages : c’est moins que cinq et moins que huit.",
+        "positiveAudio": { "mediaId": "MED2-PILOT-VOICE-GS-COMPARE-2-POS", "version": 1 },
+        "retryFr": "Pas encore. On cherche le moins de coquillages, pas le groupe qui paraît le plus petit. Compte chaque groupe.",
+        "retryAudio": { "mediaId": "MED2-PILOT-VOICE-GS-COMPARE-2-RETRY", "version": 1 },
+        "params": {
+          "target": "fewest",
+          "groups": [
+            { "key": "groupe-1", "labelFr": "le premier groupe", "illustration": { "mediaId": "MED2-PILOT-ART-GROUP-2-SPREAD", "version": 1 }, "quantity": 2, "distribution": "spread" },
+            { "key": "groupe-2", "labelFr": "le deuxième groupe", "illustration": { "mediaId": "MED2-PILOT-ART-GROUP-5-COMPACT", "version": 1 }, "quantity": 5, "distribution": "compact" },
+            { "key": "groupe-3", "labelFr": "le troisième groupe", "illustration": { "mediaId": "MED2-PILOT-ART-GROUP-8-SPREAD", "version": 1 }, "quantity": 8, "distribution": "spread" }
+          ]
+        }
+      },
+      {
+        "key": "compare-3",
+        "kind": "compare_quantities",
+        "objectiveId": "MAT.CARD.GS.01",
+        "introFr": "Dernier tour : on cherche le plus de coquillages. Rappelle-toi un exemple : cinq coquillages serrés, c’est plus que trois coquillages écartés. Compte toujours, même quand les coquillages sont serrés.",
+        "introAudio": { "mediaId": "MED2-PILOT-VOICE-GS-COMPARE-3-INTRO", "version": 1 },
+        "introIllustration": { "mediaId": "MED2-PILOT-ART-DEMO-GS-5-3", "version": 1 },
+        "promptFr": "Touche le groupe qui a le plus de coquillages.",
+        "promptAudio": { "mediaId": "MED2-PILOT-VOICE-GS-COMPARE-3-PROMPT", "version": 1 },
+        "helpFr": "Compte les coquillages de chaque groupe, un par un. Le plus grand nombre gagne, même si les coquillages sont tout serrés.",
+        "helpAudio": { "mediaId": "MED2-PILOT-VOICE-GS-COMPARE-3-HELP", "version": 1 },
+        "positiveFr": "Oui ! Ce groupe a huit coquillages tout serrés : huit, c’est plus que six et plus que quatre.",
+        "positiveAudio": { "mediaId": "MED2-PILOT-VOICE-GS-COMPARE-3-POS", "version": 1 },
+        "retryFr": "Pas encore. Le groupe qui prend le plus de place n’a pas forcément le plus de coquillages. Compte chaque groupe.",
+        "retryAudio": { "mediaId": "MED2-PILOT-VOICE-GS-COMPARE-3-RETRY", "version": 1 },
+        "params": {
+          "target": "most",
+          "groups": [
+            { "key": "groupe-1", "labelFr": "le premier groupe", "illustration": { "mediaId": "MED2-PILOT-ART-GROUP-4-SPREAD", "version": 1 }, "quantity": 4, "distribution": "spread" },
+            { "key": "groupe-2", "labelFr": "le deuxième groupe", "illustration": { "mediaId": "MED2-PILOT-ART-GROUP-6-SPREAD", "version": 1 }, "quantity": 6, "distribution": "spread" },
+            { "key": "groupe-3", "labelFr": "le troisième groupe", "illustration": { "mediaId": "MED2-PILOT-ART-GROUP-8-COMPACT", "version": 1 }, "quantity": 8, "distribution": "compact" }
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -508,11 +508,14 @@ describe("SQL mirror: forward migration 0020 (AUTHORED, NOT applied by this suit
     // Phase 3E B/C/D appends the forward 0022 (canonical readiness, authored; pinned in
     // tests/unit/phase3e-canonical.test.ts), OVH S3 the forward 0023 (production purpose; pinned in
     // tests/unit/production-purpose.test.ts), V2 Phase 02 exactly one additive 0024 (separate V2 schema; pinned in
-    // tests/unit/production-purpose.test.ts). The 22-entry prefix below stays exact.
-    expect(j).toHaveLength(25);
+    // tests/unit/production-purpose.test.ts), V2 Phase 03 exactly one additive 0025_v2_pilot (separate schema
+    // teka_v2_pilot). The 22-entry prefix below stays exact.
+    expect(j).toHaveLength(26);
     expect(j[22]!.tag).toBe("0022_editorial_canonical_readiness");
     expect(j[23]!.tag).toBe("0023_production_purpose");
     expect(j[24]!.tag).toMatch(/^0024_[a-z0-9_]*v2[a-z0-9_]*$/);
+    expect(j[24]!.tag).toBe("0024_v2_foundations");
+    expect(j[25]).toMatchObject({ idx: 25, tag: "0025_v2_pilot" });
     expect(j.slice(0, 20).map((e) => [e.idx, e.version, e.when, e.tag, e.breakpoints])).toEqual([
       [0, "7", 1792970591053, "0000_foundation_schema", true],
       [1, "7", 1792970635058, "0001_security_invariants_and_grants", true],

@@ -538,10 +538,12 @@ describe("authored migrations 0017 / 0018 (static review aids; NOT applied by th
     // Phase 3E E1 appends the reviewed forward 0020 (lesson rules v2, authored), Phase 3E A2 the forward 0021
     // (effective lesson rules, authored), Phase 3E B/C/D the forward 0022 (canonical readiness, authored), OVH S3 the
     // forward 0023 (production purpose, Codex-reviewed; pinned in tests/unit/production-purpose.test.ts), V2 Phase 02
-    // exactly one additive 0024 (separate V2 schema; its tag is discovered and pinned there); nothing else.
+    // exactly one additive 0024 (separate V2 schema; pinned there), V2 Phase 03 exactly one additive 0025_v2_pilot
+    // (separate schema teka_v2_pilot); nothing else.
     const tags = journal.entries.map((e) => e.tag);
-    expect(tags).toHaveLength(25);
+    expect(tags).toHaveLength(26);
     expect(tags[24]).toMatch(/^0024_[a-z0-9_]*v2[a-z0-9_]*$/);
+    expect(tags.slice(24)).toEqual(["0024_v2_foundations", "0025_v2_pilot"]);
     expect(tags.slice(16, 24)).toEqual([
       "0016_mail_outbox",
       "0017_editorial_workflow",
@@ -581,9 +583,10 @@ describe("forward migration 0019 (R86): the frozen history and the journal / sna
   it("the journal appends exactly 0019 after 0018; its snapshot equals 0018's schema with a new id chained to 0018", () => {
     const j = (JSON.parse(read(`${M}meta/_journal.json`)) as { entries: { idx: number; when: number; tag: string; breakpoints: boolean }[] }).entries;
     // 21 since Phase 3E E1 (the forward 0020 follows 0019), 22 since Phase 3E A2 (the forward 0021), 23 since
-    // Phase 3E B/C/D (the forward 0022), 24 since OVH S3 (the forward 0023), 25 since V2 Phase 02 (the additive 0024);
-    // pinned in tests/unit/lesson-rules.test.ts, phase3e-canonical.test.ts and production-purpose.test.ts.
-    expect(j).toHaveLength(25);
+    // Phase 3E B/C/D (the forward 0022), 24 since OVH S3 (the forward 0023), 25 since V2 Phase 02 (the additive 0024),
+    // 26 since V2 Phase 03 (the additive 0025_v2_pilot); pinned in tests/unit/lesson-rules.test.ts,
+    // phase3e-canonical.test.ts and production-purpose.test.ts.
+    expect(j).toHaveLength(26);
     expect(j[20]!.tag).toBe("0020_editorial_lesson_rules_v2");
     expect(j[21]!.tag).toBe("0021_editorial_lesson_rules_effective");
     expect(j[19]).toMatchObject({ idx: 19, tag: "0019_editorial_withdraw_record_variable", breakpoints: true });

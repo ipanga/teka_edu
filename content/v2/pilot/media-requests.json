@@ -1,0 +1,291 @@
+{
+  "schema": "teka-v2-pilot-media-requests/1",
+  "provisional": true,
+  "note": "Requests only: no bytes, no digests, no review status. Media are produced later as content-addressed files in a separate isolated directory; each descriptor ref is then pinned with its sha256.",
+  "illustrationStyle": "One flat, warm, child-friendly style for every picture. Plain light background. No text, letters, numerals, arrows, ticks, highlights or any mark that could single out an answer. One subject per picture, centred, similar visual weight across the subjects of one activity.",
+  "groupCanvas": {
+    "grid": 40,
+    "rule": "Group pictures are ALIASES, not drawings of a collection: every MED2-PILOT-ART-GROUP-Q-LAYOUT file is byte-for-byte the single shell sprite MED2-PILOT-ART-SHELL (same digest), so the shell is identical in every group. The player builds each group from the lesson configuration (quantity and distribution) with its fixed layout: the same 100-unit square canvas for every group, every shell 18 units wide, a 6-unit empty margin on each edge, the collection centred. group.cells records exactly the rendered shell centres as [column, row] cells of a 40 x 40 grid of that canvas (centre = 2.5 x cell). COMPACT: hexagonal cluster, neighbours 20 units apart. SPREAD: staggered rows across the canvas, neighbours at least 28 units apart. No colour, size or mark depends on the answer."
+  },
+  "requests": [
+    {
+      "mediaId": "MED2-PILOT-GARDEN",
+      "version": 1,
+      "kind": "illustration",
+      "grades": ["PS"],
+      "altFr": "Le jardin d’Oka sous le soleil, avec un grand arbre, de l’herbe et un petit chemin.",
+      "contentDetail": "Welcome hero of the first PS activity (ecoute-pomme) only; every other introduction has its own worked-example picture. Calm sunny garden in a Central African setting: a big tree, grass, a path. If a person appears, a young child of Central African appearance seen at a distance, not choosing anything. No text, no numerals, no shells, and none of the answer-set objects or animals (apple, mango, banana, leaf close-up, flower, basket, cat, bird, hen, turtle) shown prominently, so the hero never pre-answers an item.",
+      "usedBy": ["PS:ecoute-pomme:intro_illustration"]
+    },
+    {
+      "mediaId": "MED2-PILOT-ART-DEMO-MS-GROUPING",
+      "version": 1,
+      "kind": "illustration",
+      "grades": ["MS"],
+      "altFr": "Une pomme à côté du panier, et un chat à côté de la tortue.",
+      "contentDetail": "Worked example of the guided MS round tri-1 (« la pomme est un fruit, je la mets dans le panier. Le chat est un animal, je le mets avec la tortue »). Pictorial grouping board, two zones side by side: the empty basket (MED2-PILOT-ART-BASKET) with the apple (MED2-PILOT-ART-APPLE) next to it; the turtle (MED2-PILOT-ART-TURTLE) with the cat (MED2-PILOT-ART-CAT) next to it. Composite of those four existing pictures, unchanged and at similar size. Only these two pairs: never the banana or the bird (the child sorts them alone in this round), no hen, no mango. No text, arrows, ticks or highlights.",
+      "usedBy": ["MS:tri-1:intro_illustration"]
+    },
+    {
+      "mediaId": "MED2-PILOT-ART-DEMO-GS-2-4",
+      "version": 1,
+      "kind": "illustration",
+      "grades": ["GS"],
+      "altFr": "Deux coquillages bien écartés, à côté de quatre coquillages serrés.",
+      "contentDetail": "Worked example of GS compare-1 (« deux coquillages bien écartés et quatre coquillages tout serrés »). Two collections side by side in the order spoken, each in its own equal square panel: exactly 2 shells SPREAD, then exactly 4 shells COMPACT, placed at the player's fixed cells for that count and layout (groupCanvas rule). Every shell is the unchanged MED2-PILOT-ART-SHELL sprite at the same size in both panels. No numerals, text, arrows, highlights or anything else. Neither count is a group of this round (3 and 6).",
+      "usedBy": ["GS:compare-1:intro_illustration"]
+    },
+    {
+      "mediaId": "MED2-PILOT-ART-DEMO-GS-3-7",
+      "version": 1,
+      "kind": "illustration",
+      "grades": ["GS"],
+      "altFr": "Trois coquillages écartés, à côté de sept coquillages serrés.",
+      "contentDetail": "Worked example of GS compare-2 (« trois coquillages écartés et sept coquillages serrés »). Two collections side by side in the order spoken, each in its own equal square panel: exactly 3 shells SPREAD, then exactly 7 shells COMPACT, placed at the player's fixed cells for that count and layout (groupCanvas rule). Every shell is the unchanged MED2-PILOT-ART-SHELL sprite at the same size in both panels. No numerals, text, arrows, highlights or anything else. Neither count is a group of this round (2, 5 and 8).",
+      "usedBy": ["GS:compare-2:intro_illustration"]
+    },
+    {
+      "mediaId": "MED2-PILOT-ART-DEMO-GS-5-3",
+      "version": 1,
+      "kind": "illustration",
+      "grades": ["GS"],
+      "altFr": "Cinq coquillages serrés, à côté de trois coquillages écartés.",
+      "contentDetail": "Worked example of GS compare-3 (« cinq coquillages serrés, c’est plus que trois coquillages écartés »). Two collections side by side in the order spoken, each in its own equal square panel: exactly 5 shells COMPACT, then exactly 3 shells SPREAD, placed at the player's fixed cells for that count and layout (groupCanvas rule). Every shell is the unchanged MED2-PILOT-ART-SHELL sprite at the same size in both panels. No numerals, text, arrows, highlights or anything else. Neither count is a group of this round (4, 6 and 8).",
+      "usedBy": ["GS:compare-3:intro_illustration"]
+    },
+    {
+      "mediaId": "MED2-PILOT-ART-APPLE",
+      "version": 1,
+      "kind": "illustration",
+      "grades": ["MS", "PS"],
+      "altFr": "Une pomme rouge.",
+      "contentDetail": "One whole red apple, no leaf attached, nothing else in the picture.",
+      "usedBy": ["PS:ecoute-pomme:choice:pomme", "PS:ecoute-mangue:choice:pomme", "MS:tri-1:item:pomme"]
+    },
+    {
+      "mediaId": "MED2-PILOT-ART-MANGO",
+      "version": 1,
+      "kind": "illustration",
+      "grades": ["MS", "PS"],
+      "altFr": "Une mangue jaune et orange.",
+      "contentDetail": "One whole ripe mango, yellow and orange, no leaf attached, not cut.",
+      "usedBy": ["PS:ecoute-fleur:choice:mangue", "PS:ecoute-mangue:choice:mangue", "MS:tri-2:item:mangue", "MS:tri-3:item:mangue"]
+    },
+    {
+      "mediaId": "MED2-PILOT-ART-BANANA",
+      "version": 1,
+      "kind": "illustration",
+      "grades": ["MS"],
+      "altFr": "Une banane jaune.",
+      "contentDetail": "One whole yellow banana, unpeeled, alone. Also the intro picture of MS tri-2 (« la banane est un fruit »), a round where no banana is on screen.",
+      "usedBy": ["MS:tri-1:item:banane", "MS:tri-2:intro_illustration", "MS:tri-3:item:banane"]
+    },
+    {
+      "mediaId": "MED2-PILOT-ART-LEAF",
+      "version": 1,
+      "kind": "illustration",
+      "grades": ["PS"],
+      "altFr": "Une feuille verte.",
+      "contentDetail": "One single green leaf, not attached to a fruit, a flower or a branch. Also the intro picture of PS ecoute-fleur (worked example « la feuille »), a round where the leaf is not a choice.",
+      "usedBy": ["PS:ecoute-fleur:intro_illustration", "PS:ecoute-pomme:choice:feuille", "PS:ecoute-mangue:choice:feuille"]
+    },
+    {
+      "mediaId": "MED2-PILOT-ART-FLOWER",
+      "version": 1,
+      "kind": "illustration",
+      "grades": ["PS"],
+      "altFr": "Une fleur aux pétales roses.",
+      "contentDetail": "One open flower with pink petals on a short stem with no leaves, so it cannot be confused with the leaf.",
+      "usedBy": ["PS:ecoute-fleur:choice:fleur"]
+    },
+    {
+      "mediaId": "MED2-PILOT-ART-BASKET",
+      "version": 1,
+      "kind": "illustration",
+      "grades": ["MS", "PS"],
+      "altFr": "Un panier tressé, vide.",
+      "contentDetail": "One empty woven basket with a handle. Empty, so it never shows a fruit (it is a PS vocabulary choice, the intro picture of PS ecoute-mangue (worked example « le panier », not a choice there) and the MS fruit category marker).",
+      "usedBy": ["PS:ecoute-pomme:choice:panier", "PS:ecoute-fleur:choice:panier", "PS:ecoute-mangue:intro_illustration", "MS:tri-1:group:fruits", "MS:tri-2:group:fruits", "MS:tri-3:group:fruits"]
+    },
+    {
+      "mediaId": "MED2-PILOT-ART-CAT",
+      "version": 1,
+      "kind": "illustration",
+      "grades": ["MS"],
+      "altFr": "Un chat assis.",
+      "contentDetail": "One whole sitting cat, friendly, seen from the side or front. Also the intro picture of MS tri-3 (« le chat est un animal »), a round where no cat is on screen.",
+      "usedBy": ["MS:tri-1:item:chat", "MS:tri-2:item:chat", "MS:tri-3:intro_illustration"]
+    },
+    {
+      "mediaId": "MED2-PILOT-ART-BIRD",
+      "version": 1,
+      "kind": "illustration",
+      "grades": ["MS"],
+      "altFr": "Un petit oiseau.",
+      "contentDetail": "One small bird perched, whole body visible; not a hen.",
+      "usedBy": ["MS:tri-1:item:oiseau", "MS:tri-3:item:oiseau"]
+    },
+    {
+      "mediaId": "MED2-PILOT-ART-HEN",
+      "version": 1,
+      "kind": "illustration",
+      "grades": ["MS"],
+      "altFr": "Une poule.",
+      "contentDetail": "One whole living hen standing, clearly a farm hen, not food.",
+      "usedBy": ["MS:tri-2:item:poule", "MS:tri-3:item:poule"]
+    },
+    {
+      "mediaId": "MED2-PILOT-ART-TURTLE",
+      "version": 1,
+      "kind": "illustration",
+      "grades": ["MS"],
+      "altFr": "Une tortue.",
+      "contentDetail": "One whole turtle walking; the animal category marker, never an item to sort.",
+      "usedBy": ["MS:tri-1:group:animaux", "MS:tri-2:group:animaux", "MS:tri-3:group:animaux"]
+    },
+    {
+      "mediaId": "MED2-PILOT-ART-SHELL",
+      "version": 1,
+      "kind": "illustration",
+      "role": "style-master",
+      "grades": ["GS"],
+      "altFr": "Un coquillage.",
+      "contentDetail": "The single shell sprite: one simple, symmetric shell on a transparent or plain light square, centred, nothing else. Not used alone in a lesson. Every MED2-PILOT-ART-GROUP-Q-LAYOUT id is an alias of this exact file (same bytes, same digest); the player repeats it at the same size, colour and orientation to build every group, so the shell is identical across groups.",
+      "usedBy": []
+    },
+    {
+      "mediaId": "MED2-PILOT-ART-GROUP-2-SPREAD",
+      "version": 1,
+      "kind": "illustration",
+      "grades": ["GS"],
+      "altFr": "Un coquillage.",
+      "contentDetail": "Alias of MED2-PILOT-ART-SHELL: deliver the identical single-shell asset (same bytes, same digest), never a picture of a collection. The player renders this group from the lesson configuration (quantity 2, distribution spread) at the cells below. The alt text is the shell's own, the same for every group; the player's accessible description gives the count.",
+      "group": { "quantity": 2, "layout": "SPREAD", "shellStyle": "MED2-PILOT-ART-SHELL", "cells": [[6, 6], [34, 34]] },
+      "usedBy": ["GS:compare-2:group:groupe-1"]
+    },
+    {
+      "mediaId": "MED2-PILOT-ART-GROUP-3-SPREAD",
+      "version": 1,
+      "kind": "illustration",
+      "grades": ["GS"],
+      "altFr": "Un coquillage.",
+      "contentDetail": "Alias of MED2-PILOT-ART-SHELL: deliver the identical single-shell asset (same bytes, same digest), never a picture of a collection. The player renders this group from the lesson configuration (quantity 3, distribution spread) at the cells below. The alt text is the shell's own, the same for every group; the player's accessible description gives the count.",
+      "group": { "quantity": 3, "layout": "SPREAD", "shellStyle": "MED2-PILOT-ART-SHELL", "cells": [[6, 6], [27, 20], [6, 34]] },
+      "usedBy": ["GS:compare-1:group:groupe-1"]
+    },
+    {
+      "mediaId": "MED2-PILOT-ART-GROUP-4-SPREAD",
+      "version": 1,
+      "kind": "illustration",
+      "grades": ["GS"],
+      "altFr": "Un coquillage.",
+      "contentDetail": "Alias of MED2-PILOT-ART-SHELL: deliver the identical single-shell asset (same bytes, same digest), never a picture of a collection. The player renders this group from the lesson configuration (quantity 4, distribution spread) at the cells below. The alt text is the shell's own, the same for every group; the player's accessible description gives the count.",
+      "group": { "quantity": 4, "layout": "SPREAD", "shellStyle": "MED2-PILOT-ART-SHELL", "cells": [[6, 6], [34, 6], [13, 20], [34, 34]] },
+      "usedBy": ["GS:compare-3:group:groupe-1"]
+    },
+    {
+      "mediaId": "MED2-PILOT-ART-GROUP-5-COMPACT",
+      "version": 1,
+      "kind": "illustration",
+      "grades": ["GS"],
+      "altFr": "Un coquillage.",
+      "contentDetail": "Alias of MED2-PILOT-ART-SHELL: deliver the identical single-shell asset (same bytes, same digest), never a picture of a collection. The player renders this group from the lesson configuration (quantity 5, distribution compact) at the cells below. The alt text is the shell's own, the same for every group; the player's accessible description gives the count.",
+      "group": { "quantity": 5, "layout": "COMPACT", "shellStyle": "MED2-PILOT-ART-SHELL", "cells": [[16, 16], [24, 16], [12, 24], [20, 24], [28, 24]] },
+      "usedBy": ["GS:compare-2:group:groupe-2"]
+    },
+    {
+      "mediaId": "MED2-PILOT-ART-GROUP-6-COMPACT",
+      "version": 1,
+      "kind": "illustration",
+      "grades": ["GS"],
+      "altFr": "Un coquillage.",
+      "contentDetail": "Alias of MED2-PILOT-ART-SHELL: deliver the identical single-shell asset (same bytes, same digest), never a picture of a collection. The player renders this group from the lesson configuration (quantity 6, distribution compact) at the cells below. The alt text is the shell's own, the same for every group; the player's accessible description gives the count.",
+      "group": { "quantity": 6, "layout": "COMPACT", "shellStyle": "MED2-PILOT-ART-SHELL", "cells": [[16, 12], [24, 12], [12, 20], [20, 20], [28, 20], [20, 28]] },
+      "usedBy": ["GS:compare-1:group:groupe-2"]
+    },
+    {
+      "mediaId": "MED2-PILOT-ART-GROUP-6-SPREAD",
+      "version": 1,
+      "kind": "illustration",
+      "grades": ["GS"],
+      "altFr": "Un coquillage.",
+      "contentDetail": "Alias of MED2-PILOT-ART-SHELL: deliver the identical single-shell asset (same bytes, same digest), never a picture of a collection. The player renders this group from the lesson configuration (quantity 6, distribution spread) at the cells below. The alt text is the shell's own, the same for every group; the player's accessible description gives the count.",
+      "group": { "quantity": 6, "layout": "SPREAD", "shellStyle": "MED2-PILOT-ART-SHELL", "cells": [[6, 6], [20, 6], [27, 20], [6, 34], [20, 34], [34, 34]] },
+      "usedBy": ["GS:compare-3:group:groupe-2"]
+    },
+    {
+      "mediaId": "MED2-PILOT-ART-GROUP-8-COMPACT",
+      "version": 1,
+      "kind": "illustration",
+      "grades": ["GS"],
+      "altFr": "Un coquillage.",
+      "contentDetail": "Alias of MED2-PILOT-ART-SHELL: deliver the identical single-shell asset (same bytes, same digest), never a picture of a collection. The player renders this group from the lesson configuration (quantity 8, distribution compact) at the cells below. The alt text is the shell's own, the same for every group; the player's accessible description gives the count.",
+      "group": { "quantity": 8, "layout": "COMPACT", "shellStyle": "MED2-PILOT-ART-SHELL", "cells": [[12, 12], [20, 12], [28, 12], [16, 20], [24, 20], [12, 28], [20, 28], [28, 28]] },
+      "usedBy": ["GS:compare-3:group:groupe-3"]
+    },
+    {
+      "mediaId": "MED2-PILOT-ART-GROUP-8-SPREAD",
+      "version": 1,
+      "kind": "illustration",
+      "grades": ["GS"],
+      "altFr": "Un coquillage.",
+      "contentDetail": "Alias of MED2-PILOT-ART-SHELL: deliver the identical single-shell asset (same bytes, same digest), never a picture of a collection. The player renders this group from the lesson configuration (quantity 8, distribution spread) at the cells below. The alt text is the shell's own, the same for every group; the player's accessible description gives the count.",
+      "group": { "quantity": 8, "layout": "SPREAD", "shellStyle": "MED2-PILOT-ART-SHELL", "cells": [[6, 6], [20, 6], [34, 6], [13, 20], [27, 20], [6, 34], [20, 34], [34, 34]] },
+      "usedBy": ["GS:compare-2:group:groupe-3"]
+    },
+
+    { "mediaId": "MED2-PILOT-VOICE-PS-ECOUTE-POMME-INTRO", "version": 1, "kind": "audio", "grades": ["PS"], "usedBy": ["PS:ecoute-pomme:intro_audio"], "transcriptFr": "Bienvenue dans le jardin d’Oka ! Écoute le mot, puis touche l’image qui va avec. On essaie ensemble : écoute bien, la pomme. Cherche la pomme, ronde et rouge, puis touche-la." },
+    { "mediaId": "MED2-PILOT-VOICE-PS-ECOUTE-POMME-PROMPT", "version": 1, "kind": "audio", "grades": ["PS"], "usedBy": ["PS:ecoute-pomme:prompt_audio"], "transcriptFr": "Touche la pomme." },
+    { "mediaId": "MED2-PILOT-VOICE-PS-ECOUTE-POMME-HELP", "version": 1, "kind": "audio", "grades": ["PS"], "usedBy": ["PS:ecoute-pomme:help_audio"], "transcriptFr": "Écoute encore : la pomme. Regarde chaque image, une par une, puis touche la pomme." },
+    { "mediaId": "MED2-PILOT-VOICE-PS-ECOUTE-POMME-POS", "version": 1, "kind": "audio", "grades": ["PS"], "usedBy": ["PS:ecoute-pomme:positive_audio"], "transcriptFr": "Bravo, tu as trouvé la pomme ! C’est un fruit rond qui pousse sur un arbre." },
+    { "mediaId": "MED2-PILOT-VOICE-PS-ECOUTE-POMME-RETRY", "version": 1, "kind": "audio", "grades": ["PS"], "usedBy": ["PS:ecoute-pomme:retry_audio"], "transcriptFr": "Ce n’est pas la pomme. Écoute encore le mot et regarde bien toutes les images." },
+
+    { "mediaId": "MED2-PILOT-VOICE-PS-ECOUTE-FLEUR-INTRO", "version": 1, "kind": "audio", "grades": ["PS"], "usedBy": ["PS:ecoute-fleur:intro_audio"], "transcriptFr": "À toi maintenant ! Je te montre d’abord comment faire : si j’entends « la feuille », je regarde toutes les images et je cherche la feuille. Écoute bien le nouveau mot." },
+    { "mediaId": "MED2-PILOT-VOICE-PS-ECOUTE-FLEUR-PROMPT", "version": 1, "kind": "audio", "grades": ["PS"], "usedBy": ["PS:ecoute-fleur:prompt_audio"], "transcriptFr": "Touche la fleur." },
+    { "mediaId": "MED2-PILOT-VOICE-PS-ECOUTE-FLEUR-HELP", "version": 1, "kind": "audio", "grades": ["PS"], "usedBy": ["PS:ecoute-fleur:help_audio"], "transcriptFr": "Écoute encore : la fleur. Regarde chaque image, une par une, avant de toucher." },
+    { "mediaId": "MED2-PILOT-VOICE-PS-ECOUTE-FLEUR-POS", "version": 1, "kind": "audio", "grades": ["PS"], "usedBy": ["PS:ecoute-fleur:positive_audio"], "transcriptFr": "Oui, c’est la fleur ! Elle a de jolis pétales de couleur." },
+    { "mediaId": "MED2-PILOT-VOICE-PS-ECOUTE-FLEUR-RETRY", "version": 1, "kind": "audio", "grades": ["PS"], "usedBy": ["PS:ecoute-fleur:retry_audio"], "transcriptFr": "Ce n’est pas encore la fleur. Écoute le mot une autre fois et cherche bien." },
+
+    { "mediaId": "MED2-PILOT-VOICE-PS-ECOUTE-MANGUE-INTRO", "version": 1, "kind": "audio", "grades": ["PS"], "usedBy": ["PS:ecoute-mangue:intro_audio"], "transcriptFr": "Encore un mot du jardin. Rappelle-toi : si j’entends « le panier », je cherche le panier parmi les images. Écoute bien, regarde tout, puis touche." },
+    { "mediaId": "MED2-PILOT-VOICE-PS-ECOUTE-MANGUE-PROMPT", "version": 1, "kind": "audio", "grades": ["PS"], "usedBy": ["PS:ecoute-mangue:prompt_audio"], "transcriptFr": "Touche la mangue." },
+    { "mediaId": "MED2-PILOT-VOICE-PS-ECOUTE-MANGUE-HELP", "version": 1, "kind": "audio", "grades": ["PS"], "usedBy": ["PS:ecoute-mangue:help_audio"], "transcriptFr": "Écoute encore : la mangue. Regarde chaque image, une par une, avant de choisir." },
+    { "mediaId": "MED2-PILOT-VOICE-PS-ECOUTE-MANGUE-POS", "version": 1, "kind": "audio", "grades": ["PS"], "usedBy": ["PS:ecoute-mangue:positive_audio"], "transcriptFr": "Bravo, c’est la mangue ! C’est un fruit sucré, jaune et orange." },
+    { "mediaId": "MED2-PILOT-VOICE-PS-ECOUTE-MANGUE-RETRY", "version": 1, "kind": "audio", "grades": ["PS"], "usedBy": ["PS:ecoute-mangue:retry_audio"], "transcriptFr": "Ce n’est pas la mangue. Écoute encore le mot, puis regarde chaque image." },
+
+    { "mediaId": "MED2-PILOT-VOICE-MS-TRI-1-INTRO", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:tri-1:intro_audio"], "transcriptFr": "Oka range ses images. Les fruits vont dans le panier. Les animaux vont avec la tortue. Regarde : la pomme est un fruit, je la mets dans le panier. Le chat est un animal, je le mets avec la tortue. À toi de ranger !" },
+    { "mediaId": "MED2-PILOT-VOICE-MS-TRI-1-PROMPT", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:tri-1:prompt_audio"], "transcriptFr": "Touche une image, puis touche le panier si c’est un fruit, ou la tortue si c’est un animal." },
+    { "mediaId": "MED2-PILOT-VOICE-MS-TRI-1-HELP", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:tri-1:help_audio"], "transcriptFr": "Regarde l’image : est-ce un fruit ou un animal ? Un fruit va dans le panier. Un animal, qui bouge tout seul, va avec la tortue." },
+    { "mediaId": "MED2-PILOT-VOICE-MS-TRI-1-POS", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:tri-1:positive_audio"], "transcriptFr": "Bravo, tout est bien rangé ! La pomme et la banane sont des fruits ; le chat et l’oiseau sont des animaux." },
+    { "mediaId": "MED2-PILOT-VOICE-MS-TRI-1-RETRY", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:tri-1:retry_audio"], "transcriptFr": "Une image n’est pas encore à sa place. Le fruit va dans le panier, l’animal va avec la tortue." },
+
+    { "mediaId": "MED2-PILOT-VOICE-MS-TRI-2-INTRO", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:tri-2:intro_audio"], "transcriptFr": "Nouveau tour ! Rappelle-toi : un fruit va dans le panier, un animal va avec la tortue. Par exemple, la banane est un fruit : elle irait dans le panier. Range maintenant les nouvelles images." },
+    { "mediaId": "MED2-PILOT-VOICE-MS-TRI-2-PROMPT", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:tri-2:prompt_audio"], "transcriptFr": "Range chaque image : touche-la, puis touche le panier pour un fruit, ou la tortue pour un animal." },
+    { "mediaId": "MED2-PILOT-VOICE-MS-TRI-2-HELP", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:tri-2:help_audio"], "transcriptFr": "Prends une image à la fois. Demande-toi : fruit ou animal ? Puis touche le panier ou la tortue." },
+    { "mediaId": "MED2-PILOT-VOICE-MS-TRI-2-POS", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:tri-2:positive_audio"], "transcriptFr": "Bravo ! La mangue est un fruit ; la poule et le chat sont des animaux." },
+    { "mediaId": "MED2-PILOT-VOICE-MS-TRI-2-RETRY", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:tri-2:retry_audio"], "transcriptFr": "Presque ! Une image s’est trompée de place. Regarde-les encore : fruit dans le panier, animal avec la tortue." },
+
+    { "mediaId": "MED2-PILOT-VOICE-MS-TRI-3-INTRO", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:tri-3:intro_audio"], "transcriptFr": "Dernier tour ! Un exemple : le chat est un animal, il irait avec la tortue. À toi de ranger les fruits et les animaux de ce tour." },
+    { "mediaId": "MED2-PILOT-VOICE-MS-TRI-3-PROMPT", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:tri-3:prompt_audio"], "transcriptFr": "Range toutes les images : le panier pour les fruits, la tortue pour les animaux." },
+    { "mediaId": "MED2-PILOT-VOICE-MS-TRI-3-HELP", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:tri-3:help_audio"], "transcriptFr": "Regarde bien une image, puis demande-toi : fruit ou animal ? Le panier garde les fruits, la tortue garde les animaux." },
+    { "mediaId": "MED2-PILOT-VOICE-MS-TRI-3-POS", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:tri-3:positive_audio"], "transcriptFr": "Super, tu as tout rangé ! La banane et la mangue sont des fruits ; l’oiseau et la poule sont des animaux." },
+    { "mediaId": "MED2-PILOT-VOICE-MS-TRI-3-RETRY", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:tri-3:retry_audio"], "transcriptFr": "Pas encore. Regarde chaque image et demande-toi : fruit ou animal ? Puis range-la au bon endroit." },
+
+    { "mediaId": "MED2-PILOT-VOICE-GS-COMPARE-1-INTRO", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:compare-1:intro_audio"], "transcriptFr": "Oka ramasse des coquillages. Écoute comment je compare. Regarde deux coquillages bien écartés et quatre coquillages tout serrés. Les écartés prennent plus de place, mais je compte : un, deux. Puis un, deux, trois, quatre. Quatre, c’est plus que deux." },
+    { "mediaId": "MED2-PILOT-VOICE-GS-COMPARE-1-PROMPT", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:compare-1:prompt_audio"], "transcriptFr": "Touche le groupe qui a le plus de coquillages." },
+    { "mediaId": "MED2-PILOT-VOICE-GS-COMPARE-1-HELP", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:compare-1:help_audio"], "transcriptFr": "Compte les coquillages du premier groupe, un par un, puis ceux du deuxième groupe. Attention : la place qu’ils prennent ne compte pas." },
+    { "mediaId": "MED2-PILOT-VOICE-GS-COMPARE-1-POS", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:compare-1:positive_audio"], "transcriptFr": "Oui ! Ce groupe a six coquillages, et l’autre en a trois. Même serrés, six, c’est plus que trois." },
+    { "mediaId": "MED2-PILOT-VOICE-GS-COMPARE-1-RETRY", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:compare-1:retry_audio"], "transcriptFr": "Pas encore. Des coquillages écartés prennent plus de place, mais ils ne sont pas forcément plus nombreux. Compte chaque groupe." },
+
+    { "mediaId": "MED2-PILOT-VOICE-GS-COMPARE-2-INTRO", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:compare-2:intro_audio"], "transcriptFr": "Maintenant, on cherche le groupe qui a le moins de coquillages. Un exemple : trois coquillages écartés et sept coquillages serrés. Je compte : trois, c’est moins que sept. Le moins, c’est le plus petit nombre." },
+    { "mediaId": "MED2-PILOT-VOICE-GS-COMPARE-2-PROMPT", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:compare-2:prompt_audio"], "transcriptFr": "Touche le groupe qui a le moins de coquillages." },
+    { "mediaId": "MED2-PILOT-VOICE-GS-COMPARE-2-HELP", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:compare-2:help_audio"], "transcriptFr": "Compte chaque groupe, un coquillage à la fois. Le groupe qui a le moins, c’est celui où tu t’arrêtes le plus vite." },
+    { "mediaId": "MED2-PILOT-VOICE-GS-COMPARE-2-POS", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:compare-2:positive_audio"], "transcriptFr": "Bravo ! Ce groupe n’a que deux coquillages : c’est moins que cinq et moins que huit." },
+    { "mediaId": "MED2-PILOT-VOICE-GS-COMPARE-2-RETRY", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:compare-2:retry_audio"], "transcriptFr": "Pas encore. On cherche le moins de coquillages, pas le groupe qui paraît le plus petit. Compte chaque groupe." },
+
+    { "mediaId": "MED2-PILOT-VOICE-GS-COMPARE-3-INTRO", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:compare-3:intro_audio"], "transcriptFr": "Dernier tour : on cherche le plus de coquillages. Rappelle-toi un exemple : cinq coquillages serrés, c’est plus que trois coquillages écartés. Compte toujours, même quand les coquillages sont serrés." },
+    { "mediaId": "MED2-PILOT-VOICE-GS-COMPARE-3-PROMPT", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:compare-3:prompt_audio"], "transcriptFr": "Touche le groupe qui a le plus de coquillages." },
+    { "mediaId": "MED2-PILOT-VOICE-GS-COMPARE-3-HELP", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:compare-3:help_audio"], "transcriptFr": "Compte les coquillages de chaque groupe, un par un. Le plus grand nombre gagne, même si les coquillages sont tout serrés." },
+    { "mediaId": "MED2-PILOT-VOICE-GS-COMPARE-3-POS", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:compare-3:positive_audio"], "transcriptFr": "Oui ! Ce groupe a huit coquillages tout serrés : huit, c’est plus que six et plus que quatre." },
+    { "mediaId": "MED2-PILOT-VOICE-GS-COMPARE-3-RETRY", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:compare-3:retry_audio"], "transcriptFr": "Pas encore. Le groupe qui prend le plus de place n’a pas forcément le plus de coquillages. Compte chaque groupe." }
+  ]
+}
