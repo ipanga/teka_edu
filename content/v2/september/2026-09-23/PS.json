@@ -1,0 +1,124 @@
+{
+  "schema": "teka-v2-september-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-9023",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2026-09-23",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "La ronde des mots de couleur",
+      "parentSummaryFr": "Votre enfant reconnaît le bleu, le rouge et le jaune sur des objets de même forme ou de formes différentes. Après la leçon, nommez ensemble les couleurs d’objets sans danger autour de vous.",
+      "objectiveIds": ["LAN.VOC.PS.02"],
+      "activities": [
+        {
+          "key": "d0923-bleu",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.PS.02",
+          "introFr": "Regarde comment je fais. J’entends « vert ». Je cherche la couleur verte, puis je montre la feuille. Elle est verte.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-PS-0923-A1-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-PILOT-ART-LEAF", "version": 1 },
+          "promptFr": "Touche la balle bleue.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-PS-0923-A1-PROMPT", "version": 1 },
+          "helpFr": "Ce sont trois balles. Écoute la couleur : bleu.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-PS-0923-A1-HELP", "version": 1 },
+          "positiveFr": "Oui, c’est la balle bleue.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-PS-0923-A1-POS", "version": 1 },
+          "retryFr": "Regarde la couleur de chaque balle. Cherche la bleue.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-PS-0923-A1-RETRY", "version": 1 },
+          "params": {
+            "choices": [
+              { "key": "balle-rouge", "labelFr": "la balle rouge", "illustration": { "mediaId": "MED2-P04-ART-B4-PS-BALL-RED", "version": 1 } },
+              { "key": "balle-jaune", "labelFr": "la balle jaune", "illustration": { "mediaId": "MED2-P04-ART-B4-PS-BALL-YELLOW", "version": 1 } },
+              { "key": "balle-bleue", "labelFr": "la balle bleue", "illustration": { "mediaId": "MED2-P04-ART-B4-PS-BALL-BLUE", "version": 1 } }
+            ],
+            "correctKey": "balle-bleue"
+          }
+        },
+        {
+          "key": "d0923-rouge",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.PS.02",
+          "introFr": "Maintenant, les formes changent. La forme n’est pas la même, mais on peut chercher une couleur.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-PS-0923-A2-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-PILOT-ART-LEAF", "version": 1 },
+          "promptFr": "Montre ce qui est rouge.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-PS-0923-A2-PROMPT", "version": 1 },
+          "helpFr": "Regarde la couleur, pas la forme. Écoute : rouge.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-PS-0923-A2-HELP", "version": 1 },
+          "positiveFr": "Oui, ce panier est rouge.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-PS-0923-A2-POS", "version": 1 },
+          "retryFr": "Regarde encore les trois couleurs. Cherche le rouge.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-PS-0923-A2-RETRY", "version": 1 },
+          "params": {
+            "choices": [
+              { "key": "panier-rouge", "labelFr": "le panier", "illustration": { "mediaId": "MED2-P04-ART-B2-PS-BASKET-RED", "version": 1 } },
+              { "key": "citron", "labelFr": "le citron", "illustration": { "mediaId": "MED2-P04-ART-B2-PS-LEMON", "version": 1 } },
+              { "key": "balle-bleue", "labelFr": "la balle", "illustration": { "mediaId": "MED2-P04-ART-B4-PS-BALL-BLUE", "version": 1 } }
+            ],
+            "correctKey": "panier-rouge"
+          }
+        },
+        {
+          "key": "d0923-jaune",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.PS.02",
+          "introFr": "Encore des formes différentes. Écoute bien le nom de la couleur.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-PS-0923-A3-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-PILOT-ART-LEAF", "version": 1 },
+          "promptFr": "Touche ce qui est jaune.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-PS-0923-A3-PROMPT", "version": 1 },
+          "helpFr": "Écoute : jaune. Regarde la couleur de chaque objet.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-PS-0923-A3-HELP", "version": 1 },
+          "positiveFr": "Oui, c’est jaune. Avec un grand, nomme les couleurs autour de toi.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-PS-0923-A3-POS", "version": 1 },
+          "retryFr": "Regarde encore. Cherche la couleur jaune.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-PS-0923-A3-RETRY", "version": 1 },
+          "params": {
+            "choices": [
+              { "key": "tomate", "labelFr": "la tomate", "illustration": { "mediaId": "MED2-P04-ART-B2-PS-TOMATO", "version": 1 } },
+              { "key": "panier-jaune", "labelFr": "le panier", "illustration": { "mediaId": "MED2-P04-ART-B2-PS-BASKET-YELLOW", "version": 1 } },
+              { "key": "balle-bleue", "labelFr": "la balle", "illustration": { "mediaId": "MED2-P04-ART-B4-PS-BALL-BLUE", "version": 1 } }
+            ],
+            "correctKey": "panier-jaune"
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Authoring requests only: no bytes, digests, rights or review.",
+    "illustrationStyle": "Flat, warm, child-friendly, plain light background. No text, numerals, arrows or answer marks.",
+    "requests": [
+      { "mediaId": "MED2-PILOT-ART-LEAF", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Une feuille verte.", "contentDetail": "One single green leaf, not attached to a fruit, a flower or a branch. Also the intro picture of PS ecoute-fleur (worked example « la feuille »), a round where the leaf is not a choice.", "usedBy": ["PS:d0923-bleu:intro_illustration", "PS:d0923-rouge:intro_illustration", "PS:d0923-jaune:intro_illustration"] },
+      { "mediaId": "MED2-P04-ART-B4-PS-BALL-RED", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Une balle rouge.", "contentDetail": "NEW. Exactly one plain ball, entirely bright red with no pattern, alone. Identical shape, size, shading and framing as BALL-YELLOW and BALL-BLUE; only the colour differs.", "usedBy": ["PS:d0923-bleu:choice:balle-rouge"] },
+      { "mediaId": "MED2-P04-ART-B4-PS-BALL-YELLOW", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Une balle jaune.", "contentDetail": "NEW. Exactly one plain ball, entirely bright yellow with no pattern, alone. Identical shape, size, shading and framing as BALL-RED and BALL-BLUE; only the colour differs.", "usedBy": ["PS:d0923-bleu:choice:balle-jaune"] },
+      { "mediaId": "MED2-P04-ART-B4-PS-BALL-BLUE", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Une balle bleue.", "contentDetail": "NEW. Exactly one plain ball, entirely bright blue with no pattern, alone. Identical shape, size, shading and framing as BALL-RED and BALL-YELLOW; only the colour differs.", "usedBy": ["PS:d0923-bleu:choice:balle-bleue", "PS:d0923-rouge:choice:balle-bleue", "PS:d0923-jaune:choice:balle-bleue"] },
+      { "mediaId": "MED2-P04-ART-B2-PS-BASKET-RED", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Un panier rouge.", "contentDetail": "One empty woven basket with a handle, clearly and entirely red. Same shape and framing as BASKET-YELLOW; only the colour differs.", "usedBy": ["PS:d0923-rouge:choice:panier-rouge"] },
+      { "mediaId": "MED2-P04-ART-B2-PS-BASKET-YELLOW", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Un panier jaune.", "contentDetail": "One empty woven basket with a handle, clearly and entirely yellow. Same shape and framing as BASKET-RED; only the colour differs.", "usedBy": ["PS:d0923-jaune:choice:panier-jaune"] },
+      { "mediaId": "MED2-P04-ART-B2-PS-LEMON", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Un citron.", "contentDetail": "One whole ripe lemon, plain bright yellow (no green patches), alone.", "usedBy": ["PS:d0923-rouge:choice:citron"] },
+      { "mediaId": "MED2-P04-ART-B2-PS-TOMATO", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Une tomate.", "contentDetail": "One whole ripe tomato, plain bright red, small green stalk, alone.", "usedBy": ["PS:d0923-jaune:choice:tomate"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0923-A1-INTRO", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Regarde comment je fais. J’entends « vert ». Je cherche la couleur verte, puis je montre la feuille. Elle est verte.", "usedBy": ["PS:d0923-bleu:intro_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0923-A1-PROMPT", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Touche la balle bleue.", "usedBy": ["PS:d0923-bleu:prompt_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0923-A1-HELP", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Ce sont trois balles. Écoute la couleur : bleu.", "usedBy": ["PS:d0923-bleu:help_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0923-A1-POS", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Oui, c’est la balle bleue.", "usedBy": ["PS:d0923-bleu:positive_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0923-A1-RETRY", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Regarde la couleur de chaque balle. Cherche la bleue.", "usedBy": ["PS:d0923-bleu:retry_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0923-A2-INTRO", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Maintenant, les formes changent. La forme n’est pas la même, mais on peut chercher une couleur.", "usedBy": ["PS:d0923-rouge:intro_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0923-A2-PROMPT", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Montre ce qui est rouge.", "usedBy": ["PS:d0923-rouge:prompt_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0923-A2-HELP", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Regarde la couleur, pas la forme. Écoute : rouge.", "usedBy": ["PS:d0923-rouge:help_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0923-A2-POS", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Oui, ce panier est rouge.", "usedBy": ["PS:d0923-rouge:positive_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0923-A2-RETRY", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Regarde encore les trois couleurs. Cherche le rouge.", "usedBy": ["PS:d0923-rouge:retry_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0923-A3-INTRO", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Encore des formes différentes. Écoute bien le nom de la couleur.", "usedBy": ["PS:d0923-jaune:intro_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0923-A3-PROMPT", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Touche ce qui est jaune.", "usedBy": ["PS:d0923-jaune:prompt_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0923-A3-HELP", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Écoute : jaune. Regarde la couleur de chaque objet.", "usedBy": ["PS:d0923-jaune:help_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0923-A3-POS", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Oui, c’est jaune. Avec un grand, nomme les couleurs autour de toi.", "usedBy": ["PS:d0923-jaune:positive_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0923-A3-RETRY", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Regarde encore. Cherche la couleur jaune.", "usedBy": ["PS:d0923-jaune:retry_audio"] }
+    ]
+  }
+}

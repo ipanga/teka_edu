@@ -1,0 +1,116 @@
+{
+  "schema": "teka-v2-september-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-9025",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-09-25",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Choisir ensemble",
+      "parentSummaryFr": "Moment avec un adulte : parler d’un choix juste entre deux jeux et expliquer une règle. L’écran ne juge pas et ne mesure rien. Quand deux envies sont différentes, vous pouvez demander : « Comment faire pour que ce soit juste pour tous ? »",
+      "objectiveIds": ["C1.VIVRE.GS.01"],
+      "activities": [
+        {
+          "key": "gs-b4-0925-1",
+          "kind": "guided_practice",
+          "objectiveId": "C1.VIVRE.GS.01",
+          "introFr": "Un exemple : Oka a un crayon. Il le donne à son ami et dit : « À toi, puis ce sera à moi. »",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-GS-0925-A1-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-SHARE-PENCIL", "version": 1 },
+          "promptFr": "Avec un adulte, regarde les enfants. Quel jeu choisirais-tu, et pourquoi ?",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-GS-0925-A1-PROMPT", "version": 1 },
+          "helpFr": "Tu peux dire : « Je voudrais la balle » ou « Je voudrais le livre, parce que… »",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-GS-0925-A1-HELP", "version": 1 },
+          "positiveFr": "Merci d’avoir partagé ton envie.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-GS-0925-A1-POS", "version": 1 },
+          "retryFr": "Vous pouvez en reparler si vous en avez envie.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-GS-0925-A1-RETRY", "version": 1 },
+          "params": {
+            "steps": [{ "key": "envies", "labelFr": "deux jeux, des envies", "illustration": { "mediaId": "MED2-P04-ART-B4-GS-CHOOSE-GAMES", "version": 1 } }],
+            "adultPromptFr": "Montrez la balle et le livre. Dites que chacun peut avoir une envie différente. Écoutez l’enfant sans juger son choix : les deux jeux sont de bons jeux."
+          }
+        },
+        {
+          "key": "gs-b4-0925-2",
+          "kind": "guided_practice",
+          "objectiveId": "C1.VIVRE.GS.01",
+          "introFr": "Rappelle-toi Oka et son crayon : chacun a son tour. Pour deux jeux, on peut aussi faire chacun son tour.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-GS-0925-A2-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-SHARE-PENCIL", "version": 1 },
+          "promptFr": "Parlez ensemble : comment choisir pour que ce soit juste ?",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-GS-0925-A2-PROMPT", "version": 1 },
+          "helpFr": "Idée : d’abord la balle, après le livre. La prochaine fois, on change l’ordre.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-GS-0925-A2-HELP", "version": 1 },
+          "positiveFr": "Merci d’avoir cherché une idée pour tous.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-GS-0925-A2-POS", "version": 1 },
+          "retryFr": "Vous pouvez chercher une autre idée ensemble.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-GS-0925-A2-RETRY", "version": 1 },
+          "params": {
+            "steps": [
+              { "key": "ballon", "labelFr": "le jeu de balle", "illustration": { "mediaId": "MED2-P04-ART-BALL", "version": 1 } },
+              { "key": "livre", "labelFr": "le livre", "illustration": { "mediaId": "MED2-P04-ART-BOOK", "version": 1 } }
+            ],
+            "adultPromptFr": "Proposez le cas : un enfant veut la balle, un autre le livre. Demandez une façon juste de choisir. Accueillez plusieurs idées : tour à tour, tirer au sort, jouer à l’un puis à l’autre."
+          }
+        },
+        {
+          "key": "gs-b4-0925-3",
+          "kind": "guided_practice",
+          "objectiveId": "C1.VIVRE.GS.01",
+          "introFr": "Comme Oka qui dit « à toi, puis à moi », on peut expliquer la règle avec des mots.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-GS-0925-A3-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-SHARE-PENCIL", "version": 1 },
+          "promptFr": "Explique à l’adulte une règle : « Chacun son tour, parce que… »",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-GS-0925-A3-PROMPT", "version": 1 },
+          "helpFr": "Regarde : un enfant attend, puis le ballon passe à l’autre. Pourquoi est-ce utile ?",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-GS-0925-A3-HELP", "version": 1 },
+          "positiveFr": "Merci d’avoir expliqué la règle avec tes mots.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-GS-0925-A3-POS", "version": 1 },
+          "retryFr": "Vous pouvez redire la règle quand vous voulez.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-GS-0925-A3-RETRY", "version": 1 },
+          "params": {
+            "steps": [
+              { "key": "attendre", "labelFr": "attendre son tour", "illustration": { "mediaId": "MED2-P04-ART-WAIT-FOR-BALL", "version": 1 } },
+              { "key": "passer", "labelFr": "passer le ballon", "illustration": { "mediaId": "MED2-P04-ART-PASS-BALL", "version": 1 } }
+            ],
+            "adultPromptFr": "Montrez l’attente, puis le ballon qui passe. Aidez l’enfant à finir « Chacun son tour, parce que… » avec ses mots, par exemple « pour que tout le monde joue ». Rien n’est noté."
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Demandes seulement : aucun fichier, aucune empreinte, aucune approbation.",
+    "illustrationStyle": "Style plat, chaleureux, pour jeunes enfants, fond clair et simple. Aucun texte, chiffre, flèche, coche ni mise en valeur qui désigne une réponse.",
+    "requests": [
+      { "mediaId": "MED2-P04-ART-SHARE-PENCIL", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Oka donne un crayon à son ami.", "contentDetail": "Oka gives a pencil to a friend.", "usedBy": ["GS:gs-b4-0925-1:intro_illustration", "GS:gs-b4-0925-2:intro_illustration", "GS:gs-b4-0925-3:intro_illustration"] },
+      { "mediaId": "MED2-P04-ART-B4-GS-CHOOSE-GAMES", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Un groupe d’enfants choisit entre une balle et un livre.", "contentDetail": "NEW. Three fictional children sitting calmly around one ball and one closed book without lettering, talking and looking at both. Both objects equal in size; nobody grabs, no child favoured.", "usedBy": ["GS:gs-b4-0925-1:item:envies"] },
+      { "mediaId": "MED2-P04-ART-BALL", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Une balle.", "contentDetail": "One ball, alone.", "usedBy": ["GS:gs-b4-0925-2:item:ballon"] },
+      { "mediaId": "MED2-P04-ART-BOOK", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Un livre.", "contentDetail": "One closed book, alone, no lettering.", "usedBy": ["GS:gs-b4-0925-2:item:livre"] },
+      { "mediaId": "MED2-P04-ART-WAIT-FOR-BALL", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Un enfant attend pendant qu’un autre joue avec le ballon.", "contentDetail": "Two children: one plays with one ball, the other waits calmly with hands by their sides.", "usedBy": ["GS:gs-b4-0925-3:item:attendre"] },
+      { "mediaId": "MED2-P04-ART-PASS-BALL", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Un enfant donne le ballon à l’autre.", "contentDetail": "NEW. Same two children as WAIT-TURN: the ball passes from one to the other.", "usedBy": ["GS:gs-b4-0925-3:item:passer"] },
+      { "mediaId": "MED2-P04-VOICE-GS-0925-A1-INTRO", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0925-1:intro_audio"], "transcriptFr": "Un exemple : Oka a un crayon. Il le donne à son ami et dit : « À toi, puis ce sera à moi. »" },
+      { "mediaId": "MED2-P04-VOICE-GS-0925-A1-PROMPT", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0925-1:prompt_audio"], "transcriptFr": "Avec un adulte, regarde les enfants. Quel jeu choisirais-tu, et pourquoi ?" },
+      { "mediaId": "MED2-P04-VOICE-GS-0925-A1-HELP", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0925-1:help_audio"], "transcriptFr": "Tu peux dire : « Je voudrais la balle » ou « Je voudrais le livre, parce que… »" },
+      { "mediaId": "MED2-P04-VOICE-GS-0925-A1-POS", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0925-1:positive_audio"], "transcriptFr": "Merci d’avoir partagé ton envie." },
+      { "mediaId": "MED2-P04-VOICE-GS-0925-A1-RETRY", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0925-1:retry_audio"], "transcriptFr": "Vous pouvez en reparler si vous en avez envie." },
+      { "mediaId": "MED2-P04-VOICE-GS-0925-A2-INTRO", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0925-2:intro_audio"], "transcriptFr": "Rappelle-toi Oka et son crayon : chacun a son tour. Pour deux jeux, on peut aussi faire chacun son tour." },
+      { "mediaId": "MED2-P04-VOICE-GS-0925-A2-PROMPT", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0925-2:prompt_audio"], "transcriptFr": "Parlez ensemble : comment choisir pour que ce soit juste ?" },
+      { "mediaId": "MED2-P04-VOICE-GS-0925-A2-HELP", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0925-2:help_audio"], "transcriptFr": "Idée : d’abord la balle, après le livre. La prochaine fois, on change l’ordre." },
+      { "mediaId": "MED2-P04-VOICE-GS-0925-A2-POS", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0925-2:positive_audio"], "transcriptFr": "Merci d’avoir cherché une idée pour tous." },
+      { "mediaId": "MED2-P04-VOICE-GS-0925-A2-RETRY", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0925-2:retry_audio"], "transcriptFr": "Vous pouvez chercher une autre idée ensemble." },
+      { "mediaId": "MED2-P04-VOICE-GS-0925-A3-INTRO", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0925-3:intro_audio"], "transcriptFr": "Comme Oka qui dit « à toi, puis à moi », on peut expliquer la règle avec des mots." },
+      { "mediaId": "MED2-P04-VOICE-GS-0925-A3-PROMPT", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0925-3:prompt_audio"], "transcriptFr": "Explique à l’adulte une règle : « Chacun son tour, parce que… »" },
+      { "mediaId": "MED2-P04-VOICE-GS-0925-A3-HELP", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0925-3:help_audio"], "transcriptFr": "Regarde : un enfant attend, puis le ballon passe à l’autre. Pourquoi est-ce utile ?" },
+      { "mediaId": "MED2-P04-VOICE-GS-0925-A3-POS", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0925-3:positive_audio"], "transcriptFr": "Merci d’avoir expliqué la règle avec tes mots." },
+      { "mediaId": "MED2-P04-VOICE-GS-0925-A3-RETRY", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0925-3:retry_audio"], "transcriptFr": "Vous pouvez redire la règle quand vous voulez." }
+    ]
+  }
+}

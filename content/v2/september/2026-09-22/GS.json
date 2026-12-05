@@ -1,0 +1,112 @@
+{
+  "schema": "teka-v2-september-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-9022",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-09-22",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Celui qui porte le panier",
+      "parentSummaryFr": "Moment avec un adulte : écouter et répéter une phrase avec « qui ». L’écran ne juge pas. Pour prolonger, racontez sans poser de question : « L’ami qui porte le panier rentre à la maison et partage ses fruits. » C’est facultatif.",
+      "objectiveIds": ["LAN.SYN.GS.02"],
+      "activities": [
+        {
+          "key": "gs-b4-0922-1",
+          "kind": "guided_practice",
+          "objectiveId": "LAN.SYN.GS.02",
+          "introFr": "Écoute Oka : « L’enfant qui court va très vite. » Le mot « qui » nous dit de quel enfant on parle.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-GS-0922-A1-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-RUN", "version": 1 },
+          "promptFr": "Avec un adulte, répète : « Le garçon qui porte le panier sourit. »",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-GS-0922-A1-PROMPT", "version": 1 },
+          "helpFr": "Montrez le garçon avec le panier. Dites « Le garçon qui porte le panier », puis ajoutez « sourit ».",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-GS-0922-A1-HELP", "version": 1 },
+          "positiveFr": "Merci d’avoir dit cette phrase ensemble.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-GS-0922-A1-POS", "version": 1 },
+          "retryFr": "Vous pouvez redire la phrase si vous en avez envie.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-GS-0922-A1-RETRY", "version": 1 },
+          "params": {
+            "steps": [{ "key": "panier", "labelFr": "le garçon qui porte le panier", "illustration": { "mediaId": "MED2-P04-ART-B4-GS-TWO-BOYS-BASKET", "version": 1 } }],
+            "adultPromptFr": "Les deux garçons se ressemblent. Demandez à l’enfant de montrer celui qui porte le panier, puis dites la phrase en entier. Il peut la répéter en deux fois. Accueillez ses mots sans noter."
+          }
+        },
+        {
+          "key": "gs-b4-0922-2",
+          "kind": "guided_practice",
+          "objectiveId": "LAN.SYN.GS.02",
+          "introFr": "Un autre exemple : « L’enfant qui porte un carton marche doucement. »",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-GS-0922-A2-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-CARRY", "version": 1 },
+          "promptFr": "Répétez ensemble : « L’enfant qui attend regarde le ballon. »",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-GS-0922-A2-PROMPT", "version": 1 },
+          "helpFr": "Qui regarde le ballon ? L’enfant qui attend. Redites la phrase lentement.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-GS-0922-A2-HELP", "version": 1 },
+          "positiveFr": "Merci. Vous avez parlé de l’enfant qui attend.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-GS-0922-A2-POS", "version": 1 },
+          "retryFr": "Vous pouvez reprendre la phrase si vous en avez envie.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-GS-0922-A2-RETRY", "version": 1 },
+          "params": {
+            "steps": [{ "key": "attend", "labelFr": "l’enfant qui attend", "illustration": { "mediaId": "MED2-P04-ART-WAIT-FOR-BALL", "version": 1 } }],
+            "adultPromptFr": "Faites montrer l’enfant qui attend. Modelez la phrase avec « qui », puis laissez l’enfant la répéter s’il le souhaite. Aucune réponse n’est notée."
+          }
+        },
+        {
+          "key": "gs-b4-0922-3",
+          "kind": "guided_practice",
+          "objectiveId": "LAN.SYN.GS.02",
+          "introFr": "Écoute encore : « L’enfant qui porte un carton est debout. » Maintenant, il y a deux phrases à dire à deux.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-GS-0922-A3-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-CARRY", "version": 1 },
+          "promptFr": "Répétez : « L’enfant qui court va vite. L’enfant qui est assis se repose. »",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-GS-0922-A3-PROMPT", "version": 1 },
+          "helpFr": "Une image à la fois. Montrez l’enfant, puis commencez par « L’enfant qui… ».",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-GS-0922-A3-HELP", "version": 1 },
+          "positiveFr": "Merci. Petite histoire : l’ami qui porte le panier rentre à la maison et partage ses fruits.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-GS-0922-A3-POS", "version": 1 },
+          "retryFr": "Vous pouvez redire les phrases quand vous voulez.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-GS-0922-A3-RETRY", "version": 1 },
+          "params": {
+            "steps": [
+              { "key": "court", "labelFr": "l’enfant qui court", "illustration": { "mediaId": "MED2-P04-ART-RUN", "version": 1 } },
+              { "key": "assis", "labelFr": "l’enfant qui est assis", "illustration": { "mediaId": "MED2-P04-ART-SIT", "version": 1 } }
+            ],
+            "adultPromptFr": "Pour chaque image, dites la phrase en entier. L’enfant peut la répéter ou en inventer une avec « qui ». Accueillez ses mots, sans noter ni corriger."
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Demandes seulement : aucun fichier, aucune empreinte, aucune approbation.",
+    "illustrationStyle": "Style plat, chaleureux, pour jeunes enfants, fond clair et simple. Aucun texte, chiffre, flèche, coche ni mise en valeur qui désigne une réponse.",
+    "requests": [
+      { "mediaId": "MED2-P04-ART-B4-GS-TWO-BOYS-BASKET", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Deux garçons qui se ressemblent ; l’un d’eux porte un panier de fruits.", "contentDetail": "NEW. Two boys of the same age, same face shape and same clothes, standing side by side. Only one holds a woven basket with a few fruits; the other has empty hands. Both smile, equal size, no highlight.", "usedBy": ["GS:gs-b4-0922-1:item:panier"] },
+      { "mediaId": "MED2-P04-ART-RUN", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Un enfant court.", "contentDetail": "One child running.", "usedBy": ["GS:gs-b4-0922-1:intro_illustration", "GS:gs-b4-0922-3:item:court"] },
+      { "mediaId": "MED2-P04-ART-CARRY", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Un enfant porte un carton.", "contentDetail": "The same child as in RUN, carrying a cardboard box.", "usedBy": ["GS:gs-b4-0922-2:intro_illustration", "GS:gs-b4-0922-3:intro_illustration"] },
+      { "mediaId": "MED2-P04-ART-WAIT-FOR-BALL", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Un enfant attend pendant qu’un autre joue avec le ballon.", "contentDetail": "Two children: one plays with one ball, the other waits calmly with hands by their sides.", "usedBy": ["GS:gs-b4-0922-2:item:attend"] },
+      { "mediaId": "MED2-P04-ART-SIT", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Un enfant est assis sur un tabouret.", "contentDetail": "The same child as in RUN, sitting on a stool.", "usedBy": ["GS:gs-b4-0922-3:item:assis"] },
+      { "mediaId": "MED2-P04-VOICE-GS-0922-A1-INTRO", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0922-1:intro_audio"], "transcriptFr": "Écoute Oka : « L’enfant qui court va très vite. » Le mot « qui » nous dit de quel enfant on parle." },
+      { "mediaId": "MED2-P04-VOICE-GS-0922-A1-PROMPT", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0922-1:prompt_audio"], "transcriptFr": "Avec un adulte, répète : « Le garçon qui porte le panier sourit. »" },
+      { "mediaId": "MED2-P04-VOICE-GS-0922-A1-HELP", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0922-1:help_audio"], "transcriptFr": "Montrez le garçon avec le panier. Dites « Le garçon qui porte le panier », puis ajoutez « sourit »." },
+      { "mediaId": "MED2-P04-VOICE-GS-0922-A1-POS", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0922-1:positive_audio"], "transcriptFr": "Merci d’avoir dit cette phrase ensemble." },
+      { "mediaId": "MED2-P04-VOICE-GS-0922-A1-RETRY", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0922-1:retry_audio"], "transcriptFr": "Vous pouvez redire la phrase si vous en avez envie." },
+      { "mediaId": "MED2-P04-VOICE-GS-0922-A2-INTRO", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0922-2:intro_audio"], "transcriptFr": "Un autre exemple : « L’enfant qui porte un carton marche doucement. »" },
+      { "mediaId": "MED2-P04-VOICE-GS-0922-A2-PROMPT", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0922-2:prompt_audio"], "transcriptFr": "Répétez ensemble : « L’enfant qui attend regarde le ballon. »" },
+      { "mediaId": "MED2-P04-VOICE-GS-0922-A2-HELP", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0922-2:help_audio"], "transcriptFr": "Qui regarde le ballon ? L’enfant qui attend. Redites la phrase lentement." },
+      { "mediaId": "MED2-P04-VOICE-GS-0922-A2-POS", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0922-2:positive_audio"], "transcriptFr": "Merci. Vous avez parlé de l’enfant qui attend." },
+      { "mediaId": "MED2-P04-VOICE-GS-0922-A2-RETRY", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0922-2:retry_audio"], "transcriptFr": "Vous pouvez reprendre la phrase si vous en avez envie." },
+      { "mediaId": "MED2-P04-VOICE-GS-0922-A3-INTRO", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0922-3:intro_audio"], "transcriptFr": "Écoute encore : « L’enfant qui porte un carton est debout. » Maintenant, il y a deux phrases à dire à deux." },
+      { "mediaId": "MED2-P04-VOICE-GS-0922-A3-PROMPT", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0922-3:prompt_audio"], "transcriptFr": "Répétez : « L’enfant qui court va vite. L’enfant qui est assis se repose. »" },
+      { "mediaId": "MED2-P04-VOICE-GS-0922-A3-HELP", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0922-3:help_audio"], "transcriptFr": "Une image à la fois. Montrez l’enfant, puis commencez par « L’enfant qui… »." },
+      { "mediaId": "MED2-P04-VOICE-GS-0922-A3-POS", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0922-3:positive_audio"], "transcriptFr": "Merci. Petite histoire : l’ami qui porte le panier rentre à la maison et partage ses fruits." },
+      { "mediaId": "MED2-P04-VOICE-GS-0922-A3-RETRY", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0922-3:retry_audio"], "transcriptFr": "Vous pouvez redire les phrases quand vous voulez." }
+    ]
+  }
+}

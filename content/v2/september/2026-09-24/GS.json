@@ -1,0 +1,124 @@
+{
+  "schema": "teka-v2-september-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-9024",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-09-24",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Un mot, deux sens ?",
+      "parentSummaryFr": "Objectif travaillé : choisir le sens d’un mot grâce à la phrase, avec « feuille » (de papier ou d’arbre) et « bouton » (de chemise ou de fleur). À la maison, cherchez ensemble un mot qui peut désigner deux choses. C’est facultatif.",
+      "objectiveIds": ["LAN.VOC.GS.02"],
+      "activities": [
+        {
+          "key": "gs-b4-0924-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.GS.02",
+          "introFr": "Un exemple : « L’enfant porte un carton dans ses bras. » Ici, « porter », c’est tenir et emmener. On porte aussi une chemise : on l’a sur soi.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-GS-0924-A1-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-CARRY", "version": 1 },
+          "promptFr": "« Je prends une feuille pour faire un dessin. » De quelle feuille parle-t-on ?",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-GS-0924-A1-PROMPT", "version": 1 },
+          "helpFr": "Écoute les autres mots : « pour faire un dessin ». Sur quoi dessine-t-on ?",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-GS-0924-A1-HELP", "version": 1 },
+          "positiveFr": "Oui : pour dessiner, on prend une feuille de papier.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-GS-0924-A1-POS", "version": 1 },
+          "retryFr": "Pas encore. Réécoute : la feuille sert à faire un dessin.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-GS-0924-A1-RETRY", "version": 1 },
+          "params": {
+            "choices": [
+              { "key": "arbre", "labelFr": "la feuille d’un arbre", "illustration": { "mediaId": "MED2-PILOT-ART-LEAF", "version": 1 } },
+              { "key": "papier", "labelFr": "la feuille de papier", "illustration": { "mediaId": "MED2-P04-ART-B4-GS-PAPER-SHEET", "version": 1 } },
+              { "key": "livre", "labelFr": "le livre", "illustration": { "mediaId": "MED2-P04-ART-BOOK", "version": 1 } }
+            ],
+            "correctKey": "papier"
+          }
+        },
+        {
+          "key": "gs-b4-0924-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.GS.02",
+          "introFr": "Comme avec « porter », un même mot peut vouloir dire deux choses. La suite de la phrase nous aide.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-GS-0924-A2-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-CARRY", "version": 1 },
+          "promptFr": "« Le vent a fait tomber une feuille de la branche. » Touche la bonne feuille.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-GS-0924-A2-PROMPT", "version": 1 },
+          "helpFr": "Écoute : « de la branche ». Qu’est-ce qui pousse sur une branche ?",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-GS-0924-A2-HELP", "version": 1 },
+          "positiveFr": "Oui : c’est la feuille de l’arbre, qui tombe de la branche.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-GS-0924-A2-POS", "version": 1 },
+          "retryFr": "Pas encore. Pense à l’arbre et à sa branche.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-GS-0924-A2-RETRY", "version": 1 },
+          "params": {
+            "choices": [
+              { "key": "papier", "labelFr": "la feuille de papier", "illustration": { "mediaId": "MED2-P04-ART-B4-GS-PAPER-SHEET", "version": 1 } },
+              { "key": "fleur", "labelFr": "la fleur", "illustration": { "mediaId": "MED2-PILOT-ART-FLOWER", "version": 1 } },
+              { "key": "arbre", "labelFr": "la feuille d’un arbre", "illustration": { "mediaId": "MED2-PILOT-ART-LEAF", "version": 1 } }
+            ],
+            "correctKey": "arbre"
+          }
+        },
+        {
+          "key": "gs-b4-0924-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.GS.02",
+          "introFr": "Encore un mot à deux sens : « bouton ». Il y a le bouton d’un habit et le bouton d’une fleur, encore fermée.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-GS-0924-A3-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-CARRY", "version": 1 },
+          "promptFr": "« Maman recoud le bouton qui est tombé. » De quel bouton parle-t-on ?",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-GS-0924-A3-PROMPT", "version": 1 },
+          "helpFr": "Écoute le mot « recoud ». Coud-on une fleur, ou un habit ?",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-GS-0924-A3-HELP", "version": 1 },
+          "positiveFr": "Oui : on recoud le bouton d’une chemise.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-GS-0924-A3-POS", "version": 1 },
+          "retryFr": "Pas encore. On cherche ce qui se coud avec du fil.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-GS-0924-A3-RETRY", "version": 1 },
+          "params": {
+            "choices": [
+              { "key": "habit", "labelFr": "le bouton de la chemise", "illustration": { "mediaId": "MED2-P04-ART-B4-GS-SHIRT-BUTTON", "version": 1 } },
+              { "key": "fleur", "labelFr": "le bouton de fleur", "illustration": { "mediaId": "MED2-P04-ART-B4-GS-FLOWER-BUD", "version": 1 } },
+              { "key": "tissu", "labelFr": "le tissu", "illustration": { "mediaId": "MED2-P04-ART-CLOTH", "version": 1 } }
+            ],
+            "correctKey": "habit"
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Demandes seulement : aucun fichier, aucune empreinte, aucune approbation. Le vocabulaire (feuille, bouton, porter) reste à relire pour l’usage local.",
+    "illustrationStyle": "Style plat, chaleureux, pour jeunes enfants, fond clair et simple. Aucun texte, chiffre, flèche, coche ni mise en valeur qui désigne une réponse.",
+    "requests": [
+      { "mediaId": "MED2-P04-ART-CARRY", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Un enfant porte un carton.", "contentDetail": "The same child as in RUN, carrying a cardboard box.", "usedBy": ["GS:gs-b4-0924-1:intro_illustration", "GS:gs-b4-0924-2:intro_illustration", "GS:gs-b4-0924-3:intro_illustration"] },
+      { "mediaId": "MED2-PILOT-ART-LEAF", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Une feuille verte.", "contentDetail": "One single green leaf, not attached to a fruit, a flower or a branch. Also the intro picture of PS ecoute-fleur (worked example « la feuille »), a round where the leaf is not a choice.", "usedBy": ["GS:gs-b4-0924-1:choice:arbre", "GS:gs-b4-0924-2:choice:arbre"] },
+      { "mediaId": "MED2-P04-ART-B4-GS-PAPER-SHEET", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Une feuille de papier.", "contentDetail": "NEW. One blank white sheet of paper with one slightly curled corner, alone. No writing, drawing or pencil.", "usedBy": ["GS:gs-b4-0924-1:choice:papier", "GS:gs-b4-0924-2:choice:papier"] },
+      { "mediaId": "MED2-P04-ART-BOOK", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Un livre.", "contentDetail": "One closed book, alone, no lettering.", "usedBy": ["GS:gs-b4-0924-1:choice:livre"] },
+      { "mediaId": "MED2-PILOT-ART-FLOWER", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Une fleur aux pétales roses.", "contentDetail": "One open flower with pink petals on a short stem with no leaves, so it cannot be confused with the leaf.", "usedBy": ["GS:gs-b4-0924-2:choice:fleur"] },
+      { "mediaId": "MED2-P04-ART-B4-GS-SHIRT-BUTTON", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Un bouton de chemise.", "contentDetail": "NEW. One large round shirt button with four holes, shown close up and alone. No needle, thread or shirt.", "usedBy": ["GS:gs-b4-0924-3:choice:habit"] },
+      { "mediaId": "MED2-P04-ART-B4-GS-FLOWER-BUD", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Un bouton de fleur, encore fermé.", "contentDetail": "NEW. One closed pink flower bud on a short stem, shown close up and alone. No open petals.", "usedBy": ["GS:gs-b4-0924-3:choice:fleur"] },
+      { "mediaId": "MED2-P04-ART-CLOTH", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Un tissu.", "contentDetail": "One piece of cloth, alone.", "usedBy": ["GS:gs-b4-0924-3:choice:tissu"] },
+      { "mediaId": "MED2-P04-VOICE-GS-0924-A1-INTRO", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0924-1:intro_audio"], "transcriptFr": "Un exemple : « L’enfant porte un carton dans ses bras. » Ici, « porter », c’est tenir et emmener. On porte aussi une chemise : on l’a sur soi." },
+      { "mediaId": "MED2-P04-VOICE-GS-0924-A1-PROMPT", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0924-1:prompt_audio"], "transcriptFr": "« Je prends une feuille pour faire un dessin. » De quelle feuille parle-t-on ?" },
+      { "mediaId": "MED2-P04-VOICE-GS-0924-A1-HELP", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0924-1:help_audio"], "transcriptFr": "Écoute les autres mots : « pour faire un dessin ». Sur quoi dessine-t-on ?" },
+      { "mediaId": "MED2-P04-VOICE-GS-0924-A1-POS", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0924-1:positive_audio"], "transcriptFr": "Oui : pour dessiner, on prend une feuille de papier." },
+      { "mediaId": "MED2-P04-VOICE-GS-0924-A1-RETRY", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0924-1:retry_audio"], "transcriptFr": "Pas encore. Réécoute : la feuille sert à faire un dessin." },
+      { "mediaId": "MED2-P04-VOICE-GS-0924-A2-INTRO", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0924-2:intro_audio"], "transcriptFr": "Comme avec « porter », un même mot peut vouloir dire deux choses. La suite de la phrase nous aide." },
+      { "mediaId": "MED2-P04-VOICE-GS-0924-A2-PROMPT", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0924-2:prompt_audio"], "transcriptFr": "« Le vent a fait tomber une feuille de la branche. » Touche la bonne feuille." },
+      { "mediaId": "MED2-P04-VOICE-GS-0924-A2-HELP", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0924-2:help_audio"], "transcriptFr": "Écoute : « de la branche ». Qu’est-ce qui pousse sur une branche ?" },
+      { "mediaId": "MED2-P04-VOICE-GS-0924-A2-POS", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0924-2:positive_audio"], "transcriptFr": "Oui : c’est la feuille de l’arbre, qui tombe de la branche." },
+      { "mediaId": "MED2-P04-VOICE-GS-0924-A2-RETRY", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0924-2:retry_audio"], "transcriptFr": "Pas encore. Pense à l’arbre et à sa branche." },
+      { "mediaId": "MED2-P04-VOICE-GS-0924-A3-INTRO", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0924-3:intro_audio"], "transcriptFr": "Encore un mot à deux sens : « bouton ». Il y a le bouton d’un habit et le bouton d’une fleur, encore fermée." },
+      { "mediaId": "MED2-P04-VOICE-GS-0924-A3-PROMPT", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0924-3:prompt_audio"], "transcriptFr": "« Maman recoud le bouton qui est tombé. » De quel bouton parle-t-on ?" },
+      { "mediaId": "MED2-P04-VOICE-GS-0924-A3-HELP", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0924-3:help_audio"], "transcriptFr": "Écoute le mot « recoud ». Coud-on une fleur, ou un habit ?" },
+      { "mediaId": "MED2-P04-VOICE-GS-0924-A3-POS", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0924-3:positive_audio"], "transcriptFr": "Oui : on recoud le bouton d’une chemise." },
+      { "mediaId": "MED2-P04-VOICE-GS-0924-A3-RETRY", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0924-3:retry_audio"], "transcriptFr": "Pas encore. On cherche ce qui se coud avec du fil." }
+    ]
+  }
+}

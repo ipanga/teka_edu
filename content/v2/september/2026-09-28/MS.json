@@ -1,0 +1,119 @@
+{
+  "schema": "teka-v2-september-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-9026",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-09-28",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Quatre tortues au bord de l’eau",
+      "parentSummaryFr": "Votre enfant cherche un groupe de trois ou de quatre tortues, placées de différentes façons. À la maison, vous pouvez former trois puis quatre cailloux, les déplacer et les recompter ensemble. C’est facultatif.",
+      "objectiveIds": ["MAT.CARD.MS.01"],
+      "activities": [
+        {
+          "key": "ms0928-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.CARD.MS.01",
+          "introFr": "Exemple avec des mangues : je touche chacune une seule fois. Un, deux. Il y a deux mangues.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-MS-0928-1-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-MANGO-2", "version": 1 },
+          "promptFr": "Touche l’image avec trois tortues.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-MS-0928-1-PROMPT", "version": 1 },
+          "helpFr": "Compte les tortues une par une, sans en oublier.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-MS-0928-1-HELP", "version": 1 },
+          "positiveFr": "Oui : un, deux, trois tortues.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-MS-0928-1-POS", "version": 1 },
+          "retryFr": "Pas encore. Compte les tortues de chaque image.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-MS-0928-1-RETRY", "version": 1 },
+          "params": {
+            "choices": [
+              { "key": "carre", "labelFr": "première image", "illustration": { "mediaId": "MED2-P04-ART-B4-MS-TURTLES-4-SQUARE", "version": 1 } },
+              { "key": "ligne", "labelFr": "deuxième image", "illustration": { "mediaId": "MED2-P04-ART-B4-MS-TURTLES-3-LINE", "version": 1 } }
+            ],
+            "correctKey": "ligne"
+          }
+        },
+        {
+          "key": "ms0928-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.CARD.MS.01",
+          "introFr": "Les mangues peuvent changer de place : il y en a toujours deux. Les tortues aussi se déplacent. Compte-les bien.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-MS-0928-2-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-MANGO-2", "version": 1 },
+          "promptFr": "Touche l’image avec quatre tortues.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-MS-0928-2-PROMPT", "version": 1 },
+          "helpFr": "Pose ton doigt sur chaque tortue en disant un nombre.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-MS-0928-2-HELP", "version": 1 },
+          "positiveFr": "Bravo : un, deux, trois, quatre tortues.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-MS-0928-2-POS", "version": 1 },
+          "retryFr": "Recompte tranquillement, une tortue après l’autre.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-MS-0928-2-RETRY", "version": 1 },
+          "params": {
+            "choices": [
+              { "key": "zigzag", "labelFr": "première image", "illustration": { "mediaId": "MED2-P04-ART-B4-MS-TURTLES-4-ZIGZAG", "version": 1 } },
+              { "key": "triangle", "labelFr": "deuxième image", "illustration": { "mediaId": "MED2-P04-ART-B4-MS-TURTLES-3-TRIANGLE", "version": 1 } }
+            ],
+            "correctKey": "zigzag"
+          }
+        },
+        {
+          "key": "ms0928-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.CARD.MS.01",
+          "introFr": "Rappel : à chaque mangue, un seul nombre, et le dernier dit combien. Voici encore des tortues.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-MS-0928-3-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-MANGO-2", "version": 1 },
+          "promptFr": "Où y a-t-il trois tortues ? Touche cette image.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-MS-0928-3-PROMPT", "version": 1 },
+          "helpFr": "La forme du groupe peut changer. Compte chaque tortue.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-MS-0928-3-HELP", "version": 1 },
+          "positiveFr": "Oui, il y a trois tortues dans cette image.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-MS-0928-3-POS", "version": 1 },
+          "retryFr": "Pas encore. Cherche le groupe de trois en comptant.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-MS-0928-3-RETRY", "version": 1 },
+          "params": {
+            "choices": [
+              { "key": "zigzag", "labelFr": "première image", "illustration": { "mediaId": "MED2-P04-ART-B4-MS-TURTLES-4-ZIGZAG", "version": 1 } },
+              { "key": "carre", "labelFr": "deuxième image", "illustration": { "mediaId": "MED2-P04-ART-B4-MS-TURTLES-4-SQUARE", "version": 1 } },
+              { "key": "triangle", "labelFr": "troisième image", "illustration": { "mediaId": "MED2-P04-ART-B4-MS-TURTLES-3-TRIANGLE", "version": 1 } }
+            ],
+            "correctKey": "triangle"
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. Pictures and French audio are still to be produced and reviewed.",
+    "illustrationStyle": "One flat, warm, child-friendly style. Turtle pictures are deterministic composites: the unchanged sprite of MED2-PILOT-ART-TURTLE version 1 repeated at one common size and orientation on the same water-bank background, never overlapping or cropped. No text, letters, numerals, arrows, ticks or highlights.",
+    "requests": [
+      { "mediaId": "MED2-P04-ART-B4-MS-TURTLES-3-LINE", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Des tortues au bord de l’eau.", "contentDetail": "NEW composite. Exactly 3 turtle sprites in one evenly spaced horizontal row on the bank; no other animal, and nothing in the water that looks like a turtle.", "usedBy": ["MS:ms0928-1:choice:ligne"] },
+      { "mediaId": "MED2-P04-ART-B4-MS-TURTLES-4-SQUARE", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Des tortues au bord de l’eau.", "contentDetail": "NEW composite, same background and sprite size as TURTLES-3-LINE. Exactly 4 turtle sprites in two rows of two.", "usedBy": ["MS:ms0928-1:choice:carre", "MS:ms0928-3:choice:carre"] },
+      { "mediaId": "MED2-P04-ART-B4-MS-TURTLES-3-TRIANGLE", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Des tortues au bord de l’eau.", "contentDetail": "NEW composite, same background and sprite size as TURTLES-3-LINE. Exactly 3 turtle sprites far apart, at the corners of a wide triangle.", "usedBy": ["MS:ms0928-2:choice:triangle", "MS:ms0928-3:choice:triangle"] },
+      { "mediaId": "MED2-P04-ART-B4-MS-TURTLES-4-ZIGZAG", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Des tortues au bord de l’eau.", "contentDetail": "NEW composite, same background and sprite size as TURTLES-3-LINE. Exactly 4 turtle sprites in a zigzag from left to right.", "usedBy": ["MS:ms0928-2:choice:zigzag", "MS:ms0928-3:choice:zigzag"] },
+      { "mediaId": "MED2-P04-ART-MANGO-2", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Des mangues.", "contentDetail": "Exactly 2 whole separate mangoes.", "usedBy": ["MS:ms0928-1:intro_illustration", "MS:ms0928-2:intro_illustration", "MS:ms0928-3:intro_illustration"] },
+      { "mediaId": "MED2-P04-VOICE-MS-0928-1-INTRO", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0928-1:intro_audio"], "transcriptFr": "Exemple avec des mangues : je touche chacune une seule fois. Un, deux. Il y a deux mangues." },
+      { "mediaId": "MED2-P04-VOICE-MS-0928-1-PROMPT", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0928-1:prompt_audio"], "transcriptFr": "Touche l’image avec trois tortues." },
+      { "mediaId": "MED2-P04-VOICE-MS-0928-1-HELP", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0928-1:help_audio"], "transcriptFr": "Compte les tortues une par une, sans en oublier." },
+      { "mediaId": "MED2-P04-VOICE-MS-0928-1-POS", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0928-1:positive_audio"], "transcriptFr": "Oui : un, deux, trois tortues." },
+      { "mediaId": "MED2-P04-VOICE-MS-0928-1-RETRY", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0928-1:retry_audio"], "transcriptFr": "Pas encore. Compte les tortues de chaque image." },
+      { "mediaId": "MED2-P04-VOICE-MS-0928-2-INTRO", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0928-2:intro_audio"], "transcriptFr": "Les mangues peuvent changer de place : il y en a toujours deux. Les tortues aussi se déplacent. Compte-les bien." },
+      { "mediaId": "MED2-P04-VOICE-MS-0928-2-PROMPT", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0928-2:prompt_audio"], "transcriptFr": "Touche l’image avec quatre tortues." },
+      { "mediaId": "MED2-P04-VOICE-MS-0928-2-HELP", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0928-2:help_audio"], "transcriptFr": "Pose ton doigt sur chaque tortue en disant un nombre." },
+      { "mediaId": "MED2-P04-VOICE-MS-0928-2-POS", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0928-2:positive_audio"], "transcriptFr": "Bravo : un, deux, trois, quatre tortues." },
+      { "mediaId": "MED2-P04-VOICE-MS-0928-2-RETRY", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0928-2:retry_audio"], "transcriptFr": "Recompte tranquillement, une tortue après l’autre." },
+      { "mediaId": "MED2-P04-VOICE-MS-0928-3-INTRO", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0928-3:intro_audio"], "transcriptFr": "Rappel : à chaque mangue, un seul nombre, et le dernier dit combien. Voici encore des tortues." },
+      { "mediaId": "MED2-P04-VOICE-MS-0928-3-PROMPT", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0928-3:prompt_audio"], "transcriptFr": "Où y a-t-il trois tortues ? Touche cette image." },
+      { "mediaId": "MED2-P04-VOICE-MS-0928-3-HELP", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0928-3:help_audio"], "transcriptFr": "La forme du groupe peut changer. Compte chaque tortue." },
+      { "mediaId": "MED2-P04-VOICE-MS-0928-3-POS", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0928-3:positive_audio"], "transcriptFr": "Oui, il y a trois tortues dans cette image." },
+      { "mediaId": "MED2-P04-VOICE-MS-0928-3-RETRY", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0928-3:retry_audio"], "transcriptFr": "Pas encore. Cherche le groupe de trois en comptant." }
+    ]
+  }
+}

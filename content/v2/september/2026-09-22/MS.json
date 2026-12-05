@@ -1,0 +1,124 @@
+{
+  "schema": "teka-v2-september-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-9022",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-09-22",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Qui court sous l’arbre ?",
+      "parentSummaryFr": "Votre enfant écoute une phrase et choisit l’image qui montre qui agit, ce que la personne fait et à quel endroit. À la maison, vous pouvez décrire ensemble une scène avec ces trois questions : qui, fait quoi, où ? C’est facultatif.",
+      "objectiveIds": ["LAN.SYN.MS.01"],
+      "activities": [
+        {
+          "key": "ms0922-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.SYN.MS.01",
+          "introFr": "Un exemple : la fille regarde un livre sur la natte. On sait qui, ce qu’elle fait, et où. Écoute toute la phrase avant de choisir.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-MS-0922-1-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-B2-MS-GIRL-READ-MAT", "version": 1 },
+          "promptFr": "La fille court sous l’arbre. Touche cette image.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-MS-0922-1-PROMPT", "version": 1 },
+          "helpFr": "Cherche d’abord la fille. Puis regarde : court-elle ? Enfin, où est-elle ?",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-MS-0922-1-HELP", "version": 1 },
+          "positiveFr": "Oui, c’est la fille qui court sous l’arbre.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-MS-0922-1-POS", "version": 1 },
+          "retryFr": "Écoute encore : la fille, qui court, sous l’arbre.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-MS-0922-1-RETRY", "version": 1 },
+          "params": {
+            "choices": [
+              { "key": "fille-maison", "labelFr": "première image", "illustration": { "mediaId": "MED2-P04-ART-B4-MS-GIRL-RUN-HOUSE", "version": 1 } },
+              { "key": "garcon-arbre", "labelFr": "deuxième image", "illustration": { "mediaId": "MED2-P04-ART-B4-MS-BOY-RUN-TREE", "version": 1 } },
+              { "key": "fille-arbre", "labelFr": "troisième image", "illustration": { "mediaId": "MED2-P04-ART-B4-MS-GIRL-RUN-TREE", "version": 1 } },
+              { "key": "fille-lit", "labelFr": "quatrième image", "illustration": { "mediaId": "MED2-P04-ART-B2-MS-GIRL-READ-TREE", "version": 1 } }
+            ],
+            "correctKey": "fille-arbre"
+          }
+        },
+        {
+          "key": "ms0922-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.SYN.MS.01",
+          "introFr": "Un autre exemple : la fille dort sur la natte. Maintenant, écoute bien qui court dans la nouvelle phrase.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-MS-0922-2-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-B2-MS-GIRL-SLEEP-MAT", "version": 1 },
+          "promptFr": "Le garçon court sous l’arbre. Touche cette image.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-MS-0922-2-PROMPT", "version": 1 },
+          "helpFr": "Qui court dans la phrase ? Le garçon. Cherche-le sous l’arbre.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-MS-0922-2-HELP", "version": 1 },
+          "positiveFr": "Bravo, le garçon court sous l’arbre.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-MS-0922-2-POS", "version": 1 },
+          "retryFr": "Pas encore. Écoute qui court, puis regarde où.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-MS-0922-2-RETRY", "version": 1 },
+          "params": {
+            "choices": [
+              { "key": "garcon-arbre", "labelFr": "première image", "illustration": { "mediaId": "MED2-P04-ART-B4-MS-BOY-RUN-TREE", "version": 1 } },
+              { "key": "fille-arbre", "labelFr": "deuxième image", "illustration": { "mediaId": "MED2-P04-ART-B4-MS-GIRL-RUN-TREE", "version": 1 } },
+              { "key": "fille-maison", "labelFr": "troisième image", "illustration": { "mediaId": "MED2-P04-ART-B4-MS-GIRL-RUN-HOUSE", "version": 1 } }
+            ],
+            "correctKey": "garcon-arbre"
+          }
+        },
+        {
+          "key": "ms0922-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.SYN.MS.01",
+          "introFr": "Encore un exemple : la fille mange sur la natte. Dans la prochaine phrase, écoute bien l’endroit.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-MS-0922-3-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-B2-MS-GIRL-EAT-MAT", "version": 1 },
+          "promptFr": "La fille court près de la maison. Touche cette image.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-MS-0922-3-PROMPT", "version": 1 },
+          "helpFr": "Où court la fille ? Près de la maison. Regarde derrière elle.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-MS-0922-3-HELP", "version": 1 },
+          "positiveFr": "Oui, la fille court près de la maison.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-MS-0922-3-POS", "version": 1 },
+          "retryFr": "Écoute encore l’endroit : près de la maison.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-MS-0922-3-RETRY", "version": 1 },
+          "params": {
+            "choices": [
+              { "key": "fille-arbre", "labelFr": "première image", "illustration": { "mediaId": "MED2-P04-ART-B4-MS-GIRL-RUN-TREE", "version": 1 } },
+              { "key": "fille-maison", "labelFr": "deuxième image", "illustration": { "mediaId": "MED2-P04-ART-B4-MS-GIRL-RUN-HOUSE", "version": 1 } },
+              { "key": "garcon-arbre", "labelFr": "troisième image", "illustration": { "mediaId": "MED2-P04-ART-B4-MS-BOY-RUN-TREE", "version": 1 } }
+            ],
+            "correctKey": "fille-maison"
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. Pictures and French audio are still to be produced and reviewed.",
+    "illustrationStyle": "One flat, warm, child-friendly style set in Central Africa. No text, letters, numerals, arrows, ticks or highlights. Similar visual weight across the pictures of one activity.",
+    "requests": [
+      { "mediaId": "MED2-P04-ART-B4-MS-GIRL-RUN-TREE", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Une fille court sous un arbre.", "contentDetail": "NEW. Same girl and same large tree as MED2-P04-ART-B2-MS-GIRL-READ-TREE: she is clearly running, both legs apart, directly under the branches. No house, no mat, no other person.", "usedBy": ["MS:ms0922-1:choice:fille-arbre", "MS:ms0922-2:choice:fille-arbre", "MS:ms0922-3:choice:fille-arbre"] },
+      { "mediaId": "MED2-P04-ART-B4-MS-BOY-RUN-TREE", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Un garçon court sous un arbre.", "contentDetail": "NEW. Same tree, framing and running pose as GIRL-RUN-TREE, with a clearly recognisable boy (short hair, shorts) instead of the girl.", "usedBy": ["MS:ms0922-1:choice:garcon-arbre", "MS:ms0922-2:choice:garcon-arbre", "MS:ms0922-3:choice:garcon-arbre"] },
+      { "mediaId": "MED2-P04-ART-B4-MS-GIRL-RUN-HOUSE", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Une fille court près d’une maison.", "contentDetail": "NEW. Same girl and running pose as GIRL-RUN-TREE, beside a simple house with a door and roof. No tree anywhere in the picture.", "usedBy": ["MS:ms0922-1:choice:fille-maison", "MS:ms0922-2:choice:fille-maison", "MS:ms0922-3:choice:fille-maison"] },
+      { "mediaId": "MED2-P04-ART-B2-MS-GIRL-READ-TREE", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Une fille regarde un livre sous un arbre.", "contentDetail": "NEW. Same girl sitting under the same tree, looking at the same picture book. No mat.", "usedBy": ["MS:ms0922-1:choice:fille-lit"] },
+      { "mediaId": "MED2-P04-ART-B2-MS-GIRL-READ-MAT", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Une fille regarde un livre sur une natte.", "contentDetail": "NEW. Same girl sitting on the same mat, looking at an open picture book without lettering. No tree.", "usedBy": ["MS:ms0922-1:intro_illustration"] },
+      { "mediaId": "MED2-P04-ART-B2-MS-GIRL-SLEEP-MAT", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Une fille dort sur une natte.", "contentDetail": "NEW. Base scene set: one girl lying asleep, eyes closed, on a woven mat in open ground. No tree.", "usedBy": ["MS:ms0922-2:intro_illustration"] },
+      { "mediaId": "MED2-P04-ART-B2-MS-GIRL-EAT-MAT", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Une fille mange sur une natte.", "contentDetail": "NEW. Same girl sitting on the same mat, eating from a bowl with a spoon. No tree.", "usedBy": ["MS:ms0922-3:intro_illustration"] },
+      { "mediaId": "MED2-P04-VOICE-MS-0922-1-INTRO", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0922-1:intro_audio"], "transcriptFr": "Un exemple : la fille regarde un livre sur la natte. On sait qui, ce qu’elle fait, et où. Écoute toute la phrase avant de choisir." },
+      { "mediaId": "MED2-P04-VOICE-MS-0922-1-PROMPT", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0922-1:prompt_audio"], "transcriptFr": "La fille court sous l’arbre. Touche cette image." },
+      { "mediaId": "MED2-P04-VOICE-MS-0922-1-HELP", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0922-1:help_audio"], "transcriptFr": "Cherche d’abord la fille. Puis regarde : court-elle ? Enfin, où est-elle ?" },
+      { "mediaId": "MED2-P04-VOICE-MS-0922-1-POS", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0922-1:positive_audio"], "transcriptFr": "Oui, c’est la fille qui court sous l’arbre." },
+      { "mediaId": "MED2-P04-VOICE-MS-0922-1-RETRY", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0922-1:retry_audio"], "transcriptFr": "Écoute encore : la fille, qui court, sous l’arbre." },
+      { "mediaId": "MED2-P04-VOICE-MS-0922-2-INTRO", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0922-2:intro_audio"], "transcriptFr": "Un autre exemple : la fille dort sur la natte. Maintenant, écoute bien qui court dans la nouvelle phrase." },
+      { "mediaId": "MED2-P04-VOICE-MS-0922-2-PROMPT", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0922-2:prompt_audio"], "transcriptFr": "Le garçon court sous l’arbre. Touche cette image." },
+      { "mediaId": "MED2-P04-VOICE-MS-0922-2-HELP", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0922-2:help_audio"], "transcriptFr": "Qui court dans la phrase ? Le garçon. Cherche-le sous l’arbre." },
+      { "mediaId": "MED2-P04-VOICE-MS-0922-2-POS", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0922-2:positive_audio"], "transcriptFr": "Bravo, le garçon court sous l’arbre." },
+      { "mediaId": "MED2-P04-VOICE-MS-0922-2-RETRY", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0922-2:retry_audio"], "transcriptFr": "Pas encore. Écoute qui court, puis regarde où." },
+      { "mediaId": "MED2-P04-VOICE-MS-0922-3-INTRO", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0922-3:intro_audio"], "transcriptFr": "Encore un exemple : la fille mange sur la natte. Dans la prochaine phrase, écoute bien l’endroit." },
+      { "mediaId": "MED2-P04-VOICE-MS-0922-3-PROMPT", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0922-3:prompt_audio"], "transcriptFr": "La fille court près de la maison. Touche cette image." },
+      { "mediaId": "MED2-P04-VOICE-MS-0922-3-HELP", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0922-3:help_audio"], "transcriptFr": "Où court la fille ? Près de la maison. Regarde derrière elle." },
+      { "mediaId": "MED2-P04-VOICE-MS-0922-3-POS", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0922-3:positive_audio"], "transcriptFr": "Oui, la fille court près de la maison." },
+      { "mediaId": "MED2-P04-VOICE-MS-0922-3-RETRY", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0922-3:retry_audio"], "transcriptFr": "Écoute encore l’endroit : près de la maison." }
+    ]
+  }
+}

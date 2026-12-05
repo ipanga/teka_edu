@@ -1,0 +1,91 @@
+{
+  "schema": "teka-v2-september-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-9024",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-09-24",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Hier, aujourd’hui, demain",
+      "parentSummaryFr": "Sur une bande de trois jours inventés, Oka se tient sous la case d’aujourd’hui. Votre enfant cherche la bande où la mangue est pour aujourd’hui, puis pour demain. Vous pouvez dire ensemble ce que vous faites aujourd’hui et ferez demain. C’est facultatif.",
+      "objectiveIds": ["TEM.TIME.MS.01"],
+      "activities": [
+        {
+          "key": "ms0924-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "TEM.TIME.MS.01",
+          "introFr": "Chaque jour, Oka a un goûter. Il se tient sous aujourd’hui. Avant, c’est hier ; après, c’est demain. Ici, la balle est pour aujourd’hui.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-MS-0924-1-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-B4-MS-DAYS-DEMO-BALL", "version": 1 },
+          "promptFr": "Touche la bande où la mangue est pour aujourd’hui.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-MS-0924-1-PROMPT", "version": 1 },
+          "helpFr": "Aujourd’hui, c’est la case du milieu, là où se tient Oka. Cherche la mangue à cet endroit.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-MS-0924-1-HELP", "version": 1 },
+          "positiveFr": "Oui, ici la mangue est pour aujourd’hui.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-MS-0924-1-POS", "version": 1 },
+          "retryFr": "Pas encore. Regarde la case au-dessus d’Oka.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-MS-0924-1-RETRY", "version": 1 },
+          "params": {
+            "choices": [
+              { "key": "mangue-hier", "labelFr": "première bande", "illustration": { "mediaId": "MED2-P04-ART-B4-MS-DAYS-MANGO-1", "version": 1 } },
+              { "key": "mangue-demain", "labelFr": "deuxième bande", "illustration": { "mediaId": "MED2-P04-ART-B4-MS-DAYS-MANGO-3", "version": 1 } },
+              { "key": "mangue-aujourdhui", "labelFr": "troisième bande", "illustration": { "mediaId": "MED2-P04-ART-B4-MS-DAYS-MANGO-2", "version": 1 } }
+            ],
+            "correctKey": "mangue-aujourdhui"
+          }
+        },
+        {
+          "key": "ms0924-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "TEM.TIME.MS.01",
+          "introFr": "Regarde l’exemple : la case après Oka, c’est demain. Ici, la banane est pour demain.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-MS-0924-2-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-B4-MS-DAYS-DEMO-BALL", "version": 1 },
+          "promptFr": "Touche la bande où la mangue est pour demain.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-MS-0924-2-PROMPT", "version": 1 },
+          "helpFr": "Demain vient après aujourd’hui. Regarde la case qui suit celle d’Oka.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-MS-0924-2-HELP", "version": 1 },
+          "positiveFr": "Bravo, ici la mangue est pour demain.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-MS-0924-2-POS", "version": 1 },
+          "retryFr": "Pas encore. Cherche la case après aujourd’hui.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-MS-0924-2-RETRY", "version": 1 },
+          "params": {
+            "choices": [
+              { "key": "mangue-demain", "labelFr": "première bande", "illustration": { "mediaId": "MED2-P04-ART-B4-MS-DAYS-MANGO-3", "version": 1 } },
+              { "key": "mangue-aujourdhui", "labelFr": "deuxième bande", "illustration": { "mediaId": "MED2-P04-ART-B4-MS-DAYS-MANGO-2", "version": 1 } },
+              { "key": "mangue-hier", "labelFr": "troisième bande", "illustration": { "mediaId": "MED2-P04-ART-B4-MS-DAYS-MANGO-1", "version": 1 } }
+            ],
+            "correctKey": "mangue-demain"
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. Pictures and French audio are still to be produced and reviewed.",
+    "illustrationStyle": "One flat, warm, child-friendly style. Three-day strips: three equal cases read from left to right, with the same small Oka standing under the MIDDLE case only (today). No text, letters, numerals, dates, arrows, ticks or highlights.",
+    "requests": [
+      { "mediaId": "MED2-P04-ART-B4-MS-DAYS-DEMO-BALL", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Trois cases : une tasse, puis une balle au-dessus d’Oka, puis une banane.", "contentDetail": "NEW composite of existing sprites. Exactly three equal cases, left to right: the cup of MED2-P04-ART-CUP, the ball of MED2-P04-ART-BALL, the banana of MED2-PILOT-ART-BANANA. Oka stands under the middle case only.", "usedBy": ["MS:ms0924-1:intro_illustration", "MS:ms0924-2:intro_illustration"] },
+      { "mediaId": "MED2-P04-ART-B4-MS-DAYS-MANGO-1", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Trois cases : une mangue, puis une pomme au-dessus d’Oka, puis une banane.", "contentDetail": "NEW composite of existing sprites (MED2-PILOT-ART-MANGO, APPLE, BANANA). Same strip and Oka as DAYS-DEMO-BALL. Left to right: mango, apple, banana.", "usedBy": ["MS:ms0924-1:choice:mangue-hier", "MS:ms0924-2:choice:mangue-hier"] },
+      { "mediaId": "MED2-P04-ART-B4-MS-DAYS-MANGO-2", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Trois cases : une pomme, puis une mangue au-dessus d’Oka, puis une banane.", "contentDetail": "NEW composite, same sprites and strip as DAYS-MANGO-1. Left to right: apple, mango, banana.", "usedBy": ["MS:ms0924-1:choice:mangue-aujourdhui", "MS:ms0924-2:choice:mangue-aujourdhui"] },
+      { "mediaId": "MED2-P04-ART-B4-MS-DAYS-MANGO-3", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Trois cases : une pomme, puis une banane au-dessus d’Oka, puis une mangue.", "contentDetail": "NEW composite, same sprites and strip as DAYS-MANGO-1. Left to right: apple, banana, mango.", "usedBy": ["MS:ms0924-1:choice:mangue-demain", "MS:ms0924-2:choice:mangue-demain"] },
+      { "mediaId": "MED2-P04-VOICE-MS-0924-1-INTRO", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0924-1:intro_audio"], "transcriptFr": "Chaque jour, Oka a un goûter. Il se tient sous aujourd’hui. Avant, c’est hier ; après, c’est demain. Ici, la balle est pour aujourd’hui." },
+      { "mediaId": "MED2-P04-VOICE-MS-0924-1-PROMPT", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0924-1:prompt_audio"], "transcriptFr": "Touche la bande où la mangue est pour aujourd’hui." },
+      { "mediaId": "MED2-P04-VOICE-MS-0924-1-HELP", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0924-1:help_audio"], "transcriptFr": "Aujourd’hui, c’est la case du milieu, là où se tient Oka. Cherche la mangue à cet endroit." },
+      { "mediaId": "MED2-P04-VOICE-MS-0924-1-POS", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0924-1:positive_audio"], "transcriptFr": "Oui, ici la mangue est pour aujourd’hui." },
+      { "mediaId": "MED2-P04-VOICE-MS-0924-1-RETRY", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0924-1:retry_audio"], "transcriptFr": "Pas encore. Regarde la case au-dessus d’Oka." },
+      { "mediaId": "MED2-P04-VOICE-MS-0924-2-INTRO", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0924-2:intro_audio"], "transcriptFr": "Regarde l’exemple : la case après Oka, c’est demain. Ici, la banane est pour demain." },
+      { "mediaId": "MED2-P04-VOICE-MS-0924-2-PROMPT", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0924-2:prompt_audio"], "transcriptFr": "Touche la bande où la mangue est pour demain." },
+      { "mediaId": "MED2-P04-VOICE-MS-0924-2-HELP", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0924-2:help_audio"], "transcriptFr": "Demain vient après aujourd’hui. Regarde la case qui suit celle d’Oka." },
+      { "mediaId": "MED2-P04-VOICE-MS-0924-2-POS", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0924-2:positive_audio"], "transcriptFr": "Bravo, ici la mangue est pour demain." },
+      { "mediaId": "MED2-P04-VOICE-MS-0924-2-RETRY", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0924-2:retry_audio"], "transcriptFr": "Pas encore. Cherche la case après aujourd’hui." }
+    ]
+  }
+}

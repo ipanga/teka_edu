@@ -1,0 +1,127 @@
+{
+  "schema": "teka-v2-september-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-9025",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-09-25",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Les mots du chemin de l’école",
+      "parentSummaryFr": "Votre enfant reconnaît des mots du trajet vers l’école : un sac, faire signe, marcher. À la fin, une petite histoire à écouter, sans question. En marchant ensemble, vous pouvez nommer ce que vous voyez et ce que vous faites. C’est facultatif.",
+      "objectiveIds": ["LAN.VOC.MS.01"],
+      "activities": [
+        {
+          "key": "ms0925-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.MS.01",
+          "introFr": "En route vers l’école ! Exemple : voici un chemin. On marche dessus pour aller d’un endroit à un autre.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-MS-0925-1-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-B2-GS-SAND-PATH", "version": 1 },
+          "promptFr": "Touche le sac.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-MS-0925-1-PROMPT", "version": 1 },
+          "helpFr": "Dans un sac, on met ses affaires pour les emporter.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-MS-0925-1-HELP", "version": 1 },
+          "positiveFr": "Oui, voilà le sac.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-MS-0925-1-POS", "version": 1 },
+          "retryFr": "Écoute encore : le sac. Où met-on ses affaires ?",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-MS-0925-1-RETRY", "version": 1 },
+          "params": {
+            "choices": [
+              { "key": "livre", "labelFr": "première image", "illustration": { "mediaId": "MED2-P04-ART-BOOK", "version": 1 } },
+              { "key": "sac", "labelFr": "deuxième image", "illustration": { "mediaId": "MED2-P04-ART-B4-MS-SCHOOL-BAG", "version": 1 } },
+              { "key": "tasse", "labelFr": "troisième image", "illustration": { "mediaId": "MED2-P04-ART-CUP", "version": 1 } }
+            ],
+            "correctKey": "sac"
+          }
+        },
+        {
+          "key": "ms0925-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.MS.01",
+          "introFr": "Un autre exemple : cet enfant part à l’école, le matin. Sur le chemin, on peut saluer quelqu’un.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-MS-0925-2-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-SCHOOL-MORNING", "version": 1 },
+          "promptFr": "Touche l’enfant qui fait un signe de la main.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-MS-0925-2-PROMPT", "version": 1 },
+          "helpFr": "Faire un signe, c’est bouger la main pour dire bonjour. Regarde les mains.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-MS-0925-2-HELP", "version": 1 },
+          "positiveFr": "Bravo, cet enfant fait un signe de la main.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-MS-0925-2-POS", "version": 1 },
+          "retryFr": "Pas encore. Cherche la main levée qui salue.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-MS-0925-2-RETRY", "version": 1 },
+          "params": {
+            "choices": [
+              { "key": "signe", "labelFr": "première image", "illustration": { "mediaId": "MED2-P04-ART-WAVE", "version": 1 } },
+              { "key": "assis", "labelFr": "deuxième image", "illustration": { "mediaId": "MED2-P04-ART-SIT", "version": 1 } },
+              { "key": "porte", "labelFr": "troisième image", "illustration": { "mediaId": "MED2-P04-ART-CARRY", "version": 1 } }
+            ],
+            "correctKey": "signe"
+          }
+        },
+        {
+          "key": "ms0925-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.MS.01",
+          "introFr": "Exemple : cet enfant porte un carton. Maintenant, regarde ce que fait Oka avec ses pieds.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-MS-0925-3-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-CARRY", "version": 1 },
+          "promptFr": "Touche Oka qui marche.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-MS-0925-3-PROMPT", "version": 1 },
+          "helpFr": "Marcher, c’est avancer un pied, puis l’autre.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-MS-0925-3-HELP", "version": 1 },
+          "positiveFr": "Oui ! Petite histoire : Nino et Sara marchent vers l’école. En chemin, ils font signe à une voisine.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-MS-0925-3-POS", "version": 1 },
+          "retryFr": "Écoute encore : qui marche ? Regarde les pieds d’Oka.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-MS-0925-3-RETRY", "version": 1 },
+          "params": {
+            "choices": [
+              { "key": "tape", "labelFr": "première image", "illustration": { "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP", "version": 1 } },
+              { "key": "arret", "labelFr": "deuxième image", "illustration": { "mediaId": "MED2-P04-ART-B2-PS-OKA-STOP", "version": 1 } },
+              { "key": "marche", "labelFr": "troisième image", "illustration": { "mediaId": "MED2-P04-ART-B2-PS-OKA-MARCH", "version": 1 } }
+            ],
+            "correctKey": "marche"
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. Pictures and French audio are still to be produced and reviewed.",
+    "illustrationStyle": "One flat, warm, child-friendly style set in Central Africa. No text, letters, numerals, arrows, ticks or highlights. Similar visual weight across the pictures of one activity.",
+    "requests": [
+      { "mediaId": "MED2-P04-ART-B4-MS-SCHOOL-BAG", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Un sac.", "contentDetail": "NEW. One closed child’s school backpack with two straps, alone on a plain light background. No lettering, logo or person.", "usedBy": ["MS:ms0925-1:choice:sac"] },
+      { "mediaId": "MED2-P04-ART-B2-GS-SAND-PATH", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Un chemin de sable sec.", "contentDetail": "A short dry sandy path, nobody on it. Same framing as SOAPY-FLOOR.", "usedBy": ["MS:ms0925-1:intro_illustration"] },
+      { "mediaId": "MED2-P04-ART-BOOK", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Un livre.", "contentDetail": "One closed book, alone, no lettering.", "usedBy": ["MS:ms0925-1:choice:livre"] },
+      { "mediaId": "MED2-P04-ART-CUP", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Une tasse.", "contentDetail": "One empty cup with a handle, alone.", "usedBy": ["MS:ms0925-1:choice:tasse"] },
+      { "mediaId": "MED2-P04-ART-SCHOOL-MORNING", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Un enfant part à l’école au lever du soleil.", "contentDetail": "NEW. One child with a school bag leaving home, rising sun and pale morning sky.", "usedBy": ["MS:ms0925-2:intro_illustration"] },
+      { "mediaId": "MED2-P04-ART-WAVE", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Un enfant fait un signe de la main.", "contentDetail": "NEW. One child standing in a courtyard, waving one hand; holds nothing, not running.", "usedBy": ["MS:ms0925-2:choice:signe"] },
+      { "mediaId": "MED2-P04-ART-SIT", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Un enfant est assis sur un tabouret.", "contentDetail": "The same child as in RUN, sitting on a stool.", "usedBy": ["MS:ms0925-2:choice:assis"] },
+      { "mediaId": "MED2-P04-ART-CARRY", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Un enfant porte un carton.", "contentDetail": "The same child as in RUN, carrying a cardboard box.", "usedBy": ["MS:ms0925-2:choice:porte", "MS:ms0925-3:intro_illustration"] },
+      { "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Oka tape dans ses mains.", "contentDetail": "Oka standing, both paws meeting in a clap in front of the chest. Same framing as OKA-STOP.", "usedBy": ["MS:ms0925-3:choice:tape"] },
+      { "mediaId": "MED2-P04-ART-B2-PS-OKA-STOP", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Oka s’arrête, la patte levée.", "contentDetail": "Oka, same character design as other Teka art, standing perfectly still, both feet on the ground, one open paw raised at chest height. Calm face. No motion lines or sign.", "usedBy": ["MS:ms0925-3:choice:arret"] },
+      { "mediaId": "MED2-P04-ART-B2-PS-OKA-MARCH", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Oka marche.", "contentDetail": "Oka marching, one foot clearly lifted, arms swinging. Same framing as OKA-STOP.", "usedBy": ["MS:ms0925-3:choice:marche"] },
+      { "mediaId": "MED2-P04-VOICE-MS-0925-1-INTRO", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0925-1:intro_audio"], "transcriptFr": "En route vers l’école ! Exemple : voici un chemin. On marche dessus pour aller d’un endroit à un autre." },
+      { "mediaId": "MED2-P04-VOICE-MS-0925-1-PROMPT", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0925-1:prompt_audio"], "transcriptFr": "Touche le sac." },
+      { "mediaId": "MED2-P04-VOICE-MS-0925-1-HELP", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0925-1:help_audio"], "transcriptFr": "Dans un sac, on met ses affaires pour les emporter." },
+      { "mediaId": "MED2-P04-VOICE-MS-0925-1-POS", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0925-1:positive_audio"], "transcriptFr": "Oui, voilà le sac." },
+      { "mediaId": "MED2-P04-VOICE-MS-0925-1-RETRY", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0925-1:retry_audio"], "transcriptFr": "Écoute encore : le sac. Où met-on ses affaires ?" },
+      { "mediaId": "MED2-P04-VOICE-MS-0925-2-INTRO", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0925-2:intro_audio"], "transcriptFr": "Un autre exemple : cet enfant part à l’école, le matin. Sur le chemin, on peut saluer quelqu’un." },
+      { "mediaId": "MED2-P04-VOICE-MS-0925-2-PROMPT", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0925-2:prompt_audio"], "transcriptFr": "Touche l’enfant qui fait un signe de la main." },
+      { "mediaId": "MED2-P04-VOICE-MS-0925-2-HELP", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0925-2:help_audio"], "transcriptFr": "Faire un signe, c’est bouger la main pour dire bonjour. Regarde les mains." },
+      { "mediaId": "MED2-P04-VOICE-MS-0925-2-POS", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0925-2:positive_audio"], "transcriptFr": "Bravo, cet enfant fait un signe de la main." },
+      { "mediaId": "MED2-P04-VOICE-MS-0925-2-RETRY", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0925-2:retry_audio"], "transcriptFr": "Pas encore. Cherche la main levée qui salue." },
+      { "mediaId": "MED2-P04-VOICE-MS-0925-3-INTRO", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0925-3:intro_audio"], "transcriptFr": "Exemple : cet enfant porte un carton. Maintenant, regarde ce que fait Oka avec ses pieds." },
+      { "mediaId": "MED2-P04-VOICE-MS-0925-3-PROMPT", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0925-3:prompt_audio"], "transcriptFr": "Touche Oka qui marche." },
+      { "mediaId": "MED2-P04-VOICE-MS-0925-3-HELP", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0925-3:help_audio"], "transcriptFr": "Marcher, c’est avancer un pied, puis l’autre." },
+      { "mediaId": "MED2-P04-VOICE-MS-0925-3-POS", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0925-3:positive_audio"], "transcriptFr": "Oui ! Petite histoire : Nino et Sara marchent vers l’école. En chemin, ils font signe à une voisine." },
+      { "mediaId": "MED2-P04-VOICE-MS-0925-3-RETRY", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0925-3:retry_audio"], "transcriptFr": "Écoute encore : qui marche ? Regarde les pieds d’Oka." }
+    ]
+  }
+}

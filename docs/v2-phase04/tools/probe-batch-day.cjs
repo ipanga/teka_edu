@@ -3,6 +3,9 @@
  *
  *   node docs/v2-phase04/tools/probe-batch-day.cjs YYYY-MM-DD BATCH FIXTURE.json OUTDIR   (cwd: repo root)
  *
+ * TEKA_V2_PROBE_ENGINE=chromium|webkit picks the bundled browser (default chromium). A webkit run adds
+ * "engine" to the report and "-webkit" to its report and screenshot names, so Chromium evidence is kept.
+ *
  * The app must already run with that fixture day. FIXTURE.json (private, outside the repo, chmod 600):
  * { email, password, cookie?, children: [{ grade: "PS"|"MS"|"GS", id }] }, fictional disposable accounts
  * only: the probe PLAYS each lesson (one attempt per grade), so it writes runs.
@@ -36,6 +39,11 @@ const BASELINE_DAY = "2026-09-03";
 const [day, batch, fixtureFile, outDir] = process.argv.slice(2);
 const report = { day, batch, result: "failed", checks: 0, step: "arguments", grades: {}, kindsPlayed: [], newKindsNotRepresented: [], axe: [], screenshots: 0, failures: [] };
 const kindsPlayed = new Set();
+const ENGINE = process.env.TEKA_V2_PROBE_ENGINE ?? "chromium";
+const ENGINE_OK = ENGINE === "chromium" || ENGINE === "webkit";
+const SUFFIX = ENGINE === "webkit" ? "-webkit" : "";
+// Only a whitelisted value is ever reported.
+if (ENGINE === "webkit") report.engine = ENGINE;
 
 /** The only errors whose text is reported: our own fixed messages. */
 class CheckFailed extends Error {}
@@ -240,7 +248,7 @@ function named(text) {
 async function shoot(page, grade, stage) {
   for (const [size, viewport] of Object.entries(SIZES)) {
     await page.setViewportSize(viewport);
-    await page.screenshot({ path: path.join(outDir, `${day}-${grade}-${size}-${stage}.png`) });
+    await page.screenshot({ path: path.join(outDir, `${day}-${grade}-${size}-${stage}${SUFFIX}.png`) });
     report.screenshots += 1;
     check(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), `no horizontal overflow at ${size} (${stage})`);
   }
@@ -390,6 +398,7 @@ async function signIn(page, fx) {
 }
 
 async function main() {
+  check(ENGINE_OK, "TEKA_V2_PROBE_ENGINE must be chromium or webkit");
   check(/^2026-09-(0[1-9]|[12]\d|30)$/.test(day ?? "") && /^[1-5]$/.test(batch ?? "") && Boolean(fixtureFile && outDir), "usage: DAY BATCH FIXTURE.json OUTDIR");
   report.step = "inputs";
   const fx = loadFixture();
@@ -398,8 +407,9 @@ async function main() {
   check(day !== BASELINE_DAY || cookie !== null, "the baseline day needs the fixture cookie");
   fs.mkdirSync(outDir, { recursive: true });
 
-  const { chromium } = require("@playwright/test");
-  const browser = await chromium.launch({ args: ["--autoplay-policy=no-user-gesture-required"] });
+  const playwright = require("@playwright/test");
+  // The autoplay switch is a Chromium flag: WebKit is launched without arguments.
+  const browser = await playwright[ENGINE].launch(ENGINE === "chromium" ? { args: ["--autoplay-policy=no-user-gesture-required"] } : {});
   try {
     const context = await browser.newContext({ baseURL: ORIGIN, locale: "fr-FR", timezoneId: "Africa/Kinshasa", viewport: SIZES[1440], reducedMotion: "reduce", serviceWorkers: "block" });
     context.setDefaultTimeout(8_000);
@@ -436,7 +446,8 @@ main()
     process.stdout.write(text);
     process.exitCode = report.result === "passed" ? 0 : 1;
     try {
-      if (/^2026-09-\d\d$/.test(day) && /^[1-5]$/.test(batch)) fs.writeFileSync(path.join(outDir, `${day}-b${batch}.json`), text);
+      // A refused engine writes nothing: it must not replace an earlier default report.
+      if (ENGINE_OK && /^2026-09-\d\d$/.test(day) && /^[1-5]$/.test(batch)) fs.writeFileSync(path.join(outDir, `${day}-b${batch}${SUFFIX}.json`), text);
     } catch {
       process.exitCode = 1;
     }

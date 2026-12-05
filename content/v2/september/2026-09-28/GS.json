@@ -1,0 +1,121 @@
+{
+  "schema": "teka-v2-september-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-9026",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-09-28",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Il, elle, ils",
+      "parentSummaryFr": "Objectif travaillé : comprendre de qui on parle avec « il », « elle » ou « ils ». À la maison, racontez ce que fait quelqu’un avec ces mots. Pour prolonger, écoutez librement la pluie, les voix du marché ou une sonnette de vélo en regardant d’où vient le son. C’est facultatif.",
+      "objectiveIds": ["LAN.SYN.GS.01"],
+      "activities": [
+        {
+          "key": "gs-b4-0928-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.SYN.GS.01",
+          "introFr": "Un exemple : voici un garçon. Il bâille. Pour un garçon, on dit « il ». Pour une fille, on dit « elle ».",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-GS-0928-A1-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-B2-GS-BOY-YAWN", "version": 1 },
+          "promptFr": "Elle lit un livre. Touche la bonne image.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-GS-0928-A1-PROMPT", "version": 1 },
+          "helpFr": "Écoute le premier mot : « elle ». Parle-t-on d’une fille, d’un garçon ou de deux enfants ?",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-GS-0928-A1-HELP", "version": 1 },
+          "positiveFr": "Oui : « elle », c’est la fille. Elle lit un livre.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-GS-0928-A1-POS", "version": 1 },
+          "retryFr": "Pas encore. « Elle » désigne une fille toute seule.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-GS-0928-A1-RETRY", "version": 1 },
+          "params": {
+            "choices": [
+              { "key": "garcon", "labelFr": "un garçon avec un livre", "illustration": { "mediaId": "MED2-P04-ART-B4-GS-BOY-READ-MAT", "version": 1 } },
+              { "key": "deux", "labelFr": "deux enfants avec un livre", "illustration": { "mediaId": "MED2-P04-ART-B4-GS-TWO-READ-MAT", "version": 1 } },
+              { "key": "fille", "labelFr": "une fille avec un livre", "illustration": { "mediaId": "MED2-P04-ART-B2-MS-GIRL-READ-MAT", "version": 1 } }
+            ],
+            "correctKey": "fille"
+          }
+        },
+        {
+          "key": "gs-b4-0928-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.SYN.GS.01",
+          "introFr": "Un autre exemple : voici une fille. Elle dort. Le mot « elle » parle d’elle.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-GS-0928-A2-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-B2-MS-GIRL-SLEEP-MAT", "version": 1 },
+          "promptFr": "Il lit un livre. Qui est-ce ?",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-GS-0928-A2-PROMPT", "version": 1 },
+          "helpFr": "« Il lit » : une seule personne. Est-ce la fille, ou le garçon ?",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-GS-0928-A2-HELP", "version": 1 },
+          "positiveFr": "Oui : « il », c’est le garçon. Il lit un livre.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-GS-0928-A2-POS", "version": 1 },
+          "retryFr": "Pas encore. Cherche le garçon qui est tout seul.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-GS-0928-A2-RETRY", "version": 1 },
+          "params": {
+            "choices": [
+              { "key": "garcon", "labelFr": "un garçon avec un livre", "illustration": { "mediaId": "MED2-P04-ART-B4-GS-BOY-READ-MAT", "version": 1 } },
+              { "key": "fille", "labelFr": "une fille avec un livre", "illustration": { "mediaId": "MED2-P04-ART-B2-MS-GIRL-READ-MAT", "version": 1 } },
+              { "key": "deux", "labelFr": "deux enfants avec un livre", "illustration": { "mediaId": "MED2-P04-ART-B4-GS-TWO-READ-MAT", "version": 1 } }
+            ],
+            "correctKey": "garcon"
+          }
+        },
+        {
+          "key": "gs-b4-0928-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.SYN.GS.01",
+          "introFr": "Voici une fille : elle dort. Quand on parle d’un garçon et d’une fille ensemble, on dit « ils » : ils dorment.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-GS-0928-A3-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-B2-MS-GIRL-SLEEP-MAT", "version": 1 },
+          "promptFr": "Ils lisent un livre. Touche la bonne image.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-GS-0928-A3-PROMPT", "version": 1 },
+          "helpFr": "Écoute : « ils lisent ». Parle-t-on d’une seule personne, ou de deux ?",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-GS-0928-A3-HELP", "version": 1 },
+          "positiveFr": "Oui : « ils », ce sont les deux enfants. Ils lisent.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-GS-0928-A3-POS", "version": 1 },
+          "retryFr": "Pas encore. « Ils lisent » : il faut deux enfants.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-GS-0928-A3-RETRY", "version": 1 },
+          "params": {
+            "choices": [
+              { "key": "fille", "labelFr": "une fille avec un livre", "illustration": { "mediaId": "MED2-P04-ART-B2-MS-GIRL-READ-MAT", "version": 1 } },
+              { "key": "deux", "labelFr": "deux enfants avec un livre", "illustration": { "mediaId": "MED2-P04-ART-B4-GS-TWO-READ-MAT", "version": 1 } },
+              { "key": "garcon", "labelFr": "un garçon avec un livre", "illustration": { "mediaId": "MED2-P04-ART-B4-GS-BOY-READ-MAT", "version": 1 } }
+            ],
+            "correctKey": "deux"
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Demandes seulement : aucun fichier, aucune empreinte, aucune approbation.",
+    "illustrationStyle": "Style plat, chaleureux, pour jeunes enfants, fond clair et simple. Aucun texte, chiffre, flèche, coche ni mise en valeur qui désigne une réponse.",
+    "requests": [
+      { "mediaId": "MED2-P04-ART-B2-GS-BOY-YAWN", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Un garçon bâille près d’un oreiller.", "contentDetail": "Same boy as BOY-HUNGRY, same framing: yawning beside a pillow. No food.", "usedBy": ["GS:gs-b4-0928-1:intro_illustration"] },
+      { "mediaId": "MED2-P04-ART-B2-MS-GIRL-SLEEP-MAT", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Une fille dort sur une natte.", "contentDetail": "NEW. Base scene set: one girl lying asleep, eyes closed, on a woven mat in open ground. No tree.", "usedBy": ["GS:gs-b4-0928-2:intro_illustration", "GS:gs-b4-0928-3:intro_illustration"] },
+      { "mediaId": "MED2-P04-ART-B2-MS-GIRL-READ-MAT", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Une fille regarde un livre sur une natte.", "contentDetail": "NEW. Same girl sitting on the same mat, looking at an open picture book without lettering. No tree.", "usedBy": ["GS:gs-b4-0928-1:choice:fille", "GS:gs-b4-0928-2:choice:fille", "GS:gs-b4-0928-3:choice:fille"] },
+      { "mediaId": "MED2-P04-ART-B4-GS-BOY-READ-MAT", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Un garçon regarde un livre sur une natte.", "contentDetail": "NEW. Same mat, book, pose and framing as MED2-P04-ART-B2-MS-GIRL-READ-MAT, with one boy instead of the girl, clearly readable as a boy. No tree.", "usedBy": ["GS:gs-b4-0928-1:choice:garcon", "GS:gs-b4-0928-2:choice:garcon", "GS:gs-b4-0928-3:choice:garcon"] },
+      { "mediaId": "MED2-P04-ART-B4-GS-TWO-READ-MAT", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Un garçon et une fille regardent un livre sur une natte.", "contentDetail": "NEW. Same mat and framing: the girl of GIRL-READ-MAT and the boy of BOY-READ-MAT sit side by side looking at one open book without lettering. No tree.", "usedBy": ["GS:gs-b4-0928-1:choice:deux", "GS:gs-b4-0928-2:choice:deux", "GS:gs-b4-0928-3:choice:deux"] },
+      { "mediaId": "MED2-P04-VOICE-GS-0928-A1-INTRO", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0928-1:intro_audio"], "transcriptFr": "Un exemple : voici un garçon. Il bâille. Pour un garçon, on dit « il ». Pour une fille, on dit « elle »." },
+      { "mediaId": "MED2-P04-VOICE-GS-0928-A1-PROMPT", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0928-1:prompt_audio"], "transcriptFr": "Elle lit un livre. Touche la bonne image." },
+      { "mediaId": "MED2-P04-VOICE-GS-0928-A1-HELP", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0928-1:help_audio"], "transcriptFr": "Écoute le premier mot : « elle ». Parle-t-on d’une fille, d’un garçon ou de deux enfants ?" },
+      { "mediaId": "MED2-P04-VOICE-GS-0928-A1-POS", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0928-1:positive_audio"], "transcriptFr": "Oui : « elle », c’est la fille. Elle lit un livre." },
+      { "mediaId": "MED2-P04-VOICE-GS-0928-A1-RETRY", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0928-1:retry_audio"], "transcriptFr": "Pas encore. « Elle » désigne une fille toute seule." },
+      { "mediaId": "MED2-P04-VOICE-GS-0928-A2-INTRO", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0928-2:intro_audio"], "transcriptFr": "Un autre exemple : voici une fille. Elle dort. Le mot « elle » parle d’elle." },
+      { "mediaId": "MED2-P04-VOICE-GS-0928-A2-PROMPT", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0928-2:prompt_audio"], "transcriptFr": "Il lit un livre. Qui est-ce ?" },
+      { "mediaId": "MED2-P04-VOICE-GS-0928-A2-HELP", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0928-2:help_audio"], "transcriptFr": "« Il lit » : une seule personne. Est-ce la fille, ou le garçon ?" },
+      { "mediaId": "MED2-P04-VOICE-GS-0928-A2-POS", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0928-2:positive_audio"], "transcriptFr": "Oui : « il », c’est le garçon. Il lit un livre." },
+      { "mediaId": "MED2-P04-VOICE-GS-0928-A2-RETRY", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0928-2:retry_audio"], "transcriptFr": "Pas encore. Cherche le garçon qui est tout seul." },
+      { "mediaId": "MED2-P04-VOICE-GS-0928-A3-INTRO", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0928-3:intro_audio"], "transcriptFr": "Voici une fille : elle dort. Quand on parle d’un garçon et d’une fille ensemble, on dit « ils » : ils dorment." },
+      { "mediaId": "MED2-P04-VOICE-GS-0928-A3-PROMPT", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0928-3:prompt_audio"], "transcriptFr": "Ils lisent un livre. Touche la bonne image." },
+      { "mediaId": "MED2-P04-VOICE-GS-0928-A3-HELP", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0928-3:help_audio"], "transcriptFr": "Écoute : « ils lisent ». Parle-t-on d’une seule personne, ou de deux ?" },
+      { "mediaId": "MED2-P04-VOICE-GS-0928-A3-POS", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0928-3:positive_audio"], "transcriptFr": "Oui : « ils », ce sont les deux enfants. Ils lisent." },
+      { "mediaId": "MED2-P04-VOICE-GS-0928-A3-RETRY", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b4-0928-3:retry_audio"], "transcriptFr": "Pas encore. « Ils lisent » : il faut deux enfants." }
+    ]
+  }
+}

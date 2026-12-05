@@ -1,0 +1,129 @@
+{
+  "schema": "teka-v2-september-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-9022",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2026-09-22",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Un chapeau pour chaque ami",
+      "parentSummaryFr": "Votre enfant donne un seul chapeau à chaque ami, avec deux puis trois amis. Chez vous, proposez-lui de donner un seul objet à chaque personne. Vous pouvez aussi nommer ensemble les ronds et les étoiles.",
+      "objectiveIds": ["MAT.CARD.PS.01"],
+      "activities": [
+        {
+          "key": "d0922-deux",
+          "kind": "build_collection",
+          "objectiveId": "MAT.CARD.PS.01",
+          "introFr": "Regarde comment je fais. Voici un tabouret. Je lui donne une balle, une seule. Le tabouret a sa balle.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-PS-0922-A1-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-BALL-ON-STOOL", "version": 1 },
+          "promptFr": "Donne un chapeau au chat et un chapeau au chien.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-PS-0922-A1-PROMPT", "version": 1 },
+          "helpFr": "Regarde le chat : un seul chapeau. Puis regarde le chien.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-PS-0922-A1-HELP", "version": 1 },
+          "positiveFr": "Le chat a son chapeau, le chien a son chapeau.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-PS-0922-A1-POS", "version": 1 },
+          "retryFr": "Regardons les amis un par un. Un seul chapeau pour chacun.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-PS-0922-A1-RETRY", "version": 1 },
+          "params": {
+            "token": { "labelFr": "un chapeau avec des ronds", "illustration": { "mediaId": "MED2-P04-ART-B4-PS-HAT-ROUND", "version": 1 } },
+            "supply": 3,
+            "targets": [
+              { "key": "chat", "labelFr": "le chat", "illustration": { "mediaId": "MED2-PILOT-ART-CAT", "version": 1 }, "count": 1 },
+              { "key": "chien", "labelFr": "le chien", "illustration": { "mediaId": "MED2-P04-ART-B3-PS-DOG", "version": 1 }, "count": 1 }
+            ],
+            "showNumbers": false
+          }
+        },
+        {
+          "key": "d0922-trois",
+          "kind": "build_collection",
+          "objectiveId": "MAT.CARD.PS.01",
+          "introFr": "Une amie arrive : la chèvre. Maintenant, trois amis veulent un chapeau.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-PS-0922-A2-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-BALL-ON-STOOL", "version": 1 },
+          "promptFr": "Donne un chapeau à chaque ami.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-PS-0922-A2-PROMPT", "version": 1 },
+          "helpFr": "Va d’un ami à l’autre. Est-ce qu’il a déjà son chapeau ?",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-PS-0922-A2-HELP", "version": 1 },
+          "positiveFr": "Un, deux, trois amis, et chacun a un chapeau.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-PS-0922-A2-POS", "version": 1 },
+          "retryFr": "Regarde encore chaque ami. Tu peux ajouter ou enlever un chapeau.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-PS-0922-A2-RETRY", "version": 1 },
+          "params": {
+            "token": { "labelFr": "un chapeau avec des étoiles", "illustration": { "mediaId": "MED2-P04-ART-B4-PS-HAT-STAR", "version": 1 } },
+            "supply": 4,
+            "targets": [
+              { "key": "chat", "labelFr": "le chat", "illustration": { "mediaId": "MED2-PILOT-ART-CAT", "version": 1 }, "count": 1 },
+              { "key": "chien", "labelFr": "le chien", "illustration": { "mediaId": "MED2-P04-ART-B3-PS-DOG", "version": 1 }, "count": 1 },
+              { "key": "chevre", "labelFr": "la chèvre", "illustration": { "mediaId": "MED2-P04-ART-B3-PS-GOAT", "version": 1 }, "count": 1 }
+            ],
+            "showNumbers": false
+          }
+        },
+        {
+          "key": "d0922-reste",
+          "kind": "build_collection",
+          "objectiveId": "MAT.CARD.PS.01",
+          "introFr": "Voici la poupée et deux poussins. Il y a beaucoup de chapeaux. Il peut en rester.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-PS-0922-A3-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-BALL-ON-STOOL", "version": 1 },
+          "promptFr": "Un seul chapeau pour chaque ami. Garde les autres.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-PS-0922-A3-PROMPT", "version": 1 },
+          "helpFr": "Quand un ami a son chapeau, passe au suivant. Les autres chapeaux attendent.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-PS-0922-A3-HELP", "version": 1 },
+          "positiveFr": "Chacun a son chapeau. Avec un grand, cherche des ronds et des étoiles sur les chapeaux.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-PS-0922-A3-POS", "version": 1 },
+          "retryFr": "Regardons encore : chaque ami veut un chapeau, un seul.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-PS-0922-A3-RETRY", "version": 1 },
+          "params": {
+            "token": { "labelFr": "un chapeau avec des ronds", "illustration": { "mediaId": "MED2-P04-ART-B4-PS-HAT-ROUND", "version": 1 } },
+            "supply": 6,
+            "targets": [
+              { "key": "poupee", "labelFr": "la poupée", "illustration": { "mediaId": "MED2-P04-ART-B2-PS-DOLL", "version": 1 }, "count": 1 },
+              { "key": "poussin-un", "labelFr": "le premier poussin", "illustration": { "mediaId": "MED2-P04-ART-B2-PS-CHICK", "version": 1 }, "count": 1 },
+              { "key": "poussin-deux", "labelFr": "le deuxième poussin", "illustration": { "mediaId": "MED2-P04-ART-B2-PS-CHICK", "version": 1 }, "count": 1 }
+            ],
+            "showNumbers": false
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Authoring requests only: no bytes, digests, rights or review.",
+    "illustrationStyle": "Flat, warm, child-friendly, plain light background. No text, numerals, arrows or answer marks.",
+    "requests": [
+      { "mediaId": "MED2-P04-ART-BALL-ON-STOOL", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Une balle posée sur un tabouret.", "contentDetail": "Exactly one ball resting on exactly one stool.", "usedBy": ["PS:d0922-deux:intro_illustration", "PS:d0922-trois:intro_illustration", "PS:d0922-reste:intro_illustration"] },
+      { "mediaId": "MED2-PILOT-ART-CAT", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Un chat assis.", "contentDetail": "One whole sitting cat, friendly, seen from the side or front. Also the intro picture of MS tri-3 (« le chat est un animal »), a round where no cat is on screen.", "usedBy": ["PS:d0922-deux:target:chat", "PS:d0922-trois:target:chat"] },
+      { "mediaId": "MED2-P04-ART-B3-PS-DOG", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Un chien.", "contentDetail": "NEW. One whole friendly dog standing, side view, alone on a plain background.", "usedBy": ["PS:d0922-deux:target:chien", "PS:d0922-trois:target:chien"] },
+      { "mediaId": "MED2-P04-ART-B3-PS-GOAT", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Une chèvre.", "contentDetail": "NEW. One whole standing goat, side view, small horns, alone on a plain background.", "usedBy": ["PS:d0922-trois:target:chevre"] },
+      { "mediaId": "MED2-P04-ART-B2-PS-DOLL", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Une poupée.", "contentDetail": "One soft cloth doll of Central African appearance, whole body, sitting, simple plain dress, bare feet. Master design for the three DOLL close-ups.", "usedBy": ["PS:d0922-reste:target:poupee"] },
+      { "mediaId": "MED2-P04-ART-B2-PS-CHICK", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Un poussin.", "contentDetail": "Exactly one small yellow chick standing, whole body visible, facing slightly sideways. No grain, no hen. The player repeats this single picture.", "usedBy": ["PS:d0922-reste:target:poussin-un", "PS:d0922-reste:target:poussin-deux"] },
+      { "mediaId": "MED2-P04-ART-B4-PS-HAT-ROUND", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Un chapeau avec des ronds.", "contentDetail": "NEW. Exactly one simple sun hat, alone, front view, with a few large clearly round motifs and no other motif. Readable at small token size. Same shape and framing as HAT-STAR.", "usedBy": ["PS:d0922-deux:token", "PS:d0922-reste:token"] },
+      { "mediaId": "MED2-P04-ART-B4-PS-HAT-STAR", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Un chapeau avec des étoiles.", "contentDetail": "NEW. Exactly one simple sun hat, alone, front view, with a few large clearly star-shaped motifs and no other motif. Readable at small token size. Same shape and framing as HAT-ROUND.", "usedBy": ["PS:d0922-trois:token"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0922-A1-INTRO", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Regarde comment je fais. Voici un tabouret. Je lui donne une balle, une seule. Le tabouret a sa balle.", "usedBy": ["PS:d0922-deux:intro_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0922-A1-PROMPT", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Donne un chapeau au chat et un chapeau au chien.", "usedBy": ["PS:d0922-deux:prompt_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0922-A1-HELP", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Regarde le chat : un seul chapeau. Puis regarde le chien.", "usedBy": ["PS:d0922-deux:help_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0922-A1-POS", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Le chat a son chapeau, le chien a son chapeau.", "usedBy": ["PS:d0922-deux:positive_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0922-A1-RETRY", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Regardons les amis un par un. Un seul chapeau pour chacun.", "usedBy": ["PS:d0922-deux:retry_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0922-A2-INTRO", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Une amie arrive : la chèvre. Maintenant, trois amis veulent un chapeau.", "usedBy": ["PS:d0922-trois:intro_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0922-A2-PROMPT", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Donne un chapeau à chaque ami.", "usedBy": ["PS:d0922-trois:prompt_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0922-A2-HELP", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Va d’un ami à l’autre. Est-ce qu’il a déjà son chapeau ?", "usedBy": ["PS:d0922-trois:help_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0922-A2-POS", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Un, deux, trois amis, et chacun a un chapeau.", "usedBy": ["PS:d0922-trois:positive_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0922-A2-RETRY", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Regarde encore chaque ami. Tu peux ajouter ou enlever un chapeau.", "usedBy": ["PS:d0922-trois:retry_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0922-A3-INTRO", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Voici la poupée et deux poussins. Il y a beaucoup de chapeaux. Il peut en rester.", "usedBy": ["PS:d0922-reste:intro_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0922-A3-PROMPT", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Un seul chapeau pour chaque ami. Garde les autres.", "usedBy": ["PS:d0922-reste:prompt_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0922-A3-HELP", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Quand un ami a son chapeau, passe au suivant. Les autres chapeaux attendent.", "usedBy": ["PS:d0922-reste:help_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0922-A3-POS", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Chacun a son chapeau. Avec un grand, cherche des ronds et des étoiles sur les chapeaux.", "usedBy": ["PS:d0922-reste:positive_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0922-A3-RETRY", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Regardons encore : chaque ami veut un chapeau, un seul.", "usedBy": ["PS:d0922-reste:retry_audio"] }
+    ]
+  }
+}
