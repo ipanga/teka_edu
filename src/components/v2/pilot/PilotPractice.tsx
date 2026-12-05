@@ -6,11 +6,16 @@
  * last answer. The mechanic stays mounted from practice to solved, so the child still sees what
  * they chose next to « Bravo ! ».
  */
-import { useId, useRef, useState } from "react";
+import { useId, useRef, useState, type ReactNode } from "react";
 import type { PilotActivity, PilotAnswer, PilotResult } from "@/shared/contracts/v2/pilot";
+import { BuildCollection } from "./BuildCollection";
 import { CompareQuantities } from "./CompareQuantities";
 import { COPY } from "./copy";
+import { GuidedPractice } from "./GuidedPractice";
 import { ListenAndChoose } from "./ListenAndChoose";
+import { MatchEqualSets } from "./MatchEqualSets";
+import type { PilotMechanicProps } from "./mechanics";
+import { OrderSequence } from "./OrderSequence";
 import { usePilotPlayer } from "./PilotContext";
 import { PilotFeedback } from "./PilotFeedback";
 import { OkaFigure, PilotAudioHint, useOkaClass } from "./PilotFoot";
@@ -46,7 +51,7 @@ export function PilotPractice({ activity, lastResult, feedbackKey, solved, isLas
 
   const showRetry = !solved && (lastResult === "retry" || lastResult === "invalid") && dismissed !== feedbackKey;
   const disabled = busy || solved;
-  const okaClass = useOkaClass(solved ? "cheer" : showRetry ? "think" : "neutral");
+  const okaClass = useOkaClass(solved && activity.kind !== "guided_practice" ? "cheer" : showRetry ? "think" : "neutral");
 
   const toggleHelp = () => {
     const open = !helpOpen;
@@ -83,13 +88,7 @@ export function PilotPractice({ activity, lastResult, feedbackKey, solved, isLas
           <PilotAudioHint clipId={promptClipId(activity.key)} audio={activity.promptAudio} />
 
           <div ref={mechanicRef} className={styles.mechanic}>
-            {activity.kind === "listen_and_choose" ? (
-              <ListenAndChoose activity={activity} {...mechanic} />
-            ) : activity.kind === "sort_by_group" ? (
-              <SortByGroup activity={activity} {...mechanic} />
-            ) : (
-              <CompareQuantities activity={activity} {...mechanic} />
-            )}
+            {renderMechanic(activity, mechanic)}
           </div>
         </div>
       </section>
@@ -108,4 +107,26 @@ export function PilotPractice({ activity, lastResult, feedbackKey, solved, isLas
       </footer>
     </>
   );
+}
+
+/** Exhaustive: a new kind without a component is a type error. */
+function renderMechanic(activity: PilotActivity, props: Omit<PilotMechanicProps, "activity">): ReactNode {
+  switch (activity.kind) {
+    case "listen_and_choose":
+      return <ListenAndChoose activity={activity} {...props} />;
+    case "sort_by_group":
+      return <SortByGroup activity={activity} {...props} />;
+    case "compare_quantities":
+      return <CompareQuantities activity={activity} {...props} />;
+    case "order_sequence":
+      return <OrderSequence activity={activity} {...props} />;
+    case "build_collection":
+      return <BuildCollection activity={activity} {...props} />;
+    case "match_equal_sets":
+      return <MatchEqualSets activity={activity} {...props} />;
+    case "guided_practice":
+      return <GuidedPractice activity={activity} {...props} />;
+    default:
+      return activity satisfies never;
+  }
 }

@@ -1,0 +1,122 @@
+{
+  "schema": "teka-v2-september-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-9002",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-09-01",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Qui fait quoi dans la cour ?",
+      "parentSummaryFr": "Votre enfant écoute une courte description et touche l’image de l’action : courir, être assis, porter. L’écran observe la compréhension, pas la parole. À la fin, une petite histoire à écouter, sans question.",
+      "objectiveIds": ["LAN.VOC.MS.01"],
+      "activities": [
+        {
+          "key": "ms0901-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.MS.01",
+          "introFr": "Voici la cour. Écoute un exemple : cet enfant pousse. Ses mains font avancer quelque chose. Maintenant, écoute bien et regarde les trois images.",
+          "introAudio": { "mediaId": "MED2-P04-V-MS-0901-1-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-PUSH", "version": 1 },
+          "promptFr": "Touche l’enfant qui court.",
+          "promptAudio": { "mediaId": "MED2-P04-V-MS-0901-1-PROMPT", "version": 1 },
+          "helpFr": "Courir, c’est avancer très vite avec ses jambes. Regarde les jambes de chaque enfant.",
+          "helpAudio": { "mediaId": "MED2-P04-V-MS-0901-1-HELP", "version": 1 },
+          "positiveFr": "Oui, cet enfant court dans la cour.",
+          "positiveAudio": { "mediaId": "MED2-P04-V-MS-0901-1-POS", "version": 1 },
+          "retryFr": "Écoute encore : qui court ? Regarde bien les jambes.",
+          "retryAudio": { "mediaId": "MED2-P04-V-MS-0901-1-RETRY", "version": 1 },
+          "params": {
+            "choices": [
+              { "key": "assis", "labelFr": "première image", "illustration": { "mediaId": "MED2-P04-ART-SIT", "version": 1 } },
+              { "key": "court", "labelFr": "deuxième image", "illustration": { "mediaId": "MED2-P04-ART-RUN", "version": 1 } },
+              { "key": "porte", "labelFr": "troisième image", "illustration": { "mediaId": "MED2-P04-ART-CARRY", "version": 1 } }
+            ],
+            "correctKey": "court"
+          }
+        },
+        {
+          "key": "ms0901-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.MS.01",
+          "introFr": "Un autre exemple : cet enfant tire. Il fait venir quelque chose vers lui. Écoute maintenant la nouvelle action.",
+          "introAudio": { "mediaId": "MED2-P04-V-MS-0901-2-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-PULL", "version": 1 },
+          "promptFr": "Touche l’enfant qui est assis.",
+          "promptAudio": { "mediaId": "MED2-P04-V-MS-0901-2-PROMPT", "version": 1 },
+          "helpFr": "Être assis, c’est poser ses fesses et se reposer, sans marcher. Regarde chaque enfant.",
+          "helpAudio": { "mediaId": "MED2-P04-V-MS-0901-2-HELP", "version": 1 },
+          "positiveFr": "Oui, cet enfant est assis.",
+          "positiveAudio": { "mediaId": "MED2-P04-V-MS-0901-2-POS", "version": 1 },
+          "retryFr": "Écoute encore : qui est assis ? Regarde bien chaque image.",
+          "retryAudio": { "mediaId": "MED2-P04-V-MS-0901-2-RETRY", "version": 1 },
+          "params": {
+            "choices": [
+              { "key": "porte", "labelFr": "première image", "illustration": { "mediaId": "MED2-P04-ART-CARRY", "version": 1 } },
+              { "key": "court", "labelFr": "deuxième image", "illustration": { "mediaId": "MED2-P04-ART-RUN", "version": 1 } },
+              { "key": "assis", "labelFr": "troisième image", "illustration": { "mediaId": "MED2-P04-ART-SIT", "version": 1 } }
+            ],
+            "correctKey": "assis"
+          }
+        },
+        {
+          "key": "ms0901-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.MS.01",
+          "introFr": "Encore un exemple : cet enfant fait bonjour avec sa main. Écoute bien la prochaine description.",
+          "introAudio": { "mediaId": "MED2-P04-V-MS-0901-3-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-WAVE", "version": 1 },
+          "promptFr": "Touche l’enfant qui porte quelque chose.",
+          "promptAudio": { "mediaId": "MED2-P04-V-MS-0901-3-PROMPT", "version": 1 },
+          "helpFr": "Porter, c’est tenir une chose pour la soulever. Regarde les bras de chaque enfant.",
+          "helpAudio": { "mediaId": "MED2-P04-V-MS-0901-3-HELP", "version": 1 },
+          "positiveFr": "Oui ! Petite histoire : un matin, Lisa court dans la cour. Puis elle s’assoit. Enfin, elle porte son sac et rentre.",
+          "positiveAudio": { "mediaId": "MED2-P04-V-MS-0901-3-POS", "version": 1 },
+          "retryFr": "Écoute encore : qui porte quelque chose ? Regarde les bras.",
+          "retryAudio": { "mediaId": "MED2-P04-V-MS-0901-3-RETRY", "version": 1 },
+          "params": {
+            "choices": [
+              { "key": "porte", "labelFr": "première image", "illustration": { "mediaId": "MED2-P04-ART-CARRY", "version": 1 } },
+              { "key": "assis", "labelFr": "deuxième image", "illustration": { "mediaId": "MED2-P04-ART-SIT", "version": 1 } },
+              { "key": "court", "labelFr": "troisième image", "illustration": { "mediaId": "MED2-P04-ART-RUN", "version": 1 } }
+            ],
+            "correctKey": "porte"
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. Pictures and French audio are still to be produced and reviewed.",
+    "illustrationStyle": "One flat, warm, child-friendly style set in Central Africa. No text, letters, numerals, arrows, ticks or highlights. Similar visual weight across the pictures of one activity.",
+    "requests": [
+      { "mediaId": "MED2-P04-ART-RUN", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Un enfant court.", "contentDetail": "One child running.", "usedBy": ["MS:ms0901-1:choice:court", "MS:ms0901-2:choice:court", "MS:ms0901-3:choice:court"] },
+      { "mediaId": "MED2-P04-ART-SIT", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Un enfant est assis sur un tabouret.", "contentDetail": "The same child as in RUN, sitting on a stool.", "usedBy": ["MS:ms0901-1:choice:assis", "MS:ms0901-2:choice:assis", "MS:ms0901-3:choice:assis"] },
+      { "mediaId": "MED2-P04-ART-CARRY", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Un enfant porte un carton.", "contentDetail": "The same child as in RUN, carrying a cardboard box.", "usedBy": ["MS:ms0901-1:choice:porte", "MS:ms0901-2:choice:porte", "MS:ms0901-3:choice:porte"] },
+      { "mediaId": "MED2-P04-ART-PUSH", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Un enfant pousse un chariot portant un carton.", "contentDetail": "The same child as in RUN, pushing a wheeled trolley that holds a cardboard box.", "usedBy": ["MS:ms0901-1:intro_illustration"] },
+      { "mediaId": "MED2-P04-ART-PULL", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Un enfant tire un chariot portant un carton.", "contentDetail": "The same child as in RUN, pulling a wheeled trolley that holds a cardboard box.", "usedBy": ["MS:ms0901-2:intro_illustration"] },
+      { "mediaId": "MED2-P04-ART-WAVE", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Un enfant fait un signe de la main.", "contentDetail": "NEW. One child standing in a courtyard, waving one hand; holds nothing, not running.", "usedBy": ["MS:ms0901-3:intro_illustration"] },
+      { "mediaId": "MED2-P04-V-MS-0901-1-INTRO", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0901-1:intro_audio"], "transcriptFr": "Voici la cour. Écoute un exemple : cet enfant pousse. Ses mains font avancer quelque chose. Maintenant, écoute bien et regarde les trois images." },
+      { "mediaId": "MED2-P04-V-MS-0901-1-PROMPT", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0901-1:prompt_audio"], "transcriptFr": "Touche l’enfant qui court." },
+      { "mediaId": "MED2-P04-V-MS-0901-1-HELP", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0901-1:help_audio"], "transcriptFr": "Courir, c’est avancer très vite avec ses jambes. Regarde les jambes de chaque enfant." },
+      { "mediaId": "MED2-P04-V-MS-0901-1-POS", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0901-1:positive_audio"], "transcriptFr": "Oui, cet enfant court dans la cour." },
+      { "mediaId": "MED2-P04-V-MS-0901-1-RETRY", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0901-1:retry_audio"], "transcriptFr": "Écoute encore : qui court ? Regarde bien les jambes." },
+      { "mediaId": "MED2-P04-V-MS-0901-2-INTRO", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0901-2:intro_audio"], "transcriptFr": "Un autre exemple : cet enfant tire. Il fait venir quelque chose vers lui. Écoute maintenant la nouvelle action." },
+      { "mediaId": "MED2-P04-V-MS-0901-2-PROMPT", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0901-2:prompt_audio"], "transcriptFr": "Touche l’enfant qui est assis." },
+      { "mediaId": "MED2-P04-V-MS-0901-2-HELP", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0901-2:help_audio"], "transcriptFr": "Être assis, c’est poser ses fesses et se reposer, sans marcher. Regarde chaque enfant." },
+      { "mediaId": "MED2-P04-V-MS-0901-2-POS", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0901-2:positive_audio"], "transcriptFr": "Oui, cet enfant est assis." },
+      { "mediaId": "MED2-P04-V-MS-0901-2-RETRY", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0901-2:retry_audio"], "transcriptFr": "Écoute encore : qui est assis ? Regarde bien chaque image." },
+      { "mediaId": "MED2-P04-V-MS-0901-3-INTRO", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0901-3:intro_audio"], "transcriptFr": "Encore un exemple : cet enfant fait bonjour avec sa main. Écoute bien la prochaine description." },
+      { "mediaId": "MED2-P04-V-MS-0901-3-PROMPT", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0901-3:prompt_audio"], "transcriptFr": "Touche l’enfant qui porte quelque chose." },
+      { "mediaId": "MED2-P04-V-MS-0901-3-HELP", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0901-3:help_audio"], "transcriptFr": "Porter, c’est tenir une chose pour la soulever. Regarde les bras de chaque enfant." },
+      { "mediaId": "MED2-P04-V-MS-0901-3-POS", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0901-3:positive_audio"], "transcriptFr": "Oui ! Petite histoire : un matin, Lisa court dans la cour. Puis elle s’assoit. Enfin, elle porte son sac et rentre." },
+      { "mediaId": "MED2-P04-V-MS-0901-3-RETRY", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0901-3:retry_audio"], "transcriptFr": "Écoute encore : qui porte quelque chose ? Regarde les bras." }
+    ]
+  }
+}

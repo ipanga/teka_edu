@@ -130,7 +130,7 @@ const projects: Project[] = selected.map((name) => ({
 
 export default defineConfig({
   testDir: "tests/e2e-pilot",
-  testMatch: "pilot.spec.ts",
+  testMatch: ["pilot.spec.ts", "phase04-features.spec.ts"],
   fullyParallel: false,
   workers: 1,
   retries: 0,

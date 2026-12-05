@@ -5,7 +5,13 @@
  * no lesson id or version itself: the parent record that stores it pins (lessonId, version), so the
  * link cannot drift from the descriptor. Changing the shape below is a new schema literal.
  *
- * Three pilot mechanics, all selection-only (tap/click; nothing depends on drag):
+ * Pilot mechanics, all selection-only (tap/click; nothing depends on drag). The last four are additive
+ * variants of teka-v2-pilot/1 (existing descriptors and hashes are unchanged):
+ * - order_sequence:     put 3-5 pictured items in order (offered in an authored, shuffled order).
+ * - build_collection:   add identical tokens to 1-5 places until each holds its target count.
+ * - match_equal_sets:   choose, among 2-3 groups, the one with as many things as the model (« autant »).
+ * - guided_practice:    pictured steps done with an adult. Acknowledged only, never judged: its
+ *                       "correct" result is just the transport acknowledgement that advances the run.
  * - listen_and_choose:  hear a French prompt, choose one of 2-4 illustrated answers.
  * - sort_by_group:      select an item, then select the group it belongs to (2-3 groups, 2-8 items).
  * - compare_quantities: choose, among 2-3 illustrated groups, the one with the most / fewest things.
@@ -26,7 +32,15 @@ import { objectiveId } from "./curriculum";
 import { mediaRef, mediaRefKey, type MediaKind, type MediaRef } from "./media";
 
 export const PILOT_SCHEMA = "teka-v2-pilot/1" as const;
-export const PILOT_KINDS = ["listen_and_choose", "sort_by_group", "compare_quantities"] as const;
+export const PILOT_KINDS = [
+  "listen_and_choose",
+  "sort_by_group",
+  "compare_quantities",
+  "order_sequence",
+  "build_collection",
+  "match_equal_sets",
+  "guided_practice",
+] as const;
 export type PilotKind = (typeof PILOT_KINDS)[number];
 
 export const PILOT_MAX_OBJECTIVES = 6;
@@ -38,6 +52,11 @@ export const PILOT_MAX_GROUPS = 3;
 export const PILOT_MIN_ITEMS = 2;
 export const PILOT_MAX_ITEMS = 8;
 export const PILOT_MAX_QUANTITY = 10;
+export const PILOT_MIN_STEPS = 3;
+export const PILOT_MAX_STEPS = 5;
+export const PILOT_MAX_TARGETS = 5;
+export const PILOT_MAX_SUPPLY = 12;
+export const PILOT_MAX_GUIDED_STEPS = 5;
 /**
  * How a compare_quantities group is drawn: "compact" (a tight cluster) or "spread" (far apart). Optional; when
  * present the player draws the group with its FIXED anchor layout for that distribution (never a hash), the same
@@ -58,6 +77,11 @@ const issuer =
   (ctx: IssueSink): Issue =>
   (path, message) =>
     ctx.addIssue({ code: "custom", path, message });
+
+/** True when `keys` holds exactly the members of `of`, each once. */
+function isPermutation(keys: readonly string[], of: readonly string[]): boolean {
+  return keys.length === of.length && new Set(keys).size === keys.length && keys.every((k) => of.includes(k));
+}
 
 function uniqueOptions(options: readonly { key: string; labelFr: string; illustration: MediaRef }[], at: string, issue: Issue) {
   for (const k of duplicatesOf(options.map((o) => o.key))) issue([at], `duplicate_key:${k}`);
@@ -118,6 +142,76 @@ export const compareQuantitiesPilotParams = z
     for (const q of duplicatesOf(p.groups.map((g) => g.quantity))) issue(["groups"], `duplicate_quantity:${q}`);
   });
 
+export const orderSequencePilotParams = z
+  .strictObject({
+    /** Listed in the CORRECT order. */
+    items: z.array(z.strictObject(illustratedOption)).min(PILOT_MIN_STEPS).max(PILOT_MAX_STEPS),
+    /** The order the cards are offered in: authored (never shuffled at runtime) and not already solved. */
+    startOrder: z.array(pilotKey).min(PILOT_MIN_STEPS).max(PILOT_MAX_STEPS),
+  })
+  .superRefine((p, ctx) => {
+    const issue = issuer(ctx);
+    uniqueOptions(p.items, "items", issue);
+    const keys = p.items.map((i) => i.key);
+    if (!isPermutation(p.startOrder, keys)) issue(["startOrder"], "start_order_not_a_permutation");
+    else if (p.startOrder.every((k, i) => k === keys[i])) issue(["startOrder"], "start_order_already_solved");
+  });
+
+export const buildCollectionPilotParams = z
+  .strictObject({
+    /** The identical thing the child places, one picture per token. */
+    token: z.strictObject({ labelFr: safeText(60), illustration: mediaRef }),
+    /** How many tokens exist in total. */
+    supply: z.number().int().min(1).max(PILOT_MAX_SUPPLY),
+    /** Where tokens go, with the count each must hold. Places may share a picture (identical plates). */
+    targets: z
+      .array(z.strictObject({ ...illustratedOption, count: z.number().int().min(1).max(PILOT_MAX_QUANTITY) }))
+      .min(1)
+      .max(PILOT_MAX_TARGETS),
+    /** On-screen numbers, only where the lesson pedagogy allows them. */
+    showNumbers: z.boolean(),
+  })
+  .superRefine((p, ctx) => {
+    const issue = issuer(ctx);
+    for (const k of duplicatesOf(p.targets.map((t) => t.key))) issue(["targets"], `duplicate_key:${k}`);
+    for (const l of duplicatesOf(p.targets.map((t) => t.labelFr))) issue(["targets"], `duplicate_label:${l}`);
+    const total = p.targets.reduce((n, t) => n + t.count, 0);
+    if (p.supply < total) issue(["supply"], "supply_below_targets");
+    // With one place, a supply equal to the count would be solved by emptying the supply.
+    if (p.targets.length === 1 && p.supply === total) issue(["supply"], "supply_gives_the_answer");
+  });
+
+const quantityGroup = z.strictObject({
+  ...illustratedOption,
+  quantity: z.number().int().min(1).max(PILOT_MAX_QUANTITY),
+  distribution: z.enum(PILOT_DISTRIBUTIONS).optional(),
+});
+
+export const matchEqualSetsPilotParams = z
+  .strictObject({
+    model: quantityGroup,
+    groups: z.array(quantityGroup).min(PILOT_MIN_GROUPS).max(PILOT_MAX_GROUPS),
+  })
+  .superRefine((p, ctx) => {
+    const issue = issuer(ctx);
+    uniqueOptions(p.groups, "groups", issue);
+    if (p.groups.some((g) => g.key === p.model.key)) issue(["model"], `key_shared_with_group:${p.model.key}`);
+    // Option quantities stay distinct; only the answer equals the model.
+    for (const q of duplicatesOf(p.groups.map((g) => g.quantity))) issue(["groups"], `duplicate_quantity:${q}`);
+    const equal = p.groups.filter((g) => g.quantity === p.model.quantity);
+    if (equal.length === 0) issue(["groups"], "no_equal_group");
+    // The match must not be found by shape alone.
+    if (p.model.distribution && equal.some((g) => g.distribution === p.model.distribution)) issue(["groups"], "match_shares_model_distribution");
+  });
+
+export const guidedPracticePilotParams = z
+  .strictObject({
+    steps: z.array(z.strictObject(illustratedOption)).min(1).max(PILOT_MAX_GUIDED_STEPS),
+    /** How the adult leads the practice. */
+    adultPromptFr: safeText(300),
+  })
+  .superRefine((p, ctx) => uniqueOptions(p.steps, "steps", issuer(ctx)));
+
 /* ------------------------------------------------------------------ activities */
 
 /** General renderer fields shared by every mechanic: French text + French audio everywhere. */
@@ -145,7 +239,21 @@ export const listenAndChoosePilotActivity = z.strictObject({ ...activityCommon, 
 export const sortByGroupPilotActivity = z.strictObject({ ...activityCommon, kind: z.literal("sort_by_group"), params: sortByGroupPilotParams });
 export const compareQuantitiesPilotActivity = z.strictObject({ ...activityCommon, kind: z.literal("compare_quantities"), params: compareQuantitiesPilotParams });
 
-export const pilotActivity = z.discriminatedUnion("kind", [listenAndChoosePilotActivity, sortByGroupPilotActivity, compareQuantitiesPilotActivity]);
+export const orderSequencePilotActivity = z.strictObject({ ...activityCommon, kind: z.literal("order_sequence"), params: orderSequencePilotParams });
+export const buildCollectionPilotActivity = z.strictObject({ ...activityCommon, kind: z.literal("build_collection"), params: buildCollectionPilotParams });
+export const matchEqualSetsPilotActivity = z.strictObject({ ...activityCommon, kind: z.literal("match_equal_sets"), params: matchEqualSetsPilotParams });
+/** positive* is the neutral closing text; retry* stays required by the common shape and is never used. */
+export const guidedPracticePilotActivity = z.strictObject({ ...activityCommon, kind: z.literal("guided_practice"), params: guidedPracticePilotParams });
+
+export const pilotActivity = z.discriminatedUnion("kind", [
+  listenAndChoosePilotActivity,
+  sortByGroupPilotActivity,
+  compareQuantitiesPilotActivity,
+  orderSequencePilotActivity,
+  buildCollectionPilotActivity,
+  matchEqualSetsPilotActivity,
+  guidedPracticePilotActivity,
+]);
 export type PilotActivity = z.infer<typeof pilotActivity>;
 
 /* ------------------------------------------------------------------ media uses */
@@ -174,6 +282,24 @@ export function pilotActivityMediaUses(a: PilotActivity): PilotMediaUse[] {
     case "compare_quantities":
       for (const g of a.params.groups) uses.push(mediaUse(`group:${g.key}`, "illustration", g.illustration));
       break;
+    case "order_sequence":
+      for (const it of a.params.items) uses.push(mediaUse(`item:${it.key}`, "illustration", it.illustration));
+      break;
+    case "build_collection":
+      uses.push(mediaUse("token", "illustration", a.params.token.illustration));
+      for (const t of a.params.targets) uses.push(mediaUse(`target:${t.key}`, "illustration", t.illustration));
+      break;
+    case "match_equal_sets":
+      uses.push(mediaUse("model", "illustration", a.params.model.illustration));
+      for (const g of a.params.groups) uses.push(mediaUse(`group:${g.key}`, "illustration", g.illustration));
+      break;
+    case "guided_practice":
+      for (const s of a.params.steps) uses.push(mediaUse(`item:${s.key}`, "illustration", s.illustration));
+      break;
+    default: {
+      const unreachable: never = a;
+      return unreachable;
+    }
   }
   return uses;
 }
@@ -236,6 +362,25 @@ export const pilotAnswer = z.discriminatedUnion("kind", [
       .refine((as) => duplicatesOf(as.map((a) => a.itemKey)).length === 0, { message: "duplicate_item_assignment" }),
   }),
   z.strictObject({ kind: z.literal("compare_quantities"), groupKey: pilotKey }),
+  z.strictObject({
+    kind: z.literal("order_sequence"),
+    orderedKeys: z
+      .array(pilotKey)
+      .min(PILOT_MIN_STEPS)
+      .max(PILOT_MAX_STEPS)
+      .refine((ks) => duplicatesOf(ks).length === 0, { message: "duplicate_ordered_key" }),
+  }),
+  z.strictObject({
+    kind: z.literal("build_collection"),
+    /** One count per place (all places, each once), in any order. */
+    counts: z
+      .array(z.strictObject({ targetKey: pilotKey, count: z.number().int().min(0).max(PILOT_MAX_SUPPLY) }))
+      .min(1)
+      .max(PILOT_MAX_TARGETS)
+      .refine((cs) => duplicatesOf(cs.map((c) => c.targetKey)).length === 0, { message: "duplicate_target_count" }),
+  }),
+  z.strictObject({ kind: z.literal("match_equal_sets"), groupKey: pilotKey }),
+  z.strictObject({ kind: z.literal("guided_practice"), done: z.literal(true) }),
 ]);
 export type PilotAnswer = z.infer<typeof pilotAnswer>;
 
@@ -282,6 +427,28 @@ export function checkPilotAnswer(activity: PilotActivity, raw: unknown): PilotRe
       if (winners.length !== 1) return "invalid"; // unreachable for a validated activity
       return winners[0]!.key === answer.groupKey ? "correct" : "retry";
     }
+
+    if (answer.kind === "order_sequence" && activity.kind === "order_sequence") {
+      const keys = activity.params.items.map((i) => i.key);
+      if (!isPermutation(answer.orderedKeys, keys)) return "invalid";
+      return answer.orderedKeys.every((k, i) => k === keys[i]) ? "correct" : "retry";
+    }
+
+    if (answer.kind === "build_collection" && activity.kind === "build_collection") {
+      const { targets, supply } = activity.params;
+      const expected = new Map(targets.map((t) => [t.key, t.count] as const));
+      if (answer.counts.length !== expected.size || !answer.counts.every((c) => expected.has(c.targetKey))) return "invalid";
+      if (answer.counts.reduce((n, c) => n + c.count, 0) > supply) return "invalid";
+      return answer.counts.every((c) => expected.get(c.targetKey) === c.count) ? "correct" : "retry";
+    }
+
+    if (answer.kind === "match_equal_sets" && activity.kind === "match_equal_sets") {
+      const chosen = activity.params.groups.find((g) => g.key === answer.groupKey);
+      if (!chosen) return "invalid";
+      return chosen.quantity === activity.params.model.quantity ? "correct" : "retry";
+    }
+
+    if (answer.kind === "guided_practice" && activity.kind === "guided_practice") return "correct";
     return "invalid";
   } catch {
     return "invalid";

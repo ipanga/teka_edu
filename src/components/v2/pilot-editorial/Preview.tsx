@@ -9,6 +9,10 @@ const KIND_FR: Record<PilotActivity["kind"], string> = {
   listen_and_choose: "Écouter et choisir",
   sort_by_group: "Trier par groupe",
   compare_quantities: "Comparer des quantités",
+  order_sequence: "Mettre en ordre",
+  build_collection: "Construire une collection",
+  match_equal_sets: "Trouver autant",
+  guided_practice: "Pratique guidée (sans correction)",
 };
 
 function config(a: PilotActivity): string {
@@ -19,6 +23,14 @@ function config(a: PilotActivity): string {
       return `Groupes : ${a.params.groups.map((g) => g.labelFr).join(" · ")} — Éléments : ${a.params.items.map((i) => `${i.labelFr} → ${i.groupKey}`).join(" · ")}`;
     case "compare_quantities":
       return `Cible : ${a.params.target === "most" ? "le plus" : "le moins"} — ${a.params.groups.map((g) => `${g.labelFr} (${g.quantity})`).join(" · ")}`;
+    case "order_sequence":
+      return `Ordre attendu : ${a.params.items.map((i) => i.labelFr).join(" → ")} — Ordre proposé : ${a.params.startOrder.join(" · ")}`;
+    case "build_collection":
+      return `Jeton : ${a.params.token.labelFr} (${a.params.supply} disponibles) — Cibles : ${a.params.targets.map((t) => `${t.labelFr} (${t.count})`).join(" · ")} — Nombres à l’écran : ${a.params.showNumbers ? "oui" : "non"}`;
+    case "match_equal_sets":
+      return `Modèle : ${a.params.model.labelFr} (${a.params.model.quantity}) — Groupes : ${a.params.groups.map((g) => `${g.labelFr} (${g.quantity}${g.quantity === a.params.model.quantity ? ", bonne réponse" : ""})`).join(" · ")}`;
+    case "guided_practice":
+      return `Étapes : ${a.params.steps.map((s) => s.labelFr).join(" → ")} — Pour l’adulte : ${a.params.adultPromptFr}`;
   }
 }
 
@@ -51,9 +63,9 @@ export function PilotPreview({ content }: { content: unknown }) {
               <dd>{a.promptFr}</dd>
               <dt>Aide</dt>
               <dd>{a.helpFr}</dd>
-              <dt>Bravo</dt>
+              <dt>{a.kind === "guided_practice" ? "Fin de la pratique" : "Bravo"}</dt>
               <dd>{a.positiveFr}</dd>
-              <dt>Réessayer</dt>
+              <dt>{a.kind === "guided_practice" ? "Réessayer (non utilisé)" : "Réessayer"}</dt>
               <dd>{a.retryFr}</dd>
               <dt>Configuration</dt>
               <dd>{config(a)}</dd>

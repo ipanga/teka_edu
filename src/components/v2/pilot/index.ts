@@ -13,6 +13,10 @@ export { PilotAudioButton, type PilotAudioButtonProps } from "./PilotAudioButton
 export { ListenAndChoose } from "./ListenAndChoose";
 export { SortByGroup } from "./SortByGroup";
 export { CompareQuantities } from "./CompareQuantities";
+export { OrderSequence } from "./OrderSequence";
+export { BuildCollection } from "./BuildCollection";
+export { MatchEqualSets } from "./MatchEqualSets";
+export { GuidedPractice } from "./GuidedPractice";
 export type { PilotMechanicProps } from "./mechanics";
 export { createPilotAudioController, type PilotAudioController, type PilotAudioState, type PilotAudioStatus } from "./audio";
 export { quantityLayout, QUANTITY_CANVAS, QUANTITY_ITEM_SIZE } from "./layout";

@@ -21,9 +21,9 @@
  * (toggles family_read / family_progress AND a fictional_fixture database: canonical and production
  * databases are always closed) plus the Phase 02 published_read toggle.
  *
- * Date: the pilot day is the explicit fixture override PILOT_FIXTURE_DAY ("2026-09-03", the packaged
- * plannedDate of content/v2/pilot/*.json), validated as a civil date; it is never derived from a client
- * value or the clock. Plans are the visible editions routed to (the child's open V2 enrollment's
+ * Date: the pilot day comes from pilotFixtureDay() (./fixture-day; default "2026-09-03", the packaged
+ * plannedDate of content/v2/pilot/*.json); it is never derived from a client value or the clock. An invalid
+ * configured day opens nothing (the view is not enabled; writes are refused). Plans are the visible editions routed to (the child's open V2 enrollment's
  * calendar profile version, its grade, that day), provided the published calendar config of that
  * version makes the day an eligible learning day on or after the enrollment's start date.
  *
@@ -49,9 +49,9 @@ import { normalizeUuid } from "../../services/ids";
 import { authorizeRead, iso, pgError, recordFactsNow, refuse, requireLiveContext } from "../../services/learning";
 import { v2CatalogReadable } from "../application/lookup";
 import { calendarDayOn, expandCalendar } from "../planning/calendar";
+import { pilotFixtureDay } from "./fixture-day";
 import { PilotMediaError, resolvePilotMedia } from "./media";
 import { calendarConfig, type CalendarConfig } from "@/shared/contracts/v2/calendar";
-import { isIsoCivilDate } from "@/shared/contracts/v2/common";
 import { PILOT_RESULTS, pilotLesson, type PilotLesson } from "@/shared/contracts/v2/pilot";
 import {
   PILOT_FIXTURE_ACADEMIC_YEAR,
@@ -263,10 +263,8 @@ async function fixtureOffer(tx: ContextTx): Promise<PilotEnrollmentOfferWire | n
 
 /* ------------------------------------------------------------------ the fixture day */
 
-/** The explicit fixture day, when the route's published calendar makes it an eligible day on or after the start date. */
-function pilotDayFor(route: Route): string | null {
-  const day = PILOT_FIXTURE_DAY;
-  if (!isIsoCivilDate(day)) throw new Error("the pilot fixture day is not a civil date");
+/** The resolved fixture day, when the route's published calendar makes it an eligible day on or after the start date. */
+function pilotDayFor(route: Route, day: string): string | null {
   if (route.startDate !== null && day < route.startDate) return null;
   const d = calendarDayOn(expandCalendar(route.config), day);
   return d && d.eligible ? day : null;
@@ -317,6 +315,7 @@ type AttemptRow = {
   id: string;
   enrollment_id: string;
   edition_id: string;
+  assignment_date: string;
   slot: number;
   revision: number;
   state: "in_progress" | "completed" | "ended";
@@ -328,7 +327,7 @@ type AttemptRow = {
   last_mutation_sha256: string;
 };
 
-const attemptCols = sql`a.id::text as id, a.enrollment_id::text as enrollment_id, a.edition_id::text as edition_id, a.slot, a.revision, a.state,
+const attemptCols = sql`a.id::text as id, a.enrollment_id::text as enrollment_id, a.edition_id::text as edition_id, a.assignment_date::text as assignment_date, a.slot, a.revision, a.state,
   a.cursor, a.progress, a.summary, a.started_at, a.finished_at, a.last_mutation_sha256`;
 
 /** This child's attempts (explicit household + child; FORCE RLS filters as well), newest first. */
@@ -470,7 +469,7 @@ async function plansFor(tx: ContextTx, scope: Scope, route: Route, day: string):
   for (const v of visible.rows) bySlot.set(v.slot, v.edition_id);
   for (const a of attempts) {
     // Continuation of a run on a route edition that is no longer the visible one.
-    if (a.state === "in_progress" && bySlot.get(a.slot) !== a.edition_id) bySlot.set(a.slot, a.edition_id);
+    if (a.state === "in_progress" && a.assignment_date === day && bySlot.get(a.slot) !== a.edition_id) bySlot.set(a.slot, a.edition_id);
   }
   const editions = await editionsById(tx, [...new Set(bySlot.values())]);
   const plans: Plan[] = [];
@@ -540,15 +539,17 @@ export async function pilotChildView(tx: ContextTx, actor: Identity, childId: st
   const f = await authorizeRead(tx, actor, cid);
   if (f.archived) refuse(409, "child_archived");
   const scope: Scope = { householdId: f.householdId, childId: cid };
+  const configured = pilotFixtureDay();
   const gate = await pilotGate(tx);
 
   const base = {
     pilot: "v2_pilot_child" as const,
     pilotVersion: PILOT_TRANSPORT_VERSION,
     childId: cid,
-    date: { day: PILOT_FIXTURE_DAY, source: "fixture" as const },
+    // The wire requires a date: an invalid configuration reports the default day on a view that is not enabled.
+    date: { day: configured ?? PILOT_FIXTURE_DAY, source: "fixture" as const },
   };
-  if (!gate.read) {
+  if (!gate.read || configured === null) {
     return { ...base, enabled: false, access: { canWrite: false, canEnroll: false }, placement: NO_PLACEMENT("unavailable"), enrollmentOffer: null, plans: [], session: null };
   }
 
@@ -558,7 +559,7 @@ export async function pilotChildView(tx: ContextTx, actor: Identity, childId: st
   const placement = await placementOf(tx, scope, f.enrollment ? { level: f.enrollment.level, academicYearId: f.enrollment.academicYearId } : null, canEnroll);
 
   const route = placement.route;
-  const day = route ? pilotDayFor(route) : null;
+  const day = route ? pilotDayFor(route, configured) : null;
   const plans = route && day ? await plansFor(tx, scope, route, day) : [];
 
   let session: PilotSessionWire | null = null;
@@ -595,12 +596,13 @@ type WriteScope = Scope & { route: Route; day: string; userId: string };
 async function writeScope(tx: ContextTx, actor: Identity, cid: string): Promise<WriteScope> {
   const f = await recordFactsNow(tx, actor, cid);
   if (f.archived) refuse(409, "child_archived");
+  const configured = pilotFixtureDay();
   const gate = await pilotGate(tx);
-  if (!gate.write) unavailable();
+  if (!gate.write || configured === null) unavailable();
   const scope: Scope = { householdId: f.householdId, childId: cid };
   const placement = await placementOf(tx, scope, null, false);
   if (!placement.route) deny(409, "enrollment_closed", [{ field: "placement", code: "v2_enrollment_required" }]);
-  const day = pilotDayFor(placement.route);
+  const day = pilotDayFor(placement.route, configured);
   if (!day) deny(404, "not_found", [{ field: "lessonVersionId", code: "lesson_not_offered" }]);
   return { ...scope, route: placement.route, day, userId: actor.userId };
 }
@@ -701,7 +703,7 @@ async function lockRoute(tx: ContextTx, enrollmentId: string, day: string, slot:
 
 /** Another in-progress run of this enrollment on the plan's route (an older edition): ended as-is before a new start. */
 async function endOtherRuns(tx: ContextTx, ws: WriteScope, plan: Plan): Promise<void> {
-  const others = (await attemptsOf(tx, ws, { enrollmentId: ws.route.enrollmentId })).filter((a) => a.state === "in_progress" && a.slot === plan.slot && a.edition_id !== plan.edition.id);
+  const others = (await attemptsOf(tx, ws, { enrollmentId: ws.route.enrollmentId })).filter((a) => a.state === "in_progress" && a.assignment_date === plan.date && a.slot === plan.slot && a.edition_id !== plan.edition.id);
   for (const o of others) {
     const locked = await lockAttempt(tx, ws, o.id);
     if (locked && locked.state === "in_progress" && !(await endAsIs(tx, ws, locked, null))) deny(409, "version_conflict", [{ field: "lessonVersionId", code: "route_busy" }]);

@@ -1,0 +1,4 @@
+/* Tutorial only: the keyboard / touch line takes its own row, clear of Oka's bubble.
+   A stylesheet, not a style attribute: the CSP style-src allows no inline styles. */
+.foot { flex-wrap: wrap; row-gap: 12px; }
+.alternative { flex-basis: 100%; }

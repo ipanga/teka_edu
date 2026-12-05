@@ -1,4 +1,4 @@
-/** TEKA-V2-P03 props shared by the three mechanic components (callback-based, no persistence). */
+/** TEKA-V2-P03 props shared by the mechanic components (callback-based, no persistence). */
 import type { PilotActivity, PilotAnswer, PilotResult } from "@/shared/contracts/v2/pilot";
 
 export interface PilotMechanicProps<A extends PilotActivity = PilotActivity> {

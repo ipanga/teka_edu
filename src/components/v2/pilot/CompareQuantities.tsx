@@ -47,7 +47,7 @@ export function CompareQuantities({ activity, disabled, lastResult, onAnswer }: 
   );
 }
 
-function QuantityButton({
+export function QuantityButton({
   seed,
   group,
   state,
@@ -63,8 +63,6 @@ function QuantityButton({
 }) {
   const asset = useIllustration(group.illustration);
   const descId = useId();
-  const positions = groupLayout(seed, group);
-  const half = QUANTITY_ITEM_SIZE / 2;
 
   return (
     <button
@@ -80,20 +78,31 @@ function QuantityButton({
         if (!disabled) onChoose();
       }}
     >
-      <svg className={["collection", "collection--mat", styles.quantityCanvas].join(" ")} viewBox={`0 0 ${QUANTITY_CANVAS} ${QUANTITY_CANVAS}`} aria-hidden="true" focusable="false">
-        {positions.map((p, i) =>
-          asset ? (
-            <image key={i} href={asset.src} x={p.x} y={p.y} width={QUANTITY_ITEM_SIZE} height={QUANTITY_ITEM_SIZE} preserveAspectRatio="xMidYMid meet" />
-          ) : (
-            // Unresolved illustration: identical neutral discs, still countable.
-            <circle key={i} className={styles.quantityDot} cx={p.x + half} cy={p.y + half} r={half - 1} />
-          ),
-        )}
-      </svg>
+      <QuantityDrawing seed={seed} group={group} />
       <span className="option__label">{group.labelFr}</span>
       <span id={descId} className="sr-only">
         {COPY.quantityDescription(group.quantity, asset?.altFr ?? group.labelFr)}
       </span>
     </button>
+  );
+}
+
+/** The square canvas of one group: `quantity` copies of its item. Used for options and for a model. */
+export function QuantityDrawing({ seed, group }: { seed: string; group: Group }) {
+  const asset = useIllustration(group.illustration);
+  const positions = groupLayout(seed, group);
+  const half = QUANTITY_ITEM_SIZE / 2;
+
+  return (
+    <svg className={["collection", "collection--mat", styles.quantityCanvas].join(" ")} viewBox={`0 0 ${QUANTITY_CANVAS} ${QUANTITY_CANVAS}`} aria-hidden="true" focusable="false">
+      {positions.map((p, i) =>
+        asset ? (
+          <image key={i} href={asset.src} x={p.x} y={p.y} width={QUANTITY_ITEM_SIZE} height={QUANTITY_ITEM_SIZE} preserveAspectRatio="xMidYMid meet" />
+        ) : (
+          // Unresolved illustration: identical neutral discs, still countable.
+          <circle key={i} className={styles.quantityDot} cx={p.x + half} cy={p.y + half} r={half - 1} />
+        ),
+      )}
+    </svg>
   );
 }

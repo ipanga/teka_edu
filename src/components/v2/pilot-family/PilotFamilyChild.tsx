@@ -50,7 +50,7 @@ export interface PilotFamilyChildProps {
   /** Validated "?lecon=" of the request (reload / resume), or null. */
   initialLesson: string | null;
   /** Server-built links (they carry the displayed household). */
-  hrefs: { pilot: string; profile: string };
+  hrefs: { pilot: string; profile: string; library: string; mouse: string };
   /** Server-read decorative artwork (data: URLs), each with a fallback. */
   avatarSrc?: string | null;
   mascotSrc?: string;
@@ -457,6 +457,14 @@ export function PilotFamilyChild({ childId, childName, initialLesson, hrefs, ava
             </section>
           ) : null}
           <nav className="home-nav" aria-label={C.parentZone}>
+            <Link className={`tile tile--library ${f.linkButton}`} href={hrefs.library} data-action="library">
+              <OriginalIcon name="books" className="icon tile__icon" />
+              <span>Bibliothèque</span>
+            </Link>
+            <Link className={`tile tile--tuto ${f.linkButton}`} href={hrefs.mouse} data-action="tutorial">
+              <OriginalIcon name="mouse" className="icon tile__icon" />
+              <span>Apprendre la souris</span>
+            </Link>
             <button
               type="button"
               className="tile"

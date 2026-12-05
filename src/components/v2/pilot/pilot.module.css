@@ -75,6 +75,17 @@ ul.list.list { margin: 0; padding: 0; list-style: none; }
 button.groupReady.groupReady { border-style: dashed; }
 button.check.check[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; }
 
+/* Ordering and guided steps: equal places in reading order. */
+ol.slots.slots { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 0; padding: 4px; list-style: none; }
+.emptySlot { display: block; width: 128px; aspect-ratio: 1; border: 4px dashed #c9b79c; border-radius: 24px; }
+.guidedStep { width: 128px; }
+
+/* Building: every token the same size on the same fixed pitch, whatever the count. */
+ul.tokens.tokens { display: grid; grid-template-columns: repeat(4, 56px); grid-auto-rows: 56px; gap: 8px; justify-content: center; min-height: 56px; margin: 0; list-style: none; }
+button.token.token { display: block; width: 56px; height: 56px; padding: 3px; border: 3px solid #c9b79c; border-radius: 14px; background: transparent; cursor: pointer; }
+.tokenPicture { display: block; width: 44px; height: 44px; overflow: hidden; font-size: 10px; }
+.tokenPicture > * { width: 100%; height: 100%; object-fit: contain; }
+
 /* Completion */
 div.complete.complete { justify-content: flex-start; }
 .sticker { display: grid; }
@@ -88,6 +99,7 @@ div.complete.complete { justify-content: flex-start; }
 
 @media (max-width: 560px) {
   button.sortItem.sortItem { width: 104px; }
+  .emptySlot, .guidedStep { width: 104px; }
 }
 
 @media (forced-colors: active) {

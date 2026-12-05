@@ -1,0 +1,90 @@
+{
+  "schema": "teka-v2-september-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-9005",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-09-07",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Aider et attendre",
+      "parentSummaryFr": "Moment à vivre avec un adulte : jouer un choix respectueux (prêter, attendre son tour) et parler d’une règle de classe qui aide. L’écran guide seulement : il ne juge pas et ne mesure aucune compétence.",
+      "objectiveIds": ["C1.VIVRE.GS.01"],
+      "activities": [
+        {
+          "key": "gs-b1-0907-1",
+          "kind": "guided_practice",
+          "objectiveId": "C1.VIVRE.GS.01",
+          "introFr": "Oka et un ami dessinent. Avec un adulte, regardez les images et jouez la scène : demander gentiment, puis prêter.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-GS-0907-A1-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-SHARE-PENCIL", "version": 1 },
+          "promptFr": "Jouez la scène du crayon, puis dites une règle de classe qui aide.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-GS-0907-A1-PROMPT", "version": 1 },
+          "helpFr": "Tu peux dire : « Tu me le prêtes, s’il te plaît ? » L’autre peut répondre : « Oui, après moi. »",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-GS-0907-A1-HELP", "version": 1 },
+          "positiveFr": "Merci d’avoir joué ce moment ensemble.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-GS-0907-A1-POS", "version": 1 },
+          "retryFr": "Vous pouvez rejouer la scène si vous en avez envie.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-GS-0907-A1-RETRY", "version": 1 },
+          "params": {
+            "steps": [
+              { "key": "demander", "labelFr": "demander le crayon", "illustration": { "mediaId": "MED2-P04-ART-ASK-FOR-PENCIL", "version": 1 } },
+              { "key": "preter", "labelFr": "prêter le crayon", "illustration": { "mediaId": "MED2-P04-ART-SHARE-PENCIL", "version": 1 } }
+            ],
+            "adultPromptFr": "Jouez les deux rôles avec un crayon. Demandez à l’enfant quelle règle de classe aide ici et pourquoi. Accueillez ses mots, sans noter ni corriger."
+          }
+        },
+        {
+          "key": "gs-b1-0907-2",
+          "kind": "guided_practice",
+          "objectiveId": "C1.VIVRE.GS.01",
+          "introFr": "Cette fois, il y a un seul ballon pour deux. Avec un adulte, jouez à attendre, puis à passer le ballon.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-GS-0907-A2-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-TAKE-TURNS", "version": 1 },
+          "promptFr": "Jouez chacun votre tour, puis dites comment la règle aide.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-GS-0907-A2-PROMPT", "version": 1 },
+          "helpFr": "Tu peux dire : « J’attends. » Puis : « C’est à toi. » Un autre objet souple peut remplacer le ballon.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-GS-0907-A2-HELP", "version": 1 },
+          "positiveFr": "Merci. Vous avez pris ce temps à deux.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-GS-0907-A2-POS", "version": 1 },
+          "retryFr": "Vous pouvez reprendre le jeu si vous en avez envie.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-GS-0907-A2-RETRY", "version": 1 },
+          "params": {
+            "steps": [
+              { "key": "attendre", "labelFr": "attendre son tour", "illustration": { "mediaId": "MED2-P04-ART-WAIT-FOR-BALL", "version": 1 } },
+              { "key": "tour", "labelFr": "passer le ballon", "illustration": { "mediaId": "MED2-P04-ART-PASS-BALL", "version": 1 } }
+            ],
+            "adultPromptFr": "Passez-vous un objet souple à tour de rôle. Parlez ensemble d’une règle qui aide chacun à jouer. Aucune réponse n’est notée."
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Demandes seulement : aucun fichier, aucune empreinte, aucune approbation.",
+    "illustrationStyle": "Style plat, chaleureux, pour jeunes enfants, fond clair et simple. Aucun texte, chiffre, flèche, coche ni mise en valeur qui désigne une réponse.",
+    "requests": [
+      { "mediaId": "MED2-P04-ART-ASK-FOR-PENCIL", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Un enfant demande un crayon à un autre enfant.", "contentDetail": "Classroom: two children at a table, one politely asking with an open hand, the other holding one pencil. Calm faces.", "usedBy": ["GS:gs-b1-0907-1:item:demander"] },
+      { "mediaId": "MED2-P04-ART-SHARE-PENCIL", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Oka donne un crayon à son ami.", "contentDetail": "Oka gives a pencil to a friend.", "usedBy": ["GS:gs-b1-0907-1:intro_illustration", "GS:gs-b1-0907-1:item:preter"] },
+      { "mediaId": "MED2-P04-ART-WAIT-FOR-BALL", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Un enfant attend pendant qu’un autre joue avec le ballon.", "contentDetail": "Two children: one plays with one ball, the other waits calmly with hands by their sides.", "usedBy": ["GS:gs-b1-0907-2:item:attendre"] },
+      { "mediaId": "MED2-P04-ART-TAKE-TURNS", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Oka attend pendant que son ami joue avec le ballon.", "contentDetail": "Oka waits while a friend plays with the ball.", "usedBy": ["GS:gs-b1-0907-2:intro_illustration"] },
+      { "mediaId": "MED2-P04-ART-PASS-BALL", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Un enfant donne le ballon à l’autre.", "contentDetail": "NEW. Same two children as WAIT-TURN: the ball passes from one to the other.", "usedBy": ["GS:gs-b1-0907-2:item:tour"] },
+      { "mediaId": "MED2-P04-VOICE-GS-0907-A1-INTRO", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b1-0907-1:intro_audio"], "transcriptFr": "Oka et un ami dessinent. Avec un adulte, regardez les images et jouez la scène : demander gentiment, puis prêter." },
+      { "mediaId": "MED2-P04-VOICE-GS-0907-A1-PROMPT", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b1-0907-1:prompt_audio"], "transcriptFr": "Jouez la scène du crayon, puis dites une règle de classe qui aide." },
+      { "mediaId": "MED2-P04-VOICE-GS-0907-A1-HELP", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b1-0907-1:help_audio"], "transcriptFr": "Tu peux dire : « Tu me le prêtes, s’il te plaît ? » L’autre peut répondre : « Oui, après moi. »" },
+      { "mediaId": "MED2-P04-VOICE-GS-0907-A1-POS", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b1-0907-1:positive_audio"], "transcriptFr": "Merci d’avoir joué ce moment ensemble." },
+      { "mediaId": "MED2-P04-VOICE-GS-0907-A1-RETRY", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b1-0907-1:retry_audio"], "transcriptFr": "Vous pouvez rejouer la scène si vous en avez envie." },
+      { "mediaId": "MED2-P04-VOICE-GS-0907-A2-INTRO", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b1-0907-2:intro_audio"], "transcriptFr": "Cette fois, il y a un seul ballon pour deux. Avec un adulte, jouez à attendre, puis à passer le ballon." },
+      { "mediaId": "MED2-P04-VOICE-GS-0907-A2-PROMPT", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b1-0907-2:prompt_audio"], "transcriptFr": "Jouez chacun votre tour, puis dites comment la règle aide." },
+      { "mediaId": "MED2-P04-VOICE-GS-0907-A2-HELP", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b1-0907-2:help_audio"], "transcriptFr": "Tu peux dire : « J’attends. » Puis : « C’est à toi. » Un autre objet souple peut remplacer le ballon." },
+      { "mediaId": "MED2-P04-VOICE-GS-0907-A2-POS", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b1-0907-2:positive_audio"], "transcriptFr": "Merci. Vous avez pris ce temps à deux." },
+      { "mediaId": "MED2-P04-VOICE-GS-0907-A2-RETRY", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b1-0907-2:retry_audio"], "transcriptFr": "Vous pouvez reprendre le jeu si vous en avez envie." }
+    ]
+  }
+}

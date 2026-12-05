@@ -154,6 +154,8 @@ function optionPictures(a: PilotActivity): string[] {
       return [...a.params.groups, ...a.params.items].map((o) => o.illustration.mediaId);
     case "compare_quantities":
       return a.params.groups.map((g) => g.illustration.mediaId);
+    default:
+      throw new Error(`no reference fixture uses ${a.kind}`);
   }
 }
 
@@ -251,10 +253,12 @@ describe("pilot descriptors against the teka-v2-pilot/1 contract", () => {
           const wrong = right.map((r, j) => (j === i ? { ...r, groupKey: other } : r));
           expect(checkPilotAnswer(a, { kind: a.kind, assignments: wrong })).toBe("retry");
         }
-      } else {
+      } else if (a.kind === "compare_quantities") {
         const qs = a.params.groups.map((gr) => gr.quantity);
         const want = a.params.target === "most" ? Math.max(...qs) : Math.min(...qs);
         for (const gr of a.params.groups) expect(checkPilotAnswer(a, { kind: a.kind, groupKey: gr.key })).toBe(gr.quantity === want ? "correct" : "retry");
+      } else {
+        throw new Error(`unexpected activity kind ${a.kind}`);
       }
     }
   });

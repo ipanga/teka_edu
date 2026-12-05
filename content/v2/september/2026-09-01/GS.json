@@ -1,0 +1,121 @@
+{
+  "schema": "teka-v2-september-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-9002",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-09-01",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Les mots précis d’Oka",
+      "parentSummaryFr": "Objectif travaillé : distinguer des verbes d’action proches (porter, pousser, tirer). Votre enfant écoute une phrase et choisit la scène qui correspond. À la maison, vous pouvez nommer ces gestes quand vous les faites. C’est facultatif.",
+      "objectiveIds": ["LAN.VOC.GS.01"],
+      "activities": [
+        {
+          "key": "gs-b1-0901-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.GS.01",
+          "introFr": "Oka choisit ses mots avec soin. Regarde : cet enfant est assis. J’écoute « être assis », puis je regarde bien ce que fait son corps. À toi d’écouter chaque mot.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-GS-0901-A1-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-SIT", "version": 1 },
+          "promptFr": "Touche l’image où l’enfant pousse la caisse.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-GS-0901-A1-PROMPT", "version": 1 },
+          "helpFr": "Pousser, c’est appuyer sur une chose pour l’éloigner de soi. Regarde les mains.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-GS-0901-A1-HELP", "version": 1 },
+          "positiveFr": "Oui, l’enfant pousse la caisse : ses mains appuient et la caisse avance devant.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-GS-0901-A1-POS", "version": 1 },
+          "retryFr": "Pas encore. Écoute « pousse » et regarde où sont les mains.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-GS-0901-A1-RETRY", "version": 1 },
+          "params": {
+            "choices": [
+              { "key": "porter", "labelFr": "la première image", "illustration": { "mediaId": "MED2-P04-ART-CARRY", "version": 1 } },
+              { "key": "pousser", "labelFr": "la deuxième image", "illustration": { "mediaId": "MED2-P04-ART-PUSH", "version": 1 } },
+              { "key": "tirer", "labelFr": "la troisième image", "illustration": { "mediaId": "MED2-P04-ART-PULL", "version": 1 } }
+            ],
+            "correctKey": "pousser"
+          }
+        },
+        {
+          "key": "gs-b1-0901-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.GS.01",
+          "introFr": "Voici un autre mot d’action : cet enfant court. Écoute bien le verbe de la phrase suivante avant de choisir.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-GS-0901-A2-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-RUN", "version": 1 },
+          "promptFr": "Touche l’image où l’enfant tire la caisse.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-GS-0901-A2-PROMPT", "version": 1 },
+          "helpFr": "Tirer, c’est faire venir une chose vers soi. Cherche qui fait venir la caisse.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-GS-0901-A2-HELP", "version": 1 },
+          "positiveFr": "Oui, l’enfant tire la caisse avec la corde : la caisse vient vers lui.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-GS-0901-A2-POS", "version": 1 },
+          "retryFr": "Pas encore. Écoute « tire » et regarde de quel côté va la caisse.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-GS-0901-A2-RETRY", "version": 1 },
+          "params": {
+            "choices": [
+              { "key": "pousser", "labelFr": "la première image", "illustration": { "mediaId": "MED2-P04-ART-PUSH", "version": 1 } },
+              { "key": "porter", "labelFr": "la deuxième image", "illustration": { "mediaId": "MED2-P04-ART-CARRY", "version": 1 } },
+              { "key": "tirer", "labelFr": "la troisième image", "illustration": { "mediaId": "MED2-P04-ART-PULL", "version": 1 } }
+            ],
+            "correctKey": "tirer"
+          }
+        },
+        {
+          "key": "gs-b1-0901-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.GS.01",
+          "introFr": "Dernier mot d’Oka. Pour comprendre, écoute toute la phrase, puis regarde chaque image jusqu’au bout.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-GS-0901-A3-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-SIT", "version": 1 },
+          "promptFr": "Touche l’image où l’enfant porte la caisse.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-GS-0901-A3-PROMPT", "version": 1 },
+          "helpFr": "Porter, c’est tenir une chose sans la laisser toucher le sol.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-GS-0901-A3-HELP", "version": 1 },
+          "positiveFr": "Oui, l’enfant porte la caisse. Si tu veux, écoute maintenant les bruits autour de toi : une porte, des roues.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-GS-0901-A3-POS", "version": 1 },
+          "retryFr": "Pas encore. Écoute « porte » et cherche une caisse qui ne touche pas le sol.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-GS-0901-A3-RETRY", "version": 1 },
+          "params": {
+            "choices": [
+              { "key": "porter", "labelFr": "la première image", "illustration": { "mediaId": "MED2-P04-ART-CARRY", "version": 1 } },
+              { "key": "tirer", "labelFr": "la deuxième image", "illustration": { "mediaId": "MED2-P04-ART-PULL", "version": 1 } },
+              { "key": "pousser", "labelFr": "la troisième image", "illustration": { "mediaId": "MED2-P04-ART-PUSH", "version": 1 } }
+            ],
+            "correctKey": "porter"
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Demandes seulement : aucun fichier, aucune empreinte, aucune approbation.",
+    "illustrationStyle": "Style plat, chaleureux, pour jeunes enfants, fond clair et simple. Aucun texte, chiffre, flèche, coche ni mise en valeur qui désigne une réponse.",
+    "requests": [
+      { "mediaId": "MED2-P04-ART-SIT", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Un enfant est assis sur un tabouret.", "contentDetail": "The same child as in RUN, sitting on a stool.", "usedBy": ["GS:gs-b1-0901-1:intro_illustration", "GS:gs-b1-0901-3:intro_illustration"] },
+      { "mediaId": "MED2-P04-ART-RUN", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Un enfant court.", "contentDetail": "One child running.", "usedBy": ["GS:gs-b1-0901-2:intro_illustration"] },
+      { "mediaId": "MED2-P04-ART-CARRY", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Un enfant porte un carton.", "contentDetail": "The same child as in RUN, carrying a cardboard box.", "usedBy": ["GS:gs-b1-0901-1:choice:porter", "GS:gs-b1-0901-2:choice:porter", "GS:gs-b1-0901-3:choice:porter"] },
+      { "mediaId": "MED2-P04-ART-PUSH", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Un enfant pousse un chariot portant un carton.", "contentDetail": "The same child as in RUN, pushing a wheeled trolley that holds a cardboard box.", "usedBy": ["GS:gs-b1-0901-1:choice:pousser", "GS:gs-b1-0901-2:choice:pousser", "GS:gs-b1-0901-3:choice:pousser"] },
+      { "mediaId": "MED2-P04-ART-PULL", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Un enfant tire un chariot portant un carton.", "contentDetail": "The same child as in RUN, pulling a wheeled trolley that holds a cardboard box.", "usedBy": ["GS:gs-b1-0901-1:choice:tirer", "GS:gs-b1-0901-2:choice:tirer", "GS:gs-b1-0901-3:choice:tirer"] },
+      { "mediaId": "MED2-P04-VOICE-GS-0901-A1-INTRO", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b1-0901-1:intro_audio"], "transcriptFr": "Oka choisit ses mots avec soin. Regarde : cet enfant est assis. J’écoute « être assis », puis je regarde bien ce que fait son corps. À toi d’écouter chaque mot." },
+      { "mediaId": "MED2-P04-VOICE-GS-0901-A1-PROMPT", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b1-0901-1:prompt_audio"], "transcriptFr": "Touche l’image où l’enfant pousse la caisse." },
+      { "mediaId": "MED2-P04-VOICE-GS-0901-A1-HELP", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b1-0901-1:help_audio"], "transcriptFr": "Pousser, c’est appuyer sur une chose pour l’éloigner de soi. Regarde les mains." },
+      { "mediaId": "MED2-P04-VOICE-GS-0901-A1-POS", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b1-0901-1:positive_audio"], "transcriptFr": "Oui, l’enfant pousse la caisse : ses mains appuient et la caisse avance devant." },
+      { "mediaId": "MED2-P04-VOICE-GS-0901-A1-RETRY", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b1-0901-1:retry_audio"], "transcriptFr": "Pas encore. Écoute « pousse » et regarde où sont les mains." },
+      { "mediaId": "MED2-P04-VOICE-GS-0901-A2-INTRO", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b1-0901-2:intro_audio"], "transcriptFr": "Voici un autre mot d’action : cet enfant court. Écoute bien le verbe de la phrase suivante avant de choisir." },
+      { "mediaId": "MED2-P04-VOICE-GS-0901-A2-PROMPT", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b1-0901-2:prompt_audio"], "transcriptFr": "Touche l’image où l’enfant tire la caisse." },
+      { "mediaId": "MED2-P04-VOICE-GS-0901-A2-HELP", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b1-0901-2:help_audio"], "transcriptFr": "Tirer, c’est faire venir une chose vers soi. Cherche qui fait venir la caisse." },
+      { "mediaId": "MED2-P04-VOICE-GS-0901-A2-POS", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b1-0901-2:positive_audio"], "transcriptFr": "Oui, l’enfant tire la caisse avec la corde : la caisse vient vers lui." },
+      { "mediaId": "MED2-P04-VOICE-GS-0901-A2-RETRY", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b1-0901-2:retry_audio"], "transcriptFr": "Pas encore. Écoute « tire » et regarde de quel côté va la caisse." },
+      { "mediaId": "MED2-P04-VOICE-GS-0901-A3-INTRO", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b1-0901-3:intro_audio"], "transcriptFr": "Dernier mot d’Oka. Pour comprendre, écoute toute la phrase, puis regarde chaque image jusqu’au bout." },
+      { "mediaId": "MED2-P04-VOICE-GS-0901-A3-PROMPT", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b1-0901-3:prompt_audio"], "transcriptFr": "Touche l’image où l’enfant porte la caisse." },
+      { "mediaId": "MED2-P04-VOICE-GS-0901-A3-HELP", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b1-0901-3:help_audio"], "transcriptFr": "Porter, c’est tenir une chose sans la laisser toucher le sol." },
+      { "mediaId": "MED2-P04-VOICE-GS-0901-A3-POS", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b1-0901-3:positive_audio"], "transcriptFr": "Oui, l’enfant porte la caisse. Si tu veux, écoute maintenant les bruits autour de toi : une porte, des roues." },
+      { "mediaId": "MED2-P04-VOICE-GS-0901-A3-RETRY", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b1-0901-3:retry_audio"], "transcriptFr": "Pas encore. Écoute « porte » et cherche une caisse qui ne touche pas le sol." }
+    ]
+  }
+}

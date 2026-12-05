@@ -5,7 +5,7 @@
 import type { ReactNode } from "react";
 import { Icon as AppIcon } from "@/components/ui/Icon";
 
-export type OriginalIconName = "play" | "sound" | "mute" | "people" | "back" | "restart" | "check";
+export type OriginalIconName = "play" | "sound" | "mute" | "people" | "back" | "restart" | "check" | "books" | "mouse";
 
 const stroke = (d: string, strokeWidth: number) => (
   <path d={d} fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" />
@@ -40,6 +40,19 @@ const SHAPES: Record<OriginalIconName, ReactNode> = {
     </>
   ),
   check: stroke("m5 12.5 4.5 4.5L19 7.5", 3.2),
+  books: (
+    <>
+      <rect x="3" y="5" width="4.5" height="15" rx="1" />
+      <rect x="9" y="3" width="4.5" height="17" rx="1" />
+      <path d="m15.2 5.6 4.2-1.2 3.6 14.4-4.2 1.1Z" />
+    </>
+  ),
+  mouse: (
+    <>
+      <rect x="6.5" y="3" width="11" height="18" rx="5.5" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" />
+      {stroke("M12 3v6.5M6.5 9.5h11", 2.2)}
+    </>
+  ),
 };
 
 export function OriginalIcon({ name, className = "icon" }: { name: OriginalIconName; className?: string }) {

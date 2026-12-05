@@ -1,0 +1,119 @@
+{
+  "schema": "teka-v2-september-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-9002",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2026-09-01",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Bonjour, les objets d’Oka",
+      "parentSummaryFr": "Votre enfant écoute le nom d’un objet familier (tasse, cuillère, balle) et touche la bonne image. À la maison, vous pouvez nommer ces objets en les utilisant ensemble.",
+      "objectiveIds": ["LAN.VOC.PS.01"],
+      "activities": [
+        {
+          "key": "d0901-tasse",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.PS.01",
+          "introFr": "Bonjour ! Regarde comment je fais. J’entends « le livre ». Je regarde bien, puis je montre le livre. Voilà le livre.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-PS-0901-A1-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-BOOK", "version": 1 },
+          "promptFr": "Touche la tasse.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-PS-0901-A1-PROMPT", "version": 1 },
+          "helpFr": "Écoute : la tasse. Regarde une image, puis l’autre.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-PS-0901-A1-HELP", "version": 1 },
+          "positiveFr": "Oui, c’est la tasse. On boit dans la tasse.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-PS-0901-A1-POS", "version": 1 },
+          "retryFr": "Écoute encore : la tasse. Essaie une autre fois.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-PS-0901-A1-RETRY", "version": 1 },
+          "params": {
+            "choices": [
+              { "key": "tasse", "labelFr": "la tasse", "illustration": { "mediaId": "MED2-P04-ART-CUP", "version": 1 } },
+              { "key": "balle", "labelFr": "la balle", "illustration": { "mediaId": "MED2-P04-ART-BALL", "version": 1 } }
+            ],
+            "correctKey": "tasse"
+          }
+        },
+        {
+          "key": "d0901-cuillere",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.PS.01",
+          "introFr": "Un nouveau mot arrive. Avant, regarde : voici la chaise. On s’assoit sur la chaise. Maintenant, écoute bien.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-PS-0901-A2-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-CHAIR", "version": 1 },
+          "promptFr": "Montre la cuillère.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-PS-0901-A2-PROMPT", "version": 1 },
+          "helpFr": "Écoute : la cuillère. Prends ton temps pour regarder.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-PS-0901-A2-HELP", "version": 1 },
+          "positiveFr": "Voilà la cuillère. On mange avec la cuillère.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-PS-0901-A2-POS", "version": 1 },
+          "retryFr": "Cherchons encore la cuillère. Écoute et regarde.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-PS-0901-A2-RETRY", "version": 1 },
+          "params": {
+            "choices": [
+              { "key": "tasse", "labelFr": "la tasse", "illustration": { "mediaId": "MED2-P04-ART-CUP", "version": 1 } },
+              { "key": "cuillere", "labelFr": "la cuillère", "illustration": { "mediaId": "MED2-P04-ART-SPOON", "version": 1 } }
+            ],
+            "correctKey": "cuillere"
+          }
+        },
+        {
+          "key": "d0901-balle",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.PS.01",
+          "introFr": "Encore un mot. Avant, regarde : voici le tissu. Il est doux. Maintenant, ouvre bien tes oreilles.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-PS-0901-A3-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-CLOTH", "version": 1 },
+          "promptFr": "Où est la balle ? Touche-la.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-PS-0901-A3-PROMPT", "version": 1 },
+          "helpFr": "Écoute : la balle. Regarde les deux images.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-PS-0901-A3-HELP", "version": 1 },
+          "positiveFr": "Oui, la balle ! Pour finir, Oka la fait rouler. Rond !",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-PS-0901-A3-POS", "version": 1 },
+          "retryFr": "Redisons le mot : la balle. Regarde encore.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-PS-0901-A3-RETRY", "version": 1 },
+          "params": {
+            "choices": [
+              { "key": "balle", "labelFr": "la balle", "illustration": { "mediaId": "MED2-P04-ART-BALL", "version": 1 } },
+              { "key": "cuillere", "labelFr": "la cuillère", "illustration": { "mediaId": "MED2-P04-ART-SPOON", "version": 1 } }
+            ],
+            "correctKey": "balle"
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Authoring requests only: no bytes, digests, rights or review.",
+    "illustrationStyle": "Flat, warm, child-friendly, plain light background. No text, numerals, arrows or answer marks.",
+    "requests": [
+      { "mediaId": "MED2-P04-ART-BOOK", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Un livre.", "contentDetail": "One closed book, alone, no lettering.", "usedBy": ["PS:d0901-tasse:intro_illustration"] },
+      { "mediaId": "MED2-P04-ART-CHAIR", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Une chaise.", "contentDetail": "One empty chair, alone.", "usedBy": ["PS:d0901-cuillere:intro_illustration"] },
+      { "mediaId": "MED2-P04-ART-CLOTH", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Un tissu.", "contentDetail": "One piece of cloth, alone.", "usedBy": ["PS:d0901-balle:intro_illustration"] },
+      { "mediaId": "MED2-P04-ART-CUP", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Une tasse.", "contentDetail": "One empty cup with a handle, alone.", "usedBy": ["PS:d0901-tasse:choice:tasse", "PS:d0901-cuillere:choice:tasse"] },
+      { "mediaId": "MED2-P04-ART-BALL", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Une balle.", "contentDetail": "One ball, alone.", "usedBy": ["PS:d0901-tasse:choice:balle", "PS:d0901-balle:choice:balle"] },
+      { "mediaId": "MED2-P04-ART-SPOON", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Une cuillère.", "contentDetail": "One spoon, alone.", "usedBy": ["PS:d0901-cuillere:choice:cuillere", "PS:d0901-balle:choice:cuillere"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0901-A1-INTRO", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Bonjour ! Regarde comment je fais. J’entends « le livre ». Je regarde bien, puis je montre le livre. Voilà le livre.", "usedBy": ["PS:d0901-tasse:intro_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0901-A1-PROMPT", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Touche la tasse.", "usedBy": ["PS:d0901-tasse:prompt_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0901-A1-HELP", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Écoute : la tasse. Regarde une image, puis l’autre.", "usedBy": ["PS:d0901-tasse:help_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0901-A1-POS", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Oui, c’est la tasse. On boit dans la tasse.", "usedBy": ["PS:d0901-tasse:positive_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0901-A1-RETRY", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Écoute encore : la tasse. Essaie une autre fois.", "usedBy": ["PS:d0901-tasse:retry_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0901-A2-INTRO", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Un nouveau mot arrive. Avant, regarde : voici la chaise. On s’assoit sur la chaise. Maintenant, écoute bien.", "usedBy": ["PS:d0901-cuillere:intro_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0901-A2-PROMPT", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Montre la cuillère.", "usedBy": ["PS:d0901-cuillere:prompt_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0901-A2-HELP", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Écoute : la cuillère. Prends ton temps pour regarder.", "usedBy": ["PS:d0901-cuillere:help_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0901-A2-POS", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Voilà la cuillère. On mange avec la cuillère.", "usedBy": ["PS:d0901-cuillere:positive_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0901-A2-RETRY", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Cherchons encore la cuillère. Écoute et regarde.", "usedBy": ["PS:d0901-cuillere:retry_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0901-A3-INTRO", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Encore un mot. Avant, regarde : voici le tissu. Il est doux. Maintenant, ouvre bien tes oreilles.", "usedBy": ["PS:d0901-balle:intro_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0901-A3-PROMPT", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Où est la balle ? Touche-la.", "usedBy": ["PS:d0901-balle:prompt_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0901-A3-HELP", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Écoute : la balle. Regarde les deux images.", "usedBy": ["PS:d0901-balle:help_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0901-A3-POS", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Oui, la balle ! Pour finir, Oka la fait rouler. Rond !", "usedBy": ["PS:d0901-balle:positive_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0901-A3-RETRY", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Redisons le mot : la balle. Regarde encore.", "usedBy": ["PS:d0901-balle:retry_audio"] }
+    ]
+  }
+}

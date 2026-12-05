@@ -28,7 +28,7 @@ const CHECK = "#check";
  * Focus-target registration, run only by React's commit phase (from a callback ref, React 19 cleanup form):
  * records the mounted button under `id` and, on detach, forgets it unless a newer element already took the id.
  */
-function assignButton(buttons: RefObject<Map<string, HTMLButtonElement>>, id: string, el: HTMLButtonElement | null): (() => void) | undefined {
+export function assignButton(buttons: RefObject<Map<string, HTMLButtonElement>>, id: string, el: HTMLButtonElement | null): (() => void) | undefined {
   // React 19 calls a cleanup-returning ref with the element only; null is accepted for the type and ignored.
   if (el === null) return undefined;
   buttons.current.set(id, el);

@@ -76,6 +76,31 @@ export const COPY = {
   // Choice.
   choiceSelected: (label: string) => `Réponse choisie : ${label}.`,
 
+  // Ordering.
+  orderTray: "Images à mettre en ordre",
+  orderSlots: "Les places, dans l’ordre",
+  orderEmpty: (place: number, total: number) => `Place ${place} sur ${total}, vide`,
+  orderRemove: (item: string, place: number, total: number) => `Retirer ${item}, place ${place} sur ${total}`,
+  orderPlaced: (item: string, place: number) => `Image mise à la place ${place} : ${item}.`,
+  orderRemoved: (item: string) => `Image retirée : ${item}.`,
+  orderAllPlaced: "Toutes les images sont placées. Appuie sur Vérifier.",
+  orderNotDone: "Place d’abord toutes les images.",
+  undo: "Annuler",
+
+  // Building a collection.
+  buildAdd: (item: string, target: string) => `Ajouter ${item} : ${target}`,
+  buildRemove: (item: string, target: string) => `Enlever ${item} : ${target}`,
+  buildCount: (count: number, target: string) => `${target} : ${count} image${count > 1 ? "s" : ""}.`,
+  buildSupplyEmpty: "Il n’y a plus rien à ajouter.",
+
+  // Equal sets.
+  equalModel: "Le modèle",
+
+  // Guided practice: participation only, never a judgement.
+  guidedDone: "J’ai fini",
+  guidedAdult: "Avec un adulte",
+  guidedDoneHeading: "C’est fait",
+
   // Persistence.
   unavailable: "La réponse n’a pas pu être enregistrée. Vérifie la connexion, puis réessaie.",
   resend: "Réessayer l’envoi",

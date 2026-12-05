@@ -37,14 +37,15 @@ import type { PilotAudioAsset, PilotIllustrationAsset, PilotMediaAssets } from "
 import type { ContextTx } from "@/server/db/context";
 import { problem } from "@/server/http/problem";
 import { calendarConfig, type CalendarConfig } from "@/shared/contracts/v2/calendar";
-import { isIsoCivilDate, recordVersion, safeText, sha256Hex, SHA256_RE } from "@/shared/contracts/v2/common";
+import { recordVersion, safeText, sha256Hex, SHA256_RE } from "@/shared/contracts/v2/common";
 import { AUDIO_MAX_BYTES, ILLUSTRATION_MAX_BYTES, mediaId, mediaRefKey, type MediaKind } from "@/shared/contracts/v2/media";
 import { pilotLesson, pilotMediaUses, type PilotActivity, type PilotLesson } from "@/shared/contracts/v2/pilot";
-import { PILOT_FIXTURE_DAY, PILOT_GRADES, PILOT_MAX_PLANS } from "@/shared/contracts/v2/pilot-transport";
+import { PILOT_GRADES, PILOT_MAX_PLANS } from "@/shared/contracts/v2/pilot-transport";
 import { normalizeUuid } from "../../services/ids";
 import { v2CatalogReadable } from "../application/lookup";
 import { canUseV2Foundations } from "../feature";
 import { calendarDayOn, expandCalendar } from "../planning/calendar";
+import { pilotFixtureDay } from "./fixture-day";
 
 /* ------------------------------------------------------------------ constants */
 
@@ -52,8 +53,9 @@ export const PILOT_MEDIA_SCHEMA = "teka-v2-pilot-media/1" as const;
 export const PILOT_MEDIA_ELIGIBILITY = "isolated_evaluation_only" as const;
 export const PILOT_MEDIA_ROOT_ENV = "TEKA_V2_PILOT_MEDIA_ROOT";
 export const PILOT_MEDIA_MANIFEST_FILE = "manifest.json";
-export const PILOT_MEDIA_MANIFEST_MAX_BYTES = 256 * 1024;
-export const PILOT_MEDIA_MAX_ASSETS = 512;
+/** Sized for five September batches of about 200 refs each (~1000), with 2x headroom (docs/v2-phase03/MEDIA.md). */
+export const PILOT_MEDIA_MANIFEST_MAX_BYTES = 1536 * 1024; // 768 bytes per entry at PILOT_MEDIA_MAX_ASSETS
+export const PILOT_MEDIA_MAX_ASSETS = 2048;
 export const PILOT_MEDIA_ROOT_MAX_LENGTH = 1024;
 /** Same-origin route prefix of served bytes (CSP img-src / media-src 'self'). */
 export const PILOT_MEDIA_ROUTE = "/api/v2/pilot/media";
@@ -212,7 +214,7 @@ export async function pilotMediaRoot(env: Readonly<Record<string, string | undef
  * Load and validate the fixture manifest. Fails closed with a reason code (never a path) when V2 is off
  * (canUseV2Foundations: fixture flag, TEKA_ENV test/ci, disposable local database; never production), the root is
  * unset / invalid, or the manifest is unreadable, oversized, not JSON or not a valid "teka-v2-pilot-media/1".
- * Reads on every call (no cache): a fixture is small and must never be served stale.
+ * Reads on every call (no cache): a fixture is bounded and must never be served stale.
  */
 export async function loadPilotMediaIndex(env: Readonly<Record<string, string | undefined>> = process.env): Promise<PilotMediaIndexResult> {
   if (!canUseV2Foundations(env)) return { ok: false, reason: "disabled" };
@@ -502,8 +504,8 @@ async function childRoute(tx: ContextTx, scope: { householdId: string; childId: 
 
 /** The fixture day when the route's calendar makes it an eligible day on or after the start date (as family.ts). */
 function routeDay(route: MediaRoute): string | null {
-  const day = PILOT_FIXTURE_DAY;
-  if (!isIsoCivilDate(day)) return null;
+  const day = pilotFixtureDay();
+  if (day === null) return null;
   if (route.startDate !== null && day < route.startDate) return null;
   const d = calendarDayOn(expandCalendar(route.config), day);
   return d && d.eligible ? day : null;

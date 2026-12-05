@@ -1,0 +1,122 @@
+{
+  "schema": "teka-v2-september-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-9003",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-09-02",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "La journée d’Oka dans l’ordre",
+      "parentSummaryFr": "Objectif travaillé : mettre des moments d’une journée dans l’ordre, du matin à la nuit. Ensuite, invitez votre enfant à raconter sa journée avec « d’abord » et « ensuite ». Les horaires et les habitudes changent d’une famille à l’autre.",
+      "objectiveIds": ["TEM.TIME.GS.01"],
+      "activities": [
+        {
+          "key": "gs-b1-0902-1",
+          "kind": "order_sequence",
+          "objectiveId": "TEM.TIME.GS.01",
+          "introFr": "Regarde comment je range des images dans l’ordre. D’abord, je mouille mes mains. Ensuite, je les savonne. À la fin, je les sèche.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-GS-0902-A1-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-DEMO-HANDWASH", "version": 1 },
+          "promptFr": "Range les trois moments, du matin jusqu’à la nuit.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-GS-0902-A1-PROMPT", "version": 1 },
+          "helpFr": "Regarde la lumière. Quel moment vient au début de la journée ? Place-le en premier.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-GS-0902-A1-HELP", "version": 1 },
+          "positiveFr": "Oui : d’abord le réveil, ensuite la collation, et enfin la nuit pour dormir.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-GS-0902-A1-POS", "version": 1 },
+          "retryFr": "Pas encore. Regarde le soleil et la lune, puis recommence depuis le matin.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-GS-0902-A1-RETRY", "version": 1 },
+          "params": {
+            "items": [
+              { "key": "reveil", "labelFr": "se réveiller", "illustration": { "mediaId": "MED2-P04-ART-WAKE", "version": 1 } },
+              { "key": "collation", "labelFr": "prendre la collation", "illustration": { "mediaId": "MED2-P04-ART-SNACK", "version": 1 } },
+              { "key": "nuit", "labelFr": "dormir la nuit", "illustration": { "mediaId": "MED2-P04-ART-SLEEP", "version": 1 } }
+            ],
+            "startOrder": ["nuit", "reveil", "collation"]
+          }
+        },
+        {
+          "key": "gs-b1-0902-2",
+          "kind": "order_sequence",
+          "objectiveId": "TEM.TIME.GS.01",
+          "introFr": "Maintenant, une autre partie de la journée. Pour chaque image, je me demande : qu’est-ce qui se passe avant ?",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-GS-0902-A2-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-DEMO-HANDWASH", "version": 1 },
+          "promptFr": "Range ces moments : le premier, puis la suite, jusqu’à la nuit.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-GS-0902-A2-PROMPT", "version": 1 },
+          "helpFr": "Observe le ciel de chaque image : où est le soleil ? Est-ce qu’il fait nuit ?",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-GS-0902-A2-HELP", "version": 1 },
+          "positiveFr": "Oui : la collation, puis le retour au coucher du soleil, et ensuite la nuit.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-GS-0902-A2-POS", "version": 1 },
+          "retryFr": "Pas encore. Compare la lumière de chaque image et essaie encore.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-GS-0902-A2-RETRY", "version": 1 },
+          "params": {
+            "items": [
+              { "key": "collation", "labelFr": "prendre la collation", "illustration": { "mediaId": "MED2-P04-ART-SNACK", "version": 1 } },
+              { "key": "retour", "labelFr": "rentrer au coucher du soleil", "illustration": { "mediaId": "MED2-P04-ART-HOME-DUSK", "version": 1 } },
+              { "key": "nuit", "labelFr": "dormir la nuit", "illustration": { "mediaId": "MED2-P04-ART-SLEEP", "version": 1 } }
+            ],
+            "startOrder": ["retour", "nuit", "collation"]
+          }
+        },
+        {
+          "key": "gs-b1-0902-3",
+          "kind": "order_sequence",
+          "objectiveId": "TEM.TIME.GS.01",
+          "introFr": "Voici la grande journée d’Oka avec quatre images. Commence par le matin et avance petit à petit.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-GS-0902-A3-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-DEMO-HANDWASH", "version": 1 },
+          "promptFr": "Range les quatre moments, du matin jusqu’à la nuit.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-GS-0902-A3-PROMPT", "version": 1 },
+          "helpFr": "Cherche d’abord le matin. Après, demande-toi à chaque fois : et ensuite ?",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-GS-0902-A3-HELP", "version": 1 },
+          "positiveFr": "Oui, la journée est en ordre. Raconte à un adulte ta journée avec « d’abord » et « ensuite ».",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-GS-0902-A3-POS", "version": 1 },
+          "retryFr": "Pas encore. Repars du matin et suis la lumière jusqu’à la nuit.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-GS-0902-A3-RETRY", "version": 1 },
+          "params": {
+            "items": [
+              { "key": "reveil", "labelFr": "se réveiller", "illustration": { "mediaId": "MED2-P04-ART-WAKE", "version": 1 } },
+              { "key": "collation", "labelFr": "prendre la collation", "illustration": { "mediaId": "MED2-P04-ART-SNACK", "version": 1 } },
+              { "key": "retour", "labelFr": "rentrer au coucher du soleil", "illustration": { "mediaId": "MED2-P04-ART-HOME-DUSK", "version": 1 } },
+              { "key": "nuit", "labelFr": "dormir la nuit", "illustration": { "mediaId": "MED2-P04-ART-SLEEP", "version": 1 } }
+            ],
+            "startOrder": ["retour", "reveil", "nuit", "collation"]
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Demandes seulement : aucun fichier, aucune empreinte, aucune approbation.",
+    "illustrationStyle": "Style plat, chaleureux, pour jeunes enfants, fond clair et simple. Aucun texte, chiffre, flèche, coche ni mise en valeur qui désigne une réponse.",
+    "requests": [
+      { "mediaId": "MED2-P04-ART-DEMO-HANDWASH", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Se laver les mains en trois images : les mouiller, les savonner, puis les sécher.", "contentDetail": "Worked example only: three equal panels left to right: wet hands under water, soapy hands, hands dried with a cloth. No day-moment scene, sun, moon or bed.", "usedBy": ["GS:gs-b1-0902-1:intro_illustration", "GS:gs-b1-0902-2:intro_illustration", "GS:gs-b1-0902-3:intro_illustration"] },
+      { "mediaId": "MED2-P04-ART-WAKE", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Oka se réveille. Le soleil se lève.", "contentDetail": "Oka wakes up in bed at sunrise.", "usedBy": ["GS:gs-b1-0902-1:item:reveil", "GS:gs-b1-0902-3:item:reveil"] },
+      { "mediaId": "MED2-P04-ART-SNACK", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Oka mange à table. Le soleil est haut.", "contentDetail": "Oka eats at a table with the sun high.", "usedBy": ["GS:gs-b1-0902-1:item:collation", "GS:gs-b1-0902-2:item:collation", "GS:gs-b1-0902-3:item:collation"] },
+      { "mediaId": "MED2-P04-ART-HOME-DUSK", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Oka rentre à la maison. Le soleil se couche.", "contentDetail": "Oka returns home with a backpack at sunset.", "usedBy": ["GS:gs-b1-0902-2:item:retour", "GS:gs-b1-0902-3:item:retour"] },
+      { "mediaId": "MED2-P04-ART-SLEEP", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Oka dort. La lune brille.", "contentDetail": "Oka sleeps while the moon shines.", "usedBy": ["GS:gs-b1-0902-1:item:nuit", "GS:gs-b1-0902-2:item:nuit", "GS:gs-b1-0902-3:item:nuit"] },
+      { "mediaId": "MED2-P04-VOICE-GS-0902-A1-INTRO", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b1-0902-1:intro_audio"], "transcriptFr": "Regarde comment je range des images dans l’ordre. D’abord, je mouille mes mains. Ensuite, je les savonne. À la fin, je les sèche." },
+      { "mediaId": "MED2-P04-VOICE-GS-0902-A1-PROMPT", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b1-0902-1:prompt_audio"], "transcriptFr": "Range les trois moments, du matin jusqu’à la nuit." },
+      { "mediaId": "MED2-P04-VOICE-GS-0902-A1-HELP", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b1-0902-1:help_audio"], "transcriptFr": "Regarde la lumière. Quel moment vient au début de la journée ? Place-le en premier." },
+      { "mediaId": "MED2-P04-VOICE-GS-0902-A1-POS", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b1-0902-1:positive_audio"], "transcriptFr": "Oui : d’abord le réveil, ensuite la collation, et enfin la nuit pour dormir." },
+      { "mediaId": "MED2-P04-VOICE-GS-0902-A1-RETRY", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b1-0902-1:retry_audio"], "transcriptFr": "Pas encore. Regarde le soleil et la lune, puis recommence depuis le matin." },
+      { "mediaId": "MED2-P04-VOICE-GS-0902-A2-INTRO", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b1-0902-2:intro_audio"], "transcriptFr": "Maintenant, une autre partie de la journée. Pour chaque image, je me demande : qu’est-ce qui se passe avant ?" },
+      { "mediaId": "MED2-P04-VOICE-GS-0902-A2-PROMPT", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b1-0902-2:prompt_audio"], "transcriptFr": "Range ces moments : le premier, puis la suite, jusqu’à la nuit." },
+      { "mediaId": "MED2-P04-VOICE-GS-0902-A2-HELP", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b1-0902-2:help_audio"], "transcriptFr": "Observe le ciel de chaque image : où est le soleil ? Est-ce qu’il fait nuit ?" },
+      { "mediaId": "MED2-P04-VOICE-GS-0902-A2-POS", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b1-0902-2:positive_audio"], "transcriptFr": "Oui : la collation, puis le retour au coucher du soleil, et ensuite la nuit." },
+      { "mediaId": "MED2-P04-VOICE-GS-0902-A2-RETRY", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b1-0902-2:retry_audio"], "transcriptFr": "Pas encore. Compare la lumière de chaque image et essaie encore." },
+      { "mediaId": "MED2-P04-VOICE-GS-0902-A3-INTRO", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b1-0902-3:intro_audio"], "transcriptFr": "Voici la grande journée d’Oka avec quatre images. Commence par le matin et avance petit à petit." },
+      { "mediaId": "MED2-P04-VOICE-GS-0902-A3-PROMPT", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b1-0902-3:prompt_audio"], "transcriptFr": "Range les quatre moments, du matin jusqu’à la nuit." },
+      { "mediaId": "MED2-P04-VOICE-GS-0902-A3-HELP", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b1-0902-3:help_audio"], "transcriptFr": "Cherche d’abord le matin. Après, demande-toi à chaque fois : et ensuite ?" },
+      { "mediaId": "MED2-P04-VOICE-GS-0902-A3-POS", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b1-0902-3:positive_audio"], "transcriptFr": "Oui, la journée est en ordre. Raconte à un adulte ta journée avec « d’abord » et « ensuite »." },
+      { "mediaId": "MED2-P04-VOICE-GS-0902-A3-RETRY", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b1-0902-3:retry_audio"], "transcriptFr": "Pas encore. Repars du matin et suis la lumière jusqu’à la nuit." }
+    ]
+  }
+}

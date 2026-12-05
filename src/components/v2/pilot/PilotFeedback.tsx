@@ -8,6 +8,7 @@
  *   correct → « Bravo ! », positive text, « Continuer » (or « Terminer » on the last one)
  *   retry   → « On essaie encore », retry text, « Réessayer » (focus back to the activity)
  *   invalid → neutral text, « Réessayer »
+ * guided_practice replaces « Bravo ! » by the neutral « C’est fait ».
  */
 import { useId, type ReactNode } from "react";
 import type { PilotActivity, PilotResult } from "@/shared/contracts/v2/pilot";
@@ -32,7 +33,9 @@ export interface PilotFeedbackProps {
 export function PilotFeedback({ activity, result, isLast, busy, onAction, children }: PilotFeedbackProps) {
   const headingId = useId();
   const positive = result === "correct";
-  const heading = positive ? COPY.feedbackPositiveHeading : result === "retry" ? COPY.feedbackRetryHeading : COPY.feedbackInvalidHeading;
+  // Guided practice is acknowledged, never praised as right.
+  const done = activity.kind === "guided_practice" ? COPY.guidedDoneHeading : COPY.feedbackPositiveHeading;
+  const heading = positive ? done : result === "retry" ? COPY.feedbackRetryHeading : COPY.feedbackInvalidHeading;
   const text = positive ? activity.positiveFr : result === "retry" ? activity.retryFr : COPY.invalidFr;
 
   return (

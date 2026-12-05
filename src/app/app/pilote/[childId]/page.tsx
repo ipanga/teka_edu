@@ -56,7 +56,7 @@ export default async function PilotChildPage({
         childId={child.id}
         childName={child.preferredName}
         initialLesson={lessonParam(sp.lecon)}
-        hrefs={{ pilot: familyHref("/app/pilote", hid), profile: familyHref(`/app/enfants/${child.id}`, hid) }}
+        hrefs={{ pilot: familyHref("/app/pilote", hid), profile: familyHref(`/app/enfants/${child.id}`, hid), library: familyHref(`/app/pilote/${child.id}/bibliotheque`, hid), mouse: familyHref(`/app/pilote/${child.id}/souris`, hid) }}
         avatarSrc={portrait?.src ?? null}
         mascotSrc={mascotSrc ?? undefined}
         householdNote={ctx.aligned ? `Foyer affiché : ${householdLabel(ctx.household)}, celui de ce profil.` : null}

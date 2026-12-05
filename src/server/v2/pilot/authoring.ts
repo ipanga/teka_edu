@@ -46,11 +46,15 @@ export const PILOT_MAX_FILE_BYTES = 512 * 1024;
 export const PILOT_MAX_VERSIONS = 64;
 const MAX_LESSON_DEPTH = 12;
 
-/** Evidence modes each pilot mechanic can serve: all three are independent on-screen selection (as listen_and_choose@1). */
+/** Evidence modes each pilot mechanic can serve: on-screen selection is O; guided_practice records participation only. */
 export const PILOT_KIND_EVIDENCE: Readonly<Record<PilotKind, readonly EvidenceMode[]>> = {
   listen_and_choose: ["O"],
   sort_by_group: ["O"],
   compare_quantities: ["O"],
+  order_sequence: ["O"],
+  build_collection: ["O"],
+  match_equal_sets: ["O"],
+  guided_practice: ["P"],
 };
 
 export type PilotAuthoringErrorCode = "path_refused" | "source_missing" | "source_invalid";
@@ -184,7 +188,7 @@ export const pilotFixture = z.strictObject({
   lesson: z.unknown(),
 });
 
-const ACTIVITY_ROLE = "(?:intro_audio|intro_illustration|prompt_audio|help_audio|positive_audio|retry_audio|(?:choice|group|item):[a-z0-9]+(?:-[a-z0-9]+)*)";
+const ACTIVITY_ROLE = "(?:intro_audio|intro_illustration|prompt_audio|help_audio|positive_audio|retry_audio|token|model|(?:choice|group|item|target):[a-z0-9]+(?:-[a-z0-9]+)*)";
 /** "<GRADE>:<activityKey>:<role>", exactly as pilotActivityMediaUses names a use. */
 export const pilotUsageTag = z
   .string()
@@ -425,7 +429,7 @@ export type PilotMediaUseRow = {
   tag: string;
   /** Audio: the activity's French text the recording must transcribe exactly. */
   expectedTranscriptFr: string | null;
-  /** compare_quantities group picture: the quantity it must depict. */
+  /** compare_quantities / match_equal_sets group picture: the quantity it must depict. */
   quantity: number | null;
 };
 
@@ -473,12 +477,16 @@ const AUDIO_TEXT = new Map<string, "introFr" | "promptFr" | "helpFr" | "positive
   ["retry_audio", "retryFr"],
 ]);
 
+function depictedQuantity(a: PilotActivity, role: string): number | null {
+  if (a.kind !== "compare_quantities" && a.kind !== "match_equal_sets") return null;
+  if (a.kind === "match_equal_sets" && role === "model") return a.params.model.quantity;
+  return a.params.groups.find((g) => role === `group:${g.key}`)?.quantity ?? null;
+}
+
 function mediaUseRows(lesson: PilotLesson, grade: string, pinned: boolean): PilotMediaUseRow[] {
   return lesson.activities.flatMap((a: PilotActivity) =>
     pilotActivityMediaUses(a).map((u) => {
       const field = AUDIO_TEXT.get(u.role);
-      const groupKey = a.kind === "compare_quantities" && u.role.startsWith("group:") ? u.role.slice("group:".length) : null;
-      const group = groupKey !== null && a.kind === "compare_quantities" ? a.params.groups.find((g) => g.key === groupKey) : undefined;
       return {
         activityKey: a.key,
         role: u.role,
@@ -488,7 +496,7 @@ function mediaUseRows(lesson: PilotLesson, grade: string, pinned: boolean): Pilo
         sha256: pinned ? u.ref.sha256 : null,
         tag: `${grade}:${a.key}:${u.role}`,
         expectedTranscriptFr: u.kind === "audio" && field ? a[field] : null,
-        quantity: group?.quantity ?? null,
+        quantity: depictedQuantity(a, u.role),
       };
     }),
   );
@@ -796,7 +804,8 @@ export function pilotReferenceIssues(c: PilotPackageCandidate): string[] {
   if (grades.join(",") !== "GS,MS,PS") issues.push(`reference_grades:${grades.join(",")}`);
   for (const v of c.versions) if (yearMonthOf(v.plannedDate) !== "2026-09") issues.push(`reference_date:${v.key}:${v.plannedDate}`);
   const kinds = new Set(c.versions.flatMap((v) => v.lesson.activities.map((a) => a.kind)));
-  for (const k of PILOT_KINDS) if (!kinds.has(k)) issues.push(`reference_kind_missing:${k}`);
+  // The reference package keeps its own declared mechanics; later additive kinds are not required of it.
+  for (const k of PILOT_REFERENCE_MANIFEST.scope.kinds) if (!kinds.has(k)) issues.push(`reference_kind_missing:${k}`);
   if (!c.mediaRequests) issues.push("reference_media_requests_missing");
   return issues;
 }
@@ -857,11 +866,11 @@ export function pilotRevisionIssues(baseline: PilotIdentityReport, next: PilotId
 /* ------------------------------------------------------------------ preview */
 
 export type PilotPreviewOption = {
-  role: "choice" | "group" | "item";
+  role: "choice" | "group" | "item" | "target" | "token" | "model";
   key: string;
   labelFr: string;
   media: string;
-  /** listen_and_choose / compare_quantities: whether this option is the answer; null for sort groups. */
+  /** Single-choice kinds: whether this option is the answer; null otherwise. */
   correct: boolean | null;
   groupKey: string | null;
   quantity: number | null;
@@ -950,7 +959,7 @@ export function pilotPreview(c: PilotPackageCandidate, v: PilotVersionCandidate)
     ...extra,
   });
   const activities = v.lesson.activities.map((a) => {
-    let options: PilotPreviewOption[] = [];
+    let options: PilotPreviewOption[];
     let target: "most" | "fewest" | null = null;
     switch (a.kind) {
       case "listen_and_choose":
@@ -965,6 +974,25 @@ export function pilotPreview(c: PilotPackageCandidate, v: PilotVersionCandidate)
         const pick = target === "most" ? Math.max(...qs) : Math.min(...qs);
         options = a.params.groups.map((g) => opt("group", g, { quantity: g.quantity, correct: g.quantity === pick }));
         break;
+      }
+      case "order_sequence":
+        // Listed in the correct order.
+        options = a.params.items.map((it) => opt("item", it));
+        break;
+      case "build_collection":
+        options = [opt("token", { key: "token", ...a.params.token }), ...a.params.targets.map((t) => opt("target", t, { quantity: t.count }))];
+        break;
+      case "match_equal_sets": {
+        const want = a.params.model.quantity;
+        options = [opt("model", a.params.model, { quantity: want }), ...a.params.groups.map((g) => opt("group", g, { quantity: g.quantity, correct: g.quantity === want }))];
+        break;
+      }
+      case "guided_practice":
+        options = a.params.steps.map((st) => opt("item", st));
+        break;
+      default: {
+        const unreachable: never = a;
+        return unreachable;
       }
     }
     return { key: a.key, kind: a.kind, objectiveId: a.objectiveId, introFr: a.introFr, promptFr: a.promptFr, helpFr: a.helpFr, positiveFr: a.positiveFr, retryFr: a.retryFr, target, options };
