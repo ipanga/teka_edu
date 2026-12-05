@@ -255,6 +255,40 @@ async function shoot(page, grade, stage) {
   await page.setViewportSize(SIZES[1440]);
 }
 
+/**
+ * Optional diagnostics per axe node: tag and class names, and contrast ratios when axe gives them. Never
+ * text, ids, attributes, URLs or HTML; the axe selector itself is only used to find the element.
+ */
+async function nodeDetails(page, nodes) {
+  return Promise.all(
+    nodes.map(async (node) => {
+      const detail = {};
+      try {
+        const selector = node.target.length === 1 && typeof node.target[0] === "string" ? node.target[0] : null;
+        const found = selector
+          ? await page.evaluate((s) => {
+              const el = document.querySelector(s);
+              return el && { tag: el.tagName.toLowerCase(), classes: [...el.classList] };
+            }, selector)
+          : null;
+        if (found) {
+          detail.tag = found.tag;
+          detail.classes = found.classes.filter((c) => /^[A-Za-z_-]{1,40}[0-9]{0,3}$|^[a-z]+(?:[_-]{1,2}[a-z0-9]{1,20}){1,5}$/.test(c));
+        }
+      } catch {
+        // Diagnostics only: the finding is still reported and still fails the check.
+      }
+      const data = [...node.any, ...node.all, ...node.none].map((c) => c.data).find((d) => typeof d?.contrastRatio === "number");
+      if (data) {
+        detail.contrastRatio = data.contrastRatio;
+        const expected = Number.parseFloat(data.expectedContrastRatio);
+        if (Number.isFinite(expected)) detail.expectedContrastRatio = expected;
+      }
+      return detail;
+    }),
+  );
+}
+
 /** Rendered images decoded, one focused axe pass on the pilot screen, and both screenshots. */
 async function inspect(page, grade, stage) {
   const AxeBuilder = require("@axe-core/playwright").default;
@@ -264,8 +298,13 @@ async function inspect(page, grade, stage) {
     return ok.filter((x) => !x).length;
   });
   check(broken === 0, `rendered images decode (${stage})`);
+  // Visual measurements (contrast) must see the rendered state: fonts loaded, then two frames.
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  });
   const { violations } = await new AxeBuilder({ page }).include(".teka-phase01").withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
-  for (const v of violations) report.axe.push({ grade, stage, rule: v.id, impact: v.impact, nodes: v.nodes.length });
+  for (const v of violations) report.axe.push({ grade, stage, rule: v.id, impact: v.impact, nodes: v.nodes.length, details: await nodeDetails(page, v.nodes) });
   await shoot(page, grade, stage);
   check(!violations.some((v) => v.impact === "serious" || v.impact === "critical"), `no serious axe violation (${stage})`);
 }

@@ -377,7 +377,7 @@ export function PilotFamilyChild({ childId, childName, initialLesson, hrefs, ava
             <div className="bar-actions">
               <button
                 type="button"
-                className="ctl"
+                className={`ctl ${f.homeSound}`}
                 aria-label={speaking ? C.soundStop : C.soundListen}
                 disabled={!speaking && intro === null}
                 onClick={() => {
@@ -412,7 +412,7 @@ export function PilotFamilyChild({ childId, childName, initialLesson, hrefs, ava
             </div>
           ) : null}
           {notices}
-          <section className="hero">
+          <section className={`hero ${f.homeHero}`}>
             {/* While the voice plays, the bubble shows what it says. */}
             <Mascot src={mascot} text={speaking ? heardIntro.transcriptFr : greeting} />
             <div className="hero__action">

@@ -1,0 +1,122 @@
+{
+  "schema": "teka-v2-september-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-9027",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-09-29",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Je raconte avec Oka",
+      "parentSummaryFr": "Avec un adulte, votre enfant écoute une phrase qui commence par un mot du temps, puis en dit une autre sur une nouvelle image. Rien n’est noté. Si vous le souhaitez, après, écoutez librement chez vous de l’eau que l’on verse et un balai qui balaie, en regardant d’où vient le son.",
+      "objectiveIds": ["LAN.SYN.MS.02"],
+      "activities": [
+        {
+          "key": "ms0929-1",
+          "kind": "guided_practice",
+          "objectiveId": "LAN.SYN.MS.02",
+          "introFr": "Écoute Oka raconter : ce matin, Oka se réveille dans son lit. Maintenant, à toi de raconter d’autres images.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-MS-0929-1-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-WAKE", "version": 1 },
+          "promptFr": "Avec un adulte, raconte chaque image. Commence par « ce matin ».",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-MS-0929-1-PROMPT", "version": 1 },
+          "helpFr": "Dis d’abord « ce matin ». Puis dis qui c’est, et ce qu’il fait.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-MS-0929-1-HELP", "version": 1 },
+          "positiveFr": "Merci d’avoir raconté le matin avec Oka.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-MS-0929-1-POS", "version": 1 },
+          "retryFr": "Vous pouvez raconter à nouveau, tranquillement.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-MS-0929-1-RETRY", "version": 1 },
+          "params": {
+            "steps": [
+              { "key": "dejeuner", "labelFr": "à table", "illustration": { "mediaId": "MED2-P04-ART-BREAKFAST-DAWN", "version": 1 } },
+              { "key": "ecole", "labelFr": "vers l’école", "illustration": { "mediaId": "MED2-P04-ART-SCHOOL-MORNING", "version": 1 } }
+            ],
+            "adultPromptFr": "Pour chaque image, dites « ce matin… » et laissez l’enfant finir. Reprenez sa phrase en entier, sans la faire répéter. Toute phrase est bienvenue."
+          }
+        },
+        {
+          "key": "ms0929-2",
+          "kind": "guided_practice",
+          "objectiveId": "LAN.SYN.MS.02",
+          "introFr": "Écoute : ce soir, Oka rentre à la maison avec son sac. La phrase dit quand, qui et quoi.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-MS-0929-2-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-HOME-DUSK", "version": 1 },
+          "promptFr": "Raconte à un adulte ce que fait l’enfant. Commence par « ce soir ».",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-MS-0929-2-PROMPT", "version": 1 },
+          "helpFr": "Regarde la lampe et la fenêtre sombre. Dis « ce soir », puis ce que fait l’enfant.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-MS-0929-2-HELP", "version": 1 },
+          "positiveFr": "Merci d’avoir raconté le soir.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-MS-0929-2-POS", "version": 1 },
+          "retryFr": "Vous pouvez reprendre une image quand vous voulez.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-MS-0929-2-RETRY", "version": 1 },
+          "params": {
+            "steps": [
+              { "key": "diner", "labelFr": "le repas", "illustration": { "mediaId": "MED2-P04-ART-SUPPER-LAMP", "version": 1 } },
+              { "key": "pyjama", "labelFr": "le pyjama", "illustration": { "mediaId": "MED2-P04-ART-PYJAMA-DUSK", "version": 1 } }
+            ],
+            "adultPromptFr": "Demandez : « Ce soir, que fait l’enfant ? » Ajoutez au besoin un petit détail à sa phrase, par exemple « près de la lampe ». Ne notez rien."
+          }
+        },
+        {
+          "key": "ms0929-3",
+          "kind": "guided_practice",
+          "objectiveId": "LAN.SYN.MS.02",
+          "introFr": "Écoute : d’abord, Oka se lave les mains, et après, il pourra manger. Maintenant, raconte une autre histoire en deux images.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-MS-0929-3-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-B2-MS-MEAL-OKA-WASH", "version": 1 },
+          "promptFr": "Raconte à un adulte avec « d’abord » et « après ».",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-MS-0929-3-PROMPT", "version": 1 },
+          "helpFr": "Montre la première image et dis « d’abord ». Montre la deuxième et dis « après ».",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-MS-0929-3-HELP", "version": 1 },
+          "positiveFr": "Merci d’avoir raconté cette petite histoire.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-MS-0929-3-POS", "version": 1 },
+          "retryFr": "Vous pouvez raconter l’histoire une autre fois.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-MS-0929-3-RETRY", "version": 1 },
+          "params": {
+            "steps": [
+              { "key": "manger", "labelFr": "d’abord", "illustration": { "mediaId": "MED2-P04-ART-B2-MS-MEAL-CHILD-EAT", "version": 1 } },
+              { "key": "ranger", "labelFr": "après", "illustration": { "mediaId": "MED2-P04-ART-B2-MS-MEAL-CHILD-CLEAR", "version": 1 } }
+            ],
+            "adultPromptFr": "Aidez à relier les deux images : « D’abord… après… ». Puis demandez, si l’enfant en a envie, ce qu’il a fait d’abord et après aujourd’hui."
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. Pictures and French audio are still to be produced and reviewed.",
+    "illustrationStyle": "One flat, warm, child-friendly style set in Central Africa. Familiar scenes already requested for September. No text, letters, numerals, arrows, ticks or highlights.",
+    "requests": [
+      { "mediaId": "MED2-P04-ART-WAKE", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Oka se réveille. Le soleil se lève.", "contentDetail": "Oka wakes up in bed at sunrise.", "usedBy": ["MS:ms0929-1:intro_illustration"] },
+      { "mediaId": "MED2-P04-ART-BREAKFAST-DAWN", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Un enfant prend le petit déjeuner au lever du jour.", "contentDetail": "NEW. One child eating at a table, rising sun clearly visible in the window.", "usedBy": ["MS:ms0929-1:item:dejeuner"] },
+      { "mediaId": "MED2-P04-ART-SCHOOL-MORNING", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Un enfant part à l’école au lever du soleil.", "contentDetail": "NEW. One child with a school bag leaving home, rising sun and pale morning sky.", "usedBy": ["MS:ms0929-1:item:ecole"] },
+      { "mediaId": "MED2-P04-ART-HOME-DUSK", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Oka rentre à la maison. Le soleil se couche.", "contentDetail": "Oka returns home with a backpack at sunset.", "usedBy": ["MS:ms0929-2:intro_illustration"] },
+      { "mediaId": "MED2-P04-ART-SUPPER-LAMP", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Un enfant dîne à la lumière d’une lampe.", "contentDetail": "NEW. One child eating, lit lamp, dark blue window with moon.", "usedBy": ["MS:ms0929-2:item:diner"] },
+      { "mediaId": "MED2-P04-ART-PYJAMA-DUSK", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Un enfant met son pyjama à la nuit tombée.", "contentDetail": "NEW. One child putting on pyjamas, lit lamp, dark window with stars.", "usedBy": ["MS:ms0929-2:item:pyjama"] },
+      { "mediaId": "MED2-P04-ART-B2-MS-MEAL-OKA-WASH", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Oka se lave les mains avant le repas.", "contentDetail": "NEW. Oka matching MED2-P04-ART-SNACK (same table and high sun) washing at a basin; the food waits untouched.", "usedBy": ["MS:ms0929-3:intro_illustration"] },
+      { "mediaId": "MED2-P04-ART-B2-MS-MEAL-CHILD-EAT", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Un enfant mange dans son bol.", "contentDetail": "NEW. Same child and table: sitting, eating from the bowl with a spoon.", "usedBy": ["MS:ms0929-3:item:manger"] },
+      { "mediaId": "MED2-P04-ART-B2-MS-MEAL-CHILD-CLEAR", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Un enfant range son bol vide.", "contentDetail": "NEW. Same child and table: carrying the clearly empty bowl away from the table.", "usedBy": ["MS:ms0929-3:item:ranger"] },
+      { "mediaId": "MED2-P04-VOICE-MS-0929-1-INTRO", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0929-1:intro_audio"], "transcriptFr": "Écoute Oka raconter : ce matin, Oka se réveille dans son lit. Maintenant, à toi de raconter d’autres images." },
+      { "mediaId": "MED2-P04-VOICE-MS-0929-1-PROMPT", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0929-1:prompt_audio"], "transcriptFr": "Avec un adulte, raconte chaque image. Commence par « ce matin »." },
+      { "mediaId": "MED2-P04-VOICE-MS-0929-1-HELP", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0929-1:help_audio"], "transcriptFr": "Dis d’abord « ce matin ». Puis dis qui c’est, et ce qu’il fait." },
+      { "mediaId": "MED2-P04-VOICE-MS-0929-1-POS", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0929-1:positive_audio"], "transcriptFr": "Merci d’avoir raconté le matin avec Oka." },
+      { "mediaId": "MED2-P04-VOICE-MS-0929-1-RETRY", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0929-1:retry_audio"], "transcriptFr": "Vous pouvez raconter à nouveau, tranquillement." },
+      { "mediaId": "MED2-P04-VOICE-MS-0929-2-INTRO", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0929-2:intro_audio"], "transcriptFr": "Écoute : ce soir, Oka rentre à la maison avec son sac. La phrase dit quand, qui et quoi." },
+      { "mediaId": "MED2-P04-VOICE-MS-0929-2-PROMPT", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0929-2:prompt_audio"], "transcriptFr": "Raconte à un adulte ce que fait l’enfant. Commence par « ce soir »." },
+      { "mediaId": "MED2-P04-VOICE-MS-0929-2-HELP", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0929-2:help_audio"], "transcriptFr": "Regarde la lampe et la fenêtre sombre. Dis « ce soir », puis ce que fait l’enfant." },
+      { "mediaId": "MED2-P04-VOICE-MS-0929-2-POS", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0929-2:positive_audio"], "transcriptFr": "Merci d’avoir raconté le soir." },
+      { "mediaId": "MED2-P04-VOICE-MS-0929-2-RETRY", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0929-2:retry_audio"], "transcriptFr": "Vous pouvez reprendre une image quand vous voulez." },
+      { "mediaId": "MED2-P04-VOICE-MS-0929-3-INTRO", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0929-3:intro_audio"], "transcriptFr": "Écoute : d’abord, Oka se lave les mains, et après, il pourra manger. Maintenant, raconte une autre histoire en deux images." },
+      { "mediaId": "MED2-P04-VOICE-MS-0929-3-PROMPT", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0929-3:prompt_audio"], "transcriptFr": "Raconte à un adulte avec « d’abord » et « après »." },
+      { "mediaId": "MED2-P04-VOICE-MS-0929-3-HELP", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0929-3:help_audio"], "transcriptFr": "Montre la première image et dis « d’abord ». Montre la deuxième et dis « après »." },
+      { "mediaId": "MED2-P04-VOICE-MS-0929-3-POS", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0929-3:positive_audio"], "transcriptFr": "Merci d’avoir raconté cette petite histoire." },
+      { "mediaId": "MED2-P04-VOICE-MS-0929-3-RETRY", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0929-3:retry_audio"], "transcriptFr": "Vous pouvez raconter l’histoire une autre fois." }
+    ]
+  }
+}

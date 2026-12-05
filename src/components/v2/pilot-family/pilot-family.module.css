@@ -125,8 +125,37 @@
   list-style: none;
 }
 
+/* Home « Son » while its clip is pending or unavailable: still natively disabled, but readable
+   (ink-soft on cream) instead of the prototype's .4 opacity. The doubled class outranks
+   .teka-phase01 .ctl:disabled whatever the stylesheet order. */
+button.homeSound.homeSound:disabled {
+  opacity: 1;
+  color: var(--ink-soft);
+  background: var(--cream);
+}
+
+/* Phone: Oka and the bubble stay within the home hero; the bubble's text wraps. */
+@media (max-width: 560px) {
+  .homeHero > :global(.mascot) {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .homeHero :global(.bubble) {
+    min-width: 0;
+    max-width: min(34ch, 100%);
+    overflow-wrap: anywhere;
+  }
+}
+
 @media (forced-colors: active) {
   .gradeOption:has(input:checked) {
     outline: 3px solid Highlight;
+  }
+
+  /* Keep the system's disabled colour where colours are forced. */
+  button.homeSound.homeSound:disabled {
+    color: GrayText;
+    border-color: GrayText;
   }
 }

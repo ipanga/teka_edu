@@ -1,0 +1,127 @@
+{
+  "schema": "teka-v2-september-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-9028",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-09-30",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Le grand compte de septembre",
+      "parentSummaryFr": "Objectif travaillé : comparer des collections jusqu’à 10 en comptant, pour trouver où il y en a le plus ou le moins. La place occupée ne dit pas le nombre. Pour prolonger, nommez librement le triangle et le rond d’un fanion. C’est facultatif.",
+      "objectiveIds": ["MAT.CARD.GS.01"],
+      "activities": [
+        {
+          "key": "gs-b5-0930-1",
+          "kind": "compare_quantities",
+          "objectiveId": "MAT.CARD.GS.01",
+          "introFr": "Un exemple avec des cailloux : je compte deux d’un côté et quatre de l’autre. Quatre, c’est plus que deux. Maintenant, tu vas compter des fanions, ces petits drapeaux.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-GS-0930-A1-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-B2-GS-DEMO-PEBBLE-2-4", "version": 1 },
+          "promptFr": "Touche le groupe où il y a le plus de fanions.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-GS-0930-A1-PROMPT", "version": 1 },
+          "helpFr": "Compte les fanions de chaque groupe. Pointe chacun une seule fois.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-GS-0930-A1-HELP", "version": 1 },
+          "positiveFr": "Oui : dix fanions. C’est plus que six et que huit.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-GS-0930-A1-POS", "version": 1 },
+          "retryFr": "Pas encore. Recompte chaque groupe, puis cherche le plus grand nombre.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-GS-0930-A1-RETRY", "version": 1 },
+          "params": {
+            "target": "most",
+            "groups": [
+              { "key": "groupe-1", "labelFr": "le premier groupe", "illustration": { "mediaId": "MED2-P04-ART-B5-GS-PENNANT-6-SPREAD", "version": 1 }, "quantity": 6, "distribution": "spread" },
+              { "key": "groupe-2", "labelFr": "le deuxième groupe", "illustration": { "mediaId": "MED2-P04-ART-B5-GS-PENNANT-10-COMPACT", "version": 1 }, "quantity": 10, "distribution": "compact" },
+              { "key": "groupe-3", "labelFr": "le troisième groupe", "illustration": { "mediaId": "MED2-P04-ART-B5-GS-PENNANT-8-SPREAD", "version": 1 }, "quantity": 8, "distribution": "spread" }
+            ]
+          }
+        },
+        {
+          "key": "gs-b5-0930-2",
+          "kind": "compare_quantities",
+          "objectiveId": "MAT.CARD.GS.01",
+          "introFr": "Maintenant, on cherche le moins. Dans l’exemple, deux cailloux, c’est moins que quatre. Je le sais en comptant.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-GS-0930-A2-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-B2-GS-DEMO-PEBBLE-2-4", "version": 1 },
+          "promptFr": "Touche le groupe où il y a le moins de fanions.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-GS-0930-A2-PROMPT", "version": 1 },
+          "helpFr": "Le moins, c’est le plus petit nombre. Compte les trois groupes avant de choisir.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-GS-0930-A2-HELP", "version": 1 },
+          "positiveFr": "Oui : cinq fanions. C’est moins que sept et que huit.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-GS-0930-A2-POS", "version": 1 },
+          "retryFr": "Pas encore. Cette fois, cherche le moins de fanions, en comptant.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-GS-0930-A2-RETRY", "version": 1 },
+          "params": {
+            "target": "fewest",
+            "groups": [
+              { "key": "groupe-1", "labelFr": "le premier groupe", "illustration": { "mediaId": "MED2-P04-ART-B5-GS-PENNANT-7-COMPACT", "version": 1 }, "quantity": 7, "distribution": "compact" },
+              { "key": "groupe-2", "labelFr": "le deuxième groupe", "illustration": { "mediaId": "MED2-P04-ART-B5-GS-PENNANT-8-COMPACT", "version": 1 }, "quantity": 8, "distribution": "compact" },
+              { "key": "groupe-3", "labelFr": "le troisième groupe", "illustration": { "mediaId": "MED2-P04-ART-B5-GS-PENNANT-5-SPREAD", "version": 1 }, "quantity": 5, "distribution": "spread" }
+            ]
+          }
+        },
+        {
+          "key": "gs-b5-0930-3",
+          "kind": "compare_quantities",
+          "objectiveId": "MAT.CARD.GS.01",
+          "introFr": "Voici le dernier compte. Comme dans l’exemple des cailloux, compte avant de choisir.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-GS-0930-A3-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-B2-GS-DEMO-PEBBLE-2-4", "version": 1 },
+          "promptFr": "Touche le groupe qui a le plus de fanions.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-GS-0930-A3-PROMPT", "version": 1 },
+          "helpFr": "Dis un nombre pour chaque fanion, dans l’ordre. Puis compare les trois nombres.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-GS-0930-A3-HELP", "version": 1 },
+          "positiveFr": "Oui : neuf fanions, plus que sept et que huit. Si tu veux, regarde un fanion : montre son triangle et son rond.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-GS-0930-A3-POS", "version": 1 },
+          "retryFr": "Pas encore. Prends ton temps et recompte chaque groupe.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-GS-0930-A3-RETRY", "version": 1 },
+          "params": {
+            "target": "most",
+            "groups": [
+              { "key": "groupe-1", "labelFr": "le premier groupe", "illustration": { "mediaId": "MED2-P04-ART-B5-GS-PENNANT-9-COMPACT", "version": 1 }, "quantity": 9, "distribution": "compact" },
+              { "key": "groupe-2", "labelFr": "le deuxième groupe", "illustration": { "mediaId": "MED2-P04-ART-B5-GS-PENNANT-7-SPREAD", "version": 1 }, "quantity": 7, "distribution": "spread" },
+              { "key": "groupe-3", "labelFr": "le troisième groupe", "illustration": { "mediaId": "MED2-P04-ART-B5-GS-PENNANT-8-SPREAD", "version": 1 }, "quantity": 8, "distribution": "spread" }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Demandes seulement : aucun fichier, aucune empreinte, aucune approbation.",
+    "illustrationStyle": "Style plat, chaleureux, pour jeunes enfants, fond clair et simple. Aucun texte, chiffre, flèche, coche ni mise en valeur qui désigne une réponse.",
+    "groupCanvas": { "grid": 40, "rule": "Every PENNANT-Q-LAYOUT id is an alias of MED2-P04-ART-B5-GS-PENNANT (same bytes, same digest), never a drawing of a collection. The player repeats the single pennant at the fixed cells for the lesson quantity and distribution." },
+    "requests": [
+      { "mediaId": "MED2-P04-ART-B5-GS-PENNANT", "version": 1, "kind": "illustration", "role": "style-master", "grades": ["GS"], "altFr": "Un fanion.", "contentDetail": "NEW. The single pennant sprite: one plain red triangular flag on a short brown stick topped by one round yellow knob, centred on a transparent or plain light square. Triangle and round knob clearly readable at small size. No motif, text, second flag or background detail.", "usedBy": [] },
+      { "mediaId": "MED2-P04-ART-B2-GS-DEMO-PEBBLE-2-4", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "À gauche, deux cailloux bien écartés. À droite, quatre cailloux serrés.", "contentDetail": "Worked example only: two equal square panels, left exactly 2 pebbles far apart, right exactly 4 pebbles close together. Every pebble is the unchanged MED2-P04-ART-B2-GS-PEBBLE sprite at the same size.", "usedBy": ["GS:gs-b5-0930-1:intro_illustration", "GS:gs-b5-0930-2:intro_illustration", "GS:gs-b5-0930-3:intro_illustration"] },
+      { "mediaId": "MED2-P04-ART-B5-GS-PENNANT-6-SPREAD", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Un fanion.", "contentDetail": "Alias of MED2-P04-ART-B5-GS-PENNANT (same bytes).", "group": { "quantity": 6, "layout": "SPREAD", "shellStyle": "MED2-P04-ART-B5-GS-PENNANT", "cells": [[6, 6], [20, 6], [27, 20], [6, 34], [20, 34], [34, 34]] }, "usedBy": ["GS:gs-b5-0930-1:group:groupe-1"] },
+      { "mediaId": "MED2-P04-ART-B5-GS-PENNANT-10-COMPACT", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Un fanion.", "contentDetail": "Alias of MED2-P04-ART-B5-GS-PENNANT (same bytes).", "group": { "quantity": 10, "layout": "COMPACT", "shellStyle": "MED2-P04-ART-B5-GS-PENNANT", "cells": [[12, 12], [20, 12], [28, 12], [8, 20], [16, 20], [24, 20], [32, 20], [12, 28], [20, 28], [28, 28]] }, "usedBy": ["GS:gs-b5-0930-1:group:groupe-2"] },
+      { "mediaId": "MED2-P04-ART-B5-GS-PENNANT-8-SPREAD", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Un fanion.", "contentDetail": "Alias of MED2-P04-ART-B5-GS-PENNANT (same bytes).", "group": { "quantity": 8, "layout": "SPREAD", "shellStyle": "MED2-P04-ART-B5-GS-PENNANT", "cells": [[6, 6], [20, 6], [34, 6], [13, 20], [27, 20], [6, 34], [20, 34], [34, 34]] }, "usedBy": ["GS:gs-b5-0930-1:group:groupe-3", "GS:gs-b5-0930-3:group:groupe-3"] },
+      { "mediaId": "MED2-P04-ART-B5-GS-PENNANT-7-COMPACT", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Un fanion.", "contentDetail": "Alias of MED2-P04-ART-B5-GS-PENNANT (same bytes).", "group": { "quantity": 7, "layout": "COMPACT", "shellStyle": "MED2-P04-ART-B5-GS-PENNANT", "cells": [[16, 12], [24, 12], [12, 20], [20, 20], [28, 20], [16, 28], [24, 28]] }, "usedBy": ["GS:gs-b5-0930-2:group:groupe-1"] },
+      { "mediaId": "MED2-P04-ART-B5-GS-PENNANT-8-COMPACT", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Un fanion.", "contentDetail": "Alias of MED2-P04-ART-B5-GS-PENNANT (same bytes).", "group": { "quantity": 8, "layout": "COMPACT", "shellStyle": "MED2-P04-ART-B5-GS-PENNANT", "cells": [[12, 12], [20, 12], [28, 12], [16, 20], [24, 20], [12, 28], [20, 28], [28, 28]] }, "usedBy": ["GS:gs-b5-0930-2:group:groupe-2"] },
+      { "mediaId": "MED2-P04-ART-B5-GS-PENNANT-5-SPREAD", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Un fanion.", "contentDetail": "Alias of MED2-P04-ART-B5-GS-PENNANT (same bytes).", "group": { "quantity": 5, "layout": "SPREAD", "shellStyle": "MED2-P04-ART-B5-GS-PENNANT", "cells": [[6, 6], [34, 6], [13, 20], [20, 34], [34, 34]] }, "usedBy": ["GS:gs-b5-0930-2:group:groupe-3"] },
+      { "mediaId": "MED2-P04-ART-B5-GS-PENNANT-9-COMPACT", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Un fanion.", "contentDetail": "Alias of MED2-P04-ART-B5-GS-PENNANT (same bytes).", "group": { "quantity": 9, "layout": "COMPACT", "shellStyle": "MED2-P04-ART-B5-GS-PENNANT", "cells": [[12, 12], [20, 12], [28, 12], [8, 20], [16, 20], [24, 20], [32, 20], [16, 28], [24, 28]] }, "usedBy": ["GS:gs-b5-0930-3:group:groupe-1"] },
+      { "mediaId": "MED2-P04-ART-B5-GS-PENNANT-7-SPREAD", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Un fanion.", "contentDetail": "Alias of MED2-P04-ART-B5-GS-PENNANT (same bytes).", "group": { "quantity": 7, "layout": "SPREAD", "shellStyle": "MED2-P04-ART-B5-GS-PENNANT", "cells": [[6, 6], [34, 6], [13, 20], [27, 20], [6, 34], [20, 34], [34, 34]] }, "usedBy": ["GS:gs-b5-0930-3:group:groupe-2"] },
+      { "mediaId": "MED2-P04-VOICE-GS-0930-A1-INTRO", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b5-0930-1:intro_audio"], "transcriptFr": "Un exemple avec des cailloux : je compte deux d’un côté et quatre de l’autre. Quatre, c’est plus que deux. Maintenant, tu vas compter des fanions, ces petits drapeaux." },
+      { "mediaId": "MED2-P04-VOICE-GS-0930-A1-PROMPT", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b5-0930-1:prompt_audio"], "transcriptFr": "Touche le groupe où il y a le plus de fanions." },
+      { "mediaId": "MED2-P04-VOICE-GS-0930-A1-HELP", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b5-0930-1:help_audio"], "transcriptFr": "Compte les fanions de chaque groupe. Pointe chacun une seule fois." },
+      { "mediaId": "MED2-P04-VOICE-GS-0930-A1-POS", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b5-0930-1:positive_audio"], "transcriptFr": "Oui : dix fanions. C’est plus que six et que huit." },
+      { "mediaId": "MED2-P04-VOICE-GS-0930-A1-RETRY", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b5-0930-1:retry_audio"], "transcriptFr": "Pas encore. Recompte chaque groupe, puis cherche le plus grand nombre." },
+      { "mediaId": "MED2-P04-VOICE-GS-0930-A2-INTRO", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b5-0930-2:intro_audio"], "transcriptFr": "Maintenant, on cherche le moins. Dans l’exemple, deux cailloux, c’est moins que quatre. Je le sais en comptant." },
+      { "mediaId": "MED2-P04-VOICE-GS-0930-A2-PROMPT", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b5-0930-2:prompt_audio"], "transcriptFr": "Touche le groupe où il y a le moins de fanions." },
+      { "mediaId": "MED2-P04-VOICE-GS-0930-A2-HELP", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b5-0930-2:help_audio"], "transcriptFr": "Le moins, c’est le plus petit nombre. Compte les trois groupes avant de choisir." },
+      { "mediaId": "MED2-P04-VOICE-GS-0930-A2-POS", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b5-0930-2:positive_audio"], "transcriptFr": "Oui : cinq fanions. C’est moins que sept et que huit." },
+      { "mediaId": "MED2-P04-VOICE-GS-0930-A2-RETRY", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b5-0930-2:retry_audio"], "transcriptFr": "Pas encore. Cette fois, cherche le moins de fanions, en comptant." },
+      { "mediaId": "MED2-P04-VOICE-GS-0930-A3-INTRO", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b5-0930-3:intro_audio"], "transcriptFr": "Voici le dernier compte. Comme dans l’exemple des cailloux, compte avant de choisir." },
+      { "mediaId": "MED2-P04-VOICE-GS-0930-A3-PROMPT", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b5-0930-3:prompt_audio"], "transcriptFr": "Touche le groupe qui a le plus de fanions." },
+      { "mediaId": "MED2-P04-VOICE-GS-0930-A3-HELP", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b5-0930-3:help_audio"], "transcriptFr": "Dis un nombre pour chaque fanion, dans l’ordre. Puis compare les trois nombres." },
+      { "mediaId": "MED2-P04-VOICE-GS-0930-A3-POS", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b5-0930-3:positive_audio"], "transcriptFr": "Oui : neuf fanions, plus que sept et que huit. Si tu veux, regarde un fanion : montre son triangle et son rond." },
+      { "mediaId": "MED2-P04-VOICE-GS-0930-A3-RETRY", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b5-0930-3:retry_audio"], "transcriptFr": "Pas encore. Prends ton temps et recompte chaque groupe." }
+    ]
+  }
+}

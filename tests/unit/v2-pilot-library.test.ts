@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { libraryDomainOf } from "@/components/v2/pilot-library/domains";
+import { LIBRARY_DOMAINS, libraryDomainOf } from "@/components/v2/pilot-library/domains";
 import { createRevisionRun } from "@/components/v2/pilot-library/revision";
 import type { PilotRunSnapshot, PilotTransition } from "@/components/v2/pilot/types";
 import { pilotLesson } from "@/shared/contracts/v2/pilot";
@@ -30,6 +30,23 @@ describe("library domains", () => {
     expect(libraryDomainOf(["LAN.VOC.PS.01", "LAN.VOC.MS.01"], "PS")).toBeNull();
     expect(libraryDomainOf(["ZZZ.VOC.PS.01"], "PS")).toBeNull();
     expect(libraryDomainOf([], "PS")).toBeNull();
+  });
+
+  it.each(["PS", "MS", "GS"])("C1.VIVRE is its own domain, for its own grade only (%s)", (grade) => {
+    const ids = [`C1.VIVRE.${grade}.01`, `C1.VIVRE.${grade}.02`];
+    expect(libraryDomainOf(ids, grade)).toBe("C1.VIVRE");
+    const other = grade === "PS" ? "MS" : "PS";
+    expect(libraryDomainOf(ids, other)).toBeNull();
+    expect(libraryDomainOf([...ids, `C1.VIVRE.${other}.01`], grade)).toBeNull();
+    for (const id of [`C1.BAD.${grade}.01`, `C1.VIVREX.${grade}.01`, `C2.VIVRE.${grade}.01`, `123.VIVRE.${grade}.01`, `C1.${grade}.01`, `C1.VIVRE.X.${grade}.01`]) {
+      expect(libraryDomainOf([id], grade)).toBeNull();
+      expect(libraryDomainOf([ids[0]!, id], grade)).toBeNull();
+    }
+  });
+
+  it("keeps the shelf order, « Vivre ensemble » last", () => {
+    expect(LIBRARY_DOMAINS.map((d) => d.code)).toEqual(["LAN", "MAT", "ART", "PHY", "TEM", "VIV", "EVAR", "C1.VIVRE"]);
+    expect(LIBRARY_DOMAINS.find((d) => d.code === "C1.VIVRE")?.labelFr).toBe("Vivre ensemble");
   });
 });
 
