@@ -1,0 +1,117 @@
+{
+  "schema": "teka-v2-september-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-9013",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-09-09",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Jusqu’à dix graines",
+      "parentSummaryFr": "Objectif travaillé : constituer une collection de 4 à 8 graines demandée à l’oral. Votre enfant ajoute ou retire des graines, puis vérifie. À la maison, vous pouvez demander « Donne-moi six haricots » et compter ensemble. C’est facultatif.",
+      "objectiveIds": ["MAT.CARD.GS.01"],
+      "activities": [
+        {
+          "key": "gs-b2-0909-1",
+          "kind": "build_collection",
+          "objectiveId": "MAT.CARD.GS.01",
+          "introFr": "Un exemple avec des mangues : un, deux, trois. Il m’en fallait trois, alors je m’arrête.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-GS-0909-A1-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-MANGO-3", "version": 1 },
+          "promptFr": "Mets quatre graines dans le bol.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-GS-0909-A1-PROMPT", "version": 1 },
+          "helpFr": "Ajoute une graine à la fois en comptant. Touche une graine du bol pour la retirer.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-GS-0909-A1-HELP", "version": 1 },
+          "positiveFr": "Oui : un, deux, trois, quatre. Il y a quatre graines dans le bol.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-GS-0909-A1-POS", "version": 1 },
+          "retryFr": "Pas encore. Recompte les graines du bol, puis ajoute ou retire.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-GS-0909-A1-RETRY", "version": 1 },
+          "params": {
+            "token": { "labelFr": "une graine", "illustration": { "mediaId": "MED2-P04-ART-B2-GS-SEED", "version": 1 } },
+            "supply": 7,
+            "targets": [{ "key": "bol", "labelFr": "le bol", "illustration": { "mediaId": "MED2-P04-ART-BOWL", "version": 1 }, "count": 4 }],
+            "showNumbers": false
+          }
+        },
+        {
+          "key": "gs-b2-0909-2",
+          "kind": "build_collection",
+          "objectiveId": "MAT.CARD.GS.01",
+          "introFr": "Un exemple : un, deux. Deux mangues. Je dis un nombre pour chaque mangue, et le dernier nombre dit combien il y en a.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-GS-0909-A2-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-MANGO-2", "version": 1 },
+          "promptFr": "Cette fois, mets six graines dans le bol.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-GS-0909-A2-PROMPT", "version": 1 },
+          "helpFr": "Tu n’as pas besoin de toutes les graines. Compte celles du bol et arrête-toi à six.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-GS-0909-A2-HELP", "version": 1 },
+          "positiveFr": "Oui, il y a six graines : tu t’es arrêté au bon moment.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-GS-0909-A2-POS", "version": 1 },
+          "retryFr": "Pas encore. Pointe chaque graine une seule fois et recompte.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-GS-0909-A2-RETRY", "version": 1 },
+          "params": {
+            "token": { "labelFr": "une graine", "illustration": { "mediaId": "MED2-P04-ART-B2-GS-SEED", "version": 1 } },
+            "supply": 10,
+            "targets": [{ "key": "bol", "labelFr": "le bol", "illustration": { "mediaId": "MED2-P04-ART-BOWL", "version": 1 }, "count": 6 }],
+            "showNumbers": false
+          }
+        },
+        {
+          "key": "gs-b2-0909-3",
+          "kind": "build_collection",
+          "objectiveId": "MAT.CARD.GS.01",
+          "introFr": "Maintenant, il y a deux bols. Comme avec mes trois mangues, je finis de compter un groupe avant de passer à autre chose.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-GS-0909-A3-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-MANGO-3", "version": 1 },
+          "promptFr": "Mets cinq graines dans le premier bol et quatre dans le deuxième.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-GS-0909-A3-PROMPT", "version": 1 },
+          "helpFr": "Commence par le premier bol : compte jusqu’à cinq. Puis le deuxième : compte jusqu’à quatre.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-GS-0909-A3-HELP", "version": 1 },
+          "positiveFr": "Oui : cinq graines dans le premier bol, quatre dans le deuxième.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-GS-0909-A3-POS", "version": 1 },
+          "retryFr": "Pas encore. Vérifie un bol, puis l’autre. Tu peux changer les graines.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-GS-0909-A3-RETRY", "version": 1 },
+          "params": {
+            "token": { "labelFr": "une graine", "illustration": { "mediaId": "MED2-P04-ART-B2-GS-SEED", "version": 1 } },
+            "supply": 12,
+            "targets": [
+              { "key": "bol-un", "labelFr": "le premier bol", "illustration": { "mediaId": "MED2-P04-ART-BOWL", "version": 1 }, "count": 5 },
+              { "key": "bol-deux", "labelFr": "le deuxième bol", "illustration": { "mediaId": "MED2-P04-ART-BOWL", "version": 1 }, "count": 4 }
+            ],
+            "showNumbers": false
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Demandes seulement : aucun fichier, aucune empreinte, aucune approbation.",
+    "illustrationStyle": "Style plat, chaleureux, pour jeunes enfants, fond clair et simple. Aucun texte, chiffre, flèche, coche ni mise en valeur qui désigne une réponse.",
+    "requests": [
+      { "mediaId": "MED2-P04-ART-MANGO-3", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Des mangues.", "contentDetail": "Exactly 3 whole separate mangoes.", "usedBy": ["GS:gs-b2-0909-1:intro_illustration", "GS:gs-b2-0909-3:intro_illustration"] },
+      { "mediaId": "MED2-P04-ART-MANGO-2", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Des mangues.", "contentDetail": "Exactly 2 whole separate mangoes.", "usedBy": ["GS:gs-b2-0909-2:intro_illustration"] },
+      { "mediaId": "MED2-P04-ART-BOWL", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Un bol.", "contentDetail": "One empty bowl, alone.", "usedBy": ["GS:gs-b2-0909-1:target:bol", "GS:gs-b2-0909-2:target:bol", "GS:gs-b2-0909-3:target:bol-un", "GS:gs-b2-0909-3:target:bol-deux"] },
+      { "mediaId": "MED2-P04-ART-B2-GS-SEED", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Une graine.", "contentDetail": "One single large bean-like seed, centred, nothing else. The player repeats it for every placed seed.", "usedBy": ["GS:gs-b2-0909-1:token", "GS:gs-b2-0909-2:token", "GS:gs-b2-0909-3:token"] },
+      { "mediaId": "MED2-P04-VOICE-GS-0909-A1-INTRO", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b2-0909-1:intro_audio"], "transcriptFr": "Un exemple avec des mangues : un, deux, trois. Il m’en fallait trois, alors je m’arrête." },
+      { "mediaId": "MED2-P04-VOICE-GS-0909-A1-PROMPT", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b2-0909-1:prompt_audio"], "transcriptFr": "Mets quatre graines dans le bol." },
+      { "mediaId": "MED2-P04-VOICE-GS-0909-A1-HELP", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b2-0909-1:help_audio"], "transcriptFr": "Ajoute une graine à la fois en comptant. Touche une graine du bol pour la retirer." },
+      { "mediaId": "MED2-P04-VOICE-GS-0909-A1-POS", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b2-0909-1:positive_audio"], "transcriptFr": "Oui : un, deux, trois, quatre. Il y a quatre graines dans le bol." },
+      { "mediaId": "MED2-P04-VOICE-GS-0909-A1-RETRY", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b2-0909-1:retry_audio"], "transcriptFr": "Pas encore. Recompte les graines du bol, puis ajoute ou retire." },
+      { "mediaId": "MED2-P04-VOICE-GS-0909-A2-INTRO", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b2-0909-2:intro_audio"], "transcriptFr": "Un exemple : un, deux. Deux mangues. Je dis un nombre pour chaque mangue, et le dernier nombre dit combien il y en a." },
+      { "mediaId": "MED2-P04-VOICE-GS-0909-A2-PROMPT", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b2-0909-2:prompt_audio"], "transcriptFr": "Cette fois, mets six graines dans le bol." },
+      { "mediaId": "MED2-P04-VOICE-GS-0909-A2-HELP", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b2-0909-2:help_audio"], "transcriptFr": "Tu n’as pas besoin de toutes les graines. Compte celles du bol et arrête-toi à six." },
+      { "mediaId": "MED2-P04-VOICE-GS-0909-A2-POS", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b2-0909-2:positive_audio"], "transcriptFr": "Oui, il y a six graines : tu t’es arrêté au bon moment." },
+      { "mediaId": "MED2-P04-VOICE-GS-0909-A2-RETRY", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b2-0909-2:retry_audio"], "transcriptFr": "Pas encore. Pointe chaque graine une seule fois et recompte." },
+      { "mediaId": "MED2-P04-VOICE-GS-0909-A3-INTRO", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b2-0909-3:intro_audio"], "transcriptFr": "Maintenant, il y a deux bols. Comme avec mes trois mangues, je finis de compter un groupe avant de passer à autre chose." },
+      { "mediaId": "MED2-P04-VOICE-GS-0909-A3-PROMPT", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b2-0909-3:prompt_audio"], "transcriptFr": "Mets cinq graines dans le premier bol et quatre dans le deuxième." },
+      { "mediaId": "MED2-P04-VOICE-GS-0909-A3-HELP", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b2-0909-3:help_audio"], "transcriptFr": "Commence par le premier bol : compte jusqu’à cinq. Puis le deuxième : compte jusqu’à quatre." },
+      { "mediaId": "MED2-P04-VOICE-GS-0909-A3-POS", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b2-0909-3:positive_audio"], "transcriptFr": "Oui : cinq graines dans le premier bol, quatre dans le deuxième." },
+      { "mediaId": "MED2-P04-VOICE-GS-0909-A3-RETRY", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b2-0909-3:retry_audio"], "transcriptFr": "Pas encore. Vérifie un bol, puis l’autre. Tu peux changer les graines." }
+    ]
+  }
+}

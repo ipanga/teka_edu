@@ -1,0 +1,128 @@
+{
+  "schema": "teka-v2-september-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-9016",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-09-14",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Le plus et le moins de cailloux",
+      "parentSummaryFr": "Objectif travaillé : trouver, parmi trois groupes de cailloux (jusqu’à 9), celui qui en a le plus puis celui qui en a le moins. La place occupée ne dit pas le nombre. À la maison, vous pouvez comparer de petits tas en comptant ensemble. C’est facultatif.",
+      "objectiveIds": ["MAT.CARD.GS.01"],
+      "activities": [
+        {
+          "key": "gs-b2-0914-1",
+          "kind": "compare_quantities",
+          "objectiveId": "MAT.CARD.GS.01",
+          "introFr": "Un exemple : deux cailloux écartés et quatre cailloux serrés. Je compte : quatre, c’est plus que deux, même s’ils prennent peu de place.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-GS-0914-A1-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-B2-GS-DEMO-PEBBLE-2-4", "version": 1 },
+          "promptFr": "Touche le groupe où il y a le plus de cailloux.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-GS-0914-A1-PROMPT", "version": 1 },
+          "helpFr": "Compte les cailloux de chaque groupe, un par un. Ne regarde pas seulement la place.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-GS-0914-A1-HELP", "version": 1 },
+          "positiveFr": "Oui : ce groupe a sept cailloux. C’est plus que trois et que cinq.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-GS-0914-A1-POS", "version": 1 },
+          "retryFr": "Pas encore. Compte chaque groupe, puis cherche le plus grand nombre.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-GS-0914-A1-RETRY", "version": 1 },
+          "params": {
+            "target": "most",
+            "groups": [
+              { "key": "groupe-1", "labelFr": "le premier groupe", "illustration": { "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-3-SPREAD", "version": 1 }, "quantity": 3, "distribution": "spread" },
+              { "key": "groupe-2", "labelFr": "le deuxième groupe", "illustration": { "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-7-COMPACT", "version": 1 }, "quantity": 7, "distribution": "compact" },
+              { "key": "groupe-3", "labelFr": "le troisième groupe", "illustration": { "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-5-SPREAD", "version": 1 }, "quantity": 5, "distribution": "spread" }
+            ]
+          }
+        },
+        {
+          "key": "gs-b2-0914-2",
+          "kind": "compare_quantities",
+          "objectiveId": "MAT.CARD.GS.01",
+          "introFr": "Dans l’exemple, les quatre cailloux serrés sont plus nombreux que les deux écartés. Pour le savoir, je compte.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-GS-0914-A2-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-B2-GS-DEMO-PEBBLE-2-4", "version": 1 },
+          "promptFr": "Encore une fois, touche le groupe qui a le plus de cailloux.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-GS-0914-A2-PROMPT", "version": 1 },
+          "helpFr": "Les nombres sont proches. Pointe chaque caillou une seule fois en comptant.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-GS-0914-A2-HELP", "version": 1 },
+          "positiveFr": "Oui : neuf cailloux. C’est plus que huit et que six.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-GS-0914-A2-POS", "version": 1 },
+          "retryFr": "Pas encore. Recompte doucement les cailloux de chaque groupe.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-GS-0914-A2-RETRY", "version": 1 },
+          "params": {
+            "target": "most",
+            "groups": [
+              { "key": "groupe-1", "labelFr": "le premier groupe", "illustration": { "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-9-COMPACT", "version": 1 }, "quantity": 9, "distribution": "compact" },
+              { "key": "groupe-2", "labelFr": "le deuxième groupe", "illustration": { "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-8-SPREAD", "version": 1 }, "quantity": 8, "distribution": "spread" },
+              { "key": "groupe-3", "labelFr": "le troisième groupe", "illustration": { "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-6-SPREAD", "version": 1 }, "quantity": 6, "distribution": "spread" }
+            ]
+          }
+        },
+        {
+          "key": "gs-b2-0914-3",
+          "kind": "compare_quantities",
+          "objectiveId": "MAT.CARD.GS.01",
+          "introFr": "Maintenant, on cherche le moins. Dans l’exemple, deux cailloux, c’est moins que quatre, même s’ils sont écartés.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-GS-0914-A3-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-B2-GS-DEMO-PEBBLE-2-4", "version": 1 },
+          "promptFr": "Touche le groupe où il y a le moins de cailloux.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-GS-0914-A3-PROMPT", "version": 1 },
+          "helpFr": "Le moins, c’est le plus petit nombre. Compte les trois groupes avant de choisir.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-GS-0914-A3-HELP", "version": 1 },
+          "positiveFr": "Oui : quatre cailloux. C’est moins que six et que huit.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-GS-0914-A3-POS", "version": 1 },
+          "retryFr": "Pas encore. Cette fois, cherche le moins de cailloux, en comptant.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-GS-0914-A3-RETRY", "version": 1 },
+          "params": {
+            "target": "fewest",
+            "groups": [
+              { "key": "groupe-1", "labelFr": "le premier groupe", "illustration": { "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-8-COMPACT", "version": 1 }, "quantity": 8, "distribution": "compact" },
+              { "key": "groupe-2", "labelFr": "le deuxième groupe", "illustration": { "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-6-COMPACT", "version": 1 }, "quantity": 6, "distribution": "compact" },
+              { "key": "groupe-3", "labelFr": "le troisième groupe", "illustration": { "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-4-SPREAD", "version": 1 }, "quantity": 4, "distribution": "spread" }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Demandes seulement : aucun fichier, aucune empreinte, aucune approbation.",
+    "illustrationStyle": "Style plat, chaleureux, pour jeunes enfants, fond clair et simple. Aucun texte, chiffre, flèche, coche ni mise en valeur qui désigne une réponse.",
+    "groupCanvas": { "grid": 40, "rule": "Every PEBBLE-Q-LAYOUT id is an alias of MED2-P04-ART-B2-GS-PEBBLE (same bytes, same digest), never a drawing of a collection. The player repeats the single pebble at the fixed cells for the lesson quantity and distribution." },
+    "requests": [
+      { "mediaId": "MED2-P04-ART-B2-GS-PEBBLE", "version": 1, "kind": "illustration", "role": "style-master", "grades": ["GS"], "altFr": "Un caillou.", "contentDetail": "The single pebble sprite: one rounded grey-brown river pebble on a transparent or plain light square, centred, nothing else.", "usedBy": [] },
+      { "mediaId": "MED2-P04-ART-B2-GS-DEMO-PEBBLE-2-4", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "À gauche, deux cailloux bien écartés. À droite, quatre cailloux serrés.", "contentDetail": "Worked example only: two equal square panels, left exactly 2 pebbles far apart, right exactly 4 pebbles close together. Every pebble is the unchanged MED2-P04-ART-B2-GS-PEBBLE sprite at the same size.", "usedBy": ["GS:gs-b2-0914-1:intro_illustration", "GS:gs-b2-0914-2:intro_illustration", "GS:gs-b2-0914-3:intro_illustration"] },
+      { "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-3-SPREAD", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Un caillou.", "contentDetail": "Alias of MED2-P04-ART-B2-GS-PEBBLE (same bytes).", "group": { "quantity": 3, "layout": "SPREAD", "shellStyle": "MED2-P04-ART-B2-GS-PEBBLE", "cells": [[6, 6], [27, 20], [6, 34]] }, "usedBy": ["GS:gs-b2-0914-1:group:groupe-1"] },
+      { "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-7-COMPACT", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Un caillou.", "contentDetail": "Alias of MED2-P04-ART-B2-GS-PEBBLE (same bytes).", "group": { "quantity": 7, "layout": "COMPACT", "shellStyle": "MED2-P04-ART-B2-GS-PEBBLE", "cells": [[16, 12], [24, 12], [12, 20], [20, 20], [28, 20], [16, 28], [24, 28]] }, "usedBy": ["GS:gs-b2-0914-1:group:groupe-2"] },
+      { "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-5-SPREAD", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Un caillou.", "contentDetail": "Alias of MED2-P04-ART-B2-GS-PEBBLE (same bytes).", "group": { "quantity": 5, "layout": "SPREAD", "shellStyle": "MED2-P04-ART-B2-GS-PEBBLE", "cells": [[6, 6], [34, 6], [13, 20], [20, 34], [34, 34]] }, "usedBy": ["GS:gs-b2-0914-1:group:groupe-3"] },
+      { "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-9-COMPACT", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Un caillou.", "contentDetail": "Alias of MED2-P04-ART-B2-GS-PEBBLE (same bytes).", "group": { "quantity": 9, "layout": "COMPACT", "shellStyle": "MED2-P04-ART-B2-GS-PEBBLE", "cells": [[12, 12], [20, 12], [28, 12], [8, 20], [16, 20], [24, 20], [32, 20], [16, 28], [24, 28]] }, "usedBy": ["GS:gs-b2-0914-2:group:groupe-1"] },
+      { "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-8-SPREAD", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Un caillou.", "contentDetail": "Alias of MED2-P04-ART-B2-GS-PEBBLE (same bytes).", "group": { "quantity": 8, "layout": "SPREAD", "shellStyle": "MED2-P04-ART-B2-GS-PEBBLE", "cells": [[6, 6], [20, 6], [34, 6], [13, 20], [27, 20], [6, 34], [20, 34], [34, 34]] }, "usedBy": ["GS:gs-b2-0914-2:group:groupe-2"] },
+      { "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-6-SPREAD", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Un caillou.", "contentDetail": "Alias of MED2-P04-ART-B2-GS-PEBBLE (same bytes).", "group": { "quantity": 6, "layout": "SPREAD", "shellStyle": "MED2-P04-ART-B2-GS-PEBBLE", "cells": [[6, 6], [20, 6], [27, 20], [6, 34], [20, 34], [34, 34]] }, "usedBy": ["GS:gs-b2-0914-2:group:groupe-3"] },
+      { "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-8-COMPACT", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Un caillou.", "contentDetail": "Alias of MED2-P04-ART-B2-GS-PEBBLE (same bytes).", "group": { "quantity": 8, "layout": "COMPACT", "shellStyle": "MED2-P04-ART-B2-GS-PEBBLE", "cells": [[12, 12], [20, 12], [28, 12], [16, 20], [24, 20], [12, 28], [20, 28], [28, 28]] }, "usedBy": ["GS:gs-b2-0914-3:group:groupe-1"] },
+      { "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-6-COMPACT", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Un caillou.", "contentDetail": "Alias of MED2-P04-ART-B2-GS-PEBBLE (same bytes).", "group": { "quantity": 6, "layout": "COMPACT", "shellStyle": "MED2-P04-ART-B2-GS-PEBBLE", "cells": [[16, 12], [24, 12], [12, 20], [20, 20], [28, 20], [20, 28]] }, "usedBy": ["GS:gs-b2-0914-3:group:groupe-2"] },
+      { "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-4-SPREAD", "version": 1, "kind": "illustration", "grades": ["GS"], "altFr": "Un caillou.", "contentDetail": "Alias of MED2-P04-ART-B2-GS-PEBBLE (same bytes).", "group": { "quantity": 4, "layout": "SPREAD", "shellStyle": "MED2-P04-ART-B2-GS-PEBBLE", "cells": [[6, 6], [34, 6], [13, 20], [34, 34]] }, "usedBy": ["GS:gs-b2-0914-3:group:groupe-3"] },
+      { "mediaId": "MED2-P04-VOICE-GS-0914-A1-INTRO", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b2-0914-1:intro_audio"], "transcriptFr": "Un exemple : deux cailloux écartés et quatre cailloux serrés. Je compte : quatre, c’est plus que deux, même s’ils prennent peu de place." },
+      { "mediaId": "MED2-P04-VOICE-GS-0914-A1-PROMPT", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b2-0914-1:prompt_audio"], "transcriptFr": "Touche le groupe où il y a le plus de cailloux." },
+      { "mediaId": "MED2-P04-VOICE-GS-0914-A1-HELP", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b2-0914-1:help_audio"], "transcriptFr": "Compte les cailloux de chaque groupe, un par un. Ne regarde pas seulement la place." },
+      { "mediaId": "MED2-P04-VOICE-GS-0914-A1-POS", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b2-0914-1:positive_audio"], "transcriptFr": "Oui : ce groupe a sept cailloux. C’est plus que trois et que cinq." },
+      { "mediaId": "MED2-P04-VOICE-GS-0914-A1-RETRY", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b2-0914-1:retry_audio"], "transcriptFr": "Pas encore. Compte chaque groupe, puis cherche le plus grand nombre." },
+      { "mediaId": "MED2-P04-VOICE-GS-0914-A2-INTRO", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b2-0914-2:intro_audio"], "transcriptFr": "Dans l’exemple, les quatre cailloux serrés sont plus nombreux que les deux écartés. Pour le savoir, je compte." },
+      { "mediaId": "MED2-P04-VOICE-GS-0914-A2-PROMPT", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b2-0914-2:prompt_audio"], "transcriptFr": "Encore une fois, touche le groupe qui a le plus de cailloux." },
+      { "mediaId": "MED2-P04-VOICE-GS-0914-A2-HELP", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b2-0914-2:help_audio"], "transcriptFr": "Les nombres sont proches. Pointe chaque caillou une seule fois en comptant." },
+      { "mediaId": "MED2-P04-VOICE-GS-0914-A2-POS", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b2-0914-2:positive_audio"], "transcriptFr": "Oui : neuf cailloux. C’est plus que huit et que six." },
+      { "mediaId": "MED2-P04-VOICE-GS-0914-A2-RETRY", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b2-0914-2:retry_audio"], "transcriptFr": "Pas encore. Recompte doucement les cailloux de chaque groupe." },
+      { "mediaId": "MED2-P04-VOICE-GS-0914-A3-INTRO", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b2-0914-3:intro_audio"], "transcriptFr": "Maintenant, on cherche le moins. Dans l’exemple, deux cailloux, c’est moins que quatre, même s’ils sont écartés." },
+      { "mediaId": "MED2-P04-VOICE-GS-0914-A3-PROMPT", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b2-0914-3:prompt_audio"], "transcriptFr": "Touche le groupe où il y a le moins de cailloux." },
+      { "mediaId": "MED2-P04-VOICE-GS-0914-A3-HELP", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b2-0914-3:help_audio"], "transcriptFr": "Le moins, c’est le plus petit nombre. Compte les trois groupes avant de choisir." },
+      { "mediaId": "MED2-P04-VOICE-GS-0914-A3-POS", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b2-0914-3:positive_audio"], "transcriptFr": "Oui : quatre cailloux. C’est moins que six et que huit." },
+      { "mediaId": "MED2-P04-VOICE-GS-0914-A3-RETRY", "version": 1, "kind": "audio", "grades": ["GS"], "usedBy": ["GS:gs-b2-0914-3:retry_audio"], "transcriptFr": "Pas encore. Cette fois, cherche le moins de cailloux, en comptant." }
+    ]
+  }
+}

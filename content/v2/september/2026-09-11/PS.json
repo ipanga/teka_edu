@@ -1,0 +1,117 @@
+{
+  "schema": "teka-v2-september-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-9015",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2026-09-11",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Je commence, je m’arrête",
+      "parentSummaryFr": "Avec vous, votre enfant s’entraîne à commencer puis à arrêter un geste à votre signal. Montrez d’abord, laissez-lui le temps, et acceptez qu’il bouge assis ou avec les mains seulement.",
+      "objectiveIds": ["C1.VIVRE.PS.01"],
+      "activities": [
+        {
+          "key": "d0911-marcher",
+          "kind": "guided_practice",
+          "objectiveId": "C1.VIVRE.PS.01",
+          "introFr": "Regarde Oka. Quand Oka lève la patte, c’est stop : Oka ne bouge plus. Un grand va jouer avec toi.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-PS-0911-A1-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-B2-PS-OKA-STOP", "version": 1 },
+          "promptFr": "Marche avec Oka, puis arrête-toi au signal.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-PS-0911-A1-PROMPT", "version": 1 },
+          "helpFr": "Regarde la main du grand. Tu peux aussi marcher sur place ou assis.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-PS-0911-A1-HELP", "version": 1 },
+          "positiveFr": "Vous avez joué à commencer et à arrêter.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-PS-0911-A1-POS", "version": 1 },
+          "retryFr": "Vous pouvez rejouer ensemble quand vous voulez.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-PS-0911-A1-RETRY", "version": 1 },
+          "params": {
+            "steps": [
+              { "key": "marcher", "labelFr": "je commence à marcher", "illustration": { "mediaId": "MED2-P04-ART-B2-PS-OKA-MARCH", "version": 1 } },
+              { "key": "stop", "labelFr": "je m’arrête", "illustration": { "mediaId": "MED2-P04-ART-B2-PS-OKA-STOP", "version": 1 } }
+            ],
+            "adultPromptFr": "Dites « on y va » et marchez ensemble. Puis levez la main en disant « stop » et restez immobile avec l’enfant. Marcher sur place ou assis convient aussi."
+          }
+        },
+        {
+          "key": "d0911-taper",
+          "kind": "guided_practice",
+          "objectiveId": "C1.VIVRE.PS.01",
+          "introFr": "Un nouveau jeu avec les mains. On commence ensemble, on s’arrête ensemble.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-PS-0911-A2-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-B2-PS-OKA-STOP", "version": 1 },
+          "promptFr": "Tape dans tes mains, puis arrête au signal.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-PS-0911-A2-PROMPT", "version": 1 },
+          "helpFr": "Regarde le grand. Tu peux taper doucement, ou sur tes genoux.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-PS-0911-A2-HELP", "version": 1 },
+          "positiveFr": "Les mains ont joué, puis elles se sont reposées.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-PS-0911-A2-POS", "version": 1 },
+          "retryFr": "Les mains peuvent rejouer si vous en avez envie.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-PS-0911-A2-RETRY", "version": 1 },
+          "params": {
+            "steps": [
+              { "key": "taper", "labelFr": "je commence à taper", "illustration": { "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP", "version": 1 } },
+              { "key": "stop", "labelFr": "je m’arrête", "illustration": { "mediaId": "MED2-P04-ART-B2-PS-OKA-STOP", "version": 1 } }
+            ],
+            "adultPromptFr": "Tapez doucement dans vos mains avec l’enfant. Levez la main et dites « stop ». Attendez un petit moment avant de recommencer."
+          }
+        },
+        {
+          "key": "d0911-melange",
+          "kind": "guided_practice",
+          "objectiveId": "C1.VIVRE.PS.01",
+          "introFr": "Pour finir, on enchaîne : marcher, taper, puis tout le monde se repose.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-PS-0911-A3-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-B2-PS-OKA-MARCH", "version": 1 },
+          "promptFr": "Joue avec le grand : marche, tape, puis stop.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-PS-0911-A3-PROMPT", "version": 1 },
+          "helpFr": "Un geste à la fois. Le grand peut montrer encore.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-PS-0911-A3-HELP", "version": 1 },
+          "positiveFr": "Le jeu est terminé. Maintenant, on se repose.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-PS-0911-A3-POS", "version": 1 },
+          "retryFr": "Le grand peut montrer le jeu encore une fois.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-PS-0911-A3-RETRY", "version": 1 },
+          "params": {
+            "steps": [
+              { "key": "marcher", "labelFr": "je marche", "illustration": { "mediaId": "MED2-P04-ART-B2-PS-OKA-MARCH", "version": 1 } },
+              { "key": "taper", "labelFr": "je tape", "illustration": { "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP", "version": 1 } },
+              { "key": "stop", "labelFr": "je m’arrête", "illustration": { "mediaId": "MED2-P04-ART-B2-PS-OKA-STOP", "version": 1 } }
+            ],
+            "adultPromptFr": "Montrez chaque geste, puis faites-le avec l’enfant. Dites « stop » en levant la main. L’enfant peut regarder avant de participer."
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Authoring requests only: no bytes, digests, rights or review.",
+    "illustrationStyle": "Flat, warm, child-friendly, plain light background. No text, numerals, arrows or answer marks.",
+    "requests": [
+      { "mediaId": "MED2-P04-ART-B2-PS-OKA-STOP", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Oka s’arrête, la patte levée.", "contentDetail": "Oka, same character design as other Teka art, standing perfectly still, both feet on the ground, one open paw raised at chest height. Calm face. No motion lines or sign.", "usedBy": ["PS:d0911-marcher:intro_illustration", "PS:d0911-marcher:item:stop", "PS:d0911-taper:intro_illustration", "PS:d0911-taper:item:stop", "PS:d0911-melange:item:stop"] },
+      { "mediaId": "MED2-P04-ART-B2-PS-OKA-MARCH", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Oka marche.", "contentDetail": "Oka marching, one foot clearly lifted, arms swinging. Same framing as OKA-STOP.", "usedBy": ["PS:d0911-marcher:item:marcher", "PS:d0911-melange:intro_illustration", "PS:d0911-melange:item:marcher"] },
+      { "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Oka tape dans ses mains.", "contentDetail": "Oka standing, both paws meeting in a clap in front of the chest. Same framing as OKA-STOP.", "usedBy": ["PS:d0911-taper:item:taper", "PS:d0911-melange:item:taper"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0911-A1-INTRO", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Regarde Oka. Quand Oka lève la patte, c’est stop : Oka ne bouge plus. Un grand va jouer avec toi.", "usedBy": ["PS:d0911-marcher:intro_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0911-A1-PROMPT", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Marche avec Oka, puis arrête-toi au signal.", "usedBy": ["PS:d0911-marcher:prompt_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0911-A1-HELP", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Regarde la main du grand. Tu peux aussi marcher sur place ou assis.", "usedBy": ["PS:d0911-marcher:help_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0911-A1-POS", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Vous avez joué à commencer et à arrêter.", "usedBy": ["PS:d0911-marcher:positive_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0911-A1-RETRY", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Vous pouvez rejouer ensemble quand vous voulez.", "usedBy": ["PS:d0911-marcher:retry_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0911-A2-INTRO", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Un nouveau jeu avec les mains. On commence ensemble, on s’arrête ensemble.", "usedBy": ["PS:d0911-taper:intro_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0911-A2-PROMPT", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Tape dans tes mains, puis arrête au signal.", "usedBy": ["PS:d0911-taper:prompt_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0911-A2-HELP", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Regarde le grand. Tu peux taper doucement, ou sur tes genoux.", "usedBy": ["PS:d0911-taper:help_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0911-A2-POS", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Les mains ont joué, puis elles se sont reposées.", "usedBy": ["PS:d0911-taper:positive_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0911-A2-RETRY", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Les mains peuvent rejouer si vous en avez envie.", "usedBy": ["PS:d0911-taper:retry_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0911-A3-INTRO", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Pour finir, on enchaîne : marcher, taper, puis tout le monde se repose.", "usedBy": ["PS:d0911-melange:intro_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0911-A3-PROMPT", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Joue avec le grand : marche, tape, puis stop.", "usedBy": ["PS:d0911-melange:prompt_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0911-A3-HELP", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Un geste à la fois. Le grand peut montrer encore.", "usedBy": ["PS:d0911-melange:help_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0911-A3-POS", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Le jeu est terminé. Maintenant, on se repose.", "usedBy": ["PS:d0911-melange:positive_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0911-A3-RETRY", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Le grand peut montrer le jeu encore une fois.", "usedBy": ["PS:d0911-melange:retry_audio"] }
+    ]
+  }
+}

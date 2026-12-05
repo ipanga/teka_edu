@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self'; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Teka — revue locale des médias</title>
+<style>
+  body { font: 1rem/1.45 system-ui, sans-serif; margin: 0 auto; max-width: 75rem; padding: 1rem; color: #1a1a1a; background: #fff; }
+  .filters { display: flex; flex-wrap: wrap; gap: .75rem; align-items: end; margin: 1rem 0; }
+  label { display: block; font-weight: 600; }
+  select, textarea, button { font: inherit; min-height: 2.75rem; }
+  textarea { width: 100%; box-sizing: border-box; }
+  :focus-visible { outline: 3px solid #0b57d0; outline-offset: 2px; }
+  #list { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); padding: 0; list-style: none; }
+  #list li { border: 1px solid #666; border-radius: .5rem; padding: 1rem; overflow-wrap: anywhere; }
+  img { display: block; width: 100%; height: 14rem; object-fit: contain; background: #f2f2f2; }
+  audio { width: 100%; }
+  .text { white-space: pre-wrap; }
+  small { display: block; color: #444; }
+  .warn { border-left: 4px solid #8a5300; padding-left: .75rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Revue locale des médias</h1>
+  <p>Outil destiné à l’adulte (éducateur ou propriétaire). Il ne fait pas partie de l’interface enfant.</p>
+  <div class="warn">
+    <p>Les choix ci-dessous sont un <strong>avis de relecture</strong>. Ils n’approuvent ni ne publient rien et ne modifient aucun fichier du dépôt. Les empreintes déjà approuvées restent inchangées.</p>
+    <p>La validation des <strong>droits</strong> et la validation <strong>pédagogique</strong> sont distinctes, et ne sont pas accordées par cet avis. Les empreintes affichées viennent des manifestes : cette page ne les recalcule pas.</p>
+  </div>
+  <p id="load" role="status">Chargement des manifestes…</p>
+  <details><summary>Détail du chargement</summary><ul id="log"></ul></details>
+
+  <div class="filters">
+    <div><label for="f-grade">Section</label><select id="f-grade"></select></div>
+    <div><label for="f-batch">Lot</label><select id="f-batch"></select></div>
+    <div><label for="f-status">Avis</label><select id="f-status"></select></div>
+    <div><label for="f-kind">Type</label><select id="f-kind"></select></div>
+    <button type="button" id="export" disabled>Exporter les avis (JSON)</button>
+  </div>
+  <p id="count" role="status"></p>
+  <p id="store" role="status"></p>
+  <ul id="list"></ul>
+</main>
+<script>
+"use strict";
+(() => {
+  const STORE = "teka-media-review/1";
+  const OPINIONS = { unreviewed: "Non relu", reviewed: "Relu", correction: "À corriger", reject: "À rejeter" };
+  const SOURCES = [1, 2, 3, 4, 5].map(n => "batch-0" + n).map(b => ({ batch: b, dir: b }));
+  // The tutorial inventory is a single receipt, with its audio files beside it.
+  const TUTORIAL = { batch: "tutorial", dir: "tutorial-media" };
+  const SOUND = /^(?!.*\.\.)[A-Za-z0-9][A-Za-z0-9._-]{0,159}\.(mp3|wav)$/;
+  // A prior review text starting with this sentence locks the status of that exact hash.
+  const ACCEPTED = "Owner accepted this exact candidate hash.";
+  const LOCKED = "Déjà accepté (statut verrouillé)";
+  const SHA = /^[0-9a-f]{64}$/;
+  const ID = /^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/;
+  const FILE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,159}\.(webp|png|jpg|jpeg)$/;
+
+  const $ = id => document.getElementById(id);
+  const el = (tag, text, attrs) => {
+    const node = document.createElement(tag);
+    if (text !== undefined && text !== null) node.textContent = String(text);
+    for (const [k, v] of Object.entries(attrs || {})) node.setAttribute(k, v);
+    return node;
+  };
+
+  const items = [];
+  const choices = new Map();
+  let persistent = true;
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORE) || "[]");
+    for (const [key, value] of saved) {
+      if (typeof key === "string" && value && Object.hasOwn(OPINIONS, value.opinion) && typeof value.note === "string") {
+        choices.set(key, { opinion: value.opinion, note: value.note });
+      }
+    }
+  } catch {
+    persistent = false;
+    $("store").textContent = "Brouillon enregistré illisible : les choix restent en mémoire seulement. Exportez avant de fermer.";
+  }
+
+  const choice = key => choices.get(key) || { opinion: "unreviewed", note: "" };
+  const accepted = new Map(); // sha256 -> prior disposition text
+  // A saved draft never overrides a prior acceptance: the locked status wins.
+  const opinionOf = item => accepted.has(item.sha256) ? "locked" : choice(item.key).opinion;
+
+  function dispositionOf(review) {
+    if (typeof review === "string") return review;
+    if (review && typeof review.status === "string") return "Statut : " + review.status;
+    return "";
+  }
+
+  function save(key, value) {
+    choices.set(key, value);
+    if (!persistent) return;
+    try {
+      localStorage.setItem(STORE, JSON.stringify([...choices]));
+    } catch {
+      persistent = false;
+      $("store").textContent = "Enregistrement local impossible : exportez avant de fermer la page.";
+    }
+  }
+
+  function gradeOf(raw, id) {
+    const direct = String(raw.grade || "").toUpperCase();
+    if (["PS", "MS", "GS"].includes(direct)) return direct;
+    const found = /(?:^|[._-])(ps|ms|gs)(?=$|[._-])/i.exec(id);
+    return found ? found[1].toUpperCase() : "Non précisée";
+  }
+
+  function toItem(raw, kind, source, dir) {
+    if (!raw || typeof raw !== "object") return null;
+    const id = kind === "audio" ? raw.mediaId : raw.id;
+    if (typeof id !== "string" || !ID.test(id) || !Number.isInteger(raw.version) || raw.version < 1) return null;
+    if (typeof raw.sha256 !== "string" || !SHA.test(raw.sha256)) return null;
+    let name = raw.sha256 + ".wav";
+    if (kind === "illustration") {
+      name = typeof raw.file === "string" ? raw.file.replace(/^(\.\/)?(illustrations\/)?/, "") : "";
+      if (!FILE.test(name)) name = "";
+    }
+    return {
+      kind, id, version: raw.version, sha256: raw.sha256,
+      key: id + "@" + raw.version + "+" + raw.sha256,
+      batch: source.batch, grade: gradeOf(raw, id),
+      url: name ? dir + "/" + name : "",
+      text: String((kind === "audio" ? raw.transcriptFr : raw.altFr) || ""),
+      durationMs: Number.isFinite(raw.durationMs) ? raw.durationMs : null,
+      manifestStatus: typeof raw.status === "string" ? raw.status : "",
+      provenance: raw.provenance ?? null
+    };
+  }
+
+  async function load(source, folder, kind) {
+    const dir = source.dir + "/" + folder;
+    const path = dir + "/manifest.json";
+    const report = message => $("log").append(el("li", path + " : " + message));
+    try {
+      const response = await fetch(path, { cache: "no-store", credentials: "same-origin", redirect: "error" });
+      if (response.status === 404) return report("absent");
+      if (!response.ok) return report("erreur HTTP " + response.status);
+      const data = await response.json();
+      const list = Array.isArray(data) ? data : data && (data[folder] || data.assets);
+      if (!Array.isArray(list)) return report("ERREUR, format non reconnu");
+      let refused = 0;
+      for (const raw of list) {
+        const item = toItem(raw, kind, source, dir);
+        if (item) items.push(item); else refused++;
+      }
+      report(list.length - refused + " média(s), " + refused + " entrée(s) refusée(s)");
+    } catch {
+      report("ERREUR de lecture");
+    }
+  }
+
+  async function loadTutorial() {
+    const path = TUTORIAL.dir + "/receipt.json";
+    const report = message => $("log").append(el("li", path + " : " + message));
+    try {
+      const response = await fetch(path, { cache: "no-store", credentials: "same-origin", redirect: "error" });
+      // The receipt is the actual inventory, so unlike a future manifest its absence is an error.
+      if (!response.ok) return report("ERREUR HTTP " + response.status);
+      const list = await response.json();
+      if (!Array.isArray(list)) return report("ERREUR, format non reconnu");
+      let refused = 0;
+      for (const raw of list) {
+        const item = raw && raw.kind === "audio" ? toItem(raw, "audio", TUTORIAL, TUTORIAL.dir) : null;
+        if (!item) { refused++; continue; }
+        const name = typeof raw.file === "string" && SOUND.test(raw.file) ? raw.file : "";
+        item.url = name ? TUTORIAL.dir + "/" + name : "";
+        item.disposition = dispositionOf(raw.review);
+        item.eligibility = typeof raw.releaseEligibility === "string" ? raw.releaseEligibility : "";
+        if (raw.review && raw.review.provenance) item.provenance = raw.review.provenance;
+        if (item.disposition.startsWith(ACCEPTED)) accepted.set(item.sha256, item.disposition);
+        items.push(item);
+      }
+      report(list.length - refused + " média(s), " + refused + " entrée(s) refusée(s)");
+    } catch {
+      report("ERREUR de lecture");
+    }
+  }
+
+  function options(select, pairs) {
+    select.replaceChildren(el("option", "Tous", { value: "" }));
+    for (const [value, label] of pairs) select.append(el("option", label, { value }));
+    select.addEventListener("change", render);
+  }
+
+  function visible(item) {
+    return (!$("f-grade").value || item.grade === $("f-grade").value)
+      && (!$("f-batch").value || item.batch === $("f-batch").value)
+      && (!$("f-kind").value || item.kind === $("f-kind").value)
+      && (!$("f-status").value || opinionOf(item) === $("f-status").value);
+  }
+
+  function summary(shown) {
+    const done = new Set(items.filter(i => !["unreviewed", "locked"].includes(opinionOf(i))).map(i => i.key)).size;
+    const total = new Set(items.map(i => i.key)).size;
+    $("count").textContent = shown + " référence(s) affichée(s) sur " + items.length + " ; " + done + " média(s) unique(s) avec avis sur " + total + " ; "
+      + new Set(items.filter(i => accepted.has(i.sha256)).map(i => i.key)).size + " déjà accepté(s), verrouillé(s).";
+  }
+
+  function card(item, index) {
+    const li = el("li");
+    li.append(el("h2", item.id + " · v" + item.version));
+    li.append(el("p", (item.kind === "audio" ? "Audio" : "Illustration") + " · " + item.batch + " · section : " + item.grade));
+    const missing = () => el("p", "Fichier introuvable, illisible ou chemin refusé. Ne pas considérer ce média comme relu.", { role: "alert" });
+
+    if (!item.url) {
+      li.append(missing());
+    } else if (item.kind === "audio") {
+      const player = el("audio", null, { controls: "", preload: "none", src: item.url, "aria-label": "Écouter " + item.id });
+      player.addEventListener("error", () => player.replaceWith(missing()));
+      player.addEventListener("play", () => {
+        for (const other of document.querySelectorAll("audio")) if (other !== player) other.pause();
+      });
+      li.append(player);
+    } else {
+      const image = el("img", null, { alt: item.text, loading: "lazy", src: item.url });
+      image.addEventListener("error", () => image.replaceWith(missing()));
+      li.append(image);
+    }
+
+    li.append(el("h3", item.kind === "audio" ? "Transcription d’origine" : "Texte alternatif"));
+    li.append(el("p", item.text || "(absent)", { class: "text" }));
+    if (item.durationMs !== null) li.append(el("small", "Durée déclarée : " + (item.durationMs / 1000).toFixed(1) + " s"));
+    if (item.manifestStatus) li.append(el("small", "Statut du manifeste : " + item.manifestStatus));
+    li.append(el("small", "SHA-256 : " + item.sha256));
+    const prior = accepted.get(item.sha256) || item.disposition;
+    if (prior) li.append(el("p", "Décision de relecture antérieure : " + prior, { class: "warn text" }));
+    if (item.eligibility) li.append(el("small", "Éligibilité déclarée : " + item.eligibility));
+    if (item.provenance !== null) {
+      const details = el("details");
+      details.append(el("summary", "Provenance"));
+      details.append(el("p", typeof item.provenance === "string" ? item.provenance : JSON.stringify(item.provenance, null, 2), { class: "text" }));
+      li.append(details);
+    }
+
+    const current = choice(item.key);
+    const select = el("select", null, { id: "o" + index, "data-key": item.key });
+    for (const [value, label] of Object.entries(OPINIONS)) select.append(el("option", label, { value }));
+    select.value = current.opinion;
+    if (accepted.has(item.sha256)) {
+      select.replaceChildren(el("option", LOCKED, { value: "locked" }));
+      select.disabled = true;
+    }
+    const note = el("textarea", null, { id: "n" + index, rows: "3", maxlength: "2000", "data-key": item.key });
+    note.value = current.note;
+    const update = () => {
+      const opinion = accepted.has(item.sha256) ? "unreviewed" : select.value;
+      save(item.key, { opinion, note: note.value });
+      // The same media may be listed in several batches.
+      for (const other of document.querySelectorAll("[data-key]")) {
+        if (other.dataset.key !== item.key) continue;
+        const target = other.tagName === "SELECT" ? select : note;
+        if (other !== target) other.value = target.value;
+      }
+      summary($("list").children.length);
+    };
+    select.addEventListener("change", update);
+    note.addEventListener("input", update);
+    li.append(el("label", "Avis de relecture", { for: "o" + index }), select,
+      el("label", "Notes", { for: "n" + index }), note);
+    return li;
+  }
+
+  function render() {
+    const shown = items.filter(visible);
+    $("list").replaceChildren(...shown.map(card));
+    summary(shown.length);
+  }
+
+  $("export").addEventListener("click", () => {
+    const records = new Map();
+    for (const item of items) {
+      let record = records.get(item.key);
+      if (!record) {
+        const { opinion, note } = choice(item.key);
+        record = {
+          key: item.key, kind: item.kind, mediaId: item.id, version: item.version, sha256: item.sha256,
+          batches: [], reviewerOpinion: opinion, note
+        };
+        const prior = accepted.get(item.sha256) || item.disposition;
+        if (prior) record.priorDisposition = prior;
+        if (accepted.has(item.sha256)) {
+          record.reviewerOpinion = null;
+          record.statusLocked = true;
+        }
+        records.set(item.key, record);
+      }
+      if (!record.batches.includes(item.batch)) record.batches.push(item.batch);
+    }
+    const payload = {
+      schema: "teka-media-review-opinions/1",
+      exportedAt: new Date().toISOString(),
+      meaning: "reviewer_opinion_only",
+      releaseApproval: "none",
+      rightsApproval: "none",
+      educationalApproval: "none",
+      sha256Verification: "declared_by_manifest_not_recomputed",
+      loadReport: [...$("log").children].map(li => li.textContent),
+      records: [...records.values()]
+    };
+    const url = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2) + "\n"], { type: "application/json" }));
+    const link = el("a", null, { href: url, download: "teka-avis-medias-" + payload.exportedAt.slice(0, 10) + ".json" });
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+
+  (async () => {
+    // Sequential so that the report and the cards keep a stable order.
+    for (const source of SOURCES) {
+      await load(source, "audio", "audio");
+      await load(source, "illustrations", "illustration");
+    }
+    await loadTutorial();
+    options($("f-grade"), ["PS", "MS", "GS", "Non précisée"].map(v => [v, v]));
+    options($("f-batch"), [...SOURCES, TUTORIAL].map(s => [s.batch, s.batch]));
+    options($("f-status"), [...Object.entries(OPINIONS), ["locked", LOCKED]]);
+    options($("f-kind"), [["audio", "Audio"], ["illustration", "Illustration"]]);
+    const errors = [...$("log").children].filter(li => /ERREUR|erreur| [1-9]\d* entrée/.test(li.textContent)).length;
+    $("load").textContent = items.length + " référence(s) chargée(s)."
+      + (errors ? " Attention : " + errors + " manifeste(s) en erreur ou incomplet(s), voir le détail." : "")
+      + (items.length ? "" : " Aucun média trouvé à côté de cette page.");
+    $("export").disabled = items.length === 0;
+    render();
+  })();
+})();
+</script>
+</body>
+</html>

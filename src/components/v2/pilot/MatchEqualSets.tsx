@@ -11,6 +11,7 @@ import { COPY } from "./copy";
 import type { PilotMechanicProps } from "./mechanics";
 import { moveWithArrows, optionState } from "./options";
 import { useIllustration, usePilotPlayer } from "./PilotContext";
+import styles from "./pilot.module.css";
 
 type Activity = Extract<PilotActivity, { kind: "match_equal_sets" }>;
 
@@ -22,7 +23,7 @@ export function MatchEqualSets({ activity, disabled, lastResult, onAnswer }: Pil
   const modelId = useId();
 
   return (
-    <>
+    <div className={styles.matchBoard}>
       <div className="stimulus" role="group" aria-labelledby={modelId}>
         <div className="stimulus__cell">
           <QuantityDrawing seed={`${activity.key}:${model.key}`} group={model} />
@@ -49,6 +50,6 @@ export function MatchEqualSets({ activity, disabled, lastResult, onAnswer }: Pil
           </div>
         ))}
       </div>
-    </>
+    </div>
   );
 }

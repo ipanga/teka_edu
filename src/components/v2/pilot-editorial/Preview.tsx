@@ -26,7 +26,7 @@ function config(a: PilotActivity): string {
     case "order_sequence":
       return `Ordre attendu : ${a.params.items.map((i) => i.labelFr).join(" → ")} — Ordre proposé : ${a.params.startOrder.join(" · ")}`;
     case "build_collection":
-      return `Jeton : ${a.params.token.labelFr} (${a.params.supply} disponibles) — Cibles : ${a.params.targets.map((t) => `${t.labelFr} (${t.count})`).join(" · ")} — Nombres à l’écran : ${a.params.showNumbers ? "oui" : "non"}`;
+      return `Jeton : ${a.params.token.labelFr} (${a.params.supply} disponibles) — Cibles : ${a.params.targets.map((t) => `${t.labelFr} (${t.count})`).join(" · ")} — Nombres à l’écran : ${a.params.showNumbers ? "oui" : "non"}${a.params.model ? ` — Modèle visible : ${a.params.model.quantity}` : ""}`;
     case "match_equal_sets":
       return `Modèle : ${a.params.model.labelFr} (${a.params.model.quantity}) — Groupes : ${a.params.groups.map((g) => `${g.labelFr} (${g.quantity}${g.quantity === a.params.model.quantity ? ", bonne réponse" : ""})`).join(" · ")}`;
     case "guided_practice":

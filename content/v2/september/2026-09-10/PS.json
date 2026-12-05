@@ -1,0 +1,118 @@
+{
+  "schema": "teka-v2-september-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-9014",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2026-09-10",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "La tête, la main, le pied de la poupée",
+      "parentSummaryFr": "Votre enfant écoute « la tête », « la main » ou « le pied » et touche la bonne image de la poupée. À la toilette ou en s’habillant, nommez ces parties du corps ensemble.",
+      "objectiveIds": ["LAN.VOC.PS.02"],
+      "activities": [
+        {
+          "key": "d0910-tete",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.PS.02",
+          "introFr": "Regarde comment je fais. J’entends « la poupée ». Je regarde bien. La voilà, c’est la poupée !",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-PS-0910-A1-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-B2-PS-DOLL", "version": 1 },
+          "promptFr": "Touche la tête de la poupée.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-PS-0910-A1-PROMPT", "version": 1 },
+          "helpFr": "Écoute : la tête. Touche ta tête, puis regarde les images.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-PS-0910-A1-HELP", "version": 1 },
+          "positiveFr": "Oui, c’est la tête de la poupée.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-PS-0910-A1-POS", "version": 1 },
+          "retryFr": "Écoute encore : la tête. Regarde une autre fois.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-PS-0910-A1-RETRY", "version": 1 },
+          "params": {
+            "choices": [
+              { "key": "pied", "labelFr": "le pied", "illustration": { "mediaId": "MED2-P04-ART-B2-PS-DOLL-FOOT", "version": 1 } },
+              { "key": "tete", "labelFr": "la tête", "illustration": { "mediaId": "MED2-P04-ART-B2-PS-DOLL-HEAD", "version": 1 } }
+            ],
+            "correctKey": "tete"
+          }
+        },
+        {
+          "key": "d0910-main",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.PS.02",
+          "introFr": "La poupée veut dire bonjour. Pour cela, écoute bien le mot, puis cherche sur les images.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-PS-0910-A2-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-B2-PS-DOLL", "version": 1 },
+          "promptFr": "Montre la main de la poupée.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-PS-0910-A2-PROMPT", "version": 1 },
+          "helpFr": "Écoute : la main. Ouvre ta main, puis regarde les images.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-PS-0910-A2-HELP", "version": 1 },
+          "positiveFr": "Voilà la main. La poupée peut faire coucou.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-PS-0910-A2-POS", "version": 1 },
+          "retryFr": "Cherchons la main. Écoute et regarde encore.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-PS-0910-A2-RETRY", "version": 1 },
+          "params": {
+            "choices": [
+              { "key": "main", "labelFr": "la main", "illustration": { "mediaId": "MED2-P04-ART-B2-PS-DOLL-HAND", "version": 1 } },
+              { "key": "tete", "labelFr": "la tête", "illustration": { "mediaId": "MED2-P04-ART-B2-PS-DOLL-HEAD", "version": 1 } }
+            ],
+            "correctKey": "main"
+          }
+        },
+        {
+          "key": "d0910-pied",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.PS.02",
+          "introFr": "La poupée va mettre sa chaussure. Regarde les trois images et écoute le mot.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-PS-0910-A3-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-B2-PS-DOLL", "version": 1 },
+          "promptFr": "Où est le pied de la poupée ? Touche-le.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-PS-0910-A3-PROMPT", "version": 1 },
+          "helpFr": "Écoute : le pied. Bouge ton pied si tu veux, puis regarde.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-PS-0910-A3-HELP", "version": 1 },
+          "positiveFr": "Oui, le pied ! La chaussure va sur le pied.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-PS-0910-A3-POS", "version": 1 },
+          "retryFr": "Redisons le mot : le pied. Regarde les trois images.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-PS-0910-A3-RETRY", "version": 1 },
+          "params": {
+            "choices": [
+              { "key": "tete", "labelFr": "la tête", "illustration": { "mediaId": "MED2-P04-ART-B2-PS-DOLL-HEAD", "version": 1 } },
+              { "key": "main", "labelFr": "la main", "illustration": { "mediaId": "MED2-P04-ART-B2-PS-DOLL-HAND", "version": 1 } },
+              { "key": "pied", "labelFr": "le pied", "illustration": { "mediaId": "MED2-P04-ART-B2-PS-DOLL-FOOT", "version": 1 } }
+            ],
+            "correctKey": "pied"
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Authoring requests only: no bytes, digests, rights or review.",
+    "illustrationStyle": "Flat, warm, child-friendly, plain light background. No text, numerals, arrows or answer marks.",
+    "requests": [
+      { "mediaId": "MED2-P04-ART-B2-PS-DOLL", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Une poupée.", "contentDetail": "One soft cloth doll of Central African appearance, whole body, sitting, simple plain dress, bare feet. Master design for the three DOLL close-ups.", "usedBy": ["PS:d0910-tete:intro_illustration", "PS:d0910-main:intro_illustration", "PS:d0910-pied:intro_illustration"] },
+      { "mediaId": "MED2-P04-ART-B2-PS-DOLL-HEAD", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "La tête de la poupée.", "contentDetail": "Close-up of the head only of the same doll as DOLL. No hand or foot visible. Same framing and visual weight as the other two close-ups.", "usedBy": ["PS:d0910-tete:choice:tete", "PS:d0910-main:choice:tete", "PS:d0910-pied:choice:tete"] },
+      { "mediaId": "MED2-P04-ART-B2-PS-DOLL-HAND", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "La main de la poupée.", "contentDetail": "Close-up of one open hand of the same doll as DOLL, with a short bit of arm. No head or foot visible. Same framing as the other close-ups.", "usedBy": ["PS:d0910-main:choice:main", "PS:d0910-pied:choice:main"] },
+      { "mediaId": "MED2-P04-ART-B2-PS-DOLL-FOOT", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Le pied de la poupée.", "contentDetail": "Close-up of one bare foot of the same doll as DOLL, with a short bit of leg. No head or hand visible. Same framing as the other close-ups.", "usedBy": ["PS:d0910-tete:choice:pied", "PS:d0910-pied:choice:pied"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0910-A1-INTRO", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Regarde comment je fais. J’entends « la poupée ». Je regarde bien. La voilà, c’est la poupée !", "usedBy": ["PS:d0910-tete:intro_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0910-A1-PROMPT", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Touche la tête de la poupée.", "usedBy": ["PS:d0910-tete:prompt_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0910-A1-HELP", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Écoute : la tête. Touche ta tête, puis regarde les images.", "usedBy": ["PS:d0910-tete:help_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0910-A1-POS", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Oui, c’est la tête de la poupée.", "usedBy": ["PS:d0910-tete:positive_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0910-A1-RETRY", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Écoute encore : la tête. Regarde une autre fois.", "usedBy": ["PS:d0910-tete:retry_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0910-A2-INTRO", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "La poupée veut dire bonjour. Pour cela, écoute bien le mot, puis cherche sur les images.", "usedBy": ["PS:d0910-main:intro_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0910-A2-PROMPT", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Montre la main de la poupée.", "usedBy": ["PS:d0910-main:prompt_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0910-A2-HELP", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Écoute : la main. Ouvre ta main, puis regarde les images.", "usedBy": ["PS:d0910-main:help_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0910-A2-POS", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Voilà la main. La poupée peut faire coucou.", "usedBy": ["PS:d0910-main:positive_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0910-A2-RETRY", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Cherchons la main. Écoute et regarde encore.", "usedBy": ["PS:d0910-main:retry_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0910-A3-INTRO", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "La poupée va mettre sa chaussure. Regarde les trois images et écoute le mot.", "usedBy": ["PS:d0910-pied:intro_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0910-A3-PROMPT", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Où est le pied de la poupée ? Touche-le.", "usedBy": ["PS:d0910-pied:prompt_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0910-A3-HELP", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Écoute : le pied. Bouge ton pied si tu veux, puis regarde.", "usedBy": ["PS:d0910-pied:help_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0910-A3-POS", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Oui, le pied ! La chaussure va sur le pied.", "usedBy": ["PS:d0910-pied:positive_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0910-A3-RETRY", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Redisons le mot : le pied. Regarde les trois images.", "usedBy": ["PS:d0910-pied:retry_audio"] }
+    ]
+  }
+}

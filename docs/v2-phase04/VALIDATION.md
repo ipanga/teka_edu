@@ -63,6 +63,10 @@ One file per slot: `content/v2/september/<YYYY-MM-DD>/<PS|MS|GS>.json`.
 | `proposed:match_equal_sets` | `match_equal_sets` |
 | `proposed:order_sequence` | `order_sequence` |
 
+`order_sequence` takes 2 to 5 pictures; `startOrder` is a permutation that is not already solved (with 2, the reverse order).
+
+`build_collection` has an optional `model: { quantity }`: the model repeats the activity's own `token` (no extra media) and is shown during practice without a numeral, with a text description for assistive technology. It requires exactly one target, and `quantity` (1 to 10) must equal that target's `count`. `supply` must still exceed it. Omit the field when there is no model.
+
 No September lesson is authored yet, so `batch N` and `full` report missing slots.
 
 Publication-readiness (pinned refs, media index, rights, human review) is not checked.

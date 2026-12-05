@@ -4,14 +4,16 @@
  * build_collection without drag: a place's button adds one token picture to it, pressing a placed
  * token removes it. Every token has the same size and pitch. Numbers are drawn only when the lesson
  * allows them; assistive technology always hears the live count. « Vérifier » is always available:
- * the child decides when it is enough.
+ * the child decides when it is enough. An optional model (the same token, repeated) is drawn above
+ * the place during practice, with the neutral quantity description and no numeral.
  */
-import { useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import type { PilotActivity } from "@/shared/contracts/v2/pilot";
 import { buildAnswer, buildReducer, initialBuildState, placedTotal } from "./buildState";
+import { QuantityDrawing } from "./CompareQuantities";
 import { COPY } from "./copy";
 import type { PilotMechanicProps } from "./mechanics";
-import { usePilotPlayer } from "./PilotContext";
+import { useIllustration, usePilotPlayer } from "./PilotContext";
 import { PilotIcon } from "./PilotIcon";
 import { PilotImage } from "./PilotImage";
 import { assignButton } from "./SortByGroup";
@@ -21,7 +23,9 @@ type Activity = Extract<PilotActivity, { kind: "build_collection" }>;
 
 export function BuildCollection({ activity, disabled, onAnswer }: PilotMechanicProps<Activity>) {
   const { announce } = usePilotPlayer();
-  const { token, supply, targets, showNumbers } = activity.params;
+  const { token, supply, targets, showNumbers, model } = activity.params;
+  const asset = useIllustration(token.illustration);
+  const modelId = useId();
   const [counts, setCounts] = useState(() => initialBuildState(targets.map((t) => t.key)));
   const addButtons = useRef(new Map<string, HTMLButtonElement>());
   const left = supply - placedTotal(counts);
@@ -47,6 +51,17 @@ export function BuildCollection({ activity, disabled, onAnswer }: PilotMechanicP
 
   return (
     <div className={styles.sortBoard}>
+      {model ? (
+        <div className="stimulus" role="group" aria-labelledby={modelId}>
+          <div className="stimulus__cell">
+            <QuantityDrawing seed={`${activity.key}:model`} group={{ key: "model", ...token, quantity: model.quantity }} />
+            <p id={modelId} className="option__label">
+              {COPY.equalModel}
+            </p>
+            <p className="sr-only">{COPY.quantityDescription(model.quantity, asset?.altFr ?? token.labelFr)}</p>
+          </div>
+        </div>
+      ) : null}
       <ul className={["options", `n-${targets.length}`, styles.list].join(" ")} role="list">
         {targets.map((t) => {
           const count = counts[t.key] ?? 0;

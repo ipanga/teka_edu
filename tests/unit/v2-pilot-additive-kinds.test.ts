@@ -77,11 +77,46 @@ const [order, build, equal, guided] = [ORDER, BUILD, EQUAL, GUIDED].map((a) => p
 const accepts = (base: { params: object }, params: object) => pilotActivity.safeParse({ ...base, params: { ...base.params, ...params } }).success;
 
 describe("additive descriptors", () => {
-  it("order_sequence: 3-5 items and an unsolved exact permutation to start from", () => {
+  it("order_sequence: 2-5 items", () => {
+    const items = ["a", "b", "c", "d", "e", "f"].map(option);
+    const sized = (n: number) => accepts(ORDER, { items: items.slice(0, n), startOrder: items.slice(0, n).map((i) => i.key).reverse() });
+    expect([1, 2, 3, 4, 5, 6].map(sized)).toEqual([false, true, true, true, true, false]);
+  });
+
+  it("order_sequence with 2: starts reversed; solved or duplicated starts and items are refused", () => {
+    const two = ORDER.params.items.slice(0, 2);
+    expect(accepts(ORDER, { items: two, startOrder: ["pousse", "graine"] })).toBe(true);
+    expect(accepts(ORDER, { items: two, startOrder: ["graine", "pousse"] })).toBe(false);
+    expect(accepts(ORDER, { items: two, startOrder: ["pousse", "pousse"] })).toBe(false);
+    expect(accepts(ORDER, { items: [two[0], two[0]], startOrder: ["graine", "graine"] })).toBe(false);
+    const pair = pilotActivity.parse({ ...ORDER, params: { items: two, startOrder: ["pousse", "graine"] } });
+    const check = (...orderedKeys: string[]) => checkPilotAnswer(pair, { kind: "order_sequence", orderedKeys });
+    expect(check("graine", "pousse")).toBe("correct");
+    expect(check("pousse", "graine")).toBe("retry");
+    expect(check("graine")).toBe("invalid");
+    expect(check("graine", "graine")).toBe("invalid");
+    expect(check("graine", "fleur")).toBe("invalid");
+    expect(orderAnswer(["graine"], 2)).toBeNull();
+    expect(orderAnswer(["graine", "pousse"], 2)).toEqual({ kind: "order_sequence", orderedKeys: ["graine", "pousse"] });
+  });
+
+  it("build_collection model: optional, one place only, same quantity, no picture of its own", () => {
+    const one = { targets: [{ ...option("bol"), count: 3 }] };
+    expect(accepts(BUILD, { ...one, model: { quantity: 3 } })).toBe(true);
+    expect(accepts(BUILD, { ...one, model: { quantity: 2 } })).toBe(false);
+    expect(accepts(BUILD, { ...one, model: { quantity: 0 } })).toBe(false);
+    expect(accepts(BUILD, { ...one, model: { quantity: 3, illustration: ref("AUTRE") } })).toBe(false);
+    expect(accepts(BUILD, { model: { quantity: 3 } })).toBe(false); // two places
+    const plain = pilotActivity.parse(BUILD);
+    const modelled = pilotActivity.parse({ ...BUILD, params: { ...BUILD.params, ...one, model: { quantity: 3 } } });
+    expect(plain.params).not.toHaveProperty("model");
+    expect(pilotMediaUses({ activities: [modelled] }).filter((u) => u.role === "model")).toEqual([]);
+  });
+
+  it("order_sequence: an unsolved exact permutation to start from", () => {
     expect(accepts(ORDER, { startOrder: ["graine", "pousse", "fleur"] })).toBe(false);
     expect(accepts(ORDER, { startOrder: ["fleur", "fleur", "graine"] })).toBe(false);
     expect(accepts(ORDER, { startOrder: ["fleur", "graine", "inconnu"] })).toBe(false);
-    expect(accepts(ORDER, { items: ORDER.params.items.slice(0, 2), startOrder: ["pousse", "graine"] })).toBe(false);
   });
 
   it("build_collection: bounded counts, enough supply that does not give the answer, unique places", () => {
@@ -188,6 +223,25 @@ describe("server snapshot and player markup", () => {
     const html = render(done);
     expect(html).toContain("C’est fait");
     for (const word of [COPY.feedbackPositiveHeading, COPY.feedbackRetryHeading, COPY.feedbackInvalidHeading]) expect(html).not.toContain(word);
+  });
+
+  it("build_collection draws the model only when authored, described and without a numeral", () => {
+    const practiceOf = (model?: { quantity: number }) => {
+      const params = { ...BUILD.params, targets: [{ ...option("bol"), count: 3 }], ...(model ? { model } : {}) };
+      const own: PilotPlayerLesson = { ...lesson, content: pilotLesson.parse({ ...content, activities: [{ ...BUILD, params }] }) };
+      const s = initialPilotSnapshot("run-2", own);
+      const out = applyPilotTransition(own, s, { key: s.key, revision: s.revision, sequence: s.sequence + 1, transition: { type: "start", activityKey: "panier" } });
+      if (out.status !== "applied") throw new Error(out.status);
+      return renderToStaticMarkup(createElement(PilotPlayer, { lesson: own, snapshot: out.snapshot, media: { illustrations: {}, audio: {} }, onTransition: () => new Promise<never>(() => {}) }));
+    };
+    const html = practiceOf({ quantity: 3 });
+    expect(html).toContain(COPY.equalModel);
+    expect(html).toContain(COPY.quantityDescription(3, BUILD.params.token.labelFr));
+    expect(html.match(/<circle/g)?.length).toBeGreaterThanOrEqual(3);
+    expect(html).not.toContain("data-count");
+    const plain = practiceOf();
+    expect(plain).not.toContain(COPY.equalModel);
+    expect(plain).not.toContain(COPY.quantityDescription(3, BUILD.params.token.labelFr));
   });
 
   it("build_collection draws no number unless the lesson allows it", () => {

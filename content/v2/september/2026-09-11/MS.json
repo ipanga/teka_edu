@@ -1,0 +1,123 @@
+{
+  "schema": "teka-v2-september-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-9015",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-09-11",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Qu’est-ce qui vient après ?",
+      "parentSummaryFr": "Votre enfant met en ordre trois moments d’un repas : se laver les mains, manger, ranger le bol. À la maison, vous pouvez demander « Et après ? » pendant le repas. Chaque famille a ses habitudes.",
+      "objectiveIds": ["TEM.TIME.MS.01"],
+      "activities": [
+        {
+          "key": "ms0911-1",
+          "kind": "order_sequence",
+          "objectiveId": "TEM.TIME.MS.01",
+          "introFr": "Exemple : d’abord on mouille les mains, ensuite on les savonne, à la fin on les sèche. Les images se suivent dans l’ordre.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-MS-0911-1-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-DEMO-HANDWASH", "version": 1 },
+          "promptFr": "Mets le repas de l’enfant dans l’ordre.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-MS-0911-1-PROMPT", "version": 1 },
+          "helpFr": "Que fait-on avant de manger ? Et quand le bol est vide ?",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-MS-0911-1-HELP", "version": 1 },
+          "positiveFr": "Oui : d’abord laver les mains, ensuite manger, puis ranger le bol.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-MS-0911-1-POS", "version": 1 },
+          "retryFr": "Pas encore. Cherche ce qui vient en premier.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-MS-0911-1-RETRY", "version": 1 },
+          "params": {
+            "items": [
+              { "key": "laver", "labelFr": "laver les mains", "illustration": { "mediaId": "MED2-P04-ART-B2-MS-MEAL-CHILD-WASH", "version": 1 } },
+              { "key": "manger", "labelFr": "manger", "illustration": { "mediaId": "MED2-P04-ART-B2-MS-MEAL-CHILD-EAT", "version": 1 } },
+              { "key": "ranger", "labelFr": "ranger le bol", "illustration": { "mediaId": "MED2-P04-ART-B2-MS-MEAL-CHILD-CLEAR", "version": 1 } }
+            ],
+            "startOrder": ["ranger", "laver", "manger"]
+          }
+        },
+        {
+          "key": "ms0911-2",
+          "kind": "order_sequence",
+          "objectiveId": "TEM.TIME.MS.01",
+          "introFr": "Rappel de l’exemple : mouiller, puis savonner, puis sécher. Maintenant, Oka prend son repas. Regarde ses trois images.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-MS-0911-2-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-DEMO-HANDWASH", "version": 1 },
+          "promptFr": "Qu’est-ce qu’Oka fait d’abord, puis après ? Range les images.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-MS-0911-2-PROMPT", "version": 1 },
+          "helpFr": "Oka se prépare, puis mange. À la fin, Oka range.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-MS-0911-2-HELP", "version": 1 },
+          "positiveFr": "Bravo, tu as suivi le repas d’Oka du début à la fin.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-MS-0911-2-POS", "version": 1 },
+          "retryFr": "Pas encore. Pense : avant de manger, que fait Oka ?",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-MS-0911-2-RETRY", "version": 1 },
+          "params": {
+            "items": [
+              { "key": "laver", "labelFr": "Oka se lave les mains", "illustration": { "mediaId": "MED2-P04-ART-B2-MS-MEAL-OKA-WASH", "version": 1 } },
+              { "key": "manger", "labelFr": "Oka mange", "illustration": { "mediaId": "MED2-P04-ART-SNACK", "version": 1 } },
+              { "key": "ranger", "labelFr": "Oka range le bol", "illustration": { "mediaId": "MED2-P04-ART-B2-MS-MEAL-OKA-CLEAR", "version": 1 } }
+            ],
+            "startOrder": ["manger", "ranger", "laver"]
+          }
+        },
+        {
+          "key": "ms0911-3",
+          "kind": "order_sequence",
+          "objectiveId": "TEM.TIME.MS.01",
+          "introFr": "Dans l’exemple, sécher vient après savonner. Retrouve maintenant le repas de l’enfant, avec les images mélangées autrement.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-MS-0911-3-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-DEMO-HANDWASH", "version": 1 },
+          "promptFr": "Raconte le repas avec les images : d’abord, ensuite, à la fin.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-MS-0911-3-PROMPT", "version": 1 },
+          "helpFr": "Choisis d’abord les mains qu’on lave. Qu’est-ce qui vient après ?",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-MS-0911-3-HELP", "version": 1 },
+          "positiveFr": "Oui ! Écoute avec Oka : une grande personne lave une mangue, puis l’épluche, puis la sert.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-MS-0911-3-POS", "version": 1 },
+          "retryFr": "Pas encore. Reprends depuis le début, tranquillement.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-MS-0911-3-RETRY", "version": 1 },
+          "params": {
+            "items": [
+              { "key": "laver", "labelFr": "laver les mains", "illustration": { "mediaId": "MED2-P04-ART-B2-MS-MEAL-CHILD-WASH", "version": 1 } },
+              { "key": "manger", "labelFr": "manger", "illustration": { "mediaId": "MED2-P04-ART-B2-MS-MEAL-CHILD-EAT", "version": 1 } },
+              { "key": "ranger", "labelFr": "ranger le bol", "illustration": { "mediaId": "MED2-P04-ART-B2-MS-MEAL-CHILD-CLEAR", "version": 1 } }
+            ],
+            "startOrder": ["ranger", "manger", "laver"]
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. Pictures and French audio are still to be produced and reviewed.",
+    "illustrationStyle": "One flat, warm, child-friendly style set in Central Africa. Same character and place across one routine. No text, letters, numerals, arrows, ticks or highlights.",
+    "requests": [
+      { "mediaId": "MED2-P04-ART-DEMO-HANDWASH", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Se laver les mains en trois images : les mouiller, les savonner, puis les sécher.", "contentDetail": "Worked example only: three equal panels left to right: wet hands under water, soapy hands, hands dried with a cloth. No day-moment scene, sun, moon or bed.", "usedBy": ["MS:ms0911-1:intro_illustration", "MS:ms0911-2:intro_illustration", "MS:ms0911-3:intro_illustration"] },
+      { "mediaId": "MED2-P04-ART-B2-MS-MEAL-CHILD-WASH", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Un enfant se lave les mains avant le repas.", "contentDetail": "NEW. One child washing hands at a basin; a full bowl of food waits untouched on the table behind.", "usedBy": ["MS:ms0911-1:item:laver", "MS:ms0911-3:item:laver"] },
+      { "mediaId": "MED2-P04-ART-B2-MS-MEAL-CHILD-EAT", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Un enfant mange dans son bol.", "contentDetail": "NEW. Same child and table: sitting, eating from the bowl with a spoon.", "usedBy": ["MS:ms0911-1:item:manger", "MS:ms0911-3:item:manger"] },
+      { "mediaId": "MED2-P04-ART-B2-MS-MEAL-CHILD-CLEAR", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Un enfant range son bol vide.", "contentDetail": "NEW. Same child and table: carrying the clearly empty bowl away from the table.", "usedBy": ["MS:ms0911-1:item:ranger", "MS:ms0911-3:item:ranger"] },
+      { "mediaId": "MED2-P04-ART-SNACK", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Oka mange à table. Le soleil est haut.", "contentDetail": "Oka eats at a table with the sun high.", "usedBy": ["MS:ms0911-2:item:manger"] },
+      { "mediaId": "MED2-P04-ART-B2-MS-MEAL-OKA-WASH", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Oka se lave les mains avant le repas.", "contentDetail": "NEW. Oka matching MED2-P04-ART-SNACK (same table and high sun) washing at a basin; the food waits untouched.", "usedBy": ["MS:ms0911-2:item:laver"] },
+      { "mediaId": "MED2-P04-ART-B2-MS-MEAL-OKA-CLEAR", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Oka range son bol vide.", "contentDetail": "NEW. Oka matching MED2-P04-ART-SNACK (same table and high sun) carrying the clearly empty bowl away.", "usedBy": ["MS:ms0911-2:item:ranger"] },
+      { "mediaId": "MED2-P04-VOICE-MS-0911-1-INTRO", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0911-1:intro_audio"], "transcriptFr": "Exemple : d’abord on mouille les mains, ensuite on les savonne, à la fin on les sèche. Les images se suivent dans l’ordre." },
+      { "mediaId": "MED2-P04-VOICE-MS-0911-1-PROMPT", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0911-1:prompt_audio"], "transcriptFr": "Mets le repas de l’enfant dans l’ordre." },
+      { "mediaId": "MED2-P04-VOICE-MS-0911-1-HELP", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0911-1:help_audio"], "transcriptFr": "Que fait-on avant de manger ? Et quand le bol est vide ?" },
+      { "mediaId": "MED2-P04-VOICE-MS-0911-1-POS", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0911-1:positive_audio"], "transcriptFr": "Oui : d’abord laver les mains, ensuite manger, puis ranger le bol." },
+      { "mediaId": "MED2-P04-VOICE-MS-0911-1-RETRY", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0911-1:retry_audio"], "transcriptFr": "Pas encore. Cherche ce qui vient en premier." },
+      { "mediaId": "MED2-P04-VOICE-MS-0911-2-INTRO", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0911-2:intro_audio"], "transcriptFr": "Rappel de l’exemple : mouiller, puis savonner, puis sécher. Maintenant, Oka prend son repas. Regarde ses trois images." },
+      { "mediaId": "MED2-P04-VOICE-MS-0911-2-PROMPT", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0911-2:prompt_audio"], "transcriptFr": "Qu’est-ce qu’Oka fait d’abord, puis après ? Range les images." },
+      { "mediaId": "MED2-P04-VOICE-MS-0911-2-HELP", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0911-2:help_audio"], "transcriptFr": "Oka se prépare, puis mange. À la fin, Oka range." },
+      { "mediaId": "MED2-P04-VOICE-MS-0911-2-POS", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0911-2:positive_audio"], "transcriptFr": "Bravo, tu as suivi le repas d’Oka du début à la fin." },
+      { "mediaId": "MED2-P04-VOICE-MS-0911-2-RETRY", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0911-2:retry_audio"], "transcriptFr": "Pas encore. Pense : avant de manger, que fait Oka ?" },
+      { "mediaId": "MED2-P04-VOICE-MS-0911-3-INTRO", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0911-3:intro_audio"], "transcriptFr": "Dans l’exemple, sécher vient après savonner. Retrouve maintenant le repas de l’enfant, avec les images mélangées autrement." },
+      { "mediaId": "MED2-P04-VOICE-MS-0911-3-PROMPT", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0911-3:prompt_audio"], "transcriptFr": "Raconte le repas avec les images : d’abord, ensuite, à la fin." },
+      { "mediaId": "MED2-P04-VOICE-MS-0911-3-HELP", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0911-3:help_audio"], "transcriptFr": "Choisis d’abord les mains qu’on lave. Qu’est-ce qui vient après ?" },
+      { "mediaId": "MED2-P04-VOICE-MS-0911-3-POS", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0911-3:positive_audio"], "transcriptFr": "Oui ! Écoute avec Oka : une grande personne lave une mangue, puis l’épluche, puis la sert." },
+      { "mediaId": "MED2-P04-VOICE-MS-0911-3-RETRY", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0911-3:retry_audio"], "transcriptFr": "Pas encore. Reprends depuis le début, tranquillement." }
+    ]
+  }
+}

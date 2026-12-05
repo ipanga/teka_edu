@@ -372,6 +372,10 @@ async function authenticate(context, page, fx, cookie) {
   const res = await context.request.get(`${ORIGIN}/api/v2/pilot/children/${child.id.toLowerCase()}`, { maxRedirects: 0, timeout: 30_000 });
   if (res.status() === 401 && cookie === null) return signIn(page, fx);
   check(res.status() === 200, `session check answered ${res.status()}`);
+  // context.request leaves the page at about:blank, where the relative GETs of page.evaluate have no origin.
+  const landed = await page.goto("/app/pilote");
+  const at = new URL(page.url());
+  check(landed?.status() === 200 && at.origin === ORIGIN && at.pathname === "/app/pilote", "signed-in pilot page opens");
 }
 
 async function signIn(page, fx) {

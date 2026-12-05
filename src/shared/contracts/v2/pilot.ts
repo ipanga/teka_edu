@@ -7,8 +7,9 @@
  *
  * Pilot mechanics, all selection-only (tap/click; nothing depends on drag). The last four are additive
  * variants of teka-v2-pilot/1 (existing descriptors and hashes are unchanged):
- * - order_sequence:     put 3-5 pictured items in order (offered in an authored, shuffled order).
+ * - order_sequence:     put 2-5 pictured items in order (offered in an authored, shuffled order).
  * - build_collection:   add identical tokens to 1-5 places until each holds its target count.
+ *                       Optionally, one place may be built from a visible model of the same token.
  * - match_equal_sets:   choose, among 2-3 groups, the one with as many things as the model (« autant »).
  * - guided_practice:    pictured steps done with an adult. Acknowledged only, never judged: its
  *                       "correct" result is just the transport acknowledgement that advances the run.
@@ -52,7 +53,7 @@ export const PILOT_MAX_GROUPS = 3;
 export const PILOT_MIN_ITEMS = 2;
 export const PILOT_MAX_ITEMS = 8;
 export const PILOT_MAX_QUANTITY = 10;
-export const PILOT_MIN_STEPS = 3;
+export const PILOT_MIN_STEPS = 2;
 export const PILOT_MAX_STEPS = 5;
 export const PILOT_MAX_TARGETS = 5;
 export const PILOT_MAX_SUPPLY = 12;
@@ -170,6 +171,12 @@ export const buildCollectionPilotParams = z
       .max(PILOT_MAX_TARGETS),
     /** On-screen numbers, only where the lesson pedagogy allows them. */
     showNumbers: z.boolean(),
+    /**
+     * Visible model to rebuild: `quantity` copies of `token` (no picture of its own), drawn without a
+     * numeral. Only with exactly one place, and `quantity` equals that place's count. No default: a
+     * descriptor without a model keeps its canonical form.
+     */
+    model: z.strictObject({ quantity: z.number().int().min(1).max(PILOT_MAX_QUANTITY) }).optional(),
   })
   .superRefine((p, ctx) => {
     const issue = issuer(ctx);
@@ -179,6 +186,10 @@ export const buildCollectionPilotParams = z
     if (p.supply < total) issue(["supply"], "supply_below_targets");
     // With one place, a supply equal to the count would be solved by emptying the supply.
     if (p.targets.length === 1 && p.supply === total) issue(["supply"], "supply_gives_the_answer");
+    if (p.model) {
+      if (p.targets.length !== 1) issue(["model"], "model_needs_single_target");
+      else if (p.model.quantity !== total) issue(["model", "quantity"], "model_quantity_differs_from_target");
+    }
   });
 
 const quantityGroup = z.strictObject({
