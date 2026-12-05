@@ -1,0 +1,20 @@
+ Test Files  58 passed (58)
+      Tests  1466 passed (1466)
+   Start at  21:03:43
+   Duration  5.11s (import 58%, tests 31%, transform 9%, setup 1%)
+
+    Isolate  58 workers spawned · ~126ms startup each (spawn + environment, per file)
+             at least ~537ms faster with isolate: false — reuses workers across files instead of one per file
+
+ Test Files  47 passed | 1 skipped (48)
+      Tests  891 passed | 21 skipped (912)
+   Start at  21:03:43
+   Duration  556.47s (tests 96%, import 4%)
+
+[integration] output redaction: 11514 registered value(s); artifact scan: 0 hit(s)
+ Test Files  1 passed (1)
+      Tests  21 passed (21)
+   Start at  21:03:45
+   Duration  8.38s (tests 74%, import 15%, transform 11%)
+
+[integration] output redaction: 106 registered value(s); artifact scan: 0 hit(s)

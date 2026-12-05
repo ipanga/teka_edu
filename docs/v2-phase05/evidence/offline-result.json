@@ -1,0 +1,23 @@
+{
+  "day": "2026-09-03",
+  "grade": "PS",
+  "result": "passed",
+  "checks": 110,
+  "signIn": "accepted",
+  "passed": [
+    "signed-out-refused",
+    "form-sign-in",
+    "lesson-replayed-before-parent-tour",
+    "parent-profile",
+    "parent-progression-opens",
+    "child-return-home",
+    "pilot-parent-zone-and-back",
+    "audio-failure-said-with-text",
+    "audio-retry-recovers-no-write",
+    "outage-notice-shown",
+    "outage-no-write-state-kept",
+    "online-retry-stored-once",
+    "replay-completed-history-preserved",
+    "safe-child-return"
+  ]
+}

@@ -1,0 +1,17 @@
+PASS ephemeral context starts with no saved decision
+PASS unique exact digests — 1203 unique
+PASS served bytes match every digest — 1203 files hashed
+PASS lesson trace — 67 lessons, 17 media without use, 0 unresolved, 0 warnings
+PASS grade and type filters — all/audio=966 all/illustration=237 GS/all=423 GS/audio=319 GS/illustration=104 MS/all=429 MS/audio=319 MS/illustration=110 PS/all=410 PS/audio=315 PS/illustration=95
+PASS transcripts shown on audio cards — 966 audio
+PASS contact sheet — 60 images decoded on page 1
+PASS audio queue — queue of 966; ordering and highlight only, audibility not judged
+PASS status change, reload persistence, export — c454dfb6d181 -> rejected
+PASS legacy import: reviewed — -> legacy-reviewed
+PASS legacy import: reject — -> rejected
+PASS legacy import: correction — -> regenerate
+PASS locked review: control disabled — 1 locked
+PASS locked review: legacy reject kept accepted
+PASS locked review: current-format reject kept accepted
+PASS no page error, console error or blocked request
+16 passed, 0 failed

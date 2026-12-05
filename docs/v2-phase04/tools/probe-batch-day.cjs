@@ -3,8 +3,9 @@
  *
  *   node docs/v2-phase04/tools/probe-batch-day.cjs YYYY-MM-DD BATCH FIXTURE.json OUTDIR   (cwd: repo root)
  *
- * TEKA_V2_PROBE_ENGINE=chromium|webkit picks the bundled browser (default chromium). A webkit run adds
- * "engine" to the report and "-webkit" to its report and screenshot names, so Chromium evidence is kept.
+ * TEKA_V2_PROBE_ENGINE=chromium|webkit|firefox picks the bundled browser (default chromium). A webkit or
+ * firefox run adds "engine" to the report and "-<engine>" to its report and screenshot names, so Chromium
+ * evidence is kept. A failed grade also gets one "-failure" screenshot when a pilot screen is showing.
  *
  * The app must already run with that fixture day. FIXTURE.json (private, outside the repo, chmod 600):
  * { email, password, cookie?, children: [{ grade: "PS"|"MS"|"GS", id }] }, fictional disposable accounts
@@ -40,10 +41,10 @@ const [day, batch, fixtureFile, outDir] = process.argv.slice(2);
 const report = { day, batch, result: "failed", checks: 0, step: "arguments", grades: {}, kindsPlayed: [], newKindsNotRepresented: [], axe: [], screenshots: 0, failures: [] };
 const kindsPlayed = new Set();
 const ENGINE = process.env.TEKA_V2_PROBE_ENGINE ?? "chromium";
-const ENGINE_OK = ENGINE === "chromium" || ENGINE === "webkit";
-const SUFFIX = ENGINE === "webkit" ? "-webkit" : "";
+const ENGINE_OK = ["chromium", "webkit", "firefox"].includes(ENGINE);
+const SUFFIX = ENGINE_OK && ENGINE !== "chromium" ? `-${ENGINE}` : "";
 // Only a whitelisted value is ever reported.
-if (ENGINE === "webkit") report.engine = ENGINE;
+if (SUFFIX) report.engine = ENGINE;
 
 /** The only errors whose text is reported: our own fixed messages. */
 class CheckFailed extends Error {}
@@ -246,13 +247,43 @@ function named(text) {
 }
 
 async function shoot(page, grade, stage) {
+  let sortLabels = null;
   for (const [size, viewport] of Object.entries(SIZES)) {
     await page.setViewportSize(viewport);
     await page.screenshot({ path: path.join(outDir, `${day}-${grade}-${size}-${stage}${SUFFIX}.png`) });
     report.screenshots += 1;
     check(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), `no horizontal overflow at ${size} (${stage})`);
+    if (size === "390" && stage === "sort_by_group") sortLabels = await measureSortLabels(page);
   }
   await page.setViewportSize(SIZES[1440]);
+  // Checked after the reset, so a failure does not leave the next grade at 390.
+  if (sortLabels && sortLabels.total > 0) {
+    check(sortLabels.outside === 0, `sort item labels inside their button border at 390 (${grade}, ${day}): ${sortLabels.outside} of ${sortLabels.total} outside or not visible`);
+  }
+}
+
+/**
+ * Regression of SortByGroup's narrow-screen labels: every rendered line of text (one range rect per wrapped
+ * line) must lie inside its button's inner border, with 1 px for rounding. Only sorting cards are read: they
+ * are the discover cards with aria-pressed (the module class names of SortByGroup are hashed by the build).
+ */
+async function measureSortLabels(page) {
+  return page.locator(".step--choice button.discover-card[aria-pressed]:has(.discover-card__label)").evaluateAll((buttons) => {
+    const outside = buttons.filter((button) => {
+      const box = button.getBoundingClientRect();
+      const style = getComputedStyle(button);
+      const left = box.left + parseFloat(style.borderLeftWidth) - 1;
+      const right = box.right - parseFloat(style.borderRightWidth) + 1;
+      const top = box.top + parseFloat(style.borderTopWidth) - 1;
+      const bottom = box.bottom - parseFloat(style.borderBottomWidth) + 1;
+      const label = button.querySelector(".discover-card__label");
+      const range = document.createRange();
+      range.selectNodeContents(label);
+      const lines = getComputedStyle(label).visibility === "visible" ? [...range.getClientRects()].filter((r) => r.width > 0 && r.height > 0) : [];
+      return lines.length === 0 || lines.some((r) => r.left < left || r.right > right || r.top < top || r.bottom > bottom);
+    });
+    return { total: buttons.length, outside: outside.length };
+  });
 }
 
 /**
@@ -411,6 +442,23 @@ async function playGrade(page, child, grade, content) {
 
 /* ------------------------------------------------------------------ run */
 
+/**
+ * What was on screen when a grade failed. Lesson pages only (never sign-in or any other page). The report
+ * keeps the file name, or null when nothing could be captured.
+ */
+async function shootFailure(page, grade) {
+  const failure = report.failures[report.failures.length - 1];
+  failure.screenshot = null;
+  try {
+    if (!new URL(page.url()).pathname.startsWith("/app/pilote/")) return;
+    const name = `${day}-${grade}-failure${SUFFIX}.png`;
+    await page.screenshot({ path: path.join(outDir, name), timeout: 15_000 });
+    failure.screenshot = name;
+  } catch {
+    // The failure itself is already recorded.
+  }
+}
+
 /** Stored cookie first; the form sign-in only for a 401 without any stored cookie. */
 async function authenticate(context, page, fx, cookie) {
   report.step = "session-cookie";
@@ -437,7 +485,7 @@ async function signIn(page, fx) {
 }
 
 async function main() {
-  check(ENGINE_OK, "TEKA_V2_PROBE_ENGINE must be chromium or webkit");
+  check(ENGINE_OK, "TEKA_V2_PROBE_ENGINE must be chromium, webkit or firefox");
   check(/^2026-09-(0[1-9]|[12]\d|30)$/.test(day ?? "") && /^[1-5]$/.test(batch ?? "") && Boolean(fixtureFile && outDir), "usage: DAY BATCH FIXTURE.json OUTDIR");
   report.step = "inputs";
   const fx = loadFixture();
@@ -447,9 +495,10 @@ async function main() {
   fs.mkdirSync(outDir, { recursive: true });
 
   const playwright = require("@playwright/test");
-  // The autoplay switch is a Chromium flag: WebKit is launched without arguments.
+  // The autoplay switch is a Chromium flag: WebKit and Firefox are launched without arguments.
   const browser = await playwright[ENGINE].launch(ENGINE === "chromium" ? { args: ["--autoplay-policy=no-user-gesture-required"] } : {});
   try {
+    report.browserVersion = browser.version();
     const context = await browser.newContext({ baseURL: ORIGIN, locale: "fr-FR", timezoneId: "Africa/Kinshasa", viewport: SIZES[1440], reducedMotion: "reduce", serviceWorkers: "block" });
     context.setDefaultTimeout(8_000);
     context.setDefaultNavigationTimeout(30_000);
@@ -467,6 +516,7 @@ async function main() {
         entry.result = "passed";
       } catch (error) {
         fail(grade, error);
+        await shootFailure(page, grade);
       }
     }
   } finally {

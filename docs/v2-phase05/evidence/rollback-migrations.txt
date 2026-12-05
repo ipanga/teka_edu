@@ -1,0 +1,2 @@
+[migrate] applied 0 new migration(s); 26 recorded in total
+[migrate] applied 0 new migration(s); 26 recorded in total

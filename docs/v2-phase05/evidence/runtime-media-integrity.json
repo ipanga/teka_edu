@@ -1,0 +1,38 @@
+{
+  "lessons": 66,
+  "result": "passed",
+  "media": {
+    "illustration": {
+      "uniqueMediaPins": 288,
+      "uniqueDigests": 228,
+      "uniqueBytes": 6755478
+    },
+    "audio": {
+      "uniqueMediaPins": 955,
+      "uniqueDigests": 953,
+      "uniqueBytes": 176463992
+    }
+  },
+  "artDimensions": {
+    "widthPx": [
+      256,
+      1024
+    ],
+    "heightPx": [
+      142,
+      683
+    ]
+  },
+  "audioDecoding": {
+    "PCM mono 22050 Hz": 909,
+    "MP3 parsed with afinfo; full decode via Chromium assignment checks": 44
+  },
+  "voiceFromCheckedReceipts": {
+    "piper.fr_FR-siwis-medium.hifi92-ft.cf910fb": 909,
+    "not_in_checked_provenance_receipts": 44
+  },
+  "releaseEligibility": {
+    "isolated_evaluation_only": 1181
+  },
+  "humanApproval": "pending"
+}

@@ -1,0 +1,4 @@
+kill=1 killed=True priorPointerSafe=True rerunCompleted=True ok=True
+kill=2 killed=True priorPointerSafe=True rerunCompleted=True ok=True
+kill=3 killed=True priorPointerSafe=True rerunCompleted=True ok=True
+kill=manifest-temp-written killed=True priorPointerSafe=True rerunCompleted=True ok=True

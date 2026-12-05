@@ -1,0 +1,19 @@
+{
+  "audio": {
+    "references": 910,
+    "uniqueHashes": 909,
+    "uniqueBytes": 174052598
+  },
+  "illustration": {
+    "references": 269,
+    "uniqueHashes": 207,
+    "uniqueBytes": 6426432,
+    "pixelBounds": {
+      "minWidth": 256,
+      "maxWidth": 512,
+      "minHeight": 142,
+      "maxHeight": 512
+    }
+  },
+  "humanApproval": "pending"
+}

@@ -1,0 +1,549 @@
+{
+  "browser": "chromium 156.0.8078.4",
+  "serverDay": "2026-09-03",
+  "runs": [
+    {
+      "width": 390,
+      "repeat": 1,
+      "cache": "cold",
+      "responseStartMs": 46,
+      "domReadyMs": 104,
+      "loadMs": 146,
+      "jouerVisibleMs": 250,
+      "heroCoverMs": 400,
+      "tileCoversMs": 400,
+      "heroCover": "decoded",
+      "tileCovers": [
+        "decoded"
+      ],
+      "requests": 41,
+      "transferBytes": 370299,
+      "encodedBytes": 357999,
+      "decodedBytes": 968745,
+      "sessionReads": [
+        {
+          "status": 200,
+          "hasSession": true,
+          "coverServed": true
+        }
+      ],
+      "imageStatuses": [
+        200
+      ],
+      "failedRequests": 21,
+      "failures": [
+        {
+          "code": "ERR_ABORTED",
+          "resourceType": "fetch",
+          "scope": "internal",
+          "pilotMedia": false,
+          "responseStatus": 200,
+          "sameUrlSucceeded": false,
+          "count": 21
+        }
+      ],
+      "httpErrors": [],
+      "externalResponses": 0,
+      "nonGetRequests": 0
+    },
+    {
+      "width": 390,
+      "repeat": 1,
+      "cache": "warm",
+      "responseStartMs": 31,
+      "domReadyMs": 64,
+      "loadMs": 64,
+      "jouerVisibleMs": 152,
+      "heroCoverMs": 302,
+      "tileCoversMs": 302,
+      "heroCover": "decoded",
+      "tileCovers": [
+        "decoded"
+      ],
+      "requests": 41,
+      "transferBytes": 135870,
+      "encodedBytes": 357998,
+      "decodedBytes": 968745,
+      "sessionReads": [
+        {
+          "status": 200,
+          "hasSession": true,
+          "coverServed": true
+        }
+      ],
+      "imageStatuses": [
+        200
+      ],
+      "failedRequests": 21,
+      "failures": [
+        {
+          "code": "ERR_ABORTED",
+          "resourceType": "fetch",
+          "scope": "internal",
+          "pilotMedia": false,
+          "responseStatus": 200,
+          "sameUrlSucceeded": false,
+          "count": 21
+        }
+      ],
+      "httpErrors": [],
+      "externalResponses": 0,
+      "nonGetRequests": 0
+    },
+    {
+      "width": 390,
+      "repeat": 2,
+      "cache": "cold",
+      "responseStartMs": 32,
+      "domReadyMs": 89,
+      "loadMs": 132,
+      "jouerVisibleMs": 216,
+      "heroCoverMs": 367,
+      "tileCoversMs": 367,
+      "heroCover": "decoded",
+      "tileCovers": [
+        "decoded"
+      ],
+      "requests": 41,
+      "transferBytes": 370299,
+      "encodedBytes": 357999,
+      "decodedBytes": 968745,
+      "sessionReads": [
+        {
+          "status": 200,
+          "hasSession": true,
+          "coverServed": true
+        }
+      ],
+      "imageStatuses": [
+        200
+      ],
+      "failedRequests": 21,
+      "failures": [
+        {
+          "code": "ERR_ABORTED",
+          "resourceType": "fetch",
+          "scope": "internal",
+          "pilotMedia": false,
+          "responseStatus": 200,
+          "sameUrlSucceeded": false,
+          "count": 21
+        }
+      ],
+      "httpErrors": [],
+      "externalResponses": 0,
+      "nonGetRequests": 0
+    },
+    {
+      "width": 390,
+      "repeat": 2,
+      "cache": "warm",
+      "responseStartMs": 33,
+      "domReadyMs": 65,
+      "loadMs": 65,
+      "jouerVisibleMs": 171,
+      "heroCoverMs": 304,
+      "tileCoversMs": 304,
+      "heroCover": "decoded",
+      "tileCovers": [
+        "decoded"
+      ],
+      "requests": 41,
+      "transferBytes": 135872,
+      "encodedBytes": 358000,
+      "decodedBytes": 968745,
+      "sessionReads": [
+        {
+          "status": 200,
+          "hasSession": true,
+          "coverServed": true
+        }
+      ],
+      "imageStatuses": [
+        200
+      ],
+      "failedRequests": 22,
+      "failures": [
+        {
+          "code": "ERR_ABORTED",
+          "resourceType": "fetch",
+          "scope": "internal",
+          "pilotMedia": false,
+          "responseStatus": 200,
+          "sameUrlSucceeded": false,
+          "count": 22
+        }
+      ],
+      "httpErrors": [],
+      "externalResponses": 0,
+      "nonGetRequests": 0
+    },
+    {
+      "width": 390,
+      "repeat": 3,
+      "cache": "cold",
+      "responseStartMs": 28,
+      "domReadyMs": 81,
+      "loadMs": 122,
+      "jouerVisibleMs": 193,
+      "heroCoverMs": 344,
+      "tileCoversMs": 344,
+      "heroCover": "decoded",
+      "tileCovers": [
+        "decoded"
+      ],
+      "requests": 41,
+      "transferBytes": 370294,
+      "encodedBytes": 357994,
+      "decodedBytes": 968745,
+      "sessionReads": [
+        {
+          "status": 200,
+          "hasSession": true,
+          "coverServed": true
+        }
+      ],
+      "imageStatuses": [
+        200
+      ],
+      "failedRequests": 21,
+      "failures": [
+        {
+          "code": "ERR_ABORTED",
+          "resourceType": "fetch",
+          "scope": "internal",
+          "pilotMedia": false,
+          "responseStatus": 200,
+          "sameUrlSucceeded": false,
+          "count": 21
+        }
+      ],
+      "httpErrors": [],
+      "externalResponses": 0,
+      "nonGetRequests": 0
+    },
+    {
+      "width": 390,
+      "repeat": 3,
+      "cache": "warm",
+      "responseStartMs": 26,
+      "domReadyMs": 58,
+      "loadMs": 59,
+      "jouerVisibleMs": 147,
+      "heroCoverMs": 280,
+      "tileCoversMs": 280,
+      "heroCover": "decoded",
+      "tileCovers": [
+        "decoded"
+      ],
+      "requests": 41,
+      "transferBytes": 135872,
+      "encodedBytes": 358000,
+      "decodedBytes": 968745,
+      "sessionReads": [
+        {
+          "status": 200,
+          "hasSession": true,
+          "coverServed": true
+        }
+      ],
+      "imageStatuses": [
+        200
+      ],
+      "failedRequests": 21,
+      "failures": [
+        {
+          "code": "ERR_ABORTED",
+          "resourceType": "fetch",
+          "scope": "internal",
+          "pilotMedia": false,
+          "responseStatus": 200,
+          "sameUrlSucceeded": false,
+          "count": 21
+        }
+      ],
+      "httpErrors": [],
+      "externalResponses": 0,
+      "nonGetRequests": 0
+    },
+    {
+      "width": 1440,
+      "repeat": 1,
+      "cache": "cold",
+      "responseStartMs": 29,
+      "domReadyMs": 84,
+      "loadMs": 126,
+      "jouerVisibleMs": 211,
+      "heroCoverMs": 361,
+      "tileCoversMs": 361,
+      "heroCover": "decoded",
+      "tileCovers": [
+        "decoded"
+      ],
+      "requests": 41,
+      "transferBytes": 370298,
+      "encodedBytes": 357998,
+      "decodedBytes": 968745,
+      "sessionReads": [
+        {
+          "status": 200,
+          "hasSession": true,
+          "coverServed": true
+        }
+      ],
+      "imageStatuses": [
+        200
+      ],
+      "failedRequests": 21,
+      "failures": [
+        {
+          "code": "ERR_ABORTED",
+          "resourceType": "fetch",
+          "scope": "internal",
+          "pilotMedia": false,
+          "responseStatus": 200,
+          "sameUrlSucceeded": false,
+          "count": 21
+        }
+      ],
+      "httpErrors": [],
+      "externalResponses": 0,
+      "nonGetRequests": 0
+    },
+    {
+      "width": 1440,
+      "repeat": 1,
+      "cache": "warm",
+      "responseStartMs": 30,
+      "domReadyMs": 61,
+      "loadMs": 62,
+      "jouerVisibleMs": 136,
+      "heroCoverMs": 302,
+      "tileCoversMs": 302,
+      "heroCover": "decoded",
+      "tileCovers": [
+        "decoded"
+      ],
+      "requests": 41,
+      "transferBytes": 135867,
+      "encodedBytes": 357995,
+      "decodedBytes": 968745,
+      "sessionReads": [
+        {
+          "status": 200,
+          "hasSession": true,
+          "coverServed": true
+        }
+      ],
+      "imageStatuses": [
+        200
+      ],
+      "failedRequests": 21,
+      "failures": [
+        {
+          "code": "ERR_ABORTED",
+          "resourceType": "fetch",
+          "scope": "internal",
+          "pilotMedia": false,
+          "responseStatus": 200,
+          "sameUrlSucceeded": false,
+          "count": 21
+        }
+      ],
+      "httpErrors": [],
+      "externalResponses": 0,
+      "nonGetRequests": 0
+    },
+    {
+      "width": 1440,
+      "repeat": 2,
+      "cache": "cold",
+      "responseStartMs": 30,
+      "domReadyMs": 106,
+      "loadMs": 106,
+      "jouerVisibleMs": 217,
+      "heroCoverMs": 363,
+      "tileCoversMs": 363,
+      "heroCover": "decoded",
+      "tileCovers": [
+        "decoded"
+      ],
+      "requests": 41,
+      "transferBytes": 370291,
+      "encodedBytes": 357991,
+      "decodedBytes": 968745,
+      "sessionReads": [
+        {
+          "status": 200,
+          "hasSession": true,
+          "coverServed": true
+        }
+      ],
+      "imageStatuses": [
+        200
+      ],
+      "failedRequests": 24,
+      "failures": [
+        {
+          "code": "ERR_ABORTED",
+          "resourceType": "fetch",
+          "scope": "internal",
+          "pilotMedia": false,
+          "responseStatus": 200,
+          "sameUrlSucceeded": false,
+          "count": 24
+        }
+      ],
+      "httpErrors": [],
+      "externalResponses": 0,
+      "nonGetRequests": 0
+    },
+    {
+      "width": 1440,
+      "repeat": 2,
+      "cache": "warm",
+      "responseStartMs": 28,
+      "domReadyMs": 58,
+      "loadMs": 59,
+      "jouerVisibleMs": 135,
+      "heroCoverMs": 283,
+      "tileCoversMs": 283,
+      "heroCover": "decoded",
+      "tileCovers": [
+        "decoded"
+      ],
+      "requests": 41,
+      "transferBytes": 135864,
+      "encodedBytes": 357992,
+      "decodedBytes": 968745,
+      "sessionReads": [
+        {
+          "status": 200,
+          "hasSession": true,
+          "coverServed": true
+        }
+      ],
+      "imageStatuses": [
+        200
+      ],
+      "failedRequests": 22,
+      "failures": [
+        {
+          "code": "ERR_ABORTED",
+          "resourceType": "fetch",
+          "scope": "internal",
+          "pilotMedia": false,
+          "responseStatus": 200,
+          "sameUrlSucceeded": false,
+          "count": 22
+        }
+      ],
+      "httpErrors": [],
+      "externalResponses": 0,
+      "nonGetRequests": 0
+    },
+    {
+      "width": 1440,
+      "repeat": 3,
+      "cache": "cold",
+      "responseStartMs": 26,
+      "domReadyMs": 82,
+      "loadMs": 122,
+      "jouerVisibleMs": 192,
+      "heroCoverMs": 342,
+      "tileCoversMs": 342,
+      "heroCover": "decoded",
+      "tileCovers": [
+        "decoded"
+      ],
+      "requests": 41,
+      "transferBytes": 370297,
+      "encodedBytes": 357997,
+      "decodedBytes": 968745,
+      "sessionReads": [
+        {
+          "status": 200,
+          "hasSession": true,
+          "coverServed": true
+        }
+      ],
+      "imageStatuses": [
+        200
+      ],
+      "failedRequests": 23,
+      "failures": [
+        {
+          "code": "ERR_ABORTED",
+          "resourceType": "fetch",
+          "scope": "internal",
+          "pilotMedia": false,
+          "responseStatus": 200,
+          "sameUrlSucceeded": false,
+          "count": 23
+        }
+      ],
+      "httpErrors": [],
+      "externalResponses": 0,
+      "nonGetRequests": 0
+    },
+    {
+      "width": 1440,
+      "repeat": 3,
+      "cache": "warm",
+      "responseStartMs": 26,
+      "domReadyMs": 59,
+      "loadMs": 60,
+      "jouerVisibleMs": 149,
+      "heroCoverMs": 297,
+      "tileCoversMs": 297,
+      "heroCover": "decoded",
+      "tileCovers": [
+        "decoded"
+      ],
+      "requests": 41,
+      "transferBytes": 135868,
+      "encodedBytes": 357996,
+      "decodedBytes": 968745,
+      "sessionReads": [
+        {
+          "status": 200,
+          "hasSession": true,
+          "coverServed": true
+        }
+      ],
+      "imageStatuses": [
+        200
+      ],
+      "failedRequests": 20,
+      "failures": [
+        {
+          "code": "ERR_ABORTED",
+          "resourceType": "fetch",
+          "scope": "internal",
+          "pilotMedia": false,
+          "responseStatus": 200,
+          "sameUrlSucceeded": false,
+          "count": 20
+        }
+      ],
+      "httpErrors": [],
+      "externalResponses": 0,
+      "nonGetRequests": 0
+    }
+  ],
+  "totals": {
+    "failures": [
+      {
+        "code": "ERR_ABORTED",
+        "resourceType": "fetch",
+        "scope": "internal",
+        "pilotMedia": false,
+        "responseStatus": 200,
+        "sameUrlSucceeded": false,
+        "count": 258
+      }
+    ],
+    "httpErrors": [],
+    "externalResponses": 0
+  }
+}

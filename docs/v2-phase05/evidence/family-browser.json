@@ -1,0 +1,413 @@
+{
+  "scope": "final corrected candidate",
+  "engines": {
+    "chromium": {
+      "summary": [
+        "8 passed (41.4s)"
+      ],
+      "pilotChecks": [
+        {
+          "suite": "teka-v2-phase03-browser",
+          "project": "chromium",
+          "test": "preflight",
+          "result": "passed",
+          "input": "n/a",
+          "auth": "cookie",
+          "viewport": "1280x800",
+          "placement": "n/a",
+          "initialRun": "n/a",
+          "freshVia": "n/a",
+          "retriesSampled": 0,
+          "reloads": 0,
+          "replays": 0,
+          "escapeChecks": 0,
+          "tabPresses": 0,
+          "quantityGroupsChecked": 0,
+          "historyBeforeReplay": null,
+          "historyAfterReplay": null,
+          "openStatuses": {},
+          "enrollStatuses": {},
+          "audio": {
+            "available": 0,
+            "missing": 0
+          },
+          "axe": [
+            {
+              "label": "entry list",
+              "violations": []
+            }
+          ],
+          "counts": {
+            "listedChildren": 3,
+            "placement_v2_enrollment": 3,
+            "run_in_progress": 3
+          }
+        },
+        {
+          "suite": "teka-v2-phase03-browser",
+          "project": "chromium",
+          "test": "PS",
+          "result": "passed",
+          "input": "pointer",
+          "auth": "cookie",
+          "viewport": "1280x800",
+          "placement": "fixture-placed",
+          "initialRun": "in_progress",
+          "freshVia": "finish-then-replay",
+          "retriesSampled": 1,
+          "reloads": 4,
+          "replays": 2,
+          "escapeChecks": 0,
+          "tabPresses": 0,
+          "quantityGroupsChecked": 0,
+          "historyBeforeReplay": 12,
+          "historyAfterReplay": 13,
+          "openStatuses": {
+            "200": 3,
+            "201": 2
+          },
+          "enrollStatuses": {},
+          "audio": {
+            "available": 1,
+            "missing": 0
+          },
+          "axe": [
+            {
+              "label": "PS child home",
+              "violations": []
+            },
+            {
+              "label": "PS intro",
+              "violations": []
+            },
+            {
+              "label": "PS retry feedback",
+              "violations": []
+            },
+            {
+              "label": "PS positive feedback",
+              "violations": []
+            },
+            {
+              "label": "PS parent plans (paused)",
+              "violations": []
+            },
+            {
+              "label": "PS completion",
+              "violations": []
+            },
+            {
+              "label": "PS parent plans (complete)",
+              "violations": []
+            }
+          ],
+          "counts": {}
+        },
+        {
+          "suite": "teka-v2-phase03-browser",
+          "project": "chromium",
+          "test": "MS",
+          "result": "passed",
+          "input": "keyboard",
+          "auth": "cookie",
+          "viewport": "1280x800",
+          "placement": "fixture-placed",
+          "initialRun": "in_progress",
+          "freshVia": "finish-then-replay",
+          "retriesSampled": 1,
+          "reloads": 2,
+          "replays": 2,
+          "escapeChecks": 1,
+          "tabPresses": 137,
+          "quantityGroupsChecked": 0,
+          "historyBeforeReplay": 12,
+          "historyAfterReplay": 13,
+          "openStatuses": {
+            "200": 2,
+            "201": 2
+          },
+          "enrollStatuses": {},
+          "audio": {
+            "available": 0,
+            "missing": 0
+          },
+          "axe": [
+            {
+              "label": "MS child home",
+              "violations": []
+            },
+            {
+              "label": "MS intro",
+              "violations": []
+            },
+            {
+              "label": "MS practice (sorting)",
+              "violations": []
+            },
+            {
+              "label": "MS retry feedback",
+              "violations": []
+            },
+            {
+              "label": "MS completion",
+              "violations": []
+            }
+          ],
+          "counts": {}
+        },
+        {
+          "suite": "teka-v2-phase03-browser",
+          "project": "chromium",
+          "test": "GS",
+          "result": "passed",
+          "input": "touch",
+          "auth": "cookie",
+          "viewport": "1280x800",
+          "placement": "fixture-placed",
+          "initialRun": "in_progress",
+          "freshVia": "finish-then-replay",
+          "retriesSampled": 1,
+          "reloads": 2,
+          "replays": 2,
+          "escapeChecks": 0,
+          "tabPresses": 0,
+          "quantityGroupsChecked": 8,
+          "historyBeforeReplay": 12,
+          "historyAfterReplay": 13,
+          "openStatuses": {
+            "200": 2,
+            "201": 2
+          },
+          "enrollStatuses": {},
+          "audio": {
+            "available": 0,
+            "missing": 0
+          },
+          "axe": [
+            {
+              "label": "GS child home",
+              "violations": []
+            },
+            {
+              "label": "GS practice (quantities)",
+              "violations": []
+            },
+            {
+              "label": "GS completion",
+              "violations": []
+            },
+            {
+              "label": "GS parent plans (complete)",
+              "violations": []
+            }
+          ],
+          "counts": {}
+        }
+      ]
+    },
+    "webkit": {
+      "summary": [
+        "8 passed (48.7s)"
+      ],
+      "pilotChecks": [
+        {
+          "suite": "teka-v2-phase03-browser",
+          "project": "webkit",
+          "test": "preflight",
+          "result": "passed",
+          "input": "n/a",
+          "auth": "cookie",
+          "viewport": "1280x800",
+          "placement": "n/a",
+          "initialRun": "n/a",
+          "freshVia": "n/a",
+          "retriesSampled": 0,
+          "reloads": 0,
+          "replays": 0,
+          "escapeChecks": 0,
+          "tabPresses": 0,
+          "quantityGroupsChecked": 0,
+          "historyBeforeReplay": null,
+          "historyAfterReplay": null,
+          "openStatuses": {},
+          "enrollStatuses": {},
+          "audio": {
+            "available": 0,
+            "missing": 0
+          },
+          "axe": [
+            {
+              "label": "entry list",
+              "violations": []
+            }
+          ],
+          "counts": {
+            "listedChildren": 3,
+            "placement_v2_enrollment": 3,
+            "run_in_progress": 3
+          }
+        },
+        {
+          "suite": "teka-v2-phase03-browser",
+          "project": "webkit",
+          "test": "PS",
+          "result": "passed",
+          "input": "pointer",
+          "auth": "cookie",
+          "viewport": "1280x800",
+          "placement": "fixture-placed",
+          "initialRun": "in_progress",
+          "freshVia": "finish-then-replay",
+          "retriesSampled": 1,
+          "reloads": 4,
+          "replays": 2,
+          "escapeChecks": 0,
+          "tabPresses": 0,
+          "quantityGroupsChecked": 0,
+          "historyBeforeReplay": 11,
+          "historyAfterReplay": 12,
+          "openStatuses": {
+            "200": 3,
+            "201": 2
+          },
+          "enrollStatuses": {},
+          "audio": {
+            "available": 1,
+            "missing": 0
+          },
+          "axe": [
+            {
+              "label": "PS child home",
+              "violations": []
+            },
+            {
+              "label": "PS intro",
+              "violations": []
+            },
+            {
+              "label": "PS retry feedback",
+              "violations": []
+            },
+            {
+              "label": "PS positive feedback",
+              "violations": []
+            },
+            {
+              "label": "PS parent plans (paused)",
+              "violations": []
+            },
+            {
+              "label": "PS completion",
+              "violations": []
+            },
+            {
+              "label": "PS parent plans (complete)",
+              "violations": []
+            }
+          ],
+          "counts": {}
+        },
+        {
+          "suite": "teka-v2-phase03-browser",
+          "project": "webkit",
+          "test": "MS",
+          "result": "passed",
+          "input": "keyboard",
+          "auth": "cookie",
+          "viewport": "1280x800",
+          "placement": "fixture-placed",
+          "initialRun": "in_progress",
+          "freshVia": "finish-then-replay",
+          "retriesSampled": 1,
+          "reloads": 2,
+          "replays": 2,
+          "escapeChecks": 1,
+          "tabPresses": 137,
+          "quantityGroupsChecked": 0,
+          "historyBeforeReplay": 13,
+          "historyAfterReplay": 14,
+          "openStatuses": {
+            "200": 2,
+            "201": 2
+          },
+          "enrollStatuses": {},
+          "audio": {
+            "available": 0,
+            "missing": 0
+          },
+          "axe": [
+            {
+              "label": "MS child home",
+              "violations": []
+            },
+            {
+              "label": "MS intro",
+              "violations": []
+            },
+            {
+              "label": "MS practice (sorting)",
+              "violations": []
+            },
+            {
+              "label": "MS retry feedback",
+              "violations": []
+            },
+            {
+              "label": "MS completion",
+              "violations": []
+            }
+          ],
+          "counts": {}
+        },
+        {
+          "suite": "teka-v2-phase03-browser",
+          "project": "webkit",
+          "test": "GS",
+          "result": "passed",
+          "input": "keyboard",
+          "auth": "cookie",
+          "viewport": "1280x800",
+          "placement": "fixture-placed",
+          "initialRun": "in_progress",
+          "freshVia": "finish-then-replay",
+          "retriesSampled": 1,
+          "reloads": 2,
+          "replays": 2,
+          "escapeChecks": 0,
+          "tabPresses": 75,
+          "quantityGroupsChecked": 8,
+          "historyBeforeReplay": 13,
+          "historyAfterReplay": 14,
+          "openStatuses": {
+            "200": 2,
+            "201": 2
+          },
+          "enrollStatuses": {},
+          "audio": {
+            "available": 0,
+            "missing": 0
+          },
+          "axe": [
+            {
+              "label": "GS child home",
+              "violations": []
+            },
+            {
+              "label": "GS practice (quantities)",
+              "violations": []
+            },
+            {
+              "label": "GS completion",
+              "violations": []
+            },
+            {
+              "label": "GS parent plans (complete)",
+              "violations": []
+            }
+          ],
+          "counts": {}
+        }
+      ]
+    }
+  }
+}

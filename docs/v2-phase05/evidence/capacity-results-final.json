@@ -1,0 +1,572 @@
+{
+  "mode": "execute",
+  "startedAt": "2026-12-05T19:12:56.537Z",
+  "node": "v24.23.0",
+  "platform": "darwin",
+  "config": {
+    "origin": "http://localhost:4380",
+    "stages": [
+      1,
+      10,
+      25,
+      50
+    ],
+    "stageSeconds": 12,
+    "timeoutMs": 10000,
+    "totalCapMs": 360000,
+    "stageMaxRequests": 6000,
+    "thinkMs": 250,
+    "households": 1,
+    "pgSampling": true
+  },
+  "stages": [
+    {
+      "users": 1,
+      "seconds": 12.3,
+      "stop": null,
+      "completedVisits": 20,
+      "requestsPerSecond": 40.8,
+      "all": {
+        "requests": 503,
+        "errors": {},
+        "p50Ms": 5.4,
+        "p95Ms": 106.8,
+        "maxMs": 137.5,
+        "bytes": 12432640
+      },
+      "byClass": {
+        "page": {
+          "requests": 21,
+          "errors": {},
+          "p50Ms": 62,
+          "p95Ms": 85.6,
+          "maxMs": 85.8,
+          "bytes": 1102727
+        },
+        "api": {
+          "requests": 42,
+          "errors": {},
+          "p50Ms": 74.2,
+          "p95Ms": 103.7,
+          "maxMs": 137.5,
+          "bytes": 326634
+        },
+        "application": {
+          "requests": 315,
+          "errors": {},
+          "p50Ms": 2,
+          "p95Ms": 10.4,
+          "maxMs": 31.3,
+          "bytes": 5863683
+        },
+        "audio": {
+          "requests": 63,
+          "errors": {},
+          "p50Ms": 92.3,
+          "p95Ms": 109.2,
+          "maxMs": 118,
+          "bytes": 3335262
+        },
+        "art": {
+          "requests": 62,
+          "errors": {},
+          "p50Ms": 104.4,
+          "p95Ms": 114.2,
+          "maxMs": 117.7,
+          "bytes": 1804334
+        }
+      },
+      "byGrade": {
+        "PS": {
+          "requests": 503,
+          "errors": {},
+          "p50Ms": 5.4,
+          "p95Ms": 106.8,
+          "maxMs": 137.5,
+          "bytes": 12432640
+        },
+        "MS": {
+          "requests": 0,
+          "errors": {},
+          "p50Ms": null,
+          "p95Ms": null,
+          "maxMs": null,
+          "bytes": 0
+        },
+        "GS": {
+          "requests": 0,
+          "errors": {},
+          "p50Ms": null,
+          "p95Ms": null,
+          "maxMs": null,
+          "bytes": 0
+        }
+      },
+      "server": {
+        "samples": 14,
+        "cpuSeconds": 3.4,
+        "cpuPercentOfOneCore": 27.5,
+        "rssMiBMax": 333.3,
+        "rssMiBLast": 333.3
+      },
+      "postgres": {
+        "samples": 14,
+        "errors": 0,
+        "totalMax": 6,
+        "webMax": 6,
+        "webActiveMax": 6,
+        "webStateVisibleMax": 6
+      },
+      "postgresBackends": {
+        "samples": 14,
+        "errors": 0,
+        "countMax": 6,
+        "cpuSecondsApprox": 11,
+        "rssSumMiBMax": 165,
+        "rssSumMiBLast": 165
+      },
+      "postgresDatabaseDeltas": {
+        "blks_hit": 1298719,
+        "blks_read": 1,
+        "temp_bytes": 0,
+        "xact_commit": 1253,
+        "xact_rollback": 0,
+        "tup_returned": 11945102,
+        "tup_fetched": 111267
+      }
+    },
+    {
+      "users": 10,
+      "seconds": 12.4,
+      "stop": null,
+      "completedVisits": 116,
+      "requestsPerSecond": 230.2,
+      "all": {
+        "requests": 2863,
+        "errors": {},
+        "p50Ms": 16.6,
+        "p95Ms": 232.1,
+        "maxMs": 341.2,
+        "bytes": 70948884
+      },
+      "byClass": {
+        "page": {
+          "requests": 123,
+          "errors": {},
+          "p50Ms": 161.8,
+          "p95Ms": 265.6,
+          "maxMs": 341.2,
+          "bytes": 5999606
+        },
+        "api": {
+          "requests": 241,
+          "errors": {},
+          "p50Ms": 132.4,
+          "p95Ms": 265.4,
+          "maxMs": 302,
+          "bytes": 2064885
+        },
+        "application": {
+          "requests": 1785,
+          "errors": {},
+          "p50Ms": 7.6,
+          "p95Ms": 30.2,
+          "maxMs": 70.5,
+          "bytes": 33227537
+        },
+        "audio": {
+          "requests": 357,
+          "errors": {},
+          "p50Ms": 157.9,
+          "p95Ms": 241.4,
+          "maxMs": 328.3,
+          "bytes": 22904982
+        },
+        "art": {
+          "requests": 357,
+          "errors": {},
+          "p50Ms": 186.5,
+          "p95Ms": 281.4,
+          "maxMs": 338.1,
+          "bytes": 6751874
+        }
+      },
+      "byGrade": {
+        "PS": {
+          "requests": 1154,
+          "errors": {},
+          "p50Ms": 16.4,
+          "p95Ms": 228.4,
+          "maxMs": 338.1,
+          "bytes": 28567273
+        },
+        "MS": {
+          "requests": 866,
+          "errors": {},
+          "p50Ms": 17.6,
+          "p95Ms": 224.3,
+          "maxMs": 341.2,
+          "bytes": 21946619
+        },
+        "GS": {
+          "requests": 843,
+          "errors": {},
+          "p50Ms": 16.3,
+          "p95Ms": 243.5,
+          "maxMs": 328.3,
+          "bytes": 20434992
+        }
+      },
+      "server": {
+        "samples": 14,
+        "cpuSeconds": 13.6,
+        "cpuPercentOfOneCore": 109.4,
+        "rssMiBMax": 607.5,
+        "rssMiBLast": 607.1
+      },
+      "postgres": {
+        "samples": 14,
+        "errors": 0,
+        "totalMax": 10,
+        "webMax": 10,
+        "webActiveMax": 10,
+        "webStateVisibleMax": 10
+      },
+      "postgresBackends": {
+        "samples": 14,
+        "errors": 0,
+        "countMax": 10,
+        "cpuSecondsApprox": 58.9,
+        "rssSumMiBMax": 290.4,
+        "rssSumMiBLast": 290.2
+      },
+      "postgresDatabaseDeltas": {
+        "blks_hit": 6805261,
+        "blks_read": 1,
+        "temp_bytes": 0,
+        "xact_commit": 6729,
+        "xact_rollback": 0,
+        "tup_returned": 64251705,
+        "tup_fetched": 475925
+      }
+    },
+    {
+      "users": 25,
+      "seconds": 13,
+      "stop": null,
+      "completedVisits": 124,
+      "requestsPerSecond": 249.6,
+      "all": {
+        "requests": 3239,
+        "errors": {},
+        "p50Ms": 21.2,
+        "p95Ms": 631.6,
+        "maxMs": 925,
+        "bytes": 80388172
+      },
+      "byClass": {
+        "page": {
+          "requests": 148,
+          "errors": {},
+          "p50Ms": 550.8,
+          "p95Ms": 830.4,
+          "maxMs": 925,
+          "bytes": 7173930
+        },
+        "api": {
+          "requests": 277,
+          "errors": {},
+          "p50Ms": 389.5,
+          "p95Ms": 581.2,
+          "maxMs": 750.6,
+          "bytes": 2375766
+        },
+        "application": {
+          "requests": 2010,
+          "errors": {},
+          "p50Ms": 11.5,
+          "p95Ms": 35.4,
+          "maxMs": 84.8,
+          "bytes": 37415882
+        },
+        "audio": {
+          "requests": 402,
+          "errors": {},
+          "p50Ms": 452.6,
+          "p95Ms": 672.2,
+          "maxMs": 784.1,
+          "bytes": 26075806
+        },
+        "art": {
+          "requests": 402,
+          "errors": {},
+          "p50Ms": 502,
+          "p95Ms": 714.5,
+          "maxMs": 839.8,
+          "bytes": 7346788
+        }
+      },
+      "byGrade": {
+        "PS": {
+          "requests": 1182,
+          "errors": {},
+          "p50Ms": 21.7,
+          "p95Ms": 641.1,
+          "maxMs": 839.8,
+          "bytes": 29267532
+        },
+        "MS": {
+          "requests": 1041,
+          "errors": {},
+          "p50Ms": 21,
+          "p95Ms": 607.3,
+          "maxMs": 925,
+          "bytes": 26426522
+        },
+        "GS": {
+          "requests": 1016,
+          "errors": {},
+          "p50Ms": 21,
+          "p95Ms": 651.3,
+          "maxMs": 851.4,
+          "bytes": 24694118
+        }
+      },
+      "server": {
+        "samples": 14,
+        "cpuSeconds": 15.1,
+        "cpuPercentOfOneCore": 115.7,
+        "rssMiBMax": 636.7,
+        "rssMiBLast": 636.7
+      },
+      "postgres": {
+        "samples": 14,
+        "errors": 0,
+        "totalMax": 10,
+        "webMax": 10,
+        "webActiveMax": 9,
+        "webStateVisibleMax": 10
+      },
+      "postgresBackends": {
+        "samples": 14,
+        "errors": 0,
+        "countMax": 10,
+        "cpuSecondsApprox": 67.6,
+        "rssSumMiBMax": 285.9,
+        "rssSumMiBLast": 249.3
+      },
+      "postgresDatabaseDeltas": {
+        "blks_hit": 7737742,
+        "blks_read": 0,
+        "temp_bytes": 0,
+        "xact_commit": 7664,
+        "xact_rollback": 0,
+        "tup_returned": 73246755,
+        "tup_fetched": 528146
+      }
+    },
+    {
+      "users": 50,
+      "seconds": 13.3,
+      "stop": null,
+      "completedVisits": 113,
+      "requestsPerSecond": 230,
+      "all": {
+        "requests": 3053,
+        "errors": {},
+        "p50Ms": 28,
+        "p95Ms": 1469.8,
+        "maxMs": 2369,
+        "bytes": 75881257
+      },
+      "byClass": {
+        "page": {
+          "requests": 162,
+          "errors": {},
+          "p50Ms": 1161,
+          "p95Ms": 2084.6,
+          "maxMs": 2369,
+          "bytes": 7834679
+        },
+        "api": {
+          "requests": 281,
+          "errors": {},
+          "p50Ms": 834.8,
+          "p95Ms": 1469.8,
+          "maxMs": 1598.3,
+          "bytes": 2311869
+        },
+        "application": {
+          "requests": 1866,
+          "errors": {},
+          "p50Ms": 13.9,
+          "p95Ms": 44.8,
+          "maxMs": 117,
+          "bytes": 34773481
+        },
+        "audio": {
+          "requests": 372,
+          "errors": {},
+          "p50Ms": 966.6,
+          "p95Ms": 1583.6,
+          "maxMs": 1687.8,
+          "bytes": 24324996
+        },
+        "art": {
+          "requests": 372,
+          "errors": {},
+          "p50Ms": 991.8,
+          "p95Ms": 1635,
+          "maxMs": 1710.3,
+          "bytes": 6636232
+        }
+      },
+      "byGrade": {
+        "PS": {
+          "requests": 1039,
+          "errors": {},
+          "p50Ms": 26,
+          "p95Ms": 1427.1,
+          "maxMs": 2369,
+          "bytes": 25790469
+        },
+        "MS": {
+          "requests": 1033,
+          "errors": {},
+          "p50Ms": 24.6,
+          "p95Ms": 1485.1,
+          "maxMs": 2311.9,
+          "bytes": 26261159
+        },
+        "GS": {
+          "requests": 981,
+          "errors": {},
+          "p50Ms": 34.2,
+          "p95Ms": 1498.8,
+          "maxMs": 2233.7,
+          "bytes": 23829629
+        }
+      },
+      "server": {
+        "samples": 15,
+        "cpuSeconds": 15.1,
+        "cpuPercentOfOneCore": 113.2,
+        "rssMiBMax": 636,
+        "rssMiBLast": 609.7
+      },
+      "postgres": {
+        "samples": 15,
+        "errors": 0,
+        "totalMax": 10,
+        "webMax": 10,
+        "webActiveMax": 9,
+        "webStateVisibleMax": 10
+      },
+      "postgresBackends": {
+        "samples": 15,
+        "errors": 0,
+        "countMax": 10,
+        "cpuSecondsApprox": 66.6,
+        "rssSumMiBMax": 237,
+        "rssSumMiBLast": 218.3
+      },
+      "postgresDatabaseDeltas": {
+        "blks_hit": 7598766,
+        "blks_read": 0,
+        "temp_bytes": 0,
+        "xact_commit": 7992,
+        "xact_rollback": 0,
+        "tup_returned": 71963896,
+        "tup_fetched": 516605
+      }
+    }
+  ],
+  "result": "completed_without_errors",
+  "postgresResourceNotes": [
+    "postgresDatabaseDeltas: database-wide counter increases, including the probe's own queries, other clients and maintenance; published with a delay, so stage boundaries are approximate.",
+    "blks_read counts reads into shared buffers; the operating system cache may serve them without disk access.",
+    "postgresBackends: once-per-second snapshots of local teka-web backends; CPU is approximate and misses short-lived work, the postmaster and background processes.",
+    "rssSum counts shared pages once per backend that touched them; it is not PostgreSQL memory use.",
+    "Probe, app and database share one host; other activity affects the figures. No per-host or production capacity claim."
+  ],
+  "databaseBytesBefore": 23123635,
+  "cache": {
+    "application": {
+      "assets": 15,
+      "bytes": 279223,
+      "cacheControl": {
+        "public, max-age=31536000, immutable": 15
+      },
+      "encoding": {
+        "gzip": 15
+      },
+      "withEtag": 15,
+      "conditional": {
+        "304": 15
+      },
+      "conditionalBytes": 0
+    },
+    "page": {
+      "assets": 3,
+      "bytes": 144949,
+      "cacheControl": {
+        "private, no-cache, no-store, max-age=0, must-revalidate": 3
+      },
+      "encoding": {
+        "gzip": 3
+      },
+      "withEtag": 0,
+      "conditional": {},
+      "conditionalBytes": 0
+    },
+    "api": {
+      "assets": 6,
+      "bytes": 52140,
+      "cacheControl": {
+        "no-store, max-age=0": 6
+      },
+      "encoding": {
+        "identity": 6
+      },
+      "withEtag": 0,
+      "conditional": {},
+      "conditionalBytes": 0
+    },
+    "audio": {
+      "assets": 9,
+      "bytes": 589108,
+      "cacheControl": {
+        "private, no-store, max-age=0": 9
+      },
+      "encoding": {
+        "identity": 9
+      },
+      "withEtag": 9,
+      "conditional": {
+        "200": 9
+      },
+      "conditionalBytes": 589108
+    },
+    "art": {
+      "assets": 9,
+      "bytes": 159434,
+      "cacheControl": {
+        "private, no-store, max-age=0": 9
+      },
+      "encoding": {
+        "identity": 9
+      },
+      "withEtag": 9,
+      "conditional": {
+        "200": 9
+      },
+      "conditionalBytes": 159434
+    }
+  },
+  "assetsPerVisit": {
+    "PS": 24,
+    "MS": 24,
+    "GS": 24
+  },
+  "databaseBytesAfter": 23148211
+}

@@ -1,0 +1,497 @@
+{
+  "mode": "execute",
+  "startedAt": "2026-12-05T18:53:13.891Z",
+  "node": "v24.23.0",
+  "platform": "darwin",
+  "config": {
+    "origin": "http://localhost:4380",
+    "stages": [
+      1,
+      10,
+      25,
+      50
+    ],
+    "stageSeconds": 12,
+    "timeoutMs": 10000,
+    "totalCapMs": 360000,
+    "stageMaxRequests": 6000,
+    "thinkMs": 250,
+    "households": 1,
+    "pgSampling": true
+  },
+  "stages": [
+    {
+      "users": 1,
+      "seconds": 12.3,
+      "stop": null,
+      "completedVisits": 20,
+      "requestsPerSecond": 39.2,
+      "all": {
+        "requests": 483,
+        "errors": {},
+        "p50Ms": 8.1,
+        "p95Ms": 148.2,
+        "maxMs": 212.8,
+        "bytes": 11917802
+      },
+      "byClass": {
+        "page": {
+          "requests": 21,
+          "errors": {},
+          "p50Ms": 42.7,
+          "p95Ms": 76.8,
+          "maxMs": 119.9,
+          "bytes": 1102607
+        },
+        "api": {
+          "requests": 42,
+          "errors": {},
+          "p50Ms": 64.7,
+          "p95Ms": 104.6,
+          "maxMs": 130.7,
+          "bytes": 318255
+        },
+        "application": {
+          "requests": 300,
+          "errors": {},
+          "p50Ms": 3.9,
+          "p95Ms": 12.1,
+          "maxMs": 23,
+          "bytes": 5583420
+        },
+        "audio": {
+          "requests": 60,
+          "errors": {},
+          "p50Ms": 119.8,
+          "p95Ms": 205.8,
+          "maxMs": 207.9,
+          "bytes": 3176440
+        },
+        "art": {
+          "requests": 60,
+          "errors": {},
+          "p50Ms": 112.9,
+          "p95Ms": 197.1,
+          "maxMs": 212.8,
+          "bytes": 1737080
+        }
+      },
+      "byGrade": {
+        "PS": {
+          "requests": 483,
+          "errors": {},
+          "p50Ms": 8.1,
+          "p95Ms": 148.2,
+          "maxMs": 212.8,
+          "bytes": 11917802
+        },
+        "MS": {
+          "requests": 0,
+          "errors": {},
+          "p50Ms": null,
+          "p95Ms": null,
+          "maxMs": null,
+          "bytes": 0
+        },
+        "GS": {
+          "requests": 0,
+          "errors": {},
+          "p50Ms": null,
+          "p95Ms": null,
+          "maxMs": null,
+          "bytes": 0
+        }
+      },
+      "server": {
+        "samples": 14,
+        "cpuSeconds": 6.2,
+        "cpuPercentOfOneCore": 50.3,
+        "rssMiBMax": 379.5,
+        "rssMiBLast": 258.9
+      },
+      "postgres": {
+        "samples": 14,
+        "errors": 0,
+        "totalMax": 16,
+        "webMax": 16,
+        "webActiveMax": 8,
+        "webStateVisibleMax": 16
+      }
+    },
+    {
+      "users": 10,
+      "seconds": 12.5,
+      "stop": null,
+      "completedVisits": 87,
+      "requestsPerSecond": 173.8,
+      "all": {
+        "requests": 2169,
+        "errors": {},
+        "p50Ms": 25.6,
+        "p95Ms": 346.1,
+        "maxMs": 588.9,
+        "bytes": 53717511
+      },
+      "byClass": {
+        "page": {
+          "requests": 95,
+          "errors": {},
+          "p50Ms": 235.5,
+          "p95Ms": 438,
+          "maxMs": 588.9,
+          "bytes": 4623517
+        },
+        "api": {
+          "requests": 184,
+          "errors": {},
+          "p50Ms": 191.4,
+          "p95Ms": 370.4,
+          "maxMs": 456.7,
+          "bytes": 1546886
+        },
+        "application": {
+          "requests": 1350,
+          "errors": {},
+          "p50Ms": 15.3,
+          "p95Ms": 41.1,
+          "maxMs": 101.5,
+          "bytes": 25125390
+        },
+        "audio": {
+          "requests": 270,
+          "errors": {},
+          "p50Ms": 229.8,
+          "p95Ms": 378.7,
+          "maxMs": 527.1,
+          "bytes": 17335314
+        },
+        "art": {
+          "requests": 270,
+          "errors": {},
+          "p50Ms": 255.2,
+          "p95Ms": 427.8,
+          "maxMs": 533.1,
+          "bytes": 5086404
+        }
+      },
+      "byGrade": {
+        "PS": {
+          "requests": 866,
+          "errors": {},
+          "p50Ms": 24.8,
+          "p95Ms": 356.3,
+          "maxMs": 533.1,
+          "bytes": 21383902
+        },
+        "MS": {
+          "requests": 653,
+          "errors": {},
+          "p50Ms": 27.4,
+          "p95Ms": 336.2,
+          "maxMs": 588.9,
+          "bytes": 16576892
+        },
+        "GS": {
+          "requests": 650,
+          "errors": {},
+          "p50Ms": 26.4,
+          "p95Ms": 342.6,
+          "maxMs": 480.3,
+          "bytes": 15756717
+        }
+      },
+      "server": {
+        "samples": 14,
+        "cpuSeconds": 13.1,
+        "cpuPercentOfOneCore": 104.5,
+        "rssMiBMax": 421,
+        "rssMiBLast": 400.4
+      },
+      "postgres": {
+        "samples": 14,
+        "errors": 0,
+        "totalMax": 16,
+        "webMax": 16,
+        "webActiveMax": 9,
+        "webStateVisibleMax": 16
+      }
+    },
+    {
+      "users": 25,
+      "seconds": 12.8,
+      "stop": null,
+      "completedVisits": 88,
+      "requestsPerSecond": 180.6,
+      "all": {
+        "requests": 2314,
+        "errors": {},
+        "p50Ms": 34.8,
+        "p95Ms": 853.1,
+        "maxMs": 1645.7,
+        "bytes": 57387139
+      },
+      "byClass": {
+        "page": {
+          "requests": 112,
+          "errors": {},
+          "p50Ms": 715.4,
+          "p95Ms": 1347.8,
+          "maxMs": 1645.7,
+          "bytes": 5434009
+        },
+        "api": {
+          "requests": 207,
+          "errors": {},
+          "p50Ms": 494.8,
+          "p95Ms": 887.9,
+          "maxMs": 1221.2,
+          "bytes": 1728823
+        },
+        "application": {
+          "requests": 1425,
+          "errors": {},
+          "p50Ms": 19.2,
+          "p95Ms": 51.1,
+          "maxMs": 118.4,
+          "bytes": 26521245
+        },
+        "audio": {
+          "requests": 285,
+          "errors": {},
+          "p50Ms": 594.4,
+          "p95Ms": 916.1,
+          "maxMs": 1255.9,
+          "bytes": 18530044
+        },
+        "art": {
+          "requests": 285,
+          "errors": {},
+          "p50Ms": 617,
+          "p95Ms": 932.1,
+          "maxMs": 1247.9,
+          "bytes": 5173018
+        }
+      },
+      "byGrade": {
+        "PS": {
+          "requests": 831,
+          "errors": {},
+          "p50Ms": 32.7,
+          "p95Ms": 858,
+          "maxMs": 1452.7,
+          "bytes": 20560513
+        },
+        "MS": {
+          "requests": 753,
+          "errors": {},
+          "p50Ms": 37.4,
+          "p95Ms": 861,
+          "maxMs": 1645.7,
+          "bytes": 19104737
+        },
+        "GS": {
+          "requests": 730,
+          "errors": {},
+          "p50Ms": 32.7,
+          "p95Ms": 831.6,
+          "maxMs": 1470.5,
+          "bytes": 17721889
+        }
+      },
+      "server": {
+        "samples": 14,
+        "cpuSeconds": 14.1,
+        "cpuPercentOfOneCore": 109.5,
+        "rssMiBMax": 529.4,
+        "rssMiBLast": 514.9
+      },
+      "postgres": {
+        "samples": 14,
+        "errors": 0,
+        "totalMax": 16,
+        "webMax": 16,
+        "webActiveMax": 9,
+        "webStateVisibleMax": 16
+      }
+    },
+    {
+      "users": 50,
+      "seconds": 13.7,
+      "stop": null,
+      "completedVisits": 114,
+      "requestsPerSecond": 222.5,
+      "all": {
+        "requests": 3040,
+        "errors": {},
+        "p50Ms": 28.9,
+        "p95Ms": 1318.8,
+        "maxMs": 2195.9,
+        "bytes": 75587087
+      },
+      "byClass": {
+        "page": {
+          "requests": 160,
+          "errors": {},
+          "p50Ms": 1266.1,
+          "p95Ms": 1826,
+          "maxMs": 2195.9,
+          "bytes": 7740848
+        },
+        "api": {
+          "requests": 276,
+          "errors": {},
+          "p50Ms": 916.2,
+          "p95Ms": 1209.2,
+          "maxMs": 1597.9,
+          "bytes": 2260899
+        },
+        "application": {
+          "requests": 1860,
+          "errors": {},
+          "p50Ms": 15.8,
+          "p95Ms": 43.6,
+          "maxMs": 100.7,
+          "bytes": 34617204
+        },
+        "audio": {
+          "requests": 372,
+          "errors": {},
+          "p50Ms": 997.9,
+          "p95Ms": 1366.9,
+          "maxMs": 1636.2,
+          "bytes": 24275048
+        },
+        "art": {
+          "requests": 372,
+          "errors": {},
+          "p50Ms": 1020.7,
+          "p95Ms": 1407.8,
+          "maxMs": 1751.4,
+          "bytes": 6693088
+        }
+      },
+      "byGrade": {
+        "PS": {
+          "requests": 1052,
+          "errors": {},
+          "p50Ms": 28.4,
+          "p95Ms": 1300.2,
+          "maxMs": 2195.9,
+          "bytes": 26142745
+        },
+        "MS": {
+          "requests": 1030,
+          "errors": {},
+          "p50Ms": 28.3,
+          "p95Ms": 1359.6,
+          "maxMs": 2077.5,
+          "bytes": 26158533
+        },
+        "GS": {
+          "requests": 958,
+          "errors": {},
+          "p50Ms": 29.5,
+          "p95Ms": 1266.1,
+          "maxMs": 2101.3,
+          "bytes": 23285809
+        }
+      },
+      "server": {
+        "samples": 15,
+        "cpuSeconds": 16.3,
+        "cpuPercentOfOneCore": 118.9,
+        "rssMiBMax": 640.1,
+        "rssMiBLast": 559.5
+      },
+      "postgres": {
+        "samples": 15,
+        "errors": 0,
+        "totalMax": 10,
+        "webMax": 10,
+        "webActiveMax": 8,
+        "webStateVisibleMax": 10
+      }
+    }
+  ],
+  "result": "completed_without_errors",
+  "databaseBytesBefore": 22279859,
+  "cache": {
+    "application": {
+      "assets": 15,
+      "bytes": 279171,
+      "cacheControl": {
+        "public, max-age=31536000, immutable": 15
+      },
+      "encoding": {
+        "gzip": 15
+      },
+      "withEtag": 15,
+      "conditional": {
+        "304": 15
+      },
+      "conditionalBytes": 0
+    },
+    "page": {
+      "assets": 3,
+      "bytes": 144928,
+      "cacheControl": {
+        "private, no-cache, no-store, max-age=0, must-revalidate": 3
+      },
+      "encoding": {
+        "gzip": 3
+      },
+      "withEtag": 0,
+      "conditional": {},
+      "conditionalBytes": 0
+    },
+    "api": {
+      "assets": 6,
+      "bytes": 51475,
+      "cacheControl": {
+        "no-store, max-age=0": 6
+      },
+      "encoding": {
+        "identity": 6
+      },
+      "withEtag": 0,
+      "conditional": {},
+      "conditionalBytes": 0
+    },
+    "audio": {
+      "assets": 9,
+      "bytes": 589108,
+      "cacheControl": {
+        "private, no-store, max-age=0": 9
+      },
+      "encoding": {
+        "identity": 9
+      },
+      "withEtag": 9,
+      "conditional": {
+        "200": 9
+      },
+      "conditionalBytes": 589108
+    },
+    "art": {
+      "assets": 9,
+      "bytes": 159434,
+      "cacheControl": {
+        "private, no-store, max-age=0": 9
+      },
+      "encoding": {
+        "identity": 9
+      },
+      "withEtag": 9,
+      "conditional": {
+        "200": 9
+      },
+      "conditionalBytes": 159434
+    }
+  },
+  "assetsPerVisit": {
+    "PS": 24,
+    "MS": 24,
+    "GS": 24
+  },
+  "databaseBytesAfter": 22435507
+}
