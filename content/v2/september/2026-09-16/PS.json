@@ -1,0 +1,137 @@
+{
+  "schema": "teka-v2-september-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-9018",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2026-09-16",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Les animaux et les fruits d’Oka",
+      "parentSummaryFr": "Votre enfant range des images : les animaux d’un côté, les fruits de l’autre. Ensemble, nommez les animaux et les fruits que vous voyez, et imitez le cri des animaux pour le plaisir.",
+      "objectiveIds": ["LAN.VOC.PS.02"],
+      "activities": [
+        {
+          "key": "d0916-deux",
+          "kind": "sort_by_group",
+          "objectiveId": "LAN.VOC.PS.02",
+          "introFr": "Regarde comment je fais. Voici une poule. La poule est un animal. Je la mets avec la tortue, du côté des animaux.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-PS-0916-A1-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-PILOT-ART-HEN", "version": 1 },
+          "promptFr": "Mets chaque image avec les animaux ou avec les fruits.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-PS-0916-A1-PROMPT", "version": 1 },
+          "helpFr": "Touche une image, puis la tortue pour un animal, ou le panier pour un fruit.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-PS-0916-A1-HELP", "version": 1 },
+          "positiveFr": "Oui, le chat est un animal et la mangue est un fruit.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-PS-0916-A1-POS", "version": 1 },
+          "retryFr": "Regarde encore. Est-ce un animal ou un fruit qu’on mange ?",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-PS-0916-A1-RETRY", "version": 1 },
+          "params": {
+            "groups": [
+              { "key": "animaux", "labelFr": "les animaux", "illustration": { "mediaId": "MED2-PILOT-ART-TURTLE", "version": 1 } },
+              { "key": "fruits", "labelFr": "les fruits", "illustration": { "mediaId": "MED2-PILOT-ART-BASKET", "version": 1 } }
+            ],
+            "items": [
+              { "key": "mangue", "labelFr": "la mangue", "illustration": { "mediaId": "MED2-PILOT-ART-MANGO", "version": 1 }, "groupKey": "fruits" },
+              { "key": "chat", "labelFr": "le chat", "illustration": { "mediaId": "MED2-PILOT-ART-CAT", "version": 1 }, "groupKey": "animaux" }
+            ]
+          }
+        },
+        {
+          "key": "d0916-nouveaux",
+          "kind": "sort_by_group",
+          "objectiveId": "LAN.VOC.PS.02",
+          "introFr": "De nouvelles images arrivent. La poule est un animal. Maintenant, à toi de ranger.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-PS-0916-A2-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-PILOT-ART-HEN", "version": 1 },
+          "promptFr": "Range les nouveaux animaux et les nouveaux fruits.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-PS-0916-A2-PROMPT", "version": 1 },
+          "helpFr": "Un animal bouge et fait des bruits. Un fruit se mange. Regarde une image.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-PS-0916-A2-HELP", "version": 1 },
+          "positiveFr": "La chèvre est un animal. L’orange et la banane sont des fruits.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-PS-0916-A2-POS", "version": 1 },
+          "retryFr": "Cherchons encore. Prends une image à la fois.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-PS-0916-A2-RETRY", "version": 1 },
+          "params": {
+            "groups": [
+              { "key": "fruits", "labelFr": "les fruits", "illustration": { "mediaId": "MED2-PILOT-ART-BASKET", "version": 1 } },
+              { "key": "animaux", "labelFr": "les animaux", "illustration": { "mediaId": "MED2-PILOT-ART-TURTLE", "version": 1 } }
+            ],
+            "items": [
+              { "key": "chevre", "labelFr": "la chèvre", "illustration": { "mediaId": "MED2-P04-ART-B3-PS-GOAT", "version": 1 }, "groupKey": "animaux" },
+              { "key": "orange", "labelFr": "l’orange", "illustration": { "mediaId": "MED2-P04-ART-B3-PS-ORANGE", "version": 1 }, "groupKey": "fruits" },
+              { "key": "banane", "labelFr": "la banane", "illustration": { "mediaId": "MED2-PILOT-ART-BANANA", "version": 1 }, "groupKey": "fruits" }
+            ]
+          }
+        },
+        {
+          "key": "d0916-beaucoup",
+          "kind": "sort_by_group",
+          "objectiveId": "LAN.VOC.PS.02",
+          "introFr": "Pour finir, il y a quatre images. Prends tout ton temps, une image après l’autre.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-PS-0916-A3-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-PILOT-ART-HEN", "version": 1 },
+          "promptFr": "Range les quatre images : animaux ou fruits.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-PS-0916-A3-PROMPT", "version": 1 },
+          "helpFr": "Commence par une image que tu connais. Où va-t-elle ?",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-PS-0916-A3-HELP", "version": 1 },
+          "positiveFr": "Tout est rangé ! Pour jouer : le chien fait « ouaf », l’oiseau fait « cui-cui ».",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-PS-0916-A3-POS", "version": 1 },
+          "retryFr": "Regarde encore chaque image. Tu peux changer sa place.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-PS-0916-A3-RETRY", "version": 1 },
+          "params": {
+            "groups": [
+              { "key": "animaux", "labelFr": "les animaux", "illustration": { "mediaId": "MED2-PILOT-ART-TURTLE", "version": 1 } },
+              { "key": "fruits", "labelFr": "les fruits", "illustration": { "mediaId": "MED2-PILOT-ART-BASKET", "version": 1 } }
+            ],
+            "items": [
+              { "key": "ananas", "labelFr": "l’ananas", "illustration": { "mediaId": "MED2-P04-ART-B3-PS-PINEAPPLE", "version": 1 }, "groupKey": "fruits" },
+              { "key": "chien", "labelFr": "le chien", "illustration": { "mediaId": "MED2-P04-ART-B3-PS-DOG", "version": 1 }, "groupKey": "animaux" },
+              { "key": "pomme", "labelFr": "la pomme", "illustration": { "mediaId": "MED2-PILOT-ART-APPLE", "version": 1 }, "groupKey": "fruits" },
+              { "key": "oiseau", "labelFr": "l’oiseau", "illustration": { "mediaId": "MED2-PILOT-ART-BIRD", "version": 1 }, "groupKey": "animaux" }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Authoring requests only: no bytes, digests, rights or review.",
+    "illustrationStyle": "Flat, warm, child-friendly, plain light background. No text, numerals, arrows or answer marks.",
+    "requests": [
+      { "mediaId": "MED2-PILOT-ART-HEN", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Une poule.", "contentDetail": "One whole living hen standing, clearly a farm hen, not food.", "usedBy": ["PS:d0916-deux:intro_illustration", "PS:d0916-nouveaux:intro_illustration", "PS:d0916-beaucoup:intro_illustration"] },
+      { "mediaId": "MED2-PILOT-ART-TURTLE", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Une tortue.", "contentDetail": "One whole turtle walking; the animal category marker, never an item to sort.", "usedBy": ["PS:d0916-deux:group:animaux", "PS:d0916-nouveaux:group:animaux", "PS:d0916-beaucoup:group:animaux"] },
+      { "mediaId": "MED2-PILOT-ART-BASKET", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Un panier tressé, vide.", "contentDetail": "One empty woven basket with a handle. Empty, so it never shows a fruit (it is a PS vocabulary choice, the intro picture of PS ecoute-mangue (worked example « le panier », not a choice there) and the MS fruit category marker).", "usedBy": ["PS:d0916-deux:group:fruits", "PS:d0916-nouveaux:group:fruits", "PS:d0916-beaucoup:group:fruits"] },
+      { "mediaId": "MED2-PILOT-ART-MANGO", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Une mangue jaune et orange.", "contentDetail": "One whole ripe mango, yellow and orange, no leaf attached, not cut.", "usedBy": ["PS:d0916-deux:item:mangue"] },
+      { "mediaId": "MED2-PILOT-ART-CAT", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Un chat assis.", "contentDetail": "One whole sitting cat, friendly, seen from the side or front. Also the intro picture of MS tri-3 (« le chat est un animal »), a round where no cat is on screen.", "usedBy": ["PS:d0916-deux:item:chat"] },
+      { "mediaId": "MED2-PILOT-ART-BANANA", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Une banane jaune.", "contentDetail": "One whole yellow banana, unpeeled, alone. Also the intro picture of MS tri-2 (« la banane est un fruit »), a round where no banana is on screen.", "usedBy": ["PS:d0916-nouveaux:item:banane"] },
+      { "mediaId": "MED2-PILOT-ART-APPLE", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Une pomme rouge.", "contentDetail": "One whole red apple, no leaf attached, nothing else in the picture.", "usedBy": ["PS:d0916-beaucoup:item:pomme"] },
+      { "mediaId": "MED2-PILOT-ART-BIRD", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Un petit oiseau.", "contentDetail": "One small bird perched, whole body visible; not a hen.", "usedBy": ["PS:d0916-beaucoup:item:oiseau"] },
+      { "mediaId": "MED2-P04-ART-B3-PS-GOAT", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Une chèvre.", "contentDetail": "NEW. One whole standing goat, side view, small horns, alone on a plain background.", "usedBy": ["PS:d0916-nouveaux:item:chevre"] },
+      { "mediaId": "MED2-P04-ART-B3-PS-ORANGE", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Une orange.", "contentDetail": "NEW. One whole orange fruit with a small stem, alone, clearly different in shape from a mango.", "usedBy": ["PS:d0916-nouveaux:item:orange"] },
+      { "mediaId": "MED2-P04-ART-B3-PS-DOG", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Un chien.", "contentDetail": "NEW. One whole friendly dog standing, side view, alone on a plain background.", "usedBy": ["PS:d0916-beaucoup:item:chien"] },
+      { "mediaId": "MED2-P04-ART-B3-PS-PINEAPPLE", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Un ananas.", "contentDetail": "NEW. One whole pineapple with its leaf crown, uncut, alone.", "usedBy": ["PS:d0916-beaucoup:item:ananas"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0916-A1-INTRO", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Regarde comment je fais. Voici une poule. La poule est un animal. Je la mets avec la tortue, du côté des animaux.", "usedBy": ["PS:d0916-deux:intro_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0916-A1-PROMPT", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Mets chaque image avec les animaux ou avec les fruits.", "usedBy": ["PS:d0916-deux:prompt_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0916-A1-HELP", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Touche une image, puis la tortue pour un animal, ou le panier pour un fruit.", "usedBy": ["PS:d0916-deux:help_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0916-A1-POS", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Oui, le chat est un animal et la mangue est un fruit.", "usedBy": ["PS:d0916-deux:positive_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0916-A1-RETRY", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Regarde encore. Est-ce un animal ou un fruit qu’on mange ?", "usedBy": ["PS:d0916-deux:retry_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0916-A2-INTRO", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "De nouvelles images arrivent. La poule est un animal. Maintenant, à toi de ranger.", "usedBy": ["PS:d0916-nouveaux:intro_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0916-A2-PROMPT", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Range les nouveaux animaux et les nouveaux fruits.", "usedBy": ["PS:d0916-nouveaux:prompt_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0916-A2-HELP", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Un animal bouge et fait des bruits. Un fruit se mange. Regarde une image.", "usedBy": ["PS:d0916-nouveaux:help_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0916-A2-POS", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "La chèvre est un animal. L’orange et la banane sont des fruits.", "usedBy": ["PS:d0916-nouveaux:positive_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0916-A2-RETRY", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Cherchons encore. Prends une image à la fois.", "usedBy": ["PS:d0916-nouveaux:retry_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0916-A3-INTRO", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Pour finir, il y a quatre images. Prends tout ton temps, une image après l’autre.", "usedBy": ["PS:d0916-beaucoup:intro_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0916-A3-PROMPT", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Range les quatre images : animaux ou fruits.", "usedBy": ["PS:d0916-beaucoup:prompt_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0916-A3-HELP", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Commence par une image que tu connais. Où va-t-elle ?", "usedBy": ["PS:d0916-beaucoup:help_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0916-A3-POS", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Tout est rangé ! Pour jouer : le chien fait « ouaf », l’oiseau fait « cui-cui ».", "usedBy": ["PS:d0916-beaucoup:positive_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0916-A3-RETRY", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Regarde encore chaque image. Tu peux changer sa place.", "usedBy": ["PS:d0916-beaucoup:retry_audio"] }
+    ]
+  }
+}

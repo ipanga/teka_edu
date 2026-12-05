@@ -1,0 +1,116 @@
+{
+  "schema": "teka-v2-september-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-9018",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-09-16",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Quatre places à table",
+      "parentSummaryFr": "Votre enfant regarde un modèle, puis pose sur la table autant de tasses (de deux à quatre). Il peut en ajouter et en retirer avant de vérifier. À la maison, vous pouvez dire « pose autant de gobelets que moi ». C’est facultatif.",
+      "objectiveIds": ["MAT.CARD.MS.01"],
+      "activities": [
+        {
+          "key": "ms0916-1",
+          "kind": "build_collection",
+          "objectiveId": "MAT.CARD.MS.01",
+          "introFr": "Exemple : le modèle a une tasse. Oka pose une tasse sur la table. Sur la table, il y en a autant que sur le modèle.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-MS-0916-1-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-B3-MS-DEMO-CUP-ONE", "version": 2 },
+          "promptFr": "Pose sur la table autant de tasses que sur le modèle.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-MS-0916-1-PROMPT", "version": 1 },
+          "helpFr": "Compte les tasses du modèle. Pose une tasse à la fois. Tu peux en retirer.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-MS-0916-1-HELP", "version": 1 },
+          "positiveFr": "Oui : un, deux. Deux tasses, comme sur le modèle.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-MS-0916-1-POS", "version": 1 },
+          "retryFr": "Pas encore. Compte le modèle, puis les tasses sur la table.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-MS-0916-1-RETRY", "version": 1 },
+          "params": {
+            "token": { "labelFr": "tasse", "illustration": { "mediaId": "MED2-P04-ART-CUP", "version": 1 } },
+            "supply": 4,
+            "targets": [{ "key": "table", "labelFr": "la table", "illustration": { "mediaId": "MED2-P04-ART-B3-MS-TABLE", "version": 1 }, "count": 2 }],
+            "showNumbers": false,
+            "model": { "quantity": 2 }
+          }
+        },
+        {
+          "key": "ms0916-2",
+          "kind": "build_collection",
+          "objectiveId": "MAT.CARD.MS.01",
+          "introFr": "Rappelle-toi l’exemple : une tasse sur le modèle, une tasse sur la table. Maintenant, il y a des amis à servir. Regarde bien le nouveau modèle.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-MS-0916-2-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-B3-MS-DEMO-CUP-ONE", "version": 2 },
+          "promptFr": "Mets la table : autant de tasses que sur le modèle.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-MS-0916-2-PROMPT", "version": 1 },
+          "helpFr": "Montre chaque tasse du modèle avec ton doigt et dis un nombre à chaque fois.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-MS-0916-2-HELP", "version": 1 },
+          "positiveFr": "Bravo : un, deux, trois, quatre. Quatre tasses.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-MS-0916-2-POS", "version": 1 },
+          "retryFr": "Pas encore. Regarde s’il faut ajouter ou retirer une tasse.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-MS-0916-2-RETRY", "version": 1 },
+          "params": {
+            "token": { "labelFr": "tasse", "illustration": { "mediaId": "MED2-P04-ART-CUP", "version": 1 } },
+            "supply": 6,
+            "targets": [{ "key": "table", "labelFr": "la table", "illustration": { "mediaId": "MED2-P04-ART-B3-MS-TABLE", "version": 1 }, "count": 4 }],
+            "showNumbers": false,
+            "model": { "quantity": 4 }
+          }
+        },
+        {
+          "key": "ms0916-3",
+          "kind": "build_collection",
+          "objectiveId": "MAT.CARD.MS.01",
+          "introFr": "Encore l’exemple : une tasse, et une tasse. Voici un autre modèle. Tu peux prendre tout le temps qu’il te faut.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-MS-0916-3-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-B3-MS-DEMO-CUP-ONE", "version": 2 },
+          "promptFr": "Fais comme le modèle : pose autant de tasses sur la table.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-MS-0916-3-PROMPT", "version": 1 },
+          "helpFr": "Après chaque tasse posée, compare avec le modèle. En faut-il encore ?",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-MS-0916-3-HELP", "version": 1 },
+          "positiveFr": "Oui : un, deux, trois. La table est comme le modèle.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-MS-0916-3-POS", "version": 1 },
+          "retryFr": "Pas encore. Compte doucement les deux, le modèle et la table.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-MS-0916-3-RETRY", "version": 1 },
+          "params": {
+            "token": { "labelFr": "tasse", "illustration": { "mediaId": "MED2-P04-ART-CUP", "version": 1 } },
+            "supply": 5,
+            "targets": [{ "key": "table", "labelFr": "la table", "illustration": { "mediaId": "MED2-P04-ART-B3-MS-TABLE", "version": 1 }, "count": 3 }],
+            "showNumbers": false,
+            "model": { "quantity": 3 }
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. Pictures and French audio are still to be produced and reviewed.",
+    "illustrationStyle": "One flat, warm, child-friendly style. Plain light background. One identical cup drawing everywhere. No text, letters, numerals, arrows, ticks or highlights.",
+    "requests": [
+      { "mediaId": "MED2-P04-ART-CUP", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Une tasse.", "contentDetail": "One empty cup with a handle, alone.", "usedBy": ["MS:ms0916-1:token", "MS:ms0916-2:token", "MS:ms0916-3:token"] },
+      { "mediaId": "MED2-P04-ART-B3-MS-TABLE", "version": 1, "kind": "illustration", "grades": ["MS"], "altFr": "Une table vide.", "contentDetail": "NEW. One low wooden table seen slightly from above, completely empty top, alone. No chairs, cups or dishes, so it shows no quantity.", "usedBy": ["MS:ms0916-1:target:table", "MS:ms0916-2:target:table", "MS:ms0916-3:target:table"] },
+      { "mediaId": "MED2-P04-ART-B3-MS-DEMO-CUP-ONE", "version": 2, "kind": "illustration", "grades": ["MS"], "altFr": "Une tasse comme modèle, et une table avec une tasse.", "contentDetail": "NEW. Worked example, two equal panels: left, exactly one MED2-P04-ART-CUP alone; right, MED2-P04-ART-B3-MS-TABLE with exactly one identical cup on it.", "usedBy": ["MS:ms0916-1:intro_illustration", "MS:ms0916-2:intro_illustration", "MS:ms0916-3:intro_illustration"] },
+      { "mediaId": "MED2-P04-VOICE-MS-0916-1-INTRO", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0916-1:intro_audio"], "transcriptFr": "Exemple : le modèle a une tasse. Oka pose une tasse sur la table. Sur la table, il y en a autant que sur le modèle." },
+      { "mediaId": "MED2-P04-VOICE-MS-0916-1-PROMPT", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0916-1:prompt_audio"], "transcriptFr": "Pose sur la table autant de tasses que sur le modèle." },
+      { "mediaId": "MED2-P04-VOICE-MS-0916-1-HELP", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0916-1:help_audio"], "transcriptFr": "Compte les tasses du modèle. Pose une tasse à la fois. Tu peux en retirer." },
+      { "mediaId": "MED2-P04-VOICE-MS-0916-1-POS", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0916-1:positive_audio"], "transcriptFr": "Oui : un, deux. Deux tasses, comme sur le modèle." },
+      { "mediaId": "MED2-P04-VOICE-MS-0916-1-RETRY", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0916-1:retry_audio"], "transcriptFr": "Pas encore. Compte le modèle, puis les tasses sur la table." },
+      { "mediaId": "MED2-P04-VOICE-MS-0916-2-INTRO", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0916-2:intro_audio"], "transcriptFr": "Rappelle-toi l’exemple : une tasse sur le modèle, une tasse sur la table. Maintenant, il y a des amis à servir. Regarde bien le nouveau modèle." },
+      { "mediaId": "MED2-P04-VOICE-MS-0916-2-PROMPT", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0916-2:prompt_audio"], "transcriptFr": "Mets la table : autant de tasses que sur le modèle." },
+      { "mediaId": "MED2-P04-VOICE-MS-0916-2-HELP", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0916-2:help_audio"], "transcriptFr": "Montre chaque tasse du modèle avec ton doigt et dis un nombre à chaque fois." },
+      { "mediaId": "MED2-P04-VOICE-MS-0916-2-POS", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0916-2:positive_audio"], "transcriptFr": "Bravo : un, deux, trois, quatre. Quatre tasses." },
+      { "mediaId": "MED2-P04-VOICE-MS-0916-2-RETRY", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0916-2:retry_audio"], "transcriptFr": "Pas encore. Regarde s’il faut ajouter ou retirer une tasse." },
+      { "mediaId": "MED2-P04-VOICE-MS-0916-3-INTRO", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0916-3:intro_audio"], "transcriptFr": "Encore l’exemple : une tasse, et une tasse. Voici un autre modèle. Tu peux prendre tout le temps qu’il te faut." },
+      { "mediaId": "MED2-P04-VOICE-MS-0916-3-PROMPT", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0916-3:prompt_audio"], "transcriptFr": "Fais comme le modèle : pose autant de tasses sur la table." },
+      { "mediaId": "MED2-P04-VOICE-MS-0916-3-HELP", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0916-3:help_audio"], "transcriptFr": "Après chaque tasse posée, compare avec le modèle. En faut-il encore ?" },
+      { "mediaId": "MED2-P04-VOICE-MS-0916-3-POS", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0916-3:positive_audio"], "transcriptFr": "Oui : un, deux, trois. La table est comme le modèle." },
+      { "mediaId": "MED2-P04-VOICE-MS-0916-3-RETRY", "version": 1, "kind": "audio", "grades": ["MS"], "usedBy": ["MS:ms0916-3:retry_audio"], "transcriptFr": "Pas encore. Compte doucement les deux, le modèle et la table." }
+    ]
+  }
+}

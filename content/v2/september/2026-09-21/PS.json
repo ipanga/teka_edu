@@ -1,0 +1,126 @@
+{
+  "schema": "teka-v2-september-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-9021",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2026-09-21",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Les choses de la maison",
+      "parentSummaryFr": "Votre enfant reconnaît des objets de la maison (balai, seau, natte) et l’action de balayer. Chez vous, nommez ces objets quand vous les utilisez.",
+      "objectiveIds": ["LAN.VOC.PS.01"],
+      "activities": [
+        {
+          "key": "d0921-balai",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.PS.01",
+          "introFr": "Regarde comment je fais. J’entends « le bol ». Je cherche, puis je montre le bol. Voilà le bol.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-PS-0921-A1-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-BOWL", "version": 1 },
+          "promptFr": "Touche le balai.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-PS-0921-A1-PROMPT", "version": 1 },
+          "helpFr": "Écoute : le balai. On s’en sert pour balayer le sol.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-PS-0921-A1-HELP", "version": 1 },
+          "positiveFr": "Oui, c’est le balai.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-PS-0921-A1-POS", "version": 1 },
+          "retryFr": "Écoute encore : le balai. Regarde les trois images.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-PS-0921-A1-RETRY", "version": 1 },
+          "params": {
+            "choices": [
+              { "key": "natte", "labelFr": "la natte", "illustration": { "mediaId": "MED2-P04-ART-MAT", "version": 1 } },
+              { "key": "balai", "labelFr": "le balai", "illustration": { "mediaId": "MED2-P04-ART-B3-PS-BROOM", "version": 1 } },
+              { "key": "seau", "labelFr": "le seau", "illustration": { "mediaId": "MED2-P04-ART-B3-PS-BUCKET", "version": 1 } }
+            ],
+            "correctKey": "balai"
+          }
+        },
+        {
+          "key": "d0921-seau",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.PS.01",
+          "introFr": "Un autre objet. Avant, regarde : voici le tissu. Maintenant, écoute bien le nouveau mot.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-PS-0921-A2-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-CLOTH", "version": 1 },
+          "promptFr": "Montre le seau.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-PS-0921-A2-PROMPT", "version": 1 },
+          "helpFr": "Écoute : le seau. On peut mettre de l’eau dedans.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-PS-0921-A2-HELP", "version": 1 },
+          "positiveFr": "Voilà le seau. Il peut porter de l’eau.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-PS-0921-A2-POS", "version": 1 },
+          "retryFr": "Cherchons le seau. Écoute et regarde encore.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-PS-0921-A2-RETRY", "version": 1 },
+          "params": {
+            "choices": [
+              { "key": "seau", "labelFr": "le seau", "illustration": { "mediaId": "MED2-P04-ART-B3-PS-BUCKET", "version": 1 } },
+              { "key": "chaise", "labelFr": "la chaise", "illustration": { "mediaId": "MED2-P04-ART-CHAIR", "version": 1 } },
+              { "key": "natte", "labelFr": "la natte", "illustration": { "mediaId": "MED2-P04-ART-MAT", "version": 1 } }
+            ],
+            "correctKey": "seau"
+          }
+        },
+        {
+          "key": "d0921-balayer",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.PS.01",
+          "introFr": "Maintenant, des actions. Regarde : Oka pousse une balle. Écoute ce que fait Oka ensuite.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-PS-0921-A3-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-OKA-PUSH-BALL", "version": 1 },
+          "promptFr": "Où est-ce qu’Oka balaie ?",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-PS-0921-A3-PROMPT", "version": 1 },
+          "helpFr": "Balayer, c’est nettoyer le sol avec le balai. Fais le geste.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-PS-0921-A3-HELP", "version": 1 },
+          "positiveFr": "Oui ! Oka cherchait son balai, il l’a trouvé, et maintenant il balaie.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-PS-0921-A3-POS", "version": 1 },
+          "retryFr": "Écoute encore : Oka balaie. Cherche le balai dans ses mains.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-PS-0921-A3-RETRY", "version": 1 },
+          "params": {
+            "choices": [
+              { "key": "poser", "labelFr": "Oka pose la tasse", "illustration": { "mediaId": "MED2-P04-ART-OKA-PUT-CUP-MAT", "version": 1 } },
+              { "key": "lever", "labelFr": "Oka lève la cuillère", "illustration": { "mediaId": "MED2-P04-ART-OKA-LIFT-SPOON", "version": 1 } },
+              { "key": "balayer", "labelFr": "Oka balaie", "illustration": { "mediaId": "MED2-P04-ART-B3-PS-OKA-SWEEP", "version": 1 } }
+            ],
+            "correctKey": "balayer"
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Authoring requests only: no bytes, digests, rights or review.",
+    "illustrationStyle": "Flat, warm, child-friendly, plain light background. No text, numerals, arrows or answer marks.",
+    "requests": [
+      { "mediaId": "MED2-P04-ART-BOWL", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Un bol.", "contentDetail": "One empty bowl, alone.", "usedBy": ["PS:d0921-balai:intro_illustration"] },
+      { "mediaId": "MED2-P04-ART-CLOTH", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Un tissu.", "contentDetail": "One piece of cloth, alone.", "usedBy": ["PS:d0921-seau:intro_illustration"] },
+      { "mediaId": "MED2-P04-ART-CHAIR", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Une chaise.", "contentDetail": "One empty chair, alone.", "usedBy": ["PS:d0921-seau:choice:chaise"] },
+      { "mediaId": "MED2-P04-ART-MAT", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Une natte.", "contentDetail": "One empty mat, alone.", "usedBy": ["PS:d0921-balai:choice:natte", "PS:d0921-seau:choice:natte"] },
+      { "mediaId": "MED2-P04-ART-OKA-PUSH-BALL", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Oka pousse une balle.", "contentDetail": "New brief: Oka with both hands against one ball on the ground, arms extended, body leaning forward; ball slightly rolling away. Same framing and ball as OKA-CARRY-BALL.", "usedBy": ["PS:d0921-balayer:intro_illustration"] },
+      { "mediaId": "MED2-P04-ART-OKA-PUT-CUP-MAT", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Oka pose une tasse sur une natte.", "contentDetail": "New brief: Oka bending, setting one cup down on one mat, cup base touching the mat, hand still on the handle. Same framing as OKA-LIFT-CUP.", "usedBy": ["PS:d0921-balayer:choice:poser"] },
+      { "mediaId": "MED2-P04-ART-OKA-LIFT-SPOON", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Oka lève une cuillère.", "contentDetail": "New brief: Oka, same character design as other Teka art, clearly raising one spoon above table height. No cup or ball.", "usedBy": ["PS:d0921-balayer:choice:lever"] },
+      { "mediaId": "MED2-P04-ART-B3-PS-BROOM", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Un balai.", "contentDetail": "NEW. One household broom of bundled natural fibres with a handle, alone, same visual weight as MAT and BUCKET.", "usedBy": ["PS:d0921-balai:choice:balai"] },
+      { "mediaId": "MED2-P04-ART-B3-PS-BUCKET", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Un seau.", "contentDetail": "NEW. One empty plastic bucket with a handle, alone, same visual weight as MAT and BROOM.", "usedBy": ["PS:d0921-balai:choice:seau", "PS:d0921-seau:choice:seau"] },
+      { "mediaId": "MED2-P04-ART-B3-PS-OKA-SWEEP", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Oka balaie.", "contentDetail": "NEW. Oka, same design and framing as the other Oka action scenes, holding the BROOM with both paws and sweeping a little dust on the floor.", "usedBy": ["PS:d0921-balayer:choice:balayer"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0921-A1-INTRO", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Regarde comment je fais. J’entends « le bol ». Je cherche, puis je montre le bol. Voilà le bol.", "usedBy": ["PS:d0921-balai:intro_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0921-A1-PROMPT", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Touche le balai.", "usedBy": ["PS:d0921-balai:prompt_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0921-A1-HELP", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Écoute : le balai. On s’en sert pour balayer le sol.", "usedBy": ["PS:d0921-balai:help_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0921-A1-POS", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Oui, c’est le balai.", "usedBy": ["PS:d0921-balai:positive_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0921-A1-RETRY", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Écoute encore : le balai. Regarde les trois images.", "usedBy": ["PS:d0921-balai:retry_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0921-A2-INTRO", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Un autre objet. Avant, regarde : voici le tissu. Maintenant, écoute bien le nouveau mot.", "usedBy": ["PS:d0921-seau:intro_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0921-A2-PROMPT", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Montre le seau.", "usedBy": ["PS:d0921-seau:prompt_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0921-A2-HELP", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Écoute : le seau. On peut mettre de l’eau dedans.", "usedBy": ["PS:d0921-seau:help_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0921-A2-POS", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Voilà le seau. Il peut porter de l’eau.", "usedBy": ["PS:d0921-seau:positive_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0921-A2-RETRY", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Cherchons le seau. Écoute et regarde encore.", "usedBy": ["PS:d0921-seau:retry_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0921-A3-INTRO", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Maintenant, des actions. Regarde : Oka pousse une balle. Écoute ce que fait Oka ensuite.", "usedBy": ["PS:d0921-balayer:intro_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0921-A3-PROMPT", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Où est-ce qu’Oka balaie ?", "usedBy": ["PS:d0921-balayer:prompt_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0921-A3-HELP", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Balayer, c’est nettoyer le sol avec le balai. Fais le geste.", "usedBy": ["PS:d0921-balayer:help_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0921-A3-POS", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Oui ! Oka cherchait son balai, il l’a trouvé, et maintenant il balaie.", "usedBy": ["PS:d0921-balayer:positive_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0921-A3-RETRY", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Écoute encore : Oka balaie. Cherche le balai dans ses mains.", "usedBy": ["PS:d0921-balayer:retry_audio"] }
+    ]
+  }
+}

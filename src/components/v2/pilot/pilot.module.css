@@ -76,14 +76,16 @@ svg.quantityCanvas.quantityCanvas { display: block; width: 100%; max-width: 260p
   width: 100%;
 }
 /* Never centre the step past its top edge: what does not fit stays reachable by scrolling. */
-:global(.step):has(.matchBoard) { justify-content: safe center; }
+:global(.step):has(.matchBoard),
+:global(.step):has(.modelBoard) { justify-content: safe center; }
 .matchBoard.matchBoard.matchBoard :global(.stimulus) { display: flex; justify-content: center; }
 .matchBoard.matchBoard :global(.stimulus__cell) { text-align: center; }
 .matchBoard.matchBoard :global(.stimulus__cell .option__label) { margin: 6px 0 0; }
 .matchBoard.matchBoard.matchBoard :global(.options) { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; }
 .matchBoard.matchBoard :global(.option-cell) { width: calc(var(--match-canvas) + 36px); } /* + card padding and border */
 .matchBoard.matchBoard :global(.option) { height: 100%; }
-.matchBoard.matchBoard svg.quantityCanvas {
+.matchBoard.matchBoard svg.quantityCanvas,
+.modelBoard.modelBoard svg.quantityCanvas {
   box-sizing: border-box;
   width: var(--match-canvas);
   height: var(--match-canvas);
@@ -91,7 +93,8 @@ svg.quantityCanvas.quantityCanvas { display: block; width: 100%; max-width: 260p
   background: #fdfcf8;
   border: 2px solid #e6d9c4;
 }
-.matchBoard svg.quantityCanvas image { mix-blend-mode: multiply; }
+.matchBoard svg.quantityCanvas image,
+.modelBoard svg.quantityCanvas image { mix-blend-mode: multiply; }
 
 @media (max-width: 560px) {
   /* Two cards per row, the third centred; the stage scrolls on its own. */
@@ -120,6 +123,30 @@ ul.tokens.tokens { display: grid; grid-template-columns: repeat(4, 56px); grid-a
 button.token.token { display: block; width: 56px; height: 56px; padding: 3px; border: 3px solid #c9b79c; border-radius: 14px; background: transparent; cursor: pointer; }
 .tokenPicture { display: block; width: 44px; height: 44px; overflow: hidden; font-size: 10px; }
 .tokenPicture > * { width: 100%; height: 100%; object-fit: contain; }
+
+/* Building WITH the optional model only: model, place, tokens and « Vérifier » share one desktop
+   viewport, so the model canvas and the place's picture follow the viewport height. The canvas look
+   is shared with « autant » above. */
+.modelBoard {
+  --match-canvas: clamp(96px, calc(50dvh - 290px), 180px);
+  --place-picture: clamp(72px, calc(50dvh - 322px), 128px);
+  justify-items: center;
+  gap: 10px;
+}
+.modelBoard.modelBoard.modelBoard :global(.stimulus) { display: flex; justify-content: center; }
+.modelBoard.modelBoard :global(.stimulus .stimulus__cell) { text-align: center; }
+.modelBoard.modelBoard :global(.stimulus__cell .option__label) { margin: 4px 0 0; }
+.modelBoard.modelBoard.modelBoard :global(.options) { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; width: 100%; }
+.modelBoard.modelBoard :global(.option-cell) { width: min(100%, 340px); gap: 8px; }
+.modelBoard.modelBoard :global(.option) { display: grid; grid-template-columns: auto auto; justify-content: center; align-items: center; column-gap: 12px; padding: 8px; }
+.modelBoard.modelBoard.modelBoard :global(.option .visual) { width: calc(var(--place-picture) * 4 / 3); max-width: 100%; height: var(--place-picture); }
+.modelBoard.modelBoard :global(.option .option__label) { grid-row: 2; grid-column: 1 / -1; margin-top: 2px; }
+.modelBoard.modelBoard ul.tokens { grid-template-columns: repeat(6, 48px); grid-auto-rows: 48px; gap: 6px; min-height: 64px; padding: 4px; }
+.modelBoard.modelBoard button.token { width: 48px; height: 48px; }
+.modelBoard.modelBoard ul.tokens .tokenPicture { width: 36px; height: 36px; }
+@media (max-width: 380px) {
+  .modelBoard.modelBoard ul.tokens { grid-template-columns: repeat(4, 48px); }
+}
 
 /* Completion */
 div.complete.complete { justify-content: flex-start; }

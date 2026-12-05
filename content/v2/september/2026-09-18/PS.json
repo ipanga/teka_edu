@@ -1,0 +1,119 @@
+{
+  "schema": "teka-v2-september-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-9020",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2026-09-18",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Prends et donne",
+      "parentSummaryFr": "Votre enfant écoute « prends » ou « donne » et choisit la bonne image. À la maison, jouez avec un objet sans danger : « Prends la cuillère », puis « Donne-moi la cuillère ».",
+      "objectiveIds": ["LAN.SYN.PS.01"],
+      "activities": [
+        {
+          "key": "d0918-donne-tasse",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.SYN.PS.01",
+          "introFr": "Regarde. Un enfant donne le ballon à l’autre. Quand on donne, on tend l’objet à quelqu’un.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-PS-0918-A1-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-PASS-BALL", "version": 1 },
+          "promptFr": "Donne la tasse. Touche la bonne image.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-PS-0918-A1-PROMPT", "version": 1 },
+          "helpFr": "Écoute : donne. Cherche Oka qui tend la tasse à son ami.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-PS-0918-A1-HELP", "version": 1 },
+          "positiveFr": "Oui, Oka donne la tasse.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-PS-0918-A1-POS", "version": 1 },
+          "retryFr": "Écoute encore : donne la tasse. Regarde les deux images.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-PS-0918-A1-RETRY", "version": 1 },
+          "params": {
+            "choices": [
+              { "key": "prend-tasse", "labelFr": "Oka prend la tasse", "illustration": { "mediaId": "MED2-P04-ART-B3-PS-OKA-TAKE-CUP", "version": 1 } },
+              { "key": "donne-tasse", "labelFr": "Oka donne la tasse", "illustration": { "mediaId": "MED2-P04-ART-B3-PS-OKA-GIVE-CUP", "version": 1 } }
+            ],
+            "correctKey": "donne-tasse"
+          }
+        },
+        {
+          "key": "d0918-prends-cuillere",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.SYN.PS.01",
+          "introFr": "Un autre mot : prends. Quand on prend, la main attrape l’objet. Écoute bien.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-PS-0918-A2-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-PASS-BALL", "version": 1 },
+          "promptFr": "Prends la cuillère. Montre l’image.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-PS-0918-A2-PROMPT", "version": 1 },
+          "helpFr": "Écoute : prends. Fais le geste d’attraper, puis regarde les images.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-PS-0918-A2-HELP", "version": 1 },
+          "positiveFr": "Voilà, Oka prend la cuillère sur la table.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-PS-0918-A2-POS", "version": 1 },
+          "retryFr": "Écoute encore : prends la cuillère. Essaie une autre image.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-PS-0918-A2-RETRY", "version": 1 },
+          "params": {
+            "choices": [
+              { "key": "prend-cuillere", "labelFr": "Oka prend la cuillère", "illustration": { "mediaId": "MED2-P04-ART-B3-PS-OKA-TAKE-SPOON", "version": 1 } },
+              { "key": "donne-cuillere", "labelFr": "Oka donne la cuillère", "illustration": { "mediaId": "MED2-P04-ART-B3-PS-OKA-GIVE-SPOON", "version": 1 } }
+            ],
+            "correctKey": "prend-cuillere"
+          }
+        },
+        {
+          "key": "d0918-donne-cuillere",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.SYN.PS.01",
+          "introFr": "Maintenant, il y a trois images. Écoute le geste et le nom de l’objet.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-PS-0918-A3-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-PASS-BALL", "version": 1 },
+          "promptFr": "Donne la cuillère. Où est cette image ?",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-PS-0918-A3-PROMPT", "version": 1 },
+          "helpFr": "Deux choses à écouter : donne, et la cuillère.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-PS-0918-A3-HELP", "version": 1 },
+          "positiveFr": "Oui, Oka donne la cuillère à son ami.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-PS-0918-A3-POS", "version": 1 },
+          "retryFr": "Écoute encore : donne la cuillère. Regarde les trois images.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-PS-0918-A3-RETRY", "version": 1 },
+          "params": {
+            "choices": [
+              { "key": "donne-tasse", "labelFr": "Oka donne la tasse", "illustration": { "mediaId": "MED2-P04-ART-B3-PS-OKA-GIVE-CUP", "version": 1 } },
+              { "key": "prend-cuillere", "labelFr": "Oka prend la cuillère", "illustration": { "mediaId": "MED2-P04-ART-B3-PS-OKA-TAKE-SPOON", "version": 1 } },
+              { "key": "donne-cuillere", "labelFr": "Oka donne la cuillère", "illustration": { "mediaId": "MED2-P04-ART-B3-PS-OKA-GIVE-SPOON", "version": 1 } }
+            ],
+            "correctKey": "donne-cuillere"
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Authoring requests only: no bytes, digests, rights or review.",
+    "illustrationStyle": "Flat, warm, child-friendly, plain light background. No text, numerals, arrows or answer marks.",
+    "requests": [
+      { "mediaId": "MED2-P04-ART-PASS-BALL", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Un enfant donne le ballon à l’autre.", "contentDetail": "NEW. Same two children as WAIT-TURN: the ball passes from one to the other.", "usedBy": ["PS:d0918-donne-tasse:intro_illustration", "PS:d0918-prends-cuillere:intro_illustration", "PS:d0918-donne-cuillere:intro_illustration"] },
+      { "mediaId": "MED2-P04-ART-B3-PS-OKA-GIVE-CUP", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Oka donne une tasse à son ami.", "contentDetail": "NEW. Oka, arm stretched out, holding one cup toward a friend whose open paws are ready to receive it. Same framing for all four give/take scenes.", "usedBy": ["PS:d0918-donne-tasse:choice:donne-tasse", "PS:d0918-donne-cuillere:choice:donne-tasse"] },
+      { "mediaId": "MED2-P04-ART-B3-PS-OKA-TAKE-CUP", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Oka prend une tasse sur la table.", "contentDetail": "NEW. Oka alone, no friend, paw closing around one cup that stands on a low table, lifting it toward itself. Same framing as GIVE-CUP.", "usedBy": ["PS:d0918-donne-tasse:choice:prend-tasse"] },
+      { "mediaId": "MED2-P04-ART-B3-PS-OKA-GIVE-SPOON", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Oka donne une cuillère à son ami.", "contentDetail": "NEW. Same composition as OKA-GIVE-CUP with one spoon instead of the cup.", "usedBy": ["PS:d0918-prends-cuillere:choice:donne-cuillere", "PS:d0918-donne-cuillere:choice:donne-cuillere"] },
+      { "mediaId": "MED2-P04-ART-B3-PS-OKA-TAKE-SPOON", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Oka prend une cuillère sur la table.", "contentDetail": "NEW. Same composition as OKA-TAKE-CUP with one spoon instead of the cup.", "usedBy": ["PS:d0918-prends-cuillere:choice:prend-cuillere", "PS:d0918-donne-cuillere:choice:prend-cuillere"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0918-A1-INTRO", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Regarde. Un enfant donne le ballon à l’autre. Quand on donne, on tend l’objet à quelqu’un.", "usedBy": ["PS:d0918-donne-tasse:intro_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0918-A1-PROMPT", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Donne la tasse. Touche la bonne image.", "usedBy": ["PS:d0918-donne-tasse:prompt_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0918-A1-HELP", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Écoute : donne. Cherche Oka qui tend la tasse à son ami.", "usedBy": ["PS:d0918-donne-tasse:help_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0918-A1-POS", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Oui, Oka donne la tasse.", "usedBy": ["PS:d0918-donne-tasse:positive_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0918-A1-RETRY", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Écoute encore : donne la tasse. Regarde les deux images.", "usedBy": ["PS:d0918-donne-tasse:retry_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0918-A2-INTRO", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Un autre mot : prends. Quand on prend, la main attrape l’objet. Écoute bien.", "usedBy": ["PS:d0918-prends-cuillere:intro_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0918-A2-PROMPT", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Prends la cuillère. Montre l’image.", "usedBy": ["PS:d0918-prends-cuillere:prompt_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0918-A2-HELP", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Écoute : prends. Fais le geste d’attraper, puis regarde les images.", "usedBy": ["PS:d0918-prends-cuillere:help_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0918-A2-POS", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Voilà, Oka prend la cuillère sur la table.", "usedBy": ["PS:d0918-prends-cuillere:positive_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0918-A2-RETRY", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Écoute encore : prends la cuillère. Essaie une autre image.", "usedBy": ["PS:d0918-prends-cuillere:retry_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0918-A3-INTRO", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Maintenant, il y a trois images. Écoute le geste et le nom de l’objet.", "usedBy": ["PS:d0918-donne-cuillere:intro_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0918-A3-PROMPT", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Donne la cuillère. Où est cette image ?", "usedBy": ["PS:d0918-donne-cuillere:prompt_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0918-A3-HELP", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Deux choses à écouter : donne, et la cuillère.", "usedBy": ["PS:d0918-donne-cuillere:help_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0918-A3-POS", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Oui, Oka donne la cuillère à son ami.", "usedBy": ["PS:d0918-donne-cuillere:positive_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0918-A3-RETRY", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Écoute encore : donne la cuillère. Regarde les trois images.", "usedBy": ["PS:d0918-donne-cuillere:retry_audio"] }
+    ]
+  }
+}

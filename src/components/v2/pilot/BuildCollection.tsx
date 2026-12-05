@@ -50,7 +50,7 @@ export function BuildCollection({ activity, disabled, onAnswer }: PilotMechanicP
   );
 
   return (
-    <div className={styles.sortBoard}>
+    <div className={model ? `${styles.sortBoard} ${styles.modelBoard}` : styles.sortBoard}>
       {model ? (
         <div className="stimulus" role="group" aria-labelledby={modelId}>
           <div className="stimulus__cell">

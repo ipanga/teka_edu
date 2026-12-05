@@ -10,6 +10,14 @@
  * Wrong-household, ungranted-adult and disabled-gate refusals are NOT covered here: they need other
  * accounts or another server configuration and belong to the integration suite.
  *
+ * Library on a later day: the app also lists earlier eligible dates. Their expected cards come from the
+ * optional TEKA_V2_LIBRARY_EXPECTED_PAST, written from published evidence, never from the app under
+ * test: the absolute path of a *.json file outside the repository (at most 64 KiB) holding
+ *   [{ "date": "2026-09-01", "grade": "PS", "title": "…", "objectiveIds": ["LAN.<FAMILY>.PS.01"] }]
+ * Exactly these four fields, nothing sensitive. Each library expects the daily cards plus the entries of
+ * its grade dated before the daily date (others are ignored). Earlier cards may show any badge.
+ * Unset: only the daily lessons are expected (single-day fixture).
+ *
  * Privacy: child ids never reach a navigation or assertion step title (marked links, in-page
  * comparisons, page.evaluate); private comparisons are booleans.
  */
@@ -103,6 +111,62 @@ function loadFixture(project: string): Fixture {
   if (childIds.length === 0) refuse(`${env}: no fixture child`);
   if (!cookie && !(email && password)) refuse(`${env}: needs a session cookie or email + password`);
   return { email, password, cookie, childIds };
+}
+
+/* ================================================================== expected earlier library cards */
+
+const PAST_ENV = "TEKA_V2_LIBRARY_EXPECTED_PAST";
+const PAST_KEYS = "date,grade,objectiveIds,title";
+
+type Past = { date: string; grade: "PS" | "MS" | "GS"; title: string; domain: string };
+
+/**
+ * Optional, read only: absolute path of a *.json file outside the repository, written from published
+ * evidence. A strict array of exactly {date, grade, title, objectiveIds}. Unset: no earlier card.
+ * Refusals never print the path or a value.
+ */
+function loadExpectedPast(): Past[] {
+  const raw = process.env[PAST_ENV];
+  if (raw === undefined) return [];
+  const bad = (why: string): never => refuse(`${PAST_ENV}: ${why}`);
+  if (!path.isAbsolute(raw) || !/^[A-Za-z0-9][A-Za-z0-9._-]{0,80}\.json$/.test(path.basename(raw))) bad("must be an absolute path of a *.json file");
+  let data: unknown;
+  try {
+    const real = realpathSync(raw);
+    const rel = path.relative(realpathSync(REPO), real);
+    const st = lstatSync(real);
+    if (rel === "" || (!rel.startsWith("..") && !path.isAbsolute(rel)) || !st.isFile() || st.size === 0 || st.size > 64 * 1024) throw new Error("file rules");
+    data = JSON.parse(readFileSync(real, "utf8")) as unknown;
+  } catch {
+    bad("must be a readable JSON file (at most 64 KiB) outside the repository");
+  }
+  if (!Array.isArray(data)) return bad("must be a JSON array");
+  const seen = new Set<string>();
+  return data.map((item: unknown, i) => {
+    const at = `entry ${i + 1}`;
+    if (!isRecord(item) || Object.keys(item).sort().join() !== PAST_KEYS) return bad(`${at} needs exactly date, grade, title, objectiveIds`);
+    const { date, grade, title, objectiveIds } = item;
+    if (typeof date !== "string" || !/^2026-09-(0[1-9]|[12]\d|30)$/.test(date)) return bad(`${at}: date must be a September 2026 day`);
+    if (grade !== "PS" && grade !== "MS" && grade !== "GS") return bad(`${at}: grade must be PS, MS or GS`);
+    if (typeof title !== "string" || title === "" || title !== title.trim()) return bad(`${at}: title must be a trimmed, non-empty string`);
+    if (!Array.isArray(objectiveIds) || !objectiveIds.every((id): id is string => typeof id === "string")) return bad(`${at}: objectiveIds must be an array of strings`);
+    const domain = libraryDomainOf(objectiveIds, grade);
+    if (!domain) return bad(`${at}: objectiveIds give no library domain for this grade`);
+    const key = JSON.stringify([date, grade, title]);
+    if (seen.has(key)) return bad(`${at}: duplicate entry`);
+    seen.add(key);
+    return { date, grade, title, domain };
+  });
+}
+
+/** The fixture's cards of this child's grade dated before the child's daily date. */
+function pastFor(past: Past[], d: Daily): Past[] {
+  return past.filter((p) => p.grade === d.view.placement.gradeCode && p.date < d.view.date.day);
+}
+
+/** Every title this child's library is expected to show. */
+function libraryTitles(past: Past[], d: Daily): string[] {
+  return [...expectedEntries(d), ...pastFor(past, d)].map((e) => e.title);
 }
 
 /* ================================================================== contexts and authentication */
@@ -399,24 +463,39 @@ function expectedEntries(d: Daily): Expected[] {
 const card = (page: Page, lessonVersionId: string) => page.locator(`.screen--library button.act-card[data-activity="${lessonVersionId}"]`);
 
 /** The grade's screen, the domain shelves in catalog order, and exactly the expected cards on each. */
-async function expectLibrary(page: Page, d: Daily): Promise<void> {
+async function expectLibrary(page: Page, d: Daily, past: Past[]): Promise<void> {
   const entries = expectedEntries(d);
+  const earlier = pastFor(past, d);
+  const all = [...entries, ...earlier];
+  const dailyIds = new Set(entries.map((e) => e.lessonVersionId));
   expect(entries.length, "the child has library entries").toBeGreaterThan(0);
   await expect(page.getByRole("heading", { level: 1, name: "Bibliothèque", exact: true })).toBeVisible();
   await expect(page.locator(`.screen--library.${d.view.placement.gradeCode === "GS" ? "grade-gs" : "grade-ps"}`)).toBeVisible();
-  const shelves = LIBRARY_DOMAINS.filter((dom) => entries.some((e) => e.domain === dom.code));
+  const shelves = LIBRARY_DOMAINS.filter((dom) => all.some((e) => e.domain === dom.code));
   await expect(page.locator(".screen--library section.shelf > h2")).toHaveText(shelves.map((s) => s.labelFr));
-  await expect(page.locator(".screen--library button.act-card")).toHaveCount(entries.length);
+  await expect(page.locator(".screen--library button.act-card")).toHaveCount(all.length);
   for (const shelf of shelves) {
     const region = page.getByRole("region", { name: shelf.labelFr, exact: true });
     const mine = entries.filter((e) => e.domain === shelf.code);
-    await expect(region.locator("button.act-card")).toHaveCount(mine.length);
+    const minePast = earlier.filter((e) => e.domain === shelf.code);
+    await expect(region.locator("button.act-card")).toHaveCount(mine.length + minePast.length);
     for (const e of mine) {
       const c = region.locator(`button.act-card[data-activity="${e.lessonVersionId}"]`);
       await expect(c.locator(".act-card__title")).toHaveText(e.title);
       await expect(c.locator(".badge")).toHaveText(STATUS_FR[e.status]);
       await expect(c).toBeEnabled();
     }
+    // The shelf's other cards are exactly the earlier ones; the fixture is reused, so any badge is right.
+    const pastTitles: string[] = [];
+    for (const c of await region.locator("button.act-card").all()) {
+      const id = await c.getAttribute("data-activity");
+      if (id !== null && dailyIds.has(id)) continue;
+      await expect(c.locator(".act-card__title")).toHaveCount(1);
+      pastTitles.push((await c.locator(".act-card__title").textContent()) ?? "");
+      await expect(c.locator(".badge")).toHaveText(new RegExp(`^(${Object.values(STATUS_FR).join("|")})$`));
+      await expect(c).toBeEnabled();
+    }
+    expect(pastTitles.sort(), `earlier cards of ${shelf.labelFr}`).toEqual(minePast.map((e) => e.title).sort());
   }
 }
 
@@ -548,7 +627,8 @@ test.describe("TEKA V2 Phase 04 mouse tutorial and library (fixture app, browser
 
   test("library, desktop and phone: grade and domains, one independent revision and replay, no write", async ({ browser }, info) => {
     const fx = await secretStep("load the private fixture", () => Promise.resolve(loadFixture(info.project.name)));
-    const desktop = await secretStep("sign in (desktop)", () => openSignedIn(browser, info, fx, DESKTOP, false));
+    const past = await secretStep("load the expected earlier cards", () => Promise.resolve(loadExpectedPast()));
+    const desktop = await secretStep("sign in (desktop)",() => openSignedIn(browser, info, fx, DESKTOP, false));
     let phone: Opened | null = null;
     try {
       await secretStep("library lists and revision", async () => {
@@ -560,14 +640,16 @@ test.describe("TEKA V2 Phase 04 mouse tutorial and library (fixture app, browser
           await openChildHome(page, childId);
           await tile(page, "library").click();
           await atPath(page, `/app/pilote/${childId}/bibliotheque`);
-          await expectLibrary(page, before);
+          await expectLibrary(page, before, past);
           // Another grade's lesson is never listed.
-          const own = new Set(expectedEntries(before).map((e) => e.title));
-          for (const other of ready) {
-            if (other.before.view.placement.gradeCode === before.view.placement.gradeCode) continue;
-            for (const e of expectedEntries(other.before)) {
-              if (!own.has(e.title)) await expect(page.locator(".act-card__title").getByText(e.title, { exact: true })).toHaveCount(0);
-            }
+          const grade = before.view.placement.gradeCode;
+          const own = new Set(libraryTitles(past, before));
+          const foreign = new Set([
+            ...past.filter((p) => p.grade !== grade).map((p) => p.title),
+            ...ready.filter((o) => o.before.view.placement.gradeCode !== grade).flatMap((o) => libraryTitles(past, o.before)),
+          ]);
+          for (const title of foreign) {
+            if (!own.has(title)) await expect(page.locator(".act-card__title").getByText(title, { exact: true })).toHaveCount(0);
           }
           await expectAccessible(page, "library, desktop");
         }
@@ -577,7 +659,7 @@ test.describe("TEKA V2 Phase 04 mouse tutorial and library (fixture app, browser
         // The loop above ended on this child's library.
         await reviseAndReplay(page, entry);
         await page.reload();
-        await expectLibrary(page, target.before);
+        await expectLibrary(page, target.before, past);
         await page.getByRole("link", { name: "Accueil", exact: true }).click();
         await atPath(page, `/app/pilote/${target.childId}`);
         for (const { childId, before } of ready) {
@@ -589,7 +671,7 @@ test.describe("TEKA V2 Phase 04 mouse tutorial and library (fixture app, browser
         await openChildHome(small, target.childId);
         await tile(small, "library").tap();
         await atPath(small, `/app/pilote/${target.childId}/bibliotheque`);
-        await expectLibrary(small, target.before);
+        await expectLibrary(small, target.before, past);
         await expectAccessible(small, "library, phone");
         await card(small, entry.lessonVersionId).tap();
         const r = small.getByRole("region", { name: COPY.playerRegion, exact: true });
@@ -611,13 +693,14 @@ test.describe("TEKA V2 Phase 04 mouse tutorial and library (fixture app, browser
 
   test("anonymous and unknown child: no library or tutorial content", async ({ browser }, info) => {
     const fx = await secretStep("load the private fixture", () => Promise.resolve(loadFixture(info.project.name)));
-    const signedIn = await secretStep("sign in", () => openSignedIn(browser, info, fx, DESKTOP, false));
+    const past = await secretStep("load the expected earlier cards", () => Promise.resolve(loadExpectedPast()));
+    const signedIn = await secretStep("sign in",() => openSignedIn(browser, info, fx, DESKTOP, false));
     const anonymous = await browser.newContext(contextOptions(info, DESKTOP, false));
     try {
       await secretStep("refusals", async () => {
         const [first] = await readyChildren(signedIn.page, fx);
         if (!first) refuse("no ready child");
-        const titles = expectedEntries(first.before).map((e) => e.title);
+        const titles = libraryTitles(past, first.before);
         const base = `/app/pilote/${first.childId}`;
 
         const page = await anonymous.newPage();

@@ -1,0 +1,119 @@
+{
+  "schema": "teka-v2-september-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-9017",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2026-09-15",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Où y en a-t-il le plus ?",
+      "parentSummaryFr": "Votre enfant compare un petit et un grand groupe : une banane et trois bananes. À la maison, mettez les objets de deux tas face à face, un avec un, et regardez où il en reste.",
+      "objectiveIds": ["MAT.CARD.PS.01"],
+      "activities": [
+        {
+          "key": "d0915-un-trois",
+          "kind": "compare_quantities",
+          "objectiveId": "MAT.CARD.PS.01",
+          "introFr": "Regarde comment je fais. Je mets une tasse du haut avec une tasse du bas. En haut, il reste des tasses. En haut, il y en a plus.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-PS-0915-A1-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-B3-PS-DEMO-CUPS-PAIR", "version": 1 },
+          "promptFr": "Touche le groupe où il y a le plus de bananes.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-PS-0915-A1-PROMPT", "version": 1 },
+          "helpFr": "Prends une banane ici avec une banane là. Où reste-t-il des bananes ?",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-PS-0915-A1-HELP", "version": 1 },
+          "positiveFr": "Oui, ici il y a plus de bananes.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-PS-0915-A1-POS", "version": 1 },
+          "retryFr": "Regarde encore les deux groupes. Cherche où il y en a beaucoup.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-PS-0915-A1-RETRY", "version": 1 },
+          "params": {
+            "target": "most",
+            "groups": [
+              { "key": "groupe-1", "labelFr": "le premier groupe", "illustration": { "mediaId": "MED2-P04-ART-B3-PS-BANANA-1-SPREAD", "version": 1 }, "quantity": 1, "distribution": "spread" },
+              { "key": "groupe-2", "labelFr": "le deuxième groupe", "illustration": { "mediaId": "MED2-P04-ART-B3-PS-BANANA-3-SPREAD", "version": 1 }, "quantity": 3, "distribution": "spread" }
+            ]
+          }
+        },
+        {
+          "key": "d0915-change",
+          "kind": "compare_quantities",
+          "objectiveId": "MAT.CARD.PS.01",
+          "introFr": "Les bananes ont changé de place. Souviens-toi des tasses : une avec une, puis on regarde ce qui reste.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-PS-0915-A2-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-B3-PS-DEMO-CUPS-PAIR", "version": 1 },
+          "promptFr": "Où y a-t-il le plus de bananes ?",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-PS-0915-A2-PROMPT", "version": 1 },
+          "helpFr": "Montre les bananes de chaque côté avec ton doigt. Un côté en a encore.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-PS-0915-A2-HELP", "version": 1 },
+          "positiveFr": "Voilà le groupe qui a le plus de bananes.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-PS-0915-A2-POS", "version": 1 },
+          "retryFr": "On regarde encore. Une banane avec une banane, puis ce qui reste.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-PS-0915-A2-RETRY", "version": 1 },
+          "params": {
+            "target": "most",
+            "groups": [
+              { "key": "groupe-1", "labelFr": "le premier groupe", "illustration": { "mediaId": "MED2-P04-ART-B3-PS-BANANA-3-SPREAD", "version": 1 }, "quantity": 3, "distribution": "spread" },
+              { "key": "groupe-2", "labelFr": "le deuxième groupe", "illustration": { "mediaId": "MED2-P04-ART-B3-PS-BANANA-1-SPREAD", "version": 1 }, "quantity": 1, "distribution": "spread" }
+            ]
+          }
+        },
+        {
+          "key": "d0915-serrees",
+          "kind": "compare_quantities",
+          "objectiveId": "MAT.CARD.PS.01",
+          "introFr": "Parfois, les fruits sont serrés les uns contre les autres. Regarde bien chaque banane.",
+          "introAudio": { "mediaId": "MED2-P04-VOICE-PS-0915-A3-INTRO", "version": 1 },
+          "introIllustration": { "mediaId": "MED2-P04-ART-B3-PS-DEMO-CUPS-PAIR", "version": 1 },
+          "promptFr": "Montre où il y a le plus de bananes.",
+          "promptAudio": { "mediaId": "MED2-P04-VOICE-PS-0915-A3-PROMPT", "version": 1 },
+          "helpFr": "Même serrées, les bananes sont là. Touche-les une par une des yeux.",
+          "helpAudio": { "mediaId": "MED2-P04-VOICE-PS-0915-A3-HELP", "version": 1 },
+          "positiveFr": "Oui, les bananes serrées sont plus nombreuses.",
+          "positiveAudio": { "mediaId": "MED2-P04-VOICE-PS-0915-A3-POS", "version": 1 },
+          "retryFr": "Regarde chaque banane des deux côtés, tranquillement.",
+          "retryAudio": { "mediaId": "MED2-P04-VOICE-PS-0915-A3-RETRY", "version": 1 },
+          "params": {
+            "target": "most",
+            "groups": [
+              { "key": "groupe-1", "labelFr": "le premier groupe", "illustration": { "mediaId": "MED2-P04-ART-B3-PS-BANANA-1-SPREAD", "version": 1 }, "quantity": 1, "distribution": "spread" },
+              { "key": "groupe-2", "labelFr": "le deuxième groupe", "illustration": { "mediaId": "MED2-P04-ART-B3-PS-BANANA-3-COMPACT", "version": 1 }, "quantity": 3, "distribution": "compact" }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Authoring requests only: no bytes, digests, rights or review.",
+    "illustrationStyle": "Flat, warm, child-friendly, plain light background. No text, numerals, arrows or answer marks.",
+    "groupCanvas": { "grid": 40, "rule": "Every BANANA-Q-LAYOUT id is an alias of MED2-P04-ART-B3-PS-BANANA-SPRITE (same bytes, same digest), never a drawing of a collection. The player repeats the single banana at the fixed cells for the lesson quantity and distribution." },
+    "requests": [
+      { "mediaId": "MED2-P04-ART-B3-PS-DEMO-CUPS-PAIR", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "En haut trois tasses, en bas une tasse.", "contentDetail": "NEW. Worked example only: a top row of three identical cups and a bottom row of one identical cup, placed exactly under the first top cup. The other two top cups have nothing below. No lines, no bananas.", "usedBy": ["PS:d0915-un-trois:intro_illustration", "PS:d0915-change:intro_illustration", "PS:d0915-serrees:intro_illustration"] },
+      { "mediaId": "MED2-P04-ART-B3-PS-BANANA-SPRITE", "version": 1, "kind": "illustration", "role": "style-master", "grades": ["PS"], "altFr": "Une banane.", "contentDetail": "The single banana sprite: same bytes as MED2-PILOT-ART-BANANA (one whole yellow banana, alone). No new drawing.", "usedBy": [] },
+      { "mediaId": "MED2-P04-ART-B3-PS-BANANA-1-SPREAD", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Une banane.", "contentDetail": "Alias of MED2-P04-ART-B3-PS-BANANA-SPRITE (same bytes).", "group": { "quantity": 1, "layout": "SPREAD", "shellStyle": "MED2-P04-ART-B3-PS-BANANA-SPRITE", "cells": [[20, 20]] }, "usedBy": ["PS:d0915-un-trois:group:groupe-1", "PS:d0915-change:group:groupe-2", "PS:d0915-serrees:group:groupe-1"] },
+      { "mediaId": "MED2-P04-ART-B3-PS-BANANA-3-SPREAD", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Une banane.", "contentDetail": "Alias of MED2-P04-ART-B3-PS-BANANA-SPRITE (same bytes).", "group": { "quantity": 3, "layout": "SPREAD", "shellStyle": "MED2-P04-ART-B3-PS-BANANA-SPRITE", "cells": [[6, 6], [27, 20], [6, 34]] }, "usedBy": ["PS:d0915-un-trois:group:groupe-2", "PS:d0915-change:group:groupe-1"] },
+      { "mediaId": "MED2-P04-ART-B3-PS-BANANA-3-COMPACT", "version": 1, "kind": "illustration", "grades": ["PS"], "altFr": "Une banane.", "contentDetail": "Alias of MED2-P04-ART-B3-PS-BANANA-SPRITE (same bytes).", "group": { "quantity": 3, "layout": "COMPACT", "shellStyle": "MED2-P04-ART-B3-PS-BANANA-SPRITE", "cells": [[16, 16], [24, 16], [20, 24]] }, "usedBy": ["PS:d0915-serrees:group:groupe-2"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0915-A1-INTRO", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Regarde comment je fais. Je mets une tasse du haut avec une tasse du bas. En haut, il reste des tasses. En haut, il y en a plus.", "usedBy": ["PS:d0915-un-trois:intro_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0915-A1-PROMPT", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Touche le groupe où il y a le plus de bananes.", "usedBy": ["PS:d0915-un-trois:prompt_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0915-A1-HELP", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Prends une banane ici avec une banane là. Où reste-t-il des bananes ?", "usedBy": ["PS:d0915-un-trois:help_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0915-A1-POS", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Oui, ici il y a plus de bananes.", "usedBy": ["PS:d0915-un-trois:positive_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0915-A1-RETRY", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Regarde encore les deux groupes. Cherche où il y en a beaucoup.", "usedBy": ["PS:d0915-un-trois:retry_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0915-A2-INTRO", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Les bananes ont changé de place. Souviens-toi des tasses : une avec une, puis on regarde ce qui reste.", "usedBy": ["PS:d0915-change:intro_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0915-A2-PROMPT", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Où y a-t-il le plus de bananes ?", "usedBy": ["PS:d0915-change:prompt_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0915-A2-HELP", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Montre les bananes de chaque côté avec ton doigt. Un côté en a encore.", "usedBy": ["PS:d0915-change:help_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0915-A2-POS", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Voilà le groupe qui a le plus de bananes.", "usedBy": ["PS:d0915-change:positive_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0915-A2-RETRY", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "On regarde encore. Une banane avec une banane, puis ce qui reste.", "usedBy": ["PS:d0915-change:retry_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0915-A3-INTRO", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Parfois, les fruits sont serrés les uns contre les autres. Regarde bien chaque banane.", "usedBy": ["PS:d0915-serrees:intro_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0915-A3-PROMPT", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Montre où il y a le plus de bananes.", "usedBy": ["PS:d0915-serrees:prompt_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0915-A3-HELP", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Même serrées, les bananes sont là. Touche-les une par une des yeux.", "usedBy": ["PS:d0915-serrees:help_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0915-A3-POS", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Oui, les bananes serrées sont plus nombreuses.", "usedBy": ["PS:d0915-serrees:positive_audio"] },
+      { "mediaId": "MED2-P04-VOICE-PS-0915-A3-RETRY", "version": 1, "kind": "audio", "grades": ["PS"], "transcriptFr": "Regarde chaque banane des deux côtés, tranquillement.", "usedBy": ["PS:d0915-serrees:retry_audio"] }
+    ]
+  }
+}
