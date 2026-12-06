@@ -163,6 +163,8 @@ def render_row(lib, animals):
     inputs.append(meta)
     for i, a in enumerate(animals):
         t, meta = lib.sprite(a, THRESH.get(a, 34))
+        # Library sprites face right; mirrored so the queue faces the flag (the start: "le premier" is next to it).
+        t = t.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
         paste_bottom(im, fit(t, cell - 24, 170), (i + 1) * cell + cell // 2, ground)
         inputs.append(meta)
     return im, inputs

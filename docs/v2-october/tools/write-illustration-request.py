@@ -64,7 +64,7 @@ def main():
     (bd / "refs").mkdir(parents=True, exist_ok=True)
     needed = {}
     for g in ("SHARED", "PS", "MS", "GS"):
-        p = ROOT / "docs/v2-october/media/art-requests-%s.json" % g
+        p = ROOT / ("docs/v2-october/media/art-requests-%s.json" % g)
         if p.is_file():
             for e in json.loads(p.read_text(encoding="utf-8"))["requests"]:
                 needed.setdefault(e["mediaId"], set()).update(e.get("neededBy", []))
