@@ -26,7 +26,7 @@
             "mediaId": "MED2-DEC-ART-PATTERN-HATS-AB",
             "version": 1
           },
-          "promptFr": "Regarde la file de formes : rond, carré, triangle, rond, carré… Touche la forme qui vient ensuite.",
+          "promptFr": "Écoute la file de formes : rond, carré, triangle, rond, carré… Touche la forme qui vient ensuite.",
           "helpFr": "Dis la file à voix haute. Trois formes reviennent dans le même ordre. Après le carré, que vient-il ?",
           "positiveFr": "Oui : rond, carré, triangle, et on recommence. Après le carré vient le triangle.",
           "retryFr": "Pas encore. Écoute l’ordre : rond, carré, triangle. Après le carré, il y a toujours la même forme.",
@@ -36,7 +36,7 @@
                 "key": "rond",
                 "labelFr": "première image",
                 "illustration": {
-                  "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-BLUE-SMALL",
+                  "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-BLUE",
                   "version": 1
                 }
               },
@@ -52,7 +52,7 @@
                 "key": "triangle",
                 "labelFr": "troisième image",
                 "illustration": {
-                  "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-BLUE-BIG",
+                  "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-BLUE",
                   "version": 1
                 }
               }
@@ -89,7 +89,7 @@
             "mediaId": "MED2-DEC-ART-PATTERN-BALLS-RED-BLUE",
             "version": 1
           },
-          "promptFr": "Regarde la file de fruits : banane, mangue, mangue, banane, mangue, mangue… Touche le fruit qui vient ensuite.",
+          "promptFr": "Écoute la file de fruits : banane, mangue, mangue, banane, mangue, mangue… Touche le fruit qui vient ensuite.",
           "helpFr": "Cherche le morceau qui se répète : une banane, puis deux mangues. Les deux mangues sont déjà là ?",
           "positiveFr": "Oui : après deux mangues, la suite recommence avec une banane.",
           "retryFr": "Pas encore. Le morceau qui revient, c’est : banane, mangue, mangue. Après deux mangues, on recommence.",
@@ -152,7 +152,7 @@
             "mediaId": "MED2-DEC-ART-TOWER-2",
             "version": 1
           },
-          "promptFr": "Regarde la file de tours : un cube, deux cubes, trois cubes… Touche la tour qui vient ensuite.",
+          "promptFr": "Écoute la file de tours : un cube, deux cubes, trois cubes… Touche la tour qui vient ensuite.",
           "helpFr": "Compte les cubes de chaque tour de la file. À chaque fois, combien de cubes en plus ?",
           "positiveFr": "Oui : un, deux, trois, puis quatre cubes. La tour grandit d’un cube à chaque fois.",
           "retryFr": "Pas encore. Chaque tour a un cube de plus que la précédente. Après trois cubes, combien ?",
@@ -229,14 +229,14 @@
         ]
       },
       {
-        "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-BLUE-SMALL",
+        "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-BLUE",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Un petit rond bleu.",
-        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Small flat blue circle centred on a cream card.",
+        "altFr": "Un rond bleu.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Medium blue circle, same size as SHAPE-SQUARE-BLUE, so pattern choices differ only by shape. Added after the fresh-context review (2026-12-06).",
         "usedBy": [
           "GS:gs1217-1:choice:rond"
         ]
@@ -255,14 +255,14 @@
         ]
       },
       {
-        "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-BLUE-BIG",
+        "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-BLUE",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Un grand triangle bleu.",
-        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Large flat blue equilateral triangle, point up.",
+        "altFr": "Un triangle bleu.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Medium blue triangle, point up, same size as SHAPE-SQUARE-BLUE, so pattern choices differ only by shape. Added after the fresh-context review (2026-12-06).",
         "usedBy": [
           "GS:gs1217-1:choice:triangle"
         ]
@@ -393,7 +393,7 @@
         "usedBy": [
           "GS:gs1217-1:prompt_audio"
         ],
-        "transcriptFr": "Regarde la file de formes : rond, carré, triangle, rond, carré… Touche la forme qui vient ensuite."
+        "transcriptFr": "Écoute la file de formes : rond, carré, triangle, rond, carré… Touche la forme qui vient ensuite."
       },
       {
         "mediaId": "MED2-DEC-V-GS-1217-1-HELP",
@@ -453,7 +453,7 @@
         "usedBy": [
           "GS:gs1217-2:prompt_audio"
         ],
-        "transcriptFr": "Regarde la file de fruits : banane, mangue, mangue, banane, mangue, mangue… Touche le fruit qui vient ensuite."
+        "transcriptFr": "Écoute la file de fruits : banane, mangue, mangue, banane, mangue, mangue… Touche le fruit qui vient ensuite."
       },
       {
         "mediaId": "MED2-DEC-V-GS-1217-2-HELP",
@@ -513,7 +513,7 @@
         "usedBy": [
           "GS:gs1217-3:prompt_audio"
         ],
-        "transcriptFr": "Regarde la file de tours : un cube, deux cubes, trois cubes… Touche la tour qui vient ensuite."
+        "transcriptFr": "Écoute la file de tours : un cube, deux cubes, trois cubes… Touche la tour qui vient ensuite."
       },
       {
         "mediaId": "MED2-DEC-V-GS-1217-3-HELP",

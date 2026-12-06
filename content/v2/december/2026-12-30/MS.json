@@ -185,43 +185,43 @@
           "key": "ms1230-3",
           "kind": "listen_and_choose",
           "objectiveId": "MAT.PAT.MS.01",
-          "introFr": "Regarde ces tours de cubes. À chaque fois, la tour grandit. À la fin, une place est vide.",
+          "introFr": "Pour la fête, Oka aligne des fruits. Un morceau revient toujours pareil. À la fin, une place est vide.",
           "introIllustration": {
-            "mediaId": "MED2-DEC-ART-PATTERN-TOWERS-GROWING",
+            "mediaId": "MED2-DEC-ART-PATTERN-FRUITS-ABB",
             "version": 1
           },
-          "promptFr": "Un cube, deux cubes, trois cubes… Quelle tour va dans la place vide ?",
-          "helpFr": "Chaque tour a un cube de plus que celle d’avant.",
-          "positiveFr": "Bravo : après trois cubes vient la tour de quatre cubes.",
-          "retryFr": "Pas encore. Ajoute un seul cube à la tour de trois.",
+          "promptFr": "Banane, mangue, mangue, banane, mangue, mangue… Quel fruit va dans la place vide ?",
+          "helpFr": "Trouve le morceau qui revient : une banane, puis deux mangues.",
+          "positiveFr": "Bravo : après deux mangues, on recommence avec une banane.",
+          "retryFr": "Pas encore. Après deux mangues, le morceau recommence.",
           "params": {
             "choices": [
               {
-                "key": "deux",
+                "key": "mangue",
                 "labelFr": "première image",
                 "illustration": {
-                  "mediaId": "MED2-DEC-ART-TOWER-2",
-                  "version": 1
+                  "mediaId": "MED2-PILOT-ART-MANGO",
+                  "version": 2
                 }
               },
               {
-                "key": "cinq",
+                "key": "banane",
                 "labelFr": "deuxième image",
                 "illustration": {
-                  "mediaId": "MED2-DEC-ART-TOWER-5",
-                  "version": 1
+                  "mediaId": "MED2-PILOT-ART-BANANA",
+                  "version": 2
                 }
               },
               {
-                "key": "quatre",
+                "key": "pomme",
                 "labelFr": "troisième image",
                 "illustration": {
-                  "mediaId": "MED2-DEC-ART-TOWER-4",
-                  "version": 1
+                  "mediaId": "MED2-PILOT-ART-APPLE",
+                  "version": 2
                 }
               }
             ],
-            "correctKey": "quatre"
+            "correctKey": "banane"
           },
           "introAudio": {
             "mediaId": "MED2-DEC-V-MS-1230-3-INTRO",
@@ -410,55 +410,55 @@
         ]
       },
       {
-        "mediaId": "MED2-DEC-ART-PATTERN-TOWERS-GROWING",
+        "mediaId": "MED2-DEC-ART-PATTERN-FRUITS-ABB",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Des tours de cubes : un cube, deux cubes, trois cubes, puis une place vide.",
-        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Row of towers of 1, 2, 3 cubes, then a dashed empty slot.",
+        "altFr": "Une file : banane, mangue, mangue, banane, mangue, mangue, puis une place vide.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_composite): Composite of existing banana and mango pictures in a row A B B A B B, then a dashed empty slot.",
         "usedBy": [
           "MS:ms1230-3:intro_illustration"
         ]
       },
       {
-        "mediaId": "MED2-DEC-ART-TOWER-2",
-        "version": 1,
+        "mediaId": "MED2-PILOT-ART-MANGO",
+        "version": 2,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Une tour de deux cubes.",
-        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Two identical wooden cubes stacked, drawn flat.",
+        "altFr": "Une mangue jaune et orange.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "MS:ms1230-3:choice:deux"
+          "MS:ms1230-3:choice:mangue"
         ]
       },
       {
-        "mediaId": "MED2-DEC-ART-TOWER-5",
-        "version": 1,
+        "mediaId": "MED2-PILOT-ART-BANANA",
+        "version": 2,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Une tour de cinq cubes.",
-        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Five identical wooden cubes stacked.",
+        "altFr": "Une banane jaune.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "MS:ms1230-3:choice:cinq"
+          "MS:ms1230-3:choice:banane"
         ]
       },
       {
-        "mediaId": "MED2-DEC-ART-TOWER-4",
-        "version": 1,
+        "mediaId": "MED2-PILOT-ART-APPLE",
+        "version": 2,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Une tour de quatre cubes.",
-        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Four identical wooden cubes stacked.",
+        "altFr": "Une pomme rouge.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "MS:ms1230-3:choice:quatre"
+          "MS:ms1230-3:choice:pomme"
         ]
       },
       {
@@ -591,7 +591,7 @@
         "usedBy": [
           "MS:ms1230-3:intro_audio"
         ],
-        "transcriptFr": "Regarde ces tours de cubes. À chaque fois, la tour grandit. À la fin, une place est vide."
+        "transcriptFr": "Pour la fête, Oka aligne des fruits. Un morceau revient toujours pareil. À la fin, une place est vide."
       },
       {
         "mediaId": "MED2-DEC-V-MS-1230-3-PROMPT",
@@ -603,7 +603,7 @@
         "usedBy": [
           "MS:ms1230-3:prompt_audio"
         ],
-        "transcriptFr": "Un cube, deux cubes, trois cubes… Quelle tour va dans la place vide ?"
+        "transcriptFr": "Banane, mangue, mangue, banane, mangue, mangue… Quel fruit va dans la place vide ?"
       },
       {
         "mediaId": "MED2-DEC-V-MS-1230-3-HELP",
@@ -615,7 +615,7 @@
         "usedBy": [
           "MS:ms1230-3:help_audio"
         ],
-        "transcriptFr": "Chaque tour a un cube de plus que celle d’avant."
+        "transcriptFr": "Trouve le morceau qui revient : une banane, puis deux mangues."
       },
       {
         "mediaId": "MED2-DEC-V-MS-1230-3-POS",
@@ -627,7 +627,7 @@
         "usedBy": [
           "MS:ms1230-3:positive_audio"
         ],
-        "transcriptFr": "Bravo : après trois cubes vient la tour de quatre cubes."
+        "transcriptFr": "Bravo : après deux mangues, on recommence avec une banane."
       },
       {
         "mediaId": "MED2-DEC-V-MS-1230-3-RETRY",
@@ -639,7 +639,7 @@
         "usedBy": [
           "MS:ms1230-3:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Ajoute un seul cube à la tour de trois."
+        "transcriptFr": "Pas encore. Après deux mangues, le morceau recommence."
       }
     ]
   }

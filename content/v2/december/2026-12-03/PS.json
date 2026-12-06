@@ -12,7 +12,7 @@
     "lesson": {
       "schema": "teka-v2-pilot/1",
       "titleFr": "Écoute bien la fin du mot",
-      "parentSummaryFr": "Votre enfant entend des mots qui commencent pareil, comme chat et chaise, et retrouve l’image du mot entier entendu. À la maison, si vous voulez, dites deux mots proches, « balle » et « balai », et cherchez ensemble ce qui change à la fin. C’est facultatif.",
+      "parentSummaryFr": "Votre enfant entend des mots qui commencent pareil, comme chat et chapeau, et retrouve l’image du mot entier entendu. À la maison, si vous voulez, dites deux mots proches, « balle » et « balai », et cherchez ensemble ce qui change à la fin. C’est facultatif.",
       "objectiveIds": [
         "LAN.PHON.PS.01"
       ],
@@ -21,7 +21,7 @@
           "key": "ps1203-1",
           "kind": "listen_and_choose",
           "objectiveId": "LAN.PHON.PS.01",
-          "introFr": "Certains mots commencent pareil. Écoute : « pomme », « poule ». Le début est pareil, la fin change. Écoute bien tout le mot.",
+          "introFr": "Certains mots commencent pareil. Écoute : « pomme », « porte ». Le début est pareil, la fin change. Écoute bien tout le mot.",
           "introIllustration": {
             "mediaId": "MED2-PILOT-ART-OKA-WAVE",
             "version": 1
@@ -381,7 +381,7 @@
         "usedBy": [
           "PS:ps1203-1:intro_audio"
         ],
-        "transcriptFr": "Certains mots commencent pareil. Écoute : « pomme », « poule ». Le début est pareil, la fin change. Écoute bien tout le mot."
+        "transcriptFr": "Certains mots commencent pareil. Écoute : « pomme », « porte ». Le début est pareil, la fin change. Écoute bien tout le mot."
       },
       {
         "mediaId": "MED2-DEC-V-PS-1203-1-PROMPT",

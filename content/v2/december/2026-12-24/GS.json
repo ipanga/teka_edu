@@ -12,7 +12,7 @@
     "lesson": {
       "schema": "teka-v2-pilot/1",
       "titleFr": "Composer une belle image",
-      "parentSummaryFr": "Moment à vivre avec un adulte. Votre enfant compare des formes et des couleurs, puis compose une décoration pour la fête avec des objets de la maison (bouchons, feuilles, cuillères, bouts de tissu) et explique ce qu’il a voulu montrer. L’écran guide seulement : il ne juge pas la composition et n’observe pas l’enfant. C’est facultatif.",
+      "parentSummaryFr": "Moment à vivre avec un adulte. Votre enfant compare des formes et des couleurs, puis compose une décoration pour la fête avec des objets de la maison (gobelets, feuilles, cuillères, bouts de tissu) et explique ce qu’il a voulu montrer. L’écran guide seulement : il ne juge pas la composition et n’observe pas l’enfant. C’est facultatif.",
       "objectiveIds": [
         "ART.VIS.GS.01"
       ],
@@ -112,7 +112,7 @@
                 }
               }
             ],
-            "adultPromptFr": "Sur une table ou au sol, l’enfant dispose des objets sûrs : bouchons, feuilles, cuillères, bouts de tissu. Demandez d’abord son idée. Laissez-le décider de la place et des couleurs. Pas de ciseaux ni de petits objets à avaler. Sans noter."
+            "adultPromptFr": "Sur une table ou au sol, l’enfant dispose des objets sûrs et assez grands : gobelets, feuilles, cuillères, bouts de tissu. Demandez d’abord son idée. Laissez-le décider. Pas de ciseaux, ni de bouchons ou perles qu’un petit pourrait avaler. Sans noter."
           },
           "introAudio": {
             "mediaId": "MED2-DEC-V-GS-1224-2-INTRO",

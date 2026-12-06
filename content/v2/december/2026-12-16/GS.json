@@ -26,7 +26,7 @@
             "mediaId": "MED2-P04-ART-MANGO-1",
             "version": 1
           },
-          "promptFr": "Malia met trois mangues dans son panier. Maman en ajoute deux. Touche le nombre de mangues dans le panier.",
+          "promptFr": "Malia met trois mangues dans son panier. Sa maman en ajoute deux. Touche le nombre de mangues dans le panier.",
           "helpFr": "Montre trois doigts. Ajoute deux doigts. Compte tous tes doigts levés.",
           "positiveFr": "Oui : trois mangues et deux mangues, cela fait cinq mangues.",
           "retryFr": "Pas encore. On ajoute : il y a plus de mangues qu’avant. Compte sur tes doigts : trois, puis encore deux.",
@@ -357,7 +357,7 @@
         "usedBy": [
           "GS:gs1216-1:prompt_audio"
         ],
-        "transcriptFr": "Malia met trois mangues dans son panier. Maman en ajoute deux. Touche le nombre de mangues dans le panier."
+        "transcriptFr": "Malia met trois mangues dans son panier. Sa maman en ajoute deux. Touche le nombre de mangues dans le panier."
       },
       {
         "mediaId": "MED2-DEC-V-GS-1216-1-HELP",

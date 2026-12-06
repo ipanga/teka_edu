@@ -102,8 +102,8 @@
             "mediaId": "MED2-PILOT-ART-OKA-WAVE",
             "version": 1
           },
-          "promptFr": "Touche l’image où Malia est seulement avec sa maman.",
-          "helpFr": "Regarde les personnes de chaque image. Où n’y a-t-il que Malia et sa maman ?",
+          "promptFr": "Touche l’image où Malia est avec sa maman, sans le grand-père ni le petit frère.",
+          "helpFr": "Regarde les personnes de chaque image. Où n’y a-t-il ni le grand-père ni le petit frère ?",
           "positiveFr": "Oui : au marché, Malia est avec sa maman.",
           "retryFr": "Pas encore. Cherche l’image sans le grand-père ni le petit frère.",
           "params": {
@@ -407,7 +407,7 @@
         "usedBy": [
           "MS:ms1222-2:prompt_audio"
         ],
-        "transcriptFr": "Touche l’image où Malia est seulement avec sa maman."
+        "transcriptFr": "Touche l’image où Malia est avec sa maman, sans le grand-père ni le petit frère."
       },
       {
         "mediaId": "MED2-DEC-V-MS-1222-2-HELP",
@@ -419,7 +419,7 @@
         "usedBy": [
           "MS:ms1222-2:help_audio"
         ],
-        "transcriptFr": "Regarde les personnes de chaque image. Où n’y a-t-il que Malia et sa maman ?"
+        "transcriptFr": "Regarde les personnes de chaque image. Où n’y a-t-il ni le grand-père ni le petit frère ?"
       },
       {
         "mediaId": "MED2-DEC-V-MS-1222-2-POS",

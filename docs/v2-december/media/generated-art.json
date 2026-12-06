@@ -647,6 +647,30 @@
     "verifiedAgainstOriginal": true
    },
    "conversion": "Pillow 11.3.0 ImageOps.fit wide Lanczos, WebP q90"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-BALL-ON-STOOL",
+   "version": 1,
+   "sha256": "9359b51a71dc981781cfc558528fd5ef3d694de7e76ad76cdb2fac6e2d85d455",
+   "bytes": 23426,
+   "widthPx": 512,
+   "heightPx": 512,
+   "altFr": "Une balle rouge posée sur le tabouret.",
+   "status": "generated_candidate",
+   "renderer": "OpenAI built-in image generation via Codex CLI (owner's ChatGPT subscription), no metered API",
+   "batch": "DEC-ILLUS-01",
+   "generatedOn": "2026-12-06",
+   "brief": "Same red ball and same small wooden stool as BALL-UNDER-STOOL; the ball rests on the seat. No person. Replaces the library MED2-P04-ART-BALL-ON-STOOL in December, whose child made the answer stand out (fresh-context review 2026-12-06).",
+   "generatedOriginal": {
+    "path": "/Users/Apple/.codex/generated_images/01a24c93-ac8d-7c21-b0c8-3f3ff3e9b08a/exec-d151dcd8-02b1-4d4e-aff1-79cbd37f016a.png",
+    "sha256": "d3671ae5628f74ad31e4d98fff50d44f78f194d54fb4966ce1e1e097b68c4713",
+    "sizePx": [
+     1254,
+     1254
+    ],
+    "verifiedAgainstOriginal": true
+   },
+   "conversion": "Pillow 11.3.0 ImageOps.fit square Lanczos, WebP q90"
   }
  ],
  "missing": []

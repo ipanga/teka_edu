@@ -91,7 +91,7 @@
             "version": 1
           },
           "promptFr": "Touche la mare.",
-          "helpFr": "La mare, c’est beaucoup d’eau par terre. Les tortues aiment y nager.",
+          "helpFr": "La mare, c’est beaucoup d’eau par terre, dans le jardin.",
           "positiveFr": "Oui, c’est la mare. Elle est pleine d’eau.",
           "retryFr": "Pas encore. Écoute : la mare.",
           "params": {
@@ -442,7 +442,7 @@
         "usedBy": [
           "PS:ps1204-2:help_audio"
         ],
-        "transcriptFr": "La mare, c’est beaucoup d’eau par terre. Les tortues aiment y nager."
+        "transcriptFr": "La mare, c’est beaucoup d’eau par terre, dans le jardin."
       },
       {
         "mediaId": "MED2-DEC-V-PS-1204-2-POS",

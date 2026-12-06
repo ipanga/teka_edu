@@ -27,10 +27,10 @@
             "mediaId": "MED2-DEC-ART-CHILD-LISTENS",
             "version": 1
           },
-          "promptFr": "Quel instrument fait un son grave, « boum, boum » ?",
-          "helpFr": "Un son grave est bas et profond. Pense à l’instrument qu’on frappe avec les mains, sur une peau tendue.",
-          "positiveFr": "Oui : le tam-tam fait « boum, boum », un son grave.",
-          "retryFr": "Pas encore. Écoute : « boum, boum ». Quel instrument est gros et se frappe avec la main ?",
+          "promptFr": "Quel instrument fait le son le plus grave, tout bas, comme une grosse voix ?",
+          "helpFr": "Un son grave est bas et profond. Pense à un gros instrument qu’on frappe avec les mains.",
+          "positiveFr": "Oui : le tam-tam fait un son grave, bas et profond.",
+          "retryFr": "Pas encore. Le son grave est bas, comme une grosse voix. Quel instrument est gros et se frappe avec la main ?",
           "params": {
             "choices": [
               {
@@ -90,10 +90,10 @@
             "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
             "version": 1
           },
-          "promptFr": "Écoute : « boum, ding, boum, ding, boum… » Quel instrument joue ensuite ?",
-          "helpFr": "Dis la suite à voix haute : « boum, ding, boum, ding, boum… » Quel son vient après « boum » ?",
-          "positiveFr": "Oui : après « boum » vient « ding ». C’est la cloche qui joue.",
-          "retryFr": "Pas encore. Dans cette suite, après chaque « boum » vient un « ding ».",
+          "promptFr": "Écoute : « boum, ding, ding, boum, ding, ding, boum… » Quel instrument joue ensuite ?",
+          "helpFr": "Trouve le morceau qui revient : un « boum », puis deux « ding ».",
+          "positiveFr": "Oui : après « boum » viennent deux « ding ». C’est la cloche.",
+          "retryFr": "Pas encore. Le morceau qui revient : un « boum », puis deux « ding ». Après « boum » ?",
           "params": {
             "choices": [
               {
@@ -346,7 +346,7 @@
         "usedBy": [
           "GS:gs1214-1:prompt_audio"
         ],
-        "transcriptFr": "Quel instrument fait un son grave, « boum, boum » ?"
+        "transcriptFr": "Quel instrument fait le son le plus grave, tout bas, comme une grosse voix ?"
       },
       {
         "mediaId": "MED2-DEC-V-GS-1214-1-HELP",
@@ -358,7 +358,7 @@
         "usedBy": [
           "GS:gs1214-1:help_audio"
         ],
-        "transcriptFr": "Un son grave est bas et profond. Pense à l’instrument qu’on frappe avec les mains, sur une peau tendue."
+        "transcriptFr": "Un son grave est bas et profond. Pense à un gros instrument qu’on frappe avec les mains."
       },
       {
         "mediaId": "MED2-DEC-V-GS-1214-1-POS",
@@ -370,7 +370,7 @@
         "usedBy": [
           "GS:gs1214-1:positive_audio"
         ],
-        "transcriptFr": "Oui : le tam-tam fait « boum, boum », un son grave."
+        "transcriptFr": "Oui : le tam-tam fait un son grave, bas et profond."
       },
       {
         "mediaId": "MED2-DEC-V-GS-1214-1-RETRY",
@@ -382,7 +382,7 @@
         "usedBy": [
           "GS:gs1214-1:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Écoute : « boum, boum ». Quel instrument est gros et se frappe avec la main ?"
+        "transcriptFr": "Pas encore. Le son grave est bas, comme une grosse voix. Quel instrument est gros et se frappe avec la main ?"
       },
       {
         "mediaId": "MED2-DEC-V-GS-1214-2-INTRO",
@@ -406,7 +406,7 @@
         "usedBy": [
           "GS:gs1214-2:prompt_audio"
         ],
-        "transcriptFr": "Écoute : « boum, ding, boum, ding, boum… » Quel instrument joue ensuite ?"
+        "transcriptFr": "Écoute : « boum, ding, ding, boum, ding, ding, boum… » Quel instrument joue ensuite ?"
       },
       {
         "mediaId": "MED2-DEC-V-GS-1214-2-HELP",
@@ -418,7 +418,7 @@
         "usedBy": [
           "GS:gs1214-2:help_audio"
         ],
-        "transcriptFr": "Dis la suite à voix haute : « boum, ding, boum, ding, boum… » Quel son vient après « boum » ?"
+        "transcriptFr": "Trouve le morceau qui revient : un « boum », puis deux « ding »."
       },
       {
         "mediaId": "MED2-DEC-V-GS-1214-2-POS",
@@ -430,7 +430,7 @@
         "usedBy": [
           "GS:gs1214-2:positive_audio"
         ],
-        "transcriptFr": "Oui : après « boum » vient « ding ». C’est la cloche qui joue."
+        "transcriptFr": "Oui : après « boum » viennent deux « ding ». C’est la cloche."
       },
       {
         "mediaId": "MED2-DEC-V-GS-1214-2-RETRY",
@@ -442,7 +442,7 @@
         "usedBy": [
           "GS:gs1214-2:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Dans cette suite, après chaque « boum » vient un « ding »."
+        "transcriptFr": "Pas encore. Le morceau qui revient : un « boum », puis deux « ding ». Après « boum » ?"
       },
       {
         "mediaId": "MED2-DEC-V-GS-1214-3-INTRO",

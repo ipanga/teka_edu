@@ -33,10 +33,10 @@
           "params": {
             "choices": [
               {
-                "key": "regarde",
+                "key": "touche",
                 "labelFr": "première image",
                 "illustration": {
-                  "mediaId": "MED2-DEC-ART-CHILD-LOOKS",
+                  "mediaId": "MED2-DEC-ART-CHILD-TOUCHES",
                   "version": 1
                 }
               },
@@ -104,10 +104,10 @@
                 }
               },
               {
-                "key": "ecoute",
+                "key": "touche",
                 "labelFr": "deuxième image",
                 "illustration": {
-                  "mediaId": "MED2-DEC-ART-CHILD-LISTENS",
+                  "mediaId": "MED2-DEC-ART-CHILD-TOUCHES",
                   "version": 1
                 }
               },
@@ -230,17 +230,17 @@
         ]
       },
       {
-        "mediaId": "MED2-DEC-ART-CHILD-LOOKS",
+        "mediaId": "MED2-DEC-ART-CHILD-TOUCHES",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Un enfant regarde un oiseau avec ses yeux.",
-        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): A preschool child (same character family as the library children) looks attentively at a small bird on a branch; eyes clearly the focus.",
+        "altFr": "Un enfant touche doucement le pelage d’un chat.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): A preschool child gently strokes a sitting cat with an open hand.",
         "usedBy": [
-          "MS:ms1221-1:choice:regarde",
-          "MS:ms1221-2:choice:regarde"
+          "MS:ms1221-1:choice:touche",
+          "MS:ms1221-2:choice:touche"
         ]
       },
       {
@@ -267,8 +267,20 @@
         "altFr": "Un enfant écoute, la main derrière l’oreille.",
         "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): A preschool child cups a hand behind one ear to listen; a small bird sings nearby (no musical notes, no text).",
         "usedBy": [
-          "MS:ms1221-1:choice:ecoute",
-          "MS:ms1221-2:choice:ecoute"
+          "MS:ms1221-1:choice:ecoute"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-CHILD-LOOKS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un enfant regarde un oiseau avec ses yeux.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): A preschool child (same character family as the library children) looks attentively at a small bird on a branch; eyes clearly the focus.",
+        "usedBy": [
+          "MS:ms1221-2:choice:regarde"
         ]
       },
       {

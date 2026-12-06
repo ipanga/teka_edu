@@ -90,7 +90,7 @@
             "version": 1
           },
           "promptFr": "Qui fait « cot-cot » ?",
-          "helpFr": "« Cot-cot », c’est l’oiseau de la cour qui pond des œufs.",
+          "helpFr": "Écoute : « cot-cot ». Cherche le grand oiseau de la cour, pas le bébé.",
           "positiveFr": "Oui, la poule fait « cot-cot ».",
           "retryFr": "Pas encore. Écoute : « cot-cot ». C’est la poule.",
           "params": {
@@ -453,7 +453,7 @@
         "usedBy": [
           "PS:ps1214-2:help_audio"
         ],
-        "transcriptFr": "« Cot-cot », c’est l’oiseau de la cour qui pond des œufs."
+        "transcriptFr": "Écoute : « cot-cot ». Cherche le grand oiseau de la cour, pas le bébé."
       },
       {
         "mediaId": "MED2-DEC-V-PS-1214-2-POS",

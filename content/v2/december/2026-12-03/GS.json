@@ -21,7 +21,7 @@
           "key": "gs1203-1",
           "kind": "listen_and_choose",
           "objectiveId": "LAN.PHON.GS.01",
-          "introFr": "Écoute le mot « sac ». Au tout début, on entend le son « sss », comme un serpent qui siffle : « sss… ac ». Dis chaque nom tout doucement, et écoute son premier son.",
+          "introFr": "Écoute le mot « sac ». Au tout début, on entend un son qui siffle, comme un serpent. Dis chaque nom tout doucement, et écoute son premier son.",
           "introIllustration": {
             "mediaId": "MED2-P04-ART-B4-MS-SCHOOL-BAG",
             "version": 1
@@ -92,7 +92,7 @@
           "promptFr": "Touche l’outil dont le nom commence par le son « sss ».",
           "helpFr": "Dis le nom de chaque outil : le râteau, la pince, la scie. Lequel siffle au début ?",
           "positiveFr": "Oui : « scie » commence par « sss ».",
-          "retryFr": "Pas encore. Écoute le début de chaque nom : « rrr », « p », ou « sss » ?",
+          "retryFr": "Pas encore. Dis chaque nom doucement : lequel commence comme « sac » ?",
           "params": {
             "choices": [
               {
@@ -381,7 +381,7 @@
         "usedBy": [
           "GS:gs1203-1:intro_audio"
         ],
-        "transcriptFr": "Écoute le mot « sac ». Au tout début, on entend le son « sss », comme un serpent qui siffle : « sss… ac ». Dis chaque nom tout doucement, et écoute son premier son."
+        "transcriptFr": "Écoute le mot « sac ». Au tout début, on entend un son qui siffle, comme un serpent. Dis chaque nom tout doucement, et écoute son premier son."
       },
       {
         "mediaId": "MED2-DEC-V-GS-1203-1-PROMPT",
@@ -489,7 +489,7 @@
         "usedBy": [
           "GS:gs1203-2:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Écoute le début de chaque nom : « rrr », « p », ou « sss » ?"
+        "transcriptFr": "Pas encore. Dis chaque nom doucement : lequel commence comme « sac » ?"
       },
       {
         "mediaId": "MED2-DEC-V-GS-1203-3-INTRO",

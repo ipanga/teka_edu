@@ -84,7 +84,7 @@
           "key": "ps1224-2",
           "kind": "guided_practice",
           "objectiveId": "EVAR.REL.PS.01",
-          "introFr": "Quand Oka a peur ou n’aime pas quelque chose, il peut dire « stop ». Il peut aussi demander de l’aide à un grand.",
+          "introFr": "Quand Oka a peur ou n’aime pas quelque chose, il peut dire « stop ». Il peut aussi demander de l’aide à un adulte qu’il connaît.",
           "introIllustration": {
             "mediaId": "MED2-DEC-ART-OKA-SCARED",
             "version": 1
@@ -281,7 +281,7 @@
         "usedBy": [
           "PS:ps1224-2:intro_audio"
         ],
-        "transcriptFr": "Quand Oka a peur ou n’aime pas quelque chose, il peut dire « stop ». Il peut aussi demander de l’aide à un grand."
+        "transcriptFr": "Quand Oka a peur ou n’aime pas quelque chose, il peut dire « stop ». Il peut aussi demander de l’aide à un adulte qu’il connaît."
       },
       {
         "mediaId": "MED2-DEC-V-PS-1224-2-PROMPT",

@@ -68,6 +68,23 @@
   ]
  },
  {
+  "mediaId": "MED2-DEC-ART-COLLECTION-SHELL-6",
+  "version": 1,
+  "sha256": "eba8f6d398a7ec47af766e16c89d5d81b977f4a5c1565b6dcfc39210b5b15538",
+  "bytes": 64062,
+  "widthPx": 512,
+  "heightPx": 512,
+  "renderer": "local Pillow 11.3.0",
+  "font": null,
+  "libraryInputs": [
+   {
+    "mediaId": "MED2-PILOT-ART-SHELL",
+    "sha256": "7472fe12d89374879f8f55998c8096e717cac02c2a82998297c8565721cffe08",
+    "copies": 6
+   }
+  ]
+ },
+ {
   "mediaId": "MED2-DEC-ART-HOUSE-NO-ROOF",
   "version": 1,
   "sha256": "7665fba208810457ee8597b048c819f510ee6db3af455f349b44286e86eb1232",
@@ -129,8 +146,8 @@
  {
   "mediaId": "MED2-DEC-ART-LETTER-A-LOW",
   "version": 1,
-  "sha256": "c368cb82cd2629dce9de08e3966ee9a2c5cdaec718d59a24acacb28bfc842805",
-  "bytes": 582,
+  "sha256": "87e50bf7fd43b99ac29558cf23beede7957073d72da525fb3f9716187d407965",
+  "bytes": 544,
   "widthPx": 512,
   "heightPx": 512,
   "renderer": "local Pillow 11.3.0",
@@ -582,6 +599,17 @@
   "libraryInputs": []
  },
  {
+  "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-BLUE",
+  "version": 1,
+  "sha256": "861638085eb482698e4c573d1a45c3fe94cd12417b64c13d4d0d4704342b70c2",
+  "bytes": 766,
+  "widthPx": 512,
+  "heightPx": 512,
+  "renderer": "local Pillow 11.3.0",
+  "font": null,
+  "libraryInputs": []
+ },
+ {
   "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-BLUE-SMALL",
   "version": 1,
   "sha256": "53685dbde7d07eb78f32e9a174406920e49b9145262ff7427cd5ddcd8edd1e18",
@@ -663,6 +691,17 @@
   "version": 1,
   "sha256": "2fa240615ebfb7695f38bd6c0f3a232b8b3431bd896ea8b69abd3feb606b4237",
   "bytes": 122,
+  "widthPx": 512,
+  "heightPx": 512,
+  "renderer": "local Pillow 11.3.0",
+  "font": null,
+  "libraryInputs": []
+ },
+ {
+  "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-BLUE",
+  "version": 1,
+  "sha256": "0e2bf4a41ccdd1abc4c7f97a84a0da8df94e6ca99588125b4cb72cf8946cef14",
+  "bytes": 722,
   "widthPx": 512,
   "heightPx": 512,
   "renderer": "local Pillow 11.3.0",

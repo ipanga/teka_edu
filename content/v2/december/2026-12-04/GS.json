@@ -163,7 +163,7 @@
           "key": "gs1204-3",
           "kind": "listen_and_choose",
           "objectiveId": "LAN.LET.GS.01",
-          "introFr": "Dernière lettre du jour. Le a minuscule ne ressemble pas à sa capitale : il est rond, avec un petit trait sur le côté. Regarde bien la forme.",
+          "introFr": "Dernière lettre du jour. Le a minuscule ne ressemble pas à sa capitale. Écoute bien.",
           "introIllustration": {
             "mediaId": "MED2-DEC-ART-LETTER-A-CAP",
             "version": 1
@@ -471,7 +471,7 @@
         "usedBy": [
           "GS:gs1204-3:intro_audio"
         ],
-        "transcriptFr": "Dernière lettre du jour. Le a minuscule ne ressemble pas à sa capitale : il est rond, avec un petit trait sur le côté. Regarde bien la forme."
+        "transcriptFr": "Dernière lettre du jour. Le a minuscule ne ressemble pas à sa capitale. Écoute bien."
       },
       {
         "mediaId": "MED2-DEC-V-GS-1204-3-PROMPT",

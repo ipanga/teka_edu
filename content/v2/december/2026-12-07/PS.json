@@ -84,7 +84,7 @@
           "key": "ps1207-2",
           "kind": "listen_and_choose",
           "objectiveId": "LAN.VOC.PS.02",
-          "introFr": "La marchande vend aussi des jouets. Regarde ce citron : il est jaune. Maintenant, écoute bien.",
+          "introFr": "Au marché, il y a aussi des balles. Regarde ce citron : il est jaune. Maintenant, écoute bien.",
           "introIllustration": {
             "mediaId": "MED2-P04-ART-B2-PS-LEMON",
             "version": 1
@@ -441,7 +441,7 @@
         "usedBy": [
           "PS:ps1207-2:intro_audio"
         ],
-        "transcriptFr": "La marchande vend aussi des jouets. Regarde ce citron : il est jaune. Maintenant, écoute bien."
+        "transcriptFr": "Au marché, il y a aussi des balles. Regarde ce citron : il est jaune. Maintenant, écoute bien."
       },
       {
         "mediaId": "MED2-DEC-V-PS-1207-2-PROMPT",

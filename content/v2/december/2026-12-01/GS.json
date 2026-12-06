@@ -147,7 +147,7 @@
           "key": "gs1201-3",
           "kind": "listen_and_choose",
           "objectiveId": "LAN.VOC.GS.01",
-          "introFr": "La pluie tombe sur la cour. Les mots de l’eau sont nombreux : prendre un seau, aller au robinet, revenir. Écoute le dernier verbe.",
+          "introFr": "La pluie tombe sur la cour. Il y a beaucoup de verbes pour parler de l’eau. Écoute le dernier verbe.",
           "introIllustration": {
             "mediaId": "MED2-P04-ART-B2-GS-RAIN",
             "version": 1
@@ -441,7 +441,7 @@
         "usedBy": [
           "GS:gs1201-3:intro_audio"
         ],
-        "transcriptFr": "La pluie tombe sur la cour. Les mots de l’eau sont nombreux : prendre un seau, aller au robinet, revenir. Écoute le dernier verbe."
+        "transcriptFr": "La pluie tombe sur la cour. Il y a beaucoup de verbes pour parler de l’eau. Écoute le dernier verbe."
       },
       {
         "mediaId": "MED2-DEC-V-GS-1201-3-PROMPT",

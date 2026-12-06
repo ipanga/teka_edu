@@ -78,10 +78,10 @@ def text_card(font_path, ch, single_story_a=False):
     d = ImageDraw.Draw(im)
     if single_story_a:
         # School-print single-storey "a": a round bowl and a straight stem, same stroke weight as the font.
-        r, sw = 92, 30
-        cx, cy = 236, 300
-        d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=INK, width=sw)
-        d.rectangle([cx + r - sw, cy - r - 4, cx + r, cy + r + 6], fill=INK)
+        # Same box and stroke as the rendered "o" (x 167-345, y 154-356, stroke 48 px).
+        sw, top, bottom, x0, x1 = 46, 154, 356, 160, 352
+        d.ellipse([x0, top, x1 - 18, bottom], outline=INK, width=sw)
+        d.rectangle([x1 - sw, top, x1, bottom], fill=INK)
         return im
     size = 330
     font = ImageFont.truetype(font_path, size)
@@ -117,7 +117,7 @@ def strip(media, ids):
     return im, used
 
 
-def collection(media, mid, n, cols):
+def collection(media, mid, n, cols, thresh=34):
     """Exactly n copies of one library sprite, in rows of `cols`, no overlap (counting must be unambiguous)."""
     im = canvas()
     tile, sha = library_bytes(media, mid)
@@ -130,7 +130,7 @@ def collection(media, mid, n, cols):
     seeds += [(0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1)]
     for xy in seeds:
         if probe.getpixel(xy) != (255, 0, 255):
-            ImageDraw.floodfill(probe, xy, (255, 0, 255), thresh=34)
+            ImageDraw.floodfill(probe, xy, (255, 0, 255), thresh=thresh)
     tile.putdata([(r, g, b, 0) if q == (255, 0, 255) else (r, g, b, a) for (r, g, b, a), q in zip(tile.getdata(), probe.getdata())])
     rows = -(-n // cols)
     cell = min((S - 40) // cols, (S - 40) // rows)
@@ -196,6 +196,7 @@ def build(media, font):
         "SHAPE-TRIANGLE-BLUE-BIG": ("TRIANGLE", "BLUE", "BIG", False), "SHAPE-TRIANGLE-YELLOW-SMALL": ("TRIANGLE", "YELLOW", "SMALL", False),
         "SHAPE-TRIANGLE-RED": ("TRIANGLE", "RED", None, False), "SHAPE-TRIANGLE-GREEN-TURNED": ("TRIANGLE", "GREEN", None, True),
         "SHAPE-SQUARE-GREEN-TURNED": ("SQUARE", "GREEN", None, True), "SHAPE-RECTANGLE-GREEN": ("RECTANGLE", "GREEN", None, False),
+        "SHAPE-CIRCLE-BLUE": ("CIRCLE", "BLUE", None, False), "SHAPE-TRIANGLE-BLUE": ("TRIANGLE", "BLUE", None, False),
     }
     for mid, (k, c, sz, turned) in specs.items():
         im = canvas()
@@ -256,6 +257,7 @@ def build(media, font):
         out["NUMERAL-%d" % n] = (text_card(font, str(n)), [])
     out["NUMBER-STRIP-GAP-6"] = (number_strip(font, 6), [])
     out["COLLECTION-MANGO-6"] = collection(media, "MED2-PILOT-ART-MANGO", 6, 3)
+    out["COLLECTION-SHELL-6"] = collection(media, "MED2-PILOT-ART-SHELL", 6, 3, thresh=14)
     out["COLLECTION-SEED-8"] = collection(media, "MED2-P04-ART-B2-GS-SEED", 8, 4)
     out["COLLECTION-FLOWER-9"] = collection(media, "MED2-PILOT-ART-FLOWER", 9, 3)
     out["COLLECTION-BEAD-10"] = collection(media, "MED2-P04-ART-B4-GS-BEAD", 10, 5)

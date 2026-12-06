@@ -33,10 +33,10 @@
           "params": {
             "choices": [
               {
-                "key": "ecoute",
+                "key": "touche",
                 "labelFr": "première image",
                 "illustration": {
-                  "mediaId": "MED2-DEC-ART-CHILD-LISTENS",
+                  "mediaId": "MED2-DEC-ART-CHILD-TOUCHES",
                   "version": 1
                 }
               },
@@ -230,17 +230,18 @@
         ]
       },
       {
-        "mediaId": "MED2-DEC-ART-CHILD-LISTENS",
+        "mediaId": "MED2-DEC-ART-CHILD-TOUCHES",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "PS"
         ],
-        "altFr": "Un enfant écoute, la main derrière l’oreille.",
-        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): A preschool child cups a hand behind one ear to listen; a small bird sings nearby (no musical notes, no text).",
+        "altFr": "Un enfant touche doucement le pelage d’un chat.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): A preschool child gently strokes a sitting cat with an open hand.",
         "usedBy": [
-          "PS:ps1218-1:choice:ecoute",
-          "PS:ps1218-2:choice:ecoute"
+          "PS:ps1218-1:choice:touche",
+          "PS:ps1218-2:intro_illustration",
+          "PS:ps1218-3:choice:touche"
         ]
       },
       {
@@ -273,17 +274,16 @@
         ]
       },
       {
-        "mediaId": "MED2-DEC-ART-CHILD-TOUCHES",
+        "mediaId": "MED2-DEC-ART-CHILD-LISTENS",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "PS"
         ],
-        "altFr": "Un enfant touche doucement le pelage d’un chat.",
-        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): A preschool child gently strokes a sitting cat with an open hand.",
+        "altFr": "Un enfant écoute, la main derrière l’oreille.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): A preschool child cups a hand behind one ear to listen; a small bird sings nearby (no musical notes, no text).",
         "usedBy": [
-          "PS:ps1218-2:intro_illustration",
-          "PS:ps1218-3:choice:touche"
+          "PS:ps1218-2:choice:ecoute"
         ]
       },
       {

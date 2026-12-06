@@ -162,7 +162,7 @@
                 "key": "rond",
                 "labelFr": "première image",
                 "illustration": {
-                  "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-BLUE-SMALL",
+                  "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-BLUE",
                   "version": 1
                 }
               },
@@ -170,7 +170,7 @@
                 "key": "triangle",
                 "labelFr": "deuxième image",
                 "illustration": {
-                  "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-BLUE-BIG",
+                  "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-BLUE",
                   "version": 1
                 }
               },
@@ -333,27 +333,27 @@
         ]
       },
       {
-        "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-BLUE-SMALL",
+        "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-BLUE",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Un petit rond bleu.",
-        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Small flat blue circle centred on a cream card.",
+        "altFr": "Un rond bleu.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Medium blue circle, same size as SHAPE-SQUARE-BLUE, so pattern choices differ only by shape. Added after the fresh-context review (2026-12-06).",
         "usedBy": [
           "MS:ms1218-3:choice:rond"
         ]
       },
       {
-        "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-BLUE-BIG",
+        "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-BLUE",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Un grand triangle bleu.",
-        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Large flat blue equilateral triangle, point up.",
+        "altFr": "Un triangle bleu.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Medium blue triangle, point up, same size as SHAPE-SQUARE-BLUE, so pattern choices differ only by shape. Added after the fresh-context review (2026-12-06).",
         "usedBy": [
           "MS:ms1218-3:choice:triangle"
         ]

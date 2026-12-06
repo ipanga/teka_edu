@@ -26,7 +26,7 @@
             "mediaId": "MED2-P04-ART-OKA-CARRY-BALL",
             "version": 1
           },
-          "promptFr": "Malia a deux mangues. Maman lui en donne une autre. Touche l’image avec toutes ses mangues.",
+          "promptFr": "Malia a deux mangues. Sa maman lui en donne une autre. Touche l’image avec toutes ses mangues.",
           "helpFr": "Pense aux deux mangues, puis ajoutes-en une. Compte les mangues de chaque image.",
           "positiveFr": "Oui : deux mangues et encore une, cela fait trois mangues.",
           "retryFr": "Pas encore. Deux mangues, et une de plus : compte bien.",
@@ -152,10 +152,10 @@
             "mediaId": "MED2-P04-ART-B3-PS-DEMO-CUPS-PAIR",
             "version": 1
           },
-          "promptFr": "Malia veut un bouquet de quatre fleurs. Elle en a déjà deux. Touche l’image des fleurs qui manquent.",
-          "helpFr": "Pars de deux et compte jusqu’à quatre. Combien de fleurs ajoutes-tu ?",
-          "positiveFr": "Oui : deux fleurs et encore deux, cela fait quatre fleurs.",
-          "retryFr": "Pas encore. Pars de deux, et compte jusqu’à quatre sur tes doigts.",
+          "promptFr": "Malia veut un bouquet de quatre fleurs. Elle en a déjà une. Touche l’image des fleurs qui manquent.",
+          "helpFr": "Pars de un et compte jusqu’à quatre. Combien de fleurs ajoutes-tu ?",
+          "positiveFr": "Oui : une fleur et encore trois, cela fait quatre fleurs.",
+          "retryFr": "Pas encore. Pars de un, et compte jusqu’à quatre sur tes doigts.",
           "params": {
             "choices": [
               {
@@ -183,7 +183,7 @@
                 }
               }
             ],
-            "correctKey": "deux"
+            "correctKey": "trois"
           },
           "introAudio": {
             "mediaId": "MED2-DEC-V-MS-1216-3-INTRO",
@@ -381,7 +381,7 @@
         "usedBy": [
           "MS:ms1216-1:prompt_audio"
         ],
-        "transcriptFr": "Malia a deux mangues. Maman lui en donne une autre. Touche l’image avec toutes ses mangues."
+        "transcriptFr": "Malia a deux mangues. Sa maman lui en donne une autre. Touche l’image avec toutes ses mangues."
       },
       {
         "mediaId": "MED2-DEC-V-MS-1216-1-HELP",
@@ -501,7 +501,7 @@
         "usedBy": [
           "MS:ms1216-3:prompt_audio"
         ],
-        "transcriptFr": "Malia veut un bouquet de quatre fleurs. Elle en a déjà deux. Touche l’image des fleurs qui manquent."
+        "transcriptFr": "Malia veut un bouquet de quatre fleurs. Elle en a déjà une. Touche l’image des fleurs qui manquent."
       },
       {
         "mediaId": "MED2-DEC-V-MS-1216-3-HELP",
@@ -513,7 +513,7 @@
         "usedBy": [
           "MS:ms1216-3:help_audio"
         ],
-        "transcriptFr": "Pars de deux et compte jusqu’à quatre. Combien de fleurs ajoutes-tu ?"
+        "transcriptFr": "Pars de un et compte jusqu’à quatre. Combien de fleurs ajoutes-tu ?"
       },
       {
         "mediaId": "MED2-DEC-V-MS-1216-3-POS",
@@ -525,7 +525,7 @@
         "usedBy": [
           "MS:ms1216-3:positive_audio"
         ],
-        "transcriptFr": "Oui : deux fleurs et encore deux, cela fait quatre fleurs."
+        "transcriptFr": "Oui : une fleur et encore trois, cela fait quatre fleurs."
       },
       {
         "mediaId": "MED2-DEC-V-MS-1216-3-RETRY",
@@ -537,7 +537,7 @@
         "usedBy": [
           "MS:ms1216-3:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Pars de deux, et compte jusqu’à quatre sur tes doigts."
+        "transcriptFr": "Pas encore. Pars de un, et compte jusqu’à quatre sur tes doigts."
       }
     ]
   }

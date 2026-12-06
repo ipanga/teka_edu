@@ -160,20 +160,20 @@
           "key": "gs1231-3",
           "kind": "sort_by_group",
           "objectiveId": "MAT.CARD.GS.03",
-          "introFr": "Pour finir le mois, on relie les grands nombres aux chiffres. Un exemple : neuf fleurs. Je les compte une à une, de un à neuf. Le chiffre qui va avec, c’est le neuf.",
+          "introFr": "Pour finir le mois, on relie les quantités aux nombres écrits. Un exemple : neuf fleurs. Je les compte une à une, de un à neuf. Le nombre qui va avec, c’est le neuf.",
           "introIllustration": {
             "mediaId": "MED2-DEC-ART-COLLECTION-FLOWER-9",
             "version": 1
           },
-          "promptFr": "Range chaque image sous le bon chiffre : six, huit ou dix.",
-          "helpFr": "Prends une image et compte ses objets un par un, en les touchant du doigt. Puis cherche le chiffre qui dit ce nombre.",
-          "positiveFr": "Oui : six mangues, huit graines et dix perles. Tu sais compter jusqu’à dix !",
-          "retryFr": "Pas encore. Recompte l’image qui n’est pas à sa place, puis change-la de chiffre.",
+          "promptFr": "Range chaque image sous le bon nombre : six, huit ou dix.",
+          "helpFr": "Prends une image et compte ses objets un par un, en les touchant du doigt. Puis cherche le nombre écrit.",
+          "positiveFr": "Oui : six mangues, six coquillages, huit graines et dix perles.",
+          "retryFr": "Pas encore. Recompte l’image qui n’est pas à sa place, puis change-la de nombre.",
           "params": {
             "groups": [
               {
                 "key": "six",
-                "labelFr": "le chiffre six",
+                "labelFr": "le nombre six",
                 "illustration": {
                   "mediaId": "MED2-DEC-ART-NUMERAL-6",
                   "version": 1
@@ -181,7 +181,7 @@
               },
               {
                 "key": "huit",
-                "labelFr": "le chiffre huit",
+                "labelFr": "le nombre huit",
                 "illustration": {
                   "mediaId": "MED2-DEC-ART-NUMERAL-8",
                   "version": 1
@@ -189,7 +189,7 @@
               },
               {
                 "key": "dix",
-                "labelFr": "le chiffre dix",
+                "labelFr": "le nombre dix",
                 "illustration": {
                   "mediaId": "MED2-DEC-ART-NUMERAL-10",
                   "version": 1
@@ -211,6 +211,15 @@
                 "labelFr": "les mangues",
                 "illustration": {
                   "mediaId": "MED2-DEC-ART-COLLECTION-MANGO-6",
+                  "version": 1
+                },
+                "groupKey": "six"
+              },
+              {
+                "key": "coquillages",
+                "labelFr": "les coquillages",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-COLLECTION-SHELL-6",
                   "version": 1
                 },
                 "groupKey": "six"
@@ -641,6 +650,19 @@
         ]
       },
       {
+        "mediaId": "MED2-DEC-ART-COLLECTION-SHELL-6",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Six coquillages.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_composite): Exactly six copies of the library shell MED2-PILOT-ART-SHELL@2 in two rows of three, no overlap. Added after the fresh-context review (2026-12-06).",
+        "usedBy": [
+          "GS:gs1231-3:item:coquillages"
+        ]
+      },
+      {
         "mediaId": "MED2-DEC-ART-COLLECTION-SEED-8",
         "version": 1,
         "kind": "illustration",
@@ -807,7 +829,7 @@
         "usedBy": [
           "GS:gs1231-3:intro_audio"
         ],
-        "transcriptFr": "Pour finir le mois, on relie les grands nombres aux chiffres. Un exemple : neuf fleurs. Je les compte une à une, de un à neuf. Le chiffre qui va avec, c’est le neuf."
+        "transcriptFr": "Pour finir le mois, on relie les quantités aux nombres écrits. Un exemple : neuf fleurs. Je les compte une à une, de un à neuf. Le nombre qui va avec, c’est le neuf."
       },
       {
         "mediaId": "MED2-DEC-V-GS-1231-3-PROMPT",
@@ -819,7 +841,7 @@
         "usedBy": [
           "GS:gs1231-3:prompt_audio"
         ],
-        "transcriptFr": "Range chaque image sous le bon chiffre : six, huit ou dix."
+        "transcriptFr": "Range chaque image sous le bon nombre : six, huit ou dix."
       },
       {
         "mediaId": "MED2-DEC-V-GS-1231-3-HELP",
@@ -831,7 +853,7 @@
         "usedBy": [
           "GS:gs1231-3:help_audio"
         ],
-        "transcriptFr": "Prends une image et compte ses objets un par un, en les touchant du doigt. Puis cherche le chiffre qui dit ce nombre."
+        "transcriptFr": "Prends une image et compte ses objets un par un, en les touchant du doigt. Puis cherche le nombre écrit."
       },
       {
         "mediaId": "MED2-DEC-V-GS-1231-3-POS",
@@ -843,7 +865,7 @@
         "usedBy": [
           "GS:gs1231-3:positive_audio"
         ],
-        "transcriptFr": "Oui : six mangues, huit graines et dix perles. Tu sais compter jusqu’à dix !"
+        "transcriptFr": "Oui : six mangues, six coquillages, huit graines et dix perles."
       },
       {
         "mediaId": "MED2-DEC-V-GS-1231-3-RETRY",
@@ -855,7 +877,7 @@
         "usedBy": [
           "GS:gs1231-3:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Recompte l’image qui n’est pas à sa place, puis change-la de chiffre."
+        "transcriptFr": "Pas encore. Recompte l’image qui n’est pas à sa place, puis change-la de nombre."
       }
     ],
     "groupCanvas": {

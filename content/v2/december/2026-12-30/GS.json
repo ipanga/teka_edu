@@ -22,7 +22,7 @@
           "key": "gs1230-1",
           "kind": "listen_and_choose",
           "objectiveId": "LAN.LET.GS.01",
-          "introFr": "On revoit quatre lettres : M, L, S et R. Chaque lettre a deux formes. Regarde : voici le l minuscule, un grand bâton tout droit.",
+          "introFr": "On revoit quatre lettres : M, L, S et R. Chaque lettre a deux formes. Regarde : voici le l minuscule, un grand bâton.",
           "introIllustration": {
             "mediaId": "MED2-DEC-ART-LETTER-L-LOW",
             "version": 1
@@ -388,7 +388,7 @@
         "usedBy": [
           "GS:gs1230-1:intro_audio"
         ],
-        "transcriptFr": "On revoit quatre lettres : M, L, S et R. Chaque lettre a deux formes. Regarde : voici le l minuscule, un grand bâton tout droit."
+        "transcriptFr": "On revoit quatre lettres : M, L, S et R. Chaque lettre a deux formes. Regarde : voici le l minuscule, un grand bâton."
       },
       {
         "mediaId": "MED2-DEC-V-GS-1230-1-PROMPT",

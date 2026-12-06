@@ -154,7 +154,7 @@
             "version": 1
           },
           "promptFr": "Avec un adulte, écoute deux mots presque pareils, puis redis-les. Touche « J’ai fini » quand c’est fait.",
-          "helpFr": "Regarde la bouche de l’adulte. Écoute bien le premier son du mot.",
+          "helpFr": "Écoute bien le son qui change.",
           "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
           "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
           "params": {
@@ -547,7 +547,7 @@
         "usedBy": [
           "MS:ms1204-3:help_audio"
         ],
-        "transcriptFr": "Regarde la bouche de l’adulte. Écoute bien le premier son du mot."
+        "transcriptFr": "Écoute bien le son qui change."
       },
       {
         "mediaId": "MED2-DEC-V-MS-1204-3-POS",

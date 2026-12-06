@@ -84,43 +84,43 @@
           "key": "ms1211-2",
           "kind": "listen_and_choose",
           "objectiveId": "MAT.SHAPE.MS.02",
-          "introFr": "Exemple : voici une tour de cubes. Les cubes sont posés bien droits, l’un sur l’autre.",
+          "introFr": "Oka construit une autre maison. Les murs sont là, mais la place du toit est vide.",
           "introIllustration": {
-            "mediaId": "MED2-DEC-ART-TOWER-5",
+            "mediaId": "MED2-DEC-ART-HOUSE-NO-ROOF",
             "version": 1
           },
-          "promptFr": "La tour d’Oka a deux cubes. Il pose encore un cube en haut. Touche la tour qu’il obtient.",
-          "helpFr": "Pense à la tour de deux cubes, puis ajoute un seul cube.",
-          "positiveFr": "Oui : deux cubes et encore un, cela fait une tour de trois cubes.",
-          "retryFr": "Pas encore. Oka n’ajoute qu’un seul cube.",
+          "promptFr": "Quelle pièce faut-il poser sur les murs pour finir la maison ?",
+          "helpFr": "Le toit a une pointe en haut. Cherche la pièce qui a une pointe.",
+          "positiveFr": "Oui : le triangle fait le toit pointu.",
+          "retryFr": "Pas encore. Cherche la pièce qui a une pointe en haut.",
           "params": {
             "choices": [
               {
-                "key": "trois",
+                "key": "triangle",
                 "labelFr": "première image",
                 "illustration": {
-                  "mediaId": "MED2-DEC-ART-TOWER-3",
+                  "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-RED",
                   "version": 1
                 }
               },
               {
-                "key": "quatre",
+                "key": "carre",
                 "labelFr": "deuxième image",
                 "illustration": {
-                  "mediaId": "MED2-DEC-ART-TOWER-4",
+                  "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-RED-SMALL",
                   "version": 1
                 }
               },
               {
-                "key": "deux",
+                "key": "rond",
                 "labelFr": "troisième image",
                 "illustration": {
-                  "mediaId": "MED2-DEC-ART-TOWER-2",
+                  "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-RED-BIG",
                   "version": 1
                 }
               }
             ],
-            "correctKey": "trois"
+            "correctKey": "triangle"
           },
           "introAudio": {
             "mediaId": "MED2-DEC-V-MS-1211-2-INTRO",
@@ -225,7 +225,8 @@
         "altFr": "Un carré jaune : il manque le toit de la maison.",
         "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Yellow square with a dashed empty outline of a triangle above it.",
         "usedBy": [
-          "MS:ms1211-1:intro_illustration"
+          "MS:ms1211-1:intro_illustration",
+          "MS:ms1211-2:intro_illustration"
         ]
       },
       {
@@ -269,55 +270,42 @@
         ]
       },
       {
-        "mediaId": "MED2-DEC-ART-TOWER-5",
+        "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-RED",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Une tour de cinq cubes.",
-        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Five identical wooden cubes stacked.",
+        "altFr": "Un triangle rouge.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Medium flat red equilateral triangle, point up.",
         "usedBy": [
-          "MS:ms1211-2:intro_illustration"
+          "MS:ms1211-2:choice:triangle"
         ]
       },
       {
-        "mediaId": "MED2-DEC-ART-TOWER-3",
+        "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-RED-SMALL",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Une tour de trois cubes.",
-        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Three identical wooden cubes stacked.",
+        "altFr": "Un petit carré rouge.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Small flat red square, sides horizontal.",
         "usedBy": [
-          "MS:ms1211-2:choice:trois"
+          "MS:ms1211-2:choice:carre"
         ]
       },
       {
-        "mediaId": "MED2-DEC-ART-TOWER-4",
+        "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-RED-BIG",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Une tour de quatre cubes.",
-        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Four identical wooden cubes stacked.",
+        "altFr": "Un grand rond rouge.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Large flat red circle centred on a cream card.",
         "usedBy": [
-          "MS:ms1211-2:choice:quatre"
-        ]
-      },
-      {
-        "mediaId": "MED2-DEC-ART-TOWER-2",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "MS"
-        ],
-        "altFr": "Une tour de deux cubes.",
-        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Two identical wooden cubes stacked, drawn flat.",
-        "usedBy": [
-          "MS:ms1211-2:choice:deux"
+          "MS:ms1211-2:choice:rond"
         ]
       },
       {
@@ -429,7 +417,7 @@
         "usedBy": [
           "MS:ms1211-2:intro_audio"
         ],
-        "transcriptFr": "Exemple : voici une tour de cubes. Les cubes sont posés bien droits, l’un sur l’autre."
+        "transcriptFr": "Oka construit une autre maison. Les murs sont là, mais la place du toit est vide."
       },
       {
         "mediaId": "MED2-DEC-V-MS-1211-2-PROMPT",
@@ -441,7 +429,7 @@
         "usedBy": [
           "MS:ms1211-2:prompt_audio"
         ],
-        "transcriptFr": "La tour d’Oka a deux cubes. Il pose encore un cube en haut. Touche la tour qu’il obtient."
+        "transcriptFr": "Quelle pièce faut-il poser sur les murs pour finir la maison ?"
       },
       {
         "mediaId": "MED2-DEC-V-MS-1211-2-HELP",
@@ -453,7 +441,7 @@
         "usedBy": [
           "MS:ms1211-2:help_audio"
         ],
-        "transcriptFr": "Pense à la tour de deux cubes, puis ajoute un seul cube."
+        "transcriptFr": "Le toit a une pointe en haut. Cherche la pièce qui a une pointe."
       },
       {
         "mediaId": "MED2-DEC-V-MS-1211-2-POS",
@@ -465,7 +453,7 @@
         "usedBy": [
           "MS:ms1211-2:positive_audio"
         ],
-        "transcriptFr": "Oui : deux cubes et encore un, cela fait une tour de trois cubes."
+        "transcriptFr": "Oui : le triangle fait le toit pointu."
       },
       {
         "mediaId": "MED2-DEC-V-MS-1211-2-RETRY",
@@ -477,7 +465,7 @@
         "usedBy": [
           "MS:ms1211-2:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Oka n’ajoute qu’un seul cube."
+        "transcriptFr": "Pas encore. Cherche la pièce qui a une pointe en haut."
       },
       {
         "mediaId": "MED2-DEC-V-MS-1211-3-INTRO",

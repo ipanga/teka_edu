@@ -160,7 +160,7 @@
           "key": "ps1202-3",
           "kind": "compare_quantities",
           "objectiveId": "MAT.CARD.PS.01",
-          "introFr": "Oka cueille des bananes au jardin. Regarde comment je fais avec des tasses : une du haut avec une du bas. En haut, il en reste : en haut, il y en a plus.",
+          "introFr": "Oka cueille des bananes au jardin. Regarde comment je fais avec des tasses : une du haut avec une du bas. En haut, il reste des tasses : en haut, il y en a plus.",
           "introIllustration": {
             "mediaId": "MED2-P04-ART-B3-PS-DEMO-CUPS-PAIR",
             "version": 1
@@ -492,7 +492,7 @@
         "usedBy": [
           "PS:ps1202-3:intro_audio"
         ],
-        "transcriptFr": "Oka cueille des bananes au jardin. Regarde comment je fais avec des tasses : une du haut avec une du bas. En haut, il en reste : en haut, il y en a plus."
+        "transcriptFr": "Oka cueille des bananes au jardin. Regarde comment je fais avec des tasses : une du haut avec une du bas. En haut, il reste des tasses : en haut, il y en a plus."
       },
       {
         "mediaId": "MED2-DEC-V-PS-1202-3-PROMPT",

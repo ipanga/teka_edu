@@ -730,6 +730,42 @@
       "aspect": "square",
       "production": "local_geometric",
       "status": "generated_candidate"
+    },
+    {
+      "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-BLUE",
+      "version": 1,
+      "altFr": "Un rond bleu.",
+      "brief": "Medium blue circle, same size as SHAPE-SQUARE-BLUE, so pattern choices differ only by shape. Added after the fresh-context review (2026-12-06).",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "generated_candidate"
+    },
+    {
+      "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-BLUE",
+      "version": 1,
+      "altFr": "Un triangle bleu.",
+      "brief": "Medium blue triangle, point up, same size as SHAPE-SQUARE-BLUE, so pattern choices differ only by shape. Added after the fresh-context review (2026-12-06).",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "generated_candidate"
+    },
+    {
+      "mediaId": "MED2-DEC-ART-COLLECTION-SHELL-6",
+      "version": 1,
+      "altFr": "Six coquillages.",
+      "brief": "Exactly six copies of the library shell MED2-PILOT-ART-SHELL@2 in two rows of three, no overlap. Added after the fresh-context review (2026-12-06).",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "generated_candidate"
+    },
+    {
+      "mediaId": "MED2-DEC-ART-BALL-ON-STOOL",
+      "version": 1,
+      "altFr": "Une balle rouge posée sur le tabouret.",
+      "brief": "Same red ball and same small wooden stool as BALL-UNDER-STOOL; the ball rests on the seat. No person. Replaces the library MED2-P04-ART-BALL-ON-STOOL in December, whose child made the answer stand out (fresh-context review 2026-12-06).",
+      "aspect": "square",
+      "production": "ai_generation",
+      "status": "generated_candidate"
     }
   ]
 }

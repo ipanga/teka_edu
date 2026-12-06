@@ -90,10 +90,10 @@
             "mediaId": "MED2-P04-ART-B2-GS-RAIN",
             "version": 1
           },
-          "promptFr": "Que fait Malia juste avant de partager les mangues ?",
+          "promptFr": "Que fait Malia juste avant de partager les mangues ? Touche l’image.",
           "helpFr": "Raconte l’histoire dans l’ordre, avec un doigt pour chaque moment. Quel moment vient juste avant le partage ?",
           "positiveFr": "Oui : elle lave les mangues, et juste après, elle les partage.",
-          "retryFr": "Pas encore. Ce moment-là arrive plus tôt. Cherche celui qui touche le partage, juste avant lui.",
+          "retryFr": "Pas encore. Ce moment-là arrive plus tôt. Cherche le moment qui vient juste avant le partage.",
           "params": {
             "choices": [
               {
@@ -155,7 +155,7 @@
           },
           "promptFr": "Pourquoi Grand-père appelle-t-il toute la famille dans la cour ?",
           "helpFr": "Écoute encore : Grand-père sort son tam-tam. Que fait-on avec un tam-tam, le soir, tous ensemble ?",
-          "positiveFr": "Oui : avec le tam-tam, la famille va chanter et danser dans la cour.",
+          "positiveFr": "Oui : Grand-père appelle la famille pour chanter et danser dans la cour.",
           "retryFr": "Pas encore. Il fait nuit : on ne va pas au marché. Pense au tam-tam de Grand-père.",
           "params": {
             "choices": [
@@ -394,7 +394,7 @@
         "usedBy": [
           "GS:gs1221-2:prompt_audio"
         ],
-        "transcriptFr": "Que fait Malia juste avant de partager les mangues ?"
+        "transcriptFr": "Que fait Malia juste avant de partager les mangues ? Touche l’image."
       },
       {
         "mediaId": "MED2-DEC-V-GS-1221-2-HELP",
@@ -430,7 +430,7 @@
         "usedBy": [
           "GS:gs1221-2:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Ce moment-là arrive plus tôt. Cherche celui qui touche le partage, juste avant lui."
+        "transcriptFr": "Pas encore. Ce moment-là arrive plus tôt. Cherche le moment qui vient juste avant le partage."
       },
       {
         "mediaId": "MED2-DEC-V-GS-1221-3-INTRO",
@@ -478,7 +478,7 @@
         "usedBy": [
           "GS:gs1221-3:positive_audio"
         ],
-        "transcriptFr": "Oui : avec le tam-tam, la famille va chanter et danser dans la cour."
+        "transcriptFr": "Oui : Grand-père appelle la famille pour chanter et danser dans la cour."
       },
       {
         "mediaId": "MED2-DEC-V-GS-1221-3-RETRY",

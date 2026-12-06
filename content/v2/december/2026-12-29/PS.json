@@ -166,7 +166,7 @@
             "version": 1
           },
           "promptFr": "Où y a-t-il le moins de pommes ?",
-          "helpFr": "Compare deux groupes : une pomme ici avec une pomme là. Lequel n’en a plus ?",
+          "helpFr": "Montre chaque pomme du doigt. Quel groupe a très peu de pommes ?",
           "positiveFr": "Oui, ici il y a le moins de pommes : une seule.",
           "retryFr": "Pas encore. Cherche le groupe où il y a très peu de pommes.",
           "params": {
@@ -190,16 +190,6 @@
                   "version": 1
                 },
                 "quantity": 1,
-                "distribution": "spread"
-              },
-              {
-                "key": "groupe-3",
-                "labelFr": "le troisième groupe",
-                "illustration": {
-                  "mediaId": "MED2-P04-ART-B3-MS-APPLE-2-SPREAD",
-                  "version": 1
-                },
-                "quantity": 2,
                 "distribution": "spread"
               }
             ]
@@ -356,34 +346,6 @@
             [
               20,
               20
-            ]
-          ]
-        }
-      },
-      {
-        "mediaId": "MED2-P04-ART-B3-MS-APPLE-2-SPREAD",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "PS"
-        ],
-        "altFr": "Une pomme rouge.",
-        "contentDetail": "LIBRARY: reused, unchanged bytes.",
-        "usedBy": [
-          "PS:ps1229-3:group:groupe-3"
-        ],
-        "group": {
-          "quantity": 2,
-          "layout": "SPREAD",
-          "shellStyle": "MED2-P04-ART-B3-MS-APPLE",
-          "cells": [
-            [
-              6,
-              6
-            ],
-            [
-              34,
-              34
             ]
           ]
         }
@@ -554,7 +516,7 @@
         "usedBy": [
           "PS:ps1229-3:help_audio"
         ],
-        "transcriptFr": "Compare deux groupes : une pomme ici avec une pomme là. Lequel n’en a plus ?"
+        "transcriptFr": "Montre chaque pomme du doigt. Quel groupe a très peu de pommes ?"
       },
       {
         "mediaId": "MED2-DEC-V-PS-1229-3-POS",
