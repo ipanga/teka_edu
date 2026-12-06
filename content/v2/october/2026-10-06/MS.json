@@ -1,0 +1,532 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-1004",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-10-06",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Qui est le premier de la file ?",
+      "parentSummaryFr": "Votre enfant découvre le rang dans une file qui part d’un fanion : le premier touche le fanion, puis viennent le deuxième, le troisième, et ainsi de suite jusqu’au dernier. Il touche la file où un animal est à la bonne place. À la maison, si vous voulez, alignez quelques objets et demandez « lequel est le premier ? ». C’est facultatif.",
+      "objectiveIds": [
+        "MAT.ORD.MS.01"
+      ],
+      "activities": [
+        {
+          "key": "ms1006-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.ORD.MS.01",
+          "introFr": "Voici une file d’animaux. Elle part du fanion, à gauche. L’animal qui touche le fanion est le premier de la file : ici, c’est la chèvre. Juste après elle vient le deuxième, puis le troisième.",
+          "introIllustration": {
+            "mediaId": "MED2-OCT-ART-ROW-GOAT-DOG-CAT",
+            "version": 1
+          },
+          "promptFr": "Touche la file où la poule est la première.",
+          "helpFr": "Dans chaque file, regarde l’animal qui touche le fanion.",
+          "positiveFr": "Oui : la poule touche le fanion. Elle est la première.",
+          "retryFr": "Pas encore. La première, c’est celle qui touche le fanion.",
+          "params": {
+            "choices": [
+              {
+                "key": "chevre",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-ROW-GOAT-HEN-TURTLE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "tortue",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-ROW-TURTLE-GOAT-HEN",
+                  "version": 1
+                }
+              },
+              {
+                "key": "poule",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-ROW-HEN-GOAT-TURTLE",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "poule"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-MS-1006-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-MS-1006-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-MS-1006-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-MS-1006-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-MS-1006-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1006-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.ORD.MS.01",
+          "introFr": "Rappelle-toi : on part toujours du fanion. Le premier touche le fanion, le deuxième vient juste après.",
+          "introIllustration": {
+            "mediaId": "MED2-OCT-ART-ROW-GOAT-DOG-CAT",
+            "version": 1
+          },
+          "promptFr": "Touche la file où le chat est le deuxième.",
+          "helpFr": "Pose ton doigt sur le fanion. Compte les animaux : un, deux.",
+          "positiveFr": "Oui : un, deux. Le chat est le deuxième de la file.",
+          "retryFr": "Pas encore. Pars du fanion et compte : le premier, puis le deuxième.",
+          "params": {
+            "choices": [
+              {
+                "key": "chat-2",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-ROW-DOG-CAT-BIRD-FISH",
+                  "version": 1
+                }
+              },
+              {
+                "key": "chat-3",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-ROW-DOG-BIRD-CAT-FISH",
+                  "version": 1
+                }
+              },
+              {
+                "key": "chat-1",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-ROW-CAT-DOG-BIRD-FISH",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "chat-2"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-MS-1006-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-MS-1006-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-MS-1006-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-MS-1006-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-MS-1006-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1006-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.ORD.MS.01",
+          "introFr": "Le dernier de la file, c’est celui qui est tout au bout, le plus loin du fanion. Après lui, il n’y a plus personne.",
+          "introIllustration": {
+            "mediaId": "MED2-OCT-ART-ROW-GOAT-DOG-CAT",
+            "version": 1
+          },
+          "promptFr": "Touche la file où la tortue est la dernière.",
+          "helpFr": "Regarde le bout de chaque file, loin du fanion.",
+          "positiveFr": "Oui : la tortue est tout au bout. Elle est la dernière.",
+          "retryFr": "Pas encore. La dernière n’a plus personne derrière elle.",
+          "params": {
+            "choices": [
+              {
+                "key": "tortue-1",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-ROW-TURTLE-HEN-CHICK-GOAT-CAT",
+                  "version": 1
+                }
+              },
+              {
+                "key": "tortue-5",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-ROW-HEN-CHICK-GOAT-CAT-TURTLE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "tortue-3",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-ROW-HEN-CHICK-TURTLE-GOAT-CAT",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "tortue-5"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-MS-1006-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-MS-1006-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-MS-1006-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-MS-1006-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-MS-1006-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are OCT-ILLUS-01 candidates; reused DEC-ILLUS-01 pictures are December candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-OCT-ART-ROW-GOAT-DOG-CAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : une chèvre, un chien, un chat.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Row of 3 library animal sprites (GOAT, DOG, CAT), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "usedBy": [
+          "MS:ms1006-1:intro_illustration",
+          "MS:ms1006-2:intro_illustration",
+          "MS:ms1006-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-ROW-GOAT-HEN-TURTLE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : une chèvre, une poule, une tortue.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Row of 3 library animal sprites (GOAT, HEN, TURTLE), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "usedBy": [
+          "MS:ms1006-1:choice:chevre"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-ROW-TURTLE-GOAT-HEN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : une tortue, une chèvre, une poule.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Row of 3 library animal sprites (TURTLE, GOAT, HEN), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "usedBy": [
+          "MS:ms1006-1:choice:tortue"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-ROW-HEN-GOAT-TURTLE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : une poule, une chèvre, une tortue.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Row of 3 library animal sprites (HEN, GOAT, TURTLE), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "usedBy": [
+          "MS:ms1006-1:choice:poule"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-ROW-DOG-CAT-BIRD-FISH",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un chien, un chat, un oiseau, un poisson.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Row of 4 library animal sprites (DOG, CAT, BIRD, FISH), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "usedBy": [
+          "MS:ms1006-2:choice:chat-2"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-ROW-DOG-BIRD-CAT-FISH",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un chien, un oiseau, un chat, un poisson.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Row of 4 library animal sprites (DOG, BIRD, CAT, FISH), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "usedBy": [
+          "MS:ms1006-2:choice:chat-3"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-ROW-CAT-DOG-BIRD-FISH",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un chat, un chien, un oiseau, un poisson.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Row of 4 library animal sprites (CAT, DOG, BIRD, FISH), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "usedBy": [
+          "MS:ms1006-2:choice:chat-1"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-ROW-TURTLE-HEN-CHICK-GOAT-CAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : une tortue, une poule, un poussin, une chèvre, un chat.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Row of 5 library animal sprites (TURTLE, HEN, CHICK, GOAT, CAT), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "usedBy": [
+          "MS:ms1006-3:choice:tortue-1"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-ROW-HEN-CHICK-GOAT-CAT-TURTLE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : une poule, un poussin, une chèvre, un chat, une tortue.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Row of 5 library animal sprites (HEN, CHICK, GOAT, CAT, TURTLE), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "usedBy": [
+          "MS:ms1006-3:choice:tortue-5"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-ROW-HEN-CHICK-TURTLE-GOAT-CAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : une poule, un poussin, une tortue, une chèvre, un chat.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Row of 5 library animal sprites (HEN, CHICK, TURTLE, GOAT, CAT), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "usedBy": [
+          "MS:ms1006-3:choice:tortue-3"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1006-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1006-1:intro_audio"
+        ],
+        "transcriptFr": "Voici une file d’animaux. Elle part du fanion, à gauche. L’animal qui touche le fanion est le premier de la file : ici, c’est la chèvre. Juste après elle vient le deuxième, puis le troisième."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1006-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1006-1:prompt_audio"
+        ],
+        "transcriptFr": "Touche la file où la poule est la première."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1006-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1006-1:help_audio"
+        ],
+        "transcriptFr": "Dans chaque file, regarde l’animal qui touche le fanion."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1006-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1006-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : la poule touche le fanion. Elle est la première."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1006-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1006-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. La première, c’est celle qui touche le fanion."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1006-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1006-2:intro_audio"
+        ],
+        "transcriptFr": "Rappelle-toi : on part toujours du fanion. Le premier touche le fanion, le deuxième vient juste après."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1006-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1006-2:prompt_audio"
+        ],
+        "transcriptFr": "Touche la file où le chat est le deuxième."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1006-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1006-2:help_audio"
+        ],
+        "transcriptFr": "Pose ton doigt sur le fanion. Compte les animaux : un, deux."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1006-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1006-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : un, deux. Le chat est le deuxième de la file."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1006-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1006-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Pars du fanion et compte : le premier, puis le deuxième."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1006-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1006-3:intro_audio"
+        ],
+        "transcriptFr": "Le dernier de la file, c’est celui qui est tout au bout, le plus loin du fanion. Après lui, il n’y a plus personne."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1006-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1006-3:prompt_audio"
+        ],
+        "transcriptFr": "Touche la file où la tortue est la dernière."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1006-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1006-3:help_audio"
+        ],
+        "transcriptFr": "Regarde le bout de chaque file, loin du fanion."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1006-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1006-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : la tortue est tout au bout. Elle est la dernière."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1006-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1006-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. La dernière n’a plus personne derrière elle."
+      }
+    ]
+  }
+}

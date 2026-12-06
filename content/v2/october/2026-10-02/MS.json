@@ -1,0 +1,171 @@
+{
+  "fixture": {
+    "grade": "MS",
+    "plannedDate": "2026-10-02",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Autant de bouchons",
+      "parentSummaryFr": "Votre enfant cherche le groupe qui a autant d’objets que le modèle, même placés autrement (quatre, puis cinq), et met six bouchons dans le panier comme sur le modèle. Il peut en ajouter et en retirer avant de vérifier. À la maison, si vous voulez, posez quelques bouchons et dites « fais-en autant ». C’est facultatif.",
+      "objectiveIds": [
+        "MAT.CARD.MS.01"
+      ],
+      "activities": [
+        {
+          "key": "ms1002-1",
+          "kind": "match_equal_sets",
+          "objectiveId": "MAT.CARD.MS.01",
+          "introFr": "Exemple : une tasse et une feuille. Ce ne sont pas les mêmes choses, mais il y en a autant : une et une. Autant, c’est le même nombre.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B5-MS-DEMO-CUP-LEAF-ONE",
+            "version": 1
+          },
+          "promptFr": "Touche le groupe où il y a autant de pompons que de bouchons sur le modèle.",
+          "helpFr": "Compte les bouchons du modèle. Puis compte les pompons de chaque groupe.",
+          "positiveFr": "Oui : quatre bouchons et quatre pompons. Il y en a autant.",
+          "retryFr": "Pas encore. Écartés ou serrés, compte chaque pompon une seule fois.",
+          "params": {
+            "model": {
+              "key": "modele",
+              "labelFr": "le modèle",
+              "illustration": {
+                "mediaId": "MED2-P04-ART-B5-MS-BOUCHON-4-COMPACT",
+                "version": 1
+              },
+              "quantity": 4,
+              "distribution": "compact"
+            },
+            "groups": [
+              {
+                "key": "premier",
+                "labelFr": "premier groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-MS-POMPON-3-SPREAD",
+                  "version": 1
+                },
+                "quantity": 3,
+                "distribution": "spread"
+              },
+              {
+                "key": "deuxieme",
+                "labelFr": "deuxième groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-MS-POMPON-4-SPREAD",
+                  "version": 1
+                },
+                "quantity": 4,
+                "distribution": "spread"
+              },
+              {
+                "key": "troisieme",
+                "labelFr": "troisième groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-MS-POMPON-2-SPREAD",
+                  "version": 1
+                },
+                "quantity": 2,
+                "distribution": "spread"
+              }
+            ]
+          }
+        },
+        {
+          "key": "ms1002-2",
+          "kind": "build_collection",
+          "objectiveId": "MAT.CARD.MS.01",
+          "introFr": "Exemple : le modèle a une tasse, et Oka pose une tasse sur la table. Il y en a autant. Maintenant, Oka range ses bouchons.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-MS-DEMO-CUP-ONE",
+            "version": 2
+          },
+          "promptFr": "Mets dans le panier autant de bouchons que sur le modèle.",
+          "helpFr": "Montre chaque bouchon du modèle et dis un nombre. Pose un bouchon à la fois.",
+          "positiveFr": "Oui : six bouchons dans le panier, autant que sur le modèle.",
+          "retryFr": "Pas encore. Compte le modèle, puis le panier. Faut-il ajouter ou retirer ?",
+          "params": {
+            "token": {
+              "labelFr": "bouchon",
+              "illustration": {
+                "mediaId": "MED2-P04-ART-B5-MS-BOUCHON",
+                "version": 1
+              }
+            },
+            "supply": 8,
+            "targets": [
+              {
+                "key": "panier",
+                "labelFr": "le panier",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-BASKET",
+                  "version": 2
+                },
+                "count": 6
+              }
+            ],
+            "showNumbers": false,
+            "model": {
+              "quantity": 6
+            }
+          }
+        },
+        {
+          "key": "ms1002-3",
+          "kind": "match_equal_sets",
+          "objectiveId": "MAT.CARD.MS.01",
+          "introFr": "Rappelle-toi : une tasse et une feuille, il y en a autant. Voici maintenant des coquillages serrés, et des cailloux.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B5-MS-DEMO-CUP-LEAF-ONE",
+            "version": 1
+          },
+          "promptFr": "Touche le groupe où il y a autant de cailloux que de coquillages sur le modèle.",
+          "helpFr": "Compte les coquillages du modèle. Puis compte les cailloux, un par un.",
+          "positiveFr": "Bravo : cinq coquillages et cinq cailloux. Il y en a autant.",
+          "retryFr": "Pas encore. Les cailloux écartés prennent de la place : compte-les bien.",
+          "params": {
+            "model": {
+              "key": "modele",
+              "labelFr": "le modèle",
+              "illustration": {
+                "mediaId": "MED2-PILOT-ART-GROUP-5-COMPACT",
+                "version": 2
+              },
+              "quantity": 5,
+              "distribution": "compact"
+            },
+            "groups": [
+              {
+                "key": "premier",
+                "labelFr": "premier groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-6-SPREAD",
+                  "version": 1
+                },
+                "quantity": 6,
+                "distribution": "spread"
+              },
+              {
+                "key": "deuxieme",
+                "labelFr": "deuxième groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-4-SPREAD",
+                  "version": 1
+                },
+                "quantity": 4,
+                "distribution": "spread"
+              },
+              {
+                "key": "troisieme",
+                "labelFr": "troisième groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-5-SPREAD",
+                  "version": 1
+                },
+                "quantity": 5,
+                "distribution": "spread"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

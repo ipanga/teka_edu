@@ -1,0 +1,464 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-1017",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-10-23",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Six graines, pas plus",
+      "parentSummaryFr": "Votre enfant pose des graines dans le jardin d’Oka : autant que sur le modèle (six, puis cinq), puis le nombre demandé dans deux places différentes, sans modèle. Il peut en ajouter et en retirer avant de vérifier. À la maison, si vous voulez, demandez-lui de poser trois cuillères, puis cinq. C’est facultatif.",
+      "objectiveIds": [
+        "MAT.CARD.MS.01"
+      ],
+      "activities": [
+        {
+          "key": "ms1023-1",
+          "kind": "build_collection",
+          "objectiveId": "MAT.CARD.MS.01",
+          "introFr": "Exemple : le modèle a une tasse, et Oka pose une tasse sur la table. Il y en a autant. Aujourd’hui, Oka plante des graines.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-MS-DEMO-CUP-ONE",
+            "version": 2
+          },
+          "promptFr": "Plante dans le jardin autant de graines que sur le modèle.",
+          "helpFr": "Montre chaque graine du modèle et dis un nombre. Pose une graine à la fois.",
+          "positiveFr": "Oui : six graines, pas plus, comme sur le modèle.",
+          "retryFr": "Pas encore. Compte le modèle, puis le jardin. Faut-il ajouter ou retirer ?",
+          "params": {
+            "token": {
+              "labelFr": "graine",
+              "illustration": {
+                "mediaId": "MED2-P04-ART-B2-GS-SEED",
+                "version": 1
+              }
+            },
+            "supply": 8,
+            "targets": [
+              {
+                "key": "jardin",
+                "labelFr": "le jardin",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-GARDEN-BED",
+                  "version": 1
+                },
+                "count": 6
+              }
+            ],
+            "showNumbers": false,
+            "model": {
+              "quantity": 6
+            }
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-MS-1023-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-MS-1023-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-MS-1023-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-MS-1023-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-MS-1023-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1023-2",
+          "kind": "build_collection",
+          "objectiveId": "MAT.CARD.MS.01",
+          "introFr": "Oka garde quelques graines dans un bol pour plus tard. Regarde bien le nouveau modèle.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-GARDEN",
+            "version": 2
+          },
+          "promptFr": "Mets dans le bol autant de graines que sur le modèle.",
+          "helpFr": "Après chaque graine posée, regarde le modèle. En faut-il encore ?",
+          "positiveFr": "Bravo : cinq graines dans le bol, comme sur le modèle.",
+          "retryFr": "Pas encore. Compte doucement le modèle, puis le bol.",
+          "params": {
+            "token": {
+              "labelFr": "graine",
+              "illustration": {
+                "mediaId": "MED2-P04-ART-B2-GS-SEED",
+                "version": 1
+              }
+            },
+            "supply": 7,
+            "targets": [
+              {
+                "key": "bol",
+                "labelFr": "le bol",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-BOWL",
+                  "version": 1
+                },
+                "count": 5
+              }
+            ],
+            "showNumbers": false,
+            "model": {
+              "quantity": 5
+            }
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-MS-1023-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-MS-1023-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-MS-1023-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-MS-1023-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-MS-1023-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1023-3",
+          "kind": "build_collection",
+          "objectiveId": "MAT.CARD.MS.01",
+          "introFr": "Maintenant, il n’y a plus de modèle. Écoute bien les deux nombres : un pour le bol, un pour le jardin.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-GS-GARDEN-BED",
+            "version": 1
+          },
+          "promptFr": "Mets trois graines dans le bol et six graines dans le jardin.",
+          "helpFr": "Fais une place à la fois. D’abord le bol, puis le jardin. Compte en posant.",
+          "positiveFr": "Oui : trois graines dans le bol, six dans le jardin.",
+          "retryFr": "Pas encore. Écoute encore : trois dans le bol, six dans le jardin.",
+          "params": {
+            "token": {
+              "labelFr": "graine",
+              "illustration": {
+                "mediaId": "MED2-P04-ART-B2-GS-SEED",
+                "version": 1
+              }
+            },
+            "supply": 11,
+            "targets": [
+              {
+                "key": "bol",
+                "labelFr": "le bol",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-BOWL",
+                  "version": 1
+                },
+                "count": 3
+              },
+              {
+                "key": "jardin",
+                "labelFr": "le jardin",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-GARDEN-BED",
+                  "version": 1
+                },
+                "count": 6
+              }
+            ],
+            "showNumbers": false
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-MS-1023-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-MS-1023-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-MS-1023-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-MS-1023-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-MS-1023-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are OCT-ILLUS-01 candidates; reused DEC-ILLUS-01 pictures are December candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-B3-MS-DEMO-CUP-ONE",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une tasse comme modèle, et une table avec une tasse.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1023-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-SEED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une graine.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1023-1:token",
+          "MS:ms1023-2:token",
+          "MS:ms1023-3:token"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-GARDEN-BED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un coin de jardin.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1023-1:target:jardin",
+          "MS:ms1023-3:intro_illustration",
+          "MS:ms1023-3:target:jardin"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-GARDEN",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka, le petit okapi, accueille les enfants sur un chemin du jardin.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1023-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-BOWL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un bol.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1023-2:target:bol",
+          "MS:ms1023-3:target:bol"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1023-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1023-1:intro_audio"
+        ],
+        "transcriptFr": "Exemple : le modèle a une tasse, et Oka pose une tasse sur la table. Il y en a autant. Aujourd’hui, Oka plante des graines."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1023-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1023-1:prompt_audio"
+        ],
+        "transcriptFr": "Plante dans le jardin autant de graines que sur le modèle."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1023-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1023-1:help_audio"
+        ],
+        "transcriptFr": "Montre chaque graine du modèle et dis un nombre. Pose une graine à la fois."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1023-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1023-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : six graines, pas plus, comme sur le modèle."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1023-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1023-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Compte le modèle, puis le jardin. Faut-il ajouter ou retirer ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1023-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1023-2:intro_audio"
+        ],
+        "transcriptFr": "Oka garde quelques graines dans un bol pour plus tard. Regarde bien le nouveau modèle."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1023-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1023-2:prompt_audio"
+        ],
+        "transcriptFr": "Mets dans le bol autant de graines que sur le modèle."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1023-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1023-2:help_audio"
+        ],
+        "transcriptFr": "Après chaque graine posée, regarde le modèle. En faut-il encore ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1023-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1023-2:positive_audio"
+        ],
+        "transcriptFr": "Bravo : cinq graines dans le bol, comme sur le modèle."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1023-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1023-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Compte doucement le modèle, puis le bol."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1023-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1023-3:intro_audio"
+        ],
+        "transcriptFr": "Maintenant, il n’y a plus de modèle. Écoute bien les deux nombres : un pour le bol, un pour le jardin."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1023-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1023-3:prompt_audio"
+        ],
+        "transcriptFr": "Mets trois graines dans le bol et six graines dans le jardin."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1023-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1023-3:help_audio"
+        ],
+        "transcriptFr": "Fais une place à la fois. D’abord le bol, puis le jardin. Compte en posant."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1023-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1023-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : trois graines dans le bol, six dans le jardin."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1023-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1023-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute encore : trois dans le bol, six dans le jardin."
+      }
+    ]
+  }
+}

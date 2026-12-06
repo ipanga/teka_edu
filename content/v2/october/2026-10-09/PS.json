@@ -85,7 +85,7 @@
           "key": "ps1009-2",
           "kind": "listen_and_choose",
           "objectiveId": "LAN.SYN.PS.01",
-          "introFr": "Dans le jardin d’Oka, un garçon joue avec un chariot et un carton. Écoute bien la phrase.",
+          "introFr": "Dans le jardin d’Oka, un garçon joue avec un chariot. Les deux images se ressemblent. Écoute bien le mot de l’action.",
           "introIllustration": {
             "mediaId": "MED2-P04-ART-B3-MS-OKA-GARDEN",
             "version": 1
@@ -97,26 +97,18 @@
           "params": {
             "choices": [
               {
-                "key": "tire",
-                "labelFr": "première image",
-                "illustration": {
-                  "mediaId": "MED2-P04-ART-PULL",
-                  "version": 1
-                }
-              },
-              {
                 "key": "pousse",
-                "labelFr": "deuxième image",
+                "labelFr": "première image",
                 "illustration": {
                   "mediaId": "MED2-P04-ART-PUSH",
                   "version": 1
                 }
               },
               {
-                "key": "porte",
-                "labelFr": "troisième image",
+                "key": "tire",
+                "labelFr": "deuxième image",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-CARRY",
+                  "mediaId": "MED2-P04-ART-PULL",
                   "version": 1
                 }
               }
@@ -284,19 +276,6 @@
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-PULL",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "PS"
-        ],
-        "altFr": "Un enfant tire un chariot portant un carton.",
-        "contentDetail": "LIBRARY: reused, unchanged bytes.",
-        "usedBy": [
-          "PS:ps1009-2:choice:tire"
-        ]
-      },
-      {
         "mediaId": "MED2-P04-ART-PUSH",
         "version": 1,
         "kind": "illustration",
@@ -310,16 +289,16 @@
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-CARRY",
+        "mediaId": "MED2-P04-ART-PULL",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "PS"
         ],
-        "altFr": "Un enfant porte un carton.",
+        "altFr": "Un enfant tire un chariot portant un carton.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "PS:ps1009-2:choice:porte"
+          "PS:ps1009-2:choice:tire"
         ]
       },
       {
@@ -406,7 +385,7 @@
         "usedBy": [
           "PS:ps1009-2:intro_audio"
         ],
-        "transcriptFr": "Dans le jardin d’Oka, un garçon joue avec un chariot et un carton. Écoute bien la phrase."
+        "transcriptFr": "Dans le jardin d’Oka, un garçon joue avec un chariot. Les deux images se ressemblent. Écoute bien le mot de l’action."
       },
       {
         "mediaId": "MED2-OCT-V-PS-1009-2-PROMPT",

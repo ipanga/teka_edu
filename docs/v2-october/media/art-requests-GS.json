@@ -767,6 +767,18 @@
       "neededBy": [
         "2026-10-20/GS"
       ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-STRIP7-OKA-6",
+      "version": 1,
+      "altFr": "Une bande de sept cases qui part du fanion : Oka est sur la sixième case.",
+      "brief": "Strip of 7 empty boxes starting at a pennant on the left; the Oka sprite stands in box 6. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-20/GS"
+      ]
     }
   ]
 }

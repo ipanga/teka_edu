@@ -1,0 +1,713 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-1022",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-10-30",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Au revoir octobre : compter et ranger",
+      "parentSummaryFr": "Pour finir octobre, votre enfant cherche le groupe qui a autant d’objets que le modèle (six) et retrouve le rang d’un animal, puis d’Oka, dans une file. À la maison, si vous voulez, parlez ensemble de ce que vous avez aimé ce mois-ci. C’est facultatif.",
+      "objectiveIds": [
+        "MAT.CARD.MS.01",
+        "MAT.ORD.MS.01"
+      ],
+      "activities": [
+        {
+          "key": "ms1030-1",
+          "kind": "match_equal_sets",
+          "objectiveId": "MAT.CARD.MS.01",
+          "introFr": "C’est la fin d’octobre ! Oka révise avec toi. Exemple : un poisson ici, un poisson là. Ils sont placés autrement, mais il y en a autant.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-MS-DEMO-FISH-ONE-ONE",
+            "version": 1
+          },
+          "promptFr": "Touche le groupe où il y a autant de cailloux que de coquillages sur le modèle.",
+          "helpFr": "Compte les coquillages du modèle. Puis compte les cailloux de chaque groupe.",
+          "positiveFr": "Oui : six coquillages et six cailloux. Il y en a autant.",
+          "retryFr": "Pas encore. Serrés ou écartés, compte chaque caillou une seule fois.",
+          "params": {
+            "model": {
+              "key": "modele",
+              "labelFr": "le modèle",
+              "illustration": {
+                "mediaId": "MED2-PILOT-ART-GROUP-6-SPREAD",
+                "version": 2
+              },
+              "quantity": 6,
+              "distribution": "spread"
+            },
+            "groups": [
+              {
+                "key": "premier",
+                "labelFr": "premier groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-5-SPREAD",
+                  "version": 1
+                },
+                "quantity": 5,
+                "distribution": "spread"
+              },
+              {
+                "key": "deuxieme",
+                "labelFr": "deuxième groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-6-COMPACT",
+                  "version": 1
+                },
+                "quantity": 6,
+                "distribution": "compact"
+              },
+              {
+                "key": "troisieme",
+                "labelFr": "troisième groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-4-SPREAD",
+                  "version": 1
+                },
+                "quantity": 4,
+                "distribution": "spread"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-MS-1030-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-MS-1030-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-MS-1030-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-MS-1030-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-MS-1030-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1030-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.ORD.MS.01",
+          "introFr": "Rappelle-toi la file d’animaux : elle part du fanion. On compte depuis le fanion, un animal à la fois.",
+          "introIllustration": {
+            "mediaId": "MED2-OCT-ART-ROW-GOAT-DOG-CAT",
+            "version": 1
+          },
+          "promptFr": "Touche la file où le poisson est le quatrième.",
+          "helpFr": "Pose ton doigt sur le fanion. Compte les animaux : un, deux, trois, quatre.",
+          "positiveFr": "Oui : un, deux, trois, quatre. Le poisson est le quatrième.",
+          "retryFr": "Pas encore. Compte depuis le fanion et arrête-toi à quatre.",
+          "params": {
+            "choices": [
+              {
+                "key": "poisson-5",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-ROW-BIRD-HEN-DOG-GOAT-FISH",
+                  "version": 1
+                }
+              },
+              {
+                "key": "poisson-4",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-ROW-BIRD-HEN-DOG-FISH-GOAT",
+                  "version": 1
+                }
+              },
+              {
+                "key": "poisson-3",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-ROW-BIRD-HEN-FISH-DOG-GOAT",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "poisson-4"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-MS-1030-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-MS-1030-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-MS-1030-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-MS-1030-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-MS-1030-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1030-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.ORD.MS.01",
+          "introFr": "Dernière question du mois ! Oka s’est mis dans la file avec ses amis.",
+          "introIllustration": {
+            "mediaId": "MED2-OCT-ART-ROW-GOAT-DOG-CAT",
+            "version": 1
+          },
+          "promptFr": "Touche la file où Oka est le deuxième.",
+          "helpFr": "Le premier touche le fanion. Le deuxième vient juste après lui.",
+          "positiveFr": "Bravo : Oka est le deuxième, juste après la tortue. Au revoir octobre !",
+          "retryFr": "Pas encore. Cherche Oka juste après l’animal qui touche le fanion.",
+          "params": {
+            "choices": [
+              {
+                "key": "oka-2",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-ROW-TURTLE-OKA-CAT-CHICK",
+                  "version": 1
+                }
+              },
+              {
+                "key": "oka-1",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-ROW-OKA-TURTLE-CAT-CHICK",
+                  "version": 1
+                }
+              },
+              {
+                "key": "oka-4",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-ROW-TURTLE-CAT-CHICK-OKA",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "oka-2"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-MS-1030-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-MS-1030-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-MS-1030-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-MS-1030-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-MS-1030-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are OCT-ILLUS-01 candidates; reused DEC-ILLUS-01 pictures are December candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-DEMO-FISH-ONE-ONE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "D’un côté un poisson, de l’autre côté un poisson, placés différemment.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1030-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-GROUP-6-SPREAD",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un coquillage.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1030-1:model"
+        ],
+        "group": {
+          "quantity": 6,
+          "layout": "SPREAD",
+          "shellStyle": "MED2-PILOT-ART-SHELL",
+          "cells": [
+            [
+              6,
+              6
+            ],
+            [
+              20,
+              6
+            ],
+            [
+              27,
+              20
+            ],
+            [
+              6,
+              34
+            ],
+            [
+              20,
+              34
+            ],
+            [
+              34,
+              34
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-5-SPREAD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un caillou.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1030-1:group:premier"
+        ],
+        "group": {
+          "quantity": 5,
+          "layout": "SPREAD",
+          "shellStyle": "MED2-P04-ART-B2-GS-PEBBLE",
+          "cells": [
+            [
+              6,
+              6
+            ],
+            [
+              34,
+              6
+            ],
+            [
+              13,
+              20
+            ],
+            [
+              20,
+              34
+            ],
+            [
+              34,
+              34
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-6-COMPACT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un caillou.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1030-1:group:deuxieme"
+        ],
+        "group": {
+          "quantity": 6,
+          "layout": "COMPACT",
+          "shellStyle": "MED2-P04-ART-B2-GS-PEBBLE",
+          "cells": [
+            [
+              16,
+              12
+            ],
+            [
+              24,
+              12
+            ],
+            [
+              12,
+              20
+            ],
+            [
+              20,
+              20
+            ],
+            [
+              28,
+              20
+            ],
+            [
+              20,
+              28
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-4-SPREAD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un caillou.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1030-1:group:troisieme"
+        ],
+        "group": {
+          "quantity": 4,
+          "layout": "SPREAD",
+          "shellStyle": "MED2-P04-ART-B2-GS-PEBBLE",
+          "cells": [
+            [
+              6,
+              6
+            ],
+            [
+              34,
+              6
+            ],
+            [
+              13,
+              20
+            ],
+            [
+              34,
+              34
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-OCT-ART-ROW-GOAT-DOG-CAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : une chèvre, un chien, un chat.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Row of 3 library animal sprites (GOAT, DOG, CAT), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "usedBy": [
+          "MS:ms1030-2:intro_illustration",
+          "MS:ms1030-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-ROW-BIRD-HEN-DOG-GOAT-FISH",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un oiseau, une poule, un chien, une chèvre, un poisson.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Row of 5 library animal sprites (BIRD, HEN, DOG, GOAT, FISH), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "usedBy": [
+          "MS:ms1030-2:choice:poisson-5"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-ROW-BIRD-HEN-DOG-FISH-GOAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un oiseau, une poule, un chien, un poisson, une chèvre.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Row of 5 library animal sprites (BIRD, HEN, DOG, FISH, GOAT), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "usedBy": [
+          "MS:ms1030-2:choice:poisson-4"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-ROW-BIRD-HEN-FISH-DOG-GOAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un oiseau, une poule, un poisson, un chien, une chèvre.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Row of 5 library animal sprites (BIRD, HEN, FISH, DOG, GOAT), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "usedBy": [
+          "MS:ms1030-2:choice:poisson-3"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-ROW-TURTLE-OKA-CAT-CHICK",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : une tortue, Oka, un chat, un poussin.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Row of 4 library animal sprites (TURTLE, OKA, CAT, CHICK), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "usedBy": [
+          "MS:ms1030-3:choice:oka-2"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-ROW-OKA-TURTLE-CAT-CHICK",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : Oka, une tortue, un chat, un poussin.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Row of 4 library animal sprites (OKA, TURTLE, CAT, CHICK), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "usedBy": [
+          "MS:ms1030-3:choice:oka-1"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-ROW-TURTLE-CAT-CHICK-OKA",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : une tortue, un chat, un poussin, Oka.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Row of 4 library animal sprites (TURTLE, CAT, CHICK, OKA), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "usedBy": [
+          "MS:ms1030-3:choice:oka-4"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-SHELL",
+        "version": 2,
+        "kind": "illustration",
+        "role": "style-master",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un coquillage.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes. Single sprite repeated by the player at the group cells; never shown alone here.",
+        "usedBy": []
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-PEBBLE",
+        "version": 1,
+        "kind": "illustration",
+        "role": "style-master",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un caillou.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes. Single sprite repeated by the player at the group cells; never shown alone here.",
+        "usedBy": []
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1030-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1030-1:intro_audio"
+        ],
+        "transcriptFr": "C’est la fin d’octobre ! Oka révise avec toi. Exemple : un poisson ici, un poisson là. Ils sont placés autrement, mais il y en a autant."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1030-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1030-1:prompt_audio"
+        ],
+        "transcriptFr": "Touche le groupe où il y a autant de cailloux que de coquillages sur le modèle."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1030-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1030-1:help_audio"
+        ],
+        "transcriptFr": "Compte les coquillages du modèle. Puis compte les cailloux de chaque groupe."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1030-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1030-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : six coquillages et six cailloux. Il y en a autant."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1030-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1030-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Serrés ou écartés, compte chaque caillou une seule fois."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1030-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1030-2:intro_audio"
+        ],
+        "transcriptFr": "Rappelle-toi la file d’animaux : elle part du fanion. On compte depuis le fanion, un animal à la fois."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1030-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1030-2:prompt_audio"
+        ],
+        "transcriptFr": "Touche la file où le poisson est le quatrième."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1030-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1030-2:help_audio"
+        ],
+        "transcriptFr": "Pose ton doigt sur le fanion. Compte les animaux : un, deux, trois, quatre."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1030-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1030-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : un, deux, trois, quatre. Le poisson est le quatrième."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1030-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1030-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Compte depuis le fanion et arrête-toi à quatre."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1030-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1030-3:intro_audio"
+        ],
+        "transcriptFr": "Dernière question du mois ! Oka s’est mis dans la file avec ses amis."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1030-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1030-3:prompt_audio"
+        ],
+        "transcriptFr": "Touche la file où Oka est le deuxième."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1030-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1030-3:help_audio"
+        ],
+        "transcriptFr": "Le premier touche le fanion. Le deuxième vient juste après lui."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1030-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1030-3:positive_audio"
+        ],
+        "transcriptFr": "Bravo : Oka est le deuxième, juste après la tortue. Au revoir octobre !"
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1030-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1030-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cherche Oka juste après l’animal qui touche le fanion."
+      }
+    ],
+    "groupCanvas": {
+      "grid": 40,
+      "rule": "Every <SPRITE>-Q-LAYOUT id is an alias of its single sprite (same bytes, same digest), never a drawing of a collection. The player repeats the single sprite at the fixed cells for the lesson quantity and distribution."
+    }
+  }
+}

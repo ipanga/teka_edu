@@ -1,0 +1,556 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-1009",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-10-13",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Le nombre qui manque",
+      "parentSummaryFr": "Votre enfant découvre la bande des nombres de un à dix : il trouve la bande où manque un nombre donné, puis la case où arrive Oka quand il avance. À la maison, vous pouvez écrire les nombres de un à dix sur des papiers, en cacher un, et chercher ensemble lequel manque. C’est facultatif.",
+      "objectiveIds": [
+        "MAT.ORD.GS.02"
+      ],
+      "activities": [
+        {
+          "key": "gs1013-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.ORD.GS.02",
+          "introFr": "Voici une bande de nombres de un à dix. Les nombres se suivent toujours dans le même ordre. Ici, une case est vide : cinq, une case vide, sept. Il manque le six.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-NUMBER-STRIP-GAP-6",
+            "version": 1
+          },
+          "promptFr": "Touche la bande où il manque le nombre huit.",
+          "helpFr": "Sur chaque bande, cherche la case vide. Lis le nombre juste avant elle, puis dis le nombre suivant.",
+          "positiveFr": "Oui : sept, une case vide, neuf. Il manque le huit.",
+          "retryFr": "Pas encore. Pour chaque case vide, récite les nombres autour. Où dirais-tu « huit » ?",
+          "params": {
+            "choices": [
+              {
+                "key": "manque-neuf",
+                "labelFr": "la première bande",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-NUMSTRIP10-GAP-9",
+                  "version": 1
+                }
+              },
+              {
+                "key": "manque-huit",
+                "labelFr": "la deuxième bande",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-NUMSTRIP10-GAP-8",
+                  "version": 1
+                }
+              },
+              {
+                "key": "manque-trois",
+                "labelFr": "la troisième bande",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-NUMSTRIP10-GAP-3",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "manque-huit"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-GS-1013-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-GS-1013-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-GS-1013-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-GS-1013-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-GS-1013-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1013-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.ORD.GS.02",
+          "introFr": "Sur cette bande, Oka est au-dessus du deux. Quand il avance d’une case, il va vers les grands nombres : il arrive sur le trois.",
+          "introIllustration": {
+            "mediaId": "MED2-OCT-ART-NUMSTRIP10-OKA-2",
+            "version": 1
+          },
+          "promptFr": "Oka est sur le quatre. Il avance de trois cases. Touche la bande où il arrive.",
+          "helpFr": "Pose ton doigt sur le quatre. Avance d’une case à chaque nombre que tu dis : un, deux, trois.",
+          "positiveFr": "Oui : du quatre, un, le cinq, deux, le six, trois, le sept. Oka arrive sur le sept.",
+          "retryFr": "Pas encore. Ne compte pas la case du quatre : le premier pas mène au cinq.",
+          "params": {
+            "choices": [
+              {
+                "key": "sur-six",
+                "labelFr": "la première bande",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-NUMSTRIP10-OKA-6",
+                  "version": 1
+                }
+              },
+              {
+                "key": "sur-huit",
+                "labelFr": "la deuxième bande",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-NUMSTRIP10-OKA-8",
+                  "version": 1
+                }
+              },
+              {
+                "key": "sur-sept",
+                "labelFr": "la troisième bande",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-NUMSTRIP10-OKA-7",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "sur-sept"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-GS-1013-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-GS-1013-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-GS-1013-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-GS-1013-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-GS-1013-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1013-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.ORD.GS.02",
+          "introFr": "Voici le nombre cinq. Quand on compte, un nombre vient toujours juste avant lui, et un autre juste après.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-NUMERAL-5",
+            "version": 1
+          },
+          "promptFr": "Touche la bande où il manque le nombre qui vient juste avant cinq.",
+          "helpFr": "Compte : un, deux, trois… Quel nombre dis-tu juste avant cinq ? Cherche la bande où il manque.",
+          "positiveFr": "Oui : trois, une case vide, cinq. Il manque le quatre, juste avant cinq.",
+          "retryFr": "Pas encore. On ne cherche pas la bande sans cinq : on cherche le nombre juste avant cinq.",
+          "params": {
+            "choices": [
+              {
+                "key": "manque-quatre",
+                "labelFr": "la première bande",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-NUMSTRIP10-GAP-4",
+                  "version": 1
+                }
+              },
+              {
+                "key": "manque-six",
+                "labelFr": "la deuxième bande",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-NUMSTRIP10-GAP-6",
+                  "version": 1
+                }
+              },
+              {
+                "key": "manque-cinq",
+                "labelFr": "la troisième bande",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-NUMSTRIP10-GAP-5",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "manque-quatre"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-GS-1013-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-GS-1013-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-GS-1013-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-GS-1013-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-GS-1013-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are OCT-ILLUS-01 candidates; reused DEC-ILLUS-01 pictures are December candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-DEC-ART-NUMBER-STRIP-GAP-6",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une bande de nombres de un à dix : la case du six est vide.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Ten equal cream cells in one row, navy numerals 1 to 10 in the numeral-card font; cell 6 empty with a dashed outline. No arrow, no highlight. Proposed by the December authoring sessions (new-art-proposals-MS/GS.json).",
+        "usedBy": [
+          "GS:gs1013-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-NUMSTRIP10-GAP-9",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une bande de nombres de un à dix : la case du neuf est vide.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_typographic): Number strip 1..10 in boxes (Geist font); box 9 is an empty dashed box.",
+        "usedBy": [
+          "GS:gs1013-1:choice:manque-neuf"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-NUMSTRIP10-GAP-8",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une bande de nombres de un à dix : la case du huit est vide.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_typographic): Number strip 1..10 in boxes (Geist font); box 8 is an empty dashed box.",
+        "usedBy": [
+          "GS:gs1013-1:choice:manque-huit"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-NUMSTRIP10-GAP-3",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une bande de nombres de un à dix : la case du trois est vide.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_typographic): Number strip 1..10 in boxes (Geist font); box 3 is an empty dashed box.",
+        "usedBy": [
+          "GS:gs1013-1:choice:manque-trois"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-NUMSTRIP10-OKA-2",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une bande de nombres de un à dix : Oka est au-dessus du deux.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Number strip 1..10 in boxes (Geist font); the Oka sprite stands above box 2.",
+        "usedBy": [
+          "GS:gs1013-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-NUMSTRIP10-OKA-6",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une bande de nombres de un à dix : Oka est au-dessus du six.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Number strip 1..10 in boxes (Geist font); the Oka sprite stands above box 6.",
+        "usedBy": [
+          "GS:gs1013-2:choice:sur-six"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-NUMSTRIP10-OKA-8",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une bande de nombres de un à dix : Oka est au-dessus du huit.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Number strip 1..10 in boxes (Geist font); the Oka sprite stands above box 8.",
+        "usedBy": [
+          "GS:gs1013-2:choice:sur-huit"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-NUMSTRIP10-OKA-7",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une bande de nombres de un à dix : Oka est au-dessus du sept.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Number strip 1..10 in boxes (Geist font); the Oka sprite stands above box 7.",
+        "usedBy": [
+          "GS:gs1013-2:choice:sur-sept"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-NUMERAL-5",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Le chiffre 5.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Typographic card: numeral 5, navy ink on cream.",
+        "usedBy": [
+          "GS:gs1013-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-NUMSTRIP10-GAP-4",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une bande de nombres de un à dix : la case du quatre est vide.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_typographic): Number strip 1..10 in boxes (Geist font); box 4 is an empty dashed box.",
+        "usedBy": [
+          "GS:gs1013-3:choice:manque-quatre"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-NUMSTRIP10-GAP-6",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une bande de nombres de un à dix : la case du six est vide.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_typographic): Number strip 1..10 in boxes (Geist font); box 6 is an empty dashed box.",
+        "usedBy": [
+          "GS:gs1013-3:choice:manque-six"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-NUMSTRIP10-GAP-5",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une bande de nombres de un à dix : la case du cinq est vide.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_typographic): Number strip 1..10 in boxes (Geist font); box 5 is an empty dashed box.",
+        "usedBy": [
+          "GS:gs1013-3:choice:manque-cinq"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1013-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1013-1:intro_audio"
+        ],
+        "transcriptFr": "Voici une bande de nombres de un à dix. Les nombres se suivent toujours dans le même ordre. Ici, une case est vide : cinq, une case vide, sept. Il manque le six."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1013-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1013-1:prompt_audio"
+        ],
+        "transcriptFr": "Touche la bande où il manque le nombre huit."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1013-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1013-1:help_audio"
+        ],
+        "transcriptFr": "Sur chaque bande, cherche la case vide. Lis le nombre juste avant elle, puis dis le nombre suivant."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1013-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1013-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : sept, une case vide, neuf. Il manque le huit."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1013-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1013-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Pour chaque case vide, récite les nombres autour. Où dirais-tu « huit » ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1013-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1013-2:intro_audio"
+        ],
+        "transcriptFr": "Sur cette bande, Oka est au-dessus du deux. Quand il avance d’une case, il va vers les grands nombres : il arrive sur le trois."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1013-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1013-2:prompt_audio"
+        ],
+        "transcriptFr": "Oka est sur le quatre. Il avance de trois cases. Touche la bande où il arrive."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1013-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1013-2:help_audio"
+        ],
+        "transcriptFr": "Pose ton doigt sur le quatre. Avance d’une case à chaque nombre que tu dis : un, deux, trois."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1013-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1013-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : du quatre, un, le cinq, deux, le six, trois, le sept. Oka arrive sur le sept."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1013-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1013-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Ne compte pas la case du quatre : le premier pas mène au cinq."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1013-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1013-3:intro_audio"
+        ],
+        "transcriptFr": "Voici le nombre cinq. Quand on compte, un nombre vient toujours juste avant lui, et un autre juste après."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1013-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1013-3:prompt_audio"
+        ],
+        "transcriptFr": "Touche la bande où il manque le nombre qui vient juste avant cinq."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1013-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1013-3:help_audio"
+        ],
+        "transcriptFr": "Compte : un, deux, trois… Quel nombre dis-tu juste avant cinq ? Cherche la bande où il manque."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1013-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1013-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : trois, une case vide, cinq. Il manque le quatre, juste avant cinq."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1013-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1013-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. On ne cherche pas la bande sans cinq : on cherche le nombre juste avant cinq."
+      }
+    ]
+  }
+}

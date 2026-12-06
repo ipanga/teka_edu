@@ -1,0 +1,733 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-1014",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-10-20",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Une, deux ou trois syllabes",
+      "parentSummaryFr": "Votre enfant range des images selon le nombre de syllabes de leur nom (une, deux ou trois tapes dans les mains), puis trouve le mot qui a trois syllabes. À la maison, si vous voulez, tapez ensemble les syllabes des mots du repas. C’est facultatif.",
+      "objectiveIds": [
+        "LAN.PHON.MS.01"
+      ],
+      "activities": [
+        {
+          "key": "ms1020-1",
+          "kind": "sort_by_group",
+          "objectiveId": "LAN.PHON.MS.01",
+          "introFr": "Rappelle-toi : Oka tape une fois pour chaque syllabe. Pain : une tape. Ci, tron : deux tapes.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
+            "version": 1
+          },
+          "promptFr": "Écoute : chat, panier, bol, poussin. Range chaque image : une tape ou deux tapes.",
+          "helpFr": "Dis le nom de l’image en tapant dans tes mains. Compte les tapes.",
+          "positiveFr": "Oui : chat et bol, une tape. Pa, nier et pou, ssin : deux tapes.",
+          "retryFr": "Pas encore. Redis le mot doucement et tape chaque morceau.",
+          "params": {
+            "groups": [
+              {
+                "key": "une",
+                "labelFr": "une tape",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-NUMERAL-1",
+                  "version": 1
+                }
+              },
+              {
+                "key": "deux",
+                "labelFr": "deux tapes",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-NUMERAL-2",
+                  "version": 1
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "chat",
+                "labelFr": "chat",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-CAT",
+                  "version": 2
+                },
+                "groupKey": "une"
+              },
+              {
+                "key": "panier",
+                "labelFr": "panier",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-BASKET",
+                  "version": 2
+                },
+                "groupKey": "deux"
+              },
+              {
+                "key": "bol",
+                "labelFr": "bol",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-BOWL",
+                  "version": 1
+                },
+                "groupKey": "une"
+              },
+              {
+                "key": "poussin",
+                "labelFr": "poussin",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-CHICK",
+                  "version": 1
+                },
+                "groupKey": "deux"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-MS-1020-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-MS-1020-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-MS-1020-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-MS-1020-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-MS-1020-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1020-2",
+          "kind": "sort_by_group",
+          "objectiveId": "LAN.PHON.MS.01",
+          "introFr": "Certains mots sont plus longs. Écoute : a, ro, soir. Trois tapes : le mot arrosoir a trois syllabes.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-GS-WATERING-CAN",
+            "version": 1
+          },
+          "promptFr": "Écoute : seau, parapluie, tortue, fleur, coquillage, balai. Range chaque image : une, deux ou trois tapes.",
+          "helpFr": "Prends une image à la fois. Dis son nom et tape chaque morceau.",
+          "positiveFr": "Bravo : seau et fleur, une tape. Tortue et balai, deux. Parapluie et coquillage, trois.",
+          "retryFr": "Pas encore. Tape le mot lentement, et compte les tapes sur tes doigts.",
+          "params": {
+            "groups": [
+              {
+                "key": "une",
+                "labelFr": "une tape",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-NUMERAL-1",
+                  "version": 1
+                }
+              },
+              {
+                "key": "deux",
+                "labelFr": "deux tapes",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-NUMERAL-2",
+                  "version": 1
+                }
+              },
+              {
+                "key": "trois",
+                "labelFr": "trois tapes",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-NUMERAL-3",
+                  "version": 1
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "seau",
+                "labelFr": "seau",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-BUCKET",
+                  "version": 1
+                },
+                "groupKey": "une"
+              },
+              {
+                "key": "parapluie",
+                "labelFr": "parapluie",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-UMBRELLA",
+                  "version": 1
+                },
+                "groupKey": "trois"
+              },
+              {
+                "key": "tortue",
+                "labelFr": "tortue",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-TURTLE",
+                  "version": 2
+                },
+                "groupKey": "deux"
+              },
+              {
+                "key": "fleur",
+                "labelFr": "fleur",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-FLOWER",
+                  "version": 2
+                },
+                "groupKey": "une"
+              },
+              {
+                "key": "coquillage",
+                "labelFr": "coquillage",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-SHELL",
+                  "version": 2
+                },
+                "groupKey": "trois"
+              },
+              {
+                "key": "balai",
+                "labelFr": "balai",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-BROOM",
+                  "version": 1
+                },
+                "groupKey": "deux"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-MS-1020-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-MS-1020-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-MS-1020-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-MS-1020-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-MS-1020-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1020-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.PHON.MS.01",
+          "introFr": "Écoute : pan, ta, lon. Trois tapes : le mot pantalon a trois syllabes. Maintenant, à toi de trouver.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-MS-TROUSERS",
+            "version": 1
+          },
+          "promptFr": "Écoute : sac, ananas, marteau. Quel mot a trois syllabes ? Touche son image.",
+          "helpFr": "Tape chaque mot. Lequel demande trois tapes ?",
+          "positiveFr": "Oui : a, na, nas. Trois tapes, trois syllabes.",
+          "retryFr": "Pas encore. Mar, teau : deux tapes seulement. Essaie un autre mot.",
+          "params": {
+            "choices": [
+              {
+                "key": "marteau",
+                "labelFr": "marteau",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-HAMMER",
+                  "version": 1
+                }
+              },
+              {
+                "key": "ananas",
+                "labelFr": "ananas",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-PINEAPPLE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "sac",
+                "labelFr": "sac",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-MS-SCHOOL-BAG",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "ananas"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-MS-1020-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-MS-1020-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-MS-1020-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-MS-1020-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-MS-1020-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are OCT-ILLUS-01 candidates; reused DEC-ILLUS-01 pictures are December candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka tape dans ses mains.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1020-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-NUMERAL-1",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Le chiffre 1.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Typographic card: numeral 1, navy ink on cream.",
+        "usedBy": [
+          "MS:ms1020-1:group:une",
+          "MS:ms1020-2:group:une"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-NUMERAL-2",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Le chiffre 2.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Typographic card: numeral 2, navy ink on cream.",
+        "usedBy": [
+          "MS:ms1020-1:group:deux",
+          "MS:ms1020-2:group:deux"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-CAT",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un chat assis.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1020-1:item:chat"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-BASKET",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un panier tressé, vide.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1020-1:item:panier"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-BOWL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un bol.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1020-1:item:bol"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-CHICK",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un poussin.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1020-1:item:poussin"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-WATERING-CAN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un arrosoir.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1020-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-NUMERAL-3",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Le chiffre 3.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Typographic card: numeral 3, navy ink on cream.",
+        "usedBy": [
+          "MS:ms1020-2:group:trois"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-BUCKET",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un seau.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1020-2:item:seau"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-UMBRELLA",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un parapluie ouvert.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1020-2:item:parapluie"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-TURTLE",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une tortue.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1020-2:item:tortue"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-FLOWER",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une fleur aux pétales roses.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1020-2:item:fleur"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-SHELL",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un coquillage.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1020-2:item:coquillage"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-BROOM",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un balai.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1020-2:item:balai"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-TROUSERS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un pantalon.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1020-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-HAMMER",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un marteau.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1020-3:choice:marteau"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-PINEAPPLE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un ananas.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1020-3:choice:ananas"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-MS-SCHOOL-BAG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un sac.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1020-3:choice:sac"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1020-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1020-1:intro_audio"
+        ],
+        "transcriptFr": "Rappelle-toi : Oka tape une fois pour chaque syllabe. Pain : une tape. Ci, tron : deux tapes."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1020-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1020-1:prompt_audio"
+        ],
+        "transcriptFr": "Écoute : chat, panier, bol, poussin. Range chaque image : une tape ou deux tapes."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1020-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1020-1:help_audio"
+        ],
+        "transcriptFr": "Dis le nom de l’image en tapant dans tes mains. Compte les tapes."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1020-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1020-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : chat et bol, une tape. Pa, nier et pou, ssin : deux tapes."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1020-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1020-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Redis le mot doucement et tape chaque morceau."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1020-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1020-2:intro_audio"
+        ],
+        "transcriptFr": "Certains mots sont plus longs. Écoute : a, ro, soir. Trois tapes : le mot arrosoir a trois syllabes."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1020-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1020-2:prompt_audio"
+        ],
+        "transcriptFr": "Écoute : seau, parapluie, tortue, fleur, coquillage, balai. Range chaque image : une, deux ou trois tapes."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1020-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1020-2:help_audio"
+        ],
+        "transcriptFr": "Prends une image à la fois. Dis son nom et tape chaque morceau."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1020-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1020-2:positive_audio"
+        ],
+        "transcriptFr": "Bravo : seau et fleur, une tape. Tortue et balai, deux. Parapluie et coquillage, trois."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1020-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1020-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Tape le mot lentement, et compte les tapes sur tes doigts."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1020-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1020-3:intro_audio"
+        ],
+        "transcriptFr": "Écoute : pan, ta, lon. Trois tapes : le mot pantalon a trois syllabes. Maintenant, à toi de trouver."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1020-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1020-3:prompt_audio"
+        ],
+        "transcriptFr": "Écoute : sac, ananas, marteau. Quel mot a trois syllabes ? Touche son image."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1020-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1020-3:help_audio"
+        ],
+        "transcriptFr": "Tape chaque mot. Lequel demande trois tapes ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1020-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1020-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : a, na, nas. Trois tapes, trois syllabes."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1020-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1020-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Mar, teau : deux tapes seulement. Essaie un autre mot."
+      }
+    ]
+  }
+}

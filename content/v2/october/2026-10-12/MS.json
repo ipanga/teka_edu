@@ -1,0 +1,484 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-1008",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-10-12",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Oka avance d’une case",
+      "parentSummaryFr": "Votre enfant découvre les déplacements sur une bande de six cases qui part d’un fanion : Oka avance d’une ou de deux cases, et votre enfant touche la bande où il arrive. À la maison, si vous voulez, jouez à avancer d’un ou de deux pas sur les carreaux du sol. C’est facultatif.",
+      "objectiveIds": [
+        "MAT.ORD.MS.02"
+      ],
+      "activities": [
+        {
+          "key": "ms1012-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.ORD.MS.02",
+          "introFr": "Voici la bande d’Oka : six cases qui partent du fanion. Oka est sur la première case. Quand il avance d’une case, il va sur la case juste après.",
+          "introIllustration": {
+            "mediaId": "MED2-OCT-ART-STRIP6-OKA-1",
+            "version": 1
+          },
+          "promptFr": "Oka est sur la deuxième case. Il avance d’une case. Touche la bande où il arrive.",
+          "helpFr": "Trouve la deuxième case. Puis fais un seul pas, vers le bout de la bande.",
+          "positiveFr": "Oui : de la deuxième case, un pas, et Oka arrive sur la troisième.",
+          "retryFr": "Pas encore. Pars de la deuxième case et fais un seul pas.",
+          "params": {
+            "choices": [
+              {
+                "key": "case-4",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-STRIP6-OKA-4",
+                  "version": 1
+                }
+              },
+              {
+                "key": "case-3",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-STRIP6-OKA-3",
+                  "version": 1
+                }
+              },
+              {
+                "key": "case-2",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-STRIP6-OKA-2",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "case-3"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-MS-1012-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-MS-1012-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-MS-1012-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-MS-1012-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-MS-1012-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1012-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.ORD.MS.02",
+          "introFr": "Rappelle-toi : on compte les cases depuis le fanion. Avancer d’une case, c’est faire un seul pas.",
+          "introIllustration": {
+            "mediaId": "MED2-OCT-ART-STRIP6-OKA-1",
+            "version": 1
+          },
+          "promptFr": "Oka est sur la quatrième case. Il avance d’une case. Touche la bande où il arrive.",
+          "helpFr": "Trouve d’abord la quatrième case. Puis avance d’un seul pas.",
+          "positiveFr": "Bravo : de la quatrième case, un pas. Oka arrive sur la cinquième.",
+          "retryFr": "Pas encore. Un seul pas : Oka va sur la case juste après.",
+          "params": {
+            "choices": [
+              {
+                "key": "case-5",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-STRIP6-OKA-5",
+                  "version": 1
+                }
+              },
+              {
+                "key": "case-6",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-STRIP6-OKA-6",
+                  "version": 1
+                }
+              },
+              {
+                "key": "case-4",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-STRIP6-OKA-4",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "case-5"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-MS-1012-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-MS-1012-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-MS-1012-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-MS-1012-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-MS-1012-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1012-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.ORD.MS.02",
+          "introFr": "Maintenant, Oka fait de plus grands sauts. Avancer de deux cases, c’est faire deux pas : un, deux.",
+          "introIllustration": {
+            "mediaId": "MED2-OCT-ART-STRIP6-OKA-1",
+            "version": 1
+          },
+          "promptFr": "Oka est sur la deuxième case. Il avance de deux cases. Touche la bande où il arrive.",
+          "helpFr": "Pose ton doigt sur la deuxième case. Compte tes pas : un, deux. Ne compte pas la case de départ.",
+          "positiveFr": "Oui : de la deuxième case, un, deux. Oka arrive sur la quatrième.",
+          "retryFr": "Pas encore. Pars de la deuxième case, puis fais deux pas.",
+          "params": {
+            "choices": [
+              {
+                "key": "case-3",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-STRIP6-OKA-3",
+                  "version": 1
+                }
+              },
+              {
+                "key": "case-2",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-STRIP6-OKA-2",
+                  "version": 1
+                }
+              },
+              {
+                "key": "case-4",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-STRIP6-OKA-4",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "case-4"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-MS-1012-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-MS-1012-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-MS-1012-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-MS-1012-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-MS-1012-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are OCT-ILLUS-01 candidates; reused DEC-ILLUS-01 pictures are December candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-OCT-ART-STRIP6-OKA-1",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une bande de six cases qui part du fanion : Oka est sur la première case.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Strip of 6 empty boxes starting at a pennant on the left; the Oka sprite stands in box 1. No numbers.",
+        "usedBy": [
+          "MS:ms1012-1:intro_illustration",
+          "MS:ms1012-2:intro_illustration",
+          "MS:ms1012-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-STRIP6-OKA-4",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une bande de six cases qui part du fanion : Oka est sur la quatrième case.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Strip of 6 empty boxes starting at a pennant on the left; the Oka sprite stands in box 4. No numbers.",
+        "usedBy": [
+          "MS:ms1012-1:choice:case-4",
+          "MS:ms1012-2:choice:case-4",
+          "MS:ms1012-3:choice:case-4"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-STRIP6-OKA-3",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une bande de six cases qui part du fanion : Oka est sur la troisième case.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Strip of 6 empty boxes starting at a pennant on the left; the Oka sprite stands in box 3. No numbers.",
+        "usedBy": [
+          "MS:ms1012-1:choice:case-3",
+          "MS:ms1012-3:choice:case-3"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-STRIP6-OKA-2",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une bande de six cases qui part du fanion : Oka est sur la deuxième case.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Strip of 6 empty boxes starting at a pennant on the left; the Oka sprite stands in box 2. No numbers.",
+        "usedBy": [
+          "MS:ms1012-1:choice:case-2",
+          "MS:ms1012-3:choice:case-2"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-STRIP6-OKA-5",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une bande de six cases qui part du fanion : Oka est sur la cinquième case.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Strip of 6 empty boxes starting at a pennant on the left; the Oka sprite stands in box 5. No numbers.",
+        "usedBy": [
+          "MS:ms1012-2:choice:case-5"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-STRIP6-OKA-6",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une bande de six cases qui part du fanion : Oka est sur la sixième case.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Strip of 6 empty boxes starting at a pennant on the left; the Oka sprite stands in box 6. No numbers.",
+        "usedBy": [
+          "MS:ms1012-2:choice:case-6"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1012-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1012-1:intro_audio"
+        ],
+        "transcriptFr": "Voici la bande d’Oka : six cases qui partent du fanion. Oka est sur la première case. Quand il avance d’une case, il va sur la case juste après."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1012-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1012-1:prompt_audio"
+        ],
+        "transcriptFr": "Oka est sur la deuxième case. Il avance d’une case. Touche la bande où il arrive."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1012-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1012-1:help_audio"
+        ],
+        "transcriptFr": "Trouve la deuxième case. Puis fais un seul pas, vers le bout de la bande."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1012-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1012-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : de la deuxième case, un pas, et Oka arrive sur la troisième."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1012-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1012-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Pars de la deuxième case et fais un seul pas."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1012-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1012-2:intro_audio"
+        ],
+        "transcriptFr": "Rappelle-toi : on compte les cases depuis le fanion. Avancer d’une case, c’est faire un seul pas."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1012-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1012-2:prompt_audio"
+        ],
+        "transcriptFr": "Oka est sur la quatrième case. Il avance d’une case. Touche la bande où il arrive."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1012-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1012-2:help_audio"
+        ],
+        "transcriptFr": "Trouve d’abord la quatrième case. Puis avance d’un seul pas."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1012-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1012-2:positive_audio"
+        ],
+        "transcriptFr": "Bravo : de la quatrième case, un pas. Oka arrive sur la cinquième."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1012-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1012-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Un seul pas : Oka va sur la case juste après."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1012-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1012-3:intro_audio"
+        ],
+        "transcriptFr": "Maintenant, Oka fait de plus grands sauts. Avancer de deux cases, c’est faire deux pas : un, deux."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1012-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1012-3:prompt_audio"
+        ],
+        "transcriptFr": "Oka est sur la deuxième case. Il avance de deux cases. Touche la bande où il arrive."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1012-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1012-3:help_audio"
+        ],
+        "transcriptFr": "Pose ton doigt sur la deuxième case. Compte tes pas : un, deux. Ne compte pas la case de départ."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1012-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1012-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : de la deuxième case, un, deux. Oka arrive sur la quatrième."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1012-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1012-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Pars de la deuxième case, puis fais deux pas."
+      }
+    ]
+  }
+}

@@ -1,0 +1,566 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-1021",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-10-29",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Écoute, tape, compte",
+      "parentSummaryFr": "Sur l’écran, votre enfant tape les syllabes de mots nouveaux, trouve le mot qui en a deux, puis compte les syllabes du mot « okapi ». Ensuite, avec vous, il compare des mots presque pareils (pain, main ; poule, pelle) : ce moment n’est pas observé par l’application et rien n’est noté. C’est facultatif.",
+      "objectiveIds": [
+        "LAN.PHON.MS.01",
+        "LAN.ARTIC.MS.01"
+      ],
+      "activities": [
+        {
+          "key": "ms1029-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.PHON.MS.01",
+          "introFr": "Oka tape les syllabes de nouveaux mots. Écoute : râ, teau. Deux tapes : le mot râteau a deux syllabes.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
+            "version": 1
+          },
+          "promptFr": "Écoute : chat, fourmi, ananas. Quel mot a deux syllabes ? Touche son image.",
+          "helpFr": "Tape chaque mot dans tes mains et compte les tapes.",
+          "positiveFr": "Oui : four, mi. Deux tapes, deux syllabes.",
+          "retryFr": "Pas encore. Chat n’a qu’une tape. Tape les autres mots.",
+          "params": {
+            "choices": [
+              {
+                "key": "ananas",
+                "labelFr": "ananas",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-PINEAPPLE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "chat",
+                "labelFr": "chat",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-CAT",
+                  "version": 2
+                }
+              },
+              {
+                "key": "fourmi",
+                "labelFr": "fourmi",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-ANT-SPRITE",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "fourmi"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-MS-1029-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-MS-1029-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-MS-1029-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-MS-1029-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-MS-1029-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1029-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.PHON.MS.01",
+          "introFr": "Tu connais Oka. C’est un okapi ! Écoute bien le mot okapi, et tape-le dans tes mains.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Combien de syllabes as-tu tapées pour le mot okapi ? Touche le bon nombre.",
+          "helpFr": "Dis le mot lentement et tape à chaque morceau. Compte les tapes sur tes doigts.",
+          "positiveFr": "Oui : o, ka, pi. Trois tapes, trois syllabes.",
+          "retryFr": "Pas encore. Commence par « o », puis tape chaque morceau qui suit.",
+          "params": {
+            "choices": [
+              {
+                "key": "deux",
+                "labelFr": "deux",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-NUMERAL-2",
+                  "version": 1
+                }
+              },
+              {
+                "key": "trois",
+                "labelFr": "trois",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-NUMERAL-3",
+                  "version": 1
+                }
+              },
+              {
+                "key": "un",
+                "labelFr": "un",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-NUMERAL-1",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "trois"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-MS-1029-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-MS-1029-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-MS-1029-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-MS-1029-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-MS-1029-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1029-3",
+          "kind": "guided_practice",
+          "objectiveId": "LAN.ARTIC.MS.01",
+          "introFr": "Deux mots peuvent se ressembler beaucoup. Écoute : pain, main. Un seul petit son change. Avec un adulte, écoute et compare.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
+            "version": 1
+          },
+          "promptFr": "Avec un adulte, écoute deux mots presque pareils, puis redis-les. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Écoute bien le début des deux mots.",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "pain",
+                "labelFr": "pain",
+                "illustration": {
+                  "mediaId": "MED2-P05B-ART-GS-BREAD",
+                  "version": 1
+                }
+              },
+              {
+                "key": "main",
+                "labelFr": "main",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-DOLL-HAND",
+                  "version": 1
+                }
+              },
+              {
+                "key": "poule",
+                "labelFr": "poule",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-HEN",
+                  "version": 2
+                }
+              },
+              {
+                "key": "pelle",
+                "labelFr": "pelle",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-SHOVEL",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Dites lentement « pain », puis « main », en montrant les images. Demandez : est-ce que ça commence pareil ? Faites de même avec « poule » et « pelle ». L’enfant redit s’il le veut ; redites simplement le mot, sans le corriger. Sans noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-MS-1029-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-MS-1029-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-MS-1029-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-MS-1029-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-MS-1029-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are OCT-ILLUS-01 candidates; reused DEC-ILLUS-01 pictures are December candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka tape dans ses mains.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1029-1:intro_illustration",
+          "MS:ms1029-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-PINEAPPLE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un ananas.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1029-1:choice:ananas"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-CAT",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un chat assis.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1029-1:choice:chat"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-ANT-SPRITE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une fourmi.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1029-1:choice:fourmi"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1029-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-NUMERAL-2",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Le chiffre 2.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Typographic card: numeral 2, navy ink on cream.",
+        "usedBy": [
+          "MS:ms1029-2:choice:deux"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-NUMERAL-3",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Le chiffre 3.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Typographic card: numeral 3, navy ink on cream.",
+        "usedBy": [
+          "MS:ms1029-2:choice:trois"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-NUMERAL-1",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Le chiffre 1.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_typographic): Typographic card: numeral 1, navy ink on cream.",
+        "usedBy": [
+          "MS:ms1029-2:choice:un"
+        ]
+      },
+      {
+        "mediaId": "MED2-P05B-ART-GS-BREAD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un pain.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1029-3:item:pain"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-DOLL-HAND",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "La main de la poupée.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1029-3:item:main"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-HEN",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une poule.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1029-3:item:poule"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-SHOVEL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une pelle.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1029-3:item:pelle"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1029-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1029-1:intro_audio"
+        ],
+        "transcriptFr": "Oka tape les syllabes de nouveaux mots. Écoute : râ, teau. Deux tapes : le mot râteau a deux syllabes."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1029-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1029-1:prompt_audio"
+        ],
+        "transcriptFr": "Écoute : chat, fourmi, ananas. Quel mot a deux syllabes ? Touche son image."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1029-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1029-1:help_audio"
+        ],
+        "transcriptFr": "Tape chaque mot dans tes mains et compte les tapes."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1029-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1029-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : four, mi. Deux tapes, deux syllabes."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1029-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1029-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Chat n’a qu’une tape. Tape les autres mots."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1029-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1029-2:intro_audio"
+        ],
+        "transcriptFr": "Tu connais Oka. C’est un okapi ! Écoute bien le mot okapi, et tape-le dans tes mains."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1029-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1029-2:prompt_audio"
+        ],
+        "transcriptFr": "Combien de syllabes as-tu tapées pour le mot okapi ? Touche le bon nombre."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1029-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1029-2:help_audio"
+        ],
+        "transcriptFr": "Dis le mot lentement et tape à chaque morceau. Compte les tapes sur tes doigts."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1029-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1029-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : o, ka, pi. Trois tapes, trois syllabes."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1029-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1029-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Commence par « o », puis tape chaque morceau qui suit."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1029-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1029-3:intro_audio"
+        ],
+        "transcriptFr": "Deux mots peuvent se ressembler beaucoup. Écoute : pain, main. Un seul petit son change. Avec un adulte, écoute et compare."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1029-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1029-3:prompt_audio"
+        ],
+        "transcriptFr": "Avec un adulte, écoute deux mots presque pareils, puis redis-les. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1029-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1029-3:help_audio"
+        ],
+        "transcriptFr": "Écoute bien le début des deux mots."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1029-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1029-3:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1029-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1029-3:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      }
+    ]
+  }
+}

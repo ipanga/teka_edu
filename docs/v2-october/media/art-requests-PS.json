@@ -73,6 +73,18 @@
       ]
     },
     {
+      "mediaId": "MED2-OCT-ART-COLL-PEBBLE-1",
+      "version": 1,
+      "altFr": "Un caillou.",
+      "brief": "Exactly 1 copies of the library sprite MED2-P04-ART-B2-GS-PEBBLE, same size, no overlap, in tidy rows.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-22/PS"
+      ]
+    },
+    {
       "mediaId": "MED2-OCT-ART-PS-BODY-EAR",
       "version": 1,
       "altFr": "L’oreille d’un enfant, en gros plan.",
@@ -195,10 +207,10 @@
       ]
     },
     {
-      "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-GREEN-SIDE",
+      "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-GREEN",
       "version": 1,
-      "altFr": "Un triangle vert, la pointe sur le côté.",
-      "brief": "Flat green triangle (side) card.",
+      "altFr": "Un triangle vert.",
+      "brief": "Flat green triangle card.",
       "aspect": "square",
       "production": "local_geometric",
       "status": "requested",

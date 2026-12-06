@@ -65,6 +65,15 @@
       "status": "requested"
     },
     {
+      "mediaId": "MED2-OCT-ART-COLL-PEBBLE-1",
+      "version": 1,
+      "altFr": "Un caillou.",
+      "brief": "Exactly 1 copies of the library sprite MED2-P04-ART-B2-GS-PEBBLE, same size, no overlap, in tidy rows.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
       "mediaId": "MED2-OCT-ART-CONFIG-BOAT-NO-HULL",
       "version": 1,
       "altFr": "Un triangle rouge : il manque la coque du bateau.",
@@ -1262,19 +1271,19 @@
       "status": "requested"
     },
     {
-      "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-GREEN-BIG-SIDE",
+      "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-GREEN",
       "version": 1,
-      "altFr": "Un grand triangle vert, la pointe sur le côté.",
-      "brief": "Flat green triangle (big) (side) card.",
+      "altFr": "Un triangle vert.",
+      "brief": "Flat green triangle card.",
       "aspect": "square",
       "production": "local_geometric",
       "status": "requested"
     },
     {
-      "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-GREEN-SIDE",
+      "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-GREEN-BIG-SIDE",
       "version": 1,
-      "altFr": "Un triangle vert, la pointe sur le côté.",
-      "brief": "Flat green triangle (side) card.",
+      "altFr": "Un grand triangle vert, la pointe sur le côté.",
+      "brief": "Flat green triangle (big) (side) card.",
       "aspect": "square",
       "production": "local_geometric",
       "status": "requested"
@@ -1545,6 +1554,15 @@
       "version": 1,
       "altFr": "Une bande de sept cases qui part du fanion : Oka est sur la cinquième case.",
       "brief": "Strip of 7 empty boxes starting at a pennant on the left; the Oka sprite stands in box 5. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-STRIP7-OKA-6",
+      "version": 1,
+      "altFr": "Une bande de sept cases qui part du fanion : Oka est sur la sixième case.",
+      "brief": "Strip of 7 empty boxes starting at a pennant on the left; the Oka sprite stands in box 6. No numbers.",
       "aspect": "wide",
       "production": "local_composite",
       "status": "requested"

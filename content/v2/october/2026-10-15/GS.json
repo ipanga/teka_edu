@@ -1,0 +1,617 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-1011",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-10-15",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "E, F, H : des traits droits",
+      "parentSummaryFr": "Votre enfant distingue trois lettres faites de traits droits, E, F et H, en capitale et en minuscule d’imprimerie, puis range chaque forme dans le panier de sa lettre. À la maison, vous pouvez former un E ou un H avec des bâtonnets ou des cuillères. C’est facultatif.",
+      "objectiveIds": [
+        "LAN.LET.GS.01"
+      ],
+      "activities": [
+        {
+          "key": "gs1015-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.LET.GS.01",
+          "introFr": "Comme le I et le T, les lettres E, F et H sont faites de traits droits. On les regarde trait par trait : debout ou couché, en haut, au milieu ou en bas.",
+          "introIllustration": {
+            "mediaId": "MED2-OCT-ART-LETTER-T-CAP",
+            "version": 1
+          },
+          "promptFr": "Touche la lettre E en capitale.",
+          "helpFr": "Le E a un grand trait debout et trois traits couchés : en haut, au milieu et en bas.",
+          "positiveFr": "Oui, c’est le E : un trait debout et trois traits couchés.",
+          "retryFr": "Pas encore. Compte les traits couchés de chaque lettre. Le E en a trois.",
+          "params": {
+            "choices": [
+              {
+                "key": "f-capitale",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-LETTER-F-CAP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "e-capitale",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-LETTER-E-CAP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "h-capitale",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-LETTER-H-CAP",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "e-capitale"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-GS-1015-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-GS-1015-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-GS-1015-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-GS-1015-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-GS-1015-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1015-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.LET.GS.01",
+          "introFr": "Les lettres aussi ont une forme minuscule, plus petite. Écoute bien : on demande la capitale ou la minuscule ?",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Touche la lettre h en minuscule.",
+          "helpFr": "Le h minuscule est petit, avec un grand trait debout et une bosse en bas, à droite.",
+          "positiveFr": "Oui, c’est le h minuscule : un grand trait et une bosse.",
+          "retryFr": "Pas encore. On cherche la petite forme du H, celle qui a une bosse.",
+          "params": {
+            "choices": [
+              {
+                "key": "e-minuscule",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-LETTER-E-LOW",
+                  "version": 1
+                }
+              },
+              {
+                "key": "f-minuscule",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-LETTER-F-LOW",
+                  "version": 1
+                }
+              },
+              {
+                "key": "h-minuscule",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-LETTER-H-LOW",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "h-minuscule"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-GS-1015-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-GS-1015-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-GS-1015-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-GS-1015-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-GS-1015-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1015-3",
+          "kind": "sort_by_group",
+          "objectiveId": "LAN.LET.GS.01",
+          "introFr": "Oka range ses lettres dans trois paniers : un panier pour le E, un pour le F, un pour le H. Dans chaque panier vont la capitale et la minuscule de la lettre.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-OKA-HAPPY",
+            "version": 1
+          },
+          "promptFr": "Range chaque lettre dans son panier : le E, le F ou le H.",
+          "helpFr": "Prends une lettre et dis son nom, même si elle est petite. Puis pose-la dans le panier de cette lettre.",
+          "positiveFr": "Oui : chaque panier a sa capitale et sa minuscule.",
+          "retryFr": "Pas encore. Une lettre n’est pas dans le bon panier. Redis son nom.",
+          "params": {
+            "groups": [
+              {
+                "key": "e",
+                "labelFr": "la lettre E",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-BASKET-RED",
+                  "version": 1
+                }
+              },
+              {
+                "key": "f",
+                "labelFr": "la lettre F",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-BASKET-YELLOW",
+                  "version": 1
+                }
+              },
+              {
+                "key": "h",
+                "labelFr": "la lettre H",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-BASKET",
+                  "version": 2
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "e-cap",
+                "labelFr": "E capitale",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-LETTER-E-CAP",
+                  "version": 1
+                },
+                "groupKey": "e"
+              },
+              {
+                "key": "h-min",
+                "labelFr": "h minuscule",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-LETTER-H-LOW",
+                  "version": 1
+                },
+                "groupKey": "h"
+              },
+              {
+                "key": "f-min",
+                "labelFr": "f minuscule",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-LETTER-F-LOW",
+                  "version": 1
+                },
+                "groupKey": "f"
+              },
+              {
+                "key": "e-min",
+                "labelFr": "e minuscule",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-LETTER-E-LOW",
+                  "version": 1
+                },
+                "groupKey": "e"
+              },
+              {
+                "key": "h-cap",
+                "labelFr": "H capitale",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-LETTER-H-CAP",
+                  "version": 1
+                },
+                "groupKey": "h"
+              },
+              {
+                "key": "f-cap",
+                "labelFr": "F capitale",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-LETTER-F-CAP",
+                  "version": 1
+                },
+                "groupKey": "f"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-GS-1015-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-GS-1015-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-GS-1015-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-GS-1015-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-GS-1015-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are OCT-ILLUS-01 candidates; reused DEC-ILLUS-01 pictures are December candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-OCT-ART-LETTER-T-CAP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre T en capitale d’imprimerie.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_typographic): Typographic capital T, Geist, heavy stroke, centred.",
+        "usedBy": [
+          "GS:gs1015-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-LETTER-F-CAP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre F en capitale d’imprimerie.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_typographic): Typographic capital F, Geist, heavy stroke, centred.",
+        "usedBy": [
+          "GS:gs1015-1:choice:f-capitale",
+          "GS:gs1015-3:item:f-cap"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-LETTER-E-CAP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre E en capitale d’imprimerie.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_typographic): Typographic capital E, Geist, heavy stroke, centred.",
+        "usedBy": [
+          "GS:gs1015-1:choice:e-capitale",
+          "GS:gs1015-3:item:e-cap"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-LETTER-H-CAP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre H en capitale d’imprimerie.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_typographic): Typographic capital H, Geist, heavy stroke, centred.",
+        "usedBy": [
+          "GS:gs1015-1:choice:h-capitale",
+          "GS:gs1015-3:item:h-cap"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1015-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-LETTER-E-LOW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre e en minuscule d’imprimerie.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_typographic): Typographic lower-case e, Geist, heavy stroke, centred.",
+        "usedBy": [
+          "GS:gs1015-2:choice:e-minuscule",
+          "GS:gs1015-3:item:e-min"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-LETTER-F-LOW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre f en minuscule d’imprimerie.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_typographic): Typographic lower-case f, Geist, heavy stroke, centred.",
+        "usedBy": [
+          "GS:gs1015-2:choice:f-minuscule",
+          "GS:gs1015-3:item:f-min"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-LETTER-H-LOW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre h en minuscule d’imprimerie.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_typographic): Typographic lower-case h, Geist, heavy stroke, centred.",
+        "usedBy": [
+          "GS:gs1015-2:choice:h-minuscule",
+          "GS:gs1015-3:item:h-min"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-OKA-HAPPY",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka est content : il sourit.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, ai_generation): Oka the young okapi mascot, same design as the library Oka pictures, smiling broadly, relaxed pose, plain background.",
+        "usedBy": [
+          "GS:gs1015-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-BASKET-RED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un panier rouge.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1015-3:group:e"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-BASKET-YELLOW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un panier jaune.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1015-3:group:f"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-BASKET",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un panier tressé, vide.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1015-3:group:h"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1015-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1015-1:intro_audio"
+        ],
+        "transcriptFr": "Comme le I et le T, les lettres E, F et H sont faites de traits droits. On les regarde trait par trait : debout ou couché, en haut, au milieu ou en bas."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1015-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1015-1:prompt_audio"
+        ],
+        "transcriptFr": "Touche la lettre E en capitale."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1015-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1015-1:help_audio"
+        ],
+        "transcriptFr": "Le E a un grand trait debout et trois traits couchés : en haut, au milieu et en bas."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1015-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1015-1:positive_audio"
+        ],
+        "transcriptFr": "Oui, c’est le E : un trait debout et trois traits couchés."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1015-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1015-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Compte les traits couchés de chaque lettre. Le E en a trois."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1015-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1015-2:intro_audio"
+        ],
+        "transcriptFr": "Les lettres aussi ont une forme minuscule, plus petite. Écoute bien : on demande la capitale ou la minuscule ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1015-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1015-2:prompt_audio"
+        ],
+        "transcriptFr": "Touche la lettre h en minuscule."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1015-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1015-2:help_audio"
+        ],
+        "transcriptFr": "Le h minuscule est petit, avec un grand trait debout et une bosse en bas, à droite."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1015-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1015-2:positive_audio"
+        ],
+        "transcriptFr": "Oui, c’est le h minuscule : un grand trait et une bosse."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1015-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1015-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. On cherche la petite forme du H, celle qui a une bosse."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1015-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1015-3:intro_audio"
+        ],
+        "transcriptFr": "Oka range ses lettres dans trois paniers : un panier pour le E, un pour le F, un pour le H. Dans chaque panier vont la capitale et la minuscule de la lettre."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1015-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1015-3:prompt_audio"
+        ],
+        "transcriptFr": "Range chaque lettre dans son panier : le E, le F ou le H."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1015-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1015-3:help_audio"
+        ],
+        "transcriptFr": "Prends une lettre et dis son nom, même si elle est petite. Puis pose-la dans le panier de cette lettre."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1015-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1015-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : chaque panier a sa capitale et sa minuscule."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1015-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1015-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Une lettre n’est pas dans le bon panier. Redis son nom."
+      }
+    ]
+  }
+}

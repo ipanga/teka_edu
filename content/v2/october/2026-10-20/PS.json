@@ -1,0 +1,503 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-1014",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2026-10-20",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Je répète la petite phrase",
+      "parentSummaryFr": "Avec vous, votre enfant écoute une petite phrase sur une image, comme « Oka porte la balle », et la redit s’il le veut ; puis il entend des mots dits clairement. L’application ne juge pas ce qu’il dit : c’est vous qui l’écoutez, sans noter. Pendant la journée, si vous voulez, dites des phrases courtes sur ce que vous faites. C’est facultatif.",
+      "objectiveIds": [
+        "LAN.SYN.PS.02",
+        "LAN.ARTIC.PS.01"
+      ],
+      "activities": [
+        {
+          "key": "ps1020-1",
+          "kind": "guided_practice",
+          "objectiveId": "LAN.SYN.PS.02",
+          "introFr": "Oka dit une petite phrase. Écoute : « Oka joue. » Un grand va te dire d’autres phrases. Tu les redis avec lui.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Écoute le grand, puis redis la phrase. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Regarde l’image. Tu peux faire le geste en parlant.",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "pousse",
+                "labelFr": "Oka pousse la balle.",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-OKA-PUSH-BALL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "porte",
+                "labelFr": "Oka porte la balle.",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-OKA-CARRY-BALL",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Montrez une image et dites la phrase entière, lentement : « Oka pousse la balle. » L’enfant la redit s’il veut, à sa façon. Un mot ou deux suffisent. Redites la phrase entière, sans corriger ni noter. Puis : « Oka porte la balle. »"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-PS-1020-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-PS-1020-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-PS-1020-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-PS-1020-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-PS-1020-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1020-2",
+          "kind": "guided_practice",
+          "objectiveId": "LAN.SYN.PS.02",
+          "introFr": "Voici une fille avec son seau. Elle va chercher de l’eau. Écoute les phrases du grand.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-GS-BUCKET-TAKE",
+            "version": 1
+          },
+          "promptFr": "Redis la phrase avec le grand. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Écoute toute la phrase. Tu peux la dire tout doucement.",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "remplit",
+                "labelFr": "La fille remplit le seau.",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-BUCKET-FILL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "porte",
+                "labelFr": "La fille porte le seau.",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-BUCKET-CARRY",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Montrez chaque image et dites : « La fille remplit le seau. », puis « La fille porte le seau. » Laissez le temps. Si l’enfant dit une partie, redites simplement la phrase entière, sans insister. Sans noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-PS-1020-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-PS-1020-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-PS-1020-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-PS-1020-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-PS-1020-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1020-3",
+          "kind": "guided_practice",
+          "objectiveId": "LAN.ARTIC.PS.01",
+          "introFr": "Maintenant, écoute des mots bien dits. Un grand va jouer avec toi.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Écoute le grand, puis dis le mot avec lui. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Regarde la bouche du grand. Tu peux dire le mot tout doucement.",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "balle",
+                "labelFr": "la balle",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-BALL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "seau",
+                "labelFr": "le seau",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-BUCKET",
+                  "version": 1
+                }
+              },
+              {
+                "key": "eau",
+                "labelFr": "l’eau",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-WATER",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Montrez une image et dites le mot lentement, clairement, face à l’enfant : « la balle », « le seau », « l’eau ». Il redit s’il en a envie. Ne corrigez pas : redites simplement le mot bien prononcé. Sans noter, et vous pouvez vous arrêter à tout moment."
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-PS-1020-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-PS-1020-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-PS-1020-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-PS-1020-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-PS-1020-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are OCT-ILLUS-01 candidates; reused DEC-ILLUS-01 pictures are December candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1020-1:intro_illustration",
+          "PS:ps1020-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-OKA-PUSH-BALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka pousse une balle.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1020-1:item:pousse"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-OKA-CARRY-BALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka porte une balle dans ses bras.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1020-1:item:porte"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-BUCKET-TAKE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une fille prend un seau vide près de la porte de la maison.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1020-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-BUCKET-FILL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La fille remplit le seau au robinet.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1020-2:item:remplit"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-BUCKET-CARRY",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La fille rapporte le seau plein sur le chemin.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1020-2:item:porte"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-BALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une balle.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1020-3:item:balle"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-BUCKET",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un seau.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1020-3:item:seau"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-WATER",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "De l’eau coule.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1020-3:item:eau"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1020-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1020-1:intro_audio"
+        ],
+        "transcriptFr": "Oka dit une petite phrase. Écoute : « Oka joue. » Un grand va te dire d’autres phrases. Tu les redis avec lui."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1020-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1020-1:prompt_audio"
+        ],
+        "transcriptFr": "Écoute le grand, puis redis la phrase. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1020-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1020-1:help_audio"
+        ],
+        "transcriptFr": "Regarde l’image. Tu peux faire le geste en parlant."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1020-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1020-1:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1020-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1020-1:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1020-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1020-2:intro_audio"
+        ],
+        "transcriptFr": "Voici une fille avec son seau. Elle va chercher de l’eau. Écoute les phrases du grand."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1020-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1020-2:prompt_audio"
+        ],
+        "transcriptFr": "Redis la phrase avec le grand. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1020-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1020-2:help_audio"
+        ],
+        "transcriptFr": "Écoute toute la phrase. Tu peux la dire tout doucement."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1020-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1020-2:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1020-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1020-2:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1020-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1020-3:intro_audio"
+        ],
+        "transcriptFr": "Maintenant, écoute des mots bien dits. Un grand va jouer avec toi."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1020-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1020-3:prompt_audio"
+        ],
+        "transcriptFr": "Écoute le grand, puis dis le mot avec lui. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1020-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1020-3:help_audio"
+        ],
+        "transcriptFr": "Regarde la bouche du grand. Tu peux dire le mot tout doucement."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1020-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1020-3:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1020-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1020-3:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      }
+    ]
+  }
+}

@@ -1,0 +1,566 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-1008",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2026-10-12",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Je dis le nom des couleurs",
+      "parentSummaryFr": "Votre enfant écoute le nom d’une couleur et touche l’objet de cette couleur, parmi des objets nouveaux. Ensuite, avec vous, il entend les mots de couleur dits clairement et les redit s’il le veut. L’application ne juge pas ce qu’il dit : c’est vous qui l’écoutez. En l’habillant, si vous voulez, nommez la couleur de ses habits. C’est facultatif.",
+      "objectiveIds": [
+        "LAN.VOC.PS.02",
+        "LAN.ARTIC.PS.01"
+      ],
+      "activities": [
+        {
+          "key": "ps1012-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.PS.02",
+          "introFr": "Regarde comment je fais. J’entends « jaune ». Je cherche, et je montre le citron : il est jaune.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-PS-LEMON",
+            "version": 1
+          },
+          "promptFr": "Touche ce qui est vert.",
+          "helpFr": "Écoute : vert. Regarde la couleur de chaque objet.",
+          "positiveFr": "Oui, la robe est verte.",
+          "retryFr": "Pas encore. Vert, comme une feuille d’arbre.",
+          "params": {
+            "choices": [
+              {
+                "key": "eponge",
+                "labelFr": "l’éponge",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-MS-EPONGE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "robe",
+                "labelFr": "la robe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-DRESS",
+                  "version": 1
+                }
+              },
+              {
+                "key": "pompon",
+                "labelFr": "le pompon",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-MS-POMPON",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "robe"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-PS-1012-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-PS-1012-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-PS-1012-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-PS-1012-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-PS-1012-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1012-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.PS.02",
+          "introFr": "Voici une feuille. Elle est verte. Maintenant, écoute une autre couleur.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-LEAF",
+            "version": 2
+          },
+          "promptFr": "Touche ce qui est rouge.",
+          "helpFr": "Écoute : rouge. Regarde chaque objet, une couleur à la fois.",
+          "positiveFr": "Oui, les chaussettes sont rouges.",
+          "retryFr": "Pas encore. Rouge, comme une tomate.",
+          "params": {
+            "choices": [
+              {
+                "key": "chaussettes",
+                "labelFr": "les chaussettes",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-GS-SOCKS",
+                  "version": 1
+                }
+              },
+              {
+                "key": "parapluie",
+                "labelFr": "le parapluie",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-UMBRELLA",
+                  "version": 1
+                }
+              },
+              {
+                "key": "anneau",
+                "labelFr": "l’anneau",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-MS-ANNEAU",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "chaussettes"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-PS-1012-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-PS-1012-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-PS-1012-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-PS-1012-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-PS-1012-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1012-3",
+          "kind": "guided_practice",
+          "objectiveId": "LAN.ARTIC.PS.01",
+          "introFr": "Maintenant, on dit les couleurs ensemble. Un grand va jouer avec toi. Écoute bien sa voix.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Écoute le grand, puis dis la couleur avec lui. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Regarde la bouche du grand. Tu peux dire le mot tout doucement.",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "rouge",
+                "labelFr": "rouge",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-PS-BALL-RED",
+                  "version": 1
+                }
+              },
+              {
+                "key": "jaune",
+                "labelFr": "jaune",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-PS-BALL-YELLOW",
+                  "version": 1
+                }
+              },
+              {
+                "key": "bleu",
+                "labelFr": "bleu",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-PS-BALL-BLUE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "vert",
+                "labelFr": "vert",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-LEAF",
+                  "version": 2
+                }
+              }
+            ],
+            "adultPromptFr": "Montrez chaque image et dites sa couleur lentement, clairement, face à l’enfant : « rouge », « jaune », « bleu », « vert ». Il redit s’il en a envie. Ne corrigez pas : redites simplement le mot. Sans noter, et vous pouvez vous arrêter à tout moment."
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-PS-1012-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-PS-1012-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-PS-1012-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-PS-1012-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-PS-1012-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are OCT-ILLUS-01 candidates; reused DEC-ILLUS-01 pictures are December candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-LEMON",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un citron.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1012-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-MS-EPONGE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une éponge de cuisine jaune.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1012-1:choice:eponge"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-DRESS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une robe.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1012-1:choice:robe"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-MS-POMPON",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un pompon en laine violet.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1012-1:choice:pompon"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-LEAF",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une feuille verte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1012-2:intro_illustration",
+          "PS:ps1012-3:item:vert"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-GS-SOCKS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Des chaussettes.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1012-2:choice:chaussettes"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-UMBRELLA",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un parapluie ouvert.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1012-2:choice:parapluie"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-MS-ANNEAU",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un anneau en bois bleu-vert.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1012-2:choice:anneau"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1012-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-PS-BALL-RED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une balle rouge.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1012-3:item:rouge"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-PS-BALL-YELLOW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une balle jaune.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1012-3:item:jaune"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-PS-BALL-BLUE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une balle bleue.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1012-3:item:bleu"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1012-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1012-1:intro_audio"
+        ],
+        "transcriptFr": "Regarde comment je fais. J’entends « jaune ». Je cherche, et je montre le citron : il est jaune."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1012-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1012-1:prompt_audio"
+        ],
+        "transcriptFr": "Touche ce qui est vert."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1012-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1012-1:help_audio"
+        ],
+        "transcriptFr": "Écoute : vert. Regarde la couleur de chaque objet."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1012-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1012-1:positive_audio"
+        ],
+        "transcriptFr": "Oui, la robe est verte."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1012-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1012-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Vert, comme une feuille d’arbre."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1012-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1012-2:intro_audio"
+        ],
+        "transcriptFr": "Voici une feuille. Elle est verte. Maintenant, écoute une autre couleur."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1012-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1012-2:prompt_audio"
+        ],
+        "transcriptFr": "Touche ce qui est rouge."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1012-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1012-2:help_audio"
+        ],
+        "transcriptFr": "Écoute : rouge. Regarde chaque objet, une couleur à la fois."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1012-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1012-2:positive_audio"
+        ],
+        "transcriptFr": "Oui, les chaussettes sont rouges."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1012-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1012-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Rouge, comme une tomate."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1012-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1012-3:intro_audio"
+        ],
+        "transcriptFr": "Maintenant, on dit les couleurs ensemble. Un grand va jouer avec toi. Écoute bien sa voix."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1012-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1012-3:prompt_audio"
+        ],
+        "transcriptFr": "Écoute le grand, puis dis la couleur avec lui. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1012-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1012-3:help_audio"
+        ],
+        "transcriptFr": "Regarde la bouche du grand. Tu peux dire le mot tout doucement."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1012-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1012-3:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1012-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1012-3:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      }
+    ]
+  }
+}

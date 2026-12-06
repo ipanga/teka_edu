@@ -1,0 +1,557 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-1020",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2026-10-28",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Qui fait quoi au jardin ?",
+      "parentSummaryFr": "Votre enfant écoute un mot d’action ou une petite phrase, comme « La fille verse l’eau », et choisit la bonne scène. Dehors, si vous voulez, dites ensemble ce que font les personnes autour de vous. C’est facultatif.",
+      "objectiveIds": [
+        "LAN.VOC.PS.01",
+        "LAN.SYN.PS.01"
+      ],
+      "activities": [
+        {
+          "key": "ps1028-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.PS.01",
+          "introFr": "Au jardin, une fille joue sous l’arbre. Elle fait beaucoup de choses. Écoute bien.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-MS-OKA-GARDEN",
+            "version": 1
+          },
+          "promptFr": "Qui mange ? Touche l’image.",
+          "helpFr": "Écoute : mange. Regarde ce que fait la fille sur chaque image.",
+          "positiveFr": "Oui, la fille mange sous l’arbre.",
+          "retryFr": "Pas encore. Cherche la fille avec un bol et une cuillère.",
+          "params": {
+            "choices": [
+              {
+                "key": "lit",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-GIRL-READ-TREE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "dort",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-GIRL-SLEEP-TREE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "mange",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-GIRL-EAT-TREE",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "mange"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-PS-1028-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-PS-1028-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-PS-1028-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-PS-1028-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-PS-1028-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1028-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.SYN.PS.01",
+          "introFr": "Une fille va chercher de l’eau avec un seau. Écoute bien la phrase.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-GS-BUCKET-TAKE",
+            "version": 1
+          },
+          "promptFr": "La fille verse l’eau. Touche l’image.",
+          "helpFr": "Écoute : « verse ». Regarde où va l’eau sur chaque image.",
+          "positiveFr": "Oui, la fille verse l’eau dans la bassine.",
+          "retryFr": "Pas encore. Verser, c’est faire couler l’eau du seau.",
+          "params": {
+            "choices": [
+              {
+                "key": "porte",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-BUCKET-CARRY",
+                  "version": 1
+                }
+              },
+              {
+                "key": "verse",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-BUCKET-POUR",
+                  "version": 1
+                }
+              },
+              {
+                "key": "remplit",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-BUCKET-FILL",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "verse"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-PS-1028-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-PS-1028-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-PS-1028-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-PS-1028-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-PS-1028-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1028-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.SYN.PS.01",
+          "introFr": "Les enfants ont joué avec une balle. Écoute la dernière phrase.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B4-GS-CHOOSE-GAMES",
+            "version": 1
+          },
+          "promptFr": "L’enfant range la balle. Touche l’image.",
+          "helpFr": "Écoute : « range ». Où va la balle sur chaque image ?",
+          "positiveFr": "Oui, l’enfant range la balle dans le panier.",
+          "retryFr": "Pas encore. Ranger, c’est remettre à sa place. Cherche le panier.",
+          "params": {
+            "choices": [
+              {
+                "key": "range",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-MS-TIDY-BALL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "donne",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-PASS-BALL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "porte",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-CARRY",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "range"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-PS-1028-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-PS-1028-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-PS-1028-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-PS-1028-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-PS-1028-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are OCT-ILLUS-01 candidates; reused DEC-ILLUS-01 pictures are December candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-B3-MS-OKA-GARDEN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka est dans le jardin.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1028-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-GIRL-READ-TREE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une fille regarde un livre sous un arbre.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1028-1:choice:lit"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-GIRL-SLEEP-TREE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une fille dort sous un arbre.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1028-1:choice:dort"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-GIRL-EAT-TREE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une fille mange sous un arbre.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1028-1:choice:mange"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-BUCKET-TAKE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une fille prend un seau vide près de la porte de la maison.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1028-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-BUCKET-CARRY",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La fille rapporte le seau plein sur le chemin.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1028-2:choice:porte"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-BUCKET-POUR",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La fille verse l’eau du seau dans la bassine, devant la maison.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1028-2:choice:verse"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-BUCKET-FILL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La fille remplit le seau au robinet.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1028-2:choice:remplit"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-GS-CHOOSE-GAMES",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un groupe d’enfants choisit entre une balle et un livre.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1028-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-MS-TIDY-BALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un enfant range une balle dans un panier.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1028-3:choice:range"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-PASS-BALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un enfant donne le ballon à l’autre.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1028-3:choice:donne"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-CARRY",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un enfant porte un carton.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1028-3:choice:porte"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1028-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1028-1:intro_audio"
+        ],
+        "transcriptFr": "Au jardin, une fille joue sous l’arbre. Elle fait beaucoup de choses. Écoute bien."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1028-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1028-1:prompt_audio"
+        ],
+        "transcriptFr": "Qui mange ? Touche l’image."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1028-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1028-1:help_audio"
+        ],
+        "transcriptFr": "Écoute : mange. Regarde ce que fait la fille sur chaque image."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1028-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1028-1:positive_audio"
+        ],
+        "transcriptFr": "Oui, la fille mange sous l’arbre."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1028-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1028-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cherche la fille avec un bol et une cuillère."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1028-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1028-2:intro_audio"
+        ],
+        "transcriptFr": "Une fille va chercher de l’eau avec un seau. Écoute bien la phrase."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1028-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1028-2:prompt_audio"
+        ],
+        "transcriptFr": "La fille verse l’eau. Touche l’image."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1028-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1028-2:help_audio"
+        ],
+        "transcriptFr": "Écoute : « verse ». Regarde où va l’eau sur chaque image."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1028-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1028-2:positive_audio"
+        ],
+        "transcriptFr": "Oui, la fille verse l’eau dans la bassine."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1028-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1028-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Verser, c’est faire couler l’eau du seau."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1028-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1028-3:intro_audio"
+        ],
+        "transcriptFr": "Les enfants ont joué avec une balle. Écoute la dernière phrase."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1028-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1028-3:prompt_audio"
+        ],
+        "transcriptFr": "L’enfant range la balle. Touche l’image."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1028-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1028-3:help_audio"
+        ],
+        "transcriptFr": "Écoute : « range ». Où va la balle sur chaque image ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1028-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1028-3:positive_audio"
+        ],
+        "transcriptFr": "Oui, l’enfant range la balle dans le panier."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1028-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1028-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Ranger, c’est remettre à sa place. Cherche le panier."
+      }
+    ]
+  }
+}

@@ -1,0 +1,487 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-1010",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2026-10-14",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Mes mains, mes pieds",
+      "parentSummaryFr": "Votre enfant retrouve les mains et les pieds, puis montre avec quoi on marche et avec quoi on écoute, en touchant la bonne image. En vous habillant, si vous voulez, nommez les parties du corps : « Ta main dans la manche, ton pied dans la sandale. » C’est facultatif.",
+      "objectiveIds": [
+        "VIV.BODY.PS.01"
+      ],
+      "activities": [
+        {
+          "key": "ps1014-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "VIV.BODY.PS.01",
+          "introFr": "Regarde ce garçon assis. Il est prêt à bouger. Écoute bien le mot.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-SIT",
+            "version": 1
+          },
+          "promptFr": "Touche les mains.",
+          "helpFr": "Ouvre tes mains et regarde-les. Puis cherche la même chose.",
+          "positiveFr": "Oui, ce sont les mains. On attrape avec les mains.",
+          "retryFr": "Pas encore. Agite tes mains, puis cherche-les sur les images.",
+          "params": {
+            "choices": [
+              {
+                "key": "pieds",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-PS-BODY-FEET",
+                  "version": 1
+                }
+              },
+              {
+                "key": "mains",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-PS-BODY-HANDS",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "mains"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-PS-1014-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-PS-1014-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-PS-1014-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-PS-1014-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-PS-1014-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1014-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "VIV.BODY.PS.01",
+          "introFr": "Oka se promène dans le jardin. Écoute la question.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-MS-OKA-GARDEN",
+            "version": 1
+          },
+          "promptFr": "Avec quoi tu marches ?",
+          "helpFr": "Marche un peu sur place. Qu’est-ce qui bouge ?",
+          "positiveFr": "Oui, on marche avec les pieds.",
+          "retryFr": "Pas encore. Cherche ce qui touche le sol quand tu marches.",
+          "params": {
+            "choices": [
+              {
+                "key": "mains",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-PS-BODY-HANDS",
+                  "version": 1
+                }
+              },
+              {
+                "key": "oreille",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-PS-BODY-EAR",
+                  "version": 1
+                }
+              },
+              {
+                "key": "pieds",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-PS-BODY-FEET",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "pieds"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-PS-1014-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-PS-1014-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-PS-1014-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-PS-1014-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-PS-1014-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1014-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "VIV.BODY.PS.01",
+          "introFr": "Dernière question d’Oka. Écoute bien.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Avec quoi tu écoutes ?",
+          "helpFr": "Ferme les yeux et écoute un bruit. Qu’est-ce qui t’aide à entendre ?",
+          "positiveFr": "Oui, on écoute avec les oreilles.",
+          "retryFr": "Pas encore. Cherche ce qui est sur le côté de la tête.",
+          "params": {
+            "choices": [
+              {
+                "key": "oreille",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-PS-BODY-EAR",
+                  "version": 1
+                }
+              },
+              {
+                "key": "yeux",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-PS-BODY-EYES",
+                  "version": 1
+                }
+              },
+              {
+                "key": "mains",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-PS-BODY-HANDS",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "oreille"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-PS-1014-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-PS-1014-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-PS-1014-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-PS-1014-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-PS-1014-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are OCT-ILLUS-01 candidates; reused DEC-ILLUS-01 pictures are December candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-SIT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un enfant est assis sur un tabouret.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1014-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-PS-BODY-FEET",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Les deux pieds nus d’un enfant.",
+        "contentDetail": "NEW (OCT-ILLUS-01, ai_generation): The child's TWO BARE FEET only, seen from the front and slightly above, standing side by side on a plain woven mat, ankles at the top edge of the card. No hands, no face, no shoes or sandals, nothing else on the mat. Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
+        "usedBy": [
+          "PS:ps1014-1:choice:pieds",
+          "PS:ps1014-2:choice:pieds"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-PS-BODY-HANDS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Les deux mains d’un enfant, ouvertes.",
+        "contentDetail": "NEW (OCT-ILLUS-01, ai_generation): The child's TWO HANDS only, open, palms facing the viewer, fingers spread, side by side, wrists at the bottom edge of the card. No face, no feet, no sleeves pattern, nothing held. Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
+        "usedBy": [
+          "PS:ps1014-1:choice:mains",
+          "PS:ps1014-2:choice:mains",
+          "PS:ps1014-3:choice:mains"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-MS-OKA-GARDEN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka est dans le jardin.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1014-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-PS-BODY-EAR",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "L’oreille d’un enfant, en gros plan.",
+        "contentDetail": "NEW (OCT-ILLUS-01, ai_generation): Close-up of ONE EAR of the child, side view, centred, with a little curly hair and cheek around it. No eye, no nose, no mouth visible; no hand near the ear. Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
+        "usedBy": [
+          "PS:ps1014-2:choice:oreille",
+          "PS:ps1014-3:choice:oreille"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1014-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-PS-BODY-EYES",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Les deux yeux d’un enfant, en gros plan.",
+        "contentDetail": "NEW (OCT-ILLUS-01, ai_generation): Close-up of the child's TWO EYES only, front view, wide open and friendly, with the eyebrows; horizontal band of the face centred on the card. The nose tip and the mouth must be OUTSIDE the frame; no ears visible. Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
+        "usedBy": [
+          "PS:ps1014-3:choice:yeux"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1014-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1014-1:intro_audio"
+        ],
+        "transcriptFr": "Regarde ce garçon assis. Il est prêt à bouger. Écoute bien le mot."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1014-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1014-1:prompt_audio"
+        ],
+        "transcriptFr": "Touche les mains."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1014-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1014-1:help_audio"
+        ],
+        "transcriptFr": "Ouvre tes mains et regarde-les. Puis cherche la même chose."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1014-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1014-1:positive_audio"
+        ],
+        "transcriptFr": "Oui, ce sont les mains. On attrape avec les mains."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1014-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1014-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Agite tes mains, puis cherche-les sur les images."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1014-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1014-2:intro_audio"
+        ],
+        "transcriptFr": "Oka se promène dans le jardin. Écoute la question."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1014-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1014-2:prompt_audio"
+        ],
+        "transcriptFr": "Avec quoi tu marches ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1014-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1014-2:help_audio"
+        ],
+        "transcriptFr": "Marche un peu sur place. Qu’est-ce qui bouge ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1014-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1014-2:positive_audio"
+        ],
+        "transcriptFr": "Oui, on marche avec les pieds."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1014-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1014-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cherche ce qui touche le sol quand tu marches."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1014-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1014-3:intro_audio"
+        ],
+        "transcriptFr": "Dernière question d’Oka. Écoute bien."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1014-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1014-3:prompt_audio"
+        ],
+        "transcriptFr": "Avec quoi tu écoutes ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1014-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1014-3:help_audio"
+        ],
+        "transcriptFr": "Ferme les yeux et écoute un bruit. Qu’est-ce qui t’aide à entendre ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1014-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1014-3:positive_audio"
+        ],
+        "transcriptFr": "Oui, on écoute avec les oreilles."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1014-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1014-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cherche ce qui est sur le côté de la tête."
+      }
+    ]
+  }
+}

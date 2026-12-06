@@ -1,0 +1,590 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-1006",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-10-08",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Trois moments, dans l’ordre",
+      "parentSummaryFr": "Votre enfant range des moments dans l’ordre : aller chercher de l’eau, une soirée à la maison, puis une journée d’Oka du matin jusqu’à la nuit. À la fin, on lui rappelle le premier et le dernier moment. À la maison, si vous voulez, demandez « et après ? » pendant une tâche de tous les jours. Chaque famille a ses habitudes. C’est facultatif.",
+      "objectiveIds": [
+        "TEM.TIME.MS.01"
+      ],
+      "activities": [
+        {
+          "key": "ms1008-1",
+          "kind": "order_sequence",
+          "objectiveId": "TEM.TIME.MS.01",
+          "introFr": "Exemple : d’abord on mouille les mains, ensuite on les savonne, à la fin on les sèche. Les images se suivent dans l’ordre.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-DEMO-HANDWASH",
+            "version": 1
+          },
+          "promptFr": "Une fille va chercher de l’eau. Range ses trois images dans l’ordre.",
+          "helpFr": "Au début, le seau est vide. À la fin, il est plein et elle marche avec.",
+          "positiveFr": "Oui : d’abord elle prend le seau vide, ensuite elle le remplit, à la fin elle le rapporte.",
+          "retryFr": "Pas encore. Cherche d’abord l’image où le seau est encore vide.",
+          "params": {
+            "items": [
+              {
+                "key": "prendre",
+                "labelFr": "prendre le seau",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-BUCKET-TAKE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "remplir",
+                "labelFr": "remplir le seau",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-BUCKET-FILL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "rapporter",
+                "labelFr": "rapporter le seau",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-BUCKET-CARRY",
+                  "version": 1
+                }
+              }
+            ],
+            "startOrder": [
+              "rapporter",
+              "prendre",
+              "remplir"
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-MS-1008-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-MS-1008-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-MS-1008-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-MS-1008-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-MS-1008-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1008-2",
+          "kind": "order_sequence",
+          "objectiveId": "TEM.TIME.MS.01",
+          "introFr": "Le soir arrive. Le ciel devient sombre et la lune se lève. À la maison, on se prépare pour la nuit.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-SKY-EVENING",
+            "version": 1
+          },
+          "promptFr": "Mets la soirée dans l’ordre, du premier moment jusqu’au dernier.",
+          "helpFr": "Quand il fait nuit, que faut-il d’abord allumer ? Et que fait-on tout à la fin ?",
+          "positiveFr": "Oui : d’abord on allume la lampe, ensuite on dîne, à la fin on dort.",
+          "retryFr": "Pas encore. Pense à ce qu’on fait tout à la fin de la soirée.",
+          "params": {
+            "items": [
+              {
+                "key": "lampe",
+                "labelFr": "allumer la lampe",
+                "illustration": {
+                  "mediaId": "MED2-P05B-ART-MS-ADULT-LIGHTS-LAMP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "diner",
+                "labelFr": "dîner",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-SUPPER-LAMP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "dormir",
+                "labelFr": "dormir",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-PS-CHILD-SLEEP",
+                  "version": 1
+                }
+              }
+            ],
+            "startOrder": [
+              "diner",
+              "dormir",
+              "lampe"
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-MS-1008-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-MS-1008-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-MS-1008-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-MS-1008-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-MS-1008-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1008-3",
+          "kind": "order_sequence",
+          "objectiveId": "TEM.TIME.MS.01",
+          "introFr": "Une journée commence le matin et finit la nuit. Regarde le soleil et la lune par la fenêtre : ils te disent le moment.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-SKY-MORNING",
+            "version": 1
+          },
+          "promptFr": "Range la journée d’Oka, du matin jusqu’à la nuit.",
+          "helpFr": "Regarde la fenêtre : le soleil se lève, puis il est haut, puis vient la lune.",
+          "positiveFr": "Bravo : le réveil, le petit déjeuner, le repas de midi, et à la fin le sommeil.",
+          "retryFr": "Pas encore. Quel est le tout premier moment, quand Oka est encore au lit ?",
+          "params": {
+            "items": [
+              {
+                "key": "reveil",
+                "labelFr": "le réveil",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-WAKE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "petit-dejeuner",
+                "labelFr": "le petit déjeuner",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-OKA-BREAKFAST",
+                  "version": 1
+                }
+              },
+              {
+                "key": "midi",
+                "labelFr": "le repas de midi",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-SNACK",
+                  "version": 1
+                }
+              },
+              {
+                "key": "sommeil",
+                "labelFr": "le sommeil",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-SLEEP",
+                  "version": 1
+                }
+              }
+            ],
+            "startOrder": [
+              "midi",
+              "sommeil",
+              "reveil",
+              "petit-dejeuner"
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-MS-1008-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-MS-1008-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-MS-1008-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-MS-1008-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-MS-1008-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are OCT-ILLUS-01 candidates; reused DEC-ILLUS-01 pictures are December candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-DEMO-HANDWASH",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Se laver les mains en trois images : les mouiller, les savonner, puis les sécher.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1008-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-BUCKET-TAKE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une fille prend un seau vide près de la porte de la maison.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1008-1:item:prendre"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-BUCKET-FILL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "La fille remplit le seau au robinet.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1008-1:item:remplir"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-BUCKET-CARRY",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "La fille rapporte le seau plein sur le chemin.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1008-1:item:rapporter"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-SKY-EVENING",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Le ciel du soir, avec la lune et des étoiles.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1008-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P05B-ART-MS-ADULT-LIGHTS-LAMP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un adulte allume une lampe. Il fait nuit dehors.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1008-2:item:lampe"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-SUPPER-LAMP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un enfant dîne à la lumière d’une lampe.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1008-2:item:diner"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-PS-CHILD-SLEEP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un enfant dort la nuit.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1008-2:item:dormir"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-SKY-MORNING",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Le ciel du matin, avec un coq qui chante.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1008-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-WAKE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka se réveille. Le soleil se lève.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1008-3:item:reveil"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-OKA-BREAKFAST",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka prend le petit déjeuner au lever du jour.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1008-3:item:petit-dejeuner"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-SNACK",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka mange à table. Le soleil est haut.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1008-3:item:midi"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-SLEEP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka dort. La lune brille.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1008-3:item:sommeil"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1008-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1008-1:intro_audio"
+        ],
+        "transcriptFr": "Exemple : d’abord on mouille les mains, ensuite on les savonne, à la fin on les sèche. Les images se suivent dans l’ordre."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1008-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1008-1:prompt_audio"
+        ],
+        "transcriptFr": "Une fille va chercher de l’eau. Range ses trois images dans l’ordre."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1008-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1008-1:help_audio"
+        ],
+        "transcriptFr": "Au début, le seau est vide. À la fin, il est plein et elle marche avec."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1008-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1008-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : d’abord elle prend le seau vide, ensuite elle le remplit, à la fin elle le rapporte."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1008-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1008-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cherche d’abord l’image où le seau est encore vide."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1008-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1008-2:intro_audio"
+        ],
+        "transcriptFr": "Le soir arrive. Le ciel devient sombre et la lune se lève. À la maison, on se prépare pour la nuit."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1008-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1008-2:prompt_audio"
+        ],
+        "transcriptFr": "Mets la soirée dans l’ordre, du premier moment jusqu’au dernier."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1008-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1008-2:help_audio"
+        ],
+        "transcriptFr": "Quand il fait nuit, que faut-il d’abord allumer ? Et que fait-on tout à la fin ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1008-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1008-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : d’abord on allume la lampe, ensuite on dîne, à la fin on dort."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1008-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1008-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Pense à ce qu’on fait tout à la fin de la soirée."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1008-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1008-3:intro_audio"
+        ],
+        "transcriptFr": "Une journée commence le matin et finit la nuit. Regarde le soleil et la lune par la fenêtre : ils te disent le moment."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1008-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1008-3:prompt_audio"
+        ],
+        "transcriptFr": "Range la journée d’Oka, du matin jusqu’à la nuit."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1008-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1008-3:help_audio"
+        ],
+        "transcriptFr": "Regarde la fenêtre : le soleil se lève, puis il est haut, puis vient la lune."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1008-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1008-3:positive_audio"
+        ],
+        "transcriptFr": "Bravo : le réveil, le petit déjeuner, le repas de midi, et à la fin le sommeil."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1008-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1008-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Quel est le tout premier moment, quand Oka est encore au lit ?"
+      }
+    ]
+  }
+}

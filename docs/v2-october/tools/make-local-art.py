@@ -217,7 +217,9 @@ def render_coll(lib, code, n):
     tile, meta = lib.sprite(code, THRESH.get(code, 34))
     cols = COLS[n]
     rows = -(-n // cols)
-    cell = min((S - 40) // cols, (S - 40) // rows, 220)
+    # Same item size for every count of a size class (1–6 on a 3×2 grid, 7–10 on a 5×2 grid): the number of items is
+    # the only thing that changes between cards, never their size.
+    cell = (S - 40) // (3 if n <= 6 else 5)
     t = fit(tile, cell - 18, cell - 18)
     x0, y0 = (S - cols * cell) // 2, (S - rows * cell) // 2
     for i in range(n):

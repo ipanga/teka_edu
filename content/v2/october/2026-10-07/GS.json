@@ -1,0 +1,544 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-1005",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-10-07",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Juste après le chat",
+      "parentSummaryFr": "Votre enfant trouve la place d’un animal dans une file à partir d’un autre animal : juste après, juste avant, deux places après. La file part toujours d’un fanion, à gauche. À la maison, vous pouvez aligner des jouets et demander : « Qui est juste après la poupée ? » C’est facultatif.",
+      "objectiveIds": [
+        "MAT.ORD.GS.01"
+      ],
+      "activities": [
+        {
+          "key": "gs1007-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.ORD.GS.01",
+          "introFr": "Voici une file d’animaux. Elle part du fanion, à gauche. Le premier animal touche le fanion : c’est la poule. Juste après la poule, en allant vers la droite, vient le chien.",
+          "introIllustration": {
+            "mediaId": "MED2-OCT-ART-ROW-HEN-DOG-TURTLE",
+            "version": 1
+          },
+          "promptFr": "Touche la file où le chat est juste après la chèvre.",
+          "helpFr": "Trouve d’abord la chèvre. Puis regarde l’animal qui vient tout de suite après elle, en t’éloignant du fanion.",
+          "positiveFr": "Oui : la chèvre, puis tout de suite le chat. Le chat est juste après la chèvre.",
+          "retryFr": "Pas encore. « Juste après », c’est la place suivante, sans animal entre les deux. Pars de la chèvre et va vers la droite.",
+          "params": {
+            "choices": [
+              {
+                "key": "a",
+                "labelFr": "la première file",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-ROW-CAT-GOAT-DOG-HEN",
+                  "version": 1
+                }
+              },
+              {
+                "key": "b",
+                "labelFr": "la deuxième file",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-ROW-GOAT-CAT-DOG-HEN",
+                  "version": 1
+                }
+              },
+              {
+                "key": "c",
+                "labelFr": "la troisième file",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-ROW-GOAT-DOG-CAT-HEN",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "b"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-GS-1007-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-GS-1007-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-GS-1007-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-GS-1007-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-GS-1007-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1007-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.ORD.GS.01",
+          "introFr": "Maintenant, « juste avant ». Avant, c’est du côté du fanion. Dans la file de la poule, du chien et de la tortue, juste avant le chien, il y a la poule.",
+          "introIllustration": {
+            "mediaId": "MED2-OCT-ART-ROW-HEN-DOG-TURTLE",
+            "version": 1
+          },
+          "promptFr": "Touche la file où le chien est juste avant la poule.",
+          "helpFr": "Trouve la poule. Regarde la place juste à côté d’elle, du côté du fanion. Qui est là ?",
+          "positiveFr": "Oui : le chien, puis tout de suite la poule. Le chien est juste avant la poule.",
+          "retryFr": "Pas encore. « Juste avant », c’est la place collée à la poule, du côté du fanion.",
+          "params": {
+            "choices": [
+              {
+                "key": "a",
+                "labelFr": "la première file",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-ROW-TURTLE-HEN-DOG-CAT",
+                  "version": 1
+                }
+              },
+              {
+                "key": "b",
+                "labelFr": "la deuxième file",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-ROW-DOG-TURTLE-HEN-CAT",
+                  "version": 1
+                }
+              },
+              {
+                "key": "c",
+                "labelFr": "la troisième file",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-ROW-TURTLE-DOG-HEN-CAT",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "c"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-GS-1007-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-GS-1007-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-GS-1007-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-GS-1007-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-GS-1007-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1007-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.ORD.GS.01",
+          "introFr": "Dernier défi : on compte les places. Pour « deux places après », on part d’un animal et on avance de deux places, en s’éloignant du fanion.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Touche la file où la tortue est deux places après le chat.",
+          "helpFr": "Pose ton doigt sur le chat. Avance vers la droite en comptant : un, deux. Quel animal est là ?",
+          "positiveFr": "Oui : du chat, un, la poule, deux, la tortue. La tortue est deux places après le chat.",
+          "retryFr": "Pas encore. Pars du chat sans le compter, puis avance de deux places vers la droite.",
+          "params": {
+            "choices": [
+              {
+                "key": "a",
+                "labelFr": "la première file",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-ROW-CAT-HEN-TURTLE-DOG",
+                  "version": 1
+                }
+              },
+              {
+                "key": "b",
+                "labelFr": "la deuxième file",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-ROW-CAT-TURTLE-HEN-DOG",
+                  "version": 1
+                }
+              },
+              {
+                "key": "c",
+                "labelFr": "la troisième file",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-ROW-TURTLE-HEN-CAT-DOG",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "a"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-GS-1007-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-GS-1007-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-GS-1007-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-GS-1007-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-GS-1007-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are OCT-ILLUS-01 candidates; reused DEC-ILLUS-01 pictures are December candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-OCT-ART-ROW-HEN-DOG-TURTLE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : une poule, un chien, une tortue.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Row of 3 library animal sprites (HEN, DOG, TURTLE), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "usedBy": [
+          "GS:gs1007-1:intro_illustration",
+          "GS:gs1007-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-ROW-CAT-GOAT-DOG-HEN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un chat, une chèvre, un chien, une poule.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Row of 4 library animal sprites (CAT, GOAT, DOG, HEN), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "usedBy": [
+          "GS:gs1007-1:choice:a"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-ROW-GOAT-CAT-DOG-HEN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : une chèvre, un chat, un chien, une poule.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Row of 4 library animal sprites (GOAT, CAT, DOG, HEN), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "usedBy": [
+          "GS:gs1007-1:choice:b"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-ROW-GOAT-DOG-CAT-HEN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : une chèvre, un chien, un chat, une poule.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Row of 4 library animal sprites (GOAT, DOG, CAT, HEN), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "usedBy": [
+          "GS:gs1007-1:choice:c"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-ROW-TURTLE-HEN-DOG-CAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : une tortue, une poule, un chien, un chat.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Row of 4 library animal sprites (TURTLE, HEN, DOG, CAT), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "usedBy": [
+          "GS:gs1007-2:choice:a"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-ROW-DOG-TURTLE-HEN-CAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un chien, une tortue, une poule, un chat.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Row of 4 library animal sprites (DOG, TURTLE, HEN, CAT), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "usedBy": [
+          "GS:gs1007-2:choice:b"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-ROW-TURTLE-DOG-HEN-CAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : une tortue, un chien, une poule, un chat.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Row of 4 library animal sprites (TURTLE, DOG, HEN, CAT), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "usedBy": [
+          "GS:gs1007-2:choice:c"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1007-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-ROW-CAT-HEN-TURTLE-DOG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un chat, une poule, une tortue, un chien.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Row of 4 library animal sprites (CAT, HEN, TURTLE, DOG), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "usedBy": [
+          "GS:gs1007-3:choice:a"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-ROW-CAT-TURTLE-HEN-DOG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un chat, une tortue, une poule, un chien.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Row of 4 library animal sprites (CAT, TURTLE, HEN, DOG), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "usedBy": [
+          "GS:gs1007-3:choice:b"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-ROW-TURTLE-HEN-CAT-DOG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : une tortue, une poule, un chat, un chien.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Row of 4 library animal sprites (TURTLE, HEN, CAT, DOG), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "usedBy": [
+          "GS:gs1007-3:choice:c"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1007-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1007-1:intro_audio"
+        ],
+        "transcriptFr": "Voici une file d’animaux. Elle part du fanion, à gauche. Le premier animal touche le fanion : c’est la poule. Juste après la poule, en allant vers la droite, vient le chien."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1007-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1007-1:prompt_audio"
+        ],
+        "transcriptFr": "Touche la file où le chat est juste après la chèvre."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1007-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1007-1:help_audio"
+        ],
+        "transcriptFr": "Trouve d’abord la chèvre. Puis regarde l’animal qui vient tout de suite après elle, en t’éloignant du fanion."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1007-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1007-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : la chèvre, puis tout de suite le chat. Le chat est juste après la chèvre."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1007-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1007-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. « Juste après », c’est la place suivante, sans animal entre les deux. Pars de la chèvre et va vers la droite."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1007-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1007-2:intro_audio"
+        ],
+        "transcriptFr": "Maintenant, « juste avant ». Avant, c’est du côté du fanion. Dans la file de la poule, du chien et de la tortue, juste avant le chien, il y a la poule."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1007-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1007-2:prompt_audio"
+        ],
+        "transcriptFr": "Touche la file où le chien est juste avant la poule."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1007-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1007-2:help_audio"
+        ],
+        "transcriptFr": "Trouve la poule. Regarde la place juste à côté d’elle, du côté du fanion. Qui est là ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1007-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1007-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : le chien, puis tout de suite la poule. Le chien est juste avant la poule."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1007-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1007-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. « Juste avant », c’est la place collée à la poule, du côté du fanion."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1007-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1007-3:intro_audio"
+        ],
+        "transcriptFr": "Dernier défi : on compte les places. Pour « deux places après », on part d’un animal et on avance de deux places, en s’éloignant du fanion."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1007-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1007-3:prompt_audio"
+        ],
+        "transcriptFr": "Touche la file où la tortue est deux places après le chat."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1007-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1007-3:help_audio"
+        ],
+        "transcriptFr": "Pose ton doigt sur le chat. Avance vers la droite en comptant : un, deux. Quel animal est là ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1007-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1007-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : du chat, un, la poule, deux, la tortue. La tortue est deux places après le chat."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1007-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1007-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Pars du chat sans le compter, puis avance de deux places vers la droite."
+      }
+    ]
+  }
+}

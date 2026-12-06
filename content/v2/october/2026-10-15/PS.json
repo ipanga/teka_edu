@@ -1,0 +1,511 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-1011",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2026-10-15",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Le mot qui sonne presque pareil",
+      "parentSummaryFr": "Votre enfant écoute un mot et le retrouve parmi des mots qui sonnent presque pareil, comme « balle » et « pelle », ou « poisson » et « poussin ». À la maison, si vous voulez, dites deux mots proches et laissez votre enfant montrer l’objet. C’est facultatif.",
+      "objectiveIds": [
+        "LAN.PHON.PS.01"
+      ],
+      "activities": [
+        {
+          "key": "ps1015-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.PHON.PS.01",
+          "introFr": "Certains mots se ressemblent beaucoup. Écoute : « bol », « sol ». Un tout petit bout change. Écoute bien tout le mot.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Écoute : « balle ». Touche l’image.",
+          "helpFr": "Dis tout bas le nom de chaque image. Lequel est pareil ?",
+          "positiveFr": "Oui, « balle ». C’est la balle.",
+          "retryFr": "Pas encore. Écoute bien le début : « balle ».",
+          "params": {
+            "choices": [
+              {
+                "key": "pelle",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-SHOVEL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "balle",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-BALL",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "balle"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-PS-1015-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-PS-1015-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-PS-1015-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-PS-1015-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-PS-1015-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1015-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.PHON.PS.01",
+          "introFr": "Au jardin, Oka range ses affaires. Écoute encore un mot.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-GS-GARDEN-BED",
+            "version": 1
+          },
+          "promptFr": "Écoute : « pelle ». Touche l’image.",
+          "helpFr": "Dis tout bas le nom de chaque image. Lequel est pareil ?",
+          "positiveFr": "Oui, « pelle ». C’est la pelle.",
+          "retryFr": "Pas encore. Écoute bien : « pelle ».",
+          "params": {
+            "choices": [
+              {
+                "key": "pelle",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-SHOVEL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "balle",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-BALL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "balai",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-BROOM",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "pelle"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-PS-1015-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-PS-1015-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-PS-1015-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-PS-1015-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-PS-1015-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1015-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.PHON.PS.01",
+          "introFr": "Près de la mare, il y a des animaux. Écoute bien le mot jusqu’au bout.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B4-MS-PLACE-POND",
+            "version": 1
+          },
+          "promptFr": "Écoute : « poisson ». Touche l’image.",
+          "helpFr": "Dis tout bas « poisson », puis le nom de chaque image.",
+          "positiveFr": "Oui, « poisson ». Le poisson, pas le poussin.",
+          "retryFr": "Pas encore. Écoute bien le milieu du mot : « poisson ».",
+          "params": {
+            "choices": [
+              {
+                "key": "poussin",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-CHICK",
+                  "version": 1
+                }
+              },
+              {
+                "key": "bouchon",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-MS-BOUCHON",
+                  "version": 1
+                }
+              },
+              {
+                "key": "poisson",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-MS-FISH-ITEM",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "poisson"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-PS-1015-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-PS-1015-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-PS-1015-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-PS-1015-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-PS-1015-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are OCT-ILLUS-01 candidates; reused DEC-ILLUS-01 pictures are December candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1015-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-SHOVEL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une pelle.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1015-1:choice:pelle",
+          "PS:ps1015-2:choice:pelle"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-BALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une balle.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1015-1:choice:balle",
+          "PS:ps1015-2:choice:balle"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-GARDEN-BED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un coin de jardin.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1015-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-BROOM",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un balai.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1015-2:choice:balai"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-MS-PLACE-POND",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une mare d’eau.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1015-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-CHICK",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un poussin.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1015-3:choice:poussin"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-MS-BOUCHON",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un bouchon de bouteille rouge.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1015-3:choice:bouchon"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-MS-FISH-ITEM",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un poisson.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1015-3:choice:poisson"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1015-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1015-1:intro_audio"
+        ],
+        "transcriptFr": "Certains mots se ressemblent beaucoup. Écoute : « bol », « sol ». Un tout petit bout change. Écoute bien tout le mot."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1015-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1015-1:prompt_audio"
+        ],
+        "transcriptFr": "Écoute : « balle ». Touche l’image."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1015-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1015-1:help_audio"
+        ],
+        "transcriptFr": "Dis tout bas le nom de chaque image. Lequel est pareil ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1015-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1015-1:positive_audio"
+        ],
+        "transcriptFr": "Oui, « balle ». C’est la balle."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1015-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1015-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute bien le début : « balle »."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1015-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1015-2:intro_audio"
+        ],
+        "transcriptFr": "Au jardin, Oka range ses affaires. Écoute encore un mot."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1015-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1015-2:prompt_audio"
+        ],
+        "transcriptFr": "Écoute : « pelle ». Touche l’image."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1015-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1015-2:help_audio"
+        ],
+        "transcriptFr": "Dis tout bas le nom de chaque image. Lequel est pareil ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1015-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1015-2:positive_audio"
+        ],
+        "transcriptFr": "Oui, « pelle ». C’est la pelle."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1015-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1015-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute bien : « pelle »."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1015-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1015-3:intro_audio"
+        ],
+        "transcriptFr": "Près de la mare, il y a des animaux. Écoute bien le mot jusqu’au bout."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1015-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1015-3:prompt_audio"
+        ],
+        "transcriptFr": "Écoute : « poisson ». Touche l’image."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1015-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1015-3:help_audio"
+        ],
+        "transcriptFr": "Dis tout bas « poisson », puis le nom de chaque image."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1015-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1015-3:positive_audio"
+        ],
+        "transcriptFr": "Oui, « poisson ». Le poisson, pas le poussin."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1015-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1015-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute bien le milieu du mot : « poisson »."
+      }
+    ]
+  }
+}

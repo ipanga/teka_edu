@@ -1,0 +1,500 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-1007",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-10-09",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Mais, alors, parce que",
+      "parentSummaryFr": "À l’écran, votre enfant écoute une phrase et choisit ce que fait Sara : « alors » annonce une suite attendue, « mais » une surprise. Ensuite, avec vous, il dit des phrases avec « parce que » et « alors » ; ce moment n’est pas observé par l’application. À la maison : « Il pleut, alors je prends… ». C’est facultatif.",
+      "objectiveIds": [
+        "LAN.SYN.GS.01",
+        "LAN.SYN.GS.02"
+      ],
+      "activities": [
+        {
+          "key": "gs1009-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.SYN.GS.01",
+          "introFr": "Voici Sara. Elle a faim, alors elle mange sous l’arbre. Le petit mot « alors » annonce ce qui arrive ensuite, à cause de ce qu’on vient de dire.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-MS-GIRL-EAT-TREE",
+            "version": 1
+          },
+          "promptFr": "Écoute : « Sara a très sommeil. Alors, que fait-elle ? » Touche l’image.",
+          "helpFr": "Quand on a très sommeil, que fait-on ? « Alors » annonce ce qui arrive normalement.",
+          "positiveFr": "Oui : Sara a sommeil, alors elle dort sur la natte.",
+          "retryFr": "Pas encore. Sara a très sommeil : de quoi a-t-elle besoin ?",
+          "params": {
+            "choices": [
+              {
+                "key": "dort",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-GIRL-SLEEP-MAT",
+                  "version": 1
+                }
+              },
+              {
+                "key": "mange",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-GIRL-EAT-MAT",
+                  "version": 1
+                }
+              },
+              {
+                "key": "lit",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-GIRL-READ-MAT",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "dort"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-GS-1009-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-GS-1009-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-GS-1009-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-GS-1009-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-GS-1009-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1009-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.SYN.GS.01",
+          "introFr": "Ce garçon bâille : il a sommeil. Attention, le petit mot « mais » annonce une surprise, quelque chose qu’on n’attendait pas.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-GS-BOY-YAWN",
+            "version": 1
+          },
+          "promptFr": "Écoute : « Sara a très sommeil, mais elle veut finir son histoire. » Que fait-elle ? Touche l’image.",
+          "helpFr": "Avec « mais », Sara ne fait pas ce qu’on attendait. Elle veut finir son histoire : avec quoi ?",
+          "positiveFr": "Oui : Sara a sommeil, mais elle lit encore son livre.",
+          "retryFr": "Pas encore. « Mais » change la suite : Sara ne dort pas encore. Que fait-elle pour finir son histoire ?",
+          "params": {
+            "choices": [
+              {
+                "key": "mange",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-GIRL-EAT-MAT",
+                  "version": 1
+                }
+              },
+              {
+                "key": "dort",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-GIRL-SLEEP-MAT",
+                  "version": 1
+                }
+              },
+              {
+                "key": "lit",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-GIRL-READ-MAT",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "lit"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-GS-1009-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-GS-1009-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-GS-1009-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-GS-1009-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-GS-1009-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1009-3",
+          "kind": "guided_practice",
+          "objectiveId": "LAN.SYN.GS.02",
+          "introFr": "Écoute : « Le garçon a froid parce que le vent souffle. » Et aussi : « Le vent souffle, alors le garçon a froid. » Les deux phrases disent la même chose, dans un autre ordre.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-GS-BOY-COLD",
+            "version": 1
+          },
+          "promptFr": "Avec un adulte, dis une phrase avec « parce que » ou « alors » pour chaque image. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Regarde l’image, dis ce qui se passe, puis ajoute « parce que » et la raison, ou « alors » et la suite.",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "faim",
+                "labelFr": "avoir faim",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-BOY-HUNGRY",
+                  "version": 1
+                }
+              },
+              {
+                "key": "dormir",
+                "labelFr": "dormir sous l’arbre",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-GIRL-SLEEP-TREE",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Montrez une image et dites : « Il se tient le ventre parce qu’il a faim. » puis « Il a faim, alors il va manger. » Laissez l’enfant inventer ses phrases. Toute raison sensée convient, sans noter ni corriger."
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-GS-1009-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-GS-1009-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-GS-1009-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-GS-1009-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-GS-1009-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are OCT-ILLUS-01 candidates; reused DEC-ILLUS-01 pictures are December candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-GIRL-EAT-TREE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une fille mange sous un arbre.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1009-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-GIRL-SLEEP-MAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une fille dort sur une natte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1009-1:choice:dort",
+          "GS:gs1009-2:choice:dort"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-GIRL-EAT-MAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une fille mange sur une natte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1009-1:choice:mange",
+          "GS:gs1009-2:choice:mange"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-GIRL-READ-MAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une fille regarde un livre sur une natte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1009-1:choice:lit",
+          "GS:gs1009-2:choice:lit"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-BOY-YAWN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un garçon bâille près d’un oreiller.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1009-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-BOY-COLD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un garçon serre ses bras contre lui sous le vent.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1009-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-BOY-HUNGRY",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un garçon se tient le ventre devant une assiette vide.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1009-3:item:faim"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-GIRL-SLEEP-TREE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une fille dort sous un arbre.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1009-3:item:dormir"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1009-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1009-1:intro_audio"
+        ],
+        "transcriptFr": "Voici Sara. Elle a faim, alors elle mange sous l’arbre. Le petit mot « alors » annonce ce qui arrive ensuite, à cause de ce qu’on vient de dire."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1009-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1009-1:prompt_audio"
+        ],
+        "transcriptFr": "Écoute : « Sara a très sommeil. Alors, que fait-elle ? » Touche l’image."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1009-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1009-1:help_audio"
+        ],
+        "transcriptFr": "Quand on a très sommeil, que fait-on ? « Alors » annonce ce qui arrive normalement."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1009-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1009-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : Sara a sommeil, alors elle dort sur la natte."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1009-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1009-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Sara a très sommeil : de quoi a-t-elle besoin ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1009-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1009-2:intro_audio"
+        ],
+        "transcriptFr": "Ce garçon bâille : il a sommeil. Attention, le petit mot « mais » annonce une surprise, quelque chose qu’on n’attendait pas."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1009-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1009-2:prompt_audio"
+        ],
+        "transcriptFr": "Écoute : « Sara a très sommeil, mais elle veut finir son histoire. » Que fait-elle ? Touche l’image."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1009-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1009-2:help_audio"
+        ],
+        "transcriptFr": "Avec « mais », Sara ne fait pas ce qu’on attendait. Elle veut finir son histoire : avec quoi ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1009-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1009-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : Sara a sommeil, mais elle lit encore son livre."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1009-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1009-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. « Mais » change la suite : Sara ne dort pas encore. Que fait-elle pour finir son histoire ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1009-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1009-3:intro_audio"
+        ],
+        "transcriptFr": "Écoute : « Le garçon a froid parce que le vent souffle. » Et aussi : « Le vent souffle, alors le garçon a froid. » Les deux phrases disent la même chose, dans un autre ordre."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1009-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1009-3:prompt_audio"
+        ],
+        "transcriptFr": "Avec un adulte, dis une phrase avec « parce que » ou « alors » pour chaque image. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1009-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1009-3:help_audio"
+        ],
+        "transcriptFr": "Regarde l’image, dis ce qui se passe, puis ajoute « parce que » et la raison, ou « alors » et la suite."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1009-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1009-3:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1009-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1009-3:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      }
+    ]
+  }
+}

@@ -1,0 +1,655 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-1017",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-10-23",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Je fabrique la bonne collection",
+      "parentSummaryFr": "Votre enfant fabrique des collections de neuf mangues et de dix perles en comptant chaque objet posé, puis trouve le groupe qui a le moins de fanions, même s’il prend plus de place. À la maison, demandez-lui de préparer « huit cuillères » ou « dix cailloux » et de vérifier en recomptant. C’est facultatif.",
+      "objectiveIds": [
+        "MAT.CARD.GS.01"
+      ],
+      "activities": [
+        {
+          "key": "gs1023-1",
+          "kind": "build_collection",
+          "objectiveId": "MAT.CARD.GS.01",
+          "introFr": "Un exemple : pour faire trois fleurs, je pose une fleur, puis une autre, puis une autre, en disant : un, deux, trois. Le dernier nombre dit combien il y en a.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B5-PS-FLOWERS-3-LINE",
+            "version": 1
+          },
+          "promptFr": "Au marché, Maman veut neuf mangues. Mets neuf mangues dans le panier.",
+          "helpFr": "Pose les mangues une à une en comptant tout haut. Arrête-toi quand tu dis « neuf ».",
+          "positiveFr": "Oui : neuf mangues dans le panier.",
+          "retryFr": "Pas encore. Recompte les mangues du panier, une à la fois, jusqu’à neuf.",
+          "params": {
+            "token": {
+              "labelFr": "une mangue",
+              "illustration": {
+                "mediaId": "MED2-PILOT-ART-MANGO",
+                "version": 2
+              }
+            },
+            "supply": 12,
+            "targets": [
+              {
+                "key": "panier",
+                "labelFr": "le panier",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-BASKET-YELLOW",
+                  "version": 1
+                },
+                "count": 9
+              }
+            ],
+            "showNumbers": false
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-GS-1023-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-GS-1023-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-GS-1023-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-GS-1023-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-GS-1023-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1023-2",
+          "kind": "build_collection",
+          "objectiveId": "MAT.CARD.GS.01",
+          "introFr": "Oka fabrique un collier pour la fête de l’école. Il pose d’abord ses perles dans un bol. Compte bien chaque perle que tu poses.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-OKA-HAPPY",
+            "version": 1
+          },
+          "promptFr": "Mets dix perles dans le bol, puis vérifie en comptant.",
+          "helpFr": "Compte en posant chaque perle : un, deux, trois… Arrête-toi à dix, puis recompte celles du bol.",
+          "positiveFr": "Oui : dix perles dans le bol.",
+          "retryFr": "Pas encore. Recompte les perles du bol en les pointant une à une. Il en faut dix, ni plus ni moins.",
+          "params": {
+            "token": {
+              "labelFr": "une perle rouge",
+              "illustration": {
+                "mediaId": "MED2-P04-ART-B4-GS-BEAD",
+                "version": 1
+              }
+            },
+            "supply": 12,
+            "targets": [
+              {
+                "key": "bol",
+                "labelFr": "le bol",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-BOWL",
+                  "version": 1
+                },
+                "count": 10
+              }
+            ],
+            "showNumbers": false
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-GS-1023-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-GS-1023-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-GS-1023-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-GS-1023-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-GS-1023-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1023-3",
+          "kind": "compare_quantities",
+          "objectiveId": "MAT.CARD.GS.01",
+          "introFr": "Un exemple : en haut, deux citrons bien écartés ; en bas, trois citrons serrés. Les citrons écartés prennent plus de place, mais ils sont moins nombreux.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-MS-DEMO-LEMON-PAIRS",
+            "version": 1
+          },
+          "promptFr": "Touche le groupe où il y a le moins de fanions.",
+          "helpFr": "Le moins, c’est le plus petit nombre. Compte les fanions de chaque groupe avant de choisir.",
+          "positiveFr": "Oui : sept fanions, bien écartés. Sept, c’est moins que huit et moins que neuf.",
+          "retryFr": "Pas encore. Le groupe le plus serré n’a pas forcément le moins de fanions. Compte chaque groupe.",
+          "params": {
+            "target": "fewest",
+            "groups": [
+              {
+                "key": "groupe-1",
+                "labelFr": "le premier groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-GS-PENNANT-8-COMPACT",
+                  "version": 1
+                },
+                "quantity": 8,
+                "distribution": "compact"
+              },
+              {
+                "key": "groupe-2",
+                "labelFr": "le deuxième groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-GS-PENNANT-9-COMPACT",
+                  "version": 1
+                },
+                "quantity": 9,
+                "distribution": "compact"
+              },
+              {
+                "key": "groupe-3",
+                "labelFr": "le troisième groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-GS-PENNANT-7-SPREAD",
+                  "version": 1
+                },
+                "quantity": 7,
+                "distribution": "spread"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-GS-1023-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-GS-1023-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-GS-1023-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-GS-1023-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-GS-1023-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are OCT-ILLUS-01 candidates; reused DEC-ILLUS-01 pictures are December candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-B5-PS-FLOWERS-3-LINE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Des fleurs.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1023-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-MANGO",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une mangue jaune et orange.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1023-1:token"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-BASKET-YELLOW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un panier jaune.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1023-1:target:panier"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-OKA-HAPPY",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka est content : il sourit.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, ai_generation): Oka the young okapi mascot, same design as the library Oka pictures, smiling broadly, relaxed pose, plain background.",
+        "usedBy": [
+          "GS:gs1023-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-GS-BEAD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une perle rouge.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1023-2:token"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-BOWL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un bol.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1023-2:target:bol"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-MS-DEMO-LEMON-PAIRS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "En haut, deux citrons bien écartés. En bas, trois citrons serrés.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1023-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-GS-PENNANT-8-COMPACT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un fanion.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1023-3:group:groupe-1"
+        ],
+        "group": {
+          "quantity": 8,
+          "layout": "COMPACT",
+          "shellStyle": "MED2-P04-ART-B5-GS-PENNANT",
+          "cells": [
+            [
+              12,
+              12
+            ],
+            [
+              20,
+              12
+            ],
+            [
+              28,
+              12
+            ],
+            [
+              16,
+              20
+            ],
+            [
+              24,
+              20
+            ],
+            [
+              12,
+              28
+            ],
+            [
+              20,
+              28
+            ],
+            [
+              28,
+              28
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-GS-PENNANT-9-COMPACT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un fanion.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1023-3:group:groupe-2"
+        ],
+        "group": {
+          "quantity": 9,
+          "layout": "COMPACT",
+          "shellStyle": "MED2-P04-ART-B5-GS-PENNANT",
+          "cells": [
+            [
+              12,
+              12
+            ],
+            [
+              20,
+              12
+            ],
+            [
+              28,
+              12
+            ],
+            [
+              8,
+              20
+            ],
+            [
+              16,
+              20
+            ],
+            [
+              24,
+              20
+            ],
+            [
+              32,
+              20
+            ],
+            [
+              16,
+              28
+            ],
+            [
+              24,
+              28
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-GS-PENNANT-7-SPREAD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un fanion.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1023-3:group:groupe-3"
+        ],
+        "group": {
+          "quantity": 7,
+          "layout": "SPREAD",
+          "shellStyle": "MED2-P04-ART-B5-GS-PENNANT",
+          "cells": [
+            [
+              6,
+              6
+            ],
+            [
+              34,
+              6
+            ],
+            [
+              13,
+              20
+            ],
+            [
+              27,
+              20
+            ],
+            [
+              6,
+              34
+            ],
+            [
+              20,
+              34
+            ],
+            [
+              34,
+              34
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-GS-PENNANT",
+        "version": 1,
+        "kind": "illustration",
+        "role": "style-master",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un fanion.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes. Single sprite repeated by the player at the group cells; never shown alone here.",
+        "usedBy": []
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1023-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1023-1:intro_audio"
+        ],
+        "transcriptFr": "Un exemple : pour faire trois fleurs, je pose une fleur, puis une autre, puis une autre, en disant : un, deux, trois. Le dernier nombre dit combien il y en a."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1023-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1023-1:prompt_audio"
+        ],
+        "transcriptFr": "Au marché, Maman veut neuf mangues. Mets neuf mangues dans le panier."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1023-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1023-1:help_audio"
+        ],
+        "transcriptFr": "Pose les mangues une à une en comptant tout haut. Arrête-toi quand tu dis « neuf »."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1023-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1023-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : neuf mangues dans le panier."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1023-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1023-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Recompte les mangues du panier, une à la fois, jusqu’à neuf."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1023-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1023-2:intro_audio"
+        ],
+        "transcriptFr": "Oka fabrique un collier pour la fête de l’école. Il pose d’abord ses perles dans un bol. Compte bien chaque perle que tu poses."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1023-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1023-2:prompt_audio"
+        ],
+        "transcriptFr": "Mets dix perles dans le bol, puis vérifie en comptant."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1023-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1023-2:help_audio"
+        ],
+        "transcriptFr": "Compte en posant chaque perle : un, deux, trois… Arrête-toi à dix, puis recompte celles du bol."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1023-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1023-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : dix perles dans le bol."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1023-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1023-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Recompte les perles du bol en les pointant une à une. Il en faut dix, ni plus ni moins."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1023-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1023-3:intro_audio"
+        ],
+        "transcriptFr": "Un exemple : en haut, deux citrons bien écartés ; en bas, trois citrons serrés. Les citrons écartés prennent plus de place, mais ils sont moins nombreux."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1023-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1023-3:prompt_audio"
+        ],
+        "transcriptFr": "Touche le groupe où il y a le moins de fanions."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1023-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1023-3:help_audio"
+        ],
+        "transcriptFr": "Le moins, c’est le plus petit nombre. Compte les fanions de chaque groupe avant de choisir."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1023-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1023-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : sept fanions, bien écartés. Sept, c’est moins que huit et moins que neuf."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1023-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1023-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Le groupe le plus serré n’a pas forcément le moins de fanions. Compte chaque groupe."
+      }
+    ],
+    "groupCanvas": {
+      "grid": 40,
+      "rule": "Every <SPRITE>-Q-LAYOUT id is an alias of its single sprite (same bytes, same digest), never a drawing of a collection. The player repeats the single sprite at the fixed cells for the lesson quantity and distribution."
+    }
+  }
+}

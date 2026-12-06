@@ -1,0 +1,476 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-1018",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2026-10-26",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "J’entends la différence",
+      "parentSummaryFr": "Votre enfant écoute un mot et choisit entre deux mots très proches, comme « bouton » et « bouchon ». Ensuite, avec vous, il entend ces paires de mots dits lentement et les redit s’il le veut. L’application ne juge pas ce qu’il dit : c’est vous qui l’écoutez. C’est facultatif.",
+      "objectiveIds": [
+        "LAN.PHON.PS.01",
+        "LAN.ARTIC.PS.01"
+      ],
+      "activities": [
+        {
+          "key": "ps1026-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.PHON.PS.01",
+          "introFr": "Écoute bien : certains mots se ressemblent presque. Un seul petit bout change. Écoute jusqu’au bout.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Écoute : « bouton ». Touche l’image.",
+          "helpFr": "Dis tout bas le nom de chaque image. Lequel est pareil ?",
+          "positiveFr": "Oui, « bouton ». C’est le bouton de la chemise.",
+          "retryFr": "Pas encore. Écoute bien le milieu du mot : « bouton ».",
+          "params": {
+            "choices": [
+              {
+                "key": "bouchon",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-MS-BOUCHON",
+                  "version": 1
+                }
+              },
+              {
+                "key": "bouton",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-GS-SHIRT-BUTTON",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "bouton"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-PS-1026-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-PS-1026-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-PS-1026-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-PS-1026-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-PS-1026-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1026-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.PHON.PS.01",
+          "introFr": "Encore deux mots presque pareils. Écoute bien.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-GS-GARDEN-BED",
+            "version": 1
+          },
+          "promptFr": "Écoute : « pomme ». Touche l’image.",
+          "helpFr": "Dis tout bas le nom de chaque image. Lequel as-tu entendu ?",
+          "positiveFr": "Oui, « pomme ». La pomme, pas le pompon.",
+          "retryFr": "Pas encore. « Pomme » est un mot tout court. Écoute encore.",
+          "params": {
+            "choices": [
+              {
+                "key": "pomme",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-APPLE",
+                  "version": 2
+                }
+              },
+              {
+                "key": "pompon",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-MS-POMPON",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "pomme"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-PS-1026-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-PS-1026-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-PS-1026-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-PS-1026-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-PS-1026-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1026-3",
+          "kind": "guided_practice",
+          "objectiveId": "LAN.ARTIC.PS.01",
+          "introFr": "Maintenant, on dit les mots ensemble, lentement. Un grand va jouer avec toi.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Écoute les deux mots, puis dis-les avec le grand. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Regarde la bouche du grand. Dis chaque mot tout doucement.",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "bouton",
+                "labelFr": "le bouton",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-GS-SHIRT-BUTTON",
+                  "version": 1
+                }
+              },
+              {
+                "key": "bouchon",
+                "labelFr": "le bouchon",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-MS-BOUCHON",
+                  "version": 1
+                }
+              },
+              {
+                "key": "pomme",
+                "labelFr": "la pomme",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-APPLE",
+                  "version": 2
+                }
+              },
+              {
+                "key": "pompon",
+                "labelFr": "le pompon",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-MS-POMPON",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Montrez deux images et dites les deux mots lentement, face à l’enfant : « bouton », « bouchon ». Puis « pomme », « pompon ». Il redit s’il en a envie. Ne corrigez pas : redites simplement les mots bien prononcés. Sans noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-PS-1026-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-PS-1026-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-PS-1026-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-PS-1026-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-PS-1026-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are OCT-ILLUS-01 candidates; reused DEC-ILLUS-01 pictures are December candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1026-1:intro_illustration",
+          "PS:ps1026-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-MS-BOUCHON",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un bouchon de bouteille rouge.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1026-1:choice:bouchon",
+          "PS:ps1026-3:item:bouchon"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-GS-SHIRT-BUTTON",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un bouton de chemise.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1026-1:choice:bouton",
+          "PS:ps1026-3:item:bouton"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-GARDEN-BED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un coin de jardin.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1026-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-APPLE",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une pomme rouge.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1026-2:choice:pomme",
+          "PS:ps1026-3:item:pomme"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-MS-POMPON",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un pompon en laine violet.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1026-2:choice:pompon",
+          "PS:ps1026-3:item:pompon"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1026-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1026-1:intro_audio"
+        ],
+        "transcriptFr": "Écoute bien : certains mots se ressemblent presque. Un seul petit bout change. Écoute jusqu’au bout."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1026-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1026-1:prompt_audio"
+        ],
+        "transcriptFr": "Écoute : « bouton ». Touche l’image."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1026-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1026-1:help_audio"
+        ],
+        "transcriptFr": "Dis tout bas le nom de chaque image. Lequel est pareil ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1026-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1026-1:positive_audio"
+        ],
+        "transcriptFr": "Oui, « bouton ». C’est le bouton de la chemise."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1026-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1026-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute bien le milieu du mot : « bouton »."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1026-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1026-2:intro_audio"
+        ],
+        "transcriptFr": "Encore deux mots presque pareils. Écoute bien."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1026-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1026-2:prompt_audio"
+        ],
+        "transcriptFr": "Écoute : « pomme ». Touche l’image."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1026-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1026-2:help_audio"
+        ],
+        "transcriptFr": "Dis tout bas le nom de chaque image. Lequel as-tu entendu ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1026-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1026-2:positive_audio"
+        ],
+        "transcriptFr": "Oui, « pomme ». La pomme, pas le pompon."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1026-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1026-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. « Pomme » est un mot tout court. Écoute encore."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1026-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1026-3:intro_audio"
+        ],
+        "transcriptFr": "Maintenant, on dit les mots ensemble, lentement. Un grand va jouer avec toi."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1026-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1026-3:prompt_audio"
+        ],
+        "transcriptFr": "Écoute les deux mots, puis dis-les avec le grand. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1026-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1026-3:help_audio"
+        ],
+        "transcriptFr": "Regarde la bouche du grand. Dis chaque mot tout doucement."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1026-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1026-3:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1026-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1026-3:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      }
+    ]
+  }
+}

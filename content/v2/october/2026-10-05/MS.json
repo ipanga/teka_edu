@@ -1,0 +1,556 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-1003",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-10-05",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Je tape les syllabes",
+      "parentSummaryFr": "Votre enfant découvre les syllabes : Oka coupe les mots en morceaux et tape dans ses mains pour chacun. Votre enfant écoute trois mots et touche celui qui a une syllabe, ou celui qui en a deux. À la maison, si vous voulez, tapez ensemble les syllabes de son prénom. C’est facultatif.",
+      "objectiveIds": [
+        "LAN.PHON.MS.01"
+      ],
+      "activities": [
+        {
+          "key": "ms1005-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.PHON.MS.01",
+          "introFr": "Oka coupe les mots en petits morceaux : ce sont les syllabes. À chaque morceau, il tape dans ses mains. Écoute : ba, lai. Deux tapes : le mot balai a deux syllabes.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
+            "version": 1
+          },
+          "promptFr": "Écoute : tortue, pain, poussin. Quel mot a une seule syllabe ? Touche son image.",
+          "helpFr": "Dis chaque mot doucement et tape dans tes mains à chaque morceau.",
+          "positiveFr": "Oui : pain. Une seule tape, une seule syllabe.",
+          "retryFr": "Pas encore. Tape chaque mot : lequel ne demande qu’une tape ?",
+          "params": {
+            "choices": [
+              {
+                "key": "poussin",
+                "labelFr": "poussin",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-CHICK",
+                  "version": 1
+                }
+              },
+              {
+                "key": "pain",
+                "labelFr": "pain",
+                "illustration": {
+                  "mediaId": "MED2-P05B-ART-GS-BREAD",
+                  "version": 1
+                }
+              },
+              {
+                "key": "tortue",
+                "labelFr": "tortue",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-TURTLE",
+                  "version": 2
+                }
+              }
+            ],
+            "correctKey": "pain"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-MS-1005-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-MS-1005-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-MS-1005-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-MS-1005-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-MS-1005-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1005-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.PHON.MS.01",
+          "introFr": "Écoute encore : pou, pée. Oka tape deux fois dans ses mains. Le mot poupée a deux syllabes.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-PS-DOLL",
+            "version": 1
+          },
+          "promptFr": "Écoute : seau, chien, citron. Quel mot a deux syllabes ? Touche son image.",
+          "helpFr": "Tape dans tes mains en disant chaque mot. Compte les tapes.",
+          "positiveFr": "Oui : ci, tron. Deux tapes, deux syllabes.",
+          "retryFr": "Pas encore. Dis chaque mot doucement : lequel demande deux tapes ?",
+          "params": {
+            "choices": [
+              {
+                "key": "citron",
+                "labelFr": "citron",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-LEMON",
+                  "version": 1
+                }
+              },
+              {
+                "key": "seau",
+                "labelFr": "seau",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-BUCKET",
+                  "version": 1
+                }
+              },
+              {
+                "key": "chien",
+                "labelFr": "chien",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-DOG",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "citron"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-MS-1005-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-MS-1005-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-MS-1005-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-MS-1005-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-MS-1005-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1005-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.PHON.MS.01",
+          "introFr": "Écoute ce mot : bol. Oka tape une seule fois dans ses mains. Le mot bol a une seule syllabe.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-BOWL",
+            "version": 1
+          },
+          "promptFr": "Écoute : panier, sac, oiseau. Quel mot a une seule syllabe ? Touche son image.",
+          "helpFr": "Tape chaque mot dans tes mains, un morceau à la fois.",
+          "positiveFr": "Oui : sac. Une seule tape, une seule syllabe.",
+          "retryFr": "Pas encore. Pa, nier : deux tapes. Essaie les autres mots.",
+          "params": {
+            "choices": [
+              {
+                "key": "oiseau",
+                "labelFr": "oiseau",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-BIRD",
+                  "version": 2
+                }
+              },
+              {
+                "key": "panier",
+                "labelFr": "panier",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-BASKET",
+                  "version": 2
+                }
+              },
+              {
+                "key": "sac",
+                "labelFr": "sac",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-MS-SCHOOL-BAG",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "sac"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-MS-1005-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-MS-1005-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-MS-1005-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-MS-1005-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-MS-1005-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are OCT-ILLUS-01 candidates; reused DEC-ILLUS-01 pictures are December candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka tape dans ses mains.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1005-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-CHICK",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un poussin.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1005-1:choice:poussin"
+        ]
+      },
+      {
+        "mediaId": "MED2-P05B-ART-GS-BREAD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un pain.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1005-1:choice:pain"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-TURTLE",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une tortue.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1005-1:choice:tortue"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-DOLL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une poupée.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1005-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-LEMON",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un citron.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1005-2:choice:citron"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-BUCKET",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un seau.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1005-2:choice:seau"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-DOG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un chien.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1005-2:choice:chien"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-BOWL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un bol.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1005-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-BIRD",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un petit oiseau.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1005-3:choice:oiseau"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-BASKET",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un panier tressé, vide.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1005-3:choice:panier"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-MS-SCHOOL-BAG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un sac.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1005-3:choice:sac"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1005-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1005-1:intro_audio"
+        ],
+        "transcriptFr": "Oka coupe les mots en petits morceaux : ce sont les syllabes. À chaque morceau, il tape dans ses mains. Écoute : ba, lai. Deux tapes : le mot balai a deux syllabes."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1005-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1005-1:prompt_audio"
+        ],
+        "transcriptFr": "Écoute : tortue, pain, poussin. Quel mot a une seule syllabe ? Touche son image."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1005-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1005-1:help_audio"
+        ],
+        "transcriptFr": "Dis chaque mot doucement et tape dans tes mains à chaque morceau."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1005-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1005-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : pain. Une seule tape, une seule syllabe."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1005-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1005-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Tape chaque mot : lequel ne demande qu’une tape ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1005-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1005-2:intro_audio"
+        ],
+        "transcriptFr": "Écoute encore : pou, pée. Oka tape deux fois dans ses mains. Le mot poupée a deux syllabes."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1005-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1005-2:prompt_audio"
+        ],
+        "transcriptFr": "Écoute : seau, chien, citron. Quel mot a deux syllabes ? Touche son image."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1005-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1005-2:help_audio"
+        ],
+        "transcriptFr": "Tape dans tes mains en disant chaque mot. Compte les tapes."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1005-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1005-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : ci, tron. Deux tapes, deux syllabes."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1005-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1005-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Dis chaque mot doucement : lequel demande deux tapes ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1005-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1005-3:intro_audio"
+        ],
+        "transcriptFr": "Écoute ce mot : bol. Oka tape une seule fois dans ses mains. Le mot bol a une seule syllabe."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1005-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1005-3:prompt_audio"
+        ],
+        "transcriptFr": "Écoute : panier, sac, oiseau. Quel mot a une seule syllabe ? Touche son image."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1005-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1005-3:help_audio"
+        ],
+        "transcriptFr": "Tape chaque mot dans tes mains, un morceau à la fois."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1005-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1005-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : sac. Une seule tape, une seule syllabe."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1005-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1005-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Pa, nier : deux tapes. Essaie les autres mots."
+      }
+    ]
+  }
+}

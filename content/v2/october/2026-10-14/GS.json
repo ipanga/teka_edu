@@ -1,0 +1,550 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-1010",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-10-14",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Avant l’école, après l’école",
+      "parentSummaryFr": "Votre enfant range dans l’ordre le matin d’un jour d’école, trouve le repas qu’on prend avant de partir à l’école, puis range la soirée jusqu’à la nuit. Il s’aide de la lumière : soleil levant, lampe, lune. À la maison, racontez ensemble sa journée avec « avant l’école » et « après l’école ». C’est facultatif.",
+      "objectiveIds": [
+        "TEM.TIME.GS.01"
+      ],
+      "activities": [
+        {
+          "key": "gs1014-1",
+          "kind": "order_sequence",
+          "objectiveId": "TEM.TIME.GS.01",
+          "introFr": "Le matin, le coq chante et le soleil se lève. Une journée d’école commence toujours par le matin.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-SKY-MORNING",
+            "version": 1
+          },
+          "promptFr": "Range le matin de l’enfant, du réveil jusqu’au départ pour l’école.",
+          "helpFr": "Regarde où en est l’enfant : au lit, devant la bassine, ou déjà avec son sac. Qu’est-ce qui vient en premier ?",
+          "positiveFr": "Oui : l’enfant se réveille, il se lave le visage, puis il part à l’école.",
+          "retryFr": "Pas encore. On ne part pas à l’école avant d’être sorti du lit. Commence par le lit.",
+          "params": {
+            "items": [
+              {
+                "key": "reveil",
+                "labelFr": "se réveiller",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-CHILD-WAKE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "laver",
+                "labelFr": "se laver le visage",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-WASH-DAWN",
+                  "version": 1
+                }
+              },
+              {
+                "key": "ecole",
+                "labelFr": "partir à l’école",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-SCHOOL-MORNING",
+                  "version": 1
+                }
+              }
+            ],
+            "startOrder": [
+              "ecole",
+              "reveil",
+              "laver"
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-GS-1014-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-GS-1014-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-GS-1014-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-GS-1014-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-GS-1014-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1014-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "TEM.TIME.GS.01",
+          "introFr": "Avant l’école, c’est le matin, quand le soleil se lève. Après l’école, il y a le soir, puis la nuit. Regarde bien la lumière sur chaque image.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Touche ce que fait l’enfant avant de partir à l’école.",
+          "helpFr": "Avant l’école, c’est le matin. Cherche le soleil qui se lève dans la fenêtre.",
+          "positiveFr": "Oui : le matin, avant l’école, l’enfant prend son petit déjeuner.",
+          "retryFr": "Pas encore. La lune et la lampe, c’est le soir. Cherche le repas du matin.",
+          "params": {
+            "choices": [
+              {
+                "key": "pyjama",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-PYJAMA-DUSK",
+                  "version": 1
+                }
+              },
+              {
+                "key": "diner",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-SUPPER-LAMP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "dejeuner",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-BREAKFAST-DAWN",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "dejeuner"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-GS-1014-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-GS-1014-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-GS-1014-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-GS-1014-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-GS-1014-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1014-3",
+          "kind": "order_sequence",
+          "objectiveId": "TEM.TIME.GS.01",
+          "introFr": "Le soir, le soleil se couche, la lune et les étoiles arrivent. Après l’école, la journée continue jusqu’à la nuit.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-SKY-EVENING",
+            "version": 1
+          },
+          "promptFr": "Range la journée de l’enfant, du départ à l’école jusqu’à la nuit.",
+          "helpFr": "Le départ à l’école, c’est le matin. Ensuite, le soir, la lampe s’allume. À la fin, on dort.",
+          "positiveFr": "Oui : l’école le matin, le dîner à la lampe, le pyjama, puis le sommeil.",
+          "retryFr": "Pas encore. Le pyjama, on le met avant de dormir, pas avant le dîner.",
+          "params": {
+            "items": [
+              {
+                "key": "ecole",
+                "labelFr": "partir à l’école",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-SCHOOL-MORNING",
+                  "version": 1
+                }
+              },
+              {
+                "key": "diner",
+                "labelFr": "dîner",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-SUPPER-LAMP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "pyjama",
+                "labelFr": "mettre le pyjama",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-PYJAMA-DUSK",
+                  "version": 1
+                }
+              },
+              {
+                "key": "dormir",
+                "labelFr": "dormir",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-PS-CHILD-SLEEP",
+                  "version": 1
+                }
+              }
+            ],
+            "startOrder": [
+              "dormir",
+              "diner",
+              "ecole",
+              "pyjama"
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-GS-1014-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-GS-1014-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-GS-1014-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-GS-1014-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-GS-1014-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are OCT-ILLUS-01 candidates; reused DEC-ILLUS-01 pictures are December candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-SKY-MORNING",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Le ciel du matin, avec un coq qui chante.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1014-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-CHILD-WAKE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un enfant se réveille au lever du jour.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1014-1:item:reveil"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-WASH-DAWN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un enfant se lave le visage au lever du jour.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1014-1:item:laver"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-SCHOOL-MORNING",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un enfant part à l’école au lever du soleil.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1014-1:item:ecole",
+          "GS:gs1014-3:item:ecole"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1014-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-PYJAMA-DUSK",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un enfant met son pyjama à la nuit tombée.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1014-2:choice:pyjama",
+          "GS:gs1014-3:item:pyjama"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-SUPPER-LAMP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un enfant dîne à la lumière d’une lampe.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1014-2:choice:diner",
+          "GS:gs1014-3:item:diner"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-BREAKFAST-DAWN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un enfant prend le petit déjeuner au lever du jour.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1014-2:choice:dejeuner"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-SKY-EVENING",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Le ciel du soir, avec la lune et des étoiles.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1014-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-PS-CHILD-SLEEP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un enfant dort la nuit.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1014-3:item:dormir"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1014-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1014-1:intro_audio"
+        ],
+        "transcriptFr": "Le matin, le coq chante et le soleil se lève. Une journée d’école commence toujours par le matin."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1014-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1014-1:prompt_audio"
+        ],
+        "transcriptFr": "Range le matin de l’enfant, du réveil jusqu’au départ pour l’école."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1014-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1014-1:help_audio"
+        ],
+        "transcriptFr": "Regarde où en est l’enfant : au lit, devant la bassine, ou déjà avec son sac. Qu’est-ce qui vient en premier ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1014-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1014-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : l’enfant se réveille, il se lave le visage, puis il part à l’école."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1014-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1014-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. On ne part pas à l’école avant d’être sorti du lit. Commence par le lit."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1014-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1014-2:intro_audio"
+        ],
+        "transcriptFr": "Avant l’école, c’est le matin, quand le soleil se lève. Après l’école, il y a le soir, puis la nuit. Regarde bien la lumière sur chaque image."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1014-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1014-2:prompt_audio"
+        ],
+        "transcriptFr": "Touche ce que fait l’enfant avant de partir à l’école."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1014-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1014-2:help_audio"
+        ],
+        "transcriptFr": "Avant l’école, c’est le matin. Cherche le soleil qui se lève dans la fenêtre."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1014-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1014-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : le matin, avant l’école, l’enfant prend son petit déjeuner."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1014-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1014-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. La lune et la lampe, c’est le soir. Cherche le repas du matin."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1014-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1014-3:intro_audio"
+        ],
+        "transcriptFr": "Le soir, le soleil se couche, la lune et les étoiles arrivent. Après l’école, la journée continue jusqu’à la nuit."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1014-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1014-3:prompt_audio"
+        ],
+        "transcriptFr": "Range la journée de l’enfant, du départ à l’école jusqu’à la nuit."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1014-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1014-3:help_audio"
+        ],
+        "transcriptFr": "Le départ à l’école, c’est le matin. Ensuite, le soir, la lampe s’allume. À la fin, on dort."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1014-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1014-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : l’école le matin, le dîner à la lampe, le pyjama, puis le sommeil."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1014-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1014-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Le pyjama, on le met avant de dormir, pas avant le dîner."
+      }
+    ]
+  }
+}

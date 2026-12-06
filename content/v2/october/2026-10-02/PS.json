@@ -1,7 +1,14 @@
 {
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-1002",
+  "version": 1,
   "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
     "grade": "PS",
     "plannedDate": "2026-10-02",
+    "mediaPinning": "unpinned",
     "lesson": {
       "schema": "teka-v2-pilot/1",
       "titleFr": "Un poisson pour chaque chat",
@@ -51,7 +58,28 @@
                 },
                 "count": 1
               }
-            ]
+            ],
+            "showNumbers": false
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-PS-1002-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-PS-1002-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-PS-1002-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-PS-1002-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-PS-1002-1-RETRY",
+            "version": 1
           }
         },
         {
@@ -104,7 +132,28 @@
                 },
                 "count": 1
               }
-            ]
+            ],
+            "showNumbers": false
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-PS-1002-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-PS-1002-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-PS-1002-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-PS-1002-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-PS-1002-2-RETRY",
+            "version": 1
           }
         },
         {
@@ -127,7 +176,7 @@
                 "key": "groupe-1",
                 "labelFr": "le premier groupe",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-B2-MS-FISH",
+                  "mediaId": "MED2-P04-ART-B4-MS-FISH-ITEM",
                   "version": 1
                 },
                 "quantity": 1,
@@ -144,9 +193,324 @@
                 "distribution": "compact"
               }
             ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-PS-1002-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-PS-1002-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-PS-1002-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-PS-1002-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-PS-1002-3-RETRY",
+            "version": 1
           }
         }
       ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are OCT-ILLUS-01 candidates; reused DEC-ILLUS-01 pictures are December candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-B3-MS-DEMO-CUP-ONE",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une tasse comme modèle, et une table avec une tasse.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1002-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-MS-FISH-ITEM",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un poisson.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1002-1:token",
+          "PS:ps1002-2:token",
+          "PS:ps1002-3:group:groupe-1"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-CAT",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un chat assis.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1002-1:target:chat-un",
+          "PS:ps1002-1:target:chat-deux",
+          "PS:ps1002-2:intro_illustration",
+          "PS:ps1002-2:target:chat-un",
+          "PS:ps1002-2:target:chat-deux",
+          "PS:ps1002-2:target:chat-trois"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-DEMO-CUPS-PAIR",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "En haut trois tasses, en bas une tasse.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1002-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-FISH-3-COMPACT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un poisson.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1002-3:group:groupe-2"
+        ],
+        "group": {
+          "quantity": 3,
+          "layout": "COMPACT",
+          "shellStyle": "MED2-P04-ART-B2-MS-FISH",
+          "cells": [
+            [
+              16,
+              16
+            ],
+            [
+              24,
+              16
+            ],
+            [
+              20,
+              24
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-FISH",
+        "version": 1,
+        "kind": "illustration",
+        "role": "style-master",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un poisson.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes. Single sprite repeated by the player at the group cells; never shown alone here.",
+        "usedBy": []
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1002-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1002-1:intro_audio"
+        ],
+        "transcriptFr": "Regarde comment je fais. Voici une tasse, et voici une table. Je pose une seule tasse sur la table. Une table, une tasse."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1002-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1002-1:prompt_audio"
+        ],
+        "transcriptFr": "Donne un poisson à chaque chat."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1002-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1002-1:help_audio"
+        ],
+        "transcriptFr": "Regarde un chat, puis l’autre. Chacun veut un seul poisson."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1002-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1002-1:positive_audio"
+        ],
+        "transcriptFr": "Oui, chaque chat a son poisson."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1002-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1002-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Un chat, un poisson. Regarde chaque chat."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1002-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1002-2:intro_audio"
+        ],
+        "transcriptFr": "Un troisième chat arrive. Il a faim, lui aussi. Il y a beaucoup de poissons : il peut en rester."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1002-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1002-2:prompt_audio"
+        ],
+        "transcriptFr": "Un seul poisson pour chaque chat."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1002-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1002-2:help_audio"
+        ],
+        "transcriptFr": "Montre les chats un par un. A-t-il son poisson ? Un seul."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1002-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1002-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : un, deux, trois chats, et chacun a un poisson."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1002-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1002-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Regarde chaque chat. Un seul poisson pour chacun."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1002-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1002-3:intro_audio"
+        ],
+        "transcriptFr": "Les chats ont bien mangé. Regarde comment je compare : une tasse du haut avec une tasse du bas. En haut, il reste des tasses : en haut, il y en a plus."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1002-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1002-3:prompt_audio"
+        ],
+        "transcriptFr": "Où y a-t-il le plus de poissons ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1002-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1002-3:help_audio"
+        ],
+        "transcriptFr": "Prends un poisson ici et un poisson là. Où reste-t-il des poissons ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1002-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1002-3:positive_audio"
+        ],
+        "transcriptFr": "Oui, ici il y a plus de poissons."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1002-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1002-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Un poisson avec un poisson : de quel côté en reste-t-il ?"
+      }
+    ],
+    "groupCanvas": {
+      "grid": 40,
+      "rule": "Every <SPRITE>-Q-LAYOUT id is an alias of its single sprite (same bytes, same digest), never a drawing of a collection. The player repeats the single sprite at the fixed cells for the lesson quantity and distribution."
     }
   }
 }

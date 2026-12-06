@@ -1,0 +1,777 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-1005",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-10-07",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Ranger les formes",
+      "parentSummaryFr": "Votre enfant range des formes plates avec les ronds, les carrés ou les triangles, quelle que soit leur couleur, leur taille ou leur position : une forme tournée garde son nom. À la maison, si vous voulez, cherchez ensemble des objets ronds ou carrés. C’est facultatif.",
+      "objectiveIds": [
+        "MAT.SHAPE.MS.01"
+      ],
+      "activities": [
+        {
+          "key": "ms1007-1",
+          "kind": "sort_by_group",
+          "objectiveId": "MAT.SHAPE.MS.01",
+          "introFr": "Exemple : ce carré a quatre côtés pareils. Il est posé sur une pointe, mais c’est encore un carré. Tourner une forme ne change pas son nom.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-GREEN-TURNED",
+            "version": 1
+          },
+          "promptFr": "Range chaque forme avec les ronds ou avec les carrés.",
+          "helpFr": "Ne regarde pas la couleur. Cherche les côtés droits : un rond n’en a pas.",
+          "positiveFr": "Oui : les ronds sont ensemble, et les carrés aussi, même tournés.",
+          "retryFr": "Pas encore. Un carré a quatre côtés, même posé sur une pointe.",
+          "params": {
+            "groups": [
+              {
+                "key": "ronds",
+                "labelFr": "les ronds",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-YELLOW",
+                  "version": 1
+                }
+              },
+              {
+                "key": "carres",
+                "labelFr": "les carrés",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-BLUE",
+                  "version": 1
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "verte",
+                "labelFr": "la forme verte",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SHAPE-CIRCLE-GREEN-BIG",
+                  "version": 1
+                },
+                "groupKey": "ronds"
+              },
+              {
+                "key": "orange",
+                "labelFr": "la forme orange",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-ORANGE-SMALL",
+                  "version": 1
+                },
+                "groupKey": "carres"
+              },
+              {
+                "key": "violette",
+                "labelFr": "la forme violette",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-PURPLE-TURNED",
+                  "version": 1
+                },
+                "groupKey": "carres"
+              },
+              {
+                "key": "rouge",
+                "labelFr": "la forme rouge",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SHAPE-CIRCLE-RED-SMALL",
+                  "version": 1
+                },
+                "groupKey": "ronds"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-MS-1007-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-MS-1007-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-MS-1007-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-MS-1007-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-MS-1007-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1007-2",
+          "kind": "sort_by_group",
+          "objectiveId": "MAT.SHAPE.MS.01",
+          "introFr": "Exemple : ce triangle a trois côtés et trois pointes. Ici, une pointe est en bas. C’est quand même un triangle.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-GREEN-TURNED",
+            "version": 1
+          },
+          "promptFr": "Range chaque forme avec les triangles ou avec les ronds.",
+          "helpFr": "Compte les pointes. Trois pointes, c’est un triangle. Un rond n’a pas de pointe.",
+          "positiveFr": "Bravo : un triangle reste un triangle, même la pointe en bas ou sur le côté.",
+          "retryFr": "Pas encore. Regarde les pointes, pas la couleur.",
+          "params": {
+            "groups": [
+              {
+                "key": "triangles",
+                "labelFr": "les triangles",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-RED",
+                  "version": 1
+                }
+              },
+              {
+                "key": "ronds",
+                "labelFr": "les ronds",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-YELLOW",
+                  "version": 1
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "jaune",
+                "labelFr": "la forme jaune",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-YELLOW-TURNED",
+                  "version": 1
+                },
+                "groupKey": "triangles"
+              },
+              {
+                "key": "verte",
+                "labelFr": "la forme verte",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SHAPE-CIRCLE-GREEN-SMALL",
+                  "version": 1
+                },
+                "groupKey": "ronds"
+              },
+              {
+                "key": "violette",
+                "labelFr": "la forme violette",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-PURPLE-SIDE",
+                  "version": 1
+                },
+                "groupKey": "triangles"
+              },
+              {
+                "key": "orange",
+                "labelFr": "la forme orange",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SHAPE-CIRCLE-ORANGE-BIG",
+                  "version": 1
+                },
+                "groupKey": "ronds"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-MS-1007-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-MS-1007-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-MS-1007-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-MS-1007-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-MS-1007-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1007-3",
+          "kind": "sort_by_group",
+          "objectiveId": "MAT.SHAPE.MS.01",
+          "introFr": "Maintenant, il y a trois familles : les ronds, les carrés et les triangles. Les formes sont grandes ou petites, et parfois tournées.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-BLUE-SMALL",
+            "version": 1
+          },
+          "promptFr": "Range chaque forme avec les ronds, les carrés ou les triangles.",
+          "helpFr": "Prends une forme à la fois. Compte ses côtés, puis cherche sa famille.",
+          "positiveFr": "Oui : la couleur, la taille et la position ne changent pas la forme.",
+          "retryFr": "Pas encore. Une forme tournée garde ses côtés et ses pointes.",
+          "params": {
+            "groups": [
+              {
+                "key": "ronds",
+                "labelFr": "les ronds",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-YELLOW",
+                  "version": 1
+                }
+              },
+              {
+                "key": "carres",
+                "labelFr": "les carrés",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-BLUE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "triangles",
+                "labelFr": "les triangles",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-RED",
+                  "version": 1
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "rouge",
+                "labelFr": "la forme rouge",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-RED-TURNED",
+                  "version": 1
+                },
+                "groupKey": "carres"
+              },
+              {
+                "key": "bleue",
+                "labelFr": "la forme bleue",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-BLUE-SMALL-SIDE",
+                  "version": 1
+                },
+                "groupKey": "triangles"
+              },
+              {
+                "key": "violette",
+                "labelFr": "la forme violette",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SHAPE-CIRCLE-PURPLE-BIG",
+                  "version": 1
+                },
+                "groupKey": "ronds"
+              },
+              {
+                "key": "jaune",
+                "labelFr": "la forme jaune",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-YELLOW-SMALL-TURNED",
+                  "version": 1
+                },
+                "groupKey": "carres"
+              },
+              {
+                "key": "verte",
+                "labelFr": "la forme verte",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-GREEN-BIG-SIDE",
+                  "version": 1
+                },
+                "groupKey": "triangles"
+              },
+              {
+                "key": "orange",
+                "labelFr": "la forme orange",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SHAPE-CIRCLE-ORANGE-SMALL",
+                  "version": 1
+                },
+                "groupKey": "ronds"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-MS-1007-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-MS-1007-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-MS-1007-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-MS-1007-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-MS-1007-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are OCT-ILLUS-01 candidates; reused DEC-ILLUS-01 pictures are December candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-GREEN-TURNED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un carré vert posé sur une pointe.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_geometric): Medium flat green square rotated 45 degrees (diamond orientation).",
+        "usedBy": [
+          "MS:ms1007-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-YELLOW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un rond jaune.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_geometric): Medium flat yellow circle centred on a cream card.",
+        "usedBy": [
+          "MS:ms1007-1:group:ronds",
+          "MS:ms1007-2:group:ronds",
+          "MS:ms1007-3:group:ronds"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-BLUE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un carré bleu.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_geometric): Medium flat blue square, sides horizontal.",
+        "usedBy": [
+          "MS:ms1007-1:group:carres",
+          "MS:ms1007-3:group:carres"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SHAPE-CIRCLE-GREEN-BIG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un grand rond vert.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_geometric): Flat green circle (big) card.",
+        "usedBy": [
+          "MS:ms1007-1:item:verte"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-ORANGE-SMALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un petit carré orange.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_geometric): Flat orange square (small) card.",
+        "usedBy": [
+          "MS:ms1007-1:item:orange"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-PURPLE-TURNED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un carré violet, posé sur une pointe.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_geometric): Flat purple square (turned) card.",
+        "usedBy": [
+          "MS:ms1007-1:item:violette"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SHAPE-CIRCLE-RED-SMALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un petit rond rouge.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_geometric): Flat red circle (small) card.",
+        "usedBy": [
+          "MS:ms1007-1:item:rouge"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-GREEN-TURNED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un triangle vert, la pointe en bas.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_geometric): Medium flat green equilateral triangle, point down (rotated).",
+        "usedBy": [
+          "MS:ms1007-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-RED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un triangle rouge.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_geometric): Medium flat red equilateral triangle, point up.",
+        "usedBy": [
+          "MS:ms1007-2:group:triangles",
+          "MS:ms1007-3:group:triangles"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-YELLOW-TURNED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un triangle jaune, la pointe en bas.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_geometric): Flat yellow triangle (turned) card.",
+        "usedBy": [
+          "MS:ms1007-2:item:jaune"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SHAPE-CIRCLE-GREEN-SMALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un petit rond vert.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_geometric): Flat green circle (small) card.",
+        "usedBy": [
+          "MS:ms1007-2:item:verte"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-PURPLE-SIDE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un triangle violet, la pointe sur le côté.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_geometric): Flat purple triangle (side) card.",
+        "usedBy": [
+          "MS:ms1007-2:item:violette"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SHAPE-CIRCLE-ORANGE-BIG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un grand rond orange.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_geometric): Flat orange circle (big) card.",
+        "usedBy": [
+          "MS:ms1007-2:item:orange"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-BLUE-SMALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un petit rond bleu.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_geometric): Small flat blue circle centred on a cream card.",
+        "usedBy": [
+          "MS:ms1007-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-RED-TURNED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un carré rouge, posé sur une pointe.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_geometric): Flat red square (turned) card.",
+        "usedBy": [
+          "MS:ms1007-3:item:rouge"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-BLUE-SMALL-SIDE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un petit triangle bleu, la pointe sur le côté.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_geometric): Flat blue triangle (small) (side) card.",
+        "usedBy": [
+          "MS:ms1007-3:item:bleue"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SHAPE-CIRCLE-PURPLE-BIG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un grand rond violet.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_geometric): Flat purple circle (big) card.",
+        "usedBy": [
+          "MS:ms1007-3:item:violette"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-YELLOW-SMALL-TURNED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un petit carré jaune, posé sur une pointe.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_geometric): Flat yellow square (small) (turned) card.",
+        "usedBy": [
+          "MS:ms1007-3:item:jaune"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-GREEN-BIG-SIDE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un grand triangle vert, la pointe sur le côté.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_geometric): Flat green triangle (big) (side) card.",
+        "usedBy": [
+          "MS:ms1007-3:item:verte"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SHAPE-CIRCLE-ORANGE-SMALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un petit rond orange.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_geometric): Flat orange circle (small) card.",
+        "usedBy": [
+          "MS:ms1007-3:item:orange"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1007-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1007-1:intro_audio"
+        ],
+        "transcriptFr": "Exemple : ce carré a quatre côtés pareils. Il est posé sur une pointe, mais c’est encore un carré. Tourner une forme ne change pas son nom."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1007-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1007-1:prompt_audio"
+        ],
+        "transcriptFr": "Range chaque forme avec les ronds ou avec les carrés."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1007-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1007-1:help_audio"
+        ],
+        "transcriptFr": "Ne regarde pas la couleur. Cherche les côtés droits : un rond n’en a pas."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1007-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1007-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : les ronds sont ensemble, et les carrés aussi, même tournés."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1007-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1007-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Un carré a quatre côtés, même posé sur une pointe."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1007-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1007-2:intro_audio"
+        ],
+        "transcriptFr": "Exemple : ce triangle a trois côtés et trois pointes. Ici, une pointe est en bas. C’est quand même un triangle."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1007-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1007-2:prompt_audio"
+        ],
+        "transcriptFr": "Range chaque forme avec les triangles ou avec les ronds."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1007-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1007-2:help_audio"
+        ],
+        "transcriptFr": "Compte les pointes. Trois pointes, c’est un triangle. Un rond n’a pas de pointe."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1007-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1007-2:positive_audio"
+        ],
+        "transcriptFr": "Bravo : un triangle reste un triangle, même la pointe en bas ou sur le côté."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1007-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1007-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Regarde les pointes, pas la couleur."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1007-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1007-3:intro_audio"
+        ],
+        "transcriptFr": "Maintenant, il y a trois familles : les ronds, les carrés et les triangles. Les formes sont grandes ou petites, et parfois tournées."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1007-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1007-3:prompt_audio"
+        ],
+        "transcriptFr": "Range chaque forme avec les ronds, les carrés ou les triangles."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1007-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1007-3:help_audio"
+        ],
+        "transcriptFr": "Prends une forme à la fois. Compte ses côtés, puis cherche sa famille."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1007-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1007-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : la couleur, la taille et la position ne changent pas la forme."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1007-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1007-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Une forme tournée garde ses côtés et ses pointes."
+      }
+    ]
+  }
+}
