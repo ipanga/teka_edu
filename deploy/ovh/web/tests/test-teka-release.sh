@@ -944,6 +944,148 @@ set_mode github_environment; rel v2-disable --confirm=v2-disable; ok "disable is
 v2en; ok "evidence of the other approval kind refused (no fall-through)" [ "$RC" = 1 ]; ok "no overlay recreate after the mode switch" [ "$(overlay_ups)" = 1 ]
 end_scenario v2-offline-mode
 
+# ================================================================================ Phase 05-C closure: B1 / B2 / B3
+D=$R/kit-teka/teka-dbops.sh
+SYSID=7300000000000000001
+dbops_install() { # the launcher, both reviewed compose files pinned, the dbops conf keys, migrator secrets, one input dir
+  install -m 0700 "$SRC/deploy/ovh/web/teka-dbops.sh" "$D"
+  install -m 0644 "$SRC/deploy/ovh/compose.migrator.yaml" "$R/kit-teka/compose.migrator.yaml"
+  install -m 0644 "$SRC/deploy/ovh/compose.migrator-v2.yaml" "$R/kit-teka/compose.migrator-v2.yaml"
+  printf 'fixture-migrator-url\n' > "$R/secrets/teka_migrator_database_url"; chown root:1000 "$R/secrets/teka_migrator_database_url"; chmod 0440 "$R/secrets/teka_migrator_database_url"
+  {
+    echo "MIGRATOR_COMPOSE_SHA256=$(sha256sum "$R/kit-teka/compose.migrator.yaml" | cut -d' ' -f1)"
+    echo "V2_OPERATOR_COMPOSE_SHA256=$(sha256sum "$R/kit-teka/compose.migrator-v2.yaml" | cut -d' ' -f1)"
+    echo "DBOPS_EXPECTED_SYSTEM_IDENTIFIER=$SYSID"
+    echo "V2_APPROVER_KEY_SHA256=$(h a 64)"
+  } >> "$R/teka-release-target.conf"
+  install -d -m 0755 "$R/operator-input" "$R/operator-input/pkg1" "$R/operator-input/pkg1/package"
+  printf '{}' > "$R/operator-input/pkg1/approval.json"; printf 'x' > "$R/operator-input/pkg1/package/lesson.json"
+  chmod 0444 "$R/operator-input/pkg1/approval.json" "$R/operator-input/pkg1/package/lesson.json"
+  rm -f "${F:?}/dbops-runs.log" "${F:?}/dbops-exit" "${F:?}/dbops-services"
+}
+dbo() { set +e; OUT=$("$D" --root "$R" "$@" 2>&1); RC=$?; set -e; }
+mig() { dbo migrator "$SHA_A" "--confirm=db-${MIG_A:7:12}" "$@"; }
+opr() { dbo v2-operator "$SHA_A" "${OPIN:-pkg1}" "--confirm=op-${MIG_A:7:12}" "$@"; }
+runs() { local n; n=$(wc -l < "$F/dbops-runs.log" 2>/dev/null || echo 0); echo "${n// /}"; }
+dbops_setup() { v2_setup; dbops_install; }
+run_field() { tail -n 1 "$F/dbops-runs.log" | cut -d'|' -f"$1"; }
+
+scenario "B1 dbops: the migrator runs only on the verified, immutable image of an approved release"
+dbops_setup
+mig --dry-run -- verify; ok "dry run ok" [ "$RC" = 0 ]; ok "dry run names the pinned image" has "$MIG_A"; ok "dry run launches nothing" [ "$(runs)" = 0 ]
+mig -- verify; ok "migrator run ok" [ "$RC" = 0 ]; ok "one launch" [ "$(runs)" = 1 ]
+ok "launched with exactly the evidence image ID" [ "$(run_field 1)" = "$MIG_A" ]
+ok "system identifier from the reviewed conf" [ "$(run_field 4)" = "$SYSID" ]
+ok "non-interactive form (-T)" bash -c "tail -n1 $F/dbops-runs.log | grep -q 'run --rm -T migrator verify'"
+ok "audited start and end" bash -c "grep -q 'dbops start kind=migrator release=$SHA_A image=$MIG_A' $R/releases/audit.log && grep -q 'dbops end kind=migrator release=$SHA_A image=$MIG_A exit=0' $R/releases/audit.log"
+ok "arguments are not written to the audit (hash only)" bash -c "! grep -q ' verify' $R/releases/audit.log"
+ok "dbops lock released" [ ! -d "$R/releases/.dbops-lock" ]
+export TEKA_MIGRATOR_IMAGE=teka-edu-production-migrator:latest TEKA_EXPECTED_SYSTEM_IDENTIFIER=1 DOCKER_HOST=tcp://198.51.100.1:2375
+mig -- verify
+unset TEKA_MIGRATOR_IMAGE TEKA_EXPECTED_SYSTEM_IDENTIFIER DOCKER_HOST
+ok "ambient TEKA_*/DOCKER_* variables are ignored (image)" [ "$(run_field 1)" = "$MIG_A" ]; ok "ambient variables ignored (cluster id)" [ "$(run_field 4)" = "$SYSID" ]
+echo 2 > "$F/dbops-exit"; mig -- verify; ok "the container's exit code is returned" [ "$RC" = 2 ]; ok "failure audited" grep -q "exit=2" "$R/releases/audit.log"; rm -f "${F:?}/dbops-exit"
+n=$(runs)
+dbo migrator "$SHA_A" "--confirm=db-${WEB_A:7:12}" -- verify; ok "confirmation of another image refused" [ "$RC" = 1 ]
+dbo migrator "$SHA_B" "--confirm=db-${MIG_B:7:12}" -- verify; ok "release without verified evidence refused" [ "$RC" = 1 ]; ok "evidence message" has "verified, approved bundle"
+dbo migrator "$MIG_A" "--confirm=db-${MIG_A:7:12}" -- verify; ok "an image reference instead of a release SHA refused" [ "$RC" = 1 ]
+mig; ok "no tool arguments refused" [ "$RC" = 1 ]
+sed -i "s|^MIGRATOR_IMAGE_ID=.*|MIGRATOR_IMAGE_ID=teka-edu-production-migrator:latest|" "$R/releases/approved/$SHA_A.env"
+mig -- verify; ok "a mutable tag in the evidence is refused" [ "$RC" = 1 ]; ok "immutable message" has "not an immutable image ID"
+sed -i "s|^MIGRATOR_IMAGE_ID=.*|MIGRATOR_IMAGE_ID=$MIG_A|" "$R/releases/approved/$SHA_A.env"
+echo "$MIG_B" > "$F/tag/teka-edu-production-migrator_$SHA_A"; echo "amd64 linux node $SHA_A teka-edu-production-migrator" > "$F/img/${MIG_B#sha256:}"
+mig -- verify; ok "retagged release tag refused" [ "$RC" = 1 ]; ok "retag message" has "no longer resolves"
+echo "$MIG_A" > "$F/tag/teka-edu-production-migrator_$SHA_A"
+cp "$F/img/${MIG_A#sha256:}" /tmp/mig-meta; echo "amd64 linux node $SHA_B teka-edu-production-migrator" > "$F/img/${MIG_A#sha256:}"
+mig -- verify; ok "image revision mismatch refused" [ "$RC" = 1 ]; cp /tmp/mig-meta "$F/img/${MIG_A#sha256:}"
+chmod 0666 "$R/releases/approved/$SHA_A.env"; mig -- verify; ok "writable evidence refused" [ "$RC" = 1 ]; chmod 0600 "$R/releases/approved/$SHA_A.env"
+echo "# x" >> "$R/kit-teka/compose.migrator.yaml"; mig -- verify; ok "compose file differing from its pin refused" [ "$RC" = 1 ]; ok "pin message" has "MIGRATOR_COMPOSE_SHA256"
+install -m 0644 "$SRC/deploy/ovh/compose.migrator.yaml" "$R/kit-teka/compose.migrator.yaml"
+printf 'migrator\nextra\n' > "$F/dbops-services"; mig -- verify; ok "rendered extra service refused" [ "$RC" = 1 ]; rm -f "${F:?}/dbops-services"
+sed -i '/^DBOPS_EXPECTED_SYSTEM_IDENTIFIER=/d' "$R/teka-release-target.conf"; mig -- verify; ok "missing cluster identifier refused" [ "$RC" = 1 ]
+echo "DBOPS_EXPECTED_SYSTEM_IDENTIFIER=abc" >> "$R/teka-release-target.conf"; mig -- verify; ok "non-numeric cluster identifier refused" [ "$RC" = 1 ]
+sed -i "s/^DBOPS_EXPECTED_SYSTEM_IDENTIFIER=.*/DBOPS_EXPECTED_SYSTEM_IDENTIFIER=$SYSID/" "$R/teka-release-target.conf"
+chmod 0444 "$R/secrets/teka_migrator_database_url"; mig -- verify; ok "world-readable migrator secret refused" [ "$RC" = 1 ]; chmod 0440 "$R/secrets/teka_migrator_database_url"
+mkdir "$R/releases/.lock"; mig -- verify; ok "refused while a web release operation holds the lock" [ "$RC" = 1 ]; rmdir "$R/releases/.lock"
+mkdir "$R/releases/.dbops-lock"; mig -- verify; ok "refused while another database operation runs" [ "$RC" = 1 ]; rmdir "$R/releases/.dbops-lock"
+ok "no refused attempt launched a container" [ "$(runs)" = "$n" ]
+end_scenario b1-migrator
+
+scenario "B1 dbops: the V2 operator gets only a verified input directory and the validated media store"
+dbops_setup
+opr -- calendar --operator owner --database teka_production; ok "operator run ok" [ "$RC" = 0 ]
+ok "input mounted from operator-input/pkg1" [ "$(run_field 2)" = "$R/operator-input/pkg1" ]
+ok "media root is the configured store" [ "$(run_field 3)" = "$V2M" ]
+ok "interactive form (no -T) for the signed prompts" bash -c "tail -n1 $F/dbops-runs.log | grep -q 'run --rm v2operator calendar'"
+n=$(runs)
+for bad in "../pkg1" "pkg1/package" "/etc" "nope" ".hidden..x"; do OPIN=$bad opr -- calendar; ok "input name refused: $bad" [ "$RC" = 1 ]; done
+ln -s "$R/operator-input/pkg1" "$R/operator-input/link"; OPIN=link opr -- calendar; ok "symlinked input directory refused" [ "$RC" = 1 ]; rm -f "${R:?}/operator-input/link"
+ln -s /etc/passwd "$R/operator-input/pkg1/leak"; opr -- calendar; ok "symlink inside the input refused" [ "$RC" = 1 ]; ok "symlink message" has "symlink or special file"; rm -f "${R:?}/operator-input/pkg1/leak"
+chmod 0666 "$R/operator-input/pkg1/approval.json"; opr -- calendar; ok "world-writable input file refused" [ "$RC" = 1 ]; chmod 0444 "$R/operator-input/pkg1/approval.json"
+chmod 0777 "$R/operator-input/pkg1"; opr -- calendar; ok "writable input directory refused" [ "$RC" = 1 ]; chmod 0755 "$R/operator-input/pkg1"
+chown 1000 "$R/operator-input/pkg1/approval.json"; opr -- calendar; ok "input file owned by another user refused" [ "$RC" = 1 ]; chown root "$R/operator-input/pkg1/approval.json"
+install -d -m 0755 "$R/operator-input/empty"; OPIN=empty opr -- calendar; ok "empty input refused" [ "$RC" = 1 ]
+mv "$R/operator-input" "$R/oi-real"; ln -s "$R/oi-real" "$R/operator-input"; opr -- calendar; ok "symlinked operator-input base refused" [ "$RC" = 1 ]; rm -f "${R:?}/operator-input"; mv "$R/oi-real" "$R/operator-input"
+ln -s /etc/passwd "$V2M/$V2D/leak"; opr -- calendar; ok "media store with a symlink refused" [ "$RC" = 1 ]; rm -f "${V2M:?}/${V2D:?}/leak"
+sed -i '/^V2_APPROVER_KEY_SHA256=/d' "$R/teka-release-target.conf"; opr -- calendar; ok "missing approver key pin refused" [ "$RC" = 1 ]; echo "V2_APPROVER_KEY_SHA256=$(h a 64)" >> "$R/teka-release-target.conf"
+echo "# x" >> "$R/kit-teka/compose.migrator-v2.yaml"; opr -- calendar; ok "operator compose differing from its pin refused" [ "$RC" = 1 ]
+install -m 0644 "$SRC/deploy/ovh/compose.migrator-v2.yaml" "$R/kit-teka/compose.migrator-v2.yaml"
+ok "no refused attempt launched a container" [ "$(runs)" = "$n" ]
+opr -- calendar; ok "valid run after the refusals" [ "$RC" = 0 ]
+end_scenario b1-operator
+
+scenario "B2: after an application rollback to V1, database tooling keeps the newer verified migrator"
+dbops_setup; v2en; ok "V2 enabled on A" [ "$RC" = 0 ]
+rel rollback --confirm=rollback; ok "application rolled back to the previous release" [ "$RC" = 0 ]; ok "previous application runs" ctr_is "$LEGACY_ID"; ok "V2 closed by the rollback" no_v2_container
+ok "A's approved evidence is kept" [ -f "$R/releases/approved/$SHA_A.env" ]
+mig -- verify; ok "migrator of A still runnable after the rollback" [ "$RC" = 0 ]
+ok "it used A's verified migrator image" [ "$(run_field 1)" = "$MIG_A" ]
+ok "the database launch did not touch the application" ctr_is "$LEGACY_ID"
+rel deploy "$WEB_A" "$SHA_A" "--confirm=${WEB_A:7:12}"; ok "forward deployment of A again after the rollback" [ "$RC" = 0 ]; ok "A runs" ctr_is "$WEB_A"; ok "V2 not re-inherited" no_v2_container
+end_scenario b2-rollback-dbops
+
+scenario "B3 v2-disable: recoverable residual states never block the emergency close"
+dbops_setup; v2en; ok "enabled" [ "$RC" = 0 ]
+mkdir "$R/releases/.lock"; printf 'PID=999999\nSTART=1\nCMD=deploy\n' > "$R/releases/.lock/owner"
+rel status; ok "status names the dead holder" has "holder: dead"
+rel v2-disable --confirm=v2-disable; ok "stale lock (dead owner) recovered, V2 closed" [ "$RC" = 0 ]; ok "closed" no_v2_container; ok "record archived" [ "$(v2_closed_records)" = 1 ]
+ok "stale lock kept as evidence" bash -c "ls -d $R/releases/.lock.stale-* >/dev/null"; ok "lock released" [ ! -d "$R/releases/.lock" ]; ok "recovery audited" grep -q "stale lock recovered by v2-disable holder=dead" "$R/releases/audit.log"
+v2en; ok "re-enabled" [ "$RC" = 0 ]
+/bin/sleep 30 & HOLDER=$!
+mkdir "$R/releases/.lock"; printf 'PID=%s\nSTART=%s\nCMD=deploy\n' "$HOLDER" "$(sed 's/^.*) //' "/proc/$HOLDER/stat" | cut -d' ' -f20)" > "$R/releases/.lock/owner"
+rel v2-disable --confirm=v2-disable; ok "a live holder is never overridden" [ "$RC" = 1 ]; ok "points at the fallback" has "database switch fallback"; ok "still open" v2_mount_ro
+mkdir -p "$R/releases/.lock"; printf 'PID=%s\nSTART=%s\nCMD=deploy\n' "$HOLDER" "999" > "$R/releases/.lock/owner"
+rel status; ok "a reused PID with another start time is not taken for the holder" has "holder: dead"
+kill "$HOLDER" 2>/dev/null || true; wait "$HOLDER" 2>/dev/null || true
+rm -f "${R:?}/releases/.lock/owner"; mkdir -p "$R/releases/.lock"
+rel v2-disable --confirm=v2-disable; ok "lock without owner record: refused without the explicit flag" [ "$RC" = 1 ]; ok "names the flag" has "--recover-stale-lock"
+rel v2-disable --confirm=v2-disable --recover-stale-lock --dry-run; ok "dry run with the flag changes nothing" [ "$RC" = 0 ]; ok "lock untouched by the dry run" [ -d "$R/releases/.lock" ]; ok "still open after dry run" v2_mount_ro
+rel v2-disable --confirm=v2-disable --recover-stale-lock; ok "explicit recovery closes V2" [ "$RC" = 0 ]; ok "closed after explicit recovery" no_v2_container
+rel v2-disable --confirm=v2-disable --bogus; ok "unknown option refused" [ "$RC" = 1 ]
+v2en; ok "re-enabled" [ "$RC" = 0 ]; printf 'V2_OPTIN_IMAGE_ID=x\n' > "$R/releases/v2.env.next"
+rel status; ok "status warns about the residual" has "residual releases/v2.env.next"
+rel v2-disable --confirm=v2-disable; ok "disable with a residual v2.env.next" [ "$RC" = 0 ]; ok "residual removed" [ ! -e "$R/releases/v2.env.next" ]; ok "closed with residual" no_v2_container
+v2en; ok "re-enabled" [ "$RC" = 0 ]; rm -f "${F:?}/ctr/v2mount" "${F:?}/ctr/v2env"; ups=$(grep -c ' up ' "$F/calls.log" || true)
+rel v2-disable --confirm=v2-disable; ok "record-only close" [ "$RC" = 0 ]; ok "says no recreate" has "no recreate"; ok "no recreate happened" [ "$(grep -c ' up ' "$F/calls.log" || true)" = "$ups" ]; ok "record archived" [ ! -e "$R/releases/v2.env" ]
+rel v2-disable --confirm=v2-disable; ok "repeated disable is a no-op" [ "$RC" = 0 ]; ok "already disabled" has "already disabled"
+end_scenario b3-residual
+
+scenario "B3 v2-disable: interrupted deployment, drift and missing state"
+dbops_setup
+bundle "$SHA_B" "$WEB_B" "$WEB_B_MAN" "$MIG_B" "$MIG_B_MAN"; load_ok "$SHA_B"; rel deploy "$WEB_B" "$SHA_B" "--confirm=${WEB_B:7:12}"; ok "B deployed (previous = A)" [ "$RC" = 0 ]
+echo "$WEB_A" > "$F/ctr/image"; echo "$SHA_A" > "$F/ctr/release"; echo "$V2M rw=false" > "$F/ctr/v2mount"
+printf 'TEKA_V2_RELEASE=canonical_pilot\nTEKA_V2_RELEASE_CONFIRM=invited_households_only\nTEKA_V2_RELEASE_MEDIA_ROOT=/srv/teka-v2-release-media\n' > "$F/ctr/v2env"
+rel v2-disable --confirm=v2-disable; ok "closes V2 on the recorded previous release" [ "$RC" = 0 ]; ok "says interrupted" has "interrupted operation"
+ok "recreated exactly A, not the recorded current B" ctr_is "$WEB_A"; ok "closed on previous" no_v2_container
+ok "used the previous pinned env" grep -q "v2 disable start image=$WEB_A release=$SHA_A env=teka.env.prev" "$R/releases/audit.log"
+echo "$WEB_B_MAN" > "$F/ctr/image"; echo "$V2M rw=false" > "$F/ctr/v2mount"; ups=$(grep -c ' up ' "$F/calls.log" || true)
+rel v2-disable --confirm=v2-disable; ok "unknown running image refused (fail-closed)" [ "$RC" = 1 ]; ok "drift names the fallback" has "database switch fallback"
+ok "nothing recreated on drift" [ "$(grep -c ' up ' "$F/calls.log" || true)" = "$ups" ]
+mv "$R/releases" "$R/releases.gone"; rm -f "${F:?}/ctr/v2mount" "${F:?}/ctr/v2env"
+rel v2-disable --confirm=v2-disable; ok "no state, container closed: no-op" [ "$RC" = 0 ]
+echo "$V2M rw=false" > "$F/ctr/v2mount"; rel v2-disable --confirm=v2-disable; ok "no state but V2 settings present: refused, not 'already disabled'" [ "$RC" = 1 ]; ok "no-state names the fallback" has "database switch fallback"
+end_scenario b3-drift
+
 scenario "static: V2 is reachable only through the tool (no manual overlay path)"
 grep -vE '^[[:space:]]*#' "$SRC/deploy/ovh/web/teka-release.sh" > /tmp/tool-code.sh
 ok "overlay named only through the pinned variable" bash -c "[ \"\$(grep -c 'compose.v2-release' /tmp/tool-code.sh)\" = 1 ]"
@@ -951,6 +1093,10 @@ ok "overlay named only through the pinned variable" bash -c "[ \"\$(grep -c 'com
 overlay_compose_owners() { awk '/^[a-z_0-9]+\(\) *\{/{f=$1} /compose .*-f "\$V2_OVERLAY"/{print f}' /tmp/tool-code.sh | sort | uniq -c | sed 's/^ *//' | tr '\n' ';'; }
 ok "overlay Compose call only inside v2_compose and check_compose_v2" [ "$(overlay_compose_owners)" = "2 check_compose_v2();1 v2_compose();" ]
 ok "no operator command in the release tool" bash -c "! grep -nE 'v2-release\\.ts|tsx|compose.migrator' /tmp/tool-code.sh"
+grep -vE '^[[:space:]]*#' "$SRC/deploy/ovh/web/teka-dbops.sh" > /tmp/dbops-code.sh
+ok "dbops: docker only through the clean-environment wrapper" bash -c "! grep -nE '(^|[;&|(] *)docker ' /tmp/dbops-code.sh"
+ok "dbops: no destructive, transfer or service-start docker verb" bash -c "! grep -nE '(dk|docker) (rm|rmi|pull|push|build|load|system|volume|network|stop|kill)\\b|compose[^\"]* (down|up|pull|build|stop)\\b|prune' /tmp/dbops-code.sh"
+ok "dbops: the image is never taken from an argument or the environment" bash -c "! grep -nE 'TEKA_MIGRATOR_IMAGE=\\\$\\{?[0-9]' /tmp/dbops-code.sh"
 end_scenario v2-static
 
 scenario "static: the tool contains no database, removal or image-transfer verb"

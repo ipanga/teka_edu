@@ -1,9 +1,11 @@
 # Teka Edu production database operations (PREPARED; each run needs the owner's authorisation for that operation).
-# A SEPARATE Compose project (`teka-prod-dbops`): the Web project can never start it. One-shot only:
-#   docker compose -p teka-prod-dbops --env-file <root>/dbops.env -f compose.migrator.yaml run --rm migrator verify
-#   ... run --rm migrator migrate --fresh                  (first migration of the empty database)
-#   ... run --rm migrator migrate --backup-sha256=<hex>    (later: after a verified encrypted pre-migration dump)
-#   ... run --rm migrator curriculum
+# A SEPARATE Compose project (`teka-prod-dbops`): the Web project can never start it. One-shot only, and ONLY through
+# kit-teka/teka-dbops.sh (Phase 05-C B1), which takes the image ID from the verified load evidence of a release, never
+# from the operator's shell (a manual `TEKA_MIGRATOR_IMAGE=… docker compose` call accepted any tag and is retired):
+#   teka-dbops.sh --root <root> migrator <release sha> --confirm=db-<12 hex> -- verify
+#   ... -- migrate --fresh                  (first migration of the empty database)
+#   ... -- migrate --backup-sha256=<hex>    (later: after a verified encrypted pre-migration dump)
+#   ... -- curriculum
 # No bootstrap, no role or database creation, no admin credential (scripts/db/production/run.ts).
 name: teka-prod-dbops
 

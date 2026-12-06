@@ -11,7 +11,7 @@
 #   teka-release.sh --root DIR deploy IMAGE_ID RELEASE_SHA --confirm=<first 12 hex of IMAGE_ID> [--dry-run]
 #   teka-release.sh --root DIR rollback --confirm=rollback [--dry-run]
 #   teka-release.sh --root DIR v2-enable IMAGE_ID RELEASE_SHA --confirm=v2-<first 12 hex of IMAGE_ID> [--dry-run]   (Phase 05-C)
-#   teka-release.sh --root DIR v2-disable --confirm=v2-disable [--dry-run]
+#   teka-release.sh --root DIR v2-disable --confirm=v2-disable [--recover-stale-lock] [--dry-run]
 #
 # V2 overlay (Phase 05-C, default DISABLED): releases/v2.env is the one opt-in record. Absent = the base compose file only,
 # i.e. exactly the behaviour before V2. v2-enable binds the opt-in to the current verified image and recreates it with the
@@ -187,13 +187,47 @@ write_kv() { # file key=value... (atomic replace)
 }
 
 LOCKED=0
+# The lock directory carries an owner record (PID + that process's start time, so a reused PID is not mistaken for the
+# holder). Only v2-disable may recover a lock, and only when it is provably stale (lock_recover_stale).
+proc_start() { # pid -> a stable start stamp ("" if no such process): kernel start time on Linux, ps elsewhere
+  if [ -d /proc/self ]; then
+    [ -r "/proc/$1/stat" ] || return 0
+    sed 's/^.*) //' "/proc/$1/stat" 2>/dev/null | cut -d' ' -f20   # field 22 counted after "pid (comm)"
+  else
+    ps -o lstart= -p "$1" 2>/dev/null | tr -s ' ' | sed 's/^ //; s/ $//' | tr ' ' '_'
+  fi
+}
+release_lock() { rm -f "$STATE/.lock/owner"; rmdir "$STATE/.lock" 2>/dev/null || true; }
+take_lock() { # mkdir is the atomic step; the owner record follows (a lock without it is treated as possibly live)
+  mkdir "$STATE/.lock" 2>/dev/null || return 1
+  LOCKED=1
+  trap release_lock EXIT
+  printf 'PID=%s\nSTART=%s\nCMD=%s\n' "$$" "$(proc_start "$$")" "$CMD" > "$STATE/.lock/owner"
+}
 begin_mutation() { # idempotent within one run; an interrupted run leaves the lock (fail-closed, RUNBOOK §6b)
   [ "$LOCKED" = 1 ] && return 0
   if [ ! -d "$STATE" ]; then mkdir -p -m 0700 "$STATE"; fi   # -p: two first-ever runs may race here
   trusted "$STATE" || die "releases/ must be owned by the operator and not group/world writable"
-  mkdir "$STATE/.lock" 2>/dev/null || die "another release operation holds $STATE/.lock (or an interrupted one left it: see status)"
-  LOCKED=1
-  trap 'rmdir "$STATE/.lock" 2>/dev/null || true' EXIT
+  take_lock || die "another release operation holds $STATE/.lock (or an interrupted one left it: see status)"
+}
+lock_holder() { # prints live|dead|unknown for the current lock's owner record
+  local o="$STATE/.lock/owner" pid start
+  [ -f "$o" ] && [ ! -L "$o" ] || { echo unknown; return 0; }
+  pid=$(kv_get "$o" PID) && start=$(kv_get "$o" START) && [[ "$pid" =~ ^[0-9]+$ ]] || { echo unknown; return 0; }
+  if [ -n "$(proc_start "$pid")" ] && [ "$(proc_start "$pid")" = "$start" ]; then echo live; else echo dead; fi
+}
+lock_recover_stale() { # recover=0|1 : v2-disable only. Moves a provably stale lock aside (kept as evidence), then locks.
+  local holder aside
+  holder=$(lock_holder)
+  case "$holder" in
+    live) die "release operation $(kv_get "$STATE/.lock/owner" CMD || echo '?') (PID $(kv_get "$STATE/.lock/owner" PID || echo '?')) is running and holds the lock: wait for it, or close V2 with the database switch fallback (PRODUCTION-RUNBOOK)" ;;
+    unknown) [ "$1" = 1 ] || die "the lock has no readable owner record (an older tool's interrupted run, or an operation starting right now): confirm in 'status' that nothing runs, then rerun with --recover-stale-lock" ;;
+  esac
+  aside="$STATE/.lock.stale-$(date -u +%Y%m%dT%H%M%SZ).$$"
+  mv "$STATE/.lock" "$aside" 2>/dev/null || die "cannot move the stale lock aside"
+  take_lock || die "another operation took the lock meanwhile: nothing changed"
+  audit "stale lock recovered by v2-disable holder=$holder moved=${aside##*/}"
+  log "recovered a stale lock ($holder holder), kept as ${aside##*/}"
 }
 
 # --- Offline owner-signed approval (P3) -----------------------------------------------------------------------------
@@ -469,8 +503,9 @@ case "$CMD" in
       [ "$v2st" = closed ] || [ "$v2st" = error ] || log "WARNING: the running container carries V2 settings ('$v2st') without an opt-in record: run v2-disable"
     fi
     if [ -d "$STATE/.lock" ]; then
-      log "WARNING: $STATE/.lock is held: an operation is running, or an interrupted one left it (RUNBOOK §6b)"
+      log "WARNING: $STATE/.lock is held (holder: $(lock_holder)): an operation is running, or an interrupted one left it (RUNBOOK §6b)"
     fi
+    [ ! -e "$STATE/v2.env.next" ] || log "WARNING: a residual releases/v2.env.next exists (interrupted v2-enable): v2-disable removes it"
     tail -n 5 "$AUDIT" 2>/dev/null || true
     exit 0
     ;;
@@ -513,7 +548,7 @@ case "$CMD" in
           # separate root-only copies: the candidate files only, and this approval only (never the drop zone)
           [ -d "$vdir" ] || copy_exact "$src" "$vdir" $(offline_bundle_files "$sha")
           [ -d "$adir" ] || copy_exact "$src" "$adir" offline-approval.json offline-approval.json.sig
-          outs=$(mktemp -d "$STATE/.verify.XXXXXX"); trap 'rm -rf "$outs"; rmdir "$STATE/.lock" 2>/dev/null || true' EXIT
+          outs=$(mktemp -d "$STATE/.verify.XXXXXX"); trap 'rm -rf "$outs"; release_lock' EXIT
         fi
         if ! offline_verify "$vdir" "$adir" "$sha" "$approval" load "$outs"; then
           if [ "$DRY_RUN" = 0 ]; then
@@ -551,7 +586,7 @@ case "$CMD" in
         rm -rf "$vdir.partial"
         cp -RP "$src" "$vdir.partial" && mv "$vdir.partial" "$vdir"
       fi
-      outs=$(mktemp -d "$STATE/.verify.XXXXXX"); trap 'rm -rf "$outs"; rmdir "$STATE/.lock" 2>/dev/null || true' EXIT
+      outs=$(mktemp -d "$STATE/.verify.XXXXXX"); trap 'rm -rf "$outs"; release_lock' EXIT
     fi
     if ! clean python3 -I "$TOOL" verify-bundle "$vdir" --sha "$sha" --repo "$RELEASE_REPOSITORY" --require-approval \
         --approval-record-sha256 "$approval" --outputs-file "$outs/outputs" > "$outs/verify.json"; then
@@ -651,7 +686,7 @@ case "$CMD" in
       if [ "$DRY_RUN" = 1 ]; then
         outs=$(mktemp -d); trap 'rm -rf "$outs"' EXIT
       else
-        outs=$(mktemp -d "$STATE/.verify.XXXXXX"); trap 'rm -rf "$outs"; rmdir "$STATE/.lock" 2>/dev/null || true' EXIT
+        outs=$(mktemp -d "$STATE/.verify.XXXXXX"); trap 'rm -rf "$outs"; release_lock' EXIT
       fi
       offline_verify "$STATE/bundles/$sha" "$adir" "$sha" "$approval" deploy "$outs" \
         || die "offline approval verification failed at deploy (see the REFUSED line above); nothing changed"
@@ -791,31 +826,70 @@ case "$CMD" in
     ;;
 
   v2-disable)
-    # Close V2 now: recreate the current release from the base file and archive the opt-in. Idempotent. No database change.
+    # EMERGENCY close of V2 (application side): the running container ends with no V2 mount or flag, recreated from the
+    # BASE file for exactly the image the records pin; the opt-in record is archived. Idempotent and fail-closed: anything
+    # it cannot verify is refused with the database switch fallback named (PRODUCTION-RUNBOOK). No database change.
     take_dry_run "$@"
-    [ $# -eq $((1 + DRY_RUN)) ] && [ "$1" = "--confirm=v2-disable" ] || die "usage: v2-disable --confirm=v2-disable [--dry-run]"
+    RECOVER=0
+    case "$#:${1:-}:${2:-}" in
+      "$((1 + DRY_RUN)):--confirm=v2-disable:"*) ;;
+      "$((2 + DRY_RUN)):--confirm=v2-disable:--recover-stale-lock") RECOVER=1 ;;
+      *) die "usage: v2-disable --confirm=v2-disable [--recover-stale-lock] [--dry-run]" ;;
+    esac
+    if [ ! -d "$STATE" ]; then
+      # No release state at all: nothing this tool recorded can carry V2, but the container is still checked.
+      v2st=$(ctr_v2_state)
+      [ "$v2st" = closed ] && { log "V2 is already disabled (no release state; container carries no V2 settings)"; exit 0; }
+      die "no release state, yet the container is '$v2st': there is no recorded image to recreate; use the database switch fallback and investigate"
+    fi
     if [ "$DRY_RUN" = 0 ]; then
-      [ -d "$STATE" ] || { log "V2 is already disabled (no release state)"; exit 0; }
-      begin_mutation
+      trusted "$STATE" || die "releases/ must be owned by the operator and not group/world writable"
+      take_lock || lock_recover_stale "$RECOVER"
+    elif [ -d "$STATE/.lock" ]; then
+      log "DRY RUN: the lock is held (holder: $(lock_holder)); a real run would $( [ "$(lock_holder)" = live ] && echo refuse || echo 'recover it if stale')"
+    fi
+    if [ -e "$STATE/v2.env.next" ] || [ -L "$STATE/v2.env.next" ]; then   # residue of an interrupted v2-enable (no secrets)
+      if [ "$DRY_RUN" = 0 ]; then rm -f "$STATE/v2.env.next"; audit "v2 disable removed residual v2.env.next"; else log "DRY RUN: would remove the residual v2.env.next"; fi
     fi
     v2st=$(ctr_v2_state)
-    [ "$v2st" != error ] || die "cannot inspect $CONTAINER"
-    if [ ! -e "$V2_ENV" ] && [ "$v2st" = closed ]; then log "V2 is already disabled; nothing changed"; exit 0; fi
-    [ -f "$STATE/current" ] || die "no recorded Teka release to recreate: act manually (status)"
-    cur=$(kv_get "$STATE/current" IMAGE) && rel=$(kv_get "$STATE/current" RELEASE) || die "current record invalid"
-    [ "$(ctr_image || true)" = "$cur" ] && [ "$(kv_get "$STATE/teka.env" TEKA_PROD_IMAGE || true)" = "$cur" ] \
-      || die "running image differs from the recorded current release (drift): investigate"
-    if [ "$DRY_RUN" = 1 ]; then log "DRY RUN: would recreate $cur ($rel) from the base file only and archive the V2 opt-in"; exit 0; fi
-    audit "v2 disable start image=$cur release=$rel"
-    if teka_compose "$STATE/teka.env" up -d --no-build --no-deps --pull never "$SERVICE" \
-        && wait_verified "$cur" "$rel" && [ "$(ctr_v2_state)" = closed ]; then
-      v2_close v2-disable || { printf 'teka-release: the V2 opt-in record could not be archived. Act manually; run status.\n' >&2; exit 4; }
-      audit "v2 disable ok image=$cur"
-      log "V2 closed for $cur ($rel): base application running, healthy, ready, no V2 settings. Database switches are NOT changed."
+    [ "$v2st" != error ] || die "cannot inspect $CONTAINER: use the database switch fallback"
+    if [ "$v2st" = closed ]; then
+      if [ ! -e "$V2_ENV" ] && [ ! -L "$V2_ENV" ]; then log "V2 is already disabled; nothing changed"; exit 0; fi
+      # the container is already closed (e.g. an interrupted operation recreated it): archive the record, no restart
+      if [ "$DRY_RUN" = 1 ]; then log "DRY RUN: would archive the V2 opt-in record (container already closed, no recreate)"; exit 0; fi
+      v2_close v2-disable-record-only || { printf 'teka-release: the V2 opt-in record could not be archived. Act manually; run status.\n' >&2; exit 4; }
+      log "V2 opt-in record archived; the container already carried no V2 settings (no recreate)"
       exit 0
     fi
-    audit "ROLLBACK FAILED v2-disable image=$cur: application state NOT verified (opt-in record kept)"
-    printf 'teka-release: the base application on %s is NOT verified. Act manually; run status.\n' "$cur" >&2
+    # The container carries V2 settings ('open' or 'other'): recreate EXACTLY the running image from its pinned base env.
+    run=$(ctr_image || true)
+    is_image_id "$run" || die "cannot read the running image: use the database switch fallback"
+    envf="" rel=""
+    if [ -f "$STATE/current" ] && [ "$(kv_get "$STATE/current" IMAGE || true)" = "$run" ] \
+        && [ "$(kv_get "$STATE/teka.env" TEKA_PROD_IMAGE || true)" = "$run" ]; then
+      envf="$STATE/teka.env"; rel=$(kv_get "$STATE/current" RELEASE) || die "current record invalid"
+    elif [ "$(kv_get "$STATE/previous" MODE 2>/dev/null || true)" = teka ] && [ "$(kv_get "$STATE/previous" IMAGE || true)" = "$run" ] \
+        && [ "$(kv_get "$STATE/teka.env.prev" TEKA_PROD_IMAGE || true)" = "$run" ]; then
+      # interrupted deploy/rollback: the container still runs the recorded PREVIOUS release, pinned by teka.env.prev
+      envf="$STATE/teka.env.prev"; rel=$(kv_get "$STATE/previous" RELEASE) || die "previous record invalid"
+      log "the running image is the recorded previous release (interrupted operation): closing V2 on it as recorded"
+    else
+      die "the running image $run is neither the recorded current nor the recorded previous Teka release (drift): no verified base configuration to recreate; use the database switch fallback and investigate"
+    fi
+    is_sha "$rel" || die "recorded release for $run invalid"
+    [ "$(image_local_id "$run" || true)" = "$run" ] || die "image $run is not present locally"
+    if [ "$DRY_RUN" = 1 ]; then log "DRY RUN: would recreate $run ($rel) from the base file only and archive the V2 opt-in"; exit 0; fi
+    [ "$LOCKED" = 1 ] || die "internal: v2-disable reached the mutation without the lock"
+    audit "v2 disable start image=$run release=$rel env=${envf##*/} state=$v2st"
+    if teka_compose "$envf" up -d --no-build --no-deps --pull never "$SERVICE" \
+        && wait_verified "$run" "$rel" && [ "$(ctr_v2_state)" = closed ]; then
+      v2_close v2-disable || { printf 'teka-release: the V2 opt-in record could not be archived. Act manually; run status.\n' >&2; exit 4; }
+      audit "v2 disable ok image=$run"
+      log "V2 closed for $run ($rel): base application running, healthy, ready, no V2 settings. Database switches are NOT changed."
+      exit 0
+    fi
+    audit "ROLLBACK FAILED v2-disable image=$run: application state NOT verified (opt-in record kept)"
+    printf 'teka-release: the base application on %s is NOT verified. Act manually; run status; close V2 with the database switch fallback.\n' "$run" >&2
     exit 4
     ;;
 

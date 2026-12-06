@@ -106,6 +106,22 @@ case "${1:-}" in
         *) break ;;
       esac
     done
+    if [ "$project" = teka-prod-dbops ]; then
+      # teka-dbops.sh (B1/B2): one reviewed file, no env file but /dev/null, only `config` and the one-shot `run`
+      [ "$nfiles" = 1 ] && [ "$envfile" = /dev/null ] || forbid "dbops compose shape $*"
+      case "$(basename "$file")" in compose.migrator.yaml) svc=migrator ;; compose.migrator-v2.yaml) svc=v2operator ;; *) forbid "dbops file $file" ;; esac
+      [ -f "$file" ] || { echo "compose: file missing" >&2; exit 1; }
+      case "$*" in
+        "config --services") if [ -f "$F/dbops-services" ]; then cat "$F/dbops-services"; else echo "$svc"; fi ;;
+        "config --images") echo "${TEKA_MIGRATOR_IMAGE:-}" ;;
+        "run --rm -T migrator "*|"run --rm v2operator "*)
+          resolve "${TEKA_MIGRATOR_IMAGE:-none}" >/dev/null || { echo "compose: image missing (pull_policy never)" >&2; exit 1; }
+          printf '%s|%s|%s|%s|%s\n' "${TEKA_MIGRATOR_IMAGE:-}" "${TEKA_V2_OPERATOR_INPUT_DIR:-}" "${TEKA_V2_MEDIA_HOST_ROOT:-}" "${TEKA_EXPECTED_SYSTEM_IDENTIFIER:-}" "$*" >> "$F/dbops-runs.log"
+          exit "$(cat "$F/dbops-exit" 2>/dev/null || echo 0)" ;;
+        *) forbid "dbops compose $*" ;;
+      esac
+      exit 0
+    fi
     [ "$project" = tootiye-prod ] || forbid "compose project $project"
     [ -f "$file" ] || { echo "compose: file missing" >&2; exit 1; }
     [ "$nfiles" -le 2 ] || forbid "compose with more than two files"

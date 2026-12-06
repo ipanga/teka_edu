@@ -26,6 +26,7 @@ def strip_comments(text):
 
 
 TOOL = read("deploy", "ovh", "web", "teka-release.sh")
+DBOPS = read("deploy", "ovh", "web", "teka-dbops.sh")
 OVERLAY = read("deploy", "ovh", "compose.v2-release.yaml")
 OPERATOR = read("deploy", "ovh", "compose.migrator-v2.yaml")
 MIGRATOR = read("deploy", "ovh", "compose.migrator.yaml")
@@ -218,6 +219,61 @@ class MigratorImageClosure(unittest.TestCase):
         checker = read("tools", "production-migrator", "check-lock.mjs")
         self.assertIn('["drizzle-orm", "pg", "tsx", "zod"]', checker)
         self.assertIn("not in root lock", checker)
+
+
+def shell_function(text, name):
+    one_line = re.search(r"(?m)^" + re.escape(name) + r"\(\) \{[^\n]*\}( #[^\n]*)?$", text)
+    if one_line:
+        return one_line.group(0)
+    match = re.search(r"(?ms)^" + re.escape(name) + r"\(\) \{[^\n]*\n.*?^\}$", text)
+    return match.group(0) if match else None
+
+
+class DbopsLauncherContract(unittest.TestCase):
+    """B1/B2 (Phase 05-C closure): teka-dbops.sh is the only launcher of the two migrator Compose files."""
+
+    code = strip_comments(DBOPS)
+
+    def test_shared_helpers_are_byte_identical_to_the_release_tool(self):
+        for name in ("trusted", "conf_get", "conf_opt", "is_image_id", "is_sha", "is_hex64", "kv_get", "kv_has",
+                     "proc_start", "image_local_id", "image_meta"):
+            mine, theirs = shell_function(DBOPS, name), shell_function(TOOL, name)
+            self.assertIsNotNone(mine, name)
+            self.assertEqual(mine, theirs, name)
+
+    def test_same_ambient_environment_scrub(self):
+        scrub = "COMPOSE_*|DOCKER_*|BUILDX_*|BUILDKIT_*|TEKA_*|PYTHON*|LD_*|BASH_ENV|ENV|CDPATH|GLOBIGNORE|RELEASE_*) unset"
+        self.assertIn(scrub, TOOL)
+        self.assertIn(scrub, DBOPS)
+
+    def test_image_comes_only_from_verified_evidence(self):
+        self.assertIn('ev="$STATE/approved/$sha.env"', self.code)
+        self.assertIn('mig=$(kv_get "$ev" MIGRATOR_IMAGE_ID)', self.code)
+        self.assertIn('is_image_id "$mig" || die', self.code)
+        self.assertIn('"$MIGRATOR_TITLE:$sha" || true)" = "$mig" ] || die', self.code)
+        self.assertEqual(self.code.count("TEKA_MIGRATOR_IMAGE="), 1)
+        self.assertIn('TEKA_MIGRATOR_IMAGE="$MIG"', self.code)
+
+    def test_both_compose_files_are_pinned_and_rendered(self):
+        for key in ("MIGRATOR_COMPOSE_SHA256", "V2_OPERATOR_COMPOSE_SHA256"):
+            self.assertIn(key, self.code)
+        self.assertIn("config --images", self.code)
+        self.assertIn('[ "$out" = "$MIG" ] || die', self.code)
+        self.assertIn("--env-file /dev/null", self.code)
+
+    def test_input_is_confined_and_symlink_free(self):
+        body = shell_function(DBOPS, "input_dir")
+        for fragment in ('INPUT_BASE="$ROOT/operator-input"', 'pwd -P', '-type l', '-perm -002', '! -user "$EUID_NOW"'):
+            self.assertIn(fragment, DBOPS if fragment.startswith("INPUT_BASE") else body, fragment)
+
+    def test_separate_lock_and_web_lock_respected(self):
+        self.assertIn('LOCK="$STATE/.dbops-lock"', self.code)
+        self.assertIn('[ ! -e "$STATE/.lock" ] || die', self.code)
+
+    def test_compose_files_name_the_launcher_and_no_manual_form(self):
+        for text in (MIGRATOR, OPERATOR):
+            self.assertIn("teka-dbops.sh", text)
+            self.assertNotIn("--env-file <root>/dbops.env", text)
 
 
 class RunbookContract(unittest.TestCase):

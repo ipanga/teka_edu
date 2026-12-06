@@ -1,7 +1,9 @@
 # Teka Edu V2 signed release operator, one-shot (PREPARED; each run needs the owner's authorisation for that operation).
 # Same isolated Compose project, hardening, secrets and egress network as compose.migrator.yaml; the Web project can never
 # start it. The entrypoint is FIXED to the production-path operator: there is no shell, no other script, no admin URL.
-#   docker compose -p teka-prod-dbops --env-file <root>/dbops.env -f compose.migrator-v2.yaml run --rm v2operator \
+# Launched ONLY through kit-teka/teka-dbops.sh (Phase 05-C B1: verified immutable image from the load evidence, pinned
+# compose file, input directory confined to <root>/operator-input/<name> without symlinks, conf-pinned identifiers):
+#   teka-dbops.sh --root <root> v2-operator <release sha> <input name> --confirm=op-<12 hex> -- \
 #       <calendar|publish|invite|revoke|switches> --operator "<name>" --database teka_production [options] [--execute ...]
 # Inputs (approval.json, approval signature, approver public key, package, pins ledger) are ONE read-only bind at /v2in;
 # release media is the SAME validated store the web service mounts, read-only. The database is reached only through the
