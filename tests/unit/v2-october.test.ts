@@ -88,7 +88,9 @@ describe("October package", () => {
     const copy = read("2026-10-01/PS.json");
     // Same activities under another slot: the duplicate is reported on the later slot.
     const target = read("2026-10-28/PS.json");
-    target.fixture.lesson.activities = copy.fixture.lesson.activities.map((a, i) => ({ ...a, key: `ps1028-${i + 1}`, objectiveId: "LAN.VOC.PS.01" }));
+    type Lesson = { activities: { key: string; objectiveId: string }[] };
+    const from = copy.fixture.lesson as Lesson;
+    (target.fixture.lesson as Lesson).activities = from.activities.map((a, i) => ({ ...a, key: `ps1028-${i + 1}`, objectiveId: "LAN.VOC.PS.01" }));
     files.set("2026-10-28/PS.json", JSON.stringify(target));
     const issues = validateMonth(OCT, { ...real, files }, FULL).issues.filter((i) => i.startsWith("2026-10-28/PS:"));
     expect(issues.length).toBeGreaterThan(0);
