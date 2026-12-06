@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T12:13:24+00:00",
+  "generatedAt": "2026-12-06T12:30:32+00:00",
   "entries": [
     {
       "item": "ref/attested-v1.json",
@@ -135,35 +135,35 @@
     },
     {
       "item": "closing:postgres-consolidated.txt",
-      "status": "pending"
+      "status": "archived"
     },
     {
       "item": "closing:unit.txt",
-      "status": "pending"
+      "status": "archived"
     },
     {
       "item": "closing:python-tooling.txt",
-      "status": "pending"
+      "status": "archived"
     },
     {
       "item": "closing:release-selftest.txt",
-      "status": "pending"
+      "status": "archived"
     },
     {
       "item": "closing:lint.txt",
-      "status": "pending"
+      "status": "archived"
     },
     {
       "item": "closing:typecheck.txt",
-      "status": "pending"
+      "status": "archived"
     },
     {
       "item": "closing:postgres-purpose.txt",
-      "status": "pending"
+      "status": "archived"
     },
     {
-      "item": "closing:python-release.txt",
-      "status": "pending"
+      "item": "closing:postgres-mail-rerun.txt",
+      "status": "archived"
     },
     {
       "item": "compose-render.txt",
@@ -216,13 +216,13 @@
     },
     {
       "item": "job:closing-consolidated",
-      "status": "pending",
-      "detail": "no exit receipt"
+      "status": "failed",
+      "detail": "exit 1"
     },
     {
       "item": "job:closing-candidate-web",
-      "status": "pending",
-      "detail": "no exit receipt"
+      "status": "completed",
+      "detail": "exit 0"
     }
   ]
 }

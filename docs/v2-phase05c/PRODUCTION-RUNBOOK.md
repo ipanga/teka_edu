@@ -1,7 +1,7 @@
 # Teka V2 production tooling: Phase 05-C work order A
 
 **Status 2026-12-06: tested offline and locally (fake Docker, a built operator image, rendered Compose). Nothing here was run
-against production or a remote host. It authorizes nothing.** Results are recorded, not yet verified by Codex; see §5. V2 stays disabled in production. Every step below needs its own written owner authorization.
+against production or a remote host. It authorizes nothing.** Results are recorded and re-checked against archived receipts by Claude Code (no Codex verification); see §5. V2 stays disabled in production. Every step below needs its own written owner authorization.
 
 This replaces the manual `docker compose -f … -f compose.v2-release.yaml` procedure of
 `docs/v2-phase05b/ops/apply-rollback.md` §4–§6 (gate H). **There is no manual path:** the overlay is applied only by
@@ -105,7 +105,7 @@ guard → signed envelope → `--database` → typed confirmation → connection
 | `deploy/ovh/web/tests/test_v2_tooling.py` and the existing Python release tests (`test_teka_release.py`, `test_offline_*.py`, `test_workflows.py`) | overlay, operator Compose file, tool and application constants agree; close-before-recreate ordering; no operator code in the release tool; unchanged contracts | **154 Python release tests passed** (`evidence/python-release.txt`) |
 | Rendered Compose (base, overlay, operator) | closed default, read-only media mount, capability drops | **Rendered output matches** (`evidence/compose-render.txt`) |
 | Built Linux operator image, `calendar` dry run | image closure, entrypoint, no network | **Passed under `--network none`** (`evidence/operator-calendar-dry-run.txt`) |
-| Final strictly integrated operator test; optional exact operator proof | operator + release tool + V1 image together | **Pending** (`evidence/operator-exact/` `[ PENDING ]`) |
+| Final strictly integrated operator test; optional exact operator proof | operator + release tool + V1 image together | **Passed locally 2026-12-06:** operator 28/28 (incl. 8 negative guards), exact V1 smoke 29 PASS + 1 NOT_EXECUTED by design (`evidence/operator-exact/run.txt`) |
 
 Re-run: `python3 -I deploy/ovh/web/tests/test_v2_tooling.py`, then the container command in the header of
 `test-teka-release.sh` (mount the checkout read-only at `/src`).

@@ -2,7 +2,7 @@
 
 Written 2026-12-06 (Work Order C), updated the same day. **Nothing here approves, releases or clears rights.**
 
-**Technical result (recorded, not yet verified by Codex):** the corrected browser gallery passed **18/18** checks; it shows
+**Technical result (recorded; receipt re-checked by Claude Code 2026-12-06, `evidence/browser-gallery.json`):** the corrected browser gallery passed **18/18** checks; it shows
 **22 editions across 15 dates** and **1255 byte-backed hashes, including 52 new** (`evidence/browser-gallery.json`, populated at
 the final checkpoint). This is a page and byte-integrity check. It is not an educator review, a listening review, a child test
 or a rights decision.
@@ -177,7 +177,7 @@ reste « autorisation de droits (en attente) ».
 
 ## Remaining owner and review actions
 
-1. Codex: verify the recorded browser pass (18/18) and the byte-backed count at the final checkpoint.
+1. ~~Codex: verify the recorded browser pass~~ Done 2026-12-06 by Claude Code from the archived receipt (18 PASS lines, 0 FAIL in `evidence/browser-gallery.json`); review decisions in the browser store were not reset.
 2. Qualified educator, francophone listener and child-test supervisors per the instructions above (still none recorded).
 3. Rights (owner and legal): decide between reviewed synthesized voice and adult recordings, using the primary sources above;
    performer, Oka / shared art and reference-image records are still missing.

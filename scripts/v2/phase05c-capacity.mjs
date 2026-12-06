@@ -558,7 +558,10 @@ async function runSize(browser, fx, size, minutes, seed, db, dbContainer) {
         await sleep(Math.round((n * 20_000) / size)); // spread the entrance over 20 s
         while (performance.now() < deadline) {
           try {
-            counts.progressWrites += await playLesson(k.page, k.base, k.lesson, k.rand, screens);
+            // Await first: `counts.x += await ...` reads counts.x before the await and loses concurrent increments
+            // (found 2026-12-06: both sizes reported 40 while writeOutcomes counted 160 and 330).
+            const lessonWrites = await playLesson(k.page, k.base, k.lesson, k.rand, screens);
+            counts.progressWrites += lessonWrites;
             counts.lessonsCompleted += 1;
             if (k.rand() < THINK.libraryShare) {
               screens.library.push(await visit(k.page, `${k.base}/bibliotheque`, ".act-card"));

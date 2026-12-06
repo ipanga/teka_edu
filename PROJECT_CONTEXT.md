@@ -32,7 +32,7 @@ Canonical working directory: `/Users/Apple/Documents/AppDev/Flutter/teka_edu` ·
 
 ## 1. Phase status (as of 2026-11-08)
 
-> **V2 Phase 05-C handoff (2026-12-06, draft, not a verdict).** Branch `codex/v2-phase05c`; V2 disabled in production; recommendation HOLD. Read `docs/v2-phase05c/READINESS.md` (gates), `QA-QC.md`, `PHASE-06-PROPOSAL.md` (proposal only, no authorization). Production deployment, migration and activation are not authorised.
+> **V2 Phase 05-C (2026-12-06): PASS WITH BLOCKERS, recommendation HOLD.** Branch `codex/v2-phase05c` (validated `0790fb8`). Since 2026-12-06 Claude Code CLI is the primary development and QA/QC agent (`CLAUDE.md`, `docs/DEVELOPMENT_WORKFLOW.md` § Development ownership transfer); Codex/ChatGPT mainly generates illustrations. Read `docs/v2-phase05c/READINESS.md` (gates, blockers B1–B4), `QA-QC.md` (results, recovery procedure). Production deployment, migration and activation are not authorised.
 
 > **Phase 4 — A2 (2026-11-08, latest; Stage 4.0 still NOT READY).**
 >

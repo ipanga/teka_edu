@@ -84,9 +84,12 @@ for prefix, label in (("", "first"), ("closing-", "closing")):
         ("final-types.log", "typecheck.txt"),
         ("guarded-final.log", "postgres-purpose.txt"),
         ("ovh-post.log", "python-release.txt"),
+        ("mail-rerun.log", "postgres-mail-rerun.txt"),
     ):
         source = root / (prefix + filename)
         item = f"{label}:{outname}"
+        if (label == "closing") != (filename == "mail-rerun.log") and filename in ("ovh-post.log", "mail-rerun.log"):
+            continue  # the closing run covers deploy/ovh/web/tests in closing-final-tooling.log
         if not source.is_file():
             note(item, "missing" if label == "first" else "pending")
             continue

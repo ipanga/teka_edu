@@ -79,3 +79,12 @@ Before any household receives V2, all of these hold. They are gates, not recomme
 
 Project status and handoff documents (`docs/PHASE_STATUS.md`, `docs/v2-phase05/READINESS.md`) were **not** edited here;
 they are left for the closing task.
+
+## Addendum 2026-12-06: ownership and illustration route
+
+From the owner's 2026-12-06 directive, Claude Code plans and produces the monthly packages once the owner authorizes
+each content phase (none is authorized under Phase 05-C). Missing illustrations are batched in
+`docs/media/illustration-batches.json` following `TEKA_EDU_V2_MEDIA_ASSET_STRATEGY.md` § Illustration production;
+Codex/ChatGPT only generates images. As of this date **no illustration batch is pending**: the only batch
+(`P05B-ILLUS-01`, 6 assets) is delivered and awaits human review only. Late-joining children reach current-period
+activities without completing the backlog; September's 66 assignments and their corrected editions stay preserved.

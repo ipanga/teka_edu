@@ -1,0 +1,32 @@
+{
+  "schema": "teka-v2-illustration-batches/1",
+  "procedure": "TEKA_EDU_V2_MEDIA_ASSET_STRATEGY.md § Illustration production (main checkout)",
+  "statuses": [
+    "DRAFT",
+    "REQUESTED",
+    "WAITING_FOR_ILLUSTRATIONS",
+    "DELIVERED",
+    "INTEGRATED",
+    "REJECTED"
+  ],
+  "updated": "2026-12-06",
+  "batches": [
+    {
+      "batchId": "P05B-ILLUS-01",
+      "status": "DELIVERED",
+      "requestFile": "content/v2/phase05b/illustration-requests.json",
+      "deliveryManifest": "content/v2/phase05b/generated/manifest.json",
+      "mediaIds": [
+        "MED2-P05B-ART-GS-BREAD",
+        "MED2-P05B-ART-MS-ADULT-LIGHTS-LAMP",
+        "MED2-P05B-ART-MS-BOY-RUN-HOUSE",
+        "MED2-P05B-ART-MS-LADLE",
+        "MED2-P05B-ART-PS-CLOTH-RED",
+        "MED2-PILOT-ART-DEMO-MS-GROUPING"
+      ],
+      "note": "All 6 requested assets are present in the delivery manifest with SHA-256 and were shown in the Phase 05-C review page. Educator review and rights clearance are still open (docs/v2-phase05c/MEDIA-AND-EDUCATOR-REVIEW.md); status becomes INTEGRATED only after those human gates."
+    }
+  ],
+  "waiting": [],
+  "nextExpected": "October 2026 package batches, drafted only after the owner authorizes October content production."
+}

@@ -1,7 +1,7 @@
 # TEKA V2 Phase 05-C, Work Order B: isolated rollback / recovery rehearsal with RTO and RPO evidence
 
-Written 2026-12-06, results added the same day. **Status: executed locally; results recorded, not yet verified by Codex.**
-Nothing here touches production, a remote host, a registry or a secret, and nothing is committed.
+Written 2026-12-06, results added the same day. **Status: executed locally; results recorded and re-checked by Claude Code on 2026-12-06 against the archived receipts (no Codex verification exists; see `QA-QC.md` for review independence).**
+Nothing here touches production, a remote host, a registry or a secret. Committed at the Phase 05-C checkpoints (`READINESS.md` G8). The exact V1 archive `sha256:d297b05f…e2143` was re-hashed on 2026-12-06 and matches `rollback-image.json`; it was not re-downloaded.
 
 ## Results (2026-12-06, local Docker, fictional data)
 
@@ -11,7 +11,7 @@ Nothing here touches production, a remote host, a registry or a secret, and noth
 | Exact V1 image identity | Local artifact and live manifest cross-checked: manifest `sha256:f3000c6b…09ec7d`, release `17d3b785…`, linux/amd64, 10 layers verified | `ref/image-archive-proof.json` |
 | Real V1 fallback stage (done separately from `run`) | Pinned real PostgreSQL TLS; readiness 200; actual V1 sign-up/sign-in, profile, household, child creation and history route passed (10/10, incl. tampered 401, no-edge-proof 403, other-family 404) | `ref/exact-v1-session.json` |
 | V1 data after forward migration | 31 V2 relations unchanged; 59 public tables never decreased in row count; 27 journal rows identical by an independent check | `ref/exact-v1-fingerprints.json` |
-| Final strictly integrated operator test; optional exact operator proof | **Pending** | `evidence/operator-exact/` `[ PENDING ]` |
+| Final strictly integrated operator test; optional exact operator proof | **Passed (2026-12-06, local Linux/amd64 rig).** Exact V1 smoke on `sha256:f3000c6b…09ec7d`: 29 PASS, 1 `NOT_EXECUTED` (`v2_progress_replay`: V1 has no V2 routes), verdict PASS_WITH_BLOCKERS for that reason only. Operator image `sha256:e0769517…d7138` (linux/amd64), scope full: **28/28 PASS** incl. 8 negative guards (non-TTY, expired envelope, missing backup receipt, unpinned key, wrong cluster/database/phrase/system identifier), calendar, emergency off, signed publish, invite, read-only then on, revoke, final off, least privilege, no leftovers. No RTO/RPO is measured by this run | `evidence/operator-exact/run.txt`, `operator-summary.json`, `summary.json` |
 
 **Do not read RTO / RPO as production.** They time a small fictional fixture on one machine and do not represent total loss
 on production data, volume or network. A production figure needs the production backup cadence, volume and transfer.

@@ -2,7 +2,7 @@
 
 Written 2026-12-06 from archived Phase 05 / 05-B evidence and the supplied `ref/` records; §6.0 updated the same day with
 read-only Grafana observations. **No production load and no production change.** The load harness is written and its guard
-self-test passes; **the sustained scenario is running and has no result yet** (§5, `evidence/sustained/` `[ PENDING ]`).
+self-test passes; **the sustained scenario completed on 2026-12-06 with findings** (§5.1.1, `evidence/sustained/`).
 V2 stays disabled in production. **Decision unchanged: current caps retained.**
 
 ## 1. Decision
@@ -147,7 +147,7 @@ available samples. This is consistent with S1 for the observed window; it is **n
 demand behind the November kills stays **conditional** (S2–S6 are unrejected), and kills could recur, so the §4 trigger
 (`oom_kill` above 17) stays in force. **Current caps are retained.**
 
-## 5. Sustained multi-household scenario (harness written; sustained run in progress, no result yet)
+## 5. Sustained multi-household scenario (executed locally 2026-12-06; `completed_with_findings`)
 
 ### 5.1 What exists
 
@@ -172,8 +172,27 @@ demand behind the November kills stays **conditional** (S2–S6 are unrejected),
 
 ### 5.1.1 Result slot
 
-`[ PENDING: sustained results (5 and 10 children, 20 minutes each) ]` → `evidence/sustained/cap-candidate.json`. Nothing is
-inferred from the harness until that file exists; gates are those of §5.3 and a `completed_with_findings` result is not a pass.
+Executed locally (arm64 Mac, Docker Desktop, cell 0.75 CPU / 512 MiB, fresh container per size, four fictional
+households, fixture day 2026-09-16). The detached run used **about 5 minutes per size** (`P05C_MINUTES=4` plus ramp),
+not the 20 planned: a shorter run was chosen after the 12-minute foreground attempt hit the CLI limit. Raw results:
+`evidence/sustained/sustained.json` (5 and 10 children) and `evidence/sustained/smoke.json` (1 child).
+
+| Size | Lessons | Writes (opened + applied) | Req/s | p95 page / write / media | Home ready p95 | Cgroup peak | CPU avg / throttled | OOM | HTTP errors | Gate |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 (smoke) | – | 30 | – | 83 / 172 ms / – | – | – | – | 0 | 0 | findings (5 media aborts) |
+| 5 | 16 | 160 (16 + 144) | 3.9 | 124 / 115 / 147 ms | 920 ms | 164.9 MiB (32 %) | 0.05 cores / 9.8 % | 0 | 0 | findings (21 media aborts) |
+| 10 | 33 | 330 (33 + 297) | 7.7 | 266 / 159 / 174 ms | 757 ms | 191.8 MiB (37 %) | 0.10 cores / 12.7 % | 0 | 0 | findings (57 media aborts) |
+
+All latency, memory, OOM and HTTP-error gates pass at both sizes; 0 write failures, 0 conflicts, 0 external requests,
+max 9 database connections. **The run is `completed_with_findings`, not a pass:** the harness counts browser
+`ERR_ABORTED` on media requests (status none, or 206 once per size) as real failures (5 → 21, 10 → 57, about 4 % of media
+requests). They are most likely the browser cancelling audio/image loads when the player advances, but **that cause is
+unconfirmed** and the gate was not relaxed after the fact. Anonymous memory rose 10.4 MiB (5) and 3.9 MiB (10) between
+halves: too short to call a leak or to exclude one. **Reporting defect found and fixed after the run:** the
+`progressWrites` field (40 at both sizes) lost concurrent increments (`counts.x += await …`); the write counts above come
+from the per-response `writeOutcomes`, which match the 160 timed write requests at size 5. `rowsWrittenPerProgressWrite`
+in the JSON is inflated for the same reason. Not production: arm64 instead of amd64, local disk, no network latency,
+the Phase 05-B build root (application sources unchanged since `30ce3b3`).
 
 ### 5.2 What it needs (supplied by Codex, none created here)
 
@@ -342,13 +361,13 @@ system, agent, collector, dashboard stack or paid check is introduced.
 ## 7. Gaps (explicit)
 
 1. No full 14-day series (about 7.75 days proved, §6.0), no proved Foot match-day peak; Sport kill dates now known (§4.1) but their cause is not; Better Stack history unavailable (access restricted, owner fallback accepted).
-2. Sustained multi-household run with writes: **in progress, no result** (§5.1.1).
+2. Sustained multi-household run with writes: executed for about 5 minutes per size, not 20; media-abort finding with unconfirmed cause; arm64 local only (§5.1.1).
 3. Anonymous share of Teka's 355 MiB idle memory in production: unknown.
 4. Database CPU for V2 on the real DB VPS (shared with MariaDB): unmeasured; the optimization did not reduce per-request database work.
 5. Worker settings for the four sites: unverified. Installed collector lists: unverified copies.
 6. Cause of the RSC cancellations: unconfirmed. Bench pool (10) differs from production (8).
 7. 05-B baseline versus candidate: single, non-alternated runs on an arm64 laptop.
-8. The harness itself: syntax and guards checked by its self-test only; the browser, container, solver and sampling paths have never executed.
+8. The harness executed end to end on 2026-12-06 (smoke plus 5 and 10 children); its `progressWrites` counter race was fixed afterwards and has not been re-executed.
 
 ## 8. Evidence paths
 

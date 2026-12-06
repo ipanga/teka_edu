@@ -1,11 +1,11 @@
 # Teka V2 Phase 06: deployment authorization PROPOSAL (not an authorization)
 
 Drafted 2026-12-06. **This is a proposal only.** No authorization exists or is implied. Recommendation today: **HOLD**
-until the pending items of `READINESS.md` §3 have evidence. Each stage below needs its own explicit owner approval.
+until `READINESS.md` §4 blockers are cleared and the open gates of §3 have evidence. Each stage below needs its own explicit owner approval.
 
 ## 1. Preconditions (all from `READINESS.md`)
 
-Codex verdict recorded; G1 to G3 and G7 met; G2 met on the exact V1 image; G4 and G5 recorded by qualified humans; G6 with a
+Technical verdict recorded (Claude Code, 2026-12-06: PASS WITH BLOCKERS); blockers B1–B4 of `READINESS.md` §4 fixed and re-verified; G1 to G3 and G7 met; G2 met on the exact V1 image; G4 and G5 recorded by qualified humans; G6 with a
 full 14-day series; G8 clean checkpoint.
 
 ## 2. Proposed stages, each separately approved

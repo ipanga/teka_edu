@@ -1,0 +1,4 @@
+Test Files  1 failed | 47 passed | 1 skipped (49)
+Tests  1 failed | 901 passed | 21 skipped (923)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+[integration] output redaction: 11641 registered value(s); artifact scan: 0 hit(s)

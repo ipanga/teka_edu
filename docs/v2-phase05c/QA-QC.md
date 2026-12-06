@@ -1,46 +1,66 @@
-# Teka V2 Phase 05-C: QA/QC (results recorded, not verified)
+# Teka V2 Phase 05-C: QA/QC
 
-Updated 2026-12-06. Verdict slot: `[ PENDING: PASS / PASS WITH BLOCKERS / FAIL, issued by Codex ]`. Results below are
-**recorded, not verified by Codex**. Evidence paths are relative and populated at the final checkpoint from sanitized
-scratch receipts. `PENDING` means not yet run or not yet recorded.
+Updated 2026-12-06 by Claude Code. **Verdict: PASS WITH BLOCKERS** (technical; reasons and blockers in `READINESS.md`
+§1, §4). Owner acceptance and qualified human reviews are separate and open.
 
-## 1. Rules
+## 1. Rules applied
 
-- Reuse Phase 05-B evidence only where the component is unchanged (record the unchanged-file proof in the slot).
-- One consolidated regression run on the final candidate; focused reruns do not close G1.
-- Disposable infrastructure and rehearsal credentials only. No production access.
+- Reuse earlier evidence only where re-checked against its archived receipt; one consolidated run on the candidate;
+  only invalidated checks rerun.
+- Disposable local infrastructure, fictional data, rehearsal credentials. No production access, no production secrets.
+- Self-review is not called independent. One fresh-context reviewer session read the production-relevant diff
+  (`Dockerfile`, both V2 compose files, `teka-release.sh`, `production-db.ts`, `run.ts`, `release-lib.ts`, migrator
+  lock files); it ran no tests. Its findings are B1–B3 in `READINESS.md` §4, each re-confirmed by reading the code.
 
 ## 2. Candidate
 
 | Item | Value |
 | --- | --- |
 | Baseline | `30ce3b3` (Phase 05-B) |
-| Branch | `codex/v2-phase05c` |
-| Candidate commit | `[ PENDING ]` (working tree is uncommitted) |
-| Exact V1 image | manifest `sha256:f3000c6b62248f6090bfaf71556ee7b2b0d0552455d01ed8e9ca4be82d09ec7d`, release `17d3b785537f8e0f70661386e819fdc2bfcdbef1`, linux/amd64 (`ref/image-archive-proof.json`) |
+| Branch / worktree | `codex/v2-phase05c` · `/Users/Apple/.codex/worktrees/teka-phase05c/teka_edu` |
+| Validated commit | `0790fb8` (application sources `src/app`, `src/components/v2`, `content/v2` identical to `30ce3b3`) |
+| Later commits | documentation, evidence and the capacity-harness counter fix (`scripts/v2/phase05c-capacity.mjs`, lint-clean, harness self-test passed); no product code |
+| Candidate web image | `sha256:59b077cf…258e9` linux/amd64 (local only) |
+| Exact V1 image | `sha256:f3000c6b…09ec7d`, release `17d3b785…`, archive `sha256:d297b05f…e2143` |
 
 ## 3. Results
 
-| Area | Check | Result | Evidence |
-| --- | --- | --- | --- |
-| Static | Unit and Python release tests | 1494 unit passed; 154 Python release tests passed. Types, lint, shell syntax: `PENDING` (not recorded) | `evidence/unit.txt`, `evidence/python-release.txt` |
-| Database | Consolidated PostgreSQL suite incl. the previously failed assertion | 902 passed, 21 guarded skips; assertion closed | `evidence/postgres-consolidated.txt` |
-| Migration | Forward migration on the V1 shape | 31 V2 relations unchanged; 59 public tables without row loss; 27 journal rows identical (independent check) | `ref/exact-v1-fingerprints.json` |
-| Security | Least-privilege roles, pinned TLS, signature checks, default-disabled | Inside the PostgreSQL suite and the recovery / V1 runs (pinned real PostgreSQL TLS); no separate receipt | `evidence/recovery/summary.json` |
-| Isolation | Household isolation, revocation, emergency deactivation | V1 side passed: other family's household 404, tampered session 401, missing edge proof 403. V2 revocation / deactivation beyond the recovery run: final integrated operator test `PENDING` | `ref/exact-v1-session.json` |
-| Media | Exact-hash registry, manifest verification, review page | Browser 18/18; 22 editions across 15 dates; 1255 byte-backed hashes incl. 52 new | `evidence/browser-gallery.json` |
-| Release | Locking, one-shot operator, repeated deploy, rollback | 513 fake-Docker assertions passed; Compose render matches closed default / read-only mount / caps; built Linux operator ran the calendar dry run under `--network none` | `evidence/fake-docker-scenarios.txt`, `evidence/compose-render.txt`, `evidence/operator-calendar-dry-run.txt` |
-| Rehearsal | Encrypted DB + media recovery (local, fictional) | All executed stages passed; fixture RTO 10351 ms, RPO window 874 ms. **Not production figures** | `evidence/recovery/summary.json` |
-| V1 preservation | Exact V1 image on the forward-migrated schema | Pinned TLS, readiness 200, sign-in, profile, household, child, history route: 10/10 | `ref/exact-v1-session.json`, `ref/image-archive-proof.json` |
-| Load | Sustained multi-household run with writes | **Running**; results `PENDING` | `evidence/sustained/` |
+See `READINESS.md` §2 for the full table and evidence paths. Totals on `0790fb8`: typecheck and lint clean; **1494**
+unit; **902** PostgreSQL integration passed + 21 guarded skips, which are covered by the separate **21/21** guarded
+suite; **154** Python release-tooling; release selftest OK; 513 fake-Docker assertions; operator rig **28/28**; exact
+V1 smoke 29 PASS + 1 NOT_EXECUTED by design; browser review **18/18**.
 
-## 4. Known open items
+The single consolidated failure (`mail-outbox.test.ts`, real Mailpit) was environmental: the local Mailpit container
+(`teka-v2-phase04-mailpit-qa`, SMTP 127.0.0.1:11252) was stopped with Docker. After starting it through the existing
+lab launcher, the file passed 37/37 on the same commit. `evidence/STATUS.json` keeps the consolidated job as `failed
+(exit 1)`; the rerun receipt is `evidence/closing/postgres-mail-rerun.txt`.
 
-- Sustained load run in progress (`CAPACITY-DECISION.md` §5). Optional exact operator proof and the final strictly integrated operator test are pending (`evidence/operator-exact/`).
-- `NOT_EXECUTED` by design: progress writes and V2 behaviour through the V1 image; populated history content (`ROLLBACK-REHEARSAL.md`).
-- Monitoring: about 7.75 days observed, not 14; Better Stack history not accessible (`CAPACITY-DECISION.md` §6.0).
-- Review data is local and fictional; it yields **no approvals**.
+## 4. Recovery record (Codex session interrupted 2026-12-06)
 
-## 5. Human gates (not QA-closable)
+- **Checkpoint failure** `cp: docs/v2-phase05c/evidence/sustained/smoke.json: No such file or directory` (exit 1,
+  11:59). Running the same `mkdir -p` and `cp` directly at 14:11 succeeded, so the error did not reproduce outside that
+  headless session; its exact cause is **unconfirmed**. Structural defects that made it fatal were fixed: the script ran
+  while the sustained job was still writing (0-byte result), hard-coded one smoke path, appended to `QA-QC.md` on each
+  run, and aborted the whole checkpoint on any missing item. Replacement:
+  `scripts/v2/phase05c-rehearsal/checkpoint.sh` + `archive-evidence.py` (idempotent; every source optional; ledger
+  `evidence/STATUS.json` with `archived / missing / incomplete / pending / completed / failed`; nothing fabricated).
+- **Background jobs found:** none alive. Capacity attempt 1 exited 2 (`out_dir_not_empty`); attempt 2 completed at 12:09
+  with exit 1 (`completed_with_findings`). The queued closing validation and image build had exited 2 early ("load test
+  still running") and never ran; they were rerun once (§3).
+- **Capacity reporting defect:** `progressWrites` lost concurrent increments; fixed after the run (`CAPACITY-DECISION.md`
+  §5.1.1). Measured load is unaffected.
+
+## 5. Resuming after an interruption
+
+1. `cat /private/tmp/teka-v2-phase05c-active` (scratch; cleared at reboot). Durable copies of the irreplaceable
+   artifacts (exact V1 archive, review page and media, Phase 05-B gallery, proofs, capacity JSON, operator summaries;
+   no secrets) are in `/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/phase05c-2026-12-06/` with `SHA256SUMS`.
+2. Check exit receipts (`*-exit.txt`) before starting anything; never start a duplicate.
+3. `bash scripts/v2/phase05c-rehearsal/checkpoint.sh "<message>"` archives and commits honestly at any time.
+4. Review page after a reboot: restore the gallery from the durable copy and serve it on the **same origin**
+   (`python3 -I -m http.server 4391 --bind 127.0.0.1 --directory <gallery>`, with `phase05c` linked to the review
+   folder) so the browser-stored review decisions remain visible.
+
+## 6. Human gates (not QA-closable)
 
 Rights clearance, educator and French listening review, supervised child tests, device tests: `READINESS.md` G4, G5.
