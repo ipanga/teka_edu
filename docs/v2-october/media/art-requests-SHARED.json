@@ -1,0 +1,17 @@
+{
+  "requests": [
+    {
+      "mediaId": "MED2-OCT-ART-GS-COURTYARD-PLAN",
+      "version": 1,
+      "altFr": "Le plan de la cour vu d’en haut : la maison, le manguier, le robinet, le portail, le potager et le poulailler.",
+      "brief": "Top-down children's picture-map of a DRC family courtyard in the Le jardin d'Oka style (flat warm colours, soft brown outlines, cream paper background). Six clearly separated landmarks, each drawn simply from above and easy to recognise, spread over the whole picture with open sandy ground between them: a house with a corrugated roof (top-left), a big mango tree canopy (top-right), a water tap on a short standpipe with a small puddle (centre-left), a garden gate in a low fence (bottom-centre), a vegetable garden with rows of plants (bottom-left), a small chicken coop with two hens (bottom-right). No paths, no arrows, no people, no text, letters or numbers. 1536x1024 landscape.",
+      "aspect": "wide",
+      "production": "ai_generation",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-08/GS",
+        "2026-10-27/GS"
+      ]
+    }
+  ]
+}
