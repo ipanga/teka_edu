@@ -364,9 +364,22 @@ async function cardReachProblems(page) {
     await card.evaluate((el) => el.scrollIntoView({ block: "nearest", inline: "nearest" }));
     await settle(page);
     const r = await card.evaluate((el) => {
+      const scroller = el.closest("section.stage");
+      // scrollIntoView({ block: "nearest" }) may stop a few px short in WebKit: finish the scroll by hand, within the
+      // stage's own scroll range (content above its scroll origin, the D1 defect, stays out of reach).
+      if (scroller) {
+        const s = scroller.getBoundingClientRect();
+        const b = el.getBoundingClientRect();
+        const visTop = Math.max(s.top, 0);
+        const visBottom = Math.min(s.bottom, innerHeight);
+        if (b.height <= visBottom - visTop) {
+          if (b.bottom > visBottom) scroller.scrollTop += Math.ceil(b.bottom - visBottom);
+          else if (b.top < visTop) scroller.scrollTop -= Math.ceil(visTop - b.top);
+        }
+      }
       const box = el.getBoundingClientRect();
       if (box.width === 0) return null;
-      const stage = el.closest("section.stage")?.getBoundingClientRect() ?? { top: 0, left: 0, bottom: innerHeight, right: innerWidth };
+      const stage = scroller?.getBoundingClientRect() ?? { top: 0, left: 0, bottom: innerHeight, right: innerWidth };
       const top = Math.max(stage.top, 0);
       const bottom = Math.min(stage.bottom, innerHeight);
       const left = Math.max(stage.left, 0);
@@ -379,11 +392,12 @@ async function cardReachProblems(page) {
       const vr = Math.min(box.right, right);
       const hit = vb - vt >= 1 && vr - vl >= 1 ? document.elementFromPoint((vl + vr) / 2, (vt + vb) / 2) : null;
       const name = (el.querySelector(".discover-card__label, .option__label")?.textContent ?? el.getAttribute("aria-label") ?? "").trim().slice(0, 40);
-      return { name, fits, fully, reachable: hit !== null && el.contains(hit), above: box.top < top - 1 };
+      const geometry = { card: [Math.round(box.top), Math.round(box.bottom)], visible: [Math.round(top), Math.round(bottom)], scroll: scroller ? [Math.round(scroller.scrollTop), scroller.scrollHeight, scroller.clientHeight] : null };
+      return { name, fits, fully, reachable: hit !== null && el.contains(hit), above: box.top < top - 1, geometry };
     });
     if (!r) continue;
-    if (!r.reachable) problems.push({ kind: "card_unreachable", card: r.name, above: r.above });
-    else if (r.fits && !r.fully) problems.push({ kind: "card_not_fully_visible", card: r.name, above: r.above });
+    if (!r.reachable) problems.push({ kind: "card_unreachable", card: r.name, above: r.above, geometry: r.geometry });
+    else if (r.fits && !r.fully) problems.push({ kind: "card_not_fully_visible", card: r.name, above: r.above, geometry: r.geometry });
   }
   return problems;
 }
