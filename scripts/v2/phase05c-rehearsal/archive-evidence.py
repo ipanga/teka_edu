@@ -93,7 +93,10 @@ for prefix, label in (("", "first"), ("closing-", "closing")):
         if (label == "closing") != (filename == "mail-rerun.log") and filename in ("ovh-post.log", "mail-rerun.log"):
             continue  # the closing run covers deploy/ovh/web/tests in closing-final-tooling.log
         if not source.is_file():
-            note(item, "missing" if label == "first" else "pending")
+            if filename == "mail-rerun.log":
+                note(item, "not_run", "the consolidated run covers the mailbox test; a separate rerun is only made after a mailbox failure")
+            else:
+                note(item, "missing" if label == "first" else "pending")
             continue
         text = source.read_text(encoding="utf-8")
         lines = [line.strip() for line in text.splitlines() if SUMMARY.search(line)]

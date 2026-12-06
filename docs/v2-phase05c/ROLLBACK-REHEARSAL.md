@@ -21,6 +21,37 @@ authored; where it says "authored, NOT RUN" or "expected first-run defects", the
 Defects found during the first runs and their fixes are in the run logs, not repeated here.
 (`stages.ts` was also edited by another party while the smoke change was made; only its `facts` call was changed there.)
 
+## Operational rollback (B2, closure 2026-12-06)
+
+**Strategy.** A rollback is an *application* rollback only. The web returns to the exact V1 image; the database stays at
+migration 0026 (additive, forward-only: nothing is reversed, no V2 object is dropped, V2 rows are kept and V2 is
+closed by its switches). Database tooling does **not** roll back: the exact V1 *migrator* recognises only the V1
+schema set and refuses the extra V2 schemas, so verify, backup checks, switches and later migrations keep using the
+newer, schema-compatible production migrator of the release that applied 0026, launched by `teka-dbops.sh` with that
+release's SHA (its approved evidence and images are kept after `rollback`). A later forward deploy uses the same
+migrations ledger.
+
+**Rehearsed** on the isolated exact-V1 rig (`operator.sh all`, run `operator-exact.QtQgZK`, exit 0; fictional data,
+internal networks only, local images, nothing pulled), after the smoke's rollback to the exact V1 image
+`sha256:f3000c6b…` and the full signed-operator sequence (V2 switched off at the end):
+
+| Stage | Result |
+| --- | --- |
+| `b2_v1_serving_on_0026` | PASS: the running container is the exact V1 image and private readiness is 200 on the migrated schema |
+| `b2_newer_migrator_verify_after_rollback` | PASS: `verify ok: 27 migration(s) recorded` (candidate production migrator `sha256:e0769517…`) |
+| `b2_backup_encrypted` / `b2_backup_verified` | PASS: age-encrypted custom dump, ciphertext digest unchanged, 1729 archive entries listing `teka_v2`, `public` and the journal data; a wrong key does not decrypt |
+| `b2_newer_migrator_migrate_is_noop` | PASS: `migrate ok: applied 0, 27 recorded` with the backup reference (forward-only, nothing pending) |
+| `b2_journal_unchanged_by_tools` | PASS: the migrations journal is identical before and after the tooling |
+| `b2_forward_deploy` | PASS: candidate web `sha256:59b077cf…` started on the same database, readiness 200, no V2 settings |
+| `b2_journal_unchanged_by_forward` | PASS |
+| `b2_exact_v1_migrator_refusal` | NOT_EXECUTED: the exact V1 migrator image is not in the archived release evidence; the refusal is a code finding (`scripts/db/production/run.ts` schema rule), not re-observed |
+
+Release/rollback image handling is covered by the fake-Docker scenario "B2: after an application rollback to V1,
+database tooling keeps the newer verified migrator" (`deploy/ovh/web/tests/test-teka-release.sh`): the rollback keeps
+the newer release's approved evidence, `teka-dbops.sh migrator <newer sha>` launches exactly its verified migrator
+without touching the running V1 application, and a forward redeploy of that release works and does not re-inherit
+V2. Evidence: `evidence/operator-exact/{operator-summary.json,b2-j-*.json}`, `evidence/operator-exact/run.txt`.
+
 ## What it is
 
 | Path | Role |

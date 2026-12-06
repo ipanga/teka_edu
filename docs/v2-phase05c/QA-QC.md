@@ -1,7 +1,9 @@
 # Teka V2 Phase 05-C: QA/QC
 
-Updated 2026-12-06 by Claude Code. **Verdict: PASS WITH BLOCKERS** (technical; reasons and blockers in `READINESS.md`
-§1, §4). Owner acceptance and qualified human reviews are separate and open.
+Updated 2026-12-06 (closure) by Claude Code. **Verdict: PASS WITH BLOCKERS; technical blockers B1–B4 resolved** on
+`eeabb6d`; remaining blockers are the human, rights, monitoring and owner gates (`READINESS.md` §1, §3, §4). Owner
+acceptance and qualified human reviews are separate and open. §2–§3 below record the first verdict on `0790fb8`; §7
+records the closure.
 
 ## 1. Rules applied
 
@@ -64,3 +66,16 @@ lab launcher, the file passed 37/37 on the same commit. `evidence/STATUS.json` k
 ## 6. Human gates (not QA-closable)
 
 Rights clearance, educator and French listening review, supervised child tests, device tests: `READINESS.md` G4, G5.
+
+## 7. Closure of B1–B4 (2026-12-06, candidate `eeabb6d`)
+
+| Check | Result | How it was verified |
+| --- | --- | --- |
+| Consolidated regression | types/lint clean; unit 1494; PostgreSQL 902 + 21 guarded skips, 0 failed (mailbox test inside the run, Mailpit healthy first); guarded 21/21; Python 161; release and capacity selftests OK | deterministic, one detached run with exit receipt `closing-validation-exit.txt` = 0, clean tree |
+| Release tooling (B1, B3, review fixes) | fake-Docker 657/657; mutation check fails 8 named assertions when guards are weakened; real-Docker launcher 16/16 | deterministic |
+| Signed operator + operational rollback (B2) | exact-V1 rig: smoke 30 PASS, operator 40 PASS (11 B2), 2 NOT_EXECUTED by design, 0 failed | deterministic, receipt `b2-operator-exit.txt` = 0 |
+| Capacity (B4) | 20 min × {5, 10} children, gate met, 0 real failures, all media aborts attributed (lag ≤ 17 ms) | deterministic, receipt `b4-capacity-exit.txt` = 0; three earlier launch attempts refused before running (work directory not empty ×2, label rule) and are kept as failed receipts |
+| Fresh-context review | 3 important + 4 minor findings + 1 nit on the new tooling and harness; all fixed with tests | separate reviewer session, code reading only; fixes verified by tests, not re-reviewed |
+| Reused, not rerun | candidate web image (no build input changed since `0790fb8`), browser and content evidence (application and content unchanged since `30ce3b3`), recovery rehearsal (backup tooling unchanged) | `git diff` of the build inputs |
+
+Self-review covered the design and the documents only and is not presented as independent.

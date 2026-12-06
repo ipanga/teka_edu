@@ -1,73 +1,83 @@
 # Teka V2 Phase 05-C: readiness
 
-Updated 2026-12-06 by Claude Code (primary development and QA/QC agent since the owner's 2026-12-06 directive).
-Branch `codex/v2-phase05c` in worktree `/Users/Apple/.codex/worktrees/teka-phase05c/teka_edu`, from Phase 05-B
-`30ce3b3` (PASS WITH BLOCKERS). Validated candidate commit: `0790fb8` (recovery checkpoint); documentation/evidence
-checkpoint on top of it: see `git log` (G8).
+Updated 2026-12-06 (closure of B1–B4) by Claude Code, primary development and QA/QC agent since the owner's
+2026-12-06 directive. Branch `codex/v2-phase05c`, worktree `/Users/Apple/.codex/worktrees/teka-phase05c/teka_edu`, from
+Phase 05-B `30ce3b3`. Validated closure candidate: **`eeabb6d`** (history: `0790fb8` recovery candidate, `c7d1a6f`
+first verdict, `77c590c` B1/B3, `c9c543c` ownership docs + B4 instrumentation, `eeabb6d` review fixes + B2 rig); the
+documentation/evidence checkpoint on top of it changes no code (see `git log`). Not pushed.
 **V2 stays disabled in production. Nothing here authorizes deployment, migration, activation or any live change.**
 
 ## 1. Verdict
 
-**Technical verdict (Claude Code): PASS WITH BLOCKERS.** The release tooling, recovery, exact-V1 rollback, operator
-and regression evidence passed on local disposable infrastructure with fictional data. Named blockers (§4) prevent
-Phase 06 production use until resolved: two release-tooling findings from the fresh-context review, the capacity
-media-abort finding, and the owner, rights, qualified-human and monitoring gates. **Recommendation for Phase 06: HOLD**
-authorization of any production stage until §4 B1–B2 are fixed and re-verified and G4/G5 have signed records;
-`PHASE-06-PROPOSAL.md` stays a proposal.
+**Technical verdict (Claude Code): PASS WITH BLOCKERS — technical blockers B1–B4 RESOLVED; remaining blockers are
+human, rights, monitoring and owner gates only (G4, G5, G6, G9).** Every engineering item the owner listed for closure
+is fixed and re-verified on local, disposable infrastructure with fictional data. Phase 06 production stages remain on
+**HOLD** until G4/G5 have signed records, the owner accepts the G6 monitoring coverage, and the owner authorizes each
+production action separately (`docs/DEVELOPMENT_WORKFLOW.md` §0.5). `PHASE-06-PROPOSAL.md` stays a proposal.
 
-Review independence: the verdict rests on deterministic test receipts (§2) plus one fresh-context Claude reviewer
-session that read the production-relevant diff only (no tests run by it). No Codex verification exists for Phase
-05-C's closing work. Codex's interrupted session produced the earlier receipts reused here; each was re-checked
-against its archived log or JSON.
+**What each review actually verified.**
+- *Deterministic tests* (receipts in §2): the evidence the verdict rests on.
+- *Fresh-context reviewer session* (separate Claude session, code only, no tests run): read `teka-dbops.sh`, the lock
+  and `v2-disable` changes in `teka-release.sh`, and the capacity attribution. It reported 3 important and 4 minor
+  findings plus a nit. **All were fixed and each has a test** (§4): approval-mode check skipped on a bad mode;
+  concurrent stale-lock recovery and lock release by a former owner; Docker `HOME`/context inheritance; web vs
+  database lock interplay; media-root parity; container identity before recreate; non-causal attribution window;
+  literal `--confirm=`. The reviewer did not re-review the fixes; the fixes are verified by tests only.
+- *Self-review* (Claude Code, this session): design and documentation; not independent.
+- No Codex verification exists for the closure work.
 
 ## 2. Results (local, disposable, fictional data; none is production)
 
-| Area | Result | Evidence |
+| Area | Result on `eeabb6d` unless stated | Evidence |
 | --- | --- | --- |
-| Typecheck, lint | Clean on `0790fb8` | `evidence/closing/typecheck.txt`, `lint.txt` |
-| Unit tests | **1494 passed** (60 files) on `0790fb8` | `evidence/closing/unit.txt` |
-| PostgreSQL integration | **902 passed, 21 guarded skips, 0 failed** on `0790fb8`: consolidated run 901 passed + 1 failed (`mail-outbox` real-Mailpit test: lab Mailpit container was down because Docker was stopped); the file was rerun alone after starting that local container: 37/37 | `evidence/closing/postgres-consolidated.txt`, `postgres-mail-rerun.txt` |
+| Typecheck, lint | Clean | `evidence/closing/typecheck.txt`, `lint.txt` |
+| Unit tests | **1494 passed** (60 files) | `evidence/closing/unit.txt` |
+| PostgreSQL integration | **902 passed, 21 guarded skips, 0 failed**, one consolidated run including the real-Mailpit mailbox test (lab Mailpit checked healthy first) | `evidence/closing/postgres-consolidated.txt` |
 | Guarded production-purpose suite | **21/21** in a throwaway cluster | `evidence/closing/postgres-purpose.txt` |
-| Python release tooling | **154 passed** | `evidence/closing/python-tooling.txt` |
-| Release selftest | 4/4 offline guard groups OK | `evidence/closing/release-selftest.txt` |
-| Candidate web image | Built from `0790fb8`: `sha256:59b077cf…258e9`, linux/amd64, user `node` (local tag `teka-p05c-web:local`, not pushed) | `evidence/candidate-web-image.txt` |
-| Fake-Docker release scenarios | 513 assertions passed (default-disabled, lock, enable/disable, rollback) | `evidence/fake-docker-scenarios.txt` |
-| Signed operator, exact rig | **28/28** incl. 8 negative guards; calendar, emergency off, signed publish, invite, read-only before on, revoke, final off, least privilege | `evidence/operator-exact/run.txt`, `operator-summary.json` |
-| Exact V1 rollback image | Production release `17d3b785`, manifest `sha256:f3000c6b…09ec7d`, linux/amd64; archive `sha256:d297b05f…e2143` re-hashed 2026-12-06 (match, not re-downloaded); smoke 29 PASS + 1 NOT_EXECUTED by design (V1 has no V2 routes) | `evidence/rollback-image.json`, `operator-exact/` |
-| V1 behaviour after V2 migration | Sign-in, profile, household, child, history; tampered 401, no edge proof 403, other family 404; 27 journal rows and 31 V2 relations unchanged | `evidence/ref/exact-v1-session.json`, `ref/exact-v1-fingerprints.json` |
-| Encrypted DB + media recovery | All executed stages passed; fixture RTO 10351 ms, RPO window 874 ms (**not production figures**) | `evidence/recovery/summary.json` |
-| Sustained load (0.75 CPU / 512 MiB) | 5 and 10 children, ~5 min each: 0 OOM, 0 HTTP errors, 0 write failures, p95 ≤ 266 ms, peak 192 MiB; **finding:** 21 / 57 media `ERR_ABORTED` (cause unconfirmed) | `CAPACITY-DECISION.md` §5.1.1, `evidence/sustained/` |
-| Owner review page | 18/18 browser checks; 22 editions, 1255 byte-backed media; served unchanged at `http://127.0.0.1:4391/phase05c/consolidated-review.html` | `evidence/browser-gallery.json` |
+| Python release tooling | **161 passed** (incl. new launcher contract tests: helpers byte-identical to the release tool, image only from evidence, pinned compose, confined input) | `evidence/closing/python-tooling.txt` |
+| Release selftest, capacity selftest | OK, passed | `evidence/closing/release-selftest.txt` |
+| Fake-Docker release scenarios | **657/657** (disposable offline Debian container), incl. B1, B2, B3 and review-fix scenarios; a mutation check (immutable-image, retag and live-lock guards weakened) fails 8 named checks | `evidence/fake-docker-scenarios.txt` |
+| B1 launcher on real Docker | **16/16** positive and negative cases against the real production-migrator image (real image inspect, real compose render) | `evidence/closing/dbops-real-docker.txt` |
+| Signed operator + B2, exact-V1 rig | Smoke **30 PASS** + 1 NOT_EXECUTED (V2 replay through V1, by design); operator stage **40 PASS** (8 negative guards, full signed sequence, 11 B2 stages) + 1 NOT_EXECUTED (exact V1 migrator image not archived); 0 failed | `evidence/operator-exact/`, `ROLLBACK-REHEARSAL.md` § Operational rollback |
+| Sustained load (0.75 CPU / 512 MiB), 20 min per size | 5 and 10 children, 21.4 min each: gate met, **0 real failures**, 0 OOM, 0 HTTP errors, p95 write 148/196 ms, peak 195/210 MiB; all 148/272 media aborts attributed to the player's own source change (lag ≤ 17 ms), 0 media element errors; counter fix validated | `CAPACITY-DECISION.md` §5.5, `evidence/sustained/` |
+| Candidate web image | `sha256:59b077cf…258e9`, linux/amd64, user `node`, built from `0790fb8`; **reused**: no build input (Dockerfile, `src`, `content`, packages, migrator tooling) changed since | `evidence/candidate-web-image.txt` |
+| Exact V1 rollback image | Release `17d3b785`, `sha256:f3000c6b…09ec7d` (unchanged evidence) | `evidence/rollback-image.json` |
+| Encrypted DB + media recovery | Unchanged since `0790fb8` (fixture RTO 10351 ms, RPO 874 ms; not production) | `evidence/recovery/summary.json` |
+| Browser / content | Reused: application and content unchanged since `30ce3b3`; owner review page 18/18, 1255 media, served at `http://127.0.0.1:4391/phase05c/consolidated-review.html` | `evidence/browser-gallery.json` |
 
 ## 3. Gates
 
 | # | Gate | Status |
 | --- | --- | --- |
-| G1 | Consolidated regression on the final candidate | **MET** (`0790fb8`; §2 rows 1–6) |
-| G2 | Production-shaped rehearsal on the exact V1 image | **MET locally**, with B2 (V1 *migrator* cannot operate on the V2 schema) and progress replay through V1 `NOT_EXECUTED` by design |
-| G3 | Security, migration, isolation, media-integrity, release-tool checks | **MET with findings** B1, B3 (§4) |
-| G4 | Rights clearance (voice, model, datasets, illustrations, Oka art) | **OPEN** (owner/legal); sources in `evidence/media-rights-verification.md` |
+| G1 | Consolidated regression on the final candidate | **MET** (`eeabb6d`) |
+| G2 | Production-shaped rehearsal on the exact V1 image | **MET locally**, including the operational rollback (B2); two NOT_EXECUTED stages by design (§2) |
+| G3 | Security, migration, isolation, media-integrity, release-tool checks | **MET** (B1, B3 resolved; review findings fixed) |
+| G4 | Rights clearance (voice, model, datasets, illustrations, Oka art) | **OPEN** (owner/legal) |
 | G5 | Educator review, French listening, supervised PS/MS/GS child tests, device and accessibility tests | **OPEN** (qualified humans) |
-| G6 | Monitoring history, alert evaluation, SportRDC OOM attribution | **PARTIAL**: ~7.75 days Grafana, not 14; Better Stack history not accessible (team t636658 redirects to empty t637547; owner fallback to Grafana + incident records accepted); Sport OOM cause unattributed, caps unchanged |
-| G7 | Sustained multi-household load with writes | **MET with finding** B4 (media aborts; shorter than the planned 20 min per size) |
-| G8 | Clean Git checkpoint | **MET** locally (`0790fb8` + closing checkpoint); not pushed |
-| G9 | Pilot households (≤ 5), calendar start strategy, Phase 06 authorization | **OPEN** (owner) |
+| G6 | Monitoring history | **PARTIAL**: ≈7.75 days of Grafana history, not 14 (nothing fabricated, monitoring unchanged); Better Stack history not accessible; SportRDC OOM cause unattributed, caps unchanged |
+| G7 | Sustained multi-household load with writes | **MET** (full 20 min per size; B4 resolved) |
+| G8 | Clean Git checkpoint | **MET** locally; not pushed |
+| G9 | Pilot households (≤ 5), calendar decisions, Phase 06 authorization | **OPEN** (owner) |
 
-## 4. Blockers before any Phase 06 production stage
+## 4. Blockers: resolution record
 
-- **B1 (important, release tooling).** `deploy/ovh/compose.migrator-v2.yaml:14` accepts any `TEKA_MIGRATOR_IMAGE`, so a mutable
-  local tag could run the signed operator; operator input and media host directories are not ownership-checked. Fix: a
-  small wrapper (or `teka-release.sh` subcommand) that requires `sha256:` IDs and checks owner/mode, then rerun the
-  operator rig. Same pre-existing pattern in V1 `compose.migrator.yaml`.
-- **B2 (important, rollback).** After migrations 0024–0026, the exact V1 *migrator* image refuses the database (extra
-  schemas). Web rollback to V1 works (proven); database-operations rollback needs a documented path (V2-aware migrator
-  for V1 operations, or restore of the pre-migration encrypted backup).
-- **B3 (minor).** `v2-disable` refuses on a leftover lock or image mismatch and exits 0 without `releases/`; the database
-  switches remain the alternative emergency path. `run.ts` selects the V1/V2 schema rule from the database itself
-  (fails closed). A refused run can leave `releases/v2.env.next` (no secrets).
-- **B4 (capacity).** Media `ERR_ABORTED` counted as real failures; cause unconfirmed. Rerun with the fixed counter and
-  a cause check (and the full 20 min per size) before relying on the 10-child figure.
-- **Human/owner:** G4, G5, G6 residual, G9.
+- **B1 RESOLVED.** `deploy/ovh/web/teka-dbops.sh` is the only launcher of both migrator compose files. Image = the
+  verified `MIGRATOR_IMAGE_ID` of `releases/approved/<sha>.env` (immutable ID; tag must still resolve to it; arch/os/
+  user/revision/title checked; approval kind checked); compose files, cluster identifier and approver key pinned in the
+  root-owned target conf; inputs confined to `operator-input/<name>` with no symlink, special file, foreign owner or
+  writable entry; media root validated as the web overlay does; clean environment, root `HOME`, default context; own
+  lock; audited. Manual `TEKA_MIGRATOR_IMAGE=… docker compose` forms retired in `RUNBOOK.md`, `PRODUCTION_PURPOSE.md`,
+  the compose headers and `PRODUCTION-RUNBOOK.md` §3.
+- **B2 RESOLVED.** Strategy and rehearsal in `ROLLBACK-REHEARSAL.md` § Operational rollback: web rolls back to V1, the
+  database stays at 0026, tooling keeps the newer schema-compatible migrator; verify, encrypted backup + verification,
+  no-op migrate, unchanged journal and forward redeploy all passed on the exact-V1 rig.
+- **B3 RESOLVED.** `v2-disable` is idempotent and fail-closed with recovery of provably stale residue (table in
+  `PRODUCTION-RUNBOOK.md` §4); a live holder, drift, an unknown container or missing state with V2 settings are
+  refused with the database-switch fallback named. Both paths are documented and tested.
+- **B4 RESOLVED.** Cause confirmed with per-event attribution (player source replacement), not by redefining failures;
+  genuine failures (unattributed aborts, element errors, HTTP errors, failed writes) still fail the gate.
+- **Remaining (not engineering):** G4, G5, G6 residual, G9. Owner decisions still open: calendar vacation eligibility
+  and time zone, V1 March/April packages vs P7, content-phase authorization for October–December.
 
 ## 5. Not claimed
 

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T14:37:17+00:00",
+  "generatedAt": "2026-12-06T14:48:57+00:00",
   "entries": [
     {
       "item": "ref/attested-v1.json",
@@ -171,7 +171,8 @@
     },
     {
       "item": "closing:postgres-mail-rerun.txt",
-      "status": "archived"
+      "status": "not_run",
+      "detail": "the consolidated run covers the mailbox test; a separate rerun is only made after a mailbox failure"
     },
     {
       "item": "compose-render.txt",
@@ -236,13 +237,13 @@
     },
     {
       "item": "job:closing-consolidated",
-      "status": "failed",
-      "detail": "exit 1"
+      "status": "completed",
+      "detail": "exit 0"
     },
     {
       "item": "job:closing-candidate-web",
-      "status": "completed",
-      "detail": "exit 0"
+      "status": "pending",
+      "detail": "no exit receipt"
     },
     {
       "item": "job:b4-capacity-attempt1",
