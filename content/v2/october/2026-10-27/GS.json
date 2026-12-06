@@ -12,7 +12,7 @@
     "lesson": {
       "schema": "teka-v2-pilot/1",
       "titleFr": "Le chemin sur le plan",
-      "parentSummaryFr": "Votre enfant suit des chemins sur le plan de la cour de Sara (du portail au poulailler, du robinet au manguier), puis trouve une place dans une file d’animaux à partir d’un autre animal. À la maison, vous pouvez décrire un trajet dans la cour (« Du portail, va jusqu’à l’arbre ») et le faire ensemble. C’est facultatif.",
+      "parentSummaryFr": "Votre enfant suit des chemins sur le plan de la cour de Sara (du portail au poulailler, du robinet au manguier), puis range une file d’animaux à partir d’un repère. À la maison, vous pouvez décrire un trajet dans la cour (« Du portail, va jusqu’à l’arbre ») et le faire ensemble. C’est facultatif.",
       "objectiveIds": [
         "TEM.SPACE.GS.01",
         "MAT.ORD.GS.01"
@@ -146,45 +146,58 @@
         },
         {
           "key": "gs1027-3",
-          "kind": "listen_and_choose",
+          "kind": "order_sequence",
           "objectiveId": "MAT.ORD.GS.01",
-          "introFr": "Le soir, les animaux rentrent en file vers le poulailler. La file part du fanion, à gauche. Après, c’est en s’éloignant du fanion.",
+          "introFr": "Le soir, les animaux rentrent en file vers le poulailler. Le premier ouvre la marche ; les autres viennent après lui, l’un derrière l’autre.",
           "introIllustration": {
             "mediaId": "MED2-DEC-ART-OKA-HAPPY",
             "version": 1
           },
-          "promptFr": "Touche la file où le chat est trois places après l’oiseau.",
-          "helpFr": "Pose ton doigt sur l’oiseau. Avance vers la droite en comptant : un, deux, trois. Quel animal est là ?",
-          "positiveFr": "Oui : de l’oiseau, un, la chèvre, deux, la poule, trois, le chat.",
-          "retryFr": "Pas encore. Pars de l’oiseau sans le compter, et avance de trois places en t’éloignant du fanion.",
+          "promptFr": "Fais la file. L’oiseau est le premier. La chèvre est juste après lui. Le chat est trois places après l’oiseau.",
+          "helpFr": "Pose d’abord l’oiseau. Puis avance place par place après lui, sans le compter : un, deux, trois.",
+          "positiveFr": "Oui : l’oiseau, la chèvre, la poule, puis le chat, trois places après l’oiseau.",
+          "retryFr": "Pas encore. Pars de l’oiseau sans le compter, et avance de trois places pour poser le chat.",
           "params": {
-            "choices": [
+            "items": [
               {
-                "key": "a",
-                "labelFr": "la première file",
+                "key": "oiseau",
+                "labelFr": "l’oiseau",
                 "illustration": {
-                  "mediaId": "MED2-OCT-ART-ROW-BIRD-GOAT-CAT-HEN",
+                  "mediaId": "MED2-P04-ART-B4-MS-BIRD-FLY",
                   "version": 1
                 }
               },
               {
-                "key": "b",
-                "labelFr": "la deuxième file",
+                "key": "chevre",
+                "labelFr": "la chèvre",
                 "illustration": {
-                  "mediaId": "MED2-OCT-ART-ROW-CAT-GOAT-HEN-BIRD",
+                  "mediaId": "MED2-P04-ART-B3-PS-GOAT",
                   "version": 1
                 }
               },
               {
-                "key": "c",
-                "labelFr": "la troisième file",
+                "key": "poule",
+                "labelFr": "la poule",
                 "illustration": {
-                  "mediaId": "MED2-OCT-ART-ROW-BIRD-GOAT-HEN-CAT",
-                  "version": 1
+                  "mediaId": "MED2-PILOT-ART-HEN",
+                  "version": 2
+                }
+              },
+              {
+                "key": "chat",
+                "labelFr": "le chat",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-CAT",
+                  "version": 2
                 }
               }
             ],
-            "correctKey": "c"
+            "startOrder": [
+              "chat",
+              "poule",
+              "oiseau",
+              "chevre"
+            ]
           },
           "introAudio": {
             "mediaId": "MED2-OCT-V-GS-1027-3-INTRO",
@@ -322,42 +335,55 @@
         ]
       },
       {
-        "mediaId": "MED2-OCT-ART-ROW-BIRD-GOAT-CAT-HEN",
+        "mediaId": "MED2-P04-ART-B4-MS-BIRD-FLY",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un oiseau, une chèvre, un chat, une poule.",
-        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Row of 4 library animal sprites (BIRD, GOAT, CAT, HEN), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "altFr": "Un oiseau.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "GS:gs1027-3:choice:a"
+          "GS:gs1027-3:item:oiseau"
         ]
       },
       {
-        "mediaId": "MED2-OCT-ART-ROW-CAT-GOAT-HEN-BIRD",
+        "mediaId": "MED2-P04-ART-B3-PS-GOAT",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un chat, une chèvre, une poule, un oiseau.",
-        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Row of 4 library animal sprites (CAT, GOAT, HEN, BIRD), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "altFr": "Une chèvre.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "GS:gs1027-3:choice:b"
+          "GS:gs1027-3:item:chevre"
         ]
       },
       {
-        "mediaId": "MED2-OCT-ART-ROW-BIRD-GOAT-HEN-CAT",
-        "version": 1,
+        "mediaId": "MED2-PILOT-ART-HEN",
+        "version": 2,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un oiseau, une chèvre, une poule, un chat.",
-        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Row of 4 library animal sprites (BIRD, GOAT, HEN, CAT), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "altFr": "Une poule.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "GS:gs1027-3:choice:c"
+          "GS:gs1027-3:item:poule"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-CAT",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un chat assis.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1027-3:item:chat"
         ]
       },
       {
@@ -490,7 +516,7 @@
         "usedBy": [
           "GS:gs1027-3:intro_audio"
         ],
-        "transcriptFr": "Le soir, les animaux rentrent en file vers le poulailler. La file part du fanion, à gauche. Après, c’est en s’éloignant du fanion."
+        "transcriptFr": "Le soir, les animaux rentrent en file vers le poulailler. Le premier ouvre la marche ; les autres viennent après lui, l’un derrière l’autre."
       },
       {
         "mediaId": "MED2-OCT-V-GS-1027-3-PROMPT",
@@ -502,7 +528,7 @@
         "usedBy": [
           "GS:gs1027-3:prompt_audio"
         ],
-        "transcriptFr": "Touche la file où le chat est trois places après l’oiseau."
+        "transcriptFr": "Fais la file. L’oiseau est le premier. La chèvre est juste après lui. Le chat est trois places après l’oiseau."
       },
       {
         "mediaId": "MED2-OCT-V-GS-1027-3-HELP",
@@ -514,7 +540,7 @@
         "usedBy": [
           "GS:gs1027-3:help_audio"
         ],
-        "transcriptFr": "Pose ton doigt sur l’oiseau. Avance vers la droite en comptant : un, deux, trois. Quel animal est là ?"
+        "transcriptFr": "Pose d’abord l’oiseau. Puis avance place par place après lui, sans le compter : un, deux, trois."
       },
       {
         "mediaId": "MED2-OCT-V-GS-1027-3-POS",
@@ -526,7 +552,7 @@
         "usedBy": [
           "GS:gs1027-3:positive_audio"
         ],
-        "transcriptFr": "Oui : de l’oiseau, un, la chèvre, deux, la poule, trois, le chat."
+        "transcriptFr": "Oui : l’oiseau, la chèvre, la poule, puis le chat, trois places après l’oiseau."
       },
       {
         "mediaId": "MED2-OCT-V-GS-1027-3-RETRY",
@@ -538,7 +564,7 @@
         "usedBy": [
           "GS:gs1027-3:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Pars de l’oiseau sans le compter, et avance de trois places en t’éloignant du fanion."
+        "transcriptFr": "Pas encore. Pars de l’oiseau sans le compter, et avance de trois places pour poser le chat."
       }
     ]
   }

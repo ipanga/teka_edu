@@ -12,7 +12,7 @@
     "lesson": {
       "schema": "teka-v2-pilot/1",
       "titleFr": "Trois cases à gauche",
-      "parentSummaryFr": "Votre enfant trouve une place à partir d’un repère et d’une direction : dans une file d’animaux, dans une bande de cases, puis sur la bande des nombres quand Oka recule. À la maison, alignez des objets et dites : « Pars de la tasse et va deux places à gauche. » C’est facultatif.",
+      "parentSummaryFr": "Votre enfant trouve une place à partir d’un repère et d’une direction : dans une file d’animaux, dans une bande de cases, puis range les pas d’Oka qui recule sur la bande des nombres. À la maison, alignez des objets et dites : « Pars de la tasse et va deux places à gauche. » C’est facultatif.",
       "objectiveIds": [
         "MAT.ORD.GS.01",
         "MAT.ORD.GS.02"
@@ -146,45 +146,58 @@
         },
         {
           "key": "gs1020-3",
-          "kind": "listen_and_choose",
+          "kind": "order_sequence",
           "objectiveId": "MAT.ORD.GS.02",
-          "introFr": "Sur la bande des nombres, reculer, c’est aller vers les petits nombres. Un exemple : Oka est sur le huit. Il recule d’une case : il arrive sur le sept.",
+          "introFr": "Sur la bande des nombres, reculer, c’est aller vers les petits nombres. Un exemple : Oka est sur le trois. Il recule d’une case : il arrive sur le deux, comme ici.",
           "introIllustration": {
-            "mediaId": "MED2-OCT-ART-NUMSTRIP10-OKA-8",
+            "mediaId": "MED2-OCT-ART-NUMSTRIP10-OKA-2",
             "version": 1
           },
-          "promptFr": "Oka est sur le dix. Il recule de quatre cases. Touche la bande où il arrive.",
-          "helpFr": "Pose ton doigt sur le dix. Recule d’une case à chaque nombre que tu dis : un, deux, trois, quatre.",
-          "positiveFr": "Oui : du dix, un, le neuf, deux, le huit, trois, le sept, quatre, le six. Oka arrive sur le six.",
-          "retryFr": "Pas encore. Reculer, c’est aller vers le un. Ne compte pas la case du dix : le premier pas mène au neuf.",
+          "promptFr": "Oka est sur le huit. Il recule d’une case, puis d’une autre, puis d’une autre. Range les bandes dans l’ordre de ses pas.",
+          "helpFr": "Commence par la bande où Oka est sur le huit. Ensuite, cherche Oka une case plus près du un.",
+          "positiveFr": "Oui : le huit, puis le sept, le six et le cinq. Oka recule vers les petits nombres.",
+          "retryFr": "Pas encore. Reculer, c’est aller vers le un. Regarde où est Oka sur chaque bande.",
           "params": {
-            "choices": [
+            "items": [
               {
-                "key": "sur-six",
-                "labelFr": "la première bande",
+                "key": "sur-huit",
+                "labelFr": "Oka sur le huit",
                 "illustration": {
-                  "mediaId": "MED2-OCT-ART-NUMSTRIP10-OKA-6",
+                  "mediaId": "MED2-OCT-ART-NUMSTRIP10-OKA-8",
                   "version": 1
                 }
               },
               {
                 "key": "sur-sept",
-                "labelFr": "la deuxième bande",
+                "labelFr": "Oka sur le sept",
                 "illustration": {
                   "mediaId": "MED2-OCT-ART-NUMSTRIP10-OKA-7",
                   "version": 1
                 }
               },
               {
+                "key": "sur-six",
+                "labelFr": "Oka sur le six",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-NUMSTRIP10-OKA-6",
+                  "version": 1
+                }
+              },
+              {
                 "key": "sur-cinq",
-                "labelFr": "la troisième bande",
+                "labelFr": "Oka sur le cinq",
                 "illustration": {
                   "mediaId": "MED2-OCT-ART-NUMSTRIP10-OKA-5",
                   "version": 1
                 }
               }
             ],
-            "correctKey": "sur-six"
+            "startOrder": [
+              "sur-six",
+              "sur-huit",
+              "sur-cinq",
+              "sur-sept"
+            ]
           },
           "introAudio": {
             "mediaId": "MED2-OCT-V-GS-1020-3-INTRO",
@@ -321,6 +334,19 @@
         ]
       },
       {
+        "mediaId": "MED2-OCT-ART-NUMSTRIP10-OKA-2",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une bande de nombres de un à dix : Oka est au-dessus du deux.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Number strip 1..10 in boxes (Geist font); the Oka sprite stands above box 2.",
+        "usedBy": [
+          "GS:gs1020-3:intro_illustration"
+        ]
+      },
+      {
         "mediaId": "MED2-OCT-ART-NUMSTRIP10-OKA-8",
         "version": 1,
         "kind": "illustration",
@@ -330,20 +356,7 @@
         "altFr": "Une bande de nombres de un à dix : Oka est au-dessus du huit.",
         "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Number strip 1..10 in boxes (Geist font); the Oka sprite stands above box 8.",
         "usedBy": [
-          "GS:gs1020-3:intro_illustration"
-        ]
-      },
-      {
-        "mediaId": "MED2-OCT-ART-NUMSTRIP10-OKA-6",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "GS"
-        ],
-        "altFr": "Une bande de nombres de un à dix : Oka est au-dessus du six.",
-        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Number strip 1..10 in boxes (Geist font); the Oka sprite stands above box 6.",
-        "usedBy": [
-          "GS:gs1020-3:choice:sur-six"
+          "GS:gs1020-3:item:sur-huit"
         ]
       },
       {
@@ -356,7 +369,20 @@
         "altFr": "Une bande de nombres de un à dix : Oka est au-dessus du sept.",
         "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Number strip 1..10 in boxes (Geist font); the Oka sprite stands above box 7.",
         "usedBy": [
-          "GS:gs1020-3:choice:sur-sept"
+          "GS:gs1020-3:item:sur-sept"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-NUMSTRIP10-OKA-6",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une bande de nombres de un à dix : Oka est au-dessus du six.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Number strip 1..10 in boxes (Geist font); the Oka sprite stands above box 6.",
+        "usedBy": [
+          "GS:gs1020-3:item:sur-six"
         ]
       },
       {
@@ -369,7 +395,7 @@
         "altFr": "Une bande de nombres de un à dix : Oka est au-dessus du cinq.",
         "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Number strip 1..10 in boxes (Geist font); the Oka sprite stands above box 5.",
         "usedBy": [
-          "GS:gs1020-3:choice:sur-cinq"
+          "GS:gs1020-3:item:sur-cinq"
         ]
       },
       {
@@ -502,7 +528,7 @@
         "usedBy": [
           "GS:gs1020-3:intro_audio"
         ],
-        "transcriptFr": "Sur la bande des nombres, reculer, c’est aller vers les petits nombres. Un exemple : Oka est sur le huit. Il recule d’une case : il arrive sur le sept."
+        "transcriptFr": "Sur la bande des nombres, reculer, c’est aller vers les petits nombres. Un exemple : Oka est sur le trois. Il recule d’une case : il arrive sur le deux, comme ici."
       },
       {
         "mediaId": "MED2-OCT-V-GS-1020-3-PROMPT",
@@ -514,7 +540,7 @@
         "usedBy": [
           "GS:gs1020-3:prompt_audio"
         ],
-        "transcriptFr": "Oka est sur le dix. Il recule de quatre cases. Touche la bande où il arrive."
+        "transcriptFr": "Oka est sur le huit. Il recule d’une case, puis d’une autre, puis d’une autre. Range les bandes dans l’ordre de ses pas."
       },
       {
         "mediaId": "MED2-OCT-V-GS-1020-3-HELP",
@@ -526,7 +552,7 @@
         "usedBy": [
           "GS:gs1020-3:help_audio"
         ],
-        "transcriptFr": "Pose ton doigt sur le dix. Recule d’une case à chaque nombre que tu dis : un, deux, trois, quatre."
+        "transcriptFr": "Commence par la bande où Oka est sur le huit. Ensuite, cherche Oka une case plus près du un."
       },
       {
         "mediaId": "MED2-OCT-V-GS-1020-3-POS",
@@ -538,7 +564,7 @@
         "usedBy": [
           "GS:gs1020-3:positive_audio"
         ],
-        "transcriptFr": "Oui : du dix, un, le neuf, deux, le huit, trois, le sept, quatre, le six. Oka arrive sur le six."
+        "transcriptFr": "Oui : le huit, puis le sept, le six et le cinq. Oka recule vers les petits nombres."
       },
       {
         "mediaId": "MED2-OCT-V-GS-1020-3-RETRY",
@@ -550,7 +576,7 @@
         "usedBy": [
           "GS:gs1020-3:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Reculer, c’est aller vers le un. Ne compte pas la case du dix : le premier pas mène au neuf."
+        "transcriptFr": "Pas encore. Reculer, c’est aller vers le un. Regarde où est Oka sur chaque bande."
       }
     ]
   }

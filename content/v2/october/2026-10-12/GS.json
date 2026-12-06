@@ -12,33 +12,79 @@
     "lesson": {
       "schema": "teka-v2-pilot/1",
       "titleFr": "Ça commence comme « poule »",
-      "parentSummaryFr": "Votre enfant écoute un mot modèle (« poule », « papa », « maman ») et trouve l’image dont le nom commence par le même son. Il s’agit de sons entendus dans des mots entiers, pas de lettres. À la maison, vous pouvez jouer à trouver des objets qui commencent comme « papa » ou comme « maman ». C’est facultatif.",
+      "parentSummaryFr": "Votre enfant écoute un mot modèle (« poule », « papa », « maman ») et trouve ou trie les images dont le nom commence par le même son. Il s’agit de sons entendus dans des mots entiers, pas de lettres. À la maison, vous pouvez jouer à trouver des objets qui commencent comme « papa » ou comme « maman ». C’est facultatif.",
       "objectiveIds": [
         "LAN.PHON.GS.01"
       ],
       "activities": [
         {
           "key": "gs1012-1",
-          "kind": "listen_and_choose",
+          "kind": "sort_by_group",
           "objectiveId": "LAN.PHON.GS.01",
           "introFr": "Voici une poule. Écoute le tout début de son nom : « poule ». Les mots « papa » et « pain » commencent par le même son que « poule ».",
           "introIllustration": {
             "mediaId": "MED2-PILOT-ART-HEN",
             "version": 2
           },
-          "promptFr": "Quel mot commence comme « poule » ?",
-          "helpFr": "Dis chaque nom tout doucement : la balle, la chaise, la pomme. Lequel commence comme « poule » ?",
-          "positiveFr": "Oui : « pomme » et « poule » commencent par le même son.",
-          "retryFr": "Pas encore. « Balle » commence presque pareil, mais pas tout à fait. Redis « poule », puis chaque nom.",
+          "promptFr": "Range chaque image : son nom commence comme « poule », ou il commence autrement.",
+          "helpFr": "Dis le nom de l’image tout doucement, puis « poule ». Le tout début des deux mots est-il pareil ?",
+          "positiveFr": "Oui : « poussin », « pantalon » et « poivron » commencent comme « poule ».",
+          "retryFr": "Pas encore. Une image n’est pas dans le bon panier. Redis « poule », puis son nom, tout doucement.",
           "params": {
-            "choices": [
+            "groups": [
+              {
+                "key": "comme",
+                "labelFr": "comme poule",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-BASKET-RED",
+                  "version": 1
+                }
+              },
+              {
+                "key": "autre",
+                "labelFr": "pas comme poule",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-BASKET-YELLOW",
+                  "version": 1
+                }
+              }
+            ],
+            "items": [
               {
                 "key": "balle",
                 "labelFr": "la balle",
                 "illustration": {
                   "mediaId": "MED2-P04-ART-BALL",
                   "version": 1
-                }
+                },
+                "groupKey": "autre"
+              },
+              {
+                "key": "poussin",
+                "labelFr": "le poussin",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-CHICK",
+                  "version": 1
+                },
+                "groupKey": "comme"
+              },
+              {
+                "key": "bol",
+                "labelFr": "le bol",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-BOWL",
+                  "version": 1
+                },
+                "groupKey": "autre"
+              },
+              {
+                "key": "pantalon",
+                "labelFr": "le pantalon",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-TROUSERS",
+                  "version": 1
+                },
+                "groupKey": "comme"
               },
               {
                 "key": "chaise",
@@ -46,18 +92,19 @@
                 "illustration": {
                   "mediaId": "MED2-P04-ART-CHAIR",
                   "version": 1
-                }
+                },
+                "groupKey": "autre"
               },
               {
-                "key": "pomme",
-                "labelFr": "la pomme",
+                "key": "poivron",
+                "labelFr": "le poivron",
                 "illustration": {
-                  "mediaId": "MED2-PILOT-ART-APPLE",
-                  "version": 2
-                }
+                  "mediaId": "MED2-P04-ART-B2-PS-PEPPER",
+                  "version": 1
+                },
+                "groupKey": "comme"
               }
-            ],
-            "correctKey": "pomme"
+            ]
           },
           "introAudio": {
             "mediaId": "MED2-OCT-V-GS-1012-1-INTRO",
@@ -229,6 +276,32 @@
         ]
       },
       {
+        "mediaId": "MED2-P04-ART-B2-PS-BASKET-RED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un panier rouge.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1012-1:group:comme"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-BASKET-YELLOW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un panier jaune.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1012-1:group:autre"
+        ]
+      },
+      {
         "mediaId": "MED2-P04-ART-BALL",
         "version": 1,
         "kind": "illustration",
@@ -238,7 +311,47 @@
         "altFr": "Une balle.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "GS:gs1012-1:choice:balle"
+          "GS:gs1012-1:item:balle"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-CHICK",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un poussin.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1012-1:item:poussin"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-BOWL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un bol.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1012-1:item:bol",
+          "GS:gs1012-2:choice:bol"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-TROUSERS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un pantalon.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1012-1:item:pantalon"
         ]
       },
       {
@@ -251,20 +364,20 @@
         "altFr": "Une chaise.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "GS:gs1012-1:choice:chaise"
+          "GS:gs1012-1:item:chaise"
         ]
       },
       {
-        "mediaId": "MED2-PILOT-ART-APPLE",
-        "version": 2,
+        "mediaId": "MED2-P04-ART-B2-PS-PEPPER",
+        "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Une pomme rouge.",
+        "altFr": "Un poivron.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "GS:gs1012-1:choice:pomme"
+          "GS:gs1012-1:item:poivron"
         ]
       },
       {
@@ -278,19 +391,6 @@
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
           "GS:gs1012-2:intro_illustration"
-        ]
-      },
-      {
-        "mediaId": "MED2-P04-ART-BOWL",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "GS"
-        ],
-        "altFr": "Un bol.",
-        "contentDetail": "LIBRARY: reused, unchanged bytes.",
-        "usedBy": [
-          "GS:gs1012-2:choice:bol"
         ]
       },
       {
@@ -393,7 +493,7 @@
         "usedBy": [
           "GS:gs1012-1:prompt_audio"
         ],
-        "transcriptFr": "Quel mot commence comme « poule » ?"
+        "transcriptFr": "Range chaque image : son nom commence comme « poule », ou il commence autrement."
       },
       {
         "mediaId": "MED2-OCT-V-GS-1012-1-HELP",
@@ -405,7 +505,7 @@
         "usedBy": [
           "GS:gs1012-1:help_audio"
         ],
-        "transcriptFr": "Dis chaque nom tout doucement : la balle, la chaise, la pomme. Lequel commence comme « poule » ?"
+        "transcriptFr": "Dis le nom de l’image tout doucement, puis « poule ». Le tout début des deux mots est-il pareil ?"
       },
       {
         "mediaId": "MED2-OCT-V-GS-1012-1-POS",
@@ -417,7 +517,7 @@
         "usedBy": [
           "GS:gs1012-1:positive_audio"
         ],
-        "transcriptFr": "Oui : « pomme » et « poule » commencent par le même son."
+        "transcriptFr": "Oui : « poussin », « pantalon » et « poivron » commencent comme « poule »."
       },
       {
         "mediaId": "MED2-OCT-V-GS-1012-1-RETRY",
@@ -429,7 +529,7 @@
         "usedBy": [
           "GS:gs1012-1:retry_audio"
         ],
-        "transcriptFr": "Pas encore. « Balle » commence presque pareil, mais pas tout à fait. Redis « poule », puis chaque nom."
+        "transcriptFr": "Pas encore. Une image n’est pas dans le bon panier. Redis « poule », puis son nom, tout doucement."
       },
       {
         "mediaId": "MED2-OCT-V-GS-1012-2-INTRO",

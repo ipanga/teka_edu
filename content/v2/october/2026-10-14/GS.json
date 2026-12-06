@@ -12,7 +12,7 @@
     "lesson": {
       "schema": "teka-v2-pilot/1",
       "titleFr": "Avant l’école, après l’école",
-      "parentSummaryFr": "Votre enfant range dans l’ordre le matin d’un jour d’école, trouve le repas qu’on prend avant de partir à l’école, puis range la soirée jusqu’à la nuit. Il s’aide de la lumière : soleil levant, lampe, lune. À la maison, racontez ensemble sa journée avec « avant l’école » et « après l’école ». C’est facultatif.",
+      "parentSummaryFr": "Votre enfant range dans l’ordre le matin d’un jour d’école, trie ce qu’on fait avant l’école et après l’école, puis range la soirée jusqu’à la nuit. Il s’aide de la lumière : soleil levant, lampe, lune. À la maison, racontez ensemble sa journée avec « avant l’école » et « après l’école ». C’est facultatif.",
       "objectiveIds": [
         "TEM.TIME.GS.01"
       ],
@@ -95,45 +95,83 @@
         },
         {
           "key": "gs1014-2",
-          "kind": "listen_and_choose",
+          "kind": "sort_by_group",
           "objectiveId": "TEM.TIME.GS.01",
           "introFr": "Avant l’école, c’est le matin, quand le soleil se lève. Après l’école, il y a le soir, puis la nuit. Regarde bien la lumière sur chaque image.",
           "introIllustration": {
             "mediaId": "MED2-PILOT-ART-OKA-WAVE",
             "version": 1
           },
-          "promptFr": "Touche ce que fait l’enfant avant de partir à l’école.",
-          "helpFr": "Avant l’école, c’est le matin. Cherche le soleil qui se lève dans la fenêtre.",
-          "positiveFr": "Oui : le matin, avant l’école, l’enfant prend son petit déjeuner.",
-          "retryFr": "Pas encore. La lune et la lampe, c’est le soir. Cherche le repas du matin.",
+          "promptFr": "Range chaque image : avant l’école, ou après l’école.",
+          "helpFr": "Regarde la fenêtre et la lumière sur chaque image : le soleil qui se lève, ou la nuit ?",
+          "positiveFr": "Oui : se réveiller, se laver et le petit déjeuner, c’est avant l’école. Le dîner et le pyjama, c’est après.",
+          "retryFr": "Pas encore. Une image n’est pas à sa place. Regarde encore la lumière dans la fenêtre.",
           "params": {
-            "choices": [
+            "groups": [
               {
-                "key": "pyjama",
-                "labelFr": "première image",
+                "key": "avant",
+                "labelFr": "avant l’école",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-PYJAMA-DUSK",
+                  "mediaId": "MED2-P04-ART-SKY-MORNING",
                   "version": 1
                 }
               },
               {
-                "key": "diner",
-                "labelFr": "deuxième image",
+                "key": "apres",
+                "labelFr": "après l’école",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-SUPPER-LAMP",
-                  "version": 1
-                }
-              },
-              {
-                "key": "dejeuner",
-                "labelFr": "troisième image",
-                "illustration": {
-                  "mediaId": "MED2-P04-ART-BREAKFAST-DAWN",
+                  "mediaId": "MED2-P04-ART-SKY-EVENING",
                   "version": 1
                 }
               }
             ],
-            "correctKey": "dejeuner"
+            "items": [
+              {
+                "key": "diner",
+                "labelFr": "dîner",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-SUPPER-LAMP",
+                  "version": 1
+                },
+                "groupKey": "apres"
+              },
+              {
+                "key": "reveil",
+                "labelFr": "se réveiller",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-CHILD-WAKE",
+                  "version": 1
+                },
+                "groupKey": "avant"
+              },
+              {
+                "key": "pyjama",
+                "labelFr": "mettre le pyjama",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-PYJAMA-DUSK",
+                  "version": 1
+                },
+                "groupKey": "apres"
+              },
+              {
+                "key": "dejeuner",
+                "labelFr": "le petit déjeuner",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-BREAKFAST-DAWN",
+                  "version": 1
+                },
+                "groupKey": "avant"
+              },
+              {
+                "key": "laver",
+                "labelFr": "se laver le visage",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-WASH-DAWN",
+                  "version": 1
+                },
+                "groupKey": "avant"
+              }
+            ]
           },
           "introAudio": {
             "mediaId": "MED2-OCT-V-GS-1014-2-INTRO",
@@ -251,7 +289,8 @@
         "altFr": "Le ciel du matin, avec un coq qui chante.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "GS:gs1014-1:intro_illustration"
+          "GS:gs1014-1:intro_illustration",
+          "GS:gs1014-2:group:avant"
         ]
       },
       {
@@ -278,7 +317,8 @@
         "altFr": "Un enfant se réveille au lever du jour.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "GS:gs1014-1:item:reveil"
+          "GS:gs1014-1:item:reveil",
+          "GS:gs1014-2:item:reveil"
         ]
       },
       {
@@ -291,7 +331,8 @@
         "altFr": "Un enfant se lave le visage au lever du jour.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "GS:gs1014-1:item:laver"
+          "GS:gs1014-1:item:laver",
+          "GS:gs1014-2:item:laver"
         ]
       },
       {
@@ -322,17 +363,17 @@
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-PYJAMA-DUSK",
+        "mediaId": "MED2-P04-ART-SKY-EVENING",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Un enfant met son pyjama à la nuit tombée.",
+        "altFr": "Le ciel du soir, avec la lune et des étoiles.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "GS:gs1014-2:choice:pyjama",
-          "GS:gs1014-3:item:pyjama"
+          "GS:gs1014-2:group:apres",
+          "GS:gs1014-3:intro_illustration"
         ]
       },
       {
@@ -345,8 +386,22 @@
         "altFr": "Un enfant dîne à la lumière d’une lampe.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "GS:gs1014-2:choice:diner",
+          "GS:gs1014-2:item:diner",
           "GS:gs1014-3:item:diner"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-PYJAMA-DUSK",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un enfant met son pyjama à la nuit tombée.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1014-2:item:pyjama",
+          "GS:gs1014-3:item:pyjama"
         ]
       },
       {
@@ -359,20 +414,7 @@
         "altFr": "Un enfant prend le petit déjeuner au lever du jour.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "GS:gs1014-2:choice:dejeuner"
-        ]
-      },
-      {
-        "mediaId": "MED2-P04-ART-SKY-EVENING",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "GS"
-        ],
-        "altFr": "Le ciel du soir, avec la lune et des étoiles.",
-        "contentDetail": "LIBRARY: reused, unchanged bytes.",
-        "usedBy": [
-          "GS:gs1014-3:intro_illustration"
+          "GS:gs1014-2:item:dejeuner"
         ]
       },
       {
@@ -457,7 +499,7 @@
         "usedBy": [
           "GS:gs1014-2:prompt_audio"
         ],
-        "transcriptFr": "Touche ce que fait l’enfant avant de partir à l’école."
+        "transcriptFr": "Range chaque image : avant l’école, ou après l’école."
       },
       {
         "mediaId": "MED2-OCT-V-GS-1014-2-HELP",
@@ -469,7 +511,7 @@
         "usedBy": [
           "GS:gs1014-2:help_audio"
         ],
-        "transcriptFr": "Avant l’école, c’est le matin. Cherche le soleil qui se lève dans la fenêtre."
+        "transcriptFr": "Regarde la fenêtre et la lumière sur chaque image : le soleil qui se lève, ou la nuit ?"
       },
       {
         "mediaId": "MED2-OCT-V-GS-1014-2-POS",
@@ -481,7 +523,7 @@
         "usedBy": [
           "GS:gs1014-2:positive_audio"
         ],
-        "transcriptFr": "Oui : le matin, avant l’école, l’enfant prend son petit déjeuner."
+        "transcriptFr": "Oui : se réveiller, se laver et le petit déjeuner, c’est avant l’école. Le dîner et le pyjama, c’est après."
       },
       {
         "mediaId": "MED2-OCT-V-GS-1014-2-RETRY",
@@ -493,7 +535,7 @@
         "usedBy": [
           "GS:gs1014-2:retry_audio"
         ],
-        "transcriptFr": "Pas encore. La lune et la lampe, c’est le soir. Cherche le repas du matin."
+        "transcriptFr": "Pas encore. Une image n’est pas à sa place. Regarde encore la lumière dans la fenêtre."
       },
       {
         "mediaId": "MED2-OCT-V-GS-1014-3-INTRO",

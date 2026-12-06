@@ -12,7 +12,7 @@
     "lesson": {
       "schema": "teka-v2-pilot/1",
       "titleFr": "Les verbes du potager",
-      "parentSummaryFr": "Votre enfant écoute un verbe précis du jardin (ratisser, cueillir, planter) et choisit la scène où Sara fait ce geste ; les scènes ne diffèrent que par l’action. À la maison, si vous voulez, nommez vos gestes en cuisinant ou au jardin : « Je cueille », « J’arrose ». C’est facultatif.",
+      "parentSummaryFr": "Votre enfant écoute un verbe précis du jardin (ratisser, cueillir, planter) et choisit la scène où Sara fait ce geste, puis range trois gestes (creuser, planter, arroser) dans l’ordre entendu. À la maison, si vous voulez, nommez vos gestes en cuisinant ou au jardin : « Je cueille », « J’arrose ». C’est facultatif.",
       "objectiveIds": [
         "LAN.VOC.GS.01"
       ],
@@ -145,45 +145,49 @@
         },
         {
           "key": "gs1001-3",
-          "kind": "listen_and_choose",
+          "kind": "order_sequence",
           "objectiveId": "LAN.VOC.GS.01",
-          "introFr": "Voici une pelle. Au potager, on fait beaucoup de gestes avec la terre, et certains se ressemblent. Écoute le dernier verbe.",
+          "introFr": "Voici une pelle. Pour mettre une petite plante en terre, Sara fait trois gestes, l’un après l’autre. Écoute bien chaque verbe.",
           "introIllustration": {
             "mediaId": "MED2-P04-ART-B2-GS-SHOVEL",
             "version": 1
           },
-          "promptFr": "Touche l’image où Sara plante une petite plante.",
-          "helpFr": "Planter, c’est mettre une petite plante dans un trou, pour qu’elle pousse dans la terre.",
-          "positiveFr": "Oui : Sara met la petite plante dans la terre. Elle plante.",
-          "retryFr": "Pas encore. Creuser, c’est seulement faire le trou. Cherche Sara qui met la petite plante dans la terre.",
+          "promptFr": "Écoute : Sara creuse un trou, puis elle plante, puis elle arrose. Range les images dans cet ordre.",
+          "helpFr": "Prends les verbes un par un. Creuser, c’est faire un trou dans la terre : quelle image montre ce geste ?",
+          "positiveFr": "Oui : Sara creuse, puis elle plante, puis elle arrose.",
+          "retryFr": "Pas encore. Redis les verbes dans l’ordre : creuser, planter, arroser. Quelle image va avec chacun ?",
           "params": {
-            "choices": [
-              {
-                "key": "planter",
-                "labelFr": "première image",
-                "illustration": {
-                  "mediaId": "MED2-OCT-ART-GS-GARDEN-PLANT",
-                  "version": 1
-                }
-              },
+            "items": [
               {
                 "key": "creuser",
-                "labelFr": "deuxième image",
+                "labelFr": "Sara et la pelle",
                 "illustration": {
                   "mediaId": "MED2-OCT-ART-GS-GARDEN-DIG",
                   "version": 1
                 }
               },
               {
+                "key": "planter",
+                "labelFr": "Sara à genoux",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-GS-GARDEN-PLANT",
+                  "version": 1
+                }
+              },
+              {
                 "key": "arroser",
-                "labelFr": "troisième image",
+                "labelFr": "Sara et l’arrosoir",
                 "illustration": {
                   "mediaId": "MED2-OCT-ART-GS-GARDEN-WATER",
                   "version": 1
                 }
               }
             ],
-            "correctKey": "planter"
+            "startOrder": [
+              "arroser",
+              "creuser",
+              "planter"
+            ]
           },
           "introAudio": {
             "mediaId": "MED2-OCT-V-GS-1001-3-INTRO",
@@ -239,7 +243,7 @@
         "contentDetail": "NEW (OCT-ILLUS-01, ai_generation): Series GS-GARDEN (5 pictures, generate as one consistent set): the same girl Sara (about 6 years old, Congolese, short braids, yellow T-shirt, green shorts, sandals) in the same small vegetable bed of a DRC family courtyard, same camera, same framing (whole body, three-quarter side view, Sara in the centre; in the foreground a bed with a row of three tomato plants carrying a few red tomatoes on the left, and a strip of bare dark soil on the right). Le jardin d'Oka style: flat warm colours, soft brown outlines, plain light background. Only her action and the single tool she holds change between the five pictures; everything else is identical. No other people, no animals, no text, letters or numbers, no basket, no tool lying on the ground, nothing that shows a second action. THIS PICTURE (DIG): Sara stands and pushes a garden spade into the strip of bare soil with her foot on the blade; a small pile of earth lies … (full brief: OCT-ILLUS-01 manifest)",
         "usedBy": [
           "GS:gs1001-1:choice:creuser",
-          "GS:gs1001-3:choice:creuser"
+          "GS:gs1001-3:item:creuser"
         ]
       },
       {
@@ -267,7 +271,7 @@
         "usedBy": [
           "GS:gs1001-1:choice:planter",
           "GS:gs1001-2:choice:planter",
-          "GS:gs1001-3:choice:planter"
+          "GS:gs1001-3:item:planter"
         ]
       },
       {
@@ -294,7 +298,7 @@
         "contentDetail": "NEW (OCT-ILLUS-01, ai_generation): Series GS-GARDEN (5 pictures, generate as one consistent set): the same girl Sara (about 6 years old, Congolese, short braids, yellow T-shirt, green shorts, sandals) in the same small vegetable bed of a DRC family courtyard, same camera, same framing (whole body, three-quarter side view, Sara in the centre; in the foreground a bed with a row of three tomato plants carrying a few red tomatoes on the left, and a strip of bare dark soil on the right). Le jardin d'Oka style: flat warm colours, soft brown outlines, plain light background. Only her action and the single tool she holds change between the five pictures; everything else is identical. No other people, no animals, no text, letters or numbers, no basket, no tool lying on the ground, nothing that shows a second action. THIS PICTURE (WATER): Sara stands and tilts a green watering can over the tomato plants; drops of water fall on the leaves. Her hands hold … (full brief: OCT-ILLUS-01 manifest)",
         "usedBy": [
           "GS:gs1001-2:choice:arroser",
-          "GS:gs1001-3:choice:arroser"
+          "GS:gs1001-3:item:arroser"
         ]
       },
       {
@@ -453,7 +457,7 @@
         "usedBy": [
           "GS:gs1001-3:intro_audio"
         ],
-        "transcriptFr": "Voici une pelle. Au potager, on fait beaucoup de gestes avec la terre, et certains se ressemblent. Écoute le dernier verbe."
+        "transcriptFr": "Voici une pelle. Pour mettre une petite plante en terre, Sara fait trois gestes, l’un après l’autre. Écoute bien chaque verbe."
       },
       {
         "mediaId": "MED2-OCT-V-GS-1001-3-PROMPT",
@@ -465,7 +469,7 @@
         "usedBy": [
           "GS:gs1001-3:prompt_audio"
         ],
-        "transcriptFr": "Touche l’image où Sara plante une petite plante."
+        "transcriptFr": "Écoute : Sara creuse un trou, puis elle plante, puis elle arrose. Range les images dans cet ordre."
       },
       {
         "mediaId": "MED2-OCT-V-GS-1001-3-HELP",
@@ -477,7 +481,7 @@
         "usedBy": [
           "GS:gs1001-3:help_audio"
         ],
-        "transcriptFr": "Planter, c’est mettre une petite plante dans un trou, pour qu’elle pousse dans la terre."
+        "transcriptFr": "Prends les verbes un par un. Creuser, c’est faire un trou dans la terre : quelle image montre ce geste ?"
       },
       {
         "mediaId": "MED2-OCT-V-GS-1001-3-POS",
@@ -489,7 +493,7 @@
         "usedBy": [
           "GS:gs1001-3:positive_audio"
         ],
-        "transcriptFr": "Oui : Sara met la petite plante dans la terre. Elle plante."
+        "transcriptFr": "Oui : Sara creuse, puis elle plante, puis elle arrose."
       },
       {
         "mediaId": "MED2-OCT-V-GS-1001-3-RETRY",
@@ -501,7 +505,7 @@
         "usedBy": [
           "GS:gs1001-3:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Creuser, c’est seulement faire le trou. Cherche Sara qui met la petite plante dans la terre."
+        "transcriptFr": "Pas encore. Redis les verbes dans l’ordre : creuser, planter, arroser. Quelle image va avec chacun ?"
       }
     ]
   }

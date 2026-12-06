@@ -12,7 +12,7 @@
     "lesson": {
       "schema": "teka-v2-pilot/1",
       "titleFr": "Vu d’en haut, vu de côté",
-      "parentSummaryFr": "Votre enfant retrouve un objet familier (le seau, la chaise, le parapluie) vu d’en haut, comme le voit un oiseau, parmi le même objet vu de côté et d’autres objets vus d’en haut. À la maison, vous pouvez regarder ensemble un seau ou une assiette de côté, puis par-dessus. C’est facultatif.",
+      "parentSummaryFr": "Votre enfant retrouve un objet familier (le seau, la chaise, le parapluie) vu d’en haut, comme le voit un oiseau, parmi le même objet vu de côté et d’autres objets vus d’en haut, puis trie des vues d’en haut et de côté. À la maison, vous pouvez regarder ensemble un seau ou une assiette de côté, puis par-dessus. C’est facultatif.",
       "objectiveIds": [
         "TEM.SPACE.GS.01"
       ],
@@ -145,34 +145,54 @@
         },
         {
           "key": "gs1019-3",
-          "kind": "listen_and_choose",
+          "kind": "sort_by_group",
           "objectiveId": "TEM.SPACE.GS.01",
-          "introFr": "Il pleut. Depuis le manguier, Oka voit passer un enfant sous son parapluie. Nous, nous le voyons de côté.",
+          "introFr": "Il pleut. Depuis le manguier, Oka voit le dessus du parapluie d’un enfant. Nous, nous le voyons de côté. Chaque objet a ces deux vues.",
           "introIllustration": {
             "mediaId": "MED2-P04-ART-B2-GS-RAIN-UMBRELLA",
             "version": 1
           },
-          "promptFr": "Touche le parapluie vu d’en haut.",
-          "helpFr": "D’en haut, on ne voit pas le manche : il est caché sous la toile. On voit des pointes tout autour.",
-          "positiveFr": "Oui : vu d’en haut, le parapluie est un rond à pointes, avec un petit bout au milieu.",
-          "retryFr": "Pas encore. Le manche est caché quand on regarde d’en haut. Cherche la toile bleue vue par-dessus.",
+          "promptFr": "Range chaque image : l’objet est vu d’en haut, ou vu de côté.",
+          "helpFr": "Demande-toi : est-ce que je vois l’objet comme Oka, perché dans l’arbre, ou comme moi, debout à côté ?",
+          "positiveFr": "Oui : le seau, la chaise et le parapluie ont chacun une vue d’en haut et une vue de côté.",
+          "retryFr": "Pas encore. Une image n’est pas dans le bon panier. Imagine Oka en haut de l’arbre : que voit-il ?",
           "params": {
-            "choices": [
+            "groups": [
               {
-                "key": "seau-haut",
-                "labelFr": "première image",
+                "key": "haut",
+                "labelFr": "vu d’en haut",
                 "illustration": {
-                  "mediaId": "MED2-OCT-ART-GS-TOP-BUCKET",
+                  "mediaId": "MED2-P04-ART-B2-PS-BASKET-RED",
                   "version": 1
                 }
               },
               {
-                "key": "parapluie-haut",
-                "labelFr": "deuxième image",
+                "key": "cote",
+                "labelFr": "vu de côté",
                 "illustration": {
-                  "mediaId": "MED2-OCT-ART-GS-TOP-UMBRELLA",
+                  "mediaId": "MED2-P04-ART-B2-PS-BASKET-YELLOW",
                   "version": 1
                 }
+              }
+            ],
+            "items": [
+              {
+                "key": "chaise-haut",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-GS-TOP-CHAIR",
+                  "version": 1
+                },
+                "groupKey": "haut"
+              },
+              {
+                "key": "seau-cote",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-BUCKET",
+                  "version": 1
+                },
+                "groupKey": "cote"
               },
               {
                 "key": "parapluie-cote",
@@ -180,10 +200,37 @@
                 "illustration": {
                   "mediaId": "MED2-P04-ART-B2-GS-UMBRELLA",
                   "version": 1
-                }
+                },
+                "groupKey": "cote"
+              },
+              {
+                "key": "seau-haut",
+                "labelFr": "quatrième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-GS-TOP-BUCKET",
+                  "version": 1
+                },
+                "groupKey": "haut"
+              },
+              {
+                "key": "parapluie-haut",
+                "labelFr": "cinquième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-GS-TOP-UMBRELLA",
+                  "version": 1
+                },
+                "groupKey": "haut"
+              },
+              {
+                "key": "chaise-cote",
+                "labelFr": "sixième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-CHAIR",
+                  "version": 1
+                },
+                "groupKey": "cote"
               }
-            ],
-            "correctKey": "parapluie-haut"
+            ]
           },
           "introAudio": {
             "mediaId": "MED2-OCT-V-GS-1019-3-INTRO",
@@ -238,7 +285,8 @@
         "altFr": "Un seau.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "GS:gs1019-1:choice:seau-cote"
+          "GS:gs1019-1:choice:seau-cote",
+          "GS:gs1019-3:item:seau-cote"
         ]
       },
       {
@@ -252,7 +300,8 @@
         "contentDetail": "NEW (OCT-ILLUS-01, ai_generation): Series GS-TOP (3 pictures, one consistent set): a familiar object seen strictly from directly above (bird's-eye, top-down view, as on a plan), drawn as the SAME object, same colours and same Le jardin d'Oka style as its library side-view picture, centred on a plain light cream background, filling about 60 % of the frame. Flat colours, soft brown outlines, no cast shadow that suggests a side view, no perspective, no ground line. No people, no hands, no other object, no text, letters, arrows or numbers. THIS PICTURE: the wooden chair of library picture MED2-P04-ART-CHAIR seen from directly above: the square brown seat, and along one edge the narrow top bar of the backrest; the four leg ends just show at the corners. Nothing on the seat.",
         "usedBy": [
           "GS:gs1019-1:choice:chaise-haut",
-          "GS:gs1019-2:choice:chaise-haut"
+          "GS:gs1019-2:choice:chaise-haut",
+          "GS:gs1019-3:item:chaise-haut"
         ]
       },
       {
@@ -266,7 +315,7 @@
         "contentDetail": "NEW (OCT-ILLUS-01, ai_generation): Series GS-TOP (3 pictures, one consistent set): a familiar object seen strictly from directly above (bird's-eye, top-down view, as on a plan), drawn as the SAME object, same colours and same Le jardin d'Oka style as its library side-view picture, centred on a plain light cream background, filling about 60 % of the frame. Flat colours, soft brown outlines, no cast shadow that suggests a side view, no perspective, no ground line. No people, no hands, no other object, no text, letters, arrows or numbers. THIS PICTURE: the blue plastic bucket of library picture MED2-P04-ART-B3-PS-BUCKET seen from directly above: a large blue ring (the rim) around the empty inside with a lighter bottom circle, and the thin handle lying across the middle from one side of the rim to the other.",
         "usedBy": [
           "GS:gs1019-1:choice:seau-haut",
-          "GS:gs1019-3:choice:seau-haut"
+          "GS:gs1019-3:item:seau-haut"
         ]
       },
       {
@@ -292,7 +341,8 @@
         "altFr": "Une chaise.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "GS:gs1019-2:choice:chaise-cote"
+          "GS:gs1019-2:choice:chaise-cote",
+          "GS:gs1019-3:item:chaise-cote"
         ]
       },
       {
@@ -306,7 +356,7 @@
         "contentDetail": "NEW (OCT-ILLUS-01, ai_generation): Series GS-TOP (3 pictures, one consistent set): a familiar object seen strictly from directly above (bird's-eye, top-down view, as on a plan), drawn as the SAME object, same colours and same Le jardin d'Oka style as its library side-view picture, centred on a plain light cream background, filling about 60 % of the frame. Flat colours, soft brown outlines, no cast shadow that suggests a side view, no perspective, no ground line. No people, no hands, no other object, no text, letters, arrows or numbers. THIS PICTURE: the open blue umbrella of library picture MED2-P04-ART-B2-GS-UMBRELLA seen from directly above: a blue eight-sided shape made of eight triangular panels meeting at the centre, a small brown tip in the middle, small brown rib tips at the eight points. The handle is hidden under the canopy.",
         "usedBy": [
           "GS:gs1019-2:choice:parapluie-haut",
-          "GS:gs1019-3:choice:parapluie-haut"
+          "GS:gs1019-3:item:parapluie-haut"
         ]
       },
       {
@@ -323,6 +373,32 @@
         ]
       },
       {
+        "mediaId": "MED2-P04-ART-B2-PS-BASKET-RED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un panier rouge.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1019-3:group:haut"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-BASKET-YELLOW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un panier jaune.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1019-3:group:cote"
+        ]
+      },
+      {
         "mediaId": "MED2-P04-ART-B2-GS-UMBRELLA",
         "version": 1,
         "kind": "illustration",
@@ -332,7 +408,7 @@
         "altFr": "Un parapluie ouvert.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "GS:gs1019-3:choice:parapluie-cote"
+          "GS:gs1019-3:item:parapluie-cote"
         ]
       },
       {
@@ -465,7 +541,7 @@
         "usedBy": [
           "GS:gs1019-3:intro_audio"
         ],
-        "transcriptFr": "Il pleut. Depuis le manguier, Oka voit passer un enfant sous son parapluie. Nous, nous le voyons de côté."
+        "transcriptFr": "Il pleut. Depuis le manguier, Oka voit le dessus du parapluie d’un enfant. Nous, nous le voyons de côté. Chaque objet a ces deux vues."
       },
       {
         "mediaId": "MED2-OCT-V-GS-1019-3-PROMPT",
@@ -477,7 +553,7 @@
         "usedBy": [
           "GS:gs1019-3:prompt_audio"
         ],
-        "transcriptFr": "Touche le parapluie vu d’en haut."
+        "transcriptFr": "Range chaque image : l’objet est vu d’en haut, ou vu de côté."
       },
       {
         "mediaId": "MED2-OCT-V-GS-1019-3-HELP",
@@ -489,7 +565,7 @@
         "usedBy": [
           "GS:gs1019-3:help_audio"
         ],
-        "transcriptFr": "D’en haut, on ne voit pas le manche : il est caché sous la toile. On voit des pointes tout autour."
+        "transcriptFr": "Demande-toi : est-ce que je vois l’objet comme Oka, perché dans l’arbre, ou comme moi, debout à côté ?"
       },
       {
         "mediaId": "MED2-OCT-V-GS-1019-3-POS",
@@ -501,7 +577,7 @@
         "usedBy": [
           "GS:gs1019-3:positive_audio"
         ],
-        "transcriptFr": "Oui : vu d’en haut, le parapluie est un rond à pointes, avec un petit bout au milieu."
+        "transcriptFr": "Oui : le seau, la chaise et le parapluie ont chacun une vue d’en haut et une vue de côté."
       },
       {
         "mediaId": "MED2-OCT-V-GS-1019-3-RETRY",
@@ -513,7 +589,7 @@
         "usedBy": [
           "GS:gs1019-3:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Le manche est caché quand on regarde d’en haut. Cherche la toile bleue vue par-dessus."
+        "transcriptFr": "Pas encore. Une image n’est pas dans le bon panier. Imagine Oka en haut de l’arbre : que voit-il ?"
       }
     ]
   }

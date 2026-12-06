@@ -12,33 +12,52 @@
     "lesson": {
       "schema": "teka-v2-pilot/1",
       "titleFr": "Les mots qui riment",
-      "parentSummaryFr": "Votre enfant écoute un mot modèle et trouve l’image dont le nom finit pareil : il cherche des rimes (bateau, râteau). Il écoute la fin des mots, pas le début. À la maison, si vous voulez, jouez à trouver des mots qui riment avec son prénom ou avec « chapeau ». C’est facultatif.",
+      "parentSummaryFr": "Votre enfant écoute un mot modèle et trouve l’image dont le nom finit pareil : il cherche des rimes (bateau, râteau) et trie des images : rime ou ne rime pas. Il écoute la fin des mots, pas le début. À la maison, si vous voulez, jouez à trouver des mots qui riment avec son prénom ou avec « chapeau ». C’est facultatif.",
       "objectiveIds": [
         "LAN.PHON.GS.01"
       ],
       "activities": [
         {
           "key": "gs1005-1",
-          "kind": "listen_and_choose",
+          "kind": "sort_by_group",
           "objectiveId": "LAN.PHON.GS.01",
           "introFr": "Voici un chapeau. Écoute : « chapeau », « gâteau ». Ces deux mots finissent par le même son : on dit qu’ils riment.",
           "introIllustration": {
             "mediaId": "MED2-P04-ART-B2-GS-HAT",
             "version": 1
           },
-          "promptFr": "Quel mot rime avec « bateau » ?",
-          "helpFr": "Dis chaque nom et écoute bien la fin : la pelle, le râteau, la pince. Lequel finit comme « bateau » ?",
-          "positiveFr": "Oui : « râteau » et « bateau » finissent pareil. Ils riment.",
-          "retryFr": "Pas encore. Redis « bateau » lentement, puis chaque nom. Écoute seulement la fin.",
+          "promptFr": "Range chaque image : son nom rime avec « bateau », ou il ne rime pas.",
+          "helpFr": "Dis le nom de l’image, puis « bateau ». Écoute seulement la fin des deux mots : est-ce pareil ?",
+          "positiveFr": "Oui : « râteau », « seau » et « oiseau » finissent comme « bateau ». Ils riment.",
+          "retryFr": "Pas encore. Une image n’est pas dans le bon panier. Redis son nom, puis « bateau », et écoute la fin.",
           "params": {
-            "choices": [
+            "groups": [
+              {
+                "key": "rime",
+                "labelFr": "rime avec bateau",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-BASKET-RED",
+                  "version": 1
+                }
+              },
+              {
+                "key": "non",
+                "labelFr": "ne rime pas",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-BASKET-YELLOW",
+                  "version": 1
+                }
+              }
+            ],
+            "items": [
               {
                 "key": "pelle",
                 "labelFr": "la pelle",
                 "illustration": {
                   "mediaId": "MED2-P04-ART-B2-GS-SHOVEL",
                   "version": 1
-                }
+                },
+                "groupKey": "non"
               },
               {
                 "key": "rateau",
@@ -46,7 +65,8 @@
                 "illustration": {
                   "mediaId": "MED2-P04-ART-B5-GS-RAKE",
                   "version": 1
-                }
+                },
+                "groupKey": "rime"
               },
               {
                 "key": "pince",
@@ -54,10 +74,37 @@
                 "illustration": {
                   "mediaId": "MED2-P04-ART-B5-GS-PLIERS",
                   "version": 1
-                }
+                },
+                "groupKey": "non"
+              },
+              {
+                "key": "oiseau",
+                "labelFr": "l’oiseau",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-MS-BIRD-FLY",
+                  "version": 1
+                },
+                "groupKey": "rime"
+              },
+              {
+                "key": "tasse",
+                "labelFr": "la tasse",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-CUP",
+                  "version": 1
+                },
+                "groupKey": "non"
+              },
+              {
+                "key": "seau",
+                "labelFr": "le seau",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-BUCKET",
+                  "version": 1
+                },
+                "groupKey": "rime"
               }
-            ],
-            "correctKey": "rateau"
+            ]
           },
           "introAudio": {
             "mediaId": "MED2-OCT-V-GS-1005-1-INTRO",
@@ -229,6 +276,32 @@
         ]
       },
       {
+        "mediaId": "MED2-P04-ART-B2-PS-BASKET-RED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un panier rouge.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1005-1:group:rime"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-BASKET-YELLOW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un panier jaune.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1005-1:group:non"
+        ]
+      },
+      {
         "mediaId": "MED2-P04-ART-B2-GS-SHOVEL",
         "version": 1,
         "kind": "illustration",
@@ -238,7 +311,7 @@
         "altFr": "Une pelle.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "GS:gs1005-1:choice:pelle"
+          "GS:gs1005-1:item:pelle"
         ]
       },
       {
@@ -251,7 +324,7 @@
         "altFr": "Un râteau.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "GS:gs1005-1:choice:rateau"
+          "GS:gs1005-1:item:rateau"
         ]
       },
       {
@@ -264,7 +337,47 @@
         "altFr": "Une pince.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "GS:gs1005-1:choice:pince"
+          "GS:gs1005-1:item:pince"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-MS-BIRD-FLY",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un oiseau.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1005-1:item:oiseau"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-CUP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une tasse.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1005-1:item:tasse",
+          "GS:gs1005-3:choice:tasse"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-BUCKET",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un seau.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1005-1:item:seau"
         ]
       },
       {
@@ -359,19 +472,6 @@
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-CUP",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "GS"
-        ],
-        "altFr": "Une tasse.",
-        "contentDetail": "LIBRARY: reused, unchanged bytes.",
-        "usedBy": [
-          "GS:gs1005-3:choice:tasse"
-        ]
-      },
-      {
         "mediaId": "MED2-OCT-V-GS-1005-1-INTRO",
         "version": 1,
         "kind": "audio",
@@ -393,7 +493,7 @@
         "usedBy": [
           "GS:gs1005-1:prompt_audio"
         ],
-        "transcriptFr": "Quel mot rime avec « bateau » ?"
+        "transcriptFr": "Range chaque image : son nom rime avec « bateau », ou il ne rime pas."
       },
       {
         "mediaId": "MED2-OCT-V-GS-1005-1-HELP",
@@ -405,7 +505,7 @@
         "usedBy": [
           "GS:gs1005-1:help_audio"
         ],
-        "transcriptFr": "Dis chaque nom et écoute bien la fin : la pelle, le râteau, la pince. Lequel finit comme « bateau » ?"
+        "transcriptFr": "Dis le nom de l’image, puis « bateau ». Écoute seulement la fin des deux mots : est-ce pareil ?"
       },
       {
         "mediaId": "MED2-OCT-V-GS-1005-1-POS",
@@ -417,7 +517,7 @@
         "usedBy": [
           "GS:gs1005-1:positive_audio"
         ],
-        "transcriptFr": "Oui : « râteau » et « bateau » finissent pareil. Ils riment."
+        "transcriptFr": "Oui : « râteau », « seau » et « oiseau » finissent comme « bateau ». Ils riment."
       },
       {
         "mediaId": "MED2-OCT-V-GS-1005-1-RETRY",
@@ -429,7 +529,7 @@
         "usedBy": [
           "GS:gs1005-1:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Redis « bateau » lentement, puis chaque nom. Écoute seulement la fin."
+        "transcriptFr": "Pas encore. Une image n’est pas dans le bon panier. Redis son nom, puis « bateau », et écoute la fin."
       },
       {
         "mediaId": "MED2-OCT-V-GS-1005-2-INTRO",
