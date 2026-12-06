@@ -69,7 +69,7 @@ SPRITES = {
     "DOLL": ("MED2-P04-ART-B2-PS-DOLL", 1, "une poupée", "poupées", True),
 }
 ROW_ANIMALS = {"CAT", "DOG", "GOAT", "HEN", "TURTLE", "CHICK", "BIRD", "FISH", "OKA"}
-SIL_OBJECTS = {"CUP", "BALL", "BUCKET", "CHAIR", "BANANA", "FISH", "LEAF", "BOOK", "BOWL", "SPOON", "MANGO", "TURTLE",
+SIL_OBJECTS = {"CUP", "BALL", "BUCKET", "CHAIR", "BANANA", "LEAF", "BOOK", "BOWL", "SPOON", "MANGO", "TURTLE",
                "CAT", "UMBRELLA", "WATERING-CAN", "BROOM", "HAMMER", "SHOVEL", "SHELL", "BASKET", "BIRD", "APPLE", "POT",
                "PINEAPPLE", "DOLL", "SCHOOL-BAG", "HEN", "GOAT", "DOG", "FLOWER"}
 SHAPES = {"CIRCLE": ("un rond", "rond", False), "SQUARE": ("un carré", "carré", False),
