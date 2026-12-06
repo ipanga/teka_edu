@@ -11,12 +11,1542 @@
   ],
   "requests": [
     {
+      "mediaId": "MED2-OCT-ART-COLL-BANANA-1",
+      "version": 1,
+      "altFr": "Une banane.",
+      "brief": "Exactly 1 copies of the library sprite MED2-P04-ART-B3-PS-BANANA-SPRITE, same size, no overlap, in tidy rows.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-COLL-BANANA-2",
+      "version": 1,
+      "altFr": "Deux bananes.",
+      "brief": "Exactly 2 copies of the library sprite MED2-P04-ART-B3-PS-BANANA-SPRITE, same size, no overlap, in tidy rows.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-COLL-BANANA-3",
+      "version": 1,
+      "altFr": "Trois bananes.",
+      "brief": "Exactly 3 copies of the library sprite MED2-P04-ART-B3-PS-BANANA-SPRITE, same size, no overlap, in tidy rows.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-COLL-CHICK-1",
+      "version": 1,
+      "altFr": "Un poussin.",
+      "brief": "Exactly 1 copies of the library sprite MED2-P04-ART-B2-PS-CHICK, same size, no overlap, in tidy rows.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-COLL-CHICK-2",
+      "version": 1,
+      "altFr": "Deux poussins.",
+      "brief": "Exactly 2 copies of the library sprite MED2-P04-ART-B2-PS-CHICK, same size, no overlap, in tidy rows.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-COLL-CHICK-3",
+      "version": 1,
+      "altFr": "Trois poussins.",
+      "brief": "Exactly 3 copies of the library sprite MED2-P04-ART-B2-PS-CHICK, same size, no overlap, in tidy rows.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-CONFIG-BOAT-NO-HULL",
+      "version": 1,
+      "altFr": "Un triangle rouge : il manque la coque du bateau.",
+      "brief": "Configuration boat with the hull missing: its place is a dashed outline.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-CONFIG-BOAT-NO-SAIL",
+      "version": 1,
+      "altFr": "Un rectangle bleu sur l’eau : il manque la voile du bateau.",
+      "brief": "Configuration boat with the sail missing: its place is a dashed outline.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-CONFIG-CART-NO-BODY",
+      "version": 1,
+      "altFr": "Deux ronds jaunes : il manque la caisse du chariot.",
+      "brief": "Configuration cart with the body missing: its place is a dashed outline.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-CONFIG-CART-NO-WHEEL",
+      "version": 1,
+      "altFr": "Un chariot bleu avec une seule roue : il manque une roue.",
+      "brief": "Configuration cart with the wheel missing: its place is a dashed outline.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-CONFIG-ROCKET-NO-FINS",
+      "version": 1,
+      "altFr": "Une fusée sans ailerons : il manque les deux petits triangles du bas.",
+      "brief": "Configuration rocket with the fins missing: its place is a dashed outline.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-CONFIG-ROCKET-NO-NOSE",
+      "version": 1,
+      "altFr": "Une fusée sans pointe : il manque le triangle du haut.",
+      "brief": "Configuration rocket with the nose missing: its place is a dashed outline.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-CONFIG-SNAIL-NO-SHELL",
+      "version": 1,
+      "altFr": "Un long rectangle vert : il manque la coquille ronde de l’escargot.",
+      "brief": "Configuration snail with the shell missing: its place is a dashed outline.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-CONFIG-TREE-NO-TOP",
+      "version": 1,
+      "altFr": "Un rectangle marron : il manque le haut de l’arbre.",
+      "brief": "Configuration tree with the top missing: its place is a dashed outline.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested"
+    },
+    {
       "mediaId": "MED2-OCT-ART-GS-COURTYARD-PLAN",
       "version": 1,
       "altFr": "Le plan de la cour vu d’en haut : la maison, le manguier, le robinet, le portail, le potager et le poulailler.",
       "brief": "Top-down children's picture-map of a DRC family courtyard in the Le jardin d'Oka style (flat warm colours, soft brown outlines, cream paper background). Six clearly separated landmarks, each drawn simply from above and easy to recognise, spread over the whole picture with open sandy ground between them: a house with a corrugated roof (top-left), a big mango tree canopy (top-right), a water tap on a short standpipe with a small puddle (centre-left), a garden gate in a low fence (bottom-centre), a vegetable garden with rows of plants (bottom-left), a small chicken coop with two hens (bottom-right). No paths, no arrows, no people, no text, letters or numbers. 1536x1024 landscape.",
       "aspect": "wide",
       "production": "ai_generation",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-GS-GARDEN-DIG",
+      "version": 1,
+      "altFr": "Sara creuse un trou avec une bêche.",
+      "brief": "Series GS-GARDEN (5 pictures, generate as one consistent set): the same girl Sara (about 6 years old, Congolese, short braids, yellow T-shirt, green shorts, sandals) in the same small vegetable bed of a DRC family courtyard, same camera, same framing (whole body, three-quarter side view, Sara in the centre; in the foreground a bed with a row of three tomato plants carrying a few red tomatoes on the left, and a strip of bare dark soil on the right). Le jardin d'Oka style: flat warm colours, soft brown outlines, plain light background. Only her action and the single tool she holds change between the five pictures; everything else is identical. No other people, no animals, no text, letters or numbers, no basket, no tool lying on the ground, nothing that shows a second action. THIS PICTURE (DIG): Sara stands and pushes a garden spade into the strip of bare soil with her foot on the blade; a small pile of earth lies next to the hole. No seedling in her hands or in the hole, no rake, no watering can.",
+      "aspect": "square",
+      "production": "ai_generation",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-GS-GARDEN-PICK",
+      "version": 1,
+      "altFr": "Sara cueille une tomate rouge sur le plant.",
+      "brief": "Series GS-GARDEN (5 pictures, generate as one consistent set): the same girl Sara (about 6 years old, Congolese, short braids, yellow T-shirt, green shorts, sandals) in the same small vegetable bed of a DRC family courtyard, same camera, same framing (whole body, three-quarter side view, Sara in the centre; in the foreground a bed with a row of three tomato plants carrying a few red tomatoes on the left, and a strip of bare dark soil on the right). Le jardin d'Oka style: flat warm colours, soft brown outlines, plain light background. Only her action and the single tool she holds change between the five pictures; everything else is identical. No other people, no animals, no text, letters or numbers, no basket, no tool lying on the ground, nothing that shows a second action. THIS PICTURE (PICK): Sara stands next to a tomato plant and, with one hand, detaches a red ripe tomato from its stem; the tomato is in her hand, still touching the stem. No tool, no basket, no watering can.",
+      "aspect": "square",
+      "production": "ai_generation",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-GS-GARDEN-PLANT",
+      "version": 1,
+      "altFr": "Sara plante une petite plante dans la terre.",
+      "brief": "Series GS-GARDEN (5 pictures, generate as one consistent set): the same girl Sara (about 6 years old, Congolese, short braids, yellow T-shirt, green shorts, sandals) in the same small vegetable bed of a DRC family courtyard, same camera, same framing (whole body, three-quarter side view, Sara in the centre; in the foreground a bed with a row of three tomato plants carrying a few red tomatoes on the left, and a strip of bare dark soil on the right). Le jardin d'Oka style: flat warm colours, soft brown outlines, plain light background. Only her action and the single tool she holds change between the five pictures; everything else is identical. No other people, no animals, no text, letters or numbers, no basket, no tool lying on the ground, nothing that shows a second action. THIS PICTURE (PLANT): Sara kneels at the strip of bare soil and, with both hands, puts a small young seedling (a few leaves, roots with earth) into a small hole that is already dug. No tool anywhere in the picture, no watering can, no water.",
+      "aspect": "square",
+      "production": "ai_generation",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-GS-GARDEN-RAKE",
+      "version": 1,
+      "altFr": "Sara ratisse la terre avec un râteau.",
+      "brief": "Series GS-GARDEN (5 pictures, generate as one consistent set): the same girl Sara (about 6 years old, Congolese, short braids, yellow T-shirt, green shorts, sandals) in the same small vegetable bed of a DRC family courtyard, same camera, same framing (whole body, three-quarter side view, Sara in the centre; in the foreground a bed with a row of three tomato plants carrying a few red tomatoes on the left, and a strip of bare dark soil on the right). Le jardin d'Oka style: flat warm colours, soft brown outlines, plain light background. Only her action and the single tool she holds change between the five pictures; everything else is identical. No other people, no animals, no text, letters or numbers, no basket, no tool lying on the ground, nothing that shows a second action. THIS PICTURE (RAKE): Sara stands and pulls a rake (long wooden handle, row of metal teeth) across the strip of bare soil; the teeth touch the soil and leave fine parallel lines. No hole, no seedling, no spade, no watering can.",
+      "aspect": "square",
+      "production": "ai_generation",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-GS-GARDEN-WATER",
+      "version": 1,
+      "altFr": "Sara arrose les plants de tomates avec un arrosoir.",
+      "brief": "Series GS-GARDEN (5 pictures, generate as one consistent set): the same girl Sara (about 6 years old, Congolese, short braids, yellow T-shirt, green shorts, sandals) in the same small vegetable bed of a DRC family courtyard, same camera, same framing (whole body, three-quarter side view, Sara in the centre; in the foreground a bed with a row of three tomato plants carrying a few red tomatoes on the left, and a strip of bare dark soil on the right). Le jardin d'Oka style: flat warm colours, soft brown outlines, plain light background. Only her action and the single tool she holds change between the five pictures; everything else is identical. No other people, no animals, no text, letters or numbers, no basket, no tool lying on the ground, nothing that shows a second action. THIS PICTURE (WATER): Sara stands and tilts a green watering can over the tomato plants; drops of water fall on the leaves. Her hands hold only the watering can. No rake, spade or seedling visible.",
+      "aspect": "square",
+      "production": "ai_generation",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-GS-TOP-BUCKET",
+      "version": 1,
+      "altFr": "Un seau bleu vu d’en haut : un grand rond ouvert, traversé par son anse.",
+      "brief": "Series GS-TOP (3 pictures, one consistent set): a familiar object seen strictly from directly above (bird's-eye, top-down view, as on a plan), drawn as the SAME object, same colours and same Le jardin d'Oka style as its library side-view picture, centred on a plain light cream background, filling about 60 % of the frame. Flat colours, soft brown outlines, no cast shadow that suggests a side view, no perspective, no ground line. No people, no hands, no other object, no text, letters, arrows or numbers. THIS PICTURE: the blue plastic bucket of library picture MED2-P04-ART-B3-PS-BUCKET seen from directly above: a large blue ring (the rim) around the empty inside with a lighter bottom circle, and the thin handle lying across the middle from one side of the rim to the other.",
+      "aspect": "square",
+      "production": "ai_generation",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-GS-TOP-CHAIR",
+      "version": 1,
+      "altFr": "Une chaise en bois vue d’en haut : un siège carré et le haut du dossier.",
+      "brief": "Series GS-TOP (3 pictures, one consistent set): a familiar object seen strictly from directly above (bird's-eye, top-down view, as on a plan), drawn as the SAME object, same colours and same Le jardin d'Oka style as its library side-view picture, centred on a plain light cream background, filling about 60 % of the frame. Flat colours, soft brown outlines, no cast shadow that suggests a side view, no perspective, no ground line. No people, no hands, no other object, no text, letters, arrows or numbers. THIS PICTURE: the wooden chair of library picture MED2-P04-ART-CHAIR seen from directly above: the square brown seat, and along one edge the narrow top bar of the backrest; the four leg ends just show at the corners. Nothing on the seat.",
+      "aspect": "square",
+      "production": "ai_generation",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-GS-TOP-UMBRELLA",
+      "version": 1,
+      "altFr": "Un parapluie bleu ouvert vu d’en haut : un rond fait de pointes, avec un petit bout au centre.",
+      "brief": "Series GS-TOP (3 pictures, one consistent set): a familiar object seen strictly from directly above (bird's-eye, top-down view, as on a plan), drawn as the SAME object, same colours and same Le jardin d'Oka style as its library side-view picture, centred on a plain light cream background, filling about 60 % of the frame. Flat colours, soft brown outlines, no cast shadow that suggests a side view, no perspective, no ground line. No people, no hands, no other object, no text, letters, arrows or numbers. THIS PICTURE: the open blue umbrella of library picture MED2-P04-ART-B2-GS-UMBRELLA seen from directly above: a blue eight-sided shape made of eight triangular panels meeting at the centre, a small brown tip in the middle, small brown rib tips at the eight points. The handle is hidden under the canopy.",
+      "aspect": "square",
+      "production": "ai_generation",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-LETTER-E-CAP",
+      "version": 1,
+      "altFr": "La lettre E en capitale d’imprimerie.",
+      "brief": "Typographic capital E, Geist, heavy stroke, centred.",
+      "aspect": "square",
+      "production": "local_typographic",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-LETTER-E-LOW",
+      "version": 1,
+      "altFr": "La lettre e en minuscule d’imprimerie.",
+      "brief": "Typographic lower-case e, Geist, heavy stroke, centred.",
+      "aspect": "square",
+      "production": "local_typographic",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-LETTER-F-CAP",
+      "version": 1,
+      "altFr": "La lettre F en capitale d’imprimerie.",
+      "brief": "Typographic capital F, Geist, heavy stroke, centred.",
+      "aspect": "square",
+      "production": "local_typographic",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-LETTER-F-LOW",
+      "version": 1,
+      "altFr": "La lettre f en minuscule d’imprimerie.",
+      "brief": "Typographic lower-case f, Geist, heavy stroke, centred.",
+      "aspect": "square",
+      "production": "local_typographic",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-LETTER-H-CAP",
+      "version": 1,
+      "altFr": "La lettre H en capitale d’imprimerie.",
+      "brief": "Typographic capital H, Geist, heavy stroke, centred.",
+      "aspect": "square",
+      "production": "local_typographic",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-LETTER-H-LOW",
+      "version": 1,
+      "altFr": "La lettre h en minuscule d’imprimerie.",
+      "brief": "Typographic lower-case h, Geist, heavy stroke, centred.",
+      "aspect": "square",
+      "production": "local_typographic",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-LETTER-I-CAP",
+      "version": 1,
+      "altFr": "La lettre I en capitale d’imprimerie.",
+      "brief": "Typographic capital I, Geist, heavy stroke, centred.",
+      "aspect": "square",
+      "production": "local_typographic",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-LETTER-I-LOW",
+      "version": 1,
+      "altFr": "La lettre i en minuscule d’imprimerie.",
+      "brief": "Typographic lower-case i, Geist, heavy stroke, centred.",
+      "aspect": "square",
+      "production": "local_typographic",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-LETTER-T-CAP",
+      "version": 1,
+      "altFr": "La lettre T en capitale d’imprimerie.",
+      "brief": "Typographic capital T, Geist, heavy stroke, centred.",
+      "aspect": "square",
+      "production": "local_typographic",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-LETTER-T-LOW",
+      "version": 1,
+      "altFr": "La lettre t en minuscule d’imprimerie.",
+      "brief": "Typographic lower-case t, Geist, heavy stroke, centred.",
+      "aspect": "square",
+      "production": "local_typographic",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-MAP-MARK-GARDEN",
+      "version": 1,
+      "altFr": "Sur le plan de la cour, un rond rouge entoure le potager.",
+      "brief": "Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a thick red ring around the garden landmark.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-MAP-MARK-GATE",
+      "version": 1,
+      "altFr": "Sur le plan de la cour, un rond rouge entoure le portail.",
+      "brief": "Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a thick red ring around the gate landmark.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-MAP-MARK-HENHOUSE",
+      "version": 1,
+      "altFr": "Sur le plan de la cour, un rond rouge entoure le poulailler.",
+      "brief": "Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a thick red ring around the henhouse landmark.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-MAP-MARK-HOUSE",
+      "version": 1,
+      "altFr": "Sur le plan de la cour, un rond rouge entoure la maison.",
+      "brief": "Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a thick red ring around the house landmark.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-MAP-MARK-TAP",
+      "version": 1,
+      "altFr": "Sur le plan de la cour, un rond rouge entoure le robinet.",
+      "brief": "Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a thick red ring around the tap landmark.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-MAP-ROUTE-GARDEN-TREE",
+      "version": 1,
+      "altFr": "Sur le plan de la cour, un chemin rouge va du potager au manguier.",
+      "brief": "Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a red dotted route from the garden to the tree.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-MAP-ROUTE-GATE-HENHOUSE",
+      "version": 1,
+      "altFr": "Sur le plan de la cour, un chemin rouge va du portail au poulailler.",
+      "brief": "Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a red dotted route from the gate to the henhouse.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-MAP-ROUTE-GATE-TAP",
+      "version": 1,
+      "altFr": "Sur le plan de la cour, un chemin rouge va du portail au robinet.",
+      "brief": "Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a red dotted route from the gate to the tap.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-MAP-ROUTE-HOUSE-GARDEN",
+      "version": 1,
+      "altFr": "Sur le plan de la cour, un chemin rouge va de la maison au potager.",
+      "brief": "Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a red dotted route from the house to the garden.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-MAP-ROUTE-HOUSE-TAP",
+      "version": 1,
+      "altFr": "Sur le plan de la cour, un chemin rouge va de la maison au robinet.",
+      "brief": "Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a red dotted route from the house to the tap.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-MAP-ROUTE-TAP-HOUSE",
+      "version": 1,
+      "altFr": "Sur le plan de la cour, un chemin rouge va du robinet à la maison.",
+      "brief": "Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a red dotted route from the tap to the house.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-MAP-ROUTE-TAP-TREE",
+      "version": 1,
+      "altFr": "Sur le plan de la cour, un chemin rouge va du robinet au manguier.",
+      "brief": "Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a red dotted route from the tap to the tree.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-MAP-ROUTE-TREE-GARDEN",
+      "version": 1,
+      "altFr": "Sur le plan de la cour, un chemin rouge va du manguier au potager.",
+      "brief": "Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a red dotted route from the tree to the garden.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-MAP-ROUTE-TREE-HENHOUSE",
+      "version": 1,
+      "altFr": "Sur le plan de la cour, un chemin rouge va du manguier au poulailler.",
+      "brief": "Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a red dotted route from the tree to the henhouse.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-MS-TAP-ARRIVE",
+      "version": 1,
+      "altFr": "Nino et Sara arrivent au robinet avec leurs seaux vides. Nino est devant.",
+      "brief": "Series of three pictures in the Le jardin d'Oka style (flat warm colours, soft brown outlines, cream background), same framing in all three: a DRC family courtyard with one concrete standpipe and a single brass tap in the centre, sandy ground, a low wall behind. Same two children in all three: Nino (boy, about 5, blue T-shirt, orange shorts, short hair) with a red plastic bucket and Sara (girl, about 5, yellow dress, braids) with a green plastic bucket. Calm, friendly expressions. No adult, no other child, no text, letters or numbers, no arrows. Square 1024x1024. Picture 1 of 3: Nino and Sara walk up to the tap, Nino in front and Sara just behind him; both buckets are clearly EMPTY (show the empty inside); the tap is closed, no water running, no bucket under the tap.",
+      "aspect": "square",
+      "production": "ai_generation",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-MS-TAP-NINO-FILLS",
+      "version": 1,
+      "altFr": "Nino remplit son seau au robinet. Sara attend derrière lui avec son seau vide.",
+      "brief": "Series of three pictures in the Le jardin d'Oka style (flat warm colours, soft brown outlines, cream background), same framing in all three: a DRC family courtyard with one concrete standpipe and a single brass tap in the centre, sandy ground, a low wall behind. Same two children in all three: Nino (boy, about 5, blue T-shirt, orange shorts, short hair) with a red plastic bucket and Sara (girl, about 5, yellow dress, braids) with a green plastic bucket. Calm, friendly expressions. No adult, no other child, no text, letters or numbers, no arrows. Square 1024x1024. Picture 2 of 3: Nino's red bucket stands under the running tap and is half full of water, Nino holds the tap; Sara stands a step behind him, waiting calmly, holding her clearly EMPTY green bucket. Sara does not touch the tap.",
+      "aspect": "square",
+      "production": "ai_generation",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-MS-TAP-SARA-FILLS",
+      "version": 1,
+      "altFr": "Sara remplit son seau au robinet. Nino s’en va avec son seau plein.",
+      "brief": "Series of three pictures in the Le jardin d'Oka style (flat warm colours, soft brown outlines, cream background), same framing in all three: a DRC family courtyard with one concrete standpipe and a single brass tap in the centre, sandy ground, a low wall behind. Same two children in all three: Nino (boy, about 5, blue T-shirt, orange shorts, short hair) with a red plastic bucket and Sara (girl, about 5, yellow dress, braids) with a green plastic bucket. Calm, friendly expressions. No adult, no other child, no text, letters or numbers, no arrows. Square 1024x1024. Picture 3 of 3: Sara's green bucket now stands under the running tap, filling with water, Sara holds the tap; Nino has stepped aside and walks away carrying his red bucket FULL of water (water visible at the brim), smiling back at Sara. No empty bucket anywhere in the picture.",
+      "aspect": "square",
+      "production": "ai_generation",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-NUMSTRIP10-GAP-3",
+      "version": 1,
+      "altFr": "Une bande de nombres de un à dix : la case du trois est vide.",
+      "brief": "Number strip 1..10 in boxes (Geist font); box 3 is an empty dashed box.",
+      "aspect": "wide",
+      "production": "local_typographic",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-NUMSTRIP10-GAP-4",
+      "version": 1,
+      "altFr": "Une bande de nombres de un à dix : la case du quatre est vide.",
+      "brief": "Number strip 1..10 in boxes (Geist font); box 4 is an empty dashed box.",
+      "aspect": "wide",
+      "production": "local_typographic",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-NUMSTRIP10-GAP-5",
+      "version": 1,
+      "altFr": "Une bande de nombres de un à dix : la case du cinq est vide.",
+      "brief": "Number strip 1..10 in boxes (Geist font); box 5 is an empty dashed box.",
+      "aspect": "wide",
+      "production": "local_typographic",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-NUMSTRIP10-GAP-6",
+      "version": 1,
+      "altFr": "Une bande de nombres de un à dix : la case du six est vide.",
+      "brief": "Number strip 1..10 in boxes (Geist font); box 6 is an empty dashed box.",
+      "aspect": "wide",
+      "production": "local_typographic",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-NUMSTRIP10-GAP-8",
+      "version": 1,
+      "altFr": "Une bande de nombres de un à dix : la case du huit est vide.",
+      "brief": "Number strip 1..10 in boxes (Geist font); box 8 is an empty dashed box.",
+      "aspect": "wide",
+      "production": "local_typographic",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-NUMSTRIP10-GAP-9",
+      "version": 1,
+      "altFr": "Une bande de nombres de un à dix : la case du neuf est vide.",
+      "brief": "Number strip 1..10 in boxes (Geist font); box 9 is an empty dashed box.",
+      "aspect": "wide",
+      "production": "local_typographic",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-NUMSTRIP10-OKA-2",
+      "version": 1,
+      "altFr": "Une bande de nombres de un à dix : Oka est au-dessus du deux.",
+      "brief": "Number strip 1..10 in boxes (Geist font); the Oka sprite stands above box 2.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-NUMSTRIP10-OKA-5",
+      "version": 1,
+      "altFr": "Une bande de nombres de un à dix : Oka est au-dessus du cinq.",
+      "brief": "Number strip 1..10 in boxes (Geist font); the Oka sprite stands above box 5.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-NUMSTRIP10-OKA-6",
+      "version": 1,
+      "altFr": "Une bande de nombres de un à dix : Oka est au-dessus du six.",
+      "brief": "Number strip 1..10 in boxes (Geist font); the Oka sprite stands above box 6.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-NUMSTRIP10-OKA-7",
+      "version": 1,
+      "altFr": "Une bande de nombres de un à dix : Oka est au-dessus du sept.",
+      "brief": "Number strip 1..10 in boxes (Geist font); the Oka sprite stands above box 7.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-NUMSTRIP10-OKA-8",
+      "version": 1,
+      "altFr": "Une bande de nombres de un à dix : Oka est au-dessus du huit.",
+      "brief": "Number strip 1..10 in boxes (Geist font); the Oka sprite stands above box 8.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-NUMSTRIP6-GAP-1",
+      "version": 1,
+      "altFr": "Une bande de nombres de un à six : la case du un est vide.",
+      "brief": "Number strip 1..6 in boxes (Geist font); box 1 is an empty dashed box.",
+      "aspect": "wide",
+      "production": "local_typographic",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-NUMSTRIP6-GAP-2",
+      "version": 1,
+      "altFr": "Une bande de nombres de un à six : la case du deux est vide.",
+      "brief": "Number strip 1..6 in boxes (Geist font); box 2 is an empty dashed box.",
+      "aspect": "wide",
+      "production": "local_typographic",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-NUMSTRIP6-GAP-3",
+      "version": 1,
+      "altFr": "Une bande de nombres de un à six : la case du trois est vide.",
+      "brief": "Number strip 1..6 in boxes (Geist font); box 3 is an empty dashed box.",
+      "aspect": "wide",
+      "production": "local_typographic",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-NUMSTRIP6-GAP-4",
+      "version": 1,
+      "altFr": "Une bande de nombres de un à six : la case du quatre est vide.",
+      "brief": "Number strip 1..6 in boxes (Geist font); box 4 is an empty dashed box.",
+      "aspect": "wide",
+      "production": "local_typographic",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-NUMSTRIP6-GAP-5",
+      "version": 1,
+      "altFr": "Une bande de nombres de un à six : la case du cinq est vide.",
+      "brief": "Number strip 1..6 in boxes (Geist font); box 5 is an empty dashed box.",
+      "aspect": "wide",
+      "production": "local_typographic",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-NUMSTRIP6-OKA-1",
+      "version": 1,
+      "altFr": "Une bande de nombres de un à six : Oka est au-dessus du un.",
+      "brief": "Number strip 1..6 in boxes (Geist font); the Oka sprite stands above box 1.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-NUMSTRIP6-OKA-3",
+      "version": 1,
+      "altFr": "Une bande de nombres de un à six : Oka est au-dessus du trois.",
+      "brief": "Number strip 1..6 in boxes (Geist font); the Oka sprite stands above box 3.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-NUMSTRIP6-OKA-4",
+      "version": 1,
+      "altFr": "Une bande de nombres de un à six : Oka est au-dessus du quatre.",
+      "brief": "Number strip 1..6 in boxes (Geist font); the Oka sprite stands above box 4.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-NUMSTRIP6-OKA-5",
+      "version": 1,
+      "altFr": "Une bande de nombres de un à six : Oka est au-dessus du cinq.",
+      "brief": "Number strip 1..6 in boxes (Geist font); the Oka sprite stands above box 5.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-PS-BODY-EAR",
+      "version": 1,
+      "altFr": "L’oreille d’un enfant, en gros plan.",
+      "brief": "Close-up of ONE EAR of the child, side view, centred, with a little curly hair and cheek around it. No eye, no nose, no mouth visible; no hand near the ear. Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
+      "aspect": "square",
+      "production": "ai_generation",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-PS-BODY-EYES",
+      "version": 1,
+      "altFr": "Les deux yeux d’un enfant, en gros plan.",
+      "brief": "Close-up of the child's TWO EYES only, front view, wide open and friendly, with the eyebrows; horizontal band of the face centred on the card. The nose tip and the mouth must be OUTSIDE the frame; no ears visible. Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
+      "aspect": "square",
+      "production": "ai_generation",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-PS-BODY-FEET",
+      "version": 1,
+      "altFr": "Les deux pieds nus d’un enfant.",
+      "brief": "The child's TWO BARE FEET only, seen from the front and slightly above, standing side by side on a plain woven mat, ankles at the top edge of the card. No hands, no face, no shoes or sandals, nothing else on the mat. Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
+      "aspect": "square",
+      "production": "ai_generation",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-PS-BODY-HANDS",
+      "version": 1,
+      "altFr": "Les deux mains d’un enfant, ouvertes.",
+      "brief": "The child's TWO HANDS only, open, palms facing the viewer, fingers spread, side by side, wrists at the bottom edge of the card. No face, no feet, no sleeves pattern, nothing held. Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
+      "aspect": "square",
+      "production": "ai_generation",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-PS-BODY-MOUTH",
+      "version": 1,
+      "altFr": "La bouche d’un enfant qui sourit, en gros plan.",
+      "brief": "Close-up of the child's MOUTH only, front view, gently smiling with lips and a few teeth visible, a little chin below. The nose and the eyes must be OUTSIDE the frame (crop just under the nostrils). Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
+      "aspect": "square",
+      "production": "ai_generation",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-PS-BODY-NOSE",
+      "version": 1,
+      "altFr": "Le nez d’un enfant, en gros plan.",
+      "brief": "Close-up of the child's NOSE only, front view, centred and filling about half the card, with a little cheek skin around it. The eyes and the mouth must be OUTSIDE the frame (crop just below the eyes and just above the upper lip) so that nothing else could be an answer. Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
+      "aspect": "square",
+      "production": "ai_generation",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-ROW-BIRD-GOAT-CAT-HEN",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un oiseau, une chèvre, un chat, une poule.",
+      "brief": "Row of 4 library animal sprites (BIRD, GOAT, CAT, HEN), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-ROW-BIRD-GOAT-HEN-CAT",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un oiseau, une chèvre, une poule, un chat.",
+      "brief": "Row of 4 library animal sprites (BIRD, GOAT, HEN, CAT), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-ROW-BIRD-HEN-DOG-FISH-GOAT",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un oiseau, une poule, un chien, un poisson, une chèvre.",
+      "brief": "Row of 5 library animal sprites (BIRD, HEN, DOG, FISH, GOAT), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-ROW-BIRD-HEN-DOG-GOAT-FISH",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un oiseau, une poule, un chien, une chèvre, un poisson.",
+      "brief": "Row of 5 library animal sprites (BIRD, HEN, DOG, GOAT, FISH), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-ROW-BIRD-HEN-FISH-DOG-GOAT",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un oiseau, une poule, un poisson, un chien, une chèvre.",
+      "brief": "Row of 5 library animal sprites (BIRD, HEN, FISH, DOG, GOAT), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-ROW-CAT-DOG-BIRD-FISH",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un chat, un chien, un oiseau, un poisson.",
+      "brief": "Row of 4 library animal sprites (CAT, DOG, BIRD, FISH), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-ROW-CAT-DOG-CHICK-BIRD",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un chat, un chien, un poussin, un oiseau.",
+      "brief": "Row of 4 library animal sprites (CAT, DOG, CHICK, BIRD), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-ROW-CAT-GOAT-DOG-HEN",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un chat, une chèvre, un chien, une poule.",
+      "brief": "Row of 4 library animal sprites (CAT, GOAT, DOG, HEN), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-ROW-CAT-GOAT-HEN-BIRD",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un chat, une chèvre, une poule, un oiseau.",
+      "brief": "Row of 4 library animal sprites (CAT, GOAT, HEN, BIRD), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-ROW-CAT-HEN-TURTLE-DOG",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un chat, une poule, une tortue, un chien.",
+      "brief": "Row of 4 library animal sprites (CAT, HEN, TURTLE, DOG), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-ROW-CAT-TURTLE-HEN-DOG",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un chat, une tortue, une poule, un chien.",
+      "brief": "Row of 4 library animal sprites (CAT, TURTLE, HEN, DOG), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-ROW-CHICK-DOG-CAT-BIRD",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un poussin, un chien, un chat, un oiseau.",
+      "brief": "Row of 4 library animal sprites (CHICK, DOG, CAT, BIRD), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-ROW-CHICK-FISH-DOG-GOAT-HEN-CAT",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un poussin, un poisson, un chien, une chèvre, une poule, un chat.",
+      "brief": "Row of 6 library animal sprites (CHICK, FISH, DOG, GOAT, HEN, CAT), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-ROW-CHICK-FISH-DOG-HEN-CAT-GOAT",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un poussin, un poisson, un chien, une poule, un chat, une chèvre.",
+      "brief": "Row of 6 library animal sprites (CHICK, FISH, DOG, HEN, CAT, GOAT), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-ROW-CHICK-FISH-DOG-HEN-GOAT-CAT",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un poussin, un poisson, un chien, une poule, une chèvre, un chat.",
+      "brief": "Row of 6 library animal sprites (CHICK, FISH, DOG, HEN, GOAT, CAT), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-ROW-DOG-BIRD-CAT-FISH",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un chien, un oiseau, un chat, un poisson.",
+      "brief": "Row of 4 library animal sprites (DOG, BIRD, CAT, FISH), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-ROW-DOG-CAT-BIRD-FISH",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un chien, un chat, un oiseau, un poisson.",
+      "brief": "Row of 4 library animal sprites (DOG, CAT, BIRD, FISH), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-ROW-DOG-CAT-HEN-GOAT-BIRD-TURTLE",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un chien, un chat, une poule, une chèvre, un oiseau, une tortue.",
+      "brief": "Row of 6 library animal sprites (DOG, CAT, HEN, GOAT, BIRD, TURTLE), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-ROW-DOG-CHICK-CAT-BIRD",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un chien, un poussin, un chat, un oiseau.",
+      "brief": "Row of 4 library animal sprites (DOG, CHICK, CAT, BIRD), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-ROW-DOG-HEN-CAT-GOAT-BIRD-TURTLE",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un chien, une poule, un chat, une chèvre, un oiseau, une tortue.",
+      "brief": "Row of 6 library animal sprites (DOG, HEN, CAT, GOAT, BIRD, TURTLE), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-ROW-DOG-HEN-GOAT-CAT-BIRD-TURTLE",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un chien, une poule, une chèvre, un chat, un oiseau, une tortue.",
+      "brief": "Row of 6 library animal sprites (DOG, HEN, GOAT, CAT, BIRD, TURTLE), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-ROW-DOG-TURTLE-HEN-CAT",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un chien, une tortue, une poule, un chat.",
+      "brief": "Row of 4 library animal sprites (DOG, TURTLE, HEN, CAT), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-ROW-GOAT-CAT-DOG-HEN",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : une chèvre, un chat, un chien, une poule.",
+      "brief": "Row of 4 library animal sprites (GOAT, CAT, DOG, HEN), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-ROW-GOAT-DOG-CAT",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : une chèvre, un chien, un chat.",
+      "brief": "Row of 3 library animal sprites (GOAT, DOG, CAT), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-ROW-GOAT-DOG-CAT-HEN",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : une chèvre, un chien, un chat, une poule.",
+      "brief": "Row of 4 library animal sprites (GOAT, DOG, CAT, HEN), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-ROW-GOAT-HEN-TURTLE",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : une chèvre, une poule, une tortue.",
+      "brief": "Row of 3 library animal sprites (GOAT, HEN, TURTLE), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-ROW-HEN-CHICK-GOAT-CAT-TURTLE",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : une poule, un poussin, une chèvre, un chat, une tortue.",
+      "brief": "Row of 5 library animal sprites (HEN, CHICK, GOAT, CAT, TURTLE), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-ROW-HEN-CHICK-TURTLE-GOAT-CAT",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : une poule, un poussin, une tortue, une chèvre, un chat.",
+      "brief": "Row of 5 library animal sprites (HEN, CHICK, TURTLE, GOAT, CAT), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-ROW-HEN-DOG-TURTLE",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : une poule, un chien, une tortue.",
+      "brief": "Row of 3 library animal sprites (HEN, DOG, TURTLE), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-ROW-HEN-GOAT-TURTLE",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : une poule, une chèvre, une tortue.",
+      "brief": "Row of 3 library animal sprites (HEN, GOAT, TURTLE), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-ROW-OKA-TURTLE-CAT-CHICK",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : Oka, une tortue, un chat, un poussin.",
+      "brief": "Row of 4 library animal sprites (OKA, TURTLE, CAT, CHICK), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-ROW-TURTLE-CAT-CHICK-OKA",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : une tortue, un chat, un poussin, Oka.",
+      "brief": "Row of 4 library animal sprites (TURTLE, CAT, CHICK, OKA), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-ROW-TURTLE-DOG-HEN-CAT",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : une tortue, un chien, une poule, un chat.",
+      "brief": "Row of 4 library animal sprites (TURTLE, DOG, HEN, CAT), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-ROW-TURTLE-GOAT-HEN",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : une tortue, une chèvre, une poule.",
+      "brief": "Row of 3 library animal sprites (TURTLE, GOAT, HEN), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-ROW-TURTLE-HEN-CAT-DOG",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : une tortue, une poule, un chat, un chien.",
+      "brief": "Row of 4 library animal sprites (TURTLE, HEN, CAT, DOG), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-ROW-TURTLE-HEN-CHICK-GOAT-CAT",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : une tortue, une poule, un poussin, une chèvre, un chat.",
+      "brief": "Row of 5 library animal sprites (TURTLE, HEN, CHICK, GOAT, CAT), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-ROW-TURTLE-HEN-DOG-CAT",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : une tortue, une poule, un chien, un chat.",
+      "brief": "Row of 4 library animal sprites (TURTLE, HEN, DOG, CAT), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-ROW-TURTLE-OKA-CAT-CHICK",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : une tortue, Oka, un chat, un poussin.",
+      "brief": "Row of 4 library animal sprites (TURTLE, OKA, CAT, CHICK), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SHAPE-CIRCLE-GREEN",
+      "version": 1,
+      "altFr": "Un rond vert.",
+      "brief": "Flat green circle card.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SHAPE-CIRCLE-GREEN-BIG",
+      "version": 1,
+      "altFr": "Un grand rond vert.",
+      "brief": "Flat green circle (big) card.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SHAPE-CIRCLE-GREEN-SMALL",
+      "version": 1,
+      "altFr": "Un petit rond vert.",
+      "brief": "Flat green circle (small) card.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SHAPE-CIRCLE-ORANGE-BIG",
+      "version": 1,
+      "altFr": "Un grand rond orange.",
+      "brief": "Flat orange circle (big) card.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SHAPE-CIRCLE-ORANGE-SMALL",
+      "version": 1,
+      "altFr": "Un petit rond orange.",
+      "brief": "Flat orange circle (small) card.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SHAPE-CIRCLE-PURPLE",
+      "version": 1,
+      "altFr": "Un rond violet.",
+      "brief": "Flat purple circle card.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SHAPE-CIRCLE-PURPLE-BIG",
+      "version": 1,
+      "altFr": "Un grand rond violet.",
+      "brief": "Flat purple circle (big) card.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SHAPE-CIRCLE-RED-SMALL",
+      "version": 1,
+      "altFr": "Un petit rond rouge.",
+      "brief": "Flat red circle (small) card.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SHAPE-CIRCLE-YELLOW",
+      "version": 1,
+      "altFr": "Un rond jaune.",
+      "brief": "Flat yellow circle card.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SHAPE-RECTANGLE-BLUE",
+      "version": 1,
+      "altFr": "Un rectangle bleu.",
+      "brief": "Flat blue rectangle card.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SHAPE-RECTANGLE-GREEN",
+      "version": 1,
+      "altFr": "Un rectangle vert.",
+      "brief": "Flat green rectangle card.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SHAPE-RECTANGLE-ORANGE-BIG",
+      "version": 1,
+      "altFr": "Un grand rectangle orange.",
+      "brief": "Flat orange rectangle (big) card.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SHAPE-RECTANGLE-RED-TURNED",
+      "version": 1,
+      "altFr": "Un rectangle rouge, debout.",
+      "brief": "Flat red rectangle (turned) card.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SHAPE-RECTANGLE-YELLOW-SMALL",
+      "version": 1,
+      "altFr": "Un petit rectangle jaune.",
+      "brief": "Flat yellow rectangle (small) card.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-GREEN",
+      "version": 1,
+      "altFr": "Un carré vert.",
+      "brief": "Flat green square card.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-GREEN-BIG",
+      "version": 1,
+      "altFr": "Un grand carré vert.",
+      "brief": "Flat green square (big) card.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-ORANGE-SMALL",
+      "version": 1,
+      "altFr": "Un petit carré orange.",
+      "brief": "Flat orange square (small) card.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-PURPLE",
+      "version": 1,
+      "altFr": "Un carré violet.",
+      "brief": "Flat purple square card.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-PURPLE-SMALL-TURNED",
+      "version": 1,
+      "altFr": "Un petit carré violet, posé sur une pointe.",
+      "brief": "Flat purple square (small) (turned) card.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-PURPLE-TURNED",
+      "version": 1,
+      "altFr": "Un carré violet, posé sur une pointe.",
+      "brief": "Flat purple square (turned) card.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-RED-TURNED",
+      "version": 1,
+      "altFr": "Un carré rouge, posé sur une pointe.",
+      "brief": "Flat red square (turned) card.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-YELLOW",
+      "version": 1,
+      "altFr": "Un carré jaune.",
+      "brief": "Flat yellow square card.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-YELLOW-SMALL-TURNED",
+      "version": 1,
+      "altFr": "Un petit carré jaune, posé sur une pointe.",
+      "brief": "Flat yellow square (small) (turned) card.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-BLUE-SMALL",
+      "version": 1,
+      "altFr": "Un petit triangle bleu.",
+      "brief": "Flat blue triangle (small) card.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-BLUE-SMALL-SIDE",
+      "version": 1,
+      "altFr": "Un petit triangle bleu, la pointe sur le côté.",
+      "brief": "Flat blue triangle (small) (side) card.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-GREEN-BIG-SIDE",
+      "version": 1,
+      "altFr": "Un grand triangle vert, la pointe sur le côté.",
+      "brief": "Flat green triangle (big) (side) card.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-GREEN-SIDE",
+      "version": 1,
+      "altFr": "Un triangle vert, la pointe sur le côté.",
+      "brief": "Flat green triangle (side) card.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-PURPLE-SIDE",
+      "version": 1,
+      "altFr": "Un triangle violet, la pointe sur le côté.",
+      "brief": "Flat purple triangle (side) card.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-RED",
+      "version": 1,
+      "altFr": "Un triangle rouge.",
+      "brief": "Flat red triangle card.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-YELLOW",
+      "version": 1,
+      "altFr": "Un triangle jaune.",
+      "brief": "Flat yellow triangle card.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-YELLOW-TURNED",
+      "version": 1,
+      "altFr": "Un triangle jaune, la pointe en bas.",
+      "brief": "Flat yellow triangle (turned) card.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SIL-BALL",
+      "version": 1,
+      "altFr": "La silhouette d’une balle.",
+      "brief": "Silhouette of the library picture MED2-P04-ART-BALL: its outline filled with one flat dark slate colour, no inner detail.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SIL-BANANA",
+      "version": 1,
+      "altFr": "La silhouette d’une banane.",
+      "brief": "Silhouette of the library picture MED2-P04-ART-B3-PS-BANANA-SPRITE: its outline filled with one flat dark slate colour, no inner detail.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SIL-BIRD-SMALL",
+      "version": 1,
+      "altFr": "La petite silhouette d’un oiseau.",
+      "brief": "Silhouette of the library picture MED2-PILOT-ART-BIRD: its outline filled with one flat dark slate colour, no inner detail, drawn at 55 % of the normal size.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SIL-BUCKET",
+      "version": 1,
+      "altFr": "La silhouette d’un seau.",
+      "brief": "Silhouette of the library picture MED2-P04-ART-B3-PS-BUCKET: its outline filled with one flat dark slate colour, no inner detail.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SIL-BUCKET-SMALL",
+      "version": 1,
+      "altFr": "La petite silhouette d’un seau.",
+      "brief": "Silhouette of the library picture MED2-P04-ART-B3-PS-BUCKET: its outline filled with one flat dark slate colour, no inner detail, drawn at 55 % of the normal size.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SIL-CAT-SMALL",
+      "version": 1,
+      "altFr": "La petite silhouette d’un chat.",
+      "brief": "Silhouette of the library picture MED2-PILOT-ART-CAT: its outline filled with one flat dark slate colour, no inner detail, drawn at 55 % of the normal size.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SIL-CUP",
+      "version": 1,
+      "altFr": "La silhouette d’une tasse.",
+      "brief": "Silhouette of the library picture MED2-P04-ART-CUP: its outline filled with one flat dark slate colour, no inner detail.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SIL-CUP-SMALL",
+      "version": 1,
+      "altFr": "La petite silhouette d’une tasse.",
+      "brief": "Silhouette of the library picture MED2-P04-ART-CUP: its outline filled with one flat dark slate colour, no inner detail, drawn at 55 % of the normal size.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SIL-DOG-SMALL",
+      "version": 1,
+      "altFr": "La petite silhouette d’un chien.",
+      "brief": "Silhouette of the library picture MED2-P04-ART-B3-PS-DOG: its outline filled with one flat dark slate colour, no inner detail, drawn at 55 % of the normal size.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SIL-GOAT-SMALL",
+      "version": 1,
+      "altFr": "La petite silhouette d’une chèvre.",
+      "brief": "Silhouette of the library picture MED2-P04-ART-B3-PS-GOAT: its outline filled with one flat dark slate colour, no inner detail, drawn at 55 % of the normal size.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SIL-HEN-SMALL",
+      "version": 1,
+      "altFr": "La petite silhouette d’une poule.",
+      "brief": "Silhouette of the library picture MED2-PILOT-ART-HEN: its outline filled with one flat dark slate colour, no inner detail, drawn at 55 % of the normal size.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SIL-LEAF",
+      "version": 1,
+      "altFr": "La silhouette d’une feuille.",
+      "brief": "Silhouette of the library picture MED2-PILOT-ART-LEAF: its outline filled with one flat dark slate colour, no inner detail.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SIL-LEAF-SMALL",
+      "version": 1,
+      "altFr": "La petite silhouette d’une feuille.",
+      "brief": "Silhouette of the library picture MED2-PILOT-ART-LEAF: its outline filled with one flat dark slate colour, no inner detail, drawn at 55 % of the normal size.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SIL-TURTLE-SMALL",
+      "version": 1,
+      "altFr": "La petite silhouette d’une tortue.",
+      "brief": "Silhouette of the library picture MED2-PILOT-ART-TURTLE: its outline filled with one flat dark slate colour, no inner detail, drawn at 55 % of the normal size.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SIL-UMBRELLA",
+      "version": 1,
+      "altFr": "La silhouette d’un parapluie.",
+      "brief": "Silhouette of the library picture MED2-P04-ART-B2-GS-UMBRELLA: its outline filled with one flat dark slate colour, no inner detail.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SIL-UMBRELLA-SMALL",
+      "version": 1,
+      "altFr": "La petite silhouette d’un parapluie.",
+      "brief": "Silhouette of the library picture MED2-P04-ART-B2-GS-UMBRELLA: its outline filled with one flat dark slate colour, no inner detail, drawn at 55 % of the normal size.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SIL-WATERING-CAN",
+      "version": 1,
+      "altFr": "La silhouette d’un arrosoir.",
+      "brief": "Silhouette of the library picture MED2-P04-ART-B3-GS-WATERING-CAN: its outline filled with one flat dark slate colour, no inner detail.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-STRIP6-OKA-1",
+      "version": 1,
+      "altFr": "Une bande de six cases qui part du fanion : Oka est sur la première case.",
+      "brief": "Strip of 6 empty boxes starting at a pennant on the left; the Oka sprite stands in box 1. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-STRIP6-OKA-2",
+      "version": 1,
+      "altFr": "Une bande de six cases qui part du fanion : Oka est sur la deuxième case.",
+      "brief": "Strip of 6 empty boxes starting at a pennant on the left; the Oka sprite stands in box 2. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-STRIP6-OKA-3",
+      "version": 1,
+      "altFr": "Une bande de six cases qui part du fanion : Oka est sur la troisième case.",
+      "brief": "Strip of 6 empty boxes starting at a pennant on the left; the Oka sprite stands in box 3. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-STRIP6-OKA-4",
+      "version": 1,
+      "altFr": "Une bande de six cases qui part du fanion : Oka est sur la quatrième case.",
+      "brief": "Strip of 6 empty boxes starting at a pennant on the left; the Oka sprite stands in box 4. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-STRIP6-OKA-5",
+      "version": 1,
+      "altFr": "Une bande de six cases qui part du fanion : Oka est sur la cinquième case.",
+      "brief": "Strip of 6 empty boxes starting at a pennant on the left; the Oka sprite stands in box 5. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-STRIP6-OKA-6",
+      "version": 1,
+      "altFr": "Une bande de six cases qui part du fanion : Oka est sur la sixième case.",
+      "brief": "Strip of 6 empty boxes starting at a pennant on the left; the Oka sprite stands in box 6. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-STRIP7-OKA-3",
+      "version": 1,
+      "altFr": "Une bande de sept cases qui part du fanion : Oka est sur la troisième case.",
+      "brief": "Strip of 7 empty boxes starting at a pennant on the left; the Oka sprite stands in box 3. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-STRIP7-OKA-4",
+      "version": 1,
+      "altFr": "Une bande de sept cases qui part du fanion : Oka est sur la quatrième case.",
+      "brief": "Strip of 7 empty boxes starting at a pennant on the left; the Oka sprite stands in box 4. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested"
+    },
+    {
+      "mediaId": "MED2-OCT-ART-STRIP7-OKA-5",
+      "version": 1,
+      "altFr": "Une bande de sept cases qui part du fanion : Oka est sur la cinquième case.",
+      "brief": "Strip of 7 empty boxes starting at a pennant on the left; the Oka sprite stands in box 5. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
       "status": "requested"
     }
   ]

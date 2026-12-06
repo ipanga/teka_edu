@@ -43,7 +43,10 @@ def art_index():
     new = json.loads(p.read_text(encoding="utf-8")) if p.is_file() else {"requests": []}
     for r in new["requests"]:
         if r["status"] != "rejected":
-            alt[(r["mediaId"], r["version"])] = (r["altFr"], "NEW (OCT-ILLUS-01, %s): %s" % (r["production"], r["brief"]))
+            detail = "NEW (OCT-ILLUS-01, %s): %s" % (r["production"], r["brief"])
+            if len(detail) > 1000:  # pilot contract limit; the full brief stays in the OCT-ILLUS-01 manifest
+                detail = detail[:960].rsplit(" ", 1)[0] + " … (full brief: OCT-ILLUS-01 manifest)"
+            alt[(r["mediaId"], r["version"])] = (r["altFr"], detail)
     return alt
 
 

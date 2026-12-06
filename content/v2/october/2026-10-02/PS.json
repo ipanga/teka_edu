@@ -1,0 +1,152 @@
+{
+  "fixture": {
+    "grade": "PS",
+    "plannedDate": "2026-10-02",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Un poisson pour chaque chat",
+      "parentSummaryFr": "Votre enfant donne un seul poisson à chaque chat, avec deux puis trois chats, puis cherche le groupe où il y a le plus de poissons. À table, si vous voulez, proposez-lui de donner une cuillère à chaque personne, une seule. C’est facultatif.",
+      "objectiveIds": [
+        "MAT.CARD.PS.01"
+      ],
+      "activities": [
+        {
+          "key": "ps1002-1",
+          "kind": "build_collection",
+          "objectiveId": "MAT.CARD.PS.01",
+          "introFr": "Regarde comment je fais. Voici une tasse, et voici une table. Je pose une seule tasse sur la table. Une table, une tasse.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-MS-DEMO-CUP-ONE",
+            "version": 2
+          },
+          "promptFr": "Donne un poisson à chaque chat.",
+          "helpFr": "Regarde un chat, puis l’autre. Chacun veut un seul poisson.",
+          "positiveFr": "Oui, chaque chat a son poisson.",
+          "retryFr": "Pas encore. Un chat, un poisson. Regarde chaque chat.",
+          "params": {
+            "token": {
+              "labelFr": "un poisson",
+              "illustration": {
+                "mediaId": "MED2-P04-ART-B4-MS-FISH-ITEM",
+                "version": 1
+              }
+            },
+            "supply": 3,
+            "targets": [
+              {
+                "key": "chat-un",
+                "labelFr": "le premier chat",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-CAT",
+                  "version": 2
+                },
+                "count": 1
+              },
+              {
+                "key": "chat-deux",
+                "labelFr": "le deuxième chat",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-CAT",
+                  "version": 2
+                },
+                "count": 1
+              }
+            ]
+          }
+        },
+        {
+          "key": "ps1002-2",
+          "kind": "build_collection",
+          "objectiveId": "MAT.CARD.PS.01",
+          "introFr": "Un troisième chat arrive. Il a faim, lui aussi. Il y a beaucoup de poissons : il peut en rester.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-CAT",
+            "version": 2
+          },
+          "promptFr": "Un seul poisson pour chaque chat.",
+          "helpFr": "Montre les chats un par un. A-t-il son poisson ? Un seul.",
+          "positiveFr": "Oui : un, deux, trois chats, et chacun a un poisson.",
+          "retryFr": "Pas encore. Regarde chaque chat. Un seul poisson pour chacun.",
+          "params": {
+            "token": {
+              "labelFr": "un poisson",
+              "illustration": {
+                "mediaId": "MED2-P04-ART-B4-MS-FISH-ITEM",
+                "version": 1
+              }
+            },
+            "supply": 5,
+            "targets": [
+              {
+                "key": "chat-un",
+                "labelFr": "le premier chat",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-CAT",
+                  "version": 2
+                },
+                "count": 1
+              },
+              {
+                "key": "chat-deux",
+                "labelFr": "le deuxième chat",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-CAT",
+                  "version": 2
+                },
+                "count": 1
+              },
+              {
+                "key": "chat-trois",
+                "labelFr": "le troisième chat",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-CAT",
+                  "version": 2
+                },
+                "count": 1
+              }
+            ]
+          }
+        },
+        {
+          "key": "ps1002-3",
+          "kind": "compare_quantities",
+          "objectiveId": "MAT.CARD.PS.01",
+          "introFr": "Les chats ont bien mangé. Regarde comment je compare : une tasse du haut avec une tasse du bas. En haut, il reste des tasses : en haut, il y en a plus.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-PS-DEMO-CUPS-PAIR",
+            "version": 1
+          },
+          "promptFr": "Où y a-t-il le plus de poissons ?",
+          "helpFr": "Prends un poisson ici et un poisson là. Où reste-t-il des poissons ?",
+          "positiveFr": "Oui, ici il y a plus de poissons.",
+          "retryFr": "Pas encore. Un poisson avec un poisson : de quel côté en reste-t-il ?",
+          "params": {
+            "target": "most",
+            "groups": [
+              {
+                "key": "groupe-1",
+                "labelFr": "le premier groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-FISH",
+                  "version": 1
+                },
+                "quantity": 1,
+                "distribution": "spread"
+              },
+              {
+                "key": "groupe-2",
+                "labelFr": "le deuxième groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-FISH-3-COMPACT",
+                  "version": 1
+                },
+                "quantity": 3,
+                "distribution": "compact"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,535 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-1004",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2026-10-06",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Écoute : quel mot ?",
+      "parentSummaryFr": "Votre enfant écoute un mot entier, puis touche son image : d’abord des mots très différents, comme « chat » et « ananas », puis des mots plus proches, comme « poule » et « pomme ». À la maison, si vous voulez, nommez deux objets et laissez votre enfant montrer celui que vous avez dit. C’est facultatif.",
+      "objectiveIds": [
+        "LAN.PHON.PS.01"
+      ],
+      "activities": [
+        {
+          "key": "ps1006-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.PHON.PS.01",
+          "introFr": "Regarde comment je fais. J’écoute bien tout le mot : « livre ». Je cherche, puis je montre le livre. Voilà !",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-BOOK",
+            "version": 1
+          },
+          "promptFr": "Écoute : « chat ». Touche l’image.",
+          "helpFr": "Écoute encore le mot. Dis tout bas le nom de chaque image.",
+          "positiveFr": "Oui, tu as entendu « chat ». C’est le chat.",
+          "retryFr": "Pas encore. Écoute : « chat ». C’est un mot tout court.",
+          "params": {
+            "choices": [
+              {
+                "key": "ananas",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-PINEAPPLE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "chat",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-CAT",
+                  "version": 2
+                }
+              }
+            ],
+            "correctKey": "chat"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-PS-1006-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-PS-1006-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-PS-1006-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-PS-1006-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-PS-1006-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1006-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.PHON.PS.01",
+          "introFr": "Oka joue au jeu des mots. Écoute bien le mot jusqu’au bout.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Écoute : « parapluie ». Touche l’image.",
+          "helpFr": "Dis tout bas le nom de chaque image. Lequel est pareil ?",
+          "positiveFr": "Oui, « parapluie ». C’est le parapluie.",
+          "retryFr": "Pas encore. Écoute : « parapluie ». C’est un long mot.",
+          "params": {
+            "choices": [
+              {
+                "key": "parapluie",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-UMBRELLA",
+                  "version": 1
+                }
+              },
+              {
+                "key": "bol",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-BOWL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "poisson",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-FISH",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "parapluie"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-PS-1006-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-PS-1006-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-PS-1006-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-PS-1006-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-PS-1006-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1006-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.PHON.PS.01",
+          "introFr": "Maintenant, deux mots commencent pareil. Écoute bien la fin du mot.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-GARDEN",
+            "version": 2
+          },
+          "promptFr": "Écoute : « poule ». Touche l’image.",
+          "helpFr": "Écoute jusqu’au bout. Dis tout bas le nom de chaque image.",
+          "positiveFr": "Oui, « poule ». C’est la poule.",
+          "retryFr": "Pas encore. Écoute bien la fin : « poule ».",
+          "params": {
+            "choices": [
+              {
+                "key": "pomme",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-APPLE",
+                  "version": 2
+                }
+              },
+              {
+                "key": "poule",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-HEN",
+                  "version": 2
+                }
+              },
+              {
+                "key": "chien",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-DOG",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "poule"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-PS-1006-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-PS-1006-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-PS-1006-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-PS-1006-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-PS-1006-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are OCT-ILLUS-01 candidates; reused DEC-ILLUS-01 pictures are December candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-BOOK",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un livre.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1006-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-PINEAPPLE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un ananas.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1006-1:choice:ananas"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-CAT",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un chat assis.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1006-1:choice:chat"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1006-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-UMBRELLA",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un parapluie ouvert.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1006-2:choice:parapluie"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-BOWL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un bol.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1006-2:choice:bol"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-FISH",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un poisson.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1006-2:choice:poisson"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-GARDEN",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka, le petit okapi, accueille les enfants sur un chemin du jardin.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1006-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-APPLE",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une pomme rouge.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1006-3:choice:pomme"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-HEN",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une poule.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1006-3:choice:poule"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-DOG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un chien.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1006-3:choice:chien"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1006-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1006-1:intro_audio"
+        ],
+        "transcriptFr": "Regarde comment je fais. J’écoute bien tout le mot : « livre ». Je cherche, puis je montre le livre. Voilà !"
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1006-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1006-1:prompt_audio"
+        ],
+        "transcriptFr": "Écoute : « chat ». Touche l’image."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1006-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1006-1:help_audio"
+        ],
+        "transcriptFr": "Écoute encore le mot. Dis tout bas le nom de chaque image."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1006-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1006-1:positive_audio"
+        ],
+        "transcriptFr": "Oui, tu as entendu « chat ». C’est le chat."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1006-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1006-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute : « chat ». C’est un mot tout court."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1006-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1006-2:intro_audio"
+        ],
+        "transcriptFr": "Oka joue au jeu des mots. Écoute bien le mot jusqu’au bout."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1006-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1006-2:prompt_audio"
+        ],
+        "transcriptFr": "Écoute : « parapluie ». Touche l’image."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1006-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1006-2:help_audio"
+        ],
+        "transcriptFr": "Dis tout bas le nom de chaque image. Lequel est pareil ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1006-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1006-2:positive_audio"
+        ],
+        "transcriptFr": "Oui, « parapluie ». C’est le parapluie."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1006-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1006-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute : « parapluie ». C’est un long mot."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1006-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1006-3:intro_audio"
+        ],
+        "transcriptFr": "Maintenant, deux mots commencent pareil. Écoute bien la fin du mot."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1006-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1006-3:prompt_audio"
+        ],
+        "transcriptFr": "Écoute : « poule ». Touche l’image."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1006-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1006-3:help_audio"
+        ],
+        "transcriptFr": "Écoute jusqu’au bout. Dis tout bas le nom de chaque image."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1006-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1006-3:positive_audio"
+        ],
+        "transcriptFr": "Oui, « poule ». C’est la poule."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1006-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1006-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute bien la fin : « poule »."
+      }
+    ]
+  }
+}

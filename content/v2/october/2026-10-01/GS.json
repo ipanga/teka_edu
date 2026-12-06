@@ -1,0 +1,508 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-1001",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-10-01",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Les verbes du potager",
+      "parentSummaryFr": "Votre enfant écoute un verbe précis du jardin (ratisser, cueillir, planter) et choisit la scène où Sara fait ce geste ; les scènes ne diffèrent que par l’action. À la maison, si vous voulez, nommez vos gestes en cuisinant ou au jardin : « Je cueille », « J’arrose ». C’est facultatif.",
+      "objectiveIds": [
+        "LAN.VOC.GS.01"
+      ],
+      "activities": [
+        {
+          "key": "gs1001-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.GS.01",
+          "introFr": "En octobre, les pluies reviennent et on prépare le potager. Chaque geste du jardinier a son verbe précis. Un exemple : avec l’arrosoir, on arrose les plantes.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-GS-WATERING-CAN",
+            "version": 1
+          },
+          "promptFr": "Touche l’image où Sara ratisse la terre.",
+          "helpFr": "Ratisser, c’est passer le râteau sur la terre pour la rendre bien lisse. Cherche l’outil avec des dents.",
+          "positiveFr": "Oui : Sara ratisse la terre avec le râteau.",
+          "retryFr": "Pas encore. Écoute « ratisse » : quel outil sert à ratisser ?",
+          "params": {
+            "choices": [
+              {
+                "key": "creuser",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-GS-GARDEN-DIG",
+                  "version": 1
+                }
+              },
+              {
+                "key": "ratisser",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-GS-GARDEN-RAKE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "planter",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-GS-GARDEN-PLANT",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "ratisser"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-GS-1001-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-GS-1001-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-GS-1001-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-GS-1001-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-GS-1001-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1001-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.GS.01",
+          "introFr": "Les tomates du potager sont bien rouges : elles sont mûres. Écoute bien le verbe de la phrase avant de choisir.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-PS-TOMATO",
+            "version": 1
+          },
+          "promptFr": "Touche l’image où Sara cueille une tomate.",
+          "helpFr": "Cueillir, c’est détacher un fruit ou une fleur de sa plante, avec la main.",
+          "positiveFr": "Oui : Sara cueille une tomate mûre sur le plant.",
+          "retryFr": "Pas encore. Cherche la main de Sara qui détache une tomate de sa tige.",
+          "params": {
+            "choices": [
+              {
+                "key": "arroser",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-GS-GARDEN-WATER",
+                  "version": 1
+                }
+              },
+              {
+                "key": "planter",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-GS-GARDEN-PLANT",
+                  "version": 1
+                }
+              },
+              {
+                "key": "cueillir",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-GS-GARDEN-PICK",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "cueillir"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-GS-1001-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-GS-1001-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-GS-1001-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-GS-1001-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-GS-1001-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1001-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.GS.01",
+          "introFr": "Voici une pelle. Au potager, on fait beaucoup de gestes avec la terre, et certains se ressemblent. Écoute le dernier verbe.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-GS-SHOVEL",
+            "version": 1
+          },
+          "promptFr": "Touche l’image où Sara plante une petite plante.",
+          "helpFr": "Planter, c’est mettre une petite plante dans un trou, pour qu’elle pousse dans la terre.",
+          "positiveFr": "Oui : Sara met la petite plante dans la terre. Elle plante.",
+          "retryFr": "Pas encore. Creuser, c’est seulement faire le trou. Cherche Sara qui met la petite plante dans la terre.",
+          "params": {
+            "choices": [
+              {
+                "key": "planter",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-GS-GARDEN-PLANT",
+                  "version": 1
+                }
+              },
+              {
+                "key": "creuser",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-GS-GARDEN-DIG",
+                  "version": 1
+                }
+              },
+              {
+                "key": "arroser",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-GS-GARDEN-WATER",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "planter"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-GS-1001-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-GS-1001-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-GS-1001-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-GS-1001-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-GS-1001-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are OCT-ILLUS-01 candidates; reused DEC-ILLUS-01 pictures are December candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-WATERING-CAN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un arrosoir.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1001-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-GS-GARDEN-DIG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Sara creuse un trou avec une bêche.",
+        "contentDetail": "NEW (OCT-ILLUS-01, ai_generation): Series GS-GARDEN (5 pictures, generate as one consistent set): the same girl Sara (about 6 years old, Congolese, short braids, yellow T-shirt, green shorts, sandals) in the same small vegetable bed of a DRC family courtyard, same camera, same framing (whole body, three-quarter side view, Sara in the centre; in the foreground a bed with a row of three tomato plants carrying a few red tomatoes on the left, and a strip of bare dark soil on the right). Le jardin d'Oka style: flat warm colours, soft brown outlines, plain light background. Only her action and the single tool she holds change between the five pictures; everything else is identical. No other people, no animals, no text, letters or numbers, no basket, no tool lying on the ground, nothing that shows a second action. THIS PICTURE (DIG): Sara stands and pushes a garden spade into the strip of bare soil with her foot on the blade; a small pile of earth lies … (full brief: OCT-ILLUS-01 manifest)",
+        "usedBy": [
+          "GS:gs1001-1:choice:creuser",
+          "GS:gs1001-3:choice:creuser"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-GS-GARDEN-RAKE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Sara ratisse la terre avec un râteau.",
+        "contentDetail": "NEW (OCT-ILLUS-01, ai_generation): Series GS-GARDEN (5 pictures, generate as one consistent set): the same girl Sara (about 6 years old, Congolese, short braids, yellow T-shirt, green shorts, sandals) in the same small vegetable bed of a DRC family courtyard, same camera, same framing (whole body, three-quarter side view, Sara in the centre; in the foreground a bed with a row of three tomato plants carrying a few red tomatoes on the left, and a strip of bare dark soil on the right). Le jardin d'Oka style: flat warm colours, soft brown outlines, plain light background. Only her action and the single tool she holds change between the five pictures; everything else is identical. No other people, no animals, no text, letters or numbers, no basket, no tool lying on the ground, nothing that shows a second action. THIS PICTURE (RAKE): Sara stands and pulls a rake (long wooden handle, row of metal teeth) across the strip of bare soil; the teeth touch … (full brief: OCT-ILLUS-01 manifest)",
+        "usedBy": [
+          "GS:gs1001-1:choice:ratisser"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-GS-GARDEN-PLANT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Sara plante une petite plante dans la terre.",
+        "contentDetail": "NEW (OCT-ILLUS-01, ai_generation): Series GS-GARDEN (5 pictures, generate as one consistent set): the same girl Sara (about 6 years old, Congolese, short braids, yellow T-shirt, green shorts, sandals) in the same small vegetable bed of a DRC family courtyard, same camera, same framing (whole body, three-quarter side view, Sara in the centre; in the foreground a bed with a row of three tomato plants carrying a few red tomatoes on the left, and a strip of bare dark soil on the right). Le jardin d'Oka style: flat warm colours, soft brown outlines, plain light background. Only her action and the single tool she holds change between the five pictures; everything else is identical. No other people, no animals, no text, letters or numbers, no basket, no tool lying on the ground, nothing that shows a second action. THIS PICTURE (PLANT): Sara kneels at the strip of bare soil and, with both hands, puts a small young seedling (a few leaves, roots with … (full brief: OCT-ILLUS-01 manifest)",
+        "usedBy": [
+          "GS:gs1001-1:choice:planter",
+          "GS:gs1001-2:choice:planter",
+          "GS:gs1001-3:choice:planter"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-TOMATO",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une tomate.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1001-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-GS-GARDEN-WATER",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Sara arrose les plants de tomates avec un arrosoir.",
+        "contentDetail": "NEW (OCT-ILLUS-01, ai_generation): Series GS-GARDEN (5 pictures, generate as one consistent set): the same girl Sara (about 6 years old, Congolese, short braids, yellow T-shirt, green shorts, sandals) in the same small vegetable bed of a DRC family courtyard, same camera, same framing (whole body, three-quarter side view, Sara in the centre; in the foreground a bed with a row of three tomato plants carrying a few red tomatoes on the left, and a strip of bare dark soil on the right). Le jardin d'Oka style: flat warm colours, soft brown outlines, plain light background. Only her action and the single tool she holds change between the five pictures; everything else is identical. No other people, no animals, no text, letters or numbers, no basket, no tool lying on the ground, nothing that shows a second action. THIS PICTURE (WATER): Sara stands and tilts a green watering can over the tomato plants; drops of water fall on the leaves. Her hands hold … (full brief: OCT-ILLUS-01 manifest)",
+        "usedBy": [
+          "GS:gs1001-2:choice:arroser",
+          "GS:gs1001-3:choice:arroser"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-GS-GARDEN-PICK",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Sara cueille une tomate rouge sur le plant.",
+        "contentDetail": "NEW (OCT-ILLUS-01, ai_generation): Series GS-GARDEN (5 pictures, generate as one consistent set): the same girl Sara (about 6 years old, Congolese, short braids, yellow T-shirt, green shorts, sandals) in the same small vegetable bed of a DRC family courtyard, same camera, same framing (whole body, three-quarter side view, Sara in the centre; in the foreground a bed with a row of three tomato plants carrying a few red tomatoes on the left, and a strip of bare dark soil on the right). Le jardin d'Oka style: flat warm colours, soft brown outlines, plain light background. Only her action and the single tool she holds change between the five pictures; everything else is identical. No other people, no animals, no text, letters or numbers, no basket, no tool lying on the ground, nothing that shows a second action. THIS PICTURE (PICK): Sara stands next to a tomato plant and, with one hand, detaches a red ripe tomato from its stem; the tomato is in her … (full brief: OCT-ILLUS-01 manifest)",
+        "usedBy": [
+          "GS:gs1001-2:choice:cueillir"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-SHOVEL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une pelle.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1001-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1001-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1001-1:intro_audio"
+        ],
+        "transcriptFr": "En octobre, les pluies reviennent et on prépare le potager. Chaque geste du jardinier a son verbe précis. Un exemple : avec l’arrosoir, on arrose les plantes."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1001-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1001-1:prompt_audio"
+        ],
+        "transcriptFr": "Touche l’image où Sara ratisse la terre."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1001-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1001-1:help_audio"
+        ],
+        "transcriptFr": "Ratisser, c’est passer le râteau sur la terre pour la rendre bien lisse. Cherche l’outil avec des dents."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1001-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1001-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : Sara ratisse la terre avec le râteau."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1001-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1001-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute « ratisse » : quel outil sert à ratisser ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1001-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1001-2:intro_audio"
+        ],
+        "transcriptFr": "Les tomates du potager sont bien rouges : elles sont mûres. Écoute bien le verbe de la phrase avant de choisir."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1001-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1001-2:prompt_audio"
+        ],
+        "transcriptFr": "Touche l’image où Sara cueille une tomate."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1001-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1001-2:help_audio"
+        ],
+        "transcriptFr": "Cueillir, c’est détacher un fruit ou une fleur de sa plante, avec la main."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1001-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1001-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : Sara cueille une tomate mûre sur le plant."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1001-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1001-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cherche la main de Sara qui détache une tomate de sa tige."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1001-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1001-3:intro_audio"
+        ],
+        "transcriptFr": "Voici une pelle. Au potager, on fait beaucoup de gestes avec la terre, et certains se ressemblent. Écoute le dernier verbe."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1001-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1001-3:prompt_audio"
+        ],
+        "transcriptFr": "Touche l’image où Sara plante une petite plante."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1001-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1001-3:help_audio"
+        ],
+        "transcriptFr": "Planter, c’est mettre une petite plante dans un trou, pour qu’elle pousse dans la terre."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1001-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1001-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : Sara met la petite plante dans la terre. Elle plante."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1001-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1001-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Creuser, c’est seulement faire le trou. Cherche Sara qui met la petite plante dans la terre."
+      }
+    ]
+  }
+}

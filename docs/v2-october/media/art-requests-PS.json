@@ -1,0 +1,416 @@
+{
+  "requests": [
+    {
+      "mediaId": "MED2-OCT-ART-COLL-BANANA-1",
+      "version": 1,
+      "altFr": "Une banane.",
+      "brief": "Exactly 1 copies of the library sprite MED2-P04-ART-B3-PS-BANANA-SPRITE, same size, no overlap, in tidy rows.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-13/PS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-COLL-BANANA-2",
+      "version": 1,
+      "altFr": "Deux bananes.",
+      "brief": "Exactly 2 copies of the library sprite MED2-P04-ART-B3-PS-BANANA-SPRITE, same size, no overlap, in tidy rows.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-13/PS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-COLL-BANANA-3",
+      "version": 1,
+      "altFr": "Trois bananes.",
+      "brief": "Exactly 3 copies of the library sprite MED2-P04-ART-B3-PS-BANANA-SPRITE, same size, no overlap, in tidy rows.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-13/PS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-COLL-CHICK-1",
+      "version": 1,
+      "altFr": "Un poussin.",
+      "brief": "Exactly 1 copies of the library sprite MED2-P04-ART-B2-PS-CHICK, same size, no overlap, in tidy rows.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-29/PS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-COLL-CHICK-2",
+      "version": 1,
+      "altFr": "Deux poussins.",
+      "brief": "Exactly 2 copies of the library sprite MED2-P04-ART-B2-PS-CHICK, same size, no overlap, in tidy rows.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-29/PS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-COLL-CHICK-3",
+      "version": 1,
+      "altFr": "Trois poussins.",
+      "brief": "Exactly 3 copies of the library sprite MED2-P04-ART-B2-PS-CHICK, same size, no overlap, in tidy rows.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-29/PS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-PS-BODY-EAR",
+      "version": 1,
+      "altFr": "L’oreille d’un enfant, en gros plan.",
+      "brief": "Close-up of ONE EAR of the child, side view, centred, with a little curly hair and cheek around it. No eye, no nose, no mouth visible; no hand near the ear. Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
+      "aspect": "square",
+      "production": "ai_generation",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-05/PS",
+        "2026-10-14/PS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-PS-BODY-EYES",
+      "version": 1,
+      "altFr": "Les deux yeux d’un enfant, en gros plan.",
+      "brief": "Close-up of the child's TWO EYES only, front view, wide open and friendly, with the eyebrows; horizontal band of the face centred on the card. The nose tip and the mouth must be OUTSIDE the frame; no ears visible. Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
+      "aspect": "square",
+      "production": "ai_generation",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-05/PS",
+        "2026-10-14/PS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-PS-BODY-FEET",
+      "version": 1,
+      "altFr": "Les deux pieds nus d’un enfant.",
+      "brief": "The child's TWO BARE FEET only, seen from the front and slightly above, standing side by side on a plain woven mat, ankles at the top edge of the card. No hands, no face, no shoes or sandals, nothing else on the mat. Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
+      "aspect": "square",
+      "production": "ai_generation",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-14/PS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-PS-BODY-HANDS",
+      "version": 1,
+      "altFr": "Les deux mains d’un enfant, ouvertes.",
+      "brief": "The child's TWO HANDS only, open, palms facing the viewer, fingers spread, side by side, wrists at the bottom edge of the card. No face, no feet, no sleeves pattern, nothing held. Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
+      "aspect": "square",
+      "production": "ai_generation",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-14/PS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-PS-BODY-MOUTH",
+      "version": 1,
+      "altFr": "La bouche d’un enfant qui sourit, en gros plan.",
+      "brief": "Close-up of the child's MOUTH only, front view, gently smiling with lips and a few teeth visible, a little chin below. The nose and the eyes must be OUTSIDE the frame (crop just under the nostrils). Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
+      "aspect": "square",
+      "production": "ai_generation",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-05/PS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-PS-BODY-NOSE",
+      "version": 1,
+      "altFr": "Le nez d’un enfant, en gros plan.",
+      "brief": "Close-up of the child's NOSE only, front view, centred and filling about half the card, with a little cheek skin around it. The eyes and the mouth must be OUTSIDE the frame (crop just below the eyes and just above the upper lip) so that nothing else could be an answer. Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
+      "aspect": "square",
+      "production": "ai_generation",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-05/PS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SHAPE-CIRCLE-GREEN",
+      "version": 1,
+      "altFr": "Un rond vert.",
+      "brief": "Flat green circle card.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-23/PS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SHAPE-CIRCLE-PURPLE",
+      "version": 1,
+      "altFr": "Un rond violet.",
+      "brief": "Flat purple circle card.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-23/PS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-GREEN",
+      "version": 1,
+      "altFr": "Un carré vert.",
+      "brief": "Flat green square card.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-23/PS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-PURPLE",
+      "version": 1,
+      "altFr": "Un carré violet.",
+      "brief": "Flat purple square card.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-23/PS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-GREEN-SIDE",
+      "version": 1,
+      "altFr": "Un triangle vert, la pointe sur le côté.",
+      "brief": "Flat green triangle (side) card.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-23/PS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SIL-BALL",
+      "version": 1,
+      "altFr": "La silhouette d’une balle.",
+      "brief": "Silhouette of the library picture MED2-P04-ART-BALL: its outline filled with one flat dark slate colour, no inner detail.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-16/PS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SIL-BANANA",
+      "version": 1,
+      "altFr": "La silhouette d’une banane.",
+      "brief": "Silhouette of the library picture MED2-P04-ART-B3-PS-BANANA-SPRITE: its outline filled with one flat dark slate colour, no inner detail.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-07/PS",
+        "2026-10-16/PS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SIL-BIRD-SMALL",
+      "version": 1,
+      "altFr": "La petite silhouette d’un oiseau.",
+      "brief": "Silhouette of the library picture MED2-PILOT-ART-BIRD: its outline filled with one flat dark slate colour, no inner detail, drawn at 55 % of the normal size.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-29/PS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SIL-BUCKET",
+      "version": 1,
+      "altFr": "La silhouette d’un seau.",
+      "brief": "Silhouette of the library picture MED2-P04-ART-B3-PS-BUCKET: its outline filled with one flat dark slate colour, no inner detail.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-07/PS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SIL-BUCKET-SMALL",
+      "version": 1,
+      "altFr": "La petite silhouette d’un seau.",
+      "brief": "Silhouette of the library picture MED2-P04-ART-B3-PS-BUCKET: its outline filled with one flat dark slate colour, no inner detail, drawn at 55 % of the normal size.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-16/PS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SIL-CAT-SMALL",
+      "version": 1,
+      "altFr": "La petite silhouette d’un chat.",
+      "brief": "Silhouette of the library picture MED2-PILOT-ART-CAT: its outline filled with one flat dark slate colour, no inner detail, drawn at 55 % of the normal size.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-07/PS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SIL-CUP",
+      "version": 1,
+      "altFr": "La silhouette d’une tasse.",
+      "brief": "Silhouette of the library picture MED2-P04-ART-CUP: its outline filled with one flat dark slate colour, no inner detail.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-07/PS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SIL-CUP-SMALL",
+      "version": 1,
+      "altFr": "La petite silhouette d’une tasse.",
+      "brief": "Silhouette of the library picture MED2-P04-ART-CUP: its outline filled with one flat dark slate colour, no inner detail, drawn at 55 % of the normal size.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-16/PS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SIL-DOG-SMALL",
+      "version": 1,
+      "altFr": "La petite silhouette d’un chien.",
+      "brief": "Silhouette of the library picture MED2-P04-ART-B3-PS-DOG: its outline filled with one flat dark slate colour, no inner detail, drawn at 55 % of the normal size.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-07/PS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SIL-GOAT-SMALL",
+      "version": 1,
+      "altFr": "La petite silhouette d’une chèvre.",
+      "brief": "Silhouette of the library picture MED2-P04-ART-B3-PS-GOAT: its outline filled with one flat dark slate colour, no inner detail, drawn at 55 % of the normal size.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-29/PS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SIL-HEN-SMALL",
+      "version": 1,
+      "altFr": "La petite silhouette d’une poule.",
+      "brief": "Silhouette of the library picture MED2-PILOT-ART-HEN: its outline filled with one flat dark slate colour, no inner detail, drawn at 55 % of the normal size.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-29/PS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SIL-LEAF",
+      "version": 1,
+      "altFr": "La silhouette d’une feuille.",
+      "brief": "Silhouette of the library picture MED2-PILOT-ART-LEAF: its outline filled with one flat dark slate colour, no inner detail.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-16/PS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SIL-LEAF-SMALL",
+      "version": 1,
+      "altFr": "La petite silhouette d’une feuille.",
+      "brief": "Silhouette of the library picture MED2-PILOT-ART-LEAF: its outline filled with one flat dark slate colour, no inner detail, drawn at 55 % of the normal size.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-16/PS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SIL-TURTLE-SMALL",
+      "version": 1,
+      "altFr": "La petite silhouette d’une tortue.",
+      "brief": "Silhouette of the library picture MED2-PILOT-ART-TURTLE: its outline filled with one flat dark slate colour, no inner detail, drawn at 55 % of the normal size.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-07/PS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SIL-UMBRELLA",
+      "version": 1,
+      "altFr": "La silhouette d’un parapluie.",
+      "brief": "Silhouette of the library picture MED2-P04-ART-B2-GS-UMBRELLA: its outline filled with one flat dark slate colour, no inner detail.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-07/PS",
+        "2026-10-16/PS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SIL-UMBRELLA-SMALL",
+      "version": 1,
+      "altFr": "La petite silhouette d’un parapluie.",
+      "brief": "Silhouette of the library picture MED2-P04-ART-B2-GS-UMBRELLA: its outline filled with one flat dark slate colour, no inner detail, drawn at 55 % of the normal size.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-16/PS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SIL-WATERING-CAN",
+      "version": 1,
+      "altFr": "La silhouette d’un arrosoir.",
+      "brief": "Silhouette of the library picture MED2-P04-ART-B3-GS-WATERING-CAN: its outline filled with one flat dark slate colour, no inner detail.",
+      "aspect": "square",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-07/PS"
+      ]
+    }
+  ]
+}

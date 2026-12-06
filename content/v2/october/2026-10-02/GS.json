@@ -1,0 +1,181 @@
+{
+  "fixture": {
+    "grade": "GS",
+    "plannedDate": "2026-10-02",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Dix, de toutes les façons",
+      "parentSummaryFr": "Votre enfant trouve un groupe qui a autant d’objets qu’un modèle placé autrement, puis le groupe qui en a le plus, jusqu’à dix. Il compte au lieu de regarder la place prise. À la maison, vous pouvez poser huit cuillères serrées, puis écartées, et demander s’il y en a toujours autant. C’est facultatif.",
+      "objectiveIds": [
+        "MAT.CARD.GS.01"
+      ],
+      "activities": [
+        {
+          "key": "gs1002-1",
+          "kind": "match_equal_sets",
+          "objectiveId": "MAT.CARD.GS.01",
+          "introFr": "Un nombre ne change pas quand on déplace les objets. Regarde : un poisson d’un côté, un poisson de l’autre. Ils sont placés autrement, mais il y en a autant.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-MS-DEMO-FISH-ONE-ONE",
+            "version": 1
+          },
+          "promptFr": "Touche le groupe qui a autant de feuilles que le modèle a de cailloux.",
+          "helpFr": "Compte les cailloux du modèle en pointant chacun une fois. Puis compte les feuilles de chaque groupe.",
+          "positiveFr": "Oui : huit cailloux et huit feuilles. Serrées ou écartées, il y en a autant.",
+          "retryFr": "Pas encore. Les feuilles sont serrées : compte-les une à une, sans en sauter.",
+          "params": {
+            "model": {
+              "key": "modele",
+              "labelFr": "le modèle",
+              "illustration": {
+                "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-8-SPREAD",
+                "version": 1
+              },
+              "quantity": 8,
+              "distribution": "spread"
+            },
+            "groups": [
+              {
+                "key": "premier",
+                "labelFr": "le premier groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-LEAF-9-COMPACT",
+                  "version": 1
+                },
+                "quantity": 9,
+                "distribution": "compact"
+              },
+              {
+                "key": "deuxieme",
+                "labelFr": "le deuxième groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-LEAF-7-COMPACT",
+                  "version": 1
+                },
+                "quantity": 7,
+                "distribution": "compact"
+              },
+              {
+                "key": "troisieme",
+                "labelFr": "le troisième groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-LEAF-8-COMPACT",
+                  "version": 1
+                },
+                "quantity": 8,
+                "distribution": "compact"
+              }
+            ]
+          }
+        },
+        {
+          "key": "gs1002-2",
+          "kind": "match_equal_sets",
+          "objectiveId": "MAT.CARD.GS.01",
+          "introFr": "Voici un fanion, un petit drapeau. Dans le modèle, les fanions sont bien écartés. Dans les groupes, les cailloux sont serrés. Pour savoir s’il y en a autant, on compte.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B5-GS-PENNANT",
+            "version": 1
+          },
+          "promptFr": "Touche le groupe qui a autant de cailloux que le modèle a de fanions.",
+          "helpFr": "Compte d’abord les fanions du modèle. Puis cherche le groupe de cailloux qui a le même nombre.",
+          "positiveFr": "Oui : sept fanions et sept cailloux. La place change, le nombre reste le même.",
+          "retryFr": "Pas encore. Recompte les fanions du modèle, puis compte les cailloux d’un autre groupe.",
+          "params": {
+            "model": {
+              "key": "modele",
+              "labelFr": "le modèle",
+              "illustration": {
+                "mediaId": "MED2-P04-ART-B5-GS-PENNANT-7-SPREAD",
+                "version": 1
+              },
+              "quantity": 7,
+              "distribution": "spread"
+            },
+            "groups": [
+              {
+                "key": "premier",
+                "labelFr": "le premier groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-9-COMPACT",
+                  "version": 1
+                },
+                "quantity": 9,
+                "distribution": "compact"
+              },
+              {
+                "key": "deuxieme",
+                "labelFr": "le deuxième groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-7-COMPACT",
+                  "version": 1
+                },
+                "quantity": 7,
+                "distribution": "compact"
+              },
+              {
+                "key": "troisieme",
+                "labelFr": "le troisième groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-6-COMPACT",
+                  "version": 1
+                },
+                "quantity": 6,
+                "distribution": "compact"
+              }
+            ]
+          }
+        },
+        {
+          "key": "gs1002-3",
+          "kind": "compare_quantities",
+          "objectiveId": "MAT.CARD.GS.01",
+          "introFr": "Un exemple avec des coquillages : trois bien écartés, sept rapprochés. Les trois prennent plus de place, mais sept, c’est plus. Pour savoir, je compte.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-DEMO-GS-3-7",
+            "version": 2
+          },
+          "promptFr": "Touche le groupe où il y a le plus de fanions.",
+          "helpFr": "Les groupes écartés paraissent plus grands. Compte chaque groupe jusqu’au bout avant de choisir.",
+          "positiveFr": "Oui : dix fanions, tout serrés. Dix, c’est plus que huit et plus que sept.",
+          "retryFr": "Pas encore. Le groupe qui prend le plus de place n’a pas forcément le plus de fanions. Compte.",
+          "params": {
+            "target": "most",
+            "groups": [
+              {
+                "key": "groupe-1",
+                "labelFr": "le premier groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-GS-PENNANT-10-COMPACT",
+                  "version": 1
+                },
+                "quantity": 10,
+                "distribution": "compact"
+              },
+              {
+                "key": "groupe-2",
+                "labelFr": "le deuxième groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-GS-PENNANT-7-SPREAD",
+                  "version": 1
+                },
+                "quantity": 7,
+                "distribution": "spread"
+              },
+              {
+                "key": "groupe-3",
+                "labelFr": "le troisième groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-GS-PENNANT-8-SPREAD",
+                  "version": 1
+                },
+                "quantity": 8,
+                "distribution": "spread"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
