@@ -1,0 +1,656 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-1008",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-10-12",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Ça commence comme « poule »",
+      "parentSummaryFr": "Votre enfant écoute un mot modèle (« poule », « papa », « maman ») et trouve ou trie les images dont le nom commence par le même son. Il s’agit de sons entendus dans des mots entiers, pas de lettres. À la maison, vous pouvez jouer à trouver des objets qui commencent comme « papa » ou comme « maman ». C’est facultatif.",
+      "objectiveIds": [
+        "LAN.PHON.GS.01"
+      ],
+      "activities": [
+        {
+          "key": "gs1012-1",
+          "kind": "sort_by_group",
+          "objectiveId": "LAN.PHON.GS.01",
+          "introFr": "Voici une poule. Écoute le tout début de son nom : « poule ». Les mots « papa » et « pain » commencent par le même son que « poule ».",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-HEN",
+            "version": 2
+          },
+          "promptFr": "Range chaque image : son nom commence comme « poule », ou il commence autrement.",
+          "helpFr": "Dis le nom de l’image tout doucement, puis « poule ». Le tout début des deux mots est-il pareil ?",
+          "positiveFr": "Oui : « poussin », « pantalon » et « poivron » commencent comme « poule ».",
+          "retryFr": "Pas encore. Une image n’est pas dans le bon panier. Redis « poule », puis son nom, tout doucement.",
+          "params": {
+            "groups": [
+              {
+                "key": "comme",
+                "labelFr": "comme poule",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-BASKET-RED",
+                  "version": 1
+                }
+              },
+              {
+                "key": "autre",
+                "labelFr": "pas comme poule",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-BASKET-YELLOW",
+                  "version": 1
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "balle",
+                "labelFr": "la balle",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-BALL",
+                  "version": 1
+                },
+                "groupKey": "autre"
+              },
+              {
+                "key": "poussin",
+                "labelFr": "le poussin",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-CHICK",
+                  "version": 1
+                },
+                "groupKey": "comme"
+              },
+              {
+                "key": "bol",
+                "labelFr": "le bol",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-BOWL",
+                  "version": 1
+                },
+                "groupKey": "autre"
+              },
+              {
+                "key": "pantalon",
+                "labelFr": "le pantalon",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-TROUSERS",
+                  "version": 1
+                },
+                "groupKey": "comme"
+              },
+              {
+                "key": "chaise",
+                "labelFr": "la chaise",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-CHAIR",
+                  "version": 1
+                },
+                "groupKey": "autre"
+              },
+              {
+                "key": "poivron",
+                "labelFr": "le poivron",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-PEPPER",
+                  "version": 1
+                },
+                "groupKey": "comme"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-GS-1012-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-GS-1012-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-GS-1012-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-GS-1012-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-GS-1012-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1012-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.PHON.GS.01",
+          "introFr": "Garde le début de « poule » dans ta tête. Cette fois, le mot modèle, c’est « papa ».",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Quel mot commence comme « papa » ?",
+          "helpFr": "Dis chaque nom : le bol, le poisson, la tortue. Écoute seulement le tout premier son.",
+          "positiveFr": "Oui : « poisson » commence comme « papa », et comme « poule ».",
+          "retryFr": "Pas encore. Dis « papa » doucement, puis chaque nom. Lequel commence avec le même son ?",
+          "params": {
+            "choices": [
+              {
+                "key": "bol",
+                "labelFr": "le bol",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-BOWL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "poisson",
+                "labelFr": "le poisson",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-MS-FISH-ITEM",
+                  "version": 1
+                }
+              },
+              {
+                "key": "tortue",
+                "labelFr": "la tortue",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-TURTLE",
+                  "version": 2
+                }
+              }
+            ],
+            "correctKey": "poisson"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-GS-1012-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-GS-1012-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-GS-1012-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-GS-1012-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-GS-1012-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1012-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.PHON.GS.01",
+          "introFr": "Maintenant, un autre son. Écoute : « maman », « marmite ». Ces deux mots commencent pareil, la bouche fermée.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-MS-POT",
+            "version": 1
+          },
+          "promptFr": "Quel mot commence comme « maman » ?",
+          "helpFr": "Dis chaque nom : le marteau, la natte, le livre. Lequel commence comme « maman », la bouche fermée ?",
+          "positiveFr": "Oui : « marteau » commence comme « maman ».",
+          "retryFr": "Pas encore. « Natte » commence presque pareil, mais ce n’est pas le même son. Écoute encore le début.",
+          "params": {
+            "choices": [
+              {
+                "key": "marteau",
+                "labelFr": "le marteau",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-HAMMER",
+                  "version": 1
+                }
+              },
+              {
+                "key": "natte",
+                "labelFr": "la natte",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-MAT",
+                  "version": 1
+                }
+              },
+              {
+                "key": "livre",
+                "labelFr": "le livre",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-BOOK",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "marteau"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-GS-1012-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-GS-1012-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-GS-1012-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-GS-1012-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-GS-1012-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are OCT-ILLUS-01 candidates; reused DEC-ILLUS-01 pictures are December candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-PILOT-ART-HEN",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une poule.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1012-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-BASKET-RED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un panier rouge.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1012-1:group:comme"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-BASKET-YELLOW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un panier jaune.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1012-1:group:autre"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-BALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une balle.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1012-1:item:balle"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-CHICK",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un poussin.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1012-1:item:poussin"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-BOWL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un bol.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1012-1:item:bol",
+          "GS:gs1012-2:choice:bol"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-TROUSERS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un pantalon.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1012-1:item:pantalon"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-CHAIR",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une chaise.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1012-1:item:chaise"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-PEPPER",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un poivron.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1012-1:item:poivron"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1012-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-MS-FISH-ITEM",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un poisson.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1012-2:choice:poisson"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-TURTLE",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une tortue.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1012-2:choice:tortue"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-POT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une marmite.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1012-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-HAMMER",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un marteau.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1012-3:choice:marteau"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-MAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une natte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1012-3:choice:natte"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-BOOK",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un livre.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1012-3:choice:livre"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1012-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1012-1:intro_audio"
+        ],
+        "transcriptFr": "Voici une poule. Écoute le tout début de son nom : « poule ». Les mots « papa » et « pain » commencent par le même son que « poule »."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1012-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1012-1:prompt_audio"
+        ],
+        "transcriptFr": "Range chaque image : son nom commence comme « poule », ou il commence autrement."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1012-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1012-1:help_audio"
+        ],
+        "transcriptFr": "Dis le nom de l’image tout doucement, puis « poule ». Le tout début des deux mots est-il pareil ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1012-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1012-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : « poussin », « pantalon » et « poivron » commencent comme « poule »."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1012-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1012-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Une image n’est pas dans le bon panier. Redis « poule », puis son nom, tout doucement."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1012-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1012-2:intro_audio"
+        ],
+        "transcriptFr": "Garde le début de « poule » dans ta tête. Cette fois, le mot modèle, c’est « papa »."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1012-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1012-2:prompt_audio"
+        ],
+        "transcriptFr": "Quel mot commence comme « papa » ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1012-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1012-2:help_audio"
+        ],
+        "transcriptFr": "Dis chaque nom : le bol, le poisson, la tortue. Écoute seulement le tout premier son."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1012-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1012-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : « poisson » commence comme « papa », et comme « poule »."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1012-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1012-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Dis « papa » doucement, puis chaque nom. Lequel commence avec le même son ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1012-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1012-3:intro_audio"
+        ],
+        "transcriptFr": "Maintenant, un autre son. Écoute : « maman », « marmite ». Ces deux mots commencent pareil, la bouche fermée."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1012-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1012-3:prompt_audio"
+        ],
+        "transcriptFr": "Quel mot commence comme « maman » ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1012-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1012-3:help_audio"
+        ],
+        "transcriptFr": "Dis chaque nom : le marteau, la natte, le livre. Lequel commence comme « maman », la bouche fermée ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1012-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1012-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : « marteau » commence comme « maman »."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1012-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1012-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. « Natte » commence presque pareil, mais ce n’est pas le même son. Écoute encore le début."
+      }
+    ]
+  }
+}

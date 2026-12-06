@@ -1,0 +1,635 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-1020",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-10-28",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Les pièces du chariot",
+      "parentSummaryFr": "Votre enfant cherche le dessin qu’une pièce peut compléter (la caisse du chariot, le haut de l’arbre), puis range des formes avec les carrés ou avec les rectangles, même tournées. À la maison, si vous voulez, cherchez ensemble des objets carrés et des objets en rectangle, comme une porte ou un livre. C’est facultatif.",
+      "objectiveIds": [
+        "MAT.SHAPE.MS.02",
+        "MAT.SHAPE.MS.01"
+      ],
+      "activities": [
+        {
+          "key": "ms1028-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.SHAPE.MS.02",
+          "introFr": "Oka a trouvé cette pièce : un rectangle bleu, avec deux grands côtés et deux petits côtés. Où peut-elle aller ? Regarde bien les places en pointillés.",
+          "introIllustration": {
+            "mediaId": "MED2-OCT-ART-SHAPE-RECTANGLE-BLUE",
+            "version": 1
+          },
+          "promptFr": "Touche le dessin que le rectangle bleu peut compléter.",
+          "helpFr": "Regarde la forme de chaque place vide. Laquelle a deux grands côtés et deux petits ?",
+          "positiveFr": "Oui : le rectangle fait la caisse du chariot.",
+          "retryFr": "Pas encore. Cherche une place vide allongée, avec quatre côtés.",
+          "params": {
+            "choices": [
+              {
+                "key": "escargot",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-CONFIG-SNAIL-NO-SHELL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "bateau",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-CONFIG-BOAT-NO-SAIL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "chariot",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-CONFIG-CART-NO-BODY",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "chariot"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-MS-1028-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-MS-1028-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-MS-1028-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-MS-1028-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-MS-1028-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1028-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.SHAPE.MS.02",
+          "introFr": "Maintenant, Oka a un rond vert. Où va-t-il ? Regarde bien les places vides.",
+          "introIllustration": {
+            "mediaId": "MED2-OCT-ART-SHAPE-CIRCLE-GREEN",
+            "version": 1
+          },
+          "promptFr": "Touche le dessin que le rond vert peut compléter.",
+          "helpFr": "Cherche une place vide toute ronde, sans coins.",
+          "positiveFr": "Bravo : le rond vert fait le haut de l’arbre.",
+          "retryFr": "Pas encore. La place d’un rond n’a ni coin ni pointe.",
+          "params": {
+            "choices": [
+              {
+                "key": "arbre",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-CONFIG-TREE-NO-TOP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "fusee",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-CONFIG-ROCKET-NO-FINS",
+                  "version": 1
+                }
+              },
+              {
+                "key": "bateau",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-CONFIG-BOAT-NO-HULL",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "arbre"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-MS-1028-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-MS-1028-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-MS-1028-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-MS-1028-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-MS-1028-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1028-3",
+          "kind": "sort_by_group",
+          "objectiveId": "MAT.SHAPE.MS.01",
+          "introFr": "Un carré a quatre côtés pareils. Un rectangle a deux grands côtés et deux petits côtés. Même tournés, ils gardent leur nom.",
+          "introIllustration": {
+            "mediaId": "MED2-OCT-ART-SHAPE-RECTANGLE-GREEN",
+            "version": 1
+          },
+          "promptFr": "Range chaque forme avec les carrés ou avec les rectangles.",
+          "helpFr": "Regarde les côtés : sont-ils tous pareils, ou deux sont-ils plus longs ?",
+          "positiveFr": "Oui : les carrés ont quatre côtés pareils, les rectangles deux grands côtés.",
+          "retryFr": "Pas encore. Compare les côtés de la forme, même si elle est tournée.",
+          "params": {
+            "groups": [
+              {
+                "key": "carres",
+                "labelFr": "les carrés",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-BLUE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "rectangles",
+                "labelFr": "les rectangles",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SHAPE-RECTANGLE-GREEN",
+                  "version": 1
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "rouge",
+                "labelFr": "la forme rouge",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SHAPE-RECTANGLE-RED-TURNED",
+                  "version": 1
+                },
+                "groupKey": "rectangles"
+              },
+              {
+                "key": "verte",
+                "labelFr": "la forme verte",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-GREEN-BIG",
+                  "version": 1
+                },
+                "groupKey": "carres"
+              },
+              {
+                "key": "jaune",
+                "labelFr": "la forme jaune",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SHAPE-RECTANGLE-YELLOW-SMALL",
+                  "version": 1
+                },
+                "groupKey": "rectangles"
+              },
+              {
+                "key": "violette",
+                "labelFr": "la forme violette",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-PURPLE-SMALL-TURNED",
+                  "version": 1
+                },
+                "groupKey": "carres"
+              },
+              {
+                "key": "orange",
+                "labelFr": "la forme orange",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SHAPE-RECTANGLE-ORANGE-BIG",
+                  "version": 1
+                },
+                "groupKey": "rectangles"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-MS-1028-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-MS-1028-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-MS-1028-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-MS-1028-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-MS-1028-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are OCT-ILLUS-01 candidates; reused DEC-ILLUS-01 pictures are December candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-OCT-ART-SHAPE-RECTANGLE-BLUE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un rectangle bleu.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_geometric): Flat blue rectangle card.",
+        "usedBy": [
+          "MS:ms1028-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-CONFIG-SNAIL-NO-SHELL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un long rectangle vert : il manque la coquille ronde de l’escargot.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_geometric): Configuration snail with the shell missing: its place is a dashed outline.",
+        "usedBy": [
+          "MS:ms1028-1:choice:escargot"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-CONFIG-BOAT-NO-SAIL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un rectangle bleu sur l’eau : il manque la voile du bateau.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_geometric): Configuration boat with the sail missing: its place is a dashed outline.",
+        "usedBy": [
+          "MS:ms1028-1:choice:bateau"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-CONFIG-CART-NO-BODY",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Deux ronds jaunes : il manque la caisse du chariot.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_geometric): Configuration cart with the body missing: its place is a dashed outline.",
+        "usedBy": [
+          "MS:ms1028-1:choice:chariot"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SHAPE-CIRCLE-GREEN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un rond vert.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_geometric): Flat green circle card.",
+        "usedBy": [
+          "MS:ms1028-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-CONFIG-TREE-NO-TOP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un rectangle marron : il manque le haut de l’arbre.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_geometric): Configuration tree with the top missing: its place is a dashed outline.",
+        "usedBy": [
+          "MS:ms1028-2:choice:arbre"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-CONFIG-ROCKET-NO-FINS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une fusée sans ailerons : il manque les deux petits triangles du bas.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_geometric): Configuration rocket with the fins missing: its place is a dashed outline.",
+        "usedBy": [
+          "MS:ms1028-2:choice:fusee"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-CONFIG-BOAT-NO-HULL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un triangle rouge : il manque la coque du bateau.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_geometric): Configuration boat with the hull missing: its place is a dashed outline.",
+        "usedBy": [
+          "MS:ms1028-2:choice:bateau"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SHAPE-RECTANGLE-GREEN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un rectangle vert.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_geometric): Flat green rectangle card.",
+        "usedBy": [
+          "MS:ms1028-3:intro_illustration",
+          "MS:ms1028-3:group:rectangles"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-BLUE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un carré bleu.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_geometric): Medium flat blue square, sides horizontal.",
+        "usedBy": [
+          "MS:ms1028-3:group:carres"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SHAPE-RECTANGLE-RED-TURNED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un rectangle rouge, debout.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_geometric): Flat red rectangle (turned) card.",
+        "usedBy": [
+          "MS:ms1028-3:item:rouge"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-GREEN-BIG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un grand carré vert.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_geometric): Flat green square (big) card.",
+        "usedBy": [
+          "MS:ms1028-3:item:verte"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SHAPE-RECTANGLE-YELLOW-SMALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un petit rectangle jaune.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_geometric): Flat yellow rectangle (small) card.",
+        "usedBy": [
+          "MS:ms1028-3:item:jaune"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-PURPLE-SMALL-TURNED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un petit carré violet, posé sur une pointe.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_geometric): Flat purple square (small) (turned) card.",
+        "usedBy": [
+          "MS:ms1028-3:item:violette"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SHAPE-RECTANGLE-ORANGE-BIG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un grand rectangle orange.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_geometric): Flat orange rectangle (big) card.",
+        "usedBy": [
+          "MS:ms1028-3:item:orange"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1028-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1028-1:intro_audio"
+        ],
+        "transcriptFr": "Oka a trouvé cette pièce : un rectangle bleu, avec deux grands côtés et deux petits côtés. Où peut-elle aller ? Regarde bien les places en pointillés."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1028-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1028-1:prompt_audio"
+        ],
+        "transcriptFr": "Touche le dessin que le rectangle bleu peut compléter."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1028-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1028-1:help_audio"
+        ],
+        "transcriptFr": "Regarde la forme de chaque place vide. Laquelle a deux grands côtés et deux petits ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1028-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1028-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : le rectangle fait la caisse du chariot."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1028-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1028-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cherche une place vide allongée, avec quatre côtés."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1028-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1028-2:intro_audio"
+        ],
+        "transcriptFr": "Maintenant, Oka a un rond vert. Où va-t-il ? Regarde bien les places vides."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1028-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1028-2:prompt_audio"
+        ],
+        "transcriptFr": "Touche le dessin que le rond vert peut compléter."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1028-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1028-2:help_audio"
+        ],
+        "transcriptFr": "Cherche une place vide toute ronde, sans coins."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1028-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1028-2:positive_audio"
+        ],
+        "transcriptFr": "Bravo : le rond vert fait le haut de l’arbre."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1028-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1028-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. La place d’un rond n’a ni coin ni pointe."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1028-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1028-3:intro_audio"
+        ],
+        "transcriptFr": "Un carré a quatre côtés pareils. Un rectangle a deux grands côtés et deux petits côtés. Même tournés, ils gardent leur nom."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1028-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1028-3:prompt_audio"
+        ],
+        "transcriptFr": "Range chaque forme avec les carrés ou avec les rectangles."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1028-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1028-3:help_audio"
+        ],
+        "transcriptFr": "Regarde les côtés : sont-ils tous pareils, ou deux sont-ils plus longs ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1028-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1028-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : les carrés ont quatre côtés pareils, les rectangles deux grands côtés."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1028-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1028-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Compare les côtés de la forme, même si elle est tournée."
+      }
+    ]
+  }
+}

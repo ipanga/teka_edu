@@ -1,0 +1,656 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-1003",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-10-05",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Les mots qui riment",
+      "parentSummaryFr": "Votre enfant écoute un mot modèle et trouve l’image dont le nom finit pareil : il cherche des rimes (bateau, râteau) et trie des images : rime ou ne rime pas. Il écoute la fin des mots, pas le début. À la maison, si vous voulez, jouez à trouver des mots qui riment avec son prénom ou avec « chapeau ». C’est facultatif.",
+      "objectiveIds": [
+        "LAN.PHON.GS.01"
+      ],
+      "activities": [
+        {
+          "key": "gs1005-1",
+          "kind": "sort_by_group",
+          "objectiveId": "LAN.PHON.GS.01",
+          "introFr": "Voici un chapeau. Écoute : « chapeau », « gâteau ». Ces deux mots finissent par le même son : on dit qu’ils riment.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-GS-HAT",
+            "version": 1
+          },
+          "promptFr": "Range chaque image : son nom rime avec « bateau », ou il ne rime pas.",
+          "helpFr": "Dis le nom de l’image, puis « bateau ». Écoute seulement la fin des deux mots : est-ce pareil ?",
+          "positiveFr": "Oui : « râteau », « seau » et « oiseau » finissent comme « bateau ». Ils riment.",
+          "retryFr": "Pas encore. Une image n’est pas dans le bon panier. Redis son nom, puis « bateau », et écoute la fin.",
+          "params": {
+            "groups": [
+              {
+                "key": "rime",
+                "labelFr": "rime avec bateau",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-BASKET-RED",
+                  "version": 1
+                }
+              },
+              {
+                "key": "non",
+                "labelFr": "ne rime pas",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-BASKET-YELLOW",
+                  "version": 1
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "pelle",
+                "labelFr": "la pelle",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-SHOVEL",
+                  "version": 1
+                },
+                "groupKey": "non"
+              },
+              {
+                "key": "rateau",
+                "labelFr": "le râteau",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-GS-RAKE",
+                  "version": 1
+                },
+                "groupKey": "rime"
+              },
+              {
+                "key": "pince",
+                "labelFr": "la pince",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-GS-PLIERS",
+                  "version": 1
+                },
+                "groupKey": "non"
+              },
+              {
+                "key": "oiseau",
+                "labelFr": "l’oiseau",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-MS-BIRD-FLY",
+                  "version": 1
+                },
+                "groupKey": "rime"
+              },
+              {
+                "key": "tasse",
+                "labelFr": "la tasse",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-CUP",
+                  "version": 1
+                },
+                "groupKey": "non"
+              },
+              {
+                "key": "seau",
+                "labelFr": "le seau",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-BUCKET",
+                  "version": 1
+                },
+                "groupKey": "rime"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-GS-1005-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-GS-1005-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-GS-1005-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-GS-1005-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-GS-1005-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1005-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.PHON.GS.01",
+          "introFr": "Voici un bouton. Pour trouver une rime, on n’écoute pas le début du mot : on écoute la fin.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B4-GS-SHIRT-BUTTON",
+            "version": 1
+          },
+          "promptFr": "Quel mot rime avec « bouton » ?",
+          "helpFr": "Dis chaque nom : la poule, la chèvre, le poisson. Écoute la fin de chaque nom, puis la fin de « bouton ».",
+          "positiveFr": "Oui : « poisson » finit comme « bouton ». Ils riment.",
+          "retryFr": "Pas encore. La rime est à la fin. Redis « bouton », puis chaque nom, et écoute seulement la fin.",
+          "params": {
+            "choices": [
+              {
+                "key": "poule",
+                "labelFr": "la poule",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-HEN",
+                  "version": 2
+                }
+              },
+              {
+                "key": "chevre",
+                "labelFr": "la chèvre",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-GOAT",
+                  "version": 1
+                }
+              },
+              {
+                "key": "poisson",
+                "labelFr": "le poisson",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-MS-FISH-ITEM",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "poisson"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-GS-1005-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-GS-1005-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-GS-1005-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-GS-1005-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-GS-1005-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1005-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.PHON.GS.01",
+          "introFr": "Voici une tomate. Un mot qui rime peut commencer tout autrement : seule la fin compte.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-PS-TOMATO",
+            "version": 1
+          },
+          "promptFr": "Quel mot rime avec « tomate » ?",
+          "helpFr": "Dis chaque nom : la natte, la tortue, la tasse. Lequel se termine comme « tomate » ?",
+          "positiveFr": "Oui : « natte » et « tomate » finissent pareil. Ils riment.",
+          "retryFr": "Pas encore. « Tortue » commence comme « tomate », mais on cherche la même fin.",
+          "params": {
+            "choices": [
+              {
+                "key": "natte",
+                "labelFr": "la natte",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-MAT",
+                  "version": 1
+                }
+              },
+              {
+                "key": "tortue",
+                "labelFr": "la tortue",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-TURTLE",
+                  "version": 2
+                }
+              },
+              {
+                "key": "tasse",
+                "labelFr": "la tasse",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-CUP",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "natte"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-GS-1005-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-GS-1005-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-GS-1005-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-GS-1005-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-GS-1005-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are OCT-ILLUS-01 candidates; reused DEC-ILLUS-01 pictures are December candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-HAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un chapeau avec une bande de triangles.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1005-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-BASKET-RED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un panier rouge.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1005-1:group:rime"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-BASKET-YELLOW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un panier jaune.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1005-1:group:non"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-SHOVEL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une pelle.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1005-1:item:pelle"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-GS-RAKE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un râteau.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1005-1:item:rateau"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-GS-PLIERS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une pince.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1005-1:item:pince"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-MS-BIRD-FLY",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un oiseau.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1005-1:item:oiseau"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-CUP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une tasse.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1005-1:item:tasse",
+          "GS:gs1005-3:choice:tasse"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-BUCKET",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un seau.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1005-1:item:seau"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-GS-SHIRT-BUTTON",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un bouton de chemise.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1005-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-HEN",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une poule.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1005-2:choice:poule"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-GOAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une chèvre.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1005-2:choice:chevre"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-MS-FISH-ITEM",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un poisson.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1005-2:choice:poisson"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-TOMATO",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une tomate.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1005-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-MAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une natte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1005-3:choice:natte"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-TURTLE",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une tortue.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1005-3:choice:tortue"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1005-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1005-1:intro_audio"
+        ],
+        "transcriptFr": "Voici un chapeau. Écoute : « chapeau », « gâteau ». Ces deux mots finissent par le même son : on dit qu’ils riment."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1005-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1005-1:prompt_audio"
+        ],
+        "transcriptFr": "Range chaque image : son nom rime avec « bateau », ou il ne rime pas."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1005-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1005-1:help_audio"
+        ],
+        "transcriptFr": "Dis le nom de l’image, puis « bateau ». Écoute seulement la fin des deux mots : est-ce pareil ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1005-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1005-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : « râteau », « seau » et « oiseau » finissent comme « bateau ». Ils riment."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1005-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1005-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Une image n’est pas dans le bon panier. Redis son nom, puis « bateau », et écoute la fin."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1005-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1005-2:intro_audio"
+        ],
+        "transcriptFr": "Voici un bouton. Pour trouver une rime, on n’écoute pas le début du mot : on écoute la fin."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1005-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1005-2:prompt_audio"
+        ],
+        "transcriptFr": "Quel mot rime avec « bouton » ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1005-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1005-2:help_audio"
+        ],
+        "transcriptFr": "Dis chaque nom : la poule, la chèvre, le poisson. Écoute la fin de chaque nom, puis la fin de « bouton »."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1005-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1005-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : « poisson » finit comme « bouton ». Ils riment."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1005-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1005-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. La rime est à la fin. Redis « bouton », puis chaque nom, et écoute seulement la fin."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1005-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1005-3:intro_audio"
+        ],
+        "transcriptFr": "Voici une tomate. Un mot qui rime peut commencer tout autrement : seule la fin compte."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1005-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1005-3:prompt_audio"
+        ],
+        "transcriptFr": "Quel mot rime avec « tomate » ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1005-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1005-3:help_audio"
+        ],
+        "transcriptFr": "Dis chaque nom : la natte, la tortue, la tasse. Lequel se termine comme « tomate » ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1005-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1005-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : « natte » et « tomate » finissent pareil. Ils riment."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1005-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1005-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. « Tortue » commence comme « tomate », mais on cherche la même fin."
+      }
+    ]
+  }
+}

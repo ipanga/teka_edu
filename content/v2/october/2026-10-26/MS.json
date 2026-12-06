@@ -1,0 +1,520 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-1018",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-10-26",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "La bande des nombres d’Oka",
+      "parentSummaryFr": "Votre enfant découvre la bande des nombres de un à six : il trouve la bande où il manque un nombre, puis suit Oka qui avance sur la bande. À la maison, si vous voulez, comptez ensemble des pas ou des marches, de un à six. C’est facultatif.",
+      "objectiveIds": [
+        "MAT.ORD.MS.02"
+      ],
+      "activities": [
+        {
+          "key": "ms1026-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.ORD.MS.02",
+          "introFr": "Voici la bande des nombres d’Oka : un, deux, trois, quatre, cinq, six. Les nombres sont toujours dans le même ordre. Parfois, une case est vide : un nombre manque.",
+          "introIllustration": {
+            "mediaId": "MED2-OCT-ART-NUMSTRIP6-OKA-1",
+            "version": 1
+          },
+          "promptFr": "Touche la bande où il manque le quatre.",
+          "helpFr": "Suis la bande avec ton doigt depuis le un. Où est la case vide ?",
+          "positiveFr": "Oui : un, deux, trois, puis la case vide. Il manque le quatre.",
+          "retryFr": "Pas encore. Compte les cases depuis le un et cherche la case vide.",
+          "params": {
+            "choices": [
+              {
+                "key": "trou-3",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-NUMSTRIP6-GAP-3",
+                  "version": 1
+                }
+              },
+              {
+                "key": "trou-5",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-NUMSTRIP6-GAP-5",
+                  "version": 1
+                }
+              },
+              {
+                "key": "trou-4",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-NUMSTRIP6-GAP-4",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "trou-4"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-MS-1026-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-MS-1026-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-MS-1026-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-MS-1026-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-MS-1026-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1026-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.ORD.MS.02",
+          "introFr": "Maintenant, Oka saute sur sa bande des nombres. Ici, il est au-dessus du un. Il avance case après case.",
+          "introIllustration": {
+            "mediaId": "MED2-OCT-ART-NUMSTRIP6-OKA-1",
+            "version": 1
+          },
+          "promptFr": "Oka est sur le trois. Il avance de deux cases. Touche la bande où il arrive.",
+          "helpFr": "Pose ton doigt sur le trois. Fais deux pas : un, deux.",
+          "positiveFr": "Bravo : du trois, un, deux. Oka arrive sur le cinq.",
+          "retryFr": "Pas encore. Pars du trois, puis fais deux pas.",
+          "params": {
+            "choices": [
+              {
+                "key": "sur-5",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-NUMSTRIP6-OKA-5",
+                  "version": 1
+                }
+              },
+              {
+                "key": "sur-3",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-NUMSTRIP6-OKA-3",
+                  "version": 1
+                }
+              },
+              {
+                "key": "sur-4",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-NUMSTRIP6-OKA-4",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "sur-5"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-MS-1026-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-MS-1026-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-MS-1026-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-MS-1026-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-MS-1026-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1026-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.ORD.MS.02",
+          "introFr": "Rappelle-toi : après un nombre vient toujours le même nombre. Après le un vient le deux.",
+          "introIllustration": {
+            "mediaId": "MED2-OCT-ART-NUMSTRIP6-OKA-1",
+            "version": 1
+          },
+          "promptFr": "Touche la bande où il manque le nombre qui vient juste après le deux.",
+          "helpFr": "Dis la comptine depuis le un. Quel nombre vient juste après le deux ?",
+          "positiveFr": "Oui : un, deux, trois. Le trois vient juste après le deux.",
+          "retryFr": "Pas encore. Compte depuis le un et arrête-toi après le deux.",
+          "params": {
+            "choices": [
+              {
+                "key": "trou-2",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-NUMSTRIP6-GAP-2",
+                  "version": 1
+                }
+              },
+              {
+                "key": "trou-3",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-NUMSTRIP6-GAP-3",
+                  "version": 1
+                }
+              },
+              {
+                "key": "trou-1",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-NUMSTRIP6-GAP-1",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "trou-3"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-MS-1026-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-MS-1026-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-MS-1026-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-MS-1026-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-MS-1026-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are OCT-ILLUS-01 candidates; reused DEC-ILLUS-01 pictures are December candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-OCT-ART-NUMSTRIP6-OKA-1",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une bande de nombres de un à six : Oka est au-dessus du un.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Number strip 1..6 in boxes (Geist font); the Oka sprite stands above box 1.",
+        "usedBy": [
+          "MS:ms1026-1:intro_illustration",
+          "MS:ms1026-2:intro_illustration",
+          "MS:ms1026-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-NUMSTRIP6-GAP-3",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une bande de nombres de un à six : la case du trois est vide.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_typographic): Number strip 1..6 in boxes (Geist font); box 3 is an empty dashed box.",
+        "usedBy": [
+          "MS:ms1026-1:choice:trou-3",
+          "MS:ms1026-3:choice:trou-3"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-NUMSTRIP6-GAP-5",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une bande de nombres de un à six : la case du cinq est vide.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_typographic): Number strip 1..6 in boxes (Geist font); box 5 is an empty dashed box.",
+        "usedBy": [
+          "MS:ms1026-1:choice:trou-5"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-NUMSTRIP6-GAP-4",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une bande de nombres de un à six : la case du quatre est vide.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_typographic): Number strip 1..6 in boxes (Geist font); box 4 is an empty dashed box.",
+        "usedBy": [
+          "MS:ms1026-1:choice:trou-4"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-NUMSTRIP6-OKA-5",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une bande de nombres de un à six : Oka est au-dessus du cinq.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Number strip 1..6 in boxes (Geist font); the Oka sprite stands above box 5.",
+        "usedBy": [
+          "MS:ms1026-2:choice:sur-5"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-NUMSTRIP6-OKA-3",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une bande de nombres de un à six : Oka est au-dessus du trois.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Number strip 1..6 in boxes (Geist font); the Oka sprite stands above box 3.",
+        "usedBy": [
+          "MS:ms1026-2:choice:sur-3"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-NUMSTRIP6-OKA-4",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une bande de nombres de un à six : Oka est au-dessus du quatre.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Number strip 1..6 in boxes (Geist font); the Oka sprite stands above box 4.",
+        "usedBy": [
+          "MS:ms1026-2:choice:sur-4"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-NUMSTRIP6-GAP-2",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une bande de nombres de un à six : la case du deux est vide.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_typographic): Number strip 1..6 in boxes (Geist font); box 2 is an empty dashed box.",
+        "usedBy": [
+          "MS:ms1026-3:choice:trou-2"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-NUMSTRIP6-GAP-1",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une bande de nombres de un à six : la case du un est vide.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_typographic): Number strip 1..6 in boxes (Geist font); box 1 is an empty dashed box.",
+        "usedBy": [
+          "MS:ms1026-3:choice:trou-1"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1026-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1026-1:intro_audio"
+        ],
+        "transcriptFr": "Voici la bande des nombres d’Oka : un, deux, trois, quatre, cinq, six. Les nombres sont toujours dans le même ordre. Parfois, une case est vide : un nombre manque."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1026-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1026-1:prompt_audio"
+        ],
+        "transcriptFr": "Touche la bande où il manque le quatre."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1026-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1026-1:help_audio"
+        ],
+        "transcriptFr": "Suis la bande avec ton doigt depuis le un. Où est la case vide ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1026-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1026-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : un, deux, trois, puis la case vide. Il manque le quatre."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1026-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1026-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Compte les cases depuis le un et cherche la case vide."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1026-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1026-2:intro_audio"
+        ],
+        "transcriptFr": "Maintenant, Oka saute sur sa bande des nombres. Ici, il est au-dessus du un. Il avance case après case."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1026-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1026-2:prompt_audio"
+        ],
+        "transcriptFr": "Oka est sur le trois. Il avance de deux cases. Touche la bande où il arrive."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1026-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1026-2:help_audio"
+        ],
+        "transcriptFr": "Pose ton doigt sur le trois. Fais deux pas : un, deux."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1026-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1026-2:positive_audio"
+        ],
+        "transcriptFr": "Bravo : du trois, un, deux. Oka arrive sur le cinq."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1026-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1026-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Pars du trois, puis fais deux pas."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1026-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1026-3:intro_audio"
+        ],
+        "transcriptFr": "Rappelle-toi : après un nombre vient toujours le même nombre. Après le un vient le deux."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1026-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1026-3:prompt_audio"
+        ],
+        "transcriptFr": "Touche la bande où il manque le nombre qui vient juste après le deux."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1026-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1026-3:help_audio"
+        ],
+        "transcriptFr": "Dis la comptine depuis le un. Quel nombre vient juste après le deux ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1026-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1026-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : un, deux, trois. Le trois vient juste après le deux."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1026-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1026-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Compte depuis le un et arrête-toi après le deux."
+      }
+    ]
+  }
+}

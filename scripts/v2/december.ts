@@ -3,463 +3,52 @@
  *
  *   tsx scripts/v2/december.ts [matrix | batch <1-5> | full] [--json]
  *
- * Reads the December coverage TSV, the V2 foundations, the illustration library index, the new-illustration
- * manifest and the authoring candidates under content/v2/december/<date>/<grade>.json. Each candidate goes
- * through the SHARED pilot package check (the same code the editorial API uses), then December rules:
- * calendar slots, December-scheduled objectives, evidence modes, objective coverage, unique lesson ids,
- * consistent media definitions, and automated parts of the educator rubric (a demonstration must not show a
- * scored answer; answer positions vary). No database, network or environment; writes nothing. A clean run means
+ * Since the October package (2026-12-06) the checks live in the month-parameterized validator scripts/v2/month.ts;
+ * this file keeps December's original API and CLI and runs exactly the December configuration (MONTHS.december:
+ * same files, ids MED2-DEC-*, LSN2-<G>-12NN, calendar weeks 4/5/5/4/4, no cross-month rule). A clean run means
  * "technically consistent", never approved, reviewed, released or published.
  */
-import { lstatSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { z } from "zod";
 import {
-  canonicalJson,
-  checkPilotPackage,
-  PILOT_FIXTURE_SCHEMA,
-  PILOT_MAX_FILE_BYTES,
-  PILOT_PACKAGE_SCHEMA,
-  pilotContextFromFoundations,
-  pilotFixture,
-  pilotMediaRequests,
-  pilotSourcesFromTexts,
-  type PilotAuthoringContext,
-  type PilotVersionCandidate,
-} from "../../src/server/v2/pilot/authoring";
-import { expandCalendar } from "../../src/server/v2/planning/calendar";
-import { loadFoundations } from "../../src/server/v2/planning/foundations";
-import { duplicatesOf, recordVersion } from "../../src/shared/contracts/v2/common";
-import { lessonId } from "../../src/shared/contracts/v2/lessons";
-import { PILOT_KINDS } from "../../src/shared/contracts/v2/pilot";
-import { parseCoverage, type CoverageRow } from "./september";
+  loadMonthInput,
+  monthDates,
+  MONTHS,
+  newArtManifestFor,
+  parseModeArgs,
+  readMonthFiles,
+  runMonthCli,
+  validateMonth,
+  type MonthInput,
+  type MonthMode,
+  type MonthReport,
+} from "./month";
+import type { PilotAuthoringContext } from "../../src/server/v2/pilot/authoring";
 
-export const MONTH_CANDIDATE_SCHEMA = "teka-v2-month-candidate/1" as const;
-export const DECEMBER_DIR = "content/v2/december";
-export const COVERAGE_PATH = "docs/v2-december/COVERAGE.tsv";
-export const LIBRARY_PATH = "docs/v2-december/media/illustration-library.tsv";
-export const NEW_ART_PATH = "content/v2/december/illustration-requests.json";
-const MONTH = "2026-12";
-const GRADES = ["PS", "MS", "GS"] as const;
-/** Calendar weeks of December 2026: 1–4, 7–11, 14–18, 21–24, 28–31. */
-const BATCH_DATES = [4, 5, 5, 4, 4] as const;
-const ELIGIBLE_DATES = 22;
-const KIND_SET = new Set<string>(PILOT_KINDS);
+export { MONTH_CANDIDATE_SCHEMA, monthCandidate, parseLibrary, rubricIssues, type LibraryEntry, type SlotStatus } from "./month";
 
-/** Authoring-only candidate. Strict: no approval, release, review or publication field can ride along. */
-export const monthCandidate = z.strictObject({
-  schema: z.literal(MONTH_CANDIDATE_SCHEMA),
-  status: z.literal("authoring_only"),
-  lessonId,
-  version: recordVersion,
-  fixture: pilotFixture.extend({ provisional: z.literal(true), mediaPinning: z.literal("unpinned") }),
-  media: pilotMediaRequests,
-});
+const DECEMBER = MONTHS.december;
+export const DECEMBER_DIR = DECEMBER.dir;
+export const COVERAGE_PATH = DECEMBER.coverage;
+export const LIBRARY_PATH = DECEMBER.library;
+export const NEW_ART_PATH = DECEMBER.newArt;
 
-/** One new illustration to be produced (Codex/ChatGPT), shared across lessons. */
-const newArt = z.strictObject({
-  mediaId: z.string().regex(/^MED2-DEC-ART-[A-Z0-9-]{2,60}$/),
-  version: z.literal(1),
-  altFr: z.string().min(3).max(200),
-  brief: z.string().min(10).max(1200),
-  aspect: z.enum(["square", "wide"]),
-  production: z.enum(["ai_generation", "local_geometric", "local_composite", "local_typographic"]),
-  status: z.enum(["requested", "generated_candidate", "rejected"]),
-});
-export const newArtManifest = z.strictObject({
-  schema: z.literal("teka-v2-december-illustration-requests/1"),
-  batch: z.string().min(1),
-  styleReferences: z.array(z.string()).min(1),
-  requests: z.array(newArt),
-});
+export const newArtManifest = newArtManifestFor(DECEMBER);
+export type DecemberMode = MonthMode;
+export type DecemberInput = MonthInput;
+export type DecemberReport = MonthReport;
 
-/* ------------------------------------------------------------------ matrix */
+export const decemberDates = (ctx: PilotAuthoringContext): string[] => monthDates(DECEMBER, ctx);
 
-const kindsOf = (r: CoverageRow) => r.mechanic.split("+").filter(Boolean);
-const slotOf = (r: { date: string; grade: string }) => `${r.date}/${r.grade}`;
-const objectiveList = (r: CoverageRow) => r.objective_ids.split(/[ ,;]+/).filter(Boolean);
-const ENRICHMENT_FAMILIES = ["shapes", "colours", "logical_sequence", "illustrated_story", "sound_awareness", "none"];
-const ENRICHMENT_MODES = ["optional", "guided", "none"];
-
-type Objective = PilotAuthoringContext["objectives"][number];
-
-export function decemberDates(ctx: PilotAuthoringContext): string[] {
-  return expandCalendar(ctx.calendar)
-    .days.filter((d) => d.eligible && d.date.startsWith(`${MONTH}-`))
-    .map((d) => d.date);
-}
-
-/** True when the objective is scheduled in December in some role (introduce, practice, consolidate, revise). */
-function scheduledInDecember(o: Objective): boolean {
-  return Object.values(o.progression as Record<string, string | null | undefined>).some((m) => m === MONTH);
-}
-
-function matrixIssues(rows: readonly CoverageRow[], ctx: PilotAuthoringContext, issues: string[]): Map<string, number> {
-  const dates = decemberDates(ctx);
-  if (dates.length !== ELIGIBLE_DATES) issues.push(`calendar:eligible_december_dates:${dates.length}`);
-  const batchOf = new Map<string, number>();
-  let from = 0;
-  BATCH_DATES.forEach((n, i) => {
-    for (const d of dates.slice(from, from + n)) batchOf.set(d, i + 1);
-    from += n;
-  });
-  const indexOf = new Map(dates.map((d, i) => [d, i + 1]));
-
-  const expected = new Set(dates.flatMap((date) => GRADES.map((grade) => slotOf({ date, grade }))));
-  for (const s of duplicatesOf(rows.map(slotOf))) issues.push(`matrix:duplicate_slot:${s}`);
-  const present = new Set(rows.map(slotOf));
-  for (const s of expected) if (!present.has(s)) issues.push(`matrix:missing_slot:${s}`);
-
-  const objectives = new Map(ctx.objectives.map((o) => [o.id, o]));
-  const assigned = new Set<string>();
-  for (const r of rows) {
-    const at = (s: string) => issues.push(`matrix:${slotOf(r)}:${s}`);
-    if (!r.date.startsWith(`${MONTH}-`)) at("not_december");
-    else if (!expected.has(slotOf(r))) at("unexpected_slot");
-    else if (r.batch !== String(batchOf.get(r.date))) at(`wrong_batch:${r.batch}`);
-    const kinds = kindsOf(r);
-    if (kinds.length === 0) at("no_mechanic");
-    for (const k of kinds) if (!KIND_SET.has(k)) at(`unknown_kind:${k}`);
-    for (const k of duplicatesOf(kinds)) at(`duplicate_kind:${k}`);
-    if (r.approval_status !== "planned") at(`approval_status_claim:${r.approval_status}`);
-
-    const ids = objectiveList(r);
-    if (ids.length === 0) at("no_objective");
-    for (const d of duplicatesOf(ids)) at(`duplicate_objective:${d}`);
-    let guided = 0;
-    let scored = 0;
-    for (const id of ids) {
-      assigned.add(`${r.grade}:${id}`);
-      const o = objectives.get(id);
-      if (!o) {
-        at(`unknown_objective:${id}`);
-        continue;
-      }
-      if (o.grade !== r.grade) at(`objective_other_grade:${id}`);
-      if (!scheduledInDecember(o)) at(`objective_not_scheduled_in_december:${id}`);
-      if (o.evidence.mode === "X") at(`off_screen_objective:${id}`);
-      if (o.evidence.mode === "P") guided += 1;
-      else scored += 1;
-    }
-    if (guided > 0 && !kinds.includes("guided_practice")) at("p_objective_without_guided_practice");
-    if (guided === 0 && kinds.includes("guided_practice")) at("guided_practice_without_p_objective");
-    if (scored > 0 && kinds.every((k) => k === "guided_practice")) at("o_objective_without_scored_kind");
-    if (scored === 0 && kinds.some((k) => k !== "guided_practice")) at("scored_kind_without_o_objective");
-
-    if (!ENRICHMENT_FAMILIES.includes(r.enrichment_family)) at("unknown_enrichment_family");
-    if (!ENRICHMENT_MODES.includes(r.enrichment_mode)) at("unknown_enrichment_mode");
-    const none = [r.enrichment_family, r.enrichment_mode, r.enrichment_context].map((v) => v === "none");
-    if (new Set(none).size !== 1) at("enrichment_partially_none");
-  }
-  // Every December objective a screen can serve (O or P) is assigned at least once per grade.
-  for (const o of ctx.objectives) {
-    if (GRADES.some((g) => g === o.grade) && scheduledInDecember(o) && o.evidence.mode !== "X" && !assigned.has(`${o.grade}:${o.id}`)) {
-      issues.push(`matrix:december_objective_unassigned:${o.id}`);
-    }
-  }
-  return indexOf;
-}
-
-/* ------------------------------------------------------------------ lessons */
-
-type RequestDoc = z.output<typeof pilotMediaRequests>;
-type Activity = PilotVersionCandidate["lesson"]["activities"][number];
-
-const refKey = (r: { mediaId: string; version: number }) => `${r.mediaId}@${r.version}`;
-
-/** Illustrations an activity SCORES as correct: listen choice, sort placements, ordered items, answer groups. */
-function scoredIllustrations(a: Activity): string[] {
-  switch (a.kind) {
-    case "listen_and_choose":
-      return a.params.choices.filter((c) => c.key === a.params.correctKey).map((c) => refKey(c.illustration));
-    case "order_sequence":
-      return a.params.items.map((i) => refKey(i.illustration));
-    case "compare_quantities": {
-      const qs = a.params.groups.map((g) => g.quantity);
-      const pick = a.params.target === "most" ? Math.max(...qs) : Math.min(...qs);
-      return a.params.groups.filter((g) => g.quantity === pick).map((g) => refKey(g.illustration));
-    }
-    case "match_equal_sets":
-      return a.params.groups.filter((g) => g.quantity === a.params.model.quantity).map((g) => refKey(g.illustration));
-    default:
-      return [];
-  }
-}
-
-/** Automated parts of the educator rubric (docs/v2-phase05/educator-corrections.md). Not a review. */
-export function rubricIssues(activities: readonly Activity[]): string[] {
-  const out: string[] = [];
-  activities.forEach((a, i) => {
-    const intro = refKey(a.introIllustration);
-    for (const later of activities.slice(i)) {
-      if (scoredIllustrations(later).includes(intro)) out.push(`demo_shows_scored_answer:${a.key}->${later.key}`);
-    }
-    if (a.kind === "listen_and_choose" && a.params.choices.length >= 3 && a.params.choices[0]!.key === a.params.correctKey) {
-      // allowed once per lesson; counted below
-    }
-  });
-  const firsts = activities.filter((a) => a.kind === "listen_and_choose" && a.params.choices[0]!.key === a.params.correctKey).length;
-  const listens = activities.filter((a) => a.kind === "listen_and_choose").length;
-  if (listens >= 2 && firsts === listens) out.push("answer_always_first");
-  const positions = activities.flatMap((a) => (a.kind === "listen_and_choose" ? [a.params.choices.findIndex((c) => c.key === a.params.correctKey)] : []));
-  if (positions.length >= 3 && new Set(positions).size === 1) out.push("answer_position_never_varies");
-  return out;
-}
-
-export type LibraryEntry = { mediaId: string; version: number; altFr: string };
-
-function checkCandidate(
-  text: string,
-  row: CoverageRow,
-  index: number,
-  ctx: PilotAuthoringContext,
-  library: ReadonlyMap<string, LibraryEntry>,
-  newArt: ReadonlyMap<string, { altFr: string }>,
-): { issues: string[]; lessonId: string | null; media: RequestDoc | null } {
-  const bad = (issues: string[]) => ({ issues, lessonId: null, media: null });
-  let json: unknown;
-  try {
-    json = JSON.parse(text) as unknown;
-  } catch {
-    return bad(["invalid_json"]);
-  }
-  const parsed = monthCandidate.safeParse(json);
-  if (!parsed.success) return bad(parsed.error.issues.map((i) => `candidate:${i.path.map(String).join(".") || "(root)"}:${i.message}`));
-  const c = parsed.data;
-  const issues: string[] = [];
-  if (c.fixture.fixture !== PILOT_FIXTURE_SCHEMA) issues.push("fixture_schema");
-  const wantId = `LSN2-${row.grade}-12${String(index).padStart(2, "0")}`;
-  if (c.lessonId !== wantId) issues.push(`lesson_id_expected:${wantId}`);
-  if (c.version !== 1) issues.push("version_must_be_1");
-  for (const r of c.media.requests) {
-    if (r.grades.length !== 1 || r.grades[0] !== row.grade) issues.push(`media_request_grades_not_exact:${refKey(r)}`);
-    if (r.kind === "illustration") {
-      const lib = library.get(refKey(r));
-      const fresh = newArt.get(refKey(r));
-      if (!lib && !fresh) issues.push(`illustration_neither_library_nor_new_request:${refKey(r)}`);
-      else if ((lib ?? fresh)!.altFr !== r.altFr) issues.push(`illustration_alt_differs_from_source:${refKey(r)}`);
-    }
-    if (r.kind === "audio" && !r.mediaId.startsWith(`MED2-DEC-V-${row.grade}-`)) issues.push(`audio_id_not_december_grade:${r.mediaId}`);
-  }
-
-  const source = "content/v2/pilot/december-candidate.json";
-  const requests = "content/v2/pilot/december-candidate-media.json";
-  const manifest = {
-    schema: PILOT_PACKAGE_SCHEMA,
-    releaseId: ctx.release.releaseId,
-    contentOrigin: "test_fixture",
-    calendar: { id: ctx.calendar.id, version: ctx.calendar.version },
-    scope: { grades: [row.grade], month: MONTH, versionsPerGrade: { min: 1, max: 1 }, kinds: [] },
-    mediaRequests: requests,
-    mediaIndex: null,
-    versions: [{ lessonId: c.lessonId, version: c.version, source }],
-  };
-  const result = checkPilotPackage(pilotSourcesFromTexts(manifest, { [source]: JSON.stringify(c.fixture), [requests]: JSON.stringify(c.media) }), ctx);
-  if (!result.ok) issues.push(...result.issues);
-  else {
-    const v = result.candidate.versions[0]!;
-    if (v.grade !== row.grade) issues.push(`grade_mismatch:${v.grade}`);
-    if (v.plannedDate !== row.date) issues.push(`date_mismatch:${v.plannedDate}`);
-    if (v.lesson.titleFr !== row.title) issues.push("title_mismatch");
-    if (canonicalJson([...v.lesson.objectiveIds].sort()) !== canonicalJson(objectiveList(row).sort())) issues.push("objectives_mismatch");
-    const kinds = kindsOf(row);
-    for (const a of v.lesson.activities) if (!kinds.includes(a.kind)) issues.push(`kind_not_in_matrix:${a.key}:${a.kind}`);
-    for (const k of kinds) if (!v.lesson.activities.some((a) => a.kind === k)) issues.push(`matrix_kind_unused:${k}`);
-    for (const id of v.lesson.objectiveIds) if (!v.lesson.activities.some((a) => a.objectiveId === id)) issues.push(`objective_without_activity:${id}`);
-    if (v.lesson.activities.length < 2) issues.push("fewer_than_two_activities");
-    issues.push(...rubricIssues(v.lesson.activities));
-  }
-  return { issues, lessonId: c.lessonId, media: c.media };
-}
-
-/* ------------------------------------------------------------------ validation */
-
-export type DecemberMode = { kind: "matrix" } | { kind: "batch"; batch: number } | { kind: "full" };
-export type SlotStatus = "authored_valid" | "invalid" | "missing_required" | "missing_not_required" | "not_checked";
-export type DecemberInput = {
-  coverage: string;
-  ctx: PilotAuthoringContext;
-  library: string;
-  newArt: string | null;
-  /** Every entry under content/v2/december, keyed "<date>/<grade>.json"; null = not a readable regular file. */
-  files: ReadonlyMap<string, string | null>;
-};
-export type DecemberReport = {
-  ok: boolean;
-  mode: DecemberMode;
-  rows: number;
-  slots: { slot: string; batch: string; status: SlotStatus }[];
-  counts: Record<SlotStatus, number>;
-  newIllustrationsUsed: string[];
-  issues: string[];
-  release: "none";
-};
-
-export function parseLibrary(text: string, issues: string[]): Map<string, LibraryEntry> {
-  const out = new Map<string, LibraryEntry>();
-  const lines = text.replace(/\r\n/g, "\n").replace(/\n+$/, "").split("\n");
-  if (lines[0] !== "mediaId\tversion\tsha256\taltFr") {
-    issues.push("library:header_mismatch");
-    return out;
-  }
-  for (const line of lines.slice(1)) {
-    const [mediaId, version, sha, altFr] = line.split("\t");
-    if (!mediaId || !version || !/^[0-9a-f]{64}$/.test(sha ?? "") || !altFr) {
-      issues.push(`library:malformed:${mediaId ?? "?"}`);
-      continue;
-    }
-    out.set(`${mediaId}@${version}`, { mediaId, version: Number(version), altFr });
-  }
-  return out;
-}
-
-export function validateDecember(input: DecemberInput, mode: DecemberMode): DecemberReport {
-  const issues: string[] = [];
-  const rows = parseCoverage(input.coverage, issues);
-  const indexOf = matrixIssues(rows, input.ctx, issues);
-  const library = parseLibrary(input.library, issues);
-  const newArt = new Map<string, { altFr: string }>();
-  if (input.newArt !== null) {
-    const parsed = newArtManifest.safeParse(JSON.parse(input.newArt));
-    if (!parsed.success) issues.push(...parsed.error.issues.map((i) => `new_art:${i.path.join(".")}:${i.message}`));
-    else {
-      for (const d of duplicatesOf(parsed.data.requests.map((r) => r.mediaId))) issues.push(`new_art:duplicate:${d}`);
-      for (const r of parsed.data.requests) {
-        if (library.has(`${r.mediaId}@${r.version}`)) issues.push(`new_art:already_in_library:${r.mediaId}`);
-        if (r.status !== "rejected") newArt.set(`${r.mediaId}@${r.version}`, { altFr: r.altFr });
-      }
-    }
-  }
-  const status = new Map<string, SlotStatus>();
-  const lessonIds: string[] = [];
-  const mediaSeen = new Map<string, string>();
-  const newUsed = new Set<string>();
-
-  const rowBySlot = new Map(rows.map((r) => [slotOf(r), r]));
-  if (mode.kind !== "matrix") {
-    for (const name of [...input.files.keys()].sort()) {
-      if (name === "illustration-requests.json") continue;
-      const m = /^(\d{4}-\d{2}-\d{2})\/(PS|MS|GS)\.json$/.exec(name);
-      const slot = m ? `${m[1]}/${m[2]}` : "";
-      const row = rowBySlot.get(slot);
-      if (!row) {
-        issues.push(`orphan:${name}`);
-        continue;
-      }
-      const text = input.files.get(name);
-      const r =
-        typeof text === "string"
-          ? checkCandidate(text, row, indexOf.get(row.date) ?? 0, input.ctx, library, newArt)
-          : { issues: ["not_a_readable_regular_file"], lessonId: null, media: null };
-      if (r.lessonId) lessonIds.push(r.lessonId);
-      if (r.media) {
-        for (const q of r.media.requests) {
-          const key = refKey(q);
-          if (newArt.has(key)) newUsed.add(key);
-          const asset = canonicalJson({ ...q, grades: undefined, usedBy: undefined, contentDetail: undefined });
-          if ((mediaSeen.get(key) ?? asset) !== asset) issues.push(`${slot}:media_definition_conflict:${key}`);
-          else mediaSeen.set(key, asset);
-        }
-      }
-      issues.push(...r.issues.map((i) => `${slot}:${i}`));
-      status.set(slot, r.issues.length === 0 ? "authored_valid" : "invalid");
-    }
-  }
-  for (const id of duplicatesOf(lessonIds)) issues.push(`duplicate_lesson_id:${id}`);
-
-  const slots = rows.map((r) => {
-    const slot = slotOf(r);
-    let s = status.get(slot);
-    if (!s) {
-      if (mode.kind === "matrix") s = "not_checked";
-      else if (mode.kind === "full" || r.batch === String(mode.batch)) {
-        s = "missing_required";
-        issues.push(`missing:${slot}`);
-      } else s = "missing_not_required";
-    }
-    return { slot, batch: r.batch, status: s };
-  });
-  const counts: Record<SlotStatus, number> = { authored_valid: 0, invalid: 0, missing_required: 0, missing_not_required: 0, not_checked: 0 };
-  for (const s of slots) counts[s.status] += 1;
-  return { ok: issues.length === 0, mode, rows: rows.length, slots, counts, newIllustrationsUsed: [...newUsed].sort(), issues, release: "none" };
-}
-
-/* ------------------------------------------------------------------ files and CLI */
-
-export function readDecemberFiles(root: string): Map<string, string | null> {
-  const files = new Map<string, string | null>();
-  const base = path.join(root, DECEMBER_DIR);
-  let top;
-  try {
-    top = lstatSync(base);
-  } catch (e) {
-    if ((e as NodeJS.ErrnoException).code === "ENOENT") return files;
-    throw e;
-  }
-  if (!top.isDirectory()) throw new Error(`${DECEMBER_DIR} is not a directory`);
-  const read = (rel: string): string | null => {
-    const full = path.join(base, rel);
-    const st = lstatSync(full);
-    if (!st.isFile() || st.size > PILOT_MAX_FILE_BYTES) return null;
-    try {
-      return new TextDecoder("utf-8", { fatal: true }).decode(readFileSync(full));
-    } catch {
-      return null;
-    }
-  };
-  for (const d of readdirSync(base, { withFileTypes: true })) {
-    if (d.isFile() && d.name === "illustration-requests.json") files.set(d.name, null);
-    else if (!d.isDirectory()) files.set(d.name, null);
-    else for (const name of readdirSync(path.join(base, d.name))) files.set(`${d.name}/${name}`, read(`${d.name}/${name}`));
-  }
-  return files;
-}
-
-export function loadDecemberInput(root: string): DecemberInput {
-  let newArt: string | null = null;
-  try {
-    newArt = readFileSync(path.join(root, NEW_ART_PATH), "utf8");
-  } catch (e) {
-    if ((e as NodeJS.ErrnoException).code !== "ENOENT") throw e;
-  }
-  return {
-    coverage: readFileSync(path.join(root, COVERAGE_PATH), "utf8"),
-    ctx: pilotContextFromFoundations(loadFoundations(root)),
-    library: readFileSync(path.join(root, LIBRARY_PATH), "utf8"),
-    newArt,
-    files: readDecemberFiles(root),
-  };
-}
-
-export function parseDecemberArgs(argv: readonly string[]): { mode: DecemberMode; json: boolean } {
-  const json = argv.includes("--json");
-  const [cmd = "matrix", n, ...rest] = argv.filter((a) => a !== "--json");
-  if (rest.length === 0) {
-    if (cmd === "batch" && n !== undefined && /^[1-5]$/.test(n)) return { mode: { kind: "batch", batch: Number(n) }, json };
-    if (n === undefined && (cmd === "matrix" || cmd === "full")) return { mode: { kind: cmd }, json };
-  }
-  throw new Error("usage: december.ts [matrix | batch <1-5> | full] [--json]");
-}
-
-function main(): number {
-  const { mode, json } = parseDecemberArgs(process.argv.slice(2));
-  const report = validateDecember(loadDecemberInput(path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")), mode);
-  if (json) {
-    console.info(JSON.stringify(report, null, 2));
-    return report.ok ? 0 : 1;
-  }
-  const label = mode.kind === "batch" ? `batch ${mode.batch}` : mode.kind;
-  console.info(`[v2-december] ${label}: ${report.ok ? "OK" : "FAILED"}; ${report.rows} rows; release: ${report.release}`);
-  for (const [s, n] of Object.entries(report.counts)) console.info(`[v2-december]   ${s}: ${n}`);
-  console.info(`[v2-december]   new illustrations referenced: ${report.newIllustrationsUsed.length}`);
-  for (const i of report.issues) console.error(`  - ${i}`);
-  return report.ok ? 0 : 1;
-}
+export const validateDecember = (input: DecemberInput, mode: DecemberMode): DecemberReport => validateMonth(DECEMBER, input, mode);
+export const readDecemberFiles = (root: string) => readMonthFiles(DECEMBER, root);
+export const loadDecemberInput = (root: string): DecemberInput => loadMonthInput(DECEMBER, root);
+export const parseDecemberArgs = (argv: readonly string[]) => parseModeArgs(argv, "usage: december.ts [matrix | batch <1-5> | full] [--json]");
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
-    process.exitCode = main();
+    const { mode, json } = parseDecemberArgs(process.argv.slice(2));
+    process.exitCode = runMonthCli(DECEMBER, mode, json);
   } catch (e: unknown) {
     console.error(`[v2-december] failed: ${e instanceof Error ? e.message : "unknown error"}`);
     process.exitCode = 2;

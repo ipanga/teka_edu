@@ -1,0 +1,561 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-1022",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2026-10-30",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Le grand jeu d’octobre",
+      "parentSummaryFr": "Pour finir le mois, votre enfant révise : il trouve un objet par sa couleur, puis ce qu’on mange parmi des habits, et range dans l’ordre trois moments de la journée : le matin, le soir, la nuit. Ce soir, si vous voulez, rappelez-vous ensemble un jeu du mois. C’est facultatif.",
+      "objectiveIds": [
+        "LAN.VOC.PS.02",
+        "TEM.TIME.PS.01"
+      ],
+      "activities": [
+        {
+          "key": "ps1030-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.PS.02",
+          "introFr": "C’est le grand jeu d’octobre ! Oka a sorti des objets de toutes les couleurs. Écoute bien.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-GARDEN",
+            "version": 2
+          },
+          "promptFr": "Touche ce qui est jaune.",
+          "helpFr": "Écoute : jaune. Regarde la couleur de chaque objet.",
+          "positiveFr": "Oui, l’éponge est jaune.",
+          "retryFr": "Pas encore. Jaune, comme une banane.",
+          "params": {
+            "choices": [
+              {
+                "key": "tissu",
+                "labelFr": "le tissu",
+                "illustration": {
+                  "mediaId": "MED2-P05B-ART-PS-CLOTH-RED",
+                  "version": 1
+                }
+              },
+              {
+                "key": "parapluie",
+                "labelFr": "le parapluie",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-UMBRELLA",
+                  "version": 1
+                }
+              },
+              {
+                "key": "eponge",
+                "labelFr": "l’éponge",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-MS-EPONGE",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "eponge"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-PS-1030-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-PS-1030-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-PS-1030-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-PS-1030-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-PS-1030-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1030-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.PS.02",
+          "introFr": "Cette fille mange sur la natte. Écoute la question d’Oka.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-MS-GIRL-EAT-MAT",
+            "version": 1
+          },
+          "promptFr": "Touche ce qu’on mange.",
+          "helpFr": "Un habit, on le met sur soi. Ce qu’on mange va dans la bouche.",
+          "positiveFr": "Oui, la mangue se mange. C’est un fruit.",
+          "retryFr": "Pas encore. Cherche le fruit.",
+          "params": {
+            "choices": [
+              {
+                "key": "chaussettes",
+                "labelFr": "les chaussettes",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-GS-SOCKS",
+                  "version": 1
+                }
+              },
+              {
+                "key": "mangue",
+                "labelFr": "la mangue",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-MS-MANGO",
+                  "version": 1
+                }
+              },
+              {
+                "key": "pantalon",
+                "labelFr": "le pantalon",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-TROUSERS",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "mangue"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-PS-1030-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-PS-1030-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-PS-1030-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-PS-1030-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-PS-1030-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1030-3",
+          "kind": "order_sequence",
+          "objectiveId": "TEM.TIME.PS.01",
+          "introFr": "Dernier jeu du mois : toute une journée, du matin jusqu’à la nuit.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-MS-OKA-HOUSE",
+            "version": 1
+          },
+          "promptFr": "Range la journée dans l’ordre.",
+          "helpFr": "Regarde la fenêtre sur chaque image : le soleil se lève, ou la nuit tombe ?",
+          "positiveFr": "Oui : on se lave le matin, on dîne le soir, puis on dort la nuit.",
+          "retryFr": "Pas encore. Le soleil qui se lève, c’est le début de la journée.",
+          "params": {
+            "items": [
+              {
+                "key": "lave",
+                "labelFr": "se laver le matin",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-WASH-DAWN",
+                  "version": 1
+                }
+              },
+              {
+                "key": "dine",
+                "labelFr": "dîner le soir",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-SUPPER-LAMP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "dort",
+                "labelFr": "dormir la nuit",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-PS-CHILD-SLEEP",
+                  "version": 1
+                }
+              }
+            ],
+            "startOrder": [
+              "dort",
+              "lave",
+              "dine"
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-PS-1030-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-PS-1030-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-PS-1030-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-PS-1030-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-PS-1030-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are OCT-ILLUS-01 candidates; reused DEC-ILLUS-01 pictures are December candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-PILOT-GARDEN",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka, le petit okapi, accueille les enfants sur un chemin du jardin.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1030-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P05B-ART-PS-CLOTH-RED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un tissu rouge.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1030-1:choice:tissu"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-UMBRELLA",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un parapluie ouvert.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1030-1:choice:parapluie"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-MS-EPONGE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une éponge de cuisine jaune.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1030-1:choice:eponge"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-GIRL-EAT-MAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une fille mange sur une natte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1030-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-GS-SOCKS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Des chaussettes.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1030-2:choice:chaussettes"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-MS-MANGO",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une mangue jaune et orange.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1030-2:choice:mangue"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-TROUSERS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un pantalon.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1030-2:choice:pantalon"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-MS-OKA-HOUSE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka est dans la maison.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1030-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-WASH-DAWN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un enfant se lave le visage au lever du jour.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1030-3:item:lave"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-SUPPER-LAMP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un enfant dîne à la lumière d’une lampe.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1030-3:item:dine"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-PS-CHILD-SLEEP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un enfant dort la nuit.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1030-3:item:dort"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1030-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1030-1:intro_audio"
+        ],
+        "transcriptFr": "C’est le grand jeu d’octobre ! Oka a sorti des objets de toutes les couleurs. Écoute bien."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1030-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1030-1:prompt_audio"
+        ],
+        "transcriptFr": "Touche ce qui est jaune."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1030-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1030-1:help_audio"
+        ],
+        "transcriptFr": "Écoute : jaune. Regarde la couleur de chaque objet."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1030-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1030-1:positive_audio"
+        ],
+        "transcriptFr": "Oui, l’éponge est jaune."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1030-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1030-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Jaune, comme une banane."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1030-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1030-2:intro_audio"
+        ],
+        "transcriptFr": "Cette fille mange sur la natte. Écoute la question d’Oka."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1030-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1030-2:prompt_audio"
+        ],
+        "transcriptFr": "Touche ce qu’on mange."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1030-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1030-2:help_audio"
+        ],
+        "transcriptFr": "Un habit, on le met sur soi. Ce qu’on mange va dans la bouche."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1030-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1030-2:positive_audio"
+        ],
+        "transcriptFr": "Oui, la mangue se mange. C’est un fruit."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1030-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1030-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cherche le fruit."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1030-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1030-3:intro_audio"
+        ],
+        "transcriptFr": "Dernier jeu du mois : toute une journée, du matin jusqu’à la nuit."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1030-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1030-3:prompt_audio"
+        ],
+        "transcriptFr": "Range la journée dans l’ordre."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1030-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1030-3:help_audio"
+        ],
+        "transcriptFr": "Regarde la fenêtre sur chaque image : le soleil se lève, ou la nuit tombe ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1030-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1030-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : on se lave le matin, on dîne le soir, puis on dort la nuit."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1030-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1030-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Le soleil qui se lève, c’est le début de la journée."
+      }
+    ]
+  }
+}

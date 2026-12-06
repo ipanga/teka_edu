@@ -1,0 +1,914 @@
+{
+  "requests": [
+    {
+      "mediaId": "MED2-OCT-ART-CONFIG-BOAT-NO-HULL",
+      "version": 1,
+      "altFr": "Un triangle rouge : il manque la coque du bateau.",
+      "brief": "Configuration boat with the hull missing: its place is a dashed outline.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-28/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-CONFIG-BOAT-NO-SAIL",
+      "version": 1,
+      "altFr": "Un rectangle bleu sur l’eau : il manque la voile du bateau.",
+      "brief": "Configuration boat with the sail missing: its place is a dashed outline.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-15/MS",
+        "2026-10-28/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-CONFIG-CART-NO-BODY",
+      "version": 1,
+      "altFr": "Deux ronds jaunes : il manque la caisse du chariot.",
+      "brief": "Configuration cart with the body missing: its place is a dashed outline.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-15/MS",
+        "2026-10-28/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-CONFIG-CART-NO-WHEEL",
+      "version": 1,
+      "altFr": "Un chariot bleu avec une seule roue : il manque une roue.",
+      "brief": "Configuration cart with the wheel missing: its place is a dashed outline.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-15/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-CONFIG-ROCKET-NO-FINS",
+      "version": 1,
+      "altFr": "Une fusée sans ailerons : il manque les deux petits triangles du bas.",
+      "brief": "Configuration rocket with the fins missing: its place is a dashed outline.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-15/MS",
+        "2026-10-28/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-CONFIG-ROCKET-NO-NOSE",
+      "version": 1,
+      "altFr": "Une fusée sans pointe : il manque le triangle du haut.",
+      "brief": "Configuration rocket with the nose missing: its place is a dashed outline.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-15/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-CONFIG-SNAIL-NO-SHELL",
+      "version": 1,
+      "altFr": "Un long rectangle vert : il manque la coquille ronde de l’escargot.",
+      "brief": "Configuration snail with the shell missing: its place is a dashed outline.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-15/MS",
+        "2026-10-28/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-CONFIG-TREE-NO-TOP",
+      "version": 1,
+      "altFr": "Un rectangle marron : il manque le haut de l’arbre.",
+      "brief": "Configuration tree with the top missing: its place is a dashed outline.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-28/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-MS-TAP-ARRIVE",
+      "version": 1,
+      "altFr": "Nino et Sara arrivent au robinet avec leurs seaux vides. Nino est devant.",
+      "brief": "Series of three pictures in the Le jardin d'Oka style (flat warm colours, soft brown outlines, cream background), same framing in all three: a DRC family courtyard with one concrete standpipe and a single brass tap in the centre, sandy ground, a low wall behind. Same two children in all three: Nino (boy, about 5, blue T-shirt, orange shorts, short hair) with a red plastic bucket and Sara (girl, about 5, yellow dress, braids) with a green plastic bucket. Calm, friendly expressions. No adult, no other child, no text, letters or numbers, no arrows. Square 1024x1024. Picture 1 of 3: Nino and Sara walk up to the tap, Nino in front and Sara just behind him; both buckets are clearly EMPTY (show the empty inside); the tap is closed, no water running, no bucket under the tap.",
+      "aspect": "square",
+      "production": "ai_generation",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-22/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-MS-TAP-NINO-FILLS",
+      "version": 1,
+      "altFr": "Nino remplit son seau au robinet. Sara attend derrière lui avec son seau vide.",
+      "brief": "Series of three pictures in the Le jardin d'Oka style (flat warm colours, soft brown outlines, cream background), same framing in all three: a DRC family courtyard with one concrete standpipe and a single brass tap in the centre, sandy ground, a low wall behind. Same two children in all three: Nino (boy, about 5, blue T-shirt, orange shorts, short hair) with a red plastic bucket and Sara (girl, about 5, yellow dress, braids) with a green plastic bucket. Calm, friendly expressions. No adult, no other child, no text, letters or numbers, no arrows. Square 1024x1024. Picture 2 of 3: Nino's red bucket stands under the running tap and is half full of water, Nino holds the tap; Sara stands a step behind him, waiting calmly, holding her clearly EMPTY green bucket. Sara does not touch the tap.",
+      "aspect": "square",
+      "production": "ai_generation",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-22/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-MS-TAP-SARA-FILLS",
+      "version": 1,
+      "altFr": "Sara remplit son seau au robinet. Nino s’en va avec son seau plein.",
+      "brief": "Series of three pictures in the Le jardin d'Oka style (flat warm colours, soft brown outlines, cream background), same framing in all three: a DRC family courtyard with one concrete standpipe and a single brass tap in the centre, sandy ground, a low wall behind. Same two children in all three: Nino (boy, about 5, blue T-shirt, orange shorts, short hair) with a red plastic bucket and Sara (girl, about 5, yellow dress, braids) with a green plastic bucket. Calm, friendly expressions. No adult, no other child, no text, letters or numbers, no arrows. Square 1024x1024. Picture 3 of 3: Sara's green bucket now stands under the running tap, filling with water, Sara holds the tap; Nino has stepped aside and walks away carrying his red bucket FULL of water (water visible at the brim), smiling back at Sara. No empty bucket anywhere in the picture.",
+      "aspect": "square",
+      "production": "ai_generation",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-22/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-NUMSTRIP6-GAP-1",
+      "version": 1,
+      "altFr": "Une bande de nombres de un à six : la case du un est vide.",
+      "brief": "Number strip 1..6 in boxes (Geist font); box 1 is an empty dashed box.",
+      "aspect": "wide",
+      "production": "local_typographic",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-26/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-NUMSTRIP6-GAP-2",
+      "version": 1,
+      "altFr": "Une bande de nombres de un à six : la case du deux est vide.",
+      "brief": "Number strip 1..6 in boxes (Geist font); box 2 is an empty dashed box.",
+      "aspect": "wide",
+      "production": "local_typographic",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-26/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-NUMSTRIP6-GAP-3",
+      "version": 1,
+      "altFr": "Une bande de nombres de un à six : la case du trois est vide.",
+      "brief": "Number strip 1..6 in boxes (Geist font); box 3 is an empty dashed box.",
+      "aspect": "wide",
+      "production": "local_typographic",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-26/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-NUMSTRIP6-GAP-4",
+      "version": 1,
+      "altFr": "Une bande de nombres de un à six : la case du quatre est vide.",
+      "brief": "Number strip 1..6 in boxes (Geist font); box 4 is an empty dashed box.",
+      "aspect": "wide",
+      "production": "local_typographic",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-26/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-NUMSTRIP6-GAP-5",
+      "version": 1,
+      "altFr": "Une bande de nombres de un à six : la case du cinq est vide.",
+      "brief": "Number strip 1..6 in boxes (Geist font); box 5 is an empty dashed box.",
+      "aspect": "wide",
+      "production": "local_typographic",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-26/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-NUMSTRIP6-OKA-1",
+      "version": 1,
+      "altFr": "Une bande de nombres de un à six : Oka est au-dessus du un.",
+      "brief": "Number strip 1..6 in boxes (Geist font); the Oka sprite stands above box 1.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-26/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-NUMSTRIP6-OKA-3",
+      "version": 1,
+      "altFr": "Une bande de nombres de un à six : Oka est au-dessus du trois.",
+      "brief": "Number strip 1..6 in boxes (Geist font); the Oka sprite stands above box 3.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-26/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-NUMSTRIP6-OKA-4",
+      "version": 1,
+      "altFr": "Une bande de nombres de un à six : Oka est au-dessus du quatre.",
+      "brief": "Number strip 1..6 in boxes (Geist font); the Oka sprite stands above box 4.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-26/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-NUMSTRIP6-OKA-5",
+      "version": 1,
+      "altFr": "Une bande de nombres de un à six : Oka est au-dessus du cinq.",
+      "brief": "Number strip 1..6 in boxes (Geist font); the Oka sprite stands above box 5.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-26/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-ROW-BIRD-HEN-DOG-FISH-GOAT",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un oiseau, une poule, un chien, un poisson, une chèvre.",
+      "brief": "Row of 5 library animal sprites (BIRD, HEN, DOG, FISH, GOAT), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-30/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-ROW-BIRD-HEN-DOG-GOAT-FISH",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un oiseau, une poule, un chien, une chèvre, un poisson.",
+      "brief": "Row of 5 library animal sprites (BIRD, HEN, DOG, GOAT, FISH), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-30/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-ROW-BIRD-HEN-FISH-DOG-GOAT",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un oiseau, une poule, un poisson, un chien, une chèvre.",
+      "brief": "Row of 5 library animal sprites (BIRD, HEN, FISH, DOG, GOAT), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-30/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-ROW-CAT-DOG-BIRD-FISH",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un chat, un chien, un oiseau, un poisson.",
+      "brief": "Row of 4 library animal sprites (CAT, DOG, BIRD, FISH), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-06/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-ROW-CHICK-FISH-DOG-GOAT-HEN-CAT",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un poussin, un poisson, un chien, une chèvre, une poule, un chat.",
+      "brief": "Row of 6 library animal sprites (CHICK, FISH, DOG, GOAT, HEN, CAT), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-16/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-ROW-CHICK-FISH-DOG-HEN-CAT-GOAT",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un poussin, un poisson, un chien, une poule, un chat, une chèvre.",
+      "brief": "Row of 6 library animal sprites (CHICK, FISH, DOG, HEN, CAT, GOAT), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-16/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-ROW-CHICK-FISH-DOG-HEN-GOAT-CAT",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un poussin, un poisson, un chien, une poule, une chèvre, un chat.",
+      "brief": "Row of 6 library animal sprites (CHICK, FISH, DOG, HEN, GOAT, CAT), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-16/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-ROW-DOG-BIRD-CAT-FISH",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un chien, un oiseau, un chat, un poisson.",
+      "brief": "Row of 4 library animal sprites (DOG, BIRD, CAT, FISH), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-06/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-ROW-DOG-CAT-BIRD-FISH",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un chien, un chat, un oiseau, un poisson.",
+      "brief": "Row of 4 library animal sprites (DOG, CAT, BIRD, FISH), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-06/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-ROW-DOG-CAT-HEN-GOAT-BIRD-TURTLE",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un chien, un chat, une poule, une chèvre, un oiseau, une tortue.",
+      "brief": "Row of 6 library animal sprites (DOG, CAT, HEN, GOAT, BIRD, TURTLE), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-16/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-ROW-DOG-HEN-CAT-GOAT-BIRD-TURTLE",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un chien, une poule, un chat, une chèvre, un oiseau, une tortue.",
+      "brief": "Row of 6 library animal sprites (DOG, HEN, CAT, GOAT, BIRD, TURTLE), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-16/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-ROW-DOG-HEN-GOAT-CAT-BIRD-TURTLE",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un chien, une poule, une chèvre, un chat, un oiseau, une tortue.",
+      "brief": "Row of 6 library animal sprites (DOG, HEN, GOAT, CAT, BIRD, TURTLE), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-16/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-ROW-GOAT-DOG-CAT",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : une chèvre, un chien, un chat.",
+      "brief": "Row of 3 library animal sprites (GOAT, DOG, CAT), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-06/MS",
+        "2026-10-16/MS",
+        "2026-10-30/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-ROW-GOAT-HEN-TURTLE",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : une chèvre, une poule, une tortue.",
+      "brief": "Row of 3 library animal sprites (GOAT, HEN, TURTLE), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-06/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-ROW-HEN-CHICK-GOAT-CAT-TURTLE",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : une poule, un poussin, une chèvre, un chat, une tortue.",
+      "brief": "Row of 5 library animal sprites (HEN, CHICK, GOAT, CAT, TURTLE), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-06/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-ROW-HEN-CHICK-TURTLE-GOAT-CAT",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : une poule, un poussin, une tortue, une chèvre, un chat.",
+      "brief": "Row of 5 library animal sprites (HEN, CHICK, TURTLE, GOAT, CAT), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-06/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-ROW-HEN-GOAT-TURTLE",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : une poule, une chèvre, une tortue.",
+      "brief": "Row of 3 library animal sprites (HEN, GOAT, TURTLE), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-06/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-ROW-OKA-TURTLE-CAT-CHICK",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : Oka, une tortue, un chat, un poussin.",
+      "brief": "Row of 4 library animal sprites (OKA, TURTLE, CAT, CHICK), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-30/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-ROW-TURTLE-CAT-CHICK-OKA",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : une tortue, un chat, un poussin, Oka.",
+      "brief": "Row of 4 library animal sprites (TURTLE, CAT, CHICK, OKA), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-30/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-ROW-TURTLE-GOAT-HEN",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : une tortue, une chèvre, une poule.",
+      "brief": "Row of 3 library animal sprites (TURTLE, GOAT, HEN), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-06/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-ROW-TURTLE-HEN-CHICK-GOAT-CAT",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : une tortue, une poule, un poussin, une chèvre, un chat.",
+      "brief": "Row of 5 library animal sprites (TURTLE, HEN, CHICK, GOAT, CAT), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-06/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-ROW-TURTLE-OKA-CAT-CHICK",
+      "version": 1,
+      "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : une tortue, Oka, un chat, un poussin.",
+      "brief": "Row of 4 library animal sprites (TURTLE, OKA, CAT, CHICK), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-30/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SHAPE-CIRCLE-GREEN",
+      "version": 1,
+      "altFr": "Un rond vert.",
+      "brief": "Flat green circle card.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-28/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SHAPE-CIRCLE-GREEN-BIG",
+      "version": 1,
+      "altFr": "Un grand rond vert.",
+      "brief": "Flat green circle (big) card.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-07/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SHAPE-CIRCLE-GREEN-SMALL",
+      "version": 1,
+      "altFr": "Un petit rond vert.",
+      "brief": "Flat green circle (small) card.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-07/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SHAPE-CIRCLE-ORANGE-BIG",
+      "version": 1,
+      "altFr": "Un grand rond orange.",
+      "brief": "Flat orange circle (big) card.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-07/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SHAPE-CIRCLE-ORANGE-SMALL",
+      "version": 1,
+      "altFr": "Un petit rond orange.",
+      "brief": "Flat orange circle (small) card.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-07/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SHAPE-CIRCLE-PURPLE-BIG",
+      "version": 1,
+      "altFr": "Un grand rond violet.",
+      "brief": "Flat purple circle (big) card.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-07/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SHAPE-CIRCLE-RED-SMALL",
+      "version": 1,
+      "altFr": "Un petit rond rouge.",
+      "brief": "Flat red circle (small) card.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-07/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SHAPE-CIRCLE-YELLOW",
+      "version": 1,
+      "altFr": "Un rond jaune.",
+      "brief": "Flat yellow circle card.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-15/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SHAPE-RECTANGLE-BLUE",
+      "version": 1,
+      "altFr": "Un rectangle bleu.",
+      "brief": "Flat blue rectangle card.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-28/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SHAPE-RECTANGLE-GREEN",
+      "version": 1,
+      "altFr": "Un rectangle vert.",
+      "brief": "Flat green rectangle card.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-28/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SHAPE-RECTANGLE-ORANGE-BIG",
+      "version": 1,
+      "altFr": "Un grand rectangle orange.",
+      "brief": "Flat orange rectangle (big) card.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-28/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SHAPE-RECTANGLE-RED-TURNED",
+      "version": 1,
+      "altFr": "Un rectangle rouge, debout.",
+      "brief": "Flat red rectangle (turned) card.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-28/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SHAPE-RECTANGLE-YELLOW-SMALL",
+      "version": 1,
+      "altFr": "Un petit rectangle jaune.",
+      "brief": "Flat yellow rectangle (small) card.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-28/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-GREEN-BIG",
+      "version": 1,
+      "altFr": "Un grand carré vert.",
+      "brief": "Flat green square (big) card.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-28/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-ORANGE-SMALL",
+      "version": 1,
+      "altFr": "Un petit carré orange.",
+      "brief": "Flat orange square (small) card.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-07/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-PURPLE-SMALL-TURNED",
+      "version": 1,
+      "altFr": "Un petit carré violet, posé sur une pointe.",
+      "brief": "Flat purple square (small) (turned) card.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-28/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-PURPLE-TURNED",
+      "version": 1,
+      "altFr": "Un carré violet, posé sur une pointe.",
+      "brief": "Flat purple square (turned) card.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-07/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-RED-TURNED",
+      "version": 1,
+      "altFr": "Un carré rouge, posé sur une pointe.",
+      "brief": "Flat red square (turned) card.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-07/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-YELLOW",
+      "version": 1,
+      "altFr": "Un carré jaune.",
+      "brief": "Flat yellow square card.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-15/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-YELLOW-SMALL-TURNED",
+      "version": 1,
+      "altFr": "Un petit carré jaune, posé sur une pointe.",
+      "brief": "Flat yellow square (small) (turned) card.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-07/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-BLUE-SMALL",
+      "version": 1,
+      "altFr": "Un petit triangle bleu.",
+      "brief": "Flat blue triangle (small) card.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-15/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-BLUE-SMALL-SIDE",
+      "version": 1,
+      "altFr": "Un petit triangle bleu, la pointe sur le côté.",
+      "brief": "Flat blue triangle (small) (side) card.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-07/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-GREEN-BIG-SIDE",
+      "version": 1,
+      "altFr": "Un grand triangle vert, la pointe sur le côté.",
+      "brief": "Flat green triangle (big) (side) card.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-07/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-PURPLE-SIDE",
+      "version": 1,
+      "altFr": "Un triangle violet, la pointe sur le côté.",
+      "brief": "Flat purple triangle (side) card.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-07/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-RED",
+      "version": 1,
+      "altFr": "Un triangle rouge.",
+      "brief": "Flat red triangle card.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-15/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-YELLOW",
+      "version": 1,
+      "altFr": "Un triangle jaune.",
+      "brief": "Flat yellow triangle card.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-15/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-YELLOW-TURNED",
+      "version": 1,
+      "altFr": "Un triangle jaune, la pointe en bas.",
+      "brief": "Flat yellow triangle (turned) card.",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-07/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-STRIP6-OKA-1",
+      "version": 1,
+      "altFr": "Une bande de six cases qui part du fanion : Oka est sur la première case.",
+      "brief": "Strip of 6 empty boxes starting at a pennant on the left; the Oka sprite stands in box 1. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-12/MS",
+        "2026-10-16/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-STRIP6-OKA-2",
+      "version": 1,
+      "altFr": "Une bande de six cases qui part du fanion : Oka est sur la deuxième case.",
+      "brief": "Strip of 6 empty boxes starting at a pennant on the left; the Oka sprite stands in box 2. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-12/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-STRIP6-OKA-3",
+      "version": 1,
+      "altFr": "Une bande de six cases qui part du fanion : Oka est sur la troisième case.",
+      "brief": "Strip of 6 empty boxes starting at a pennant on the left; the Oka sprite stands in box 3. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-12/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-STRIP6-OKA-4",
+      "version": 1,
+      "altFr": "Une bande de six cases qui part du fanion : Oka est sur la quatrième case.",
+      "brief": "Strip of 6 empty boxes starting at a pennant on the left; the Oka sprite stands in box 4. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-12/MS",
+        "2026-10-16/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-STRIP6-OKA-5",
+      "version": 1,
+      "altFr": "Une bande de six cases qui part du fanion : Oka est sur la cinquième case.",
+      "brief": "Strip of 6 empty boxes starting at a pennant on the left; the Oka sprite stands in box 5. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-12/MS",
+        "2026-10-16/MS"
+      ]
+    },
+    {
+      "mediaId": "MED2-OCT-ART-STRIP6-OKA-6",
+      "version": 1,
+      "altFr": "Une bande de six cases qui part du fanion : Oka est sur la sixième case.",
+      "brief": "Strip of 6 empty boxes starting at a pennant on the left; the Oka sprite stands in box 6. No numbers.",
+      "aspect": "wide",
+      "production": "local_composite",
+      "status": "requested",
+      "neededBy": [
+        "2026-10-12/MS",
+        "2026-10-16/MS"
+      ]
+    }
+  ]
+}

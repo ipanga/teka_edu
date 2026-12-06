@@ -1,0 +1,656 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-1013",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2026-10-19",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "À manger ou à porter ?",
+      "parentSummaryFr": "Votre enfant range des images en deux groupes : ce qu’on mange, et les habits qu’on porte sur soi. En rangeant le linge ou les courses, si vous voulez, demandez-lui : « On le mange ou on le porte ? » C’est facultatif.",
+      "objectiveIds": [
+        "LAN.VOC.PS.02"
+      ],
+      "activities": [
+        {
+          "key": "ps1019-1",
+          "kind": "sort_by_group",
+          "objectiveId": "LAN.VOC.PS.02",
+          "introFr": "Regarde comment je fais. Voici une mangue. On la mange : je la mets avec le panier. Les habits, on les porte sur soi : ils vont dans le coin des habits.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-MANGO",
+            "version": 2
+          },
+          "promptFr": "Range : à manger ou à porter ?",
+          "helpFr": "Touche une image. On la met dans la bouche, ou sur le corps ?",
+          "positiveFr": "Oui : le pain se mange, la robe se porte.",
+          "retryFr": "Pas encore. Les habits, on les met sur soi. Regarde encore.",
+          "params": {
+            "groups": [
+              {
+                "key": "manger",
+                "labelFr": "à manger",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-BASKET",
+                  "version": 2
+                }
+              },
+              {
+                "key": "porter",
+                "labelFr": "à porter",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-GROUP-CLOTHES",
+                  "version": 1
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "pain",
+                "labelFr": "le pain",
+                "illustration": {
+                  "mediaId": "MED2-P05B-ART-GS-BREAD",
+                  "version": 1
+                },
+                "groupKey": "manger"
+              },
+              {
+                "key": "robe",
+                "labelFr": "la robe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-DRESS",
+                  "version": 1
+                },
+                "groupKey": "porter"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-PS-1019-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-PS-1019-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-PS-1019-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-PS-1019-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-PS-1019-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1019-2",
+          "kind": "sort_by_group",
+          "objectiveId": "LAN.VOC.PS.02",
+          "introFr": "Voici le coin des habits. On y range ce qu’on porte. Écoute, puis range.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-MS-GROUP-CLOTHES",
+            "version": 1
+          },
+          "promptFr": "Mets chaque image à sa place.",
+          "helpFr": "Une image à la fois. Ça se mange, ou ça se porte ?",
+          "positiveFr": "Oui : l’orange et la tomate se mangent, les chaussettes et le pantalon se portent.",
+          "retryFr": "Pas encore. Ce qu’on mange va avec le panier. Regarde encore.",
+          "params": {
+            "groups": [
+              {
+                "key": "porter",
+                "labelFr": "à porter",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-GROUP-CLOTHES",
+                  "version": 1
+                }
+              },
+              {
+                "key": "manger",
+                "labelFr": "à manger",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-BASKET",
+                  "version": 2
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "chaussettes",
+                "labelFr": "les chaussettes",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-GS-SOCKS",
+                  "version": 1
+                },
+                "groupKey": "porter"
+              },
+              {
+                "key": "orange",
+                "labelFr": "l’orange",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-ORANGE",
+                  "version": 1
+                },
+                "groupKey": "manger"
+              },
+              {
+                "key": "pantalon",
+                "labelFr": "le pantalon",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-TROUSERS",
+                  "version": 1
+                },
+                "groupKey": "porter"
+              },
+              {
+                "key": "tomate",
+                "labelFr": "la tomate",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-TOMATO",
+                  "version": 1
+                },
+                "groupKey": "manger"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-PS-1019-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-PS-1019-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-PS-1019-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-PS-1019-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-PS-1019-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1019-3",
+          "kind": "sort_by_group",
+          "objectiveId": "LAN.VOC.PS.02",
+          "introFr": "Voici les dernières images d’Oka. Prends ton temps.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Range les quatre images.",
+          "helpFr": "Commence par une image que tu connais. Où va-t-elle ?",
+          "positiveFr": "Bravo, tout est rangé : à manger ou à porter.",
+          "retryFr": "Pas encore. Les sandales vont aux pieds. Regarde encore.",
+          "params": {
+            "groups": [
+              {
+                "key": "manger",
+                "labelFr": "à manger",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-BASKET",
+                  "version": 2
+                }
+              },
+              {
+                "key": "porter",
+                "labelFr": "à porter",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-GROUP-CLOTHES",
+                  "version": 1
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "sandales",
+                "labelFr": "les sandales",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-SANDALS",
+                  "version": 1
+                },
+                "groupKey": "porter"
+              },
+              {
+                "key": "ananas",
+                "labelFr": "l’ananas",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-PINEAPPLE",
+                  "version": 1
+                },
+                "groupKey": "manger"
+              },
+              {
+                "key": "chemise",
+                "labelFr": "la chemise",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-SHIRT",
+                  "version": 1
+                },
+                "groupKey": "porter"
+              },
+              {
+                "key": "banane",
+                "labelFr": "la banane",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-BANANA",
+                  "version": 2
+                },
+                "groupKey": "manger"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-PS-1019-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-PS-1019-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-PS-1019-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-PS-1019-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-PS-1019-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are OCT-ILLUS-01 candidates; reused DEC-ILLUS-01 pictures are December candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-PILOT-ART-MANGO",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une mangue jaune et orange.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1019-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-BASKET",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un panier tressé, vide.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1019-1:group:manger",
+          "PS:ps1019-2:group:manger",
+          "PS:ps1019-3:group:manger"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-GROUP-CLOTHES",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un coin pour les habits.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1019-1:group:porter",
+          "PS:ps1019-2:intro_illustration",
+          "PS:ps1019-2:group:porter",
+          "PS:ps1019-3:group:porter"
+        ]
+      },
+      {
+        "mediaId": "MED2-P05B-ART-GS-BREAD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un pain.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1019-1:item:pain"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-DRESS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une robe.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1019-1:item:robe"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-GS-SOCKS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Des chaussettes.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1019-2:item:chaussettes"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-ORANGE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une orange.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1019-2:item:orange"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-TROUSERS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un pantalon.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1019-2:item:pantalon"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-TOMATO",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une tomate.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1019-2:item:tomate"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1019-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-SANDALS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Des sandales décorées de ronds.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1019-3:item:sandales"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-PINEAPPLE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un ananas.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1019-3:item:ananas"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-SHIRT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une chemise.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1019-3:item:chemise"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-BANANA",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une banane jaune.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1019-3:item:banane"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1019-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1019-1:intro_audio"
+        ],
+        "transcriptFr": "Regarde comment je fais. Voici une mangue. On la mange : je la mets avec le panier. Les habits, on les porte sur soi : ils vont dans le coin des habits."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1019-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1019-1:prompt_audio"
+        ],
+        "transcriptFr": "Range : à manger ou à porter ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1019-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1019-1:help_audio"
+        ],
+        "transcriptFr": "Touche une image. On la met dans la bouche, ou sur le corps ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1019-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1019-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : le pain se mange, la robe se porte."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1019-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1019-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Les habits, on les met sur soi. Regarde encore."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1019-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1019-2:intro_audio"
+        ],
+        "transcriptFr": "Voici le coin des habits. On y range ce qu’on porte. Écoute, puis range."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1019-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1019-2:prompt_audio"
+        ],
+        "transcriptFr": "Mets chaque image à sa place."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1019-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1019-2:help_audio"
+        ],
+        "transcriptFr": "Une image à la fois. Ça se mange, ou ça se porte ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1019-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1019-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : l’orange et la tomate se mangent, les chaussettes et le pantalon se portent."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1019-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1019-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Ce qu’on mange va avec le panier. Regarde encore."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1019-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1019-3:intro_audio"
+        ],
+        "transcriptFr": "Voici les dernières images d’Oka. Prends ton temps."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1019-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1019-3:prompt_audio"
+        ],
+        "transcriptFr": "Range les quatre images."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1019-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1019-3:help_audio"
+        ],
+        "transcriptFr": "Commence par une image que tu connais. Où va-t-elle ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1019-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1019-3:positive_audio"
+        ],
+        "transcriptFr": "Bravo, tout est rangé : à manger ou à porter."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1019-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1019-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Les sandales vont aux pieds. Regarde encore."
+      }
+    ]
+  }
+}

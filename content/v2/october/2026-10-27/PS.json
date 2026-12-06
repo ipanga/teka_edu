@@ -1,0 +1,467 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-1019",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2026-10-27",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "J’ai froid, j’ai faim, je le dis",
+      "parentSummaryFr": "Votre enfant reconnaît sur une image un enfant qui a faim, puis un enfant qui a froid. Ensuite, avec vous, il s’entraîne à le dire et à demander de l’aide : « J’ai froid. Aide-moi, s’il te plaît. » Ce moment se fait avec vous ; l’application ne l’observe pas. C’est facultatif.",
+      "objectiveIds": [
+        "VIV.BODY.PS.01",
+        "C1.VIVRE.PS.01"
+      ],
+      "activities": [
+        {
+          "key": "ps1027-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "VIV.BODY.PS.01",
+          "introFr": "Notre corps nous parle. Oka va te montrer un garçon. Écoute bien la question.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Qui a faim ? Touche l’image.",
+          "helpFr": "Quand on a faim, on a envie de manger. Regarde chaque image.",
+          "positiveFr": "Oui, il a faim. Son assiette est vide.",
+          "retryFr": "Pas encore. Cherche le garçon qui se tient le ventre.",
+          "params": {
+            "choices": [
+              {
+                "key": "fatigue",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-BOY-YAWN",
+                  "version": 1
+                }
+              },
+              {
+                "key": "faim",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-BOY-HUNGRY",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "faim"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-PS-1027-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-PS-1027-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-PS-1027-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-PS-1027-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-PS-1027-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1027-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "VIV.BODY.PS.01",
+          "introFr": "Oka est à la maison. Écoute une autre question.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-MS-OKA-HOUSE",
+            "version": 1
+          },
+          "promptFr": "Qui a froid ? Touche l’image.",
+          "helpFr": "Quand on a froid, on serre ses bras. Fais-le, toi aussi.",
+          "positiveFr": "Oui, il a froid. Le vent souffle.",
+          "retryFr": "Pas encore. Cherche le garçon qui serre ses bras contre lui.",
+          "params": {
+            "choices": [
+              {
+                "key": "froid",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-BOY-COLD",
+                  "version": 1
+                }
+              },
+              {
+                "key": "fatigue",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-BOY-YAWN",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "froid"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-PS-1027-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-PS-1027-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-PS-1027-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-PS-1027-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-PS-1027-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1027-3",
+          "kind": "guided_practice",
+          "objectiveId": "C1.VIVRE.PS.01",
+          "introFr": "Quand on a froid ou faim, on peut le dire à un adulte qu’on connaît. Il peut aider. Un grand va jouer avec toi.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B4-PS-ASK-ADULT",
+            "version": 1
+          },
+          "promptFr": "Dis « J’ai froid », puis demande de l’aide au grand. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Tu peux serrer tes bras, et dire : « Aide-moi, s’il te plaît. »",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "froid",
+                "labelFr": "J’ai froid.",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-BOY-COLD",
+                  "version": 1
+                }
+              },
+              {
+                "key": "faim",
+                "labelFr": "J’ai faim.",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-BOY-HUNGRY",
+                  "version": 1
+                }
+              },
+              {
+                "key": "aide",
+                "labelFr": "Aide-moi, s’il te plaît.",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-PS-ASK-ADULT",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Jouez la scène : l’enfant serre ses bras et dit « J’ai froid ». Puis il demande « Aide-moi, s’il te plaît ». Répondez avec calme, par exemple en proposant un tissu. Faites de même avec « J’ai faim ». Un mot ou un geste suffit. Sans noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-PS-1027-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-PS-1027-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-PS-1027-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-PS-1027-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-PS-1027-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are OCT-ILLUS-01 candidates; reused DEC-ILLUS-01 pictures are December candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1027-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-BOY-YAWN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un garçon bâille près d’un oreiller.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1027-1:choice:fatigue",
+          "PS:ps1027-2:choice:fatigue"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-BOY-HUNGRY",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un garçon se tient le ventre devant une assiette vide.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1027-1:choice:faim",
+          "PS:ps1027-3:item:faim"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-MS-OKA-HOUSE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka est dans la maison.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1027-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-BOY-COLD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un garçon serre ses bras contre lui sous le vent.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1027-2:choice:froid",
+          "PS:ps1027-3:item:froid"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-PS-ASK-ADULT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un enfant demande de l’aide à un adulte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1027-3:intro_illustration",
+          "PS:ps1027-3:item:aide"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1027-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1027-1:intro_audio"
+        ],
+        "transcriptFr": "Notre corps nous parle. Oka va te montrer un garçon. Écoute bien la question."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1027-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1027-1:prompt_audio"
+        ],
+        "transcriptFr": "Qui a faim ? Touche l’image."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1027-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1027-1:help_audio"
+        ],
+        "transcriptFr": "Quand on a faim, on a envie de manger. Regarde chaque image."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1027-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1027-1:positive_audio"
+        ],
+        "transcriptFr": "Oui, il a faim. Son assiette est vide."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1027-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1027-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cherche le garçon qui se tient le ventre."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1027-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1027-2:intro_audio"
+        ],
+        "transcriptFr": "Oka est à la maison. Écoute une autre question."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1027-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1027-2:prompt_audio"
+        ],
+        "transcriptFr": "Qui a froid ? Touche l’image."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1027-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1027-2:help_audio"
+        ],
+        "transcriptFr": "Quand on a froid, on serre ses bras. Fais-le, toi aussi."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1027-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1027-2:positive_audio"
+        ],
+        "transcriptFr": "Oui, il a froid. Le vent souffle."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1027-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1027-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cherche le garçon qui serre ses bras contre lui."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1027-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1027-3:intro_audio"
+        ],
+        "transcriptFr": "Quand on a froid ou faim, on peut le dire à un adulte qu’on connaît. Il peut aider. Un grand va jouer avec toi."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1027-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1027-3:prompt_audio"
+        ],
+        "transcriptFr": "Dis « J’ai froid », puis demande de l’aide au grand. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1027-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1027-3:help_audio"
+        ],
+        "transcriptFr": "Tu peux serrer tes bras, et dire : « Aide-moi, s’il te plaît. »"
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1027-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1027-3:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1027-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1027-3:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      }
+    ]
+  }
+}

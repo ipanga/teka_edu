@@ -1,0 +1,467 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-1009",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2026-10-13",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Une, deux, trois bananes",
+      "parentSummaryFr": "Votre enfant écoute « deux » ou « trois » et touche l’image où il y a ce nombre de bananes, puis met trois bananes dans le panier. À la maison, si vous voulez, demandez-lui de vous donner deux ou trois petites choses, en les comptant ensemble. C’est facultatif.",
+      "objectiveIds": [
+        "MAT.CARD.PS.01"
+      ],
+      "activities": [
+        {
+          "key": "ps1013-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.CARD.PS.01",
+          "introFr": "Regarde comment je fais. Je cherche une mangue. Je montre la mangue avec mon doigt : une seule. Voilà une mangue.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-MANGO-1",
+            "version": 1
+          },
+          "promptFr": "Touche les deux bananes.",
+          "helpFr": "Montre chaque banane avec ton doigt, une seule fois.",
+          "positiveFr": "Oui : une, deux. Deux bananes.",
+          "retryFr": "Pas encore. Deux, c’est une banane et encore une.",
+          "params": {
+            "choices": [
+              {
+                "key": "trois",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-COLL-BANANA-3",
+                  "version": 1
+                }
+              },
+              {
+                "key": "deux",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-COLL-BANANA-2",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "deux"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-PS-1013-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-PS-1013-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-PS-1013-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-PS-1013-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-PS-1013-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1013-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.CARD.PS.01",
+          "introFr": "Oka a mangé sa mangue. Maintenant, il veut des bananes. Écoute bien combien il en veut.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-MANGO-1",
+            "version": 1
+          },
+          "promptFr": "Touche les trois bananes.",
+          "helpFr": "Montre chaque banane avec ton doigt et compte : une, deux, trois.",
+          "positiveFr": "Oui : une, deux, trois. Trois bananes.",
+          "retryFr": "Pas encore. Compte avec ton doigt, une banane à la fois.",
+          "params": {
+            "choices": [
+              {
+                "key": "trois",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-COLL-BANANA-3",
+                  "version": 1
+                }
+              },
+              {
+                "key": "une",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-COLL-BANANA-1",
+                  "version": 1
+                }
+              },
+              {
+                "key": "deux",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-COLL-BANANA-2",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "trois"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-PS-1013-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-PS-1013-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-PS-1013-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-PS-1013-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-PS-1013-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1013-3",
+          "kind": "build_collection",
+          "objectiveId": "MAT.CARD.PS.01",
+          "introFr": "Voici le panier d’Oka. Il est vide. Oka prépare le goûter.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-BASKET",
+            "version": 2
+          },
+          "promptFr": "Mets trois bananes dans le panier.",
+          "helpFr": "Pose les bananes une par une, et compte à chaque fois.",
+          "positiveFr": "Oui : une, deux, trois bananes dans le panier.",
+          "retryFr": "Pas encore. Compte les bananes du panier. Il en faut trois, pas plus.",
+          "params": {
+            "token": {
+              "labelFr": "une banane",
+              "illustration": {
+                "mediaId": "MED2-P04-ART-B3-PS-BANANA-SPRITE",
+                "version": 1
+              }
+            },
+            "supply": 5,
+            "targets": [
+              {
+                "key": "panier",
+                "labelFr": "le panier",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-BASKET",
+                  "version": 2
+                },
+                "count": 3
+              }
+            ],
+            "showNumbers": false
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-PS-1013-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-PS-1013-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-PS-1013-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-PS-1013-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-PS-1013-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are OCT-ILLUS-01 candidates; reused DEC-ILLUS-01 pictures are December candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-MANGO-1",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Des mangues.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1013-1:intro_illustration",
+          "PS:ps1013-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-COLL-BANANA-3",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Trois bananes.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Exactly 3 copies of the library sprite MED2-P04-ART-B3-PS-BANANA-SPRITE, same size, no overlap, in tidy rows.",
+        "usedBy": [
+          "PS:ps1013-1:choice:trois",
+          "PS:ps1013-2:choice:trois"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-COLL-BANANA-2",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Deux bananes.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Exactly 2 copies of the library sprite MED2-P04-ART-B3-PS-BANANA-SPRITE, same size, no overlap, in tidy rows.",
+        "usedBy": [
+          "PS:ps1013-1:choice:deux",
+          "PS:ps1013-2:choice:deux"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-COLL-BANANA-1",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une banane.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Exactly 1 copies of the library sprite MED2-P04-ART-B3-PS-BANANA-SPRITE, same size, no overlap, in tidy rows.",
+        "usedBy": [
+          "PS:ps1013-2:choice:une"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-BASKET",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un panier tressé, vide.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1013-3:intro_illustration",
+          "PS:ps1013-3:target:panier"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-BANANA-SPRITE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une banane.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1013-3:token"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1013-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1013-1:intro_audio"
+        ],
+        "transcriptFr": "Regarde comment je fais. Je cherche une mangue. Je montre la mangue avec mon doigt : une seule. Voilà une mangue."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1013-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1013-1:prompt_audio"
+        ],
+        "transcriptFr": "Touche les deux bananes."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1013-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1013-1:help_audio"
+        ],
+        "transcriptFr": "Montre chaque banane avec ton doigt, une seule fois."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1013-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1013-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : une, deux. Deux bananes."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1013-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1013-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Deux, c’est une banane et encore une."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1013-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1013-2:intro_audio"
+        ],
+        "transcriptFr": "Oka a mangé sa mangue. Maintenant, il veut des bananes. Écoute bien combien il en veut."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1013-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1013-2:prompt_audio"
+        ],
+        "transcriptFr": "Touche les trois bananes."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1013-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1013-2:help_audio"
+        ],
+        "transcriptFr": "Montre chaque banane avec ton doigt et compte : une, deux, trois."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1013-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1013-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : une, deux, trois. Trois bananes."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1013-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1013-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Compte avec ton doigt, une banane à la fois."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1013-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1013-3:intro_audio"
+        ],
+        "transcriptFr": "Voici le panier d’Oka. Il est vide. Oka prépare le goûter."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1013-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1013-3:prompt_audio"
+        ],
+        "transcriptFr": "Mets trois bananes dans le panier."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1013-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1013-3:help_audio"
+        ],
+        "transcriptFr": "Pose les bananes une par une, et compte à chaque fois."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1013-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1013-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : une, deux, trois bananes dans le panier."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1013-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1013-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Compte les bananes du panier. Il en faut trois, pas plus."
+      }
+    ]
+  }
+}

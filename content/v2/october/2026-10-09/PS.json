@@ -1,0 +1,500 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-1007",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2026-10-09",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Oka pousse, Oka porte",
+      "parentSummaryFr": "Votre enfant écoute une petite phrase, comme « Oka porte la balle », et choisit la bonne scène. Ensuite, avec vous, il joue à commencer et à s’arrêter : on pousse, on porte, puis « stop ». Ce jeu se fait avec vous ; l’application ne l’observe pas. C’est facultatif.",
+      "objectiveIds": [
+        "LAN.SYN.PS.01",
+        "C1.VIVRE.PS.01"
+      ],
+      "activities": [
+        {
+          "key": "ps1009-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.SYN.PS.01",
+          "introFr": "Oka joue avec ses affaires. Écoute bien ce qu’il fait.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-PS-OKA-MARCH",
+            "version": 1
+          },
+          "promptFr": "Oka porte la balle. Touche l’image.",
+          "helpFr": "Écoute le mot « porte ». Regarde ce que font les pattes d’Oka.",
+          "positiveFr": "Oui, Oka porte la balle dans ses bras.",
+          "retryFr": "Pas encore. Porter, c’est tenir dans ses bras. Cherche encore.",
+          "params": {
+            "choices": [
+              {
+                "key": "pousse",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-OKA-PUSH-BALL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "pose",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-OKA-PUT-CUP-MAT",
+                  "version": 1
+                }
+              },
+              {
+                "key": "porte",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-OKA-CARRY-BALL",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "porte"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-PS-1009-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-PS-1009-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-PS-1009-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-PS-1009-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-PS-1009-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1009-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.SYN.PS.01",
+          "introFr": "Dans le jardin, Oka regarde un garçon qui joue avec un chariot. Les deux images se ressemblent. Écoute bien le mot de l’action.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-MS-OKA-GARDEN",
+            "version": 1
+          },
+          "promptFr": "Le garçon pousse le chariot. Touche l’image.",
+          "helpFr": "Écoute bien le mot « pousse ». Regarde où sont les mains du garçon.",
+          "positiveFr": "Oui, le garçon pousse le chariot devant lui.",
+          "retryFr": "Pas encore. Pousser, c’est appuyer pour faire avancer. Cherche encore.",
+          "params": {
+            "choices": [
+              {
+                "key": "pousse",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-PUSH",
+                  "version": 1
+                }
+              },
+              {
+                "key": "tire",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-PULL",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "pousse"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-PS-1009-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-PS-1009-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-PS-1009-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-PS-1009-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-PS-1009-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1009-3",
+          "kind": "guided_practice",
+          "objectiveId": "C1.VIVRE.PS.01",
+          "introFr": "Un jeu avec un grand. Quand Oka lève la patte, c’est stop : on ne bouge plus. Un grand va jouer avec toi.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-PS-OKA-STOP",
+            "version": 1
+          },
+          "promptFr": "Pousse, porte, puis arrête-toi au signal. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Regarde le grand. Il montre d’abord. Tu peux faire semblant.",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "pousser",
+                "labelFr": "je pousse",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-OKA-PUSH-BALL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "porter",
+                "labelFr": "je porte",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-OKA-CARRY-BALL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "stop",
+                "labelFr": "je m’arrête",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-OKA-STOP",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Faites semblant ensemble de pousser un gros carton, puis de porter un ballon dans vos bras. Dites « stop » en levant la main : tout le monde s’arrête. Recommencez si l’enfant le veut. Assis, cela marche aussi. Sans noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-PS-1009-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-PS-1009-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-PS-1009-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-PS-1009-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-PS-1009-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are OCT-ILLUS-01 candidates; reused DEC-ILLUS-01 pictures are December candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-OKA-MARCH",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka marche.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1009-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-OKA-PUSH-BALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka pousse une balle.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1009-1:choice:pousse",
+          "PS:ps1009-3:item:pousser"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-OKA-PUT-CUP-MAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka pose une tasse sur une natte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1009-1:choice:pose"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-OKA-CARRY-BALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka porte une balle dans ses bras.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1009-1:choice:porte",
+          "PS:ps1009-3:item:porter"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-MS-OKA-GARDEN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka est dans le jardin.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1009-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-PUSH",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un enfant pousse un chariot portant un carton.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1009-2:choice:pousse"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-PULL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un enfant tire un chariot portant un carton.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1009-2:choice:tire"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-OKA-STOP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka s’arrête, la patte levée.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1009-3:intro_illustration",
+          "PS:ps1009-3:item:stop"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1009-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1009-1:intro_audio"
+        ],
+        "transcriptFr": "Oka joue avec ses affaires. Écoute bien ce qu’il fait."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1009-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1009-1:prompt_audio"
+        ],
+        "transcriptFr": "Oka porte la balle. Touche l’image."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1009-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1009-1:help_audio"
+        ],
+        "transcriptFr": "Écoute le mot « porte ». Regarde ce que font les pattes d’Oka."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1009-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1009-1:positive_audio"
+        ],
+        "transcriptFr": "Oui, Oka porte la balle dans ses bras."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1009-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1009-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Porter, c’est tenir dans ses bras. Cherche encore."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1009-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1009-2:intro_audio"
+        ],
+        "transcriptFr": "Dans le jardin, Oka regarde un garçon qui joue avec un chariot. Les deux images se ressemblent. Écoute bien le mot de l’action."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1009-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1009-2:prompt_audio"
+        ],
+        "transcriptFr": "Le garçon pousse le chariot. Touche l’image."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1009-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1009-2:help_audio"
+        ],
+        "transcriptFr": "Écoute bien le mot « pousse ». Regarde où sont les mains du garçon."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1009-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1009-2:positive_audio"
+        ],
+        "transcriptFr": "Oui, le garçon pousse le chariot devant lui."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1009-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1009-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Pousser, c’est appuyer pour faire avancer. Cherche encore."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1009-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1009-3:intro_audio"
+        ],
+        "transcriptFr": "Un jeu avec un grand. Quand Oka lève la patte, c’est stop : on ne bouge plus. Un grand va jouer avec toi."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1009-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1009-3:prompt_audio"
+        ],
+        "transcriptFr": "Pousse, porte, puis arrête-toi au signal. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1009-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1009-3:help_audio"
+        ],
+        "transcriptFr": "Regarde le grand. Il montre d’abord. Tu peux faire semblant."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1009-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1009-3:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1009-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1009-3:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      }
+    ]
+  }
+}

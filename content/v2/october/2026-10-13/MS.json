@@ -1,0 +1,554 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-1009",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-10-13",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Des mots presque pareils",
+      "parentSummaryFr": "Avec vous, votre enfant écoute et compare des mots presque pareils (poisson, poussin ; bol, balle) : ce moment n’est pas observé par l’application et rien n’est noté. Ensuite, sur l’écran, il touche un habit ou un animal d’après ce qu’on en dit. C’est facultatif.",
+      "objectiveIds": [
+        "LAN.ARTIC.MS.01",
+        "LAN.VOC.MS.02"
+      ],
+      "activities": [
+        {
+          "key": "ms1013-1",
+          "kind": "guided_practice",
+          "objectiveId": "LAN.ARTIC.MS.01",
+          "introFr": "Certains mots se ressemblent beaucoup. Écoute : poisson, poussin. Ce n’est pas le même mot, ni le même animal. Avec un adulte, écoute et compare.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Avec un adulte, écoute deux mots presque pareils, puis redis-les. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Écoute bien le morceau qui change entre les deux mots.",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "poisson",
+                "labelFr": "poisson",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-MS-FISH-ITEM",
+                  "version": 1
+                }
+              },
+              {
+                "key": "poussin",
+                "labelFr": "poussin",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-CHICK",
+                  "version": 1
+                }
+              },
+              {
+                "key": "bol",
+                "labelFr": "bol",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-BOWL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "balle",
+                "labelFr": "balle",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-BALL",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Dites lentement « poisson », puis « poussin », en montrant les images. Demandez : est-ce pareil ? Faites de même avec « bol » et « balle ». L’enfant redit s’il le veut ; redites simplement le mot, sans le corriger. Sans noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-MS-1013-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-MS-1013-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-MS-1013-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-MS-1013-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-MS-1013-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1013-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.MS.02",
+          "introFr": "Voici le coin des habits. Chaque habit se met sur une partie du corps : la tête, le haut du corps ou les jambes.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-MS-GROUP-CLOTHES",
+            "version": 1
+          },
+          "promptFr": "Dans la famille des habits, touche celui qu’on met sur les jambes.",
+          "helpFr": "Imagine que tu t’habilles. Qu’est-ce qui couvre tes jambes ?",
+          "positiveFr": "Oui, le pantalon se met sur les jambes.",
+          "retryFr": "Pas encore. Cherche l’habit qui a deux jambes, comme toi.",
+          "params": {
+            "choices": [
+              {
+                "key": "chemise",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-SHIRT",
+                  "version": 1
+                }
+              },
+              {
+                "key": "chapeau",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-HAT",
+                  "version": 1
+                }
+              },
+              {
+                "key": "pantalon",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-TROUSERS",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "pantalon"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-MS-1013-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-MS-1013-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-MS-1013-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-MS-1013-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-MS-1013-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1013-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.MS.02",
+          "introFr": "Voici une mare. Certains animaux vivent dans l’eau, d’autres sur la terre. Écoute bien les mots.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B4-MS-PLACE-POND",
+            "version": 1
+          },
+          "promptFr": "Écoute : poussin, poisson, chèvre. Touche l’animal qui vit dans l’eau.",
+          "helpFr": "Pense à chaque animal : vit-il dans l’eau ou sur la terre ?",
+          "positiveFr": "Oui : le poisson vit dans l’eau. Poisson et poussin se ressemblent, mais pas ces deux animaux !",
+          "retryFr": "Pas encore. Cherche l’animal qui nage. Le poussin, lui, marche dans la cour.",
+          "params": {
+            "choices": [
+              {
+                "key": "chevre",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-GOAT",
+                  "version": 1
+                }
+              },
+              {
+                "key": "poisson",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-MS-FISH-ITEM",
+                  "version": 1
+                }
+              },
+              {
+                "key": "poussin",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-CHICK",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "poisson"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-MS-1013-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-MS-1013-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-MS-1013-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-MS-1013-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-MS-1013-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are OCT-ILLUS-01 candidates; reused DEC-ILLUS-01 pictures are December candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1013-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-MS-FISH-ITEM",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un poisson.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1013-1:item:poisson",
+          "MS:ms1013-3:choice:poisson"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-CHICK",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un poussin.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1013-1:item:poussin",
+          "MS:ms1013-3:choice:poussin"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-BOWL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un bol.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1013-1:item:bol"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-BALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une balle.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1013-1:item:balle"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-GROUP-CLOTHES",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un coin pour les habits.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1013-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-SHIRT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une chemise.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1013-2:choice:chemise"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-HAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un chapeau avec une bande de triangles.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1013-2:choice:chapeau"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-TROUSERS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un pantalon.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1013-2:choice:pantalon"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-MS-PLACE-POND",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une mare d’eau.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1013-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-GOAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une chèvre.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1013-3:choice:chevre"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1013-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1013-1:intro_audio"
+        ],
+        "transcriptFr": "Certains mots se ressemblent beaucoup. Écoute : poisson, poussin. Ce n’est pas le même mot, ni le même animal. Avec un adulte, écoute et compare."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1013-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1013-1:prompt_audio"
+        ],
+        "transcriptFr": "Avec un adulte, écoute deux mots presque pareils, puis redis-les. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1013-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1013-1:help_audio"
+        ],
+        "transcriptFr": "Écoute bien le morceau qui change entre les deux mots."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1013-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1013-1:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1013-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1013-1:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1013-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1013-2:intro_audio"
+        ],
+        "transcriptFr": "Voici le coin des habits. Chaque habit se met sur une partie du corps : la tête, le haut du corps ou les jambes."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1013-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1013-2:prompt_audio"
+        ],
+        "transcriptFr": "Dans la famille des habits, touche celui qu’on met sur les jambes."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1013-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1013-2:help_audio"
+        ],
+        "transcriptFr": "Imagine que tu t’habilles. Qu’est-ce qui couvre tes jambes ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1013-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1013-2:positive_audio"
+        ],
+        "transcriptFr": "Oui, le pantalon se met sur les jambes."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1013-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1013-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cherche l’habit qui a deux jambes, comme toi."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1013-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1013-3:intro_audio"
+        ],
+        "transcriptFr": "Voici une mare. Certains animaux vivent dans l’eau, d’autres sur la terre. Écoute bien les mots."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1013-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1013-3:prompt_audio"
+        ],
+        "transcriptFr": "Écoute : poussin, poisson, chèvre. Touche l’animal qui vit dans l’eau."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1013-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1013-3:help_audio"
+        ],
+        "transcriptFr": "Pense à chaque animal : vit-il dans l’eau ou sur la terre ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1013-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1013-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : le poisson vit dans l’eau. Poisson et poussin se ressemblent, mais pas ces deux animaux !"
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1013-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1013-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cherche l’animal qui nage. Le poussin, lui, marche dans la cour."
+      }
+    ]
+  }
+}

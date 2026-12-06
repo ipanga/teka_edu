@@ -1,0 +1,524 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-1016",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-10-22",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Je coupe le mot en morceaux",
+      "parentSummaryFr": "À l’écran, votre enfant recolle des morceaux de mots (des syllabes) et trouve le mot qui commence par le même morceau qu’un modèle. Avec vous, il écoute des phrases où « les bols » et « les balles » se ressemblent ; ce moment n’est pas observé par l’application. À la maison, tapez dans les mains pour chaque morceau d’un prénom. C’est facultatif.",
+      "objectiveIds": [
+        "LAN.PHON.GS.01",
+        "LAN.ARTIC.GS.01"
+      ],
+      "activities": [
+        {
+          "key": "gs1022-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.PHON.GS.01",
+          "introFr": "Un mot peut se couper en morceaux qu’on dit l’un après l’autre. Écoute : « ba », « nane ». Si on recolle les morceaux, on entend « banane ».",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-BANANA",
+            "version": 2
+          },
+          "promptFr": "Écoute les morceaux : « pa », « nier ». Recolle-les. Quel mot entends-tu ?",
+          "helpFr": "Redis les deux morceaux de plus en plus vite, sans t’arrêter entre eux. Quel nom d’image entends-tu ?",
+          "positiveFr": "Oui : « pa » et « nier », cela fait « panier ».",
+          "retryFr": "Pas encore. « Parapluie » commence pareil, mais il a trois morceaux. Recolle seulement « pa » et « nier ».",
+          "params": {
+            "choices": [
+              {
+                "key": "parapluie",
+                "labelFr": "le parapluie",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-UMBRELLA",
+                  "version": 1
+                }
+              },
+              {
+                "key": "panier",
+                "labelFr": "le panier",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-BASKET-YELLOW",
+                  "version": 1
+                }
+              },
+              {
+                "key": "poivron",
+                "labelFr": "le poivron",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-PEPPER",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "panier"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-GS-1022-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-GS-1022-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-GS-1022-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-GS-1022-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-GS-1022-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1022-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.PHON.GS.01",
+          "introFr": "On peut aussi écouter le premier morceau d’un mot. Dans « bateau », le premier morceau est « ba ».",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Quel mot commence par le même morceau que « bateau » ?",
+          "helpFr": "Dis chaque nom en tapant les morceaux : le bol, le balai, le bouton. Lequel commence par « ba » ?",
+          "positiveFr": "Oui : « balai » commence par « ba », comme « bateau ».",
+          "retryFr": "Pas encore. « Bol » et « bouton » commencent par le même son, mais pas par le même morceau. Écoute « ba ».",
+          "params": {
+            "choices": [
+              {
+                "key": "bol",
+                "labelFr": "le bol",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-BOWL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "bouton",
+                "labelFr": "le bouton",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-GS-SHIRT-BUTTON",
+                  "version": 1
+                }
+              },
+              {
+                "key": "balai",
+                "labelFr": "le balai",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-BROOM",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "balai"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-GS-1022-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-GS-1022-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-GS-1022-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-GS-1022-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-GS-1022-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1022-3",
+          "kind": "guided_practice",
+          "objectiveId": "LAN.ARTIC.GS.01",
+          "introFr": "Écoute bien : « les bols », « les balles ». Ces deux mots se ressemblent beaucoup. Un seul son change, au milieu.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-CHILD-LISTENS",
+            "version": 1
+          },
+          "promptFr": "L’adulte dit une petite phrase. Montre l’image que tu entends : les bols ou les balles. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Écoute le milieu du mot : « bols » ou « balles » ?",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "bols",
+                "labelFr": "les bols",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-BOWL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "balles",
+                "labelFr": "les balles",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-BALL",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Dites lentement : « Sara range les bols. » puis « Sara range les balles. » L’enfant montre l’image entendue. Changez l’ordre, puis dites la phrase un peu plus vite. S’il hésite, redites plus lentement. Sans noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-GS-1022-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-GS-1022-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-GS-1022-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-GS-1022-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-GS-1022-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are OCT-ILLUS-01 candidates; reused DEC-ILLUS-01 pictures are December candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-PILOT-ART-BANANA",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une banane jaune.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1022-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-UMBRELLA",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un parapluie ouvert.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1022-1:choice:parapluie"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-BASKET-YELLOW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un panier jaune.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1022-1:choice:panier"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-PEPPER",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un poivron.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1022-1:choice:poivron"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1022-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-BOWL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un bol.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1022-2:choice:bol",
+          "GS:gs1022-3:item:bols"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-GS-SHIRT-BUTTON",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un bouton de chemise.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1022-2:choice:bouton"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-BROOM",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un balai.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1022-2:choice:balai"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-CHILD-LISTENS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un enfant écoute, la main derrière l’oreille.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, ai_generation): A preschool child cups a hand behind one ear to listen; a small bird sings nearby (no musical notes, no text).",
+        "usedBy": [
+          "GS:gs1022-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-BALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une balle.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1022-3:item:balles"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1022-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1022-1:intro_audio"
+        ],
+        "transcriptFr": "Un mot peut se couper en morceaux qu’on dit l’un après l’autre. Écoute : « ba », « nane ». Si on recolle les morceaux, on entend « banane »."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1022-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1022-1:prompt_audio"
+        ],
+        "transcriptFr": "Écoute les morceaux : « pa », « nier ». Recolle-les. Quel mot entends-tu ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1022-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1022-1:help_audio"
+        ],
+        "transcriptFr": "Redis les deux morceaux de plus en plus vite, sans t’arrêter entre eux. Quel nom d’image entends-tu ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1022-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1022-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : « pa » et « nier », cela fait « panier »."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1022-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1022-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. « Parapluie » commence pareil, mais il a trois morceaux. Recolle seulement « pa » et « nier »."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1022-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1022-2:intro_audio"
+        ],
+        "transcriptFr": "On peut aussi écouter le premier morceau d’un mot. Dans « bateau », le premier morceau est « ba »."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1022-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1022-2:prompt_audio"
+        ],
+        "transcriptFr": "Quel mot commence par le même morceau que « bateau » ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1022-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1022-2:help_audio"
+        ],
+        "transcriptFr": "Dis chaque nom en tapant les morceaux : le bol, le balai, le bouton. Lequel commence par « ba » ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1022-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1022-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : « balai » commence par « ba », comme « bateau »."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1022-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1022-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. « Bol » et « bouton » commencent par le même son, mais pas par le même morceau. Écoute « ba »."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1022-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1022-3:intro_audio"
+        ],
+        "transcriptFr": "Écoute bien : « les bols », « les balles ». Ces deux mots se ressemblent beaucoup. Un seul son change, au milieu."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1022-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1022-3:prompt_audio"
+        ],
+        "transcriptFr": "L’adulte dit une petite phrase. Montre l’image que tu entends : les bols ou les balles. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1022-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1022-3:help_audio"
+        ],
+        "transcriptFr": "Écoute le milieu du mot : « bols » ou « balles » ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1022-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1022-3:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1022-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1022-3:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      }
+    ]
+  }
+}

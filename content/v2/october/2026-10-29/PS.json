@@ -1,0 +1,578 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-1021",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2026-10-29",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Combien de poussins ?",
+      "parentSummaryFr": "Votre enfant trouve l’image avec trois poussins, cherche le groupe où il y a le plus de pommes, puis retrouve la petite ombre de la poule. À la maison, si vous voulez, comptez ensemble jusqu’à trois en touchant chaque objet. C’est facultatif.",
+      "objectiveIds": [
+        "MAT.CARD.PS.01",
+        "MAT.SHAPE.PS.01"
+      ],
+      "activities": [
+        {
+          "key": "ps1029-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.CARD.PS.01",
+          "introFr": "La poule appelle ses poussins. Ils arrivent en courant. Écoute bien combien.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-HEN",
+            "version": 2
+          },
+          "promptFr": "Touche les trois poussins.",
+          "helpFr": "Montre chaque poussin avec ton doigt, une seule fois, et compte.",
+          "positiveFr": "Oui : un, deux, trois poussins.",
+          "retryFr": "Pas encore. Compte chaque poussin, une seule fois.",
+          "params": {
+            "choices": [
+              {
+                "key": "deux",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-COLL-CHICK-2",
+                  "version": 1
+                }
+              },
+              {
+                "key": "trois",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-COLL-CHICK-3",
+                  "version": 1
+                }
+              },
+              {
+                "key": "un",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-COLL-CHICK-1",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "trois"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-PS-1029-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-PS-1029-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-PS-1029-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-PS-1029-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-PS-1029-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1029-2",
+          "kind": "compare_quantities",
+          "objectiveId": "MAT.CARD.PS.01",
+          "introFr": "Oka ramasse des pommes. Regarde comment je compare : une tasse du haut avec une tasse du bas. Là où il en reste, il y en a plus.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-PS-DEMO-CUPS-PAIR",
+            "version": 1
+          },
+          "promptFr": "Où y a-t-il le plus de pommes ?",
+          "helpFr": "Mets une pomme d’ici avec une pomme de là. Où en reste-t-il ?",
+          "positiveFr": "Oui, ici il y a plus de pommes, même serrées.",
+          "retryFr": "Pas encore. Ne regarde pas la place. Compte les pommes de chaque côté.",
+          "params": {
+            "target": "most",
+            "groups": [
+              {
+                "key": "groupe-1",
+                "labelFr": "le premier groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-MS-APPLE-3-COMPACT",
+                  "version": 1
+                },
+                "quantity": 3,
+                "distribution": "compact"
+              },
+              {
+                "key": "groupe-2",
+                "labelFr": "le deuxième groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-MS-APPLE-2-SPREAD",
+                  "version": 1
+                },
+                "quantity": 2,
+                "distribution": "spread"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-PS-1029-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-PS-1029-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-PS-1029-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-PS-1029-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-PS-1029-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1029-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.SHAPE.PS.01",
+          "introFr": "Voici la poule. Maintenant, regarde les petites ombres. La forme reste la même.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-HEN",
+            "version": 2
+          },
+          "promptFr": "Touche la petite ombre de la poule.",
+          "helpFr": "Pense à la poule : sa crête, son bec, sa queue. Cherche la même forme.",
+          "positiveFr": "Oui, c’est l’ombre de la poule, toute petite.",
+          "retryFr": "Pas encore. Cherche la crête sur la tête et la queue relevée.",
+          "params": {
+            "choices": [
+              {
+                "key": "chevre",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SIL-GOAT-SMALL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "oiseau",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SIL-BIRD-SMALL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "poule",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SIL-HEN-SMALL",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "poule"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-PS-1029-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-PS-1029-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-PS-1029-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-PS-1029-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-PS-1029-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are OCT-ILLUS-01 candidates; reused DEC-ILLUS-01 pictures are December candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-PILOT-ART-HEN",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une poule.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1029-1:intro_illustration",
+          "PS:ps1029-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-COLL-CHICK-2",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Deux poussins.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Exactly 2 copies of the library sprite MED2-P04-ART-B2-PS-CHICK, same size, no overlap, in tidy rows.",
+        "usedBy": [
+          "PS:ps1029-1:choice:deux"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-COLL-CHICK-3",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Trois poussins.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Exactly 3 copies of the library sprite MED2-P04-ART-B2-PS-CHICK, same size, no overlap, in tidy rows.",
+        "usedBy": [
+          "PS:ps1029-1:choice:trois"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-COLL-CHICK-1",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un poussin.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Exactly 1 copies of the library sprite MED2-P04-ART-B2-PS-CHICK, same size, no overlap, in tidy rows.",
+        "usedBy": [
+          "PS:ps1029-1:choice:un"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-DEMO-CUPS-PAIR",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "En haut trois tasses, en bas une tasse.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1029-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-MS-APPLE-3-COMPACT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une pomme rouge.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1029-2:group:groupe-1"
+        ],
+        "group": {
+          "quantity": 3,
+          "layout": "COMPACT",
+          "shellStyle": "MED2-P04-ART-B3-MS-APPLE",
+          "cells": [
+            [
+              16,
+              16
+            ],
+            [
+              24,
+              16
+            ],
+            [
+              20,
+              24
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-MS-APPLE-2-SPREAD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une pomme rouge.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1029-2:group:groupe-2"
+        ],
+        "group": {
+          "quantity": 2,
+          "layout": "SPREAD",
+          "shellStyle": "MED2-P04-ART-B3-MS-APPLE",
+          "cells": [
+            [
+              6,
+              6
+            ],
+            [
+              34,
+              34
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SIL-GOAT-SMALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La petite silhouette d’une chèvre.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Silhouette of the library picture MED2-P04-ART-B3-PS-GOAT: its outline filled with one flat dark slate colour, no inner detail, drawn at 55 % of the normal size.",
+        "usedBy": [
+          "PS:ps1029-3:choice:chevre"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SIL-BIRD-SMALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La petite silhouette d’un oiseau.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Silhouette of the library picture MED2-PILOT-ART-BIRD: its outline filled with one flat dark slate colour, no inner detail, drawn at 55 % of the normal size.",
+        "usedBy": [
+          "PS:ps1029-3:choice:oiseau"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SIL-HEN-SMALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La petite silhouette d’une poule.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Silhouette of the library picture MED2-PILOT-ART-HEN: its outline filled with one flat dark slate colour, no inner detail, drawn at 55 % of the normal size.",
+        "usedBy": [
+          "PS:ps1029-3:choice:poule"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-MS-APPLE",
+        "version": 1,
+        "kind": "illustration",
+        "role": "style-master",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une pomme rouge.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes. Single sprite repeated by the player at the group cells; never shown alone here.",
+        "usedBy": []
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1029-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1029-1:intro_audio"
+        ],
+        "transcriptFr": "La poule appelle ses poussins. Ils arrivent en courant. Écoute bien combien."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1029-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1029-1:prompt_audio"
+        ],
+        "transcriptFr": "Touche les trois poussins."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1029-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1029-1:help_audio"
+        ],
+        "transcriptFr": "Montre chaque poussin avec ton doigt, une seule fois, et compte."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1029-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1029-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : un, deux, trois poussins."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1029-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1029-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Compte chaque poussin, une seule fois."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1029-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1029-2:intro_audio"
+        ],
+        "transcriptFr": "Oka ramasse des pommes. Regarde comment je compare : une tasse du haut avec une tasse du bas. Là où il en reste, il y en a plus."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1029-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1029-2:prompt_audio"
+        ],
+        "transcriptFr": "Où y a-t-il le plus de pommes ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1029-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1029-2:help_audio"
+        ],
+        "transcriptFr": "Mets une pomme d’ici avec une pomme de là. Où en reste-t-il ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1029-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1029-2:positive_audio"
+        ],
+        "transcriptFr": "Oui, ici il y a plus de pommes, même serrées."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1029-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1029-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Ne regarde pas la place. Compte les pommes de chaque côté."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1029-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1029-3:intro_audio"
+        ],
+        "transcriptFr": "Voici la poule. Maintenant, regarde les petites ombres. La forme reste la même."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1029-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1029-3:prompt_audio"
+        ],
+        "transcriptFr": "Touche la petite ombre de la poule."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1029-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1029-3:help_audio"
+        ],
+        "transcriptFr": "Pense à la poule : sa crête, son bec, sa queue. Cherche la même forme."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1029-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1029-3:positive_audio"
+        ],
+        "transcriptFr": "Oui, c’est l’ombre de la poule, toute petite."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1029-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1029-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cherche la crête sur la tête et la queue relevée."
+      }
+    ],
+    "groupCanvas": {
+      "grid": 40,
+      "rule": "Every <SPRITE>-Q-LAYOUT id is an alias of its single sprite (same bytes, same digest), never a drawing of a collection. The player repeats the single sprite at the fixed cells for the lesson quantity and distribution."
+    }
+  }
+}

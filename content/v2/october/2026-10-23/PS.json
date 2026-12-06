@@ -1,0 +1,624 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-1017",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2026-10-23",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Le rond de la balle",
+      "parentSummaryFr": "Votre enfant relie des objets familiers à une forme plate : la balle et le rond, le toit et le triangle, même si la couleur change. Puis il range des objets avec les ronds ou avec les carrés. À la maison, si vous voulez, cherchez ensemble des objets ronds et des objets carrés. C’est facultatif.",
+      "objectiveIds": [
+        "MAT.SHAPE.PS.01"
+      ],
+      "activities": [
+        {
+          "key": "ps1023-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.SHAPE.PS.01",
+          "introFr": "Voici la balle d’Oka. Regarde bien son bord, tout autour.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-BALL",
+            "version": 1
+          },
+          "promptFr": "Touche la forme de la balle.",
+          "helpFr": "Fais le tour de la balle avec ton doigt, dans l’air. Quelle forme fais-tu ?",
+          "positiveFr": "Oui, la balle est ronde, comme ce rond.",
+          "retryFr": "Pas encore. La balle n’a pas de coin. Cherche la forme sans coin.",
+          "params": {
+            "choices": [
+              {
+                "key": "carre",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-BLUE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "rond",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-BLUE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "triangle",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-BLUE",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "rond"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-PS-1023-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-PS-1023-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-PS-1023-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-PS-1023-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-PS-1023-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1023-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.SHAPE.PS.01",
+          "introFr": "Voici la maison d’Oka. Regarde bien son toit, tout en haut.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-HOUSE-SHAPES",
+            "version": 1
+          },
+          "promptFr": "Touche la forme du toit.",
+          "helpFr": "Regarde les pointes du toit. Cherche la même forme.",
+          "positiveFr": "Oui, le toit a la forme d’un triangle.",
+          "retryFr": "Pas encore. Le toit a trois pointes. Cherche-les.",
+          "params": {
+            "choices": [
+              {
+                "key": "triangle",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-GREEN",
+                  "version": 1
+                }
+              },
+              {
+                "key": "rond",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SHAPE-CIRCLE-GREEN",
+                  "version": 1
+                }
+              },
+              {
+                "key": "carre",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-GREEN",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "triangle"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-PS-1023-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-PS-1023-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-PS-1023-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-PS-1023-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-PS-1023-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1023-3",
+          "kind": "sort_by_group",
+          "objectiveId": "MAT.SHAPE.PS.01",
+          "introFr": "Maintenant, Oka range ses affaires avec les formes.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Mets chaque objet avec sa forme.",
+          "helpFr": "Prends un objet. A-t-il des coins, ou est-il rond tout autour ?",
+          "positiveFr": "Oui : l’orange et la balle sont rondes ; le tissu et le livre ont des coins.",
+          "retryFr": "Pas encore. Fais le tour de l’objet avec ton doigt. Y a-t-il des coins ?",
+          "params": {
+            "groups": [
+              {
+                "key": "ronds",
+                "labelFr": "les ronds",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SHAPE-CIRCLE-PURPLE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "carres",
+                "labelFr": "avec des coins",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-PURPLE",
+                  "version": 1
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "orange",
+                "labelFr": "l’orange",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-ORANGE",
+                  "version": 1
+                },
+                "groupKey": "ronds"
+              },
+              {
+                "key": "tissu",
+                "labelFr": "le tissu",
+                "illustration": {
+                  "mediaId": "MED2-P05B-ART-PS-CLOTH-RED",
+                  "version": 1
+                },
+                "groupKey": "carres"
+              },
+              {
+                "key": "balle",
+                "labelFr": "la balle",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-PS-BALL-NEW",
+                  "version": 1
+                },
+                "groupKey": "ronds"
+              },
+              {
+                "key": "livre",
+                "labelFr": "le livre",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-BOOK",
+                  "version": 1
+                },
+                "groupKey": "carres"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-PS-1023-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-PS-1023-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-PS-1023-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-PS-1023-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-PS-1023-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are OCT-ILLUS-01 candidates; reused DEC-ILLUS-01 pictures are December candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-BALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une balle.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1023-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-BLUE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un carré bleu.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_geometric): Medium flat blue square, sides horizontal.",
+        "usedBy": [
+          "PS:ps1023-1:choice:carre"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-BLUE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un rond bleu.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_geometric): Medium blue circle, same size as SHAPE-SQUARE-BLUE, so pattern choices differ only by shape. Added after the fresh-context review (2026-12-06).",
+        "usedBy": [
+          "PS:ps1023-1:choice:rond"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-BLUE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un triangle bleu.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_geometric): Medium blue triangle, point up, same size as SHAPE-SQUARE-BLUE, so pattern choices differ only by shape. Added after the fresh-context review (2026-12-06).",
+        "usedBy": [
+          "PS:ps1023-1:choice:triangle"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-HOUSE-SHAPES",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une maison faite d’un carré jaune et d’un triangle rouge.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, local_geometric): Yellow square with a red triangle on top as a roof, flat shapes.",
+        "usedBy": [
+          "PS:ps1023-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-GREEN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un triangle vert.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_geometric): Flat green triangle card.",
+        "usedBy": [
+          "PS:ps1023-2:choice:triangle"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SHAPE-CIRCLE-GREEN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un rond vert.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_geometric): Flat green circle card.",
+        "usedBy": [
+          "PS:ps1023-2:choice:rond"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-GREEN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un carré vert.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_geometric): Flat green square card.",
+        "usedBy": [
+          "PS:ps1023-2:choice:carre"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1023-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SHAPE-CIRCLE-PURPLE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un rond violet.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_geometric): Flat purple circle card.",
+        "usedBy": [
+          "PS:ps1023-3:group:ronds"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-PURPLE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un carré violet.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_geometric): Flat purple square card.",
+        "usedBy": [
+          "PS:ps1023-3:group:carres"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-ORANGE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une orange.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1023-3:item:orange"
+        ]
+      },
+      {
+        "mediaId": "MED2-P05B-ART-PS-CLOTH-RED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un tissu rouge.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1023-3:item:tissu"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-PS-BALL-NEW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une balle.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1023-3:item:balle"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-BOOK",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un livre.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1023-3:item:livre"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1023-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1023-1:intro_audio"
+        ],
+        "transcriptFr": "Voici la balle d’Oka. Regarde bien son bord, tout autour."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1023-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1023-1:prompt_audio"
+        ],
+        "transcriptFr": "Touche la forme de la balle."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1023-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1023-1:help_audio"
+        ],
+        "transcriptFr": "Fais le tour de la balle avec ton doigt, dans l’air. Quelle forme fais-tu ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1023-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1023-1:positive_audio"
+        ],
+        "transcriptFr": "Oui, la balle est ronde, comme ce rond."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1023-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1023-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. La balle n’a pas de coin. Cherche la forme sans coin."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1023-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1023-2:intro_audio"
+        ],
+        "transcriptFr": "Voici la maison d’Oka. Regarde bien son toit, tout en haut."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1023-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1023-2:prompt_audio"
+        ],
+        "transcriptFr": "Touche la forme du toit."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1023-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1023-2:help_audio"
+        ],
+        "transcriptFr": "Regarde les pointes du toit. Cherche la même forme."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1023-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1023-2:positive_audio"
+        ],
+        "transcriptFr": "Oui, le toit a la forme d’un triangle."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1023-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1023-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Le toit a trois pointes. Cherche-les."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1023-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1023-3:intro_audio"
+        ],
+        "transcriptFr": "Maintenant, Oka range ses affaires avec les formes."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1023-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1023-3:prompt_audio"
+        ],
+        "transcriptFr": "Mets chaque objet avec sa forme."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1023-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1023-3:help_audio"
+        ],
+        "transcriptFr": "Prends un objet. A-t-il des coins, ou est-il rond tout autour ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1023-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1023-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : l’orange et la balle sont rondes ; le tissu et le livre ont des coins."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1023-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1023-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Fais le tour de l’objet avec ton doigt. Y a-t-il des coins ?"
+      }
+    ]
+  }
+}

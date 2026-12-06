@@ -1,0 +1,583 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-1014",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-10-20",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Trois cases à gauche",
+      "parentSummaryFr": "Votre enfant trouve une place à partir d’un repère et d’une direction : dans une file d’animaux, dans une bande de cases, puis range les pas d’Oka qui recule sur la bande des nombres. À la maison, alignez des objets et dites : « Pars de la tasse et va deux places à gauche. » C’est facultatif.",
+      "objectiveIds": [
+        "MAT.ORD.GS.01",
+        "MAT.ORD.GS.02"
+      ],
+      "activities": [
+        {
+          "key": "gs1020-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.ORD.GS.01",
+          "introFr": "Souviens-toi : la file part du fanion, à gauche. Avant, c’est du côté du fanion ; après, c’est de l’autre côté. Aujourd’hui, on compte les places dans les deux sens.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Touche la file où le poussin est deux places avant le chat.",
+          "helpFr": "Pose ton doigt sur le chat. Va vers le fanion en comptant : un, deux. Quel animal est là ?",
+          "positiveFr": "Oui : du chat, un, le chien, deux, le poussin. Le poussin est deux places avant le chat.",
+          "retryFr": "Pas encore. « Avant », c’est vers le fanion. Pars du chat sans le compter, et fais deux places vers la gauche.",
+          "params": {
+            "choices": [
+              {
+                "key": "a",
+                "labelFr": "la première file",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-ROW-DOG-CHICK-CAT-BIRD",
+                  "version": 1
+                }
+              },
+              {
+                "key": "b",
+                "labelFr": "la deuxième file",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-ROW-CAT-DOG-CHICK-BIRD",
+                  "version": 1
+                }
+              },
+              {
+                "key": "c",
+                "labelFr": "la troisième file",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-ROW-CHICK-DOG-CAT-BIRD",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "c"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-GS-1020-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-GS-1020-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-GS-1020-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-GS-1020-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-GS-1020-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1020-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.ORD.GS.01",
+          "introFr": "Voici des bandes de sept cases, sans nombres. Elles partent du fanion, à gauche. La dernière case est tout au bout, à droite. Oka se cache dans une case.",
+          "introIllustration": {
+            "mediaId": "MED2-OCT-ART-STRIP7-OKA-3",
+            "version": 1
+          },
+          "promptFr": "Oka est trois cases à gauche de la dernière case. Touche la bande où il est.",
+          "helpFr": "Pose ton doigt sur la dernière case, tout au bout. Va vers le fanion en comptant chaque case : un, deux, trois.",
+          "positiveFr": "Oui : de la dernière case, un, deux, trois vers la gauche. Oka est dans la quatrième case.",
+          "retryFr": "Pas encore. Ne compte pas la dernière case : fais trois pas vers le fanion à partir d’elle.",
+          "params": {
+            "choices": [
+              {
+                "key": "case-cinq",
+                "labelFr": "la première bande",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-STRIP7-OKA-5",
+                  "version": 1
+                }
+              },
+              {
+                "key": "case-quatre",
+                "labelFr": "la deuxième bande",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-STRIP7-OKA-4",
+                  "version": 1
+                }
+              },
+              {
+                "key": "case-six",
+                "labelFr": "la troisième bande",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-STRIP7-OKA-6",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "case-quatre"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-GS-1020-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-GS-1020-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-GS-1020-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-GS-1020-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-GS-1020-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1020-3",
+          "kind": "order_sequence",
+          "objectiveId": "MAT.ORD.GS.02",
+          "introFr": "Sur la bande des nombres, reculer, c’est aller vers les petits nombres. Un exemple : Oka est sur le trois. Il recule d’une case : il arrive sur le deux, comme ici.",
+          "introIllustration": {
+            "mediaId": "MED2-OCT-ART-NUMSTRIP10-OKA-2",
+            "version": 1
+          },
+          "promptFr": "Oka est sur le huit. Il recule d’une case, puis d’une autre, puis d’une autre. Range les bandes dans l’ordre de ses pas.",
+          "helpFr": "Commence par la bande où Oka est sur le huit. Ensuite, cherche Oka une case plus près du un.",
+          "positiveFr": "Oui : le huit, puis le sept, le six et le cinq. Oka recule vers les petits nombres.",
+          "retryFr": "Pas encore. Reculer, c’est aller vers le un. Regarde où est Oka sur chaque bande.",
+          "params": {
+            "items": [
+              {
+                "key": "sur-huit",
+                "labelFr": "Oka sur le huit",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-NUMSTRIP10-OKA-8",
+                  "version": 1
+                }
+              },
+              {
+                "key": "sur-sept",
+                "labelFr": "Oka sur le sept",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-NUMSTRIP10-OKA-7",
+                  "version": 1
+                }
+              },
+              {
+                "key": "sur-six",
+                "labelFr": "Oka sur le six",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-NUMSTRIP10-OKA-6",
+                  "version": 1
+                }
+              },
+              {
+                "key": "sur-cinq",
+                "labelFr": "Oka sur le cinq",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-NUMSTRIP10-OKA-5",
+                  "version": 1
+                }
+              }
+            ],
+            "startOrder": [
+              "sur-six",
+              "sur-huit",
+              "sur-cinq",
+              "sur-sept"
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-GS-1020-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-GS-1020-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-GS-1020-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-GS-1020-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-GS-1020-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are OCT-ILLUS-01 candidates; reused DEC-ILLUS-01 pictures are December candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1020-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-ROW-DOG-CHICK-CAT-BIRD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un chien, un poussin, un chat, un oiseau.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Row of 4 library animal sprites (DOG, CHICK, CAT, BIRD), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "usedBy": [
+          "GS:gs1020-1:choice:a"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-ROW-CAT-DOG-CHICK-BIRD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un chat, un chien, un poussin, un oiseau.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Row of 4 library animal sprites (CAT, DOG, CHICK, BIRD), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "usedBy": [
+          "GS:gs1020-1:choice:b"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-ROW-CHICK-DOG-CAT-BIRD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un poussin, un chien, un chat, un oiseau.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Row of 4 library animal sprites (CHICK, DOG, CAT, BIRD), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "usedBy": [
+          "GS:gs1020-1:choice:c"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-STRIP7-OKA-3",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une bande de sept cases qui part du fanion : Oka est sur la troisième case.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Strip of 7 empty boxes starting at a pennant on the left; the Oka sprite stands in box 3. No numbers.",
+        "usedBy": [
+          "GS:gs1020-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-STRIP7-OKA-5",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une bande de sept cases qui part du fanion : Oka est sur la cinquième case.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Strip of 7 empty boxes starting at a pennant on the left; the Oka sprite stands in box 5. No numbers.",
+        "usedBy": [
+          "GS:gs1020-2:choice:case-cinq"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-STRIP7-OKA-4",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une bande de sept cases qui part du fanion : Oka est sur la quatrième case.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Strip of 7 empty boxes starting at a pennant on the left; the Oka sprite stands in box 4. No numbers.",
+        "usedBy": [
+          "GS:gs1020-2:choice:case-quatre"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-STRIP7-OKA-6",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une bande de sept cases qui part du fanion : Oka est sur la sixième case.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Strip of 7 empty boxes starting at a pennant on the left; the Oka sprite stands in box 6. No numbers.",
+        "usedBy": [
+          "GS:gs1020-2:choice:case-six"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-NUMSTRIP10-OKA-2",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une bande de nombres de un à dix : Oka est au-dessus du deux.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Number strip 1..10 in boxes (Geist font); the Oka sprite stands above box 2.",
+        "usedBy": [
+          "GS:gs1020-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-NUMSTRIP10-OKA-8",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une bande de nombres de un à dix : Oka est au-dessus du huit.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Number strip 1..10 in boxes (Geist font); the Oka sprite stands above box 8.",
+        "usedBy": [
+          "GS:gs1020-3:item:sur-huit"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-NUMSTRIP10-OKA-7",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une bande de nombres de un à dix : Oka est au-dessus du sept.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Number strip 1..10 in boxes (Geist font); the Oka sprite stands above box 7.",
+        "usedBy": [
+          "GS:gs1020-3:item:sur-sept"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-NUMSTRIP10-OKA-6",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une bande de nombres de un à dix : Oka est au-dessus du six.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Number strip 1..10 in boxes (Geist font); the Oka sprite stands above box 6.",
+        "usedBy": [
+          "GS:gs1020-3:item:sur-six"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-NUMSTRIP10-OKA-5",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une bande de nombres de un à dix : Oka est au-dessus du cinq.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Number strip 1..10 in boxes (Geist font); the Oka sprite stands above box 5.",
+        "usedBy": [
+          "GS:gs1020-3:item:sur-cinq"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1020-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1020-1:intro_audio"
+        ],
+        "transcriptFr": "Souviens-toi : la file part du fanion, à gauche. Avant, c’est du côté du fanion ; après, c’est de l’autre côté. Aujourd’hui, on compte les places dans les deux sens."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1020-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1020-1:prompt_audio"
+        ],
+        "transcriptFr": "Touche la file où le poussin est deux places avant le chat."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1020-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1020-1:help_audio"
+        ],
+        "transcriptFr": "Pose ton doigt sur le chat. Va vers le fanion en comptant : un, deux. Quel animal est là ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1020-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1020-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : du chat, un, le chien, deux, le poussin. Le poussin est deux places avant le chat."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1020-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1020-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. « Avant », c’est vers le fanion. Pars du chat sans le compter, et fais deux places vers la gauche."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1020-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1020-2:intro_audio"
+        ],
+        "transcriptFr": "Voici des bandes de sept cases, sans nombres. Elles partent du fanion, à gauche. La dernière case est tout au bout, à droite. Oka se cache dans une case."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1020-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1020-2:prompt_audio"
+        ],
+        "transcriptFr": "Oka est trois cases à gauche de la dernière case. Touche la bande où il est."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1020-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1020-2:help_audio"
+        ],
+        "transcriptFr": "Pose ton doigt sur la dernière case, tout au bout. Va vers le fanion en comptant chaque case : un, deux, trois."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1020-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1020-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : de la dernière case, un, deux, trois vers la gauche. Oka est dans la quatrième case."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1020-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1020-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Ne compte pas la dernière case : fais trois pas vers le fanion à partir d’elle."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1020-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1020-3:intro_audio"
+        ],
+        "transcriptFr": "Sur la bande des nombres, reculer, c’est aller vers les petits nombres. Un exemple : Oka est sur le trois. Il recule d’une case : il arrive sur le deux, comme ici."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1020-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1020-3:prompt_audio"
+        ],
+        "transcriptFr": "Oka est sur le huit. Il recule d’une case, puis d’une autre, puis d’une autre. Range les bandes dans l’ordre de ses pas."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1020-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1020-3:help_audio"
+        ],
+        "transcriptFr": "Commence par la bande où Oka est sur le huit. Ensuite, cherche Oka une case plus près du un."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1020-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1020-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : le huit, puis le sept, le six et le cinq. Oka recule vers les petits nombres."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1020-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1020-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Reculer, c’est aller vers le un. Regarde où est Oka sur chaque bande."
+      }
+    ]
+  }
+}

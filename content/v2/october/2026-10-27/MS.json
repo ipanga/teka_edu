@@ -1,0 +1,545 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-1019",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-10-27",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Qui fait quoi, et où ?",
+      "parentSummaryFr": "Votre enfant écoute une phrase qui dit qui agit, ce qu’il fait et où, puis touche la bonne scène : il faut écouter tous les mots. Il retrouve aussi une action d’après une description. À la maison, si vous voulez, décrivez ensemble une scène avec ces questions : qui, fait quoi, où ? C’est facultatif.",
+      "objectiveIds": [
+        "LAN.SYN.MS.01",
+        "LAN.VOC.MS.01"
+      ],
+      "activities": [
+        {
+          "key": "ms1027-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.SYN.MS.01",
+          "introFr": "Exemple : sous l’arbre, la fille mange. On sait qui, ce qu’elle fait et où. Écoute toute la phrase avant de choisir.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-MS-GIRL-EAT-TREE",
+            "version": 1
+          },
+          "promptFr": "Sous l’arbre, le garçon court vite. Touche cette image.",
+          "helpFr": "Écoute bien : une fille ou un garçon ? Sous l’arbre, ou près de la maison ?",
+          "positiveFr": "Oui : c’est le garçon qui court sous l’arbre.",
+          "retryFr": "Pas encore. Il faut le garçon, et sous l’arbre.",
+          "params": {
+            "choices": [
+              {
+                "key": "garcon-maison",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P05B-ART-MS-BOY-RUN-HOUSE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "fille-arbre",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-MS-GIRL-RUN-TREE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "garcon-arbre",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-MS-BOY-RUN-TREE",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "garcon-arbre"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-MS-1027-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-MS-1027-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-MS-1027-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-MS-1027-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-MS-1027-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1027-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.SYN.MS.01",
+          "introFr": "Un autre exemple : sur la natte, la fille dort. Dans la nouvelle phrase, écoute bien qui est sur la natte.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-MS-GIRL-SLEEP-MAT",
+            "version": 1
+          },
+          "promptFr": "Sur la natte, le garçon regarde un livre. Touche cette image.",
+          "helpFr": "Écoute bien : une fille ou un garçon ? Que fait l’enfant, et où ?",
+          "positiveFr": "Bravo : le garçon regarde un livre, et il est sur la natte.",
+          "retryFr": "Pas encore. Il faut le garçon, avec un livre, sur la natte.",
+          "params": {
+            "choices": [
+              {
+                "key": "fille-natte",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-GIRL-READ-MAT",
+                  "version": 1
+                }
+              },
+              {
+                "key": "garcon-natte",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-GS-BOY-READ-MAT",
+                  "version": 1
+                }
+              },
+              {
+                "key": "garcon-arbre",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-MS-BOY-RUN-TREE",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "garcon-natte"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-MS-1027-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-MS-1027-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-MS-1027-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-MS-1027-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-MS-1027-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1027-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.MS.01",
+          "introFr": "C’est l’heure du goûter. Oka prend une tasse sur la table. Écoute bien ce qu’il fait ensuite.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-PS-OKA-TAKE-CUP",
+            "version": 1
+          },
+          "promptFr": "Oka lève sa tasse bien haut, au-dessus de la natte. Touche cette image.",
+          "helpFr": "Il y a deux indices : la tasse, et en l’air. Regarde ce que tient Oka, et où.",
+          "positiveFr": "Oui : Oka lève sa tasse au-dessus de la natte.",
+          "retryFr": "Pas encore. Il faut la tasse, et qu’elle soit en l’air, pas posée.",
+          "params": {
+            "choices": [
+              {
+                "key": "pose-tasse",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-OKA-PUT-CUP-MAT",
+                  "version": 1
+                }
+              },
+              {
+                "key": "leve-tasse",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-OKA-LIFT-CUP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "leve-cuillere",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-OKA-LIFT-SPOON",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "leve-tasse"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-MS-1027-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-MS-1027-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-MS-1027-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-MS-1027-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-MS-1027-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are OCT-ILLUS-01 candidates; reused DEC-ILLUS-01 pictures are December candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-GIRL-EAT-TREE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une fille mange sous un arbre.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1027-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P05B-ART-MS-BOY-RUN-HOUSE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un garçon court près de la maison.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1027-1:choice:garcon-maison"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-MS-GIRL-RUN-TREE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une fille court sous un arbre.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1027-1:choice:fille-arbre"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-MS-BOY-RUN-TREE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un garçon court sous un arbre.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1027-1:choice:garcon-arbre",
+          "MS:ms1027-2:choice:garcon-arbre"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-GIRL-SLEEP-MAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une fille dort sur une natte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1027-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-GIRL-READ-MAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une fille regarde un livre sur une natte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1027-2:choice:fille-natte"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-GS-BOY-READ-MAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un garçon regarde un livre sur une natte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1027-2:choice:garcon-natte"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-OKA-TAKE-CUP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka prend une tasse sur la table.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1027-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-OKA-PUT-CUP-MAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka pose une tasse sur une natte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1027-3:choice:pose-tasse"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-OKA-LIFT-CUP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka lève une tasse au-dessus d’une natte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1027-3:choice:leve-tasse"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-OKA-LIFT-SPOON",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka lève une cuillère.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1027-3:choice:leve-cuillere"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1027-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1027-1:intro_audio"
+        ],
+        "transcriptFr": "Exemple : sous l’arbre, la fille mange. On sait qui, ce qu’elle fait et où. Écoute toute la phrase avant de choisir."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1027-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1027-1:prompt_audio"
+        ],
+        "transcriptFr": "Sous l’arbre, le garçon court vite. Touche cette image."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1027-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1027-1:help_audio"
+        ],
+        "transcriptFr": "Écoute bien : une fille ou un garçon ? Sous l’arbre, ou près de la maison ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1027-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1027-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : c’est le garçon qui court sous l’arbre."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1027-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1027-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Il faut le garçon, et sous l’arbre."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1027-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1027-2:intro_audio"
+        ],
+        "transcriptFr": "Un autre exemple : sur la natte, la fille dort. Dans la nouvelle phrase, écoute bien qui est sur la natte."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1027-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1027-2:prompt_audio"
+        ],
+        "transcriptFr": "Sur la natte, le garçon regarde un livre. Touche cette image."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1027-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1027-2:help_audio"
+        ],
+        "transcriptFr": "Écoute bien : une fille ou un garçon ? Que fait l’enfant, et où ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1027-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1027-2:positive_audio"
+        ],
+        "transcriptFr": "Bravo : le garçon regarde un livre, et il est sur la natte."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1027-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1027-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Il faut le garçon, avec un livre, sur la natte."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1027-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1027-3:intro_audio"
+        ],
+        "transcriptFr": "C’est l’heure du goûter. Oka prend une tasse sur la table. Écoute bien ce qu’il fait ensuite."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1027-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1027-3:prompt_audio"
+        ],
+        "transcriptFr": "Oka lève sa tasse bien haut, au-dessus de la natte. Touche cette image."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1027-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1027-3:help_audio"
+        ],
+        "transcriptFr": "Il y a deux indices : la tasse, et en l’air. Regarde ce que tient Oka, et où."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1027-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1027-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : Oka lève sa tasse au-dessus de la natte."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1027-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1027-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Il faut la tasse, et qu’elle soit en l’air, pas posée."
+      }
+    ]
+  }
+}

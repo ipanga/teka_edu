@@ -1,0 +1,545 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-1012",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-10-16",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Le troisième de la file",
+      "parentSummaryFr": "Votre enfant retrouve le rang d’un animal dans une file de six (le troisième, le cinquième), puis suit Oka qui avance de deux cases sur une bande. À la maison, si vous voulez, alignez six objets et demandez « lequel est le troisième ? ». C’est facultatif.",
+      "objectiveIds": [
+        "MAT.ORD.MS.01",
+        "MAT.ORD.MS.02"
+      ],
+      "activities": [
+        {
+          "key": "ms1016-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.ORD.MS.01",
+          "introFr": "Rappelle-toi : la file part du fanion. Le premier touche le fanion. Pour trouver un rang, on compte les animaux depuis le fanion.",
+          "introIllustration": {
+            "mediaId": "MED2-OCT-ART-ROW-GOAT-DOG-CAT",
+            "version": 1
+          },
+          "promptFr": "Touche la file où le chat est le troisième.",
+          "helpFr": "Pose ton doigt sur le fanion. Compte les animaux : un, deux, trois.",
+          "positiveFr": "Oui : un, deux, trois. Le chat est le troisième.",
+          "retryFr": "Pas encore. Compte depuis le fanion, sans sauter d’animal.",
+          "params": {
+            "choices": [
+              {
+                "key": "chat-2",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-ROW-DOG-CAT-HEN-GOAT-BIRD-TURTLE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "chat-3",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-ROW-DOG-HEN-CAT-GOAT-BIRD-TURTLE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "chat-4",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-ROW-DOG-HEN-GOAT-CAT-BIRD-TURTLE",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "chat-3"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-MS-1016-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-MS-1016-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-MS-1016-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-MS-1016-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-MS-1016-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1016-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.ORD.MS.01",
+          "introFr": "Les files sont plus longues : six animaux. On compte toujours depuis le fanion, un animal à la fois.",
+          "introIllustration": {
+            "mediaId": "MED2-OCT-ART-ROW-GOAT-DOG-CAT",
+            "version": 1
+          },
+          "promptFr": "Touche la file où la chèvre est la cinquième.",
+          "helpFr": "Compte jusqu’à cinq en touchant chaque animal, depuis le fanion.",
+          "positiveFr": "Bravo : un, deux, trois, quatre, cinq. La chèvre est la cinquième.",
+          "retryFr": "Pas encore. Recompte depuis le fanion, et arrête-toi à cinq.",
+          "params": {
+            "choices": [
+              {
+                "key": "chevre-6",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-ROW-CHICK-FISH-DOG-HEN-CAT-GOAT",
+                  "version": 1
+                }
+              },
+              {
+                "key": "chevre-4",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-ROW-CHICK-FISH-DOG-GOAT-HEN-CAT",
+                  "version": 1
+                }
+              },
+              {
+                "key": "chevre-5",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-ROW-CHICK-FISH-DOG-HEN-GOAT-CAT",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "chevre-5"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-MS-1016-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-MS-1016-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-MS-1016-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-MS-1016-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-MS-1016-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1016-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.ORD.MS.02",
+          "introFr": "Sur la bande d’Oka aussi, on compte les cases depuis le fanion. Avancer de deux cases, c’est faire deux pas.",
+          "introIllustration": {
+            "mediaId": "MED2-OCT-ART-STRIP6-OKA-1",
+            "version": 1
+          },
+          "promptFr": "Oka est sur la quatrième case. Il avance de deux cases. Touche la bande où il arrive.",
+          "helpFr": "Trouve la quatrième case. Puis fais deux pas : un, deux.",
+          "positiveFr": "Oui : de la quatrième case, un, deux. Oka arrive sur la sixième, la dernière.",
+          "retryFr": "Pas encore. Pars de la quatrième case et fais deux pas.",
+          "params": {
+            "choices": [
+              {
+                "key": "case-6",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-STRIP6-OKA-6",
+                  "version": 1
+                }
+              },
+              {
+                "key": "case-4",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-STRIP6-OKA-4",
+                  "version": 1
+                }
+              },
+              {
+                "key": "case-5",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-STRIP6-OKA-5",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "case-6"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-MS-1016-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-MS-1016-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-MS-1016-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-MS-1016-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-MS-1016-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are OCT-ILLUS-01 candidates; reused DEC-ILLUS-01 pictures are December candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-OCT-ART-ROW-GOAT-DOG-CAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : une chèvre, un chien, un chat.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Row of 3 library animal sprites (GOAT, DOG, CAT), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "usedBy": [
+          "MS:ms1016-1:intro_illustration",
+          "MS:ms1016-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-ROW-DOG-CAT-HEN-GOAT-BIRD-TURTLE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un chien, un chat, une poule, une chèvre, un oiseau, une tortue.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Row of 6 library animal sprites (DOG, CAT, HEN, GOAT, BIRD, TURTLE), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "usedBy": [
+          "MS:ms1016-1:choice:chat-2"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-ROW-DOG-HEN-CAT-GOAT-BIRD-TURTLE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un chien, une poule, un chat, une chèvre, un oiseau, une tortue.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Row of 6 library animal sprites (DOG, HEN, CAT, GOAT, BIRD, TURTLE), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "usedBy": [
+          "MS:ms1016-1:choice:chat-3"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-ROW-DOG-HEN-GOAT-CAT-BIRD-TURTLE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un chien, une poule, une chèvre, un chat, un oiseau, une tortue.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Row of 6 library animal sprites (DOG, HEN, GOAT, CAT, BIRD, TURTLE), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "usedBy": [
+          "MS:ms1016-1:choice:chat-4"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-ROW-CHICK-FISH-DOG-HEN-CAT-GOAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un poussin, un poisson, un chien, une poule, un chat, une chèvre.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Row of 6 library animal sprites (CHICK, FISH, DOG, HEN, CAT, GOAT), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "usedBy": [
+          "MS:ms1016-2:choice:chevre-6"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-ROW-CHICK-FISH-DOG-GOAT-HEN-CAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un poussin, un poisson, un chien, une chèvre, une poule, un chat.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Row of 6 library animal sprites (CHICK, FISH, DOG, GOAT, HEN, CAT), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "usedBy": [
+          "MS:ms1016-2:choice:chevre-4"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-ROW-CHICK-FISH-DOG-HEN-GOAT-CAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un poussin, un poisson, un chien, une poule, une chèvre, un chat.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Row of 6 library animal sprites (CHICK, FISH, DOG, HEN, GOAT, CAT), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "usedBy": [
+          "MS:ms1016-2:choice:chevre-5"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-STRIP6-OKA-1",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une bande de six cases qui part du fanion : Oka est sur la première case.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Strip of 6 empty boxes starting at a pennant on the left; the Oka sprite stands in box 1. No numbers.",
+        "usedBy": [
+          "MS:ms1016-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-STRIP6-OKA-6",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une bande de six cases qui part du fanion : Oka est sur la sixième case.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Strip of 6 empty boxes starting at a pennant on the left; the Oka sprite stands in box 6. No numbers.",
+        "usedBy": [
+          "MS:ms1016-3:choice:case-6"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-STRIP6-OKA-4",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une bande de six cases qui part du fanion : Oka est sur la quatrième case.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Strip of 6 empty boxes starting at a pennant on the left; the Oka sprite stands in box 4. No numbers.",
+        "usedBy": [
+          "MS:ms1016-3:choice:case-4"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-STRIP6-OKA-5",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une bande de six cases qui part du fanion : Oka est sur la cinquième case.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Strip of 6 empty boxes starting at a pennant on the left; the Oka sprite stands in box 5. No numbers.",
+        "usedBy": [
+          "MS:ms1016-3:choice:case-5"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1016-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1016-1:intro_audio"
+        ],
+        "transcriptFr": "Rappelle-toi : la file part du fanion. Le premier touche le fanion. Pour trouver un rang, on compte les animaux depuis le fanion."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1016-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1016-1:prompt_audio"
+        ],
+        "transcriptFr": "Touche la file où le chat est le troisième."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1016-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1016-1:help_audio"
+        ],
+        "transcriptFr": "Pose ton doigt sur le fanion. Compte les animaux : un, deux, trois."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1016-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1016-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : un, deux, trois. Le chat est le troisième."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1016-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1016-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Compte depuis le fanion, sans sauter d’animal."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1016-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1016-2:intro_audio"
+        ],
+        "transcriptFr": "Les files sont plus longues : six animaux. On compte toujours depuis le fanion, un animal à la fois."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1016-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1016-2:prompt_audio"
+        ],
+        "transcriptFr": "Touche la file où la chèvre est la cinquième."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1016-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1016-2:help_audio"
+        ],
+        "transcriptFr": "Compte jusqu’à cinq en touchant chaque animal, depuis le fanion."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1016-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1016-2:positive_audio"
+        ],
+        "transcriptFr": "Bravo : un, deux, trois, quatre, cinq. La chèvre est la cinquième."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1016-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1016-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Recompte depuis le fanion, et arrête-toi à cinq."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1016-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1016-3:intro_audio"
+        ],
+        "transcriptFr": "Sur la bande d’Oka aussi, on compte les cases depuis le fanion. Avancer de deux cases, c’est faire deux pas."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1016-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1016-3:prompt_audio"
+        ],
+        "transcriptFr": "Oka est sur la quatrième case. Il avance de deux cases. Touche la bande où il arrive."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1016-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1016-3:help_audio"
+        ],
+        "transcriptFr": "Trouve la quatrième case. Puis fais deux pas : un, deux."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1016-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1016-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : de la quatrième case, un, deux. Oka arrive sur la sixième, la dernière."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1016-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1016-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Pars de la quatrième case et fais deux pas."
+      }
+    ]
+  }
+}

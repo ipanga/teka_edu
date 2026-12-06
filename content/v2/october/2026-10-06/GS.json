@@ -1,0 +1,529 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-1004",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-10-06",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "I et T, les lettres bâtons",
+      "parentSummaryFr": "Votre enfant reconnaît les lettres I et T, en capitale d’imprimerie puis en minuscule, parmi d’autres lettres faites de traits droits. L’écran montre seulement des lettres d’imprimerie. À la maison, vous pouvez chercher ensemble des I et des T sur un emballage ou un calendrier. C’est facultatif.",
+      "objectiveIds": [
+        "LAN.LET.GS.01"
+      ],
+      "activities": [
+        {
+          "key": "gs1006-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.LET.GS.01",
+          "introFr": "Certaines lettres sont faites seulement de traits droits, comme des bâtons. Regarde la lettre H : deux grands traits debout, et un petit trait couché au milieu.",
+          "introIllustration": {
+            "mediaId": "MED2-OCT-ART-LETTER-H-CAP",
+            "version": 1
+          },
+          "promptFr": "Touche la lettre I en capitale.",
+          "helpFr": "Le I en capitale est la lettre la plus simple : un seul trait, tout droit, debout.",
+          "positiveFr": "Oui, c’est la lettre I : un seul trait debout.",
+          "retryFr": "Pas encore. Cherche la lettre qui n’a qu’un seul trait.",
+          "params": {
+            "choices": [
+              {
+                "key": "t-capitale",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-LETTER-T-CAP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "e-capitale",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-LETTER-E-CAP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "i-capitale",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-LETTER-I-CAP",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "i-capitale"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-GS-1006-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-GS-1006-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-GS-1006-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-GS-1006-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-GS-1006-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1006-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.LET.GS.01",
+          "introFr": "Avec un bâton et un autre trait, on fait d’autres lettres. Les lettres se ressemblent : écoute bien le nom de la lettre demandée.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Touche la lettre T en capitale.",
+          "helpFr": "Le T en capitale ressemble à un parasol : un trait debout, et un trait couché posé tout en haut, au milieu.",
+          "positiveFr": "Oui, c’est le T : un trait debout et un toit plat en haut.",
+          "retryFr": "Pas encore. Le F a son trait du haut d’un seul côté. Cherche le trait couché bien au milieu, en haut.",
+          "params": {
+            "choices": [
+              {
+                "key": "t-capitale",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-LETTER-T-CAP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "f-capitale",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-LETTER-F-CAP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "h-capitale",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-LETTER-H-CAP",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "t-capitale"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-GS-1006-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-GS-1006-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-GS-1006-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-GS-1006-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-GS-1006-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1006-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.LET.GS.01",
+          "introFr": "Une lettre peut s’écrire en capitale, grande, ou en minuscule, plus petite. Le nom de la lettre reste le même. Voici le T en capitale.",
+          "introIllustration": {
+            "mediaId": "MED2-OCT-ART-LETTER-T-CAP",
+            "version": 1
+          },
+          "promptFr": "Touche la lettre t en minuscule.",
+          "helpFr": "On cherche le petit t, pas le grand T. Le t minuscule ressemble à une petite croix.",
+          "positiveFr": "Oui, c’est le t minuscule.",
+          "retryFr": "Pas encore. On veut la minuscule. Le f a un crochet en haut ; le t n’en a pas.",
+          "params": {
+            "choices": [
+              {
+                "key": "i-minuscule",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-LETTER-I-LOW",
+                  "version": 1
+                }
+              },
+              {
+                "key": "t-minuscule",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-LETTER-T-LOW",
+                  "version": 1
+                }
+              },
+              {
+                "key": "t-capitale",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-LETTER-T-CAP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "f-minuscule",
+                "labelFr": "quatrième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-LETTER-F-LOW",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "t-minuscule"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-GS-1006-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-GS-1006-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-GS-1006-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-GS-1006-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-GS-1006-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are OCT-ILLUS-01 candidates; reused DEC-ILLUS-01 pictures are December candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-OCT-ART-LETTER-H-CAP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre H en capitale d’imprimerie.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_typographic): Typographic capital H, Geist, heavy stroke, centred.",
+        "usedBy": [
+          "GS:gs1006-1:intro_illustration",
+          "GS:gs1006-2:choice:h-capitale"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-LETTER-T-CAP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre T en capitale d’imprimerie.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_typographic): Typographic capital T, Geist, heavy stroke, centred.",
+        "usedBy": [
+          "GS:gs1006-1:choice:t-capitale",
+          "GS:gs1006-2:choice:t-capitale",
+          "GS:gs1006-3:intro_illustration",
+          "GS:gs1006-3:choice:t-capitale"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-LETTER-E-CAP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre E en capitale d’imprimerie.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_typographic): Typographic capital E, Geist, heavy stroke, centred.",
+        "usedBy": [
+          "GS:gs1006-1:choice:e-capitale"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-LETTER-I-CAP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre I en capitale d’imprimerie.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_typographic): Typographic capital I, Geist, heavy stroke, centred.",
+        "usedBy": [
+          "GS:gs1006-1:choice:i-capitale"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1006-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-LETTER-F-CAP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre F en capitale d’imprimerie.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_typographic): Typographic capital F, Geist, heavy stroke, centred.",
+        "usedBy": [
+          "GS:gs1006-2:choice:f-capitale"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-LETTER-I-LOW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre i en minuscule d’imprimerie.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_typographic): Typographic lower-case i, Geist, heavy stroke, centred.",
+        "usedBy": [
+          "GS:gs1006-3:choice:i-minuscule"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-LETTER-T-LOW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre t en minuscule d’imprimerie.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_typographic): Typographic lower-case t, Geist, heavy stroke, centred.",
+        "usedBy": [
+          "GS:gs1006-3:choice:t-minuscule"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-LETTER-F-LOW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre f en minuscule d’imprimerie.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_typographic): Typographic lower-case f, Geist, heavy stroke, centred.",
+        "usedBy": [
+          "GS:gs1006-3:choice:f-minuscule"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1006-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1006-1:intro_audio"
+        ],
+        "transcriptFr": "Certaines lettres sont faites seulement de traits droits, comme des bâtons. Regarde la lettre H : deux grands traits debout, et un petit trait couché au milieu."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1006-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1006-1:prompt_audio"
+        ],
+        "transcriptFr": "Touche la lettre I en capitale."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1006-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1006-1:help_audio"
+        ],
+        "transcriptFr": "Le I en capitale est la lettre la plus simple : un seul trait, tout droit, debout."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1006-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1006-1:positive_audio"
+        ],
+        "transcriptFr": "Oui, c’est la lettre I : un seul trait debout."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1006-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1006-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cherche la lettre qui n’a qu’un seul trait."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1006-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1006-2:intro_audio"
+        ],
+        "transcriptFr": "Avec un bâton et un autre trait, on fait d’autres lettres. Les lettres se ressemblent : écoute bien le nom de la lettre demandée."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1006-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1006-2:prompt_audio"
+        ],
+        "transcriptFr": "Touche la lettre T en capitale."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1006-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1006-2:help_audio"
+        ],
+        "transcriptFr": "Le T en capitale ressemble à un parasol : un trait debout, et un trait couché posé tout en haut, au milieu."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1006-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1006-2:positive_audio"
+        ],
+        "transcriptFr": "Oui, c’est le T : un trait debout et un toit plat en haut."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1006-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1006-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Le F a son trait du haut d’un seul côté. Cherche le trait couché bien au milieu, en haut."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1006-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1006-3:intro_audio"
+        ],
+        "transcriptFr": "Une lettre peut s’écrire en capitale, grande, ou en minuscule, plus petite. Le nom de la lettre reste le même. Voici le T en capitale."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1006-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1006-3:prompt_audio"
+        ],
+        "transcriptFr": "Touche la lettre t en minuscule."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1006-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1006-3:help_audio"
+        ],
+        "transcriptFr": "On cherche le petit t, pas le grand T. Le t minuscule ressemble à une petite croix."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1006-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1006-3:positive_audio"
+        ],
+        "transcriptFr": "Oui, c’est le t minuscule."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1006-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1006-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. On veut la minuscule. Le f a un crochet en haut ; le t n’en a pas."
+      }
+    ]
+  }
+}

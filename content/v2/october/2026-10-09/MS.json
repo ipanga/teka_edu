@@ -1,0 +1,524 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-1007",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-10-09",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Où lit la fille ?",
+      "parentSummaryFr": "Sur l’écran, votre enfant écoute une phrase qui dit ce que fait la fille et où elle est, puis touche la bonne scène : il faut écouter les deux. Ensuite, avec vous, il allonge une phrase en disant où et quand. Ce moment à deux n’est pas observé par l’application et rien n’est noté. C’est facultatif.",
+      "objectiveIds": [
+        "LAN.SYN.MS.01",
+        "LAN.SYN.MS.02"
+      ],
+      "activities": [
+        {
+          "key": "ms1009-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.SYN.MS.01",
+          "introFr": "Exemple : la fille court près de la maison. La phrase dit ce qu’elle fait, courir, et où elle est, près de la maison. Écoute bien toute la phrase.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B4-MS-GIRL-RUN-HOUSE",
+            "version": 1
+          },
+          "promptFr": "La fille lit un livre sur la natte. Touche cette image.",
+          "helpFr": "Écoute deux choses : que fait la fille ? Où est-elle ?",
+          "positiveFr": "Oui : la fille lit, et elle est sur la natte.",
+          "retryFr": "Pas encore. Il faut les deux : elle lit, et elle est sur la natte.",
+          "params": {
+            "choices": [
+              {
+                "key": "mange-natte",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-GIRL-EAT-MAT",
+                  "version": 1
+                }
+              },
+              {
+                "key": "lit-arbre",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-GIRL-READ-TREE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "lit-natte",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-GIRL-READ-MAT",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "lit-natte"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-MS-1009-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-MS-1009-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-MS-1009-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-MS-1009-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-MS-1009-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1009-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.SYN.MS.01",
+          "introFr": "Un autre exemple : le garçon court sous l’arbre. Courir, c’est ce qu’il fait. Sous l’arbre, c’est l’endroit.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B4-MS-BOY-RUN-TREE",
+            "version": 1
+          },
+          "promptFr": "Sous l’arbre, la fille dort. Touche cette image.",
+          "helpFr": "Cherche la fille qui dort. Puis regarde : est-elle sous l’arbre ?",
+          "positiveFr": "Oui : la fille dort sous l’arbre.",
+          "retryFr": "Pas encore. Écoute encore : elle dort, et elle est sous l’arbre.",
+          "params": {
+            "choices": [
+              {
+                "key": "dort-arbre",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-GIRL-SLEEP-TREE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "mange-arbre",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-GIRL-EAT-TREE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "dort-natte",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-GIRL-SLEEP-MAT",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "dort-arbre"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-MS-1009-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-MS-1009-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-MS-1009-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-MS-1009-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-MS-1009-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1009-3",
+          "kind": "guided_practice",
+          "objectiveId": "LAN.SYN.MS.02",
+          "introFr": "Une petite phrase peut grandir. Écoute : la fille court. Où ? Sous l’arbre. Quand ? Le matin. Le matin, la fille court sous l’arbre.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B4-MS-GIRL-RUN-TREE",
+            "version": 1
+          },
+          "promptFr": "Avec un adulte, allonge une phrase : dis où, puis quand. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Commence par : la fille mange. Puis ajoute où elle est, et quand.",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "ou",
+                "labelFr": "où ? sur la natte",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-GIRL-EAT-MAT",
+                  "version": 1
+                }
+              },
+              {
+                "key": "quand",
+                "labelFr": "quand ? le soir",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-SKY-EVENING",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Dites « La fille mange. » Demandez « Où ? » : l’enfant regarde l’image et propose un endroit. Redites la phrase entière. Puis demandez « Quand ? » et proposez « le soir ». Toute réponse sensée est bonne. L’enfant répète s’il le veut. Sans noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-MS-1009-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-MS-1009-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-MS-1009-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-MS-1009-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-MS-1009-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are OCT-ILLUS-01 candidates; reused DEC-ILLUS-01 pictures are December candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-B4-MS-GIRL-RUN-HOUSE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une fille court près d’une maison.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1009-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-GIRL-EAT-MAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une fille mange sur une natte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1009-1:choice:mange-natte",
+          "MS:ms1009-3:item:ou"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-GIRL-READ-TREE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une fille regarde un livre sous un arbre.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1009-1:choice:lit-arbre"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-GIRL-READ-MAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une fille regarde un livre sur une natte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1009-1:choice:lit-natte"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-MS-BOY-RUN-TREE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un garçon court sous un arbre.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1009-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-GIRL-SLEEP-TREE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une fille dort sous un arbre.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1009-2:choice:dort-arbre"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-GIRL-EAT-TREE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une fille mange sous un arbre.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1009-2:choice:mange-arbre"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-GIRL-SLEEP-MAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une fille dort sur une natte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1009-2:choice:dort-natte"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-MS-GIRL-RUN-TREE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une fille court sous un arbre.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1009-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-SKY-EVENING",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Le ciel du soir, avec la lune et des étoiles.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1009-3:item:quand"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1009-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1009-1:intro_audio"
+        ],
+        "transcriptFr": "Exemple : la fille court près de la maison. La phrase dit ce qu’elle fait, courir, et où elle est, près de la maison. Écoute bien toute la phrase."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1009-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1009-1:prompt_audio"
+        ],
+        "transcriptFr": "La fille lit un livre sur la natte. Touche cette image."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1009-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1009-1:help_audio"
+        ],
+        "transcriptFr": "Écoute deux choses : que fait la fille ? Où est-elle ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1009-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1009-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : la fille lit, et elle est sur la natte."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1009-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1009-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Il faut les deux : elle lit, et elle est sur la natte."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1009-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1009-2:intro_audio"
+        ],
+        "transcriptFr": "Un autre exemple : le garçon court sous l’arbre. Courir, c’est ce qu’il fait. Sous l’arbre, c’est l’endroit."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1009-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1009-2:prompt_audio"
+        ],
+        "transcriptFr": "Sous l’arbre, la fille dort. Touche cette image."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1009-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1009-2:help_audio"
+        ],
+        "transcriptFr": "Cherche la fille qui dort. Puis regarde : est-elle sous l’arbre ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1009-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1009-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : la fille dort sous l’arbre."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1009-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1009-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute encore : elle dort, et elle est sous l’arbre."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1009-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1009-3:intro_audio"
+        ],
+        "transcriptFr": "Une petite phrase peut grandir. Écoute : la fille court. Où ? Sous l’arbre. Quand ? Le matin. Le matin, la fille court sous l’arbre."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1009-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1009-3:prompt_audio"
+        ],
+        "transcriptFr": "Avec un adulte, allonge une phrase : dis où, puis quand. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1009-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1009-3:help_audio"
+        ],
+        "transcriptFr": "Commence par : la fille mange. Puis ajoute où elle est, et quand."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1009-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1009-3:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1009-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1009-3:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      }
+    ]
+  }
+}

@@ -1,0 +1,556 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-1001",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2026-10-01",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Les objets du jardin d’Oka",
+      "parentSummaryFr": "Votre enfant écoute le nom d’un objet ou d’une action et touche la bonne image : le balai, la chaise, Oka qui balaie. À la maison, si vous voulez, nommez ensemble trois objets de la cour. C’est facultatif.",
+      "objectiveIds": [
+        "LAN.VOC.PS.01"
+      ],
+      "activities": [
+        {
+          "key": "ps1001-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.PS.01",
+          "introFr": "Bonjour ! C’est octobre au jardin d’Oka. Oka a rangé ses objets. Écoute bien leur nom.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-GARDEN",
+            "version": 2
+          },
+          "promptFr": "Touche le balai.",
+          "helpFr": "Le balai sert à balayer la cour.",
+          "positiveFr": "Oui, c’est le balai.",
+          "retryFr": "Pas encore. Cherche ce qui sert à balayer.",
+          "params": {
+            "choices": [
+              {
+                "key": "arrosoir",
+                "labelFr": "l’arrosoir",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-WATERING-CAN",
+                  "version": 1
+                }
+              },
+              {
+                "key": "balai",
+                "labelFr": "le balai",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-BROOM",
+                  "version": 1
+                }
+              },
+              {
+                "key": "seau",
+                "labelFr": "le seau",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-BUCKET",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "balai"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-PS-1001-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-PS-1001-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-PS-1001-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-PS-1001-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-PS-1001-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1001-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.PS.01",
+          "introFr": "Maintenant, Oka est dans la maison. Regarde bien ses objets.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-MS-OKA-HOUSE",
+            "version": 1
+          },
+          "promptFr": "Touche la chaise.",
+          "helpFr": "On s’assoit sur la chaise.",
+          "positiveFr": "Oui, c’est la chaise. On s’assoit dessus.",
+          "retryFr": "Pas encore. Cherche ce qui sert à s’asseoir.",
+          "params": {
+            "choices": [
+              {
+                "key": "livre",
+                "labelFr": "le livre",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-BOOK",
+                  "version": 1
+                }
+              },
+              {
+                "key": "bol",
+                "labelFr": "le bol",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-BOWL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "chaise",
+                "labelFr": "la chaise",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-CHAIR",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "chaise"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-PS-1001-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-PS-1001-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-PS-1001-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-PS-1001-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-PS-1001-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1001-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.PS.01",
+          "introFr": "Oka bouge beaucoup aujourd’hui. Écoute ce qu’il fait.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-PS-OKA-MARCH",
+            "version": 1
+          },
+          "promptFr": "Touche Oka qui balaie.",
+          "helpFr": "Balayer, c’est pousser la poussière avec un balai.",
+          "positiveFr": "Oui : Oka balaie la cour.",
+          "retryFr": "Pas encore. Cherche Oka avec le balai.",
+          "params": {
+            "choices": [
+              {
+                "key": "balaie",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-OKA-SWEEP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "leve",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-OKA-LIFT-SPOON",
+                  "version": 1
+                }
+              },
+              {
+                "key": "porte",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-OKA-CARRY-BALL",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "balaie"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-PS-1001-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-PS-1001-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-PS-1001-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-PS-1001-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-PS-1001-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are OCT-ILLUS-01 candidates; reused DEC-ILLUS-01 pictures are December candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-PILOT-GARDEN",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka, le petit okapi, accueille les enfants sur un chemin du jardin.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1001-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-WATERING-CAN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un arrosoir.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1001-1:choice:arrosoir"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-BROOM",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un balai.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1001-1:choice:balai"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-BUCKET",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un seau.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1001-1:choice:seau"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-MS-OKA-HOUSE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka est dans la maison.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1001-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-BOOK",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un livre.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1001-2:choice:livre"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-BOWL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un bol.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1001-2:choice:bol"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-CHAIR",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une chaise.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1001-2:choice:chaise"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-OKA-MARCH",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka marche.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1001-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-OKA-SWEEP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka balaie.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1001-3:choice:balaie"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-OKA-LIFT-SPOON",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka lève une cuillère.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1001-3:choice:leve"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-OKA-CARRY-BALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka porte une balle dans ses bras.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1001-3:choice:porte"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1001-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1001-1:intro_audio"
+        ],
+        "transcriptFr": "Bonjour ! C’est octobre au jardin d’Oka. Oka a rangé ses objets. Écoute bien leur nom."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1001-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1001-1:prompt_audio"
+        ],
+        "transcriptFr": "Touche le balai."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1001-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1001-1:help_audio"
+        ],
+        "transcriptFr": "Le balai sert à balayer la cour."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1001-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1001-1:positive_audio"
+        ],
+        "transcriptFr": "Oui, c’est le balai."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1001-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1001-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cherche ce qui sert à balayer."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1001-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1001-2:intro_audio"
+        ],
+        "transcriptFr": "Maintenant, Oka est dans la maison. Regarde bien ses objets."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1001-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1001-2:prompt_audio"
+        ],
+        "transcriptFr": "Touche la chaise."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1001-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1001-2:help_audio"
+        ],
+        "transcriptFr": "On s’assoit sur la chaise."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1001-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1001-2:positive_audio"
+        ],
+        "transcriptFr": "Oui, c’est la chaise. On s’assoit dessus."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1001-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1001-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cherche ce qui sert à s’asseoir."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1001-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1001-3:intro_audio"
+        ],
+        "transcriptFr": "Oka bouge beaucoup aujourd’hui. Écoute ce qu’il fait."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1001-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1001-3:prompt_audio"
+        ],
+        "transcriptFr": "Touche Oka qui balaie."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1001-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1001-3:help_audio"
+        ],
+        "transcriptFr": "Balayer, c’est pousser la poussière avec un balai."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1001-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1001-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : Oka balaie la cour."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1001-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1001-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cherche Oka avec le balai."
+      }
+    ]
+  }
+}

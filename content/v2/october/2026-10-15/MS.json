@@ -1,0 +1,544 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-1011",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-10-15",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "La pièce qui manque",
+      "parentSummaryFr": "Votre enfant découvre les constructions en formes : il choisit la pièce qui remplace la roue du chariot, puis trouve le dessin qu’une pièce peut compléter (la pointe de la fusée, puis ses ailerons). À la maison, si vous voulez, faites un chariot ou une fusée avec des formes en papier ou des objets. C’est facultatif.",
+      "objectiveIds": [
+        "MAT.SHAPE.MS.02"
+      ],
+      "activities": [
+        {
+          "key": "ms1015-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.SHAPE.MS.02",
+          "introFr": "Oka a construit un chariot avec des formes : une caisse et deux roues. Oh ! Une roue est tombée. Sa place est marquée en pointillés.",
+          "introIllustration": {
+            "mediaId": "MED2-OCT-ART-CONFIG-CART-NO-WHEEL",
+            "version": 1
+          },
+          "promptFr": "Quelle pièce faut-il pour remettre la roue du chariot ? Touche-la.",
+          "helpFr": "Une roue doit rouler. Quelle pièce peut rouler ?",
+          "positiveFr": "Oui : le rond fait une roue. Il peut rouler.",
+          "retryFr": "Pas encore. Une roue n’a ni coin ni pointe.",
+          "params": {
+            "choices": [
+              {
+                "key": "carre",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-YELLOW",
+                  "version": 1
+                }
+              },
+              {
+                "key": "triangle",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-YELLOW",
+                  "version": 1
+                }
+              },
+              {
+                "key": "rond",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SHAPE-CIRCLE-YELLOW",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "rond"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-MS-1015-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-MS-1015-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-MS-1015-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-MS-1015-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-MS-1015-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1015-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.SHAPE.MS.02",
+          "introFr": "Oka a trouvé cette pièce : un triangle rouge. Il cherche le dessin où elle va. Regarde bien les places en pointillés.",
+          "introIllustration": {
+            "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-RED",
+            "version": 1
+          },
+          "promptFr": "Touche le dessin que le triangle rouge peut compléter.",
+          "helpFr": "Dans chaque dessin, regarde la forme de la place vide. Laquelle a trois côtés ?",
+          "positiveFr": "Oui : le triangle fait la pointe de la fusée.",
+          "retryFr": "Pas encore. Cherche une place vide avec trois côtés et une pointe.",
+          "params": {
+            "choices": [
+              {
+                "key": "chariot",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-CONFIG-CART-NO-BODY",
+                  "version": 1
+                }
+              },
+              {
+                "key": "fusee",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-CONFIG-ROCKET-NO-NOSE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "escargot",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-CONFIG-SNAIL-NO-SHELL",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "fusee"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-MS-1015-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-MS-1015-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-MS-1015-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-MS-1015-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-MS-1015-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1015-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.SHAPE.MS.02",
+          "introFr": "Maintenant, Oka a deux petites pièces comme celle-ci : deux petits triangles bleus.",
+          "introIllustration": {
+            "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-BLUE-SMALL",
+            "version": 1
+          },
+          "promptFr": "Touche le dessin que les deux petits triangles bleus peuvent compléter.",
+          "helpFr": "Compte les places vides de chaque dessin, et regarde leur forme.",
+          "positiveFr": "Bravo : les deux petits triangles font les ailerons de la fusée.",
+          "retryFr": "Pas encore. Il faut deux places vides, avec trois côtés chacune.",
+          "params": {
+            "choices": [
+              {
+                "key": "fusee",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-CONFIG-ROCKET-NO-FINS",
+                  "version": 1
+                }
+              },
+              {
+                "key": "bateau",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-CONFIG-BOAT-NO-SAIL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "chariot",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-CONFIG-CART-NO-WHEEL",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "fusee"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-MS-1015-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-MS-1015-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-MS-1015-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-MS-1015-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-MS-1015-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are OCT-ILLUS-01 candidates; reused DEC-ILLUS-01 pictures are December candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-OCT-ART-CONFIG-CART-NO-WHEEL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un chariot bleu avec une seule roue : il manque une roue.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_geometric): Configuration cart with the wheel missing: its place is a dashed outline.",
+        "usedBy": [
+          "MS:ms1015-1:intro_illustration",
+          "MS:ms1015-3:choice:chariot"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SHAPE-SQUARE-YELLOW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un carré jaune.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_geometric): Flat yellow square card.",
+        "usedBy": [
+          "MS:ms1015-1:choice:carre"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-YELLOW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un triangle jaune.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_geometric): Flat yellow triangle card.",
+        "usedBy": [
+          "MS:ms1015-1:choice:triangle"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SHAPE-CIRCLE-YELLOW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un rond jaune.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_geometric): Flat yellow circle card.",
+        "usedBy": [
+          "MS:ms1015-1:choice:rond"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-RED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un triangle rouge.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_geometric): Flat red triangle card.",
+        "usedBy": [
+          "MS:ms1015-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-CONFIG-CART-NO-BODY",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Deux ronds jaunes : il manque la caisse du chariot.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_geometric): Configuration cart with the body missing: its place is a dashed outline.",
+        "usedBy": [
+          "MS:ms1015-2:choice:chariot"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-CONFIG-ROCKET-NO-NOSE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une fusée sans pointe : il manque le triangle du haut.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_geometric): Configuration rocket with the nose missing: its place is a dashed outline.",
+        "usedBy": [
+          "MS:ms1015-2:choice:fusee"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-CONFIG-SNAIL-NO-SHELL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un long rectangle vert : il manque la coquille ronde de l’escargot.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_geometric): Configuration snail with the shell missing: its place is a dashed outline.",
+        "usedBy": [
+          "MS:ms1015-2:choice:escargot"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SHAPE-TRIANGLE-BLUE-SMALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un petit triangle bleu.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_geometric): Flat blue triangle (small) card.",
+        "usedBy": [
+          "MS:ms1015-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-CONFIG-ROCKET-NO-FINS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une fusée sans ailerons : il manque les deux petits triangles du bas.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_geometric): Configuration rocket with the fins missing: its place is a dashed outline.",
+        "usedBy": [
+          "MS:ms1015-3:choice:fusee"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-CONFIG-BOAT-NO-SAIL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un rectangle bleu sur l’eau : il manque la voile du bateau.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_geometric): Configuration boat with the sail missing: its place is a dashed outline.",
+        "usedBy": [
+          "MS:ms1015-3:choice:bateau"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1015-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1015-1:intro_audio"
+        ],
+        "transcriptFr": "Oka a construit un chariot avec des formes : une caisse et deux roues. Oh ! Une roue est tombée. Sa place est marquée en pointillés."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1015-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1015-1:prompt_audio"
+        ],
+        "transcriptFr": "Quelle pièce faut-il pour remettre la roue du chariot ? Touche-la."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1015-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1015-1:help_audio"
+        ],
+        "transcriptFr": "Une roue doit rouler. Quelle pièce peut rouler ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1015-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1015-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : le rond fait une roue. Il peut rouler."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1015-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1015-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Une roue n’a ni coin ni pointe."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1015-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1015-2:intro_audio"
+        ],
+        "transcriptFr": "Oka a trouvé cette pièce : un triangle rouge. Il cherche le dessin où elle va. Regarde bien les places en pointillés."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1015-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1015-2:prompt_audio"
+        ],
+        "transcriptFr": "Touche le dessin que le triangle rouge peut compléter."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1015-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1015-2:help_audio"
+        ],
+        "transcriptFr": "Dans chaque dessin, regarde la forme de la place vide. Laquelle a trois côtés ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1015-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1015-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : le triangle fait la pointe de la fusée."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1015-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1015-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cherche une place vide avec trois côtés et une pointe."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1015-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1015-3:intro_audio"
+        ],
+        "transcriptFr": "Maintenant, Oka a deux petites pièces comme celle-ci : deux petits triangles bleus."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1015-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1015-3:prompt_audio"
+        ],
+        "transcriptFr": "Touche le dessin que les deux petits triangles bleus peuvent compléter."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1015-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1015-3:help_audio"
+        ],
+        "transcriptFr": "Compte les places vides de chaque dessin, et regarde leur forme."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1015-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1015-3:positive_audio"
+        ],
+        "transcriptFr": "Bravo : les deux petits triangles font les ailerons de la fusée."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1015-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1015-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Il faut deux places vides, avec trois côtés chacune."
+      }
+    ]
+  }
+}

@@ -1,0 +1,496 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-1015",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-10-21",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "La boule, le cube, le cylindre",
+      "parentSummaryFr": "Votre enfant reconnaît des solides dessinés : le cylindre, le cône, la boule. Puis il trouve un objet de la maison qui a la forme d’une boule. À la maison, si vous voulez, cherchez ensemble un objet qui roule et un objet qui ne roule pas. C’est facultatif.",
+      "objectiveIds": [
+        "MAT.SHAPE.MS.01"
+      ],
+      "activities": [
+        {
+          "key": "ms1021-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.SHAPE.MS.01",
+          "introFr": "Les objets ont des formes. Exemple : cette balle est une boule. Elle est ronde partout et roule dans tous les sens.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-BALL",
+            "version": 1
+          },
+          "promptFr": "Touche le cylindre.",
+          "helpFr": "Le cylindre ressemble à un tuyau : il est rond en haut et en bas, et droit sur le côté.",
+          "positiveFr": "Oui, c’est le cylindre : rond en haut et en bas.",
+          "retryFr": "Pas encore. Le cylindre n’a ni pointe ni coins.",
+          "params": {
+            "choices": [
+              {
+                "key": "cube",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SOLID-CUBE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "cylindre",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SOLID-CYLINDER",
+                  "version": 1
+                }
+              },
+              {
+                "key": "cone",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SOLID-CONE",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "cylindre"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-MS-1021-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-MS-1021-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-MS-1021-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-MS-1021-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-MS-1021-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1021-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.SHAPE.MS.01",
+          "introFr": "Voici un cube. Il a des faces plates et des coins. Il ne roule pas. Écoute bien le nom de la forme.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-SOLID-CUBE",
+            "version": 1
+          },
+          "promptFr": "Touche le cône.",
+          "helpFr": "Le cône est rond en bas et pointu en haut, comme un chapeau de fête.",
+          "positiveFr": "Oui, c’est le cône : il a une pointe en haut.",
+          "retryFr": "Pas encore. Cherche la forme qui a une pointe.",
+          "params": {
+            "choices": [
+              {
+                "key": "cone",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SOLID-CONE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "boule",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-BALL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "cylindre",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SOLID-CYLINDER",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "cone"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-MS-1021-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-MS-1021-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-MS-1021-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-MS-1021-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-MS-1021-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1021-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.SHAPE.MS.01",
+          "introFr": "Rappelle-toi : la balle est une boule. À la maison aussi, des objets ont la forme d’une boule. Regarde bien.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-BALL",
+            "version": 1
+          },
+          "promptFr": "Touche l’objet qui a la forme d’une boule.",
+          "helpFr": "Une boule est ronde de tous les côtés. Elle peut rouler partout.",
+          "positiveFr": "Oui : l’orange a la forme d’une boule, comme la balle.",
+          "retryFr": "Pas encore. Cherche l’objet rond de tous les côtés, sans coins.",
+          "params": {
+            "choices": [
+              {
+                "key": "tasse",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-CUP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "livre",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-BOOK",
+                  "version": 1
+                }
+              },
+              {
+                "key": "orange",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-ORANGE",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "orange"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-MS-1021-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-MS-1021-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-MS-1021-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-MS-1021-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-MS-1021-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are OCT-ILLUS-01 candidates; reused DEC-ILLUS-01 pictures are December candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-BALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une balle.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1021-1:intro_illustration",
+          "MS:ms1021-2:choice:boule",
+          "MS:ms1021-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SOLID-CUBE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un cube en bois.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, ai_generation): One plain wooden cube in simple perspective so it reads as a solid.",
+        "usedBy": [
+          "MS:ms1021-1:choice:cube",
+          "MS:ms1021-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SOLID-CYLINDER",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un cylindre en bois.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, ai_generation): One plain wooden cylinder standing upright, simple perspective.",
+        "usedBy": [
+          "MS:ms1021-1:choice:cylindre",
+          "MS:ms1021-2:choice:cylindre"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SOLID-CONE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un cône en bois.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, ai_generation): One plain wooden cone standing on its base, simple perspective.",
+        "usedBy": [
+          "MS:ms1021-1:choice:cone",
+          "MS:ms1021-2:choice:cone"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-CUP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une tasse.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1021-3:choice:tasse"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-BOOK",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un livre.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1021-3:choice:livre"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-ORANGE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une orange.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1021-3:choice:orange"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1021-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1021-1:intro_audio"
+        ],
+        "transcriptFr": "Les objets ont des formes. Exemple : cette balle est une boule. Elle est ronde partout et roule dans tous les sens."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1021-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1021-1:prompt_audio"
+        ],
+        "transcriptFr": "Touche le cylindre."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1021-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1021-1:help_audio"
+        ],
+        "transcriptFr": "Le cylindre ressemble à un tuyau : il est rond en haut et en bas, et droit sur le côté."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1021-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1021-1:positive_audio"
+        ],
+        "transcriptFr": "Oui, c’est le cylindre : rond en haut et en bas."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1021-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1021-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Le cylindre n’a ni pointe ni coins."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1021-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1021-2:intro_audio"
+        ],
+        "transcriptFr": "Voici un cube. Il a des faces plates et des coins. Il ne roule pas. Écoute bien le nom de la forme."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1021-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1021-2:prompt_audio"
+        ],
+        "transcriptFr": "Touche le cône."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1021-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1021-2:help_audio"
+        ],
+        "transcriptFr": "Le cône est rond en bas et pointu en haut, comme un chapeau de fête."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1021-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1021-2:positive_audio"
+        ],
+        "transcriptFr": "Oui, c’est le cône : il a une pointe en haut."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1021-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1021-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cherche la forme qui a une pointe."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1021-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1021-3:intro_audio"
+        ],
+        "transcriptFr": "Rappelle-toi : la balle est une boule. À la maison aussi, des objets ont la forme d’une boule. Regarde bien."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1021-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1021-3:prompt_audio"
+        ],
+        "transcriptFr": "Touche l’objet qui a la forme d’une boule."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1021-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1021-3:help_audio"
+        ],
+        "transcriptFr": "Une boule est ronde de tous les côtés. Elle peut rouler partout."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1021-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1021-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : l’orange a la forme d’une boule, comme la balle."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1021-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1021-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cherche l’objet rond de tous les côtés, sans coins."
+      }
+    ]
+  }
+}

@@ -1,0 +1,520 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-1006",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-10-08",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Le plan de la cour",
+      "parentSummaryFr": "Votre enfant lit le plan de la cour de Sara (la maison, le manguier, le robinet, le portail, le potager, le poulailler) : il retrouve un endroit sur le plan, puis le chemin rouge qui va d’un endroit à un autre. À la maison, vous pouvez dessiner ensemble le plan de votre cour et y suivre un chemin avec le doigt. C’est facultatif.",
+      "objectiveIds": [
+        "TEM.SPACE.GS.01"
+      ],
+      "activities": [
+        {
+          "key": "gs1008-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "TEM.SPACE.GS.01",
+          "introFr": "Voici le plan de la cour de Sara. On voit toute la cour d’un coup, comme un oiseau qui vole au-dessus : la maison, le manguier, le robinet, le portail, le potager et le poulailler.",
+          "introIllustration": {
+            "mediaId": "MED2-OCT-ART-GS-COURTYARD-PLAN",
+            "version": 1
+          },
+          "promptFr": "Touche le plan où le rond rouge entoure le robinet.",
+          "helpFr": "Le robinet donne de l’eau. Sur le plan, il est petit : cherche la petite flaque d’eau juste à côté.",
+          "positiveFr": "Oui : le rond rouge entoure le robinet.",
+          "retryFr": "Pas encore. Cherche le robinet et sa petite flaque d’eau, puis le plan où le rond rouge est autour.",
+          "params": {
+            "choices": [
+              {
+                "key": "portail",
+                "labelFr": "le premier plan",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-MAP-MARK-GATE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "robinet",
+                "labelFr": "le deuxième plan",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-MAP-MARK-TAP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "poulailler",
+                "labelFr": "le troisième plan",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-MAP-MARK-HENHOUSE",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "robinet"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-GS-1008-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-GS-1008-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-GS-1008-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-GS-1008-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-GS-1008-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1008-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "TEM.SPACE.GS.01",
+          "introFr": "Sur un plan, chaque endroit garde toujours sa place. Regarde bien le rond rouge sur chaque plan.",
+          "introIllustration": {
+            "mediaId": "MED2-OCT-ART-GS-COURTYARD-PLAN",
+            "version": 1
+          },
+          "promptFr": "Touche le plan où le rond rouge entoure le poulailler.",
+          "helpFr": "Le poulailler est la cabane des poules. Cherche les deux poules sur le plan.",
+          "positiveFr": "Oui : le rond rouge entoure le poulailler, la cabane des poules.",
+          "retryFr": "Pas encore. Le poulailler n’est pas la maison des gens : c’est la petite cabane des poules.",
+          "params": {
+            "choices": [
+              {
+                "key": "maison",
+                "labelFr": "le premier plan",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-MAP-MARK-HOUSE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "potager",
+                "labelFr": "le deuxième plan",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-MAP-MARK-GARDEN",
+                  "version": 1
+                }
+              },
+              {
+                "key": "poulailler",
+                "labelFr": "le troisième plan",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-MAP-MARK-HENHOUSE",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "poulailler"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-GS-1008-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-GS-1008-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-GS-1008-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-GS-1008-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-GS-1008-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1008-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "TEM.SPACE.GS.01",
+          "introFr": "Sur ces plans, un chemin rouge relie deux endroits de la cour. Regarde bien où il commence et où il finit.",
+          "introIllustration": {
+            "mediaId": "MED2-OCT-ART-GS-COURTYARD-PLAN",
+            "version": 1
+          },
+          "promptFr": "Sara va de la maison au potager. Touche le plan de son chemin.",
+          "helpFr": "Pose ton doigt sur la maison. Suis chaque chemin rouge : où arrive-t-il ?",
+          "positiveFr": "Oui : le chemin part de la maison et arrive au potager.",
+          "retryFr": "Pas encore. Le chemin doit toucher la maison à un bout et le potager à l’autre bout.",
+          "params": {
+            "choices": [
+              {
+                "key": "maison-potager",
+                "labelFr": "le premier plan",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-MAP-ROUTE-HOUSE-GARDEN",
+                  "version": 1
+                }
+              },
+              {
+                "key": "maison-robinet",
+                "labelFr": "le deuxième plan",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-MAP-ROUTE-HOUSE-TAP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "manguier-potager",
+                "labelFr": "le troisième plan",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-MAP-ROUTE-TREE-GARDEN",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "maison-potager"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-GS-1008-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-GS-1008-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-GS-1008-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-GS-1008-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-GS-1008-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are OCT-ILLUS-01 candidates; reused DEC-ILLUS-01 pictures are December candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-OCT-ART-GS-COURTYARD-PLAN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Le plan de la cour vu d’en haut : la maison, le manguier, le robinet, le portail, le potager et le poulailler.",
+        "contentDetail": "NEW (OCT-ILLUS-01, ai_generation): Top-down children's picture-map of a DRC family courtyard in the Le jardin d'Oka style (flat warm colours, soft brown outlines, cream paper background). Six clearly separated landmarks, each drawn simply from above and easy to recognise, spread over the whole picture with open sandy ground between them: a house with a corrugated roof (top-left), a big mango tree canopy (top-right), a water tap on a short standpipe with a small puddle (centre-left), a garden gate in a low fence (bottom-centre), a vegetable garden with rows of plants (bottom-left), a small chicken coop with two hens (bottom-right). No paths, no arrows, no people, no text, letters or numbers. 1536x1024 landscape.",
+        "usedBy": [
+          "GS:gs1008-1:intro_illustration",
+          "GS:gs1008-2:intro_illustration",
+          "GS:gs1008-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-MAP-MARK-GATE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Sur le plan de la cour, un rond rouge entoure le portail.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a thick red ring around the gate landmark.",
+        "usedBy": [
+          "GS:gs1008-1:choice:portail"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-MAP-MARK-TAP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Sur le plan de la cour, un rond rouge entoure le robinet.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a thick red ring around the tap landmark.",
+        "usedBy": [
+          "GS:gs1008-1:choice:robinet"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-MAP-MARK-HENHOUSE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Sur le plan de la cour, un rond rouge entoure le poulailler.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a thick red ring around the henhouse landmark.",
+        "usedBy": [
+          "GS:gs1008-1:choice:poulailler",
+          "GS:gs1008-2:choice:poulailler"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-MAP-MARK-HOUSE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Sur le plan de la cour, un rond rouge entoure la maison.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a thick red ring around the house landmark.",
+        "usedBy": [
+          "GS:gs1008-2:choice:maison"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-MAP-MARK-GARDEN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Sur le plan de la cour, un rond rouge entoure le potager.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a thick red ring around the garden landmark.",
+        "usedBy": [
+          "GS:gs1008-2:choice:potager"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-MAP-ROUTE-HOUSE-GARDEN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Sur le plan de la cour, un chemin rouge va de la maison au potager.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a red dotted route from the house to the garden.",
+        "usedBy": [
+          "GS:gs1008-3:choice:maison-potager"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-MAP-ROUTE-HOUSE-TAP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Sur le plan de la cour, un chemin rouge va de la maison au robinet.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a red dotted route from the house to the tap.",
+        "usedBy": [
+          "GS:gs1008-3:choice:maison-robinet"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-MAP-ROUTE-TREE-GARDEN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Sur le plan de la cour, un chemin rouge va du manguier au potager.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a red dotted route from the tree to the garden.",
+        "usedBy": [
+          "GS:gs1008-3:choice:manguier-potager"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1008-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1008-1:intro_audio"
+        ],
+        "transcriptFr": "Voici le plan de la cour de Sara. On voit toute la cour d’un coup, comme un oiseau qui vole au-dessus : la maison, le manguier, le robinet, le portail, le potager et le poulailler."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1008-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1008-1:prompt_audio"
+        ],
+        "transcriptFr": "Touche le plan où le rond rouge entoure le robinet."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1008-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1008-1:help_audio"
+        ],
+        "transcriptFr": "Le robinet donne de l’eau. Sur le plan, il est petit : cherche la petite flaque d’eau juste à côté."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1008-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1008-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : le rond rouge entoure le robinet."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1008-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1008-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cherche le robinet et sa petite flaque d’eau, puis le plan où le rond rouge est autour."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1008-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1008-2:intro_audio"
+        ],
+        "transcriptFr": "Sur un plan, chaque endroit garde toujours sa place. Regarde bien le rond rouge sur chaque plan."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1008-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1008-2:prompt_audio"
+        ],
+        "transcriptFr": "Touche le plan où le rond rouge entoure le poulailler."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1008-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1008-2:help_audio"
+        ],
+        "transcriptFr": "Le poulailler est la cabane des poules. Cherche les deux poules sur le plan."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1008-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1008-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : le rond rouge entoure le poulailler, la cabane des poules."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1008-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1008-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Le poulailler n’est pas la maison des gens : c’est la petite cabane des poules."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1008-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1008-3:intro_audio"
+        ],
+        "transcriptFr": "Sur ces plans, un chemin rouge relie deux endroits de la cour. Regarde bien où il commence et où il finit."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1008-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1008-3:prompt_audio"
+        ],
+        "transcriptFr": "Sara va de la maison au potager. Touche le plan de son chemin."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1008-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1008-3:help_audio"
+        ],
+        "transcriptFr": "Pose ton doigt sur la maison. Suis chaque chemin rouge : où arrive-t-il ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1008-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1008-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : le chemin part de la maison et arrive au potager."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1008-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1008-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Le chemin doit toucher la maison à un bout et le potager à l’autre bout."
+      }
+    ]
+  }
+}

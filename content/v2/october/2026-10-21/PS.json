@@ -1,0 +1,495 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-1015",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2026-10-21",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Le soir, avant de dormir",
+      "parentSummaryFr": "Votre enfant range dans l’ordre des moments du soir, puis écoute une petite phrase, comme « L’enfant met son pyjama », et choisit la bonne image. Le soir, si vous voulez, racontez ensemble ce que vous faites avant de dormir. C’est facultatif.",
+      "objectiveIds": [
+        "TEM.TIME.PS.01",
+        "LAN.SYN.PS.01"
+      ],
+      "activities": [
+        {
+          "key": "ps1021-1",
+          "kind": "order_sequence",
+          "objectiveId": "TEM.TIME.PS.01",
+          "introFr": "Regarde le ciel : la lune et les étoiles brillent. C’est le soir.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-SKY-EVENING",
+            "version": 1
+          },
+          "promptFr": "Qu’est-ce qui vient d’abord ? Puis ensuite ?",
+          "helpFr": "Oka peut-il dormir dans son lit s’il est dehors ? Pense à ce qu’il fait avant.",
+          "positiveFr": "Oui : d’abord Oka rentre à la maison, ensuite il dort.",
+          "retryFr": "Pas encore. Pour dormir dans son lit, Oka doit d’abord rentrer.",
+          "params": {
+            "items": [
+              {
+                "key": "rentre",
+                "labelFr": "Oka rentre",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-HOME-DUSK",
+                  "version": 1
+                }
+              },
+              {
+                "key": "dort",
+                "labelFr": "Oka dort",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-SLEEP",
+                  "version": 1
+                }
+              }
+            ],
+            "startOrder": [
+              "dort",
+              "rentre"
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-PS-1021-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-PS-1021-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-PS-1021-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-PS-1021-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-PS-1021-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1021-2",
+          "kind": "order_sequence",
+          "objectiveId": "TEM.TIME.PS.01",
+          "introFr": "Le soir continue à la maison. Cette fois, il y a trois moments.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-SKY-EVENING",
+            "version": 1
+          },
+          "promptFr": "Range le soir dans l’ordre.",
+          "helpFr": "Pense à ton soir. Que fait-on quand la nuit tombe ? Et juste avant d’aller au lit ?",
+          "positiveFr": "Oui : on allume la lampe, on dîne, puis on met son pyjama.",
+          "retryFr": "Pas encore. Pense à ton soir : qu’est-ce qu’on fait juste avant d’aller au lit ?",
+          "params": {
+            "items": [
+              {
+                "key": "lampe",
+                "labelFr": "allumer la lampe",
+                "illustration": {
+                  "mediaId": "MED2-P05B-ART-MS-ADULT-LIGHTS-LAMP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "diner",
+                "labelFr": "dîner",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-SUPPER-LAMP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "pyjama",
+                "labelFr": "mettre le pyjama",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-PYJAMA-DUSK",
+                  "version": 1
+                }
+              }
+            ],
+            "startOrder": [
+              "diner",
+              "pyjama",
+              "lampe"
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-PS-1021-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-PS-1021-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-PS-1021-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-PS-1021-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-PS-1021-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1021-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.SYN.PS.01",
+          "introFr": "Avant de dormir, on fait beaucoup de choses. Écoute bien la phrase.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-HOME-DUSK",
+            "version": 1
+          },
+          "promptFr": "L’enfant met son pyjama. Touche l’image.",
+          "helpFr": "Écoute : « met son pyjama ». Regarde ce que fait chaque enfant.",
+          "positiveFr": "Oui, l’enfant met son pyjama pour la nuit.",
+          "retryFr": "Pas encore. Le pyjama, ce sont les habits de la nuit.",
+          "params": {
+            "choices": [
+              {
+                "key": "lave",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-MEAL-CHILD-WASH",
+                  "version": 1
+                }
+              },
+              {
+                "key": "pyjama",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-PYJAMA-DUSK",
+                  "version": 1
+                }
+              },
+              {
+                "key": "dine",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-SUPPER-LAMP",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "pyjama"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-PS-1021-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-PS-1021-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-PS-1021-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-PS-1021-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-PS-1021-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are OCT-ILLUS-01 candidates; reused DEC-ILLUS-01 pictures are December candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-SKY-EVENING",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Le ciel du soir, avec la lune et des étoiles.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1021-1:intro_illustration",
+          "PS:ps1021-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-HOME-DUSK",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka rentre à la maison. Le soleil se couche.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1021-1:item:rentre",
+          "PS:ps1021-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-SLEEP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka dort. La lune brille.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1021-1:item:dort"
+        ]
+      },
+      {
+        "mediaId": "MED2-P05B-ART-MS-ADULT-LIGHTS-LAMP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un adulte allume une lampe. Il fait nuit dehors.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1021-2:item:lampe"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-SUPPER-LAMP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un enfant dîne à la lumière d’une lampe.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1021-2:item:diner",
+          "PS:ps1021-3:choice:dine"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-PYJAMA-DUSK",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un enfant met son pyjama à la nuit tombée.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1021-2:item:pyjama",
+          "PS:ps1021-3:choice:pyjama"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-MEAL-CHILD-WASH",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un enfant se lave les mains avant le repas.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1021-3:choice:lave"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1021-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1021-1:intro_audio"
+        ],
+        "transcriptFr": "Regarde le ciel : la lune et les étoiles brillent. C’est le soir."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1021-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1021-1:prompt_audio"
+        ],
+        "transcriptFr": "Qu’est-ce qui vient d’abord ? Puis ensuite ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1021-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1021-1:help_audio"
+        ],
+        "transcriptFr": "Oka peut-il dormir dans son lit s’il est dehors ? Pense à ce qu’il fait avant."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1021-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1021-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : d’abord Oka rentre à la maison, ensuite il dort."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1021-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1021-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Pour dormir dans son lit, Oka doit d’abord rentrer."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1021-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1021-2:intro_audio"
+        ],
+        "transcriptFr": "Le soir continue à la maison. Cette fois, il y a trois moments."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1021-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1021-2:prompt_audio"
+        ],
+        "transcriptFr": "Range le soir dans l’ordre."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1021-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1021-2:help_audio"
+        ],
+        "transcriptFr": "Pense à ton soir. Que fait-on quand la nuit tombe ? Et juste avant d’aller au lit ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1021-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1021-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : on allume la lampe, on dîne, puis on met son pyjama."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1021-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1021-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Pense à ton soir : qu’est-ce qu’on fait juste avant d’aller au lit ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1021-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1021-3:intro_audio"
+        ],
+        "transcriptFr": "Avant de dormir, on fait beaucoup de choses. Écoute bien la phrase."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1021-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1021-3:prompt_audio"
+        ],
+        "transcriptFr": "L’enfant met son pyjama. Touche l’image."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1021-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1021-3:help_audio"
+        ],
+        "transcriptFr": "Écoute : « met son pyjama ». Regarde ce que fait chaque enfant."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1021-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1021-3:positive_audio"
+        ],
+        "transcriptFr": "Oui, l’enfant met son pyjama pour la nuit."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1021-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1021-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Le pyjama, ce sont les habits de la nuit."
+      }
+    ]
+  }
+}

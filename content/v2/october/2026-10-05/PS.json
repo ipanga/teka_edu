@@ -1,0 +1,487 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-1003",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2026-10-05",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Mon nez, mes yeux, ma bouche",
+      "parentSummaryFr": "Votre enfant écoute le nom d’une partie du visage, le nez, les yeux ou la bouche, et touche la bonne image. Pendant la toilette, si vous voulez, nommez ensemble les parties du visage en les touchant. C’est facultatif.",
+      "objectiveIds": [
+        "VIV.BODY.PS.01"
+      ],
+      "activities": [
+        {
+          "key": "ps1005-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "VIV.BODY.PS.01",
+          "introFr": "Regarde ce garçon. Il te dit bonjour. Regarde bien son visage, puis écoute le mot.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-WAVE",
+            "version": 1
+          },
+          "promptFr": "Touche le nez.",
+          "helpFr": "Touche ton nez à toi. Puis cherche la même chose sur les images.",
+          "positiveFr": "Oui, c’est le nez. On sent les odeurs avec le nez.",
+          "retryFr": "Pas encore. Le nez a deux petits trous. Cherche-le.",
+          "params": {
+            "choices": [
+              {
+                "key": "yeux",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-PS-BODY-EYES",
+                  "version": 1
+                }
+              },
+              {
+                "key": "nez",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-PS-BODY-NOSE",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "nez"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-PS-1005-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-PS-1005-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-PS-1005-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-PS-1005-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-PS-1005-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1005-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "VIV.BODY.PS.01",
+          "introFr": "Voici la tête de la poupée. Elle aussi a un visage. Écoute un autre mot.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-PS-DOLL-HEAD",
+            "version": 1
+          },
+          "promptFr": "Touche les yeux.",
+          "helpFr": "Ferme tes yeux, puis ouvre-les. Cherche-les sur les images.",
+          "positiveFr": "Oui, ce sont les yeux. On regarde avec les yeux.",
+          "retryFr": "Pas encore. Les yeux sont deux, l’un à côté de l’autre.",
+          "params": {
+            "choices": [
+              {
+                "key": "bouche",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-PS-BODY-MOUTH",
+                  "version": 1
+                }
+              },
+              {
+                "key": "oreille",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-PS-BODY-EAR",
+                  "version": 1
+                }
+              },
+              {
+                "key": "yeux",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-PS-BODY-EYES",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "yeux"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-PS-1005-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-PS-1005-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-PS-1005-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-PS-1005-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-PS-1005-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1005-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "VIV.BODY.PS.01",
+          "introFr": "Oka joue avec toi. Écoute bien le dernier mot.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Touche la bouche.",
+          "helpFr": "Ouvre et ferme ta bouche. Puis cherche-la sur les images.",
+          "positiveFr": "Oui, c’est la bouche. On mange et on parle avec la bouche.",
+          "retryFr": "Pas encore. Cherche les lèvres et les dents.",
+          "params": {
+            "choices": [
+              {
+                "key": "nez",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-PS-BODY-NOSE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "bouche",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-PS-BODY-MOUTH",
+                  "version": 1
+                }
+              },
+              {
+                "key": "oreille",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-PS-BODY-EAR",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "bouche"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-PS-1005-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-PS-1005-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-PS-1005-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-PS-1005-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-PS-1005-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are OCT-ILLUS-01 candidates; reused DEC-ILLUS-01 pictures are December candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un enfant fait un signe de la main.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1005-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-PS-BODY-EYES",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Les deux yeux d’un enfant, en gros plan.",
+        "contentDetail": "NEW (OCT-ILLUS-01, ai_generation): Close-up of the child's TWO EYES only, front view, wide open and friendly, with the eyebrows; horizontal band of the face centred on the card. The nose tip and the mouth must be OUTSIDE the frame; no ears visible. Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
+        "usedBy": [
+          "PS:ps1005-1:choice:yeux",
+          "PS:ps1005-2:choice:yeux"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-PS-BODY-NOSE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Le nez d’un enfant, en gros plan.",
+        "contentDetail": "NEW (OCT-ILLUS-01, ai_generation): Close-up of the child's NOSE only, front view, centred and filling about half the card, with a little cheek skin around it. The eyes and the mouth must be OUTSIDE the frame (crop just below the eyes and just above the upper lip) so that nothing else could be an answer. Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
+        "usedBy": [
+          "PS:ps1005-1:choice:nez",
+          "PS:ps1005-3:choice:nez"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-DOLL-HEAD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La tête de la poupée.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1005-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-PS-BODY-MOUTH",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La bouche d’un enfant qui sourit, en gros plan.",
+        "contentDetail": "NEW (OCT-ILLUS-01, ai_generation): Close-up of the child's MOUTH only, front view, gently smiling with lips and a few teeth visible, a little chin below. The nose and the eyes must be OUTSIDE the frame (crop just under the nostrils). Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
+        "usedBy": [
+          "PS:ps1005-2:choice:bouche",
+          "PS:ps1005-3:choice:bouche"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-PS-BODY-EAR",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "L’oreille d’un enfant, en gros plan.",
+        "contentDetail": "NEW (OCT-ILLUS-01, ai_generation): Close-up of ONE EAR of the child, side view, centred, with a little curly hair and cheek around it. No eye, no nose, no mouth visible; no hand near the ear. Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
+        "usedBy": [
+          "PS:ps1005-2:choice:oreille",
+          "PS:ps1005-3:choice:oreille"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1005-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1005-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1005-1:intro_audio"
+        ],
+        "transcriptFr": "Regarde ce garçon. Il te dit bonjour. Regarde bien son visage, puis écoute le mot."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1005-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1005-1:prompt_audio"
+        ],
+        "transcriptFr": "Touche le nez."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1005-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1005-1:help_audio"
+        ],
+        "transcriptFr": "Touche ton nez à toi. Puis cherche la même chose sur les images."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1005-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1005-1:positive_audio"
+        ],
+        "transcriptFr": "Oui, c’est le nez. On sent les odeurs avec le nez."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1005-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1005-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Le nez a deux petits trous. Cherche-le."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1005-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1005-2:intro_audio"
+        ],
+        "transcriptFr": "Voici la tête de la poupée. Elle aussi a un visage. Écoute un autre mot."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1005-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1005-2:prompt_audio"
+        ],
+        "transcriptFr": "Touche les yeux."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1005-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1005-2:help_audio"
+        ],
+        "transcriptFr": "Ferme tes yeux, puis ouvre-les. Cherche-les sur les images."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1005-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1005-2:positive_audio"
+        ],
+        "transcriptFr": "Oui, ce sont les yeux. On regarde avec les yeux."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1005-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1005-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Les yeux sont deux, l’un à côté de l’autre."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1005-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1005-3:intro_audio"
+        ],
+        "transcriptFr": "Oka joue avec toi. Écoute bien le dernier mot."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1005-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1005-3:prompt_audio"
+        ],
+        "transcriptFr": "Touche la bouche."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1005-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1005-3:help_audio"
+        ],
+        "transcriptFr": "Ouvre et ferme ta bouche. Puis cherche-la sur les images."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1005-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1005-3:positive_audio"
+        ],
+        "transcriptFr": "Oui, c’est la bouche. On mange et on parle avec la bouche."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1005-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1005-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cherche les lèvres et les dents."
+      }
+    ]
+  }
+}

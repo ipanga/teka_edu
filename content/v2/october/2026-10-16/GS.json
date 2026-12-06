@@ -1,0 +1,536 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-1012",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-10-16",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Dis-le bien clairement",
+      "parentSummaryFr": "Avec vous, votre enfant écoute des phrases où « poisson » et « poussin » se ressemblent, et montre l’image entendue ; ce moment n’est pas observé par l’application. À l’écran, il trouve le sens d’un mot nouveau (frissonner, la louche) grâce à la phrase. À la maison, utilisez ces mots en situation. C’est facultatif.",
+      "objectiveIds": [
+        "LAN.ARTIC.GS.01",
+        "LAN.VOC.GS.02"
+      ],
+      "activities": [
+        {
+          "key": "gs1016-1",
+          "kind": "guided_practice",
+          "objectiveId": "LAN.ARTIC.GS.01",
+          "introFr": "Certains mots se ressemblent beaucoup : « poisson » et « poussin ». Un seul son change, au milieu du mot. Dans une phrase, il faut bien écouter pour les entendre.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-CHILD-LISTENS",
+            "version": 1
+          },
+          "promptFr": "L’adulte dit une petite phrase. Montre l’image que tu entends : le poisson ou le poussin. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Écoute le milieu du mot : est-ce « poisson » ou « poussin » ?",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "poisson",
+                "labelFr": "le poisson",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-MS-FISH-ITEM",
+                  "version": 1
+                }
+              },
+              {
+                "key": "poussin",
+                "labelFr": "le poussin",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-CHICK",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Dites lentement : « Nino regarde le poisson. » puis « Nino regarde le poussin. » L’enfant montre l’image entendue. Changez l’ordre plusieurs fois. S’il hésite, redites plus lentement. C’est un jeu d’écoute, sans noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-GS-1016-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-GS-1016-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-GS-1016-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-GS-1016-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-GS-1016-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1016-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.GS.02",
+          "introFr": "Ce matin, le vent souffle fort dans la cour. Écoute toute la phrase : les autres mots t’aident à comprendre un mot nouveau.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B4-MS-PLACE-SKY",
+            "version": 1
+          },
+          "promptFr": "Le vent est frais. Nino a oublié son pull, et il frissonne. Touche Nino.",
+          "helpFr": "Écoute encore : le vent est frais, et Nino n’a pas de pull. Que ressent-il ?",
+          "positiveFr": "Oui : Nino frissonne, il a froid. Frissonner, c’est trembler un peu quand on a froid.",
+          "retryFr": "Pas encore. Pense au vent frais et au pull oublié. Comment se sent Nino ?",
+          "params": {
+            "choices": [
+              {
+                "key": "baille",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-BOY-YAWN",
+                  "version": 1
+                }
+              },
+              {
+                "key": "froid",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-BOY-COLD",
+                  "version": 1
+                }
+              },
+              {
+                "key": "faim",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-BOY-HUNGRY",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "froid"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-GS-1016-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-GS-1016-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-GS-1016-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-GS-1016-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-GS-1016-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1016-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.GS.02",
+          "introFr": "Dans la cuisine, chaque ustensile a son nom. Écoute ce que fait Maman pour servir la soupe.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-MS-GROUP-KITCHEN",
+            "version": 1
+          },
+          "promptFr": "Maman plonge la louche dans la marmite, puis verse la soupe dans les bols. Touche la louche.",
+          "helpFr": "La marmite reste sur le feu. La louche, on la plonge dedans pour prendre la soupe.",
+          "positiveFr": "Oui : la louche, une grande cuillère creuse avec un long manche, pour servir la soupe.",
+          "retryFr": "Pas encore. Cherche ce qu’on plonge dans la marmite pour prendre la soupe.",
+          "params": {
+            "choices": [
+              {
+                "key": "marmite",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-POT",
+                  "version": 1
+                }
+              },
+              {
+                "key": "cuillere",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-SPOON",
+                  "version": 1
+                }
+              },
+              {
+                "key": "louche",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P05B-ART-MS-LADLE",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "louche"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-GS-1016-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-GS-1016-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-GS-1016-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-GS-1016-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-GS-1016-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are OCT-ILLUS-01 candidates; reused DEC-ILLUS-01 pictures are December candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-DEC-ART-CHILD-LISTENS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un enfant écoute, la main derrière l’oreille.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, ai_generation): A preschool child cups a hand behind one ear to listen; a small bird sings nearby (no musical notes, no text).",
+        "usedBy": [
+          "GS:gs1016-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-MS-FISH-ITEM",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un poisson.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1016-1:item:poisson"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-CHICK",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un poussin.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1016-1:item:poussin"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-MS-PLACE-SKY",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Le ciel avec des nuages.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1016-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-BOY-YAWN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un garçon bâille près d’un oreiller.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1016-2:choice:baille"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-BOY-COLD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un garçon serre ses bras contre lui sous le vent.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1016-2:choice:froid"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-BOY-HUNGRY",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un garçon se tient le ventre devant une assiette vide.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1016-2:choice:faim"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-GROUP-KITCHEN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un coin cuisine.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1016-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-POT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une marmite.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1016-3:choice:marmite"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-SPOON",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une cuillère.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1016-3:choice:cuillere"
+        ]
+      },
+      {
+        "mediaId": "MED2-P05B-ART-MS-LADLE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une louche.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1016-3:choice:louche"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1016-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1016-1:intro_audio"
+        ],
+        "transcriptFr": "Certains mots se ressemblent beaucoup : « poisson » et « poussin ». Un seul son change, au milieu du mot. Dans une phrase, il faut bien écouter pour les entendre."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1016-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1016-1:prompt_audio"
+        ],
+        "transcriptFr": "L’adulte dit une petite phrase. Montre l’image que tu entends : le poisson ou le poussin. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1016-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1016-1:help_audio"
+        ],
+        "transcriptFr": "Écoute le milieu du mot : est-ce « poisson » ou « poussin » ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1016-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1016-1:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1016-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1016-1:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1016-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1016-2:intro_audio"
+        ],
+        "transcriptFr": "Ce matin, le vent souffle fort dans la cour. Écoute toute la phrase : les autres mots t’aident à comprendre un mot nouveau."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1016-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1016-2:prompt_audio"
+        ],
+        "transcriptFr": "Le vent est frais. Nino a oublié son pull, et il frissonne. Touche Nino."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1016-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1016-2:help_audio"
+        ],
+        "transcriptFr": "Écoute encore : le vent est frais, et Nino n’a pas de pull. Que ressent-il ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1016-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1016-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : Nino frissonne, il a froid. Frissonner, c’est trembler un peu quand on a froid."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1016-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1016-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Pense au vent frais et au pull oublié. Comment se sent Nino ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1016-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1016-3:intro_audio"
+        ],
+        "transcriptFr": "Dans la cuisine, chaque ustensile a son nom. Écoute ce que fait Maman pour servir la soupe."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1016-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1016-3:prompt_audio"
+        ],
+        "transcriptFr": "Maman plonge la louche dans la marmite, puis verse la soupe dans les bols. Touche la louche."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1016-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1016-3:help_audio"
+        ],
+        "transcriptFr": "La marmite reste sur le feu. La louche, on la plonge dedans pour prendre la soupe."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1016-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1016-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : la louche, une grande cuillère creuse avec un long manche, pour servir la soupe."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1016-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1016-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cherche ce qu’on plonge dans la marmite pour prendre la soupe."
+      }
+    ]
+  }
+}

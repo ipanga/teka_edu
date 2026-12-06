@@ -1,0 +1,481 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-1016",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2026-10-22",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Un caillou dans chaque seau",
+      "parentSummaryFr": "Votre enfant met un seul caillou dans chaque seau, puis deux cailloux dans chaque seau, puis autant de cailloux que le petit tas d’Oka. À la maison, si vous voulez, posez ensemble une feuille sur chaque assiette, une seule à chaque fois. C’est facultatif.",
+      "objectiveIds": [
+        "MAT.CARD.PS.01"
+      ],
+      "activities": [
+        {
+          "key": "ps1022-1",
+          "kind": "build_collection",
+          "objectiveId": "MAT.CARD.PS.01",
+          "introFr": "Regarde comment je fais. Voici un tabouret. Je pose une balle dessus, une seule. Un tabouret, une balle.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-BALL-ON-STOOL",
+            "version": 1
+          },
+          "promptFr": "Mets un caillou dans chaque seau.",
+          "helpFr": "Regarde un seau, puis le suivant. Chacun veut un seul caillou.",
+          "positiveFr": "Oui, chaque seau a son caillou.",
+          "retryFr": "Pas encore. Un seau, un caillou. Regarde chaque seau.",
+          "params": {
+            "token": {
+              "labelFr": "un caillou",
+              "illustration": {
+                "mediaId": "MED2-OCT-ART-COLL-PEBBLE-1",
+                "version": 1
+              }
+            },
+            "supply": 4,
+            "targets": [
+              {
+                "key": "seau-un",
+                "labelFr": "le premier seau",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-BUCKET",
+                  "version": 1
+                },
+                "count": 1
+              },
+              {
+                "key": "seau-deux",
+                "labelFr": "le deuxième seau",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-BUCKET",
+                  "version": 1
+                },
+                "count": 1
+              },
+              {
+                "key": "seau-trois",
+                "labelFr": "le troisième seau",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-BUCKET",
+                  "version": 1
+                },
+                "count": 1
+              }
+            ],
+            "showNumbers": false
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-PS-1022-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-PS-1022-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-PS-1022-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-PS-1022-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-PS-1022-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1022-2",
+          "kind": "build_collection",
+          "objectiveId": "MAT.CARD.PS.01",
+          "introFr": "Voici deux seaux. Cette fois, chaque seau en veut un peu plus.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B5-PS-BUCKET-NEW",
+            "version": 1
+          },
+          "promptFr": "Mets deux cailloux dans chaque seau.",
+          "helpFr": "Remplis un seau d’abord, puis passe à l’autre seau.",
+          "positiveFr": "Oui : deux cailloux ici, deux cailloux là.",
+          "retryFr": "Pas encore. Compte les cailloux de chaque seau : un, deux.",
+          "params": {
+            "token": {
+              "labelFr": "un caillou",
+              "illustration": {
+                "mediaId": "MED2-OCT-ART-COLL-PEBBLE-1",
+                "version": 1
+              }
+            },
+            "supply": 6,
+            "targets": [
+              {
+                "key": "seau-un",
+                "labelFr": "le premier seau",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-PS-BUCKET-NEW",
+                  "version": 1
+                },
+                "count": 2
+              },
+              {
+                "key": "seau-deux",
+                "labelFr": "le deuxième seau",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-PS-BUCKET-NEW",
+                  "version": 1
+                },
+                "count": 2
+              }
+            ],
+            "showNumbers": false
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-PS-1022-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-PS-1022-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-PS-1022-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-PS-1022-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-PS-1022-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1022-3",
+          "kind": "build_collection",
+          "objectiveId": "MAT.CARD.PS.01",
+          "introFr": "Oka a fait un petit tas de cailloux. Il veut un tas pareil dans son seau.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Mets autant de cailloux dans le seau.",
+          "helpFr": "Montre un caillou du tas, puis pose un caillou dans le seau. Encore, jusqu’au bout du tas.",
+          "positiveFr": "Oui, il y a autant de cailloux dans le seau que dans le tas.",
+          "retryFr": "Pas encore. Un caillou du tas, un caillou dans le seau. Recommence doucement.",
+          "params": {
+            "token": {
+              "labelFr": "un caillou",
+              "illustration": {
+                "mediaId": "MED2-OCT-ART-COLL-PEBBLE-1",
+                "version": 1
+              }
+            },
+            "supply": 5,
+            "targets": [
+              {
+                "key": "seau",
+                "labelFr": "le seau",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-BUCKET",
+                  "version": 1
+                },
+                "count": 3
+              }
+            ],
+            "model": {
+              "quantity": 3
+            },
+            "showNumbers": false
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-PS-1022-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-PS-1022-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-PS-1022-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-PS-1022-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-PS-1022-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are OCT-ILLUS-01 candidates; reused DEC-ILLUS-01 pictures are December candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-DEC-ART-BALL-ON-STOOL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une balle rouge posée sur le tabouret.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, ai_generation): Same red ball and same small wooden stool as BALL-UNDER-STOOL; the ball rests on the seat. No person. Replaces the library MED2-P04-ART-BALL-ON-STOOL in December, whose child made the answer stand out (fresh-context review 2026-12-06).",
+        "usedBy": [
+          "PS:ps1022-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-COLL-PEBBLE-1",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un caillou.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Exactly 1 copies of the library sprite MED2-P04-ART-B2-GS-PEBBLE, same size, no overlap, in tidy rows.",
+        "usedBy": [
+          "PS:ps1022-1:token",
+          "PS:ps1022-2:token",
+          "PS:ps1022-3:token"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-BUCKET",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un seau.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1022-1:target:seau-un",
+          "PS:ps1022-1:target:seau-deux",
+          "PS:ps1022-1:target:seau-trois",
+          "PS:ps1022-3:target:seau"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-PS-BUCKET-NEW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un seau.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1022-2:intro_illustration",
+          "PS:ps1022-2:target:seau-un",
+          "PS:ps1022-2:target:seau-deux"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1022-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1022-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1022-1:intro_audio"
+        ],
+        "transcriptFr": "Regarde comment je fais. Voici un tabouret. Je pose une balle dessus, une seule. Un tabouret, une balle."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1022-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1022-1:prompt_audio"
+        ],
+        "transcriptFr": "Mets un caillou dans chaque seau."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1022-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1022-1:help_audio"
+        ],
+        "transcriptFr": "Regarde un seau, puis le suivant. Chacun veut un seul caillou."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1022-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1022-1:positive_audio"
+        ],
+        "transcriptFr": "Oui, chaque seau a son caillou."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1022-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1022-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Un seau, un caillou. Regarde chaque seau."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1022-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1022-2:intro_audio"
+        ],
+        "transcriptFr": "Voici deux seaux. Cette fois, chaque seau en veut un peu plus."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1022-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1022-2:prompt_audio"
+        ],
+        "transcriptFr": "Mets deux cailloux dans chaque seau."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1022-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1022-2:help_audio"
+        ],
+        "transcriptFr": "Remplis un seau d’abord, puis passe à l’autre seau."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1022-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1022-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : deux cailloux ici, deux cailloux là."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1022-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1022-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Compte les cailloux de chaque seau : un, deux."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1022-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1022-3:intro_audio"
+        ],
+        "transcriptFr": "Oka a fait un petit tas de cailloux. Il veut un tas pareil dans son seau."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1022-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1022-3:prompt_audio"
+        ],
+        "transcriptFr": "Mets autant de cailloux dans le seau."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1022-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1022-3:help_audio"
+        ],
+        "transcriptFr": "Montre un caillou du tas, puis pose un caillou dans le seau. Encore, jusqu’au bout du tas."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1022-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1022-3:positive_audio"
+        ],
+        "transcriptFr": "Oui, il y a autant de cailloux dans le seau que dans le tas."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1022-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1022-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Un caillou du tas, un caillou dans le seau. Recommence doucement."
+      }
+    ]
+  }
+}

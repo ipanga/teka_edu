@@ -1,0 +1,556 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-1015",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-10-21",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Que veut dire ce mot ?",
+      "parentSummaryFr": "Votre enfant écoute une expression ou un mot moins courant (« se lever avec les poules », « donner un coup de main », « une averse ») et trouve son sens grâce à la phrase autour. Les images montrent aussi le sens « mot à mot » pour vérifier qu’il a compris. À la maison, utilisez une de ces expressions et demandez ce qu’elle veut dire. C’est facultatif.",
+      "objectiveIds": [
+        "LAN.VOC.GS.02"
+      ],
+      "activities": [
+        {
+          "key": "gs1021-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.GS.02",
+          "introFr": "Certaines expressions ne veulent pas dire exactement ce que disent les mots. Pour les comprendre, on écoute toute la phrase autour.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Grand-mère dit : « Demain, on part tôt au marché : il faudra se lever avec les poules ! » Que veut-elle dire ? Touche l’image.",
+          "helpFr": "Écoute encore : on part tôt au marché. Les poules se réveillent avec le soleil. À quel moment faut-il se lever ?",
+          "positiveFr": "Oui : se lever avec les poules, c’est se lever très tôt, au lever du jour.",
+          "retryFr": "Pas encore. On ne parle pas vraiment des poules. Pense au mot « tôt ».",
+          "params": {
+            "choices": [
+              {
+                "key": "poule",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-HEN",
+                  "version": 2
+                }
+              },
+              {
+                "key": "lever",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-CHILD-WAKE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "nuit",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-PS-CHILD-SLEEP",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "lever"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-GS-1021-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-GS-1021-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-GS-1021-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-GS-1021-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-GS-1021-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1021-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.GS.02",
+          "introFr": "Oka aime aider ses amis. Écoute ce que dit Maman à Nino, et cherche ce qu’elle veut vraiment dire.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-OKA-HAPPY",
+            "version": 1
+          },
+          "promptFr": "Maman dit : « Nino, ton frère a trop de travail : viens lui donner un coup de main ! » Touche l’image.",
+          "helpFr": "On ne donne pas vraiment sa main. Ton frère a trop de travail : que peut faire Nino pour lui ?",
+          "positiveFr": "Oui : donner un coup de main, c’est aider. Les deux frères rangent ensemble.",
+          "retryFr": "Pas encore. Un coup de main, ce n’est pas un geste de la main. Cherche quelqu’un qui aide.",
+          "params": {
+            "choices": [
+              {
+                "key": "aider",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-MS-TIDY-BOOKS",
+                  "version": 1
+                }
+              },
+              {
+                "key": "signe",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-WAVE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "donner",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-PASS-BALL",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "aider"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-GS-1021-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-GS-1021-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-GS-1021-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-GS-1021-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-GS-1021-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1021-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.GS.02",
+          "introFr": "Ce matin, il y a des nuages dans le ciel. En octobre, le temps peut changer très vite.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B4-MS-PLACE-SKY",
+            "version": 1
+          },
+          "promptFr": "Tout à coup, une grosse averse tombe sur la cour. Tout le monde court se mettre à l’abri. Touche l’averse.",
+          "helpFr": "Écoute : tout le monde court se mettre à l’abri. Qu’est-ce qui tombe du ciel tout à coup ?",
+          "positiveFr": "Oui : une averse, c’est une pluie forte qui tombe d’un coup.",
+          "retryFr": "Pas encore. Une averse tombe du ciel. Cherche ce qui fait courir tout le monde à l’abri.",
+          "params": {
+            "choices": [
+              {
+                "key": "sec",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-SAND-PATH",
+                  "version": 1
+                }
+              },
+              {
+                "key": "mare",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-MS-PLACE-POND",
+                  "version": 1
+                }
+              },
+              {
+                "key": "averse",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-RAIN",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "averse"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-GS-1021-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-GS-1021-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-GS-1021-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-GS-1021-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-GS-1021-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are OCT-ILLUS-01 candidates; reused DEC-ILLUS-01 pictures are December candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1021-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-HEN",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une poule.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1021-1:choice:poule"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-CHILD-WAKE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un enfant se réveille au lever du jour.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1021-1:choice:lever"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-PS-CHILD-SLEEP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un enfant dort la nuit.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1021-1:choice:nuit"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-OKA-HAPPY",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka est content : il sourit.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, ai_generation): Oka the young okapi mascot, same design as the library Oka pictures, smiling broadly, relaxed pose, plain background.",
+        "usedBy": [
+          "GS:gs1021-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-MS-TIDY-BOOKS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Deux enfants rangent des livres ensemble.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1021-2:choice:aider"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un enfant fait un signe de la main.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1021-2:choice:signe"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-PASS-BALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un enfant donne le ballon à l’autre.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1021-2:choice:donner"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-MS-PLACE-SKY",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Le ciel avec des nuages.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1021-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-SAND-PATH",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un chemin de sable sec.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1021-3:choice:sec"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-MS-PLACE-POND",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une mare d’eau.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1021-3:choice:mare"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-RAIN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La pluie tombe sur la cour.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1021-3:choice:averse"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1021-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1021-1:intro_audio"
+        ],
+        "transcriptFr": "Certaines expressions ne veulent pas dire exactement ce que disent les mots. Pour les comprendre, on écoute toute la phrase autour."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1021-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1021-1:prompt_audio"
+        ],
+        "transcriptFr": "Grand-mère dit : « Demain, on part tôt au marché : il faudra se lever avec les poules ! » Que veut-elle dire ? Touche l’image."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1021-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1021-1:help_audio"
+        ],
+        "transcriptFr": "Écoute encore : on part tôt au marché. Les poules se réveillent avec le soleil. À quel moment faut-il se lever ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1021-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1021-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : se lever avec les poules, c’est se lever très tôt, au lever du jour."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1021-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1021-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. On ne parle pas vraiment des poules. Pense au mot « tôt »."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1021-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1021-2:intro_audio"
+        ],
+        "transcriptFr": "Oka aime aider ses amis. Écoute ce que dit Maman à Nino, et cherche ce qu’elle veut vraiment dire."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1021-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1021-2:prompt_audio"
+        ],
+        "transcriptFr": "Maman dit : « Nino, ton frère a trop de travail : viens lui donner un coup de main ! » Touche l’image."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1021-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1021-2:help_audio"
+        ],
+        "transcriptFr": "On ne donne pas vraiment sa main. Ton frère a trop de travail : que peut faire Nino pour lui ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1021-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1021-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : donner un coup de main, c’est aider. Les deux frères rangent ensemble."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1021-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1021-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Un coup de main, ce n’est pas un geste de la main. Cherche quelqu’un qui aide."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1021-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1021-3:intro_audio"
+        ],
+        "transcriptFr": "Ce matin, il y a des nuages dans le ciel. En octobre, le temps peut changer très vite."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1021-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1021-3:prompt_audio"
+        ],
+        "transcriptFr": "Tout à coup, une grosse averse tombe sur la cour. Tout le monde court se mettre à l’abri. Touche l’averse."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1021-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1021-3:help_audio"
+        ],
+        "transcriptFr": "Écoute : tout le monde court se mettre à l’abri. Qu’est-ce qui tombe du ciel tout à coup ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1021-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1021-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : une averse, c’est une pluie forte qui tombe d’un coup."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1021-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1021-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Une averse tombe du ciel. Cherche ce qui fait courir tout le monde à l’abri."
+      }
+    ]
+  }
+}

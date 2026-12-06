@@ -1,0 +1,704 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-1012",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2026-10-16",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Petit, grand : la même forme",
+      "parentSummaryFr": "Votre enfant range des ombres et des objets avec le modèle qui a la même forme, qu’ils soient grands ou petits, d’une couleur ou d’une autre. Au soleil, si vous voulez, faites ensemble des ombres grandes et petites avec vos mains. C’est facultatif.",
+      "objectiveIds": [
+        "MAT.SHAPE.PS.01"
+      ],
+      "activities": [
+        {
+          "key": "ps1016-1",
+          "kind": "sort_by_group",
+          "objectiveId": "MAT.SHAPE.PS.01",
+          "introFr": "Regarde comment je fais. Une grande balle ou une petite balle : elle reste ronde. La taille change, la forme reste la même.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-BALL",
+            "version": 1
+          },
+          "promptFr": "Mets chaque ombre avec son objet.",
+          "helpFr": "Prends une ombre. Regarde sa forme. Quel objet a la même ?",
+          "positiveFr": "Oui, chaque ombre est avec son objet.",
+          "retryFr": "Pas encore. Petite ou grande, regarde seulement la forme.",
+          "params": {
+            "groups": [
+              {
+                "key": "tasse",
+                "labelFr": "la tasse",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-CUP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "banane",
+                "labelFr": "la banane",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-BANANA-SPRITE",
+                  "version": 1
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "ombre-1",
+                "labelFr": "première ombre",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SIL-BANANA",
+                  "version": 1
+                },
+                "groupKey": "banane"
+              },
+              {
+                "key": "ombre-2",
+                "labelFr": "deuxième ombre",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SIL-CUP-SMALL",
+                  "version": 1
+                },
+                "groupKey": "tasse"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-PS-1016-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-PS-1016-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-PS-1016-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-PS-1016-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-PS-1016-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1016-2",
+          "kind": "sort_by_group",
+          "objectiveId": "MAT.SHAPE.PS.01",
+          "introFr": "Oka a trouvé d’autres ombres : des grandes et des petites.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Range chaque ombre avec son objet.",
+          "helpFr": "Une ombre à la fois. Regarde son bord. Quel objet a la même forme ?",
+          "positiveFr": "Oui, les grandes et les petites ombres sont bien rangées.",
+          "retryFr": "Pas encore. La taille ne compte pas. Regarde la forme.",
+          "params": {
+            "groups": [
+              {
+                "key": "feuille",
+                "labelFr": "la feuille",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-LEAF",
+                  "version": 2
+                }
+              },
+              {
+                "key": "parapluie",
+                "labelFr": "le parapluie",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-UMBRELLA",
+                  "version": 1
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "ombre-1",
+                "labelFr": "première ombre",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SIL-UMBRELLA-SMALL",
+                  "version": 1
+                },
+                "groupKey": "parapluie"
+              },
+              {
+                "key": "ombre-2",
+                "labelFr": "deuxième ombre",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SIL-LEAF",
+                  "version": 1
+                },
+                "groupKey": "feuille"
+              },
+              {
+                "key": "ombre-3",
+                "labelFr": "troisième ombre",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SIL-UMBRELLA",
+                  "version": 1
+                },
+                "groupKey": "parapluie"
+              },
+              {
+                "key": "ombre-4",
+                "labelFr": "quatrième ombre",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SIL-LEAF-SMALL",
+                  "version": 1
+                },
+                "groupKey": "feuille"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-PS-1016-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-PS-1016-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-PS-1016-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-PS-1016-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-PS-1016-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1016-3",
+          "kind": "sort_by_group",
+          "objectiveId": "MAT.SHAPE.PS.01",
+          "introFr": "Maintenant, il y a des ombres, et aussi des objets d’une autre couleur.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-GARDEN",
+            "version": 2
+          },
+          "promptFr": "Range chaque image avec la même forme.",
+          "helpFr": "Oublie la couleur et la taille. Regarde seulement la forme.",
+          "positiveFr": "Oui, chaque image est avec la même forme.",
+          "retryFr": "Pas encore. Une balle reste ronde, même d’une autre couleur.",
+          "params": {
+            "groups": [
+              {
+                "key": "seau",
+                "labelFr": "le seau",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-BUCKET",
+                  "version": 1
+                }
+              },
+              {
+                "key": "balle",
+                "labelFr": "la balle",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-BALL",
+                  "version": 1
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "petite-ombre",
+                "labelFr": "petite ombre",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SIL-BUCKET-SMALL",
+                  "version": 1
+                },
+                "groupKey": "seau"
+              },
+              {
+                "key": "balle-verte",
+                "labelFr": "la balle verte",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-PS-BALL-NEW",
+                  "version": 1
+                },
+                "groupKey": "balle"
+              },
+              {
+                "key": "seau-gris",
+                "labelFr": "le seau gris",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-PS-BUCKET-NEW",
+                  "version": 1
+                },
+                "groupKey": "seau"
+              },
+              {
+                "key": "grande-ombre",
+                "labelFr": "grande ombre",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SIL-BALL",
+                  "version": 1
+                },
+                "groupKey": "balle"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-PS-1016-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-PS-1016-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-PS-1016-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-PS-1016-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-PS-1016-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are OCT-ILLUS-01 candidates; reused DEC-ILLUS-01 pictures are December candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-BALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une balle.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1016-1:intro_illustration",
+          "PS:ps1016-3:group:balle"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-CUP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une tasse.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1016-1:group:tasse"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-BANANA-SPRITE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une banane.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1016-1:group:banane"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SIL-BANANA",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La silhouette d’une banane.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Silhouette of the library picture MED2-P04-ART-B3-PS-BANANA-SPRITE: its outline filled with one flat dark slate colour, no inner detail.",
+        "usedBy": [
+          "PS:ps1016-1:item:ombre-1"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SIL-CUP-SMALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La petite silhouette d’une tasse.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Silhouette of the library picture MED2-P04-ART-CUP: its outline filled with one flat dark slate colour, no inner detail, drawn at 55 % of the normal size.",
+        "usedBy": [
+          "PS:ps1016-1:item:ombre-2"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1016-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-LEAF",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une feuille verte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1016-2:group:feuille"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-UMBRELLA",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un parapluie ouvert.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1016-2:group:parapluie"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SIL-UMBRELLA-SMALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La petite silhouette d’un parapluie.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Silhouette of the library picture MED2-P04-ART-B2-GS-UMBRELLA: its outline filled with one flat dark slate colour, no inner detail, drawn at 55 % of the normal size.",
+        "usedBy": [
+          "PS:ps1016-2:item:ombre-1"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SIL-LEAF",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La silhouette d’une feuille.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Silhouette of the library picture MED2-PILOT-ART-LEAF: its outline filled with one flat dark slate colour, no inner detail.",
+        "usedBy": [
+          "PS:ps1016-2:item:ombre-2"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SIL-UMBRELLA",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La silhouette d’un parapluie.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Silhouette of the library picture MED2-P04-ART-B2-GS-UMBRELLA: its outline filled with one flat dark slate colour, no inner detail.",
+        "usedBy": [
+          "PS:ps1016-2:item:ombre-3"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SIL-LEAF-SMALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La petite silhouette d’une feuille.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Silhouette of the library picture MED2-PILOT-ART-LEAF: its outline filled with one flat dark slate colour, no inner detail, drawn at 55 % of the normal size.",
+        "usedBy": [
+          "PS:ps1016-2:item:ombre-4"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-GARDEN",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka, le petit okapi, accueille les enfants sur un chemin du jardin.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1016-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-BUCKET",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un seau.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1016-3:group:seau"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SIL-BUCKET-SMALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La petite silhouette d’un seau.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Silhouette of the library picture MED2-P04-ART-B3-PS-BUCKET: its outline filled with one flat dark slate colour, no inner detail, drawn at 55 % of the normal size.",
+        "usedBy": [
+          "PS:ps1016-3:item:petite-ombre"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-PS-BALL-NEW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une balle.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1016-3:item:balle-verte"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-PS-BUCKET-NEW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un seau.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1016-3:item:seau-gris"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SIL-BALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La silhouette d’une balle.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Silhouette of the library picture MED2-P04-ART-BALL: its outline filled with one flat dark slate colour, no inner detail.",
+        "usedBy": [
+          "PS:ps1016-3:item:grande-ombre"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1016-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1016-1:intro_audio"
+        ],
+        "transcriptFr": "Regarde comment je fais. Une grande balle ou une petite balle : elle reste ronde. La taille change, la forme reste la même."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1016-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1016-1:prompt_audio"
+        ],
+        "transcriptFr": "Mets chaque ombre avec son objet."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1016-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1016-1:help_audio"
+        ],
+        "transcriptFr": "Prends une ombre. Regarde sa forme. Quel objet a la même ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1016-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1016-1:positive_audio"
+        ],
+        "transcriptFr": "Oui, chaque ombre est avec son objet."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1016-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1016-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Petite ou grande, regarde seulement la forme."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1016-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1016-2:intro_audio"
+        ],
+        "transcriptFr": "Oka a trouvé d’autres ombres : des grandes et des petites."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1016-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1016-2:prompt_audio"
+        ],
+        "transcriptFr": "Range chaque ombre avec son objet."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1016-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1016-2:help_audio"
+        ],
+        "transcriptFr": "Une ombre à la fois. Regarde son bord. Quel objet a la même forme ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1016-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1016-2:positive_audio"
+        ],
+        "transcriptFr": "Oui, les grandes et les petites ombres sont bien rangées."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1016-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1016-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. La taille ne compte pas. Regarde la forme."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1016-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1016-3:intro_audio"
+        ],
+        "transcriptFr": "Maintenant, il y a des ombres, et aussi des objets d’une autre couleur."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1016-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1016-3:prompt_audio"
+        ],
+        "transcriptFr": "Range chaque image avec la même forme."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1016-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1016-3:help_audio"
+        ],
+        "transcriptFr": "Oublie la couleur et la taille. Regarde seulement la forme."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1016-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1016-3:positive_audio"
+        ],
+        "transcriptFr": "Oui, chaque image est avec la même forme."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1016-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1016-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Une balle reste ronde, même d’une autre couleur."
+      }
+    ]
+  }
+}

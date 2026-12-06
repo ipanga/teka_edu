@@ -1,0 +1,678 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-1022",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-10-30",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Au revoir octobre : sons et lettres",
+      "parentSummaryFr": "Révision de fin de mois. Votre enfant trouve un mot qui rime avec un modèle, puis un mot qui commence comme « moto », et range les lettres T, F et H (capitale et minuscule) dans leur panier. À la maison, jouez à chercher des rimes ou des T dans la maison. C’est facultatif.",
+      "objectiveIds": [
+        "LAN.PHON.GS.01",
+        "LAN.LET.GS.01"
+      ],
+      "activities": [
+        {
+          "key": "gs1030-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.PHON.GS.01",
+          "introFr": "Fin du mois ! On revoit les rimes : deux mots riment quand ils finissent par le même son, comme « bateau » et « râteau ».",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B5-GS-RAKE",
+            "version": 1
+          },
+          "promptFr": "Quel mot rime avec « gâteau » ?",
+          "helpFr": "Dis chaque nom : la pomme, le marteau, la chèvre. Écoute la fin. Laquelle sonne comme la fin de « gâteau » ?",
+          "positiveFr": "Oui : « marteau » et « gâteau » finissent pareil. Ils riment.",
+          "retryFr": "Pas encore. Redis « gâteau » lentement, puis chaque nom. Écoute seulement la fin.",
+          "params": {
+            "choices": [
+              {
+                "key": "pomme",
+                "labelFr": "la pomme",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-APPLE",
+                  "version": 2
+                }
+              },
+              {
+                "key": "marteau",
+                "labelFr": "le marteau",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-HAMMER",
+                  "version": 1
+                }
+              },
+              {
+                "key": "chevre",
+                "labelFr": "la chèvre",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-GOAT",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "marteau"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-GS-1030-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-GS-1030-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-GS-1030-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-GS-1030-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-GS-1030-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1030-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.PHON.GS.01",
+          "introFr": "Tu te souviens ? « Marteau » commence comme « maman ». Maintenant, on écoute encore le début des mots.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-GS-HAMMER",
+            "version": 1
+          },
+          "promptFr": "Quel mot commence comme « moto » ?",
+          "helpFr": "Dis chaque nom : la banane, la pince, la marmite. Lequel commence comme « moto », la bouche fermée ?",
+          "positiveFr": "Oui : « marmite » commence comme « moto ».",
+          "retryFr": "Pas encore. « Banane » et « pince » commencent aussi avec les lèvres, mais pas avec le même son. Écoute encore.",
+          "params": {
+            "choices": [
+              {
+                "key": "banane",
+                "labelFr": "la banane",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-BANANA",
+                  "version": 2
+                }
+              },
+              {
+                "key": "pince",
+                "labelFr": "la pince",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-GS-PLIERS",
+                  "version": 1
+                }
+              },
+              {
+                "key": "marmite",
+                "labelFr": "la marmite",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-POT",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "marmite"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-GS-1030-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-GS-1030-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-GS-1030-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-GS-1030-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-GS-1030-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1030-3",
+          "kind": "sort_by_group",
+          "objectiveId": "LAN.LET.GS.01",
+          "introFr": "Dernier rangement du mois : trois paniers, pour les lettres T, F et H. Dans chaque panier vont la capitale et la minuscule.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Range chaque lettre dans son panier : le T, le F ou le H.",
+          "helpFr": "Prends une lettre et dis son nom, qu’elle soit grande ou petite. Puis pose-la dans le panier de cette lettre.",
+          "positiveFr": "Oui : chaque lettre est avec sa capitale ou sa minuscule.",
+          "retryFr": "Pas encore. Une lettre n’est pas dans le bon panier. Regarde le haut du f et du t.",
+          "params": {
+            "groups": [
+              {
+                "key": "t",
+                "labelFr": "la lettre T",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-BASKET-YELLOW",
+                  "version": 1
+                }
+              },
+              {
+                "key": "f",
+                "labelFr": "la lettre F",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-BASKET",
+                  "version": 2
+                }
+              },
+              {
+                "key": "h",
+                "labelFr": "la lettre H",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-BASKET-RED",
+                  "version": 1
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "h-min",
+                "labelFr": "première lettre",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-LETTER-H-LOW",
+                  "version": 1
+                },
+                "groupKey": "h"
+              },
+              {
+                "key": "t-cap",
+                "labelFr": "deuxième lettre",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-LETTER-T-CAP",
+                  "version": 1
+                },
+                "groupKey": "t"
+              },
+              {
+                "key": "f-min",
+                "labelFr": "troisième lettre",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-LETTER-F-LOW",
+                  "version": 1
+                },
+                "groupKey": "f"
+              },
+              {
+                "key": "h-cap",
+                "labelFr": "quatrième lettre",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-LETTER-H-CAP",
+                  "version": 1
+                },
+                "groupKey": "h"
+              },
+              {
+                "key": "t-min",
+                "labelFr": "cinquième lettre",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-LETTER-T-LOW",
+                  "version": 1
+                },
+                "groupKey": "t"
+              },
+              {
+                "key": "f-cap",
+                "labelFr": "sixième lettre",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-LETTER-F-CAP",
+                  "version": 1
+                },
+                "groupKey": "f"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-GS-1030-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-GS-1030-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-GS-1030-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-GS-1030-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-GS-1030-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are OCT-ILLUS-01 candidates; reused DEC-ILLUS-01 pictures are December candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-B5-GS-RAKE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un râteau.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1030-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-APPLE",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une pomme rouge.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1030-1:choice:pomme"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-HAMMER",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un marteau.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1030-1:choice:marteau",
+          "GS:gs1030-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-GOAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une chèvre.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1030-1:choice:chevre"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-BANANA",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une banane jaune.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1030-2:choice:banane"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-GS-PLIERS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une pince.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1030-2:choice:pince"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-POT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une marmite.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1030-2:choice:marmite"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1030-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-BASKET-YELLOW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un panier jaune.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1030-3:group:t"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-BASKET",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un panier tressé, vide.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1030-3:group:f"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-BASKET-RED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un panier rouge.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1030-3:group:h"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-LETTER-H-LOW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre h en minuscule d’imprimerie.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_typographic): Typographic lower-case h, Geist, heavy stroke, centred.",
+        "usedBy": [
+          "GS:gs1030-3:item:h-min"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-LETTER-T-CAP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre T en capitale d’imprimerie.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_typographic): Typographic capital T, Geist, heavy stroke, centred.",
+        "usedBy": [
+          "GS:gs1030-3:item:t-cap"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-LETTER-F-LOW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre f en minuscule d’imprimerie.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_typographic): Typographic lower-case f, Geist, heavy stroke, centred.",
+        "usedBy": [
+          "GS:gs1030-3:item:f-min"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-LETTER-H-CAP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre H en capitale d’imprimerie.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_typographic): Typographic capital H, Geist, heavy stroke, centred.",
+        "usedBy": [
+          "GS:gs1030-3:item:h-cap"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-LETTER-T-LOW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre t en minuscule d’imprimerie.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_typographic): Typographic lower-case t, Geist, heavy stroke, centred.",
+        "usedBy": [
+          "GS:gs1030-3:item:t-min"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-LETTER-F-CAP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre F en capitale d’imprimerie.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_typographic): Typographic capital F, Geist, heavy stroke, centred.",
+        "usedBy": [
+          "GS:gs1030-3:item:f-cap"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1030-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1030-1:intro_audio"
+        ],
+        "transcriptFr": "Fin du mois ! On revoit les rimes : deux mots riment quand ils finissent par le même son, comme « bateau » et « râteau »."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1030-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1030-1:prompt_audio"
+        ],
+        "transcriptFr": "Quel mot rime avec « gâteau » ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1030-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1030-1:help_audio"
+        ],
+        "transcriptFr": "Dis chaque nom : la pomme, le marteau, la chèvre. Écoute la fin. Laquelle sonne comme la fin de « gâteau » ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1030-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1030-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : « marteau » et « gâteau » finissent pareil. Ils riment."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1030-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1030-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Redis « gâteau » lentement, puis chaque nom. Écoute seulement la fin."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1030-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1030-2:intro_audio"
+        ],
+        "transcriptFr": "Tu te souviens ? « Marteau » commence comme « maman ». Maintenant, on écoute encore le début des mots."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1030-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1030-2:prompt_audio"
+        ],
+        "transcriptFr": "Quel mot commence comme « moto » ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1030-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1030-2:help_audio"
+        ],
+        "transcriptFr": "Dis chaque nom : la banane, la pince, la marmite. Lequel commence comme « moto », la bouche fermée ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1030-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1030-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : « marmite » commence comme « moto »."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1030-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1030-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. « Banane » et « pince » commencent aussi avec les lèvres, mais pas avec le même son. Écoute encore."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1030-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1030-3:intro_audio"
+        ],
+        "transcriptFr": "Dernier rangement du mois : trois paniers, pour les lettres T, F et H. Dans chaque panier vont la capitale et la minuscule."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1030-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1030-3:prompt_audio"
+        ],
+        "transcriptFr": "Range chaque lettre dans son panier : le T, le F ou le H."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1030-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1030-3:help_audio"
+        ],
+        "transcriptFr": "Prends une lettre et dis son nom, qu’elle soit grande ou petite. Puis pose-la dans le panier de cette lettre."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1030-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1030-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : chaque lettre est avec sa capitale ou sa minuscule."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1030-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1030-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Une lettre n’est pas dans le bon panier. Regarde le haut du f et du t."
+      }
+    ]
+  }
+}

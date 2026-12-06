@@ -1,0 +1,520 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-1016",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-10-22",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Chacun son tour au robinet",
+      "parentSummaryFr": "Votre enfant range les images d’une scène au robinet, où chacun remplit son seau à son tour, puis les étapes pour rapporter l’eau. Ensuite, avec vous, il rejoue la règle « chacun son tour » avec des personnages inventés : ce moment n’est pas observé par l’application et rien n’est noté. C’est facultatif.",
+      "objectiveIds": [
+        "TEM.TIME.MS.01",
+        "C1.VIVRE.MS.01"
+      ],
+      "activities": [
+        {
+          "key": "ms1022-1",
+          "kind": "order_sequence",
+          "objectiveId": "TEM.TIME.MS.01",
+          "introFr": "Au robinet de la cour, l’eau coule pour tout le monde. Mais il n’y a qu’un seul robinet : on s’en sert chacun son tour.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-PS-WATER",
+            "version": 1
+          },
+          "promptFr": "Nino et Sara vont chercher de l’eau. Range les images dans l’ordre.",
+          "helpFr": "Au début, les deux seaux sont vides. Qui remplit son seau en premier ?",
+          "positiveFr": "Oui : ils arrivent, Nino remplit son seau, puis c’est le tour de Sara.",
+          "retryFr": "Pas encore. Cherche d’abord l’image où les deux seaux sont vides.",
+          "params": {
+            "items": [
+              {
+                "key": "arrivent",
+                "labelFr": "ils arrivent",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-MS-TAP-ARRIVE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "nino",
+                "labelFr": "Nino remplit",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-MS-TAP-NINO-FILLS",
+                  "version": 1
+                }
+              },
+              {
+                "key": "sara",
+                "labelFr": "Sara remplit",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-MS-TAP-SARA-FILLS",
+                  "version": 1
+                }
+              }
+            ],
+            "startOrder": [
+              "sara",
+              "arrivent",
+              "nino"
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-MS-1022-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-MS-1022-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-MS-1022-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-MS-1022-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-MS-1022-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1022-2",
+          "kind": "order_sequence",
+          "objectiveId": "TEM.TIME.MS.01",
+          "introFr": "Une autre fille a un seau bleu. Elle aussi va au robinet, puis elle utilise l’eau à la maison.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-GARDEN",
+            "version": 2
+          },
+          "promptFr": "Range les images de la fille dans l’ordre.",
+          "helpFr": "Au début, le seau est vide. Où se remplit-il ? Et que fait-elle de l’eau à la fin ?",
+          "positiveFr": "Bravo : elle prend le seau vide, le remplit au robinet, puis verse l’eau dans la bassine.",
+          "retryFr": "Pas encore. Cherche d’abord l’image où le seau est encore vide.",
+          "params": {
+            "items": [
+              {
+                "key": "prendre",
+                "labelFr": "prendre le seau",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-BUCKET-TAKE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "remplir",
+                "labelFr": "remplir le seau",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-BUCKET-FILL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "verser",
+                "labelFr": "verser l’eau",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-BUCKET-POUR",
+                  "version": 1
+                }
+              }
+            ],
+            "startOrder": [
+              "verser",
+              "prendre",
+              "remplir"
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-MS-1022-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-MS-1022-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-MS-1022-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-MS-1022-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-MS-1022-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1022-3",
+          "kind": "guided_practice",
+          "objectiveId": "C1.VIVRE.MS.01",
+          "introFr": "Au robinet comme au jeu, la règle est la même : chacun son tour. Pendant que l’un se sert, l’autre attend.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-TAKE-TURNS",
+            "version": 1
+          },
+          "promptFr": "Avec un adulte, joue la scène du robinet : attendre, puis dire « à toi ». Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Quand c’est le tour de l’autre, tu attends. Puis tu lui dis : à toi !",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "attendre",
+                "labelFr": "j’attends",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-MS-TAP-NINO-FILLS",
+                  "version": 1
+                }
+              },
+              {
+                "key": "a-toi",
+                "labelFr": "à toi",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-MS-TAP-SARA-FILLS",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Faites semblant d’être au robinet avec deux gobelets vides, sans vraie eau. L’un « remplit » pendant que l’autre attend, puis il dit « à toi ». Échangez les rôles. Si l’attente est difficile, comptez ensemble jusqu’à cinq. Sans noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-MS-1022-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-MS-1022-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-MS-1022-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-MS-1022-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-MS-1022-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are OCT-ILLUS-01 candidates; reused DEC-ILLUS-01 pictures are December candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-WATER",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "De l’eau coule.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1022-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-MS-TAP-ARRIVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Nino et Sara arrivent au robinet avec leurs seaux vides. Nino est devant.",
+        "contentDetail": "NEW (OCT-ILLUS-01, ai_generation): Series of three pictures in the Le jardin d'Oka style (flat warm colours, soft brown outlines, cream background), same framing in all three: a DRC family courtyard with one concrete standpipe and a single brass tap in the centre, sandy ground, a low wall behind. Same two children in all three: Nino (boy, about 5, blue T-shirt, orange shorts, short hair) with a red plastic bucket and Sara (girl, about 5, yellow dress, braids) with a green plastic bucket. Calm, friendly expressions. No adult, no other child, no text, letters or numbers, no arrows. Square 1024x1024. Picture 1 of 3: Nino and Sara walk up to the tap, Nino in front and Sara just behind him; both buckets are clearly EMPTY (show the empty inside); the tap is closed, no water running, no bucket under the tap.",
+        "usedBy": [
+          "MS:ms1022-1:item:arrivent"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-MS-TAP-NINO-FILLS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Nino remplit son seau au robinet. Sara attend derrière lui avec son seau vide.",
+        "contentDetail": "NEW (OCT-ILLUS-01, ai_generation): Series of three pictures in the Le jardin d'Oka style (flat warm colours, soft brown outlines, cream background), same framing in all three: a DRC family courtyard with one concrete standpipe and a single brass tap in the centre, sandy ground, a low wall behind. Same two children in all three: Nino (boy, about 5, blue T-shirt, orange shorts, short hair) with a red plastic bucket and Sara (girl, about 5, yellow dress, braids) with a green plastic bucket. Calm, friendly expressions. No adult, no other child, no text, letters or numbers, no arrows. Square 1024x1024. Picture 2 of 3: Nino's red bucket stands under the running tap and is half full of water, Nino holds the tap; Sara stands a step behind him, waiting calmly, holding her clearly EMPTY green bucket. Sara does not touch the tap.",
+        "usedBy": [
+          "MS:ms1022-1:item:nino",
+          "MS:ms1022-3:item:attendre"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-MS-TAP-SARA-FILLS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Sara remplit son seau au robinet. Nino s’en va avec son seau plein.",
+        "contentDetail": "NEW (OCT-ILLUS-01, ai_generation): Series of three pictures in the Le jardin d'Oka style (flat warm colours, soft brown outlines, cream background), same framing in all three: a DRC family courtyard with one concrete standpipe and a single brass tap in the centre, sandy ground, a low wall behind. Same two children in all three: Nino (boy, about 5, blue T-shirt, orange shorts, short hair) with a red plastic bucket and Sara (girl, about 5, yellow dress, braids) with a green plastic bucket. Calm, friendly expressions. No adult, no other child, no text, letters or numbers, no arrows. Square 1024x1024. Picture 3 of 3: Sara's green bucket now stands under the running tap, filling with water, Sara holds the tap; Nino has stepped aside and walks away carrying his red bucket FULL of water (water visible at the brim), smiling back at Sara. No empty bucket anywhere in the picture.",
+        "usedBy": [
+          "MS:ms1022-1:item:sara",
+          "MS:ms1022-3:item:a-toi"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-GARDEN",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka, le petit okapi, accueille les enfants sur un chemin du jardin.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1022-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-BUCKET-TAKE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une fille prend un seau vide près de la porte de la maison.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1022-2:item:prendre"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-BUCKET-FILL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "La fille remplit le seau au robinet.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1022-2:item:remplir"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-BUCKET-POUR",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "La fille verse l’eau du seau dans la bassine, devant la maison.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1022-2:item:verser"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-TAKE-TURNS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka attend pendant que son ami joue avec le ballon.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1022-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1022-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1022-1:intro_audio"
+        ],
+        "transcriptFr": "Au robinet de la cour, l’eau coule pour tout le monde. Mais il n’y a qu’un seul robinet : on s’en sert chacun son tour."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1022-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1022-1:prompt_audio"
+        ],
+        "transcriptFr": "Nino et Sara vont chercher de l’eau. Range les images dans l’ordre."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1022-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1022-1:help_audio"
+        ],
+        "transcriptFr": "Au début, les deux seaux sont vides. Qui remplit son seau en premier ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1022-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1022-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : ils arrivent, Nino remplit son seau, puis c’est le tour de Sara."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1022-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1022-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cherche d’abord l’image où les deux seaux sont vides."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1022-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1022-2:intro_audio"
+        ],
+        "transcriptFr": "Une autre fille a un seau bleu. Elle aussi va au robinet, puis elle utilise l’eau à la maison."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1022-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1022-2:prompt_audio"
+        ],
+        "transcriptFr": "Range les images de la fille dans l’ordre."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1022-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1022-2:help_audio"
+        ],
+        "transcriptFr": "Au début, le seau est vide. Où se remplit-il ? Et que fait-elle de l’eau à la fin ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1022-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1022-2:positive_audio"
+        ],
+        "transcriptFr": "Bravo : elle prend le seau vide, le remplit au robinet, puis verse l’eau dans la bassine."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1022-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1022-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cherche d’abord l’image où le seau est encore vide."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1022-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1022-3:intro_audio"
+        ],
+        "transcriptFr": "Au robinet comme au jeu, la règle est la même : chacun son tour. Pendant que l’un se sert, l’autre attend."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1022-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1022-3:prompt_audio"
+        ],
+        "transcriptFr": "Avec un adulte, joue la scène du robinet : attendre, puis dire « à toi ». Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1022-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1022-3:help_audio"
+        ],
+        "transcriptFr": "Quand c’est le tour de l’autre, tu attends. Puis tu lui dis : à toi !"
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1022-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1022-3:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1022-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1022-3:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      }
+    ]
+  }
+}

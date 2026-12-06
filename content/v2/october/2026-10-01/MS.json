@@ -1,0 +1,556 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-1001",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-10-01",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Devine l’objet d’Oka",
+      "parentSummaryFr": "Votre enfant écoute de petites devinettes d’Oka et touche l’image qui va avec : un objet du jardin, un fruit, puis une action. Pour certaines, il faut écouter deux indices. À la maison, si vous voulez, faites-lui deviner à votre tour un objet de la cuisine. C’est facultatif.",
+      "objectiveIds": [
+        "LAN.VOC.MS.01"
+      ],
+      "activities": [
+        {
+          "key": "ms1001-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.MS.01",
+          "introFr": "C’est octobre au jardin d’Oka. Oka te pose des devinettes. Écoute bien chaque indice, puis touche la bonne image.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-MS-OKA-GARDEN",
+            "version": 1
+          },
+          "promptFr": "On le remplit d’eau, puis on arrose les plantes avec. Touche-le.",
+          "helpFr": "Pense à ce qui sert à donner à boire aux plantes du jardin.",
+          "positiveFr": "Oui, c’est l’arrosoir. On le remplit, puis on arrose.",
+          "retryFr": "Pas encore. Écoute encore : on arrose les plantes avec.",
+          "params": {
+            "choices": [
+              {
+                "key": "pelle",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-SHOVEL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "seau",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-BUCKET",
+                  "version": 1
+                }
+              },
+              {
+                "key": "arrosoir",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-WATERING-CAN",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "arrosoir"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-MS-1001-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-MS-1001-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-MS-1001-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-MS-1001-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-MS-1001-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1001-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.MS.01",
+          "introFr": "Maintenant, Oka va au marché avec son panier. Il cherche un fruit. Écoute les deux indices.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-BASKET",
+            "version": 2
+          },
+          "promptFr": "C’est un fruit jaune. On le presse pour faire du jus. Touche-le.",
+          "helpFr": "Il faut les deux indices : la couleur jaune, et le jus qu’on presse.",
+          "positiveFr": "Oui, c’est le citron : il est jaune, et on presse son jus.",
+          "retryFr": "Pas encore. Cherche un fruit jaune qu’on presse pour boire son jus.",
+          "params": {
+            "choices": [
+              {
+                "key": "citron",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-LEMON",
+                  "version": 1
+                }
+              },
+              {
+                "key": "banane",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-BANANA",
+                  "version": 2
+                }
+              },
+              {
+                "key": "orange",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-ORANGE",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "citron"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-MS-1001-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-MS-1001-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-MS-1001-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-MS-1001-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-MS-1001-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1001-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.MS.01",
+          "introFr": "De retour à la maison, Oka joue avec sa balle. Écoute bien ce qu’il fait.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-PS-OKA-MARCH",
+            "version": 1
+          },
+          "promptFr": "Oka fait rouler la balle devant lui, avec sa patte. Touche cette image.",
+          "helpFr": "Regarde chaque image : où est la balle, et que fait la patte d’Oka ?",
+          "positiveFr": "Oui : Oka pousse la balle, et elle roule.",
+          "retryFr": "Pas encore. Cherche la balle qui roule par terre, devant Oka.",
+          "params": {
+            "choices": [
+              {
+                "key": "porte",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-OKA-CARRY-BALL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "pousse",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-OKA-PUSH-BALL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "tasse",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-OKA-LIFT-CUP",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "pousse"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-MS-1001-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-MS-1001-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-MS-1001-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-MS-1001-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-MS-1001-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are OCT-ILLUS-01 candidates; reused DEC-ILLUS-01 pictures are December candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-B3-MS-OKA-GARDEN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka est dans le jardin.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1001-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-SHOVEL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une pelle.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1001-1:choice:pelle"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-BUCKET",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un seau.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1001-1:choice:seau"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-WATERING-CAN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un arrosoir.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1001-1:choice:arrosoir"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-BASKET",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un panier tressé, vide.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1001-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-LEMON",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un citron.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1001-2:choice:citron"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-BANANA",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une banane jaune.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1001-2:choice:banane"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-ORANGE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une orange.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1001-2:choice:orange"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-OKA-MARCH",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka marche.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1001-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-OKA-CARRY-BALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka porte une balle dans ses bras.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1001-3:choice:porte"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-OKA-PUSH-BALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka pousse une balle.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1001-3:choice:pousse"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-OKA-LIFT-CUP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka lève une tasse au-dessus d’une natte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1001-3:choice:tasse"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1001-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1001-1:intro_audio"
+        ],
+        "transcriptFr": "C’est octobre au jardin d’Oka. Oka te pose des devinettes. Écoute bien chaque indice, puis touche la bonne image."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1001-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1001-1:prompt_audio"
+        ],
+        "transcriptFr": "On le remplit d’eau, puis on arrose les plantes avec. Touche-le."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1001-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1001-1:help_audio"
+        ],
+        "transcriptFr": "Pense à ce qui sert à donner à boire aux plantes du jardin."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1001-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1001-1:positive_audio"
+        ],
+        "transcriptFr": "Oui, c’est l’arrosoir. On le remplit, puis on arrose."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1001-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1001-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute encore : on arrose les plantes avec."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1001-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1001-2:intro_audio"
+        ],
+        "transcriptFr": "Maintenant, Oka va au marché avec son panier. Il cherche un fruit. Écoute les deux indices."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1001-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1001-2:prompt_audio"
+        ],
+        "transcriptFr": "C’est un fruit jaune. On le presse pour faire du jus. Touche-le."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1001-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1001-2:help_audio"
+        ],
+        "transcriptFr": "Il faut les deux indices : la couleur jaune, et le jus qu’on presse."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1001-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1001-2:positive_audio"
+        ],
+        "transcriptFr": "Oui, c’est le citron : il est jaune, et on presse son jus."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1001-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1001-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cherche un fruit jaune qu’on presse pour boire son jus."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1001-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1001-3:intro_audio"
+        ],
+        "transcriptFr": "De retour à la maison, Oka joue avec sa balle. Écoute bien ce qu’il fait."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1001-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1001-3:prompt_audio"
+        ],
+        "transcriptFr": "Oka fait rouler la balle devant lui, avec sa patte. Touche cette image."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1001-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1001-3:help_audio"
+        ],
+        "transcriptFr": "Regarde chaque image : où est la balle, et que fait la patte d’Oka ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1001-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1001-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : Oka pousse la balle, et elle roule."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1001-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1001-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cherche la balle qui roule par terre, devant Oka."
+      }
+    ]
+  }
+}

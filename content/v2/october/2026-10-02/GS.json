@@ -1,0 +1,1032 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-1002",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-10-02",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Dix, de toutes les façons",
+      "parentSummaryFr": "Votre enfant trouve un groupe qui a autant d’objets qu’un modèle placé autrement, puis le groupe qui en a le plus, jusqu’à dix. Il compte au lieu de regarder la place prise. À la maison, vous pouvez poser huit cuillères serrées, puis écartées, et demander s’il y en a toujours autant. C’est facultatif.",
+      "objectiveIds": [
+        "MAT.CARD.GS.01"
+      ],
+      "activities": [
+        {
+          "key": "gs1002-1",
+          "kind": "match_equal_sets",
+          "objectiveId": "MAT.CARD.GS.01",
+          "introFr": "Un nombre ne change pas quand on déplace les objets. Regarde : un poisson d’un côté, un poisson de l’autre. Ils sont placés autrement, mais il y en a autant.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-MS-DEMO-FISH-ONE-ONE",
+            "version": 1
+          },
+          "promptFr": "Touche le groupe qui a autant de feuilles que le modèle a de cailloux.",
+          "helpFr": "Compte les cailloux du modèle en pointant chacun une fois. Puis compte les feuilles de chaque groupe.",
+          "positiveFr": "Oui : huit cailloux et huit feuilles. Serrées ou écartées, il y en a autant.",
+          "retryFr": "Pas encore. Les feuilles sont serrées : compte-les une à une, sans en sauter.",
+          "params": {
+            "model": {
+              "key": "modele",
+              "labelFr": "le modèle",
+              "illustration": {
+                "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-8-SPREAD",
+                "version": 1
+              },
+              "quantity": 8,
+              "distribution": "spread"
+            },
+            "groups": [
+              {
+                "key": "premier",
+                "labelFr": "le premier groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-LEAF-9-COMPACT",
+                  "version": 1
+                },
+                "quantity": 9,
+                "distribution": "compact"
+              },
+              {
+                "key": "deuxieme",
+                "labelFr": "le deuxième groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-LEAF-7-COMPACT",
+                  "version": 1
+                },
+                "quantity": 7,
+                "distribution": "compact"
+              },
+              {
+                "key": "troisieme",
+                "labelFr": "le troisième groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-LEAF-8-COMPACT",
+                  "version": 1
+                },
+                "quantity": 8,
+                "distribution": "compact"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-GS-1002-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-GS-1002-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-GS-1002-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-GS-1002-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-GS-1002-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1002-2",
+          "kind": "match_equal_sets",
+          "objectiveId": "MAT.CARD.GS.01",
+          "introFr": "Regarde : en haut, deux citrons écartés ; en bas, trois citrons serrés. Les citrons écartés ne sont pas plus nombreux. Maintenant, le modèle a des fanions, des petits drapeaux bien écartés.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-MS-DEMO-LEMON-PAIRS",
+            "version": 1
+          },
+          "promptFr": "Touche le groupe qui a autant de cailloux que le modèle a de fanions.",
+          "helpFr": "Compte d’abord les fanions du modèle. Puis cherche le groupe de cailloux qui a le même nombre.",
+          "positiveFr": "Oui : sept fanions et sept cailloux. La place change, le nombre reste le même.",
+          "retryFr": "Pas encore. Recompte les fanions du modèle, puis compte les cailloux d’un autre groupe.",
+          "params": {
+            "model": {
+              "key": "modele",
+              "labelFr": "le modèle",
+              "illustration": {
+                "mediaId": "MED2-P04-ART-B5-GS-PENNANT-7-SPREAD",
+                "version": 1
+              },
+              "quantity": 7,
+              "distribution": "spread"
+            },
+            "groups": [
+              {
+                "key": "premier",
+                "labelFr": "le premier groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-9-COMPACT",
+                  "version": 1
+                },
+                "quantity": 9,
+                "distribution": "compact"
+              },
+              {
+                "key": "deuxieme",
+                "labelFr": "le deuxième groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-7-COMPACT",
+                  "version": 1
+                },
+                "quantity": 7,
+                "distribution": "compact"
+              },
+              {
+                "key": "troisieme",
+                "labelFr": "le troisième groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-6-COMPACT",
+                  "version": 1
+                },
+                "quantity": 6,
+                "distribution": "compact"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-GS-1002-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-GS-1002-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-GS-1002-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-GS-1002-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-GS-1002-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1002-3",
+          "kind": "compare_quantities",
+          "objectiveId": "MAT.CARD.GS.01",
+          "introFr": "Un exemple avec des coquillages : trois bien écartés, sept rapprochés. Les trois prennent plus de place, mais sept, c’est plus. Pour savoir, je compte.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-DEMO-GS-3-7",
+            "version": 2
+          },
+          "promptFr": "Touche le groupe où il y a le plus de fanions.",
+          "helpFr": "Les groupes écartés paraissent plus grands. Compte chaque groupe jusqu’au bout avant de choisir.",
+          "positiveFr": "Oui : dix fanions, tout serrés. Dix, c’est plus que huit et plus que sept.",
+          "retryFr": "Pas encore. Le groupe qui prend le plus de place n’a pas forcément le plus de fanions. Compte.",
+          "params": {
+            "target": "most",
+            "groups": [
+              {
+                "key": "groupe-1",
+                "labelFr": "le premier groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-GS-PENNANT-10-COMPACT",
+                  "version": 1
+                },
+                "quantity": 10,
+                "distribution": "compact"
+              },
+              {
+                "key": "groupe-2",
+                "labelFr": "le deuxième groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-GS-PENNANT-7-SPREAD",
+                  "version": 1
+                },
+                "quantity": 7,
+                "distribution": "spread"
+              },
+              {
+                "key": "groupe-3",
+                "labelFr": "le troisième groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-GS-PENNANT-8-COMPACT",
+                  "version": 1
+                },
+                "quantity": 8,
+                "distribution": "compact"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-GS-1002-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-GS-1002-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-GS-1002-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-GS-1002-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-GS-1002-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are OCT-ILLUS-01 candidates; reused DEC-ILLUS-01 pictures are December candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-DEMO-FISH-ONE-ONE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "D’un côté un poisson, de l’autre côté un poisson, placés différemment.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1002-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-8-SPREAD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un caillou.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1002-1:model"
+        ],
+        "group": {
+          "quantity": 8,
+          "layout": "SPREAD",
+          "shellStyle": "MED2-P04-ART-B2-GS-PEBBLE",
+          "cells": [
+            [
+              6,
+              6
+            ],
+            [
+              20,
+              6
+            ],
+            [
+              34,
+              6
+            ],
+            [
+              13,
+              20
+            ],
+            [
+              27,
+              20
+            ],
+            [
+              6,
+              34
+            ],
+            [
+              20,
+              34
+            ],
+            [
+              34,
+              34
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-LEAF-9-COMPACT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une feuille verte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1002-1:group:premier"
+        ],
+        "group": {
+          "quantity": 9,
+          "layout": "COMPACT",
+          "shellStyle": "MED2-P04-ART-B3-GS-LEAF-SPRITE",
+          "cells": [
+            [
+              12,
+              12
+            ],
+            [
+              20,
+              12
+            ],
+            [
+              28,
+              12
+            ],
+            [
+              8,
+              20
+            ],
+            [
+              16,
+              20
+            ],
+            [
+              24,
+              20
+            ],
+            [
+              32,
+              20
+            ],
+            [
+              16,
+              28
+            ],
+            [
+              24,
+              28
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-LEAF-7-COMPACT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une feuille verte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1002-1:group:deuxieme"
+        ],
+        "group": {
+          "quantity": 7,
+          "layout": "COMPACT",
+          "shellStyle": "MED2-P04-ART-B3-GS-LEAF-SPRITE",
+          "cells": [
+            [
+              16,
+              12
+            ],
+            [
+              24,
+              12
+            ],
+            [
+              12,
+              20
+            ],
+            [
+              20,
+              20
+            ],
+            [
+              28,
+              20
+            ],
+            [
+              16,
+              28
+            ],
+            [
+              24,
+              28
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-LEAF-8-COMPACT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une feuille verte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1002-1:group:troisieme"
+        ],
+        "group": {
+          "quantity": 8,
+          "layout": "COMPACT",
+          "shellStyle": "MED2-P04-ART-B3-GS-LEAF-SPRITE",
+          "cells": [
+            [
+              12,
+              12
+            ],
+            [
+              20,
+              12
+            ],
+            [
+              28,
+              12
+            ],
+            [
+              16,
+              20
+            ],
+            [
+              24,
+              20
+            ],
+            [
+              12,
+              28
+            ],
+            [
+              20,
+              28
+            ],
+            [
+              28,
+              28
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-MS-DEMO-LEMON-PAIRS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "En haut, deux citrons bien écartés. En bas, trois citrons serrés.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1002-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-GS-PENNANT-7-SPREAD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un fanion.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1002-2:model",
+          "GS:gs1002-3:group:groupe-2"
+        ],
+        "group": {
+          "quantity": 7,
+          "layout": "SPREAD",
+          "shellStyle": "MED2-P04-ART-B5-GS-PENNANT",
+          "cells": [
+            [
+              6,
+              6
+            ],
+            [
+              34,
+              6
+            ],
+            [
+              13,
+              20
+            ],
+            [
+              27,
+              20
+            ],
+            [
+              6,
+              34
+            ],
+            [
+              20,
+              34
+            ],
+            [
+              34,
+              34
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-9-COMPACT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un caillou.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1002-2:group:premier"
+        ],
+        "group": {
+          "quantity": 9,
+          "layout": "COMPACT",
+          "shellStyle": "MED2-P04-ART-B2-GS-PEBBLE",
+          "cells": [
+            [
+              12,
+              12
+            ],
+            [
+              20,
+              12
+            ],
+            [
+              28,
+              12
+            ],
+            [
+              8,
+              20
+            ],
+            [
+              16,
+              20
+            ],
+            [
+              24,
+              20
+            ],
+            [
+              32,
+              20
+            ],
+            [
+              16,
+              28
+            ],
+            [
+              24,
+              28
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-7-COMPACT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un caillou.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1002-2:group:deuxieme"
+        ],
+        "group": {
+          "quantity": 7,
+          "layout": "COMPACT",
+          "shellStyle": "MED2-P04-ART-B2-GS-PEBBLE",
+          "cells": [
+            [
+              16,
+              12
+            ],
+            [
+              24,
+              12
+            ],
+            [
+              12,
+              20
+            ],
+            [
+              20,
+              20
+            ],
+            [
+              28,
+              20
+            ],
+            [
+              16,
+              28
+            ],
+            [
+              24,
+              28
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-6-COMPACT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un caillou.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1002-2:group:troisieme"
+        ],
+        "group": {
+          "quantity": 6,
+          "layout": "COMPACT",
+          "shellStyle": "MED2-P04-ART-B2-GS-PEBBLE",
+          "cells": [
+            [
+              16,
+              12
+            ],
+            [
+              24,
+              12
+            ],
+            [
+              12,
+              20
+            ],
+            [
+              20,
+              20
+            ],
+            [
+              28,
+              20
+            ],
+            [
+              20,
+              28
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-DEMO-GS-3-7",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "À gauche, trois coquillages bien écartés. À droite, sept coquillages rapprochés.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1002-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-GS-PENNANT-10-COMPACT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un fanion.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1002-3:group:groupe-1"
+        ],
+        "group": {
+          "quantity": 10,
+          "layout": "COMPACT",
+          "shellStyle": "MED2-P04-ART-B5-GS-PENNANT",
+          "cells": [
+            [
+              12,
+              12
+            ],
+            [
+              20,
+              12
+            ],
+            [
+              28,
+              12
+            ],
+            [
+              8,
+              20
+            ],
+            [
+              16,
+              20
+            ],
+            [
+              24,
+              20
+            ],
+            [
+              32,
+              20
+            ],
+            [
+              12,
+              28
+            ],
+            [
+              20,
+              28
+            ],
+            [
+              28,
+              28
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-GS-PENNANT-8-COMPACT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un fanion.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1002-3:group:groupe-3"
+        ],
+        "group": {
+          "quantity": 8,
+          "layout": "COMPACT",
+          "shellStyle": "MED2-P04-ART-B5-GS-PENNANT",
+          "cells": [
+            [
+              12,
+              12
+            ],
+            [
+              20,
+              12
+            ],
+            [
+              28,
+              12
+            ],
+            [
+              16,
+              20
+            ],
+            [
+              24,
+              20
+            ],
+            [
+              12,
+              28
+            ],
+            [
+              20,
+              28
+            ],
+            [
+              28,
+              28
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-PEBBLE",
+        "version": 1,
+        "kind": "illustration",
+        "role": "style-master",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un caillou.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes. Single sprite repeated by the player at the group cells; never shown alone here.",
+        "usedBy": []
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-LEAF-SPRITE",
+        "version": 1,
+        "kind": "illustration",
+        "role": "style-master",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une feuille verte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes. Single sprite repeated by the player at the group cells; never shown alone here.",
+        "usedBy": []
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-GS-PENNANT",
+        "version": 1,
+        "kind": "illustration",
+        "role": "style-master",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un fanion.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes. Single sprite repeated by the player at the group cells; never shown alone here.",
+        "usedBy": []
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1002-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1002-1:intro_audio"
+        ],
+        "transcriptFr": "Un nombre ne change pas quand on déplace les objets. Regarde : un poisson d’un côté, un poisson de l’autre. Ils sont placés autrement, mais il y en a autant."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1002-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1002-1:prompt_audio"
+        ],
+        "transcriptFr": "Touche le groupe qui a autant de feuilles que le modèle a de cailloux."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1002-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1002-1:help_audio"
+        ],
+        "transcriptFr": "Compte les cailloux du modèle en pointant chacun une fois. Puis compte les feuilles de chaque groupe."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1002-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1002-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : huit cailloux et huit feuilles. Serrées ou écartées, il y en a autant."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1002-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1002-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Les feuilles sont serrées : compte-les une à une, sans en sauter."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1002-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1002-2:intro_audio"
+        ],
+        "transcriptFr": "Regarde : en haut, deux citrons écartés ; en bas, trois citrons serrés. Les citrons écartés ne sont pas plus nombreux. Maintenant, le modèle a des fanions, des petits drapeaux bien écartés."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1002-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1002-2:prompt_audio"
+        ],
+        "transcriptFr": "Touche le groupe qui a autant de cailloux que le modèle a de fanions."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1002-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1002-2:help_audio"
+        ],
+        "transcriptFr": "Compte d’abord les fanions du modèle. Puis cherche le groupe de cailloux qui a le même nombre."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1002-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1002-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : sept fanions et sept cailloux. La place change, le nombre reste le même."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1002-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1002-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Recompte les fanions du modèle, puis compte les cailloux d’un autre groupe."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1002-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1002-3:intro_audio"
+        ],
+        "transcriptFr": "Un exemple avec des coquillages : trois bien écartés, sept rapprochés. Les trois prennent plus de place, mais sept, c’est plus. Pour savoir, je compte."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1002-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1002-3:prompt_audio"
+        ],
+        "transcriptFr": "Touche le groupe où il y a le plus de fanions."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1002-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1002-3:help_audio"
+        ],
+        "transcriptFr": "Les groupes écartés paraissent plus grands. Compte chaque groupe jusqu’au bout avant de choisir."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1002-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1002-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : dix fanions, tout serrés. Dix, c’est plus que huit et plus que sept."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1002-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1002-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Le groupe qui prend le plus de place n’a pas forcément le plus de fanions. Compte."
+      }
+    ],
+    "groupCanvas": {
+      "grid": 40,
+      "rule": "Every <SPRITE>-Q-LAYOUT id is an alias of its single sprite (same bytes, same digest), never a drawing of a collection. The player repeats the single sprite at the fixed cells for the lesson quantity and distribution."
+    }
+  }
+}

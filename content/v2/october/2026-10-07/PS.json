@@ -1,0 +1,535 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-1005",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2026-10-07",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "La même ombre",
+      "parentSummaryFr": "Votre enfant découvre les ombres : il retrouve l’ombre d’un objet familier, qui a la même forme mais pas de couleur, puis une ombre toute petite. Dehors au soleil, si vous voulez, regardez ensemble l’ombre d’un objet ou de vos mains. C’est facultatif.",
+      "objectiveIds": [
+        "MAT.SHAPE.PS.01"
+      ],
+      "activities": [
+        {
+          "key": "ps1007-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.SHAPE.PS.01",
+          "introFr": "Voici la tasse d’Oka. Au soleil, elle fait une ombre. L’ombre a la même forme que la tasse, mais pas de couleur.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-CUP",
+            "version": 1
+          },
+          "promptFr": "Touche l’ombre de la tasse.",
+          "helpFr": "Pense à la forme de la tasse. Quelle ombre a la même forme ?",
+          "positiveFr": "Oui, c’est l’ombre de la tasse. Elle a la même forme.",
+          "retryFr": "Pas encore. Cherche l’ombre avec la poignée sur le côté.",
+          "params": {
+            "choices": [
+              {
+                "key": "banane",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SIL-BANANA",
+                  "version": 1
+                }
+              },
+              {
+                "key": "tasse",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SIL-CUP",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "tasse"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-PS-1007-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-PS-1007-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-PS-1007-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-PS-1007-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-PS-1007-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1007-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.SHAPE.PS.01",
+          "introFr": "Voici le seau. Lui aussi a une ombre. Regarde bien sa forme.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-PS-BUCKET",
+            "version": 1
+          },
+          "promptFr": "Touche l’ombre du seau.",
+          "helpFr": "Pense à la forme du seau. Cherche la même forme, sans couleur.",
+          "positiveFr": "Oui, c’est l’ombre du seau.",
+          "retryFr": "Pas encore. Le seau est large en haut, sans bec et sans manche.",
+          "params": {
+            "choices": [
+              {
+                "key": "seau",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SIL-BUCKET",
+                  "version": 1
+                }
+              },
+              {
+                "key": "parapluie",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SIL-UMBRELLA",
+                  "version": 1
+                }
+              },
+              {
+                "key": "arrosoir",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SIL-WATERING-CAN",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "seau"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-PS-1007-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-PS-1007-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-PS-1007-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-PS-1007-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-PS-1007-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1007-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.SHAPE.PS.01",
+          "introFr": "Voici le chat. Maintenant, les ombres sont toutes petites. Petite ou grande, la forme reste la même.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-CAT",
+            "version": 2
+          },
+          "promptFr": "Touche la petite ombre du chat.",
+          "helpFr": "Pense à la forme du chat : sa tête, ses oreilles, sa queue.",
+          "positiveFr": "Oui, c’est l’ombre du chat, toute petite. C’est la même forme.",
+          "retryFr": "Pas encore. Cherche deux oreilles pointues et une queue qui tourne.",
+          "params": {
+            "choices": [
+              {
+                "key": "chien",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SIL-DOG-SMALL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "tortue",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SIL-TURTLE-SMALL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "chat",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-SIL-CAT-SMALL",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "chat"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-PS-1007-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-PS-1007-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-PS-1007-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-PS-1007-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-PS-1007-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are OCT-ILLUS-01 candidates; reused DEC-ILLUS-01 pictures are December candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-CUP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une tasse.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1007-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SIL-BANANA",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La silhouette d’une banane.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Silhouette of the library picture MED2-P04-ART-B3-PS-BANANA-SPRITE: its outline filled with one flat dark slate colour, no inner detail.",
+        "usedBy": [
+          "PS:ps1007-1:choice:banane"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SIL-CUP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La silhouette d’une tasse.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Silhouette of the library picture MED2-P04-ART-CUP: its outline filled with one flat dark slate colour, no inner detail.",
+        "usedBy": [
+          "PS:ps1007-1:choice:tasse"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-BUCKET",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un seau.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1007-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SIL-BUCKET",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La silhouette d’un seau.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Silhouette of the library picture MED2-P04-ART-B3-PS-BUCKET: its outline filled with one flat dark slate colour, no inner detail.",
+        "usedBy": [
+          "PS:ps1007-2:choice:seau"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SIL-UMBRELLA",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La silhouette d’un parapluie.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Silhouette of the library picture MED2-P04-ART-B2-GS-UMBRELLA: its outline filled with one flat dark slate colour, no inner detail.",
+        "usedBy": [
+          "PS:ps1007-2:choice:parapluie"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SIL-WATERING-CAN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La silhouette d’un arrosoir.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Silhouette of the library picture MED2-P04-ART-B3-GS-WATERING-CAN: its outline filled with one flat dark slate colour, no inner detail.",
+        "usedBy": [
+          "PS:ps1007-2:choice:arrosoir"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-CAT",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un chat assis.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1007-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SIL-DOG-SMALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La petite silhouette d’un chien.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Silhouette of the library picture MED2-P04-ART-B3-PS-DOG: its outline filled with one flat dark slate colour, no inner detail, drawn at 55 % of the normal size.",
+        "usedBy": [
+          "PS:ps1007-3:choice:chien"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SIL-TURTLE-SMALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La petite silhouette d’une tortue.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Silhouette of the library picture MED2-PILOT-ART-TURTLE: its outline filled with one flat dark slate colour, no inner detail, drawn at 55 % of the normal size.",
+        "usedBy": [
+          "PS:ps1007-3:choice:tortue"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-SIL-CAT-SMALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La petite silhouette d’un chat.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Silhouette of the library picture MED2-PILOT-ART-CAT: its outline filled with one flat dark slate colour, no inner detail, drawn at 55 % of the normal size.",
+        "usedBy": [
+          "PS:ps1007-3:choice:chat"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1007-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1007-1:intro_audio"
+        ],
+        "transcriptFr": "Voici la tasse d’Oka. Au soleil, elle fait une ombre. L’ombre a la même forme que la tasse, mais pas de couleur."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1007-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1007-1:prompt_audio"
+        ],
+        "transcriptFr": "Touche l’ombre de la tasse."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1007-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1007-1:help_audio"
+        ],
+        "transcriptFr": "Pense à la forme de la tasse. Quelle ombre a la même forme ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1007-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1007-1:positive_audio"
+        ],
+        "transcriptFr": "Oui, c’est l’ombre de la tasse. Elle a la même forme."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1007-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1007-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cherche l’ombre avec la poignée sur le côté."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1007-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1007-2:intro_audio"
+        ],
+        "transcriptFr": "Voici le seau. Lui aussi a une ombre. Regarde bien sa forme."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1007-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1007-2:prompt_audio"
+        ],
+        "transcriptFr": "Touche l’ombre du seau."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1007-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1007-2:help_audio"
+        ],
+        "transcriptFr": "Pense à la forme du seau. Cherche la même forme, sans couleur."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1007-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1007-2:positive_audio"
+        ],
+        "transcriptFr": "Oui, c’est l’ombre du seau."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1007-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1007-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Le seau est large en haut, sans bec et sans manche."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1007-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1007-3:intro_audio"
+        ],
+        "transcriptFr": "Voici le chat. Maintenant, les ombres sont toutes petites. Petite ou grande, la forme reste la même."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1007-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1007-3:prompt_audio"
+        ],
+        "transcriptFr": "Touche la petite ombre du chat."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1007-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1007-3:help_audio"
+        ],
+        "transcriptFr": "Pense à la forme du chat : sa tête, ses oreilles, sa queue."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1007-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1007-3:positive_audio"
+        ],
+        "transcriptFr": "Oui, c’est l’ombre du chat, toute petite. C’est la même forme."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1007-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1007-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cherche deux oreilles pointues et une queue qui tourne."
+      }
+    ]
+  }
+}

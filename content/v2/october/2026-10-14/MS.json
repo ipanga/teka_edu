@@ -1,0 +1,771 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-1010",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-10-14",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Où y en a-t-il le moins ?",
+      "parentSummaryFr": "Votre enfant compare des groupes de deux à six objets et touche celui où il y en a le moins, même quand des objets écartés prennent beaucoup de place. À la maison, si vous voulez, faites deux tas de cailloux et comparez-les en les mettant face à face, un par un. C’est facultatif.",
+      "objectiveIds": [
+        "MAT.CARD.MS.01"
+      ],
+      "activities": [
+        {
+          "key": "ms1014-1",
+          "kind": "compare_quantities",
+          "objectiveId": "MAT.CARD.MS.01",
+          "introFr": "Exemple avec des citrons : on les met deux par deux. En haut, il en manque un pour faire une paire : en haut, il y en a moins.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-MS-DEMO-LEMON-PAIRS",
+            "version": 1
+          },
+          "promptFr": "Touche le groupe où il y a le moins de poissons.",
+          "helpFr": "Le moins, c’est le plus petit nombre. Compte les poissons de chaque groupe.",
+          "positiveFr": "Oui : deux poissons, c’est le moins, même s’ils sont écartés.",
+          "retryFr": "Pas encore. Des poissons écartés ne sont pas plus nombreux. Compte-les.",
+          "params": {
+            "target": "fewest",
+            "groups": [
+              {
+                "key": "premier",
+                "labelFr": "premier groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-FISH-3-SPREAD",
+                  "version": 1
+                },
+                "quantity": 3,
+                "distribution": "spread"
+              },
+              {
+                "key": "deuxieme",
+                "labelFr": "deuxième groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-FISH-2-SPREAD",
+                  "version": 1
+                },
+                "quantity": 2,
+                "distribution": "spread"
+              },
+              {
+                "key": "troisieme",
+                "labelFr": "troisième groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-FISH-4-COMPACT",
+                  "version": 1
+                },
+                "quantity": 4,
+                "distribution": "compact"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-MS-1014-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-MS-1014-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-MS-1014-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-MS-1014-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-MS-1014-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1014-2",
+          "kind": "compare_quantities",
+          "objectiveId": "MAT.CARD.MS.01",
+          "introFr": "Exemple : à gauche, deux cailloux bien écartés ; à droite, quatre cailloux serrés. Les cailloux écartés prennent de la place, mais ils sont moins nombreux.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-GS-DEMO-PEBBLE-2-4",
+            "version": 1
+          },
+          "promptFr": "Où y a-t-il le moins de coquillages ? Touche ce groupe.",
+          "helpFr": "Ne regarde pas la place prise. Montre chaque coquillage du doigt en comptant.",
+          "positiveFr": "Bravo : trois coquillages, c’est le moins.",
+          "retryFr": "Pas encore. Compte aussi le groupe où les coquillages sont écartés.",
+          "params": {
+            "target": "fewest",
+            "groups": [
+              {
+                "key": "premier",
+                "labelFr": "premier groupe",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-GROUP-6-SPREAD",
+                  "version": 2
+                },
+                "quantity": 6,
+                "distribution": "spread"
+              },
+              {
+                "key": "deuxieme",
+                "labelFr": "deuxième groupe",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-GROUP-5-COMPACT",
+                  "version": 2
+                },
+                "quantity": 5,
+                "distribution": "compact"
+              },
+              {
+                "key": "troisieme",
+                "labelFr": "troisième groupe",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-GROUP-3-SPREAD",
+                  "version": 2
+                },
+                "quantity": 3,
+                "distribution": "spread"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-MS-1014-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-MS-1014-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-MS-1014-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-MS-1014-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-MS-1014-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1014-3",
+          "kind": "compare_quantities",
+          "objectiveId": "MAT.CARD.MS.01",
+          "introFr": "Rappelle-toi les citrons : on fait des paires, et le groupe à qui il manque un citron en a moins. Cette fois, les nombres sont très proches.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-MS-DEMO-LEMON-PAIRS",
+            "version": 1
+          },
+          "promptFr": "Touche le groupe où il y a le moins de cailloux.",
+          "helpFr": "Compte chaque groupe, un caillou à la fois. Le moins, c’est le plus petit nombre.",
+          "positiveFr": "Oui : cinq cailloux, c’est moins que six, même s’ils sont écartés.",
+          "retryFr": "Pas encore. Écartés ou serrés, compte chaque caillou une seule fois.",
+          "params": {
+            "target": "fewest",
+            "groups": [
+              {
+                "key": "premier",
+                "labelFr": "premier groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-6-COMPACT",
+                  "version": 1
+                },
+                "quantity": 6,
+                "distribution": "compact"
+              },
+              {
+                "key": "deuxieme",
+                "labelFr": "deuxième groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-5-SPREAD",
+                  "version": 1
+                },
+                "quantity": 5,
+                "distribution": "spread"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-MS-1014-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-MS-1014-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-MS-1014-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-MS-1014-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-MS-1014-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are OCT-ILLUS-01 candidates; reused DEC-ILLUS-01 pictures are December candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-B3-MS-DEMO-LEMON-PAIRS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "En haut, deux citrons bien écartés. En bas, trois citrons serrés.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1014-1:intro_illustration",
+          "MS:ms1014-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-FISH-3-SPREAD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un poisson.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1014-1:group:premier"
+        ],
+        "group": {
+          "quantity": 3,
+          "layout": "SPREAD",
+          "shellStyle": "MED2-P04-ART-B2-MS-FISH",
+          "cells": [
+            [
+              6,
+              6
+            ],
+            [
+              27,
+              20
+            ],
+            [
+              6,
+              34
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-FISH-2-SPREAD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un poisson.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1014-1:group:deuxieme"
+        ],
+        "group": {
+          "quantity": 2,
+          "layout": "SPREAD",
+          "shellStyle": "MED2-P04-ART-B2-MS-FISH",
+          "cells": [
+            [
+              6,
+              6
+            ],
+            [
+              34,
+              34
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-FISH-4-COMPACT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un poisson.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1014-1:group:troisieme"
+        ],
+        "group": {
+          "quantity": 4,
+          "layout": "COMPACT",
+          "shellStyle": "MED2-P04-ART-B2-MS-FISH",
+          "cells": [
+            [
+              20,
+              12
+            ],
+            [
+              16,
+              20
+            ],
+            [
+              24,
+              20
+            ],
+            [
+              20,
+              28
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-DEMO-PEBBLE-2-4",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "À gauche, deux cailloux bien écartés. À droite, quatre cailloux serrés.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1014-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-GROUP-6-SPREAD",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un coquillage.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1014-2:group:premier"
+        ],
+        "group": {
+          "quantity": 6,
+          "layout": "SPREAD",
+          "shellStyle": "MED2-PILOT-ART-SHELL",
+          "cells": [
+            [
+              6,
+              6
+            ],
+            [
+              20,
+              6
+            ],
+            [
+              27,
+              20
+            ],
+            [
+              6,
+              34
+            ],
+            [
+              20,
+              34
+            ],
+            [
+              34,
+              34
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-GROUP-5-COMPACT",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un coquillage.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1014-2:group:deuxieme"
+        ],
+        "group": {
+          "quantity": 5,
+          "layout": "COMPACT",
+          "shellStyle": "MED2-PILOT-ART-SHELL",
+          "cells": [
+            [
+              16,
+              16
+            ],
+            [
+              24,
+              16
+            ],
+            [
+              12,
+              24
+            ],
+            [
+              20,
+              24
+            ],
+            [
+              28,
+              24
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-GROUP-3-SPREAD",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un coquillage.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1014-2:group:troisieme"
+        ],
+        "group": {
+          "quantity": 3,
+          "layout": "SPREAD",
+          "shellStyle": "MED2-PILOT-ART-SHELL",
+          "cells": [
+            [
+              6,
+              6
+            ],
+            [
+              27,
+              20
+            ],
+            [
+              6,
+              34
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-6-COMPACT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un caillou.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1014-3:group:premier"
+        ],
+        "group": {
+          "quantity": 6,
+          "layout": "COMPACT",
+          "shellStyle": "MED2-P04-ART-B2-GS-PEBBLE",
+          "cells": [
+            [
+              16,
+              12
+            ],
+            [
+              24,
+              12
+            ],
+            [
+              12,
+              20
+            ],
+            [
+              20,
+              20
+            ],
+            [
+              28,
+              20
+            ],
+            [
+              20,
+              28
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-5-SPREAD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un caillou.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1014-3:group:deuxieme"
+        ],
+        "group": {
+          "quantity": 5,
+          "layout": "SPREAD",
+          "shellStyle": "MED2-P04-ART-B2-GS-PEBBLE",
+          "cells": [
+            [
+              6,
+              6
+            ],
+            [
+              34,
+              6
+            ],
+            [
+              13,
+              20
+            ],
+            [
+              20,
+              34
+            ],
+            [
+              34,
+              34
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-FISH",
+        "version": 1,
+        "kind": "illustration",
+        "role": "style-master",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un poisson.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes. Single sprite repeated by the player at the group cells; never shown alone here.",
+        "usedBy": []
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-SHELL",
+        "version": 2,
+        "kind": "illustration",
+        "role": "style-master",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un coquillage.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes. Single sprite repeated by the player at the group cells; never shown alone here.",
+        "usedBy": []
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-PEBBLE",
+        "version": 1,
+        "kind": "illustration",
+        "role": "style-master",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un caillou.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes. Single sprite repeated by the player at the group cells; never shown alone here.",
+        "usedBy": []
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1014-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1014-1:intro_audio"
+        ],
+        "transcriptFr": "Exemple avec des citrons : on les met deux par deux. En haut, il en manque un pour faire une paire : en haut, il y en a moins."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1014-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1014-1:prompt_audio"
+        ],
+        "transcriptFr": "Touche le groupe où il y a le moins de poissons."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1014-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1014-1:help_audio"
+        ],
+        "transcriptFr": "Le moins, c’est le plus petit nombre. Compte les poissons de chaque groupe."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1014-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1014-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : deux poissons, c’est le moins, même s’ils sont écartés."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1014-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1014-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Des poissons écartés ne sont pas plus nombreux. Compte-les."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1014-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1014-2:intro_audio"
+        ],
+        "transcriptFr": "Exemple : à gauche, deux cailloux bien écartés ; à droite, quatre cailloux serrés. Les cailloux écartés prennent de la place, mais ils sont moins nombreux."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1014-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1014-2:prompt_audio"
+        ],
+        "transcriptFr": "Où y a-t-il le moins de coquillages ? Touche ce groupe."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1014-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1014-2:help_audio"
+        ],
+        "transcriptFr": "Ne regarde pas la place prise. Montre chaque coquillage du doigt en comptant."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1014-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1014-2:positive_audio"
+        ],
+        "transcriptFr": "Bravo : trois coquillages, c’est le moins."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1014-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1014-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Compte aussi le groupe où les coquillages sont écartés."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1014-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1014-3:intro_audio"
+        ],
+        "transcriptFr": "Rappelle-toi les citrons : on fait des paires, et le groupe à qui il manque un citron en a moins. Cette fois, les nombres sont très proches."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1014-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1014-3:prompt_audio"
+        ],
+        "transcriptFr": "Touche le groupe où il y a le moins de cailloux."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1014-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1014-3:help_audio"
+        ],
+        "transcriptFr": "Compte chaque groupe, un caillou à la fois. Le moins, c’est le plus petit nombre."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1014-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1014-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : cinq cailloux, c’est moins que six, même s’ils sont écartés."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1014-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1014-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écartés ou serrés, compte chaque caillou une seule fois."
+      }
+    ],
+    "groupCanvas": {
+      "grid": 40,
+      "rule": "Every <SPRITE>-Q-LAYOUT id is an alias of its single sprite (same bytes, same digest), never a drawing of a collection. The player repeats the single sprite at the fixed cells for the lesson quantity and distribution."
+    }
+  }
+}

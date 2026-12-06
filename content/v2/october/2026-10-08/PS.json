@@ -1,0 +1,522 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-1006",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2026-10-08",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Le matin à la maison",
+      "parentSummaryFr": "Votre enfant range dans l’ordre des moments du matin : se réveiller, se laver, manger, partir à l’école. Le matin, si vous voulez, dites ensemble ce que vous faites « d’abord » et « ensuite ». C’est facultatif.",
+      "objectiveIds": [
+        "TEM.TIME.PS.01"
+      ],
+      "activities": [
+        {
+          "key": "ps1008-1",
+          "kind": "order_sequence",
+          "objectiveId": "TEM.TIME.PS.01",
+          "introFr": "Regarde : le soleil se lève et le coq chante. C’est le matin. Le garçon commence sa journée.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-SKY-MORNING",
+            "version": 1
+          },
+          "promptFr": "Qu’est-ce qui vient d’abord ? Puis ensuite ?",
+          "helpFr": "Pense à ton matin. Que fais-tu quand tu ouvres les yeux ?",
+          "positiveFr": "Oui : d’abord il se réveille, ensuite il se lave le visage.",
+          "retryFr": "Pas encore. Où est le garçon quand il ouvre les yeux ?",
+          "params": {
+            "items": [
+              {
+                "key": "reveil",
+                "labelFr": "se réveiller",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-CHILD-WAKE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "lavage",
+                "labelFr": "se laver le visage",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-WASH-DAWN",
+                  "version": 1
+                }
+              }
+            ],
+            "startOrder": [
+              "lavage",
+              "reveil"
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-PS-1008-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-PS-1008-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-PS-1008-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-PS-1008-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-PS-1008-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1008-2",
+          "kind": "order_sequence",
+          "objectiveId": "TEM.TIME.PS.01",
+          "introFr": "Le matin continue. Cette fois, il y a trois moments. Pense à ce qui vient d’abord.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-SKY-MORNING",
+            "version": 1
+          },
+          "promptFr": "Range les moments du matin dans l’ordre.",
+          "helpFr": "Pense à ton matin. Que fais-tu au réveil ? Et juste avant de sortir ?",
+          "positiveFr": "Oui : on se réveille, on mange, puis on part à l’école.",
+          "retryFr": "Pas encore. Partir à l’école, c’est à la fin. Que fait-on avant ?",
+          "params": {
+            "items": [
+              {
+                "key": "reveil",
+                "labelFr": "se réveiller",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-CHILD-WAKE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "repas",
+                "labelFr": "manger",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-BREAKFAST-DAWN",
+                  "version": 1
+                }
+              },
+              {
+                "key": "ecole",
+                "labelFr": "partir à l’école",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-SCHOOL-MORNING",
+                  "version": 1
+                }
+              }
+            ],
+            "startOrder": [
+              "ecole",
+              "reveil",
+              "repas"
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-PS-1008-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-PS-1008-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-PS-1008-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-PS-1008-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-PS-1008-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1008-3",
+          "kind": "order_sequence",
+          "objectiveId": "TEM.TIME.PS.01",
+          "introFr": "Et Oka, que fait-il le matin ? Pense à ce qu’il fait d’abord, puis ensuite.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Range le matin d’Oka dans l’ordre.",
+          "helpFr": "Pense à ton matin. Que fais-tu au réveil ? Et quand ton bol est vide ?",
+          "positiveFr": "Oui : Oka se réveille, il mange, puis il range son bol.",
+          "retryFr": "Pas encore. Le bol vide, c’est après le repas. Où va-t-il ?",
+          "params": {
+            "items": [
+              {
+                "key": "oka-reveil",
+                "labelFr": "Oka se réveille",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-WAKE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "oka-mange",
+                "labelFr": "Oka mange",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-OKA-BREAKFAST",
+                  "version": 1
+                }
+              },
+              {
+                "key": "oka-range",
+                "labelFr": "Oka range son bol",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-MEAL-OKA-CLEAR",
+                  "version": 1
+                }
+              }
+            ],
+            "startOrder": [
+              "oka-range",
+              "oka-reveil",
+              "oka-mange"
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-PS-1008-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-PS-1008-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-PS-1008-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-PS-1008-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-PS-1008-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are OCT-ILLUS-01 candidates; reused DEC-ILLUS-01 pictures are December candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-SKY-MORNING",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Le ciel du matin, avec un coq qui chante.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1008-1:intro_illustration",
+          "PS:ps1008-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-CHILD-WAKE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un enfant se réveille au lever du jour.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1008-1:item:reveil",
+          "PS:ps1008-2:item:reveil"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-WASH-DAWN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un enfant se lave le visage au lever du jour.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1008-1:item:lavage"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-BREAKFAST-DAWN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un enfant prend le petit déjeuner au lever du jour.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1008-2:item:repas"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-SCHOOL-MORNING",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un enfant part à l’école au lever du soleil.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1008-2:item:ecole"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1008-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-WAKE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka se réveille. Le soleil se lève.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1008-3:item:oka-reveil"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-OKA-BREAKFAST",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka prend le petit déjeuner au lever du jour.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1008-3:item:oka-mange"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-MEAL-OKA-CLEAR",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka range son bol vide.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1008-3:item:oka-range"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1008-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1008-1:intro_audio"
+        ],
+        "transcriptFr": "Regarde : le soleil se lève et le coq chante. C’est le matin. Le garçon commence sa journée."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1008-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1008-1:prompt_audio"
+        ],
+        "transcriptFr": "Qu’est-ce qui vient d’abord ? Puis ensuite ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1008-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1008-1:help_audio"
+        ],
+        "transcriptFr": "Pense à ton matin. Que fais-tu quand tu ouvres les yeux ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1008-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1008-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : d’abord il se réveille, ensuite il se lave le visage."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1008-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1008-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Où est le garçon quand il ouvre les yeux ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1008-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1008-2:intro_audio"
+        ],
+        "transcriptFr": "Le matin continue. Cette fois, il y a trois moments. Pense à ce qui vient d’abord."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1008-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1008-2:prompt_audio"
+        ],
+        "transcriptFr": "Range les moments du matin dans l’ordre."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1008-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1008-2:help_audio"
+        ],
+        "transcriptFr": "Pense à ton matin. Que fais-tu au réveil ? Et juste avant de sortir ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1008-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1008-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : on se réveille, on mange, puis on part à l’école."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1008-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1008-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Partir à l’école, c’est à la fin. Que fait-on avant ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1008-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1008-3:intro_audio"
+        ],
+        "transcriptFr": "Et Oka, que fait-il le matin ? Pense à ce qu’il fait d’abord, puis ensuite."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1008-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1008-3:prompt_audio"
+        ],
+        "transcriptFr": "Range le matin d’Oka dans l’ordre."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1008-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1008-3:help_audio"
+        ],
+        "transcriptFr": "Pense à ton matin. Que fais-tu au réveil ? Et quand ton bol est vide ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1008-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1008-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : Oka se réveille, il mange, puis il range son bol."
+      },
+      {
+        "mediaId": "MED2-OCT-V-PS-1008-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1008-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Le bol vide, c’est après le repas. Où va-t-il ?"
+      }
+    ]
+  }
+}

@@ -1,0 +1,573 @@
+{
+ "schema": "teka-v2-october-illustration-request/1",
+ "batch": "OCT-ILLUS-01",
+ "items": [
+  {
+   "batch": "B01-GS",
+   "mediaId": "MED2-OCT-ART-GS-COURTYARD-PLAN",
+   "file": "MED2-OCT-ART-GS-COURTYARD-PLAN.png",
+   "aspect": "wide",
+   "size": "landscape 3:2, 1536x1024",
+   "lessons": [
+    "LSN2-GS-1006",
+    "LSN2-GS-1019"
+   ],
+   "slots": [
+    "2026-10-08/GS",
+    "2026-10-27/GS"
+   ],
+   "altFr": "Le plan de la cour vu d’en haut : la maison, le manguier, le robinet, le portail, le potager et le poulailler.",
+   "brief": "Top-down children's picture-map of a DRC family courtyard in the Le jardin d'Oka style (flat warm colours, soft brown outlines, cream paper background). Six clearly separated landmarks, each drawn simply from above and easy to recognise, spread over the whole picture with open sandy ground between them: a house with a corrugated roof (top-left), a big mango tree canopy (top-right), a water tap on a short standpipe with a small puddle (centre-left), a garden gate in a low fence (bottom-centre), a vegetable garden with rows of plants (bottom-left), a small chicken coop with two hens (bottom-right). No paths, no arrows, no people, no text, letters or numbers. 1536x1024 landscape.",
+   "styleReferences": [
+    "MED2-PILOT-GARDEN@2",
+    "MED2-P04-ART-B2-MS-GIRL-READ-MAT@1",
+    "MED2-P04-ART-B3-GS-BUCKET-FILL@1",
+    "MED2-P04-ART-B3-PS-OKA-SWEEP@1",
+    "MED2-P04-ART-B3-GS-WATERING-CAN@1"
+   ],
+   "acceptance": [
+    "matches the French caption exactly, nothing more",
+    "Le jardin d'Oka style (gouache look, cream background, brown outlines) consistent with the references",
+    "no text, letters, numerals, arrows, highlights or frames",
+    "exact counts where a number is stated; one clear subject",
+    "nothing in the picture can be read as a second answer or gives away the answer of the lesson (same framing and visual weight across a series; only the tested feature differs)",
+    "child-safe; Congolese everyday context; no brand, no religious symbol"
+   ],
+   "state": "generated (candidate)"
+  },
+  {
+   "batch": "B01-GS",
+   "mediaId": "MED2-OCT-ART-GS-GARDEN-DIG",
+   "file": "MED2-OCT-ART-GS-GARDEN-DIG.png",
+   "aspect": "square",
+   "size": "square 1:1, 1254x1254",
+   "lessons": [
+    "LSN2-GS-1001"
+   ],
+   "slots": [
+    "2026-10-01/GS"
+   ],
+   "altFr": "Sara creuse un trou avec une bêche.",
+   "brief": "Series GS-GARDEN (5 pictures, generate as one consistent set): the same girl Sara (about 6 years old, Congolese, short braids, yellow T-shirt, green shorts, sandals) in the same small vegetable bed of a DRC family courtyard, same camera, same framing (whole body, three-quarter side view, Sara in the centre; in the foreground a bed with a row of three tomato plants carrying a few red tomatoes on the left, and a strip of bare dark soil on the right). Le jardin d'Oka style: flat warm colours, soft brown outlines, plain light background. Only her action and the single tool she holds change between the five pictures; everything else is identical. No other people, no animals, no text, letters or numbers, no basket, no tool lying on the ground, nothing that shows a second action. THIS PICTURE (DIG): Sara stands and pushes a garden spade into the strip of bare soil with her foot on the blade; a small pile of earth lies next to the hole. No seedling in her hands or in the hole, no rake, no watering can.",
+   "styleReferences": [
+    "MED2-PILOT-GARDEN@2",
+    "MED2-P04-ART-B2-MS-GIRL-READ-MAT@1",
+    "MED2-P04-ART-B3-GS-BUCKET-FILL@1",
+    "MED2-P04-ART-B3-PS-OKA-SWEEP@1",
+    "MED2-P04-ART-B3-GS-WATERING-CAN@1"
+   ],
+   "acceptance": [
+    "matches the French caption exactly, nothing more",
+    "Le jardin d'Oka style (gouache look, cream background, brown outlines) consistent with the references",
+    "no text, letters, numerals, arrows, highlights or frames",
+    "exact counts where a number is stated; one clear subject",
+    "nothing in the picture can be read as a second answer or gives away the answer of the lesson (same framing and visual weight across a series; only the tested feature differs)",
+    "child-safe; Congolese everyday context; no brand, no religious symbol"
+   ],
+   "state": "generated (candidate)"
+  },
+  {
+   "batch": "B01-GS",
+   "mediaId": "MED2-OCT-ART-GS-GARDEN-PICK",
+   "file": "MED2-OCT-ART-GS-GARDEN-PICK.png",
+   "aspect": "square",
+   "size": "square 1:1, 1254x1254",
+   "lessons": [
+    "LSN2-GS-1001"
+   ],
+   "slots": [
+    "2026-10-01/GS"
+   ],
+   "altFr": "Sara cueille une tomate rouge sur le plant.",
+   "brief": "Series GS-GARDEN (5 pictures, generate as one consistent set): the same girl Sara (about 6 years old, Congolese, short braids, yellow T-shirt, green shorts, sandals) in the same small vegetable bed of a DRC family courtyard, same camera, same framing (whole body, three-quarter side view, Sara in the centre; in the foreground a bed with a row of three tomato plants carrying a few red tomatoes on the left, and a strip of bare dark soil on the right). Le jardin d'Oka style: flat warm colours, soft brown outlines, plain light background. Only her action and the single tool she holds change between the five pictures; everything else is identical. No other people, no animals, no text, letters or numbers, no basket, no tool lying on the ground, nothing that shows a second action. THIS PICTURE (PICK): Sara stands next to a tomato plant and, with one hand, detaches a red ripe tomato from its stem; the tomato is in her hand, still touching the stem. No tool, no basket, no watering can.",
+   "styleReferences": [
+    "MED2-PILOT-GARDEN@2",
+    "MED2-P04-ART-B2-MS-GIRL-READ-MAT@1",
+    "MED2-P04-ART-B3-GS-BUCKET-FILL@1",
+    "MED2-P04-ART-B3-PS-OKA-SWEEP@1",
+    "MED2-P04-ART-B3-GS-WATERING-CAN@1"
+   ],
+   "acceptance": [
+    "matches the French caption exactly, nothing more",
+    "Le jardin d'Oka style (gouache look, cream background, brown outlines) consistent with the references",
+    "no text, letters, numerals, arrows, highlights or frames",
+    "exact counts where a number is stated; one clear subject",
+    "nothing in the picture can be read as a second answer or gives away the answer of the lesson (same framing and visual weight across a series; only the tested feature differs)",
+    "child-safe; Congolese everyday context; no brand, no religious symbol"
+   ],
+   "state": "generated (candidate)"
+  },
+  {
+   "batch": "B01-GS",
+   "mediaId": "MED2-OCT-ART-GS-GARDEN-PLANT",
+   "file": "MED2-OCT-ART-GS-GARDEN-PLANT.png",
+   "aspect": "square",
+   "size": "square 1:1, 1254x1254",
+   "lessons": [
+    "LSN2-GS-1001"
+   ],
+   "slots": [
+    "2026-10-01/GS"
+   ],
+   "altFr": "Sara plante une petite plante dans la terre.",
+   "brief": "Series GS-GARDEN (5 pictures, generate as one consistent set): the same girl Sara (about 6 years old, Congolese, short braids, yellow T-shirt, green shorts, sandals) in the same small vegetable bed of a DRC family courtyard, same camera, same framing (whole body, three-quarter side view, Sara in the centre; in the foreground a bed with a row of three tomato plants carrying a few red tomatoes on the left, and a strip of bare dark soil on the right). Le jardin d'Oka style: flat warm colours, soft brown outlines, plain light background. Only her action and the single tool she holds change between the five pictures; everything else is identical. No other people, no animals, no text, letters or numbers, no basket, no tool lying on the ground, nothing that shows a second action. THIS PICTURE (PLANT): Sara kneels at the strip of bare soil and, with both hands, puts a small young seedling (a few leaves, roots with earth) into a small hole that is already dug. No tool anywhere in the picture, no watering can, no water.",
+   "styleReferences": [
+    "MED2-PILOT-GARDEN@2",
+    "MED2-P04-ART-B2-MS-GIRL-READ-MAT@1",
+    "MED2-P04-ART-B3-GS-BUCKET-FILL@1",
+    "MED2-P04-ART-B3-PS-OKA-SWEEP@1",
+    "MED2-P04-ART-B3-GS-WATERING-CAN@1"
+   ],
+   "acceptance": [
+    "matches the French caption exactly, nothing more",
+    "Le jardin d'Oka style (gouache look, cream background, brown outlines) consistent with the references",
+    "no text, letters, numerals, arrows, highlights or frames",
+    "exact counts where a number is stated; one clear subject",
+    "nothing in the picture can be read as a second answer or gives away the answer of the lesson (same framing and visual weight across a series; only the tested feature differs)",
+    "child-safe; Congolese everyday context; no brand, no religious symbol"
+   ],
+   "state": "generated (candidate)"
+  },
+  {
+   "batch": "B01-GS",
+   "mediaId": "MED2-OCT-ART-GS-GARDEN-RAKE",
+   "file": "MED2-OCT-ART-GS-GARDEN-RAKE.png",
+   "aspect": "square",
+   "size": "square 1:1, 1254x1254",
+   "lessons": [
+    "LSN2-GS-1001"
+   ],
+   "slots": [
+    "2026-10-01/GS"
+   ],
+   "altFr": "Sara ratisse la terre avec un râteau.",
+   "brief": "Series GS-GARDEN (5 pictures, generate as one consistent set): the same girl Sara (about 6 years old, Congolese, short braids, yellow T-shirt, green shorts, sandals) in the same small vegetable bed of a DRC family courtyard, same camera, same framing (whole body, three-quarter side view, Sara in the centre; in the foreground a bed with a row of three tomato plants carrying a few red tomatoes on the left, and a strip of bare dark soil on the right). Le jardin d'Oka style: flat warm colours, soft brown outlines, plain light background. Only her action and the single tool she holds change between the five pictures; everything else is identical. No other people, no animals, no text, letters or numbers, no basket, no tool lying on the ground, nothing that shows a second action. THIS PICTURE (RAKE): Sara stands and pulls a rake (long wooden handle, row of metal teeth) across the strip of bare soil; the teeth touch the soil and leave fine parallel lines. No hole, no seedling, no spade, no watering can.",
+   "styleReferences": [
+    "MED2-PILOT-GARDEN@2",
+    "MED2-P04-ART-B2-MS-GIRL-READ-MAT@1",
+    "MED2-P04-ART-B3-GS-BUCKET-FILL@1",
+    "MED2-P04-ART-B3-PS-OKA-SWEEP@1",
+    "MED2-P04-ART-B3-GS-WATERING-CAN@1"
+   ],
+   "acceptance": [
+    "matches the French caption exactly, nothing more",
+    "Le jardin d'Oka style (gouache look, cream background, brown outlines) consistent with the references",
+    "no text, letters, numerals, arrows, highlights or frames",
+    "exact counts where a number is stated; one clear subject",
+    "nothing in the picture can be read as a second answer or gives away the answer of the lesson (same framing and visual weight across a series; only the tested feature differs)",
+    "child-safe; Congolese everyday context; no brand, no religious symbol"
+   ],
+   "state": "generated (candidate)"
+  },
+  {
+   "batch": "B01-GS",
+   "mediaId": "MED2-OCT-ART-GS-GARDEN-WATER",
+   "file": "MED2-OCT-ART-GS-GARDEN-WATER.png",
+   "aspect": "square",
+   "size": "square 1:1, 1254x1254",
+   "lessons": [
+    "LSN2-GS-1001"
+   ],
+   "slots": [
+    "2026-10-01/GS"
+   ],
+   "altFr": "Sara arrose les plants de tomates avec un arrosoir.",
+   "brief": "Series GS-GARDEN (5 pictures, generate as one consistent set): the same girl Sara (about 6 years old, Congolese, short braids, yellow T-shirt, green shorts, sandals) in the same small vegetable bed of a DRC family courtyard, same camera, same framing (whole body, three-quarter side view, Sara in the centre; in the foreground a bed with a row of three tomato plants carrying a few red tomatoes on the left, and a strip of bare dark soil on the right). Le jardin d'Oka style: flat warm colours, soft brown outlines, plain light background. Only her action and the single tool she holds change between the five pictures; everything else is identical. No other people, no animals, no text, letters or numbers, no basket, no tool lying on the ground, nothing that shows a second action. THIS PICTURE (WATER): Sara stands and tilts a green watering can over the tomato plants; drops of water fall on the leaves. Her hands hold only the watering can. No rake, spade or seedling visible.",
+   "styleReferences": [
+    "MED2-PILOT-GARDEN@2",
+    "MED2-P04-ART-B2-MS-GIRL-READ-MAT@1",
+    "MED2-P04-ART-B3-GS-BUCKET-FILL@1",
+    "MED2-P04-ART-B3-PS-OKA-SWEEP@1",
+    "MED2-P04-ART-B3-GS-WATERING-CAN@1"
+   ],
+   "acceptance": [
+    "matches the French caption exactly, nothing more",
+    "Le jardin d'Oka style (gouache look, cream background, brown outlines) consistent with the references",
+    "no text, letters, numerals, arrows, highlights or frames",
+    "exact counts where a number is stated; one clear subject",
+    "nothing in the picture can be read as a second answer or gives away the answer of the lesson (same framing and visual weight across a series; only the tested feature differs)",
+    "child-safe; Congolese everyday context; no brand, no religious symbol"
+   ],
+   "state": "generated (candidate)"
+  },
+  {
+   "batch": "B01-GS",
+   "mediaId": "MED2-OCT-ART-GS-TOP-BUCKET",
+   "file": "MED2-OCT-ART-GS-TOP-BUCKET.png",
+   "aspect": "square",
+   "size": "square 1:1, 1254x1254",
+   "lessons": [
+    "LSN2-GS-1013"
+   ],
+   "slots": [
+    "2026-10-19/GS"
+   ],
+   "altFr": "Un seau bleu vu d’en haut : un grand rond ouvert, traversé par son anse.",
+   "brief": "Series GS-TOP (3 pictures, one consistent set): a familiar object seen strictly from directly above (bird's-eye, top-down view, as on a plan), drawn as the SAME object, same colours and same Le jardin d'Oka style as its library side-view picture, centred on a plain light cream background, filling about 60 % of the frame. Flat colours, soft brown outlines, no cast shadow that suggests a side view, no perspective, no ground line. No people, no hands, no other object, no text, letters, arrows or numbers. THIS PICTURE: the blue plastic bucket of library picture MED2-P04-ART-B3-PS-BUCKET seen from directly above: a large blue ring (the rim) around the empty inside with a lighter bottom circle, and the thin handle lying across the middle from one side of the rim to the other.",
+   "styleReferences": [
+    "MED2-PILOT-GARDEN@2",
+    "MED2-P04-ART-B2-MS-GIRL-READ-MAT@1",
+    "MED2-P04-ART-B3-GS-BUCKET-FILL@1",
+    "MED2-P04-ART-B3-PS-OKA-SWEEP@1",
+    "MED2-P04-ART-B3-GS-WATERING-CAN@1"
+   ],
+   "acceptance": [
+    "matches the French caption exactly, nothing more",
+    "Le jardin d'Oka style (gouache look, cream background, brown outlines) consistent with the references",
+    "no text, letters, numerals, arrows, highlights or frames",
+    "exact counts where a number is stated; one clear subject",
+    "nothing in the picture can be read as a second answer or gives away the answer of the lesson (same framing and visual weight across a series; only the tested feature differs)",
+    "child-safe; Congolese everyday context; no brand, no religious symbol"
+   ],
+   "state": "generated (candidate)"
+  },
+  {
+   "batch": "B01-GS",
+   "mediaId": "MED2-OCT-ART-GS-TOP-CHAIR",
+   "file": "MED2-OCT-ART-GS-TOP-CHAIR.png",
+   "aspect": "square",
+   "size": "square 1:1, 1254x1254",
+   "lessons": [
+    "LSN2-GS-1013"
+   ],
+   "slots": [
+    "2026-10-19/GS"
+   ],
+   "altFr": "Une chaise en bois vue d’en haut : un siège carré et le haut du dossier.",
+   "brief": "Series GS-TOP (3 pictures, one consistent set): a familiar object seen strictly from directly above (bird's-eye, top-down view, as on a plan), drawn as the SAME object, same colours and same Le jardin d'Oka style as its library side-view picture, centred on a plain light cream background, filling about 60 % of the frame. Flat colours, soft brown outlines, no cast shadow that suggests a side view, no perspective, no ground line. No people, no hands, no other object, no text, letters, arrows or numbers. THIS PICTURE: the wooden chair of library picture MED2-P04-ART-CHAIR seen from directly above: the square brown seat, and along one edge the narrow top bar of the backrest; the four leg ends just show at the corners. Nothing on the seat.",
+   "styleReferences": [
+    "MED2-PILOT-GARDEN@2",
+    "MED2-P04-ART-B2-MS-GIRL-READ-MAT@1",
+    "MED2-P04-ART-B3-GS-BUCKET-FILL@1",
+    "MED2-P04-ART-B3-PS-OKA-SWEEP@1",
+    "MED2-P04-ART-B3-GS-WATERING-CAN@1"
+   ],
+   "acceptance": [
+    "matches the French caption exactly, nothing more",
+    "Le jardin d'Oka style (gouache look, cream background, brown outlines) consistent with the references",
+    "no text, letters, numerals, arrows, highlights or frames",
+    "exact counts where a number is stated; one clear subject",
+    "nothing in the picture can be read as a second answer or gives away the answer of the lesson (same framing and visual weight across a series; only the tested feature differs)",
+    "child-safe; Congolese everyday context; no brand, no religious symbol"
+   ],
+   "state": "generated (candidate)"
+  },
+  {
+   "batch": "B01-GS",
+   "mediaId": "MED2-OCT-ART-GS-TOP-UMBRELLA",
+   "file": "MED2-OCT-ART-GS-TOP-UMBRELLA.png",
+   "aspect": "square",
+   "size": "square 1:1, 1254x1254",
+   "lessons": [
+    "LSN2-GS-1013"
+   ],
+   "slots": [
+    "2026-10-19/GS"
+   ],
+   "altFr": "Un parapluie bleu ouvert vu d’en haut : un rond fait de pointes, avec un petit bout au centre.",
+   "brief": "Series GS-TOP (3 pictures, one consistent set): a familiar object seen strictly from directly above (bird's-eye, top-down view, as on a plan), drawn as the SAME object, same colours and same Le jardin d'Oka style as its library side-view picture, centred on a plain light cream background, filling about 60 % of the frame. Flat colours, soft brown outlines, no cast shadow that suggests a side view, no perspective, no ground line. No people, no hands, no other object, no text, letters, arrows or numbers. THIS PICTURE: the open blue umbrella of library picture MED2-P04-ART-B2-GS-UMBRELLA seen from directly above: a blue eight-sided shape made of eight triangular panels meeting at the centre, a small brown tip in the middle, small brown rib tips at the eight points. The handle is hidden under the canopy.",
+   "styleReferences": [
+    "MED2-PILOT-GARDEN@2",
+    "MED2-P04-ART-B2-MS-GIRL-READ-MAT@1",
+    "MED2-P04-ART-B3-GS-BUCKET-FILL@1",
+    "MED2-P04-ART-B3-PS-OKA-SWEEP@1",
+    "MED2-P04-ART-B3-GS-WATERING-CAN@1"
+   ],
+   "acceptance": [
+    "matches the French caption exactly, nothing more",
+    "Le jardin d'Oka style (gouache look, cream background, brown outlines) consistent with the references",
+    "no text, letters, numerals, arrows, highlights or frames",
+    "exact counts where a number is stated; one clear subject",
+    "nothing in the picture can be read as a second answer or gives away the answer of the lesson (same framing and visual weight across a series; only the tested feature differs)",
+    "child-safe; Congolese everyday context; no brand, no religious symbol"
+   ],
+   "state": "generated (candidate)"
+  },
+  {
+   "batch": "B02-MS",
+   "mediaId": "MED2-OCT-ART-MS-TAP-ARRIVE",
+   "file": "MED2-OCT-ART-MS-TAP-ARRIVE.png",
+   "aspect": "square",
+   "size": "square 1:1, 1254x1254",
+   "lessons": [
+    "LSN2-MS-1016"
+   ],
+   "slots": [
+    "2026-10-22/MS"
+   ],
+   "altFr": "Nino et Sara arrivent au robinet avec leurs seaux vides. Nino est devant.",
+   "brief": "Series of three pictures in the Le jardin d'Oka style (flat warm colours, soft brown outlines, cream background), same framing in all three: a DRC family courtyard with one concrete standpipe and a single brass tap in the centre, sandy ground, a low wall behind. Same two children in all three: Nino (boy, about 5, blue T-shirt, orange shorts, short hair) with a red plastic bucket and Sara (girl, about 5, yellow dress, braids) with a green plastic bucket. Calm, friendly expressions. No adult, no other child, no text, letters or numbers, no arrows. Square 1024x1024. Picture 1 of 3: Nino and Sara walk up to the tap, Nino in front and Sara just behind him; both buckets are clearly EMPTY (show the empty inside); the tap is closed, no water running, no bucket under the tap.",
+   "styleReferences": [
+    "MED2-PILOT-GARDEN@2",
+    "MED2-P04-ART-B2-MS-GIRL-READ-MAT@1",
+    "MED2-P04-ART-B3-GS-BUCKET-FILL@1",
+    "MED2-P04-ART-B3-PS-OKA-SWEEP@1"
+   ],
+   "acceptance": [
+    "matches the French caption exactly, nothing more",
+    "Le jardin d'Oka style (gouache look, cream background, brown outlines) consistent with the references",
+    "no text, letters, numerals, arrows, highlights or frames",
+    "exact counts where a number is stated; one clear subject",
+    "nothing in the picture can be read as a second answer or gives away the answer of the lesson (same framing and visual weight across a series; only the tested feature differs)",
+    "child-safe; Congolese everyday context; no brand, no religious symbol"
+   ],
+   "state": "generated (candidate)"
+  },
+  {
+   "batch": "B02-MS",
+   "mediaId": "MED2-OCT-ART-MS-TAP-NINO-FILLS",
+   "file": "MED2-OCT-ART-MS-TAP-NINO-FILLS.png",
+   "aspect": "square",
+   "size": "square 1:1, 1254x1254",
+   "lessons": [
+    "LSN2-MS-1016"
+   ],
+   "slots": [
+    "2026-10-22/MS"
+   ],
+   "altFr": "Nino remplit son seau au robinet. Sara attend derrière lui avec son seau vide.",
+   "brief": "Series of three pictures in the Le jardin d'Oka style (flat warm colours, soft brown outlines, cream background), same framing in all three: a DRC family courtyard with one concrete standpipe and a single brass tap in the centre, sandy ground, a low wall behind. Same two children in all three: Nino (boy, about 5, blue T-shirt, orange shorts, short hair) with a red plastic bucket and Sara (girl, about 5, yellow dress, braids) with a green plastic bucket. Calm, friendly expressions. No adult, no other child, no text, letters or numbers, no arrows. Square 1024x1024. Picture 2 of 3: Nino's red bucket stands under the running tap and is half full of water, Nino holds the tap; Sara stands a step behind him, waiting calmly, holding her clearly EMPTY green bucket. Sara does not touch the tap.",
+   "styleReferences": [
+    "MED2-PILOT-GARDEN@2",
+    "MED2-P04-ART-B2-MS-GIRL-READ-MAT@1",
+    "MED2-P04-ART-B3-GS-BUCKET-FILL@1",
+    "MED2-P04-ART-B3-PS-OKA-SWEEP@1"
+   ],
+   "acceptance": [
+    "matches the French caption exactly, nothing more",
+    "Le jardin d'Oka style (gouache look, cream background, brown outlines) consistent with the references",
+    "no text, letters, numerals, arrows, highlights or frames",
+    "exact counts where a number is stated; one clear subject",
+    "nothing in the picture can be read as a second answer or gives away the answer of the lesson (same framing and visual weight across a series; only the tested feature differs)",
+    "child-safe; Congolese everyday context; no brand, no religious symbol"
+   ],
+   "state": "generated (candidate)"
+  },
+  {
+   "batch": "B02-MS",
+   "mediaId": "MED2-OCT-ART-MS-TAP-SARA-FILLS",
+   "file": "MED2-OCT-ART-MS-TAP-SARA-FILLS.png",
+   "aspect": "square",
+   "size": "square 1:1, 1254x1254",
+   "lessons": [
+    "LSN2-MS-1016"
+   ],
+   "slots": [
+    "2026-10-22/MS"
+   ],
+   "altFr": "Sara remplit son seau au robinet. Nino s’en va avec son seau plein.",
+   "brief": "Series of three pictures in the Le jardin d'Oka style (flat warm colours, soft brown outlines, cream background), same framing in all three: a DRC family courtyard with one concrete standpipe and a single brass tap in the centre, sandy ground, a low wall behind. Same two children in all three: Nino (boy, about 5, blue T-shirt, orange shorts, short hair) with a red plastic bucket and Sara (girl, about 5, yellow dress, braids) with a green plastic bucket. Calm, friendly expressions. No adult, no other child, no text, letters or numbers, no arrows. Square 1024x1024. Picture 3 of 3: Sara's green bucket now stands under the running tap, filling with water, Sara holds the tap; Nino has stepped aside and walks away carrying his red bucket FULL of water (water visible at the brim), smiling back at Sara. No empty bucket anywhere in the picture.",
+   "styleReferences": [
+    "MED2-PILOT-GARDEN@2",
+    "MED2-P04-ART-B2-MS-GIRL-READ-MAT@1",
+    "MED2-P04-ART-B3-GS-BUCKET-FILL@1",
+    "MED2-P04-ART-B3-PS-OKA-SWEEP@1"
+   ],
+   "acceptance": [
+    "matches the French caption exactly, nothing more",
+    "Le jardin d'Oka style (gouache look, cream background, brown outlines) consistent with the references",
+    "no text, letters, numerals, arrows, highlights or frames",
+    "exact counts where a number is stated; one clear subject",
+    "nothing in the picture can be read as a second answer or gives away the answer of the lesson (same framing and visual weight across a series; only the tested feature differs)",
+    "child-safe; Congolese everyday context; no brand, no religious symbol"
+   ],
+   "state": "generated (candidate)"
+  },
+  {
+   "batch": "B03-PS",
+   "mediaId": "MED2-OCT-ART-PS-BODY-EAR",
+   "file": "MED2-OCT-ART-PS-BODY-EAR.png",
+   "aspect": "square",
+   "size": "square 1:1, 1254x1254",
+   "lessons": [
+    "LSN2-PS-1003",
+    "LSN2-PS-1010"
+   ],
+   "slots": [
+    "2026-10-05/PS",
+    "2026-10-14/PS"
+   ],
+   "altFr": "L’oreille d’un enfant, en gros plan.",
+   "brief": "Close-up of ONE EAR of the child, side view, centred, with a little curly hair and cheek around it. No eye, no nose, no mouth visible; no hand near the ear. Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
+   "styleReferences": [
+    "MED2-PILOT-GARDEN@2",
+    "MED2-P04-ART-B2-MS-GIRL-READ-MAT@1",
+    "MED2-P04-ART-B3-GS-BUCKET-FILL@1",
+    "MED2-P04-ART-B3-PS-OKA-SWEEP@1",
+    "MED2-DEC-ART-CHILD-LOOKS@1",
+    "MED2-P04-ART-WAVE@1"
+   ],
+   "acceptance": [
+    "matches the French caption exactly, nothing more",
+    "Le jardin d'Oka style (gouache look, cream background, brown outlines) consistent with the references",
+    "no text, letters, numerals, arrows, highlights or frames",
+    "exact counts where a number is stated; one clear subject",
+    "nothing in the picture can be read as a second answer or gives away the answer of the lesson (same framing and visual weight across a series; only the tested feature differs)",
+    "child-safe; Congolese everyday context; no brand, no religious symbol"
+   ],
+   "state": "generated (candidate)"
+  },
+  {
+   "batch": "B03-PS",
+   "mediaId": "MED2-OCT-ART-PS-BODY-EYES",
+   "file": "MED2-OCT-ART-PS-BODY-EYES.png",
+   "aspect": "square",
+   "size": "square 1:1, 1254x1254",
+   "lessons": [
+    "LSN2-PS-1003",
+    "LSN2-PS-1010"
+   ],
+   "slots": [
+    "2026-10-05/PS",
+    "2026-10-14/PS"
+   ],
+   "altFr": "Les deux yeux d’un enfant, en gros plan.",
+   "brief": "Close-up of the child's TWO EYES only, front view, wide open and friendly, with the eyebrows; horizontal band of the face centred on the card. The nose tip and the mouth must be OUTSIDE the frame; no ears visible. Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
+   "styleReferences": [
+    "MED2-PILOT-GARDEN@2",
+    "MED2-P04-ART-B2-MS-GIRL-READ-MAT@1",
+    "MED2-P04-ART-B3-GS-BUCKET-FILL@1",
+    "MED2-P04-ART-B3-PS-OKA-SWEEP@1",
+    "MED2-DEC-ART-CHILD-LOOKS@1",
+    "MED2-P04-ART-WAVE@1"
+   ],
+   "acceptance": [
+    "matches the French caption exactly, nothing more",
+    "Le jardin d'Oka style (gouache look, cream background, brown outlines) consistent with the references",
+    "no text, letters, numerals, arrows, highlights or frames",
+    "exact counts where a number is stated; one clear subject",
+    "nothing in the picture can be read as a second answer or gives away the answer of the lesson (same framing and visual weight across a series; only the tested feature differs)",
+    "child-safe; Congolese everyday context; no brand, no religious symbol"
+   ],
+   "state": "generated (candidate)"
+  },
+  {
+   "batch": "B03-PS",
+   "mediaId": "MED2-OCT-ART-PS-BODY-FEET",
+   "file": "MED2-OCT-ART-PS-BODY-FEET.png",
+   "aspect": "square",
+   "size": "square 1:1, 1254x1254",
+   "lessons": [
+    "LSN2-PS-1010"
+   ],
+   "slots": [
+    "2026-10-14/PS"
+   ],
+   "altFr": "Les deux pieds nus d’un enfant.",
+   "brief": "The child's TWO BARE FEET only, seen from the front and slightly above, standing side by side on a plain woven mat, ankles at the top edge of the card. No hands, no face, no shoes or sandals, nothing else on the mat. Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
+   "styleReferences": [
+    "MED2-PILOT-GARDEN@2",
+    "MED2-P04-ART-B2-MS-GIRL-READ-MAT@1",
+    "MED2-P04-ART-B3-GS-BUCKET-FILL@1",
+    "MED2-P04-ART-B3-PS-OKA-SWEEP@1",
+    "MED2-DEC-ART-CHILD-LOOKS@1",
+    "MED2-P04-ART-WAVE@1"
+   ],
+   "acceptance": [
+    "matches the French caption exactly, nothing more",
+    "Le jardin d'Oka style (gouache look, cream background, brown outlines) consistent with the references",
+    "no text, letters, numerals, arrows, highlights or frames",
+    "exact counts where a number is stated; one clear subject",
+    "nothing in the picture can be read as a second answer or gives away the answer of the lesson (same framing and visual weight across a series; only the tested feature differs)",
+    "child-safe; Congolese everyday context; no brand, no religious symbol"
+   ],
+   "state": "generated (candidate)"
+  },
+  {
+   "batch": "B03-PS",
+   "mediaId": "MED2-OCT-ART-PS-BODY-HANDS",
+   "file": "MED2-OCT-ART-PS-BODY-HANDS.png",
+   "aspect": "square",
+   "size": "square 1:1, 1254x1254",
+   "lessons": [
+    "LSN2-PS-1010"
+   ],
+   "slots": [
+    "2026-10-14/PS"
+   ],
+   "altFr": "Les deux mains d’un enfant, ouvertes.",
+   "brief": "The child's TWO HANDS only, open, palms facing the viewer, fingers spread, side by side, wrists at the bottom edge of the card. No face, no feet, no sleeves pattern, nothing held. Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
+   "styleReferences": [
+    "MED2-PILOT-GARDEN@2",
+    "MED2-P04-ART-B2-MS-GIRL-READ-MAT@1",
+    "MED2-P04-ART-B3-GS-BUCKET-FILL@1",
+    "MED2-P04-ART-B3-PS-OKA-SWEEP@1",
+    "MED2-DEC-ART-CHILD-LOOKS@1",
+    "MED2-P04-ART-WAVE@1"
+   ],
+   "acceptance": [
+    "matches the French caption exactly, nothing more",
+    "Le jardin d'Oka style (gouache look, cream background, brown outlines) consistent with the references",
+    "no text, letters, numerals, arrows, highlights or frames",
+    "exact counts where a number is stated; one clear subject",
+    "nothing in the picture can be read as a second answer or gives away the answer of the lesson (same framing and visual weight across a series; only the tested feature differs)",
+    "child-safe; Congolese everyday context; no brand, no religious symbol"
+   ],
+   "state": "generated (candidate)"
+  },
+  {
+   "batch": "B03-PS",
+   "mediaId": "MED2-OCT-ART-PS-BODY-MOUTH",
+   "file": "MED2-OCT-ART-PS-BODY-MOUTH.png",
+   "aspect": "square",
+   "size": "square 1:1, 1254x1254",
+   "lessons": [
+    "LSN2-PS-1003"
+   ],
+   "slots": [
+    "2026-10-05/PS"
+   ],
+   "altFr": "La bouche d’un enfant qui sourit, en gros plan.",
+   "brief": "Close-up of the child's MOUTH only, front view, gently smiling with lips and a few teeth visible, a little chin below. The nose and the eyes must be OUTSIDE the frame (crop just under the nostrils). Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
+   "styleReferences": [
+    "MED2-PILOT-GARDEN@2",
+    "MED2-P04-ART-B2-MS-GIRL-READ-MAT@1",
+    "MED2-P04-ART-B3-GS-BUCKET-FILL@1",
+    "MED2-P04-ART-B3-PS-OKA-SWEEP@1",
+    "MED2-DEC-ART-CHILD-LOOKS@1",
+    "MED2-P04-ART-WAVE@1"
+   ],
+   "acceptance": [
+    "matches the French caption exactly, nothing more",
+    "Le jardin d'Oka style (gouache look, cream background, brown outlines) consistent with the references",
+    "no text, letters, numerals, arrows, highlights or frames",
+    "exact counts where a number is stated; one clear subject",
+    "nothing in the picture can be read as a second answer or gives away the answer of the lesson (same framing and visual weight across a series; only the tested feature differs)",
+    "child-safe; Congolese everyday context; no brand, no religious symbol"
+   ],
+   "state": "generated (candidate)"
+  },
+  {
+   "batch": "B03-PS",
+   "mediaId": "MED2-OCT-ART-PS-BODY-NOSE",
+   "file": "MED2-OCT-ART-PS-BODY-NOSE.png",
+   "aspect": "square",
+   "size": "square 1:1, 1254x1254",
+   "lessons": [
+    "LSN2-PS-1003"
+   ],
+   "slots": [
+    "2026-10-05/PS"
+   ],
+   "altFr": "Le nez d’un enfant, en gros plan.",
+   "brief": "Close-up of the child's NOSE only, front view, centred and filling about half the card, with a little cheek skin around it. The eyes and the mouth must be OUTSIDE the frame (crop just below the eyes and just above the upper lip) so that nothing else could be an answer. Series PS-BODY (6 cards, same child across all: a 4-year-old Congolese boy, warm brown skin, short black curly hair, like the boy of library picture MED2-P04-ART-WAVE). Le jardin d'Oka flat warm style, plain light cream background, soft brown outlines, square card, no text, no letters, no arrows, no highlight, no pointing hand, no other person, no object.",
+   "styleReferences": [
+    "MED2-PILOT-GARDEN@2",
+    "MED2-P04-ART-B2-MS-GIRL-READ-MAT@1",
+    "MED2-P04-ART-B3-GS-BUCKET-FILL@1",
+    "MED2-P04-ART-B3-PS-OKA-SWEEP@1",
+    "MED2-DEC-ART-CHILD-LOOKS@1",
+    "MED2-P04-ART-WAVE@1"
+   ],
+   "acceptance": [
+    "matches the French caption exactly, nothing more",
+    "Le jardin d'Oka style (gouache look, cream background, brown outlines) consistent with the references",
+    "no text, letters, numerals, arrows, highlights or frames",
+    "exact counts where a number is stated; one clear subject",
+    "nothing in the picture can be read as a second answer or gives away the answer of the lesson (same framing and visual weight across a series; only the tested feature differs)",
+    "child-safe; Congolese everyday context; no brand, no religious symbol"
+   ],
+   "state": "generated (candidate)"
+  }
+ ]
+}

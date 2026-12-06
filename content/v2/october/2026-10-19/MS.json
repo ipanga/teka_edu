@@ -1,0 +1,741 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-1013",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-10-19",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Les objets de la cuisine",
+      "parentSummaryFr": "Votre enfant range des objets familiers dans leur famille : la cuisine, le jardin ou les habits. À la maison, si vous voulez, rangez ensemble quelques objets de la cuisine en les nommant. C’est facultatif.",
+      "objectiveIds": [
+        "LAN.VOC.MS.02"
+      ],
+      "activities": [
+        {
+          "key": "ms1019-1",
+          "kind": "sort_by_group",
+          "objectiveId": "LAN.VOC.MS.02",
+          "introFr": "Voici le coin cuisine : on y prépare les repas. Le coin du jardin, lui, est dehors, avec la terre et les plantes.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-MS-GROUP-KITCHEN",
+            "version": 1
+          },
+          "promptFr": "Range chaque objet : avec la cuisine ou avec le jardin.",
+          "helpFr": "Demande-toi : sert-il à préparer le repas, ou à s’occuper de la terre et des plantes ?",
+          "positiveFr": "Oui : la louche et le bol vont à la cuisine, le râteau et l’arrosoir au jardin.",
+          "retryFr": "Pas encore. Pense à ce que l’on fait avec chaque objet.",
+          "params": {
+            "groups": [
+              {
+                "key": "cuisine",
+                "labelFr": "la cuisine",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-GROUP-KITCHEN",
+                  "version": 1
+                }
+              },
+              {
+                "key": "jardin",
+                "labelFr": "le jardin",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-GARDEN-BED",
+                  "version": 1
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "louche",
+                "labelFr": "la louche",
+                "illustration": {
+                  "mediaId": "MED2-P05B-ART-MS-LADLE",
+                  "version": 1
+                },
+                "groupKey": "cuisine"
+              },
+              {
+                "key": "rateau",
+                "labelFr": "le râteau",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-GS-RAKE",
+                  "version": 1
+                },
+                "groupKey": "jardin"
+              },
+              {
+                "key": "bol",
+                "labelFr": "le bol",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-BOWL",
+                  "version": 1
+                },
+                "groupKey": "cuisine"
+              },
+              {
+                "key": "arrosoir",
+                "labelFr": "l’arrosoir",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-WATERING-CAN",
+                  "version": 1
+                },
+                "groupKey": "jardin"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-MS-1019-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-MS-1019-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-MS-1019-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-MS-1019-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-MS-1019-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1019-2",
+          "kind": "sort_by_group",
+          "objectiveId": "LAN.VOC.MS.02",
+          "introFr": "Voici maintenant le coin des habits. Exemple : on met la robe sur soi. La robe va avec les habits.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-MS-DRESS",
+            "version": 1
+          },
+          "promptFr": "Range chaque objet : avec la cuisine ou avec les habits.",
+          "helpFr": "Peut-on le mettre sur soi, ou sert-il pour manger et boire ?",
+          "positiveFr": "Bravo : la tasse et la cuillère à la cuisine, les sandales et la chemise avec les habits.",
+          "retryFr": "Pas encore. Un habit, on le met sur son corps.",
+          "params": {
+            "groups": [
+              {
+                "key": "cuisine",
+                "labelFr": "la cuisine",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-GROUP-KITCHEN",
+                  "version": 1
+                }
+              },
+              {
+                "key": "habits",
+                "labelFr": "les habits",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-GROUP-CLOTHES",
+                  "version": 1
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "tasse",
+                "labelFr": "la tasse",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-PS-CUP-NEW",
+                  "version": 1
+                },
+                "groupKey": "cuisine"
+              },
+              {
+                "key": "sandales",
+                "labelFr": "les sandales",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-SANDALS",
+                  "version": 1
+                },
+                "groupKey": "habits"
+              },
+              {
+                "key": "chemise",
+                "labelFr": "la chemise",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-SHIRT",
+                  "version": 1
+                },
+                "groupKey": "habits"
+              },
+              {
+                "key": "cuillere",
+                "labelFr": "la cuillère",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-PS-SPOON-NEW",
+                  "version": 1
+                },
+                "groupKey": "cuisine"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-MS-1019-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-MS-1019-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-MS-1019-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-MS-1019-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-MS-1019-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1019-3",
+          "kind": "sort_by_group",
+          "objectiveId": "LAN.VOC.MS.02",
+          "introFr": "Dernier rangement de la journée : trois familles, la cuisine, le jardin et les habits.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-GARDEN",
+            "version": 2
+          },
+          "promptFr": "Range chaque objet dans sa famille : la cuisine, le jardin ou les habits.",
+          "helpFr": "Prends un objet à la fois. Où s’en sert-on : à la cuisine, au jardin, ou sur soi ?",
+          "positiveFr": "Oui : chaque objet a retrouvé sa famille.",
+          "retryFr": "Pas encore. Regarde un objet à la fois et pense à quoi il sert.",
+          "params": {
+            "groups": [
+              {
+                "key": "cuisine",
+                "labelFr": "la cuisine",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-GROUP-KITCHEN",
+                  "version": 1
+                }
+              },
+              {
+                "key": "jardin",
+                "labelFr": "le jardin",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-GARDEN-BED",
+                  "version": 1
+                }
+              },
+              {
+                "key": "habits",
+                "labelFr": "les habits",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-GROUP-CLOTHES",
+                  "version": 1
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "marmite",
+                "labelFr": "la marmite",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-POT",
+                  "version": 1
+                },
+                "groupKey": "cuisine"
+              },
+              {
+                "key": "pelle",
+                "labelFr": "la pelle",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-SHOVEL",
+                  "version": 1
+                },
+                "groupKey": "jardin"
+              },
+              {
+                "key": "chaussettes",
+                "labelFr": "les chaussettes",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-GS-SOCKS",
+                  "version": 1
+                },
+                "groupKey": "habits"
+              },
+              {
+                "key": "chapeau",
+                "labelFr": "le chapeau",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-HAT",
+                  "version": 1
+                },
+                "groupKey": "habits"
+              },
+              {
+                "key": "rateau",
+                "labelFr": "le râteau",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-GS-RAKE",
+                  "version": 1
+                },
+                "groupKey": "jardin"
+              },
+              {
+                "key": "louche",
+                "labelFr": "la louche",
+                "illustration": {
+                  "mediaId": "MED2-P05B-ART-MS-LADLE",
+                  "version": 1
+                },
+                "groupKey": "cuisine"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-MS-1019-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-MS-1019-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-MS-1019-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-MS-1019-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-MS-1019-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are OCT-ILLUS-01 candidates; reused DEC-ILLUS-01 pictures are December candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-GROUP-KITCHEN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un coin cuisine.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1019-1:intro_illustration",
+          "MS:ms1019-1:group:cuisine",
+          "MS:ms1019-2:group:cuisine",
+          "MS:ms1019-3:group:cuisine"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-GARDEN-BED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un coin de jardin.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1019-1:group:jardin",
+          "MS:ms1019-3:group:jardin"
+        ]
+      },
+      {
+        "mediaId": "MED2-P05B-ART-MS-LADLE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une louche.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1019-1:item:louche",
+          "MS:ms1019-3:item:louche"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-GS-RAKE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un râteau.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1019-1:item:rateau",
+          "MS:ms1019-3:item:rateau"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-BOWL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un bol.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1019-1:item:bol"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-WATERING-CAN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un arrosoir.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1019-1:item:arrosoir"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-DRESS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une robe.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1019-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-GROUP-CLOTHES",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un coin pour les habits.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1019-2:group:habits",
+          "MS:ms1019-3:group:habits"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-PS-CUP-NEW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une tasse.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1019-2:item:tasse"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-SANDALS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Des sandales décorées de ronds.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1019-2:item:sandales"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-SHIRT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une chemise à rayures.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1019-2:item:chemise"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-PS-SPOON-NEW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une cuillère.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1019-2:item:cuillere"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-GARDEN",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka, le petit okapi, accueille les enfants sur un chemin du jardin.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1019-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-POT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une marmite.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1019-3:item:marmite"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-SHOVEL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une pelle.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1019-3:item:pelle"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-GS-SOCKS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Des chaussettes.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1019-3:item:chaussettes"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-HAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un chapeau avec une bande de triangles.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1019-3:item:chapeau"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1019-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1019-1:intro_audio"
+        ],
+        "transcriptFr": "Voici le coin cuisine : on y prépare les repas. Le coin du jardin, lui, est dehors, avec la terre et les plantes."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1019-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1019-1:prompt_audio"
+        ],
+        "transcriptFr": "Range chaque objet : avec la cuisine ou avec le jardin."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1019-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1019-1:help_audio"
+        ],
+        "transcriptFr": "Demande-toi : sert-il à préparer le repas, ou à s’occuper de la terre et des plantes ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1019-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1019-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : la louche et le bol vont à la cuisine, le râteau et l’arrosoir au jardin."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1019-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1019-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Pense à ce que l’on fait avec chaque objet."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1019-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1019-2:intro_audio"
+        ],
+        "transcriptFr": "Voici maintenant le coin des habits. Exemple : on met la robe sur soi. La robe va avec les habits."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1019-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1019-2:prompt_audio"
+        ],
+        "transcriptFr": "Range chaque objet : avec la cuisine ou avec les habits."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1019-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1019-2:help_audio"
+        ],
+        "transcriptFr": "Peut-on le mettre sur soi, ou sert-il pour manger et boire ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1019-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1019-2:positive_audio"
+        ],
+        "transcriptFr": "Bravo : la tasse et la cuillère à la cuisine, les sandales et la chemise avec les habits."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1019-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1019-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Un habit, on le met sur son corps."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1019-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1019-3:intro_audio"
+        ],
+        "transcriptFr": "Dernier rangement de la journée : trois familles, la cuisine, le jardin et les habits."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1019-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1019-3:prompt_audio"
+        ],
+        "transcriptFr": "Range chaque objet dans sa famille : la cuisine, le jardin ou les habits."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1019-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1019-3:help_audio"
+        ],
+        "transcriptFr": "Prends un objet à la fois. Où s’en sert-on : à la cuisine, au jardin, ou sur soi ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1019-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1019-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : chaque objet a retrouvé sa famille."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1019-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1019-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Regarde un objet à la fois et pense à quoi il sert."
+      }
+    ]
+  }
+}

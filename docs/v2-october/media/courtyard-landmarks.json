@@ -1,0 +1,9 @@
+{
+ "plan": "MED2-OCT-ART-GS-COURTYARD-PLAN@1",
+ "note": "Measured by Claude Code on the generated original (1536x1024, sha256 in docs/v2-october/media/generated-art.json). landmarks = route end points on open ground next to each landmark; rings = [cx, cy, r] around each landmark. Scaled to the imported size by make-local-art.py.",
+ "width": 1536,
+ "height": 1024,
+ "landmarks": {"HOUSE": [320, 420], "TREE": [1200, 470], "TAP": [330, 620], "GATE": [760, 760], "GARDEN": [480, 700], "HENHOUSE": [1130, 690]},
+ "rings": {"HOUSE": [325, 235, 225], "TREE": [1200, 240, 225], "TAP": [270, 560, 110], "GATE": [760, 855, 160], "GARDEN": [275, 805, 205], "HENHOUSE": [1230, 750, 205]},
+ "routes": {}
+}
