@@ -1,0 +1,21 @@
+{
+  "observedLocalDate": "2026-12-03",
+  "image": {
+    "manifestDigest": "sha256:f3000c6b62248f6090bfaf71556ee7b2b0d0552455d01ed8e9ca4be82d09ec7d",
+    "platform": "linux/amd64",
+    "revision": "17d3b785537f8e0f70661386e819fdc2bfcdbef1",
+    "configDigest": "sha256:9d6c1f2db6014b93e19557a49c26f4710d3efc2a1e2af570acceadfb841f89d3"
+  },
+  "provenance": {
+    "approvalKind": "owner_offline_signed",
+    "approved": true,
+    "candidateRunId": 44887060448,
+    "composeProfileDeclarations": 0,
+    "installedComposeSha256": "51150d3dadbab3c364b1a59da559eddee999faf583d6310043a6891b35731ebd",
+    "releaseManifestSha256": "6beb6c6fe876dc489f0abb8f6bdad46554d32859692728c38b9d2753c908b495",
+    "releaseSha": "17d3b785537f8e0f70661386e819fdc2bfcdbef1",
+    "webArchiveSha256": "48e12c96b61db27e5e082493de1812626dcce2e71ec775526869b9f6acec8df5",
+    "webConfigDigest": "sha256:9d6c1f2db6014b93e19557a49c26f4710d3efc2a1e2af570acceadfb841f89d3",
+    "webManifestDigest": "sha256:f3000c6b62248f6090bfaf71556ee7b2b0d0552455d01ed8e9ca4be82d09ec7d"
+  }
+}

@@ -1,0 +1,145 @@
+{
+ "verdict": "PASS_WITH_BLOCKERS",
+ "failed": [],
+ "notExecutedOrBlocked": [
+  "v2_progress_replay"
+ ],
+ "v1": {
+  "status": "EXACT_VERIFIED",
+  "image": "sha256:f3000c6b62248f6090bfaf71556ee7b2b0d0552455d01ed8e9ca4be82d09ec7d",
+  "imageId": "sha256:f3000c6b62248f6090bfaf71556ee7b2b0d0552455d01ed8e9ca4be82d09ec7d",
+  "platform": "linux/amd64",
+  "proof": {
+   "ok": true,
+   "problems": [],
+   "migrationTag": "0023_production_purpose",
+   "form": "bare_image_id",
+   "attestedRevision": "17d3b785537f8e0f70661386e819fdc2bfcdbef1"
+  }
+ },
+ "rtoMs": null,
+ "rpoMs": null,
+ "steps": {
+  "setup": {
+   "ms": 183,
+   "status": "PASS"
+  },
+  "smoke_rig_up": {
+   "ms": 3861,
+   "status": "PASS"
+  },
+  "smoke_provision": {
+   "ms": 270,
+   "status": "PASS"
+  },
+  "smoke_install_secrets": {
+   "ms": 450,
+   "status": "PASS"
+  },
+  "prepare_src": {
+   "ms": 1604,
+   "status": "PASS"
+  },
+  "prod_verify_empty": {
+   "ms": 2832,
+   "status": "PASS"
+  },
+  "prod_migrate_fresh": {
+   "ms": 3187,
+   "status": "PASS"
+  },
+  "prod_curriculum": {
+   "ms": 3147,
+   "status": "PASS"
+  },
+  "prod_curriculum_replay": {
+   "ms": 2997,
+   "status": "PASS"
+  },
+  "prod_seal_dry_run": {
+   "ms": 2675,
+   "status": "PASS"
+  },
+  "prod_seal": {
+   "ms": 2770,
+   "status": "PASS"
+  },
+  "prod_verify_v2_final": {
+   "ms": 2710,
+   "status": "PASS"
+  },
+  "seed_fictional_v1": {
+   "ms": 150,
+   "status": "PASS"
+  },
+  "smoke_app_facts": {
+   "ms": 988,
+   "status": "PASS"
+  },
+  "fingerprint_before_v1": {
+   "ms": 167,
+   "status": "PASS"
+  },
+  "journal_before_v1": {
+   "ms": 132,
+   "status": "PASS"
+  },
+  "v1_exact_up": {
+   "ms": 8545,
+   "status": "PASS"
+  },
+  "v1_exact_identity": {
+   "ms": 219,
+   "status": "PASS"
+  },
+  "v1_ready_private": {
+   "ms": 1349,
+   "status": "PASS"
+  },
+  "v1_edge_unauthenticated": {
+   "ms": 1069,
+   "status": "PASS"
+  },
+  "v1_edge_signup": {
+   "ms": 723,
+   "status": "PASS"
+  },
+  "v1_verify_synthetic_email": {
+   "ms": 133,
+   "status": "PASS"
+  },
+  "v1_edge_session": {
+   "ms": 831,
+   "status": "PASS"
+  },
+  "v1_ready_private_after": {
+   "ms": 1217,
+   "status": "PASS"
+  },
+  "fingerprint_after_v1": {
+   "ms": 172,
+   "status": "PASS"
+  },
+  "journal_after_v1": {
+   "ms": 128,
+   "status": "PASS"
+  },
+  "v2_schemas_untouched_by_v1": {
+   "ms": 140,
+   "status": "PASS"
+  },
+  "journal_untouched_by_v1": {
+   "ms": 138,
+   "status": "PASS"
+  },
+  "v1_fixture_rows_preserved": {
+   "ms": 129,
+   "status": "PASS"
+  },
+  "v1_exact_logs_clean": {
+   "ms": 93,
+   "status": "PASS"
+  }
+ },
+ "scope": "synthetic local Docker rig teka-p05c; timings are NOT a production recovery-time estimate"
+}

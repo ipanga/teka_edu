@@ -23,6 +23,7 @@ const good = (): TargetFacts => ({
   systemIdentifier: "7702221477327130662",
   pgControlSystemDefaultAcl: true,
   extraSchemas: [],
+  schemaDetails: [],
   publicConnect: false,
   roles: [
     { name: "teka_app", login: true, superuser: false, createrole: false, createdb: false, replication: false, bypassrls: false, inherit: false, connlimit: 12 },
@@ -69,6 +70,46 @@ describe("dedicated target identity", () => {
     const f = good();
     mutate(f);
     expect(targetIssues(f, sysid).length).toBeGreaterThan(0);
+  });
+});
+
+describe("post-0026 exact V2 schema expectation", () => {
+  const names = ["teka_v2", "teka_v2_pilot", "teka_v2_release"];
+  const v2 = (): TargetFacts => {
+    const f = good();
+    f.extraSchemas = [...names];
+    f.schemaDetails = names.map((name) => ({ name, owner: "teka_migrator", appCreate: false, publicCreate: false, publicUsage: false }));
+    return f;
+  };
+
+  it("accepts the exact V2 set only when V2 is expected (repeatable)", () => {
+    expect(targetIssues(v2(), null, "v2-final")).toEqual([]);
+    expect(targetIssues(v2(), "7702221477327130662", "v2-final")).toEqual([]);
+    expect(targetIssues(v2(), null, "v2-final")).toEqual([]);
+  });
+  it("keeps V1 (default and explicit) refusing every V2 schema", () => {
+    expect(targetIssues(v2(), null).length).toBeGreaterThan(0);
+    expect(targetIssues(v2(), null, "v1").length).toBeGreaterThan(0);
+  });
+  it("a V2 expectation refuses the V1 baseline (no schemas)", () => {
+    expect(targetIssues(good(), null, "v2-final").length).toBeGreaterThan(0);
+  });
+
+  const cases: [string, (f: TargetFacts) => void][] = [
+    ["a future unknown schema", (f) => f.extraSchemas.push("teka_v3")],
+    ["an unrelated schema", (f) => f.extraSchemas.push("wordpress")],
+    ["a partial set", (f) => ((f.extraSchemas = names.slice(0, 2)), (f.schemaDetails = f.schemaDetails.slice(0, 2)))],
+    ["a wrong owner", (f) => (f.schemaDetails[2]!.owner = "postgres")],
+    ["runtime CREATE", (f) => (f.schemaDetails[0]!.appCreate = true)],
+    ["PUBLIC CREATE", (f) => (f.schemaDetails[1]!.publicCreate = true)],
+    ["PUBLIC USAGE", (f) => (f.schemaDetails[2]!.publicUsage = true)],
+    ["a wrong database purpose host (other database)", (f) => (f.database = "postgres")],
+    ["a wrong role model", (f) => (f.roles[0]!.bypassrls = true)],
+  ];
+  it.each(cases)("refuses %s", (_label, mutate) => {
+    const f = v2();
+    mutate(f);
+    expect(targetIssues(f, null, "v2-final").length).toBeGreaterThan(0);
   });
 });
 

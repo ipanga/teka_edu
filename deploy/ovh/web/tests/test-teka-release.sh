@@ -777,6 +777,182 @@ mkdir -p -m 0700 "$R/releases/consumed/$OFFH.load"   # crash between marker crea
 oload "$SHA_A"; ok "receipt-less marker still blocks replay" [ "$RC" = 1 ]; ok "nothing loaded" no_load
 end_scenario qa-durability
 
+# ================================================================================ Phase 05-C: V2 opt-in overlay
+V2M=$R/media/v2-release
+v2_install() { # the reviewed overlay, a valid media store and the three reviewed conf keys
+  install -m 0644 "$SRC/deploy/ovh/compose.v2-release.yaml" "$R/kit-teka/compose.v2-release.yaml"
+  install -d -m 0750 "$R/media" "$V2M"
+  V2D=$(printf 'fixture-manifest' | sha256sum | cut -d' ' -f1)
+  install -d -m 0750 "$V2M/$V2D"; printf 'fixture-manifest' > "$V2M/$V2D/manifest.json"; chmod 0440 "$V2M/$V2D/manifest.json"
+  { echo "V2_MEDIA_ROOT=$V2M"; echo "V2_OVERLAY_SHA256=$(sha256sum "$R/kit-teka/compose.v2-release.yaml" | cut -d' ' -f1)"; } >> "$R/teka-release-target.conf"
+}
+v2_setup() { # a deployed, healthy Teka release A (previous = legacy), V2 configured but NOT enabled
+  reset; bundle "$SHA_A" "$WEB_A" "$WEB_A_MAN" "$MIG_A" "$MIG_A_MAN"; load_ok "$SHA_A"
+  rel deploy "$WEB_A" "$SHA_A" "--confirm=${WEB_A:7:12}"
+  v2_install
+}
+v2en() { rel v2-enable "$WEB_A" "$SHA_A" "--confirm=v2-${WEB_A:7:12}" "$@"; }
+overlay_ups() { local n; n=$(grep -c 'up -d' "$F/overlay-calls.log" 2>/dev/null || true); echo "${n:-0}"; }
+v2_closed_records() { find "$R/releases" -maxdepth 1 -name 'v2.closed-*' | wc -l | tr -d ' '; }
+no_v2_container() { [ ! -e "$F/ctr/v2mount" ] && [ ! -s "$F/ctr/v2env" ]; }
+v2_mount_ro() { [ "$(cat "$F/ctr/v2mount")" = "$V2M rw=false" ]; }
+
+scenario "V2 default: disabled for fresh installs and existing releases; configuration is validated"
+v2_setup
+ok "release A deployed" [ "$RC" = 0 ]
+rel status; ok "status reports V2 disabled" has "v2: disabled (no opt-in record)"; ok "no V2 warning" hasnt "WARNING: the running container carries V2"
+ok "no overlay file was ever passed to Compose by deploy" [ ! -e "$F/overlay-calls.log" ]
+ok "deploy left no V2 record" [ ! -e "$R/releases/v2.env" ]
+reset; rel status; ok "fresh install (no V2 keys) reports disabled" has "v2: disabled"
+rel v2-enable "$WEB_A" "$SHA_A" "--confirm=v2-${WEB_A:7:12}"; ok "v2-enable refused when V2 is not configured" [ "$RC" = 1 ]; ok "not configured message" has "V2 is not configured"
+for bad in "V2_MEDIA_ROOT=/srv/x" "V2_OVERLAY_SHA256=$(h a 64)" "V2_MEDIA_ROOT=relative/path
+V2_OVERLAY_SHA256=$(h a 64)" "V2_MEDIA_ROOT=/srv/../etc
+V2_OVERLAY_SHA256=$(h a 64)" "V2_MEDIA_ROOT=/srv/x
+V2_OVERLAY_SHA256=NOTHEX" "V2_MEDIA_ROOT=/srv/x
+V2_OVERLAY_SHA256=$(h a 64)
+V2_COMMON_MANIFEST_SHA256=zz"; do
+  reset; printf '%s\n' "$bad" >> "$R/teka-release-target.conf"
+  rel status; ok "invalid V2 configuration refused (never defaulted): $(printf '%s' "$bad" | head -n1)" [ "$RC" = 1 ]
+done
+end_scenario v2-default
+
+scenario "V2 enable: refusals change nothing"
+v2_setup
+rel v2-enable "$WEB_A" "$SHA_A" "--confirm=${WEB_A:7:12}"; ok "wrong confirmation form refused" [ "$RC" = 1 ]
+rel v2-enable "$WEB_A" "$SHA_B" "--confirm=v2-${WEB_A:7:12}"; ok "another release sha refused" [ "$RC" = 1 ]; ok "not the current release" has "not the recorded current release"
+rel v2-enable "$WEB_B" "$SHA_A" "--confirm=v2-${WEB_B:7:12}"; ok "another image refused" [ "$RC" = 1 ]
+echo "x" >> "$R/kit-teka/compose.v2-release.yaml"; v2en; ok "overlay differing from its pin refused" [ "$RC" = 1 ]; ok "pin message" has "V2_OVERLAY_SHA256"
+install -m 0644 "$SRC/deploy/ovh/compose.v2-release.yaml" "$R/kit-teka/compose.v2-release.yaml"
+chmod 0666 "$R/kit-teka/compose.v2-release.yaml"; v2en; ok "writable overlay refused" [ "$RC" = 1 ]; chmod 0644 "$R/kit-teka/compose.v2-release.yaml"
+ln -s /etc/passwd "$V2M/$V2D/leak"; v2en; ok "symlink inside the media store refused" [ "$RC" = 1 ]; ok "symlink message" has "symlink or special file"; rm "$V2M/$V2D/leak"
+printf 'x' > "$V2M/stray.txt"; v2en; ok "entry not named by a digest refused" [ "$RC" = 1 ]; rm "$V2M/stray.txt"
+printf 'tampered' > "$V2M/$V2D/manifest.json"; chmod 0440 "$V2M/$V2D/manifest.json"; v2en
+ok "manifest not hashing to its directory refused" [ "$RC" = 1 ]; ok "hash message" has "does not hash to its directory name"
+printf 'fixture-manifest' > "$V2M/$V2D/manifest.json"; chmod 0440 "$V2M/$V2D/manifest.json"
+chmod 0666 "$V2M/$V2D/manifest.json"; v2en; ok "world-writable media file refused" [ "$RC" = 1 ]; chmod 0440 "$V2M/$V2D/manifest.json"
+chmod 0777 "$V2M"; v2en; ok "writable media root refused" [ "$RC" = 1 ]; chmod 0750 "$V2M"
+mkdir "$R/releases/.lock"; v2en; ok "lock held: refused (concurrency protection)" [ "$RC" = 1 ]; ok "lock message" has ".lock"; rmdir "$R/releases/.lock"
+ok "no refusal recreated the container with an overlay" [ "$(overlay_ups)" = 0 ]
+ok "no record written" [ ! -e "$R/releases/v2.env" ] ; ok "no leftover temp record" [ ! -e "$R/releases/v2.env.next" ]
+ok "application unchanged" ctr_is "$WEB_A"
+v2en --dry-run; ok "dry run passes" [ "$RC" = 0 ]; ok "dry run says so" has "DRY RUN"
+ok "dry run changed nothing" [ ! -e "$R/releases/v2.env" ] ; ok "dry run recreated nothing" [ "$(overlay_ups)" = 0 ]
+rm -rf "$V2M/$V2D"; v2en; ok "empty media root refused" [ "$RC" = 1 ]
+end_scenario v2-enable-refusals
+
+scenario "V2 enable: recorded, read-only, idempotent; status sees it"
+v2_setup; v2en
+ok "enable ok" [ "$RC" = 0 ]; ok "enable message" has "V2 overlay enabled"
+ok "one overlay recreate" [ "$(overlay_ups)" = 1 ]
+ok "record exists" [ -f "$R/releases/v2.env" ]
+ok "record bound to image and release" bash -c "grep -qx 'V2_OPTIN_IMAGE_ID=$WEB_A' $R/releases/v2.env && grep -qx 'V2_OPTIN_RELEASE=$SHA_A' $R/releases/v2.env"
+ok "record carries the exact app flags" bash -c "grep -qx 'TEKA_V2_RELEASE_OPT_IN=canonical_pilot' $R/releases/v2.env && grep -qx 'TEKA_V2_RELEASE_CONFIRM_OPT_IN=invited_households_only' $R/releases/v2.env"
+ok "no common manifest flag when none is configured" bash -c "! grep -q COMMON $R/releases/v2.env"
+ok "record is root-only" [ "$(stat -c %a "$R/releases/v2.env")" = 600 ]
+ok "media mounted read-only at the store" v2_mount_ro
+ok "same image still running" ctr_is "$WEB_A"; ok "current record unchanged" current_is_running
+ok "audit start and ok" bash -c "grep -q 'v2 enable start' $R/releases/audit.log && grep -q 'v2 enable ok' $R/releases/audit.log"
+ok "TEKA_V2_FOUNDATION never set" bash -c "! grep -q TEKA_V2_FOUNDATION $F/ctr/v2env"
+rel status; ok "status shows the opt-in" has "v2: opt-in image=$WEB_A"; ok "no drift warning" hasnt "WARNING: V2"
+v2en; ok "second enable is idempotent" [ "$RC" = 0 ]; ok "already enabled" has "already enabled"; ok "no second recreate" [ "$(overlay_ups)" = 1 ]
+echo "TEKA_V2_FOUNDATION=fixture" >> "$F/ctr/v2env"; v2en   # a V2 variable the record does not explain
+ok "drifted container (extra V2 variable) is not accepted as enabled" [ "$RC" = 1 ]; ok "points to v2-disable" has "v2-disable"
+rel status; ok "status warns about the drift" has "WARNING: V2 opt-in recorded but the running container is 'other'"
+end_scenario v2-enable
+
+scenario "V2 enable: configured common manifest"
+v2_setup; echo "V2_COMMON_MANIFEST_SHA256=$(h 0 64)" >> "$R/teka-release-target.conf"
+v2en; ok "common manifest absent from the store refused" [ "$RC" = 1 ]
+mkdir -m 0750 "$V2M/$(h 0 64)"; printf 'x' > "$V2M/$(h 0 64)/manifest.json"; v2en
+ok "common directory must also hash to its name" [ "$RC" = 1 ]
+rm -rf "$V2M/$(h 0 64)"
+C=$(printf 'common' | sha256sum | cut -d' ' -f1)
+sed -i "s/^V2_COMMON_MANIFEST_SHA256=.*/V2_COMMON_MANIFEST_SHA256=$C/" "$R/teka-release-target.conf"
+mkdir -m 0750 "$V2M/$C"; printf 'common' > "$V2M/$C/manifest.json"; chmod 0440 "$V2M/$C/manifest.json"
+v2en; ok "approved common manifest accepted" [ "$RC" = 0 ]
+ok "record names the common digest" grep -qx "TEKA_V2_RELEASE_COMMON_MANIFEST_SHA256_OPT_IN=$C" "$R/releases/v2.env"
+end_scenario v2-common
+
+scenario "V2 enable failure: base application restored and verified, nothing recorded"
+v2_setup; touch "$F/v2-up-fail"; v2en
+ok "failed overlay start exits 3" [ "$RC" = 3 ]; ok "base restored message" has "base application restored and verified"
+ok "A runs without V2" ctr_is "$WEB_A"; ok "no V2 mount or flags" no_v2_container
+ok "no record" [ ! -e "$R/releases/v2.env" ]; ok "no temp record" [ ! -e "$R/releases/v2.env.next" ]
+ok "lock released" [ ! -d "$R/releases/.lock" ]
+rm -f "$F/v2-up-fail"; touch "$F/v2-rw"; v2en
+ok "a writable media mount is refused after start (exit 3)" [ "$RC" = 3 ]; ok "closed again" no_v2_container; ok "no record" [ ! -e "$R/releases/v2.env" ]
+rm -f "$F/v2-rw"; echo "READY=503" > "$F/behave/${WEB_A#sha256:}"
+v2en; ok "not ready: enable refused before any change" [ "$RC" = 1 ]
+end_scenario v2-enable-failure
+
+scenario "V2 close: deploy never inherits the opt-in (success and failure)"
+v2_setup; v2en; ok "enabled" [ "$RC" = 0 ]
+bundle "$SHA_B" "$WEB_B" "$WEB_B_MAN" "$MIG_B" "$MIG_B_MAN"; load_ok "$SHA_B"; ok "B loaded" [ "$RC" = 0 ]
+rel deploy "$WEB_B" "$SHA_B" "--confirm=${WEB_B:7:12}"
+ok "B deployed" [ "$RC" = 0 ]; ok "B runs" ctr_is "$WEB_B"
+ok "B started without V2" no_v2_container; ok "opt-in archived, not deleted" [ "$(v2_closed_records)" = 1 ]; ok "no active record" [ ! -e "$R/releases/v2.env" ]
+ok "deploy used the base file only (still one overlay recreate)" [ "$(overlay_ups)" = 1 ]
+ok "close audited" grep -q 'v2 closed reason=deploy' "$R/releases/audit.log"
+rel v2-enable "$WEB_A" "$SHA_A" "--confirm=v2-${WEB_A:7:12}"; ok "enabling the superseded release refused" [ "$RC" = 1 ]
+rel status; ok "status: disabled again" has "v2: disabled"
+# failed deploy while open
+v2_setup; v2en; ok "enabled" [ "$RC" = 0 ]
+bundle "$SHA_B" "$WEB_B" "$WEB_B_MAN" "$MIG_B" "$MIG_B_MAN"; load_ok "$SHA_B"
+echo "UP=fail" > "$F/behave/${WEB_B#sha256:}"
+rel deploy "$WEB_B" "$SHA_B" "--confirm=${WEB_B:7:12}"
+ok "failed deploy exits 3" [ "$RC" = 3 ]; ok "A restored" ctr_is "$WEB_A"
+ok "restore is base-only: V2 closed" no_v2_container; ok "opt-in archived" [ "$(v2_closed_records)" = 1 ] ; ok "no active record" [ ! -e "$R/releases/v2.env" ]
+end_scenario v2-deploy-closes
+
+scenario "V2 close: rollback (manual) closes V2, repeated rollback refused"
+v2_setup; v2en; ok "enabled" [ "$RC" = 0 ]
+rel rollback --confirm=rollback --dry-run; ok "rollback dry run ok" [ "$RC" = 0 ]; ok "dry run kept V2" [ -f "$R/releases/v2.env" ]
+rel rollback --confirm=rollback
+ok "rollback ok" [ "$RC" = 0 ]; ok "legacy runs" ctr_is "$LEGACY_ID"; ok "legacy has no V2" no_v2_container
+ok "opt-in archived" [ "$(v2_closed_records)" = 1 ]; ok "no active record" [ ! -e "$R/releases/v2.env" ]
+rel rollback --confirm=rollback; ok "repeated rollback refused, nothing changed" [ "$RC" = 1 ]; ok "still legacy" ctr_is "$LEGACY_ID"
+end_scenario v2-rollback-closes
+
+scenario "V2 disable: idempotent, closes a recorded or a manual overlay"
+v2_setup
+rel v2-disable --confirm=v2-disable; ok "disable when already disabled" [ "$RC" = 0 ]; ok "says so" has "already disabled"
+ups_before=$(grep -c ' up ' "$F/calls.log" || true)
+rel v2-disable --confirm=v2-disable; ok "idempotent again" [ "$RC" = 0 ]
+ok "no recreate by a no-op disable" [ "$(grep -c ' up ' "$F/calls.log" || true)" = "$ups_before" ]
+v2en; ok "enabled" [ "$RC" = 0 ]
+rel v2-disable --confirm=v2-disable --dry-run; ok "dry run ok" [ "$RC" = 0 ]; ok "dry run changed nothing" [ -f "$R/releases/v2.env" ]
+rel v2-disable --confirm=disable; ok "wrong confirmation refused" [ "$RC" = 1 ]
+rel v2-disable --confirm=v2-disable
+ok "disable ok" [ "$RC" = 0 ]; ok "same image, V2 closed" ctr_is "$WEB_A"; ok "no V2 settings" no_v2_container
+ok "record archived" [ "$(v2_closed_records)" = 1 ]; ok "no active record" [ ! -e "$R/releases/v2.env" ]
+rel v2-disable --confirm=v2-disable; ok "second disable is a no-op" [ "$RC" = 0 ]; ok "already disabled" has "already disabled"
+v2en; ok "re-enable after disable" [ "$RC" = 0 ]; ok "mount read-only again" v2_mount_ro
+# a manual overlay (no record) is detected and closed, never adopted
+rm -f "$R/releases/v2.env"; rel status; ok "manual overlay without a record: warned" has "carries V2 settings"
+v2en; ok "enable refuses to adopt a manual overlay" [ "$RC" = 1 ]
+rel v2-disable --confirm=v2-disable; ok "disable closes the manual overlay" [ "$RC" = 0 ]; ok "closed" no_v2_container
+end_scenario v2-disable
+
+scenario "V2 under offline-signed approval mode: opt-in needs offline-kind evidence, consumes nothing"
+reset; offline_setup; obundle "$SHA_A" "$WEB_A" "$WEB_A_MAN" "$MIG_A" "$MIG_A_MAN"
+oload "$SHA_A"; ok "offline load" [ "$RC" = 0 ]
+odeploy; ok "offline deploy" [ "$RC" = 0 ]
+v2_install; before=$(find "$R/releases/consumed" -mindepth 1 | wc -l)
+v2en; ok "enable under offline mode" [ "$RC" = 0 ]
+ok "no approval consumed by v2-enable" [ "$(find "$R/releases/consumed" -mindepth 1 | wc -l)" = "$before" ]
+set_mode github_environment; rel v2-disable --confirm=v2-disable; ok "disable is independent of the approval mode" [ "$RC" = 0 ]
+v2en; ok "evidence of the other approval kind refused (no fall-through)" [ "$RC" = 1 ]; ok "no overlay recreate after the mode switch" [ "$(overlay_ups)" = 1 ]
+end_scenario v2-offline-mode
+
+scenario "static: V2 is reachable only through the tool (no manual overlay path)"
+grep -vE '^[[:space:]]*#' "$SRC/deploy/ovh/web/teka-release.sh" > /tmp/tool-code.sh
+ok "overlay named only through the pinned variable" bash -c "[ \"\$(grep -c 'compose.v2-release' /tmp/tool-code.sh)\" = 1 ]"
+# actual compose invocations only (the file-existence guard '[ -f "$V2_OVERLAY" ]' is not one), grouped by enclosing function
+overlay_compose_owners() { awk '/^[a-z_0-9]+\(\) *\{/{f=$1} /compose .*-f "\$V2_OVERLAY"/{print f}' /tmp/tool-code.sh | sort | uniq -c | sed 's/^ *//' | tr '\n' ';'; }
+ok "overlay Compose call only inside v2_compose and check_compose_v2" [ "$(overlay_compose_owners)" = "2 check_compose_v2();1 v2_compose();" ]
+ok "no operator command in the release tool" bash -c "! grep -nE 'v2-release\\.ts|tsx|compose.migrator' /tmp/tool-code.sh"
+end_scenario v2-static
+
 scenario "static: the tool contains no database, removal or image-transfer verb"
 grep -vE '^[[:space:]]*#' "$SRC/deploy/ovh/web/teka-release.sh" > /tmp/tool-code.sh
 ok "no database command" bash -c "! grep -nE '\\b(psql|pg_restore|pg_dump|migrate|db:bootstrap|drizzle)\\b' /tmp/tool-code.sh"

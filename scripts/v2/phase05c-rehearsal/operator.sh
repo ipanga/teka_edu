@@ -1,0 +1,472 @@
+#!/usr/bin/env bash
+# Phase 05-C: OPTIONAL one-shot signed OPERATOR rehearsal on the isolated exact-V1 smoke rig. AUTHORED, NOT YET RUN.
+#
+# It is a separate script on purpose: run.sh is not edited (a running `run.sh smoke` re-reads that file as it goes), and the base smoke is
+# never altered. This script only REUSES run.sh's function definitions (everything above its "entry" marker is evaluated, nothing below),
+# so the rig's names, labels, PKI, secrets, SQL provisioning and `dk` verb allow-list stay single-sourced.
+#
+# WHAT IT RUNS. The Phase 05-C production-migrator image (default teka-p05c-operator:local, local only, never pulled) executing the REAL
+# `scripts/operator/v2-release.ts --production` CLI, in the shape of deploy/ovh/compose.migrator-v2.yaml: user 1000:1000, read-only root, 64m
+# noexec tmpfs, no capabilities, no-new-privileges, 384m / 0.5 CPU / 128 pids, TEKA_ENV=production + the compose environment, secrets read-only
+# at /run/secrets, ONE read-only input mount /v2in (envelopes, signatures, public key, package) and the release media store read-only at
+# /srv/teka-v2-release-media. Target: the smoke rig's PostgreSQL at the pinned 10.20.0.2:5432, TLS 1.3, IP-SAN verified, database
+# teka_production sealed canonical_production, on the pre-existing internal lab network teka-p05c-rb-db (hard-coded, no option; the tty driver
+# refuses any other). Envelopes: fresh Ed25519 key per run, schema teka-v2-release-approval-production/1, the ephemeral cluster system
+# identifier, backup receipt attested, 30 minute validity; the subject digests are read from the CLI's own dry run (never re-implemented).
+# Confirmations and household ids are typed through a real pty (tty-drive.py); nothing is piped into the CLI.
+#
+# NOT claimed: production, the production host, real keys or secrets, the owner's envelope ceremony, the real image digest (the operator image is
+# a local build), mail, or anything about V2 child/family routes. The `run` rig remains the broader publish/invite/on/off + backup/restore rehearsal.
+#
+# Usage:
+#   operator.sh all   [run.sh smoke options] [--operator-image REF] [--scope full|calendar-off] [--run-dir DIR] [--keep]
+#                     base smoke first (run.sh smoke --keep); only if it exits 0 does the operator stage start; the rig is removed afterwards
+#   operator.sh stage --run-dir DIR [--operator-image REF] [--scope ...] [--keep]
+#                     operator stage on a rig left by `run.sh smoke --keep --run-dir DIR` (refuses unless that smoke finished with no FAIL)
+#   operator.sh down                       same as run.sh smoke-down (removes only teka-p05c-rb-*, label teka.p05c.rb=1)
+# Stage names (events: $RUN/operator-events.jsonl; evidence: $RUN/evidence/op_*.{json,txt}; summary: evidence/operator-summary.json):
+#   gate_*        op_gate_smoke  op_gate_lab  op_image_identity  op_image_has_cli  op_image_verify  op_baseline  op_materials
+#   pre-connection refusals (net none, no secrets mounted; nothing can connect):  op_neg_non_tty  op_neg_expired  op_neg_no_backup_receipt
+#                 op_neg_unpinned_key  op_neg_wrong_cluster_in_envelope  op_neg_wrong_database_arg  op_neg_wrong_phrase
+#   op_neg_wrong_system_identifier (lab net, connects, refused production_target, state unchanged)
+#   steps 1-2     op_exec_calendar   op_exec_off_immediate                  (the minimum, `--scope calendar-off`)
+#   steps 3-7     op_exec_publish  op_neg_switch_skip_readonly  op_neg_no_household  op_exec_invite  op_exec_read_only  op_exec_on  op_exec_revoke  op_exec_off_final
+#   closing       op_least_privilege  op_no_leftovers
+set -euo pipefail
+umask 077
+
+SELF=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+RUNSH="$SELF/run.sh"
+[ "$(grep -c '^# -* entry$' "$RUNSH")" = 1 ] || { echo "operator.sh: run.sh has no single entry marker; refusing" >&2; exit 1; }
+eval "$(awk '/^# -+ entry$/ {exit} {print}' "$RUNSH")"
+# The eval must not decide where things are: recompute from THIS file.
+HERE=$SELF; REPO=$(cd "$SELF/../../.." && pwd); EV="python3 -I $HERE/evidence.py"
+
+OP_IMAGE_REF="teka-p05c-operator:local"
+SCOPE=full
+SMOKE_ARGS=()
+OP_IMAGE_ID="" OP_PLATFORM="" OP_PIN="" OP_SYSID="" OP_SYSID_WRONG=""
+OP_USER="p05c-lab-operator"
+OP_DB=teka_production
+OWNED=0   # set only once the rig is proven to be this run directory's own: only then may this script remove it
+# The event stream of this stage is its own file; step / stagejson / skip (from run.sh) call ev().
+ev() { $EV ev "$RUN/operator-events.jsonl" "$@"; }
+
+# ------------------------------------------------------------------------------------------------ container construction
+# One construction point for every operator container. MODE lab = the lab database network + secrets; none = no network, no secrets.
+# ENVSET v2 = the compose.migrator-v2.yaml environment; ops = the plain production-ops environment (image verify only).
+op_args() { # op_args MODE NAME TTY(0|1) ENVSET  -> OPA
+  local mode=$1 name=$2 tty=$3 envset=$4
+  OPA=(docker run --rm)
+  [ "$tty" = 1 ] && OPA+=(-it)
+  OPA+=(--pull never --platform "$OP_PLATFORM" --label "$RB_LABEL" --name "$name")
+  case "$mode" in
+    lab) OPA+=(--network "$RB_NET_DB" -v "$RB_VOL_MIGSEC:/run/secrets:ro");;
+    none) OPA+=(--network none);;
+    *) die "operator container mode not allowed: $mode";;
+  esac
+  OPA+=(--user 1000:1000 --read-only --tmpfs /tmp:size=64m,mode=1777,noexec,nosuid,nodev --cap-drop ALL --security-opt no-new-privileges:true
+        --memory 384m --memory-swap 384m --cpus 0.5 --pids-limit 128
+        -e TEKA_ENV=production -e "TEKA_CONFIRM_DATABASE=$OP_DB" -e "TEKA_EXPECTED_SYSTEM_IDENTIFIER=${OPSYS:-$OP_SYSID}")
+  if [ "$envset" = v2 ]; then
+    OPA+=(-e TEKA_V2_RELEASE_PRODUCTION=canonical_production_owner_signed -e "TEKA_V2_PRODUCTION_APPROVER_KEY_SHA256=$OP_PIN"
+          -v "$RUN/opwork/v2in:/v2in:ro" -v "$RUN/opwork/opmedia:/srv/teka-v2-release-media:ro")
+  fi
+}
+op_cli_args() { # appended after op_args: the compose entrypoint, then the CLI arguments
+  OPA+=(--entrypoint node_modules/.bin/tsx "$OP_IMAGE_ID" scripts/operator/v2-release.ts --production "$@")
+}
+# op_plain NAME MODE cli...: no terminal (stdin closed). Always records the exit code; the caller's check decides.
+op_plain() {
+  local name=$1 mode=$2 rc=0; shift 2
+  op_args "$mode" "teka-p05c-rb-op-$name-$$" 0 v2; op_cli_args "$@"
+  dk "${OPA[@]:1}" >"$RUN/evidence/$name.txt" 2>&1 </dev/null || rc=$?
+  printf '{"exit":%s,"answersMatched":0,"answersTotal":0,"timedOut":false}\n' "$rc" >"$RUN/evidence/$name.result.json"
+}
+# op_tty NAME MODE ANSWERS cli...: a real pty; the answers are typed by tty-drive.py after their prompts appear.
+op_tty() {
+  local name=$1 mode=$2 answers=$3; shift 3
+  op_args "$mode" "teka-p05c-rb-op-$name-$$" 1 v2; op_cli_args "$@"
+  python3 -I "$HERE/tty-drive.py" --answers "$answers" --transcript "$RUN/evidence/$name.txt" --result "$RUN/evidence/$name.result.json" --idle 180 -- "${OPA[@]}" >/dev/null
+  dk rm -f "teka-p05c-rb-op-$name-$$" >/dev/null 2>&1 || true
+}
+op_answers() { # op_answers NAME (EXPECT SEND HIDDEN)...  -> path of the answers file
+  local f="$RUN/opwork/$1.answers.json"; shift
+  python3 -I -c 'import json,sys; a=sys.argv[2:]; json.dump([{"expect":a[i],"send":a[i+1],"hidden":a[i+2]=="1"} for i in range(0,len(a),3)], open(sys.argv[1],"w"))' "$f" "$@"
+  echo "$f"
+}
+# op_check NAME EXIT REGEX MATCHED(n|-): exit code, transcript pattern, number of prompts answered; no timeout.
+op_check() {
+  python3 -I - "$RUN/evidence/$1" "$2" "$3" "$4" <<'PY'
+import json, re, sys
+base, exp, rx, matched = sys.argv[1:5]
+r = json.load(open(base + ".result.json"))
+t = open(base + ".txt", encoding="utf-8", errors="replace").read()
+hit = re.search(rx, t) is not None
+ok = r["exit"] == int(exp) and not r["timedOut"] and hit and (matched == "-" or r["answersMatched"] == int(matched))
+print(json.dumps({"ok": ok, "exit": r["exit"], "answersMatched": r["answersMatched"], "patternFound": hit}))
+sys.exit(0 if ok else 1)
+PY
+}
+# op_subject NAME FIELD: a field of the CLI's own dry-run preview (which must be production-shaped), from evidence/NAME.txt.
+op_subject() {
+  python3 -I -c '
+import json, re, sys
+t = open(sys.argv[1], encoding="utf-8", errors="replace").read()
+m = re.search(r"\[v2-release\] (\{.*\})", t)
+d = json.loads(m.group(1))
+assert d.get("dryRun") is True and d.get("production") is True and d.get("databaseName") == "teka_production" and d.get("purpose") == "canonical_production"
+v = d[sys.argv[2]]
+assert isinstance(v, str) and len(v) == 64
+print(v)' "$RUN/evidence/$1.txt" "$2"
+}
+
+# ------------------------------------------------------------------------------------------------ materials (offline tools container)
+op_mat() {
+  dk run --rm --pull never --label "$RB_LABEL" --name "teka-p05c-rb-opmat-$$-$RANDOM" --network none --user "$(id -u):$(id -g)" --cap-drop ALL --security-opt no-new-privileges:true \
+    -e HOME=/tmp -v "$RUN/src:/repo:ro" -v "$RUN/opwork:/work" -w /repo --entrypoint /repo/node_modules/.bin/tsx "$TOOLS_IMAGE" scripts/v2/phase05c-rehearsal/operator-materials.ts "$@"
+}
+op_materials() {
+  mkdir -p "$RUN/opwork/v2in/approval" "$RUN/opwork/opmedia"
+  op_mat keys /work/keys >"$RUN/evidence/op_key_approver.json"
+  op_mat keys /work/keys-other >"$RUN/evidence/op_key_other.json"
+  cp "$RUN/opwork/keys/approver.pem" "$RUN/opwork/v2in/approver.pem"
+  cp "$RUN/opwork/keys-other/approver.pem" "$RUN/opwork/v2in/approver-other.pem"
+  op_mat package /work/v2in/package-A /work/opmedia >"$RUN/evidence/op_package_a.json"
+  python3 -I -c 'import json,sys;print(json.load(open(sys.argv[1]))["keySha256"])' "$RUN/evidence/op_key_approver.json" >"$RUN/opwork/pin.txt"
+  python3 -I -c 'import json,sys;print(json.load(open(sys.argv[1]))["manifestSha256"])' "$RUN/evidence/op_package_a.json" >"$RUN/opwork/manifest-a.txt"
+  # Inputs readable by uid 1000, nothing writable; the private keys live outside the two mounted directories.
+  chmod -R a+rX,a-w "$RUN/opwork/v2in" "$RUN/opwork/opmedia"
+}
+# op_env NAME ACTION SUBJECT MANIFESTS_JSON BACKUP NOFICTION ACTOR OFFSET_SEC VALID_SEC KEYDIR SYSID  -> evidence/op_env_NAME.json
+op_env() {
+  local spec
+  spec=$(python3 -I -c '
+import json, sys
+n, action, subject, manifests, backup, nofic, actor, off, valid, keydir, sysid = sys.argv[1:12]
+print(json.dumps({"keyDir": "/work/" + keydir, "outDir": "/work/v2in/approval", "name": n, "action": action, "subjectSha256": subject, "operator": sys.argv[12],
+  "clusterSystemIdentifier": sysid, "manifestDigests": json.loads(manifests), "attestsBackupReceipt": backup == "1", "attestsNoFictionalContent": nofic == "1",
+  "withActor": actor == "1", "approvedOffsetSec": int(off), "validForSec": int(valid)}))' "$@" "$OP_USER")
+  chmod u+w "$RUN/opwork/v2in" "$RUN/opwork/v2in/approval"
+  op_mat envelope "$spec" >"$RUN/evidence/op_env_$1.json"
+  chmod a+rX,a-w "$RUN/opwork/v2in/approval" "$RUN/opwork/v2in"; chmod -R a+rX "$RUN/opwork/v2in/approval"
+}
+# The common valid envelope: backup receipt attested, signed 60 s ago, valid 30 minutes, the real cluster identifier and key.
+op_env_ok() { # op_env_ok NAME ACTION SUBJECTFILE MANIFESTS_JSON NOFICTION ACTOR
+  op_env "$1" "$2" "$(cat "$RUN/opwork/$3")" "$4" 1 "$5" "$6" -60 1800 keys "$OP_SYSID"
+}
+op_approval_args() { # NAME [KEYFILE]
+  echo "--approval /v2in/approval/$1.json --signature /v2in/approval/$1.sig --approver-key /v2in/${2:-approver.pem}"
+}
+
+# ------------------------------------------------------------------------------------------------ database facts (postgres in the lab container, local trust)
+OP_TOG='from teka_v2.runtime_toggle a, teka_v2_release.runtime_toggle b where a.id = 1 and b.id = 1'
+op_toggles_are() { # closed | read-only | on
+  local c
+  case "$1" in
+    closed) c='not a.published_read and not a.family_enrollment_write and not b.family_read and not b.family_progress';;
+    read-only) c='a.published_read and not a.family_enrollment_write and b.family_read and not b.family_progress';;
+    on) c='a.published_read and a.family_enrollment_write and b.family_read and b.family_progress';;
+    *) return 2;;
+  esac
+  [ "$(rbsql -c "select $c $OP_TOG")" = t ] || { echo "toggles are not $1"; return 1; }
+}
+op_state() {
+  rbsql -c "select json_build_object('toggles', (select json_build_array(a.published_read, a.family_enrollment_write, b.family_read, b.family_progress) $OP_TOG),
+    'households', (select count(*) from teka_v2_release.pilot_household), 'active', (select count(*) from teka_v2_release.pilot_household where revoked_at is null),
+    'approvals', (select count(*) from teka_v2_release.edition_approval), 'editions', (select count(*) from teka_v2_pilot.lesson_edition),
+    'events', (select count(*) from teka_v2_pilot.edition_event), 'published', (select count(*) from teka_v2.curriculum_release where status = 'published'))"
+}
+op_sql_true() { [ "$(rbsql -c "$1")" = t ] || { echo "assertion false: $2"; return 1; }; }
+
+# ------------------------------------------------------------------------------------------------ gates
+op_gate_smoke() { # the base smoke finished, exactly V1, and nothing failed
+  [ -f "$RUN/evidence/summary.json" ] || { echo "the base smoke has not finished (no evidence/summary.json)"; return 1; }
+  python3 -I - "$RUN/evidence/summary.json" "$RUN/evidence/v1.json" <<'PY'
+import json, sys
+s = json.load(open(sys.argv[1])); v = json.load(open(sys.argv[2])); st = s["steps"]
+need = ("prod_seal", "prod_verify_v2_final", "v1_exact_up", "v1_exact_logs_clean")
+ok = s["failed"] == [] and v["status"] == "EXACT_VERIFIED" and all(st.get(k, {}).get("status") == "PASS" for k in need)
+print(json.dumps({"ok": ok, "baseVerdict": s["verdict"], "failed": s["failed"]}))
+sys.exit(0 if ok else 1)
+PY
+}
+op_gate_lab() { # the pre-existing lab: internal networks, the labelled database at the pinned address
+  [ "$(dk network inspect -f '{{.Internal}}|{{index .Labels "teka.p05c.rb"}}|{{(index .IPAM.Config 0).Subnet}}' "$RB_NET_DB")" = "true|1|10.20.0.0/24" ] || { echo "lab database network is not the internal 10.20.0.0/24 smoke network"; return 1; }
+  [ "$(dk network inspect -f '{{.Internal}}|{{index .Labels "teka.p05c.rb"}}' "$RB_NET_EDGE")" = "true|1" ] || { echo "lab edge network is not the internal smoke network"; return 1; }
+  [ "$(dk inspect -f '{{index .Config.Labels "teka.p05c.rb"}}|{{.State.Running}}|{{(index .NetworkSettings.Networks "teka-p05c-rb-db").IPAddress}}' "$RB_PG")" = "1|true|10.20.0.2" ] || { echo "lab database is not the labelled running container at 10.20.0.2"; return 1; }
+  dk volume inspect "$RB_VOL_MIGSEC" >/dev/null
+  # The rig must be the one THIS run directory created: its server certificate must verify against this run's ephemeral CA.
+  dk run --rm --pull never --label "$RB_LABEL" --name "teka-p05c-rb-opbind-$$-$RANDOM" --network none --entrypoint cat -v "$RB_VOL_TLS:/tls:ro" "$PG_IMAGE" /tls/server.crt | openssl verify -CAfile "$RUN/certs/ca.pem" >/dev/null
+  [ -d "$RUN/src" ] && [ -f "$RUN/rbsec/mig/teka_migrator_database_url" ]
+}
+op_image_identity() { # local build, linux, the production-migrator image
+  dk inspect -f '{"id":"{{.Id}}","os":"{{.Os}}","arch":"{{.Architecture}}","title":"{{index .Config.Labels "org.opencontainers.image.title"}}","revision":"{{index .Config.Labels "org.opencontainers.image.revision"}}","user":"{{.Config.User}}","entrypoint":"{{join .Config.Entrypoint " "}}"}' "$OP_IMAGE_ID" >"$RUN/evidence/op_image.json"
+  python3 -I -c 'import json,sys;d=json.load(open(sys.argv[1]));sys.exit(0 if d["os"]=="linux" and d["title"]=="teka-edu-production-migrator" and d["entrypoint"]=="node_modules/.bin/tsx scripts/db/production/run.ts" else 1)' "$RUN/evidence/op_image.json"
+}
+op_image_has_cli() {
+  op_args none "teka-p05c-rb-opimg-$$-$RANDOM" 0 ops
+  OPA+=(--entrypoint test "$OP_IMAGE_ID" -f scripts/operator/v2-release.ts -a -f scripts/v2/release-lib.ts -a -f content/v2/foundations/curriculum-release.json)
+  dk "${OPA[@]:1}"
+}
+op_image_verify() { # the image's own read-only audit against the lab database over the pinned TLS path, before anything is signed
+  op_args lab "teka-p05c-rb-opverify-$$-$RANDOM" 0 ops
+  OPA+=("$OP_IMAGE_ID" verify)
+  dk "${OPA[@]:1}"
+}
+op_baseline() { # nothing from the operator exists yet and everything is closed
+  op_toggles_are closed
+  op_sql_true "select (select count(*) from teka_v2_release.pilot_household) = 0 and (select count(*) from teka_v2_release.edition_approval) = 0 and (select count(*) from teka_v2_pilot.lesson_edition) = 0" "operator tables empty at baseline"
+  op_state >"$RUN/evidence/op_state_baseline.json"
+}
+
+# ------------------------------------------------------------------------------------------------ refusals
+# A refusal that happens before any secret is read or connection is made is run with NO network and NO secret mounted: it cannot connect.
+op_dry() { # op_dry NAME MODE cli...  (preview only; no --execute): exit 0 and a production-shaped preview
+  local name=$1; op_plain "$@"; op_check "$name" 0 '\[v2-release\] \{"dryRun":true,"production":true' -
+}
+op_neg_plain() { # op_neg_plain NAME CODE cli...  : exit 2 and `refused (CODE)`, before any connection, DB unchanged
+  local name=$1 code=$2; shift 2
+  op_state >"$RUN/opwork/state.$name"
+  op_plain "$name" none "$@"
+  op_check "$name" 2 "refused \\($code\\)" -
+  [ "$(op_state)" = "$(cat "$RUN/opwork/state.$name")" ]
+}
+op_cal_args() { echo "calendar --operator $OP_USER --database $OP_DB $(op_approval_args "${1:-calendar}" "${2:-approver.pem}") --execute"; }
+
+op_neg_non_tty() { op_neg_plain op_neg_non_tty tty_required $(op_cal_args calendar); }
+op_neg_expired() {
+  op_env x-expired calendar "$(cat "$RUN/opwork/calendar.subject")" null 1 0 0 -7200 3600 keys "$OP_SYSID"
+  op_neg_plain op_neg_expired approval_expired $(op_cal_args x-expired)
+}
+op_neg_no_backup_receipt() {
+  op_env x-nobackup calendar "$(cat "$RUN/opwork/calendar.subject")" null 0 0 0 -60 1800 keys "$OP_SYSID"
+  op_neg_plain op_neg_no_backup_receipt approval_mismatch $(op_cal_args x-nobackup)
+}
+op_neg_unpinned_key() {
+  op_env x-otherkey calendar "$(cat "$RUN/opwork/calendar.subject")" null 1 0 0 -60 1800 keys-other "$OP_SYSID"
+  op_neg_plain op_neg_unpinned_key approver_key_unpinned $(op_cal_args x-otherkey approver-other.pem)
+}
+op_neg_wrong_cluster_in_envelope() {
+  op_env x-wrongsys calendar "$(cat "$RUN/opwork/calendar.subject")" null 1 0 0 -60 1800 keys "$OP_SYSID_WRONG"
+  op_neg_plain op_neg_wrong_cluster_in_envelope approval_mismatch $(op_cal_args x-wrongsys)
+}
+op_neg_wrong_database_arg() {
+  op_state >"$RUN/opwork/state.wdb"
+  op_plain op_neg_wrong_database_arg none calendar --operator "$OP_USER" --database teka_rehearsal $(op_approval_args calendar) --execute
+  op_check op_neg_wrong_database_arg 2 'refused \(confirmation_mismatch\)' -
+  [ "$(op_state)" = "$(cat "$RUN/opwork/state.wdb")" ]
+}
+op_neg_wrong_phrase() { # a real terminal; the wrong phrase is typed; refused before any secret is read
+  op_state >"$RUN/opwork/state.wp"
+  op_tty op_neg_wrong_phrase none "$(op_answers op_neg_wrong_phrase "PRODUCTION. Type \"calendar $OP_DB\" to continue" "calendar teka_rehearsal" 0)" $(op_cal_args calendar)
+  op_check op_neg_wrong_phrase 2 'refused \(confirmation_mismatch\)' 1
+  [ "$(op_state)" = "$(cat "$RUN/opwork/state.wp")" ]
+}
+op_neg_wrong_system_identifier() { # connects over the lab net with a WRONG owner-recorded cluster identifier (envelope and environment agree): the target proof refuses
+  op_env x-wrongenv calendar "$(cat "$RUN/opwork/calendar.subject")" null 1 0 0 -60 1800 keys "$OP_SYSID_WRONG"
+  op_state >"$RUN/opwork/state.ws"
+  OPSYS=$OP_SYSID_WRONG op_tty op_neg_wrong_system_identifier lab "$(op_answers op_neg_wrong_system_identifier "PRODUCTION. Type \"calendar $OP_DB\" to continue" "calendar $OP_DB" 0)" \
+    calendar --operator "$OP_USER" --database "$OP_DB" --approval /v2in/approval/x-wrongenv.json --signature /v2in/approval/x-wrongenv.sig --approver-key /v2in/approver.pem --execute
+  op_check op_neg_wrong_system_identifier 2 'refused \(production_target\)' 1
+  [ "$(op_state)" = "$(cat "$RUN/opwork/state.ws")" ]
+}
+
+# ------------------------------------------------------------------------------------------------ the production-shaped steps
+# Each executes for real: signed envelope (where the CLI requires one), typed confirmation through the pty, the production transaction.
+op_confirm() { echo "PRODUCTION. Type \"$1 $OP_DB\" to continue"; }
+op_exec_calendar() {
+  op_tty op_exec_calendar lab "$(op_answers op_exec_calendar "$(op_confirm calendar)" "calendar $OP_DB" 0)" $(op_cal_args calendar)
+  op_check op_exec_calendar 0 '"action":"calendar","production":true' 1
+  op_toggles_are closed
+  op_sql_true "select (select count(*) from teka_v2.curriculum_release where status = 'published') = $(python3 -I -c 'import json,sys;print(json.load(open(sys.argv[1]))["published"]+1)' "$RUN/evidence/op_state_baseline.json")" "exactly one calendar release published by the step"
+}
+op_exec_off() { # op_exec_off NAME: closing needs no envelope (and none is passed), only the typed confirmation
+  op_tty "$1" lab "$(op_answers "$1" "$(op_confirm switches)" "switches $OP_DB" 0)" switches --state off --operator "$OP_USER" --database "$OP_DB" --execute
+  op_check "$1" 0 '"action":"switches","production":true,"state":"off"' 1
+  op_toggles_are closed
+}
+op_exec_publish() {
+  local m; m=$(cat "$RUN/opwork/manifest-a.txt")
+  op_plain op_dry_publish none publish --operator "$OP_USER" --package /v2in/package-A --media-store /srv/teka-v2-release-media
+  op_check op_dry_publish 0 '"dryRun":true,"production":true' -
+  op_subject op_dry_publish subjectSha256 >"$RUN/opwork/publish.subject"
+  [ "$(op_subject op_dry_publish newManifestSha256)" = "$m" ]
+  op_env_ok publish publish publish.subject "[\"$m\"]" 1 1
+  op_tty op_exec_publish lab "$(op_answers op_exec_publish "$(op_confirm publish)" "publish $OP_DB" 0)" \
+    publish --operator "$OP_USER" --database "$OP_DB" --package /v2in/package-A --media-store /srv/teka-v2-release-media $(op_approval_args publish) --execute
+  op_check op_exec_publish 0 '"action":"publish","production":true' 1
+  op_sql_true "select (select count(*) from teka_v2_pilot.lesson_edition) = 2 and (select count(*) from teka_v2_release.edition_approval where media_manifest_sha256 = '$m') = 2 and (select count(distinct media_manifest_sha256) from teka_v2_release.edition_approval) = 1" "two approved editions bound to the package manifest"
+  op_toggles_are closed
+}
+op_activate_dry() { # op_activate_dry STATE : preview of switches on|read-only (offline: no network, no secret) -> opwork/activate-STATE.subject
+  op_plain "op_dry_activate_$1" none switches --state "$1" --operator "$OP_USER" --media-store /srv/teka-v2-release-media
+  op_check "op_dry_activate_$1" 0 '"dryRun":true,"production":true' -
+  op_subject "op_dry_activate_$1" subjectSha256 >"$RUN/opwork/activate-$1.subject"
+}
+op_activate_args() { echo "switches --state $1 --operator $OP_USER --database $OP_DB --media-store /srv/teka-v2-release-media $(op_approval_args "activate-$1") --execute"; }
+op_neg_switch_skip_readonly() { # `on` from off skips read-only: refused inside the transaction, nothing changes
+  local m; m=$(cat "$RUN/opwork/manifest-a.txt")
+  op_activate_dry on
+  op_env_ok activate-on-early activate activate-on.subject "[\"$m\"]" 0 0
+  op_state >"$RUN/opwork/state.skip"
+  op_tty op_neg_switch_skip_readonly lab "$(op_answers op_neg_switch_skip_readonly "$(op_confirm switches)" "switches $OP_DB" 0)" \
+    switches --state on --operator "$OP_USER" --database "$OP_DB" --media-store /srv/teka-v2-release-media $(op_approval_args activate-on-early) --execute
+  op_check op_neg_switch_skip_readonly 2 'refused \(switch_state\)' 1
+  [ "$(op_state)" = "$(cat "$RUN/opwork/state.skip")" ]
+}
+op_neg_no_household() { # read-only with no admitted household: refused
+  local m; m=$(cat "$RUN/opwork/manifest-a.txt")
+  op_activate_dry read-only
+  op_env_ok activate-read-only-early activate activate-read-only.subject "[\"$m\"]" 0 0
+  op_state >"$RUN/opwork/state.nohh"
+  op_tty op_neg_no_household lab "$(op_answers op_neg_no_household "$(op_confirm switches)" "switches $OP_DB" 0)" \
+    switches --state read-only --operator "$OP_USER" --database "$OP_DB" --media-store /srv/teka-v2-release-media $(op_approval_args activate-read-only-early) --execute
+  op_check op_neg_no_household 2 'refused \(household_limit\)' 1
+  [ "$(op_state)" = "$(cat "$RUN/opwork/state.nohh")" ]
+}
+OP_H1=d0000000-0000-4000-8000-000000000001   # a household of the repository's own fictional V1 fixture, seeded by the base smoke
+op_exec_invite() {
+  op_tty op_dry_invite none "$(op_answers op_dry_invite "Household id (hidden)" "$OP_H1" 1)" invite --operator "$OP_USER" --time-zone Africa/Kinshasa
+  op_check op_dry_invite 0 '"dryRun":true,"production":true' 1
+  ! grep -q "$OP_H1" "$RUN/evidence/op_dry_invite.txt"
+  op_subject op_dry_invite subjectSha256 >"$RUN/opwork/invite.subject"
+  op_env_ok invite invite invite.subject null 0 0
+  op_tty op_exec_invite lab "$(op_answers op_exec_invite "Household id (hidden)" "$OP_H1" 1 "$(op_confirm invite)" "invite $OP_DB" 0)" \
+    invite --operator "$OP_USER" --time-zone Africa/Kinshasa --database "$OP_DB" $(op_approval_args invite) --execute
+  op_check op_exec_invite 0 '"action":"invite","production":true,"status":"invited"' 2
+  op_sql_true "select (select count(*) from teka_v2_release.pilot_household where household_id = '$OP_H1' and revoked_at is null) = 1" "household admitted"
+  op_toggles_are closed
+}
+op_exec_switch() { # op_exec_switch STATE NAME : read-only, then on; each with its own signed envelope naming the exact recorded manifest set
+  local state=$1 m; m=$(cat "$RUN/opwork/manifest-a.txt")
+  op_activate_dry "$state"
+  op_env_ok "activate-$state" activate "activate-$state.subject" "[\"$m\"]" 0 0
+  op_tty "op_exec_$2" lab "$(op_answers "op_exec_$2" "$(op_confirm switches)" "switches $OP_DB" 0)" $(op_activate_args "$state")
+  op_check "op_exec_$2" 0 "\"action\":\"switches\",\"production\":true,\"state\":\"$state\".*\"changed\":true" 1
+  op_toggles_are "$state"
+}
+op_exec_read_only() { op_exec_switch read-only read_only; }
+op_exec_on() { op_exec_switch on on; }
+op_exec_revoke() { # no envelope (revocation only removes access); typed id (hidden) and typed confirmation
+  op_tty op_exec_revoke lab "$(op_answers op_exec_revoke "Household id (hidden)" "$OP_H1" 1 "$(op_confirm revoke)" "revoke $OP_DB" 0)" revoke --operator "$OP_USER" --database "$OP_DB" --execute
+  op_check op_exec_revoke 0 '"action":"revoke","production":true,"status":"revoked"' 2
+  op_sql_true "select (select count(*) from teka_v2_release.pilot_household where household_id = '$OP_H1' and revoked_at is not null) = 1 and (select count(*) from teka_v2_release.pilot_household where revoked_at is null) = 0" "household revoked"
+  op_toggles_are on
+}
+op_exec_off_immediate() { op_exec_off op_exec_off_immediate; }
+op_exec_off_final() {
+  op_exec_off op_exec_off_final
+  # History survives closing: approvals, editions and events are all still stored.
+  op_sql_true "select (select count(*) from teka_v2_pilot.lesson_edition) = 2 and (select count(*) from teka_v2_release.edition_approval) = 2 and (select count(*) from teka_v2_release.pilot_household) = 1" "history retained after closing"
+}
+
+# ------------------------------------------------------------------------------------------------ closing checks
+op_least_privilege() { # the runtime role can neither write the release tables nor become the migrator; plus the standing TLS / sealed-class facts
+  op_sql_true "select not pg_has_role('teka_app', 'teka_migrator', 'member') and (select count(*) from pg_class k join pg_namespace n on n.oid = k.relnamespace where n.nspname = 'teka_v2_release' and k.relkind = 'r'
+    and (has_any_column_privilege('teka_app', k.oid, 'INSERT') or has_any_column_privilege('teka_app', k.oid, 'UPDATE') or has_table_privilege('teka_app', k.oid, 'DELETE') or has_table_privilege('teka_app', k.oid, 'TRUNCATE'))) = 0" "teka_app has no write path to the release tables"
+  rb_app_facts
+}
+op_no_leftovers() { [ "$(docker ps -aq --filter "label=$RB_LABEL" --filter "name=^teka-p05c-rb-op" | wc -l | tr -d ' ')" = 0 ]; }
+
+# ------------------------------------------------------------------------------------------------ driver
+operator_finish() {
+  local rc=$?
+  set +e
+  [ -f "$RUN/operator-events.jsonl" ] && $EV summary "$RUN/operator-events.jsonl" "$RUN/evidence/operator-summary.json" "$RUN/evidence/v1.json" | tee -a "$RUN/log.txt"
+  # The private signing keys are synthetic and per run; they are removed with the rig unless --keep.
+  if [ "$KEEP" = 0 ] && [ "$OWNED" = 1 ]; then smoke_down; fi
+  if [ "$KEEP" = 0 ]; then chmod -R u+w "$RUN/opwork" 2>/dev/null; rm -rf "$RUN/opwork/keys" "$RUN/opwork/keys-other"; fi
+  rmdir "$RUN/.operator.lock" 2>/dev/null
+  echo "evidence: $RUN/evidence/operator-summary.json (run directory holds fictional secrets: mode 0700; delete when done)"
+  exit $rc
+}
+
+operator_stage() {
+  [ -n "$RUN" ] && [ -d "$RUN/evidence" ] || die "--run-dir must be the directory of a finished 'run.sh smoke --keep' (no evidence found)"
+  [ ! -e "$RUN/operator-events.jsonl" ] || die "this run directory already holds an operator rehearsal (the database state is one-shot): run a fresh smoke"
+  command -v docker >/dev/null && command -v python3 >/dev/null || die "docker and python3 are required"
+  [[ "$OP_IMAGE_REF" =~ ^teka-p05c-operator(:[A-Za-z0-9._-]+)?$ ]] || die "operator image must be a local teka-p05c-operator image (it is never pulled)"
+  case "$SCOPE" in full|calendar-off) ;; *) die "--scope is full or calendar-off";; esac
+  dk image inspect "$OP_IMAGE_REF" >/dev/null 2>&1 || die "operator image $OP_IMAGE_REF is not present locally (no pull is performed)"
+  OP_IMAGE_ID=$(dk image inspect --format '{{.Id}}' "$OP_IMAGE_REF")
+  OP_PLATFORM=$(dk image inspect --format '{{.Os}}/{{.Architecture}}' "$OP_IMAGE_REF")
+  mkdir "$RUN/.operator.lock" 2>/dev/null || die "another operator stage holds $RUN/.operator.lock"
+  : >"$RUN/operator-events.jsonl"; mkdir -p "$RUN/opwork"; chmod 700 "$RUN/opwork"
+  trap 'operator_finish' EXIT
+  echo "operator image: $OP_IMAGE_ID ($OP_PLATFORM); scope: $SCOPE"
+
+  step op_gate_smoke op_gate_smoke
+  step op_gate_lab op_gate_lab
+  OWNED=1
+  RB_APP_PW=$(sed -E 's#^postgresql://teka_app:([^@]+)@.*#\1#' "$RUN/rbsec/web/teka_database_url")   # for rb_app_facts (the smoke's shell is gone)
+  OP_SYSID=$(RB_SQLDB=postgres rbsql -c "select system_identifier from pg_control_system()")
+  OP_SYSID_WRONG=$(python3 -I -c 'import sys;print((int(sys.argv[1]) + 1) % 10**19)' "$OP_SYSID")
+  [[ "$OP_SYSID" =~ ^[0-9]{1,20}$ ]] || die "no cluster system identifier from the lab database"
+  step op_image_identity op_image_identity
+  step op_image_has_cli op_image_has_cli
+  step op_image_verify op_image_verify
+  step op_baseline op_baseline
+  step op_materials op_materials
+  OP_PIN=$(cat "$RUN/opwork/pin.txt")
+
+  # Refusals first, all on the calendar envelope's subject as the CLI itself reports it (offline preview: no network, no secret mounted).
+  step op_dry_calendar op_dry op_dry_calendar none calendar --operator "$OP_USER"
+  op_subject op_dry_calendar subjectSha256 >"$RUN/opwork/calendar.subject"
+  step op_env_calendar op_env_ok calendar calendar calendar.subject null 0 0
+  step op_neg_non_tty op_neg_non_tty
+  step op_neg_expired op_neg_expired
+  step op_neg_no_backup_receipt op_neg_no_backup_receipt
+  step op_neg_unpinned_key op_neg_unpinned_key
+  step op_neg_wrong_cluster_in_envelope op_neg_wrong_cluster_in_envelope
+  step op_neg_wrong_database_arg op_neg_wrong_database_arg
+  step op_neg_wrong_phrase op_neg_wrong_phrase
+  step op_neg_wrong_system_identifier op_neg_wrong_system_identifier
+
+  # The minimum: a genuine signed calendar execution, then the immediate stop.
+  step op_exec_calendar op_exec_calendar
+  step op_exec_off_immediate op_exec_off_immediate
+  if [ "$SCOPE" = full ]; then
+    step op_exec_publish op_exec_publish
+    step op_neg_switch_skip_readonly op_neg_switch_skip_readonly
+    step op_neg_no_household op_neg_no_household
+    step op_exec_invite op_exec_invite
+    step op_exec_read_only op_exec_read_only
+    step op_exec_on op_exec_on
+    step op_exec_revoke op_exec_revoke
+    step op_exec_off_final op_exec_off_final
+  else
+    skip op_full_sequence NOT_EXECUTED "scope calendar-off: publish, invite, read-only, on, revoke were not run here (the ordinary run rig covers them)"
+  fi
+  step op_least_privilege op_least_privilege
+  step op_no_leftovers op_no_leftovers
+}
+
+# ------------------------------------------------------------------------------------------------ entry
+CMD=${1:-}; shift || true
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --v1-image|--v1-proof|--attested|--archive-proof|--assume-v1-tag|--tools-image) SMOKE_ARGS+=("$1" "${2:?}"); [ "$1" != --tools-image ] || TOOLS_IMAGE=$2; shift 2;;
+    --run-dir) RUN=${2:?}; shift 2;;
+    --operator-image) OP_IMAGE_REF=${2:?}; shift 2;;
+    --scope) SCOPE=${2:?}; shift 2;;
+    --keep) KEEP=1; shift;;
+    *) die "unknown option: $1";;
+  esac
+done
+case "$CMD" in
+  all)
+    [ -n "$RUN" ] || RUN=$(mktemp -d "${TMPDIR:-/tmp}/teka-p05c-operator.XXXXXX")
+    # A smoke rig that already exists belongs to someone else (a running smoke): refuse BEFORE doing anything, remove nothing.
+    docker network inspect "$RB_NET_DB" >/dev/null 2>&1 && die "$RB_NET_DB exists (a smoke rig is up): not touching it; use 'stage --run-dir' for a finished --keep smoke"
+    # The base smoke is the unmodified run.sh.
+    rc=0; bash "$RUNSH" smoke --keep --run-dir "$RUN" ${SMOKE_ARGS[@]+"${SMOKE_ARGS[@]}"} || rc=$?
+    if [ "$rc" != 0 ]; then
+      [ "$KEEP" = 1 ] || smoke_down   # the rig did not exist before this command, so it is ours
+      die "base smoke did not pass (exit $rc): the operator stage was not started"
+    fi
+    operator_stage;;
+  stage) operator_stage;;
+  down) smoke_down;;
+  *) sed -n '2,45p' "${BASH_SOURCE[0]}"; exit 1;;
+esac

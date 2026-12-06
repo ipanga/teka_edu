@@ -1,0 +1,3 @@
+Test Files  48 passed | 1 skipped (49)
+Tests  902 passed | 21 skipped (923)
+[integration] output redaction: 11641 registered value(s); artifact scan: 0 hit(s)

@@ -1,0 +1,6 @@
+{
+  "image": "sha256:f3000c6b62248f6090bfaf71556ee7b2b0d0552455d01ed8e9ca4be82d09ec7d",
+  "imageId": "sha256:f3000c6b62248f6090bfaf71556ee7b2b0d0552455d01ed8e9ca4be82d09ec7d",
+  "migrationTag": "0023_production_purpose",
+  "observedFrom": "Active OVH WEB container attested read-only plus signed baseline receipt and locally verified OCI archive"
+}

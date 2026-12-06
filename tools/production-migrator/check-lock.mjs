@@ -1,7 +1,7 @@
 // Production-migrator dependency isolation check (security image remediation, owner directive 7196d5f5 §5E / §7).
 // The production-migrator image installs ONLY tools/production-migrator/package-lock.json (Dockerfile stage
 // migrator-deps). This check fails unless:
-//   1. the declared dependencies are exactly drizzle-orm, pg and tsx, at the root package.json versions;
+//   1. the declared dependencies are exactly drizzle-orm, pg, tsx and zod, at the root package.json versions;
 //   2. every lock entry equals the root package-lock.json entry for the same path (version, integrity, resolved):
 //      no package or version that the reviewed root graph does not already carry;
 //   3. no dev-only build tooling (drizzle-kit, @esbuild-kit/*, esbuild 0.18.x / 0.25.x carried by drizzle-kit) and
@@ -16,7 +16,7 @@ const pkg = read("./package.json");
 const lock = read("./package-lock.json");
 
 const errors = [];
-const expected = ["drizzle-orm", "pg", "tsx"];
+const expected = ["drizzle-orm", "pg", "tsx", "zod"];
 const declared = Object.keys(pkg.dependencies ?? {}).sort();
 if (JSON.stringify(declared) !== JSON.stringify(expected)) errors.push(`declared dependencies ${declared.join(",")} != ${expected.join(",")}`);
 if (pkg.devDependencies || pkg.optionalDependencies || pkg.peerDependencies) errors.push("only `dependencies` may be declared");

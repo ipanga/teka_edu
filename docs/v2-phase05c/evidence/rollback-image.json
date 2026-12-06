@@ -1,0 +1,8 @@
+{
+  "manifest": "sha256:f3000c6b62248f6090bfaf71556ee7b2b0d0552455d01ed8e9ca4be82d09ec7d",
+  "config": "sha256:9d6c1f2db6014b93e19557a49c26f4710d3efc2a1e2af570acceadfb841f89d3",
+  "release": "17d3b785537f8e0f70661386e819fdc2bfcdbef1",
+  "platform": "linux/amd64",
+  "verifiedLayers": 10,
+  "archiveSha256": "d297b05f172c38f9912d0ed72b618cba279e2cce85a3089696e71befe8ce2143"
+}

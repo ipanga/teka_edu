@@ -1,0 +1,261 @@
+{
+ "verdict": "PASS_WITH_BLOCKERS",
+ "failed": [],
+ "notExecutedOrBlocked": [
+  "progress_write",
+  "v1_rollback_exact_image"
+ ],
+ "v1": {
+  "status": "BLOCKED",
+  "reason": "no_exact_v1_image_supplied"
+ },
+ "rtoMs": 10351,
+ "rpoMs": 874,
+ "steps": {
+  "setup": {
+   "ms": 166,
+   "status": "PASS"
+  },
+  "rig_up": {
+   "ms": 4105,
+   "status": "PASS"
+  },
+  "tls_probes": {
+   "ms": 1089,
+   "status": "PASS"
+  },
+  "prepare_src": {
+   "ms": 1593,
+   "status": "PASS"
+  },
+  "init_db": {
+   "ms": 1156,
+   "status": "PASS"
+  },
+  "migrate_to_v1": {
+   "ms": 1324,
+   "status": "PASS"
+  },
+  "curriculum_seal": {
+   "ms": 1556,
+   "status": "PASS"
+  },
+  "seed_v1": {
+   "ms": 138,
+   "status": "PASS"
+  },
+  "facts_v1": {
+   "ms": 1070,
+   "status": "PASS"
+  },
+  "facts_v1_least_privilege": {
+   "ms": 135,
+   "status": "PASS"
+  },
+  "fingerprint_pre": {
+   "ms": 1053,
+   "status": "PASS"
+  },
+  "journal_pre": {
+   "ms": 1129,
+   "status": "PASS"
+  },
+  "backup_a": {
+   "ms": 482,
+   "status": "PASS"
+  },
+  "backup_a_verify": {
+   "ms": 227,
+   "status": "PASS"
+  },
+  "migrate_all": {
+   "ms": 1159,
+   "status": "PASS"
+  },
+  "facts_v2": {
+   "ms": 1293,
+   "status": "PASS"
+  },
+  "facts_v2_least_privilege": {
+   "ms": 140,
+   "status": "PASS"
+  },
+  "fingerprint_migrated": {
+   "ms": 1985,
+   "status": "PASS"
+  },
+  "journal_migrated": {
+   "ms": 1234,
+   "status": "PASS"
+  },
+  "migration_journal_prefix_and_append": {
+   "ms": 134,
+   "status": "PASS"
+  },
+  "v1_data_preserved_after_migration": {
+   "ms": 134,
+   "status": "PASS"
+  },
+  "toggles_default": {
+   "ms": 1053,
+   "status": "PASS"
+  },
+  "toggles_default_off": {
+   "ms": 133,
+   "status": "PASS"
+  },
+  "make_keys": {
+   "ms": 1105,
+   "status": "PASS"
+  },
+  "make_package_a": {
+   "ms": 1120,
+   "status": "PASS"
+  },
+  "make_package_b": {
+   "ms": 1176,
+   "status": "PASS"
+  },
+  "store_integrity_a": {
+   "ms": 1106,
+   "status": "PASS"
+  },
+  "rel_calendar": {
+   "ms": 1371,
+   "status": "PASS"
+  },
+  "rel_publish_a": {
+   "ms": 1036,
+   "status": "PASS"
+  },
+  "rel_invite_h1": {
+   "ms": 1106,
+   "status": "PASS"
+  },
+  "rel_invite_h2": {
+   "ms": 1051,
+   "status": "PASS"
+  },
+  "rel_read_only": {
+   "ms": 999,
+   "status": "PASS"
+  },
+  "rel_write_on": {
+   "ms": 1000,
+   "status": "PASS"
+  },
+  "rel_publish_b": {
+   "ms": 1094,
+   "status": "PASS"
+  },
+  "store_integrity_ab": {
+   "ms": 1021,
+   "status": "PASS"
+  },
+  "history_after_publish": {
+   "ms": 995,
+   "status": "PASS"
+  },
+  "rel_revoke_h2": {
+   "ms": 1036,
+   "status": "PASS"
+  },
+  "rel_emergency_off": {
+   "ms": 1043,
+   "status": "PASS"
+  },
+  "toggles_off": {
+   "ms": 1014,
+   "status": "PASS"
+  },
+  "toggles_closed": {
+   "ms": 130,
+   "status": "PASS"
+  },
+  "history_after_off": {
+   "ms": 1002,
+   "status": "PASS"
+  },
+  "fingerprint_after_rollback": {
+   "ms": 1012,
+   "status": "PASS"
+  },
+  "v1_data_preserved_after_rollback": {
+   "ms": 132,
+   "status": "PASS"
+  },
+  "backup_b": {
+   "ms": 463,
+   "status": "PASS"
+  },
+  "backup_b_verify": {
+   "ms": 214,
+   "status": "PASS"
+  },
+  "disaster_remove_cluster": {
+   "ms": 232,
+   "status": "PASS"
+  },
+  "restore_cluster": {
+   "ms": 3782,
+   "status": "PASS"
+  },
+  "restore_data": {
+   "ms": 717,
+   "status": "PASS"
+  },
+  "fingerprint_restored": {
+   "ms": 1086,
+   "status": "PASS"
+  },
+  "journal_restored": {
+   "ms": 1035,
+   "status": "PASS"
+  },
+  "restored_journal_equals_migrated": {
+   "ms": 145,
+   "status": "PASS"
+  },
+  "restored_equals_backup_b": {
+   "ms": 134,
+   "status": "PASS"
+  },
+  "restored_store_integrity": {
+   "ms": 991,
+   "status": "PASS"
+  },
+  "facts_restored": {
+   "ms": 1108,
+   "status": "PASS"
+  },
+  "facts_restored_least_privilege": {
+   "ms": 158,
+   "status": "PASS"
+  },
+  "post_backup_marker_lost": {
+   "ms": 147,
+   "status": "PASS"
+  },
+  "restore_point_a": {
+   "ms": 564,
+   "status": "PASS"
+  },
+  "fingerprint_point_a": {
+   "ms": 1107,
+   "status": "PASS"
+  },
+  "journal_point_a": {
+   "ms": 1126,
+   "status": "PASS"
+  },
+  "point_a_journal_equals_pre": {
+   "ms": 145,
+   "status": "PASS"
+  },
+  "point_a_equals_pre_deployment": {
+   "ms": 134,
+   "status": "PASS"
+  }
+ },
+ "scope": "synthetic local Docker rig teka-p05c; timings are NOT a production recovery-time estimate"
+}

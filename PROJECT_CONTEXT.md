@@ -32,6 +32,8 @@ Canonical working directory: `/Users/Apple/Documents/AppDev/Flutter/teka_edu` ·
 
 ## 1. Phase status (as of 2026-11-08)
 
+> **V2 Phase 05-C handoff (2026-12-06, draft, not a verdict).** Branch `codex/v2-phase05c`; V2 disabled in production; recommendation HOLD. Read `docs/v2-phase05c/READINESS.md` (gates), `QA-QC.md`, `PHASE-06-PROPOSAL.md` (proposal only, no authorization). Production deployment, migration and activation are not authorised.
+
 > **Phase 4 — A2 (2026-11-08, latest; Stage 4.0 still NOT READY).**
 >
 > - **Owner decision (2026-11-08).** A2 APPROVED as policy (§2 item 18); B1 future only; all-factor loss DISABLED. This is a policy approval, not acceptance of the implementation.

@@ -18,7 +18,7 @@ import { importCurriculumOnClient } from "../../curriculum/import-lib";
 import { countApplied, runMigrationsOnClient } from "../migrate-lib";
 import { EditorialProvisionRefused, PARTICIPATION_STATEMENT } from "../../operator/provision-editorial-lib";
 import { askAll } from "../../operator/tty";
-import { assertDedicatedTarget, connectMigrator, ProductionDbError, readMigratorSettings } from "./production-db";
+import { assertDedicatedTarget, connectMigrator, ProductionDbError, readMigratorSettings, readTargetFacts } from "./production-db";
 import { productionProvisionRole, productionSeal } from "./purpose-lib";
 import { failureLine, parseCommand } from "./run-lib";
 
@@ -43,7 +43,10 @@ async function main(argv: string[]): Promise<void> {
   const settings = readMigratorSettings(process.env);
   const client = await connectMigrator(settings);
   try {
-    const facts = await assertDedicatedTarget(client, settings.expectedSystemIdentifier);
+    // Explicit expectation: no extra schema = the V1 state; any extra schema must be EXACTLY the reviewed post-0026 set
+    // (partial, unknown, wrong-owner or over-granted schemas stay refused). Not a blanket allowance.
+    const present = (await readTargetFacts(client)).extraSchemas.length;
+    const facts = await assertDedicatedTarget(client, settings.expectedSystemIdentifier, present === 0 ? "v1" : "v2-final");
     console.info(`[production-db] target ok: ${facts.database} as ${facts.currentUser}, ${facts.tlsVersion}, PostgreSQL ${facts.serverVersionNum}, system ${facts.systemIdentifier}`);
     switch (cmd.op) {
       case "verify": {

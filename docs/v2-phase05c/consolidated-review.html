@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file: 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' file:; media-src 'self' file:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Teka — relecture consolidée des médias (Phase 05-C)</title>
+<style>
+  body { font: 1rem/1.45 system-ui, sans-serif; margin: 0 auto; max-width: 80rem; padding: 1rem; color: #1a1a1a; background: #fff; }
+  .bar { display: flex; flex-wrap: wrap; gap: .75rem; align-items: end; margin: 1rem 0; }
+  label { display: block; font-weight: 600; }
+  label.inline { display: inline-flex; gap: .35rem; align-items: center; font-weight: 400; margin-right: 1rem; min-height: 2.75rem; }
+  select, textarea, button, input { font: inherit; }
+  select, button, input[type=text], input[type=date] { min-height: 2.75rem; }
+  select { max-width: 20rem; }
+  textarea { width: 100%; box-sizing: border-box; }
+  :focus-visible { outline: 3px solid #0b57d0; outline-offset: 2px; }
+  #list { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)); padding: 0; list-style: none; }
+  #list > li { border: 1px solid #666; border-radius: .5rem; padding: 1rem; overflow-wrap: anywhere; }
+  #list > li.playing { outline: 4px solid #0b57d0; }
+  h2 { font-size: 1.05rem; margin: 0 0 .5rem; }
+  img { display: block; width: 100%; height: 14rem; object-fit: contain; background: #f2f2f2; }
+  audio { width: 100%; }
+  .text { white-space: pre-wrap; }
+  .transcript { font-size: 1.15rem; }
+  small { display: block; color: #444; }
+  .warn { border-left: 4px solid #8a5300; padding-left: .75rem; }
+  .gate { border-left: 4px solid #666; padding-left: .75rem; margin: .5rem 0; }
+  .gate.no { border-color: #a40000; }
+  .gate.yes { border-color: #1b6e2d; }
+  .tag { display: inline-block; border: 1px solid #666; border-radius: .75rem; padding: 0 .5rem; margin: 0 .25rem .25rem 0; font-size: .85rem; }
+  fieldset { border: 1px solid #bbb; padding: .5rem; margin: .5rem 0; }
+  .nobytes { background: #fff7e6; }
+  body.sheet #list { grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: .5rem; }
+  body.sheet #list > li { padding: .5rem; font-size: .85rem; }
+  body.sheet img { height: 9rem; }
+  body.sheet .detail { display: none; }
+  #editions { display: grid; gap: .5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); padding: 0; list-style: none; }
+  #editions > li { border: 1px solid #666; border-radius: .5rem; padding: .5rem; overflow-wrap: anywhere; }
+  #editions button { width: 100%; text-align: left; }
+  #editions button[aria-pressed=true] { border: 3px solid #0b57d0; background: #e8f0fe; font-weight: 600; }
+  #editions details { font-size: .85rem; }
+  @media print { #editionsec, .bar, .warn, #queue, .detail, #pages, button { display: none; } #list > li { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Relecture consolidée des médias — Phase 05-C</h1>
+  <p class="warn">Outil pour l’adulte, hors de l’interface enfant. Hors ligne : aucun appel réseau, tout est local. Un contrôle technique n’est ni une relecture humaine, ni une autorisation de droits. Vos avis portent sur des octets précis (SHA-256). Ils ne publient rien. <strong>Les droits juridiques de chaque source sont en attente de vérification</strong> ; cette page ne peut pas les accorder.</p>
+  <p id="summary" role="status">Chargement…</p>
+  <progress id="progress" value="0" max="1" aria-label="Progression des décisions"></progress>
+  <p id="message" role="status"></p>
+  <details><summary>Avertissements du catalogue</summary><ul id="warnings"></ul></details>
+
+  <nav id="editionsec" aria-labelledby="ed-h">
+    <h2 id="ed-h">Leçons corrigées</h2>
+    <p id="ed-intro"></p>
+    <p id="edition-status" role="status"></p>
+    <ol id="editions"></ol>
+  </nav>
+
+  <div class="bar">
+    <div><label for="f-edition">Leçon corrigée</label><select id="f-edition"></select></div>
+    <div><label for="f-scope">Périmètre</label><select id="f-scope"></select></div>
+    <div><label for="f-grade">Section</label><select id="f-grade"></select></div>
+    <div><label for="f-lesson">Leçon</label><select id="f-lesson"></select></div>
+    <div><label for="f-kind">Type</label><select id="f-kind"></select></div>
+    <div><label for="f-status">Décision</label><select id="f-status"></select></div>
+    <div><label for="f-gate">Porte humaine</label><select id="f-gate"></select></div>
+    <button type="button" id="reset">Réinitialiser les filtres</button>
+    <button type="button" id="view" aria-pressed="false">Planche contact</button>
+    <button type="button" id="export">Exporter (JSON)</button>
+    <div><label for="import">Importer un export (actuel, Phase 05 ou Phase 04)</label><input type="file" id="import" accept="application/json,.json"></div>
+  </div>
+  <div class="bar" id="queue">
+    <button type="button" id="play">Lire la file filtrée</button>
+    <button type="button" id="next" disabled>Suivant</button>
+    <button type="button" id="stop" disabled>Arrêter</button>
+    <span id="now" role="status"></span>
+  </div>
+  <ul id="list"></ul>
+  <div class="bar" id="pages">
+    <button type="button" id="back">Page précédente</button>
+    <span id="page"></span>
+    <button type="button" id="forward">Page suivante</button>
+  </div>
+</main>
+<script src="catalog.js"></script>
+<script>
+"use strict";
+(() => {
+  // Same store and schema as the Phase 05 gallery: its saved decisions and its exports stay valid.
+  const STORE = "teka-media-validator/1";
+  const SCHEMA = "teka-media-validation/1";
+  const GATES = "teka-media-gates/1";
+  const LEGACY = "teka-media-review-opinions/1";
+  const RECEIPTS = STORE + "/receipts";
+  const STATUS = { pending: "À relire", accepted: "Accepté (octets)", rejected: "Refusé", regenerate: "À régénérer",
+    "legacy-reviewed": "Relu (ancien avis, pas une acceptation)" };
+  const LEGACY_STATUS = { unreviewed: null, reviewed: "legacy-reviewed", correction: "regenerate", reject: "rejected" };
+  const GATE_STATE = { todo: "À faire", ok: "Validé", revise: "À corriger", refuse: "Refusé" };
+  const GATE_NAME = { educator: "Relecture éducative qualifiée", listening: "Écoute par un francophone qualifié",
+    PS: "Test enfant supervisé — PS", MS: "Test enfant supervisé — MS", GS: "Test enfant supervisé — GS" };
+  const SCOPE = { pilote: "Pilote (22 éditions corrigées, 15 dates)", nouveau: "Nouveaux médias 05-B (6 images + 46 audios)",
+    partage: "Oka et tutoriel partagés", "non-resolu": "Médias actifs non résolus", "sans-octets": "Sans octets fournis" };
+  const TAGS = { pronunciation: "Prononciation", intonation: "Intonation", liaison: "Liaison" };
+  const KIND = { audio: "Audio", illustration: "Illustration" };
+  const PAGE = 40, NOTE_MAX = 4000;
+  const SHA = /^[0-9a-f]{64}$/;
+  const SRC = /^media\/[0-9a-f]{64}\.(webp|png|jpg|wav|mp3|ogg)$/;
+
+  const $ = id => document.getElementById(id);
+  const el = (tag, text, attrs) => {
+    const node = document.createElement(tag);
+    if (text !== undefined && text !== null) node.textContent = String(text);
+    for (const [k, v] of Object.entries(attrs || {})) node.setAttribute(k, v);
+    return node;
+  };
+
+  const catalog = window.TEKA_CONSOLIDATED;
+  if (!catalog || catalog.schema !== "teka-consolidated-catalog/1" || !Array.isArray(catalog.items)) {
+    $("summary").textContent = "Catalogue absent. Générez le dossier avec build-consolidated-review.py puis ouvrez sa copie de cette page.";
+    return;
+  }
+  const items = catalog.items.filter(i => SHA.test(i.sha256) && (!i.hasBytes || SRC.test(i.src)));
+  const bySha = new Map(items.map(i => [i.sha256, i]));
+  const prior = item => item.history[item.history.length - 1];
+  const locked = item => prior(item)?.status === "accepted";
+
+  const clean = raw => {
+    if (!raw || typeof raw !== "object" || !Object.hasOwn(STATUS, raw.status)) return null;
+    if (typeof raw.note !== "string" || raw.note.length > NOTE_MAX) return null;
+    if (!Array.isArray(raw.tags) || !raw.tags.every(t => Object.hasOwn(TAGS, t))) return null;
+    if (typeof raw.updatedAt !== "string" || Number.isNaN(Date.parse(raw.updatedAt))) return null;
+    return { status: raw.status, note: raw.note, tags: [...new Set(raw.tags)], updatedAt: raw.updatedAt };
+  };
+  const cleanGate = raw => {
+    if (!raw || !Object.hasOwn(GATE_STATE, raw.state) || typeof raw.by !== "string" || raw.by.length > 120
+      || typeof raw.on !== "string" || !/^(\d{4}-\d{2}-\d{2})?$/.test(raw.on) || typeof raw.note !== "string" || raw.note.length > NOTE_MAX) return null;
+    return { state: raw.state, by: raw.by, on: raw.on, note: raw.note };
+  };
+
+  const isText = v => typeof v === "string";
+  const validReceipt = r => !!r && r.schema === LEGACY && isText(r.exportedAt) && !Number.isNaN(Date.parse(r.exportedAt))
+    && Array.isArray(r.records) && r.records.every(x => x && isText(x.key) && isText(x.note)
+      && (x.reviewerOpinion === null || Object.hasOwn(LEGACY_STATUS, x.reviewerOpinion))) && typeof r.conflict === "boolean";
+  let receipts = Object.create(null);
+  const addReceipts = (sha, list) => {
+    const found = receipts[sha] || [];
+    const known = new Set(found.map(r => JSON.stringify(r)));
+    for (const r of list) { const key = JSON.stringify(r); if (!known.has(key)) { known.add(key); found.push(r); } }
+    if (found.length) receipts[sha] = found;
+  };
+
+  let saved = Object.create(null);
+  let gates = Object.create(null);
+  let persistent = true;
+  try {
+    for (const [sha, raw] of Object.entries(JSON.parse(localStorage.getItem(STORE) || "{}"))) {
+      const record = clean(raw);
+      if (SHA.test(sha) && record) saved[sha] = record;
+    }
+    for (const [sha, list] of Object.entries(JSON.parse(localStorage.getItem(RECEIPTS) || "{}"))) {
+      if (!SHA.test(sha) || !Array.isArray(list) || !list.every(validReceipt)) throw new Error("receipts");
+      addReceipts(sha, list);
+    }
+    for (const [sha, byGate] of Object.entries(JSON.parse(localStorage.getItem(GATES) || "{}"))) {
+      if (!SHA.test(sha)) continue;
+      for (const [name, raw] of Object.entries(byGate)) {
+        const g = cleanGate(raw);
+        if (g && Object.hasOwn(GATE_NAME, name)) (gates[sha] ||= {})[name] = g;
+      }
+    }
+  } catch {
+    persistent = false;
+    $("message").textContent = "Progression locale illisible : elle n’est pas écrasée. Exportez avant de fermer.";
+  }
+  const persist = () => {
+    if (!persistent) return;
+    try {
+      localStorage.setItem(RECEIPTS, JSON.stringify(receipts));
+      localStorage.setItem(STORE, JSON.stringify(saved));
+      localStorage.setItem(GATES, JSON.stringify(gates));
+    } catch { persistent = false; $("message").textContent = "Enregistrement local impossible : exportez avant de fermer."; }
+  };
+
+  const current = item => {
+    const own = saved[item.sha256];
+    const old = prior(item);
+    const base = own || { status: old?.status || "pending", note: "", tags: (old?.tags || item.tags).filter(t => Object.hasOwn(TAGS, t)), updatedAt: "" };
+    return locked(item) ? { ...base, status: "accepted" } : base;
+  };
+
+  // Human gates that apply to one item. The technical gate is automatic and never replaces them.
+  const gateNames = item => {
+    const grades = [...new Set(item.uses.map(u => u.grade).filter(Boolean))];
+    const names = ["educator"];
+    if (item.kind === "audio") names.push("listening");
+    for (const g of (grades.length ? grades : ["PS", "MS", "GS"])) if (g in GATE_NAME) names.push(g);
+    return [...new Set(names)];
+  };
+  const gateOf = (item, name) => gates[item.sha256]?.[name] || { state: "todo", by: "", on: "", note: "" };
+  const humanDone = item => gateNames(item).every(n => gateOf(item, n).state === "ok");
+  const missing = item => {
+    const out = [];
+    if (!item.hasBytes) out.push("octets à fournir");
+    else if (!item.technical.automated) out.push("contrôle technique");
+    for (const n of gateNames(item)) if (gateOf(item, n).state !== "ok") out.push(GATE_NAME[n]);
+    out.push("autorisation de droits (en attente, hors de cette page)");
+    return out;
+  };
+
+  // Corrected-edition index: the 22 version-2 editions, each with its pinned media digests.
+  const EDITIONS = (Array.isArray(catalog.editionIndex) ? catalog.editionIndex : []).filter(e => e && typeof e.lessonId === "string" && Array.isArray(e.pins));
+  const editionOf = new Map(EDITIONS.map(e => [e.lessonId, e]));
+  const editionShas = new Map(EDITIONS.map(e => [e.lessonId, new Set(e.pins.map(p => p.sha256))]));
+  const editionLabel = e => e.date + " · " + e.grade + " · " + e.title + " (" + e.lessonId + ", v" + e.version + ")";
+
+  const lessonKey = use => [use.date, use.grade, use.title].filter(Boolean).join(" · ");
+  const scopeOf = item => [...item.scope, ...(item.hasBytes ? [] : ["sans-octets"])];
+  const matches = item => {
+    const scope = $("f-scope").value, grade = $("f-grade").value, lesson = $("f-lesson").value;
+    const uses = item.uses.filter(u => (!grade || u.grade === grade) && (!lesson || lessonKey(u) === lesson));
+    const gate = $("f-gate").value;
+    const edition = $("f-edition").value;
+    return (!scope || scopeOf(item).includes(scope))
+      && (!edition || editionShas.get(edition)?.has(item.sha256) === true)
+      && (!(grade || lesson) || uses.length > 0)
+      && (!$("f-kind").value || item.kind === $("f-kind").value)
+      && (!$("f-status").value || current(item).status === $("f-status").value)
+      && (!gate || (gate === "done" ? humanDone(item) : !humanDone(item)));
+  };
+
+  let shown = [], page = 0;
+  const summary = () => {
+    const decided = items.filter(i => !["pending", "legacy-reviewed"].includes(current(i).status)).length;
+    const human = items.filter(humanDone).length;
+    $("progress").max = items.length || 1;
+    $("progress").value = decided;
+    $("summary").textContent = items.length + " médias uniques (" + catalog.counts.sansOctets + " sans octets fournis). "
+      + decided + " avec décision, dont " + items.filter(locked).length + " acceptation(s) antérieure(s) verrouillée(s). "
+      + human + " avec toutes les portes humaines validées. Prêts à diffuser : 0 (droits en attente). " + shown.length + " dans la sélection.";
+  };
+
+  const player = new Audio();
+  let queue = [], position = -1;
+  const mark = () => { for (const li of $("list").children) li.classList.toggle("playing", li.dataset.sha === queue[position]?.sha256); };
+  const stop = message => {
+    player.pause(); queue = []; position = -1;
+    $("next").disabled = $("stop").disabled = true;
+    $("now").textContent = message || "";
+    mark();
+  };
+  const step = () => {
+    position += 1;
+    if (position >= queue.length) return stop("File terminée.");
+    const item = queue[position];
+    page = Math.max(0, Math.floor(shown.indexOf(item) / PAGE));
+    render();
+    $("now").textContent = (position + 1) + " / " + queue.length + " : " + (item.transcripts[0] || item.ids[0]);
+    player.src = item.src;
+    player.play().catch(error => { if (error.name !== "AbortError") $("now").textContent = "Lecture impossible : " + item.ids[0] + ". Utilisez « Suivant »."; });
+  };
+  player.addEventListener("ended", step);
+
+  function rightsBlock(item) {
+    const r = item.rights, box = el("details");
+    box.append(el("summary", "Droits : " + r.label + " — autorisation en attente"));
+    for (const c of r.claims) box.append(el("p", c, { class: "text" }));
+    box.append(el("small", "Sources : " + catalog.rightsSources + ". Les sources primaires sont vérifiées séparément ; cette liste n’est pas une conclusion juridique."));
+    return box;
+  }
+  function provenanceBlock(item) {
+    const box = el("details");
+    box.append(el("summary", "Provenance et contrôle technique"));
+    const t = item.technical;
+    box.append(el("p", item.hasBytes
+      ? "Contrôle technique automatique : " + (t.automated ? "réussi" : "ÉCHEC") + " (" + (t.checks.join(", ") || "aucun") + (t.failed.length ? " ; échec : " + t.failed.join(", ") : "") + ")."
+      : "Octets non fournis : seule l’empreinte et l’utilisation sont connues. Impossible de lire, d’écouter ou d’accepter.", { class: "text" }));
+    for (const [k, v] of Object.entries(item.provenance)) box.append(el("p", k + " : " + (typeof v === "string" ? v : JSON.stringify(v)), { class: "text" }));
+    return box;
+  }
+
+  function gateFieldset(item, name, li) {
+    const g = gateOf(item, name);
+    const set = el("fieldset");
+    set.append(el("legend", GATE_NAME[name]));
+    const id = "g-" + item.sha256.slice(0, 10) + "-" + name;
+    const state = el("select", null, { id: id + "-s", "aria-label": GATE_NAME[name] + " : état" });
+    for (const [v, label] of Object.entries(GATE_STATE)) state.append(el("option", label, { value: v }));
+    state.value = g.state;
+    const by = el("input", null, { type: "text", id: id + "-b", maxlength: "120", placeholder: "Nom de la personne" });
+    by.value = g.by;
+    const on = el("input", null, { type: "date", id: id + "-d" });
+    on.value = g.on;
+    const note = el("textarea", null, { id: id + "-n", rows: "2", maxlength: String(NOTE_MAX), "aria-label": "Preuve ou remarque" });
+    note.value = g.note;
+    const update = () => {
+      (gates[item.sha256] ||= {})[name] = { state: state.value, by: by.value, on: on.value, note: note.value };
+      persist();
+      const done = humanDone(item);
+      li.querySelector(".gate").className = "gate " + (done ? "yes" : "no");
+      li.querySelector(".gate").textContent = "Prêt à diffuser : non. Manque : " + missing(item).join(" ; ") + ".";
+      summary();
+    };
+    for (const f of [state, by, on, note]) f.addEventListener(f === state || f === on ? "change" : "input", update);
+    const row = el("div", null, { class: "bar" });
+    for (const [label, node, ctl] of [["État", state, "-s"], ["Par", by, "-b"], ["Date", on, "-d"]]) {
+      const w = el("div"); w.append(el("label", label, { for: id + ctl }), node); row.append(w);
+    }
+    set.append(row, el("label", "Preuve ou remarque", { for: id + "-n" }), note);
+    return set;
+  }
+
+  function card(item, index) {
+    const state = current(item);
+    const li = el("li", null, { "data-sha": item.sha256, class: item.hasBytes ? "" : "nobytes" });
+    li.append(el("h2", item.ids.join(" · ")));
+    const tags = el("div");
+    for (const s of scopeOf(item)) tags.append(el("span", SCOPE[s], { class: "tag" }));
+    li.append(tags);
+    const bad = () => el("p", "Fichier illisible. Ne pas considérer ce média comme relu.", { role: "alert" });
+    if (!item.hasBytes) {
+      li.append(el("p", "Octets non fournis dans ce dossier. Ajoutez le catalogue Phase 05 avec --previous-catalog pour les relire.", { class: "warn" }));
+    } else if (item.kind === "audio") {
+      const audio = el("audio", null, { controls: "", preload: "none", src: item.src, "aria-label": "Écouter " + item.ids[0] });
+      audio.addEventListener("error", () => audio.replaceWith(bad()));
+      audio.addEventListener("play", () => { stop(); for (const o of document.querySelectorAll("audio")) if (o !== audio) o.pause(); });
+      li.append(audio);
+    } else {
+      const image = el("img", null, { src: item.src, loading: "lazy", alt: item.alts.join(" ") || item.ids[0] });
+      image.addEventListener("error", () => image.replaceWith(bad()));
+      li.append(image);
+    }
+    if (item.kind === "audio") li.append(el("p", item.transcripts.join("\n") || "(transcription absente)", { class: "text transcript" }));
+    else li.append(el("p", item.alts.join("\n") || "(texte alternatif absent)", { class: "text" }));
+    li.append(el("small", STATUS[state.status] + (locked(item) ? " · verrouillé (acceptation antérieure)" : "")));
+    const gate = el("p", null, { class: "gate no" });
+    gate.textContent = "Prêt à diffuser : non. Manque : " + missing(item).join(" ; ") + ".";
+    li.append(gate);
+    if (item.modifiedFrom.length) li.append(el("p", "Octets différents de l’empreinte déclarée : aucune décision antérieure n’est héritée.", { class: "warn" }));
+
+    const detail = el("div", null, { class: "detail" });
+    const uses = el("details");
+    uses.append(el("summary", item.uses.length + " utilisation(s)"));
+    for (const use of item.uses) uses.append(el("p", lessonKey(use) + " — " + use.role));
+    const history = el("details");
+    history.append(el("summary", "Décisions antérieures (" + item.history.length + ")"));
+    for (const d of item.history) history.append(el("p", [STATUS[d.status], d.date, d.source, d.tags.join(", "), d.notes].filter(Boolean).join(" · "), { class: "text" }));
+    const legacy = receipts[item.sha256] || [];
+    const older = el("details");
+    older.append(el("summary", "Anciens avis importés (" + legacy.length + ")"));
+    for (const r of legacy) for (const x of r.records) older.append(el("p", [r.exportedAt, x.key, x.reviewerOpinion || "verrouillé", x.priorDisposition, x.note].filter(Boolean).join(" · "), { class: "text" }));
+    detail.append(uses, provenanceBlock(item), rightsBlock(item), history, older, el("small", "SHA-256 : " + item.sha256), el("small", "Sources : " + item.sources.join(" · ")));
+
+    if (item.hasBytes) {
+      const select = el("select", null, { id: "s" + index });
+      for (const [value, label] of Object.entries(STATUS)) if (value !== "legacy-reviewed" || state.status === value) select.append(el("option", label, { value }));
+      select.value = state.status;
+      select.disabled = locked(item);
+      const note = el("textarea", null, { id: "n" + index, rows: "3", maxlength: String(NOTE_MAX) });
+      note.value = state.note;
+      const points = el("fieldset");
+      points.append(el("legend", "Points à revoir"));
+      const boxes = (item.kind === "audio" ? Object.entries(TAGS) : []).map(([value, label]) => {
+        const box = el("input", null, { type: "checkbox", value });
+        box.checked = state.tags.includes(value);
+        const wrap = el("label", null, { class: "inline" });
+        wrap.append(box, label);
+        points.append(wrap);
+        return box;
+      });
+      const update = () => {
+        saved[item.sha256] = { status: locked(item) ? "accepted" : select.value, note: note.value,
+          tags: boxes.length ? boxes.filter(b => b.checked).map(b => b.value) : state.tags, updatedAt: new Date().toISOString() };
+        persist();
+        li.querySelector("small").textContent = STATUS[current(item).status] + (locked(item) ? " · verrouillé (acceptation antérieure)" : "");
+        summary();
+      };
+      select.addEventListener("change", update);
+      note.addEventListener("input", update);
+      for (const box of boxes) box.addEventListener("change", update);
+      detail.append(el("label", "Décision sur ces octets (avis, pas une diffusion)", { for: "s" + index }), select);
+      if (boxes.length) detail.append(points);
+      detail.append(el("label", "Notes", { for: "n" + index }), note);
+      for (const name of gateNames(item)) detail.append(gateFieldset(item, name, li));
+    }
+    li.append(detail);
+    return li;
+  }
+
+  function render() {
+    const pages = Math.max(1, Math.ceil(shown.length / PAGE));
+    page = Math.min(page, pages - 1);
+    $("list").replaceChildren(...shown.slice(page * PAGE, (page + 1) * PAGE).map(card));
+    $("page").textContent = "Page " + (page + 1) + " / " + pages;
+    $("back").disabled = page === 0;
+    $("forward").disabled = page >= pages - 1;
+    mark(); summary();
+  }
+  const syncEditions = () => {
+    const chosen = $("f-edition").value;
+    for (const b of $("editions").querySelectorAll("button")) b.setAttribute("aria-pressed", String(b.dataset.edition === chosen));
+    const e = editionOf.get(chosen);
+    $("edition-status").textContent = e
+      ? "Leçon corrigée : " + editionLabel(e) + ". " + e.pins.length + " utilisation(s) épinglée(s), dont " + e.newMedia + " nouvelle(s) ; " + shown.length + " média(s) affiché(s)."
+      : EDITIONS.length + " leçons corrigées. Aucune sélectionnée.";
+  };
+  const filter = () => { stop(); shown = items.filter(matches); page = 0; render(); syncEditions(); };
+  function options(id, pairs) {
+    $(id).replaceChildren(el("option", "Tous", { value: "" }), ...pairs.map(([value, label]) => el("option", label, { value })));
+    $(id).addEventListener("change", filter);
+  }
+  const allUses = items.flatMap(i => i.uses);
+  options("f-edition", EDITIONS.map(e => [e.lessonId, editionLabel(e)]));
+  // Keyboard-operable index: native buttons (Enter or Space). Pressing the active one clears the choice.
+  for (const e of EDITIONS) {
+    const li = el("li");
+    const b = el("button", e.date + " · " + e.grade + " · " + e.title, { type: "button", "data-edition": e.lessonId, "aria-pressed": "false" });
+    b.addEventListener("click", () => { $("f-edition").value = $("f-edition").value === e.lessonId ? "" : e.lessonId; filter(); });
+    const pins = el("details");
+    pins.append(el("summary", e.lessonId + " v" + e.version + " : " + e.pins.length + " média(s) épinglé(s), " + e.newMedia + " nouveau(x)"));
+    for (const p of e.pins) pins.append(el("small", p.mediaId + "@" + p.version + " · " + p.sha256 + " · " + p.role));
+    if (!e.pins.length) pins.append(el("small", "Aucun média épinglé pour cette édition."));
+    li.append(b, pins);
+    $("editions").append(li);
+  }
+  $("ed-intro").textContent = EDITIONS.length
+    ? EDITIONS.length + " éditions corrigées (version 2) sur " + new Set(EDITIONS.map(e => e.date)).size + " dates. Choisissez-en une pour voir ses médias épinglés, même si ses médias n’ont pas changé."
+    : "Aucun index des éditions corrigées dans ce catalogue.";
+  $("editionsec").hidden = !EDITIONS.length;
+  options("f-scope", Object.entries(SCOPE));
+  options("f-grade", [...new Set(allUses.map(u => u.grade).filter(Boolean))].sort().map(v => [v, v]));
+  options("f-lesson", [...new Set(allUses.map(lessonKey))].sort().map(v => [v, v]));
+  options("f-kind", Object.entries(KIND));
+  options("f-status", Object.entries(STATUS));
+  options("f-gate", [["done", "Toutes les portes validées"], ["open", "Portes encore ouvertes"]]);
+
+  $("reset").addEventListener("click", () => {
+    for (const id of ["f-edition", "f-scope", "f-grade", "f-lesson", "f-kind", "f-status", "f-gate"]) $(id).value = "";
+    filter();
+  });
+  $("view").addEventListener("click", () => $("view").setAttribute("aria-pressed", String(document.body.classList.toggle("sheet"))));
+  $("back").addEventListener("click", () => { page -= 1; render(); });
+  $("forward").addEventListener("click", () => { page += 1; render(); });
+  $("play").addEventListener("click", () => {
+    stop();
+    for (const a of document.querySelectorAll("audio")) a.pause();
+    queue = shown.filter(i => i.kind === "audio" && i.hasBytes);
+    if (!queue.length) return stop("Aucun audio dans la sélection.");
+    $("next").disabled = $("stop").disabled = false;
+    step();
+  });
+  $("next").addEventListener("click", step);
+  $("stop").addEventListener("click", () => stop("Arrêté."));
+
+  $("export").addEventListener("click", () => {
+    const payload = {
+      schema: SCHEMA, exportedAt: new Date().toISOString(),
+      releaseApproval: "none", rightsApproval: "none", educationalApproval: "none",
+      records: items.filter(i => saved[i.sha256] || locked(i) || receipts[i.sha256]).map(i => ({
+        sha256: i.sha256, kind: i.kind, ids: i.ids, ...current(i), updatedAt: saved[i.sha256]?.updatedAt || null,
+        lockedByPriorAcceptance: locked(i), history: i.history, legacyReceipts: receipts[i.sha256] || []
+      })),
+      // Evidence of human gates, per exact digest. Earlier pages ignore this key.
+      gates: Object.entries(gates).filter(([sha]) => bySha.has(sha)).map(([sha, g]) => ({ sha256: sha, ids: bySha.get(sha).ids, gates: g }))
+    };
+    const url = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2) + "\n"], { type: "application/json" }));
+    const link = el("a", null, { href: url, download: "teka-relecture-consolidee-" + payload.exportedAt.slice(0, 10) + ".json" });
+    document.body.append(link); link.click(); link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+
+  const when = date => Date.parse(/^\d{4}-\d{2}-\d{2}$/.test(date) ? date + "T23:59:59.999Z" : date);
+  const importLegacy = data => {
+    const time = typeof data.exportedAt === "string" && /^\d{4}-\d{2}-\d{2}T/.test(data.exportedAt) ? Date.parse(data.exportedAt) : NaN;
+    if (Number.isNaN(time)) throw new Error("date d’export absente ou invalide");
+    const groups = new Map();
+    for (const raw of data.records) {
+      if (!raw || !SHA.test(raw.sha256) || typeof raw.key !== "string" || !raw.key.endsWith("+" + raw.sha256)) throw new Error("empreinte invalide ou incohérente");
+      const opinion = raw.reviewerOpinion;
+      if (typeof raw.note !== "string" || raw.note.length > NOTE_MAX) throw new Error("note invalide");
+      if (!(opinion === null ? raw.statusLocked === true : Object.hasOwn(LEGACY_STATUS, opinion))) throw new Error("avis invalide");
+      const record = { key: raw.key, reviewerOpinion: opinion, note: raw.note };
+      if (typeof raw.priorDisposition === "string") record.priorDisposition = raw.priorDisposition;
+      if (!groups.has(raw.sha256)) groups.set(raw.sha256, []);
+      groups.get(raw.sha256).push(record);
+    }
+    let applied = 0, kept = 0, unknown = 0, empty = 0;
+    const conflicts = [];
+    for (const [sha, records] of groups) {
+      const item = bySha.get(sha);
+      if (!item) { unknown += 1; continue; }
+      const statuses = [...new Set(records.map(r => LEGACY_STATUS[r.reviewerOpinion]).filter(Boolean))];
+      const note = [...new Set(records.map(r => r.note).filter(n => n.trim()))].join("\n");
+      const conflict = statuses.length > 1 || note.length > NOTE_MAX;
+      addReceipts(sha, [{ schema: LEGACY, exportedAt: data.exportedAt, records, conflict }]);
+      if (conflict) { conflicts.push(item.ids[0] + " (" + sha.slice(0, 12) + ")"); continue; }
+      if (!statuses.length && !note) { empty += 1; continue; }
+      const own = saved[sha], old = prior(item);
+      if (locked(item) || (own && Date.parse(own.updatedAt) >= time) || (old && !(when(old.date) < time))) { kept += 1; continue; }
+      const now = current(item);
+      saved[sha] = { status: statuses[0] || now.status, note: note || now.note, tags: now.tags, updatedAt: data.exportedAt };
+      applied += 1;
+    }
+    persist(); filter();
+    $("message").textContent = "Import de l’ancien avis : " + applied + " appliqué(s), " + kept + " conservé(s), " + empty + " sans avis, "
+      + unknown + " ignoré(s), " + conflicts.length + " contradictoire(s) non appliqué(s)" + (conflicts.length ? " : " + conflicts.join(", ") : "") + ".";
+  };
+
+  // All or nothing on format errors. Digests absent from this catalog are never applied; a newer local entry is kept.
+  $("import").addEventListener("change", async () => {
+    const file = $("import").files[0];
+    $("import").value = "";
+    if (!file) return;
+    try {
+      if (file.size > 8000000) throw new Error("fichier trop volumineux");
+      const data = JSON.parse(await file.text());
+      if (![SCHEMA, LEGACY].includes(data?.schema) || !Array.isArray(data.records)) throw new Error("format non reconnu");
+      if (data.schema === LEGACY) return importLegacy(data);
+      const seen = new Set(), updates = [], carried = [], gateUpdates = [];
+      let unknown = 0, kept = 0;
+      for (const raw of data.records) {
+        if (!raw || !SHA.test(raw.sha256) || seen.has(raw.sha256)) throw new Error("empreinte invalide ou en double");
+        seen.add(raw.sha256);
+        const list = raw.legacyReceipts ?? [];
+        if (!Array.isArray(list) || !list.every(validReceipt)) throw new Error("ancien avis invalide");
+        if (bySha.has(raw.sha256)) carried.push([raw.sha256, list]);
+        if (raw.updatedAt === null && (raw.lockedByPriorAcceptance === true || list.length)) continue;
+        const record = clean(raw);
+        if (!record) throw new Error("décision invalide");
+        const item = bySha.get(raw.sha256);
+        if (!item) unknown += 1;
+        else if ((locked(item) && record.status !== "accepted") || (saved[raw.sha256] && Date.parse(saved[raw.sha256].updatedAt) >= Date.parse(record.updatedAt))) kept += 1;
+        else updates.push([raw.sha256, record]);
+      }
+      if (data.gates !== undefined) {
+        if (!Array.isArray(data.gates)) throw new Error("portes invalides");
+        for (const entry of data.gates) {
+          if (!entry || !SHA.test(entry.sha256) || !entry.gates || typeof entry.gates !== "object") throw new Error("porte invalide");
+          for (const [name, raw] of Object.entries(entry.gates)) {
+            const g = cleanGate(raw);
+            if (!g || !Object.hasOwn(GATE_NAME, name)) throw new Error("porte invalide");
+            // Never downgrade or overwrite existing evidence with an empty "todo".
+            if (bySha.has(entry.sha256) && g.state !== "todo" && !gates[entry.sha256]?.[name]) gateUpdates.push([entry.sha256, name, g]);
+          }
+        }
+      }
+      for (const [sha, record] of updates) saved[sha] = record;
+      for (const [sha, list] of carried) addReceipts(sha, list);
+      for (const [sha, name, g] of gateUpdates) (gates[sha] ||= {})[name] = g;
+      persist(); filter();
+      $("message").textContent = "Import : " + updates.length + " décision(s) appliquée(s), " + kept + " conservée(s) (locale plus récente ou verrouillée), "
+        + gateUpdates.length + " porte(s) ajoutée(s), " + unknown + " ignorée(s) (empreinte absente du catalogue).";
+    } catch (error) {
+      $("message").textContent = "Import refusé, rien n’a été modifié : " + error.message + ".";
+    }
+  });
+
+  for (const message of [...catalog.warnings, ...catalog.unresolved.map(r => "Référence de leçon sans fichier : " + r)]) $("warnings").append(el("li", message));
+  filter();
+})();
+</script>
+</body>
+</html>

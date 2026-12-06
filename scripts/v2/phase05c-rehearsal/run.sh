@@ -1,0 +1,675 @@
+#!/usr/bin/env bash
+# Phase 05-C WORK ORDER B: isolated, repeatable rollback / recovery rehearsal with RTO / RPO evidence.
+# Documentation: docs/v2-phase05c/ROLLBACK-REHEARSAL.md. Status when written: authored, see the document for what has run.
+#
+# ISOLATION. Everything is a disposable local Docker resource whose name starts with `teka-p05c` and carries the label
+# teka.p05c=1: network teka-p05c-net (--internal: no route out, nothing is published to the host), container teka-p05c-pg
+# (PostgreSQL 17, TLS 1.3 only, plaintext refused), volumes teka-p05c-pgdata / teka-p05c-tls, and short-lived
+# teka-p05c-tools-* containers. No production host, secret, registry or remote is addressed; images are NEVER pulled
+# (`--pull never`; a missing image is a refusal). Accounts, keys, certificates and passwords are generated here, fictional,
+# kept in a 0700 run directory and never printed.
+#
+# Usage:
+#   run.sh v1check  [--v1-image REF@sha256:... --v1-proof FILE]      offline (no Docker): the exact-V1-image gate only
+#   run.sh run      [options]                                         full rehearsal (creates and, unless --keep, removes the rig)
+#   run.sh smoke    [options]                                         exact-V1-image rollback smoke on a production-shaped isolated rig
+#                                                                     (needs --v1-image + --v1-proof; never substitutes another image)
+#   run.sh down                                                       remove ONLY the `run` rig (teka-p05c-*, label teka.p05c=1)
+#   run.sh smoke-down                                                 remove ONLY the `smoke` rig (teka-p05c-rb-*, label teka.p05c.rb=1)
+# Options (run, smoke):
+#   --v1-image REF                   immutable current-production V1 image: repo@sha256:<64 hex>, or the bare image ID sha256:<64 hex>
+#                                    of an untagged imported OCI archive (supplied separately; never a dev image)
+#   --v1-proof FILE                  JSON {image, imageId, migrationTag, observedFrom} proving it (Codex's observed manifest)
+#   --attested FILE                  attested-v1.json (image.manifestDigest, provenance.webManifestDigest): MANDATORY with a bare image ID
+#   --archive-proof FILE             image-archive-proof.json (manifest, release): must name the same manifest
+#   --assume-v1-tag TAG              migration tag to start from when no proof exists (recorded as ASSUMED, never as observed)
+#   --tools-image IMAGE              local image with node + this repo's node_modules (default: the local dec-auth tools image)
+#   --run-dir DIR                    evidence + secrets directory (default: a new 0700 temp directory)
+#   --keep                           leave the rig running afterwards (run.sh down removes it)
+set -euo pipefail
+umask 077
+
+REPO=$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)
+HERE="$REPO/scripts/v2/phase05c-rehearsal"
+EV="python3 -I $HERE/evidence.py"
+NET=teka-p05c-net
+PG=teka-p05c-pg
+VOL_DATA=teka-p05c-pgdata
+VOL_TLS=teka-p05c-tls
+LABEL="teka.p05c=1"
+PG_IMAGE="postgres:17.11-bookworm@sha256:858bb5e98eed02eb8cafbcdc007f9a65d1b613972028944a8ec2133ccaf80d27"
+PSQL_IMAGE="$PG_IMAGE"
+DB=teka_e2e_p05c_rehearsal
+ADMIN=teka_p05c_admin
+DEFAULT_TOOLS_IMAGE="teka-dec-auth-qa-8f554b25-tools:local"
+
+V1_IMAGE="" V1_PROOF="" V1_ATTESTED="" V1_ARCHIVE="" ASSUME_TAG="" TOOLS_IMAGE="$DEFAULT_TOOLS_IMAGE" RUN="" KEEP=0
+
+die() { echo "phase05c: $*" >&2; exit 1; }
+
+# ---------------------------------------------------------------------------------------------- scoped Docker access
+# The only docker verbs this file uses are listed here; none of them can pull, push, log in or touch a name outside teka-p05c.
+dk() {
+  case "$1" in run|exec|network|volume|image|inspect|rm|ps|cp|kill|logs|stop) ;; *) die "docker verb not allowed: $1";; esac
+  docker "$@"
+}
+tools() { # tools <command...>: one-shot container on the rig network; repo copy + node_modules of the tools image
+  dk run --rm --pull never --label "$LABEL" --name "teka-p05c-tools-$$-$RANDOM" --network "$NET" \
+    --user "$(id -u):$(id -g)" --env-file "$RUN/tools.env" -e HOME=/tmp \
+    -v "$RUN/src:/repo:ro" -v "$RUN:/run/p05c" -w /repo "$TOOLS_IMAGE" "$@"
+}
+stage() { tools node_modules/.bin/tsx scripts/v2/phase05c-rehearsal/stages.ts "$@"; }
+pgx() { dk exec -i "$PG" "$@"; }
+
+# ---------------------------------------------------------------------------------------------- evidence
+ev() { $EV ev "$RUN/events.jsonl" "$@"; }
+mark() { ev "$1" MARK; }
+# step NAME cmd...: records :start / :end with PASS or FAIL; a failure stops the rehearsal (summary is still written).
+step() {
+  local name=$1; shift
+  local rc=0
+  ev "$name:start" INFO
+  set +e; ( set -e; "$@" ) >>"$RUN/log.txt" 2>&1; rc=$?; set -e
+  if [ $rc = 0 ]; then ev "$name:end" PASS; echo "  PASS $name"; else ev "$name:end" FAIL; echo "  FAIL $name (see $RUN/log.txt)"; return 1; fi
+}
+# stagejson NAME cmd...: like step, and keeps the stage's JSON line in evidence/NAME.json.
+stagejson() {
+  local name=$1; shift
+  local rc=0
+  ev "$name:start" INFO
+  set +e; ( set -e; "$@" ) >"$RUN/evidence/$name.json" 2>>"$RUN/log.txt"; rc=$?; set -e
+  if [ $rc = 0 ]; then ev "$name:end" PASS; echo "  PASS $name"; else ev "$name:end" FAIL; echo "  FAIL $name (see $RUN/log.txt)"; return 1; fi
+}
+skip() { ev "$1" "$2" "$3"; echo "  $2 $1 ($3)"; }
+
+# ---------------------------------------------------------------------------------------------- exact V1 image gate
+# Never substitutes: EXACT_VERIFIED only with an immutable reference, a Codex-supplied proof naming that same reference and
+# image ID, and the image already present locally with exactly that ID. Otherwise BLOCKED with the reason.
+v1_gate() {
+  local out=$1
+  if [ -z "$V1_IMAGE" ]; then echo '{"status":"BLOCKED","reason":"no_exact_v1_image_supplied"}' >"$out"; return 0; fi
+  if [ -z "$V1_PROOF" ]; then echo '{"status":"BLOCKED","reason":"no_proof_supplied"}' >"$out"; return 0; fi
+  local id="" platform=""
+  if command -v docker >/dev/null 2>&1 && docker image inspect "$V1_IMAGE" >/dev/null 2>&1; then
+    id=$(docker image inspect --format '{{.Id}}' "$V1_IMAGE")
+    platform=$(docker image inspect --format '{{.Os}}/{{.Architecture}}' "$V1_IMAGE")
+  fi
+  if [ -z "$id" ]; then
+    echo "{\"status\":\"BLOCKED\",\"reason\":\"image_not_present_locally\",\"note\":\"loading it (docker pull or load) is a separate Codex action\"}" >"$out"; return 0
+  fi
+  local r rc=0 extra=()
+  [ -z "$V1_ATTESTED" ] || extra+=(--attested "$V1_ATTESTED")
+  [ -z "$V1_ARCHIVE" ] || extra+=(--archive "$V1_ARCHIVE")
+  r=$($EV v1proof "$V1_PROOF" "$V1_IMAGE" "$id" --platform "$platform" ${extra[@]+"${extra[@]}"}) || rc=$?
+  if [ "$rc" = 0 ]; then echo "{\"status\":\"EXACT_VERIFIED\",\"image\":\"$V1_IMAGE\",\"imageId\":\"$id\",\"platform\":\"$platform\",\"proof\":$r}" >"$out"
+  else echo "{\"status\":\"BLOCKED\",\"reason\":\"proof_rejected\",\"proof\":$r}" >"$out"; fi
+}
+
+# ---------------------------------------------------------------------------------------------- rig
+rand() { openssl rand -hex 16; }
+
+make_secrets() {
+  mkdir -p "$RUN/certs" "$RUN/keys" "$RUN/backups" "$RUN/media" "$RUN/evidence"
+  chmod 700 "$RUN" "$RUN/certs" "$RUN/keys" "$RUN/backups" "$RUN/media" "$RUN/evidence"
+  ADMIN_PW=$(rand); MIG_PW=$(rand); APP_PW=$(rand)
+  cat >"$RUN/tools.env" <<EOF
+P05C_RIG=teka-p05c
+TEKA_ENV=test
+PGSSLMODE=require
+NODE_EXTRA_CA_CERTS=/run/p05c/certs/ca.pem
+P05C_KEYS_DIR=/run/p05c/keys
+P05C_ADMIN_URL=postgres://$ADMIN:$ADMIN_PW@db:5432/postgres
+DATABASE_MIGRATOR_URL=postgres://teka_migrator:$MIG_PW@db:5432/$DB
+P05C_APP_URL=postgres://teka_app:$APP_PW@db:5432/$DB
+TEKA_DB_MIGRATOR_PASSWORD=$MIG_PW
+TEKA_DB_APP_PASSWORD=$APP_PW
+EOF
+  chmod 600 "$RUN/tools.env"
+  echo "$ADMIN_PW" >"$RUN/certs/.admin-pw"
+}
+
+make_pki() {
+  local d="$RUN/certs"
+  # Ephemeral CA (2 days), the server certificate (SAN db, localhost only), and an unrelated CA for the negative probe.
+  openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -nodes -days 2 -subj "/CN=teka-p05c ephemeral test CA" -keyout "$d/ca.key" -out "$d/ca.pem" -addext "basicConstraints=critical,CA:TRUE" -addext "keyUsage=critical,keyCertSign,cRLSign"
+  openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -nodes -days 2 -subj "/CN=teka-p05c unrelated CA" -keyout "$d/other-ca.key" -out "$d/other-ca.pem"
+  openssl req -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -nodes -subj "/CN=db" -keyout "$d/server.key" -out "$d/server.csr"
+  printf 'subjectAltName=DNS:db,DNS:localhost\nbasicConstraints=CA:FALSE\nkeyUsage=digitalSignature\nextendedKeyUsage=serverAuth\n' >"$d/ext.cnf"
+  openssl x509 -req -in "$d/server.csr" -CA "$d/ca.pem" -CAkey "$d/ca.key" -CAcreateserial -days 2 -extfile "$d/ext.cnf" -out "$d/server.crt"
+  printf 'local all all trust\nhostssl all all 0.0.0.0/0 scram-sha-256\nhostssl all all ::/0 scram-sha-256\nhostnossl all all 0.0.0.0/0 reject\nhostnossl all all ::/0 reject\n' >"$d/pg_hba.conf"
+  chmod 644 "$d/ca.pem" "$d/other-ca.pem"
+}
+
+up_rig() {
+  dk network inspect "$NET" >/dev/null 2>&1 || dk network create --internal --label "$LABEL" "$NET"
+  dk volume inspect "$VOL_TLS" >/dev/null 2>&1 || dk volume create --label "$LABEL" "$VOL_TLS"
+  dk volume inspect "$VOL_DATA" >/dev/null 2>&1 || dk volume create --label "$LABEL" "$VOL_DATA"
+  # Certificate, key and hba file go into the TLS volume owned by the postgres uid (999), key mode 0600.
+  tar -C "$RUN/certs" -cf - server.crt server.key pg_hba.conf | dk run --rm -i --pull never --label "$LABEL" --name "teka-p05c-tlsload-$$" --user 0:0 --network none --entrypoint sh -v "$VOL_TLS:/tls" "$PG_IMAGE" \
+    -c 'tar -x -C /tls && chown 999:999 /tls/* && chmod 600 /tls/*'
+  dk run -d --pull never --label "$LABEL" --name "$PG" --network "$NET" --network-alias db --memory 1g --cpus 1 \
+    -e POSTGRES_USER="$ADMIN" -e POSTGRES_PASSWORD="$(cat "$RUN/certs/.admin-pw")" -e POSTGRES_DB=postgres -e POSTGRES_INITDB_ARGS="--auth-host=scram-sha-256 --encoding=UTF8" \
+    -v "$VOL_DATA:/var/lib/postgresql/data" -v "$VOL_TLS:/tls:ro" "$PG_IMAGE" \
+    postgres -c ssl=on -c ssl_cert_file=/tls/server.crt -c ssl_key_file=/tls/server.key -c ssl_min_protocol_version=TLSv1.3 \
+      -c hba_file=/tls/pg_hba.conf -c password_encryption=scram-sha-256 -c max_connections=30 -c log_connections=on
+  wait_pg
+}
+wait_pg() {
+  local i
+  for i in $(seq 1 90); do
+    if pgx pg_isready -q -h 127.0.0.1 -U "$ADMIN" && pgx psql -X -q -U "$ADMIN" -d postgres -c 'select 1' >/dev/null 2>&1; then
+      # The entrypoint restarts the server once after initialisation: require two consecutive successes.
+      sleep 2; pgx psql -X -q -U "$ADMIN" -d postgres -c 'select 1' >/dev/null 2>&1 && return 0
+    fi
+    sleep 1
+  done
+  return 1
+}
+down_rig() {
+  local c
+  for c in $(docker ps -aq --filter "label=$LABEL" --filter "name=^teka-p05c" 2>/dev/null); do docker rm -f "$c" >/dev/null 2>&1 || true; done
+  docker network inspect "$NET" >/dev/null 2>&1 && docker network rm "$NET" >/dev/null 2>&1 || true
+  local v; for v in "$VOL_DATA" "$VOL_TLS"; do docker volume inspect "$v" >/dev/null 2>&1 && docker volume rm "$v" >/dev/null 2>&1 || true; done
+}
+
+prepare_src() {
+  # A copy of the tracked + new (uncommitted) repository files: the rig never runs from, or writes into, the worktree.
+  rm -rf "$RUN/src"; mkdir -p "$RUN/src"
+  git -C "$REPO" ls-files -z --cached --others --exclude-standard | tar -C "$REPO" --null -T - -cf - | tar -C "$RUN/src" -xf -
+  local wd; wd=$(dk image inspect --format '{{.Config.WorkingDir}}' "$TOOLS_IMAGE")
+  [ -n "$wd" ] || die "tools image has no working directory"
+  ln -s "$wd/node_modules" "$RUN/src/node_modules"
+  tools test -x node_modules/.bin/tsx
+}
+
+# Negative and positive TLS probes with the stock psql client (independent of the Node driver used by the stages).
+tls_probes() {
+  local pw; pw=$(cat "$RUN/certs/.admin-pw")
+  local base=(dk run --rm --pull never --label "$LABEL" --name "teka-p05c-probe-$$-$RANDOM" --network "$NET" -e PGPASSWORD="$pw" -v "$RUN/certs:/ca:ro" --entrypoint psql "$PSQL_IMAGE" -X -q -t -A)
+  local dsn="user=$ADMIN dbname=postgres connect_timeout=5"
+  "${base[@]}" "host=db $dsn sslmode=verify-full sslrootcert=/ca/ca.pem" -c "select ssl, version from pg_stat_ssl where pid = pg_backend_pid()" | grep -q '^t|TLSv1.3$' || { echo "verify-full with the ephemeral CA failed or was not TLS 1.3"; return 1; }
+  if "${base[@]}" "host=db $dsn sslmode=verify-full sslrootcert=/ca/other-ca.pem" -c 'select 1' >/dev/null 2>&1; then echo "unrelated CA was accepted"; return 1; fi
+  if "${base[@]}" "host=db $dsn sslmode=disable" -c 'select 1' >/dev/null 2>&1; then echo "plaintext connection was accepted"; return 1; fi
+  if "${base[@]}" "host=$PG $dsn sslmode=verify-full sslrootcert=/ca/ca.pem" -c 'select 1' >/dev/null 2>&1; then echo "certificate name mismatch was accepted"; return 1; fi
+  echo "tls ok: verify-full accepted; unrelated CA, plaintext and name mismatch refused"
+}
+
+# ---------------------------------------------------------------------------------------------- backup / restore
+# The repository's own synthetic V1 fixture (accounts, households, children, enrolments, invitations; real triggers live).
+seed_v1() { pgx psql -X -q -v ON_ERROR_STOP=1 -U "$ADMIN" -d "$DB" <"$REPO/deploy/ovh/backup/tests/fixtures/recovery_source_data.sql"; }
+
+AGE_KEY=""; AGE_RECIPIENT=""
+make_age() {
+  AGE_KEY="$RUN/keys/backup.agekey"
+  age-keygen -o "$AGE_KEY" 2>"$RUN/keys/age.txt"; chmod 600 "$AGE_KEY"
+  AGE_RECIPIENT=$(age-keygen -y "$AGE_KEY")
+}
+# backup LABEL: custom-format dump (with CREATE DATABASE) + cluster globals + media tree, each age-encrypted straight from the
+# pipe (no plaintext file); the CIPHERTEXT digests are recorded. Quiesce writers first: the rig has none running.
+backup() {
+  local label=$1 b="$RUN/backups/$1"
+  mkdir -p "$b"
+  mark "backup_${label}_snapshot"
+  pgx pg_dump -U "$ADMIN" -Fc -C -d "$DB" | age -r "$AGE_RECIPIENT" -o "$b/db.dump.age"
+  pgx pg_dumpall -U "$ADMIN" --globals-only | age -r "$AGE_RECIPIENT" -o "$b/globals.sql.age"
+  tar -C "$RUN" -cf - media-store | age -r "$AGE_RECIPIENT" -o "$b/media.tar.age"
+  local f; for f in db.dump globals.sql media.tar; do [ -s "$b/$f.age" ]; shasum -a 256 "$b/$f.age" | cut -d' ' -f1 >"$b/$f.age.sha256"; done
+}
+# verify_backup LABEL: ciphertext digests unchanged, decryption works, the archive lists, the tar lists; a wrong key does not decrypt.
+verify_backup() {
+  local b="$RUN/backups/$1" f
+  for f in db.dump globals.sql media.tar; do [ "$(shasum -a 256 "$b/$f.age" | cut -d' ' -f1)" = "$(cat "$b/$f.age.sha256")" ]; done
+  age -d -i "$AGE_KEY" "$b/db.dump.age" | pgx pg_restore --list >"$b/db.list"
+  [ "$(wc -l <"$b/db.list")" -gt 50 ]
+  age -d -i "$AGE_KEY" "$b/globals.sql.age" | grep -q "CREATE ROLE teka_migrator;"
+  age -d -i "$AGE_KEY" "$b/media.tar.age" | tar -tf - >"$b/media.list"
+  # One fixture-unique wrong key per backup label (age-keygen refuses to overwrite an existing output file).
+  local wrong="$RUN/keys/wrong-$1.agekey"
+  rm -f "$wrong"
+  age-keygen -o "$wrong" 2>/dev/null || { echo "could not generate the wrong-key fixture $wrong for backup $1"; return 1; }
+  if age -d -i "$wrong" "$b/db.dump.age" >/dev/null 2>&1; then echo "a wrong key decrypted backup $1"; return 1; fi
+}
+restore_full() { # restore_full LABEL: new cluster state -> globals -> database -> media. Caller removed the old cluster.
+  local b="$RUN/backups/$1"
+  age -d -i "$AGE_KEY" "$b/globals.sql.age" | grep -v "^CREATE ROLE $ADMIN;" | pgx psql -X -q -v ON_ERROR_STOP=1 -U "$ADMIN" -d postgres
+  age -d -i "$AGE_KEY" "$b/db.dump.age" | pgx pg_restore -U "$ADMIN" -d postgres --create --exit-on-error
+  rm -rf "$RUN/media-store"
+  age -d -i "$AGE_KEY" "$b/media.tar.age" | tar -C "$RUN" -xf -
+}
+
+# ---------------------------------------------------------------------------------------------- the rehearsal
+rehearse() {
+  mkdir -p "$RUN" 2>/dev/null; chmod 700 "$RUN"; : >"$RUN/events.jsonl"; : >"$RUN/log.txt"; mkdir -p "$RUN/evidence"
+  v1_gate "$RUN/evidence/v1.json"
+  local v1status; v1status=$(python3 -I -c 'import json,sys;print(json.load(open(sys.argv[1]))["status"])' "$RUN/evidence/v1.json")
+  local v1tag="" v1basis=""
+  if [ "$v1status" = EXACT_VERIFIED ]; then v1tag=$(python3 -I -c 'import json,sys;print(json.load(open(sys.argv[1]))["proof"]["migrationTag"])' "$RUN/evidence/v1.json"); v1basis=observed
+  elif [ -n "$ASSUME_TAG" ]; then v1tag=$ASSUME_TAG; v1basis=ASSUMED_NOT_OBSERVED
+  else v1tag="0023_production_purpose"; v1basis=ASSUMED_NOT_OBSERVED; fi
+  echo "V1 image: $v1status; starting migration: $v1tag ($v1basis)"
+  trap 'finish' EXIT
+  command -v docker >/dev/null && command -v openssl >/dev/null && command -v age >/dev/null || die "docker, openssl and age are required"
+  dk image inspect "$PG_IMAGE" >/dev/null 2>&1 || die "pinned PostgreSQL image missing locally (no pull is performed)"
+  dk image inspect "$TOOLS_IMAGE" >/dev/null 2>&1 || die "tools image missing locally (no pull is performed)"
+  ev setup:start INFO; make_secrets; make_pki; make_age; ev setup:end PASS
+
+  step rig_up up_rig
+  step tls_probes tls_probes
+  step prepare_src prepare_src
+  stagejson init_db stage init-db
+  stagejson migrate_to_v1 stage migrate "$v1tag"
+  stagejson curriculum_seal stage curriculum-seal
+  step seed_v1 seed_v1
+  stagejson facts_v1 stage facts v1
+  step facts_v1_least_privilege facts_check "$RUN/evidence/facts_v1.json" strict
+  stagejson fingerprint_pre stage fingerprint /run/p05c/evidence/fp-pre.json
+  stagejson journal_pre stage journal /run/p05c/evidence/j-pre.json
+
+  # Pre-deployment encrypted backup (restore point A), integrity verified without restoring.
+  mkdir -p "$RUN/media-store"
+  step backup_a backup a
+  step backup_a_verify verify_backup a
+
+  stagejson migrate_all stage migrate all
+  # The repository's own post-0026 expectation (targetIssues(..., "v2-final")): exactly teka_v2, teka_v2_pilot, teka_v2_release, each owned by
+  # teka_migrator with no CREATE for teka_app / PUBLIC. Strict: nothing is tolerated here.
+  stagejson facts_v2 stage facts v2
+  step facts_v2_least_privilege facts_check "$RUN/evidence/facts_v2.json" strict
+  stagejson fingerprint_migrated stage fingerprint /run/p05c/evidence/fp-migrated.json
+  stagejson journal_migrated stage journal /run/p05c/evidence/j-migrated.json
+  step migration_journal_prefix_and_append $EV journal-append "$RUN/evidence/j-pre.json" "$RUN/evidence/j-migrated.json" "$v1tag"
+  step v1_data_preserved_after_migration $EV fp-subset "$RUN/evidence/fp-pre.json" "$RUN/evidence/fp-migrated.json"
+  stagejson toggles_default stage toggles
+  step toggles_default_off python3 -I -c 'import json,sys;t=json.load(open(sys.argv[1]))["toggles"];sys.exit(0 if not any(t.values()) else 1)' "$RUN/evidence/toggles_default.json"
+
+  # Media store (immutable, read-only mount for the verifier) and signed publication.
+  stagejson make_keys stage make-keys /run/p05c/keys
+  stagejson make_package_a stage make-package /run/p05c/pkg A
+  stagejson make_package_b stage make-package /run/p05c/pkg B
+  install_store
+  local ma mb
+  ma=$(python3 -I -c 'import json,sys;print(json.load(open(sys.argv[1]))["manifestSha256"])' "$RUN/evidence/make_package_a.json")
+  mb=$(python3 -I -c 'import json,sys;print(json.load(open(sys.argv[1]))["manifestSha256"])' "$RUN/evidence/make_package_b.json")
+  step store_integrity_a tools_ro stage verify-store /run/p05c/media-store "$ma"
+  # The release steps are given the pinned approver key as the environment would pin it; keys never leave the run directory.
+  stagejson rel_calendar stage release calendar
+  stagejson rel_publish_a tools_ro stage release publish /run/p05c/pkg/package-A /run/p05c/media-store
+  stagejson rel_invite_h1 stage release invite d0000000-0000-4000-8000-000000000001
+  stagejson rel_invite_h2 stage release invite d0000000-0000-4000-8000-000000000002
+  stagejson rel_read_only stage release switches read-only
+  stagejson rel_write_on stage release switches on
+  stagejson rel_publish_b tools_ro stage release publish /run/p05c/pkg/package-B /run/p05c/media-store
+  step store_integrity_ab tools_ro stage verify-store /run/p05c/media-store "$ma" "$mb"
+  skip progress_write NOT_EXECUTED "needs the V2 candidate app (routes + a session); the operator functions above cannot create learner progress"
+  stagejson history_after_publish stage history
+  stagejson rel_revoke_h2 stage release revoke d0000000-0000-4000-8000-000000000002
+  stagejson rel_emergency_off stage release switches off
+  stagejson toggles_off stage toggles
+  step toggles_closed python3 -I -c 'import json,sys;t=json.load(open(sys.argv[1]))["toggles"];sys.exit(0 if not any(t.values()) else 1)' "$RUN/evidence/toggles_off.json"
+  stagejson history_after_off stage history
+
+  # Application rollback of the exact V1 image needs production-shaped configuration (secret files, pinned 10.20.0.2 endpoint, TLS IP SAN,
+  # edge chain): it is the separate `smoke` command, never approximated here with a bare container.
+  if [ "$v1status" = EXACT_VERIFIED ]; then skip v1_rollback_exact_image NOT_EXECUTED "image proven (see v1.json); production-shaped rollback is run.sh smoke"; else skip v1_rollback_exact_image BLOCKED "no exact production V1 image proof: $(python3 -I -c 'import json,sys;print(json.load(open(sys.argv[1])).get("reason"))' "$RUN/evidence/v1.json")"; fi
+  stagejson fingerprint_after_rollback stage fingerprint /run/p05c/evidence/fp-rollback.json
+  step v1_data_preserved_after_rollback $EV fp-subset "$RUN/evidence/fp-pre.json" "$RUN/evidence/fp-rollback.json"
+
+  # Latest periodic backup (restore point B), a write after it (the RPO window), then total cluster loss and full restore.
+  step backup_b backup b
+  step backup_b_verify verify_backup b
+  mark disaster_marker_written
+  pgx psql -X -q -U "$ADMIN" -d "$DB" -c "create table public.p05c_post_backup_marker as select now() as written_at" >>"$RUN/log.txt" 2>&1
+  mark disaster
+  step disaster_remove_cluster disaster_remove_cluster
+  step restore_cluster up_rig
+  step restore_data restore_full b
+  stagejson fingerprint_restored stage fingerprint /run/p05c/evidence/fp-restored.json
+  stagejson journal_restored stage journal /run/p05c/evidence/j-restored.json
+  step restored_journal_equals_migrated $EV fp-equal "$RUN/evidence/j-migrated.json" "$RUN/evidence/j-restored.json"
+  step restored_equals_backup_b $EV fp-equal "$RUN/evidence/fp-rollback.json" "$RUN/evidence/fp-restored.json"
+  step restored_store_integrity tools_ro stage verify-store /run/p05c/media-store "$ma" "$mb"
+  stagejson facts_restored stage facts restored
+  step facts_restored_least_privilege facts_check "$RUN/evidence/facts_restored.json" strict
+  step post_backup_marker_lost bash -c "[ \"\$(docker exec -i $PG psql -X -q -t -A -U $ADMIN -d $DB -c \"select to_regclass('public.p05c_post_backup_marker') is null\")\" = t ]"
+  mark restore_verified
+  # The pre-deployment point A is the DATABASE rollback path (migrations are forward only): restore it into a scratch database and
+  # require the exact pre-deployment state. Its purpose seal reads closed there (another name); only data equality is claimed.
+  step restore_point_a restore_point_a
+  stagejson fingerprint_point_a stage fingerprint /run/p05c/evidence/fp-point-a.json teka_e2e_p05c_prerestore
+  stagejson journal_point_a stage journal /run/p05c/evidence/j-point-a.json teka_e2e_p05c_prerestore
+  step point_a_journal_equals_pre $EV fp-equal "$RUN/evidence/j-pre.json" "$RUN/evidence/j-point-a.json"
+  step point_a_equals_pre_deployment $EV fp-equal "$RUN/evidence/fp-pre.json" "$RUN/evidence/fp-point-a.json"
+}
+restore_point_a() {
+  pgx psql -X -q -v ON_ERROR_STOP=1 -U "$ADMIN" -d postgres -c "create database teka_e2e_p05c_prerestore owner teka_migrator template template0 encoding 'UTF8'"
+  age -d -i "$AGE_KEY" "$RUN/backups/a/db.dump.age" | pgx pg_restore -U "$ADMIN" -d teka_e2e_p05c_prerestore --exit-on-error --no-owner --role=teka_migrator
+}
+
+facts_check() { # facts_check FILE strict: everything ok (the rig-by-construction name / address deviations are already filtered by stages.ts)
+  python3 -I - "$1" "$2" <<'PY'
+import json, sys
+f = json.load(open(sys.argv[1])); mode = sys.argv[2]
+m, a = f["migrator"], f["app"]
+core = (m["tls"] and m["tlsVersion"] == "TLSv1.3" and 170000 <= m["serverVersionNum"] < 180000 and m["publicConnect"] is False and m["owner"] == "teka_migrator"
+        and a["tls"] and not a["superuser"] and not a["bypassrls"] and all(a["denied"].values()) and a["releaseTablesWritable"] == 0)
+extra = [i for i in m["productionTargetIssuesUnexpected"]]
+print(json.dumps({"core": core, "productionTargetIssues": extra}))
+ok = core and not extra and mode == "strict"
+sys.exit(0 if ok else 1)
+PY
+}
+
+disaster_remove_cluster() { # the whole cluster (data volume) and the media store are gone; TLS material and backups survive
+  dk rm -f "$PG" >/dev/null
+  dk volume rm "$VOL_DATA" >/dev/null
+  chmod -R u+w "$RUN/media-store"; rm -rf "$RUN/media-store"
+}
+
+tools_ro() { # same as `tools`, but the immutable media store and packages are mounted read-only (the verifier requires non-writable)
+  dk run --rm --pull never --label "$LABEL" --name "teka-p05c-tools-$$-$RANDOM" --network "$NET" \
+    --user "$(id -u):$(id -g)" --env-file "$RUN/tools.env" -e HOME=/tmp \
+    -v "$RUN/src:/repo:ro" -v "$RUN/keys:/run/p05c/keys" -v "$RUN/certs:/run/p05c/certs:ro" -v "$RUN/pkg:/run/p05c/pkg:ro" -v "$RUN/media-store:/run/p05c/media-store:ro" -w /repo "$TOOLS_IMAGE" \
+    node_modules/.bin/tsx scripts/v2/phase05c-rehearsal/stages.ts "${@:2}"
+}
+
+install_store() {
+  # <store>/<manifest sha>/{manifest.json, media files}: the immutable layout the app resolves; then made read-only.
+  local p d sha
+  mkdir -p "$RUN/media-store"
+  for p in A B; do
+    d="$RUN/pkg/package-$p"; sha=$(shasum -a 256 "$d/manifest.json" | cut -d' ' -f1)
+    mkdir -p "$RUN/media-store/$sha"
+    find "$d" -maxdepth 1 -type f ! -name package.json -exec cp {} "$RUN/media-store/$sha/" \;
+    chmod -R a-w "$RUN/media-store/$sha"
+  done
+  chmod a-w "$RUN/media-store"
+}
+
+# ---------------------------------------------------------------------------------------------- exact-image rollback smoke
+# `run.sh smoke`: the EXACT production V1 image (never another) against a production-shaped, fully isolated local rig. Everything it
+# creates is named teka-p05c-rb-* and labelled teka.p05c.rb=1 (a different label key from the `run` rig, so neither command's cleanup
+# can touch the other's resources); nothing is published to the host and both networks are --internal (no route out: the mail transport
+# is blocked, not faked). What is production-shaped: PostgreSQL 17.11 at the PINNED 10.20.0.2:5432 inside an explicit local
+# 10.20.0.0/24 network, TLS 1.3 only with an ephemeral CA and an IP-SAN certificate (10.20.0.2), the repository's own provisioning SQL
+# (roles, privileges), the repository's own production migrator CLI (verify, migrate --fresh, curriculum, seal --execute: the real
+# canonical_production seal), root:1000 0440 secret files mounted read-only at /run/secrets, and the web container flags of
+# deploy/ovh/compose.production.yaml. What is not: see ROLLBACK-REHEARSAL.md.
+RB_NET_DB=teka-p05c-rb-db
+RB_NET_EDGE=teka-p05c-rb-edge
+RB_PG=teka-p05c-rb-pg
+RB_WEB=teka-p05c-rb-web
+RB_VOL_TLS=teka-p05c-rb-tls
+RB_VOL_WEBSEC=teka-p05c-rb-websecrets
+RB_VOL_MIGSEC=teka-p05c-rb-migsecrets
+RB_LABEL="teka.p05c.rb=1"
+RB_DB=teka_production
+RB_IP=10.20.0.2
+V1_ID=""
+rbpg() { dk exec -i "$RB_PG" "$@"; }
+rbsql() { rbpg psql -X -q -t -A -v ON_ERROR_STOP=1 -U postgres -d "${RB_SQLDB:-$RB_DB}" "$@" </dev/null; }
+rb_install_all() { rb_install_volume "$RB_VOL_WEBSEC" "$RUN/rbsec/web" && rb_install_volume "$RB_VOL_MIGSEC" "$RUN/rbsec/mig"; }
+rb_seed() { dk exec -i "$RB_PG" psql -X -q -v ON_ERROR_STOP=1 -U postgres -d "$RB_DB" <"$REPO/deploy/ovh/backup/tests/fixtures/recovery_source_data.sql"; }
+rb_verify_email() { [ "$(rbsql -c "with u as (update public.auth_user set email_verified = true where email = 'p05c-rollback@example.invalid' returning 1) select count(*) from u")" = 1 ]; }
+rb_identity_json() { local t; t=$(rb_web_identity) || return 1; python3 -I -c 'import json,sys;print(json.dumps({"identity":sys.argv[1]}))' "$t"; }
+rb_logs_clean() { local n; n=$(dk logs "$RB_WEB" 2>&1 | grep -Eci 'unhandled|ECONNREFUSED|self.signed|certificate' || true); echo "suspect log lines: $n"; [ "$n" = 0 ]; }
+# Copy of the repository (tracked + new files) for the one-shot containers; readable by uid 1000 (it holds no secret).
+rb_prepare_src() {
+  rm -rf "$RUN/src"; mkdir -p "$RUN/src"
+  git -C "$REPO" ls-files -z --cached --others --exclude-standard | tar -C "$REPO" --null -T - -cf - | tar -C "$RUN/src" -xf -
+  local wd; wd=$(dk image inspect --format '{{.Config.WorkingDir}}' "$TOOLS_IMAGE")
+  [ -n "$wd" ] || die "tools image has no working directory"
+  ln -s "$wd/node_modules" "$RUN/src/node_modules"
+  chmod -R a+rX "$RUN/src"
+  dk run --rm --pull never --network none --label "$RB_LABEL" --name "teka-p05c-rb-srccheck-$$-$RANDOM" --entrypoint test -v "$RUN/src:/repo:ro" -w /repo "$TOOLS_IMAGE" -x node_modules/.bin/tsx
+}
+
+smoke_down() {
+  local c
+  for c in $(docker ps -aq --filter "label=$RB_LABEL" --filter "name=^teka-p05c-rb" 2>/dev/null); do docker rm -f "$c" >/dev/null 2>&1 || true; done
+  local n; for n in "$RB_NET_EDGE" "$RB_NET_DB"; do docker network inspect "$n" >/dev/null 2>&1 && docker network rm "$n" >/dev/null 2>&1 || true; done
+  local v; for v in "$RB_VOL_TLS" "$RB_VOL_WEBSEC" "$RB_VOL_MIGSEC"; do docker volume inspect "$v" >/dev/null 2>&1 && docker volume rm "$v" >/dev/null 2>&1 || true; done
+}
+
+# Ephemeral PKI: CA valid 2 days (a CA the app's validateCaBundle accepts), server certificate with IP SAN 10.20.0.2 ONLY, an unrelated CA.
+rb_pki() {
+  local d="$RUN/certs"; mkdir -p "$d"
+  openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -nodes -days 2 -subj "/CN=teka-p05c rollback ephemeral CA" -keyout "$d/ca.key" -out "$d/ca.pem" -addext "basicConstraints=critical,CA:TRUE,pathlen:0" -addext "keyUsage=critical,keyCertSign,cRLSign" >/dev/null 2>&1
+  openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -nodes -days 2 -subj "/CN=teka-p05c rollback unrelated CA" -keyout "$d/other-ca.key" -out "$d/other-ca.pem" -addext "basicConstraints=critical,CA:TRUE,pathlen:0" >/dev/null 2>&1
+  openssl req -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -nodes -subj "/CN=teka-postgres-rollback" -keyout "$d/server.key" -out "$d/server.csr" >/dev/null 2>&1
+  printf 'basicConstraints=critical,CA:FALSE\nkeyUsage=critical,digitalSignature\nextendedKeyUsage=serverAuth\nsubjectAltName=IP:%s\n' "$RB_IP" >"$d/ext.cnf"
+  openssl x509 -req -in "$d/server.csr" -CA "$d/ca.pem" -CAkey "$d/ca.key" -CAcreateserial -days 2 -extfile "$d/ext.cnf" -out "$d/server.crt" >/dev/null 2>&1
+  # Same rule shape as deploy/ovh/db/pg_hba.teka.conf; the source is the container range here (production: 10.20.0.1/32 after MASQUERADE).
+  printf 'local all postgres trust\nhostnossl all all 0.0.0.0/0 reject\nhostssl %s teka_app 10.20.0.0/24 scram-sha-256\nhostssl %s teka_migrator 10.20.0.0/24 scram-sha-256\n' "$RB_DB" "$RB_DB" >"$d/pg_hba.conf"
+  chmod 644 "$d/ca.pem" "$d/other-ca.pem"
+}
+
+# Secret FILES in the production shape: single-token files (auth secret >= 44 chars, edge proof >= 43 URL-safe chars, passwords >= 24).
+# Generated here, fictional, never printed. Called directly (not through `step`) so the passwords stay in this shell for provisioning.
+rb_secrets() {
+  local s="$RUN/rbsec"; rm -rf "$s"; mkdir -p "$s/web" "$s/mig"
+  RB_APP_PW=$(openssl rand -hex 24); RB_MIG_PW=$(openssl rand -hex 24)
+  openssl rand -base64 33 >"$s/web/teka_auth_secret"
+  openssl rand -base64 48 | tr '+/' '-_' | tr -d '=\n' >"$s/web/teka_edge_proof"; echo >>"$s/web/teka_edge_proof"
+  printf 'postgresql://teka_app:%s@%s:5432/%s\n' "$RB_APP_PW" "$RB_IP" "$RB_DB" >"$s/web/teka_database_url"
+  printf 'postgresql://teka_migrator:%s@%s:5432/%s\n' "$RB_MIG_PW" "$RB_IP" "$RB_DB" >"$s/mig/teka_migrator_database_url"
+  cp "$RUN/certs/ca.pem" "$s/web/teka_db_ca.pem"; cp "$RUN/certs/ca.pem" "$s/mig/teka_db_ca.pem"
+  printf 're_%s\n' "$(openssl rand -hex 16)" >"$s/web/teka_resend_api_key"   # fake key: the networks have no route out
+}
+# A volume owned root:1000, files 0440 (what the release root's secrets directory is); mounted READ-ONLY below.
+rb_install_volume() { # rb_install_volume VOLUME DIR
+  dk volume create --label "$RB_LABEL" "$1" >/dev/null
+  COPYFILE_DISABLE=1 tar -C "$2" -cf - . | dk run --rm -i --pull never --label "$RB_LABEL" --name "teka-p05c-rb-install-$$-$RANDOM" --user 0:0 --network none --entrypoint sh -v "$1:/out" "$PG_IMAGE" \
+    -c 'tar -x -o -C /out && chown 0:1000 /out /out/* && chmod 0750 /out && chmod 0440 /out/*'
+}
+
+rb_up_db() {
+  dk network create --internal --subnet 10.20.0.0/24 --label "$RB_LABEL" "$RB_NET_DB" >/dev/null
+  dk network create --internal --label "$RB_LABEL" "$RB_NET_EDGE" >/dev/null
+  dk volume create --label "$RB_LABEL" "$RB_VOL_TLS" >/dev/null
+  tar -C "$RUN/certs" -cf - server.crt server.key pg_hba.conf | dk run --rm -i --pull never --label "$RB_LABEL" --name "teka-p05c-rb-tlsload-$$" --user 0:0 --network none --entrypoint sh -v "$RB_VOL_TLS:/tls" "$PG_IMAGE" \
+    -c 'tar -x -o -C /tls && chown 999:999 /tls/* && chmod 600 /tls/*'
+  dk run -d --pull never --label "$RB_LABEL" --name "$RB_PG" --network "$RB_NET_DB" --ip "$RB_IP" --memory 1g --cpus 1 \
+    -e POSTGRES_PASSWORD="$(openssl rand -hex 16)" -e POSTGRES_INITDB_ARGS="--auth-host=scram-sha-256 --encoding=UTF8" \
+    --tmpfs /var/lib/postgresql/data:rw,size=1024m -v "$RB_VOL_TLS:/tls:ro" "$PG_IMAGE" \
+    postgres -c ssl=on -c ssl_cert_file=/tls/server.crt -c ssl_key_file=/tls/server.key -c ssl_min_protocol_version=TLSv1.3 \
+      -c hba_file=/tls/pg_hba.conf -c password_encryption=scram-sha-256 -c max_connections=30 >/dev/null
+  local i
+  for i in $(seq 1 90); do
+    if rbpg pg_isready -q -U postgres && rbpg psql -X -q -U postgres -d postgres -c 'select 1' >/dev/null 2>&1; then sleep 2; rbpg psql -X -q -U postgres -d postgres -c 'select 1' >/dev/null 2>&1 && return 0; fi
+    sleep 1
+  done
+  return 1
+}
+# The repository's provisioning SQL, unchanged; passwords through psql \password on stdin (as deploy/ovh/rehearsal/rehearse.sh does).
+rb_provision() {
+  rbpg sh -c 'cat >/tmp/provision.sql' <"$REPO/deploy/ovh/db/provision-teka-production.sql"
+  printf '%s\n%s\n%s\n%s\n' "$RB_MIG_PW" "$RB_MIG_PW" "$RB_APP_PW" "$RB_APP_PW" | rbpg psql -X -U postgres -v ON_ERROR_STOP=1 -f /tmp/provision.sql
+  # Re-running must refuse (the production file protects itself).
+  if printf 'x\nx\nx\nx\n' | rbpg psql -X -U postgres -v ON_ERROR_STOP=1 -f /tmp/provision.sql >/dev/null 2>&1; then echo "second provisioning was not refused"; return 1; fi
+}
+# prodops ARGS...: the repository's production migrator CLI in the migrator shape (user 1000:1000, read-only repo, secrets read-only at
+# /run/secrets, the internal DB network only, TEKA_ENV=production, pinned endpoint). tsx writes only to the tmpfs.
+rb_sysid=""
+# It runs the freshly built real production-migrator image (its own entrypoint, /app/scripts/db/production/run.ts, its own env and
+# node_modules), addressed by its immutable local image ID; nothing from the tools image or the repo copy is mounted, and the
+# production guards are untouched (no test environment is passed in).
+OPERATOR_IMAGE=teka-p05c-operator:local
+OPERATOR_ID=""
+operator_id() {
+  [ -n "$OPERATOR_ID" ] && return 0
+  OPERATOR_ID=$(dk image inspect --format '{{.Id}}' "$OPERATOR_IMAGE" 2>/dev/null) || { echo "operator image $OPERATOR_IMAGE missing locally (no pull is performed)"; return 1; }
+  case "$OPERATOR_ID" in sha256:????????????????????????????????????????????????????????????????) ;; *) echo "operator image ID is not an immutable sha256 ID: $OPERATOR_ID"; return 1;; esac
+  [ "$(dk image inspect --format '{{.Config.User}}' "$OPERATOR_ID")" = node ] || { echo "operator image does not run as the node user"; return 1; }
+  [ "$(dk image inspect --format '{{json .Config.Entrypoint}}' "$OPERATOR_ID")" = '["node_modules/.bin/tsx","scripts/db/production/run.ts"]' ] || { echo "operator image entrypoint is not the production migrator CLI"; return 1; }
+}
+prodops() {
+  operator_id || return 1
+  dk run --rm --pull never --label "$RB_LABEL" --name "teka-p05c-rb-ops-$$-$RANDOM" --network "$RB_NET_DB" --user 1000:1000 --cap-drop ALL --security-opt no-new-privileges:true \
+    --read-only --tmpfs /tmp:size=256m,mode=1777 -e HOME=/tmp -e TEKA_ENV=production -e "TEKA_CONFIRM_DATABASE=$RB_DB" -e "TEKA_EXPECTED_SYSTEM_IDENTIFIER=$rb_sysid" \
+    -v "$RB_VOL_MIGSEC:/run/secrets:ro" "$OPERATOR_ID" "$@"
+}
+# The cluster-level facts a production readiness probe depends on, as teka_app over verify-full TLS to the pinned IP (stock psql).
+rb_app_facts() {
+  local base=(dk run --rm --pull never --label "$RB_LABEL" --name "teka-p05c-rb-probe-$$-$RANDOM" --network "$RB_NET_DB" -e "PGPASSWORD=$RB_APP_PW" -v "$RUN/certs:/ca:ro" --entrypoint psql "$PG_IMAGE" -X -q -t -A)
+  local dsn="host=$RB_IP port=5432 dbname=$RB_DB user=teka_app connect_timeout=5"
+  "${base[@]}" "$dsn sslmode=verify-full sslrootcert=/ca/ca.pem" -c "select (select s.ssl from pg_stat_ssl s where s.pid = pg_backend_pid())::text || '|' || (select s.version from pg_stat_ssl s where s.pid = pg_backend_pid()) || '|' || (select (r.rolsuper or r.rolbypassrls)::text from pg_roles r where r.rolname = current_user) || '|' || public.teka_database_purpose_class() || '|' || public.teka_schema_release()" | grep -qx 'true|TLSv1.3|false|canonical_production|0023_production_purpose' || { echo "teka_app: TLS 1.3 / unprivileged / sealed class / schema marker not as expected"; return 1; }
+  if "${base[@]}" "$dsn sslmode=verify-full sslrootcert=/ca/other-ca.pem" -c 'select 1' >/dev/null 2>&1; then echo "unrelated CA accepted"; return 1; fi
+  if "${base[@]}" "$dsn sslmode=disable" -c 'select 1' >/dev/null 2>&1; then echo "plaintext accepted"; return 1; fi
+  if "${base[@]}" "$dsn sslmode=verify-full sslrootcert=/ca/ca.pem" -c 'create table public.p05c_rb_probe (x int)' >/dev/null 2>&1; then echo "teka_app could create a table"; return 1; fi
+  echo "teka_app facts ok: verify-full against the IP SAN, TLS 1.3, unprivileged, class canonical_production, schema marker 0023_production_purpose; unrelated CA, plaintext and DDL refused"
+}
+# Per-relation row count + digest through SQL only (query_to_xml), so it needs no driver: {"schema.table": {"rows": n, "md5": h}}.
+rb_fingerprint() { # rb_fingerprint OUTFILE
+  rbsql -c "select coalesce(json_object_agg(k, json_build_object('rows', n, 'md5', h) order by k), '{}'::json) from (
+    select t.schemaname || '.' || t.tablename as k,
+      (xpath('/row/n/text()', query_to_xml(format('select count(*) as n from %I.%I', t.schemaname, t.tablename), false, true, '')))[1]::text::bigint as n,
+      (xpath('/row/h/text()', query_to_xml(format('select coalesce(md5(string_agg(md5(x::text), '''' order by md5(x::text))), '''') as h from %I.%I x', t.schemaname, t.tablename), false, true, '')))[1]::text as h
+    from pg_catalog.pg_tables t where t.schemaname !~ '^pg_' and t.schemaname <> 'information_schema' and t.schemaname || '.' || t.tablename <> 'drizzle.__drizzle_migrations') z" >"$1"
+}
+rb_journal() { rbsql -c "select coalesce(json_agg(json_build_object('hash', hash, 'createdAt', created_at) order by id), '[]'::json) from drizzle.__drizzle_migrations" >"$1"; }
+
+# The V1 web container: flags of deploy/ovh/compose.production.yaml (user 1000:1000, read-only root, 64m noexec tmpfs, no capabilities,
+# no-new-privileges, 512m / 0.75 CPU / 256 pids, its healthcheck, environment, secret files read-only), linux/amd64, no published ports.
+rb_web_up() {
+  dk rm -f "$RB_WEB" >/dev/null 2>&1 || true
+  dk run -d --pull never --platform linux/amd64 --label "$RB_LABEL" --name "$RB_WEB" --network "$RB_NET_DB" \
+    --user 1000:1000 --read-only --tmpfs /tmp:size=64m,mode=1777,noexec,nosuid,nodev --cap-drop ALL --security-opt no-new-privileges:true \
+    --memory 512m --memory-swap 512m --cpus 0.75 --pids-limit 256 --stop-timeout 20 \
+    -e TEKA_ENV=production -e NODE_ENV=production -e APP_ORIGIN=https://edu.tootiye.com -e MAIL_PROVIDER=resend \
+    -e "MAIL_FROM=Teka Edu <notifications@notify.tootiye.com>" -e TEKA_EDITORIAL_FEATURE=canonical_production -e TEKA_EDITORIAL_CANONICAL_CONFIRM=production-canonical-teka_production \
+    -v "$RB_VOL_WEBSEC:/run/secrets:ro" \
+    --health-cmd "node -e \"fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))\"" \
+    --health-interval 15s --health-timeout 3s --health-start-period 30s --health-retries 4 "$V1_ID" >/dev/null
+  dk network connect --alias tootiye-prod-web "$RB_NET_EDGE" "$RB_WEB"
+  local i s
+  for i in $(seq 1 120); do
+    s=$(docker inspect -f '{{.State.Health.Status}}' "$RB_WEB" 2>/dev/null || echo gone)
+    [ "$s" = healthy ] && return 0
+    [ "$(docker inspect -f '{{.State.Running}}' "$RB_WEB" 2>/dev/null || echo false)" = true ] || { echo "web container stopped"; docker logs --tail 20 "$RB_WEB" 2>&1 | cut -c1-200; return 1; }
+    sleep 2
+  done
+  echo "web container not healthy after 240 s"; return 1
+}
+# The attested identity of what is actually running: image ID, platform and hardening flags, read back from Docker.
+rb_web_identity() {
+  docker inspect -f 'image={{.Image}} platform={{.Platform}} user={{.Config.User}} ro={{.HostConfig.ReadonlyRootfs}} caps={{.HostConfig.CapDrop}} nnp={{.HostConfig.SecurityOpt}} mem={{.HostConfig.Memory}} pids={{.HostConfig.PidsLimit}} ports={{.NetworkSettings.Ports}} health={{.State.Health.Status}}' "$RB_WEB"
+  docker inspect -f '{{.Image}}' "$RB_WEB" | grep -qx "$V1_ID" || { echo "the running container is not the exact V1 image"; return 1; }
+  [ -z "$(docker port "$RB_WEB" 2>/dev/null)" ] || { echo "a port is published"; return 1; }
+}
+# Private readiness exactly as the release tool asks it: from INSIDE the container, loopback, no edge headers.
+rb_ready_private() {
+  dk exec "$RB_WEB" node -e "fetch('http://127.0.0.1:3000/api/health/ready').then(async r=>{const b=await r.json();console.log(r.status,JSON.stringify(b));process.exit(r.status===200&&b.status==='ready'?0:1)}).catch(()=>process.exit(2))"
+}
+# The edge prober: a one-shot container on the edge network only, holding the edge proof (as Traefik would) and replaying the Cloudflare chain.
+rb_probe() { # rb_probe STAGE
+  dk run --rm --pull never --label "$RB_LABEL" --name "teka-p05c-rb-edgeprobe-$$-$RANDOM" --network "$RB_NET_EDGE" --user 1000:1000 --cap-drop ALL --security-opt no-new-privileges:true \
+    --tmpfs /tmp:size=16m,mode=1777 -e HOME=/tmp -e P05C_WEB=http://tootiye-prod-web:3000 -e P05C_EDGE_PROOF_FILE=/run/secrets/teka_edge_proof \
+    --entrypoint node -v "$RUN/src:/repo:ro" -v "$RB_VOL_WEBSEC:/run/secrets:ro" -w /repo "$TOOLS_IMAGE" scripts/v2/phase05c-rehearsal/rollback-probe.mjs "$1"
+}
+
+smoke_finish() {
+  local rc=$?
+  set +e
+  [ -f "$RUN/events.jsonl" ] && $EV summary "$RUN/events.jsonl" "$RUN/evidence/summary.json" "$RUN/evidence/v1.json" | tee -a "$RUN/log.txt"
+  if [ "$KEEP" = 0 ]; then smoke_down; fi
+  echo "evidence: $RUN/evidence/summary.json (run directory holds fictional secrets: mode 0700; delete when done)"
+  exit $rc
+}
+
+smoke() {
+  mkdir -p "$RUN" 2>/dev/null; chmod 700 "$RUN"; : >"$RUN/events.jsonl"; : >"$RUN/log.txt"; mkdir -p "$RUN/evidence"
+  v1_gate "$RUN/evidence/v1.json"
+  local v1status; v1status=$(python3 -I -c 'import json,sys;print(json.load(open(sys.argv[1]))["status"])' "$RUN/evidence/v1.json")
+  # Never substitute: without a verified exact image nothing is created at all.
+  [ "$v1status" = EXACT_VERIFIED ] || { cat "$RUN/evidence/v1.json"; echo; die "exact V1 image not verified ($v1status): nothing was run and no other image is used"; }
+  V1_ID=$(python3 -I -c 'import json,sys;print(json.load(open(sys.argv[1]))["imageId"])' "$RUN/evidence/v1.json")
+  echo "V1 image: EXACT_VERIFIED $V1_ID"
+  command -v docker >/dev/null && command -v openssl >/dev/null || die "docker and openssl are required"
+  dk image inspect "$PG_IMAGE" >/dev/null 2>&1 || die "pinned PostgreSQL image missing locally (no pull is performed)"
+  dk image inspect "$TOOLS_IMAGE" >/dev/null 2>&1 || die "tools image missing locally (no pull is performed)"
+  dk network inspect "$RB_NET_DB" >/dev/null 2>&1 && die "$RB_NET_DB already exists (run.sh smoke-down removes only the smoke rig)"
+  trap 'smoke_finish' EXIT
+  ev setup:start INFO; rb_pki; rb_secrets; ev setup:end PASS
+
+  step smoke_rig_up rb_up_db
+  step smoke_provision rb_provision
+  rb_sysid=$(RB_SQLDB=postgres rbsql -c "select system_identifier from pg_control_system()")
+  step smoke_install_secrets rb_install_all
+  step prepare_src rb_prepare_src
+  # The repository's own production migrator, in order: empty verify, fresh migrate, curriculum (twice: idempotent), dry-run seal, real seal.
+  step prod_verify_empty prodops verify
+  step prod_migrate_fresh prodops migrate --fresh
+  step prod_curriculum prodops curriculum
+  step prod_curriculum_replay prodops curriculum
+  step prod_seal_dry_run prodops seal
+  step prod_seal prodops seal --execute
+  step prod_verify_v2_final prodops verify
+  # The repository's fictional V1 data, applied after the seal with every trigger live (as its own recovery test does).
+  step seed_fictional_v1 rb_seed
+  step smoke_app_facts rb_app_facts
+  step fingerprint_before_v1 rb_fingerprint "$RUN/evidence/fp-before.json"
+  step journal_before_v1 rb_journal "$RUN/evidence/j-before.json"
+
+  # Rollback: the exact V1 image is started on the forward-migrated (V2-schema) database.
+  step v1_exact_up rb_web_up
+  stagejson v1_exact_identity rb_identity_json
+  step v1_ready_private rb_ready_private
+  stagejson v1_edge_unauthenticated rb_probe edge
+  stagejson v1_edge_signup rb_probe signup
+  # The synthetic adult is verified in SQL (no mail can leave: the networks have no route out), then signs in through the edge chain.
+  step v1_verify_synthetic_email rb_verify_email
+  stagejson v1_edge_session rb_probe session
+  step v1_ready_private_after rb_ready_private
+
+  # What V1 left behind: the V2 schemas and the migration journal are exactly as before; V1's own writes are only its own tables.
+  step fingerprint_after_v1 rb_fingerprint "$RUN/evidence/fp-after.json"
+  step journal_after_v1 rb_journal "$RUN/evidence/j-after.json"
+  step v2_schemas_untouched_by_v1 $EV fp-equal "$RUN/evidence/fp-before.json" "$RUN/evidence/fp-after.json" teka_v2
+  step journal_untouched_by_v1 $EV list-equal "$RUN/evidence/j-before.json" "$RUN/evidence/j-after.json"
+  # V1 may ADD rows (its own account, household, child); no public relation may lose rows.
+  step v1_fixture_rows_preserved $EV fp-no-row-loss "$RUN/evidence/fp-before.json" "$RUN/evidence/fp-after.json" public.
+  skip v2_progress_replay NOT_EXECUTED "V1 has no V2 routes; this smoke exercises V1 only. V2 progress replay was not observed here."
+  step v1_exact_logs_clean rb_logs_clean
+}
+
+finish() {
+  local rc=$?
+  set +e
+  [ -f "$RUN/events.jsonl" ] && $EV summary "$RUN/events.jsonl" "$RUN/evidence/summary.json" "$RUN/evidence/v1.json" | tee -a "$RUN/log.txt"
+  chmod -R u+w "$RUN/media-store" 2>/dev/null
+  if [ "$KEEP" = 0 ]; then down_rig; fi
+  echo "evidence: $RUN/evidence/summary.json (run directory holds fictional secrets: mode 0700; delete when done)"
+  exit $rc
+}
+
+# ---------------------------------------------------------------------------------------------- entry
+CMD=${1:-}; shift || true
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --v1-image) V1_IMAGE=${2:?}; shift 2;;
+    --v1-proof) V1_PROOF=${2:?}; shift 2;;
+    --attested) V1_ATTESTED=${2:?}; shift 2;;
+    --archive-proof) V1_ARCHIVE=${2:?}; shift 2;;
+    --assume-v1-tag) ASSUME_TAG=${2:?}; shift 2;;
+    --tools-image) TOOLS_IMAGE=${2:?}; shift 2;;
+    --run-dir) RUN=${2:?}; shift 2;;
+    --keep) KEEP=1; shift;;
+    *) die "unknown option: $1";;
+  esac
+done
+case "$CMD" in
+  v1check)
+    RUN=${RUN:-$(mktemp -d "${TMPDIR:-/tmp}/teka-p05c-v1check.XXXXXX")}; mkdir -p "$RUN"
+    v1_gate "$RUN/v1.json"; cat "$RUN/v1.json"; echo;;
+  run)
+    [ -z "$RUN" ] && RUN=$(mktemp -d "${TMPDIR:-/tmp}/teka-p05c-run.XXXXXX")
+    [ ! -e "$RUN/events.jsonl" ] || die "run directory already holds a rehearsal"
+    rehearse;;
+  smoke)
+    [ -z "$RUN" ] && RUN=$(mktemp -d "${TMPDIR:-/tmp}/teka-p05c-smoke.XXXXXX")
+    [ ! -e "$RUN/events.jsonl" ] || die "run directory already holds a rehearsal"
+    smoke;;
+  down) down_rig;;
+  smoke-down) smoke_down;;
+  *) sed -n '2,30p' "${BASH_SOURCE[0]}"; exit 1;;
+esac

@@ -1,0 +1,74 @@
+[
+  {
+    "result": "PASS",
+    "check": "disposable context starts with no saved decision"
+  },
+  {
+    "result": "PASS",
+    "check": "catalogue schema and unique digests — 1255 unique, 0 without bytes"
+  },
+  {
+    "result": "PASS",
+    "check": "no horizontal overflow: 390px and desktop — 390px + 1280px, list and contact sheet, details closed and open"
+  },
+  {
+    "result": "PASS",
+    "check": "corrected edition index equals the golden 22 editions (ids, dates, grades, titles) — 22 editions, 15 dates, PS 5 MS 10 GS 7, ids/versions/titles match the golden files"
+  },
+  {
+    "result": "PASS",
+    "check": "per-lesson pinned hashes match the golden edition-use pins; unchanged media stay listed — 520 pinned digests, 0 editions with no new media still listed"
+  },
+  {
+    "result": "PASS",
+    "check": "gallery-wide lesson options are preserved — 89 lesson options, unchanged"
+  },
+  {
+    "result": "PASS",
+    "check": "each edition: keyboard activation shows its pinned audio and illustration, then clears — 22 editions activated and cleared by keyboard; 22 with playable audio, 22 with an illustration"
+  },
+  {
+    "result": "PASS",
+    "check": "reset button restores the whole gallery from the keyboard — 1255 restored"
+  },
+  {
+    "result": "PASS",
+    "check": "keyboard use and reset of filters — 1255 -> 1012 audio -> 1255"
+  },
+  {
+    "result": "PASS",
+    "check": "illustration and audio selections — 243 illustrations, 1012 audio"
+  },
+  {
+    "result": "PASS",
+    "check": "shared Oka/tutorial scope has priority over the pilot scope — 9 shared, all in pilot scope"
+  },
+  {
+    "result": "PASS",
+    "check": "human rights gate stays pending — 3 cards with all human gates \"ok\": still not ready, rights pending"
+  },
+  {
+    "result": "PASS",
+    "check": "fresh unresolved and byte-less files are not silently approved — 1254 fresh pending, 0 without bytes, 1 locked accepted"
+  },
+  {
+    "result": "PASS",
+    "check": "decision change, reload persistence, export, reimport — c454dfb6d181 -> rejected, restored from export"
+  },
+  {
+    "result": "PASS",
+    "check": "gate evidence persists and round-trips through export/import — gate state kept across reload and present in export"
+  },
+  {
+    "result": "PASS",
+    "check": "locked acceptance cannot be changed by the page or by imports — 1 locked"
+  },
+  {
+    "result": "PASS",
+    "check": "bad import refused, nothing modified"
+  },
+  {
+    "result": "PASS",
+    "check": "bounded: no outbound request, page error or console error — every request stayed on the loopback review origin"
+  }
+]

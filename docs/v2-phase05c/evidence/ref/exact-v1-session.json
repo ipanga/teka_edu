@@ -1,0 +1,56 @@
+{
+  "stage": "session",
+  "ok": true,
+  "checks": [
+    {
+      "name": "sign-in through the edge chain",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "name": "profile (/api/v1/me) with the session",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "name": "profile with a tampered session is refused",
+      "status": 401,
+      "ok": true
+    },
+    {
+      "name": "profile with the session but no edge proof is refused",
+      "status": 403,
+      "ok": true
+    },
+    {
+      "name": "households list",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "name": "household creation",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "name": "child creation",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "name": "children list",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "name": "child session history route",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "name": "another family's household is not visible (isolation)",
+      "status": 404,
+      "ok": true
+    }
+  ]
+}

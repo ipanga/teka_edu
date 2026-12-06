@@ -1,0 +1,19 @@
+PASS disposable context starts with no saved decision
+PASS catalogue schema and unique digests — 1255 unique, 0 without bytes
+PASS no horizontal overflow: 390px and desktop — 390px + 1280px, list and contact sheet, details closed and open
+PASS corrected edition index equals the golden 22 editions (ids, dates, grades, titles) — 22 editions, 15 dates, PS 5 MS 10 GS 7, ids/versions/titles match the golden files
+PASS per-lesson pinned hashes match the golden edition-use pins; unchanged media stay listed — 520 pinned digests, 0 editions with no new media still listed
+PASS gallery-wide lesson options are preserved — 89 lesson options, unchanged
+PASS each edition: keyboard activation shows its pinned audio and illustration, then clears — 22 editions activated and cleared by keyboard; 22 with playable audio, 22 with an illustration
+PASS reset button restores the whole gallery from the keyboard — 1255 restored
+PASS keyboard use and reset of filters — 1255 -> 1012 audio -> 1255
+PASS illustration and audio selections — 243 illustrations, 1012 audio
+PASS shared Oka/tutorial scope has priority over the pilot scope — 9 shared, all in pilot scope
+PASS human rights gate stays pending — 3 cards with all human gates "ok": still not ready, rights pending
+PASS fresh unresolved and byte-less files are not silently approved — 1254 fresh pending, 0 without bytes, 1 locked accepted
+PASS decision change, reload persistence, export, reimport — c454dfb6d181 -> rejected, restored from export
+PASS gate evidence persists and round-trips through export/import — gate state kept across reload and present in export
+PASS locked acceptance cannot be changed by the page or by imports — 1 locked
+PASS bad import refused, nothing modified
+PASS bounded: no outbound request, page error or console error — every request stayed on the loopback review origin
+18 passed, 0 failed

@@ -1,0 +1,1 @@
+[v2-release] {"dryRun":true,"production":true,"action":"calendar","operator":"fixture","databaseName":"teka_production","purpose":"canonical_production","subjectSha256":"5385983bf3326fb80f2bbfc028cfdac968f7234f421df7c81657835c0654d1a2","releaseId":"fr-cycle1-2026-2027"}

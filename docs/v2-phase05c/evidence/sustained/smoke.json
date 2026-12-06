@@ -1,0 +1,267 @@
+{
+  "label": "candidate-phase05c",
+  "startedAt": "2026-12-06T09:40:17.426Z",
+  "platform": "linux/arm64",
+  "config": {
+    "limits": {
+      "cpus": "0.75",
+      "memoryMiB": 512
+    },
+    "sizes": [
+      1
+    ],
+    "minutes": 3,
+    "households": 4,
+    "seed": 5,
+    "think": {
+      "homeDwell": [
+        8000,
+        20000
+      ],
+      "afterOpen": [
+        3000,
+        6000
+      ],
+      "answer": [
+        4000,
+        15000
+      ],
+      "afterFeedback": [
+        2000,
+        5000
+      ],
+      "afterLesson": [
+        10000,
+        25000
+      ],
+      "libraryDwell": [
+        8000,
+        20000
+      ],
+      "libraryShare": 0.15
+    },
+    "image": "node@sha256:dc26ae92c9fb15cf6b1d63e20f0944b2efe0f115b20e00be48fb23fceb061c54",
+    "database": "teka_test_phase05c_capacity",
+    "fixtureDay": "2026-09-16",
+    "dbContainer": "none"
+  },
+  "build": {
+    "buildId": "SvNlAYPws74CMcKf6X6o2",
+    "nativeAddons": 1
+  },
+  "sizes": [
+    {
+      "activeChildren": 1,
+      "households": 1,
+      "minutes": 3.7,
+      "lessonsCompleted": 3,
+      "progressWrites": 30,
+      "libraryVisits": 0,
+      "writeOutcomes": {
+        "opened": 3,
+        "applied": 27
+      },
+      "requests": 223,
+      "requestsPerSecond": 1,
+      "dynamicRequests": 175,
+      "cancellations": {
+        "rscCancelledAfter200": 74,
+        "rscCancelledAtContextStop": 0
+      },
+      "realFailures": {
+        "other": 5,
+        "writeFailed": 0,
+        "httpErrors": 0,
+        "httpErrorsByStatus": {},
+        "total": 5
+      },
+      "requestFailures": {
+        "groups": [
+          {
+            "category": "rscCancelledAfter200",
+            "code": "ERR_ABORTED",
+            "type": "fetch",
+            "class": "rsc",
+            "status": 200,
+            "count": 66
+          },
+          {
+            "category": "rscCancelledAfter200",
+            "code": "ERR_ABORTED",
+            "type": "fetch",
+            "class": "other",
+            "status": 200,
+            "count": 8
+          },
+          {
+            "category": "failure",
+            "code": "ERR_ABORTED",
+            "type": "media",
+            "class": "media",
+            "status": "none",
+            "count": 4
+          },
+          {
+            "category": "failure",
+            "code": "ERR_ABORTED",
+            "type": "media",
+            "class": "media",
+            "status": 206,
+            "count": 1
+          }
+        ],
+        "omitted": 0
+      },
+      "nonGetRequestsOutsideProgressWrites": 0,
+      "externalRequests": 0,
+      "screenErrors": {},
+      "screenReadyMs": {
+        "home": {
+          "n": 3,
+          "p50": 361.2,
+          "p95": 376.3,
+          "p99": 376.3,
+          "max": 376.3
+        },
+        "library": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        }
+      },
+      "requestMs": {
+        "page": {
+          "n": 3,
+          "p50": 48.7,
+          "p95": 83,
+          "p99": 83,
+          "max": 83
+        },
+        "api": {
+          "n": 6,
+          "p50": 145.8,
+          "p95": 466.1,
+          "p99": 466.1,
+          "max": 466.1
+        },
+        "write": {
+          "n": 30,
+          "p50": 77.7,
+          "p95": 172.2,
+          "p99": 224.4,
+          "max": 224.4
+        },
+        "media": {
+          "n": 60,
+          "p50": 53.9,
+          "p95": 137,
+          "p99": 139.7,
+          "max": 139.7
+        },
+        "libraryMedia": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "rsc": {
+          "n": 5,
+          "p50": 16.1,
+          "p95": 117.1,
+          "p99": 117.1,
+          "max": 117.1
+        }
+      },
+      "app": {
+        "cpuSeconds": 4.2,
+        "cpuCoresAverage": 0.02,
+        "throttledPeriodsPercent": 8.8,
+        "cgroupPeakMiB": 150.6,
+        "cgroupPeakFractionOfLimit": 0.294,
+        "memoryLimitHits": 0,
+        "oomEvents": 0,
+        "oomKills": 0,
+        "anonMiBMedianFirstHalf": 126.5,
+        "anonMiBMedianSecondHalf": 136.3
+      },
+      "database": {
+        "webConnectionsMax": 5,
+        "deltas": {
+          "xact_commit": 1251,
+          "xact_rollback": 0,
+          "blks_hit": 384929,
+          "blks_read": 3,
+          "tup_returned": 146204,
+          "tup_fetched": 135688,
+          "tup_inserted": 33,
+          "tup_updated": 27,
+          "tup_deleted": 0,
+          "temp_bytes": 0,
+          "deadlocks": 0,
+          "conflicts": 0
+        },
+        "sizeGrowthBytes": 90112,
+        "blocksPerDynamicRequest": 2200,
+        "transactionsPerDynamicRequest": 7.1,
+        "rowsWrittenPerProgressWrite": 2,
+        "container": "not_sampled_native_or_unnamed"
+      },
+      "host": {
+        "platform": "darwin/arm64",
+        "cpus": 12,
+        "busyPercentOverall": 34.5,
+        "busyPercentMedian": 28.8,
+        "busyPercentMax": 75.6,
+        "freeMiBMin": 73,
+        "loadAverage1m": 4.1
+      },
+      "gate": {
+        "writeP95Ms": 172.2,
+        "pageP95Ms": 83,
+        "p95Within1000": true,
+        "peakWithin85Percent": true,
+        "noOom": true,
+        "noHttpErrors": true,
+        "noRealFailures": false
+      },
+      "timeSeriesPer60s": [
+        {
+          "minute": 0,
+          "anonMiBMax": 128.4,
+          "throttledPctMax": 30.8,
+          "hostBusyPctMax": 75.6,
+          "webConnectionsMax": 5,
+          "coresMean": 0
+        },
+        {
+          "minute": 1,
+          "anonMiBMax": 133,
+          "throttledPctMax": 50,
+          "hostBusyPctMax": 52.7,
+          "webConnectionsMax": 5,
+          "coresMean": 0
+        },
+        {
+          "minute": 2,
+          "anonMiBMax": 137,
+          "throttledPctMax": 44.4,
+          "hostBusyPctMax": 29.2,
+          "webConnectionsMax": 5,
+          "coresMean": 0
+        },
+        {
+          "minute": 3,
+          "anonMiBMax": 137.4,
+          "throttledPctMax": 0,
+          "hostBusyPctMax": 24.9,
+          "webConnectionsMax": 5,
+          "coresMean": 0
+        }
+      ]
+    }
+  ],
+  "result": "completed_with_findings"
+}

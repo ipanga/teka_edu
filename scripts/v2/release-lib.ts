@@ -414,7 +414,13 @@ export function assertProductionEnv(env: Env): void {
   if (env[EXERCISE_ENV] !== undefined) refuse("mode_conflict", "rehearsal gate set");
   if (env.TEKA_ENV !== "production") refuse("production_env", "TEKA_ENV");
   if (env.TEKA_CONFIRM_DATABASE !== PRODUCTION_DATABASE.database) refuse("production_env", "TEKA_CONFIRM_DATABASE");
-  const integrations = Object.keys(env).some((k) => env[k] !== undefined && /^(NEXT_PUBLIC_|BETTER_AUTH|TEKA_PUBLIC|APP_URL|SITE_URL|VERCEL|RESEND|SMTP)/i.test(k));
+  // The hardened image bakes in exactly BETTER_AUTH_TELEMETRY=0 (telemetry disabled); only that case-sensitive name AND value passes.
+  const integrations = Object.keys(env).some(
+    (k) =>
+      env[k] !== undefined &&
+      !(k === "BETTER_AUTH_TELEMETRY" && env[k] === "0") &&
+      /^(NEXT_PUBLIC_|BETTER_AUTH|TEKA_PUBLIC|APP_URL|SITE_URL|VERCEL|RESEND|SMTP)/i.test(k),
+  );
   if (integrations || refusedEnvironmentIssues(env).length > 0) refuse("production_env", "refused variables present");
   const sys = env.TEKA_EXPECTED_SYSTEM_IDENTIFIER;
   if (sys === undefined || !/^[0-9]{1,20}$/.test(sys)) refuse("production_env", "TEKA_EXPECTED_SYSTEM_IDENTIFIER is required");
@@ -531,7 +537,7 @@ export async function withProduction<T>(env: Env, run: (c: pg.Client) => Promise
     const settings = readMigratorSettings(env, deps.readSecret);
     if (settings.expectedSystemIdentifier === null || settings.expectedSystemIdentifier !== env.TEKA_EXPECTED_SYSTEM_IDENTIFIER) refuse("production_env", "system identifier");
     c = await (deps.connect ?? connectMigrator)(settings);
-    await (deps.assertTarget ?? assertDedicatedTarget)(c, settings.expectedSystemIdentifier);
+    await (deps.assertTarget ?? assertDedicatedTarget)(c, settings.expectedSystemIdentifier, "v2-final");
     await c.query("begin");
     await assertConnection(c, PRODUCTION_DATABASE, "canonical_production");
     await c.query("select pg_advisory_xact_lock(hashtextextended('teka.v2release.operator', 0))");

@@ -1,0 +1,139 @@
+{
+ "verdict": "PASS",
+ "failed": [],
+ "notExecutedOrBlocked": [],
+ "v1": {
+  "status": "EXACT_VERIFIED",
+  "image": "sha256:f3000c6b62248f6090bfaf71556ee7b2b0d0552455d01ed8e9ca4be82d09ec7d",
+  "imageId": "sha256:f3000c6b62248f6090bfaf71556ee7b2b0d0552455d01ed8e9ca4be82d09ec7d",
+  "platform": "linux/amd64",
+  "proof": {
+   "ok": true,
+   "problems": [],
+   "migrationTag": "0023_production_purpose",
+   "form": "bare_image_id",
+   "attestedRevision": "17d3b785537f8e0f70661386e819fdc2bfcdbef1"
+  }
+ },
+ "rtoMs": null,
+ "rpoMs": null,
+ "steps": {
+  "op_gate_smoke": {
+   "ms": 128,
+   "status": "PASS"
+  },
+  "op_gate_lab": {
+   "ms": 289,
+   "status": "PASS"
+  },
+  "op_image_identity": {
+   "ms": 170,
+   "status": "PASS"
+  },
+  "op_image_has_cli": {
+   "ms": 210,
+   "status": "PASS"
+  },
+  "op_image_verify": {
+   "ms": 8303,
+   "status": "PASS"
+  },
+  "op_baseline": {
+   "ms": 245,
+   "status": "PASS"
+  },
+  "op_materials": {
+   "ms": 2727,
+   "status": "PASS"
+  },
+  "op_dry_calendar": {
+   "ms": 9789,
+   "status": "PASS"
+  },
+  "op_env_calendar": {
+   "ms": 1000,
+   "status": "PASS"
+  },
+  "op_neg_non_tty": {
+   "ms": 9704,
+   "status": "PASS"
+  },
+  "op_neg_expired": {
+   "ms": 10330,
+   "status": "PASS"
+  },
+  "op_neg_no_backup_receipt": {
+   "ms": 10616,
+   "status": "PASS"
+  },
+  "op_neg_unpinned_key": {
+   "ms": 10589,
+   "status": "PASS"
+  },
+  "op_neg_wrong_cluster_in_envelope": {
+   "ms": 10410,
+   "status": "PASS"
+  },
+  "op_neg_wrong_database_arg": {
+   "ms": 10002,
+   "status": "PASS"
+  },
+  "op_neg_wrong_phrase": {
+   "ms": 9286,
+   "status": "PASS"
+  },
+  "op_neg_wrong_system_identifier": {
+   "ms": 10991,
+   "status": "PASS"
+  },
+  "op_exec_calendar": {
+   "ms": 11874,
+   "status": "PASS"
+  },
+  "op_exec_off_immediate": {
+   "ms": 10400,
+   "status": "PASS"
+  },
+  "op_exec_publish": {
+   "ms": 21358,
+   "status": "PASS"
+  },
+  "op_neg_switch_skip_readonly": {
+   "ms": 20024,
+   "status": "PASS"
+  },
+  "op_neg_no_household": {
+   "ms": 19560,
+   "status": "PASS"
+  },
+  "op_exec_invite": {
+   "ms": 19342,
+   "status": "PASS"
+  },
+  "op_exec_read_only": {
+   "ms": 22371,
+   "status": "PASS"
+  },
+  "op_exec_on": {
+   "ms": 20384,
+   "status": "PASS"
+  },
+  "op_exec_revoke": {
+   "ms": 9592,
+   "status": "PASS"
+  },
+  "op_exec_off_final": {
+   "ms": 9240,
+   "status": "PASS"
+  },
+  "op_least_privilege": {
+   "ms": 996,
+   "status": "PASS"
+  },
+  "op_no_leftovers": {
+   "ms": 84,
+   "status": "PASS"
+  }
+ },
+ "scope": "synthetic local Docker rig teka-p05c; timings are NOT a production recovery-time estimate"
+}

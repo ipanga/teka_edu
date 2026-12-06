@@ -1,0 +1,135 @@
+# Teka V2 production tooling: Phase 05-C work order A
+
+**Status 2026-12-06: tested offline and locally (fake Docker, a built operator image, rendered Compose). Nothing here was run
+against production or a remote host. It authorizes nothing.** Results are recorded, not yet verified by Codex; see §5. V2 stays disabled in production. Every step below needs its own written owner authorization.
+
+This replaces the manual `docker compose -f … -f compose.v2-release.yaml` procedure of
+`docs/v2-phase05b/ops/apply-rollback.md` §4–§6 (gate H). **There is no manual path:** the overlay is applied only by
+`teka-release.sh v2-enable`, which holds the same `releases/.lock` as `load`/`deploy`/`rollback`.
+
+## 1. Interface (for the rehearsal task)
+
+### 1.1 New files
+
+| File | Role |
+| --- | --- |
+| `deploy/ovh/compose.v2-release.yaml` | Reviewed overlay for the `web` service (read-only digest-pinned media bind, two app flags). Installed as `$ROOT/kit-teka/compose.v2-release.yaml`; pinned by `V2_OVERLAY_SHA256`. |
+| `deploy/ovh/compose.migrator-v2.yaml` | One-shot signed-operator service `v2operator` (project `teka-prod-dbops`, same hardening, secrets and egress network as `compose.migrator.yaml`). |
+| `deploy/ovh/web/teka-release.sh` | Two new commands, `v2-enable` and `v2-disable`; `status` reports V2; `deploy`/`rollback`/restore close V2. |
+
+### 1.2 Target configuration (`teka-release-target.conf`, optional keys; all three absent = V2 unavailable)
+
+```text
+V2_MEDIA_ROOT=/srv/tootiye/production/media/v2-release   # absolute; layout <root>/<sha256 of manifest.json>/…
+V2_OVERLAY_SHA256=<64 hex of kit-teka/compose.v2-release.yaml>
+V2_COMMON_MANIFEST_SHA256=<64 hex>                        # optional shared bundle; must exist under the media root
+```
+
+`V2_MEDIA_ROOT` and `V2_OVERLAY_SHA256` must appear together. A present but invalid value refuses (never defaulted).
+
+### 1.3 Commands
+
+```text
+teka-release.sh --root DIR v2-enable IMAGE_ID RELEASE_SHA --confirm=v2-<first 12 hex of IMAGE_ID> [--dry-run]
+teka-release.sh --root DIR v2-disable --confirm=v2-disable [--dry-run]
+teka-release.sh --root DIR status        # now prints "v2: disabled | opt-in image=… release=…" and drift warnings
+```
+
+Exit codes follow the tool header: 0 done | 1 refused, nothing changed | 3 enable failed, base application restored and
+verified | 4 restore not verified (act manually).
+
+### 1.4 Opt-in record, inheritance and closure
+
+* **Default disabled.** No `releases/v2.env` = base compose file only, exactly the pre-05-C command lines. Existing
+  releases and fresh installs never have the file, so nothing changes for them.
+* **Record:** `releases/v2.env` (root-only, written atomically under the lock, after the overlay container is verified):
+  `V2_OPTIN_IMAGE_ID`, `V2_OPTIN_RELEASE`, `V2_OPTIN_AT`, plus the Compose variables
+  `TEKA_V2_MEDIA_HOST_ROOT`, `TEKA_V2_RELEASE_OPT_IN=canonical_pilot`, `TEKA_V2_RELEASE_CONFIRM_OPT_IN=invited_households_only`
+  and optionally `TEKA_V2_RELEASE_COMMON_MANIFEST_SHA256_OPT_IN`. The values come from the reviewed conf, never an argument.
+* **Bound to one image.** `v2-enable` requires `IMAGE_ID` = the recorded current image = the running, healthy, ready
+  image, loaded through a verified approved bundle of the configured approval kind. It consumes no approval.
+* **Never inherited.** `deploy` and `rollback` (and the automatic restore after a failed deploy) run on the base file only
+  and move `v2.env` to `releases/v2.closed-<UTC stamp>` *before* recreating the container. A new image needs a new
+  explicit `v2-enable`. A failed deploy therefore also closes V2.
+* **Idempotent:** `v2-enable` on an identical record re-verifies and exits 0 without recreating; `v2-disable` with no
+  record exits 0 without recreating.
+* **Opening V2 in the app is not activation.** Database switches stay false until the signed operator sets them
+  (§3). Rollback/disable never touch the database; switch off first (§4).
+
+### 1.5 Media validation (every `v2-enable`, under the lock)
+
+Media root trusted (operator-owned, not group/world-writable, not a symlink); every entry is a directory named by 64 hex;
+each holds a regular `manifest.json` whose sha256 equals the directory name; no symlink or special file anywhere; nothing
+group/world-writable; the optional common digest exists. Mounted read-only (`rw=false` re-checked from `docker inspect`
+after start; any other value rolls back).
+
+## 2. Enable and disable
+
+```sh
+T="$ROOT/kit-teka/teka-release.sh"
+sudo "$T" --root "$ROOT" status
+sudo "$T" --root "$ROOT" v2-enable "$IMAGE_ID" "$SHA" --confirm="v2-${IMAGE_ID:7:12}" --dry-run
+sudo "$T" --root "$ROOT" v2-enable "$IMAGE_ID" "$SHA" --confirm="v2-${IMAGE_ID:7:12}"
+sudo "$T" --root "$ROOT" v2-disable --confirm=v2-disable
+```
+
+## 3. Signed operator (one-shot migrator image)
+
+```sh
+cd "$ROOT/kit-teka"   # compose.migrator-v2.yaml and secrets as for compose.migrator.yaml
+export TEKA_V2_MEDIA_HOST_ROOT=… TEKA_V2_OPERATOR_INPUT_DIR=… TEKA_MIGRATOR_IMAGE=<verified migrator image ID> \
+       TEKA_EXPECTED_SYSTEM_IDENTIFIER=<owner-recorded> TEKA_V2_PRODUCTION_APPROVER_KEY_SHA256=<pin> TEKA_SECRETS_DIR=…
+docker compose -p teka-prod-dbops --env-file "$ROOT/dbops.env" -f compose.migrator-v2.yaml \
+  run --rm v2operator calendar --operator "<name>" --database teka_production [--execute --approval /v2in/approval.json …]
+```
+
+The container entrypoint is fixed to `scripts/operator/v2-release.ts --production`; subcommands are those of
+`docs/v2-phase05b/publishing.md` (`calendar`, `publish`, `invite`, `revoke`, `switches`). Database access is the native
+`readMigratorSettings`/`connectMigrator` path (pinned private endpoint, Teka CA from the `teka_db_ca.pem` secret, TLS 1.3,
+`teka_migrator`, cluster-identifier proof). Inputs (approval, signature, approver public key, package, pins) are one
+read-only bind at `/v2in`; media at `/srv/teka-v2-release-media` read-only. Order of authority is unchanged: environment
+guard → signed envelope → `--database` → typed confirmation → connection. Dry runs open nothing.
+
+## 4. Emergency deactivation and rollback
+
+1. `run --rm v2operator switches --state off --operator … --database teka_production --execute` (no envelope; immediate).
+   `revoke` closes one household without a restart.
+2. `v2-disable` (or `rollback --confirm=rollback`, which closes V2 as a side effect).
+3. Schema, data, approvals and media folders are kept. Migrations are forward only.
+
+## 5. Tests (all offline)
+
+| Test | Covers | State 2026-12-06 |
+| --- | --- | --- |
+| `deploy/ovh/web/tests/test-teka-release.sh` (incl. "Phase 05-C" scenarios, fake Docker, disposable container only) | default-disabled, config validation, media/overlay refusals, enable record + idempotence, failed enable restore (exit 3), no inheritance on deploy / failed deploy / rollback, disable, manual-overlay detection, offline-mode evidence, lock, static "no manual path" | **513 offline assertions passed** (`evidence/fake-docker-scenarios.txt`) |
+| `deploy/ovh/web/tests/test_v2_tooling.py` and the existing Python release tests (`test_teka_release.py`, `test_offline_*.py`, `test_workflows.py`) | overlay, operator Compose file, tool and application constants agree; close-before-recreate ordering; no operator code in the release tool; unchanged contracts | **154 Python release tests passed** (`evidence/python-release.txt`) |
+| Rendered Compose (base, overlay, operator) | closed default, read-only media mount, capability drops | **Rendered output matches** (`evidence/compose-render.txt`) |
+| Built Linux operator image, `calendar` dry run | image closure, entrypoint, no network | **Passed under `--network none`** (`evidence/operator-calendar-dry-run.txt`) |
+| Final strictly integrated operator test; optional exact operator proof | operator + release tool + V1 image together | **Pending** (`evidence/operator-exact/` `[ PENDING ]`) |
+
+Re-run: `python3 -I deploy/ovh/web/tests/test_v2_tooling.py`, then the container command in the header of
+`test-teka-release.sh` (mount the checkout read-only at `/src`).
+
+## 6. Known gaps and deviations
+
+1. **Production-migrator image closure (image now built and run for the `calendar` dry run only; other subcommands not run in it).** The `production-migrator` stage
+   now copies the operator (`scripts/operator/v2-release.ts`, `scripts/v2/release-lib.ts`) and exactly
+   `content/v2/foundations` (the directory `readFoundationsPackage` lists; no other `content/`, media or test helper).
+   `tools/production-migrator` declares and locks `zod` 4.6.7 (identical to the root lock entry; the actually imported
+   packages are only drizzle-orm, pg and zod). `check-lock.mjs` still requires root-lock identity, and
+   `test_v2_tooling.py` (`MigratorImageClosure`) fails if an imported package, the foundations copy or the lock entry is
+   missing, or if a broad directory is copied. Still needed: a fresh **signed** build of that image for release (the local build
+   is not that). Rendering of `compose.migrator-v2.yaml` is covered by item 2.
+2. **Compose rendering: verified locally.** The rendered output matches the closed default, read-only media mount and capability
+   drops. Not covered: rendering on the production host with its real env files.
+3. **Real Docker behaviour still assumed in `ctr_v2_state` (only fake Docker exercised it):** `docker inspect` `.Mounts` / `.Config.Env` formats, and that
+   Compose keeps an empty `TEKA_V2_RELEASE_COMMON_MANIFEST_SHA256=` entry or drops it (both are accepted).
+4. **Signed operator is not integrated with the release lock.** It is a separate one-shot project and takes its own
+   database advisory lock; it does not take `releases/.lock`. The ordering with `v2-enable` is procedural (§4). The final strictly integrated operator test is pending (§5).
+5. **Offline-signed mode:** the first-release gate makes any later `deploy` impossible in that mode, so a V2 opt-in after
+   the first release works only because `v2-enable` does not use that gate. A future GitHub-mode release is the normal path.
+6. **Not changed:** `docs/v2-phase05b/ops/apply-rollback.md` still describes the manual overlay (superseded by this file);
+   the base `compose.production.yaml`, the migrations and the application are untouched. `scripts/operator/v2-release.ts`
+   and `scripts/v2/release-lib.ts` needed no change.
+7. **Not covered by anything here:** the signed-envelope behaviours (calendar, publish, invite, activation order,
+   revocation) are those already tested in Phase 05-B; this order adds the container/TLS path around them only.

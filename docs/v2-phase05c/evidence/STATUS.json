@@ -1,0 +1,228 @@
+{
+  "generatedAt": "2026-12-06T12:13:24+00:00",
+  "entries": [
+    {
+      "item": "ref/attested-v1.json",
+      "status": "archived"
+    },
+    {
+      "item": "ref/image-archive-proof.json",
+      "status": "archived"
+    },
+    {
+      "item": "ref/v1-exact-proof.json",
+      "status": "archived"
+    },
+    {
+      "item": "ref/local-v1-image.txt",
+      "status": "archived"
+    },
+    {
+      "item": "ref/live-v1-image.txt",
+      "status": "archived"
+    },
+    {
+      "item": "ref/exact-v1-session.json",
+      "status": "archived"
+    },
+    {
+      "item": "ref/exact-v1-fingerprints.json",
+      "status": "archived"
+    },
+    {
+      "item": "ref/media-rights-verification.md",
+      "status": "archived"
+    },
+    {
+      "item": "ref/monitoring-observed.md",
+      "status": "archived"
+    },
+    {
+      "item": "ref/sport-oom-by-day.txt",
+      "status": "archived"
+    },
+    {
+      "item": "ref/live-worker-counts-retry.txt",
+      "status": "archived"
+    },
+    {
+      "item": "ref/authorization.md",
+      "status": "archived"
+    },
+    {
+      "item": "rollback-image.json",
+      "status": "archived"
+    },
+    {
+      "item": "operator-exact/v1-session.json",
+      "status": "archived"
+    },
+    {
+      "item": "operator-exact/v1-fingerprints.json",
+      "status": "archived"
+    },
+    {
+      "item": "monitoring-observed.md",
+      "status": "archived"
+    },
+    {
+      "item": "grafana-oom.csv",
+      "status": "archived"
+    },
+    {
+      "item": "sport-oom-by-day.txt",
+      "status": "archived"
+    },
+    {
+      "item": "worker-snapshot.txt",
+      "status": "archived"
+    },
+    {
+      "item": "media-rights-verification.md",
+      "status": "archived"
+    },
+    {
+      "item": "fake-docker-scenarios.txt",
+      "status": "archived"
+    },
+    {
+      "item": "operator-calendar-dry-run.txt",
+      "status": "archived"
+    },
+    {
+      "item": "operator-guards.txt",
+      "status": "archived"
+    },
+    {
+      "item": "browser-gallery.txt",
+      "status": "archived"
+    },
+    {
+      "item": "operator-exact/run.txt",
+      "status": "archived"
+    },
+    {
+      "item": "first:postgres-consolidated.txt",
+      "status": "archived"
+    },
+    {
+      "item": "first:unit.txt",
+      "status": "archived"
+    },
+    {
+      "item": "first:python-tooling.txt",
+      "status": "archived"
+    },
+    {
+      "item": "first:release-selftest.txt",
+      "status": "archived"
+    },
+    {
+      "item": "first:lint.txt",
+      "status": "archived"
+    },
+    {
+      "item": "first:typecheck.txt",
+      "status": "archived"
+    },
+    {
+      "item": "first:postgres-purpose.txt",
+      "status": "archived"
+    },
+    {
+      "item": "first:python-release.txt",
+      "status": "archived"
+    },
+    {
+      "item": "closing:postgres-consolidated.txt",
+      "status": "pending"
+    },
+    {
+      "item": "closing:unit.txt",
+      "status": "pending"
+    },
+    {
+      "item": "closing:python-tooling.txt",
+      "status": "pending"
+    },
+    {
+      "item": "closing:release-selftest.txt",
+      "status": "pending"
+    },
+    {
+      "item": "closing:lint.txt",
+      "status": "pending"
+    },
+    {
+      "item": "closing:typecheck.txt",
+      "status": "pending"
+    },
+    {
+      "item": "closing:postgres-purpose.txt",
+      "status": "pending"
+    },
+    {
+      "item": "closing:python-release.txt",
+      "status": "pending"
+    },
+    {
+      "item": "compose-render.txt",
+      "status": "archived"
+    },
+    {
+      "item": "recovery/summary.json",
+      "status": "archived"
+    },
+    {
+      "item": "operator-exact/summary.json",
+      "status": "archived"
+    },
+    {
+      "item": "operator-exact/operator-summary.json",
+      "status": "archived"
+    },
+    {
+      "item": "operator-exact/v1.json",
+      "status": "archived"
+    },
+    {
+      "item": "operator-exact/v1_edge_session.json",
+      "status": "archived"
+    },
+    {
+      "item": "capacity:smoke",
+      "status": "archived",
+      "result": "completed_with_findings"
+    },
+    {
+      "item": "capacity:capacity-work-earlier/sustained-20261206-114457.json",
+      "status": "incomplete",
+      "detail": "zero-byte or unparsable (run interrupted or still running)"
+    },
+    {
+      "item": "capacity:sustained",
+      "status": "archived",
+      "result": "completed_with_findings"
+    },
+    {
+      "item": "job:capacity-first-attempt",
+      "status": "failed",
+      "detail": "exit 2"
+    },
+    {
+      "item": "job:capacity-sustained",
+      "status": "failed",
+      "detail": "exit 1"
+    },
+    {
+      "item": "job:closing-consolidated",
+      "status": "pending",
+      "detail": "no exit receipt"
+    },
+    {
+      "item": "job:closing-candidate-web",
+      "status": "pending",
+      "detail": "no exit receipt"
+    }
+  ]
+}

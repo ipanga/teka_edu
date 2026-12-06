@@ -67,6 +67,9 @@ case "${1:-}" in
       *State.Status*) echo "$st $hl" ;;
       *com.docker.compose.project*) cat "$F/ctr/owner" ;;
       *StartedAt*) echo "/tootiye-prod-web image=$img $st health=$hl started=2026-11-19T00:00:00Z" ;;
+      # V2 overlay state (Phase 05-C): written by `compose up` below; absent files = no V2 mount / no TEKA_V2_* variable.
+      *Mounts*) cat "$F/ctr/v2mount" 2>/dev/null || true ;;
+      *Config.Env*) cat "$F/ctr/v2env" 2>/dev/null || true ;;
       *) forbid "container inspect format $fmt" ;;
     esac ;;
 
@@ -94,19 +97,30 @@ case "${1:-}" in
 
   compose)
     shift
-    envfile="" file="" project=""
+    envfile="" file="" project="" nfiles=0 overlay="" envfiles="" lastenv=""
     while [ $# -gt 0 ]; do
       case "$1" in
         -p) project=$2; shift 2 ;;
-        --env-file) envfile=$2; shift 2 ;;
-        -f) file=$2; shift 2 ;;
+        --env-file) [ -n "$envfile" ] || envfile=$2; envfiles="$envfiles $2"; lastenv=$2; shift 2 ;;
+        -f) nfiles=$((nfiles + 1)); [ -n "$file" ] || file=$2; overlay=$2; shift 2 ;;
         *) break ;;
       esac
     done
     [ "$project" = tootiye-prod ] || forbid "compose project $project"
     [ -f "$file" ] || { echo "compose: file missing" >&2; exit 1; }
+    [ "$nfiles" -le 2 ] || forbid "compose with more than two files"
+    if [ "$nfiles" = 2 ]; then
+      # the only overlay the tool may name is the reviewed V2 one
+      [ "$(basename "$overlay")" = compose.v2-release.yaml ] && [ -f "$overlay" ] || forbid "compose overlay $overlay"
+      echo "$*" >> "$F/overlay-calls.log"
+    fi
     image_var=""
-    if [ -n "$envfile" ]; then image_var=$(grep -E '^[A-Z_]*IMAGE=' "$envfile" | head -n1 | cut -d= -f2-); fi
+    for e in $envfiles; do
+      [ -f "$e" ] || { echo "compose: env file missing" >&2; exit 1; }
+      [ -n "$image_var" ] || image_var=$(grep -E '^[A-Z_]*IMAGE=' "$e" | head -n1 | cut -d= -f2-)
+    done
+    [ -n "$image_var" ] || image_var=${TEKA_PROD_IMAGE:-}
+    # (the V2 env file pins no image: the tool passes TEKA_PROD_IMAGE explicitly for its `config` checks)
     # Like real Compose: an exported variable WINS over the --env-file value (the hazard the tool must neutralise).
     if [ -n "${TEKA_PROD_IMAGE:-}" ] && { [ -z "$envfile" ] || grep -q '^TEKA_PROD_IMAGE=' "$envfile"; }; then
       image_var=$TEKA_PROD_IMAGE
@@ -120,7 +134,25 @@ case "${1:-}" in
         if [ "$(behave "$hex" UP ok)" = fail ]; then
           echo exited > "$F/ctr/status"; echo none > "$F/ctr/health"; echo "compose: start failed" >&2; exit 1
         fi
+        if [ "$nfiles" = 2 ] && [ -f "$F/v2-up-fail" ]; then
+          echo exited > "$F/ctr/status"; echo none > "$F/ctr/health"; echo "compose: start failed (overlay)" >&2; exit 1
+        fi
         mkdir -p "$F/ctr"
+        # V2 state of the recreated container: only the two-file form (reviewed overlay) has the mount and the flags
+        rm -f "$F/ctr/v2mount" "$F/ctr/v2env"
+        if [ "$nfiles" = 2 ]; then
+          root=$(grep -E '^TEKA_V2_MEDIA_HOST_ROOT=' "$lastenv" | head -n1 | cut -d= -f2-)
+          rw=false; [ -f "$F/v2-rw" ] && rw=true
+          echo "$root rw=$rw" > "$F/ctr/v2mount"
+          {
+            echo PATH=/usr/bin; echo TEKA_ENV=production
+            grep -E '^TEKA_V2_RELEASE_OPT_IN=' "$lastenv" | sed 's/_OPT_IN=/=/'
+            grep -E '^TEKA_V2_RELEASE_CONFIRM_OPT_IN=' "$lastenv" | sed 's/_OPT_IN=/=/'
+            grep -E '^TEKA_V2_RELEASE_COMMON_MANIFEST_SHA256_OPT_IN=' "$lastenv" | sed 's/_OPT_IN=/=/'
+            echo TEKA_V2_RELEASE_MEDIA_ROOT=/srv/teka-v2-release-media
+            if [ -f "$F/v2-extra-env" ]; then cat "$F/v2-extra-env"; fi
+          } > "$F/ctr/v2env"
+        fi
         echo "$(cat "$F/ctr/image" 2>/dev/null || echo none) -> $id" >> "$F/ups.log"   # what this `up` replaced
         echo "$id" > "$F/ctr/image"; echo running > "$F/ctr/status"
         behave "$hex" HEALTH healthy > "$F/ctr/health"

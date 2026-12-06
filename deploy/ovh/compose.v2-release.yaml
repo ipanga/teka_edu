@@ -1,0 +1,21 @@
+# Teka Edu V2 release overlay for the `web` service (PREPARED; applied ONLY by `teka-release.sh v2-enable`, which pins this
+# file's sha256 (V2_OVERLAY_SHA256), takes releases/.lock, validates the media root and verifies the read-only mount).
+# There is no manual path: teka-release.sh deploy, rollback and every automatic restore use compose.production.yaml alone,
+# so V2 closes with them. Installing this file alone changes nothing. No resource, network, secret or image setting here.
+# TEKA_V2_FOUNDATION must stay unset. The database switches (teka_v2_release) remain a second, separate gate.
+services:
+  web:
+    environment:
+      # Supplied only from releases/v2.env, which the tool writes from the reviewed target configuration. Empty = disabled.
+      TEKA_V2_RELEASE: ${TEKA_V2_RELEASE_OPT_IN:-}
+      TEKA_V2_RELEASE_CONFIRM: ${TEKA_V2_RELEASE_CONFIRM_OPT_IN:-}
+      TEKA_V2_RELEASE_MEDIA_ROOT: /srv/teka-v2-release-media
+      TEKA_V2_RELEASE_COMMON_MANIFEST_SHA256: ${TEKA_V2_RELEASE_COMMON_MANIFEST_SHA256_OPT_IN:-}
+    volumes:
+      - type: bind
+        # One subdirectory per approved manifest, named by sha256(manifest.json); validated by the tool before every start.
+        source: ${TEKA_V2_MEDIA_HOST_ROOT:?set by teka-release.sh from V2_MEDIA_ROOT}
+        target: /srv/teka-v2-release-media
+        read_only: true
+        bind:
+          create_host_path: false

@@ -87,6 +87,8 @@ export type TargetFacts = {
   systemIdentifier: string | null;
   pgControlSystemDefaultAcl: boolean;
   extraSchemas: string[];
+  /** Catalog facts per extra schema: owner, runtime-role CREATE, PUBLIC CREATE / USAGE. */
+  schemaDetails: { name: string; owner: string; appCreate: boolean; publicCreate: boolean; publicUsage: boolean }[];
   roles: { name: string; login: boolean; superuser: boolean; createrole: boolean; createdb: boolean; replication: boolean; bypassrls: boolean; inherit: boolean; connlimit: number }[];
   memberships: { role: string; member: string; inherit: boolean; set: boolean; admin: boolean }[];
   publicConnect: boolean;
@@ -112,6 +114,13 @@ export async function readTargetFacts(c: Queryable): Promise<TargetFacts> {
     systemIdentifier = s.rows[0]?.id ?? null;
   }
   const schemas = await c.query<{ n: string }>("select nspname as n from pg_catalog.pg_namespace where nspname !~ '^pg_' and nspname <> 'information_schema' order by 1");
+  const details = await c.query<{ name: string; owner: string; app_create: boolean; public_create: boolean; public_usage: boolean }>(`
+    select n.nspname as name, pg_catalog.pg_get_userbyid(n.nspowner) as owner,
+           coalesce(pg_catalog.has_schema_privilege('teka_app', n.oid, 'CREATE'), false) as app_create,
+           pg_catalog.has_schema_privilege('public', n.oid, 'CREATE') as public_create,
+           pg_catalog.has_schema_privilege('public', n.oid, 'USAGE') as public_usage
+      from pg_catalog.pg_namespace n
+     where n.nspname !~ '^pg_' and n.nspname not in ('information_schema', 'public', 'drizzle') order by 1`);
   const roles = await c.query<TargetFacts["roles"][number]>(`
     select rolname as name, rolcanlogin as login, rolsuper as superuser, rolcreaterole as createrole, rolcreatedb as createdb,
            rolreplication as replication, rolbypassrls as bypassrls, rolinherit as inherit, rolconnlimit as connlimit
@@ -133,6 +142,7 @@ export async function readTargetFacts(c: Queryable): Promise<TargetFacts> {
     systemIdentifier,
     pgControlSystemDefaultAcl: b.acl_default,
     extraSchemas: schemas.rows.map((r) => r.n).filter((n) => n !== "public" && n !== "drizzle"),
+    schemaDetails: details.rows.map((r) => ({ name: r.name, owner: r.owner, appCreate: r.app_create, publicCreate: r.public_create, publicUsage: r.public_usage })),
     roles: roles.rows,
     memberships: members.rows,
     publicConnect: b.public_connect,
@@ -140,10 +150,18 @@ export async function readTargetFacts(c: Queryable): Promise<TargetFacts> {
 }
 
 /**
+ * Which extra schemas the target may hold. Always explicit:
+ *  - "v1": none (default; anything unrelated to V2).
+ *  - "v2-final": exactly the reviewed post-0026 set, each owned by teka_migrator, no CREATE for teka_app / PUBLIC, no PUBLIC USAGE.
+ */
+export type SchemaExpectation = "v1" | "v2-final";
+export const V2_FINAL_SCHEMAS = ["teka_v2", "teka_v2_pilot", "teka_v2_release"] as const;
+
+/**
  * Pure: every reason the target is NOT the dedicated Teka production database with the reviewed role model.
  * An empty list is the only way any production operation proceeds.
  */
-export function targetIssues(f: TargetFacts, expectedSystemIdentifier: string | null): string[] {
+export function targetIssues(f: TargetFacts, expectedSystemIdentifier: string | null, schemas: SchemaExpectation = "v1"): string[] {
   const issues: string[] = [];
   if (f.database !== PRODUCTION_DATABASE.database) issues.push("connected database is not the dedicated production database");
   if (f.currentUser !== PRODUCTION_DATABASE.migratorRole || f.sessionUser !== PRODUCTION_DATABASE.migratorRole) issues.push("not connected as teka_migrator");
@@ -152,7 +170,18 @@ export function targetIssues(f: TargetFacts, expectedSystemIdentifier: string | 
   if (!(f.serverVersionNum >= 170000 && f.serverVersionNum < 180000)) issues.push("server is not PostgreSQL 17");
   if (f.databaseOwner !== PRODUCTION_DATABASE.migratorRole) issues.push("database owner is not teka_migrator");
   if (f.publicConnect) issues.push("PUBLIC may connect to the database");
-  if (f.extraSchemas.length) issues.push(`unexpected schemas present (${f.extraSchemas.length})`);
+  if (schemas === "v1") {
+    if (f.extraSchemas.length) issues.push(`unexpected schemas present (${f.extraSchemas.length})`);
+  } else {
+    const have = [...f.extraSchemas].sort();
+    if (JSON.stringify(have) !== JSON.stringify([...V2_FINAL_SCHEMAS])) issues.push(`schemas are not exactly the reviewed post-0026 set (${have.length} found)`);
+    for (const name of V2_FINAL_SCHEMAS) {
+      const d = f.schemaDetails.find((x) => x.name === name);
+      if (!d) continue;
+      if (d.owner !== PRODUCTION_DATABASE.migratorRole) issues.push(`schema ${name} is not owned by teka_migrator`);
+      if (d.appCreate || d.publicCreate || d.publicUsage) issues.push(`schema ${name} grants CREATE to teka_app or CREATE/USAGE to PUBLIC`);
+    }
+  }
   if (!f.pgControlSystemDefaultAcl) issues.push("pg_control_system() ACL is not the default (migration 0022 and the purpose seal require PUBLIC EXECUTE)");
   if (f.systemIdentifier === null) issues.push("cluster system identifier is unreadable");
   if (expectedSystemIdentifier !== null && f.systemIdentifier !== expectedSystemIdentifier) issues.push("cluster system identifier differs from the owner-recorded value");
@@ -182,9 +211,9 @@ export function targetIssues(f: TargetFacts, expectedSystemIdentifier: string | 
   return issues;
 }
 
-export async function assertDedicatedTarget(c: Queryable, expectedSystemIdentifier: string | null): Promise<TargetFacts> {
+export async function assertDedicatedTarget(c: Queryable, expectedSystemIdentifier: string | null, schemas: SchemaExpectation = "v1"): Promise<TargetFacts> {
   const f = await readTargetFacts(c);
-  const issues = targetIssues(f, expectedSystemIdentifier);
+  const issues = targetIssues(f, expectedSystemIdentifier, schemas);
   if (issues.length) throw new ProductionDbError("target_refused", issues);
   return f;
 }

@@ -1,0 +1,4 @@
+[v2-release selftest] OK (offline guards only)
+[v2-release selftest] calendar + activation handoff guards OK (offline, scripted client)
+[v2-release selftest] production guards OK (offline)
+[v2-release selftest] manifest store OK

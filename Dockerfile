@@ -78,6 +78,13 @@ COPY scripts/operator/provision-editorial-lib.ts scripts/operator/seal-purpose-l
 COPY docs/pedagogy/competencies.json docs/pedagogy/calendar_2026_2027.csv docs/pedagogy/COVERAGE_MATRIX_2026_2027.csv \
      docs/pedagogy/ANNUAL_PROGRESSION_2026_2027.md docs/pedagogy/SOURCES.md ./docs/pedagogy/
 COPY tools/pedagogy/fixtures/accepted_phase1_baseline.json ./tools/pedagogy/fixtures/
+# V2 signed release operator (compose.migrator-v2.yaml overrides the entrypoint): ONLY the operator entry point and its
+# library; the rehearsal / selftest / content scripts are not copied. Its other imports live under src/ (copied above).
+COPY scripts/operator/v2-release.ts ./scripts/operator/v2-release.ts
+COPY scripts/v2/release-lib.ts ./scripts/v2/release-lib.ts
+# readFoundationsPackage (src/server/v2/application/importer.ts, FOUNDATIONS_DIR) reads exactly this reviewed directory
+# (release, grade registry, calendar + reference table, objectives, prerequisites); no other content/ or media is copied.
+COPY content/v2/foundations ./content/v2/foundations
 USER node
 ENTRYPOINT ["node_modules/.bin/tsx", "scripts/db/production/run.ts"]
 CMD ["verify"]

@@ -1,0 +1,37 @@
+base
+{
+  "defaultClosed": true,
+  "cpus": 0.75,
+  "limit": "536870912"
+}
+overlay
+{
+  "release": "",
+  "mediaMount": {
+    "type": "bind",
+    "source": "/tmp/fictional/media",
+    "target": "/srv/teka-v2-release-media",
+    "read_only": true,
+    "bind": {
+      "create_host_path": false
+    }
+  },
+  "cpus": 0.75,
+  "limit": "536870912"
+}
+operator
+{
+  "readonly": true,
+  "secrets": [
+    "teka_migrator_database_url",
+    "teka_db_ca.pem"
+  ],
+  "onetimer": [
+    true,
+    true
+  ],
+  "mounts": [
+    true,
+    true
+  ]
+}

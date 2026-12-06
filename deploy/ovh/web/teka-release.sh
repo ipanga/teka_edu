@@ -10,6 +10,13 @@
 #   teka-release.sh --root DIR load BUNDLE_DIR RELEASE_SHA --approval-record-sha256=<64 hex> [--dry-run]    (mode github_environment)
 #   teka-release.sh --root DIR deploy IMAGE_ID RELEASE_SHA --confirm=<first 12 hex of IMAGE_ID> [--dry-run]
 #   teka-release.sh --root DIR rollback --confirm=rollback [--dry-run]
+#   teka-release.sh --root DIR v2-enable IMAGE_ID RELEASE_SHA --confirm=v2-<first 12 hex of IMAGE_ID> [--dry-run]   (Phase 05-C)
+#   teka-release.sh --root DIR v2-disable --confirm=v2-disable [--dry-run]
+#
+# V2 overlay (Phase 05-C, default DISABLED): releases/v2.env is the one opt-in record. Absent = the base compose file only,
+# i.e. exactly the behaviour before V2. v2-enable binds the opt-in to the current verified image and recreates it with the
+# reviewed overlay (media read-only, pinned by V2_OVERLAY_SHA256); deploy, rollback and every automatic restore use the base
+# file only and ARCHIVE the record first (never inherited). Application only: the database switches are the signed operator's.
 #
 # Approval authority (P3 shell QA): teka-release-target.conf (root-owned, reviewed) MUST name exactly one
 # RELEASE_APPROVAL_MODE for `load` and `deploy`; nothing falls through from one kind to the other:
@@ -148,6 +155,20 @@ AUDIT="$STATE/audit.log"
 is_image_id() { [[ "$1" =~ ^sha256:[0-9a-f]{64}$ ]]; }
 is_sha() { [[ "$1" =~ ^[0-9a-f]{40}$ ]]; }
 is_hex64() { [[ "$1" =~ ^[0-9a-f]{64}$ ]]; }
+
+# --- V2 release overlay (Phase 05-C): OPTIONAL reviewed configuration; all three keys absent = V2 unavailable ------------
+V2_MEDIA_ROOT=$(conf_opt V2_MEDIA_ROOT "")
+V2_OVERLAY_PIN=$(conf_opt V2_OVERLAY_SHA256 "")
+V2_COMMON=$(conf_opt V2_COMMON_MANIFEST_SHA256 "")
+if [ -n "$V2_MEDIA_ROOT$V2_OVERLAY_PIN$V2_COMMON" ]; then
+  [ -n "$V2_MEDIA_ROOT" ] && [ -n "$V2_OVERLAY_PIN" ] || die "V2_MEDIA_ROOT and V2_OVERLAY_SHA256 must be configured together"
+  [[ "$V2_MEDIA_ROOT" =~ ^/[A-Za-z0-9_./-]+$ ]] && [[ "$V2_MEDIA_ROOT" != *..* ]] && [[ "$V2_MEDIA_ROOT" != */ ]] || die "V2_MEDIA_ROOT must be a clean absolute path"
+  is_hex64 "$V2_OVERLAY_PIN" || die "V2_OVERLAY_SHA256 must be 64 lowercase hex"
+  [ -z "$V2_COMMON" ] || is_hex64 "$V2_COMMON" || die "V2_COMMON_MANIFEST_SHA256 must be 64 lowercase hex"
+fi
+V2_ENV="$STATE/v2.env"                          # the ONLY opt-in record; absent = V2 disabled
+V2_OVERLAY="$ROOT/kit-teka/compose.v2-release.yaml"
+V2_MOUNT=/srv/teka-v2-release-media
 
 audit() { printf '%s %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$*" >> "$AUDIT"; }
 
@@ -303,6 +324,66 @@ check_secrets() {
   done
 }
 
+# --- V2 opt-in helpers ----------------------------------------------------------------------------------------------
+v2_configured() { [ -n "$V2_MEDIA_ROOT" ] || die "V2 is not configured in teka-release-target.conf (V2_MEDIA_ROOT, V2_OVERLAY_SHA256)"; }
+v2_overlay_ok() { # the reviewed overlay: trusted, and the bytes on disk ARE the pinned ones
+  [ -f "$V2_OVERLAY" ] && trusted "$V2_OVERLAY" || die "V2 overlay missing, or not operator-owned / group- or world-writable"
+  [ "$(sha256sum < "$V2_OVERLAY" | cut -d' ' -f1)" = "$V2_OVERLAY_PIN" ] || die "the V2 overlay does not match V2_OVERLAY_SHA256"
+}
+v2_media_ok() { # validated, read-only, digest-addressed store: <root>/<sha256 of manifest.json>/...
+  local root=$V2_MEDIA_ROOT d n
+  [ -d "$root" ] && [ ! -L "$root" ] && trusted "$root" || die "V2 media root missing, a symlink, or not operator-owned / group- or world-writable"
+  [ -z "$(find "$root" -mindepth 1 -maxdepth 1 | sed 's|.*/||' | grep -vE '^[0-9a-f]{64}$' || true)" ] \
+    || die "V2 media root holds an entry that is not named by a 64-hex manifest digest"
+  [ -z "$(find "$root" -mindepth 1 -maxdepth 1 \( ! -type d -o -type l \))" ] || die "V2 media root holds an entry that is not a plain directory"
+  [ -z "$(find "$root" -mindepth 1 \( -type l -o ! \( -type f -o -type d \) \))" ] || die "V2 media store holds a symlink or special file"
+  [ -z "$(find "$root" \( -perm -020 -o -perm -002 \))" ] || die "V2 media store has a group- or world-writable entry"
+  [ -z "$(find "$root" ! -user "$EUID_NOW")" ] || die "V2 media store has an entry not owned by the operator"
+  for d in "$root"/*; do
+    [ -e "$d" ] || die "V2 media root holds no approved manifest directory"
+    n=${d##*/}
+    [ -f "$d/manifest.json" ] && [ ! -L "$d/manifest.json" ] || die "V2 media $n lacks a regular manifest.json"
+    [ "$(sha256sum < "$d/manifest.json" | cut -d' ' -f1)" = "$n" ] || die "V2 media $n: manifest.json does not hash to its directory name"
+  done
+  [ -z "$V2_COMMON" ] || [ -f "$root/$V2_COMMON/manifest.json" ] || die "the configured common manifest $V2_COMMON is not in the V2 media root"
+}
+v2_lines() { # image-id release: the exact record body without the timestamp (also the idempotency comparison)
+  printf '%s\n' "V2_OPTIN_IMAGE_ID=$1" "V2_OPTIN_RELEASE=$2" "TEKA_V2_MEDIA_HOST_ROOT=$V2_MEDIA_ROOT" \
+    "TEKA_V2_RELEASE_OPT_IN=canonical_pilot" "TEKA_V2_RELEASE_CONFIRM_OPT_IN=invited_households_only"
+  [ -z "$V2_COMMON" ] || printf '%s\n' "TEKA_V2_RELEASE_COMMON_MANIFEST_SHA256_OPT_IN=$V2_COMMON"
+}
+v2_close() { # reason: archive the opt-in record (caller holds the lock; always BEFORE a base-only recreate). Returns 1 on failure.
+  [ -e "$V2_ENV" ] || [ -L "$V2_ENV" ] || return 0
+  local dest="$STATE/v2.closed-$(date -u +%Y%m%dT%H%M%SZ).$$"
+  mv -f "$V2_ENV" "$dest" || { log "cannot archive the V2 opt-in record"; return 1; }
+  audit "v2 closed reason=$1 record=${dest##*/}"
+}
+v2_compose() { # teka-env v2-env args...: base file plus the reviewed overlay (only v2-enable uses this)
+  dk compose -p "$PROJECT" --env-file "$1" --env-file "$2" -f "$COMPOSE_FILE" -f "$V2_OVERLAY" "${@:3}"
+}
+check_compose_v2() { # image-id v2-env-file: base + overlay render exactly the service web on exactly the pinned image
+  local out
+  out=$(clean TEKA_PROD_IMAGE="$1" TEKA_SECRETS_DIR="$SECRETS" docker compose -p "$PROJECT" --env-file "$2" -f "$COMPOSE_FILE" -f "$V2_OVERLAY" config --services) \
+    || die "compose configuration with the V2 overlay invalid"
+  [ "$out" = "$SERVICE" ] || die "compose with the V2 overlay must define exactly the service web"
+  out=$(clean TEKA_PROD_IMAGE="$1" TEKA_SECRETS_DIR="$SECRETS" docker compose -p "$PROJECT" --env-file "$2" -f "$COMPOSE_FILE" -f "$V2_OVERLAY" config --images) \
+    || die "compose configuration with the V2 overlay invalid"
+  [ "$out" = "$1" ] || die "compose with the V2 overlay does not run the pinned image"
+}
+# What the RUNNING container carries: closed (no V2 mount, no TEKA_V2_* variable) | open (exactly the recorded V2 settings,
+# media mounted read-only) | other (anything else, e.g. a manual overlay) | error (cannot inspect).
+ctr_v2_state() {
+  local m env e want
+  m=$(dk container inspect -f '{{range .Mounts}}{{if eq .Destination "/srv/teka-v2-release-media"}}{{.Source}} rw={{.RW}}{{end}}{{end}}' "$CONTAINER" 2>/dev/null) || { echo error; return 0; }
+  env=$(dk container inspect -f '{{range .Config.Env}}{{println .}}{{end}}' "$CONTAINER" 2>/dev/null) || { echo error; return 0; }
+  e=$(printf '%s\n' "$env" | { grep -E '^TEKA_V2_' || true; } | { grep -vxF 'TEKA_V2_RELEASE_COMMON_MANIFEST_SHA256=' || true; } | sort)
+  if [ -z "$m" ] && [ -z "$e" ]; then echo closed; return 0; fi
+  want=$(printf '%s\n' "TEKA_V2_RELEASE=canonical_pilot" "TEKA_V2_RELEASE_CONFIRM=invited_households_only" "TEKA_V2_RELEASE_MEDIA_ROOT=$V2_MOUNT")
+  [ -z "$V2_COMMON" ] || want=$(printf '%s\n%s\n' "$want" "TEKA_V2_RELEASE_COMMON_MANIFEST_SHA256=$V2_COMMON")
+  want=$(printf '%s\n' "$want" | sort)
+  if [ -n "$V2_MEDIA_ROOT" ] && [ "$m" = "$V2_MEDIA_ROOT rw=false" ] && [ "$e" = "$want" ]; then echo open; else echo other; fi
+}
+
 # Wait until the container runs EXACTLY the expected image, is healthy and (unless legacy) private readiness reports
 # `200 ready <release>`. Fails early on `unhealthy`/`exited`.
 wait_verified() { # image-id release-sha|legacy
@@ -325,6 +406,8 @@ wait_verified() { # image-id release-sha|legacy
 # Restore the recorded previous application state and VERIFY it. Database untouched. Returns 0 only when verified.
 restore_previous() {
   local mode image rel
+  # The restore recreates from the BASE file only, so V2 is closed: the opt-in is never inherited by a rollback target.
+  v2_close restore || return 1
   mode=$(kv_get "$STATE/previous" MODE) && image=$(kv_get "$STATE/previous" IMAGE) && rel=$(kv_get "$STATE/previous" RELEASE) \
     || { log "previous-state record unreadable"; return 1; }
   is_image_id "$image" || { log "previous image invalid"; return 1; }
@@ -375,6 +458,15 @@ case "$CMD" in
       log "rollback target: $(kv_get "$STATE/previous" MODE || echo invalid) image=$(kv_get "$STATE/previous" IMAGE || echo invalid)"
     else
       log "rollback target: none recorded"
+    fi
+    v2st=$(ctr_v2_state)
+    if [ -f "$V2_ENV" ]; then
+      log "v2: opt-in image=$(kv_get "$V2_ENV" V2_OPTIN_IMAGE_ID || echo invalid) release=$(kv_get "$V2_ENV" V2_OPTIN_RELEASE || echo invalid)"
+      [ "$v2st" = open ] || [ "$v2st" = error ] || log "WARNING: V2 opt-in recorded but the running container is '$v2st'"
+      [ "$(kv_get "$V2_ENV" V2_OPTIN_IMAGE_ID || true)" = "$(kv_get "$STATE/current" IMAGE || true)" ] || log "WARNING: the V2 opt-in names another image than the recorded current release"
+    else
+      log "v2: disabled (no opt-in record)"
+      [ "$v2st" = closed ] || [ "$v2st" = error ] || log "WARNING: the running container carries V2 settings ('$v2st') without an opt-in record: run v2-disable"
     fi
     if [ -d "$STATE/.lock" ]; then
       log "WARNING: $STATE/.lock is held: an operation is running, or an interrupted one left it (RUNBOOK §6b)"
@@ -574,6 +666,9 @@ case "$CMD" in
     fi
 
     [ "$LOCKED" = 1 ] || die "internal: deploy reached the mutation without the lock"
+    # V2 is never inherited by a new image: close the opt-in (record archived) before anything is recreated, even if this
+    # deploy later fails. A new image needs a new explicit v2-enable.
+    v2_close deploy || die "cannot close the V2 opt-in record: nothing changed"
     write_kv "$STATE/previous" "MODE=$prev_mode" "IMAGE=$prev" "RELEASE=$prev_rel"
     if [ "$prev_mode" = teka ]; then cp -p "$STATE/teka.env" "$STATE/teka.env.prev"; else rm -f "$STATE/teka.env.prev"; fi
     next="$STATE/teka.env.next"
@@ -622,5 +717,107 @@ case "$CMD" in
     exit 4
     ;;
 
-  *) die "unknown command (status | load | deploy | rollback)" ;;
+  v2-enable)
+    # Opt the CURRENT, verified release in to the V2 release overlay (media bind + two app flags). Application only: no
+    # database operation, no approval consumed. The database switches stay closed until the signed operator opens them.
+    take_dry_run "$@"
+    [ $# -eq $((3 + DRY_RUN)) ] || die "usage: v2-enable IMAGE_ID RELEASE_SHA --confirm=v2-<12 hex> [--dry-run]"
+    id=$1 sha=$2 confirm=${3#--confirm=}
+    is_image_id "$id" && is_sha "$sha" || die "invalid image ID or release SHA"
+    [ "$confirm" = "v2-${id:7:12}" ] || die "confirmation does not match the image ID"
+    v2_configured
+    MODE=$(approval_mode)
+    v2_overlay_ok
+    if [ "$DRY_RUN" = 0 ]; then
+      [ -d "$STATE" ] || die "no Teka release is recorded"
+      begin_mutation   # before reading any authoritative state
+    fi
+    [ -f "$STATE/current" ] || die "V2 can be enabled only on a recorded Teka release (no current release)"
+    [ "$(kv_get "$STATE/current" IMAGE || true)" = "$id" ] && [ "$(kv_get "$STATE/current" RELEASE || true)" = "$sha" ] \
+      || die "$id / $sha is not the recorded current release"
+    ev="$STATE/approved/$sha.env"
+    [ -f "$ev" ] && trusted "$ev" || die "release $sha was not loaded through a verified, approved bundle"
+    evidence_kind_ok "$ev" "$MODE" >/dev/null || exit 1
+    [ "$(kv_get "$ev" WEB_IMAGE_ID || true)" = "$id" ] || die "image $id is not the verified web image of $sha"
+    [ "$(image_local_id "$WEB_TITLE:$sha" || true)" = "$id" ] || die "$WEB_TITLE:$sha no longer resolves to $id"
+    check_image "$id" "$sha" "$WEB_TITLE"
+    check_compose "$id"
+    check_secrets
+    v2_media_ok
+    [ "$(ctr_owner)" = "$PROJECT $SERVICE" ] || die "$CONTAINER is missing or not Compose project $PROJECT / service $SERVICE"
+    [ "$(ctr_state)" = "running healthy" ] && [ "$(ctr_image || true)" = "$id" ] || die "the current application is not running and healthy on $id"
+    [ "$(kv_get "$STATE/teka.env" TEKA_PROD_IMAGE || true)" = "$id" ] || die "teka.env does not pin the running image"
+    [ "$(ctr_ready)" = "200 ready $sha" ] || die "the current application is not ready"
+    want=$(v2_lines "$id" "$sha")
+    if [ -f "$V2_ENV" ]; then
+      [ "$(grep -v '^V2_OPTIN_AT=' "$V2_ENV" || true)" = "$want" ] || die "a different V2 opt-in record exists: run v2-disable first"
+      [ "$(ctr_v2_state)" = open ] || die "a V2 opt-in is recorded but the running container is not in the V2 state: run v2-disable"
+      log "V2 is already enabled for $id ($sha); nothing changed"
+      exit 0
+    fi
+    [ "$(ctr_v2_state)" = closed ] || die "the running container carries V2 settings without an opt-in record (no manual path): run v2-disable"
+    if [ "$DRY_RUN" = 1 ]; then
+      next=$(mktemp); trap 'rm -f "$next"' EXIT
+    else
+      next="$STATE/v2.env.next"
+    fi
+    { printf '%s\n' "$want"; printf 'V2_OPTIN_AT=%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)"; } > "$next"
+    check_compose_v2 "$id" "$next"
+    if [ "$DRY_RUN" = 1 ]; then
+      log "DRY RUN: would recreate $id ($sha) with the V2 overlay (media $V2_MEDIA_ROOT read-only); rollback or deploy closes it"
+      exit 0
+    fi
+    [ "$LOCKED" = 1 ] || die "internal: v2-enable reached the mutation without the lock"
+    audit "v2 enable start image=$id release=$sha"
+    if v2_compose "$STATE/teka.env" "$next" up -d --no-build --no-deps --pull never "$SERVICE" \
+        && wait_verified "$id" "$sha" && [ "$(ctr_v2_state)" = open ]; then
+      mv -f "$next" "$V2_ENV"
+      audit "v2 enable ok image=$id release=$sha"
+      log "V2 overlay enabled for $id ($sha): running, healthy, ready, media read-only. Database switches are NOT changed."
+      exit 0
+    fi
+    rm -f "$next"
+    audit "v2 enable failed image=$id release=$sha: restoring the base application"
+    log "V2 enable failed (start/health/readiness/mount): recreating the base application"
+    if teka_compose "$STATE/teka.env" up -d --no-build --no-deps --pull never "$SERVICE" \
+        && wait_verified "$id" "$sha" && [ "$(ctr_v2_state)" = closed ]; then
+      audit "v2 enable refused: base restored and verified image=$id"
+      log "base application restored and verified; V2 not enabled"
+      exit 3
+    fi
+    audit "ROLLBACK FAILED v2-enable image=$id: application state NOT verified"
+    printf 'teka-release: ROLLBACK FAILED: the base application on %s is NOT verified. Act manually; run status.\n' "$id" >&2
+    exit 4
+    ;;
+
+  v2-disable)
+    # Close V2 now: recreate the current release from the base file and archive the opt-in. Idempotent. No database change.
+    take_dry_run "$@"
+    [ $# -eq $((1 + DRY_RUN)) ] && [ "$1" = "--confirm=v2-disable" ] || die "usage: v2-disable --confirm=v2-disable [--dry-run]"
+    if [ "$DRY_RUN" = 0 ]; then
+      [ -d "$STATE" ] || { log "V2 is already disabled (no release state)"; exit 0; }
+      begin_mutation
+    fi
+    v2st=$(ctr_v2_state)
+    [ "$v2st" != error ] || die "cannot inspect $CONTAINER"
+    if [ ! -e "$V2_ENV" ] && [ "$v2st" = closed ]; then log "V2 is already disabled; nothing changed"; exit 0; fi
+    [ -f "$STATE/current" ] || die "no recorded Teka release to recreate: act manually (status)"
+    cur=$(kv_get "$STATE/current" IMAGE) && rel=$(kv_get "$STATE/current" RELEASE) || die "current record invalid"
+    [ "$(ctr_image || true)" = "$cur" ] && [ "$(kv_get "$STATE/teka.env" TEKA_PROD_IMAGE || true)" = "$cur" ] \
+      || die "running image differs from the recorded current release (drift): investigate"
+    if [ "$DRY_RUN" = 1 ]; then log "DRY RUN: would recreate $cur ($rel) from the base file only and archive the V2 opt-in"; exit 0; fi
+    audit "v2 disable start image=$cur release=$rel"
+    if teka_compose "$STATE/teka.env" up -d --no-build --no-deps --pull never "$SERVICE" \
+        && wait_verified "$cur" "$rel" && [ "$(ctr_v2_state)" = closed ]; then
+      v2_close v2-disable || { printf 'teka-release: the V2 opt-in record could not be archived. Act manually; run status.\n' >&2; exit 4; }
+      audit "v2 disable ok image=$cur"
+      log "V2 closed for $cur ($rel): base application running, healthy, ready, no V2 settings. Database switches are NOT changed."
+      exit 0
+    fi
+    audit "ROLLBACK FAILED v2-disable image=$cur: application state NOT verified (opt-in record kept)"
+    printf 'teka-release: the base application on %s is NOT verified. Act manually; run status.\n' "$cur" >&2
+    exit 4
+    ;;
+
+  *) die "unknown command (status | load | deploy | rollback | v2-enable | v2-disable)" ;;
 esac

@@ -208,7 +208,20 @@ async function productionChecks(): Promise<void> {
     TEKA_V2_PRODUCTION_APPROVER_KEY_SHA256: pin,
   };
   assertProductionEnv(good);
+  // The image's immutable telemetry-disabled marker is the only BETTER_AUTH* variable allowed.
+  assertProductionEnv({ ...good, BETTER_AUTH_TELEMETRY: "0" });
   for (const [bad, code] of [
+    [{ ...good, BETTER_AUTH_TELEMETRY: "1" }, "production_env"],
+    [{ ...good, BETTER_AUTH_TELEMETRY: "" }, "production_env"],
+    [{ ...good, BETTER_AUTH_TELEMETRY: "00" }, "production_env"],
+    [{ ...good, BETTER_AUTH_TELEMETRY: " 0" }, "production_env"],
+    [{ ...good, better_auth_telemetry: "0" }, "production_env"],
+    [{ ...good, Better_Auth_Telemetry: "0" }, "production_env"],
+    [{ ...good, BETTER_AUTH_TELEMETRY: "0", BETTER_AUTH_SECRET: "x" }, "production_env"],
+    [{ ...good, BETTER_AUTH_TELEMETRY: "0", BETTER_AUTH_TELEMETRY_DEBUG: "0" }, "production_env"],
+    [{ ...good, BETTER_AUTH_TELEMETRY: "0", BETTER_AUTH_URL: "https://example.invalid" }, "production_env"],
+    [{ ...good, BETTER_AUTH_TELEMETRY: "0", HTTPS_PROXY: "http://p" }, "production_env"],
+    [{ ...good, BETTER_AUTH_TELEMETRY: "0", PGHOST: "x" }, "production_env"],
     [{ ...good, TEKA_V2_RELEASE_PRODUCTION: "yes" }, "production_not_enabled"],
     [{ ...good, TEKA_V2_RELEASE_PRODUCTION: undefined }, "production_not_enabled"],
     [{ ...good, TEKA_V2_RELEASE_EXERCISE: "local_rehearsal_only" }, "mode_conflict"],

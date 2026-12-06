@@ -1,0 +1,54 @@
+== usage and target identity
+== status is read-only
+== load refuses unauthenticated or unapproved evidence
+== load verifies the root-only copy and the loaded identity
+== load: containerd image store (local ID = manifest digest) accepted
+== load: wrong identities refused
+== load --dry-run changes nothing
+== deploy refusals before any change
+== ambient overrides are ignored (TEKA_PROD_IMAGE, DOCKER_HOST, COMPOSE_FILE, TEKA_HEALTH_TIMEOUT, RELEASE_APPROVAL_MODE)
+== first cutover (legacy -> A) succeeds
+== first cutover fails readiness -> legacy restored AND verified (exit 3)
+== new release fails to start (compose up error) -> legacy restored (exit 3)
+== rollback itself fails -> exit 4, never reported as success
+== restored container unhealthy -> exit 4
+== restore brings up ANOTHER image (legacy tag retargeted) -> exit 4
+== A -> B fails readiness for B's release -> A restored and verified (exit 3)
+== A -> B ok, manual rollback to A (verified), then no second rollback
+== manual rollback that fails -> exit 4
+== drift: running image differs from the recorded release
+== offline: refusals before any work (allowed_signers, pin, drop zone, arguments)
+== offline: load and deploy, verified before each, single use
+== offline: dry runs verify but never consume
+== offline: replay refused; rollback never resets it
+== offline: a genuinely fresh approval after rollback; history kept
+== offline: first-release scope only
+== offline: verifier refusals (signature, expiry, target, rehearsal...) change nothing
+== offline: concurrent deliveries consume at most once
+== offline: interrupted delivery never re-opens the approval
+== QA mode: RELEASE_APPROVAL_MODE is required, exact and single for load/deploy
+== QA mode: signed mode refuses the GitHub JSON record; GitHub mode refuses the offline kind (no fall-through)
+== QA mode: cached evidence must carry the configured kind (mode switched after load)
+== QA mode: verifier output of the other kind is refused (no fall-through)
+== QA signer: signed mode needs the protected, pinned signer at load AND deploy
+== QA lock: two different signed approvals, other candidates (first-release gate, rollback target)
+== QA lock: signed deploy of B held between its reads and its change; signed deploy of A attempted meanwhile
+== QA lock: GitHub-mode deploy held between its reads and its change; another approved deploy attempted
+== QA lock: rollback takes the lock before reading its target
+== QA lock: a second approval's load cannot interleave with a deploy holding the lock
+== QA lock: dry runs stay read-only and lock-free
+== QA lock: application-only rollback does not depend on the approval mode
+== QA durability: consumed marker is fsynced (receipt, marker, parents) before the mutation
+== V2 default: disabled for fresh installs and existing releases; configuration is validated
+== V2 enable: refusals change nothing
+== V2 enable: recorded, read-only, idempotent; status sees it
+== V2 enable: configured common manifest
+== V2 enable failure: base application restored and verified, nothing recorded
+== V2 close: deploy never inherits the opt-in (success and failure)
+== V2 close: rollback (manual) closes V2, repeated rollback refused
+== V2 disable: idempotent, closes a recorded or a manual overlay
+== V2 under offline-signed approval mode: opt-in needs offline-kind evidence, consumes nothing
+== static: V2 is reachable only through the tool (no manual overlay path)
+== static: the tool contains no database, removal or image-transfer verb
+
+teka-release.sh scenarios: 513 passed, 0 failed
