@@ -86,12 +86,13 @@ describe("Phase 06 D3 / D5: picture cards grow to their longest word instead of 
   const top = rules(pilot);
   const phone = rules(pilot, { media: /max-width:\s*560px/ });
   for (const card of [/^button\.sortItem\.sortItem$/, /^\.guidedStep$/]) {
-    it(`${card.source}: min-content width with a minimum, capped by its row`, () => {
-      expect(declared(top, card, "width")).toEqual(["min-content"]);
-      expect(px(declared(top, card, "min-width")[0])).toBe(128);
-      expect(declared(top, card, "max-width")).toEqual(["100%"]);
-      expect(declared(phone, card, "width")).toEqual([]); // the phone rule changes only the minimum
-      expect(px(declared(phone, card, "min-width")[0])).toBe(104);
+    it(`${card.source}: the original 128 / 104 px width, never narrower than its longest word`, () => {
+      expect(px(declared(top, card, "width")[0])).toBe(128);
+      expect(declared(top, card, "min-width")).toEqual(["min-content"]);
+      expect(declared(top, card, "grid-template-columns")).toEqual(["100%"]);
+      expect(px(declared(phone, card, "width")[0])).toBe(104);
+      expect(declared(phone, card, "min-width")).toEqual([]); // the phone rule changes only the base width
+      expect(declared(top, card, "max-width")).toEqual([]); // a max-width would win over nothing but could clip
     });
   }
   it("the phone sort label does not zero its minimum width (the card would stop growing to the word)", () => {

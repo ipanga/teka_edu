@@ -109,8 +109,9 @@ svg.quantityCanvas.quantityCanvas { display: block; width: 100%; max-width: 260p
 .tray { display: grid; justify-items: center; gap: 10px; }
 ul.sortItems.sortItems { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 0; padding: 4px; list-style: none; }
 /* D3 / D5 (Phase 06): a card is 128px wide, or as wide as its longest label word when that word is longer
-   (« les coquillages »), so a label wraps only between words and never leaves or overlaps its card. */
-button.sortItem.sortItem { width: min-content; min-width: 128px; max-width: 100%; }
+   (« les coquillages »), so a label wraps only between words and never leaves or overlaps its card. Its one
+   column is exactly its content box (an `auto` column could grow past the card: picture outside its border). */
+button.sortItem.sortItem { width: 128px; min-width: min-content; grid-template-columns: 100%; }
 button.sortItemPicked.sortItemPicked { box-shadow: 0 0 0 6px rgba(46, 125, 79, 0.4); }
 ul.list.list { margin: 0; padding: 0; list-style: none; }
 button.groupReady.groupReady { border-style: dashed; }
@@ -119,7 +120,7 @@ button.check.check[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; }
 /* Ordering and guided steps: equal places in reading order. */
 ol.slots.slots { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 0; padding: 4px; list-style: none; }
 .emptySlot { display: block; width: 128px; aspect-ratio: 1; border: 4px dashed #c9b79c; border-radius: 24px; }
-.guidedStep { width: min-content; min-width: 128px; max-width: 100%; } /* as .sortItem */
+.guidedStep { width: 128px; min-width: min-content; grid-template-columns: 100%; } /* as .sortItem */
 
 /* Building: every token the same size on the same fixed pitch, whatever the count. */
 ul.tokens.tokens { display: grid; grid-template-columns: repeat(4, 56px); grid-auto-rows: 56px; gap: 8px; justify-content: center; min-height: 56px; margin: 0; list-style: none; }
@@ -163,7 +164,7 @@ div.complete.complete { justify-content: flex-start; }
 .completionActions.completionActions :global(.btn-primary) { background: #2e7d4f; color: #fff; }
 
 @media (max-width: 560px) {
-  button.sortItem.sortItem { min-width: 104px; }
+  button.sortItem.sortItem { width: 104px; }
   /* Sorting cards only (they alone carry aria-pressed): the label borrows 6px of the card padding on
      each side, so the picture keeps its size. A word that still cannot fit wraps inside the border. */
   button.sortItem.sortItem[aria-pressed] :global(.discover-card__label) {
@@ -174,8 +175,7 @@ div.complete.complete { justify-content: flex-start; }
     hyphens: none;
     overflow-wrap: break-word; /* whole words first; only a truly unbreakable overflow splits */
   }
-  .emptySlot { width: 104px; }
-  .guidedStep { min-width: 104px; }
+  .emptySlot, .guidedStep { width: 104px; }
 }
 
 @media (forced-colors: active) {
