@@ -1,0 +1,663 @@
+{
+ "schema": "teka-v2-december-illustration-requests/1",
+ "batch": "DEC-ILLUS-01",
+ "styleReferences": [
+  "MED2-PILOT-GARDEN@1",
+  "MED2-PILOT-ART-OKA-WAVE@1",
+  "MED2-P04-ART-B4-PS-BALL-RED@1",
+  "MED2-PILOT-ART-BASKET@1",
+  "MED2-P04-ART-BALL-ON-STOOL@1",
+  "MED2-P04-ART-B3-GS-BUCKET-FILL@1",
+  "MED2-P04-ART-B2-MS-GIRL-READ-MAT@1"
+ ],
+ "requests": [
+  {
+   "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-RED-BIG",
+   "version": 1,
+   "altFr": "Un grand rond rouge.",
+   "brief": "Large flat red circle centred on a cream card.",
+   "aspect": "square",
+   "production": "local_geometric",
+   "status": "requested"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-BLUE-SMALL",
+   "version": 1,
+   "altFr": "Un petit rond bleu.",
+   "brief": "Small flat blue circle centred on a cream card.",
+   "aspect": "square",
+   "production": "local_geometric",
+   "status": "requested"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-YELLOW",
+   "version": 1,
+   "altFr": "Un rond jaune.",
+   "brief": "Medium flat yellow circle centred on a cream card.",
+   "aspect": "square",
+   "production": "local_geometric",
+   "status": "requested"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-YELLOW-BIG",
+   "version": 1,
+   "altFr": "Un grand carré jaune.",
+   "brief": "Large flat yellow square, sides horizontal.",
+   "aspect": "square",
+   "production": "local_geometric",
+   "status": "requested"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-RED-SMALL",
+   "version": 1,
+   "altFr": "Un petit carré rouge.",
+   "brief": "Small flat red square, sides horizontal.",
+   "aspect": "square",
+   "production": "local_geometric",
+   "status": "requested"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-BLUE",
+   "version": 1,
+   "altFr": "Un carré bleu.",
+   "brief": "Medium flat blue square, sides horizontal.",
+   "aspect": "square",
+   "production": "local_geometric",
+   "status": "requested"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-BLUE-BIG",
+   "version": 1,
+   "altFr": "Un grand triangle bleu.",
+   "brief": "Large flat blue equilateral triangle, point up.",
+   "aspect": "square",
+   "production": "local_geometric",
+   "status": "requested"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-YELLOW-SMALL",
+   "version": 1,
+   "altFr": "Un petit triangle jaune.",
+   "brief": "Small flat yellow equilateral triangle, point up.",
+   "aspect": "square",
+   "production": "local_geometric",
+   "status": "requested"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-RED",
+   "version": 1,
+   "altFr": "Un triangle rouge.",
+   "brief": "Medium flat red equilateral triangle, point up.",
+   "aspect": "square",
+   "production": "local_geometric",
+   "status": "requested"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-GREEN-TURNED",
+   "version": 1,
+   "altFr": "Un triangle vert, la pointe en bas.",
+   "brief": "Medium flat green equilateral triangle, point down (rotated).",
+   "aspect": "square",
+   "production": "local_geometric",
+   "status": "requested"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-GREEN-TURNED",
+   "version": 1,
+   "altFr": "Un carré vert posé sur une pointe.",
+   "brief": "Medium flat green square rotated 45 degrees (diamond orientation).",
+   "aspect": "square",
+   "production": "local_geometric",
+   "status": "requested"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-SHAPE-RECTANGLE-GREEN",
+   "version": 1,
+   "altFr": "Un rectangle vert.",
+   "brief": "Medium flat green rectangle, twice as wide as tall.",
+   "aspect": "square",
+   "production": "local_geometric",
+   "status": "requested"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-HOUSE-SHAPES",
+   "version": 1,
+   "altFr": "Une maison faite d’un carré jaune et d’un triangle rouge.",
+   "brief": "Yellow square with a red triangle on top as a roof, flat shapes.",
+   "aspect": "square",
+   "production": "local_geometric",
+   "status": "requested"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-HOUSE-NO-ROOF",
+   "version": 1,
+   "altFr": "Un carré jaune : il manque le toit de la maison.",
+   "brief": "Yellow square with a dashed empty outline of a triangle above it.",
+   "aspect": "square",
+   "production": "local_geometric",
+   "status": "requested"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-TOWER-2",
+   "version": 1,
+   "altFr": "Une tour de deux cubes.",
+   "brief": "Two identical wooden cubes stacked, drawn flat.",
+   "aspect": "square",
+   "production": "local_geometric",
+   "status": "requested"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-TOWER-3",
+   "version": 1,
+   "altFr": "Une tour de trois cubes.",
+   "brief": "Three identical wooden cubes stacked.",
+   "aspect": "square",
+   "production": "local_geometric",
+   "status": "requested"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-TOWER-4",
+   "version": 1,
+   "altFr": "Une tour de quatre cubes.",
+   "brief": "Four identical wooden cubes stacked.",
+   "aspect": "square",
+   "production": "local_geometric",
+   "status": "requested"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-TOWER-5",
+   "version": 1,
+   "altFr": "Une tour de cinq cubes.",
+   "brief": "Five identical wooden cubes stacked.",
+   "aspect": "square",
+   "production": "local_geometric",
+   "status": "requested"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-PATTERN-TOWERS-GROWING",
+   "version": 1,
+   "altFr": "Des tours de cubes : un cube, deux cubes, trois cubes, puis une place vide.",
+   "brief": "Row of towers of 1, 2, 3 cubes, then a dashed empty slot.",
+   "aspect": "wide",
+   "production": "local_geometric",
+   "status": "requested"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-PATTERN-SHAPES-ABC",
+   "version": 1,
+   "altFr": "Une file : rond, carré, triangle, rond, carré, puis une place vide.",
+   "brief": "Row of blue flat shapes circle, square, triangle, circle, square, then a dashed empty slot.",
+   "aspect": "wide",
+   "production": "local_geometric",
+   "status": "requested"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-PATTERN-BALLS-RED-BLUE",
+   "version": 1,
+   "altFr": "Une file de balles : rouge, bleue, rouge, bleue, puis une place vide.",
+   "brief": "Composite of existing MED2-P04-ART-B4-PS-BALL-RED and -BALL-BLUE in a row R B R B, then a dashed empty slot.",
+   "aspect": "wide",
+   "production": "local_composite",
+   "status": "requested"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-PATTERN-FRUITS-ABB",
+   "version": 1,
+   "altFr": "Une file : banane, mangue, mangue, banane, mangue, mangue, puis une place vide.",
+   "brief": "Composite of existing banana and mango pictures in a row A B B A B B, then a dashed empty slot.",
+   "aspect": "wide",
+   "production": "local_composite",
+   "status": "requested"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-PATTERN-HATS-AB",
+   "version": 1,
+   "altFr": "Une file de chapeaux : étoiles, ronds, étoiles, ronds, puis une place vide.",
+   "brief": "Composite of existing MED2-P04-ART-B4-PS-HAT-STAR and -HAT-ROUND, A B A B, then a dashed empty slot.",
+   "aspect": "wide",
+   "production": "local_composite",
+   "status": "requested"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-LETTER-A-CAP",
+   "version": 1,
+   "altFr": "La lettre A en capitale d’imprimerie.",
+   "brief": "Typographic card: capital A, navy ink on cream, clear sans-serif school font.",
+   "aspect": "square",
+   "production": "local_typographic",
+   "status": "requested"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-LETTER-A-LOW",
+   "version": 1,
+   "altFr": "La lettre a en minuscule d’imprimerie.",
+   "brief": "Typographic card: lower-case a, navy ink on cream, clear school print font.",
+   "aspect": "square",
+   "production": "local_typographic",
+   "status": "requested"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-LETTER-O-CAP",
+   "version": 1,
+   "altFr": "La lettre O en capitale d’imprimerie.",
+   "brief": "Typographic card: capital O, navy ink on cream, clear sans-serif school font.",
+   "aspect": "square",
+   "production": "local_typographic",
+   "status": "requested"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-LETTER-O-LOW",
+   "version": 1,
+   "altFr": "La lettre o en minuscule d’imprimerie.",
+   "brief": "Typographic card: lower-case o, navy ink on cream, clear school print font.",
+   "aspect": "square",
+   "production": "local_typographic",
+   "status": "requested"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-LETTER-M-CAP",
+   "version": 1,
+   "altFr": "La lettre M en capitale d’imprimerie.",
+   "brief": "Typographic card: capital M, navy ink on cream, clear sans-serif school font.",
+   "aspect": "square",
+   "production": "local_typographic",
+   "status": "requested"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-LETTER-M-LOW",
+   "version": 1,
+   "altFr": "La lettre m en minuscule d’imprimerie.",
+   "brief": "Typographic card: lower-case m, navy ink on cream, clear school print font.",
+   "aspect": "square",
+   "production": "local_typographic",
+   "status": "requested"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-LETTER-L-CAP",
+   "version": 1,
+   "altFr": "La lettre L en capitale d’imprimerie.",
+   "brief": "Typographic card: capital L, navy ink on cream, clear sans-serif school font.",
+   "aspect": "square",
+   "production": "local_typographic",
+   "status": "requested"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-LETTER-L-LOW",
+   "version": 1,
+   "altFr": "La lettre l en minuscule d’imprimerie.",
+   "brief": "Typographic card: lower-case l, navy ink on cream, clear school print font.",
+   "aspect": "square",
+   "production": "local_typographic",
+   "status": "requested"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-LETTER-S-CAP",
+   "version": 1,
+   "altFr": "La lettre S en capitale d’imprimerie.",
+   "brief": "Typographic card: capital S, navy ink on cream, clear sans-serif school font.",
+   "aspect": "square",
+   "production": "local_typographic",
+   "status": "requested"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-LETTER-S-LOW",
+   "version": 1,
+   "altFr": "La lettre s en minuscule d’imprimerie.",
+   "brief": "Typographic card: lower-case s, navy ink on cream, clear school print font.",
+   "aspect": "square",
+   "production": "local_typographic",
+   "status": "requested"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-LETTER-R-CAP",
+   "version": 1,
+   "altFr": "La lettre R en capitale d’imprimerie.",
+   "brief": "Typographic card: capital R, navy ink on cream, clear sans-serif school font.",
+   "aspect": "square",
+   "production": "local_typographic",
+   "status": "requested"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-LETTER-R-LOW",
+   "version": 1,
+   "altFr": "La lettre r en minuscule d’imprimerie.",
+   "brief": "Typographic card: lower-case r, navy ink on cream, clear school print font.",
+   "aspect": "square",
+   "production": "local_typographic",
+   "status": "requested"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-NUMERAL-1",
+   "version": 1,
+   "altFr": "Le chiffre 1.",
+   "brief": "Typographic card: numeral 1, navy ink on cream.",
+   "aspect": "square",
+   "production": "local_typographic",
+   "status": "requested"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-NUMERAL-2",
+   "version": 1,
+   "altFr": "Le chiffre 2.",
+   "brief": "Typographic card: numeral 2, navy ink on cream.",
+   "aspect": "square",
+   "production": "local_typographic",
+   "status": "requested"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-NUMERAL-3",
+   "version": 1,
+   "altFr": "Le chiffre 3.",
+   "brief": "Typographic card: numeral 3, navy ink on cream.",
+   "aspect": "square",
+   "production": "local_typographic",
+   "status": "requested"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-NUMERAL-4",
+   "version": 1,
+   "altFr": "Le chiffre 4.",
+   "brief": "Typographic card: numeral 4, navy ink on cream.",
+   "aspect": "square",
+   "production": "local_typographic",
+   "status": "requested"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-NUMERAL-5",
+   "version": 1,
+   "altFr": "Le chiffre 5.",
+   "brief": "Typographic card: numeral 5, navy ink on cream.",
+   "aspect": "square",
+   "production": "local_typographic",
+   "status": "requested"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-NUMERAL-6",
+   "version": 1,
+   "altFr": "Le chiffre 6.",
+   "brief": "Typographic card: numeral 6, navy ink on cream.",
+   "aspect": "square",
+   "production": "local_typographic",
+   "status": "requested"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-NUMERAL-7",
+   "version": 1,
+   "altFr": "Le chiffre 7.",
+   "brief": "Typographic card: numeral 7, navy ink on cream.",
+   "aspect": "square",
+   "production": "local_typographic",
+   "status": "requested"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-NUMERAL-8",
+   "version": 1,
+   "altFr": "Le chiffre 8.",
+   "brief": "Typographic card: numeral 8, navy ink on cream.",
+   "aspect": "square",
+   "production": "local_typographic",
+   "status": "requested"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-NUMERAL-9",
+   "version": 1,
+   "altFr": "Le chiffre 9.",
+   "brief": "Typographic card: numeral 9, navy ink on cream.",
+   "aspect": "square",
+   "production": "local_typographic",
+   "status": "requested"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-NUMERAL-10",
+   "version": 1,
+   "altFr": "Le nombre 10.",
+   "brief": "Typographic card: numeral 10, navy ink on cream.",
+   "aspect": "square",
+   "production": "local_typographic",
+   "status": "requested"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-BALL-IN-BASKET",
+   "version": 1,
+   "altFr": "Une balle rouge dans le panier.",
+   "brief": "The same red ball and the same empty woven basket as the library pictures; the ball sits inside the basket, clearly visible over the rim. Nothing else.",
+   "aspect": "square",
+   "production": "ai_generation",
+   "status": "requested"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-BALL-NEXT-TO-BASKET",
+   "version": 1,
+   "altFr": "Une balle rouge à côté du panier.",
+   "brief": "Same red ball and same woven basket; the ball lies on the ground beside the basket, not touching it. Nothing else.",
+   "aspect": "square",
+   "production": "ai_generation",
+   "status": "requested"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-BALL-UNDER-STOOL",
+   "version": 1,
+   "altFr": "Une balle rouge sous le tabouret.",
+   "brief": "Same red ball and the same wooden stool as MED2-P04-ART-BALL-ON-STOOL; the ball is on the floor under the stool. Nothing else.",
+   "aspect": "square",
+   "production": "ai_generation",
+   "status": "requested"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-CHILD-LOOKS",
+   "version": 1,
+   "altFr": "Un enfant regarde un oiseau avec ses yeux.",
+   "brief": "A preschool child (same character family as the library children) looks attentively at a small bird on a branch; eyes clearly the focus.",
+   "aspect": "square",
+   "production": "ai_generation",
+   "status": "requested"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-CHILD-LISTENS",
+   "version": 1,
+   "altFr": "Un enfant écoute, la main derrière l’oreille.",
+   "brief": "A preschool child cups a hand behind one ear to listen; a small bird sings nearby (no musical notes, no text).",
+   "aspect": "square",
+   "production": "ai_generation",
+   "status": "requested"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-CHILD-SMELLS",
+   "version": 1,
+   "altFr": "Un enfant sent une fleur.",
+   "brief": "A preschool child bends to smell a pink flower; nose near the flower.",
+   "aspect": "square",
+   "production": "ai_generation",
+   "status": "requested"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-CHILD-TASTES",
+   "version": 1,
+   "altFr": "Un enfant goûte un morceau de mangue.",
+   "brief": "A preschool child tastes a piece of mango with a smile, mango in hand.",
+   "aspect": "square",
+   "production": "ai_generation",
+   "status": "requested"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-CHILD-TOUCHES",
+   "version": 1,
+   "altFr": "Un enfant touche doucement le pelage d’un chat.",
+   "brief": "A preschool child gently strokes a sitting cat with an open hand.",
+   "aspect": "square",
+   "production": "ai_generation",
+   "status": "requested"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-OKA-HAPPY",
+   "version": 1,
+   "altFr": "Oka est content : il sourit.",
+   "brief": "Oka the young okapi mascot, same design as the library Oka pictures, smiling broadly, relaxed pose, plain background.",
+   "aspect": "square",
+   "production": "ai_generation",
+   "status": "requested"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-OKA-SAD",
+   "version": 1,
+   "altFr": "Oka est triste.",
+   "brief": "Oka the okapi mascot, sad face, head slightly lowered, ears down; gentle and not distressing.",
+   "aspect": "square",
+   "production": "ai_generation",
+   "status": "requested"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-OKA-SCARED",
+   "version": 1,
+   "altFr": "Oka a un peu peur.",
+   "brief": "Oka the okapi mascot looking a little frightened (wide eyes, stepping back) at a dark thundery sky in the corner; gentle, not distressing.",
+   "aspect": "square",
+   "production": "ai_generation",
+   "status": "requested"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-STORY-MARKET",
+   "version": 1,
+   "altFr": "Malia et sa maman achètent des mangues au marché.",
+   "brief": "December story scene 1. A girl (Malia, about 5, braids, yellow dress) and her mother buy mangoes at a market stall. Keep Malia's design identical in every story scene.",
+   "aspect": "wide",
+   "production": "ai_generation",
+   "status": "requested"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-STORY-WASH",
+   "version": 1,
+   "altFr": "Malia lave les mangues dans une bassine.",
+   "brief": "Story scene 2. Same Malia washes mangoes in a basin of water in the courtyard.",
+   "aspect": "wide",
+   "production": "ai_generation",
+   "status": "requested"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-STORY-SHARE",
+   "version": 1,
+   "altFr": "Malia partage les mangues avec sa famille.",
+   "brief": "Story scene 3. Same Malia gives mango pieces to her family at a table: mother, grandfather and a baby brother. Oka sits with them.",
+   "aspect": "wide",
+   "production": "ai_generation",
+   "status": "requested"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-STORY-DANCE",
+   "version": 1,
+   "altFr": "La famille chante et danse dans la cour.",
+   "brief": "Story scene 4. Same family sings and dances in the courtyard in the evening; festive but secular (no religious symbols, no text).",
+   "aspect": "wide",
+   "production": "ai_generation",
+   "status": "requested"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-STORY-RAIN-SHELTER",
+   "version": 1,
+   "altFr": "Il pleut : Malia court s’abriter sous le toit.",
+   "brief": "Story scene. Same Malia runs under the roof of the house as rain starts; her basket of mangoes in her arms.",
+   "aspect": "wide",
+   "production": "ai_generation",
+   "status": "requested"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-DRUM",
+   "version": 1,
+   "altFr": "Un tam-tam.",
+   "brief": "One traditional hand drum (tam-tam) with a skin top, alone.",
+   "aspect": "square",
+   "production": "ai_generation",
+   "status": "requested"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-BELL",
+   "version": 1,
+   "altFr": "Une cloche.",
+   "brief": "One small hand bell, alone.",
+   "aspect": "square",
+   "production": "ai_generation",
+   "status": "requested"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-MARACAS",
+   "version": 1,
+   "altFr": "Des maracas.",
+   "brief": "A pair of maracas, alone.",
+   "aspect": "square",
+   "production": "ai_generation",
+   "status": "requested"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-WHISTLE",
+   "version": 1,
+   "altFr": "Un sifflet.",
+   "brief": "One plastic whistle, alone.",
+   "aspect": "square",
+   "production": "ai_generation",
+   "status": "requested"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-SOLID-CUBE",
+   "version": 1,
+   "altFr": "Un cube en bois.",
+   "brief": "One plain wooden cube in simple perspective so it reads as a solid.",
+   "aspect": "square",
+   "production": "ai_generation",
+   "status": "requested"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-SOLID-CYLINDER",
+   "version": 1,
+   "altFr": "Un cylindre en bois.",
+   "brief": "One plain wooden cylinder standing upright, simple perspective.",
+   "aspect": "square",
+   "production": "ai_generation",
+   "status": "requested"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-SOLID-CONE",
+   "version": 1,
+   "altFr": "Un cône en bois.",
+   "brief": "One plain wooden cone standing on its base, simple perspective.",
+   "aspect": "square",
+   "production": "ai_generation",
+   "status": "requested"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-MAP-GARDEN",
+   "version": 1,
+   "altFr": "Le plan du jardin vu d’en haut : la maison, l’arbre, la mare et le portail.",
+   "brief": "Simple top-down plan of Oka's garden: house bottom left, big tree top left, pond top right, gate bottom right, light paths between them. No text, no arrows.",
+   "aspect": "wide",
+   "production": "ai_generation",
+   "status": "requested"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-MAP-ROUTE-HOUSE-POND",
+   "version": 1,
+   "altFr": "Sur le plan, un chemin rouge va de la maison à la mare.",
+   "brief": "Same plan as MAP-GARDEN; one red dotted route from the house to the pond, passing by the tree.",
+   "aspect": "wide",
+   "production": "ai_generation",
+   "status": "requested"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-MAP-ROUTE-HOUSE-GATE",
+   "version": 1,
+   "altFr": "Sur le plan, un chemin rouge va de la maison au portail.",
+   "brief": "Same plan; one red dotted route from the house straight to the gate.",
+   "aspect": "wide",
+   "production": "ai_generation",
+   "status": "requested"
+  },
+  {
+   "mediaId": "MED2-DEC-ART-MAP-ROUTE-TREE-GATE",
+   "version": 1,
+   "altFr": "Sur le plan, un chemin rouge va de l’arbre au portail.",
+   "brief": "Same plan; one red dotted route from the tree to the gate, passing by the pond.",
+   "aspect": "wide",
+   "production": "ai_generation",
+   "status": "requested"
+  }
+ ]
+}

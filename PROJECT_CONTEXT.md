@@ -10,17 +10,21 @@ documents disagreed, the reconciliation is stated and nothing new is decided her
   parent-guided PS/GS lesson guides. **V2** (product requirements 2026-12-02, `TEKA_EDU_V2_PRODUCT_REQUIREMENTS.md`)
   makes the child play illustrated, French audio-guided activities independently: no printing, no special
   materials, minimal adult preparation; **PS, MS and GS**; desktop/laptop first with usable touch; content published
-  on existing templates without a deploy. Legacy guide authoring is suspended for V2 (P7); whether the V1 March/April
-  2027 packages continue is an **open owner question**.
+  on existing templates without a deploy. **V1 educational content production is suspended** (owner decision
+  2026-12-06, including the March/April 2027 packages); the V1 application, published guides, accounts and history
+  stay operational and nothing V1 is deleted until the authorized V2 transition.
 - **UI and art direction (fixed).** V2 Phase 01 Direction A **« Le jardin d'Oka »** with the original mascot **Oka**,
   as restored in Phase 01 (cream, navy ink, brown line, leaf green, sun yellow). Not to be confused with V1
   Direction A « L'Atelier clair » (2026-10-26, print-first), which is history. No redesign.
 - **Curriculum.** French Cycle 1 programme + EVAR (`TEKA_EDU_V2_CURRICULUM_MAPPING.md`); annual plan v0.2,
   provisional, educator approval pending (`TEKA_EDU_V2_CYCLE1_ANNUAL_CURRICULUM_PLAN.md`): 30 objective families,
   Introduce/Practise/Consolidate/Revisit per month and grade. Screen-unassessable competencies stay separate.
-- **Calendar.** 2026-09-01 → 2027-07-02, Monday–Friday minus DRC statutory holidays; versioned data in
-  `content/v2/foundations/`. Vacation-day eligibility and the live time zone (Kinshasa/Lubumbashi) are **open owner
-  decisions**; the spec's "preferred default" is a proposal.
+- **Calendar (owner decisions 2026-12-06).** 2026-09-01 → 2027-07-02, versioned data in `content/v2/foundations/`.
+  One new daily assignment per grade per eligible day: Monday–Friday, **school-vacation weekdays included by default**
+  (participation optional and configurable), statutory holidays excluded, no new assignment on Saturday/Sunday;
+  published activities stay open for optional revision on any day. Each household uses its DRC zone
+  (`Africa/Kinshasa` or `Africa/Lubumbashi`). Calendar version changes keep profile settings and history. Counts per
+  grade (CSV `eligible_default`): Sep 22, Oct 22, Nov 21, **Dec 22**, year 213.
 - **Production model.** One package per month, only after the owner authorizes that content phase
   (`TEKA_EDU_V2_MONTHLY_CONTENT_PRODUCTION_WORKFLOW.md`); exactly one plan per eligible grade/date; reuse mechanics
   and media first; missing art = `WAITING_FOR_ILLUSTRATIONS`; local Piper French audio
@@ -28,12 +32,15 @@ documents disagreed, the reconciliation is stated and nothing new is decided her
   tests, owner acceptance) are never closed by an agent.
 - **September package.** 22 dates × 3 grades = 66 assignments (3 September = the pilot), 7 activity kinds; 22 lessons
   corrected in Phase 05-B (`content/v2/phase05b/`). Local fixtures only: V2 is **disabled in production**.
-  October–December: nothing authored; plan in `docs/v2-phase05c/MONTHLY-CONTENT-PLAN.md`.
+  **December 2026** is the authorized content phase (owner 2026-12-06, local production only): branch
+  `claude/v2-december-2026`, package `content/v2/december`, record `docs/v2-december/`. October, November, then
+  January 2027 onward follow, each only after its own authorization.
 - **Architecture.** Same Next.js / PostgreSQL stack as V1; V2 server in `src/server/v2`, player and kinds in
   `src/components/v2/pilot*`; schema `teka_v2` (migrations 0024–0026, additive); default-closed release with two DB
   switches, a signed owner operator, a cap of five invited households and an exact V1 rollback image.
 - **Infrastructure.** Existing OVHcloud Web + DB VPS shared with FootRDC (first priority), ActuRDC, SportRDC; Teka
-  capped at 0.75 vCPU / 512 MiB (`docs/v2-phase05c/CAPACITY-DECISION.md`). Monitoring history available ≈7.75 days.
+  capped at 0.75 vCPU / 512 MiB (`docs/v2-phase05c/CAPACITY-DECISION.md`); owner 2026-12-06: allocations unchanged,
+  FootRDC first, SportRDC not reduced, no new infrastructure cost. Monitoring history available ≈7.75 days.
 - **Phase state.** See `docs/PHASE_STATUS.md` and `docs/v2-phase05c/READINESS.md` (Phase 05-C, blockers B1–B4 and
   open human/owner gates). Nothing is deployed, migrated or activated in production without explicit owner
   authorization for that action (`docs/DEVELOPMENT_WORKFLOW.md` §0.5).

@@ -1,0 +1,508 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-1201",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2026-12-01",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Les mots de la pluie",
+      "parentSummaryFr": "Votre enfant écoute des mots de la saison des pluies et retrouve l’image : le parapluie, l’arrosoir, le seau. À la maison, si vous voulez, montrez-lui un vrai seau ou un parapluie et nommez-les ensemble. C’est facultatif.",
+      "objectiveIds": [
+        "LAN.VOC.PS.01"
+      ],
+      "activities": [
+        {
+          "key": "ps1201-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.PS.01",
+          "introFr": "C’est la saison des pluies au jardin d’Oka. Regarde : la pluie tombe sur la cour. Écoute bien le mot, puis touche la bonne image.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-GS-RAIN",
+            "version": 1
+          },
+          "promptFr": "Touche le parapluie.",
+          "helpFr": "Le parapluie s’ouvre au-dessus de la tête. Il nous garde au sec.",
+          "positiveFr": "Oui, c’est le parapluie.",
+          "retryFr": "Pas encore. Écoute : le parapluie.",
+          "params": {
+            "choices": [
+              {
+                "key": "seau",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-BUCKET",
+                  "version": 1
+                }
+              },
+              {
+                "key": "parapluie",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-UMBRELLA",
+                  "version": 1
+                }
+              },
+              {
+                "key": "arrosoir",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-WATERING-CAN",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "parapluie"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-PS-1201-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-PS-1201-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-PS-1201-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-PS-1201-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-PS-1201-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1201-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.PS.01",
+          "introFr": "Après la pluie, il y a de l’eau partout. Oka remplit son seau pour arroser les fleurs. Écoute encore.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-PS-WATER",
+            "version": 1
+          },
+          "promptFr": "Touche l’arrosoir.",
+          "helpFr": "L’arrosoir a un long bec. On s’en sert pour arroser les fleurs.",
+          "positiveFr": "Bravo, c’est l’arrosoir.",
+          "retryFr": "Pas encore. Cherche l’arrosoir, avec son long bec.",
+          "params": {
+            "choices": [
+              {
+                "key": "arrosoir",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-WATERING-CAN",
+                  "version": 1
+                }
+              },
+              {
+                "key": "parapluie",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-UMBRELLA",
+                  "version": 1
+                }
+              },
+              {
+                "key": "fleur",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-FLOWER",
+                  "version": 2
+                }
+              }
+            ],
+            "correctKey": "arrosoir"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-PS-1201-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-PS-1201-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-PS-1201-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-PS-1201-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-PS-1201-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1201-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.PS.01",
+          "introFr": "Il a beaucoup plu. Dans le jardin, il y a maintenant une grande flaque d’eau, une mare. Les tortues aiment l’eau.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-TURTLE",
+            "version": 2
+          },
+          "promptFr": "Touche le seau.",
+          "helpFr": "Le seau a une anse. On le porte pour transporter l’eau.",
+          "positiveFr": "Oui, c’est le seau. Il est prêt pour l’eau.",
+          "retryFr": "Pas encore. Écoute : le seau.",
+          "params": {
+            "choices": [
+              {
+                "key": "mare",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-MS-PLACE-POND",
+                  "version": 1
+                }
+              },
+              {
+                "key": "arrosoir",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-WATERING-CAN",
+                  "version": 1
+                }
+              },
+              {
+                "key": "seau",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-BUCKET",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "seau"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-PS-1201-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-PS-1201-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-PS-1201-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-PS-1201-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-PS-1201-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are DEC-ILLUS-01 candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-RAIN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La pluie tombe sur la cour.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1201-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-BUCKET",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un seau.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1201-1:choice:seau",
+          "PS:ps1201-3:choice:seau"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-UMBRELLA",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un parapluie ouvert.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1201-1:choice:parapluie",
+          "PS:ps1201-2:choice:parapluie"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-WATERING-CAN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un arrosoir.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1201-1:choice:arrosoir",
+          "PS:ps1201-2:choice:arrosoir",
+          "PS:ps1201-3:choice:arrosoir"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-WATER",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "De l’eau coule.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1201-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-FLOWER",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une fleur aux pétales roses.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1201-2:choice:fleur"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-TURTLE",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une tortue.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1201-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-MS-PLACE-POND",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une mare d’eau.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1201-3:choice:mare"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1201-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1201-1:intro_audio"
+        ],
+        "transcriptFr": "C’est la saison des pluies au jardin d’Oka. Regarde : la pluie tombe sur la cour. Écoute bien le mot, puis touche la bonne image."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1201-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1201-1:prompt_audio"
+        ],
+        "transcriptFr": "Touche le parapluie."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1201-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1201-1:help_audio"
+        ],
+        "transcriptFr": "Le parapluie s’ouvre au-dessus de la tête. Il nous garde au sec."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1201-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1201-1:positive_audio"
+        ],
+        "transcriptFr": "Oui, c’est le parapluie."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1201-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1201-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute : le parapluie."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1201-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1201-2:intro_audio"
+        ],
+        "transcriptFr": "Après la pluie, il y a de l’eau partout. Oka remplit son seau pour arroser les fleurs. Écoute encore."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1201-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1201-2:prompt_audio"
+        ],
+        "transcriptFr": "Touche l’arrosoir."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1201-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1201-2:help_audio"
+        ],
+        "transcriptFr": "L’arrosoir a un long bec. On s’en sert pour arroser les fleurs."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1201-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1201-2:positive_audio"
+        ],
+        "transcriptFr": "Bravo, c’est l’arrosoir."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1201-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1201-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cherche l’arrosoir, avec son long bec."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1201-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1201-3:intro_audio"
+        ],
+        "transcriptFr": "Il a beaucoup plu. Dans le jardin, il y a maintenant une grande flaque d’eau, une mare. Les tortues aiment l’eau."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1201-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1201-3:prompt_audio"
+        ],
+        "transcriptFr": "Touche le seau."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1201-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1201-3:help_audio"
+        ],
+        "transcriptFr": "Le seau a une anse. On le porte pour transporter l’eau."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1201-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1201-3:positive_audio"
+        ],
+        "transcriptFr": "Oui, c’est le seau. Il est prêt pour l’eau."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1201-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1201-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute : le seau."
+      }
+    ]
+  }
+}
