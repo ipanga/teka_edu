@@ -1,0 +1,84 @@
+category	months	first_id	uses	sha256_prefix	text
+syllables	09	MED2-P04-VOICE-PS-0911-A2-PROMPT@2	PS 2026-09-11	a659866d7d78	Tape dans tes mains avec le grand. Quand il dit « stop », tes mains se reposent. Après le jeu, touche « J’ai fini ».
+syllables	09	MED2-P04-VOICE-PS-0911-A3-PROMPT@2	PS 2026-09-11	c1d2a6131409	Avec le grand, marche, puis tape dans tes mains, puis stop. Un geste à la fois. Après, touche « J’ai fini ».
+onomatopoeia	09	MED2-P04-VOICE-PS-0916-A3-POS@1	PS 2026-09-16	25e82777b0f6	Tout est rangé ! Pour jouer : le chien fait « ouaf », l’oiseau fait « cui-cui ».
+phoneme	12	MED2-DEC-V-GS-1203-1-PROMPT@1	GS 2026-12-03	0133b4626dd2	Quel nom commence par le son « sss », comme « sac » ?
+onomatopoeia+phoneme	12	MED2-DEC-V-GS-1203-3-RETRY@1	GS 2026-12-03	07b4b5d6db39	Pas encore. Le son « sss » siffle, le son « ch » fait « chut ». Écoute encore le début.
+syllables	12	MED2-DEC-V-MS-1203-3-HELP@1	MS 2026-12-03	0b9be5901577	Tape chaque mot. Compte les tapes avec tes doigts.
+onomatopoeia+phoneme	12	MED2-DEC-V-GS-1203-3-INTRO@1	GS 2026-12-03	0e10af4dd370	Attention, certains sons se ressemblent. « sss » siffle comme un serpent. « ch » fait « chut », comme quand on demande le silence. Écoute bien la différence.
+phoneme	12	MED2-DEC-V-GS-1203-1-POS@1	GS 2026-12-03	1d78c5af0ccf	Oui : « seau » commence par « sss », comme « sac ».
+phoneme	12	MED2-DEC-V-GS-1203-2-POS@1	GS 2026-12-03	2120bfa2ba12	Oui : « scie » commence par « sss ».
+phoneme	12	MED2-DEC-V-GS-1203-2-INTRO@1	GS 2026-12-03	28b7a4cea59c	Oka range ses outils sur le chemin de sable. Écoute : « sable » commence aussi par « sss ». Maintenant, cherche parmi les outils.
+phoneme	12	MED2-DEC-V-GS-1203-3-POS@1	GS 2026-12-03	37ba863061e6	Oui : « sandales » commence par « sss ». « Chemise » commence par « ch ».
+syllables	12	MED2-DEC-V-MS-1203-1-INTRO@1	MS 2026-12-03	566b4bf0ad91	Oka coupe les mots en morceaux en tapant dans ses mains. Écoute : pa, ra, pluie. Trois tapes : le mot parapluie a trois syllabes.
+syllables	12	MED2-DEC-V-MS-1203-3-PROMPT@1	MS 2026-12-03	5bae8e3162b0	Écoute : arrosoir, pain, citron. Quel mot a trois syllabes ? Touche son image.
+syllables	12	MED2-DEC-V-MS-1203-3-POS@1	MS 2026-12-03	6e05e4c5b6fe	Oui : a, ro, soir. Trois tapes, trois syllabes.
+syllables	12	MED2-DEC-V-MS-1203-1-RETRY@1	MS 2026-12-03	79626345659b	Pas encore. Tape dans tes mains pour chaque morceau du mot.
+syllables	12	MED2-DEC-V-MS-1203-2-HELP@1	MS 2026-12-03	85962f07f3ab	Tape dans tes mains en disant chaque mot. Lequel ne demande qu’une tape ?
+syllables	12	MED2-DEC-V-MS-1203-2-RETRY@1	MS 2026-12-03	95d793c337bc	Pas encore. Dis chaque mot doucement : combien de tapes ?
+phoneme	12	MED2-DEC-V-GS-1203-3-PROMPT@1	GS 2026-12-03	9c25ecce3607	Parmi ces habits, quel nom commence par le son « sss » ?
+phoneme	12	MED2-DEC-V-GS-1203-2-PROMPT@1	GS 2026-12-03	a18b469d48af	Touche l’outil dont le nom commence par le son « sss ».
+syllables	12	MED2-DEC-V-MS-1203-1-PROMPT@1	MS 2026-12-03	a68063360435	Écoute : ananas, poisson, chien. Quel mot a deux syllabes ? Touche son image.
+syllables	12	MED2-DEC-V-MS-1203-1-HELP@1	MS 2026-12-03	a6af8084a453	Dis chaque mot doucement et tape dans tes mains à chaque morceau.
+syllables	12	MED2-DEC-V-MS-1203-2-POS@1	MS 2026-12-03	a8d5a62d0f27	Oui : bol. Une seule tape, une seule syllabe.
+onomatopoeia+phoneme	12	MED2-DEC-V-GS-1203-3-HELP@1	GS 2026-12-03	ab0c5ef622f6	Dis chaque nom : les sandales, la chemise, le pantalon. Est-ce que le début siffle « sss » ou fait « chut » ?
+syllables	12	MED2-DEC-V-MS-1203-3-RETRY@1	MS 2026-12-03	ae092b69ff5e	Pas encore. Tape doucement chaque mot, un morceau à la fois.
+syllables	12	MED2-DEC-V-MS-1203-3-INTRO@1	MS 2026-12-03	d9a177a17938	Exemple : ba, nane. Oka tape deux fois dans ses mains. Le mot banane a deux syllabes.
+syllables	12	MED2-DEC-V-MS-1203-1-POS@1	MS 2026-12-03	eabc36bac32c	Oui : pois, son. Deux tapes, deux syllabes.
+syllables	12	MED2-DEC-V-MS-1203-2-INTRO@1	MS 2026-12-03	eb411eb47951	Exemple : chat. Oka tape une seule fois dans ses mains : chat. Ce mot a une seule syllabe.
+syllables	12	MED2-DEC-V-MS-1203-2-PROMPT@1	MS 2026-12-03	f55bd31b541c	Écoute : tortue, pantalon, bol. Quel mot a une seule syllabe ? Touche son image.
+letter	12	MED2-DEC-V-GS-1204-1-POS@1	GS 2026-12-04	04c60a205004	Oui, c’est la lettre A, en capitale d’imprimerie.
+letter	12	MED2-DEC-V-GS-1204-2-PROMPT@1	GS 2026-12-04	1440689055dd	Touche la lettre o en minuscule.
+letter	12	MED2-DEC-V-GS-1204-1-HELP@1	GS 2026-12-04	582addc7bae2	La lettre A en capitale ressemble à une petite tente, avec un trait au milieu.
+letter	12	MED2-DEC-V-GS-1204-1-PROMPT@1	GS 2026-12-04	6a61e9833c31	Touche la lettre A.
+letter	12	MED2-DEC-V-GS-1204-1-INTRO@1	GS 2026-12-04	8e4d36b955af	Une lettre peut s’écrire de deux façons. Regarde : voici la lettre M en capitale. En minuscule, elle s’écrit plus petite, avec des bosses. Aujourd’hui, on cherche les lettres A et O.
+letter	12	MED2-DEC-V-GS-1204-3-PROMPT@1	GS 2026-12-04	e78e225441ce	Touche la lettre a en minuscule.
+onomatopoeia	12	MED2-DEC-V-PS-1211-1-HELP@1	PS 2026-12-11	7707fd3d3af5	Dans l’histoire, qui fait « miaou » ?
+onomatopoeia	12	MED2-DEC-V-PS-1211-1-INTRO@1	PS 2026-12-11	b4c568d614cf	Écoute l’histoire. Le petit chat a très faim. Il dit : « miaou, miaou ! ». Oka l’entend. Oka arrive avec un bol.
+onomatopoeia	12	MED2-DEC-V-PS-1214-1-INTRO@1	PS 2026-12-14	16d1ad2f878e	Regarde comment je fais. Voici une chèvre. La chèvre fait « bêê, bêê ». Maintenant, écoute un autre bruit.
+syllables	12	MED2-DEC-V-MS-1214-3-PROMPT@1	MS 2026-12-14	1a9fda9e6f4d	Avec un adulte, tape dans tes mains lentement, puis vite. Touche « J’ai fini » quand c’est fait.
+onomatopoeia	12	MED2-DEC-V-GS-1214-2-HELP@1	GS 2026-12-14	1b91a3a3a0c6	Trouve le morceau qui revient : un « boum », puis deux « ding ».
+onomatopoeia	12	MED2-DEC-V-MS-1214-1-HELP@1	MS 2026-12-14	25a298d737a4	Dis la file à voix haute. Après « boum », qu’est-ce qui revient ?
+onomatopoeia	12	MED2-DEC-V-PS-1214-1-RETRY@1	PS 2026-12-14	261bf7ae5343	Pas encore. Écoute : « miaou ». C’est le bruit du chat.
+onomatopoeia	12	MED2-DEC-V-GS-1214-2-INTRO@1	GS 2026-12-14	2f44f9117b31	Une suite de sons revient toujours pareil. Un exemple : « tchic, tuuut, tchic, tuuut ». Après « tchic », il y a toujours « tuuut ». Écoute bien la suite d’Oka.
+onomatopoeia	12	MED2-DEC-V-GS-1214-1-INTRO@1	GS 2026-12-14	30f0e16be3da	Cette semaine, on écoute les sons. Écoute la voix : « boum » est un son grave, il sonne bas, comme une grosse voix. « Ding » est un son aigu, il sonne haut, comme une petite voix.
+onomatopoeia	12	MED2-DEC-V-PS-1214-1-POS@1	PS 2026-12-14	328bd7e72f0e	Oui, le chat fait « miaou ».
+onomatopoeia	12	MED2-DEC-V-PS-1214-2-RETRY@1	PS 2026-12-14	3b772a0767b7	Pas encore. Écoute : « cot-cot ». C’est la poule.
+onomatopoeia	12	MED2-DEC-V-PS-1214-1-HELP@1	PS 2026-12-14	55a97000f9d3	Écoute encore le bruit. Quel animal dit « miaou » ?
+onomatopoeia	12	MED2-DEC-V-PS-1214-3-INTRO@1	PS 2026-12-14	682034143f31	Les objets aussi font du bruit. Les maracas font « tchic, tchic ». Écoute le nouveau bruit.
+syllables	12	MED2-DEC-V-MS-1214-3-HELP@1	MS 2026-12-14	6b9688cd3d1a	Écoute d’abord l’adulte. Puis tape comme lui, lentement ou vite.
+onomatopoeia	12	MED2-DEC-V-GS-1214-2-RETRY@1	GS 2026-12-14	6e34550181dc	Pas encore. Le morceau qui revient : un « boum », puis deux « ding ». Après « boum » ?
+onomatopoeia	12	MED2-DEC-V-PS-1214-2-PROMPT@1	PS 2026-12-14	6fa2f2c3bcd1	Qui fait « cot-cot » ?
+onomatopoeia	12	MED2-DEC-V-MS-1214-2-POS@1	MS 2026-12-14	86e0ed66eef5	Bravo : après « ding, ding » revient « boum ». C’est le tam-tam.
+onomatopoeia	12	MED2-DEC-V-MS-1214-1-POS@1	MS 2026-12-14	898eba0e5df8	Oui : après « boum » revient « ding ». C’est la cloche.
+onomatopoeia	12	MED2-DEC-V-MS-1214-2-RETRY@1	MS 2026-12-14	97a4f7458e0f	Pas encore. Écoute ce qui vient après deux « ding ».
+onomatopoeia	12	MED2-DEC-V-PS-1214-1-PROMPT@1	PS 2026-12-14	9f8936c8a89e	Qui fait « miaou » ?
+onomatopoeia	12	MED2-DEC-V-PS-1214-2-INTRO@1	PS 2026-12-14	a4b36b9dbb34	Encore un animal. Le petit oiseau fait « cui-cui ». Écoute bien le nouveau bruit.
+onomatopoeia	12	MED2-DEC-V-PS-1214-2-POS@1	PS 2026-12-14	a6bbb00b08f5	Oui, la poule fait « cot-cot ».
+syllables	12	MED2-DEC-V-MS-1214-3-INTRO@1	MS 2026-12-14	ae27073c01dd	Un rythme peut être lent, comme des pas tranquilles, ou rapide, comme une petite course. Avec un adulte, tape des rythmes et compare-les.
+onomatopoeia	12	MED2-DEC-V-PS-1214-3-PROMPT@1	PS 2026-12-14	b042aed92e5d	Qu’est-ce qui fait « boum, boum » ?
+onomatopoeia	12	MED2-DEC-V-PS-1214-3-POS@1	PS 2026-12-14	b8135972046f	Oui, le tam-tam fait « boum, boum ».
+onomatopoeia	12	MED2-DEC-V-MS-1214-1-INTRO@1	MS 2026-12-14	c2f54f7292db	Aujourd’hui, Oka écoute des instruments. Chacun a sa voix. Le tam-tam fait « boum ». La cloche fait « ding ». Les maracas font « tchic ».
+onomatopoeia+syllables	12	MED2-DEC-V-PS-1214-3-RETRY@1	PS 2026-12-14	c7aa44aaa01d	Pas encore. Écoute : « boum, boum ». On tape sur le tam-tam.
+onomatopoeia	12	MED2-DEC-V-GS-1214-2-POS@1	GS 2026-12-14	d5a74b800613	Oui : après « boum » viennent deux « ding ». C’est la cloche.
+onomatopoeia	12	MED2-DEC-V-PS-1214-2-HELP@1	PS 2026-12-14	e069a3f7d7ed	Écoute : « cot-cot ». Cherche le grand oiseau de la cour, pas le bébé.
+onomatopoeia	12	MED2-DEC-V-MS-1214-2-INTRO@1	MS 2026-12-14	f12301e48f60	Le sifflet fait « tuut ». Rappelle-toi : le tam-tam fait « boum » et la cloche fait « ding ». Écoute une nouvelle file.
+onomatopoeia+syllables	12	MED2-DEC-V-PS-1214-3-HELP@1	PS 2026-12-14	f2c7e37e06f6	« Boum, boum », c’est fort. On tape dessus avec les mains.
+syllables	12	MED2-DEC-V-GS-1215-2-HELP@1	GS 2026-12-15	1cb32ff3033e	« Mer-ci » : deux tapes. Et dans l’autre langue, combien de tapes ?
+syllables	12	MED2-DEC-V-PS-1215-1-INTRO@1	PS 2026-12-15	255eaf6080a2	Écoute Oka. Il tape dans ses mains : tape, tape, et stop ! Encore : tape, tape, et stop ! Un grand va jouer avec toi.
+onomatopoeia+phoneme	12	MED2-DEC-V-GS-1215-3-HELP@1	GS 2026-12-15	4a1812a19abf	Écoute le début du mot : est-ce que ça siffle « sss », ou est-ce que ça fait « chut » ?
+syllables	12	MED2-DEC-V-PS-1215-2-HELP@1	PS 2026-12-15	8babd6fd58d1	Dis les mots avec le grand : tape, marche. Puis on recommence.
+syllables	12	MED2-DEC-V-PS-1215-2-INTRO@1	PS 2026-12-15	aee6bc1ad2ec	Maintenant, Oka bouge en motif : il tape, il marche, il tape, il marche. Ça recommence toujours pareil.
+syllables	12	MED2-DEC-V-PS-1215-2-PROMPT@1	PS 2026-12-15	c81d215d797d	Tape, marche, tape, marche avec le grand. Touche « J’ai fini » quand c’est fait.
+syllables	12	MED2-DEC-V-PS-1215-1-PROMPT@1	PS 2026-12-15	f52ccc1c465f	Tape comme le grand, puis arrête-toi. Touche « J’ai fini » quand c’est fait.
+onomatopoeia+phoneme	12	MED2-DEC-V-GS-1215-3-INTRO@1	GS 2026-12-15	f7d2ae044d23	Certains sons se ressemblent beaucoup : « sss » siffle comme un serpent, « ch » fait « chut ». Dans une phrase, il faut bien écouter pour les entendre.
+syllables	12	MED2-DEC-V-PS-1217-1-INTRO@1	PS 2026-12-17	857306285452	Écoute Oka : tape, stop, tape, stop, tape, stop. Ça recommence toujours pareil. Maintenant, écoute des couleurs.
+phoneme	12	MED2-DEC-V-GS-1230-3-RETRY@1	GS 2026-12-30	2872673218bd	Pas encore. Attention : un mot peut avoir « mmm » à la fin. Écoute bien le début.
+letter+phoneme	12	MED2-DEC-V-GS-1230-3-INTRO@1	GS 2026-12-30	3e45e7227279	La lettre M chante « mmm », comme au début de « maman ». Maintenant, on n’écoute plus les lettres : on écoute les sons au début des mots.
+phoneme	12	MED2-DEC-V-GS-1230-3-PROMPT@1	GS 2026-12-30	47bdf0fe0a72	Quel nom commence par le son « mmm », comme « maman » ?
+letter	12	MED2-DEC-V-GS-1230-1-PROMPT@1	GS 2026-12-30	7d08ca696e90	Touche la lettre R en capitale.
+phoneme	12	MED2-DEC-V-GS-1230-3-POS@1	GS 2026-12-30	dd1328731992	Oui : « mangue » commence par « mmm ». « Pomme » a aussi « mmm », mais à la fin.
+letter	12	MED2-DEC-V-GS-1230-2-PROMPT@1	GS 2026-12-30	ee049cf46320	Touche la lettre m en minuscule.
+onomatopoeia+syllables	12	MED2-DEC-V-PS-1231-1-HELP@1	PS 2026-12-31	8a1c5d843f4b	On tape sur le tam-tam avec les mains. Il fait « boum, boum ».
+syllables		MED2-P04-VOICE-PS-0911-A3-PROMPT@1		784fb047d290	Joue avec le grand : marche, tape, puis stop.
+syllables		MED2-P04-VOICE-PS-0911-A2-PROMPT@1		e0b854f9c850	Tape dans tes mains, puis arrête au signal.

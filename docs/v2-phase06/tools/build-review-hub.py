@@ -54,8 +54,11 @@ def audio_categories(text: str):
                 cats.add("phoneme")
             elif part in ONOMATOPOEIA or re.sub(r"(.)\1+", r"\1", part) in ONOMATOPOEIA:
                 cats.add("onomatopoeia")
-            elif re.fullmatch(r"[a-zàâçéèêëîïôûùüÿœ]+(-[a-zàâçéèêëîïôûùüÿœ]+)+", part) and part not in ONOMATOPOEIA:
+            elif (re.fullmatch(r"[a-zàâçéèêëîïôûùüÿœ]+(-[a-zàâçéèêëîïôûùüÿœ]+)+", part) and part not in ONOMATOPOEIA
+                  and not re.search(r"-(moi|toi|nous|vous|le|la|les|lui|leur|en|y|il|elle|on|ce)$", part)):
                 cats.add("syllables")
+    if re.search(r"syllabe|\btapes?\b|tape dans", text or "", re.I):
+        cats.add("syllables")
     if re.search(r"\b(la lettre|le son)\s+«?\s*[a-z]\b", text or "", re.I):
         cats.add("letter")
     return sorted(cats) or ["instruction"]
