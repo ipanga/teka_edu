@@ -1,0 +1,22 @@
+December 2026 local fixture browser probe (webkit 27.2)
+days passed 5/5; assignments passed 15/15 (PS 5/5, MS 5/5, GS 5/5); checks 3307; axe findings 0
+wrong answers -> retry checked 42; quantity groups drawn checked 20; pictures-on-screen checked 208
+app layout defect observations (lesson still played): {"card_partly_above_scroll_area":["2026-12-10/PS","2026-12-10/MS","2026-12-28/PS","2026-12-30/PS","2026-12-30/MS","2026-12-31/GS"],"horizontal_overflow":["2026-12-10/GS","2026-12-28/GS","2026-12-30/GS","2026-12-31/PS","2026-12-31/MS"]}
+mixed-kind lessons 9/9; sort_by_group with 3 groups 5/5; lessons with 768x512 pictures 2; max audio 15.19 s (1 lessons > 15 s)
+
+day        b gr result retry max s  kinds
+2026-12-02 1 PS passed 3     9.72   build_collection,build_collection,compare_quantities
+2026-12-02 1 MS passed 3     9.1    build_collection,match_equal_sets,build_collection
+2026-12-02 1 GS passed 3     11.01  compare_quantities,compare_quantities,match_equal_sets
+2026-12-10 2 PS passed 3     7.83   sort_by_group,sort_by_group,sort_by_group  DEFECT card_partly_above_scroll_area
+2026-12-10 2 MS passed 3     8.46   sort_by_group,sort_by_group,listen_and_choose  DEFECT card_partly_above_scroll_area
+2026-12-10 2 GS passed 3     13.33  listen_and_choose,listen_and_choose,listen_and_choose  DEFECT horizontal_overflow
+2026-12-28 5 PS passed 3     7.37   order_sequence,order_sequence,sort_by_group  DEFECT card_partly_above_scroll_area
+2026-12-28 5 MS passed 0     8.7    guided_practice,guided_practice,guided_practice
+2026-12-28 5 GS passed 3     15.19  listen_and_choose,listen_and_choose,order_sequence  DEFECT horizontal_overflow
+2026-12-30 5 PS passed 3     7.14   listen_and_choose,sort_by_group,listen_and_choose  DEFECT card_partly_above_scroll_area
+2026-12-30 5 MS passed 3     7.83   sort_by_group,listen_and_choose,listen_and_choose  DEFECT card_partly_above_scroll_area
+2026-12-30 5 GS passed 3     10.34  listen_and_choose,listen_and_choose,listen_and_choose  DEFECT horizontal_overflow
+2026-12-31 5 PS passed 3     9.62   listen_and_choose,listen_and_choose,listen_and_choose  DEFECT horizontal_overflow
+2026-12-31 5 MS passed 3     7.19   listen_and_choose,listen_and_choose,listen_and_choose  DEFECT horizontal_overflow
+2026-12-31 5 GS passed 3     10.86  compare_quantities,compare_quantities,sort_by_group  DEFECT card_partly_above_scroll_area

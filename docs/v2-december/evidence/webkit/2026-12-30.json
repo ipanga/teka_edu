@@ -1,0 +1,140 @@
+{
+  "day": "2026-12-30",
+  "batch": "5",
+  "result": "passed",
+  "checks": 684,
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 14,
+        "wide": 0,
+        "square": 13,
+        "other": 1,
+        "audio": 15,
+        "maxAudioSeconds": 7.14,
+        "sizes": {
+          "1024x683": 1,
+          "512x512": 12,
+          "288x288": 1
+        }
+      },
+      "title": "Ranger pour la fête",
+      "lessonId": "pilot.december.LSN2-PS-1221",
+      "kinds": [
+        "listen_and_choose",
+        "sort_by_group",
+        "listen_and_choose"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [
+        3
+      ],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 16,
+      "playerMedia": {
+        "requests": 22,
+        "audio": 7,
+        "bad": 0
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 16,
+        "wide": 0,
+        "square": 13,
+        "other": 3,
+        "audio": 15,
+        "maxAudioSeconds": 7.83,
+        "sizes": {
+          "512x512": 13,
+          "1024x440": 2,
+          "415x420": 1
+        }
+      },
+      "title": "Revoir : formes et motifs",
+      "lessonId": "pilot.december.LSN2-MS-1221",
+      "kinds": [
+        "sort_by_group",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [
+        3
+      ],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 16,
+      "playerMedia": {
+        "requests": 24,
+        "audio": 7,
+        "bad": 0
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 11,
+        "wide": 0,
+        "square": 11,
+        "other": 0,
+        "audio": 15,
+        "maxAudioSeconds": 10.34,
+        "sizes": {
+          "512x512": 8,
+          "288x288": 3
+        }
+      },
+      "title": "Revoir : les lettres M, L, S, R",
+      "lessonId": "pilot.december.LSN2-GS-1221",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 14,
+      "playerMedia": {
+        "requests": 15,
+        "audio": 4,
+        "bad": 0
+      }
+    }
+  },
+  "kindsPlayed": [
+    "listen_and_choose",
+    "sort_by_group"
+  ],
+  "axe": [],
+  "defects": [
+    {
+      "kind": "card_partly_above_scroll_area",
+      "grade": "PS",
+      "step": "retry-wrong-answer:ps1230-2"
+    },
+    {
+      "kind": "card_partly_above_scroll_area",
+      "grade": "MS",
+      "step": "retry-wrong-answer:ms1230-1"
+    },
+    {
+      "kind": "horizontal_overflow",
+      "grade": "GS",
+      "step": "practice:gs1230-1",
+      "size": 390,
+      "stage": "listen_and_choose",
+      "px": 6
+    }
+  ],
+  "screenshots": 28,
+  "failures": [],
+  "engine": "webkit",
+  "browserVersion": "27.2",
+  "clippedCardClicks": 6
+}

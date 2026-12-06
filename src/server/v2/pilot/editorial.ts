@@ -50,8 +50,15 @@ export const PILOT_CONTENT_ORIGIN = "fictional_fixture";
 export const PILOT_PUBLICATION_SCOPE = "fixture_private_evaluation";
 /** The SQL CHECK caps a content at 64 KiB; the body adds the routing fields. */
 export const PILOT_EDITORIAL_MAX_BODY_BYTES = 80 * 1024;
-/** The pilot window of the SQL CHECK (lesson_edition_pilot_window). */
-export const PILOT_WINDOW_MONTH = "09";
+/**
+ * Months a fictional fixture edition may be assigned to: September (pilot) and December 2026 (local December
+ * fixture probe, 2026-12-06). NOTE: the committed SQL CHECK lesson_edition_pilot_window (0026) still allows
+ * September only for fixture editions; December fixture editions need that CHECK widened (a reviewed migration,
+ * not done here). Until then a standard migrated database refuses them (mapped to outside_pilot_window).
+ */
+export const PILOT_WINDOW_MONTHS: readonly string[] = ["09", "12"];
+/** True when an ISO civil date "YYYY-MM-DD" falls in a fixture pilot month. */
+export const inPilotWindow = (isoDate: string): boolean => PILOT_WINDOW_MONTHS.includes(isoDate.slice(5, 7));
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const uuid = z.string().regex(UUID_RE, { message: "invalid_uuid" });
@@ -284,7 +291,7 @@ export async function checkPilotDraft(
     else {
       const day = calendarDayOn(expandCalendar(config.data), input.assignmentDate);
       const before = issues.length;
-      if (input.assignmentDate.slice(5, 7) !== PILOT_WINDOW_MONTH) issues.push({ field: "assignmentDate", code: "outside_pilot_window" });
+      if (!inPilotWindow(input.assignmentDate)) issues.push({ field: "assignmentDate", code: "outside_pilot_window" });
       if (input.assignmentDate < cal.year_start || input.assignmentDate > cal.year_end) issues.push({ field: "assignmentDate", code: "date_outside_year" });
       if (input.assignmentDate < cal.effective_from) issues.push({ field: "assignmentDate", code: "before_calendar_effective_date" });
       if (!day) issues.push({ field: "assignmentDate", code: "outside_calendar" });

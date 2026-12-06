@@ -9,6 +9,7 @@ import { calendarConfig } from "@/shared/contracts/v2/calendar";
 const ENABLED = { TEKA_V2_FOUNDATION: "fixture", TEKA_ENV: "test", DATABASE_URL: "postgres://teka_app:x@127.0.0.1:5433/teka_test_v2abc1" };
 const resolve = (value: string | undefined, env: Record<string, string> = ENABLED) => pilotFixtureDay({ ...env, [PILOT_FIXTURE_DAY_ENV]: value });
 const SEPTEMBER = Array.from({ length: 30 }, (_, i) => `2026-09-${String(i + 1).padStart(2, "0")}`);
+const DECEMBER = Array.from({ length: 31 }, (_, i) => `2026-12-${String(i + 1).padStart(2, "0")}`);
 
 describe("pilotFixtureDay", () => {
   it("defaults to 2026-09-03 when the variable is absent", () => {
@@ -20,7 +21,11 @@ describe("pilotFixtureDay", () => {
     for (const day of SEPTEMBER) expect(resolve(day)).toBe(day);
   });
 
-  it.each(["", " 2026-09-04", "2026-09-04 ", "2026-9-4", "2026-09-00", "2026-09-31", "2026-09-04T00:00:00Z", "04/09/2026", "2026-07-15", "2026-08-31", "2026-10-01", "2025-09-03", "2027-09-01", "today"])(
+  it("accepts every date of December 2026 (local December fixture probe)", () => {
+    for (const day of DECEMBER) expect(resolve(day)).toBe(day);
+  });
+
+  it.each(["", " 2026-09-04", "2026-09-04 ", "2026-9-4", "2026-09-00", "2026-09-31", "2026-09-04T00:00:00Z", "04/09/2026", "2026-07-15", "2026-08-31", "2026-10-01", "2026-11-30", "2026-12-00", "2026-12-32", " 2026-12-01", "2026-12-1", "2027-01-04", "2025-12-01", "2027-12-01", "today"])(
     "is closed, never the default, for %j",
     (value) => {
       expect(resolve(value)).toBeNull();
@@ -29,7 +34,7 @@ describe("pilotFixtureDay", () => {
 
   it("does not read the variable while V2 is off or in production", () => {
     for (const env of [{}, { ...ENABLED, TEKA_V2_FOUNDATION: "on" }, { ...ENABLED, TEKA_ENV: "production" }]) {
-      for (const value of ["2026-09-04", "2026-07-15"]) expect(resolve(value, env)).toBe("2026-09-03");
+      for (const value of ["2026-09-04", "2026-07-15", "2026-12-01"]) expect(resolve(value, env)).toBe("2026-09-03");
     }
   });
 

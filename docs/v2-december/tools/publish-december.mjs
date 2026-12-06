@@ -13,7 +13,9 @@ import { canonicalJson, pinPilotLesson } from "../../../src/server/v2/pilot/auth
 import { buildPilotMediaIndex, PILOT_MEDIA_MANIFEST_MAX_BYTES, pilotMediaIssues, readPilotMediaFile } from "../../../src/server/v2/pilot/media.ts";
 import { pilotLesson } from "../../../src/shared/contracts/v2/pilot.ts";
 
-const ORIGIN = "http://localhost:4368";
+// December local run (2026-12-06): the fixture app is on its own port; only http://localhost:<port> is accepted.
+const ORIGIN = process.env.TEKA_V2_PUBLISH_ORIGIN ?? "http://localhost:4368";
+if (!/^http:\/\/localhost:[0-9]{4,5}$/.test(ORIGIN)) throw new Error("TEKA_V2_PUBLISH_ORIGIN must be http://localhost:<port>");
 const API = "/api/v2/pilot/editorial";
 const SCOPE = "fixture_private_evaluation";
 const ELIGIBILITY = "isolated_evaluation_only";

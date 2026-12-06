@@ -1,0 +1,739 @@
+/**
+ * LOCAL FIXTURE ONLY. Browser QA of one DECEMBER 2026 fixture day (PS, MS, GS), against the local app on
+ * http://localhost:4392 (TEKA_V2_PROBE_ORIGIN may name another http://localhost:<port>). Derived from
+ * docs/v2-phase04/tools/probe-batch-day.cjs (September); differences:
+ *   - expectations come from docs/v2-december/COVERAGE.tsv and content/v2/december/<day>/<grade>.json,
+ *     lesson key "pilot.december.<lessonId>" (publish-december.mjs); no accepted-baseline day;
+ *   - every scorable activity is first answered WRONG (expects stage practice + lastResult "retry", the
+ *     « On essaie encore » message and « Réessayer »), the local state is undone, then answered right;
+ *   - at intro, the activity's intro illustration is rendered; at practice, every illustration of the
+ *     activity's params is rendered; compare_quantities / match_equal_sets groups draw exactly `quantity`
+ *     copies of their picture (and the model too); sort_by_group group count is recorded;
+ *   - asset bytes are probed from a SECOND page, so the play page's own media requests (pictures and
+ *     audio the player itself loads) are counted and must all answer 200/206/304;
+ *   - decoded picture sizes (wide 768×512 noted) and audio durations (max reported) are recorded;
+ *   - the audio error / missing-audio messages must never show.
+ *
+ *   node docs/v2-december/tools/probe-december-day.cjs YYYY-MM-DD BATCH FIXTURE.json OUTDIR   (cwd: repo root)
+ *
+ * TEKA_V2_PROBE_ENGINE=chromium|webkit|firefox (default chromium). FIXTURE.json (private, outside the
+ * repo, chmod 600): { email, password, cookie?, children: [{ grade, id }] }, fictional disposable accounts.
+ * The stored cookie is used first; the form sign-in only runs when the API answers 401.
+ *
+ * Privacy: stdout and OUTDIR/<day>-b<batch>.json hold public lesson data, counts and step names; error
+ * messages are never printed. Screenshots show only the pilot screens.
+ */
+"use strict";
+const fs = require("node:fs");
+const path = require("node:path");
+const { isDeepStrictEqual } = require("node:util");
+
+const ORIGIN = process.env.TEKA_V2_PROBE_ORIGIN ?? "http://localhost:4392";
+/** SESSION_COOKIE of src/server/config/cookies.ts. */
+const SESSION_COOKIE = "teka3e.session_token";
+const GRADES = ["PS", "MS", "GS"];
+const SIZES = { 1440: { width: 1440, height: 900 }, 390: { width: 390, height: 844 } };
+const RETRY_HEADING = "On essaie encore";
+const AUDIO_TROUBLE = ["Le son ne marche pas pour le moment. Le texte est affiché.", "Pas de son pour ce passage. Le texte est affiché."];
+
+const [day, batch, fixtureFile, outDir] = process.argv.slice(2);
+const report = { day, batch, result: "failed", checks: 0, step: "arguments", grades: {}, kindsPlayed: [], axe: [], defects: [], screenshots: 0, failures: [] };
+const kindsPlayed = new Set();
+const ENGINE = process.env.TEKA_V2_PROBE_ENGINE ?? "chromium";
+const ENGINE_OK = ["chromium", "webkit", "firefox"].includes(ENGINE);
+const SUFFIX = ENGINE_OK && ENGINE !== "chromium" ? `-${ENGINE}` : "";
+if (SUFFIX) report.engine = ENGINE;
+
+/** App defects seen while the lesson still plays (layout): reported, and they do not fail the lesson. */
+let currentGrade = null;
+function defect(kind, extra = {}) {
+  report.defects.push({ kind, grade: currentGrade, step: report.step, ...extra });
+}
+
+class CheckFailed extends Error {}
+function check(ok, what) {
+  report.checks += 1;
+  if (!ok) throw new CheckFailed(what);
+}
+function fail(grade, error) {
+  // Local diagnosis only (TEKA_V2_PROBE_DEBUG=1): the raw message goes to stderr, never to the report.
+  if (process.env.TEKA_V2_PROBE_DEBUG === "1") process.stderr.write(`[debug] ${grade} ${report.step}: ${String(error?.message ?? error).slice(0, 2000)}\n`);
+  report.failures.push({ grade, step: report.step, reason: error instanceof CheckFailed ? error.message : `unexpected ${String(error?.name ?? "error").replace(/\W/g, "")}` });
+}
+
+/* ------------------------------------------------------------------ inputs */
+
+const readJson = (file) => JSON.parse(fs.readFileSync(file, "utf8"));
+
+function loadFixture() {
+  const real = fs.realpathSync(fixtureFile);
+  const rel = path.relative(fs.realpathSync(process.cwd()), real);
+  check(rel.startsWith("..") || path.isAbsolute(rel), "fixture must be outside the repository");
+  check((fs.statSync(real).mode & 0o077) === 0, "fixture must be chmod 600");
+  const fx = readJson(real);
+  check(typeof fx.email === "string" && typeof fx.password === "string", "fixture needs email and password");
+  for (const g of GRADES) {
+    const own = (fx.children ?? []).filter((c) => c.grade === g);
+    check(own.length === 1 && /^[0-9a-f-]{36}$/i.test(own[0].id), `fixture needs exactly one ${g} child`);
+  }
+  return fx;
+}
+
+function sessionCookie(fx) {
+  if (fx.cookie === undefined || fx.cookie === null || fx.cookie === "") return null;
+  check(typeof fx.cookie === "string", "fixture cookie must be a string");
+  const text = fx.cookie.trim();
+  const at = text.indexOf(`${SESSION_COOKIE}=`);
+  const value = at >= 0 ? text.slice(at + SESSION_COOKIE.length + 1).split(";")[0] : text;
+  check(/^[^\s;,"]+$/.test(value), "fixture cookie format");
+  return value;
+}
+
+/** Expected lesson per grade: the December matrix row plus its candidate JSON. */
+function loadExpected() {
+  const [header, ...lines] = fs.readFileSync("docs/v2-december/COVERAGE.tsv", "utf8").trim().split(/\r?\n/);
+  const names = header.split("\t");
+  const rows = lines.map((l) => Object.fromEntries(l.split("\t").map((v, i) => [names[i], v])));
+  return Object.fromEntries(
+    GRADES.map((grade) => {
+      const own = rows.filter((r) => r.date === day && r.batch === batch && r.grade === grade);
+      check(own.length === 1, `matrix needs exactly one ${grade} row for this day and batch`);
+      const candidate = readJson(`content/v2/december/${day}/${grade}.json`);
+      const lesson = candidate.fixture.lesson;
+      check(lesson.titleFr === own[0].title, `${grade} matrix and candidate titles agree`);
+      const kinds = [...new Set(lesson.activities.map((a) => a.kind))].sort();
+      check(isDeepStrictEqual(kinds, [...new Set(own[0].mechanic.split("+"))].sort()), `${grade} matrix mechanic matches the candidate kinds`);
+      return [grade, { lessonId: `pilot.december.${candidate.lessonId}`, lesson }];
+    }),
+  );
+}
+
+/* ------------------------------------------------------------------ API and media (read only) */
+
+function diffPaths(a, b, at = "lesson", out = []) {
+  if (isDeepStrictEqual(a, b)) return out;
+  if (a && b && typeof a === "object" && typeof b === "object") {
+    for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) diffPaths(a[k], b[k], `${at}.${k}`, out);
+  } else out.push(at);
+  return out;
+}
+
+async function apiGet(page, url) {
+  const r = await page.evaluate(async (u) => {
+    const res = await fetch(u, { cache: "no-store", credentials: "same-origin", headers: { Accept: "application/json" } });
+    return { status: res.status, body: res.ok ? await res.json() : null };
+  }, url);
+  check(r.status === 200, `pilot GET answered ${r.status}`);
+  return r.body;
+}
+
+function withoutPins(node) {
+  if (Array.isArray(node)) return node.map(withoutPins);
+  if (!node || typeof node !== "object") return node;
+  const isRef = typeof node.mediaId === "string";
+  return Object.fromEntries(Object.entries(node).filter(([k]) => !(isRef && k === "sha256")).map(([k, v]) => [k, withoutPins(v)]));
+}
+
+function pinnedRefs(node, out = new Map()) {
+  if (node && typeof node === "object") {
+    if (typeof node.mediaId === "string") out.set(`${node.mediaId}@${node.version}`, node.sha256);
+    else for (const v of Object.values(node)) pinnedRefs(v, out);
+  }
+  return out;
+}
+
+/** Fetches one served asset once, then hashes and decodes those same received bytes. */
+async function probeAsset(page, src, kind) {
+  return page.evaluate(
+    async ({ src, kind }) => {
+      const res = await fetch(src, { cache: "no-store", credentials: "same-origin", signal: AbortSignal.timeout(20_000) });
+      if (!res.ok) return { status: res.status };
+      const type = res.headers.get("content-type") ?? "";
+      const bytes = await res.arrayBuffer();
+      const digest = await crypto.subtle.digest("SHA-256", bytes);
+      const sha = [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+      const decode =
+        kind === "illustrations"
+          ? createImageBitmap(new Blob([bytes], { type })).then((i) => ({ ok: i.width > 0 && i.height > 0, width: i.width, height: i.height }))
+          : new OfflineAudioContext(1, 1, 44100).decodeAudioData(bytes).then((a) => ({ ok: a.duration > 0, seconds: a.duration }));
+      const usable = await Promise.race([decode.catch(() => ({ ok: false })), new Promise((resolve) => setTimeout(() => resolve({ ok: false }), 20_000))]);
+      return { status: res.status, typeOk: type.startsWith(kind === "illustrations" ? "image/" : "audio/"), sha, usable };
+    },
+    { src, kind },
+  );
+}
+
+async function verifyGrade(apiPage, child, grade, expected, entry) {
+  report.step = "view";
+  const base = `/api/v2/pilot/children/${child.id.toLowerCase()}`;
+  const view = await apiGet(apiPage, base);
+  check(view.enabled === true && view.access.canWrite === true, "pilot enabled and writable");
+  check(view.date.day === day, "server fixture day is the requested day");
+  check(view.plans.length === 1, "exactly one planned slot");
+  const [plan] = view.plans;
+  check(plan.gradeCode === grade && plan.date === day && plan.titleFr === expected.lesson.titleFr, "slot grade, date and title");
+
+  report.step = "session";
+  const { session } = await apiGet(apiPage, `${base}?lessonVersionId=${encodeURIComponent(plan.lessonVersionId)}`);
+  check(session?.lessonVersionId === plan.lessonVersionId, "session of the planned lesson");
+  const content = session.lesson.content;
+  check(session.lesson.lessonId === expected.lessonId, "lesson key");
+  check(content.titleFr === expected.lesson.titleFr, "lesson title");
+  check(isDeepStrictEqual(content.activities.map((a) => a.kind), expected.lesson.activities.map((a) => a.kind)), "activity kinds");
+  const differs = diffPaths(withoutPins(content), withoutPins(expected.lesson));
+  check(differs.length === 0, `canonical lesson content, pin hashes excluded: ${differs.length} differ (${differs.slice(0, 8).join(", ")})`);
+
+  report.step = "media";
+  const refs = pinnedRefs(content);
+  const served = ["illustrations", "audio"].flatMap((kind) => Object.entries(session.media[kind]).map(([key, a]) => ({ kind, key, src: a.src })));
+  // Audio clips are pinned in the lesson too (prompt / help / feedback clips), so every pin must be served.
+  check(isDeepStrictEqual(served.map((a) => a.key).sort(), [...refs.keys()].sort()), "every pinned asset is served, and no other");
+  const queue = [...served];
+  const stats = { illustrations: 0, wide: 0, square: 0, other: 0, audio: 0, maxAudioSeconds: 0, sizes: {} };
+  const probeNext = async () => {
+    for (let asset = queue.shift(); asset; asset = queue.shift()) {
+      const sha = refs.get(asset.key);
+      check(/^[0-9a-f]{64}$/.test(sha ?? "") && asset.src === `/api/v2/pilot/media/${sha}?child=${child.id.toLowerCase()}`, `pinned URL of ${asset.key}`);
+      const r = await probeAsset(apiPage, asset.src, asset.kind);
+      check(r.status === 200 && r.sha === sha, `bytes of ${asset.key}`);
+      check(r.typeOk === true, `content type of ${asset.key}`);
+      check(r.usable?.ok === true, `${asset.kind === "audio" ? "audio" : "image"} decodes: ${asset.key}`);
+      if (asset.kind === "audio") {
+        stats.audio += 1;
+        stats.maxAudioSeconds = Math.max(stats.maxAudioSeconds, Math.round(r.usable.seconds * 100) / 100);
+        check(r.usable.seconds <= 17, `audio at most 17 s: ${asset.key}`);
+      } else {
+        stats.illustrations += 1;
+        const size = `${r.usable.width}x${r.usable.height}`;
+        stats.sizes[size] = (stats.sizes[size] ?? 0) + 1;
+        if (r.usable.width === 768 && r.usable.height === 512) stats.wide += 1;
+        else if (r.usable.width === r.usable.height) stats.square += 1;
+        else stats.other += 1;
+      }
+    }
+  };
+  await Promise.all(Array.from({ length: 6 }, probeNext));
+  entry.media = stats;
+  entry.title = content.titleFr;
+  entry.lessonId = session.lesson.lessonId;
+  entry.kinds = content.activities.map((a) => a.kind);
+  entry.mixedKinds = new Set(entry.kinds.filter((k) => k !== "guided_practice")).size > 1;
+  entry.sortGroups = content.activities.filter((a) => a.kind === "sort_by_group").map((a) => a.params.groups.length);
+  return { content, illustrationSha: new Map(served.filter((a) => a.kind === "illustrations").map((a) => [a.key, refs.get(a.key)])) };
+}
+
+/* ------------------------------------------------------------------ browser play */
+
+function named(text) {
+  return new RegExp(`^${text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "\\s*")}$`);
+}
+
+async function shoot(page, grade, stage) {
+  let sortLabels = null;
+  for (const [size, viewport] of Object.entries(SIZES)) {
+    await page.setViewportSize(viewport);
+    await page.screenshot({ path: path.join(outDir, `${day}-${grade}-${size}-${stage}${SUFFIX}.png`) });
+    report.screenshots += 1;
+    const fits = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
+    if (!fits && process.env.TEKA_V2_PROBE_DEBUG === "1") {
+      const wide = await page.evaluate(() => ({
+        scrollWidth: document.documentElement.scrollWidth,
+        innerWidth: window.innerWidth,
+        offenders: [...document.querySelectorAll("body *")]
+          .map((e) => ({ e, r: e.getBoundingClientRect() }))
+          .filter(({ r }) => r.right > window.innerWidth + 1 && r.width > 0)
+          .slice(0, 12)
+          .map(({ e, r }) => `${e.tagName}.${[...e.classList].join(".")} l${Math.round(r.left)} r${Math.round(r.right)} pos:${getComputedStyle(e).position}`),
+      }));
+      process.stderr.write(`[debug] overflow ${size} ${stage} ${JSON.stringify(wide)}\n`);
+    }
+    // Recorded as a defect observation (with the overflow width), so the rest of the lesson is still played.
+    if (!fits) defect("horizontal_overflow", { size: Number(size), stage, px: await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth) });
+    const outside = await page.evaluate(() => [...document.querySelectorAll(".teka-phase01 img")].filter((i) => { const r = i.getBoundingClientRect(); return r.width > 0 && (r.left < -1 || r.right > window.innerWidth + 1); }).length);
+    if (outside > 0) defect("pictures_outside_viewport", { size: Number(size), stage, pictures: outside });
+    if (size === "390" && stage === "sort_by_group") sortLabels = await measureSortLabels(page);
+  }
+  await page.setViewportSize(SIZES[1440]);
+  if (sortLabels && sortLabels.total > 0) {
+    check(sortLabels.outside === 0, `sort item labels inside their button border at 390 (${grade}, ${day}): ${sortLabels.outside} of ${sortLabels.total} outside or not visible`);
+  }
+}
+
+async function measureSortLabels(page) {
+  return page.locator(".step--choice button.discover-card[aria-pressed]:has(.discover-card__label)").evaluateAll((buttons) => {
+    const outside = buttons.filter((button) => {
+      const box = button.getBoundingClientRect();
+      const style = getComputedStyle(button);
+      const left = box.left + parseFloat(style.borderLeftWidth) - 1;
+      const right = box.right - parseFloat(style.borderRightWidth) + 1;
+      const top = box.top + parseFloat(style.borderTopWidth) - 1;
+      const bottom = box.bottom - parseFloat(style.borderBottomWidth) + 1;
+      const label = button.querySelector(".discover-card__label");
+      const range = document.createRange();
+      range.selectNodeContents(label);
+      const lines = getComputedStyle(label).visibility === "visible" ? [...range.getClientRects()].filter((r) => r.width > 0 && r.height > 0) : [];
+      return lines.length === 0 || lines.some((r) => r.left < left || r.right > right || r.top < top || r.bottom > bottom);
+    });
+    return { total: buttons.length, outside: outside.length };
+  });
+}
+
+async function nodeDetails(page, nodes) {
+  return Promise.all(
+    nodes.map(async (node) => {
+      const detail = {};
+      try {
+        const selector = node.target.length === 1 && typeof node.target[0] === "string" ? node.target[0] : null;
+        const found = selector
+          ? await page.evaluate((s) => {
+              const el = document.querySelector(s);
+              return el && { tag: el.tagName.toLowerCase(), classes: [...el.classList] };
+            }, selector)
+          : null;
+        if (found) {
+          detail.tag = found.tag;
+          detail.classes = found.classes.filter((c) => /^[A-Za-z_-]{1,40}[0-9]{0,3}$|^[a-z]+(?:[_-]{1,2}[a-z0-9]{1,20}){1,5}$/.test(c));
+        }
+      } catch {
+        // Diagnostics only.
+      }
+      const data = [...node.any, ...node.all, ...node.none].map((c) => c.data).find((d) => typeof d?.contrastRatio === "number");
+      if (data) {
+        detail.contrastRatio = data.contrastRatio;
+        const expected = Number.parseFloat(data.expectedContrastRatio);
+        if (Number.isFinite(expected)) detail.expectedContrastRatio = expected;
+      }
+      return detail;
+    }),
+  );
+}
+
+async function inspect(page, grade, stage) {
+  const AxeBuilder = require("@axe-core/playwright").default;
+  const broken = await page.evaluate(async () => {
+    const images = [...document.querySelectorAll(".teka-phase01 img")];
+    const ok = await Promise.all(images.map((i) => i.decode().then(() => i.naturalWidth > 0, () => false)));
+    return ok.filter((x) => !x).length;
+  });
+  check(broken === 0, `rendered images decode (${stage})`);
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  });
+  const { violations } = await new AxeBuilder({ page }).include(".teka-phase01").withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
+  for (const v of violations) report.axe.push({ grade, stage, rule: v.id, impact: v.impact, nodes: v.nodes.length, details: await nodeDetails(page, v.nodes) });
+  await shoot(page, grade, stage);
+  check(!violations.some((v) => v.impact === "serious" || v.impact === "critical"), `no serious axe violation (${stage})`);
+}
+
+/** Every picture of `node` (pinned shas) is drawn in the player, as an <img> or an SVG <image>, and decoded. */
+async function picturesRendered(page, node, illustrationSha, what) {
+  const shas = [...pinnedRefs(node).keys()].filter((k) => illustrationSha.has(k)).map((k) => illustrationSha.get(k));
+  if (shas.length === 0) return 0;
+  // Pictures may be lazy or still decoding: give them a moment.
+  const missing = await page
+    .waitForFunction(
+      (list) => {
+        const srcs = [...document.querySelectorAll(".teka-phase01 img")].filter((i) => i.complete && i.naturalWidth > 0).map((i) => i.getAttribute("src") ?? "");
+        const hrefs = [...document.querySelectorAll(".teka-phase01 svg image")].map((i) => i.getAttribute("href") ?? "");
+        const all = [...srcs, ...hrefs];
+        return list.every((sha) => all.some((s) => s.includes(sha)));
+      },
+      shas,
+      { timeout: 10_000 },
+    )
+    .then(() => 0)
+    .catch(() => -1);
+  check(missing === 0, `pictures of ${what} are drawn`);
+  return shas.length;
+}
+
+/** compare_quantities / match_equal_sets: each group button (and the model) draws exactly `quantity` copies. */
+async function groupsDrawn(page, activity) {
+  const stage = page.locator(".step--choice");
+  const p = activity.params;
+  for (const g of p.groups) {
+    const counts = await stage.locator(`button.option[aria-label="${g.labelFr.replace(/"/g, '\\"')}"]`).evaluateAll((els) => els.map((b) => ({ images: b.querySelectorAll("svg image").length, dots: b.querySelectorAll("svg circle").length })));
+    check(counts.length === 1 && counts[0].images === g.quantity && counts[0].dots === 0, `${activity.kind} group ${g.key} draws ${g.quantity} pictures`);
+  }
+  if (activity.kind === "match_equal_sets") {
+    const model = await stage.locator(".stimulus svg").first().evaluate((s) => ({ images: s.querySelectorAll("image").length, dots: s.querySelectorAll("circle").length }));
+    check(model.images === p.model.quantity && model.dots === 0, `match_equal_sets model draws ${p.model.quantity} pictures`);
+  }
+  return p.groups.length;
+}
+
+async function noAudioTrouble(page, where) {
+  for (const t of AUDIO_TROUBLE) check((await page.getByText(t, { exact: true }).count()) === 0, `no audio error message (${where})`);
+}
+
+async function write(page, control) {
+  const [res] = await Promise.all([
+    page.waitForResponse((r) => r.request().method() === "POST" && new URL(r.url()).pathname.startsWith("/api/v2/pilot/children/"), { timeout: 30_000 }),
+    control.click(),
+  ]);
+  check(res.ok(), `pilot write answered ${res.status()}`);
+  return res.json();
+}
+
+const stageOf = (page) => page.locator(".step--choice");
+const buttonIn = (page, name) => stageOf(page).getByRole("button", { name: named(name) });
+const withText = (page, selector, text) => stageOf(page).locator(selector).filter({ has: page.getByText(text, { exact: true }) });
+
+/**
+ * Moves the pointer off the cards. Needed: phase01.css lifts .option (-5 px) and .discover-card (-4 px) on
+ * :hover, also under reduced motion; a pointer left by the previous click at a card's bottom edge makes the
+ * card flip between hovered and not on every frame, so it is never "stable" for a click (found 2026-12-06).
+ */
+async function park(page) {
+  await page.mouse.move(2, 2);
+}
+
+/**
+ * Clicks a card after centring it: Playwright's own scroll-into-view can leave a card under the sticky
+ * header.player-bar on long boards (sort_by_group), which then intercepts the click.
+ */
+async function tap(locator) {
+  await park(locator.page());
+  await locator.evaluate((el) => el.scrollIntoView({ block: "center", inline: "nearest" }));
+  // Visible band of the card: below the player bar and inside the scrolling section.stage.
+  const band = await locator.evaluate((el) => {
+    const box = el.getBoundingClientRect();
+    const bar = document.querySelector("header.player-bar")?.getBoundingClientRect();
+    const stage = el.closest("section.stage")?.getBoundingClientRect();
+    const top = Math.max(box.top, bar ? bar.bottom : 0, stage ? stage.top : 0);
+    const bottom = Math.min(box.bottom, window.innerHeight, stage ? stage.bottom : window.innerHeight);
+    return { boxTop: box.top, height: box.height, width: box.width, top, bottom, clippedTop: box.top < top - 1 };
+  });
+  if (band.bottom - band.top < 12) {
+    // Defect observation: the card is out of reach for a pointer (above the scrollable area). A keyboard user
+    // can still Tab to it: activate it that way so the rest of the lesson is still verified.
+    defect("card_unreachable_by_pointer_above_scroll_area");
+    await locator.focus();
+    return locator.press("Enter");
+  }
+  if (!band.clippedTop) return locator.click();
+  // Defect observation (2026-12-06): the board overflows ABOVE section.stage, where it cannot be scrolled to.
+  report.clippedCardClicks = (report.clippedCardClicks ?? 0) + 1;
+  if (!report.defects.some((d) => d.kind === "card_partly_above_scroll_area" && d.grade === currentGrade && d.step === report.step)) defect("card_partly_above_scroll_area");
+  return locator.click({ position: { x: band.width / 2, y: band.top - band.boxTop + (band.bottom - band.top) / 2 } });
+}
+
+/** Gives the correct answer of one activity; the last click is the one that is sent. */
+async function answer(page, activity) {
+  await park(page);
+  const p = activity.params;
+  const verify = () => buttonIn(page, "Vérifier");
+  switch (activity.kind) {
+    case "listen_and_choose":
+      return write(page, withText(page, "button.option", p.choices.find((c) => c.key === p.correctKey).labelFr));
+    case "compare_quantities": {
+      const pick = Math[p.target === "most" ? "max" : "min"](...p.groups.map((g) => g.quantity));
+      return write(page, buttonIn(page, p.groups.find((g) => g.quantity === pick).labelFr));
+    }
+    case "match_equal_sets":
+      return write(page, buttonIn(page, p.groups.find((g) => g.quantity === p.model.quantity).labelFr));
+    case "sort_by_group":
+      for (const item of p.items) {
+        await tap(withText(page, "button.discover-card", item.labelFr));
+        await tap(buttonIn(page, `Ranger dans ${p.groups.find((g) => g.key === item.groupKey).labelFr}`));
+      }
+      return write(page, verify());
+    case "order_sequence":
+      for (const item of p.items) await tap(withText(page, "button.discover-card", item.labelFr));
+      return write(page, verify());
+    case "build_collection":
+      for (const t of p.targets) {
+        for (let i = 0; i < t.count; i += 1) await tap(buttonIn(page, `Ajouter ${p.token.labelFr} : ${t.labelFr}`));
+      }
+      return write(page, verify());
+    case "guided_practice":
+      return write(page, buttonIn(page, "J’ai fini"));
+    default:
+      throw new CheckFailed("unknown activity kind");
+  }
+}
+
+/** A valid but WRONG answer; returns null for guided_practice (participation only, never judged). */
+async function wrongAnswer(page, activity) {
+  await park(page);
+  const p = activity.params;
+  const verify = () => buttonIn(page, "Vérifier");
+  switch (activity.kind) {
+    case "listen_and_choose":
+      return write(page, withText(page, "button.option", p.choices.find((c) => c.key !== p.correctKey).labelFr));
+    case "compare_quantities": {
+      const pick = Math[p.target === "most" ? "max" : "min"](...p.groups.map((g) => g.quantity));
+      return write(page, buttonIn(page, p.groups.find((g) => g.quantity !== pick).labelFr));
+    }
+    case "match_equal_sets":
+      return write(page, buttonIn(page, p.groups.find((g) => g.quantity !== p.model.quantity).labelFr));
+    case "sort_by_group":
+      for (const [i, item] of p.items.entries()) {
+        const group = i === 0 ? p.groups.find((g) => g.key !== item.groupKey) : p.groups.find((g) => g.key === item.groupKey);
+        await tap(withText(page, "button.discover-card", item.labelFr));
+        await tap(buttonIn(page, `Ranger dans ${group.labelFr}`));
+      }
+      return write(page, verify());
+    case "order_sequence": {
+      const order = [p.items[1], p.items[0], ...p.items.slice(2)];
+      for (const item of order) await tap(withText(page, "button.discover-card", item.labelFr));
+      return write(page, verify());
+    }
+    case "build_collection": {
+      const short = p.targets.find((t) => t.count > 0);
+      for (const t of p.targets) {
+        const n = t === short ? t.count - 1 : t.count;
+        for (let i = 0; i < n; i += 1) await tap(buttonIn(page, `Ajouter ${p.token.labelFr} : ${t.labelFr}`));
+      }
+      return write(page, verify());
+    }
+    default:
+      return null;
+  }
+}
+
+/** After « Réessayer »: undo what the wrong answer left in the mechanic's local state. */
+async function undoLocal(page, activity) {
+  await park(page);
+  if (activity.kind === "order_sequence") {
+    const undo = stageOf(page).locator(".step-actions button.btn--soft").filter({ hasText: "Annuler" });
+    for (let i = 0; i < activity.params.items.length + 1; i += 1) {
+      if ((await undo.getAttribute("aria-disabled")) === "true") break;
+      await undo.click();
+    }
+    check((await undo.getAttribute("aria-disabled")) === "true", "order_sequence emptied after retry");
+  } else if (activity.kind === "build_collection") {
+    const remove = stageOf(page).getByRole("button", { name: /^Enlever / });
+    for (let i = 0; i < 60 && (await remove.count()) > 0; i += 1) await remove.first().click();
+    check((await remove.count()) === 0, "build_collection emptied after retry");
+  }
+  // sort_by_group: placed cards are picked and placed again by the correct answer; choices have no state.
+}
+
+async function retryFlow(page, activity, entry) {
+  report.step = `retry-wrong-answer:${activity.key}`;
+  const body = await wrongAnswer(page, activity);
+  if (body === null) return;
+  const outcome = body.outcome;
+  check(outcome?.status === "applied", "wrong answer stored");
+  check(outcome.snapshot.stage === "practice" && outcome.snapshot.lastResult === "retry", `wrong answer gets retry (${activity.kind})`);
+  report.step = `retry-message:${activity.key}`;
+  await page.getByText(RETRY_HEADING, { exact: true }).first().waitFor({ timeout: 10_000 });
+  report.step = `retry-dismiss:${activity.key}`;
+  const again = page.getByRole("button", { name: /^Réessayer$/ });
+  check((await again.count()) === 1, "one « Réessayer » control");
+  await again.click();
+  await page.getByText(RETRY_HEADING, { exact: true }).first().waitFor({ state: "hidden", timeout: 10_000 });
+  report.step = `retry-undo:${activity.key}`;
+  await undoLocal(page, activity);
+  entry.retries += 1;
+}
+
+async function playGrade(page, child, grade, content, illustrationSha, entry) {
+  report.step = "home";
+  await page.goto(`/app/pilote/${child.id.toLowerCase()}`);
+  const play = page.locator("button.play-btn");
+  await play.waitFor({ timeout: 30_000 });
+  check((await page.locator(".hero__next").innerText()).trim() === content.titleFr, "home announces the lesson title");
+  await inspect(page, grade, "home");
+
+  report.step = "open";
+  let snapshot = (await write(page, play)).session.snapshot;
+  const fresh = snapshot.stage === "intro" && snapshot.activityIndex === 0;
+  let introSeen = false;
+  const shown = new Set();
+  entry.retries = 0;
+  entry.groupsChecked = 0;
+  entry.picturesChecked = 0;
+  for (let turn = 0; snapshot.stage !== "complete"; turn += 1) {
+    check(turn < 40, "lesson ends");
+    const activity = content.activities[snapshot.activityIndex];
+    report.step = `${snapshot.stage}:${activity.key}`;
+    let control = null;
+    if (snapshot.stage === "intro") {
+      control = page.locator("button.btn--start");
+      await control.waitFor();
+      check((await page.locator("h2.step-title").innerText()).trim() === content.titleFr, "intro shows the lesson title");
+      if (activity.introIllustration) entry.picturesChecked += await picturesRendered(page, { i: activity.introIllustration }, illustrationSha, `intro ${activity.key}`);
+      await noAudioTrouble(page, `intro ${activity.key}`);
+      if (!introSeen) await inspect(page, grade, "intro");
+      introSeen = true;
+    } else if (snapshot.stage === "practice") {
+      await stageOf(page).waitFor();
+      entry.picturesChecked += await picturesRendered(page, activity.params, illustrationSha, `practice ${activity.key}`);
+      if (activity.kind === "compare_quantities" || activity.kind === "match_equal_sets") entry.groupsChecked += await groupsDrawn(page, activity);
+      await noAudioTrouble(page, `practice ${activity.key}`);
+      if (!shown.has(activity.kind)) await inspect(page, grade, activity.kind);
+      shown.add(activity.kind);
+      await retryFlow(page, activity, entry);
+      report.step = `practice:${activity.key}`;
+    } else {
+      control = page.locator("footer.player-foot").getByRole("button", { name: /^(Continuer|Terminer)$/ });
+    }
+    const body = control ? await write(page, control) : await answer(page, activity);
+    const outcome = body.outcome;
+    check(outcome?.status === "applied", "transition applied");
+    if (snapshot.stage === "practice") {
+      check(outcome.snapshot.stage === "solved" && outcome.snapshot.lastResult === "correct", `correct answer accepted (${activity.kind})`);
+      kindsPlayed.add(activity.kind);
+    }
+    snapshot = outcome.snapshot;
+  }
+  report.step = "complete";
+  await page.getByRole("heading", { name: "Séance terminée" }).waitFor();
+  await inspect(page, grade, "complete");
+  check(fresh, "the run was fresh (a resumed run was finished; run the probe again)");
+  check(introSeen, "an introduction was played");
+}
+
+/* ------------------------------------------------------------------ run */
+
+async function shootFailure(page, grade) {
+  const failure = report.failures[report.failures.length - 1];
+  if (process.env.TEKA_V2_PROBE_DEBUG === "1") {
+    const anims = await page
+      .evaluate(() =>
+        document.getAnimations().map((a) => ({
+          name: a.animationName ?? a.constructor.name,
+          target: a.effect?.target ? `${a.effect.target.tagName}.${[...a.effect.target.classList].join(".")}` : null,
+          iterations: a.effect?.getComputedTiming?.().iterations,
+          state: a.playState,
+          reducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches,
+        })),
+      )
+      .catch(() => "unavailable");
+    process.stderr.write(`[debug] animations ${JSON.stringify(anims)}\n`);
+    const boxes = await page
+      .evaluate(async () => {
+        const out = [];
+        for (let f = 0; f < 12; f += 1) {
+          await new Promise((r) => requestAnimationFrame(r));
+          out.push(
+            [...document.querySelectorAll(".step--choice button.option, .step--choice button.discover-card")].map((b) => {
+              const r = b.getBoundingClientRect();
+              const img = b.querySelector("img");
+              const ir = img?.getBoundingClientRect();
+              return `${Math.round(r.x)},${Math.round(r.y)},${Math.round(r.width)}x${Math.round(r.height)}${ir ? ` img ${Math.round(ir.width)}x${Math.round(ir.height)} n${img.naturalWidth}x${img.naturalHeight}` : ""}`;
+            }),
+          );
+        }
+        return out;
+      })
+      .catch(() => "unavailable");
+    process.stderr.write(`[debug] boxes ${JSON.stringify(boxes)}\n`);
+    const geo = await page
+      .evaluate(() => {
+        const r = (el) => (el ? (({ top, bottom, height }) => ({ top: Math.round(top), bottom: Math.round(bottom), height: Math.round(height) }))(el.getBoundingClientRect()) : null);
+        const scrollers = [...document.querySelectorAll("*")].filter((e) => e.scrollHeight > e.clientHeight + 2 && /(auto|scroll)/.test(getComputedStyle(e).overflowY)).map((e) => `${e.tagName}.${[...e.classList].join(".")} st${Math.round(e.scrollTop)} sh${e.scrollHeight} ch${e.clientHeight}`);
+        const header = document.querySelector("header.player-bar");
+        return { scrollY: window.scrollY, innerHeight: window.innerHeight, docHeight: document.documentElement.scrollHeight, header: r(header), headerPos: header && getComputedStyle(header).position, stage: r(document.querySelector(".step--choice")), tray: r(document.querySelector(".step--choice section")), scrollers };
+      })
+      .catch(() => "unavailable");
+    process.stderr.write(`[debug] geometry ${JSON.stringify(geo)}\n`);
+  }
+  failure.screenshot = null;
+  try {
+    if (!new URL(page.url()).pathname.startsWith("/app/pilote/")) return;
+    const name = `${day}-${grade}-failure${SUFFIX}.png`;
+    await page.screenshot({ path: path.join(outDir, name), timeout: 15_000 });
+    failure.screenshot = name;
+  } catch {
+    // The failure itself is already recorded.
+  }
+}
+
+async function authenticate(context, page, fx, cookie) {
+  report.step = "session-cookie";
+  if (cookie !== null) await context.addCookies([{ name: SESSION_COOKIE, value: cookie, url: ORIGIN, httpOnly: true, sameSite: "Lax" }]);
+  const child = fx.children.find((c) => c.grade === GRADES[0]);
+  const res = await context.request.get(`${ORIGIN}/api/v2/pilot/children/${child.id.toLowerCase()}`, { maxRedirects: 0, timeout: 30_000 });
+  if (res.status() === 401) {
+    await context.clearCookies();
+    await signIn(page, fx);
+  } else check(res.status() === 200, `session check answered ${res.status()}`);
+  const landed = await page.goto("/app/pilote");
+  const at = new URL(page.url());
+  check(landed?.status() === 200 && at.origin === ORIGIN && at.pathname === "/app/pilote", "signed-in pilot page opens");
+}
+
+async function signIn(page, fx) {
+  report.step = "sign-in";
+  report.signedInByForm = true;
+  await page.goto("/connexion", { waitUntil: "networkidle" });
+  await page.getByLabel(/^Adresse e-mail/).fill(fx.email, { timeout: 30_000 });
+  await page.locator('input[type="password"]').fill(fx.password);
+  await page.getByRole("button", { name: "Se connecter", exact: true }).click();
+  await page.waitForURL((u) => u.pathname === "/app" || u.pathname.startsWith("/app/"), { timeout: 30_000 });
+  check(true, "signed in");
+}
+
+async function main() {
+  check(ENGINE_OK, "TEKA_V2_PROBE_ENGINE must be chromium, webkit or firefox");
+  check(/^http:\/\/localhost:[0-9]{4,5}$/.test(ORIGIN), "origin must be http://localhost:<port>");
+  check(/^2026-12-(0[1-9]|[12]\d|3[01])$/.test(day ?? "") && /^[1-5]$/.test(batch ?? "") && Boolean(fixtureFile && outDir), "usage: DAY BATCH FIXTURE.json OUTDIR");
+  report.step = "inputs";
+  const fx = loadFixture();
+  const expected = loadExpected();
+  const cookie = sessionCookie(fx);
+  fs.mkdirSync(outDir, { recursive: true });
+
+  const playwright = require("@playwright/test");
+  const browser = await playwright[ENGINE].launch(ENGINE === "chromium" ? { args: ["--autoplay-policy=no-user-gesture-required"] } : {});
+  try {
+    report.browserVersion = browser.version();
+    const context = await browser.newContext({ baseURL: ORIGIN, locale: "fr-FR", timezoneId: "Africa/Kinshasa", viewport: SIZES[1440], reducedMotion: "reduce", serviceWorkers: "block" });
+    context.setDefaultTimeout(8_000);
+    context.setDefaultNavigationTimeout(30_000);
+    await context.route("**/*", (route) => (new URL(route.request().url()).origin === ORIGIN ? route.continue() : route.abort()));
+    const page = await context.newPage();
+    await authenticate(context, page, fx, cookie);
+    // Asset probes run from their own page: the play page's media traffic is then the player's own.
+    const apiPage = await context.newPage();
+    await apiPage.goto("/app/pilote");
+    const playerMedia = { requests: 0, bad: 0, audio: 0 };
+    page.on("response", (r) => {
+      const u = new URL(r.url());
+      if (!u.pathname.startsWith("/api/v2/pilot/media/")) return;
+      playerMedia.requests += 1;
+      if (![200, 206, 304].includes(r.status())) playerMedia.bad += 1;
+      if ((r.headers()["content-type"] ?? "").startsWith("audio/")) playerMedia.audio += 1;
+    });
+    for (const grade of GRADES) {
+      const child = fx.children.find((c) => c.grade === grade);
+      const entry = (report.grades[grade] = { result: "failed" });
+      currentGrade = grade;
+      const before = { ...playerMedia };
+      try {
+        const { content, illustrationSha } = await verifyGrade(apiPage, child, grade, expected[grade], entry);
+        await playGrade(page, child, grade, content, illustrationSha, entry);
+        entry.playerMedia = { requests: playerMedia.requests - before.requests, audio: playerMedia.audio - before.audio, bad: playerMedia.bad - before.bad };
+        report.step = "player-media";
+        check(entry.playerMedia.bad === 0, "every media request of the player answered 200/206/304");
+        check(entry.playerMedia.requests > 0, "the player itself loaded media");
+        entry.result = "passed";
+      } catch (error) {
+        fail(grade, error);
+        await shootFailure(page, grade);
+      }
+    }
+  } finally {
+    await browser.close();
+  }
+}
+
+main()
+  .catch((error) => fail(null, error))
+  .finally(() => {
+    report.kindsPlayed = [...kindsPlayed].sort();
+    report.result = report.failures.length === 0 && GRADES.every((g) => report.grades[g]?.result === "passed") ? "passed" : "failed";
+    delete report.step;
+    const text = `${JSON.stringify(report, null, 2)}\n`;
+    process.stdout.write(text);
+    process.exitCode = report.result === "passed" ? 0 : 1;
+    try {
+      if (ENGINE_OK && /^2026-12-\d\d$/.test(day) && /^[1-5]$/.test(batch)) fs.writeFileSync(path.join(outDir, `${day}-b${batch}${SUFFIX}.json`), text);
+    } catch {
+      process.exitCode = 1;
+    }
+  });

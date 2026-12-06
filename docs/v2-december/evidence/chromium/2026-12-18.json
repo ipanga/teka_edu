@@ -1,0 +1,113 @@
+{
+  "day": "2026-12-18",
+  "batch": "3",
+  "result": "passed",
+  "checks": 626,
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 6,
+        "wide": 0,
+        "square": 5,
+        "other": 1,
+        "audio": 15,
+        "maxAudioSeconds": 6.99,
+        "sizes": {
+          "512x512": 5,
+          "421x415": 1
+        }
+      },
+      "title": "Mes yeux, mes oreilles",
+      "lessonId": "pilot.december.LSN2-PS-1214",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "playerMedia": {
+        "requests": 9,
+        "audio": 3,
+        "bad": 0
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 12,
+        "wide": 0,
+        "square": 9,
+        "other": 3,
+        "audio": 15,
+        "maxAudioSeconds": 8.56,
+        "sizes": {
+          "1024x440": 3,
+          "418x418": 3,
+          "288x288": 3,
+          "512x512": 3
+        }
+      },
+      "title": "Le motif qui revient",
+      "lessonId": "pilot.december.LSN2-MS-1214",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "playerMedia": {
+        "requests": 17,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 4,
+        "wide": 4,
+        "square": 0,
+        "other": 0,
+        "audio": 15,
+        "maxAudioSeconds": 16.49,
+        "sizes": {
+          "768x512": 4
+        }
+      },
+      "title": "Le plan du jardin",
+      "lessonId": "pilot.december.LSN2-GS-1214",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "playerMedia": {
+        "requests": 7,
+        "audio": 2,
+        "bad": 0
+      }
+    }
+  },
+  "kindsPlayed": [
+    "listen_and_choose"
+  ],
+  "axe": [],
+  "defects": [],
+  "screenshots": 24,
+  "failures": [],
+  "browserVersion": "156.0.8078.4"
+}

@@ -1,0 +1,623 @@
+{
+  "tool": "teka-v2-december-probe-summary/1",
+  "scope": "local fictional fixture only; media not human-approved; release: none",
+  "totals": {
+    "days": 5,
+    "daysPassed": 5,
+    "assignments": 15,
+    "assignmentsPassed": 15,
+    "perGrade": {
+      "PS": "5/5",
+      "MS": "5/5",
+      "GS": "5/5"
+    },
+    "checks": 3307,
+    "axeFindings": 0,
+    "retriesChecked": 42,
+    "groupsChecked": 20,
+    "picturesChecked": 208,
+    "mixedKindLessons": 9,
+    "mixedKindLessonsPassed": 9,
+    "sortWith3Groups": 5,
+    "sortWith3GroupsPassed": 5,
+    "lessonsWithWidePictures": 2,
+    "maxAudioSeconds": 15.19,
+    "lessonsWithAudioOver15s": 1,
+    "kinds": [
+      "build_collection",
+      "compare_quantities",
+      "guided_practice",
+      "listen_and_choose",
+      "match_equal_sets",
+      "order_sequence",
+      "sort_by_group"
+    ],
+    "appDefectObservations": {
+      "card_partly_above_scroll_area": [
+        "2026-12-10/PS",
+        "2026-12-10/MS",
+        "2026-12-28/PS",
+        "2026-12-30/PS",
+        "2026-12-30/MS",
+        "2026-12-31/GS"
+      ],
+      "horizontal_overflow": [
+        "2026-12-10/GS",
+        "2026-12-28/GS",
+        "2026-12-30/GS",
+        "2026-12-31/PS",
+        "2026-12-31/MS"
+      ]
+    }
+  },
+  "days": [
+    {
+      "day": "2026-12-02",
+      "batch": "1",
+      "result": "passed",
+      "checks": 656,
+      "failures": [],
+      "axe": 0,
+      "defects": [],
+      "engine": "webkit",
+      "browserVersion": "27.2"
+    },
+    {
+      "day": "2026-12-10",
+      "batch": "2",
+      "result": "passed",
+      "checks": 642,
+      "failures": [],
+      "axe": 0,
+      "defects": [
+        {
+          "kind": "card_partly_above_scroll_area",
+          "grade": "PS",
+          "step": "retry-wrong-answer:ps1210-1"
+        },
+        {
+          "kind": "card_partly_above_scroll_area",
+          "grade": "PS",
+          "step": "practice:ps1210-1"
+        },
+        {
+          "kind": "card_partly_above_scroll_area",
+          "grade": "PS",
+          "step": "retry-wrong-answer:ps1210-2"
+        },
+        {
+          "kind": "card_partly_above_scroll_area",
+          "grade": "PS",
+          "step": "practice:ps1210-2"
+        },
+        {
+          "kind": "card_partly_above_scroll_area",
+          "grade": "PS",
+          "step": "retry-wrong-answer:ps1210-3"
+        },
+        {
+          "kind": "card_partly_above_scroll_area",
+          "grade": "MS",
+          "step": "retry-wrong-answer:ms1210-1"
+        },
+        {
+          "kind": "card_partly_above_scroll_area",
+          "grade": "MS",
+          "step": "practice:ms1210-1"
+        },
+        {
+          "kind": "card_partly_above_scroll_area",
+          "grade": "MS",
+          "step": "retry-wrong-answer:ms1210-2"
+        },
+        {
+          "kind": "card_partly_above_scroll_area",
+          "grade": "MS",
+          "step": "practice:ms1210-2"
+        },
+        {
+          "kind": "horizontal_overflow",
+          "grade": "GS",
+          "step": "practice:gs1210-1",
+          "size": 390,
+          "stage": "listen_and_choose",
+          "px": 6
+        }
+      ],
+      "engine": "webkit",
+      "browserVersion": "27.2"
+    },
+    {
+      "day": "2026-12-28",
+      "batch": "5",
+      "result": "passed",
+      "checks": 646,
+      "failures": [],
+      "axe": 0,
+      "defects": [
+        {
+          "kind": "card_partly_above_scroll_area",
+          "grade": "PS",
+          "step": "retry-wrong-answer:ps1228-3"
+        },
+        {
+          "kind": "card_partly_above_scroll_area",
+          "grade": "PS",
+          "step": "practice:ps1228-3"
+        },
+        {
+          "kind": "horizontal_overflow",
+          "grade": "GS",
+          "step": "practice:gs1228-1",
+          "size": 390,
+          "stage": "listen_and_choose",
+          "px": 6
+        }
+      ],
+      "engine": "webkit",
+      "browserVersion": "27.2"
+    },
+    {
+      "day": "2026-12-30",
+      "batch": "5",
+      "result": "passed",
+      "checks": 684,
+      "failures": [],
+      "axe": 0,
+      "defects": [
+        {
+          "kind": "card_partly_above_scroll_area",
+          "grade": "PS",
+          "step": "retry-wrong-answer:ps1230-2"
+        },
+        {
+          "kind": "card_partly_above_scroll_area",
+          "grade": "MS",
+          "step": "retry-wrong-answer:ms1230-1"
+        },
+        {
+          "kind": "horizontal_overflow",
+          "grade": "GS",
+          "step": "practice:gs1230-1",
+          "size": 390,
+          "stage": "listen_and_choose",
+          "px": 6
+        }
+      ],
+      "engine": "webkit",
+      "browserVersion": "27.2"
+    },
+    {
+      "day": "2026-12-31",
+      "batch": "5",
+      "result": "passed",
+      "checks": 679,
+      "failures": [],
+      "axe": 0,
+      "defects": [
+        {
+          "kind": "horizontal_overflow",
+          "grade": "PS",
+          "step": "intro:ps1231-1",
+          "size": 390,
+          "stage": "intro",
+          "px": 6
+        },
+        {
+          "kind": "horizontal_overflow",
+          "grade": "MS",
+          "step": "intro:ms1231-1",
+          "size": 390,
+          "stage": "intro",
+          "px": 6
+        },
+        {
+          "kind": "card_partly_above_scroll_area",
+          "grade": "GS",
+          "step": "retry-wrong-answer:gs1231-3"
+        }
+      ],
+      "engine": "webkit",
+      "browserVersion": "27.2"
+    }
+  ],
+  "assignments": [
+    {
+      "day": "2026-12-02",
+      "batch": "1",
+      "grade": "PS",
+      "result": "passed",
+      "title": "Une feuille pour chaque tortue",
+      "kinds": [
+        "build_collection",
+        "build_collection",
+        "compare_quantities"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [],
+      "retriesChecked": 3,
+      "groupsChecked": 2,
+      "picturesChecked": 9,
+      "illustrations": 7,
+      "widePictures768x512": 0,
+      "audioClips": 15,
+      "maxAudioSeconds": 9.72,
+      "playerMediaRequests": 13,
+      "defects": [],
+      "failure": null
+    },
+    {
+      "day": "2026-12-02",
+      "batch": "1",
+      "grade": "MS",
+      "result": "passed",
+      "title": "Autant de fruits",
+      "kinds": [
+        "build_collection",
+        "match_equal_sets",
+        "build_collection"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [],
+      "retriesChecked": 3,
+      "groupsChecked": 3,
+      "picturesChecked": 11,
+      "illustrations": 10,
+      "widePictures768x512": 0,
+      "audioClips": 15,
+      "maxAudioSeconds": 9.1,
+      "playerMediaRequests": 14,
+      "defects": [],
+      "failure": null
+    },
+    {
+      "day": "2026-12-02",
+      "batch": "1",
+      "grade": "GS",
+      "result": "passed",
+      "title": "Jusqu’à dix",
+      "kinds": [
+        "compare_quantities",
+        "compare_quantities",
+        "match_equal_sets"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [],
+      "retriesChecked": 3,
+      "groupsChecked": 9,
+      "picturesChecked": 13,
+      "illustrations": 12,
+      "widePictures768x512": 0,
+      "audioClips": 15,
+      "maxAudioSeconds": 11.01,
+      "playerMediaRequests": 12,
+      "defects": [],
+      "failure": null
+    },
+    {
+      "day": "2026-12-10",
+      "batch": "2",
+      "grade": "PS",
+      "result": "passed",
+      "title": "La même forme",
+      "kinds": [
+        "sort_by_group",
+        "sort_by_group",
+        "sort_by_group"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [
+        2,
+        2,
+        3
+      ],
+      "retriesChecked": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 21,
+      "illustrations": 11,
+      "widePictures768x512": 0,
+      "audioClips": 15,
+      "maxAudioSeconds": 7.83,
+      "playerMediaRequests": 20,
+      "defects": [
+        "card_partly_above_scroll_area"
+      ],
+      "failure": null
+    },
+    {
+      "day": "2026-12-10",
+      "batch": "2",
+      "grade": "MS",
+      "result": "passed",
+      "title": "Les formes qui tournent",
+      "kinds": [
+        "sort_by_group",
+        "sort_by_group",
+        "listen_and_choose"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [
+        2,
+        3
+      ],
+      "retriesChecked": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 19,
+      "illustrations": 15,
+      "widePictures768x512": 0,
+      "audioClips": 15,
+      "maxAudioSeconds": 8.46,
+      "playerMediaRequests": 23,
+      "defects": [
+        "card_partly_above_scroll_area"
+      ],
+      "failure": null
+    },
+    {
+      "day": "2026-12-10",
+      "batch": "2",
+      "grade": "GS",
+      "result": "passed",
+      "title": "Deux cases après la fleur",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retriesChecked": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "illustrations": 5,
+      "widePictures768x512": 0,
+      "audioClips": 15,
+      "maxAudioSeconds": 13.33,
+      "playerMediaRequests": 8,
+      "defects": [
+        "horizontal_overflow"
+      ],
+      "failure": null
+    },
+    {
+      "day": "2026-12-28",
+      "batch": "5",
+      "grade": "PS",
+      "result": "passed",
+      "title": "Le matin, le soir",
+      "kinds": [
+        "order_sequence",
+        "order_sequence",
+        "sort_by_group"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [
+        2
+      ],
+      "retriesChecked": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 14,
+      "illustrations": 14,
+      "widePictures768x512": 0,
+      "audioClips": 15,
+      "maxAudioSeconds": 7.37,
+      "playerMediaRequests": 23,
+      "defects": [
+        "card_partly_above_scroll_area"
+      ],
+      "failure": null
+    },
+    {
+      "day": "2026-12-28",
+      "batch": "5",
+      "grade": "MS",
+      "result": "passed",
+      "title": "Mes émotions et les règles",
+      "kinds": [
+        "guided_practice",
+        "guided_practice",
+        "guided_practice"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retriesChecked": 0,
+      "groupsChecked": 0,
+      "picturesChecked": 11,
+      "illustrations": 11,
+      "widePictures768x512": 0,
+      "audioClips": 15,
+      "maxAudioSeconds": 8.7,
+      "playerMediaRequests": 18,
+      "defects": [],
+      "failure": null
+    },
+    {
+      "day": "2026-12-28",
+      "batch": "5",
+      "grade": "GS",
+      "result": "passed",
+      "title": "Les jours de la semaine",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "order_sequence"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [],
+      "retriesChecked": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 13,
+      "illustrations": 9,
+      "widePictures768x512": 0,
+      "audioClips": 15,
+      "maxAudioSeconds": 15.19,
+      "playerMediaRequests": 14,
+      "defects": [
+        "horizontal_overflow"
+      ],
+      "failure": null
+    },
+    {
+      "day": "2026-12-30",
+      "batch": "5",
+      "grade": "PS",
+      "result": "passed",
+      "title": "Ranger pour la fête",
+      "kinds": [
+        "listen_and_choose",
+        "sort_by_group",
+        "listen_and_choose"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [
+        3
+      ],
+      "retriesChecked": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 16,
+      "illustrations": 14,
+      "widePictures768x512": 0,
+      "audioClips": 15,
+      "maxAudioSeconds": 7.14,
+      "playerMediaRequests": 22,
+      "defects": [
+        "card_partly_above_scroll_area"
+      ],
+      "failure": null
+    },
+    {
+      "day": "2026-12-30",
+      "batch": "5",
+      "grade": "MS",
+      "result": "passed",
+      "title": "Revoir : formes et motifs",
+      "kinds": [
+        "sort_by_group",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [
+        3
+      ],
+      "retriesChecked": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 16,
+      "illustrations": 16,
+      "widePictures768x512": 0,
+      "audioClips": 15,
+      "maxAudioSeconds": 7.83,
+      "playerMediaRequests": 24,
+      "defects": [
+        "card_partly_above_scroll_area"
+      ],
+      "failure": null
+    },
+    {
+      "day": "2026-12-30",
+      "batch": "5",
+      "grade": "GS",
+      "result": "passed",
+      "title": "Revoir : les lettres M, L, S, R",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retriesChecked": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 14,
+      "illustrations": 11,
+      "widePictures768x512": 0,
+      "audioClips": 15,
+      "maxAudioSeconds": 10.34,
+      "playerMediaRequests": 15,
+      "defects": [
+        "horizontal_overflow"
+      ],
+      "failure": null
+    },
+    {
+      "day": "2026-12-31",
+      "batch": "5",
+      "grade": "PS",
+      "result": "passed",
+      "title": "Au revoir décembre",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retriesChecked": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "illustrations": 12,
+      "widePictures768x512": 4,
+      "audioClips": 15,
+      "maxAudioSeconds": 9.62,
+      "playerMediaRequests": 18,
+      "defects": [
+        "horizontal_overflow"
+      ],
+      "failure": null
+    },
+    {
+      "day": "2026-12-31",
+      "batch": "5",
+      "grade": "MS",
+      "result": "passed",
+      "title": "Au revoir décembre",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retriesChecked": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "illustrations": 12,
+      "widePictures768x512": 3,
+      "audioClips": 15,
+      "maxAudioSeconds": 7.19,
+      "playerMediaRequests": 19,
+      "defects": [
+        "horizontal_overflow"
+      ],
+      "failure": null
+    },
+    {
+      "day": "2026-12-31",
+      "batch": "5",
+      "grade": "GS",
+      "result": "passed",
+      "title": "Au revoir décembre : compter jusqu’à dix",
+      "kinds": [
+        "compare_quantities",
+        "compare_quantities",
+        "sort_by_group"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [
+        3
+      ],
+      "retriesChecked": 3,
+      "groupsChecked": 6,
+      "picturesChecked": 15,
+      "illustrations": 15,
+      "widePictures768x512": 0,
+      "audioClips": 15,
+      "maxAudioSeconds": 10.86,
+      "playerMediaRequests": 18,
+      "defects": [
+        "card_partly_above_scroll_area"
+      ],
+      "failure": null
+    }
+  ]
+}

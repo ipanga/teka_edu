@@ -1,0 +1,120 @@
+{
+  "day": "2026-12-23",
+  "batch": "4",
+  "result": "passed",
+  "checks": 670,
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 10,
+        "wide": 0,
+        "square": 6,
+        "other": 4,
+        "audio": 15,
+        "maxAudioSeconds": 8.63,
+        "sizes": {
+          "418x418": 1,
+          "512x512": 4,
+          "431x406": 1,
+          "438x400": 1,
+          "430x406": 2,
+          "480x480": 1
+        }
+      },
+      "title": "Je répète la phrase d’Oka",
+      "lessonId": "pilot.december.LSN2-PS-1217",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 2,
+      "groupsChecked": 0,
+      "picturesChecked": 11,
+      "playerMedia": {
+        "requests": 15,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 12,
+        "wide": 0,
+        "square": 10,
+        "other": 2,
+        "audio": 15,
+        "maxAudioSeconds": 8.28,
+        "sizes": {
+          "512x384": 2,
+          "512x512": 9,
+          "480x480": 1
+        }
+      },
+      "title": "Je décris, tu trouves",
+      "lessonId": "pilot.december.LSN2-MS-1217",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 2,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "playerMedia": {
+        "requests": 18,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 11,
+        "wide": 2,
+        "square": 8,
+        "other": 1,
+        "audio": 15,
+        "maxAudioSeconds": 10.08,
+        "sizes": {
+          "418x418": 1,
+          "512x512": 7,
+          "768x512": 2,
+          "512x384": 1
+        }
+      },
+      "title": "Les mots de l’histoire",
+      "lessonId": "pilot.december.LSN2-GS-1217",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "playerMedia": {
+        "requests": 17,
+        "audio": 5,
+        "bad": 0
+      }
+    }
+  },
+  "kindsPlayed": [
+    "guided_practice",
+    "listen_and_choose"
+  ],
+  "axe": [],
+  "defects": [],
+  "screenshots": 28,
+  "failures": [],
+  "browserVersion": "156.0.8078.4"
+}

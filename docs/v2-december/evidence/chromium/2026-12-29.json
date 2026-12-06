@@ -1,0 +1,121 @@
+{
+  "day": "2026-12-29",
+  "batch": "5",
+  "result": "passed",
+  "checks": 657,
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 8,
+        "wide": 0,
+        "square": 6,
+        "other": 2,
+        "audio": 15,
+        "maxAudioSeconds": 10.2,
+        "sizes": {
+          "470x318": 1,
+          "418x418": 2,
+          "288x288": 1,
+          "512x260": 1,
+          "256x256": 3
+        }
+      },
+      "title": "Une mangue pour chaque bol",
+      "lessonId": "pilot.december.LSN2-PS-1220",
+      "kinds": [
+        "build_collection",
+        "build_collection",
+        "compare_quantities"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 3,
+      "picturesChecked": 10,
+      "playerMedia": {
+        "requests": 12,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 12,
+        "wide": 0,
+        "square": 6,
+        "other": 6,
+        "audio": 15,
+        "maxAudioSeconds": 9.12,
+        "sizes": {
+          "288x288": 3,
+          "470x318": 1,
+          "512x350": 1,
+          "512x512": 3,
+          "504x142": 3,
+          "504x288": 1
+        }
+      },
+      "title": "Revoir : combien et quel rang ?",
+      "lessonId": "pilot.december.LSN2-MS-1220",
+      "kinds": [
+        "compare_quantities",
+        "compare_quantities",
+        "listen_and_choose"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 6,
+      "picturesChecked": 12,
+      "playerMedia": {
+        "requests": 13,
+        "audio": 4,
+        "bad": 0
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 8,
+        "wide": 0,
+        "square": 8,
+        "other": 0,
+        "audio": 15,
+        "maxAudioSeconds": 11.22,
+        "sizes": {
+          "512x512": 8
+        }
+      },
+      "title": "Des rôles et des règles",
+      "lessonId": "pilot.december.LSN2-GS-1220",
+      "kinds": [
+        "guided_practice",
+        "guided_practice",
+        "guided_practice"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 0,
+      "groupsChecked": 0,
+      "picturesChecked": 9,
+      "playerMedia": {
+        "requests": 14,
+        "audio": 5,
+        "bad": 0
+      }
+    }
+  },
+  "kindsPlayed": [
+    "build_collection",
+    "compare_quantities",
+    "guided_practice",
+    "listen_and_choose"
+  ],
+  "axe": [],
+  "defects": [],
+  "screenshots": 28,
+  "failures": [],
+  "browserVersion": "156.0.8078.4"
+}

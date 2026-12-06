@@ -1,0 +1,126 @@
+{
+  "day": "2026-12-03",
+  "batch": "1",
+  "result": "passed",
+  "checks": 682,
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 12,
+        "wide": 0,
+        "square": 9,
+        "other": 3,
+        "audio": 15,
+        "maxAudioSeconds": 8.24,
+        "sizes": {
+          "288x288": 4,
+          "418x418": 2,
+          "1024x683": 1,
+          "480x480": 1,
+          "512x512": 2,
+          "437x399": 1,
+          "430x407": 1
+        }
+      },
+      "title": "Écoute bien la fin du mot",
+      "lessonId": "pilot.december.LSN2-PS-1203",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "playerMedia": {
+        "requests": 17,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 12,
+        "wide": 0,
+        "square": 9,
+        "other": 3,
+        "audio": 15,
+        "maxAudioSeconds": 8.19,
+        "sizes": {
+          "430x407": 1,
+          "512x512": 5,
+          "288x288": 3,
+          "416x420": 1,
+          "418x418": 1,
+          "430x406": 1
+        }
+      },
+      "title": "Clap, clap : les syllabes",
+      "lessonId": "pilot.december.LSN2-MS-1203",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "playerMedia": {
+        "requests": 17,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 12,
+        "wide": 0,
+        "square": 3,
+        "other": 9,
+        "audio": 15,
+        "maxAudioSeconds": 9.42,
+        "sizes": {
+          "512x512": 2,
+          "416x420": 4,
+          "431x406": 2,
+          "437x399": 1,
+          "415x421": 1,
+          "415x420": 1,
+          "480x480": 1
+        }
+      },
+      "title": "Le son [s] au début du mot",
+      "lessonId": "pilot.december.LSN2-GS-1203",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "playerMedia": {
+        "requests": 18,
+        "audio": 5,
+        "bad": 0
+      }
+    }
+  },
+  "kindsPlayed": [
+    "listen_and_choose"
+  ],
+  "axe": [],
+  "defects": [],
+  "screenshots": 24,
+  "failures": [],
+  "browserVersion": "156.0.8078.4"
+}

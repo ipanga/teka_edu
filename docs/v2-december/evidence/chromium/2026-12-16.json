@@ -1,0 +1,118 @@
+{
+  "day": "2026-12-16",
+  "batch": "3",
+  "result": "passed",
+  "checks": 650,
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 8,
+        "wide": 0,
+        "square": 8,
+        "other": 0,
+        "audio": 15,
+        "maxAudioSeconds": 6.14,
+        "sizes": {
+          "512x512": 7,
+          "480x480": 1
+        }
+      },
+      "title": "Bonjour dans nos langues",
+      "lessonId": "pilot.december.LSN2-PS-1212",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 2,
+      "groupsChecked": 0,
+      "picturesChecked": 11,
+      "playerMedia": {
+        "requests": 12,
+        "audio": 4,
+        "bad": 0
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 11,
+        "wide": 0,
+        "square": 6,
+        "other": 5,
+        "audio": 15,
+        "maxAudioSeconds": 7.73,
+        "sizes": {
+          "360x360": 5,
+          "341x512": 1,
+          "512x512": 1,
+          "470x318": 1,
+          "512x362": 3
+        }
+      },
+      "title": "Ajoute, enlève au marché",
+      "lessonId": "pilot.december.LSN2-MS-1212",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "playerMedia": {
+        "requests": 17,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 9,
+        "wide": 0,
+        "square": 8,
+        "other": 1,
+        "audio": 15,
+        "maxAudioSeconds": 9.69,
+        "sizes": {
+          "512x512": 6,
+          "360x360": 1,
+          "430x406": 1,
+          "288x288": 1
+        }
+      },
+      "title": "Les problèmes du marché",
+      "lessonId": "pilot.december.LSN2-GS-1212",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "playerMedia": {
+        "requests": 15,
+        "audio": 5,
+        "bad": 0
+      }
+    }
+  },
+  "kindsPlayed": [
+    "guided_practice",
+    "listen_and_choose"
+  ],
+  "axe": [],
+  "defects": [],
+  "screenshots": 26,
+  "failures": [],
+  "browserVersion": "156.0.8078.4"
+}
