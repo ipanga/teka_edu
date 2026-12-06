@@ -45,3 +45,19 @@ Every active runtime hash (256 pictures + 900 clips) appears in the unified revi
 Verify at any time: `python3 -I -B docs/v2-phase06/tools/archive-december-media.py --verify <folder>` → last run:
 4964 files, 1263 media assets, 0 mismatches. Not archived (superseded or rebuildable, listed in ARCHIVE.json): the r1
 review page, the first media root and the r1 probes.
+
+## Revision r3 (second AI review, commit 2900ade)
+
+| Change | Count |
+| --- | --- |
+| New local card | 1 (SHAPE-TRIANGLE-GREEN) → **85 produced, 82 used, 3 unused** |
+| Re-rendered cards (same id, new bytes; paper blotches removed) | 2 (COLLECTION-MANGO-6, COLLECTION-FLOWER-9) |
+| Re-synthesized clips (changed texts; same ids) | 9 → still **900 distinct clips**, 980 audio ids |
+| Media root r3 | 1264 assets (284 illustrations, 980 audio), 1157 files |
+
+Durable copy: `/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/v2-december-2026-r3/` (media-root, local-art,
+synthesis requests/log/exit receipt, the fix script; `SHA256SUMS`, 1221 files). The r2 archive
+(`v2-december-2026/`) is unchanged and still verifies; it holds the Codex originals, sources and superseded clips.
+The review pages on 127.0.0.1:4391 (`/december/`, `/relecture/`) now use r3; the r2 builds are kept beside them
+(`december.r2`, `relecture.r2`). Owner lesson decisions: 19 of 22 PS still match the exact files; PS 12-18, 12-29
+and 12-30 changed and show « non relue » again.
