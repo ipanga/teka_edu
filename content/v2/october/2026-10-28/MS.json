@@ -22,7 +22,7 @@
           "key": "ms1028-1",
           "kind": "listen_and_choose",
           "objectiveId": "MAT.SHAPE.MS.02",
-          "introFr": "Oka construit encore un chariot. Il a cette pièce : un rectangle bleu, avec deux grands côtés et deux petits côtés. Regarde bien les places en pointillés.",
+          "introFr": "Oka a trouvé cette pièce : un rectangle bleu, avec deux grands côtés et deux petits côtés. Où peut-elle aller ? Regarde bien les places en pointillés.",
           "introIllustration": {
             "mediaId": "MED2-OCT-ART-SHAPE-RECTANGLE-BLUE",
             "version": 1
@@ -460,7 +460,7 @@
         "usedBy": [
           "MS:ms1028-1:intro_audio"
         ],
-        "transcriptFr": "Oka construit encore un chariot. Il a cette pièce : un rectangle bleu, avec deux grands côtés et deux petits côtés. Regarde bien les places en pointillés."
+        "transcriptFr": "Oka a trouvé cette pièce : un rectangle bleu, avec deux grands côtés et deux petits côtés. Où peut-elle aller ? Regarde bien les places en pointillés."
       },
       {
         "mediaId": "MED2-OCT-V-MS-1028-1-PROMPT",

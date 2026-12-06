@@ -27,10 +27,10 @@
             "mediaId": "MED2-PILOT-ART-OKA-WAVE",
             "version": 1
           },
-          "promptFr": "Range les images dans l’ordre : du choix du jeu jusqu’au rangement.",
+          "promptFr": "Range les images dans l’ordre.",
           "helpFr": "Demande-toi : que faut-il faire avant de pouvoir lire ? Et quand peut-on ranger les livres ?",
           "positiveFr": "Oui : les enfants choisissent un jeu, ils lisent, puis ils rangent les livres.",
-          "retryFr": "Pas encore. On ne range pas un livre avant de l’avoir lu. Commence par le choix du jeu.",
+          "retryFr": "Pas encore. On ne range pas un livre avant de l’avoir lu. Qu’est-ce qui vient tout au début ?",
           "params": {
             "items": [
               {
@@ -94,8 +94,8 @@
             "mediaId": "MED2-P04-ART-B2-MS-MEAL-OKA-WASH",
             "version": 1
           },
-          "promptFr": "Range les images, du jeu jusqu’au repas.",
-          "helpFr": "On range ce qui a servi au jeu quand le jeu est fini. Et on se lave les mains juste avant de manger, quand tout est rangé.",
+          "promptFr": "Range les images dans l’ordre.",
+          "helpFr": "Pour chaque image, demande-toi : qu’est-ce qui doit être fini avant ?",
           "positiveFr": "Oui : on joue, on range la balle, on se lave les mains, puis on mange.",
           "retryFr": "Pas encore. Les mains propres, c’est juste avant de manger : après le rangement.",
           "params": {
@@ -171,7 +171,7 @@
             "version": 1
           },
           "promptFr": "Avec un adulte, explique pourquoi on range ce qu’on a sorti, puis choisis ton rôle et rangez ensemble. Touche « J’ai fini » quand c’est fait.",
-          "helpFr": "Tu peux dire : « On range parce que… » Pense à ce qui arrive si personne ne range.",
+          "helpFr": "Tu peux commencer par : « On range parce que ». Pense à ce qui arrive si personne ne range.",
           "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
           "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
           "params": {
@@ -379,7 +379,7 @@
         "usedBy": [
           "GS:gs1029-1:prompt_audio"
         ],
-        "transcriptFr": "Range les images dans l’ordre : du choix du jeu jusqu’au rangement."
+        "transcriptFr": "Range les images dans l’ordre."
       },
       {
         "mediaId": "MED2-OCT-V-GS-1029-1-HELP",
@@ -415,7 +415,7 @@
         "usedBy": [
           "GS:gs1029-1:retry_audio"
         ],
-        "transcriptFr": "Pas encore. On ne range pas un livre avant de l’avoir lu. Commence par le choix du jeu."
+        "transcriptFr": "Pas encore. On ne range pas un livre avant de l’avoir lu. Qu’est-ce qui vient tout au début ?"
       },
       {
         "mediaId": "MED2-OCT-V-GS-1029-2-INTRO",
@@ -439,7 +439,7 @@
         "usedBy": [
           "GS:gs1029-2:prompt_audio"
         ],
-        "transcriptFr": "Range les images, du jeu jusqu’au repas."
+        "transcriptFr": "Range les images dans l’ordre."
       },
       {
         "mediaId": "MED2-OCT-V-GS-1029-2-HELP",
@@ -451,7 +451,7 @@
         "usedBy": [
           "GS:gs1029-2:help_audio"
         ],
-        "transcriptFr": "On range ce qui a servi au jeu quand le jeu est fini. Et on se lave les mains juste avant de manger, quand tout est rangé."
+        "transcriptFr": "Pour chaque image, demande-toi : qu’est-ce qui doit être fini avant ?"
       },
       {
         "mediaId": "MED2-OCT-V-GS-1029-2-POS",
@@ -511,7 +511,7 @@
         "usedBy": [
           "GS:gs1029-3:help_audio"
         ],
-        "transcriptFr": "Tu peux dire : « On range parce que… » Pense à ce qui arrive si personne ne range."
+        "transcriptFr": "Tu peux commencer par : « On range parce que ». Pense à ce qui arrive si personne ne range."
       },
       {
         "mediaId": "MED2-OCT-V-GS-1029-3-POS",

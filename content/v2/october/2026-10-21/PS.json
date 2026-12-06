@@ -88,7 +88,7 @@
           "promptFr": "Range le soir dans l’ordre.",
           "helpFr": "Pense à ton soir. Que fait-on quand la nuit tombe ? Et juste avant d’aller au lit ?",
           "positiveFr": "Oui : on allume la lampe, on dîne, puis on met son pyjama.",
-          "retryFr": "Pas encore. Le pyjama, c’est juste avant le lit. Et pour dîner, il faut de la lumière.",
+          "retryFr": "Pas encore. Pense à ton soir : qu’est-ce qu’on fait juste avant d’aller au lit ?",
           "params": {
             "items": [
               {
@@ -428,7 +428,7 @@
         "usedBy": [
           "PS:ps1021-2:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Le pyjama, c’est juste avant le lit. Et pour dîner, il faut de la lumière."
+        "transcriptFr": "Pas encore. Pense à ton soir : qu’est-ce qu’on fait juste avant d’aller au lit ?"
       },
       {
         "mediaId": "MED2-OCT-V-PS-1021-3-INTRO",

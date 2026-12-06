@@ -28,7 +28,7 @@
           },
           "promptFr": "Écoute : chat, panier, bol, poussin. Range chaque image : une tape ou deux tapes.",
           "helpFr": "Dis le nom de l’image en tapant dans tes mains. Compte les tapes.",
-          "positiveFr": "Oui : chat et bol, une tape. Pa, nier et pou, ssin : deux tapes.",
+          "positiveFr": "Oui : chat et bol, une tape. Pa, nier et pou, sin : deux tapes.",
           "retryFr": "Pas encore. Redis le mot doucement et tape chaque morceau.",
           "params": {
             "groups": [
@@ -582,7 +582,7 @@
         "usedBy": [
           "MS:ms1020-1:positive_audio"
         ],
-        "transcriptFr": "Oui : chat et bol, une tape. Pa, nier et pou, ssin : deux tapes."
+        "transcriptFr": "Oui : chat et bol, une tape. Pa, nier et pou, sin : deux tapes."
       },
       {
         "mediaId": "MED2-OCT-V-MS-1020-1-RETRY",

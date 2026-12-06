@@ -26,10 +26,10 @@
             "mediaId": "MED2-P04-ART-SKY-MORNING",
             "version": 1
           },
-          "promptFr": "Range le début de la journée de l’enfant, de la nuit jusqu’au départ pour l’école.",
-          "helpFr": "Regarde la lumière : la nuit, il dort ; au lever du soleil, il se réveille. Puis il se prépare et prend son sac.",
+          "promptFr": "Range le début de la journée de l’enfant dans l’ordre.",
+          "helpFr": "Regarde la lumière sur chaque image. Qu’est-ce qui vient en premier : la nuit, ou le soleil qui se lève ?",
           "positiveFr": "Oui : il dort la nuit, se réveille, se lave le visage, puis part à l’école.",
-          "retryFr": "Pas encore. Commence par la nuit, quand l’enfant dort encore. Le sac d’école vient à la fin.",
+          "retryFr": "Pas encore. Regarde la lumière : où fait-il encore nuit ?",
           "params": {
             "items": [
               {
@@ -165,8 +165,8 @@
             "mediaId": "MED2-P04-ART-SKY-EVENING",
             "version": 1
           },
-          "promptFr": "Range la journée de l’enfant, du départ à l’école jusqu’à la nuit.",
-          "helpFr": "Le départ à l’école, c’est le matin. Ensuite, le soir, la lampe s’allume. À la fin, on dort.",
+          "promptFr": "Range la journée de l’enfant dans l’ordre.",
+          "helpFr": "Sur chaque image, cherche le soleil, la lampe ou la lune. Quel moment vient en premier ?",
           "positiveFr": "Oui : l’école le matin, le dîner à la lampe, le pyjama, puis le sommeil.",
           "retryFr": "Pas encore. Le pyjama, on le met avant de dormir, pas avant le dîner.",
           "params": {
@@ -397,7 +397,7 @@
         "usedBy": [
           "GS:gs1014-1:prompt_audio"
         ],
-        "transcriptFr": "Range le début de la journée de l’enfant, de la nuit jusqu’au départ pour l’école."
+        "transcriptFr": "Range le début de la journée de l’enfant dans l’ordre."
       },
       {
         "mediaId": "MED2-OCT-V-GS-1014-1-HELP",
@@ -409,7 +409,7 @@
         "usedBy": [
           "GS:gs1014-1:help_audio"
         ],
-        "transcriptFr": "Regarde la lumière : la nuit, il dort ; au lever du soleil, il se réveille. Puis il se prépare et prend son sac."
+        "transcriptFr": "Regarde la lumière sur chaque image. Qu’est-ce qui vient en premier : la nuit, ou le soleil qui se lève ?"
       },
       {
         "mediaId": "MED2-OCT-V-GS-1014-1-POS",
@@ -433,7 +433,7 @@
         "usedBy": [
           "GS:gs1014-1:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Commence par la nuit, quand l’enfant dort encore. Le sac d’école vient à la fin."
+        "transcriptFr": "Pas encore. Regarde la lumière : où fait-il encore nuit ?"
       },
       {
         "mediaId": "MED2-OCT-V-GS-1014-2-INTRO",
@@ -517,7 +517,7 @@
         "usedBy": [
           "GS:gs1014-3:prompt_audio"
         ],
-        "transcriptFr": "Range la journée de l’enfant, du départ à l’école jusqu’à la nuit."
+        "transcriptFr": "Range la journée de l’enfant dans l’ordre."
       },
       {
         "mediaId": "MED2-OCT-V-GS-1014-3-HELP",
@@ -529,7 +529,7 @@
         "usedBy": [
           "GS:gs1014-3:help_audio"
         ],
-        "transcriptFr": "Le départ à l’école, c’est le matin. Ensuite, le soir, la lampe s’allume. À la fin, on dort."
+        "transcriptFr": "Sur chaque image, cherche le soleil, la lampe ou la lune. Quel moment vient en premier ?"
       },
       {
         "mediaId": "MED2-OCT-V-GS-1014-3-POS",

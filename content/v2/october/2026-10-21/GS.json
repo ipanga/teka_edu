@@ -147,7 +147,7 @@
           "key": "gs1021-3",
           "kind": "listen_and_choose",
           "objectiveId": "LAN.VOC.GS.02",
-          "introFr": "Ce matin, le ciel est bleu. Mais en octobre, le temps peut changer très vite.",
+          "introFr": "Ce matin, il y a des nuages dans le ciel. En octobre, le temps peut changer très vite.",
           "introIllustration": {
             "mediaId": "MED2-P04-ART-B4-MS-PLACE-SKY",
             "version": 1
@@ -501,7 +501,7 @@
         "usedBy": [
           "GS:gs1021-3:intro_audio"
         ],
-        "transcriptFr": "Ce matin, le ciel est bleu. Mais en octobre, le temps peut changer très vite."
+        "transcriptFr": "Ce matin, il y a des nuages dans le ciel. En octobre, le temps peut changer très vite."
       },
       {
         "mediaId": "MED2-OCT-V-GS-1021-3-PROMPT",

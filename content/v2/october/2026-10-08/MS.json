@@ -94,7 +94,7 @@
             "version": 1
           },
           "promptFr": "Mets la soirée dans l’ordre, du premier moment jusqu’au dernier.",
-          "helpFr": "Quand il fait nuit, que faut-il d’abord allumer ? Et que fait-on tout à la fin ?",
+          "helpFr": "Pense à ta soirée : qu’est-ce qu’on fait tout à la fin ? Et avant ?",
           "positiveFr": "Oui : d’abord on allume la lampe, ensuite on dîne, à la fin on dort.",
           "retryFr": "Pas encore. Pense à ce qu’on fait tout à la fin de la soirée.",
           "params": {
@@ -499,7 +499,7 @@
         "usedBy": [
           "MS:ms1008-2:help_audio"
         ],
-        "transcriptFr": "Quand il fait nuit, que faut-il d’abord allumer ? Et que fait-on tout à la fin ?"
+        "transcriptFr": "Pense à ta soirée : qu’est-ce qu’on fait tout à la fin ? Et avant ?"
       },
       {
         "mediaId": "MED2-OCT-V-MS-1008-2-POS",

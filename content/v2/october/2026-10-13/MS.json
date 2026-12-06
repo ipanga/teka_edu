@@ -162,7 +162,7 @@
             "version": 1
           },
           "promptFr": "Écoute : poussin, poisson, chèvre. Touche l’animal qui vit dans l’eau.",
-          "helpFr": "Lequel a des nageoires pour nager ?",
+          "helpFr": "Pense à chaque animal : vit-il dans l’eau ou sur la terre ?",
           "positiveFr": "Oui : le poisson vit dans l’eau. Poisson et poussin se ressemblent, mais pas ces deux animaux !",
           "retryFr": "Pas encore. Cherche l’animal qui nage. Le poussin, lui, marche dans la cour.",
           "params": {
@@ -523,7 +523,7 @@
         "usedBy": [
           "MS:ms1013-3:help_audio"
         ],
-        "transcriptFr": "Lequel a des nageoires pour nager ?"
+        "transcriptFr": "Pense à chaque animal : vit-il dans l’eau ou sur la terre ?"
       },
       {
         "mediaId": "MED2-OCT-V-MS-1013-3-POS",

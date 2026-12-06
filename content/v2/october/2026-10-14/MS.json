@@ -37,11 +37,11 @@
                 "key": "premier",
                 "labelFr": "premier groupe",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-B2-MS-FISH-3-COMPACT",
+                  "mediaId": "MED2-P04-ART-B2-MS-FISH-3-SPREAD",
                   "version": 1
                 },
                 "quantity": 3,
-                "distribution": "compact"
+                "distribution": "spread"
               },
               {
                 "key": "deuxieme",
@@ -106,11 +106,11 @@
                 "key": "premier",
                 "labelFr": "premier groupe",
                 "illustration": {
-                  "mediaId": "MED2-PILOT-ART-GROUP-6-COMPACT",
+                  "mediaId": "MED2-PILOT-ART-GROUP-6-SPREAD",
                   "version": 2
                 },
                 "quantity": 6,
-                "distribution": "compact"
+                "distribution": "spread"
               },
               {
                 "key": "deuxieme",
@@ -238,7 +238,7 @@
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-B2-MS-FISH-3-COMPACT",
+        "mediaId": "MED2-P04-ART-B2-MS-FISH-3-SPREAD",
         "version": 1,
         "kind": "illustration",
         "grades": [
@@ -251,20 +251,20 @@
         ],
         "group": {
           "quantity": 3,
-          "layout": "COMPACT",
+          "layout": "SPREAD",
           "shellStyle": "MED2-P04-ART-B2-MS-FISH",
           "cells": [
             [
-              16,
-              16
+              6,
+              6
             ],
             [
-              24,
-              16
+              27,
+              20
             ],
             [
-              20,
-              24
+              6,
+              34
             ]
           ]
         }
@@ -347,7 +347,7 @@
         ]
       },
       {
-        "mediaId": "MED2-PILOT-ART-GROUP-6-COMPACT",
+        "mediaId": "MED2-PILOT-ART-GROUP-6-SPREAD",
         "version": 2,
         "kind": "illustration",
         "grades": [
@@ -360,32 +360,32 @@
         ],
         "group": {
           "quantity": 6,
-          "layout": "COMPACT",
+          "layout": "SPREAD",
           "shellStyle": "MED2-PILOT-ART-SHELL",
           "cells": [
             [
-              16,
-              12
-            ],
-            [
-              24,
-              12
-            ],
-            [
-              12,
-              20
+              6,
+              6
             ],
             [
               20,
+              6
+            ],
+            [
+              27,
               20
             ],
             [
-              28,
-              20
+              6,
+              34
             ],
             [
               20,
-              28
+              34
+            ],
+            [
+              34,
+              34
             ]
           ]
         }

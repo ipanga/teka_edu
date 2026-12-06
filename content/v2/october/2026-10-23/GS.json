@@ -83,7 +83,7 @@
             "version": 1
           },
           "promptFr": "Mets dix perles dans le bol, puis vérifie en comptant.",
-          "helpFr": "Compte en posant chaque perle : un, deux, trois… Arrête-toi à dix, puis recompte celles du bol.",
+          "helpFr": "Compte en posant chaque perle. Arrête-toi à dix, puis recompte celles du bol.",
           "positiveFr": "Oui : dix perles dans le bol.",
           "retryFr": "Pas encore. Recompte les perles du bol en les pointant une à une. Il en faut dix, ni plus ni moins.",
           "params": {
@@ -149,11 +149,11 @@
                 "key": "groupe-1",
                 "labelFr": "le premier groupe",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-B5-GS-PENNANT-8-COMPACT",
+                  "mediaId": "MED2-P04-ART-B5-GS-PENNANT-8-SPREAD",
                   "version": 1
                 },
                 "quantity": 8,
-                "distribution": "compact"
+                "distribution": "spread"
               },
               {
                 "key": "groupe-2",
@@ -299,7 +299,7 @@
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-B5-GS-PENNANT-8-COMPACT",
+        "mediaId": "MED2-P04-ART-B5-GS-PENNANT-8-SPREAD",
         "version": 1,
         "kind": "illustration",
         "grades": [
@@ -312,40 +312,40 @@
         ],
         "group": {
           "quantity": 8,
-          "layout": "COMPACT",
+          "layout": "SPREAD",
           "shellStyle": "MED2-P04-ART-B5-GS-PENNANT",
           "cells": [
             [
-              12,
-              12
+              6,
+              6
             ],
             [
               20,
-              12
+              6
             ],
             [
-              28,
-              12
+              34,
+              6
             ],
             [
-              16,
+              13,
               20
             ],
             [
-              24,
+              27,
               20
             ],
             [
-              12,
-              28
+              6,
+              34
             ],
             [
               20,
-              28
+              34
             ],
             [
-              28,
-              28
+              34,
+              34
             ]
           ]
         }
@@ -560,7 +560,7 @@
         "usedBy": [
           "GS:gs1023-2:help_audio"
         ],
-        "transcriptFr": "Compte en posant chaque perle : un, deux, trois… Arrête-toi à dix, puis recompte celles du bol."
+        "transcriptFr": "Compte en posant chaque perle. Arrête-toi à dix, puis recompte celles du bol."
       },
       {
         "mediaId": "MED2-OCT-V-GS-1023-2-POS",

@@ -89,7 +89,7 @@
           "key": "ms1022-2",
           "kind": "order_sequence",
           "objectiveId": "TEM.TIME.MS.01",
-          "introFr": "Voici une autre fille, avec son seau bleu. Elle aussi va au robinet, puis elle utilise l’eau à la maison.",
+          "introFr": "Une autre fille a un seau bleu. Elle aussi va au robinet, puis elle utilise l’eau à la maison.",
           "introIllustration": {
             "mediaId": "MED2-PILOT-GARDEN",
             "version": 2
@@ -405,7 +405,7 @@
         "usedBy": [
           "MS:ms1022-2:intro_audio"
         ],
-        "transcriptFr": "Voici une autre fille, avec son seau bleu. Elle aussi va au robinet, puis elle utilise l’eau à la maison."
+        "transcriptFr": "Une autre fille a un seau bleu. Elle aussi va au robinet, puis elle utilise l’eau à la maison."
       },
       {
         "mediaId": "MED2-OCT-V-MS-1022-2-PROMPT",

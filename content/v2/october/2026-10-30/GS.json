@@ -28,8 +28,8 @@
             "version": 1
           },
           "promptFr": "Quel mot rime avec « gâteau » ?",
-          "helpFr": "Dis chaque nom : la pomme, l’oiseau, la chèvre. Écoute la fin. Laquelle sonne comme la fin de « gâteau » ?",
-          "positiveFr": "Oui : « oiseau » et « gâteau » finissent pareil. Ils riment.",
+          "helpFr": "Dis chaque nom : la pomme, le marteau, la chèvre. Écoute la fin. Laquelle sonne comme la fin de « gâteau » ?",
+          "positiveFr": "Oui : « marteau » et « gâteau » finissent pareil. Ils riment.",
           "retryFr": "Pas encore. Redis « gâteau » lentement, puis chaque nom. Écoute seulement la fin.",
           "params": {
             "choices": [
@@ -42,10 +42,10 @@
                 }
               },
               {
-                "key": "oiseau",
-                "labelFr": "l’oiseau",
+                "key": "marteau",
+                "labelFr": "le marteau",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-B4-MS-BIRD-FLY",
+                  "mediaId": "MED2-P04-ART-B2-GS-HAMMER",
                   "version": 1
                 }
               },
@@ -58,7 +58,7 @@
                 }
               }
             ],
-            "correctKey": "oiseau"
+            "correctKey": "marteau"
           },
           "introAudio": {
             "mediaId": "MED2-OCT-V-GS-1030-1-INTRO",
@@ -187,7 +187,7 @@
             "items": [
               {
                 "key": "h-min",
-                "labelFr": "h minuscule",
+                "labelFr": "première lettre",
                 "illustration": {
                   "mediaId": "MED2-OCT-ART-LETTER-H-LOW",
                   "version": 1
@@ -196,7 +196,7 @@
               },
               {
                 "key": "t-cap",
-                "labelFr": "T capitale",
+                "labelFr": "deuxième lettre",
                 "illustration": {
                   "mediaId": "MED2-OCT-ART-LETTER-T-CAP",
                   "version": 1
@@ -205,7 +205,7 @@
               },
               {
                 "key": "f-min",
-                "labelFr": "f minuscule",
+                "labelFr": "troisième lettre",
                 "illustration": {
                   "mediaId": "MED2-OCT-ART-LETTER-F-LOW",
                   "version": 1
@@ -214,7 +214,7 @@
               },
               {
                 "key": "h-cap",
-                "labelFr": "H capitale",
+                "labelFr": "quatrième lettre",
                 "illustration": {
                   "mediaId": "MED2-OCT-ART-LETTER-H-CAP",
                   "version": 1
@@ -223,7 +223,7 @@
               },
               {
                 "key": "t-min",
-                "labelFr": "t minuscule",
+                "labelFr": "cinquième lettre",
                 "illustration": {
                   "mediaId": "MED2-OCT-ART-LETTER-T-LOW",
                   "version": 1
@@ -232,7 +232,7 @@
               },
               {
                 "key": "f-cap",
-                "labelFr": "F capitale",
+                "labelFr": "sixième lettre",
                 "illustration": {
                   "mediaId": "MED2-OCT-ART-LETTER-F-CAP",
                   "version": 1
@@ -298,16 +298,17 @@
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-B4-MS-BIRD-FLY",
+        "mediaId": "MED2-P04-ART-B2-GS-HAMMER",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "GS"
         ],
-        "altFr": "Un oiseau.",
+        "altFr": "Un marteau.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "GS:gs1030-1:choice:oiseau"
+          "GS:gs1030-1:choice:marteau",
+          "GS:gs1030-2:intro_illustration"
         ]
       },
       {
@@ -321,19 +322,6 @@
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
           "GS:gs1030-1:choice:chevre"
-        ]
-      },
-      {
-        "mediaId": "MED2-P04-ART-B2-GS-HAMMER",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "GS"
-        ],
-        "altFr": "Un marteau.",
-        "contentDetail": "LIBRARY: reused, unchanged bytes.",
-        "usedBy": [
-          "GS:gs1030-2:intro_illustration"
         ]
       },
       {
@@ -539,7 +527,7 @@
         "usedBy": [
           "GS:gs1030-1:help_audio"
         ],
-        "transcriptFr": "Dis chaque nom : la pomme, l’oiseau, la chèvre. Écoute la fin. Laquelle sonne comme la fin de « gâteau » ?"
+        "transcriptFr": "Dis chaque nom : la pomme, le marteau, la chèvre. Écoute la fin. Laquelle sonne comme la fin de « gâteau » ?"
       },
       {
         "mediaId": "MED2-OCT-V-GS-1030-1-POS",
@@ -551,7 +539,7 @@
         "usedBy": [
           "GS:gs1030-1:positive_audio"
         ],
-        "transcriptFr": "Oui : « oiseau » et « gâteau » finissent pareil. Ils riment."
+        "transcriptFr": "Oui : « marteau » et « gâteau » finissent pareil. Ils riment."
       },
       {
         "mediaId": "MED2-OCT-V-GS-1030-1-RETRY",

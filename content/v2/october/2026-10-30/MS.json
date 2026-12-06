@@ -67,11 +67,11 @@
                 "key": "troisieme",
                 "labelFr": "troisième groupe",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-4-SPREAD",
+                  "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-7-COMPACT",
                   "version": 1
                 },
-                "quantity": 4,
-                "distribution": "spread"
+                "quantity": 7,
+                "distribution": "compact"
               }
             ]
           },
@@ -373,7 +373,7 @@
         }
       },
       {
-        "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-4-SPREAD",
+        "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-7-COMPACT",
         "version": 1,
         "kind": "illustration",
         "grades": [
@@ -385,25 +385,37 @@
           "MS:ms1030-1:group:troisieme"
         ],
         "group": {
-          "quantity": 4,
-          "layout": "SPREAD",
+          "quantity": 7,
+          "layout": "COMPACT",
           "shellStyle": "MED2-P04-ART-B2-GS-PEBBLE",
           "cells": [
             [
-              6,
-              6
+              16,
+              12
             ],
             [
-              34,
-              6
+              24,
+              12
             ],
             [
-              13,
+              12,
               20
             ],
             [
-              34,
-              34
+              20,
+              20
+            ],
+            [
+              28,
+              20
+            ],
+            [
+              16,
+              28
+            ],
+            [
+              24,
+              28
             ]
           ]
         }

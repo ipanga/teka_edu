@@ -92,7 +92,7 @@
           "promptFr": "Quel mot rime avec « bouton » ?",
           "helpFr": "Dis chaque nom : la poule, la chèvre, le poisson. Écoute la fin de chaque nom, puis la fin de « bouton ».",
           "positiveFr": "Oui : « poisson » finit comme « bouton ». Ils riment.",
-          "retryFr": "Pas encore. « Poule » commence comme « poisson », mais la rime est à la fin. Écoute la fin.",
+          "retryFr": "Pas encore. La rime est à la fin. Redis « bouton », puis chaque nom, et écoute seulement la fin.",
           "params": {
             "choices": [
               {
@@ -489,7 +489,7 @@
         "usedBy": [
           "GS:gs1005-2:retry_audio"
         ],
-        "transcriptFr": "Pas encore. « Poule » commence comme « poisson », mais la rime est à la fin. Écoute la fin."
+        "transcriptFr": "Pas encore. La rime est à la fin. Redis « bouton », puis chaque nom, et écoute seulement la fin."
       },
       {
         "mediaId": "MED2-OCT-V-GS-1005-3-INTRO",

@@ -85,7 +85,7 @@
           "key": "ps1009-2",
           "kind": "listen_and_choose",
           "objectiveId": "LAN.SYN.PS.01",
-          "introFr": "Dans le jardin d’Oka, un garçon joue avec un chariot. Les deux images se ressemblent. Écoute bien le mot de l’action.",
+          "introFr": "Dans le jardin, Oka regarde un garçon qui joue avec un chariot. Les deux images se ressemblent. Écoute bien le mot de l’action.",
           "introIllustration": {
             "mediaId": "MED2-P04-ART-B3-MS-OKA-GARDEN",
             "version": 1
@@ -385,7 +385,7 @@
         "usedBy": [
           "PS:ps1009-2:intro_audio"
         ],
-        "transcriptFr": "Dans le jardin d’Oka, un garçon joue avec un chariot. Les deux images se ressemblent. Écoute bien le mot de l’action."
+        "transcriptFr": "Dans le jardin, Oka regarde un garçon qui joue avec un chariot. Les deux images se ressemblent. Écoute bien le mot de l’action."
       },
       {
         "mediaId": "MED2-OCT-V-PS-1009-2-PROMPT",

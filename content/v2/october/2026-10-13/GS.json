@@ -153,7 +153,7 @@
             "version": 1
           },
           "promptFr": "Touche la bande où il manque le nombre qui vient juste avant cinq.",
-          "helpFr": "Compte : un, deux, trois… Quel nombre dis-tu juste avant cinq ? Cherche la bande où il manque.",
+          "helpFr": "Compte depuis un. Quel nombre dis-tu juste avant cinq ? Cherche la bande où il manque.",
           "positiveFr": "Oui : trois, une case vide, cinq. Il manque le quatre, juste avant cinq.",
           "retryFr": "Pas encore. On ne cherche pas la bande sans cinq : on cherche le nombre juste avant cinq.",
           "params": {
@@ -525,7 +525,7 @@
         "usedBy": [
           "GS:gs1013-3:help_audio"
         ],
-        "transcriptFr": "Compte : un, deux, trois… Quel nombre dis-tu juste avant cinq ? Cherche la bande où il manque."
+        "transcriptFr": "Compte depuis un. Quel nombre dis-tu juste avant cinq ? Cherche la bande où il manque."
       },
       {
         "mediaId": "MED2-OCT-V-GS-1013-3-POS",

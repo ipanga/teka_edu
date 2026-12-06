@@ -29,7 +29,7 @@
           "promptFr": "Touche l’ombre de la tasse.",
           "helpFr": "Pense à la forme de la tasse. Quelle ombre a la même forme ?",
           "positiveFr": "Oui, c’est l’ombre de la tasse. Elle a la même forme.",
-          "retryFr": "Pas encore. Cherche l’ombre avec une anse sur le côté.",
+          "retryFr": "Pas encore. Cherche l’ombre avec la poignée sur le côté.",
           "params": {
             "choices": [
               {
@@ -408,7 +408,7 @@
         "usedBy": [
           "PS:ps1007-1:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Cherche l’ombre avec une anse sur le côté."
+        "transcriptFr": "Pas encore. Cherche l’ombre avec la poignée sur le côté."
       },
       {
         "mediaId": "MED2-OCT-V-PS-1007-2-INTRO",

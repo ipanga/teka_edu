@@ -52,7 +52,7 @@
             "items": [
               {
                 "key": "t-cap",
-                "labelFr": "T capitale",
+                "labelFr": "première lettre",
                 "illustration": {
                   "mediaId": "MED2-OCT-ART-LETTER-T-CAP",
                   "version": 1
@@ -61,7 +61,7 @@
               },
               {
                 "key": "i-min",
-                "labelFr": "i minuscule",
+                "labelFr": "deuxième lettre",
                 "illustration": {
                   "mediaId": "MED2-OCT-ART-LETTER-I-LOW",
                   "version": 1
@@ -70,7 +70,7 @@
               },
               {
                 "key": "i-cap",
-                "labelFr": "I capitale",
+                "labelFr": "troisième lettre",
                 "illustration": {
                   "mediaId": "MED2-OCT-ART-LETTER-I-CAP",
                   "version": 1
@@ -79,7 +79,7 @@
               },
               {
                 "key": "t-min",
-                "labelFr": "t minuscule",
+                "labelFr": "quatrième lettre",
                 "illustration": {
                   "mediaId": "MED2-OCT-ART-LETTER-T-LOW",
                   "version": 1
@@ -144,7 +144,7 @@
             "items": [
               {
                 "key": "f-min",
-                "labelFr": "f minuscule",
+                "labelFr": "première lettre",
                 "illustration": {
                   "mediaId": "MED2-OCT-ART-LETTER-F-LOW",
                   "version": 1
@@ -153,7 +153,7 @@
               },
               {
                 "key": "t-cap",
-                "labelFr": "T capitale",
+                "labelFr": "deuxième lettre",
                 "illustration": {
                   "mediaId": "MED2-OCT-ART-LETTER-T-CAP",
                   "version": 1
@@ -162,7 +162,7 @@
               },
               {
                 "key": "f-cap",
-                "labelFr": "F capitale",
+                "labelFr": "troisième lettre",
                 "illustration": {
                   "mediaId": "MED2-OCT-ART-LETTER-F-CAP",
                   "version": 1
@@ -171,7 +171,7 @@
               },
               {
                 "key": "t-min",
-                "labelFr": "t minuscule",
+                "labelFr": "quatrième lettre",
                 "illustration": {
                   "mediaId": "MED2-OCT-ART-LETTER-T-LOW",
                   "version": 1
@@ -244,7 +244,7 @@
             "items": [
               {
                 "key": "e-min",
-                "labelFr": "e minuscule",
+                "labelFr": "première lettre",
                 "illustration": {
                   "mediaId": "MED2-OCT-ART-LETTER-E-LOW",
                   "version": 1
@@ -253,7 +253,7 @@
               },
               {
                 "key": "h-cap",
-                "labelFr": "H capitale",
+                "labelFr": "deuxième lettre",
                 "illustration": {
                   "mediaId": "MED2-OCT-ART-LETTER-H-CAP",
                   "version": 1
@@ -262,7 +262,7 @@
               },
               {
                 "key": "i-min",
-                "labelFr": "i minuscule",
+                "labelFr": "troisième lettre",
                 "illustration": {
                   "mediaId": "MED2-OCT-ART-LETTER-I-LOW",
                   "version": 1
@@ -271,7 +271,7 @@
               },
               {
                 "key": "e-cap",
-                "labelFr": "E capitale",
+                "labelFr": "quatrième lettre",
                 "illustration": {
                   "mediaId": "MED2-OCT-ART-LETTER-E-CAP",
                   "version": 1
@@ -280,7 +280,7 @@
               },
               {
                 "key": "h-min",
-                "labelFr": "h minuscule",
+                "labelFr": "cinquième lettre",
                 "illustration": {
                   "mediaId": "MED2-OCT-ART-LETTER-H-LOW",
                   "version": 1
@@ -289,7 +289,7 @@
               },
               {
                 "key": "i-cap",
-                "labelFr": "I capitale",
+                "labelFr": "sixième lettre",
                 "illustration": {
                   "mediaId": "MED2-OCT-ART-LETTER-I-CAP",
                   "version": 1

@@ -186,7 +186,7 @@
             "items": [
               {
                 "key": "e-cap",
-                "labelFr": "E capitale",
+                "labelFr": "première lettre",
                 "illustration": {
                   "mediaId": "MED2-OCT-ART-LETTER-E-CAP",
                   "version": 1
@@ -195,7 +195,7 @@
               },
               {
                 "key": "h-min",
-                "labelFr": "h minuscule",
+                "labelFr": "deuxième lettre",
                 "illustration": {
                   "mediaId": "MED2-OCT-ART-LETTER-H-LOW",
                   "version": 1
@@ -204,7 +204,7 @@
               },
               {
                 "key": "f-min",
-                "labelFr": "f minuscule",
+                "labelFr": "troisième lettre",
                 "illustration": {
                   "mediaId": "MED2-OCT-ART-LETTER-F-LOW",
                   "version": 1
@@ -213,7 +213,7 @@
               },
               {
                 "key": "e-min",
-                "labelFr": "e minuscule",
+                "labelFr": "quatrième lettre",
                 "illustration": {
                   "mediaId": "MED2-OCT-ART-LETTER-E-LOW",
                   "version": 1
@@ -222,7 +222,7 @@
               },
               {
                 "key": "h-cap",
-                "labelFr": "H capitale",
+                "labelFr": "cinquième lettre",
                 "illustration": {
                   "mediaId": "MED2-OCT-ART-LETTER-H-CAP",
                   "version": 1
@@ -231,7 +231,7 @@
               },
               {
                 "key": "f-cap",
-                "labelFr": "F capitale",
+                "labelFr": "sixième lettre",
                 "illustration": {
                   "mediaId": "MED2-OCT-ART-LETTER-F-CAP",
                   "version": 1

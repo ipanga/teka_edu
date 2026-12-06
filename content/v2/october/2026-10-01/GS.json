@@ -27,7 +27,7 @@
             "version": 1
           },
           "promptFr": "Touche l’image où Sara ratisse la terre.",
-          "helpFr": "Ratisser, c’est passer le râteau sur la terre pour la rendre bien lisse. Cherche l’outil avec des dents.",
+          "helpFr": "Ratisser, c’est passer un outil sur la terre pour la rendre bien lisse. Regarde ce que fait Sara sur chaque image.",
           "positiveFr": "Oui : Sara ratisse la terre avec le râteau.",
           "retryFr": "Pas encore. Écoute « ratisse » : quel outil sert à ratisser ?",
           "params": {
@@ -357,7 +357,7 @@
         "usedBy": [
           "GS:gs1001-1:help_audio"
         ],
-        "transcriptFr": "Ratisser, c’est passer le râteau sur la terre pour la rendre bien lisse. Cherche l’outil avec des dents."
+        "transcriptFr": "Ratisser, c’est passer un outil sur la terre pour la rendre bien lisse. Regarde ce que fait Sara sur chaque image."
       },
       {
         "mediaId": "MED2-OCT-V-GS-1001-1-POS",

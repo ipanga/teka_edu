@@ -22,7 +22,7 @@
           "key": "ps1028-1",
           "kind": "listen_and_choose",
           "objectiveId": "LAN.VOC.PS.01",
-          "introFr": "Au jardin, une fille joue sous l’arbre. Elle fait beaucoup de choses. Écoute bien.",
+          "introFr": "Au jardin, Oka regarde une fille qui joue sous l’arbre. Elle fait beaucoup de choses. Écoute bien.",
           "introIllustration": {
             "mediaId": "MED2-P04-ART-B3-MS-OKA-GARDEN",
             "version": 1
@@ -382,7 +382,7 @@
         "usedBy": [
           "PS:ps1028-1:intro_audio"
         ],
-        "transcriptFr": "Au jardin, une fille joue sous l’arbre. Elle fait beaucoup de choses. Écoute bien."
+        "transcriptFr": "Au jardin, Oka regarde une fille qui joue sous l’arbre. Elle fait beaucoup de choses. Écoute bien."
       },
       {
         "mediaId": "MED2-OCT-V-PS-1028-1-PROMPT",

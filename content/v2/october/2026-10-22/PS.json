@@ -95,7 +95,7 @@
           "key": "ps1022-2",
           "kind": "build_collection",
           "objectiveId": "MAT.CARD.PS.01",
-          "introFr": "Il reste deux seaux. Cette fois, chaque seau en veut un peu plus.",
+          "introFr": "Voici deux seaux. Cette fois, chaque seau en veut un peu plus.",
           "introIllustration": {
             "mediaId": "MED2-P04-ART-B5-PS-BUCKET-NEW",
             "version": 1
@@ -366,7 +366,7 @@
         "usedBy": [
           "PS:ps1022-2:intro_audio"
         ],
-        "transcriptFr": "Il reste deux seaux. Cette fois, chaque seau en veut un peu plus."
+        "transcriptFr": "Voici deux seaux. Cette fois, chaque seau en veut un peu plus."
       },
       {
         "mediaId": "MED2-OCT-V-PS-1022-2-PROMPT",

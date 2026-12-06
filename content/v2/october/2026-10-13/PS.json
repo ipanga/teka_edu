@@ -76,7 +76,7 @@
           "key": "ps1013-2",
           "kind": "listen_and_choose",
           "objectiveId": "MAT.CARD.PS.01",
-          "introFr": "Oka a d’autres bananes. Écoute bien combien il en veut.",
+          "introFr": "Oka a mangé sa mangue. Maintenant, il veut des bananes. Écoute bien combien il en veut.",
           "introIllustration": {
             "mediaId": "MED2-P04-ART-MANGO-1",
             "version": 1
@@ -352,7 +352,7 @@
         "usedBy": [
           "PS:ps1013-2:intro_audio"
         ],
-        "transcriptFr": "Oka a d’autres bananes. Écoute bien combien il en veut."
+        "transcriptFr": "Oka a mangé sa mangue. Maintenant, il veut des bananes. Écoute bien combien il en veut."
       },
       {
         "mediaId": "MED2-OCT-V-PS-1013-2-PROMPT",
