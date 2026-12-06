@@ -1,11 +1,18 @@
 {
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-1002",
+  "version": 1,
   "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
     "grade": "MS",
     "plannedDate": "2026-10-02",
+    "mediaPinning": "unpinned",
     "lesson": {
       "schema": "teka-v2-pilot/1",
       "titleFr": "Autant de bouchons",
-      "parentSummaryFr": "Votre enfant cherche le groupe qui a autant d’objets que le modèle, même placés autrement (quatre, puis cinq), et met six bouchons dans le panier comme sur le modèle. Il peut en ajouter et en retirer avant de vérifier. À la maison, si vous voulez, posez quelques bouchons et dites « fais-en autant ». C’est facultatif.",
+      "parentSummaryFr": "Votre enfant cherche le groupe qui a autant d’objets que le modèle, même placés autrement (quatre, puis cinq) et met six bouchons dans le panier comme sur le modèle. Il peut en ajouter et en retirer avant de vérifier. À la maison, si vous voulez, posez quelques bouchons et dites « fais-en autant ». C’est facultatif.",
       "objectiveIds": [
         "MAT.CARD.MS.01"
       ],
@@ -19,16 +26,16 @@
             "mediaId": "MED2-P04-ART-B5-MS-DEMO-CUP-LEAF-ONE",
             "version": 1
           },
-          "promptFr": "Touche le groupe où il y a autant de pompons que de bouchons sur le modèle.",
-          "helpFr": "Compte les bouchons du modèle. Puis compte les pompons de chaque groupe.",
-          "positiveFr": "Oui : quatre bouchons et quatre pompons. Il y en a autant.",
-          "retryFr": "Pas encore. Écartés ou serrés, compte chaque pompon une seule fois.",
+          "promptFr": "Touche le groupe où il y a autant de coquillages que de poissons sur le modèle.",
+          "helpFr": "Compte les poissons du modèle. Puis compte les coquillages de chaque groupe.",
+          "positiveFr": "Oui : quatre poissons et quatre coquillages. Il y en a autant.",
+          "retryFr": "Pas encore. Écartés ou serrés, compte chaque coquillage une seule fois.",
           "params": {
             "model": {
               "key": "modele",
               "labelFr": "le modèle",
               "illustration": {
-                "mediaId": "MED2-P04-ART-B5-MS-BOUCHON-4-COMPACT",
+                "mediaId": "MED2-P04-ART-B2-MS-FISH-4-COMPACT",
                 "version": 1
               },
               "quantity": 4,
@@ -39,8 +46,8 @@
                 "key": "premier",
                 "labelFr": "premier groupe",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-B5-MS-POMPON-3-SPREAD",
-                  "version": 1
+                  "mediaId": "MED2-PILOT-ART-GROUP-3-SPREAD",
+                  "version": 2
                 },
                 "quantity": 3,
                 "distribution": "spread"
@@ -49,8 +56,8 @@
                 "key": "deuxieme",
                 "labelFr": "deuxième groupe",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-B5-MS-POMPON-4-SPREAD",
-                  "version": 1
+                  "mediaId": "MED2-PILOT-ART-GROUP-4-SPREAD",
+                  "version": 2
                 },
                 "quantity": 4,
                 "distribution": "spread"
@@ -59,13 +66,33 @@
                 "key": "troisieme",
                 "labelFr": "troisième groupe",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-B5-MS-POMPON-2-SPREAD",
-                  "version": 1
+                  "mediaId": "MED2-PILOT-ART-GROUP-2-SPREAD",
+                  "version": 2
                 },
                 "quantity": 2,
                 "distribution": "spread"
               }
             ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-MS-1002-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-MS-1002-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-MS-1002-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-MS-1002-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-MS-1002-1-RETRY",
+            "version": 1
           }
         },
         {
@@ -105,6 +132,26 @@
             "model": {
               "quantity": 6
             }
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-MS-1002-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-MS-1002-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-MS-1002-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-MS-1002-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-MS-1002-2-RETRY",
+            "version": 1
           }
         },
         {
@@ -163,9 +210,602 @@
                 "distribution": "spread"
               }
             ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-MS-1002-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-MS-1002-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-MS-1002-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-MS-1002-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-MS-1002-3-RETRY",
+            "version": 1
           }
         }
       ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are OCT-ILLUS-01 candidates; reused DEC-ILLUS-01 pictures are December candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-B5-MS-DEMO-CUP-LEAF-ONE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "D’un côté une tasse, de l’autre côté une feuille.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1002-1:intro_illustration",
+          "MS:ms1002-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-FISH-4-COMPACT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un poisson.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1002-1:model"
+        ],
+        "group": {
+          "quantity": 4,
+          "layout": "COMPACT",
+          "shellStyle": "MED2-P04-ART-B2-MS-FISH",
+          "cells": [
+            [
+              20,
+              12
+            ],
+            [
+              16,
+              20
+            ],
+            [
+              24,
+              20
+            ],
+            [
+              20,
+              28
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-GROUP-3-SPREAD",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un coquillage.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1002-1:group:premier"
+        ],
+        "group": {
+          "quantity": 3,
+          "layout": "SPREAD",
+          "shellStyle": "MED2-PILOT-ART-SHELL",
+          "cells": [
+            [
+              6,
+              6
+            ],
+            [
+              27,
+              20
+            ],
+            [
+              6,
+              34
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-GROUP-4-SPREAD",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un coquillage.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1002-1:group:deuxieme"
+        ],
+        "group": {
+          "quantity": 4,
+          "layout": "SPREAD",
+          "shellStyle": "MED2-PILOT-ART-SHELL",
+          "cells": [
+            [
+              6,
+              6
+            ],
+            [
+              34,
+              6
+            ],
+            [
+              13,
+              20
+            ],
+            [
+              34,
+              34
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-GROUP-2-SPREAD",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un coquillage.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1002-1:group:troisieme"
+        ],
+        "group": {
+          "quantity": 2,
+          "layout": "SPREAD",
+          "shellStyle": "MED2-PILOT-ART-SHELL",
+          "cells": [
+            [
+              6,
+              6
+            ],
+            [
+              34,
+              34
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-MS-DEMO-CUP-ONE",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une tasse comme modèle, et une table avec une tasse.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1002-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-MS-BOUCHON",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un bouchon de bouteille rouge.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1002-2:token"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-BASKET",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un panier tressé, vide.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1002-2:target:panier"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-GROUP-5-COMPACT",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un coquillage.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1002-3:model"
+        ],
+        "group": {
+          "quantity": 5,
+          "layout": "COMPACT",
+          "shellStyle": "MED2-PILOT-ART-SHELL",
+          "cells": [
+            [
+              16,
+              16
+            ],
+            [
+              24,
+              16
+            ],
+            [
+              12,
+              24
+            ],
+            [
+              20,
+              24
+            ],
+            [
+              28,
+              24
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-6-SPREAD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un caillou.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1002-3:group:premier"
+        ],
+        "group": {
+          "quantity": 6,
+          "layout": "SPREAD",
+          "shellStyle": "MED2-P04-ART-B2-GS-PEBBLE",
+          "cells": [
+            [
+              6,
+              6
+            ],
+            [
+              20,
+              6
+            ],
+            [
+              27,
+              20
+            ],
+            [
+              6,
+              34
+            ],
+            [
+              20,
+              34
+            ],
+            [
+              34,
+              34
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-4-SPREAD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un caillou.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1002-3:group:deuxieme"
+        ],
+        "group": {
+          "quantity": 4,
+          "layout": "SPREAD",
+          "shellStyle": "MED2-P04-ART-B2-GS-PEBBLE",
+          "cells": [
+            [
+              6,
+              6
+            ],
+            [
+              34,
+              6
+            ],
+            [
+              13,
+              20
+            ],
+            [
+              34,
+              34
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-5-SPREAD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un caillou.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1002-3:group:troisieme"
+        ],
+        "group": {
+          "quantity": 5,
+          "layout": "SPREAD",
+          "shellStyle": "MED2-P04-ART-B2-GS-PEBBLE",
+          "cells": [
+            [
+              6,
+              6
+            ],
+            [
+              34,
+              6
+            ],
+            [
+              13,
+              20
+            ],
+            [
+              20,
+              34
+            ],
+            [
+              34,
+              34
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-FISH",
+        "version": 1,
+        "kind": "illustration",
+        "role": "style-master",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un poisson.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes. Single sprite repeated by the player at the group cells; never shown alone here.",
+        "usedBy": []
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-SHELL",
+        "version": 2,
+        "kind": "illustration",
+        "role": "style-master",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un coquillage.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes. Single sprite repeated by the player at the group cells; never shown alone here.",
+        "usedBy": []
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-PEBBLE",
+        "version": 1,
+        "kind": "illustration",
+        "role": "style-master",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un caillou.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes. Single sprite repeated by the player at the group cells; never shown alone here.",
+        "usedBy": []
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1002-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1002-1:intro_audio"
+        ],
+        "transcriptFr": "Exemple : une tasse et une feuille. Ce ne sont pas les mêmes choses, mais il y en a autant : une et une. Autant, c’est le même nombre."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1002-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1002-1:prompt_audio"
+        ],
+        "transcriptFr": "Touche le groupe où il y a autant de coquillages que de poissons sur le modèle."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1002-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1002-1:help_audio"
+        ],
+        "transcriptFr": "Compte les poissons du modèle. Puis compte les coquillages de chaque groupe."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1002-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1002-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : quatre poissons et quatre coquillages. Il y en a autant."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1002-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1002-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écartés ou serrés, compte chaque coquillage une seule fois."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1002-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1002-2:intro_audio"
+        ],
+        "transcriptFr": "Exemple : le modèle a une tasse, et Oka pose une tasse sur la table. Il y en a autant. Maintenant, Oka range ses bouchons."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1002-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1002-2:prompt_audio"
+        ],
+        "transcriptFr": "Mets dans le panier autant de bouchons que sur le modèle."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1002-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1002-2:help_audio"
+        ],
+        "transcriptFr": "Montre chaque bouchon du modèle et dis un nombre. Pose un bouchon à la fois."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1002-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1002-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : six bouchons dans le panier, autant que sur le modèle."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1002-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1002-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Compte le modèle, puis le panier. Faut-il ajouter ou retirer ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1002-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1002-3:intro_audio"
+        ],
+        "transcriptFr": "Rappelle-toi : une tasse et une feuille, il y en a autant. Voici maintenant des coquillages serrés, et des cailloux."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1002-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1002-3:prompt_audio"
+        ],
+        "transcriptFr": "Touche le groupe où il y a autant de cailloux que de coquillages sur le modèle."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1002-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1002-3:help_audio"
+        ],
+        "transcriptFr": "Compte les coquillages du modèle. Puis compte les cailloux, un par un."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1002-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1002-3:positive_audio"
+        ],
+        "transcriptFr": "Bravo : cinq coquillages et cinq cailloux. Il y en a autant."
+      },
+      {
+        "mediaId": "MED2-OCT-V-MS-1002-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1002-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Les cailloux écartés prennent de la place : compte-les bien."
+      }
+    ],
+    "groupCanvas": {
+      "grid": 40,
+      "rule": "Every <SPRITE>-Q-LAYOUT id is an alias of its single sprite (same bytes, same digest), never a drawing of a collection. The player repeats the single sprite at the fixed cells for the lesson quantity and distribution."
     }
   }
 }

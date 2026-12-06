@@ -26,41 +26,41 @@
             "mediaId": "MED2-P04-ART-DEMO-HANDWASH",
             "version": 1
           },
-          "promptFr": "Une fille va chercher de l’eau. Range ses trois images dans l’ordre.",
-          "helpFr": "Au début, le seau est vide. À la fin, il est plein et elle marche avec.",
-          "positiveFr": "Oui : d’abord elle prend le seau vide, ensuite elle le remplit, à la fin elle le rapporte.",
-          "retryFr": "Pas encore. Cherche d’abord l’image où le seau est encore vide.",
+          "promptFr": "C’est le matin. Range les trois moments dans l’ordre.",
+          "helpFr": "Au début, on est encore au lit. Que fait-on juste avant de partir à l’école ?",
+          "positiveFr": "Oui : d’abord on se réveille, ensuite on se lave le visage, à la fin on part à l’école.",
+          "retryFr": "Pas encore. Cherche d’abord l’image où l’enfant est encore au lit.",
           "params": {
             "items": [
               {
-                "key": "prendre",
-                "labelFr": "prendre le seau",
+                "key": "reveil",
+                "labelFr": "se réveiller",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-B3-GS-BUCKET-TAKE",
+                  "mediaId": "MED2-P04-ART-B3-PS-CHILD-WAKE",
                   "version": 1
                 }
               },
               {
-                "key": "remplir",
-                "labelFr": "remplir le seau",
+                "key": "toilette",
+                "labelFr": "se laver le visage",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-B3-GS-BUCKET-FILL",
+                  "mediaId": "MED2-P04-ART-WASH-DAWN",
                   "version": 1
                 }
               },
               {
-                "key": "rapporter",
-                "labelFr": "rapporter le seau",
+                "key": "ecole",
+                "labelFr": "partir à l’école",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-B3-GS-BUCKET-CARRY",
+                  "mediaId": "MED2-P04-ART-SCHOOL-MORNING",
                   "version": 1
                 }
               }
             ],
             "startOrder": [
-              "rapporter",
-              "prendre",
-              "remplir"
+              "ecole",
+              "reveil",
+              "toilette"
             ]
           },
           "introAudio": {
@@ -250,42 +250,42 @@
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-B3-GS-BUCKET-TAKE",
+        "mediaId": "MED2-P04-ART-B3-PS-CHILD-WAKE",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Une fille prend un seau vide près de la porte de la maison.",
+        "altFr": "Un enfant se réveille au lever du jour.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "MS:ms1008-1:item:prendre"
+          "MS:ms1008-1:item:reveil"
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-B3-GS-BUCKET-FILL",
+        "mediaId": "MED2-P04-ART-WASH-DAWN",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "La fille remplit le seau au robinet.",
+        "altFr": "Un enfant se lave le visage au lever du jour.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "MS:ms1008-1:item:remplir"
+          "MS:ms1008-1:item:toilette"
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-B3-GS-BUCKET-CARRY",
+        "mediaId": "MED2-P04-ART-SCHOOL-MORNING",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "La fille rapporte le seau plein sur le chemin.",
+        "altFr": "Un enfant part à l’école au lever du soleil.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "MS:ms1008-1:item:rapporter"
+          "MS:ms1008-1:item:ecole"
         ]
       },
       {
@@ -427,7 +427,7 @@
         "usedBy": [
           "MS:ms1008-1:prompt_audio"
         ],
-        "transcriptFr": "Une fille va chercher de l’eau. Range ses trois images dans l’ordre."
+        "transcriptFr": "C’est le matin. Range les trois moments dans l’ordre."
       },
       {
         "mediaId": "MED2-OCT-V-MS-1008-1-HELP",
@@ -439,7 +439,7 @@
         "usedBy": [
           "MS:ms1008-1:help_audio"
         ],
-        "transcriptFr": "Au début, le seau est vide. À la fin, il est plein et elle marche avec."
+        "transcriptFr": "Au début, on est encore au lit. Que fait-on juste avant de partir à l’école ?"
       },
       {
         "mediaId": "MED2-OCT-V-MS-1008-1-POS",
@@ -451,7 +451,7 @@
         "usedBy": [
           "MS:ms1008-1:positive_audio"
         ],
-        "transcriptFr": "Oui : d’abord elle prend le seau vide, ensuite elle le remplit, à la fin elle le rapporte."
+        "transcriptFr": "Oui : d’abord on se réveille, ensuite on se lave le visage, à la fin on part à l’école."
       },
       {
         "mediaId": "MED2-OCT-V-MS-1008-1-RETRY",
@@ -463,7 +463,7 @@
         "usedBy": [
           "MS:ms1008-1:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Cherche d’abord l’image où le seau est encore vide."
+        "transcriptFr": "Pas encore. Cherche d’abord l’image où l’enfant est encore au lit."
       },
       {
         "mediaId": "MED2-OCT-V-MS-1008-2-INTRO",

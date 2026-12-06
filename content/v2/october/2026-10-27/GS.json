@@ -1,0 +1,545 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-1019",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-10-27",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Le chemin sur le plan",
+      "parentSummaryFr": "Votre enfant suit des chemins sur le plan de la cour de Sara (du portail au poulailler, du robinet au manguier), puis trouve une place dans une file d’animaux à partir d’un autre animal. À la maison, vous pouvez décrire un trajet dans la cour (« Du portail, va jusqu’à l’arbre ») et le faire ensemble. C’est facultatif.",
+      "objectiveIds": [
+        "TEM.SPACE.GS.01",
+        "MAT.ORD.GS.01"
+      ],
+      "activities": [
+        {
+          "key": "gs1027-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "TEM.SPACE.GS.01",
+          "introFr": "Rappelle-toi le plan de la cour : la maison, le manguier, le robinet, le portail, le potager et le poulailler. Sur chaque plan, un chemin rouge relie deux endroits.",
+          "introIllustration": {
+            "mediaId": "MED2-OCT-ART-GS-COURTYARD-PLAN",
+            "version": 1
+          },
+          "promptFr": "Nino entre par le portail et va au poulailler. Touche le plan de son chemin.",
+          "helpFr": "Pose ton doigt sur le portail. Suis chaque chemin rouge : où finit-il ?",
+          "positiveFr": "Oui : le chemin part du portail et arrive au poulailler.",
+          "retryFr": "Pas encore. Le chemin de Nino commence au portail et finit chez les poules.",
+          "params": {
+            "choices": [
+              {
+                "key": "portail-robinet",
+                "labelFr": "le premier plan",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-MAP-ROUTE-GATE-TAP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "manguier-poulailler",
+                "labelFr": "le deuxième plan",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-MAP-ROUTE-TREE-HENHOUSE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "portail-poulailler",
+                "labelFr": "le troisième plan",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-MAP-ROUTE-GATE-HENHOUSE",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "portail-poulailler"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-GS-1027-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-GS-1027-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-GS-1027-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-GS-1027-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-GS-1027-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1027-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "TEM.SPACE.GS.01",
+          "introFr": "Sur un plan, il faut regarder les deux bouts du chemin : où il commence, et où il arrive.",
+          "introIllustration": {
+            "mediaId": "MED2-OCT-ART-GS-COURTYARD-PLAN",
+            "version": 1
+          },
+          "promptFr": "Sara part du robinet et va jusqu’au manguier. Touche le plan de son chemin.",
+          "helpFr": "Cherche d’abord les chemins qui touchent le robinet. Puis regarde lequel arrive au manguier.",
+          "positiveFr": "Oui : le chemin relie le robinet et le manguier.",
+          "retryFr": "Pas encore. Le chemin de Sara doit toucher le robinet à un bout et le manguier à l’autre.",
+          "params": {
+            "choices": [
+              {
+                "key": "potager-manguier",
+                "labelFr": "le premier plan",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-MAP-ROUTE-GARDEN-TREE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "robinet-manguier",
+                "labelFr": "le deuxième plan",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-MAP-ROUTE-TAP-TREE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "robinet-maison",
+                "labelFr": "le troisième plan",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-MAP-ROUTE-TAP-HOUSE",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "robinet-manguier"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-GS-1027-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-GS-1027-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-GS-1027-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-GS-1027-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-GS-1027-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1027-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.ORD.GS.01",
+          "introFr": "Le soir, les animaux rentrent en file vers le poulailler. La file part du fanion, à gauche. Après, c’est en s’éloignant du fanion.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-OKA-HAPPY",
+            "version": 1
+          },
+          "promptFr": "Touche la file où le chat est trois places après l’oiseau.",
+          "helpFr": "Pose ton doigt sur l’oiseau. Avance vers la droite en comptant : un, deux, trois. Quel animal est là ?",
+          "positiveFr": "Oui : de l’oiseau, un, la chèvre, deux, la poule, trois, le chat.",
+          "retryFr": "Pas encore. Pars de l’oiseau sans le compter, et avance de trois places en t’éloignant du fanion.",
+          "params": {
+            "choices": [
+              {
+                "key": "a",
+                "labelFr": "la première file",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-ROW-BIRD-GOAT-CAT-HEN",
+                  "version": 1
+                }
+              },
+              {
+                "key": "b",
+                "labelFr": "la deuxième file",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-ROW-CAT-GOAT-HEN-BIRD",
+                  "version": 1
+                }
+              },
+              {
+                "key": "c",
+                "labelFr": "la troisième file",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-ROW-BIRD-GOAT-HEN-CAT",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "c"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-GS-1027-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-GS-1027-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-GS-1027-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-GS-1027-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-GS-1027-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are OCT-ILLUS-01 candidates; reused DEC-ILLUS-01 pictures are December candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-OCT-ART-GS-COURTYARD-PLAN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Le plan de la cour vu d’en haut : la maison, le manguier, le robinet, le portail, le potager et le poulailler.",
+        "contentDetail": "NEW (OCT-ILLUS-01, ai_generation): Top-down children's picture-map of a DRC family courtyard in the Le jardin d'Oka style (flat warm colours, soft brown outlines, cream paper background). Six clearly separated landmarks, each drawn simply from above and easy to recognise, spread over the whole picture with open sandy ground between them: a house with a corrugated roof (top-left), a big mango tree canopy (top-right), a water tap on a short standpipe with a small puddle (centre-left), a garden gate in a low fence (bottom-centre), a vegetable garden with rows of plants (bottom-left), a small chicken coop with two hens (bottom-right). No paths, no arrows, no people, no text, letters or numbers. 1536x1024 landscape.",
+        "usedBy": [
+          "GS:gs1027-1:intro_illustration",
+          "GS:gs1027-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-MAP-ROUTE-GATE-TAP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Sur le plan de la cour, un chemin rouge va du portail au robinet.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a red dotted route from the gate to the tap.",
+        "usedBy": [
+          "GS:gs1027-1:choice:portail-robinet"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-MAP-ROUTE-TREE-HENHOUSE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Sur le plan de la cour, un chemin rouge va du manguier au poulailler.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a red dotted route from the tree to the henhouse.",
+        "usedBy": [
+          "GS:gs1027-1:choice:manguier-poulailler"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-MAP-ROUTE-GATE-HENHOUSE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Sur le plan de la cour, un chemin rouge va du portail au poulailler.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a red dotted route from the gate to the henhouse.",
+        "usedBy": [
+          "GS:gs1027-1:choice:portail-poulailler"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-MAP-ROUTE-GARDEN-TREE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Sur le plan de la cour, un chemin rouge va du potager au manguier.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a red dotted route from the garden to the tree.",
+        "usedBy": [
+          "GS:gs1027-2:choice:potager-manguier"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-MAP-ROUTE-TAP-TREE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Sur le plan de la cour, un chemin rouge va du robinet au manguier.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a red dotted route from the tap to the tree.",
+        "usedBy": [
+          "GS:gs1027-2:choice:robinet-manguier"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-MAP-ROUTE-TAP-HOUSE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Sur le plan de la cour, un chemin rouge va du robinet à la maison.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Courtyard plan MED2-OCT-ART-GS-COURTYARD-PLAN with a red dotted route from the tap to the house.",
+        "usedBy": [
+          "GS:gs1027-2:choice:robinet-maison"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-OKA-HAPPY",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka est content : il sourit.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, ai_generation): Oka the young okapi mascot, same design as the library Oka pictures, smiling broadly, relaxed pose, plain background.",
+        "usedBy": [
+          "GS:gs1027-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-ROW-BIRD-GOAT-CAT-HEN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un oiseau, une chèvre, un chat, une poule.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Row of 4 library animal sprites (BIRD, GOAT, CAT, HEN), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "usedBy": [
+          "GS:gs1027-3:choice:a"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-ROW-CAT-GOAT-HEN-BIRD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un chat, une chèvre, une poule, un oiseau.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Row of 4 library animal sprites (CAT, GOAT, HEN, BIRD), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "usedBy": [
+          "GS:gs1027-3:choice:b"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-ROW-BIRD-GOAT-HEN-CAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une file d’animaux qui part du fanion, de gauche à droite : un oiseau, une chèvre, une poule, un chat.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_composite): Row of 4 library animal sprites (BIRD, GOAT, HEN, CAT), same size, evenly spaced on one ground line, starting at a pennant on the far left. No numbers.",
+        "usedBy": [
+          "GS:gs1027-3:choice:c"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1027-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1027-1:intro_audio"
+        ],
+        "transcriptFr": "Rappelle-toi le plan de la cour : la maison, le manguier, le robinet, le portail, le potager et le poulailler. Sur chaque plan, un chemin rouge relie deux endroits."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1027-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1027-1:prompt_audio"
+        ],
+        "transcriptFr": "Nino entre par le portail et va au poulailler. Touche le plan de son chemin."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1027-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1027-1:help_audio"
+        ],
+        "transcriptFr": "Pose ton doigt sur le portail. Suis chaque chemin rouge : où finit-il ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1027-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1027-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : le chemin part du portail et arrive au poulailler."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1027-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1027-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Le chemin de Nino commence au portail et finit chez les poules."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1027-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1027-2:intro_audio"
+        ],
+        "transcriptFr": "Sur un plan, il faut regarder les deux bouts du chemin : où il commence, et où il arrive."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1027-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1027-2:prompt_audio"
+        ],
+        "transcriptFr": "Sara part du robinet et va jusqu’au manguier. Touche le plan de son chemin."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1027-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1027-2:help_audio"
+        ],
+        "transcriptFr": "Cherche d’abord les chemins qui touchent le robinet. Puis regarde lequel arrive au manguier."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1027-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1027-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : le chemin relie le robinet et le manguier."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1027-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1027-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Le chemin de Sara doit toucher le robinet à un bout et le manguier à l’autre."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1027-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1027-3:intro_audio"
+        ],
+        "transcriptFr": "Le soir, les animaux rentrent en file vers le poulailler. La file part du fanion, à gauche. Après, c’est en s’éloignant du fanion."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1027-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1027-3:prompt_audio"
+        ],
+        "transcriptFr": "Touche la file où le chat est trois places après l’oiseau."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1027-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1027-3:help_audio"
+        ],
+        "transcriptFr": "Pose ton doigt sur l’oiseau. Avance vers la droite en comptant : un, deux, trois. Quel animal est là ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1027-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1027-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : de l’oiseau, un, la chèvre, deux, la poule, trois, le chat."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1027-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1027-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Pars de l’oiseau sans le compter, et avance de trois places en t’éloignant du fanion."
+      }
+    ]
+  }
+}

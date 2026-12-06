@@ -147,7 +147,7 @@
           "key": "ms1006-3",
           "kind": "listen_and_choose",
           "objectiveId": "MAT.ORD.MS.01",
-          "introFr": "Le dernier de la file, c’est celui qui est tout au bout, le plus loin du fanion. Après lui, il n’y a plus personne.",
+          "introFr": "Le dernier de la file, c’est celui qui est tout au bout, le plus loin du fanion. Personne ne vient après lui.",
           "introIllustration": {
             "mediaId": "MED2-OCT-ART-ROW-GOAT-DOG-CAT",
             "version": 1
@@ -155,7 +155,7 @@
           "promptFr": "Touche la file où la tortue est la dernière.",
           "helpFr": "Regarde le bout de chaque file, loin du fanion.",
           "positiveFr": "Oui : la tortue est tout au bout. Elle est la dernière.",
-          "retryFr": "Pas encore. La dernière n’a plus personne derrière elle.",
+          "retryFr": "Pas encore. Cherche la tortue tout au bout de la file, loin du fanion.",
           "params": {
             "choices": [
               {
@@ -477,7 +477,7 @@
         "usedBy": [
           "MS:ms1006-3:intro_audio"
         ],
-        "transcriptFr": "Le dernier de la file, c’est celui qui est tout au bout, le plus loin du fanion. Après lui, il n’y a plus personne."
+        "transcriptFr": "Le dernier de la file, c’est celui qui est tout au bout, le plus loin du fanion. Personne ne vient après lui."
       },
       {
         "mediaId": "MED2-OCT-V-MS-1006-3-PROMPT",
@@ -525,7 +525,7 @@
         "usedBy": [
           "MS:ms1006-3:retry_audio"
         ],
-        "transcriptFr": "Pas encore. La dernière n’a plus personne derrière elle."
+        "transcriptFr": "Pas encore. Cherche la tortue tout au bout de la file, loin du fanion."
       }
     ]
   }

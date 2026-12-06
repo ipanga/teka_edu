@@ -139,7 +139,7 @@
           "key": "ms1023-3",
           "kind": "build_collection",
           "objectiveId": "MAT.CARD.MS.01",
-          "introFr": "Maintenant, il n’y a plus de modèle. Écoute bien les deux nombres : un pour le bol, un pour le jardin.",
+          "introFr": "Cette fois, pas de modèle. Écoute bien les deux nombres : un pour le bol, un pour le jardin.",
           "introIllustration": {
             "mediaId": "MED2-P04-ART-B3-GS-GARDEN-BED",
             "version": 1
@@ -409,7 +409,7 @@
         "usedBy": [
           "MS:ms1023-3:intro_audio"
         ],
-        "transcriptFr": "Maintenant, il n’y a plus de modèle. Écoute bien les deux nombres : un pour le bol, un pour le jardin."
+        "transcriptFr": "Cette fois, pas de modèle. Écoute bien les deux nombres : un pour le bol, un pour le jardin."
       },
       {
         "mediaId": "MED2-OCT-V-MS-1023-3-PROMPT",

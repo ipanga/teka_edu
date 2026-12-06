@@ -21,14 +21,14 @@
           "key": "ms1019-1",
           "kind": "sort_by_group",
           "objectiveId": "LAN.VOC.MS.02",
-          "introFr": "Voici le coin cuisine et le coin du jardin. Exemple : le bol sert à manger. Il va avec la cuisine.",
+          "introFr": "Voici le coin cuisine : on y prépare les repas. Le coin du jardin, lui, est dehors, avec la terre et les plantes.",
           "introIllustration": {
-            "mediaId": "MED2-P04-ART-BOWL",
+            "mediaId": "MED2-P04-ART-B2-MS-GROUP-KITCHEN",
             "version": 1
           },
           "promptFr": "Range chaque objet : avec la cuisine ou avec le jardin.",
           "helpFr": "Demande-toi : sert-il à préparer le repas, ou à s’occuper de la terre et des plantes ?",
-          "positiveFr": "Oui : la louche et l’éponge vont à la cuisine, le râteau et l’arrosoir au jardin.",
+          "positiveFr": "Oui : la louche et le bol vont à la cuisine, le râteau et l’arrosoir au jardin.",
           "retryFr": "Pas encore. Pense à ce que l’on fait avec chaque objet.",
           "params": {
             "groups": [
@@ -69,10 +69,10 @@
                 "groupKey": "jardin"
               },
               {
-                "key": "eponge",
-                "labelFr": "l’éponge",
+                "key": "bol",
+                "labelFr": "le bol",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-B5-MS-EPONGE",
+                  "mediaId": "MED2-P04-ART-BOWL",
                   "version": 1
                 },
                 "groupKey": "cuisine"
@@ -329,19 +329,6 @@
     "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
     "requests": [
       {
-        "mediaId": "MED2-P04-ART-BOWL",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "MS"
-        ],
-        "altFr": "Un bol.",
-        "contentDetail": "LIBRARY: reused, unchanged bytes.",
-        "usedBy": [
-          "MS:ms1019-1:intro_illustration"
-        ]
-      },
-      {
         "mediaId": "MED2-P04-ART-B2-MS-GROUP-KITCHEN",
         "version": 1,
         "kind": "illustration",
@@ -351,6 +338,7 @@
         "altFr": "Un coin cuisine.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
+          "MS:ms1019-1:intro_illustration",
           "MS:ms1019-1:group:cuisine",
           "MS:ms1019-2:group:cuisine",
           "MS:ms1019-3:group:cuisine"
@@ -399,16 +387,16 @@
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-B5-MS-EPONGE",
+        "mediaId": "MED2-P04-ART-BOWL",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Une éponge de cuisine jaune.",
+        "altFr": "Un bol.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "MS:ms1019-1:item:eponge"
+          "MS:ms1019-1:item:bol"
         ]
       },
       {
@@ -578,7 +566,7 @@
         "usedBy": [
           "MS:ms1019-1:intro_audio"
         ],
-        "transcriptFr": "Voici le coin cuisine et le coin du jardin. Exemple : le bol sert à manger. Il va avec la cuisine."
+        "transcriptFr": "Voici le coin cuisine : on y prépare les repas. Le coin du jardin, lui, est dehors, avec la terre et les plantes."
       },
       {
         "mediaId": "MED2-OCT-V-MS-1019-1-PROMPT",
@@ -614,7 +602,7 @@
         "usedBy": [
           "MS:ms1019-1:positive_audio"
         ],
-        "transcriptFr": "Oui : la louche et l’éponge vont à la cuisine, le râteau et l’arrosoir au jardin."
+        "transcriptFr": "Oui : la louche et le bol vont à la cuisine, le râteau et l’arrosoir au jardin."
       },
       {
         "mediaId": "MED2-OCT-V-MS-1019-1-RETRY",

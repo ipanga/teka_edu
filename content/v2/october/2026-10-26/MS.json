@@ -27,7 +27,7 @@
             "version": 1
           },
           "promptFr": "Touche la bande où il manque le quatre.",
-          "helpFr": "Suis la bande avec ton doigt : un, deux, trois… Où est la case vide ?",
+          "helpFr": "Suis la bande avec ton doigt depuis le un. Où est la case vide ?",
           "positiveFr": "Oui : un, deux, trois, puis la case vide. Il manque le quatre.",
           "retryFr": "Pas encore. Compte les cases depuis le un et cherche la case vide.",
           "params": {
@@ -369,7 +369,7 @@
         "usedBy": [
           "MS:ms1026-1:help_audio"
         ],
-        "transcriptFr": "Suis la bande avec ton doigt : un, deux, trois… Où est la case vide ?"
+        "transcriptFr": "Suis la bande avec ton doigt depuis le un. Où est la case vide ?"
       },
       {
         "mediaId": "MED2-OCT-V-MS-1026-1-POS",

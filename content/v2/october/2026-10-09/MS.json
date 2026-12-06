@@ -154,7 +154,7 @@
             "version": 1
           },
           "promptFr": "Avec un adulte, allonge une phrase : dis où, puis quand. Touche « J’ai fini » quand c’est fait.",
-          "helpFr": "Tu peux dire : la fille mange… Puis ajoute où elle est, et quand.",
+          "helpFr": "Commence par : la fille mange. Puis ajoute où elle est, et quand.",
           "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
           "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
           "params": {
@@ -493,7 +493,7 @@
         "usedBy": [
           "MS:ms1009-3:help_audio"
         ],
-        "transcriptFr": "Tu peux dire : la fille mange… Puis ajoute où elle est, et quand."
+        "transcriptFr": "Commence par : la fille mange. Puis ajoute où elle est, et quand."
       },
       {
         "mediaId": "MED2-OCT-V-MS-1009-3-POS",

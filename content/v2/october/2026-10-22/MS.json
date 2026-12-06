@@ -89,30 +89,30 @@
           "key": "ms1022-2",
           "kind": "order_sequence",
           "objectiveId": "TEM.TIME.MS.01",
-          "introFr": "Après le robinet, il faut rapporter l’eau à la maison. Voici une autre fille, avec son seau bleu.",
+          "introFr": "Voici une autre fille, avec son seau bleu. Elle aussi va au robinet, puis elle utilise l’eau à la maison.",
           "introIllustration": {
-            "mediaId": "MED2-P04-ART-B3-GS-BUCKET-TAKE",
-            "version": 1
+            "mediaId": "MED2-PILOT-GARDEN",
+            "version": 2
           },
-          "promptFr": "Range les images de la fille dans l’ordre, du robinet jusqu’à la maison.",
-          "helpFr": "D’abord, le seau se remplit. Que fait-elle ensuite avec un seau plein ?",
-          "positiveFr": "Bravo : elle remplit le seau, le rapporte, puis verse l’eau dans la bassine.",
-          "retryFr": "Pas encore. Où le seau se remplit-il ? C’est le début.",
+          "promptFr": "Range les images de la fille dans l’ordre.",
+          "helpFr": "Au début, le seau est vide. Où se remplit-il ? Et que fait-elle de l’eau à la fin ?",
+          "positiveFr": "Bravo : elle prend le seau vide, le remplit au robinet, puis verse l’eau dans la bassine.",
+          "retryFr": "Pas encore. Cherche d’abord l’image où le seau est encore vide.",
           "params": {
             "items": [
+              {
+                "key": "prendre",
+                "labelFr": "prendre le seau",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-BUCKET-TAKE",
+                  "version": 1
+                }
+              },
               {
                 "key": "remplir",
                 "labelFr": "remplir le seau",
                 "illustration": {
                   "mediaId": "MED2-P04-ART-B3-GS-BUCKET-FILL",
-                  "version": 1
-                }
-              },
-              {
-                "key": "rapporter",
-                "labelFr": "rapporter le seau",
-                "illustration": {
-                  "mediaId": "MED2-P04-ART-B3-GS-BUCKET-CARRY",
                   "version": 1
                 }
               },
@@ -127,8 +127,8 @@
             ],
             "startOrder": [
               "verser",
-              "remplir",
-              "rapporter"
+              "prendre",
+              "remplir"
             ]
           },
           "introAudio": {
@@ -271,6 +271,19 @@
         ]
       },
       {
+        "mediaId": "MED2-PILOT-GARDEN",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka, le petit okapi, accueille les enfants sur un chemin du jardin.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1022-2:intro_illustration"
+        ]
+      },
+      {
         "mediaId": "MED2-P04-ART-B3-GS-BUCKET-TAKE",
         "version": 1,
         "kind": "illustration",
@@ -280,7 +293,7 @@
         "altFr": "Une fille prend un seau vide près de la porte de la maison.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "MS:ms1022-2:intro_illustration"
+          "MS:ms1022-2:item:prendre"
         ]
       },
       {
@@ -294,19 +307,6 @@
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
           "MS:ms1022-2:item:remplir"
-        ]
-      },
-      {
-        "mediaId": "MED2-P04-ART-B3-GS-BUCKET-CARRY",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "MS"
-        ],
-        "altFr": "La fille rapporte le seau plein sur le chemin.",
-        "contentDetail": "LIBRARY: reused, unchanged bytes.",
-        "usedBy": [
-          "MS:ms1022-2:item:rapporter"
         ]
       },
       {
@@ -405,7 +405,7 @@
         "usedBy": [
           "MS:ms1022-2:intro_audio"
         ],
-        "transcriptFr": "Après le robinet, il faut rapporter l’eau à la maison. Voici une autre fille, avec son seau bleu."
+        "transcriptFr": "Voici une autre fille, avec son seau bleu. Elle aussi va au robinet, puis elle utilise l’eau à la maison."
       },
       {
         "mediaId": "MED2-OCT-V-MS-1022-2-PROMPT",
@@ -417,7 +417,7 @@
         "usedBy": [
           "MS:ms1022-2:prompt_audio"
         ],
-        "transcriptFr": "Range les images de la fille dans l’ordre, du robinet jusqu’à la maison."
+        "transcriptFr": "Range les images de la fille dans l’ordre."
       },
       {
         "mediaId": "MED2-OCT-V-MS-1022-2-HELP",
@@ -429,7 +429,7 @@
         "usedBy": [
           "MS:ms1022-2:help_audio"
         ],
-        "transcriptFr": "D’abord, le seau se remplit. Que fait-elle ensuite avec un seau plein ?"
+        "transcriptFr": "Au début, le seau est vide. Où se remplit-il ? Et que fait-elle de l’eau à la fin ?"
       },
       {
         "mediaId": "MED2-OCT-V-MS-1022-2-POS",
@@ -441,7 +441,7 @@
         "usedBy": [
           "MS:ms1022-2:positive_audio"
         ],
-        "transcriptFr": "Bravo : elle remplit le seau, le rapporte, puis verse l’eau dans la bassine."
+        "transcriptFr": "Bravo : elle prend le seau vide, le remplit au robinet, puis verse l’eau dans la bassine."
       },
       {
         "mediaId": "MED2-OCT-V-MS-1022-2-RETRY",
@@ -453,7 +453,7 @@
         "usedBy": [
           "MS:ms1022-2:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Où le seau se remplit-il ? C’est le début."
+        "transcriptFr": "Pas encore. Cherche d’abord l’image où le seau est encore vide."
       },
       {
         "mediaId": "MED2-OCT-V-MS-1022-3-INTRO",

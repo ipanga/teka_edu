@@ -1,0 +1,717 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-1018",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-10-26",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "La capitale et la minuscule",
+      "parentSummaryFr": "Votre enfant range des lettres d’imprimerie dans le panier de leur lettre : la capitale et la minuscule ont le même nom (I et i, T et t, F et f). Il apprend à ne pas confondre le f et le t minuscules. À la maison, montrez-lui un T sur un emballage et demandez-lui de trouver un t minuscule. C’est facultatif.",
+      "objectiveIds": [
+        "LAN.LET.GS.01"
+      ],
+      "activities": [
+        {
+          "key": "gs1026-1",
+          "kind": "sort_by_group",
+          "objectiveId": "LAN.LET.GS.01",
+          "introFr": "Chaque lettre a deux formes : la capitale, plus grande, et la minuscule, plus petite. La forme change, mais le nom de la lettre reste le même.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Range chaque lettre dans son panier : le I ou le T.",
+          "helpFr": "Prends une lettre et dis son nom, qu’elle soit grande ou petite. Puis pose-la dans le panier de cette lettre.",
+          "positiveFr": "Oui : I et i dans un panier, T et t dans l’autre.",
+          "retryFr": "Pas encore. Une lettre n’est pas dans le bon panier. Le i minuscule a un point.",
+          "params": {
+            "groups": [
+              {
+                "key": "i",
+                "labelFr": "la lettre I",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-BASKET-RED",
+                  "version": 1
+                }
+              },
+              {
+                "key": "t",
+                "labelFr": "la lettre T",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-BASKET-YELLOW",
+                  "version": 1
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "t-cap",
+                "labelFr": "T capitale",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-LETTER-T-CAP",
+                  "version": 1
+                },
+                "groupKey": "t"
+              },
+              {
+                "key": "i-min",
+                "labelFr": "i minuscule",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-LETTER-I-LOW",
+                  "version": 1
+                },
+                "groupKey": "i"
+              },
+              {
+                "key": "i-cap",
+                "labelFr": "I capitale",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-LETTER-I-CAP",
+                  "version": 1
+                },
+                "groupKey": "i"
+              },
+              {
+                "key": "t-min",
+                "labelFr": "t minuscule",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-LETTER-T-LOW",
+                  "version": 1
+                },
+                "groupKey": "t"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-GS-1026-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-GS-1026-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-GS-1026-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-GS-1026-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-GS-1026-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1026-2",
+          "kind": "sort_by_group",
+          "objectiveId": "LAN.LET.GS.01",
+          "introFr": "Certaines minuscules se ressemblent beaucoup. Regarde chaque lettre en entier avant de la ranger.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-OKA-HAPPY",
+            "version": 1
+          },
+          "promptFr": "Range chaque lettre dans son panier : le F ou le T.",
+          "helpFr": "Le f minuscule a un crochet tout en haut ; le t minuscule n’en a pas. Regarde bien le haut de chaque lettre.",
+          "positiveFr": "Oui : F et f dans un panier, T et t dans l’autre.",
+          "retryFr": "Pas encore. Regarde le haut des petites lettres : le crochet, c’est le f.",
+          "params": {
+            "groups": [
+              {
+                "key": "f",
+                "labelFr": "la lettre F",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-BASKET-YELLOW",
+                  "version": 1
+                }
+              },
+              {
+                "key": "t",
+                "labelFr": "la lettre T",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-BASKET-RED",
+                  "version": 1
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "f-min",
+                "labelFr": "f minuscule",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-LETTER-F-LOW",
+                  "version": 1
+                },
+                "groupKey": "f"
+              },
+              {
+                "key": "t-cap",
+                "labelFr": "T capitale",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-LETTER-T-CAP",
+                  "version": 1
+                },
+                "groupKey": "t"
+              },
+              {
+                "key": "f-cap",
+                "labelFr": "F capitale",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-LETTER-F-CAP",
+                  "version": 1
+                },
+                "groupKey": "f"
+              },
+              {
+                "key": "t-min",
+                "labelFr": "t minuscule",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-LETTER-T-LOW",
+                  "version": 1
+                },
+                "groupKey": "t"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-GS-1026-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-GS-1026-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-GS-1026-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-GS-1026-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-GS-1026-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1026-3",
+          "kind": "sort_by_group",
+          "objectiveId": "LAN.LET.GS.01",
+          "introFr": "Maintenant, trois paniers et six lettres. Prends ton temps : une lettre à la fois.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Range chaque lettre dans son panier : le E, le H ou le I.",
+          "helpFr": "Prends une lettre et dis son nom, qu’elle soit grande ou petite. Puis pose-la dans le panier de cette lettre.",
+          "positiveFr": "Oui : chaque panier a sa capitale et sa minuscule.",
+          "retryFr": "Pas encore. Une lettre n’est pas dans le bon panier. Redis son nom.",
+          "params": {
+            "groups": [
+              {
+                "key": "e",
+                "labelFr": "la lettre E",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-BASKET-RED",
+                  "version": 1
+                }
+              },
+              {
+                "key": "h",
+                "labelFr": "la lettre H",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-BASKET-YELLOW",
+                  "version": 1
+                }
+              },
+              {
+                "key": "i",
+                "labelFr": "la lettre I",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-BASKET",
+                  "version": 2
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "e-min",
+                "labelFr": "e minuscule",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-LETTER-E-LOW",
+                  "version": 1
+                },
+                "groupKey": "e"
+              },
+              {
+                "key": "h-cap",
+                "labelFr": "H capitale",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-LETTER-H-CAP",
+                  "version": 1
+                },
+                "groupKey": "h"
+              },
+              {
+                "key": "i-min",
+                "labelFr": "i minuscule",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-LETTER-I-LOW",
+                  "version": 1
+                },
+                "groupKey": "i"
+              },
+              {
+                "key": "e-cap",
+                "labelFr": "E capitale",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-LETTER-E-CAP",
+                  "version": 1
+                },
+                "groupKey": "e"
+              },
+              {
+                "key": "h-min",
+                "labelFr": "h minuscule",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-LETTER-H-LOW",
+                  "version": 1
+                },
+                "groupKey": "h"
+              },
+              {
+                "key": "i-cap",
+                "labelFr": "I capitale",
+                "illustration": {
+                  "mediaId": "MED2-OCT-ART-LETTER-I-CAP",
+                  "version": 1
+                },
+                "groupKey": "i"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-GS-1026-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-GS-1026-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-GS-1026-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-GS-1026-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-GS-1026-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are OCT-ILLUS-01 candidates; reused DEC-ILLUS-01 pictures are December candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1026-1:intro_illustration",
+          "GS:gs1026-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-BASKET-RED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un panier rouge.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1026-1:group:i",
+          "GS:gs1026-2:group:t",
+          "GS:gs1026-3:group:e"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-BASKET-YELLOW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un panier jaune.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1026-1:group:t",
+          "GS:gs1026-2:group:f",
+          "GS:gs1026-3:group:h"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-LETTER-T-CAP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre T en capitale d’imprimerie.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_typographic): Typographic capital T, Geist, heavy stroke, centred.",
+        "usedBy": [
+          "GS:gs1026-1:item:t-cap",
+          "GS:gs1026-2:item:t-cap"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-LETTER-I-LOW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre i en minuscule d’imprimerie.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_typographic): Typographic lower-case i, Geist, heavy stroke, centred.",
+        "usedBy": [
+          "GS:gs1026-1:item:i-min",
+          "GS:gs1026-3:item:i-min"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-LETTER-I-CAP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre I en capitale d’imprimerie.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_typographic): Typographic capital I, Geist, heavy stroke, centred.",
+        "usedBy": [
+          "GS:gs1026-1:item:i-cap",
+          "GS:gs1026-3:item:i-cap"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-LETTER-T-LOW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre t en minuscule d’imprimerie.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_typographic): Typographic lower-case t, Geist, heavy stroke, centred.",
+        "usedBy": [
+          "GS:gs1026-1:item:t-min",
+          "GS:gs1026-2:item:t-min"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-OKA-HAPPY",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka est content : il sourit.",
+        "contentDetail": "REUSED (DEC-ILLUS-01 candidate, ai_generation): Oka the young okapi mascot, same design as the library Oka pictures, smiling broadly, relaxed pose, plain background.",
+        "usedBy": [
+          "GS:gs1026-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-LETTER-F-LOW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre f en minuscule d’imprimerie.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_typographic): Typographic lower-case f, Geist, heavy stroke, centred.",
+        "usedBy": [
+          "GS:gs1026-2:item:f-min"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-LETTER-F-CAP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre F en capitale d’imprimerie.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_typographic): Typographic capital F, Geist, heavy stroke, centred.",
+        "usedBy": [
+          "GS:gs1026-2:item:f-cap"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-BASKET",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un panier tressé, vide.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1026-3:group:i"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-LETTER-E-LOW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre e en minuscule d’imprimerie.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_typographic): Typographic lower-case e, Geist, heavy stroke, centred.",
+        "usedBy": [
+          "GS:gs1026-3:item:e-min"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-LETTER-H-CAP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre H en capitale d’imprimerie.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_typographic): Typographic capital H, Geist, heavy stroke, centred.",
+        "usedBy": [
+          "GS:gs1026-3:item:h-cap"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-LETTER-E-CAP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre E en capitale d’imprimerie.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_typographic): Typographic capital E, Geist, heavy stroke, centred.",
+        "usedBy": [
+          "GS:gs1026-3:item:e-cap"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-ART-LETTER-H-LOW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre h en minuscule d’imprimerie.",
+        "contentDetail": "NEW (OCT-ILLUS-01, local_typographic): Typographic lower-case h, Geist, heavy stroke, centred.",
+        "usedBy": [
+          "GS:gs1026-3:item:h-min"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1026-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1026-1:intro_audio"
+        ],
+        "transcriptFr": "Chaque lettre a deux formes : la capitale, plus grande, et la minuscule, plus petite. La forme change, mais le nom de la lettre reste le même."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1026-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1026-1:prompt_audio"
+        ],
+        "transcriptFr": "Range chaque lettre dans son panier : le I ou le T."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1026-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1026-1:help_audio"
+        ],
+        "transcriptFr": "Prends une lettre et dis son nom, qu’elle soit grande ou petite. Puis pose-la dans le panier de cette lettre."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1026-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1026-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : I et i dans un panier, T et t dans l’autre."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1026-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1026-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Une lettre n’est pas dans le bon panier. Le i minuscule a un point."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1026-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1026-2:intro_audio"
+        ],
+        "transcriptFr": "Certaines minuscules se ressemblent beaucoup. Regarde chaque lettre en entier avant de la ranger."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1026-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1026-2:prompt_audio"
+        ],
+        "transcriptFr": "Range chaque lettre dans son panier : le F ou le T."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1026-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1026-2:help_audio"
+        ],
+        "transcriptFr": "Le f minuscule a un crochet tout en haut ; le t minuscule n’en a pas. Regarde bien le haut de chaque lettre."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1026-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1026-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : F et f dans un panier, T et t dans l’autre."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1026-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1026-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Regarde le haut des petites lettres : le crochet, c’est le f."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1026-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1026-3:intro_audio"
+        ],
+        "transcriptFr": "Maintenant, trois paniers et six lettres. Prends ton temps : une lettre à la fois."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1026-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1026-3:prompt_audio"
+        ],
+        "transcriptFr": "Range chaque lettre dans son panier : le E, le H ou le I."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1026-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1026-3:help_audio"
+        ],
+        "transcriptFr": "Prends une lettre et dis son nom, qu’elle soit grande ou petite. Puis pose-la dans le panier de cette lettre."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1026-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1026-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : chaque panier a sa capitale et sa minuscule."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1026-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1026-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Une lettre n’est pas dans le bon panier. Redis son nom."
+      }
+    ]
+  }
+}

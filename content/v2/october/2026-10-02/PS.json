@@ -176,10 +176,10 @@
                 "key": "groupe-1",
                 "labelFr": "le premier groupe",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-B4-MS-FISH-ITEM",
+                  "mediaId": "MED2-P04-ART-B2-MS-FISH-2-SPREAD",
                   "version": 1
                 },
-                "quantity": 1,
+                "quantity": 2,
                 "distribution": "spread"
               },
               {
@@ -248,8 +248,7 @@
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
           "PS:ps1002-1:token",
-          "PS:ps1002-2:token",
-          "PS:ps1002-3:group:groupe-1"
+          "PS:ps1002-2:token"
         ]
       },
       {
@@ -282,6 +281,34 @@
         "usedBy": [
           "PS:ps1002-3:intro_illustration"
         ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-FISH-2-SPREAD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un poisson.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1002-3:group:groupe-1"
+        ],
+        "group": {
+          "quantity": 2,
+          "layout": "SPREAD",
+          "shellStyle": "MED2-P04-ART-B2-MS-FISH",
+          "cells": [
+            [
+              6,
+              6
+            ],
+            [
+              34,
+              34
+            ]
+          ]
+        }
       },
       {
         "mediaId": "MED2-P04-ART-B2-MS-FISH-3-COMPACT",

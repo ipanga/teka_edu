@@ -1,0 +1,542 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-1021",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-10-29",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Ranger ensemble, chacun son rôle",
+      "parentSummaryFr": "Votre enfant remet dans l’ordre deux petits moments de la journée : choisir un jeu, lire, puis ranger ; jouer, ranger la balle, se laver les mains, puis manger. Avec vous, il explique une règle (« on range ce qu’on a sorti ») et choisit son rôle ; ce moment n’est pas observé par l’application. C’est facultatif.",
+      "objectiveIds": [
+        "TEM.TIME.GS.01",
+        "C1.VIVRE.GS.01"
+      ],
+      "activities": [
+        {
+          "key": "gs1029-1",
+          "kind": "order_sequence",
+          "objectiveId": "TEM.TIME.GS.01",
+          "introFr": "Chez Nino, les enfants jouent ensemble. Un jeu a un début, un milieu et une fin. À la fin, on range.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Range les images dans l’ordre : du choix du jeu jusqu’au rangement.",
+          "helpFr": "Demande-toi : que faut-il faire avant de pouvoir lire ? Et quand peut-on ranger les livres ?",
+          "positiveFr": "Oui : les enfants choisissent un jeu, ils lisent, puis ils rangent les livres.",
+          "retryFr": "Pas encore. On ne range pas un livre avant de l’avoir lu. Commence par le choix du jeu.",
+          "params": {
+            "items": [
+              {
+                "key": "choisir",
+                "labelFr": "choisir un jeu",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-GS-CHOOSE-GAMES",
+                  "version": 1
+                }
+              },
+              {
+                "key": "lire",
+                "labelFr": "lire ensemble",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-GS-TWO-READ-MAT",
+                  "version": 1
+                }
+              },
+              {
+                "key": "ranger",
+                "labelFr": "ranger les livres",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-MS-TIDY-BOOKS",
+                  "version": 1
+                }
+              }
+            ],
+            "startOrder": [
+              "ranger",
+              "choisir",
+              "lire"
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-GS-1029-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-GS-1029-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-GS-1029-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-GS-1029-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-GS-1029-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1029-2",
+          "kind": "order_sequence",
+          "objectiveId": "TEM.TIME.GS.01",
+          "introFr": "Nino et Sara jouent au ballon dans la cour. Bientôt, ce sera l’heure du repas : il y a des choses à faire avant de manger.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-MS-MEAL-OKA-WASH",
+            "version": 1
+          },
+          "promptFr": "Range les images, du jeu jusqu’au repas.",
+          "helpFr": "On range ce qui a servi au jeu quand le jeu est fini. Et on se lave les mains juste avant de manger, quand tout est rangé.",
+          "positiveFr": "Oui : on joue, on range la balle, on se lave les mains, puis on mange.",
+          "retryFr": "Pas encore. Les mains propres, c’est juste avant de manger : après le rangement.",
+          "params": {
+            "items": [
+              {
+                "key": "jouer",
+                "labelFr": "jouer au ballon",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-PASS-BALL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "ranger",
+                "labelFr": "ranger la balle",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-MS-TIDY-BALL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "laver",
+                "labelFr": "se laver les mains",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-MEAL-CHILD-WASH",
+                  "version": 1
+                }
+              },
+              {
+                "key": "manger",
+                "labelFr": "manger",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-MEAL-CHILD-EAT",
+                  "version": 1
+                }
+              }
+            ],
+            "startOrder": [
+              "laver",
+              "manger",
+              "jouer",
+              "ranger"
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-GS-1029-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-GS-1029-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-GS-1029-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-GS-1029-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-GS-1029-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1029-3",
+          "kind": "guided_practice",
+          "objectiveId": "C1.VIVRE.GS.01",
+          "introFr": "Pour ranger vite, on se partage le travail : l’un range les livres, l’autre range la balle. Et il y a une règle : on range ce qu’on a sorti.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-MS-MEAL-OKA-CLEAR",
+            "version": 1
+          },
+          "promptFr": "Avec un adulte, explique pourquoi on range ce qu’on a sorti, puis choisis ton rôle et rangez ensemble. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Tu peux dire : « On range parce que… » Pense à ce qui arrive si personne ne range.",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "livres",
+                "labelFr": "ranger les livres",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-MS-TIDY-BOOKS",
+                  "version": 1
+                }
+              },
+              {
+                "key": "balle",
+                "labelFr": "ranger la balle",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-MS-TIDY-BALL",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Demandez : « Pourquoi range-t-on ce qu’on a sorti ? » Accueillez sa raison. Puis choisissez chacun un rôle pour ranger un coin de la maison. Filles et garçons peuvent tout ranger. Objets légers seulement, sans noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-GS-1029-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-GS-1029-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-GS-1029-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-GS-1029-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-GS-1029-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are OCT-ILLUS-01 candidates; reused DEC-ILLUS-01 pictures are December candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1029-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-GS-CHOOSE-GAMES",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un groupe d’enfants choisit entre une balle et un livre.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1029-1:item:choisir"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-GS-TWO-READ-MAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un garçon et une fille regardent un livre sur une natte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1029-1:item:lire"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-MS-TIDY-BOOKS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Deux enfants rangent des livres ensemble.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1029-1:item:ranger",
+          "GS:gs1029-3:item:livres"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-MEAL-OKA-WASH",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka se lave les mains avant le repas.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1029-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-PASS-BALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un enfant donne le ballon à l’autre.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1029-2:item:jouer"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-MS-TIDY-BALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un enfant range une balle dans un panier.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1029-2:item:ranger",
+          "GS:gs1029-3:item:balle"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-MEAL-CHILD-WASH",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un enfant se lave les mains avant le repas.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1029-2:item:laver"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-MEAL-CHILD-EAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un enfant mange dans son bol.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1029-2:item:manger"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-MEAL-OKA-CLEAR",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka range son bol vide.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1029-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1029-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1029-1:intro_audio"
+        ],
+        "transcriptFr": "Chez Nino, les enfants jouent ensemble. Un jeu a un début, un milieu et une fin. À la fin, on range."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1029-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1029-1:prompt_audio"
+        ],
+        "transcriptFr": "Range les images dans l’ordre : du choix du jeu jusqu’au rangement."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1029-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1029-1:help_audio"
+        ],
+        "transcriptFr": "Demande-toi : que faut-il faire avant de pouvoir lire ? Et quand peut-on ranger les livres ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1029-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1029-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : les enfants choisissent un jeu, ils lisent, puis ils rangent les livres."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1029-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1029-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. On ne range pas un livre avant de l’avoir lu. Commence par le choix du jeu."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1029-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1029-2:intro_audio"
+        ],
+        "transcriptFr": "Nino et Sara jouent au ballon dans la cour. Bientôt, ce sera l’heure du repas : il y a des choses à faire avant de manger."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1029-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1029-2:prompt_audio"
+        ],
+        "transcriptFr": "Range les images, du jeu jusqu’au repas."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1029-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1029-2:help_audio"
+        ],
+        "transcriptFr": "On range ce qui a servi au jeu quand le jeu est fini. Et on se lave les mains juste avant de manger, quand tout est rangé."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1029-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1029-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : on joue, on range la balle, on se lave les mains, puis on mange."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1029-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1029-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Les mains propres, c’est juste avant de manger : après le rangement."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1029-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1029-3:intro_audio"
+        ],
+        "transcriptFr": "Pour ranger vite, on se partage le travail : l’un range les livres, l’autre range la balle. Et il y a une règle : on range ce qu’on a sorti."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1029-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1029-3:prompt_audio"
+        ],
+        "transcriptFr": "Avec un adulte, explique pourquoi on range ce qu’on a sorti, puis choisis ton rôle et rangez ensemble. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1029-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1029-3:help_audio"
+        ],
+        "transcriptFr": "Tu peux dire : « On range parce que… » Pense à ce qui arrive si personne ne range."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1029-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1029-3:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1029-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1029-3:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      }
+    ]
+  }
+}

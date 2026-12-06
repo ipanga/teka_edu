@@ -90,22 +90,22 @@
             "mediaId": "MED2-P04-ART-B2-MS-GIRL-SLEEP-MAT",
             "version": 1
           },
-          "promptFr": "Sur la natte, la fille et le garçon regardent un livre ensemble. Touche cette image.",
-          "helpFr": "Regarde les enfants de chaque image. Il en faut deux : une fille et un garçon.",
-          "positiveFr": "Bravo : la fille et le garçon lisent ensemble sur la natte.",
-          "retryFr": "Pas encore. Écoute encore : la fille et le garçon, tous les deux.",
+          "promptFr": "Sur la natte, le garçon regarde un livre. Touche cette image.",
+          "helpFr": "Écoute bien : une fille ou un garçon ? Que fait l’enfant, et où ?",
+          "positiveFr": "Bravo : le garçon regarde un livre, et il est sur la natte.",
+          "retryFr": "Pas encore. Il faut le garçon, avec un livre, sur la natte.",
           "params": {
             "choices": [
               {
-                "key": "ensemble",
+                "key": "fille-natte",
                 "labelFr": "première image",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-B4-GS-TWO-READ-MAT",
+                  "mediaId": "MED2-P04-ART-B2-MS-GIRL-READ-MAT",
                   "version": 1
                 }
               },
               {
-                "key": "garcon",
+                "key": "garcon-natte",
                 "labelFr": "deuxième image",
                 "illustration": {
                   "mediaId": "MED2-P04-ART-B4-GS-BOY-READ-MAT",
@@ -113,15 +113,15 @@
                 }
               },
               {
-                "key": "fille",
+                "key": "garcon-arbre",
                 "labelFr": "troisième image",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-B2-MS-GIRL-READ-MAT",
+                  "mediaId": "MED2-P04-ART-B4-MS-BOY-RUN-TREE",
                   "version": 1
                 }
               }
             ],
-            "correctKey": "ensemble"
+            "correctKey": "garcon-natte"
           },
           "introAudio": {
             "mediaId": "MED2-OCT-V-MS-1027-2-INTRO",
@@ -148,43 +148,43 @@
           "key": "ms1027-3",
           "kind": "listen_and_choose",
           "objectiveId": "LAN.VOC.MS.01",
-          "introFr": "Dans la cour, un garçon déplace un carton. Il a un chariot. Écoute bien comment il fait.",
+          "introFr": "C’est l’heure du goûter. Oka prend une tasse sur la table. Écoute bien ce qu’il fait ensuite.",
           "introIllustration": {
-            "mediaId": "MED2-PILOT-GARDEN",
-            "version": 2
+            "mediaId": "MED2-P04-ART-B3-PS-OKA-TAKE-CUP",
+            "version": 1
           },
-          "promptFr": "Le garçon marche devant le chariot et le fait venir derrière lui. Touche cette image.",
-          "helpFr": "Regarde où est le garçon : devant le chariot, ou derrière ?",
-          "positiveFr": "Oui : il tire le chariot. Le chariot vient derrière lui.",
-          "retryFr": "Pas encore. Cherche le garçon qui est devant son chariot.",
+          "promptFr": "Oka lève sa tasse bien haut, au-dessus de la natte. Touche cette image.",
+          "helpFr": "Il y a deux indices : la tasse, et en l’air. Regarde ce que tient Oka, et où.",
+          "positiveFr": "Oui : Oka lève sa tasse au-dessus de la natte.",
+          "retryFr": "Pas encore. Il faut la tasse, et qu’elle soit en l’air, pas posée.",
           "params": {
             "choices": [
               {
-                "key": "pousse",
+                "key": "pose-tasse",
                 "labelFr": "première image",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-PUSH",
+                  "mediaId": "MED2-P04-ART-OKA-PUT-CUP-MAT",
                   "version": 1
                 }
               },
               {
-                "key": "tire",
+                "key": "leve-tasse",
                 "labelFr": "deuxième image",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-PULL",
+                  "mediaId": "MED2-P04-ART-OKA-LIFT-CUP",
                   "version": 1
                 }
               },
               {
-                "key": "porte",
+                "key": "leve-cuillere",
                 "labelFr": "troisième image",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-CARRY",
+                  "mediaId": "MED2-P04-ART-OKA-LIFT-SPOON",
                   "version": 1
                 }
               }
             ],
-            "correctKey": "tire"
+            "correctKey": "leve-tasse"
           },
           "introAudio": {
             "mediaId": "MED2-OCT-V-MS-1027-3-INTRO",
@@ -265,7 +265,8 @@
         "altFr": "Un garçon court sous un arbre.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "MS:ms1027-1:choice:garcon-arbre"
+          "MS:ms1027-1:choice:garcon-arbre",
+          "MS:ms1027-2:choice:garcon-arbre"
         ]
       },
       {
@@ -282,16 +283,16 @@
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-B4-GS-TWO-READ-MAT",
+        "mediaId": "MED2-P04-ART-B2-MS-GIRL-READ-MAT",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Un garçon et une fille regardent un livre sur une natte.",
+        "altFr": "Une fille regarde un livre sur une natte.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "MS:ms1027-2:choice:ensemble"
+          "MS:ms1027-2:choice:fille-natte"
         ]
       },
       {
@@ -304,72 +305,59 @@
         "altFr": "Un garçon regarde un livre sur une natte.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "MS:ms1027-2:choice:garcon"
+          "MS:ms1027-2:choice:garcon-natte"
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-B2-MS-GIRL-READ-MAT",
+        "mediaId": "MED2-P04-ART-B3-PS-OKA-TAKE-CUP",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Une fille regarde un livre sur une natte.",
-        "contentDetail": "LIBRARY: reused, unchanged bytes.",
-        "usedBy": [
-          "MS:ms1027-2:choice:fille"
-        ]
-      },
-      {
-        "mediaId": "MED2-PILOT-GARDEN",
-        "version": 2,
-        "kind": "illustration",
-        "grades": [
-          "MS"
-        ],
-        "altFr": "Oka, le petit okapi, accueille les enfants sur un chemin du jardin.",
+        "altFr": "Oka prend une tasse sur la table.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
           "MS:ms1027-3:intro_illustration"
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-PUSH",
+        "mediaId": "MED2-P04-ART-OKA-PUT-CUP-MAT",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Un enfant pousse un chariot portant un carton.",
+        "altFr": "Oka pose une tasse sur une natte.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "MS:ms1027-3:choice:pousse"
+          "MS:ms1027-3:choice:pose-tasse"
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-PULL",
+        "mediaId": "MED2-P04-ART-OKA-LIFT-CUP",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Un enfant tire un chariot portant un carton.",
+        "altFr": "Oka lève une tasse au-dessus d’une natte.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "MS:ms1027-3:choice:tire"
+          "MS:ms1027-3:choice:leve-tasse"
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-CARRY",
+        "mediaId": "MED2-P04-ART-OKA-LIFT-SPOON",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Un enfant porte un carton.",
+        "altFr": "Oka lève une cuillère.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "MS:ms1027-3:choice:porte"
+          "MS:ms1027-3:choice:leve-cuillere"
         ]
       },
       {
@@ -454,7 +442,7 @@
         "usedBy": [
           "MS:ms1027-2:prompt_audio"
         ],
-        "transcriptFr": "Sur la natte, la fille et le garçon regardent un livre ensemble. Touche cette image."
+        "transcriptFr": "Sur la natte, le garçon regarde un livre. Touche cette image."
       },
       {
         "mediaId": "MED2-OCT-V-MS-1027-2-HELP",
@@ -466,7 +454,7 @@
         "usedBy": [
           "MS:ms1027-2:help_audio"
         ],
-        "transcriptFr": "Regarde les enfants de chaque image. Il en faut deux : une fille et un garçon."
+        "transcriptFr": "Écoute bien : une fille ou un garçon ? Que fait l’enfant, et où ?"
       },
       {
         "mediaId": "MED2-OCT-V-MS-1027-2-POS",
@@ -478,7 +466,7 @@
         "usedBy": [
           "MS:ms1027-2:positive_audio"
         ],
-        "transcriptFr": "Bravo : la fille et le garçon lisent ensemble sur la natte."
+        "transcriptFr": "Bravo : le garçon regarde un livre, et il est sur la natte."
       },
       {
         "mediaId": "MED2-OCT-V-MS-1027-2-RETRY",
@@ -490,7 +478,7 @@
         "usedBy": [
           "MS:ms1027-2:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Écoute encore : la fille et le garçon, tous les deux."
+        "transcriptFr": "Pas encore. Il faut le garçon, avec un livre, sur la natte."
       },
       {
         "mediaId": "MED2-OCT-V-MS-1027-3-INTRO",
@@ -502,7 +490,7 @@
         "usedBy": [
           "MS:ms1027-3:intro_audio"
         ],
-        "transcriptFr": "Dans la cour, un garçon déplace un carton. Il a un chariot. Écoute bien comment il fait."
+        "transcriptFr": "C’est l’heure du goûter. Oka prend une tasse sur la table. Écoute bien ce qu’il fait ensuite."
       },
       {
         "mediaId": "MED2-OCT-V-MS-1027-3-PROMPT",
@@ -514,7 +502,7 @@
         "usedBy": [
           "MS:ms1027-3:prompt_audio"
         ],
-        "transcriptFr": "Le garçon marche devant le chariot et le fait venir derrière lui. Touche cette image."
+        "transcriptFr": "Oka lève sa tasse bien haut, au-dessus de la natte. Touche cette image."
       },
       {
         "mediaId": "MED2-OCT-V-MS-1027-3-HELP",
@@ -526,7 +514,7 @@
         "usedBy": [
           "MS:ms1027-3:help_audio"
         ],
-        "transcriptFr": "Regarde où est le garçon : devant le chariot, ou derrière ?"
+        "transcriptFr": "Il y a deux indices : la tasse, et en l’air. Regarde ce que tient Oka, et où."
       },
       {
         "mediaId": "MED2-OCT-V-MS-1027-3-POS",
@@ -538,7 +526,7 @@
         "usedBy": [
           "MS:ms1027-3:positive_audio"
         ],
-        "transcriptFr": "Oui : il tire le chariot. Le chariot vient derrière lui."
+        "transcriptFr": "Oui : Oka lève sa tasse au-dessus de la natte."
       },
       {
         "mediaId": "MED2-OCT-V-MS-1027-3-RETRY",
@@ -550,7 +538,7 @@
         "usedBy": [
           "MS:ms1027-3:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Cherche le garçon qui est devant son chariot."
+        "transcriptFr": "Pas encore. Il faut la tasse, et qu’elle soit en l’air, pas posée."
       }
     ]
   }

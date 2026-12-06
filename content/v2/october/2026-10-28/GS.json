@@ -1,0 +1,557 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-1020",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-10-28",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "La phrase qui change de sens",
+      "parentSummaryFr": "Votre enfant écoute une phrase et choisit la scène qui va avec : un pronom (« elle »), l’ordre des mots (« le garçon est suivi par la fille ») et un verbe précis (poser, lever) changent ce que l’on voit. À la maison, jouez à « Qui suit qui ? » en marchant l’un derrière l’autre. C’est facultatif.",
+      "objectiveIds": [
+        "LAN.SYN.GS.01",
+        "LAN.VOC.GS.01"
+      ],
+      "activities": [
+        {
+          "key": "gs1028-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.SYN.GS.01",
+          "introFr": "Un exemple : voici un garçon qui court sous un arbre. Pour un garçon, on dit « il ». Pour une fille, on dit « elle ». Écoute bien le petit mot et la fin de la phrase.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B4-MS-BOY-RUN-TREE",
+            "version": 1
+          },
+          "promptFr": "Écoute : « Elle court près de la maison. » Touche la bonne image.",
+          "helpFr": "Deux indices : « elle », c’est une fille ; « près de la maison », c’est l’endroit. Il faut les deux.",
+          "positiveFr": "Oui : une fille qui court près de la maison.",
+          "retryFr": "Pas encore. Vérifie les deux indices : une fille, et la maison.",
+          "params": {
+            "choices": [
+              {
+                "key": "garcon-maison",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P05B-ART-MS-BOY-RUN-HOUSE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "fille-arbre",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-MS-GIRL-RUN-TREE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "fille-maison",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-MS-GIRL-RUN-HOUSE",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "fille-maison"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-GS-1028-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-GS-1028-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-GS-1028-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-GS-1028-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-GS-1028-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1028-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.SYN.GS.01",
+          "introFr": "Écoute : « Le caneton suit la poule. » On peut aussi dire : « La poule est suivie par le caneton. » Les mots changent de place, mais c’est toujours le caneton qui marche derrière.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-DEMO-DUCKLING-FOLLOWS-HEN",
+            "version": 1
+          },
+          "promptFr": "Écoute : « Le garçon est suivi par la fille. » Touche la bonne image.",
+          "helpFr": "« Est suivi par la fille » : c’est la fille qui suit. Celui qui suit marche derrière.",
+          "positiveFr": "Oui : le garçon est devant, la fille le suit, derrière lui.",
+          "retryFr": "Pas encore. Le garçon est dit en premier, mais c’est la fille qui suit. Qui doit être derrière ?",
+          "params": {
+            "choices": [
+              {
+                "key": "chevre-suit",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-GOAT-FOLLOWS-DOG",
+                  "version": 1
+                }
+              },
+              {
+                "key": "fille-suit",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-PIROGUE-GIRL-FOLLOWS",
+                  "version": 1
+                }
+              },
+              {
+                "key": "garcon-suit",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-PIROGUE-BOY-FOLLOWS",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "fille-suit"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-GS-1028-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-GS-1028-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-GS-1028-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-GS-1028-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-GS-1028-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1028-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.GS.01",
+          "introFr": "Oka range sa tasse et sa cuillère. Chaque geste a son verbe précis : prendre, lever, poser. Écoute bien le verbe.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-PS-OKA-TAKE-CUP",
+            "version": 1
+          },
+          "promptFr": "Touche l’image où Oka pose la tasse sur la natte.",
+          "helpFr": "Poser, c’est mettre quelque chose sur un endroit et le laisser là. La tasse touche-t-elle la natte ?",
+          "positiveFr": "Oui : Oka pose la tasse sur la natte. Elle touche la natte.",
+          "retryFr": "Pas encore. Lever, c’est tenir en l’air. Cherche la tasse qui touche la natte.",
+          "params": {
+            "choices": [
+              {
+                "key": "pose",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-OKA-PUT-CUP-MAT",
+                  "version": 1
+                }
+              },
+              {
+                "key": "leve-tasse",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-OKA-LIFT-CUP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "leve-cuillere",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-OKA-LIFT-SPOON",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "pose"
+          },
+          "introAudio": {
+            "mediaId": "MED2-OCT-V-GS-1028-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-OCT-V-GS-1028-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-OCT-V-GS-1028-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-OCT-V-GS-1028-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-OCT-V-GS-1028-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are OCT-ILLUS-01 candidates; reused DEC-ILLUS-01 pictures are December candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-B4-MS-BOY-RUN-TREE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un garçon court sous un arbre.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1028-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P05B-ART-MS-BOY-RUN-HOUSE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un garçon court près de la maison.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1028-1:choice:garcon-maison"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-MS-GIRL-RUN-TREE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une fille court sous un arbre.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1028-1:choice:fille-arbre"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-MS-GIRL-RUN-HOUSE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une fille court près d’une maison.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1028-1:choice:fille-maison"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-DEMO-DUCKLING-FOLLOWS-HEN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un caneton suit une poule.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1028-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-GOAT-FOLLOWS-DOG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Sur un chemin, la chèvre suit le chien.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1028-2:choice:chevre-suit"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-PIROGUE-GIRL-FOLLOWS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Deux pirogues sur l’eau : la fille suit le garçon.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1028-2:choice:fille-suit"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-PIROGUE-BOY-FOLLOWS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Deux pirogues sur l’eau : le garçon suit la fille.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1028-2:choice:garcon-suit"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-OKA-TAKE-CUP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka prend une tasse sur la table.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1028-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-OKA-PUT-CUP-MAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka pose une tasse sur une natte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1028-3:choice:pose"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-OKA-LIFT-CUP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka lève une tasse au-dessus d’une natte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1028-3:choice:leve-tasse"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-OKA-LIFT-SPOON",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka lève une cuillère.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1028-3:choice:leve-cuillere"
+        ]
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1028-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1028-1:intro_audio"
+        ],
+        "transcriptFr": "Un exemple : voici un garçon qui court sous un arbre. Pour un garçon, on dit « il ». Pour une fille, on dit « elle ». Écoute bien le petit mot et la fin de la phrase."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1028-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1028-1:prompt_audio"
+        ],
+        "transcriptFr": "Écoute : « Elle court près de la maison. » Touche la bonne image."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1028-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1028-1:help_audio"
+        ],
+        "transcriptFr": "Deux indices : « elle », c’est une fille ; « près de la maison », c’est l’endroit. Il faut les deux."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1028-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1028-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : une fille qui court près de la maison."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1028-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1028-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Vérifie les deux indices : une fille, et la maison."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1028-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1028-2:intro_audio"
+        ],
+        "transcriptFr": "Écoute : « Le caneton suit la poule. » On peut aussi dire : « La poule est suivie par le caneton. » Les mots changent de place, mais c’est toujours le caneton qui marche derrière."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1028-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1028-2:prompt_audio"
+        ],
+        "transcriptFr": "Écoute : « Le garçon est suivi par la fille. » Touche la bonne image."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1028-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1028-2:help_audio"
+        ],
+        "transcriptFr": "« Est suivi par la fille » : c’est la fille qui suit. Celui qui suit marche derrière."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1028-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1028-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : le garçon est devant, la fille le suit, derrière lui."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1028-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1028-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Le garçon est dit en premier, mais c’est la fille qui suit. Qui doit être derrière ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1028-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1028-3:intro_audio"
+        ],
+        "transcriptFr": "Oka range sa tasse et sa cuillère. Chaque geste a son verbe précis : prendre, lever, poser. Écoute bien le verbe."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1028-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1028-3:prompt_audio"
+        ],
+        "transcriptFr": "Touche l’image où Oka pose la tasse sur la natte."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1028-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1028-3:help_audio"
+        ],
+        "transcriptFr": "Poser, c’est mettre quelque chose sur un endroit et le laisser là. La tasse touche-t-elle la natte ?"
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1028-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1028-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : Oka pose la tasse sur la natte. Elle touche la natte."
+      },
+      {
+        "mediaId": "MED2-OCT-V-GS-1028-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1028-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Lever, c’est tenir en l’air. Cherche la tasse qui touche la natte."
+      }
+    ]
+  }
+}

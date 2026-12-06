@@ -118,9 +118,9 @@
             "mediaId": "MED2-P04-ART-B3-GS-WATERING-CAN",
             "version": 1
           },
-          "promptFr": "Écoute : seau, parapluie, tortue, fleur, coquillage, balai. Range chaque image : une, deux ou trois tapes.",
+          "promptFr": "Écoute : seau, parapluie, tortue, fleur, pantalon, balai. Range chaque image : une, deux ou trois tapes.",
           "helpFr": "Prends une image à la fois. Dis son nom et tape chaque morceau.",
-          "positiveFr": "Bravo : seau et fleur, une tape. Tortue et balai, deux. Parapluie et coquillage, trois.",
+          "positiveFr": "Bravo : seau et fleur, une tape. Tortue et balai, deux. Parapluie et pantalon, trois.",
           "retryFr": "Pas encore. Tape le mot lentement, et compte les tapes sur tes doigts.",
           "params": {
             "groups": [
@@ -187,11 +187,11 @@
                 "groupKey": "une"
               },
               {
-                "key": "coquillage",
-                "labelFr": "coquillage",
+                "key": "pantalon",
+                "labelFr": "pantalon",
                 "illustration": {
-                  "mediaId": "MED2-PILOT-ART-SHELL",
-                  "version": 2
+                  "mediaId": "MED2-P04-ART-B2-MS-TROUSERS",
+                  "version": 1
                 },
                 "groupKey": "trois"
               },
@@ -231,9 +231,9 @@
           "key": "ms1020-3",
           "kind": "listen_and_choose",
           "objectiveId": "LAN.PHON.MS.01",
-          "introFr": "Écoute : pan, ta, lon. Trois tapes : le mot pantalon a trois syllabes. Maintenant, à toi de trouver.",
+          "introFr": "Oka aime le chocolat. Écoute : cho, co, lat. Trois tapes : le mot chocolat a trois syllabes. Maintenant, à toi de trouver.",
           "introIllustration": {
-            "mediaId": "MED2-P04-ART-B2-MS-TROUSERS",
+            "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
             "version": 1
           },
           "promptFr": "Écoute : sac, ananas, marteau. Quel mot a trois syllabes ? Touche son image.",
@@ -309,7 +309,8 @@
         "altFr": "Oka tape dans ses mains.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "MS:ms1020-1:intro_illustration"
+          "MS:ms1020-1:intro_illustration",
+          "MS:ms1020-3:intro_illustration"
         ]
       },
       {
@@ -471,16 +472,16 @@
         ]
       },
       {
-        "mediaId": "MED2-PILOT-ART-SHELL",
-        "version": 2,
+        "mediaId": "MED2-P04-ART-B2-MS-TROUSERS",
+        "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Un coquillage.",
+        "altFr": "Un pantalon.",
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
-          "MS:ms1020-2:item:coquillage"
+          "MS:ms1020-2:item:pantalon"
         ]
       },
       {
@@ -494,19 +495,6 @@
         "contentDetail": "LIBRARY: reused, unchanged bytes.",
         "usedBy": [
           "MS:ms1020-2:item:balai"
-        ]
-      },
-      {
-        "mediaId": "MED2-P04-ART-B2-MS-TROUSERS",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "MS"
-        ],
-        "altFr": "Un pantalon.",
-        "contentDetail": "LIBRARY: reused, unchanged bytes.",
-        "usedBy": [
-          "MS:ms1020-3:intro_illustration"
         ]
       },
       {
@@ -630,7 +618,7 @@
         "usedBy": [
           "MS:ms1020-2:prompt_audio"
         ],
-        "transcriptFr": "Écoute : seau, parapluie, tortue, fleur, coquillage, balai. Range chaque image : une, deux ou trois tapes."
+        "transcriptFr": "Écoute : seau, parapluie, tortue, fleur, pantalon, balai. Range chaque image : une, deux ou trois tapes."
       },
       {
         "mediaId": "MED2-OCT-V-MS-1020-2-HELP",
@@ -654,7 +642,7 @@
         "usedBy": [
           "MS:ms1020-2:positive_audio"
         ],
-        "transcriptFr": "Bravo : seau et fleur, une tape. Tortue et balai, deux. Parapluie et coquillage, trois."
+        "transcriptFr": "Bravo : seau et fleur, une tape. Tortue et balai, deux. Parapluie et pantalon, trois."
       },
       {
         "mediaId": "MED2-OCT-V-MS-1020-2-RETRY",
@@ -678,7 +666,7 @@
         "usedBy": [
           "MS:ms1020-3:intro_audio"
         ],
-        "transcriptFr": "Écoute : pan, ta, lon. Trois tapes : le mot pantalon a trois syllabes. Maintenant, à toi de trouver."
+        "transcriptFr": "Oka aime le chocolat. Écoute : cho, co, lat. Trois tapes : le mot chocolat a trois syllabes. Maintenant, à toi de trouver."
       },
       {
         "mediaId": "MED2-OCT-V-MS-1020-3-PROMPT",

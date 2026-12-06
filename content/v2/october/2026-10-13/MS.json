@@ -37,7 +37,7 @@
                 "key": "poisson",
                 "labelFr": "poisson",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-B2-MS-FISH",
+                  "mediaId": "MED2-P04-ART-B4-MS-FISH-ITEM",
                   "version": 1
                 }
               },
@@ -179,7 +179,7 @@
                 "key": "poisson",
                 "labelFr": "deuxième image",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-B2-MS-FISH",
+                  "mediaId": "MED2-P04-ART-B4-MS-FISH-ITEM",
                   "version": 1
                 }
               },
@@ -238,7 +238,7 @@
         ]
       },
       {
-        "mediaId": "MED2-P04-ART-B2-MS-FISH",
+        "mediaId": "MED2-P04-ART-B4-MS-FISH-ITEM",
         "version": 1,
         "kind": "illustration",
         "grades": [
