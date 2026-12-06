@@ -1,0 +1,524 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-1217",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2026-12-23",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Je répète la phrase d’Oka",
+      "parentSummaryFr": "Votre enfant retrouve des objets de la maison par leur nom : la cuillère, la marmite. Ensuite, avec vous, il écoute une petite phrase d’Oka et la redit s’il le veut. L’application ne juge pas ce qu’il dit : c’est vous qui l’écoutez. Pendant le repas, dites ensemble « Je prends la cuillère ». C’est facultatif.",
+      "objectiveIds": [
+        "LAN.SYN.PS.02",
+        "LAN.VOC.PS.01"
+      ],
+      "activities": [
+        {
+          "key": "ps1223-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.PS.01",
+          "introFr": "Oka prépare la table pour la fête. Il lui faut des choses pour manger. Écoute bien le mot.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-MS-TABLE",
+            "version": 1
+          },
+          "promptFr": "Touche la cuillère.",
+          "helpFr": "La cuillère a un manche. On mange la soupe avec.",
+          "positiveFr": "Oui, c’est la cuillère.",
+          "retryFr": "Pas encore. Écoute : la cuillère.",
+          "params": {
+            "choices": [
+              {
+                "key": "bol",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-BOWL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "tasse",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-PS-CUP-NEW",
+                  "version": 1
+                }
+              },
+              {
+                "key": "cuillere",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-PS-SPOON-NEW",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "cuillere"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-PS-1223-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-PS-1223-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-PS-1223-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-PS-1223-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-PS-1223-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1223-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.PS.01",
+          "introFr": "Maintenant, Oka va dans le coin cuisine. On prépare le repas de fête. Écoute encore.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-MS-GROUP-KITCHEN",
+            "version": 1
+          },
+          "promptFr": "Touche la marmite.",
+          "helpFr": "La marmite est grande. On fait cuire le repas dedans, sur le feu.",
+          "positiveFr": "Oui, c’est la marmite. Le repas va cuire.",
+          "retryFr": "Pas encore. Écoute : la marmite.",
+          "params": {
+            "choices": [
+              {
+                "key": "marmite",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-POT",
+                  "version": 1
+                }
+              },
+              {
+                "key": "seau",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-PS-BUCKET-NEW",
+                  "version": 1
+                }
+              },
+              {
+                "key": "bol",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-BOWL",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "marmite"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-PS-1223-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-PS-1223-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-PS-1223-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-PS-1223-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-PS-1223-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1223-3",
+          "kind": "guided_practice",
+          "objectiveId": "LAN.SYN.PS.02",
+          "introFr": "Oka dit une petite phrase. Écoute : « Je prends la tasse. » Encore une : « Je donne la cuillère. » À toi de les redire avec un grand.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Redis la phrase d’Oka avec le grand. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Tu peux faire le geste en même temps : prendre, puis donner.",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "prendre",
+                "labelFr": "Je prends la tasse.",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-OKA-TAKE-CUP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "donner",
+                "labelFr": "Je donne la cuillère.",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-OKA-GIVE-SPOON",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Montrez une image et dites la phrase lentement : « Je prends la tasse. » L’enfant la redit s’il veut, en mimant le geste. Un mot ou deux suffisent. Redites la phrase entière, sans corriger ni noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-PS-1223-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-PS-1223-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-PS-1223-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-PS-1223-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-PS-1223-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are DEC-ILLUS-01 candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-B3-MS-TABLE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une table vide.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1223-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-BOWL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un bol.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1223-1:choice:bol",
+          "PS:ps1223-2:choice:bol"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-PS-CUP-NEW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une tasse.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1223-1:choice:tasse"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-PS-SPOON-NEW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une cuillère.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1223-1:choice:cuillere"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-GROUP-KITCHEN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un coin cuisine.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1223-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-POT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une marmite.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1223-2:choice:marmite"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-PS-BUCKET-NEW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un seau.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1223-2:choice:seau"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1223-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-OKA-TAKE-CUP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka prend une tasse sur la table.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1223-3:item:prendre"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-OKA-GIVE-SPOON",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka donne une cuillère à son ami.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1223-3:item:donner"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1223-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1223-1:intro_audio"
+        ],
+        "transcriptFr": "Oka prépare la table pour la fête. Il lui faut des choses pour manger. Écoute bien le mot."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1223-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1223-1:prompt_audio"
+        ],
+        "transcriptFr": "Touche la cuillère."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1223-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1223-1:help_audio"
+        ],
+        "transcriptFr": "La cuillère a un manche. On mange la soupe avec."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1223-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1223-1:positive_audio"
+        ],
+        "transcriptFr": "Oui, c’est la cuillère."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1223-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1223-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute : la cuillère."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1223-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1223-2:intro_audio"
+        ],
+        "transcriptFr": "Maintenant, Oka va dans le coin cuisine. On prépare le repas de fête. Écoute encore."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1223-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1223-2:prompt_audio"
+        ],
+        "transcriptFr": "Touche la marmite."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1223-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1223-2:help_audio"
+        ],
+        "transcriptFr": "La marmite est grande. On fait cuire le repas dedans, sur le feu."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1223-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1223-2:positive_audio"
+        ],
+        "transcriptFr": "Oui, c’est la marmite. Le repas va cuire."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1223-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1223-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute : la marmite."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1223-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1223-3:intro_audio"
+        ],
+        "transcriptFr": "Oka dit une petite phrase. Écoute : « Je prends la tasse. » Encore une : « Je donne la cuillère. » À toi de les redire avec un grand."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1223-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1223-3:prompt_audio"
+        ],
+        "transcriptFr": "Redis la phrase d’Oka avec le grand. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1223-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1223-3:help_audio"
+        ],
+        "transcriptFr": "Tu peux faire le geste en même temps : prendre, puis donner."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1223-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1223-3:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1223-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1223-3:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      }
+    ]
+  }
+}

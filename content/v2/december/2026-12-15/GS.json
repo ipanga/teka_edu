@@ -1,0 +1,482 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-1211",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-12-15",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Bonjour dans d’autres langues",
+      "parentSummaryFr": "Moment à vivre avec un adulte. Vous dites bonjour et merci dans une langue que vous connaissez (lingala, swahili, kikongo, tshiluba ou une autre) ; votre enfant écoute et compare avec le français. Puis il écoute de courtes phrases où « s » et « ch » se ressemblent. L’écran guide seulement : il ne juge rien et n’observe pas l’enfant. C’est facultatif.",
+      "objectiveIds": [
+        "LAN.LANG.GS.01",
+        "LAN.ARTIC.GS.01"
+      ],
+      "activities": [
+        {
+          "key": "gs1215-1",
+          "kind": "guided_practice",
+          "objectiveId": "LAN.LANG.GS.01",
+          "introFr": "Oka salue tous ses amis. En français, on dit « bonjour ». Dans d’autres langues, on dit bonjour autrement, avec d’autres sons. Écoute l’adulte.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Écoute l’adulte dire bonjour dans une autre langue, puis redis-le avec lui. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Écoute bien : est-ce que le mot est long ou court ? Est-ce qu’il y a un son qu’on n’entend pas en français ?",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "saluer",
+                "labelFr": "faire un signe de la main",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-WAVE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "ecouter",
+                "labelFr": "écouter avec attention",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-CHILD-LISTENS",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Dites « bonjour » en français, puis dans une langue que vous parlez ou connaissez. Répétez lentement. Demandez : « Le mot est-il long ou court ? Quel son est nouveau ? » Si vous ne connaissez qu’une langue, comparez « bonjour » et « salut ». Sans noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-GS-1215-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-GS-1215-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-GS-1215-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-GS-1215-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-GS-1215-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1215-2",
+          "kind": "guided_practice",
+          "objectiveId": "LAN.LANG.GS.01",
+          "introFr": "Chaque langue a sa musique. On peut aussi dire merci de plusieurs façons. Écoute encore l’adulte, et compare avec « merci ».",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-ASK-FOR-PENCIL",
+            "version": 1
+          },
+          "promptFr": "Écoute l’adulte dire merci dans une autre langue. Tapez ensemble une fois dans les mains pour chaque morceau du mot. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "« Mer-ci » : deux tapes. Et dans l’autre langue, combien de tapes ?",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "merci",
+                "labelFr": "dire merci",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-SHARE-PENCIL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "taper",
+                "labelFr": "taper les morceaux du mot",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Dites « merci » en français en tapant deux fois (mer-ci). Dites ensuite merci dans une autre langue que vous connaissez, en tapant les syllabes avec l’enfant. Comparez le nombre de tapes. Accueillez la curiosité, sans corriger ni noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-GS-1215-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-GS-1215-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-GS-1215-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-GS-1215-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-GS-1215-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1215-3",
+          "kind": "guided_practice",
+          "objectiveId": "LAN.ARTIC.GS.01",
+          "introFr": "Certains sons se ressemblent beaucoup : « sss » siffle comme un serpent, « ch » fait « chut ». Dans une phrase, il faut bien écouter pour les entendre.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B4-MS-SCHOOL-BAG",
+            "version": 1
+          },
+          "promptFr": "L’adulte dit une petite phrase. Montre l’image que tu entends : le sac ou le chat. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Écoute le début du mot : est-ce que ça siffle « sss », ou est-ce que ça fait « chut » ?",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "sac",
+                "labelFr": "le sac",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-MS-SCHOOL-BAG",
+                  "version": 1
+                }
+              },
+              {
+                "key": "chat",
+                "labelFr": "le chat",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-CAT",
+                  "version": 2
+                }
+              }
+            ],
+            "adultPromptFr": "Dites lentement : « Sara a un sac. » puis « Sara a un chat. » L’enfant montre l’image qu’il entend. Changez l’ordre plusieurs fois. S’il hésite, redites la phrase plus lentement. C’est un jeu d’écoute, sans noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-GS-1215-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-GS-1215-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-GS-1215-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-GS-1215-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-GS-1215-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are DEC-ILLUS-01 candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1215-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un enfant fait un signe de la main.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1215-1:item:saluer"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-CHILD-LISTENS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un enfant écoute, la main derrière l’oreille.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): A preschool child cups a hand behind one ear to listen; a small bird sings nearby (no musical notes, no text).",
+        "usedBy": [
+          "GS:gs1215-1:item:ecouter"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-ASK-FOR-PENCIL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un enfant demande un crayon à un autre enfant.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1215-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-SHARE-PENCIL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka donne un crayon à son ami.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1215-2:item:merci"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka tape dans ses mains.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1215-2:item:taper"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-MS-SCHOOL-BAG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un sac.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1215-3:intro_illustration",
+          "GS:gs1215-3:item:sac"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-CAT",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un chat assis.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1215-3:item:chat"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1215-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1215-1:intro_audio"
+        ],
+        "transcriptFr": "Oka salue tous ses amis. En français, on dit « bonjour ». Dans d’autres langues, on dit bonjour autrement, avec d’autres sons. Écoute l’adulte."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1215-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1215-1:prompt_audio"
+        ],
+        "transcriptFr": "Écoute l’adulte dire bonjour dans une autre langue, puis redis-le avec lui. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1215-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1215-1:help_audio"
+        ],
+        "transcriptFr": "Écoute bien : est-ce que le mot est long ou court ? Est-ce qu’il y a un son qu’on n’entend pas en français ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1215-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1215-1:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1215-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1215-1:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1215-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1215-2:intro_audio"
+        ],
+        "transcriptFr": "Chaque langue a sa musique. On peut aussi dire merci de plusieurs façons. Écoute encore l’adulte, et compare avec « merci »."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1215-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1215-2:prompt_audio"
+        ],
+        "transcriptFr": "Écoute l’adulte dire merci dans une autre langue. Tapez ensemble une fois dans les mains pour chaque morceau du mot. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1215-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1215-2:help_audio"
+        ],
+        "transcriptFr": "« Mer-ci » : deux tapes. Et dans l’autre langue, combien de tapes ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1215-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1215-2:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1215-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1215-2:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1215-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1215-3:intro_audio"
+        ],
+        "transcriptFr": "Certains sons se ressemblent beaucoup : « sss » siffle comme un serpent, « ch » fait « chut ». Dans une phrase, il faut bien écouter pour les entendre."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1215-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1215-3:prompt_audio"
+        ],
+        "transcriptFr": "L’adulte dit une petite phrase. Montre l’image que tu entends : le sac ou le chat. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1215-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1215-3:help_audio"
+        ],
+        "transcriptFr": "Écoute le début du mot : est-ce que ça siffle « sss », ou est-ce que ça fait « chut » ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1215-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1215-3:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1215-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1215-3:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      }
+    ]
+  }
+}

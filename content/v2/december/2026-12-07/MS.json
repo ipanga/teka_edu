@@ -1,0 +1,612 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-1205",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-12-07",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "D’abord, ensuite, enfin",
+      "parentSummaryFr": "Votre enfant range des images dans l’ordre : aller chercher l’eau avant le marché, le repas, puis une journée du matin à la nuit, en s’aidant du soleil et de la lune. À la maison, si vous voulez, demandez « et après ? » pendant une tâche de tous les jours. Chaque famille a ses habitudes. C’est facultatif.",
+      "objectiveIds": [
+        "TEM.TIME.MS.01"
+      ],
+      "activities": [
+        {
+          "key": "ms1207-1",
+          "kind": "order_sequence",
+          "objectiveId": "TEM.TIME.MS.01",
+          "introFr": "C’est jour de marché. Exemple : d’abord on mouille les mains, ensuite on les savonne, enfin on les sèche. Les images se suivent dans l’ordre.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-DEMO-HANDWASH",
+            "version": 1
+          },
+          "promptFr": "Avant le marché, la fille va chercher de l’eau. Range ses images : d’abord, ensuite, enfin.",
+          "helpFr": "Au début, le seau est vide. Que fait-elle quand il est plein ?",
+          "positiveFr": "Oui : elle prend le seau, le remplit, le rapporte, puis verse l’eau.",
+          "retryFr": "Pas encore. Cherche d’abord l’image où le seau est encore vide.",
+          "params": {
+            "items": [
+              {
+                "key": "prendre",
+                "labelFr": "prendre le seau",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-BUCKET-TAKE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "remplir",
+                "labelFr": "remplir le seau",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-BUCKET-FILL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "rapporter",
+                "labelFr": "rapporter le seau",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-BUCKET-CARRY",
+                  "version": 1
+                }
+              },
+              {
+                "key": "verser",
+                "labelFr": "verser l’eau",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-BUCKET-POUR",
+                  "version": 1
+                }
+              }
+            ],
+            "startOrder": [
+              "rapporter",
+              "prendre",
+              "verser",
+              "remplir"
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-MS-1207-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-MS-1207-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-MS-1207-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-MS-1207-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-MS-1207-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1207-2",
+          "kind": "order_sequence",
+          "objectiveId": "TEM.TIME.MS.01",
+          "introFr": "De retour du marché, on prépare le repas dans la marmite. Bientôt, l’enfant va passer à table. Regarde ses trois images.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-MS-POT",
+            "version": 1
+          },
+          "promptFr": "Mets le repas de l’enfant dans l’ordre.",
+          "helpFr": "Que fait-on avant de manger ? Et quand le bol est vide ?",
+          "positiveFr": "Oui : d’abord se laver les mains, ensuite manger, enfin ranger le bol.",
+          "retryFr": "Pas encore. Pense à ce qu’on fait juste avant de manger.",
+          "params": {
+            "items": [
+              {
+                "key": "laver",
+                "labelFr": "se laver les mains",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-MEAL-CHILD-WASH",
+                  "version": 1
+                }
+              },
+              {
+                "key": "manger",
+                "labelFr": "manger",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-MEAL-CHILD-EAT",
+                  "version": 1
+                }
+              },
+              {
+                "key": "ranger",
+                "labelFr": "ranger le bol",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-MEAL-CHILD-CLEAR",
+                  "version": 1
+                }
+              }
+            ],
+            "startOrder": [
+              "manger",
+              "ranger",
+              "laver"
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-MS-1207-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-MS-1207-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-MS-1207-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-MS-1207-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-MS-1207-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1207-3",
+          "kind": "order_sequence",
+          "objectiveId": "TEM.TIME.MS.01",
+          "introFr": "Le jour du marché commence tôt et finit tard. Regarde le soleil et la lune dans les images : ils t’aident à savoir le moment de la journée.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-SKY-MORNING",
+            "version": 1
+          },
+          "promptFr": "Range la journée d’Oka, du matin jusqu’à la nuit.",
+          "helpFr": "Regarde le ciel dans chaque image. Le soleil se lève, monte, puis se couche.",
+          "positiveFr": "Bravo : le réveil le matin, le repas à midi, le retour le soir, le sommeil la nuit.",
+          "retryFr": "Pas encore. Regarde où est le soleil, ou s’il y a la lune.",
+          "params": {
+            "items": [
+              {
+                "key": "reveil",
+                "labelFr": "le réveil",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-WAKE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "repas",
+                "labelFr": "le repas de midi",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-SNACK",
+                  "version": 1
+                }
+              },
+              {
+                "key": "retour",
+                "labelFr": "le retour à la maison",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-HOME-DUSK",
+                  "version": 1
+                }
+              },
+              {
+                "key": "sommeil",
+                "labelFr": "le sommeil",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-SLEEP",
+                  "version": 1
+                }
+              }
+            ],
+            "startOrder": [
+              "repas",
+              "sommeil",
+              "reveil",
+              "retour"
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-MS-1207-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-MS-1207-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-MS-1207-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-MS-1207-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-MS-1207-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are DEC-ILLUS-01 candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-DEMO-HANDWASH",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Se laver les mains en trois images : les mouiller, les savonner, puis les sécher.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1207-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-BUCKET-TAKE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une fille prend un seau vide près de la porte de la maison.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1207-1:item:prendre"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-BUCKET-FILL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "La fille remplit le seau au robinet.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1207-1:item:remplir"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-BUCKET-CARRY",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "La fille rapporte le seau plein sur le chemin.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1207-1:item:rapporter"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-BUCKET-POUR",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "La fille verse l’eau du seau dans la bassine, devant la maison.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1207-1:item:verser"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-POT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une marmite.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1207-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-MEAL-CHILD-WASH",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un enfant se lave les mains avant le repas.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1207-2:item:laver"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-MEAL-CHILD-EAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un enfant mange dans son bol.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1207-2:item:manger"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-MEAL-CHILD-CLEAR",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un enfant range son bol vide.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1207-2:item:ranger"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-SKY-MORNING",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Le ciel du matin, avec un coq qui chante.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1207-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-WAKE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka se réveille. Le soleil se lève.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1207-3:item:reveil"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-SNACK",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka mange à table. Le soleil est haut.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1207-3:item:repas"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-HOME-DUSK",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka rentre à la maison. Le soleil se couche.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1207-3:item:retour"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-SLEEP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka dort. La lune brille.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1207-3:item:sommeil"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1207-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1207-1:intro_audio"
+        ],
+        "transcriptFr": "C’est jour de marché. Exemple : d’abord on mouille les mains, ensuite on les savonne, enfin on les sèche. Les images se suivent dans l’ordre."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1207-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1207-1:prompt_audio"
+        ],
+        "transcriptFr": "Avant le marché, la fille va chercher de l’eau. Range ses images : d’abord, ensuite, enfin."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1207-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1207-1:help_audio"
+        ],
+        "transcriptFr": "Au début, le seau est vide. Que fait-elle quand il est plein ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1207-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1207-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : elle prend le seau, le remplit, le rapporte, puis verse l’eau."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1207-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1207-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cherche d’abord l’image où le seau est encore vide."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1207-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1207-2:intro_audio"
+        ],
+        "transcriptFr": "De retour du marché, on prépare le repas dans la marmite. Bientôt, l’enfant va passer à table. Regarde ses trois images."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1207-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1207-2:prompt_audio"
+        ],
+        "transcriptFr": "Mets le repas de l’enfant dans l’ordre."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1207-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1207-2:help_audio"
+        ],
+        "transcriptFr": "Que fait-on avant de manger ? Et quand le bol est vide ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1207-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1207-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : d’abord se laver les mains, ensuite manger, enfin ranger le bol."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1207-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1207-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Pense à ce qu’on fait juste avant de manger."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1207-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1207-3:intro_audio"
+        ],
+        "transcriptFr": "Le jour du marché commence tôt et finit tard. Regarde le soleil et la lune dans les images : ils t’aident à savoir le moment de la journée."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1207-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1207-3:prompt_audio"
+        ],
+        "transcriptFr": "Range la journée d’Oka, du matin jusqu’à la nuit."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1207-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1207-3:help_audio"
+        ],
+        "transcriptFr": "Regarde le ciel dans chaque image. Le soleil se lève, monte, puis se couche."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1207-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1207-3:positive_audio"
+        ],
+        "transcriptFr": "Bravo : le réveil le matin, le repas à midi, le retour le soir, le sommeil la nuit."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1207-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1207-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Regarde où est le soleil, ou s’il y a la lune."
+      }
+    ]
+  }
+}

@@ -1,0 +1,556 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-1205",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2026-12-07",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Les couleurs du marché",
+      "parentSummaryFr": "C’est la semaine du marché. Votre enfant écoute et choisit une image par sa couleur et par son nom, comme le panier rouge ou la balle jaune, puis trouve le fruit parmi des animaux. Au marché, si vous voulez, nommez ensemble les couleurs des fruits et des tissus. C’est facultatif.",
+      "objectiveIds": [
+        "LAN.VOC.PS.02"
+      ],
+      "activities": [
+        {
+          "key": "ps1207-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.PS.02",
+          "introFr": "Au marché, il y a des couleurs partout. Regarde ce tissu. Il est rouge, tout rouge.",
+          "introIllustration": {
+            "mediaId": "MED2-P05B-ART-PS-CLOTH-RED",
+            "version": 1
+          },
+          "promptFr": "Touche le panier rouge.",
+          "helpFr": "Cherche un panier. Puis regarde sa couleur : rouge comme le tissu.",
+          "positiveFr": "Oui, c’est le panier rouge.",
+          "retryFr": "Pas encore. Écoute : le panier rouge. Un panier, et rouge.",
+          "params": {
+            "choices": [
+              {
+                "key": "panier-jaune",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-BASKET-YELLOW",
+                  "version": 1
+                }
+              },
+              {
+                "key": "panier-rouge",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-BASKET-RED",
+                  "version": 1
+                }
+              },
+              {
+                "key": "tomate",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-TOMATO",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "panier-rouge"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-PS-1207-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-PS-1207-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-PS-1207-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-PS-1207-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-PS-1207-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1207-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.PS.02",
+          "introFr": "La marchande vend aussi des jouets. Regarde ce citron : il est jaune. Maintenant, écoute bien.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-PS-LEMON",
+            "version": 1
+          },
+          "promptFr": "Touche la balle jaune.",
+          "helpFr": "Cherche une balle. Puis regarde sa couleur : jaune comme le citron.",
+          "positiveFr": "Oui, c’est la balle jaune.",
+          "retryFr": "Pas encore. Écoute : la balle jaune. Une balle, et jaune.",
+          "params": {
+            "choices": [
+              {
+                "key": "balle-bleue",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-PS-BALL-BLUE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "banane",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-BANANA",
+                  "version": 2
+                }
+              },
+              {
+                "key": "balle-jaune",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-PS-BALL-YELLOW",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "balle-jaune"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-PS-1207-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-PS-1207-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-PS-1207-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-PS-1207-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-PS-1207-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1207-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.PS.02",
+          "introFr": "Regarde comment je fais. Voici un ananas. On le mange : c’est un fruit. Écoute ce que je cherche maintenant.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-PS-PINEAPPLE",
+            "version": 1
+          },
+          "promptFr": "Touche le fruit.",
+          "helpFr": "Un fruit, ça se mange. Un animal, ça marche et ça bouge.",
+          "positiveFr": "Oui, la mangue est un fruit. On la mange.",
+          "retryFr": "Pas encore. Cherche ce qu’on mange, comme l’ananas.",
+          "params": {
+            "choices": [
+              {
+                "key": "mangue",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-MANGO",
+                  "version": 2
+                }
+              },
+              {
+                "key": "chevre",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-GOAT",
+                  "version": 1
+                }
+              },
+              {
+                "key": "poule",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-HEN",
+                  "version": 2
+                }
+              }
+            ],
+            "correctKey": "mangue"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-PS-1207-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-PS-1207-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-PS-1207-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-PS-1207-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-PS-1207-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are DEC-ILLUS-01 candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P05B-ART-PS-CLOTH-RED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un tissu rouge.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1207-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-BASKET-YELLOW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un panier jaune.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1207-1:choice:panier-jaune"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-BASKET-RED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un panier rouge.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1207-1:choice:panier-rouge"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-TOMATO",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une tomate.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1207-1:choice:tomate"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-LEMON",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un citron.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1207-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-PS-BALL-BLUE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une balle bleue.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1207-2:choice:balle-bleue"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-BANANA",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une banane jaune.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1207-2:choice:banane"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-PS-BALL-YELLOW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une balle jaune.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1207-2:choice:balle-jaune"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-PINEAPPLE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un ananas.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1207-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-MANGO",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une mangue jaune et orange.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1207-3:choice:mangue"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-GOAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une chèvre.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1207-3:choice:chevre"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-HEN",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une poule.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1207-3:choice:poule"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1207-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1207-1:intro_audio"
+        ],
+        "transcriptFr": "Au marché, il y a des couleurs partout. Regarde ce tissu. Il est rouge, tout rouge."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1207-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1207-1:prompt_audio"
+        ],
+        "transcriptFr": "Touche le panier rouge."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1207-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1207-1:help_audio"
+        ],
+        "transcriptFr": "Cherche un panier. Puis regarde sa couleur : rouge comme le tissu."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1207-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1207-1:positive_audio"
+        ],
+        "transcriptFr": "Oui, c’est le panier rouge."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1207-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1207-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute : le panier rouge. Un panier, et rouge."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1207-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1207-2:intro_audio"
+        ],
+        "transcriptFr": "La marchande vend aussi des jouets. Regarde ce citron : il est jaune. Maintenant, écoute bien."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1207-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1207-2:prompt_audio"
+        ],
+        "transcriptFr": "Touche la balle jaune."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1207-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1207-2:help_audio"
+        ],
+        "transcriptFr": "Cherche une balle. Puis regarde sa couleur : jaune comme le citron."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1207-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1207-2:positive_audio"
+        ],
+        "transcriptFr": "Oui, c’est la balle jaune."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1207-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1207-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute : la balle jaune. Une balle, et jaune."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1207-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1207-3:intro_audio"
+        ],
+        "transcriptFr": "Regarde comment je fais. Voici un ananas. On le mange : c’est un fruit. Écoute ce que je cherche maintenant."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1207-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1207-3:prompt_audio"
+        ],
+        "transcriptFr": "Touche le fruit."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1207-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1207-3:help_audio"
+        ],
+        "transcriptFr": "Un fruit, ça se mange. Un animal, ça marche et ça bouge."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1207-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1207-3:positive_audio"
+        ],
+        "transcriptFr": "Oui, la mangue est un fruit. On la mange."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1207-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1207-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cherche ce qu’on mange, comme l’ananas."
+      }
+    ]
+  }
+}

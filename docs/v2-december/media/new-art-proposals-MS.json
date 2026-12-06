@@ -1,0 +1,20 @@
+[
+  {
+    "mediaId": "MED2-DEC-ART-HOUSE-ROOF-CIRCLE",
+    "altFr": "Un carré jaune avec un rond rouge posé dessus.",
+    "brief": "Same flat style and same yellow square as MED2-DEC-ART-HOUSE-SHAPES, but a red circle sits on top where the roof should be. Used as a wrong assembled choice next to HOUSE-SHAPES so the configuration stays visible while the child chooses (the intro picture disappears during the activity).",
+    "slots": ["2026-12-11/MS"]
+  },
+  {
+    "mediaId": "MED2-DEC-ART-HOUSE-ROOF-SQUARE",
+    "altFr": "Un carré jaune avec un petit carré rouge posé dessus.",
+    "brief": "Same flat style and same yellow square as MED2-DEC-ART-HOUSE-SHAPES, with a small red square on top instead of a triangle roof. Wrong assembled choice for a 'which house is built like the model' item.",
+    "slots": ["2026-12-11/MS"]
+  },
+  {
+    "mediaId": "MED2-DEC-ART-MARKS-SAMPLES",
+    "altFr": "Trois bandes de papier : des traits droits, des vagues et des points.",
+    "brief": "Three horizontal paper strips on a plain background, each filled with one kind of hand-drawn crayon mark: straight lines, wavy lines, dots. Same crayon colour on all three so only the mark changes. No text.",
+    "slots": ["2026-12-24/MS"]
+  }
+]

@@ -1,0 +1,44 @@
+[
+  {
+    "mediaId": "MED2-DEC-ART-COLLECTION-MANGO-6",
+    "altFr": "Six mangues.",
+    "brief": "Exactly 6 whole mangoes (same sprite as MED2-PILOT-ART-MANGO, same size), clearly separated in two loose rows, plain light background. Needed because the library N-LAYOUT quantity ids are single-sprite aliases that only render as a collection inside compare_quantities / match_equal_sets; sort_by_group and listen_and_choose items need real multi-object pictures. GS numeral-to-collection sorting is currently limited to 5.",
+    "slots": ["GS:2026-12-09", "GS:2026-12-31"]
+  },
+  {
+    "mediaId": "MED2-DEC-ART-COLLECTION-SHELL-7",
+    "altFr": "Sept coquillages.",
+    "brief": "Exactly 7 shells (same sprite as MED2-PILOT-ART-SHELL), scattered evenly without overlap, plain light background. Same reason as COLLECTION-MANGO-6: a real collection picture usable as a sort_by_group item under a numeral card.",
+    "slots": ["GS:2026-12-09", "GS:2026-12-31"]
+  },
+  {
+    "mediaId": "MED2-DEC-ART-COLLECTION-SEED-8",
+    "altFr": "Huit graines.",
+    "brief": "Exactly 8 seeds (same sprite as MED2-P04-ART-B2-GS-SEED), in two rows of four with clear gaps, plain light background. Real collection picture for sorting under numeral cards.",
+    "slots": ["GS:2026-12-09", "GS:2026-12-31"]
+  },
+  {
+    "mediaId": "MED2-DEC-ART-COLLECTION-FLOWER-9",
+    "altFr": "Neuf fleurs.",
+    "brief": "Exactly 9 flowers (same sprite as the B5-PS-FLOWERS pictures), spread in a loose three-by-three arrangement, plain light background. Real collection picture for sorting under numeral cards.",
+    "slots": ["GS:2026-12-09", "GS:2026-12-31"]
+  },
+  {
+    "mediaId": "MED2-DEC-ART-COLLECTION-BEAD-10",
+    "altFr": "Dix perles rouges.",
+    "brief": "Exactly 10 red beads (same sprite as MED2-P04-ART-B4-GS-BEAD), in two rows of five, not threaded, plain light background. Real collection picture of ten for sorting under the numeral 10 card, so the month-end lesson titled « compter jusqu’à dix » can actually reach ten.",
+    "slots": ["GS:2026-12-31"]
+  },
+  {
+    "mediaId": "MED2-DEC-ART-NUMBER-STRIP-GAP-6",
+    "altFr": "Une bande de nombres de un à dix : la case du six est vide.",
+    "brief": "Typographic number strip: ten equal cream cells in one row, navy numerals 1 to 10 in the same font as the DEC numeral cards, except cell 6 which is empty with a dashed outline. No arrows, no highlights. Lets the missing-value item of 2026-12-11 be seen instead of only heard.",
+    "slots": ["GS:2026-12-11"]
+  },
+  {
+    "mediaId": "MED2-DEC-ART-UMBRELLA-CLOSED",
+    "altFr": "Un parapluie fermé.",
+    "brief": "The same umbrella as MED2-P04-ART-B2-GS-UMBRELLA, closed and standing upright, alone on a plain light background. Would allow a precise attribute item (open / closed umbrella) in the rain vocabulary lesson; the current lesson works without it.",
+    "slots": ["GS:2026-12-01"]
+  }
+]

@@ -1,0 +1,589 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-1220",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2026-12-29",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Une mangue pour chaque bol",
+      "parentSummaryFr": "Votre enfant met une seule mangue dans chaque bol, puis cherche le groupe où il y a le moins de pommes. À table, si vous voulez, donnez-lui un fruit par personne à distribuer, un pour chacun. C’est facultatif.",
+      "objectiveIds": [
+        "MAT.CARD.PS.01"
+      ],
+      "activities": [
+        {
+          "key": "ps1229-1",
+          "kind": "build_collection",
+          "objectiveId": "MAT.CARD.PS.01",
+          "introFr": "Regarde comment je fais. Voici une table. Je lui donne une tasse, une seule. La table a sa tasse.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-MS-DEMO-CUP-ONE",
+            "version": 2
+          },
+          "promptFr": "Mets une mangue dans chaque bol.",
+          "helpFr": "Regarde un bol, puis l’autre. Chacun veut une seule mangue.",
+          "positiveFr": "Oui, chaque bol a sa mangue.",
+          "retryFr": "Pas encore. Un bol, une mangue. Regarde chaque bol.",
+          "params": {
+            "token": {
+              "labelFr": "une mangue",
+              "illustration": {
+                "mediaId": "MED2-PILOT-ART-MANGO",
+                "version": 2
+              }
+            },
+            "supply": 3,
+            "targets": [
+              {
+                "key": "bol-un",
+                "labelFr": "le premier bol",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-BOWL",
+                  "version": 1
+                },
+                "count": 1
+              },
+              {
+                "key": "bol-deux",
+                "labelFr": "le deuxième bol",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-BOWL",
+                  "version": 1
+                },
+                "count": 1
+              }
+            ],
+            "showNumbers": false
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-PS-1229-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-PS-1229-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-PS-1229-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-PS-1229-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-PS-1229-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1229-2",
+          "kind": "build_collection",
+          "objectiveId": "MAT.CARD.PS.01",
+          "introFr": "Toute la famille arrive pour le goûter. Il faut un bol de plus.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-MS-MEAL-CHILD-EAT",
+            "version": 1
+          },
+          "promptFr": "Une mangue pour chaque bol.",
+          "helpFr": "Montre les bols un par un. A-t-il sa mangue ? Une seule.",
+          "positiveFr": "Bravo, chaque bol a une mangue. Bon goûter !",
+          "retryFr": "Pas encore. Regarde chaque bol. Une seule mangue dans chacun.",
+          "params": {
+            "token": {
+              "labelFr": "une mangue",
+              "illustration": {
+                "mediaId": "MED2-PILOT-ART-MANGO",
+                "version": 2
+              }
+            },
+            "supply": 4,
+            "targets": [
+              {
+                "key": "bol-un",
+                "labelFr": "le premier bol",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-BOWL",
+                  "version": 1
+                },
+                "count": 1
+              },
+              {
+                "key": "bol-deux",
+                "labelFr": "le deuxième bol",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-BOWL",
+                  "version": 1
+                },
+                "count": 1
+              },
+              {
+                "key": "bol-trois",
+                "labelFr": "le troisième bol",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-BOWL",
+                  "version": 1
+                },
+                "count": 1
+              }
+            ],
+            "showNumbers": false
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-PS-1229-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-PS-1229-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-PS-1229-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-PS-1229-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-PS-1229-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1229-3",
+          "kind": "compare_quantities",
+          "objectiveId": "MAT.CARD.PS.01",
+          "introFr": "Au goûter, il y a aussi des pommes. Regarde comment je fais avec des tasses : une du haut avec la tasse du bas. En bas, il n’y en a plus : en bas, il y en a moins.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-PS-DEMO-CUPS-PAIR",
+            "version": 1
+          },
+          "promptFr": "Où y a-t-il le moins de pommes ?",
+          "helpFr": "Compare deux groupes : une pomme ici avec une pomme là. Lequel n’en a plus ?",
+          "positiveFr": "Oui, ici il y a le moins de pommes : une seule.",
+          "retryFr": "Pas encore. Cherche le groupe où il y a très peu de pommes.",
+          "params": {
+            "target": "fewest",
+            "groups": [
+              {
+                "key": "groupe-1",
+                "labelFr": "le premier groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-MS-APPLE-3-COMPACT",
+                  "version": 1
+                },
+                "quantity": 3,
+                "distribution": "compact"
+              },
+              {
+                "key": "groupe-2",
+                "labelFr": "le deuxième groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-MS-APPLE-1-SPREAD",
+                  "version": 1
+                },
+                "quantity": 1,
+                "distribution": "spread"
+              },
+              {
+                "key": "groupe-3",
+                "labelFr": "le troisième groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-MS-APPLE-2-SPREAD",
+                  "version": 1
+                },
+                "quantity": 2,
+                "distribution": "spread"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-PS-1229-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-PS-1229-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-PS-1229-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-PS-1229-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-PS-1229-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are DEC-ILLUS-01 candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-B3-MS-DEMO-CUP-ONE",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une tasse comme modèle, et une table avec une tasse.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1229-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-MANGO",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une mangue jaune et orange.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1229-1:token",
+          "PS:ps1229-2:token"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-BOWL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un bol.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1229-1:target:bol-un",
+          "PS:ps1229-1:target:bol-deux",
+          "PS:ps1229-2:target:bol-un",
+          "PS:ps1229-2:target:bol-deux",
+          "PS:ps1229-2:target:bol-trois"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-MEAL-CHILD-EAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un enfant mange dans son bol.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1229-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-DEMO-CUPS-PAIR",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "En haut trois tasses, en bas une tasse.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1229-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-MS-APPLE-3-COMPACT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une pomme rouge.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1229-3:group:groupe-1"
+        ],
+        "group": {
+          "quantity": 3,
+          "layout": "COMPACT",
+          "shellStyle": "MED2-P04-ART-B3-MS-APPLE",
+          "cells": [
+            [
+              16,
+              16
+            ],
+            [
+              24,
+              16
+            ],
+            [
+              20,
+              24
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-MS-APPLE-1-SPREAD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une pomme rouge.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1229-3:group:groupe-2"
+        ],
+        "group": {
+          "quantity": 1,
+          "layout": "SPREAD",
+          "shellStyle": "MED2-P04-ART-B3-MS-APPLE",
+          "cells": [
+            [
+              20,
+              20
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-MS-APPLE-2-SPREAD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une pomme rouge.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1229-3:group:groupe-3"
+        ],
+        "group": {
+          "quantity": 2,
+          "layout": "SPREAD",
+          "shellStyle": "MED2-P04-ART-B3-MS-APPLE",
+          "cells": [
+            [
+              6,
+              6
+            ],
+            [
+              34,
+              34
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-MS-APPLE",
+        "version": 1,
+        "kind": "illustration",
+        "role": "style-master",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une pomme rouge.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes. Single sprite repeated by the player at the group cells; never shown alone here.",
+        "usedBy": []
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1229-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1229-1:intro_audio"
+        ],
+        "transcriptFr": "Regarde comment je fais. Voici une table. Je lui donne une tasse, une seule. La table a sa tasse."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1229-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1229-1:prompt_audio"
+        ],
+        "transcriptFr": "Mets une mangue dans chaque bol."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1229-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1229-1:help_audio"
+        ],
+        "transcriptFr": "Regarde un bol, puis l’autre. Chacun veut une seule mangue."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1229-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1229-1:positive_audio"
+        ],
+        "transcriptFr": "Oui, chaque bol a sa mangue."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1229-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1229-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Un bol, une mangue. Regarde chaque bol."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1229-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1229-2:intro_audio"
+        ],
+        "transcriptFr": "Toute la famille arrive pour le goûter. Il faut un bol de plus."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1229-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1229-2:prompt_audio"
+        ],
+        "transcriptFr": "Une mangue pour chaque bol."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1229-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1229-2:help_audio"
+        ],
+        "transcriptFr": "Montre les bols un par un. A-t-il sa mangue ? Une seule."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1229-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1229-2:positive_audio"
+        ],
+        "transcriptFr": "Bravo, chaque bol a une mangue. Bon goûter !"
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1229-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1229-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Regarde chaque bol. Une seule mangue dans chacun."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1229-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1229-3:intro_audio"
+        ],
+        "transcriptFr": "Au goûter, il y a aussi des pommes. Regarde comment je fais avec des tasses : une du haut avec la tasse du bas. En bas, il n’y en a plus : en bas, il y en a moins."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1229-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1229-3:prompt_audio"
+        ],
+        "transcriptFr": "Où y a-t-il le moins de pommes ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1229-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1229-3:help_audio"
+        ],
+        "transcriptFr": "Compare deux groupes : une pomme ici avec une pomme là. Lequel n’en a plus ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1229-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1229-3:positive_audio"
+        ],
+        "transcriptFr": "Oui, ici il y a le moins de pommes : une seule."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1229-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1229-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cherche le groupe où il y a très peu de pommes."
+      }
+    ],
+    "groupCanvas": {
+      "grid": 40,
+      "rule": "Every <SPRITE>-Q-LAYOUT id is an alias of its single sprite (same bytes, same digest), never a drawing of a collection. The player repeats the single sprite at the fixed cells for the lesson quantity and distribution."
+    }
+  }
+}

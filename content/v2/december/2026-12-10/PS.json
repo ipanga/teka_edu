@@ -1,0 +1,639 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-1208",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2026-12-10",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "La même forme",
+      "parentSummaryFr": "Votre enfant range des formes avec le modèle de la même forme, même si la couleur ou la taille change : les ronds, les carrés, les triangles. À la maison, si vous voulez, cherchez ensemble des objets ronds, comme une assiette ou un bol. C’est facultatif.",
+      "objectiveIds": [
+        "MAT.SHAPE.PS.01"
+      ],
+      "activities": [
+        {
+          "key": "ps1210-1",
+          "kind": "sort_by_group",
+          "objectiveId": "MAT.SHAPE.PS.01",
+          "introFr": "Regarde ce rond jaune. Il va avec le grand rond rouge. La couleur change, mais c’est la même forme : ronde.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-YELLOW",
+            "version": 1
+          },
+          "promptFr": "Mets chaque forme avec la même forme.",
+          "helpFr": "Regarde le bord de la forme. Rond tout autour, ou avec des coins ?",
+          "positiveFr": "Oui, les ronds avec le rond, les carrés avec le carré.",
+          "retryFr": "Pas encore. Oublie la couleur. Regarde seulement la forme.",
+          "params": {
+            "groups": [
+              {
+                "key": "ronds",
+                "labelFr": "les ronds",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-RED-BIG",
+                  "version": 1
+                }
+              },
+              {
+                "key": "carres",
+                "labelFr": "les carrés",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-YELLOW-BIG",
+                  "version": 1
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "rond-bleu",
+                "labelFr": "le petit rond bleu",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-BLUE-SMALL",
+                  "version": 1
+                },
+                "groupKey": "ronds"
+              },
+              {
+                "key": "carre-rouge",
+                "labelFr": "le petit carré rouge",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-RED-SMALL",
+                  "version": 1
+                },
+                "groupKey": "carres"
+              },
+              {
+                "key": "carre-bleu",
+                "labelFr": "le carré bleu",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-BLUE",
+                  "version": 1
+                },
+                "groupKey": "carres"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-PS-1210-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-PS-1210-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-PS-1210-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-PS-1210-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-PS-1210-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1210-2",
+          "kind": "sort_by_group",
+          "objectiveId": "MAT.SHAPE.PS.01",
+          "introFr": "Regarde la maison d’Oka. Le toit est un triangle. Il a trois pointes.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-HOUSE-SHAPES",
+            "version": 1
+          },
+          "promptFr": "Range chaque forme avec la même forme.",
+          "helpFr": "Une forme à la fois. Regarde si elle a des pointes.",
+          "positiveFr": "Oui, les triangles ensemble, les ronds ensemble.",
+          "retryFr": "Pas encore. Grand ou petit, c’est la forme qui compte.",
+          "params": {
+            "groups": [
+              {
+                "key": "ronds",
+                "labelFr": "les ronds",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-YELLOW",
+                  "version": 1
+                }
+              },
+              {
+                "key": "triangles",
+                "labelFr": "les triangles",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-BLUE-BIG",
+                  "version": 1
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "triangle-jaune",
+                "labelFr": "le petit triangle jaune",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-YELLOW-SMALL",
+                  "version": 1
+                },
+                "groupKey": "triangles"
+              },
+              {
+                "key": "rond-rouge",
+                "labelFr": "le grand rond rouge",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-RED-BIG",
+                  "version": 1
+                },
+                "groupKey": "ronds"
+              },
+              {
+                "key": "triangle-rouge",
+                "labelFr": "le triangle rouge",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-RED",
+                  "version": 1
+                },
+                "groupKey": "triangles"
+              },
+              {
+                "key": "rond-bleu",
+                "labelFr": "le petit rond bleu",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-BLUE-SMALL",
+                  "version": 1
+                },
+                "groupKey": "ronds"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-PS-1210-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-PS-1210-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-PS-1210-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-PS-1210-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-PS-1210-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1210-3",
+          "kind": "sort_by_group",
+          "objectiveId": "MAT.SHAPE.PS.01",
+          "introFr": "Maintenant, il y a trois modèles. Ils sont petits. Les autres formes sont grandes.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Mets chaque forme avec la même forme.",
+          "helpFr": "Regarde un modèle, puis cherche la forme pareille.",
+          "positiveFr": "Bravo, chaque forme est avec sa forme.",
+          "retryFr": "Pas encore. Regarde la forme, pas la couleur ni la taille.",
+          "params": {
+            "groups": [
+              {
+                "key": "carres",
+                "labelFr": "les carrés",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-RED-SMALL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "triangles",
+                "labelFr": "les triangles",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-YELLOW-SMALL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "ronds",
+                "labelFr": "les ronds",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-BLUE-SMALL",
+                  "version": 1
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "carre-jaune",
+                "labelFr": "le grand carré jaune",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-YELLOW-BIG",
+                  "version": 1
+                },
+                "groupKey": "carres"
+              },
+              {
+                "key": "rond-rouge",
+                "labelFr": "le grand rond rouge",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-RED-BIG",
+                  "version": 1
+                },
+                "groupKey": "ronds"
+              },
+              {
+                "key": "triangle-bleu",
+                "labelFr": "le grand triangle bleu",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-BLUE-BIG",
+                  "version": 1
+                },
+                "groupKey": "triangles"
+              },
+              {
+                "key": "carre-bleu",
+                "labelFr": "le carré bleu",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-BLUE",
+                  "version": 1
+                },
+                "groupKey": "carres"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-PS-1210-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-PS-1210-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-PS-1210-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-PS-1210-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-PS-1210-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are DEC-ILLUS-01 candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-YELLOW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un rond jaune.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Medium flat yellow circle centred on a cream card.",
+        "usedBy": [
+          "PS:ps1210-1:intro_illustration",
+          "PS:ps1210-2:group:ronds"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-RED-BIG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un grand rond rouge.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Large flat red circle centred on a cream card.",
+        "usedBy": [
+          "PS:ps1210-1:group:ronds",
+          "PS:ps1210-2:item:rond-rouge",
+          "PS:ps1210-3:item:rond-rouge"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-YELLOW-BIG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un grand carré jaune.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Large flat yellow square, sides horizontal.",
+        "usedBy": [
+          "PS:ps1210-1:group:carres",
+          "PS:ps1210-3:item:carre-jaune"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-BLUE-SMALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un petit rond bleu.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Small flat blue circle centred on a cream card.",
+        "usedBy": [
+          "PS:ps1210-1:item:rond-bleu",
+          "PS:ps1210-2:item:rond-bleu",
+          "PS:ps1210-3:group:ronds"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-RED-SMALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un petit carré rouge.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Small flat red square, sides horizontal.",
+        "usedBy": [
+          "PS:ps1210-1:item:carre-rouge",
+          "PS:ps1210-3:group:carres"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-BLUE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un carré bleu.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Medium flat blue square, sides horizontal.",
+        "usedBy": [
+          "PS:ps1210-1:item:carre-bleu",
+          "PS:ps1210-3:item:carre-bleu"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-HOUSE-SHAPES",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une maison faite d’un carré jaune et d’un triangle rouge.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Yellow square with a red triangle on top as a roof, flat shapes.",
+        "usedBy": [
+          "PS:ps1210-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-BLUE-BIG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un grand triangle bleu.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Large flat blue equilateral triangle, point up.",
+        "usedBy": [
+          "PS:ps1210-2:group:triangles",
+          "PS:ps1210-3:item:triangle-bleu"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-YELLOW-SMALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un petit triangle jaune.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Small flat yellow equilateral triangle, point up.",
+        "usedBy": [
+          "PS:ps1210-2:item:triangle-jaune",
+          "PS:ps1210-3:group:triangles"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-RED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un triangle rouge.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Medium flat red equilateral triangle, point up.",
+        "usedBy": [
+          "PS:ps1210-2:item:triangle-rouge"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1210-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1210-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1210-1:intro_audio"
+        ],
+        "transcriptFr": "Regarde ce rond jaune. Il va avec le grand rond rouge. La couleur change, mais c’est la même forme : ronde."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1210-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1210-1:prompt_audio"
+        ],
+        "transcriptFr": "Mets chaque forme avec la même forme."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1210-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1210-1:help_audio"
+        ],
+        "transcriptFr": "Regarde le bord de la forme. Rond tout autour, ou avec des coins ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1210-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1210-1:positive_audio"
+        ],
+        "transcriptFr": "Oui, les ronds avec le rond, les carrés avec le carré."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1210-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1210-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Oublie la couleur. Regarde seulement la forme."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1210-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1210-2:intro_audio"
+        ],
+        "transcriptFr": "Regarde la maison d’Oka. Le toit est un triangle. Il a trois pointes."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1210-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1210-2:prompt_audio"
+        ],
+        "transcriptFr": "Range chaque forme avec la même forme."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1210-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1210-2:help_audio"
+        ],
+        "transcriptFr": "Une forme à la fois. Regarde si elle a des pointes."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1210-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1210-2:positive_audio"
+        ],
+        "transcriptFr": "Oui, les triangles ensemble, les ronds ensemble."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1210-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1210-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Grand ou petit, c’est la forme qui compte."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1210-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1210-3:intro_audio"
+        ],
+        "transcriptFr": "Maintenant, il y a trois modèles. Ils sont petits. Les autres formes sont grandes."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1210-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1210-3:prompt_audio"
+        ],
+        "transcriptFr": "Mets chaque forme avec la même forme."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1210-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1210-3:help_audio"
+        ],
+        "transcriptFr": "Regarde un modèle, puis cherche la forme pareille."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1210-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1210-3:positive_audio"
+        ],
+        "transcriptFr": "Bravo, chaque forme est avec sa forme."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1210-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1210-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Regarde la forme, pas la couleur ni la taille."
+      }
+    ]
+  }
+}

@@ -1,0 +1,759 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-1220",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-12-29",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Revoir : combien et quel rang ?",
+      "parentSummaryFr": "Révision : votre enfant compare des groupes jusqu’à six et trouve où il y en a le plus ou le moins, même quand la place prise trompe, puis retrouve la case où est Oka sur une bande. À la maison, si vous voulez, comparez deux tas de cailloux en les mettant face à face, un par un. C’est facultatif.",
+      "objectiveIds": [
+        "MAT.CARD.MS.01",
+        "MAT.ORD.MS.01"
+      ],
+      "activities": [
+        {
+          "key": "ms1229-1",
+          "kind": "compare_quantities",
+          "objectiveId": "MAT.CARD.MS.01",
+          "introFr": "Exemple avec des citrons : on les met deux par deux. En bas, il en reste un tout seul : il y en a plus en bas.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-MS-DEMO-LEMON-PAIRS",
+            "version": 1
+          },
+          "promptFr": "Touche le groupe où il y a le plus de coquillages.",
+          "helpFr": "Ne regarde pas seulement la place prise. Compte les coquillages de chaque groupe.",
+          "positiveFr": "Oui : six coquillages serrés, c’est le plus.",
+          "retryFr": "Pas encore. Des coquillages serrés peuvent être plus nombreux. Compte-les.",
+          "params": {
+            "target": "most",
+            "groups": [
+              {
+                "key": "premier",
+                "labelFr": "premier groupe",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-GROUP-4-SPREAD",
+                  "version": 2
+                },
+                "quantity": 4,
+                "distribution": "spread"
+              },
+              {
+                "key": "deuxieme",
+                "labelFr": "deuxième groupe",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-GROUP-6-COMPACT",
+                  "version": 2
+                },
+                "quantity": 6,
+                "distribution": "compact"
+              },
+              {
+                "key": "troisieme",
+                "labelFr": "troisième groupe",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-GROUP-5-COMPACT",
+                  "version": 2
+                },
+                "quantity": 5,
+                "distribution": "compact"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-MS-1229-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-MS-1229-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-MS-1229-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-MS-1229-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-MS-1229-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1229-2",
+          "kind": "compare_quantities",
+          "objectiveId": "MAT.CARD.MS.01",
+          "introFr": "Exemple : à gauche, deux cailloux bien écartés ; à droite, quatre cailloux serrés. Les deux écartés prennent de la place, mais ils sont moins nombreux.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-GS-DEMO-PEBBLE-2-4",
+            "version": 1
+          },
+          "promptFr": "Touche le groupe où il y a le moins de cailloux.",
+          "helpFr": "Le moins, c’est le plus petit nombre. Compte chaque groupe, un caillou à la fois.",
+          "positiveFr": "Bravo : quatre cailloux, c’est le moins, même s’ils sont écartés.",
+          "retryFr": "Pas encore. Écartés ou serrés, compte bien chaque groupe.",
+          "params": {
+            "target": "fewest",
+            "groups": [
+              {
+                "key": "premier",
+                "labelFr": "premier groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-6-COMPACT",
+                  "version": 1
+                },
+                "quantity": 6,
+                "distribution": "compact"
+              },
+              {
+                "key": "deuxieme",
+                "labelFr": "deuxième groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-5-SPREAD",
+                  "version": 1
+                },
+                "quantity": 5,
+                "distribution": "spread"
+              },
+              {
+                "key": "troisieme",
+                "labelFr": "troisième groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-4-SPREAD",
+                  "version": 1
+                },
+                "quantity": 4,
+                "distribution": "spread"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-MS-1229-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-MS-1229-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-MS-1229-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-MS-1229-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-MS-1229-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1229-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.ORD.MS.01",
+          "introFr": "Rappelle-toi la bande de sept cases. On compte toujours depuis le début, la case de la feuille.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-GS-WEEK-DEMO-SAT-SUN",
+            "version": 1
+          },
+          "promptFr": "Touche la bande où Oka est sur la deuxième case.",
+          "helpFr": "Pose ton doigt sur la feuille, la première case, puis compte.",
+          "positiveFr": "Oui : un, deux. Oka est sur la deuxième case.",
+          "retryFr": "Pas encore. Compte depuis la feuille, une case à la fois.",
+          "params": {
+            "choices": [
+              {
+                "key": "case-3",
+                "labelFr": "Oka sur le coquillage",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-WEEK-OKA-3",
+                  "version": 1
+                }
+              },
+              {
+                "key": "case-2",
+                "labelFr": "Oka sur la fleur",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-WEEK-OKA-2",
+                  "version": 1
+                }
+              },
+              {
+                "key": "case-4",
+                "labelFr": "Oka sur la balle",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-WEEK-OKA-4",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "case-2"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-MS-1229-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-MS-1229-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-MS-1229-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-MS-1229-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-MS-1229-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are DEC-ILLUS-01 candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-B3-MS-DEMO-LEMON-PAIRS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "En haut, deux citrons bien écartés. En bas, trois citrons serrés.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1229-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-GROUP-4-SPREAD",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un coquillage.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1229-1:group:premier"
+        ],
+        "group": {
+          "quantity": 4,
+          "layout": "SPREAD",
+          "shellStyle": "MED2-PILOT-ART-SHELL",
+          "cells": [
+            [
+              6,
+              6
+            ],
+            [
+              34,
+              6
+            ],
+            [
+              13,
+              20
+            ],
+            [
+              34,
+              34
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-GROUP-6-COMPACT",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un coquillage.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1229-1:group:deuxieme"
+        ],
+        "group": {
+          "quantity": 6,
+          "layout": "COMPACT",
+          "shellStyle": "MED2-PILOT-ART-SHELL",
+          "cells": [
+            [
+              16,
+              12
+            ],
+            [
+              24,
+              12
+            ],
+            [
+              12,
+              20
+            ],
+            [
+              20,
+              20
+            ],
+            [
+              28,
+              20
+            ],
+            [
+              20,
+              28
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-GROUP-5-COMPACT",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un coquillage.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1229-1:group:troisieme"
+        ],
+        "group": {
+          "quantity": 5,
+          "layout": "COMPACT",
+          "shellStyle": "MED2-PILOT-ART-SHELL",
+          "cells": [
+            [
+              16,
+              16
+            ],
+            [
+              24,
+              16
+            ],
+            [
+              12,
+              24
+            ],
+            [
+              20,
+              24
+            ],
+            [
+              28,
+              24
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-DEMO-PEBBLE-2-4",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "À gauche, deux cailloux bien écartés. À droite, quatre cailloux serrés.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1229-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-6-COMPACT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un caillou.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1229-2:group:premier"
+        ],
+        "group": {
+          "quantity": 6,
+          "layout": "COMPACT",
+          "shellStyle": "MED2-P04-ART-B2-GS-PEBBLE",
+          "cells": [
+            [
+              16,
+              12
+            ],
+            [
+              24,
+              12
+            ],
+            [
+              12,
+              20
+            ],
+            [
+              20,
+              20
+            ],
+            [
+              28,
+              20
+            ],
+            [
+              20,
+              28
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-5-SPREAD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un caillou.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1229-2:group:deuxieme"
+        ],
+        "group": {
+          "quantity": 5,
+          "layout": "SPREAD",
+          "shellStyle": "MED2-P04-ART-B2-GS-PEBBLE",
+          "cells": [
+            [
+              6,
+              6
+            ],
+            [
+              34,
+              6
+            ],
+            [
+              13,
+              20
+            ],
+            [
+              20,
+              34
+            ],
+            [
+              34,
+              34
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-4-SPREAD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un caillou.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1229-2:group:troisieme"
+        ],
+        "group": {
+          "quantity": 4,
+          "layout": "SPREAD",
+          "shellStyle": "MED2-P04-ART-B2-GS-PEBBLE",
+          "cells": [
+            [
+              6,
+              6
+            ],
+            [
+              34,
+              6
+            ],
+            [
+              13,
+              20
+            ],
+            [
+              34,
+              34
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-WEEK-DEMO-SAT-SUN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Deux bandes de sept cases : Oka est sur la sixième, puis sur la septième.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1229-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-WEEK-OKA-3",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "La bande de sept cases : Oka est sur la troisième, la case du coquillage.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1229-3:choice:case-3"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-WEEK-OKA-2",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "La bande de sept cases : Oka est sur la deuxième, la case de la fleur.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1229-3:choice:case-2"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-WEEK-OKA-4",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "La bande de sept cases : Oka est sur la quatrième, la case de la balle.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1229-3:choice:case-4"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-SHELL",
+        "version": 2,
+        "kind": "illustration",
+        "role": "style-master",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un coquillage.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes. Single sprite repeated by the player at the group cells; never shown alone here.",
+        "usedBy": []
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-PEBBLE",
+        "version": 1,
+        "kind": "illustration",
+        "role": "style-master",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un caillou.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes. Single sprite repeated by the player at the group cells; never shown alone here.",
+        "usedBy": []
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1229-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1229-1:intro_audio"
+        ],
+        "transcriptFr": "Exemple avec des citrons : on les met deux par deux. En bas, il en reste un tout seul : il y en a plus en bas."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1229-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1229-1:prompt_audio"
+        ],
+        "transcriptFr": "Touche le groupe où il y a le plus de coquillages."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1229-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1229-1:help_audio"
+        ],
+        "transcriptFr": "Ne regarde pas seulement la place prise. Compte les coquillages de chaque groupe."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1229-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1229-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : six coquillages serrés, c’est le plus."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1229-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1229-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Des coquillages serrés peuvent être plus nombreux. Compte-les."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1229-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1229-2:intro_audio"
+        ],
+        "transcriptFr": "Exemple : à gauche, deux cailloux bien écartés ; à droite, quatre cailloux serrés. Les deux écartés prennent de la place, mais ils sont moins nombreux."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1229-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1229-2:prompt_audio"
+        ],
+        "transcriptFr": "Touche le groupe où il y a le moins de cailloux."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1229-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1229-2:help_audio"
+        ],
+        "transcriptFr": "Le moins, c’est le plus petit nombre. Compte chaque groupe, un caillou à la fois."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1229-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1229-2:positive_audio"
+        ],
+        "transcriptFr": "Bravo : quatre cailloux, c’est le moins, même s’ils sont écartés."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1229-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1229-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écartés ou serrés, compte bien chaque groupe."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1229-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1229-3:intro_audio"
+        ],
+        "transcriptFr": "Rappelle-toi la bande de sept cases. On compte toujours depuis le début, la case de la feuille."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1229-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1229-3:prompt_audio"
+        ],
+        "transcriptFr": "Touche la bande où Oka est sur la deuxième case."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1229-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1229-3:help_audio"
+        ],
+        "transcriptFr": "Pose ton doigt sur la feuille, la première case, puis compte."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1229-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1229-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : un, deux. Oka est sur la deuxième case."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1229-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1229-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Compte depuis la feuille, une case à la fois."
+      }
+    ],
+    "groupCanvas": {
+      "grid": 40,
+      "rule": "Every <SPRITE>-Q-LAYOUT id is an alias of its single sprite (same bytes, same digest), never a drawing of a collection. The player repeats the single sprite at the fixed cells for the lesson quantity and distribution."
+    }
+  }
+}

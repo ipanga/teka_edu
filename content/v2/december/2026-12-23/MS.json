@@ -1,0 +1,557 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-1217",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-12-23",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Je décris, tu trouves",
+      "parentSummaryFr": "Sur l’écran, votre enfant écoute une phrase longue qui dit qui, ce qu’il fait et où, puis touche la scène qui va avec. Ensuite, avec vous, il joue à « je décris, tu trouves » : ce jeu à deux n’est pas observé par l’application et rien n’est noté. C’est facultatif.",
+      "objectiveIds": [
+        "LAN.DISC.MS.01",
+        "LAN.SYN.MS.01"
+      ],
+      "activities": [
+        {
+          "key": "ms1223-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.SYN.MS.01",
+          "introFr": "Écoute bien toute la phrase : elle dit qui, ce qu’il fait et où. Exemple : un garçon regarde un livre, assis sur une natte.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B4-GS-BOY-READ-MAT",
+            "version": 1
+          },
+          "promptFr": "Sur la natte, la fille dort tranquillement. Touche cette image.",
+          "helpFr": "Écoute trois choses : qui ? que fait-elle ? où est-elle ?",
+          "positiveFr": "Oui : la fille dort, et elle est sur la natte.",
+          "retryFr": "Pas encore. Il faut les deux : elle dort, et elle est sur la natte.",
+          "params": {
+            "choices": [
+              {
+                "key": "dort-arbre",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-GIRL-SLEEP-TREE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "mange-natte",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-GIRL-EAT-MAT",
+                  "version": 1
+                }
+              },
+              {
+                "key": "dort-natte",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-GIRL-SLEEP-MAT",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "dort-natte"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-MS-1223-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-MS-1223-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-MS-1223-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-MS-1223-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-MS-1223-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1223-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.SYN.MS.01",
+          "introFr": "Exemple : sous l’arbre, une fille regarde un livre. La phrase dit qui, ce qu’elle fait et où elle est.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-MS-GIRL-READ-TREE",
+            "version": 1
+          },
+          "promptFr": "Près de la maison, le garçon court très vite. Touche cette image.",
+          "helpFr": "Écoute bien : une fille ou un garçon ? Sous l’arbre, ou près de la maison ?",
+          "positiveFr": "Bravo : c’est le garçon qui court près de la maison.",
+          "retryFr": "Pas encore. Écoute encore : le garçon, près de la maison.",
+          "params": {
+            "choices": [
+              {
+                "key": "garcon-maison",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P05B-ART-MS-BOY-RUN-HOUSE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "fille-maison",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-MS-GIRL-RUN-HOUSE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "garcon-arbre",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-MS-BOY-RUN-TREE",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "garcon-maison"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-MS-1223-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-MS-1223-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-MS-1223-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-MS-1223-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-MS-1223-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1223-3",
+          "kind": "guided_practice",
+          "objectiveId": "LAN.DISC.MS.01",
+          "introFr": "Jouons à « je décris, tu trouves ». L’adulte décrit une image sans dire laquelle. Toi, tu écoutes bien et tu la montres du doigt.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Écoute l’adulte décrire une image, puis montre-la. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Écoute qui c’est, ce qu’il fait et où il est.",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "lire",
+                "labelFr": "deux enfants lisent",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-GS-TWO-READ-MAT",
+                  "version": 1
+                }
+              },
+              {
+                "key": "manger",
+                "labelFr": "une fille mange",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-GIRL-EAT-TREE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "courir",
+                "labelFr": "une fille court",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-MS-GIRL-RUN-TREE",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Choisissez une image sans la nommer et décrivez-la : « Je vois une fille. Elle est sous un arbre. Elle mange. » L’enfant la montre. Puis échangez : il décrit, vous cherchez. Aidez avec « qui ? », « quoi ? », « où ? ». Sans noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-MS-1223-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-MS-1223-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-MS-1223-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-MS-1223-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-MS-1223-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are DEC-ILLUS-01 candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-B4-GS-BOY-READ-MAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un garçon regarde un livre sur une natte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1223-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-GIRL-SLEEP-TREE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une fille dort sous un arbre.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1223-1:choice:dort-arbre"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-GIRL-EAT-MAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une fille mange sur une natte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1223-1:choice:mange-natte"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-GIRL-SLEEP-MAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une fille dort sur une natte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1223-1:choice:dort-natte"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-GIRL-READ-TREE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une fille regarde un livre sous un arbre.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1223-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P05B-ART-MS-BOY-RUN-HOUSE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un garçon court près de la maison.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1223-2:choice:garcon-maison"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-MS-GIRL-RUN-HOUSE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une fille court près d’une maison.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1223-2:choice:fille-maison"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-MS-BOY-RUN-TREE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un garçon court sous un arbre.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1223-2:choice:garcon-arbre"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1223-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-GS-TWO-READ-MAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un garçon et une fille regardent un livre sur une natte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1223-3:item:lire"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-GIRL-EAT-TREE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une fille mange sous un arbre.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1223-3:item:manger"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-MS-GIRL-RUN-TREE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une fille court sous un arbre.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1223-3:item:courir"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1223-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1223-1:intro_audio"
+        ],
+        "transcriptFr": "Écoute bien toute la phrase : elle dit qui, ce qu’il fait et où. Exemple : un garçon regarde un livre, assis sur une natte."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1223-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1223-1:prompt_audio"
+        ],
+        "transcriptFr": "Sur la natte, la fille dort tranquillement. Touche cette image."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1223-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1223-1:help_audio"
+        ],
+        "transcriptFr": "Écoute trois choses : qui ? que fait-elle ? où est-elle ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1223-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1223-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : la fille dort, et elle est sur la natte."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1223-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1223-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Il faut les deux : elle dort, et elle est sur la natte."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1223-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1223-2:intro_audio"
+        ],
+        "transcriptFr": "Exemple : sous l’arbre, une fille regarde un livre. La phrase dit qui, ce qu’elle fait et où elle est."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1223-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1223-2:prompt_audio"
+        ],
+        "transcriptFr": "Près de la maison, le garçon court très vite. Touche cette image."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1223-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1223-2:help_audio"
+        ],
+        "transcriptFr": "Écoute bien : une fille ou un garçon ? Sous l’arbre, ou près de la maison ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1223-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1223-2:positive_audio"
+        ],
+        "transcriptFr": "Bravo : c’est le garçon qui court près de la maison."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1223-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1223-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute encore : le garçon, près de la maison."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1223-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1223-3:intro_audio"
+        ],
+        "transcriptFr": "Jouons à « je décris, tu trouves ». L’adulte décrit une image sans dire laquelle. Toi, tu écoutes bien et tu la montres du doigt."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1223-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1223-3:prompt_audio"
+        ],
+        "transcriptFr": "Écoute l’adulte décrire une image, puis montre-la. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1223-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1223-3:help_audio"
+        ],
+        "transcriptFr": "Écoute qui c’est, ce qu’il fait et où il est."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1223-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1223-3:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1223-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1223-3:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      }
+    ]
+  }
+}

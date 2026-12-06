@@ -1,0 +1,313 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-1211",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2026-12-15",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Tape et marche comme Oka",
+      "parentSummaryFr": "Avec vous, votre enfant imite un petit rythme de mains, puis suit un motif en bougeant : taper, marcher, taper, marcher. Ces jeux se font avec vous ; l’application ne les observe pas. Vous pouvez les refaire pendant la journée. C’est facultatif.",
+      "objectiveIds": [
+        "ART.SND.PS.02",
+        "MAT.PAT.PS.02"
+      ],
+      "activities": [
+        {
+          "key": "ps1215-1",
+          "kind": "guided_practice",
+          "objectiveId": "ART.SND.PS.02",
+          "introFr": "Écoute Oka. Il tape dans ses mains : tape, tape, et stop ! Encore : tape, tape, et stop ! Un grand va jouer avec toi.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
+            "version": 1
+          },
+          "promptFr": "Tape comme le grand, puis arrête-toi. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Regarde les mains du grand. Tu peux taper doucement, ou sur tes genoux.",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "taper",
+                "labelFr": "tape, tape",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "stop",
+                "labelFr": "stop",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-OKA-STOP",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Tapez deux fois dans vos mains, puis arrêtez-vous. L’enfant vous imite. Puis essayez un coup lent et deux coups rapides. Taper sur les genoux convient aussi. Sans noter, c’est un jeu."
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-PS-1215-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-PS-1215-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-PS-1215-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-PS-1215-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-PS-1215-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1215-2",
+          "kind": "guided_practice",
+          "objectiveId": "MAT.PAT.PS.02",
+          "introFr": "Maintenant, Oka bouge en motif : il tape, il marche, il tape, il marche. Ça recommence toujours pareil.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-PS-OKA-MARCH",
+            "version": 1
+          },
+          "promptFr": "Tape, marche, tape, marche avec le grand. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Dis les mots avec le grand : tape, marche. Puis on recommence.",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "taper",
+                "labelFr": "je tape",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "marcher",
+                "labelFr": "je marche",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-OKA-MARCH",
+                  "version": 1
+                }
+              },
+              {
+                "key": "stop",
+                "labelFr": "je m’arrête",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-OKA-STOP",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Faites ensemble : on tape, un pas, on tape, un pas, en disant les mots. Puis arrêtez-vous et demandez : « Et après ? ». Laissez l’enfant continuer s’il veut, puis dites « stop ». Sur place ou assis convient aussi. Sans noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-PS-1215-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-PS-1215-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-PS-1215-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-PS-1215-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-PS-1215-2-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are DEC-ILLUS-01 candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka tape dans ses mains.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1215-1:intro_illustration",
+          "PS:ps1215-1:item:taper",
+          "PS:ps1215-2:item:taper"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-OKA-STOP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka s’arrête, la patte levée.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1215-1:item:stop",
+          "PS:ps1215-2:item:stop"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-OKA-MARCH",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka marche.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1215-2:intro_illustration",
+          "PS:ps1215-2:item:marcher"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1215-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1215-1:intro_audio"
+        ],
+        "transcriptFr": "Écoute Oka. Il tape dans ses mains : tape, tape, et stop ! Encore : tape, tape, et stop ! Un grand va jouer avec toi."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1215-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1215-1:prompt_audio"
+        ],
+        "transcriptFr": "Tape comme le grand, puis arrête-toi. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1215-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1215-1:help_audio"
+        ],
+        "transcriptFr": "Regarde les mains du grand. Tu peux taper doucement, ou sur tes genoux."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1215-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1215-1:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1215-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1215-1:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1215-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1215-2:intro_audio"
+        ],
+        "transcriptFr": "Maintenant, Oka bouge en motif : il tape, il marche, il tape, il marche. Ça recommence toujours pareil."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1215-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1215-2:prompt_audio"
+        ],
+        "transcriptFr": "Tape, marche, tape, marche avec le grand. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1215-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1215-2:help_audio"
+        ],
+        "transcriptFr": "Dis les mots avec le grand : tape, marche. Puis on recommence."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1215-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1215-2:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1215-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1215-2:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      }
+    ]
+  }
+}

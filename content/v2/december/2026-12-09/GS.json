@@ -1,0 +1,733 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-1207",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-12-09",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Le chiffre et la quantité",
+      "parentSummaryFr": "Votre enfant range des images (mangues, fleurs, tortues, tours de cubes) sous le chiffre qui dit combien il y a d’objets. Il relie le chiffre écrit à la quantité, quelle que soit la disposition. À la maison, vous pouvez écrire un chiffre sur un papier et poser à côté autant de cuillères ou de cailloux. C’est facultatif.",
+      "objectiveIds": [
+        "MAT.CARD.GS.03"
+      ],
+      "activities": [
+        {
+          "key": "gs1209-1",
+          "kind": "sort_by_group",
+          "objectiveId": "MAT.CARD.GS.03",
+          "introFr": "Un exemple : ici, il y a une mangue. Le chiffre qui va avec, c’est le un. Chaque chiffre dit combien il y a d’objets.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-MANGO-1",
+            "version": 1
+          },
+          "promptFr": "Range chaque image sous le bon chiffre : deux ou trois.",
+          "helpFr": "Choisis une image et compte les objets un par un. Puis cherche le chiffre qui dit ce nombre.",
+          "positiveFr": "Oui : deux mangues et deux cubes sous le deux, trois fleurs et trois tortues sous le trois.",
+          "retryFr": "Pas encore. Recompte les objets de l’image, puis regarde bien les deux chiffres.",
+          "params": {
+            "groups": [
+              {
+                "key": "deux",
+                "labelFr": "le chiffre deux",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-NUMERAL-2",
+                  "version": 1
+                }
+              },
+              {
+                "key": "trois",
+                "labelFr": "le chiffre trois",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-NUMERAL-3",
+                  "version": 1
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "mangues",
+                "labelFr": "les mangues",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-MANGO-2",
+                  "version": 1
+                },
+                "groupKey": "deux"
+              },
+              {
+                "key": "fleurs",
+                "labelFr": "les fleurs",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-PS-FLOWERS-3-TRIANGLE",
+                  "version": 1
+                },
+                "groupKey": "trois"
+              },
+              {
+                "key": "tortues",
+                "labelFr": "les tortues",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-MS-TURTLES-3-LINE",
+                  "version": 1
+                },
+                "groupKey": "trois"
+              },
+              {
+                "key": "tour",
+                "labelFr": "la tour de cubes",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-TOWER-2",
+                  "version": 1
+                },
+                "groupKey": "deux"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-GS-1209-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-GS-1209-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-GS-1209-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-GS-1209-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-GS-1209-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1209-2",
+          "kind": "sort_by_group",
+          "objectiveId": "MAT.CARD.GS.03",
+          "introFr": "Encore un exemple : deux fleurs, l’une en haut, l’autre en bas. Qu’elles soient serrées ou écartées, il y en a deux. La place ne change pas le nombre.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B5-PS-FLOWERS-2-DIAGONAL",
+            "version": 1
+          },
+          "promptFr": "Range chaque image sous le bon chiffre : trois ou quatre.",
+          "helpFr": "Pointe chaque objet une seule fois en comptant. Le dernier nombre dit combien il y en a.",
+          "positiveFr": "Oui : trois fleurs et trois cubes sous le trois, quatre mangues et quatre tortues sous le quatre.",
+          "retryFr": "Pas encore. Une image est mal rangée : recompte ses objets.",
+          "params": {
+            "groups": [
+              {
+                "key": "trois",
+                "labelFr": "le chiffre trois",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-NUMERAL-3",
+                  "version": 1
+                }
+              },
+              {
+                "key": "quatre",
+                "labelFr": "le chiffre quatre",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-NUMERAL-4",
+                  "version": 1
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "tortues",
+                "labelFr": "les tortues",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-MS-TURTLES-4-ZIGZAG",
+                  "version": 1
+                },
+                "groupKey": "quatre"
+              },
+              {
+                "key": "tour",
+                "labelFr": "la tour de cubes",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-TOWER-3",
+                  "version": 1
+                },
+                "groupKey": "trois"
+              },
+              {
+                "key": "mangues",
+                "labelFr": "les mangues",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-MANGO-4",
+                  "version": 1
+                },
+                "groupKey": "quatre"
+              },
+              {
+                "key": "fleurs",
+                "labelFr": "les fleurs",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-PS-FLOWERS-3-LINE",
+                  "version": 1
+                },
+                "groupKey": "trois"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-GS-1209-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-GS-1209-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-GS-1209-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-GS-1209-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-GS-1209-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1209-3",
+          "kind": "sort_by_group",
+          "objectiveId": "MAT.CARD.GS.03",
+          "introFr": "Maintenant, il y a trois chiffres. Comme dans les exemples, compte d’abord, puis cherche le chiffre. Voici deux mangues, loin l’une de l’autre : deux.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-MANGO-2-LINE",
+            "version": 1
+          },
+          "promptFr": "Range chaque image sous le bon chiffre : trois, quatre ou cinq.",
+          "helpFr": "Prends une image à la fois. Compte, dis le nombre, puis cherche son chiffre parmi les trois.",
+          "positiveFr": "Oui : trois mangues et trois fleurs, quatre tortues, et cinq cubes dans la tour.",
+          "retryFr": "Pas encore. Recompte l’image qui n’est pas à sa place, puis change-la de chiffre.",
+          "params": {
+            "groups": [
+              {
+                "key": "trois",
+                "labelFr": "le chiffre trois",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-NUMERAL-3",
+                  "version": 1
+                }
+              },
+              {
+                "key": "quatre",
+                "labelFr": "le chiffre quatre",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-NUMERAL-4",
+                  "version": 1
+                }
+              },
+              {
+                "key": "cinq",
+                "labelFr": "le chiffre cinq",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-NUMERAL-5",
+                  "version": 1
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "tour",
+                "labelFr": "la tour de cubes",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-TOWER-5",
+                  "version": 1
+                },
+                "groupKey": "cinq"
+              },
+              {
+                "key": "mangues",
+                "labelFr": "les mangues",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-MANGO-3",
+                  "version": 1
+                },
+                "groupKey": "trois"
+              },
+              {
+                "key": "tortues",
+                "labelFr": "les tortues",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-MS-TURTLES-4-SQUARE",
+                  "version": 1
+                },
+                "groupKey": "quatre"
+              },
+              {
+                "key": "fleurs",
+                "labelFr": "les fleurs",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-PS-FLOWERS-3-TRIANGLE",
+                  "version": 1
+                },
+                "groupKey": "trois"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-GS-1209-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-GS-1209-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-GS-1209-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-GS-1209-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-GS-1209-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are DEC-ILLUS-01 candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-MANGO-1",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Des mangues.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1209-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-NUMERAL-2",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Le chiffre 2.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_typographic): Typographic card: numeral 2, navy ink on cream.",
+        "usedBy": [
+          "GS:gs1209-1:group:deux"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-NUMERAL-3",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Le chiffre 3.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_typographic): Typographic card: numeral 3, navy ink on cream.",
+        "usedBy": [
+          "GS:gs1209-1:group:trois",
+          "GS:gs1209-2:group:trois",
+          "GS:gs1209-3:group:trois"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-MANGO-2",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Des mangues.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1209-1:item:mangues"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-PS-FLOWERS-3-TRIANGLE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Des fleurs.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1209-1:item:fleurs",
+          "GS:gs1209-3:item:fleurs"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-MS-TURTLES-3-LINE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Des tortues au bord de l’eau.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1209-1:item:tortues"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-TOWER-2",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une tour de deux cubes.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Two identical wooden cubes stacked, drawn flat.",
+        "usedBy": [
+          "GS:gs1209-1:item:tour"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-PS-FLOWERS-2-DIAGONAL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Des fleurs.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1209-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-NUMERAL-4",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Le chiffre 4.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_typographic): Typographic card: numeral 4, navy ink on cream.",
+        "usedBy": [
+          "GS:gs1209-2:group:quatre",
+          "GS:gs1209-3:group:quatre"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-MS-TURTLES-4-ZIGZAG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Des tortues au bord de l’eau.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1209-2:item:tortues"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-TOWER-3",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une tour de trois cubes.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Three identical wooden cubes stacked.",
+        "usedBy": [
+          "GS:gs1209-2:item:tour"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-MANGO-4",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Des mangues.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1209-2:item:mangues"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-PS-FLOWERS-3-LINE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Des fleurs.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1209-2:item:fleurs"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-MANGO-2-LINE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Des mangues.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1209-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-NUMERAL-5",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Le chiffre 5.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_typographic): Typographic card: numeral 5, navy ink on cream.",
+        "usedBy": [
+          "GS:gs1209-3:group:cinq"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-TOWER-5",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une tour de cinq cubes.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Five identical wooden cubes stacked.",
+        "usedBy": [
+          "GS:gs1209-3:item:tour"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-MANGO-3",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Des mangues.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1209-3:item:mangues"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-MS-TURTLES-4-SQUARE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Des tortues au bord de l’eau.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1209-3:item:tortues"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1209-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1209-1:intro_audio"
+        ],
+        "transcriptFr": "Un exemple : ici, il y a une mangue. Le chiffre qui va avec, c’est le un. Chaque chiffre dit combien il y a d’objets."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1209-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1209-1:prompt_audio"
+        ],
+        "transcriptFr": "Range chaque image sous le bon chiffre : deux ou trois."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1209-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1209-1:help_audio"
+        ],
+        "transcriptFr": "Choisis une image et compte les objets un par un. Puis cherche le chiffre qui dit ce nombre."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1209-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1209-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : deux mangues et deux cubes sous le deux, trois fleurs et trois tortues sous le trois."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1209-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1209-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Recompte les objets de l’image, puis regarde bien les deux chiffres."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1209-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1209-2:intro_audio"
+        ],
+        "transcriptFr": "Encore un exemple : deux fleurs, l’une en haut, l’autre en bas. Qu’elles soient serrées ou écartées, il y en a deux. La place ne change pas le nombre."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1209-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1209-2:prompt_audio"
+        ],
+        "transcriptFr": "Range chaque image sous le bon chiffre : trois ou quatre."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1209-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1209-2:help_audio"
+        ],
+        "transcriptFr": "Pointe chaque objet une seule fois en comptant. Le dernier nombre dit combien il y en a."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1209-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1209-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : trois fleurs et trois cubes sous le trois, quatre mangues et quatre tortues sous le quatre."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1209-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1209-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Une image est mal rangée : recompte ses objets."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1209-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1209-3:intro_audio"
+        ],
+        "transcriptFr": "Maintenant, il y a trois chiffres. Comme dans les exemples, compte d’abord, puis cherche le chiffre. Voici deux mangues, loin l’une de l’autre : deux."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1209-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1209-3:prompt_audio"
+        ],
+        "transcriptFr": "Range chaque image sous le bon chiffre : trois, quatre ou cinq."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1209-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1209-3:help_audio"
+        ],
+        "transcriptFr": "Prends une image à la fois. Compte, dis le nombre, puis cherche son chiffre parmi les trois."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1209-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1209-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : trois mangues et trois fleurs, quatre tortues, et cinq cubes dans la tour."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1209-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1209-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Recompte l’image qui n’est pas à sa place, puis change-la de chiffre."
+      }
+    ]
+  }
+}

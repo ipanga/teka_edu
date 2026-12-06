@@ -1,0 +1,556 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-1214",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-12-18",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Le motif qui revient",
+      "parentSummaryFr": "Votre enfant regarde et écoute des files qui se répètent (deux couleurs, deux fruits, trois formes) et choisit ce qui va dans la place vide. À la maison, si vous voulez, alignez des objets en motif, par exemple cuillère, tasse, cuillère, tasse, et demandez la suite. C’est facultatif.",
+      "objectiveIds": [
+        "MAT.PAT.MS.01"
+      ],
+      "activities": [
+        {
+          "key": "ms1218-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.PAT.MS.01",
+          "introFr": "Regarde la file de balles d’Oka. Les mêmes couleurs reviennent toujours dans le même ordre : c’est un motif. À la fin, il y a une place vide.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-PATTERN-BALLS-RED-BLUE",
+            "version": 1
+          },
+          "promptFr": "Rouge, bleue, rouge, bleue… Quelle balle va dans la place vide ?",
+          "helpFr": "Dis les couleurs à voix haute, puis continue la file.",
+          "positiveFr": "Oui : après la bleue revient la rouge. Le motif continue.",
+          "retryFr": "Pas encore. Écoute : rouge, bleue, rouge, bleue… et ensuite ?",
+          "params": {
+            "choices": [
+              {
+                "key": "bleue",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-PS-BALL-BLUE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "jaune",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-PS-BALL-YELLOW",
+                  "version": 1
+                }
+              },
+              {
+                "key": "rouge",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-PS-BALL-RED",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "rouge"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-MS-1218-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-MS-1218-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-MS-1218-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-MS-1218-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-MS-1218-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1218-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.PAT.MS.01",
+          "introFr": "Voici une file de fruits pour la fête. Regarde bien : le même morceau revient, encore et encore. À la fin, une place est vide.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-PATTERN-FRUITS-ABB",
+            "version": 1
+          },
+          "promptFr": "Banane, mangue, mangue, banane, mangue, mangue… Quel fruit vient ensuite ?",
+          "helpFr": "Trouve le morceau qui revient. Dis-le en tapant dans tes mains.",
+          "positiveFr": "Bravo : après deux mangues, le motif recommence avec une banane.",
+          "retryFr": "Pas encore. Après deux mangues, qu’est-ce qui revient ?",
+          "params": {
+            "choices": [
+              {
+                "key": "banane",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-BANANA",
+                  "version": 2
+                }
+              },
+              {
+                "key": "mangue",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-MANGO",
+                  "version": 2
+                }
+              },
+              {
+                "key": "pomme",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-APPLE",
+                  "version": 2
+                }
+              }
+            ],
+            "correctKey": "banane"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-MS-1218-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-MS-1218-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-MS-1218-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-MS-1218-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-MS-1218-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1218-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.PAT.MS.01",
+          "introFr": "Voici une file de formes bleues. Trois formes différentes reviennent toujours dans le même ordre. À la fin, une place est vide.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-PATTERN-SHAPES-ABC",
+            "version": 1
+          },
+          "promptFr": "Rond, carré, triangle, rond, carré… Quelle forme va dans la place vide ?",
+          "helpFr": "Le motif a trois formes. Dis-les dans l’ordre, puis recommence.",
+          "positiveFr": "Oui : rond, carré, triangle. Le triangle termine le motif.",
+          "retryFr": "Pas encore. Après le carré, quelle forme venait la première fois ?",
+          "params": {
+            "choices": [
+              {
+                "key": "rond",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-BLUE-SMALL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "triangle",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-BLUE-BIG",
+                  "version": 1
+                }
+              },
+              {
+                "key": "carre",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-BLUE",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "triangle"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-MS-1218-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-MS-1218-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-MS-1218-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-MS-1218-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-MS-1218-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are DEC-ILLUS-01 candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-DEC-ART-PATTERN-BALLS-RED-BLUE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une file de balles : rouge, bleue, rouge, bleue, puis une place vide.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_composite): Composite of existing MED2-P04-ART-B4-PS-BALL-RED and -BALL-BLUE in a row R B R B, then a dashed empty slot.",
+        "usedBy": [
+          "MS:ms1218-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-PS-BALL-BLUE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une balle bleue.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1218-1:choice:bleue"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-PS-BALL-YELLOW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une balle jaune.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1218-1:choice:jaune"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-PS-BALL-RED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une balle rouge.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1218-1:choice:rouge"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-PATTERN-FRUITS-ABB",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une file : banane, mangue, mangue, banane, mangue, mangue, puis une place vide.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_composite): Composite of existing banana and mango pictures in a row A B B A B B, then a dashed empty slot.",
+        "usedBy": [
+          "MS:ms1218-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-BANANA",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une banane jaune.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1218-2:choice:banane"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-MANGO",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une mangue jaune et orange.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1218-2:choice:mangue"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-APPLE",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une pomme rouge.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1218-2:choice:pomme"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-PATTERN-SHAPES-ABC",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une file : rond, carré, triangle, rond, carré, puis une place vide.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Row of blue flat shapes circle, square, triangle, circle, square, then a dashed empty slot.",
+        "usedBy": [
+          "MS:ms1218-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-BLUE-SMALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un petit rond bleu.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Small flat blue circle centred on a cream card.",
+        "usedBy": [
+          "MS:ms1218-3:choice:rond"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-BLUE-BIG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un grand triangle bleu.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Large flat blue equilateral triangle, point up.",
+        "usedBy": [
+          "MS:ms1218-3:choice:triangle"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-BLUE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un carré bleu.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Medium flat blue square, sides horizontal.",
+        "usedBy": [
+          "MS:ms1218-3:choice:carre"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1218-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1218-1:intro_audio"
+        ],
+        "transcriptFr": "Regarde la file de balles d’Oka. Les mêmes couleurs reviennent toujours dans le même ordre : c’est un motif. À la fin, il y a une place vide."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1218-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1218-1:prompt_audio"
+        ],
+        "transcriptFr": "Rouge, bleue, rouge, bleue… Quelle balle va dans la place vide ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1218-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1218-1:help_audio"
+        ],
+        "transcriptFr": "Dis les couleurs à voix haute, puis continue la file."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1218-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1218-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : après la bleue revient la rouge. Le motif continue."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1218-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1218-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute : rouge, bleue, rouge, bleue… et ensuite ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1218-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1218-2:intro_audio"
+        ],
+        "transcriptFr": "Voici une file de fruits pour la fête. Regarde bien : le même morceau revient, encore et encore. À la fin, une place est vide."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1218-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1218-2:prompt_audio"
+        ],
+        "transcriptFr": "Banane, mangue, mangue, banane, mangue, mangue… Quel fruit vient ensuite ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1218-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1218-2:help_audio"
+        ],
+        "transcriptFr": "Trouve le morceau qui revient. Dis-le en tapant dans tes mains."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1218-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1218-2:positive_audio"
+        ],
+        "transcriptFr": "Bravo : après deux mangues, le motif recommence avec une banane."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1218-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1218-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Après deux mangues, qu’est-ce qui revient ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1218-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1218-3:intro_audio"
+        ],
+        "transcriptFr": "Voici une file de formes bleues. Trois formes différentes reviennent toujours dans le même ordre. À la fin, une place est vide."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1218-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1218-3:prompt_audio"
+        ],
+        "transcriptFr": "Rond, carré, triangle, rond, carré… Quelle forme va dans la place vide ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1218-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1218-3:help_audio"
+        ],
+        "transcriptFr": "Le motif a trois formes. Dis-les dans l’ordre, puis recommence."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1218-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1218-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : rond, carré, triangle. Le triangle termine le motif."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1218-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1218-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Après le carré, quelle forme venait la première fois ?"
+      }
+    ]
+  }
+}

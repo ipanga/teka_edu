@@ -1,0 +1,500 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-1209",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2026-12-11",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Le petit chat a faim",
+      "parentSummaryFr": "Votre enfant écoute une très courte histoire, puis retrouve le personnage et ce qu’il fait. Ensuite, avec vous, il remet deux images dans l’ordre : d’abord, ensuite. Ce dernier moment se fait avec vous et n’est pas observé par l’application. Le soir, racontez-lui une petite histoire. C’est facultatif.",
+      "objectiveIds": [
+        "LAN.STORY.PS.01",
+        "LAN.STORY.PS.02"
+      ],
+      "activities": [
+        {
+          "key": "ps1211-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.STORY.PS.01",
+          "introFr": "Écoute l’histoire. Le petit chat a très faim. Il dit : « miaou, miaou ! ». Oka l’entend. Oka arrive avec un bol.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Qui a faim ? Touche l’image.",
+          "helpFr": "Dans l’histoire, qui fait « miaou » ?",
+          "positiveFr": "Oui, c’est le petit chat. Il a faim.",
+          "retryFr": "Pas encore. Écoute : le petit chat a faim.",
+          "params": {
+            "choices": [
+              {
+                "key": "chien",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-DOG",
+                  "version": 1
+                }
+              },
+              {
+                "key": "chat",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-CAT",
+                  "version": 2
+                }
+              },
+              {
+                "key": "poule",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-HEN",
+                  "version": 2
+                }
+              }
+            ],
+            "correctKey": "chat"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-PS-1211-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-PS-1211-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-PS-1211-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-PS-1211-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-PS-1211-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1211-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.STORY.PS.01",
+          "introFr": "Écoute la suite. Oka pose le bol devant le petit chat. Miam, miam ! Bientôt, le bol est vide.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-BOWL",
+            "version": 1
+          },
+          "promptFr": "Que fait le petit chat ?",
+          "helpFr": "Le petit chat avait faim. Que fait-il avec son bol ?",
+          "positiveFr": "Oui, le petit chat mange. Il n’a plus faim.",
+          "retryFr": "Pas encore. Le chat a faim, et le bol se vide. Que fait-il ?",
+          "params": {
+            "choices": [
+              {
+                "key": "dort",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-CAT-SLEEPS",
+                  "version": 1
+                }
+              },
+              {
+                "key": "court",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-PS-CAT-RUNS",
+                  "version": 1
+                }
+              },
+              {
+                "key": "mange",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-PS-CAT-EATS",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "mange"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-PS-1211-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-PS-1211-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-PS-1211-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-PS-1211-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-PS-1211-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1211-3",
+          "kind": "guided_practice",
+          "objectiveId": "LAN.STORY.PS.02",
+          "introFr": "La fin de l’histoire : le petit chat a bien mangé. Maintenant, il est fatigué. Il fait la sieste.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-PS-CAT-SLEEPS",
+            "version": 1
+          },
+          "promptFr": "Avec le grand, dis ce qui vient d’abord, puis ensuite. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "D’abord, le chat a faim. Ensuite, il est fatigué.",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "mange",
+                "labelFr": "d’abord, le chat mange",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-PS-CAT-EATS",
+                  "version": 1
+                }
+              },
+              {
+                "key": "dort",
+                "labelFr": "ensuite, le chat dort",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-CAT-SLEEPS",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Montrez les deux images. Demandez : « Qu’est-ce qui vient d’abord ? ». Aidez l’enfant à montrer le chat qui mange, puis le chat qui dort, en disant « d’abord » et « ensuite ». Un geste suffit. Sans noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-PS-1211-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-PS-1211-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-PS-1211-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-PS-1211-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-PS-1211-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are DEC-ILLUS-01 candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1211-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-DOG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un chien.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1211-1:choice:chien"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-CAT",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un chat assis.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1211-1:choice:chat"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-HEN",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une poule.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1211-1:choice:poule"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-BOWL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un bol.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1211-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-CAT-SLEEPS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un chat dort.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1211-2:choice:dort",
+          "PS:ps1211-3:intro_illustration",
+          "PS:ps1211-3:item:dort"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-PS-CAT-RUNS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un chat court.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1211-2:choice:court"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-PS-CAT-EATS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un chat mange.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1211-2:choice:mange",
+          "PS:ps1211-3:item:mange"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1211-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1211-1:intro_audio"
+        ],
+        "transcriptFr": "Écoute l’histoire. Le petit chat a très faim. Il dit : « miaou, miaou ! ». Oka l’entend. Oka arrive avec un bol."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1211-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1211-1:prompt_audio"
+        ],
+        "transcriptFr": "Qui a faim ? Touche l’image."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1211-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1211-1:help_audio"
+        ],
+        "transcriptFr": "Dans l’histoire, qui fait « miaou » ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1211-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1211-1:positive_audio"
+        ],
+        "transcriptFr": "Oui, c’est le petit chat. Il a faim."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1211-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1211-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute : le petit chat a faim."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1211-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1211-2:intro_audio"
+        ],
+        "transcriptFr": "Écoute la suite. Oka pose le bol devant le petit chat. Miam, miam ! Bientôt, le bol est vide."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1211-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1211-2:prompt_audio"
+        ],
+        "transcriptFr": "Que fait le petit chat ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1211-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1211-2:help_audio"
+        ],
+        "transcriptFr": "Le petit chat avait faim. Que fait-il avec son bol ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1211-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1211-2:positive_audio"
+        ],
+        "transcriptFr": "Oui, le petit chat mange. Il n’a plus faim."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1211-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1211-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Le chat a faim, et le bol se vide. Que fait-il ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1211-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1211-3:intro_audio"
+        ],
+        "transcriptFr": "La fin de l’histoire : le petit chat a bien mangé. Maintenant, il est fatigué. Il fait la sieste."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1211-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1211-3:prompt_audio"
+        ],
+        "transcriptFr": "Avec le grand, dis ce qui vient d’abord, puis ensuite. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1211-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1211-3:help_audio"
+        ],
+        "transcriptFr": "D’abord, le chat a faim. Ensuite, il est fatigué."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1211-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1211-3:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1211-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1211-3:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      }
+    ]
+  }
+}

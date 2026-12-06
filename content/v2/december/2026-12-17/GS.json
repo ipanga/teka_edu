@@ -1,0 +1,556 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-1213",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-12-17",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "La suite qui grandit",
+      "parentSummaryFr": "Votre enfant trouve ce qui vient ensuite dans une suite qui se répète (formes, fruits) puis dans une suite qui grandit (des tours d’un, deux, trois cubes). À la maison, vous pouvez aligner des cuillères et des tasses en suite, ou faire des tas qui grandissent d’un objet à chaque fois. C’est facultatif.",
+      "objectiveIds": [
+        "MAT.PAT.GS.01"
+      ],
+      "activities": [
+        {
+          "key": "gs1217-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.PAT.GS.01",
+          "introFr": "Un exemple : des chapeaux à étoiles, à ronds, à étoiles, à ronds. Deux chapeaux reviennent toujours dans le même ordre : c’est une suite qui se répète.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-PATTERN-HATS-AB",
+            "version": 1
+          },
+          "promptFr": "Regarde la file de formes : rond, carré, triangle, rond, carré… Touche la forme qui vient ensuite.",
+          "helpFr": "Dis la file à voix haute. Trois formes reviennent dans le même ordre. Après le carré, que vient-il ?",
+          "positiveFr": "Oui : rond, carré, triangle, et on recommence. Après le carré vient le triangle.",
+          "retryFr": "Pas encore. Écoute l’ordre : rond, carré, triangle. Après le carré, il y a toujours la même forme.",
+          "params": {
+            "choices": [
+              {
+                "key": "rond",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-BLUE-SMALL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "carre",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-BLUE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "triangle",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-BLUE-BIG",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "triangle"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-GS-1217-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-GS-1217-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-GS-1217-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-GS-1217-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-GS-1217-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1217-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.PAT.GS.01",
+          "introFr": "Un autre exemple : rouge, bleue, rouge, bleue. Chaque couleur revient une fois. Mais dans certaines suites, un objet revient deux fois de suite. Regarde bien.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-PATTERN-BALLS-RED-BLUE",
+            "version": 1
+          },
+          "promptFr": "Regarde la file de fruits : banane, mangue, mangue, banane, mangue, mangue… Touche le fruit qui vient ensuite.",
+          "helpFr": "Cherche le morceau qui se répète : une banane, puis deux mangues. Les deux mangues sont déjà là ?",
+          "positiveFr": "Oui : après deux mangues, la suite recommence avec une banane.",
+          "retryFr": "Pas encore. Le morceau qui revient, c’est : banane, mangue, mangue. Après deux mangues, on recommence.",
+          "params": {
+            "choices": [
+              {
+                "key": "banane",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-BANANA",
+                  "version": 2
+                }
+              },
+              {
+                "key": "mangue",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-MANGO",
+                  "version": 2
+                }
+              },
+              {
+                "key": "pomme",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-APPLE",
+                  "version": 2
+                }
+              }
+            ],
+            "correctKey": "banane"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-GS-1217-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-GS-1217-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-GS-1217-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-GS-1217-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-GS-1217-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1217-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.PAT.GS.01",
+          "introFr": "Certaines suites ne se répètent pas : elles grandissent. Regarde : une tour de deux cubes. Si on ajoute un cube, elle grandit d’un cube.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-TOWER-2",
+            "version": 1
+          },
+          "promptFr": "Regarde la file de tours : un cube, deux cubes, trois cubes… Touche la tour qui vient ensuite.",
+          "helpFr": "Compte les cubes de chaque tour de la file. À chaque fois, combien de cubes en plus ?",
+          "positiveFr": "Oui : un, deux, trois, puis quatre cubes. La tour grandit d’un cube à chaque fois.",
+          "retryFr": "Pas encore. Chaque tour a un cube de plus que la précédente. Après trois cubes, combien ?",
+          "params": {
+            "choices": [
+              {
+                "key": "trois-cubes",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-TOWER-3",
+                  "version": 1
+                }
+              },
+              {
+                "key": "quatre-cubes",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-TOWER-4",
+                  "version": 1
+                }
+              },
+              {
+                "key": "cinq-cubes",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-TOWER-5",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "quatre-cubes"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-GS-1217-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-GS-1217-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-GS-1217-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-GS-1217-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-GS-1217-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are DEC-ILLUS-01 candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-DEC-ART-PATTERN-HATS-AB",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une file de chapeaux : étoiles, ronds, étoiles, ronds, puis une place vide.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_composite): Composite of existing MED2-P04-ART-B4-PS-HAT-STAR and -HAT-ROUND, A B A B, then a dashed empty slot.",
+        "usedBy": [
+          "GS:gs1217-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-BLUE-SMALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un petit rond bleu.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Small flat blue circle centred on a cream card.",
+        "usedBy": [
+          "GS:gs1217-1:choice:rond"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-BLUE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un carré bleu.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Medium flat blue square, sides horizontal.",
+        "usedBy": [
+          "GS:gs1217-1:choice:carre"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-BLUE-BIG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un grand triangle bleu.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Large flat blue equilateral triangle, point up.",
+        "usedBy": [
+          "GS:gs1217-1:choice:triangle"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-PATTERN-BALLS-RED-BLUE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une file de balles : rouge, bleue, rouge, bleue, puis une place vide.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_composite): Composite of existing MED2-P04-ART-B4-PS-BALL-RED and -BALL-BLUE in a row R B R B, then a dashed empty slot.",
+        "usedBy": [
+          "GS:gs1217-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-BANANA",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une banane jaune.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1217-2:choice:banane"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-MANGO",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une mangue jaune et orange.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1217-2:choice:mangue"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-APPLE",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une pomme rouge.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1217-2:choice:pomme"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-TOWER-2",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une tour de deux cubes.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Two identical wooden cubes stacked, drawn flat.",
+        "usedBy": [
+          "GS:gs1217-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-TOWER-3",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une tour de trois cubes.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Three identical wooden cubes stacked.",
+        "usedBy": [
+          "GS:gs1217-3:choice:trois-cubes"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-TOWER-4",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une tour de quatre cubes.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Four identical wooden cubes stacked.",
+        "usedBy": [
+          "GS:gs1217-3:choice:quatre-cubes"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-TOWER-5",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une tour de cinq cubes.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Five identical wooden cubes stacked.",
+        "usedBy": [
+          "GS:gs1217-3:choice:cinq-cubes"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1217-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1217-1:intro_audio"
+        ],
+        "transcriptFr": "Un exemple : des chapeaux à étoiles, à ronds, à étoiles, à ronds. Deux chapeaux reviennent toujours dans le même ordre : c’est une suite qui se répète."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1217-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1217-1:prompt_audio"
+        ],
+        "transcriptFr": "Regarde la file de formes : rond, carré, triangle, rond, carré… Touche la forme qui vient ensuite."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1217-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1217-1:help_audio"
+        ],
+        "transcriptFr": "Dis la file à voix haute. Trois formes reviennent dans le même ordre. Après le carré, que vient-il ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1217-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1217-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : rond, carré, triangle, et on recommence. Après le carré vient le triangle."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1217-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1217-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute l’ordre : rond, carré, triangle. Après le carré, il y a toujours la même forme."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1217-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1217-2:intro_audio"
+        ],
+        "transcriptFr": "Un autre exemple : rouge, bleue, rouge, bleue. Chaque couleur revient une fois. Mais dans certaines suites, un objet revient deux fois de suite. Regarde bien."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1217-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1217-2:prompt_audio"
+        ],
+        "transcriptFr": "Regarde la file de fruits : banane, mangue, mangue, banane, mangue, mangue… Touche le fruit qui vient ensuite."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1217-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1217-2:help_audio"
+        ],
+        "transcriptFr": "Cherche le morceau qui se répète : une banane, puis deux mangues. Les deux mangues sont déjà là ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1217-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1217-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : après deux mangues, la suite recommence avec une banane."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1217-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1217-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Le morceau qui revient, c’est : banane, mangue, mangue. Après deux mangues, on recommence."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1217-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1217-3:intro_audio"
+        ],
+        "transcriptFr": "Certaines suites ne se répètent pas : elles grandissent. Regarde : une tour de deux cubes. Si on ajoute un cube, elle grandit d’un cube."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1217-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1217-3:prompt_audio"
+        ],
+        "transcriptFr": "Regarde la file de tours : un cube, deux cubes, trois cubes… Touche la tour qui vient ensuite."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1217-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1217-3:help_audio"
+        ],
+        "transcriptFr": "Compte les cubes de chaque tour de la file. À chaque fois, combien de cubes en plus ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1217-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1217-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : un, deux, trois, puis quatre cubes. La tour grandit d’un cube à chaque fois."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1217-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1217-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Chaque tour a un cube de plus que la précédente. Après trois cubes, combien ?"
+      }
+    ]
+  }
+}

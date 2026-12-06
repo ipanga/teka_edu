@@ -1,0 +1,508 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-1215",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-12-21",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Mes cinq sens",
+      "parentSummaryFr": "Votre enfant associe ce qu’on découvre à l’action ou à la partie du corps qui va avec : entendre un oiseau, voir ses couleurs, sentir avec la main qu’un pelage est doux. À la maison, si vous voulez, fermez les yeux ensemble et écoutez les bruits autour de vous. C’est facultatif.",
+      "objectiveIds": [
+        "VIV.BODY.MS.01"
+      ],
+      "activities": [
+        {
+          "key": "ms1221-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "VIV.BODY.MS.01",
+          "introFr": "Nos sens nous aident à découvrir le monde. Exemple : cet enfant sent une fleur. Le nez sert à sentir les odeurs.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-CHILD-SMELLS",
+            "version": 1
+          },
+          "promptFr": "Un oiseau chante dans l’arbre. Touche l’enfant qui l’entend chanter.",
+          "helpFr": "Avec quelle partie du corps entend-on ? Regarde ce que fait chaque enfant.",
+          "positiveFr": "Oui : cet enfant écoute l’oiseau avec ses oreilles.",
+          "retryFr": "Pas encore. Pense aux oreilles : quel enfant s’en sert ?",
+          "params": {
+            "choices": [
+              {
+                "key": "regarde",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-CHILD-LOOKS",
+                  "version": 1
+                }
+              },
+              {
+                "key": "goute",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-CHILD-TASTES",
+                  "version": 1
+                }
+              },
+              {
+                "key": "ecoute",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-CHILD-LISTENS",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "ecoute"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-MS-1221-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-MS-1221-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-MS-1221-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-MS-1221-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-MS-1221-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1221-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "VIV.BODY.MS.01",
+          "introFr": "Exemple : cet enfant goûte un morceau de mangue. La bouche sert à goûter : la mangue est sucrée.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-CHILD-TASTES",
+            "version": 1
+          },
+          "promptFr": "L’oiseau a de jolies couleurs. Touche l’enfant qui les voit.",
+          "helpFr": "Avec quelle partie du corps voit-on les couleurs ? Regarde chaque enfant.",
+          "positiveFr": "Oui : cet enfant regarde l’oiseau avec ses yeux.",
+          "retryFr": "Pas encore. Pense aux yeux : quel enfant regarde l’oiseau ?",
+          "params": {
+            "choices": [
+              {
+                "key": "regarde",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-CHILD-LOOKS",
+                  "version": 1
+                }
+              },
+              {
+                "key": "ecoute",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-CHILD-LISTENS",
+                  "version": 1
+                }
+              },
+              {
+                "key": "sent",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-CHILD-SMELLS",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "regarde"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-MS-1221-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-MS-1221-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-MS-1221-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-MS-1221-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-MS-1221-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1221-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "VIV.BODY.MS.01",
+          "introFr": "Voici la poupée de Malia. Regarde son corps, de la tête aux pieds. Le corps nous aide à découvrir le monde.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-PS-DOLL",
+            "version": 1
+          },
+          "promptFr": "Pour savoir si le pelage du chat est doux, on le caresse. Touche la partie du corps qu’on utilise.",
+          "helpFr": "Imagine que tu caresses doucement un chat. Qu’est-ce qui le touche ?",
+          "positiveFr": "Oui : avec la main, on sent que le pelage est doux.",
+          "retryFr": "Pas encore. Fais le geste de caresser : qu’est-ce qui bouge ?",
+          "params": {
+            "choices": [
+              {
+                "key": "pied",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-DOLL-FOOT",
+                  "version": 1
+                }
+              },
+              {
+                "key": "main",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-DOLL-HAND",
+                  "version": 1
+                }
+              },
+              {
+                "key": "tete",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-DOLL-HEAD",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "main"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-MS-1221-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-MS-1221-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-MS-1221-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-MS-1221-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-MS-1221-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are DEC-ILLUS-01 candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-DEC-ART-CHILD-SMELLS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un enfant sent une fleur.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): A preschool child bends to smell a pink flower; nose near the flower.",
+        "usedBy": [
+          "MS:ms1221-1:intro_illustration",
+          "MS:ms1221-2:choice:sent"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-CHILD-LOOKS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un enfant regarde un oiseau avec ses yeux.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): A preschool child (same character family as the library children) looks attentively at a small bird on a branch; eyes clearly the focus.",
+        "usedBy": [
+          "MS:ms1221-1:choice:regarde",
+          "MS:ms1221-2:choice:regarde"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-CHILD-TASTES",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un enfant goûte un morceau de mangue.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): A preschool child tastes a piece of mango with a smile, mango in hand.",
+        "usedBy": [
+          "MS:ms1221-1:choice:goute",
+          "MS:ms1221-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-CHILD-LISTENS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un enfant écoute, la main derrière l’oreille.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): A preschool child cups a hand behind one ear to listen; a small bird sings nearby (no musical notes, no text).",
+        "usedBy": [
+          "MS:ms1221-1:choice:ecoute",
+          "MS:ms1221-2:choice:ecoute"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-DOLL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une poupée.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1221-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-DOLL-FOOT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Le pied de la poupée.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1221-3:choice:pied"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-DOLL-HAND",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "La main de la poupée.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1221-3:choice:main"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-DOLL-HEAD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "La tête de la poupée.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1221-3:choice:tete"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1221-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1221-1:intro_audio"
+        ],
+        "transcriptFr": "Nos sens nous aident à découvrir le monde. Exemple : cet enfant sent une fleur. Le nez sert à sentir les odeurs."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1221-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1221-1:prompt_audio"
+        ],
+        "transcriptFr": "Un oiseau chante dans l’arbre. Touche l’enfant qui l’entend chanter."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1221-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1221-1:help_audio"
+        ],
+        "transcriptFr": "Avec quelle partie du corps entend-on ? Regarde ce que fait chaque enfant."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1221-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1221-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : cet enfant écoute l’oiseau avec ses oreilles."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1221-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1221-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Pense aux oreilles : quel enfant s’en sert ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1221-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1221-2:intro_audio"
+        ],
+        "transcriptFr": "Exemple : cet enfant goûte un morceau de mangue. La bouche sert à goûter : la mangue est sucrée."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1221-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1221-2:prompt_audio"
+        ],
+        "transcriptFr": "L’oiseau a de jolies couleurs. Touche l’enfant qui les voit."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1221-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1221-2:help_audio"
+        ],
+        "transcriptFr": "Avec quelle partie du corps voit-on les couleurs ? Regarde chaque enfant."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1221-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1221-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : cet enfant regarde l’oiseau avec ses yeux."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1221-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1221-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Pense aux yeux : quel enfant regarde l’oiseau ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1221-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1221-3:intro_audio"
+        ],
+        "transcriptFr": "Voici la poupée de Malia. Regarde son corps, de la tête aux pieds. Le corps nous aide à découvrir le monde."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1221-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1221-3:prompt_audio"
+        ],
+        "transcriptFr": "Pour savoir si le pelage du chat est doux, on le caresse. Touche la partie du corps qu’on utilise."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1221-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1221-3:help_audio"
+        ],
+        "transcriptFr": "Imagine que tu caresses doucement un chat. Qu’est-ce qui le touche ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1221-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1221-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : avec la main, on sent que le pelage est doux."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1221-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1221-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Fais le geste de caresser : qu’est-ce qui bouge ?"
+      }
+    ]
+  }
+}

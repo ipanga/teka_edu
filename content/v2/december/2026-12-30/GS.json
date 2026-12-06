@@ -1,0 +1,563 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-1221",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-12-30",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Revoir : les lettres M, L, S, R",
+      "parentSummaryFr": "Révision. Votre enfant retrouve les lettres M, L, S et R en capitale et en minuscule d’imprimerie, puis le mot qui commence par le son « m », comme « maman ». À la maison, vous pouvez chercher ensemble ces lettres sur un emballage, et jouer à trouver des mots qui commencent par « mmm ». C’est facultatif.",
+      "objectiveIds": [
+        "LAN.LET.GS.01",
+        "LAN.PHON.GS.01"
+      ],
+      "activities": [
+        {
+          "key": "gs1230-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.LET.GS.01",
+          "introFr": "On revoit quatre lettres : M, L, S et R. Chaque lettre a deux formes. Regarde : voici le l minuscule, un grand bâton tout droit.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-LETTER-L-LOW",
+            "version": 1
+          },
+          "promptFr": "Touche la lettre R en capitale.",
+          "helpFr": "Il y a deux R : une capitale et une minuscule. La capitale est grande, avec une boucle et une jambe.",
+          "positiveFr": "Oui, c’est le R en capitale : une boucle et une jambe.",
+          "retryFr": "Pas encore. Cherche la grande lettre avec une boucle en haut et une jambe en bas.",
+          "params": {
+            "choices": [
+              {
+                "key": "l-capitale",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-LETTER-L-CAP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "r-capitale",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-LETTER-R-CAP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "r-minuscule",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-LETTER-R-LOW",
+                  "version": 1
+                }
+              },
+              {
+                "key": "s-capitale",
+                "labelFr": "quatrième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-LETTER-S-CAP",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "r-capitale"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-GS-1230-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-GS-1230-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-GS-1230-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-GS-1230-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-GS-1230-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1230-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.LET.GS.01",
+          "introFr": "Le S en capitale ressemble à un serpent. En minuscule, il garde la même forme, en plus petit. Mais pour d’autres lettres, la minuscule a une forme différente.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-LETTER-S-CAP",
+            "version": 1
+          },
+          "promptFr": "Touche la lettre m en minuscule.",
+          "helpFr": "Le m minuscule est petit, avec deux bosses. Le M en capitale est grand et pointu.",
+          "positiveFr": "Oui, c’est le m minuscule, avec ses deux bosses.",
+          "retryFr": "Pas encore. Cherche une petite lettre avec deux bosses.",
+          "params": {
+            "choices": [
+              {
+                "key": "s-minuscule",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-LETTER-S-LOW",
+                  "version": 1
+                }
+              },
+              {
+                "key": "m-capitale",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-LETTER-M-CAP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "r-minuscule",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-LETTER-R-LOW",
+                  "version": 1
+                }
+              },
+              {
+                "key": "m-minuscule",
+                "labelFr": "quatrième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-LETTER-M-LOW",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "m-minuscule"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-GS-1230-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-GS-1230-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-GS-1230-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-GS-1230-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-GS-1230-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1230-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.PHON.GS.01",
+          "introFr": "La lettre M chante « mmm », comme au début de « maman ». Maintenant, on n’écoute plus les lettres : on écoute les sons au début des mots.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-LETTER-M-CAP",
+            "version": 1
+          },
+          "promptFr": "Quel nom commence par le son « mmm », comme « maman » ?",
+          "helpFr": "Dis chaque nom : pomme, banane, mangue. Écoute seulement le tout premier son.",
+          "positiveFr": "Oui : « mangue » commence par « mmm ». « Pomme » a aussi « mmm », mais à la fin.",
+          "retryFr": "Pas encore. Attention : un mot peut avoir « mmm » à la fin. Écoute bien le début.",
+          "params": {
+            "choices": [
+              {
+                "key": "pomme",
+                "labelFr": "la pomme",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-APPLE",
+                  "version": 2
+                }
+              },
+              {
+                "key": "banane",
+                "labelFr": "la banane",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-BANANA",
+                  "version": 2
+                }
+              },
+              {
+                "key": "mangue",
+                "labelFr": "la mangue",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-MANGO",
+                  "version": 2
+                }
+              }
+            ],
+            "correctKey": "mangue"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-GS-1230-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-GS-1230-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-GS-1230-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-GS-1230-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-GS-1230-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are DEC-ILLUS-01 candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-DEC-ART-LETTER-L-LOW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre l en minuscule d’imprimerie.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_typographic): Typographic card: lower-case l, navy ink on cream, clear school print font.",
+        "usedBy": [
+          "GS:gs1230-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-LETTER-L-CAP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre L en capitale d’imprimerie.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_typographic): Typographic card: capital L, navy ink on cream, clear sans-serif school font.",
+        "usedBy": [
+          "GS:gs1230-1:choice:l-capitale"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-LETTER-R-CAP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre R en capitale d’imprimerie.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_typographic): Typographic card: capital R, navy ink on cream, clear sans-serif school font.",
+        "usedBy": [
+          "GS:gs1230-1:choice:r-capitale"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-LETTER-R-LOW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre r en minuscule d’imprimerie.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_typographic): Typographic card: lower-case r, navy ink on cream, clear school print font.",
+        "usedBy": [
+          "GS:gs1230-1:choice:r-minuscule",
+          "GS:gs1230-2:choice:r-minuscule"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-LETTER-S-CAP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre S en capitale d’imprimerie.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_typographic): Typographic card: capital S, navy ink on cream, clear sans-serif school font.",
+        "usedBy": [
+          "GS:gs1230-1:choice:s-capitale",
+          "GS:gs1230-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-LETTER-S-LOW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre s en minuscule d’imprimerie.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_typographic): Typographic card: lower-case s, navy ink on cream, clear school print font.",
+        "usedBy": [
+          "GS:gs1230-2:choice:s-minuscule"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-LETTER-M-CAP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre M en capitale d’imprimerie.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_typographic): Typographic card: capital M, navy ink on cream, clear sans-serif school font.",
+        "usedBy": [
+          "GS:gs1230-2:choice:m-capitale",
+          "GS:gs1230-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-LETTER-M-LOW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre m en minuscule d’imprimerie.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_typographic): Typographic card: lower-case m, navy ink on cream, clear school print font.",
+        "usedBy": [
+          "GS:gs1230-2:choice:m-minuscule"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-APPLE",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une pomme rouge.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1230-3:choice:pomme"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-BANANA",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une banane jaune.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1230-3:choice:banane"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-MANGO",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une mangue jaune et orange.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1230-3:choice:mangue"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1230-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1230-1:intro_audio"
+        ],
+        "transcriptFr": "On revoit quatre lettres : M, L, S et R. Chaque lettre a deux formes. Regarde : voici le l minuscule, un grand bâton tout droit."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1230-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1230-1:prompt_audio"
+        ],
+        "transcriptFr": "Touche la lettre R en capitale."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1230-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1230-1:help_audio"
+        ],
+        "transcriptFr": "Il y a deux R : une capitale et une minuscule. La capitale est grande, avec une boucle et une jambe."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1230-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1230-1:positive_audio"
+        ],
+        "transcriptFr": "Oui, c’est le R en capitale : une boucle et une jambe."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1230-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1230-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cherche la grande lettre avec une boucle en haut et une jambe en bas."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1230-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1230-2:intro_audio"
+        ],
+        "transcriptFr": "Le S en capitale ressemble à un serpent. En minuscule, il garde la même forme, en plus petit. Mais pour d’autres lettres, la minuscule a une forme différente."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1230-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1230-2:prompt_audio"
+        ],
+        "transcriptFr": "Touche la lettre m en minuscule."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1230-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1230-2:help_audio"
+        ],
+        "transcriptFr": "Le m minuscule est petit, avec deux bosses. Le M en capitale est grand et pointu."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1230-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1230-2:positive_audio"
+        ],
+        "transcriptFr": "Oui, c’est le m minuscule, avec ses deux bosses."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1230-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1230-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cherche une petite lettre avec deux bosses."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1230-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1230-3:intro_audio"
+        ],
+        "transcriptFr": "La lettre M chante « mmm », comme au début de « maman ». Maintenant, on n’écoute plus les lettres : on écoute les sons au début des mots."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1230-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1230-3:prompt_audio"
+        ],
+        "transcriptFr": "Quel nom commence par le son « mmm », comme « maman » ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1230-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1230-3:help_audio"
+        ],
+        "transcriptFr": "Dis chaque nom : pomme, banane, mangue. Écoute seulement le tout premier son."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1230-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1230-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : « mangue » commence par « mmm ». « Pomme » a aussi « mmm », mais à la fin."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1230-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1230-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Attention : un mot peut avoir « mmm » à la fin. Écoute bien le début."
+      }
+    ]
+  }
+}

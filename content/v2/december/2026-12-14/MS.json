@@ -1,0 +1,497 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-1210",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-12-14",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Tam-tam et cloche",
+      "parentSummaryFr": "Sur l’écran, votre enfant écoute une file de sons dits par une voix qui imite les instruments (« boum » pour le tam-tam, « ding » pour la cloche) et trouve l’instrument qui vient ensuite. Ensuite, avec vous, il tape des rythmes lents et rapides : ce moment n’est pas observé par l’application et rien n’est noté. C’est facultatif.",
+      "objectiveIds": [
+        "ART.SND.MS.01",
+        "ART.SND.MS.02"
+      ],
+      "activities": [
+        {
+          "key": "ms1214-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "ART.SND.MS.01",
+          "introFr": "Aujourd’hui, Oka écoute des instruments. Chacun a sa voix. Le tam-tam fait « boum ». La cloche fait « ding ». Les maracas font « tchic ».",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-MARACAS",
+            "version": 1
+          },
+          "promptFr": "Écoute la file : boum, ding, boum, ding, boum… Quel instrument joue ensuite ?",
+          "helpFr": "Dis la file à voix haute. Après « boum », qu’est-ce qui revient ?",
+          "positiveFr": "Oui : après « boum » revient « ding ». C’est la cloche.",
+          "retryFr": "Pas encore. Écoute : boum, ding, boum, ding… Le même son revient.",
+          "params": {
+            "choices": [
+              {
+                "key": "tam-tam",
+                "labelFr": "le tam-tam",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-DRUM",
+                  "version": 1
+                }
+              },
+              {
+                "key": "maracas",
+                "labelFr": "les maracas",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-MARACAS",
+                  "version": 1
+                }
+              },
+              {
+                "key": "cloche",
+                "labelFr": "la cloche",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-BELL",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "cloche"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-MS-1214-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-MS-1214-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-MS-1214-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-MS-1214-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-MS-1214-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1214-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "ART.SND.MS.01",
+          "introFr": "Le sifflet fait « tuut ». Rappelle-toi : le tam-tam fait « boum » et la cloche fait « ding ». Écoute une nouvelle file.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-WHISTLE",
+            "version": 1
+          },
+          "promptFr": "Écoute : ding, ding, boum, ding, ding… Quel instrument joue ensuite ?",
+          "helpFr": "Cherche le morceau qui revient. Dis-le deux fois.",
+          "positiveFr": "Bravo : après « ding, ding » revient « boum ». C’est le tam-tam.",
+          "retryFr": "Pas encore. Écoute ce qui vient après deux « ding ».",
+          "params": {
+            "choices": [
+              {
+                "key": "tam-tam",
+                "labelFr": "le tam-tam",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-DRUM",
+                  "version": 1
+                }
+              },
+              {
+                "key": "cloche",
+                "labelFr": "la cloche",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-BELL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "sifflet",
+                "labelFr": "le sifflet",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-WHISTLE",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "tam-tam"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-MS-1214-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-MS-1214-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-MS-1214-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-MS-1214-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-MS-1214-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1214-3",
+          "kind": "guided_practice",
+          "objectiveId": "ART.SND.MS.02",
+          "introFr": "Un rythme peut être lent, comme des pas tranquilles, ou rapide, comme une petite course. Avec un adulte, tape des rythmes et compare-les.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-DRUM",
+            "version": 1
+          },
+          "promptFr": "Avec un adulte, tape dans tes mains lentement, puis vite. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Écoute d’abord l’adulte. Puis tape comme lui, lentement ou vite.",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "taper",
+                "labelFr": "on tape",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "lent",
+                "labelFr": "lentement",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-OKA-MARCH",
+                  "version": 1
+                }
+              },
+              {
+                "key": "vite",
+                "labelFr": "vite",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-RUN",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Tapez dans vos mains lentement, quatre fois, puis vite, quatre fois. L’enfant vous imite. Demandez : c’était lent ou rapide ? Vous pouvez aussi marcher lentement, puis à petits pas rapides, sans courir dans la maison. Sans noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-MS-1214-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-MS-1214-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-MS-1214-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-MS-1214-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-MS-1214-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are DEC-ILLUS-01 candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-DEC-ART-MARACAS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Des maracas.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): A pair of maracas, alone.",
+        "usedBy": [
+          "MS:ms1214-1:intro_illustration",
+          "MS:ms1214-1:choice:maracas"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-DRUM",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un tam-tam.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): One traditional hand drum (tam-tam) with a skin top, alone.",
+        "usedBy": [
+          "MS:ms1214-1:choice:tam-tam",
+          "MS:ms1214-2:choice:tam-tam",
+          "MS:ms1214-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-BELL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une cloche.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): One small hand bell, alone.",
+        "usedBy": [
+          "MS:ms1214-1:choice:cloche",
+          "MS:ms1214-2:choice:cloche"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-WHISTLE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un sifflet.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): One plastic whistle, alone.",
+        "usedBy": [
+          "MS:ms1214-2:intro_illustration",
+          "MS:ms1214-2:choice:sifflet"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka tape dans ses mains.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1214-3:item:taper"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-OKA-MARCH",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka marche.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1214-3:item:lent"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-RUN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un enfant court.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1214-3:item:vite"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1214-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1214-1:intro_audio"
+        ],
+        "transcriptFr": "Aujourd’hui, Oka écoute des instruments. Chacun a sa voix. Le tam-tam fait « boum ». La cloche fait « ding ». Les maracas font « tchic »."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1214-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1214-1:prompt_audio"
+        ],
+        "transcriptFr": "Écoute la file : boum, ding, boum, ding, boum… Quel instrument joue ensuite ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1214-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1214-1:help_audio"
+        ],
+        "transcriptFr": "Dis la file à voix haute. Après « boum », qu’est-ce qui revient ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1214-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1214-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : après « boum » revient « ding ». C’est la cloche."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1214-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1214-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute : boum, ding, boum, ding… Le même son revient."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1214-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1214-2:intro_audio"
+        ],
+        "transcriptFr": "Le sifflet fait « tuut ». Rappelle-toi : le tam-tam fait « boum » et la cloche fait « ding ». Écoute une nouvelle file."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1214-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1214-2:prompt_audio"
+        ],
+        "transcriptFr": "Écoute : ding, ding, boum, ding, ding… Quel instrument joue ensuite ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1214-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1214-2:help_audio"
+        ],
+        "transcriptFr": "Cherche le morceau qui revient. Dis-le deux fois."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1214-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1214-2:positive_audio"
+        ],
+        "transcriptFr": "Bravo : après « ding, ding » revient « boum ». C’est le tam-tam."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1214-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1214-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute ce qui vient après deux « ding »."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1214-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1214-3:intro_audio"
+        ],
+        "transcriptFr": "Un rythme peut être lent, comme des pas tranquilles, ou rapide, comme une petite course. Avec un adulte, tape des rythmes et compare-les."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1214-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1214-3:prompt_audio"
+        ],
+        "transcriptFr": "Avec un adulte, tape dans tes mains lentement, puis vite. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1214-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1214-3:help_audio"
+        ],
+        "transcriptFr": "Écoute d’abord l’adulte. Puis tape comme lui, lentement ou vite."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1214-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1214-3:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1214-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1214-3:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      }
+    ]
+  }
+}

@@ -1,0 +1,888 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-1222",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-12-31",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Au revoir décembre : compter jusqu’à dix",
+      "parentSummaryFr": "Révision de fin de mois. Votre enfant compare des groupes de fourmis et de cailloux (jusqu’à neuf) en comptant, puis range des images sous le chiffre qui dit combien il y a d’objets. À la maison, comptez ensemble jusqu’à dix des objets de la fête : assiettes, cuillères, chaises. C’est facultatif.",
+      "objectiveIds": [
+        "MAT.CARD.GS.01",
+        "MAT.CARD.GS.03"
+      ],
+      "activities": [
+        {
+          "key": "gs1231-1",
+          "kind": "compare_quantities",
+          "objectiveId": "MAT.CARD.GS.01",
+          "introFr": "Un exemple avec des coquillages : trois bien écartés, sept rapprochés. Les trois prennent plus de place, mais sept, c’est plus. Pour savoir, je compte.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-DEMO-GS-3-7",
+            "version": 2
+          },
+          "promptFr": "Touche le groupe où il y a le moins de fourmis.",
+          "helpFr": "Le moins, c’est le plus petit nombre. Compte les fourmis de chaque groupe avant de choisir.",
+          "positiveFr": "Oui : six fourmis. C’est moins que huit et moins que neuf.",
+          "retryFr": "Pas encore. On cherche le moins. Recompte chaque groupe, une fourmi à la fois.",
+          "params": {
+            "target": "fewest",
+            "groups": [
+              {
+                "key": "groupe-1",
+                "labelFr": "premier groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-ANT-9-SPREAD",
+                  "version": 1
+                },
+                "quantity": 9,
+                "distribution": "spread"
+              },
+              {
+                "key": "groupe-2",
+                "labelFr": "deuxième groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-ANT-6-SPREAD",
+                  "version": 1
+                },
+                "quantity": 6,
+                "distribution": "spread"
+              },
+              {
+                "key": "groupe-3",
+                "labelFr": "troisième groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-ANT-8-SPREAD",
+                  "version": 1
+                },
+                "quantity": 8,
+                "distribution": "spread"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-GS-1231-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-GS-1231-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-GS-1231-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-GS-1231-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-GS-1231-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1231-2",
+          "kind": "compare_quantities",
+          "objectiveId": "MAT.CARD.GS.01",
+          "introFr": "Encore un exemple : deux cailloux écartés, quatre cailloux serrés. Quatre, c’est plus que deux. La place ne dit pas combien il y en a.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-GS-DEMO-PEBBLE-2-4",
+            "version": 1
+          },
+          "promptFr": "Touche le groupe où il y a le plus de cailloux.",
+          "helpFr": "Ne te fie pas à la place. Pointe chaque caillou une seule fois en comptant.",
+          "positiveFr": "Oui : sept cailloux, serrés. C’est plus que six et plus que quatre.",
+          "retryFr": "Pas encore. Le groupe le plus étalé n’est pas forcément le plus grand. Compte chaque groupe.",
+          "params": {
+            "target": "most",
+            "groups": [
+              {
+                "key": "groupe-1",
+                "labelFr": "premier groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-6-SPREAD",
+                  "version": 1
+                },
+                "quantity": 6,
+                "distribution": "spread"
+              },
+              {
+                "key": "groupe-2",
+                "labelFr": "deuxième groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-4-SPREAD",
+                  "version": 1
+                },
+                "quantity": 4,
+                "distribution": "spread"
+              },
+              {
+                "key": "groupe-3",
+                "labelFr": "troisième groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-7-COMPACT",
+                  "version": 1
+                },
+                "quantity": 7,
+                "distribution": "compact"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-GS-1231-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-GS-1231-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-GS-1231-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-GS-1231-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-GS-1231-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1231-3",
+          "kind": "sort_by_group",
+          "objectiveId": "MAT.CARD.GS.03",
+          "introFr": "Pour finir le mois, on relie les chiffres aux quantités. Un exemple : trois mangues en ligne. Le chiffre qui va avec, c’est le trois.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-MANGO-3-LINE",
+            "version": 1
+          },
+          "promptFr": "Range chaque image sous le bon chiffre : deux, quatre ou cinq.",
+          "helpFr": "Prends une image, compte ses objets, puis cherche le chiffre qui dit ce nombre.",
+          "positiveFr": "Oui : deux mangues et deux fleurs, quatre tortues, et cinq cubes dans la tour.",
+          "retryFr": "Pas encore. Recompte l’image qui n’est pas à sa place, puis change-la de chiffre.",
+          "params": {
+            "groups": [
+              {
+                "key": "deux",
+                "labelFr": "le chiffre deux",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-NUMERAL-2",
+                  "version": 1
+                }
+              },
+              {
+                "key": "quatre",
+                "labelFr": "le chiffre quatre",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-NUMERAL-4",
+                  "version": 1
+                }
+              },
+              {
+                "key": "cinq",
+                "labelFr": "le chiffre cinq",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-NUMERAL-5",
+                  "version": 1
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "fleurs",
+                "labelFr": "les fleurs",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-PS-FLOWERS-2-LINE",
+                  "version": 1
+                },
+                "groupKey": "deux"
+              },
+              {
+                "key": "tour",
+                "labelFr": "la tour de cubes",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-TOWER-5",
+                  "version": 1
+                },
+                "groupKey": "cinq"
+              },
+              {
+                "key": "mangues",
+                "labelFr": "les mangues",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-MANGO-2-LINE",
+                  "version": 1
+                },
+                "groupKey": "deux"
+              },
+              {
+                "key": "tortues",
+                "labelFr": "les tortues",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-MS-TURTLES-4-SQUARE",
+                  "version": 1
+                },
+                "groupKey": "quatre"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-GS-1231-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-GS-1231-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-GS-1231-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-GS-1231-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-GS-1231-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are DEC-ILLUS-01 candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-PILOT-ART-DEMO-GS-3-7",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "À gauche, trois coquillages bien écartés. À droite, sept coquillages rapprochés.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1231-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-ANT-9-SPREAD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une fourmi.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1231-1:group:groupe-1"
+        ],
+        "group": {
+          "quantity": 9,
+          "layout": "SPREAD",
+          "shellStyle": "MED2-P04-ART-B3-GS-ANT-SPRITE",
+          "cells": [
+            [
+              6,
+              6
+            ],
+            [
+              20,
+              6
+            ],
+            [
+              34,
+              6
+            ],
+            [
+              13,
+              15
+            ],
+            [
+              27,
+              15
+            ],
+            [
+              6,
+              25
+            ],
+            [
+              34,
+              25
+            ],
+            [
+              13,
+              34
+            ],
+            [
+              27,
+              34
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-ANT-6-SPREAD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une fourmi.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1231-1:group:groupe-2"
+        ],
+        "group": {
+          "quantity": 6,
+          "layout": "SPREAD",
+          "shellStyle": "MED2-P04-ART-B3-GS-ANT-SPRITE",
+          "cells": [
+            [
+              6,
+              6
+            ],
+            [
+              20,
+              6
+            ],
+            [
+              27,
+              20
+            ],
+            [
+              6,
+              34
+            ],
+            [
+              20,
+              34
+            ],
+            [
+              34,
+              34
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-ANT-8-SPREAD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une fourmi.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1231-1:group:groupe-3"
+        ],
+        "group": {
+          "quantity": 8,
+          "layout": "SPREAD",
+          "shellStyle": "MED2-P04-ART-B3-GS-ANT-SPRITE",
+          "cells": [
+            [
+              6,
+              6
+            ],
+            [
+              20,
+              6
+            ],
+            [
+              34,
+              6
+            ],
+            [
+              13,
+              20
+            ],
+            [
+              27,
+              20
+            ],
+            [
+              6,
+              34
+            ],
+            [
+              20,
+              34
+            ],
+            [
+              34,
+              34
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-DEMO-PEBBLE-2-4",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "À gauche, deux cailloux bien écartés. À droite, quatre cailloux serrés.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1231-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-6-SPREAD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un caillou.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1231-2:group:groupe-1"
+        ],
+        "group": {
+          "quantity": 6,
+          "layout": "SPREAD",
+          "shellStyle": "MED2-P04-ART-B2-GS-PEBBLE",
+          "cells": [
+            [
+              6,
+              6
+            ],
+            [
+              20,
+              6
+            ],
+            [
+              27,
+              20
+            ],
+            [
+              6,
+              34
+            ],
+            [
+              20,
+              34
+            ],
+            [
+              34,
+              34
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-4-SPREAD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un caillou.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1231-2:group:groupe-2"
+        ],
+        "group": {
+          "quantity": 4,
+          "layout": "SPREAD",
+          "shellStyle": "MED2-P04-ART-B2-GS-PEBBLE",
+          "cells": [
+            [
+              6,
+              6
+            ],
+            [
+              34,
+              6
+            ],
+            [
+              13,
+              20
+            ],
+            [
+              34,
+              34
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-7-COMPACT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un caillou.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1231-2:group:groupe-3"
+        ],
+        "group": {
+          "quantity": 7,
+          "layout": "COMPACT",
+          "shellStyle": "MED2-P04-ART-B2-GS-PEBBLE",
+          "cells": [
+            [
+              16,
+              12
+            ],
+            [
+              24,
+              12
+            ],
+            [
+              12,
+              20
+            ],
+            [
+              20,
+              20
+            ],
+            [
+              28,
+              20
+            ],
+            [
+              16,
+              28
+            ],
+            [
+              24,
+              28
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-MANGO-3-LINE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Des mangues.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1231-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-NUMERAL-2",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Le chiffre 2.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_typographic): Typographic card: numeral 2, navy ink on cream.",
+        "usedBy": [
+          "GS:gs1231-3:group:deux"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-NUMERAL-4",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Le chiffre 4.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_typographic): Typographic card: numeral 4, navy ink on cream.",
+        "usedBy": [
+          "GS:gs1231-3:group:quatre"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-NUMERAL-5",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Le chiffre 5.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_typographic): Typographic card: numeral 5, navy ink on cream.",
+        "usedBy": [
+          "GS:gs1231-3:group:cinq"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-PS-FLOWERS-2-LINE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Des fleurs.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1231-3:item:fleurs"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-TOWER-5",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une tour de cinq cubes.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Five identical wooden cubes stacked.",
+        "usedBy": [
+          "GS:gs1231-3:item:tour"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-MANGO-2-LINE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Des mangues.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1231-3:item:mangues"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-MS-TURTLES-4-SQUARE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Des tortues au bord de l’eau.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1231-3:item:tortues"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-ANT-SPRITE",
+        "version": 1,
+        "kind": "illustration",
+        "role": "style-master",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une fourmi.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes. Single sprite repeated by the player at the group cells; never shown alone here.",
+        "usedBy": []
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-PEBBLE",
+        "version": 1,
+        "kind": "illustration",
+        "role": "style-master",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un caillou.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes. Single sprite repeated by the player at the group cells; never shown alone here.",
+        "usedBy": []
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1231-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1231-1:intro_audio"
+        ],
+        "transcriptFr": "Un exemple avec des coquillages : trois bien écartés, sept rapprochés. Les trois prennent plus de place, mais sept, c’est plus. Pour savoir, je compte."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1231-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1231-1:prompt_audio"
+        ],
+        "transcriptFr": "Touche le groupe où il y a le moins de fourmis."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1231-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1231-1:help_audio"
+        ],
+        "transcriptFr": "Le moins, c’est le plus petit nombre. Compte les fourmis de chaque groupe avant de choisir."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1231-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1231-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : six fourmis. C’est moins que huit et moins que neuf."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1231-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1231-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. On cherche le moins. Recompte chaque groupe, une fourmi à la fois."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1231-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1231-2:intro_audio"
+        ],
+        "transcriptFr": "Encore un exemple : deux cailloux écartés, quatre cailloux serrés. Quatre, c’est plus que deux. La place ne dit pas combien il y en a."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1231-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1231-2:prompt_audio"
+        ],
+        "transcriptFr": "Touche le groupe où il y a le plus de cailloux."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1231-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1231-2:help_audio"
+        ],
+        "transcriptFr": "Ne te fie pas à la place. Pointe chaque caillou une seule fois en comptant."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1231-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1231-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : sept cailloux, serrés. C’est plus que six et plus que quatre."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1231-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1231-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Le groupe le plus étalé n’est pas forcément le plus grand. Compte chaque groupe."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1231-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1231-3:intro_audio"
+        ],
+        "transcriptFr": "Pour finir le mois, on relie les chiffres aux quantités. Un exemple : trois mangues en ligne. Le chiffre qui va avec, c’est le trois."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1231-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1231-3:prompt_audio"
+        ],
+        "transcriptFr": "Range chaque image sous le bon chiffre : deux, quatre ou cinq."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1231-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1231-3:help_audio"
+        ],
+        "transcriptFr": "Prends une image, compte ses objets, puis cherche le chiffre qui dit ce nombre."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1231-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1231-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : deux mangues et deux fleurs, quatre tortues, et cinq cubes dans la tour."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1231-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1231-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Recompte l’image qui n’est pas à sa place, puis change-la de chiffre."
+      }
+    ],
+    "groupCanvas": {
+      "grid": 40,
+      "rule": "Every <SPRITE>-Q-LAYOUT id is an alias of its single sprite (same bytes, same digest), never a drawing of a collection. The player repeats the single sprite at the fixed cells for the lesson quantity and distribution."
+    }
+  }
+}

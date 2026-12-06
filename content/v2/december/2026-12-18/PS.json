@@ -1,0 +1,484 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-1214",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2026-12-18",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Mes yeux, mes oreilles",
+      "parentSummaryFr": "Votre enfant associe une situation à une partie du corps : regarder avec les yeux, écouter avec les oreilles, sentir avec le nez. À la maison, si vous voulez, jouez à montrer vos yeux, vos oreilles et votre nez en les nommant. C’est facultatif.",
+      "objectiveIds": [
+        "VIV.BODY.PS.01"
+      ],
+      "activities": [
+        {
+          "key": "ps1218-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "VIV.BODY.PS.01",
+          "introFr": "Regarde comment je fais. Cet enfant goûte la mangue avec sa bouche. Miam ! Maintenant, écoute bien.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-CHILD-TASTES",
+            "version": 1
+          },
+          "promptFr": "Qui regarde avec ses yeux ?",
+          "helpFr": "Les yeux voient. Cherche l’enfant qui regarde quelque chose.",
+          "positiveFr": "Oui, cet enfant regarde l’oiseau avec ses yeux.",
+          "retryFr": "Pas encore. Cherche l’enfant qui ouvre bien les yeux pour regarder.",
+          "params": {
+            "choices": [
+              {
+                "key": "ecoute",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-CHILD-LISTENS",
+                  "version": 1
+                }
+              },
+              {
+                "key": "sent",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-CHILD-SMELLS",
+                  "version": 1
+                }
+              },
+              {
+                "key": "regarde",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-CHILD-LOOKS",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "regarde"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-PS-1218-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-PS-1218-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-PS-1218-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-PS-1218-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-PS-1218-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1218-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "VIV.BODY.PS.01",
+          "introFr": "Cet enfant caresse le chat avec sa main. C’est doux. Écoute la question.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-CHILD-TOUCHES",
+            "version": 1
+          },
+          "promptFr": "Qui écoute avec ses oreilles ?",
+          "helpFr": "Les oreilles entendent. Cherche la main près de l’oreille.",
+          "positiveFr": "Oui, cet enfant écoute l’oiseau avec ses oreilles.",
+          "retryFr": "Pas encore. Cherche l’enfant qui met sa main derrière l’oreille.",
+          "params": {
+            "choices": [
+              {
+                "key": "ecoute",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-CHILD-LISTENS",
+                  "version": 1
+                }
+              },
+              {
+                "key": "goute",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-CHILD-TASTES",
+                  "version": 1
+                }
+              },
+              {
+                "key": "regarde",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-CHILD-LOOKS",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "ecoute"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-PS-1218-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-PS-1218-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-PS-1218-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-PS-1218-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-PS-1218-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1218-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "VIV.BODY.PS.01",
+          "introFr": "Sur la tête, il y a les yeux, les oreilles, la bouche et le nez. Écoute bien.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-PS-DOLL-HEAD",
+            "version": 1
+          },
+          "promptFr": "Qui sent avec son nez ?",
+          "helpFr": "Le nez sent les odeurs. Cherche le nez tout près d’une fleur.",
+          "positiveFr": "Oui, cet enfant sent la fleur avec son nez.",
+          "retryFr": "Pas encore. Cherche l’enfant qui met son nez près de la fleur.",
+          "params": {
+            "choices": [
+              {
+                "key": "regarde",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-CHILD-LOOKS",
+                  "version": 1
+                }
+              },
+              {
+                "key": "sent",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-CHILD-SMELLS",
+                  "version": 1
+                }
+              },
+              {
+                "key": "touche",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-CHILD-TOUCHES",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "sent"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-PS-1218-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-PS-1218-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-PS-1218-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-PS-1218-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-PS-1218-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are DEC-ILLUS-01 candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-DEC-ART-CHILD-TASTES",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un enfant goûte un morceau de mangue.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): A preschool child tastes a piece of mango with a smile, mango in hand.",
+        "usedBy": [
+          "PS:ps1218-1:intro_illustration",
+          "PS:ps1218-2:choice:goute"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-CHILD-LISTENS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un enfant écoute, la main derrière l’oreille.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): A preschool child cups a hand behind one ear to listen; a small bird sings nearby (no musical notes, no text).",
+        "usedBy": [
+          "PS:ps1218-1:choice:ecoute",
+          "PS:ps1218-2:choice:ecoute"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-CHILD-SMELLS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un enfant sent une fleur.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): A preschool child bends to smell a pink flower; nose near the flower.",
+        "usedBy": [
+          "PS:ps1218-1:choice:sent",
+          "PS:ps1218-3:choice:sent"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-CHILD-LOOKS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un enfant regarde un oiseau avec ses yeux.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): A preschool child (same character family as the library children) looks attentively at a small bird on a branch; eyes clearly the focus.",
+        "usedBy": [
+          "PS:ps1218-1:choice:regarde",
+          "PS:ps1218-2:choice:regarde",
+          "PS:ps1218-3:choice:regarde"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-CHILD-TOUCHES",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un enfant touche doucement le pelage d’un chat.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): A preschool child gently strokes a sitting cat with an open hand.",
+        "usedBy": [
+          "PS:ps1218-2:intro_illustration",
+          "PS:ps1218-3:choice:touche"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-DOLL-HEAD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La tête de la poupée.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1218-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1218-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1218-1:intro_audio"
+        ],
+        "transcriptFr": "Regarde comment je fais. Cet enfant goûte la mangue avec sa bouche. Miam ! Maintenant, écoute bien."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1218-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1218-1:prompt_audio"
+        ],
+        "transcriptFr": "Qui regarde avec ses yeux ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1218-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1218-1:help_audio"
+        ],
+        "transcriptFr": "Les yeux voient. Cherche l’enfant qui regarde quelque chose."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1218-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1218-1:positive_audio"
+        ],
+        "transcriptFr": "Oui, cet enfant regarde l’oiseau avec ses yeux."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1218-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1218-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cherche l’enfant qui ouvre bien les yeux pour regarder."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1218-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1218-2:intro_audio"
+        ],
+        "transcriptFr": "Cet enfant caresse le chat avec sa main. C’est doux. Écoute la question."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1218-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1218-2:prompt_audio"
+        ],
+        "transcriptFr": "Qui écoute avec ses oreilles ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1218-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1218-2:help_audio"
+        ],
+        "transcriptFr": "Les oreilles entendent. Cherche la main près de l’oreille."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1218-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1218-2:positive_audio"
+        ],
+        "transcriptFr": "Oui, cet enfant écoute l’oiseau avec ses oreilles."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1218-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1218-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cherche l’enfant qui met sa main derrière l’oreille."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1218-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1218-3:intro_audio"
+        ],
+        "transcriptFr": "Sur la tête, il y a les yeux, les oreilles, la bouche et le nez. Écoute bien."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1218-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1218-3:prompt_audio"
+        ],
+        "transcriptFr": "Qui sent avec son nez ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1218-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1218-3:help_audio"
+        ],
+        "transcriptFr": "Le nez sent les odeurs. Cherche le nez tout près d’une fleur."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1218-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1218-3:positive_audio"
+        ],
+        "transcriptFr": "Oui, cet enfant sent la fleur avec son nez."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1218-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1218-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cherche l’enfant qui met son nez près de la fleur."
+      }
+    ]
+  }
+}

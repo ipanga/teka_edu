@@ -1,0 +1,487 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-1206",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2026-12-08",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Dans le panier ou à côté ?",
+      "parentSummaryFr": "Votre enfant écoute où est la balle et choisit l’image : dans le panier, sur le tabouret ou à côté du panier. À la maison, si vous voulez, cachez un petit objet dans, sur ou à côté d’une boîte, et dites où il est. C’est facultatif.",
+      "objectiveIds": [
+        "TEM.SPACE.PS.01"
+      ],
+      "activities": [
+        {
+          "key": "ps1208-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "TEM.SPACE.PS.01",
+          "introFr": "Après le marché, Oka range ses affaires. Voici le panier d’Oka. Il est vide. Où va la balle ? Écoute bien.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-BASKET",
+            "version": 2
+          },
+          "promptFr": "Touche la balle dans le panier.",
+          "helpFr": "Regarde le panier. La balle est-elle dedans ?",
+          "positiveFr": "Oui, la balle est dans le panier.",
+          "retryFr": "Pas encore. Écoute : dans le panier, dedans.",
+          "params": {
+            "choices": [
+              {
+                "key": "a-cote",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-BALL-NEXT-TO-BASKET",
+                  "version": 1
+                }
+              },
+              {
+                "key": "dans",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-BALL-IN-BASKET",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "dans"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-PS-1208-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-PS-1208-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-PS-1208-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-PS-1208-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-PS-1208-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1208-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "TEM.SPACE.PS.01",
+          "introFr": "Voici la balle d’Oka. Elle roule partout ! Écoute où elle est maintenant.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-BALL",
+            "version": 1
+          },
+          "promptFr": "Touche la balle sur le tabouret.",
+          "helpFr": "Regarde le tabouret. La balle est-elle posée dessus ?",
+          "positiveFr": "Oui, la balle est sur le tabouret.",
+          "retryFr": "Pas encore. Écoute : sur le tabouret, dessus.",
+          "params": {
+            "choices": [
+              {
+                "key": "sur",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-BALL-ON-STOOL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "sous",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-BALL-UNDER-STOOL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "dans",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-BALL-IN-BASKET",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "sur"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-PS-1208-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-PS-1208-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-PS-1208-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-PS-1208-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-PS-1208-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1208-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "TEM.SPACE.PS.01",
+          "introFr": "Oka a presque fini de ranger. La cour est belle. Écoute bien une dernière fois.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-GARDEN",
+            "version": 2
+          },
+          "promptFr": "Touche la balle à côté du panier.",
+          "helpFr": "À côté, c’est tout près, mais pas dedans.",
+          "positiveFr": "Oui, la balle est à côté du panier.",
+          "retryFr": "Pas encore. Écoute : à côté du panier, tout près.",
+          "params": {
+            "choices": [
+              {
+                "key": "dans",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-BALL-IN-BASKET",
+                  "version": 1
+                }
+              },
+              {
+                "key": "sur",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-BALL-ON-STOOL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "a-cote",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-BALL-NEXT-TO-BASKET",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "a-cote"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-PS-1208-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-PS-1208-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-PS-1208-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-PS-1208-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-PS-1208-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are DEC-ILLUS-01 candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-PILOT-ART-BASKET",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un panier tressé, vide.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1208-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-BALL-NEXT-TO-BASKET",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une balle rouge à côté du panier.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): Same red ball and same woven basket; the ball lies on the ground beside the basket, not touching it. Nothing else.",
+        "usedBy": [
+          "PS:ps1208-1:choice:a-cote",
+          "PS:ps1208-3:choice:a-cote"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-BALL-IN-BASKET",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une balle rouge dans le panier.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): The same red ball and the same empty woven basket as the library pictures; the ball sits inside the basket, clearly visible over the rim. Nothing else.",
+        "usedBy": [
+          "PS:ps1208-1:choice:dans",
+          "PS:ps1208-2:choice:dans",
+          "PS:ps1208-3:choice:dans"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-BALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une balle.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1208-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-BALL-ON-STOOL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une balle posée sur un tabouret.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1208-2:choice:sur",
+          "PS:ps1208-3:choice:sur"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-BALL-UNDER-STOOL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une balle rouge sous le tabouret.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): Same red ball and the same wooden stool as MED2-P04-ART-BALL-ON-STOOL; the ball is on the floor under the stool. Nothing else.",
+        "usedBy": [
+          "PS:ps1208-2:choice:sous"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-GARDEN",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka, le petit okapi, accueille les enfants sur un chemin du jardin.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1208-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1208-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1208-1:intro_audio"
+        ],
+        "transcriptFr": "Après le marché, Oka range ses affaires. Voici le panier d’Oka. Il est vide. Où va la balle ? Écoute bien."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1208-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1208-1:prompt_audio"
+        ],
+        "transcriptFr": "Touche la balle dans le panier."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1208-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1208-1:help_audio"
+        ],
+        "transcriptFr": "Regarde le panier. La balle est-elle dedans ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1208-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1208-1:positive_audio"
+        ],
+        "transcriptFr": "Oui, la balle est dans le panier."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1208-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1208-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute : dans le panier, dedans."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1208-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1208-2:intro_audio"
+        ],
+        "transcriptFr": "Voici la balle d’Oka. Elle roule partout ! Écoute où elle est maintenant."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1208-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1208-2:prompt_audio"
+        ],
+        "transcriptFr": "Touche la balle sur le tabouret."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1208-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1208-2:help_audio"
+        ],
+        "transcriptFr": "Regarde le tabouret. La balle est-elle posée dessus ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1208-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1208-2:positive_audio"
+        ],
+        "transcriptFr": "Oui, la balle est sur le tabouret."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1208-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1208-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute : sur le tabouret, dessus."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1208-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1208-3:intro_audio"
+        ],
+        "transcriptFr": "Oka a presque fini de ranger. La cour est belle. Écoute bien une dernière fois."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1208-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1208-3:prompt_audio"
+        ],
+        "transcriptFr": "Touche la balle à côté du panier."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1208-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1208-3:help_audio"
+        ],
+        "transcriptFr": "À côté, c’est tout près, mais pas dedans."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1208-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1208-3:positive_audio"
+        ],
+        "transcriptFr": "Oui, la balle est à côté du panier."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1208-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1208-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute : à côté du panier, tout près."
+      }
+    ]
+  }
+}

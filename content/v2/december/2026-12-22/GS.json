@@ -1,0 +1,530 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-1216",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-12-22",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Raconte dans l’ordre",
+      "parentSummaryFr": "Votre enfant écoute un récit de Malia et range les images dans l’ordre raconté. Attention aux petits mots « d’abord », « ensuite », « mais avant » : l’ordre entendu n’est pas toujours l’ordre des phrases. À la maison, il peut vous raconter sa journée avec « d’abord », « ensuite » et « à la fin ». C’est facultatif.",
+      "objectiveIds": [
+        "LAN.DISC.GS.01"
+      ],
+      "activities": [
+        {
+          "key": "gs1222-1",
+          "kind": "order_sequence",
+          "objectiveId": "LAN.DISC.GS.01",
+          "introFr": "Un exemple : « D’abord je mouille mes mains, ensuite je les savonne, à la fin je les sèche. » Les images suivent l’ordre de ce que j’entends.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-DEMO-HANDWASH",
+            "version": 1
+          },
+          "promptFr": "Écoute Malia : « D’abord, je suis allée au marché. Ensuite, j’ai lavé les mangues. À la fin, je les ai partagées. » Range les images.",
+          "helpFr": "Écoute les petits mots : « d’abord », c’est la première image ; « à la fin », c’est la dernière.",
+          "positiveFr": "Oui : le marché, puis le lavage, et à la fin le partage.",
+          "retryFr": "Pas encore. Commence par ce que Malia fait « d’abord ».",
+          "params": {
+            "items": [
+              {
+                "key": "marche",
+                "labelFr": "au marché",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-STORY-MARKET",
+                  "version": 1
+                }
+              },
+              {
+                "key": "laver",
+                "labelFr": "laver les mangues",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-STORY-WASH",
+                  "version": 1
+                }
+              },
+              {
+                "key": "partager",
+                "labelFr": "partager les mangues",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-STORY-SHARE",
+                  "version": 1
+                }
+              }
+            ],
+            "startOrder": [
+              "partager",
+              "marche",
+              "laver"
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-GS-1222-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-GS-1222-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-GS-1222-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-GS-1222-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-GS-1222-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1222-2",
+          "kind": "order_sequence",
+          "objectiveId": "LAN.DISC.GS.01",
+          "introFr": "Attention au mot « avant ». « Je mange. Mais avant, je me lave les mains. » J’entends « manger » en premier, mais je me lave les mains d’abord.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-GS-PAIR-WASH-EAT",
+            "version": 1
+          },
+          "promptFr": "Écoute : « Malia lave les mangues. Mais avant, elle court s’abriter de la pluie. Après, elle les partage. » Range les images.",
+          "helpFr": "« Mais avant » veut dire : cela s’est passé plus tôt. Quelle image vient donc en premier ?",
+          "positiveFr": "Oui : d’abord elle s’abrite, puis elle lave les mangues, et après elle les partage.",
+          "retryFr": "Pas encore. Le moment dit avec « mais avant » se passe en premier.",
+          "params": {
+            "items": [
+              {
+                "key": "abri",
+                "labelFr": "courir s’abriter",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-STORY-RAIN-SHELTER",
+                  "version": 1
+                }
+              },
+              {
+                "key": "laver",
+                "labelFr": "laver les mangues",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-STORY-WASH",
+                  "version": 1
+                }
+              },
+              {
+                "key": "partager",
+                "labelFr": "partager les mangues",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-STORY-SHARE",
+                  "version": 1
+                }
+              }
+            ],
+            "startOrder": [
+              "laver",
+              "partager",
+              "abri"
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-GS-1222-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-GS-1222-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-GS-1222-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-GS-1222-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-GS-1222-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1222-3",
+          "kind": "order_sequence",
+          "objectiveId": "LAN.DISC.GS.01",
+          "introFr": "Voici toute l’histoire de Malia, en quatre moments. Écoute jusqu’au bout avant de ranger les images.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-CHILD-LISTENS",
+            "version": 1
+          },
+          "promptFr": "« D’abord le marché. Puis la pluie arrive : Malia court à l’abri. Ensuite, elle lave les mangues. Le soir, toute la famille danse. » Range les images.",
+          "helpFr": "Range une image à la fois. Après chacune, demande-toi : et ensuite, qu’est-ce que j’ai entendu ?",
+          "positiveFr": "Oui : le marché, l’abri, le lavage, et le soir, la danse. L’histoire est en ordre.",
+          "retryFr": "Pas encore. Raconte tes images à voix haute : est-ce le même ordre que le récit ?",
+          "params": {
+            "items": [
+              {
+                "key": "marche",
+                "labelFr": "au marché",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-STORY-MARKET",
+                  "version": 1
+                }
+              },
+              {
+                "key": "abri",
+                "labelFr": "courir s’abriter",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-STORY-RAIN-SHELTER",
+                  "version": 1
+                }
+              },
+              {
+                "key": "laver",
+                "labelFr": "laver les mangues",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-STORY-WASH",
+                  "version": 1
+                }
+              },
+              {
+                "key": "danser",
+                "labelFr": "danser le soir",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-STORY-DANCE",
+                  "version": 1
+                }
+              }
+            ],
+            "startOrder": [
+              "laver",
+              "danser",
+              "marche",
+              "abri"
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-GS-1222-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-GS-1222-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-GS-1222-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-GS-1222-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-GS-1222-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are DEC-ILLUS-01 candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-DEMO-HANDWASH",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Se laver les mains en trois images : les mouiller, les savonner, puis les sécher.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1222-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-STORY-MARKET",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Malia et sa maman achètent des mangues au marché.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): December story scene 1. A girl (Malia, about 5, braids, yellow dress) and her mother buy mangoes at a market stall. Keep Malia's design identical in every story scene.",
+        "usedBy": [
+          "GS:gs1222-1:item:marche",
+          "GS:gs1222-3:item:marche"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-STORY-WASH",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Malia lave les mangues dans une bassine.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): Story scene 2. Same Malia washes mangoes in a basin of water in the courtyard.",
+        "usedBy": [
+          "GS:gs1222-1:item:laver",
+          "GS:gs1222-2:item:laver",
+          "GS:gs1222-3:item:laver"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-STORY-SHARE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Malia partage les mangues avec sa famille.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): Story scene 3. Same Malia gives mango pieces to her family at a table: mother, grandfather and a baby brother. Oka sits with them.",
+        "usedBy": [
+          "GS:gs1222-1:item:partager",
+          "GS:gs1222-2:item:partager"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-PAIR-WASH-EAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Deux images : à gauche, un enfant se lave les mains ; à droite, il mange.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1222-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-STORY-RAIN-SHELTER",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Il pleut : Malia court s’abriter sous le toit.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): Story scene. Same Malia runs under the roof of the house as rain starts; her basket of mangoes in her arms.",
+        "usedBy": [
+          "GS:gs1222-2:item:abri",
+          "GS:gs1222-3:item:abri"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-CHILD-LISTENS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un enfant écoute, la main derrière l’oreille.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): A preschool child cups a hand behind one ear to listen; a small bird sings nearby (no musical notes, no text).",
+        "usedBy": [
+          "GS:gs1222-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-STORY-DANCE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La famille chante et danse dans la cour.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): Story scene 4. Same family sings and dances in the courtyard in the evening; festive but secular (no religious symbols, no text).",
+        "usedBy": [
+          "GS:gs1222-3:item:danser"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1222-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1222-1:intro_audio"
+        ],
+        "transcriptFr": "Un exemple : « D’abord je mouille mes mains, ensuite je les savonne, à la fin je les sèche. » Les images suivent l’ordre de ce que j’entends."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1222-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1222-1:prompt_audio"
+        ],
+        "transcriptFr": "Écoute Malia : « D’abord, je suis allée au marché. Ensuite, j’ai lavé les mangues. À la fin, je les ai partagées. » Range les images."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1222-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1222-1:help_audio"
+        ],
+        "transcriptFr": "Écoute les petits mots : « d’abord », c’est la première image ; « à la fin », c’est la dernière."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1222-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1222-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : le marché, puis le lavage, et à la fin le partage."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1222-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1222-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Commence par ce que Malia fait « d’abord »."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1222-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1222-2:intro_audio"
+        ],
+        "transcriptFr": "Attention au mot « avant ». « Je mange. Mais avant, je me lave les mains. » J’entends « manger » en premier, mais je me lave les mains d’abord."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1222-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1222-2:prompt_audio"
+        ],
+        "transcriptFr": "Écoute : « Malia lave les mangues. Mais avant, elle court s’abriter de la pluie. Après, elle les partage. » Range les images."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1222-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1222-2:help_audio"
+        ],
+        "transcriptFr": "« Mais avant » veut dire : cela s’est passé plus tôt. Quelle image vient donc en premier ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1222-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1222-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : d’abord elle s’abrite, puis elle lave les mangues, et après elle les partage."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1222-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1222-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Le moment dit avec « mais avant » se passe en premier."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1222-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1222-3:intro_audio"
+        ],
+        "transcriptFr": "Voici toute l’histoire de Malia, en quatre moments. Écoute jusqu’au bout avant de ranger les images."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1222-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1222-3:prompt_audio"
+        ],
+        "transcriptFr": "« D’abord le marché. Puis la pluie arrive : Malia court à l’abri. Ensuite, elle lave les mangues. Le soir, toute la famille danse. » Range les images."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1222-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1222-3:help_audio"
+        ],
+        "transcriptFr": "Range une image à la fois. Après chacune, demande-toi : et ensuite, qu’est-ce que j’ai entendu ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1222-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1222-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : le marché, l’abri, le lavage, et le soir, la danse. L’histoire est en ordre."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1222-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1222-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Raconte tes images à voix haute : est-ce le même ordre que le récit ?"
+      }
+    ]
+  }
+}

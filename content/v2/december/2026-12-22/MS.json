@@ -1,0 +1,510 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-1216",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-12-22",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "La fête de Malia",
+      "parentSummaryFr": "Votre enfant écoute l’histoire de Malia qui prépare la fête, remet quatre images dans l’ordre, retrouve qui est avec Malia au marché et ce qu’elle a fait juste avant de partager. À la maison, si vous voulez, demandez-lui de vous raconter l’histoire avec ses mots. C’est facultatif.",
+      "objectiveIds": [
+        "LAN.STORY.MS.01"
+      ],
+      "activities": [
+        {
+          "key": "ms1222-1",
+          "kind": "order_sequence",
+          "objectiveId": "LAN.STORY.MS.01",
+          "introFr": "Écoute l’histoire de Malia. C’est bientôt la fête. Malia va au marché avec sa maman et achète des mangues. À la maison, elle lave les mangues dans une bassine. Puis elle les partage avec sa famille. Le soir, tout le monde chante et danse dans la cour.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-GARDEN",
+            "version": 2
+          },
+          "promptFr": "Range les images dans l’ordre de l’histoire de Malia.",
+          "helpFr": "Que fait Malia en premier, pour avoir des mangues ? Et à la fin, le soir ?",
+          "positiveFr": "Oui : le marché, le lavage des mangues, le partage, puis la fête du soir.",
+          "retryFr": "Pas encore. Pense au début : où Malia trouve-t-elle les mangues ?",
+          "params": {
+            "items": [
+              {
+                "key": "marche",
+                "labelFr": "au marché",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-STORY-MARKET",
+                  "version": 1
+                }
+              },
+              {
+                "key": "laver",
+                "labelFr": "laver les mangues",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-STORY-WASH",
+                  "version": 1
+                }
+              },
+              {
+                "key": "partager",
+                "labelFr": "partager les mangues",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-STORY-SHARE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "danser",
+                "labelFr": "chanter et danser",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-STORY-DANCE",
+                  "version": 1
+                }
+              }
+            ],
+            "startOrder": [
+              "partager",
+              "danser",
+              "marche",
+              "laver"
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-MS-1222-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-MS-1222-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-MS-1222-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-MS-1222-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-MS-1222-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1222-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.STORY.MS.01",
+          "introFr": "Dans l’histoire, il y a Malia, sa maman, son grand-père, son petit frère, et même Oka. Regarde bien qui est sur chaque image.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Touche l’image où Malia est seulement avec sa maman.",
+          "helpFr": "Regarde les personnes de chaque image. Où n’y a-t-il que Malia et sa maman ?",
+          "positiveFr": "Oui : au marché, Malia est avec sa maman.",
+          "retryFr": "Pas encore. Cherche l’image sans le grand-père ni le petit frère.",
+          "params": {
+            "choices": [
+              {
+                "key": "partager",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-STORY-SHARE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "danser",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-STORY-DANCE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "marche",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-STORY-MARKET",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "marche"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-MS-1222-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-MS-1222-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-MS-1222-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-MS-1222-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-MS-1222-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1222-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.STORY.MS.01",
+          "introFr": "Rappelle-toi l’histoire de Malia. Écoute bien le mot « avant » : il dit ce qui s’est passé plus tôt.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-MS-OKA-HOUSE",
+            "version": 1
+          },
+          "promptFr": "Malia partage les mangues. Que fait-elle juste avant ? Touche l’image.",
+          "helpFr": "Pense à l’histoire dans l’ordre. Que fait Malia juste avant de partager ?",
+          "positiveFr": "Oui : d’abord, Malia lave les mangues. Ensuite, elle les partage.",
+          "retryFr": "Pas encore. Partager vient après. Cherche ce qui se passe juste avant.",
+          "params": {
+            "choices": [
+              {
+                "key": "laver",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-STORY-WASH",
+                  "version": 1
+                }
+              },
+              {
+                "key": "partager",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-STORY-SHARE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "danser",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-STORY-DANCE",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "laver"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-MS-1222-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-MS-1222-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-MS-1222-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-MS-1222-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-MS-1222-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are DEC-ILLUS-01 candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-PILOT-GARDEN",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka, le petit okapi, accueille les enfants sur un chemin du jardin.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1222-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-STORY-MARKET",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Malia et sa maman achètent des mangues au marché.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): December story scene 1. A girl (Malia, about 5, braids, yellow dress) and her mother buy mangoes at a market stall. Keep Malia's design identical in every story scene.",
+        "usedBy": [
+          "MS:ms1222-1:item:marche",
+          "MS:ms1222-2:choice:marche"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-STORY-WASH",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Malia lave les mangues dans une bassine.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): Story scene 2. Same Malia washes mangoes in a basin of water in the courtyard.",
+        "usedBy": [
+          "MS:ms1222-1:item:laver",
+          "MS:ms1222-3:choice:laver"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-STORY-SHARE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Malia partage les mangues avec sa famille.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): Story scene 3. Same Malia gives mango pieces to her family at a table: mother, grandfather and a baby brother. Oka sits with them.",
+        "usedBy": [
+          "MS:ms1222-1:item:partager",
+          "MS:ms1222-2:choice:partager",
+          "MS:ms1222-3:choice:partager"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-STORY-DANCE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "La famille chante et danse dans la cour.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): Story scene 4. Same family sings and dances in the courtyard in the evening; festive but secular (no religious symbols, no text).",
+        "usedBy": [
+          "MS:ms1222-1:item:danser",
+          "MS:ms1222-2:choice:danser",
+          "MS:ms1222-3:choice:danser"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1222-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-MS-OKA-HOUSE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka est dans la maison.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1222-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1222-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1222-1:intro_audio"
+        ],
+        "transcriptFr": "Écoute l’histoire de Malia. C’est bientôt la fête. Malia va au marché avec sa maman et achète des mangues. À la maison, elle lave les mangues dans une bassine. Puis elle les partage avec sa famille. Le soir, tout le monde chante et danse dans la cour."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1222-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1222-1:prompt_audio"
+        ],
+        "transcriptFr": "Range les images dans l’ordre de l’histoire de Malia."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1222-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1222-1:help_audio"
+        ],
+        "transcriptFr": "Que fait Malia en premier, pour avoir des mangues ? Et à la fin, le soir ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1222-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1222-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : le marché, le lavage des mangues, le partage, puis la fête du soir."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1222-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1222-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Pense au début : où Malia trouve-t-elle les mangues ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1222-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1222-2:intro_audio"
+        ],
+        "transcriptFr": "Dans l’histoire, il y a Malia, sa maman, son grand-père, son petit frère, et même Oka. Regarde bien qui est sur chaque image."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1222-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1222-2:prompt_audio"
+        ],
+        "transcriptFr": "Touche l’image où Malia est seulement avec sa maman."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1222-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1222-2:help_audio"
+        ],
+        "transcriptFr": "Regarde les personnes de chaque image. Où n’y a-t-il que Malia et sa maman ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1222-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1222-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : au marché, Malia est avec sa maman."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1222-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1222-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cherche l’image sans le grand-père ni le petit frère."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1222-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1222-3:intro_audio"
+        ],
+        "transcriptFr": "Rappelle-toi l’histoire de Malia. Écoute bien le mot « avant » : il dit ce qui s’est passé plus tôt."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1222-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1222-3:prompt_audio"
+        ],
+        "transcriptFr": "Malia partage les mangues. Que fait-elle juste avant ? Touche l’image."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1222-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1222-3:help_audio"
+        ],
+        "transcriptFr": "Pense à l’histoire dans l’ordre. Que fait Malia juste avant de partager ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1222-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1222-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : d’abord, Malia lave les mangues. Ensuite, elle les partage."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1222-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1222-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Partager vient après. Cherche ce qui se passe juste avant."
+      }
+    ]
+  }
+}

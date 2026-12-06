@@ -1,0 +1,482 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-1220",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-12-29",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Des rôles et des règles",
+      "parentSummaryFr": "Moment à vivre avec un adulte, autour de petites histoires d’Oka : demander avant un câlin et respecter un « non », savoir à quel adulte de confiance parler, expliquer une règle comme « chacun son tour ». L’écran guide seulement : il ne juge pas l’enfant et n’observe pas ses comportements. C’est facultatif.",
+      "objectiveIds": [
+        "EVAR.REL.GS.01",
+        "C1.VIVRE.GS.01"
+      ],
+      "activities": [
+        {
+          "key": "gs1229-1",
+          "kind": "guided_practice",
+          "objectiveId": "EVAR.REL.GS.01",
+          "introFr": "Pendant la fête, Oka veut faire un câlin à Sara. Il demande : « Est-ce que je peux te faire un câlin ? » Sara répond : « Non merci. » Oka dit : « D’accord ! » et lui fait un signe de la main.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-OKA-HAPPY",
+            "version": 1
+          },
+          "promptFr": "Avec un adulte, rejoue la scène d’Oka et de Sara. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "On demande avant de toucher quelqu’un. Si la réponse est « non », on dit « d’accord » et on trouve une autre façon de dire bonjour.",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "demander",
+                "labelFr": "demander d’abord",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-ASK-FOR-PENCIL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "signe",
+                "labelFr": "un signe de la main",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-WAVE",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Jouez la scène : l’enfant demande, vous répondez « oui » ou « non merci ». Montrez qu’un « non » se respecte et que chacun décide pour son corps. Cherchez d’autres façons de se saluer : un sourire, un signe. Sans noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-GS-1229-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-GS-1229-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-GS-1229-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-GS-1229-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-GS-1229-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1229-2",
+          "kind": "guided_practice",
+          "objectiveId": "EVAR.REL.GS.01",
+          "introFr": "Un jour d’orage, Oka a un peu peur. Il va voir un adulte de confiance et lui dit ce qu’il ressent. L’adulte l’écoute et le rassure.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-OKA-SCARED",
+            "version": 1
+          },
+          "promptFr": "Avec un adulte, cherchez ensemble à qui tu peux parler quand quelque chose te fait peur ou te gêne. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Pense aux grandes personnes qui s’occupent de toi, à la maison et à l’école.",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "peur",
+                "labelFr": "Oka a un peu peur",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-OKA-SCARED",
+                  "version": 1
+                }
+              },
+              {
+                "key": "aide",
+                "labelFr": "parler à un adulte",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-PS-ASK-ADULT",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Demandez : « Si tu as peur, ou si quelqu’un te gêne, à qui peux-tu le dire ? » Nommez ensemble deux ou trois adultes de confiance. Dites-lui qu’il a toujours le droit d’en parler, même si on lui a dit de garder un secret. Sans noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-GS-1229-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-GS-1229-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-GS-1229-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-GS-1229-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-GS-1229-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1229-3",
+          "kind": "guided_practice",
+          "objectiveId": "C1.VIVRE.GS.01",
+          "introFr": "Pour préparer la fête, chacun a un rôle : porter, ranger, chanter. Filles et garçons peuvent tout faire. Et pour jouer ensemble, il y a des règles, comme « chacun son tour ».",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-MS-TIDY-BOOKS",
+            "version": 1
+          },
+          "promptFr": "Avec un adulte, explique la règle « chacun son tour » avec « parce que », puis jouez-la. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Tu peux dire : « On attend son tour parce que… » Pense à ce que ressent celui qui attend.",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "attendre",
+                "labelFr": "attendre son tour",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-TAKE-TURNS",
+                  "version": 1
+                }
+              },
+              {
+                "key": "ranger",
+                "labelFr": "ranger ensemble",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-MS-TIDY-BALL",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Demandez : « Pourquoi attend-on son tour ? » Accueillez sa raison, puis jouez avec une balle ou un objet : chacun son tour. Rappelez que filles et garçons peuvent porter, ranger ou chanter. Sans noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-GS-1229-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-GS-1229-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-GS-1229-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-GS-1229-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-GS-1229-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are DEC-ILLUS-01 candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-DEC-ART-OKA-HAPPY",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka est content : il sourit.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): Oka the young okapi mascot, same design as the library Oka pictures, smiling broadly, relaxed pose, plain background.",
+        "usedBy": [
+          "GS:gs1229-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-ASK-FOR-PENCIL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un enfant demande un crayon à un autre enfant.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1229-1:item:demander"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un enfant fait un signe de la main.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1229-1:item:signe"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-OKA-SCARED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka a un peu peur.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): Oka the okapi mascot looking a little frightened (wide eyes, stepping back) at a dark thundery sky in the corner; gentle, not distressing.",
+        "usedBy": [
+          "GS:gs1229-2:intro_illustration",
+          "GS:gs1229-2:item:peur"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-PS-ASK-ADULT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un enfant demande de l’aide à un adulte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1229-2:item:aide"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-MS-TIDY-BOOKS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Deux enfants rangent des livres ensemble.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1229-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-TAKE-TURNS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka attend pendant que son ami joue avec le ballon.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1229-3:item:attendre"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-MS-TIDY-BALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un enfant range une balle dans un panier.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1229-3:item:ranger"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1229-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1229-1:intro_audio"
+        ],
+        "transcriptFr": "Pendant la fête, Oka veut faire un câlin à Sara. Il demande : « Est-ce que je peux te faire un câlin ? » Sara répond : « Non merci. » Oka dit : « D’accord ! » et lui fait un signe de la main."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1229-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1229-1:prompt_audio"
+        ],
+        "transcriptFr": "Avec un adulte, rejoue la scène d’Oka et de Sara. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1229-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1229-1:help_audio"
+        ],
+        "transcriptFr": "On demande avant de toucher quelqu’un. Si la réponse est « non », on dit « d’accord » et on trouve une autre façon de dire bonjour."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1229-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1229-1:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1229-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1229-1:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1229-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1229-2:intro_audio"
+        ],
+        "transcriptFr": "Un jour d’orage, Oka a un peu peur. Il va voir un adulte de confiance et lui dit ce qu’il ressent. L’adulte l’écoute et le rassure."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1229-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1229-2:prompt_audio"
+        ],
+        "transcriptFr": "Avec un adulte, cherchez ensemble à qui tu peux parler quand quelque chose te fait peur ou te gêne. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1229-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1229-2:help_audio"
+        ],
+        "transcriptFr": "Pense aux grandes personnes qui s’occupent de toi, à la maison et à l’école."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1229-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1229-2:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1229-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1229-2:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1229-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1229-3:intro_audio"
+        ],
+        "transcriptFr": "Pour préparer la fête, chacun a un rôle : porter, ranger, chanter. Filles et garçons peuvent tout faire. Et pour jouer ensemble, il y a des règles, comme « chacun son tour »."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1229-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1229-3:prompt_audio"
+        ],
+        "transcriptFr": "Avec un adulte, explique la règle « chacun son tour » avec « parce que », puis jouez-la. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1229-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1229-3:help_audio"
+        ],
+        "transcriptFr": "Tu peux dire : « On attend son tour parce que… » Pense à ce que ressent celui qui attend."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1229-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1229-3:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1229-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1229-3:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      }
+    ]
+  }
+}

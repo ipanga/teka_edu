@@ -1,0 +1,556 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-1209",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-12-11",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Il manque le toit",
+      "parentSummaryFr": "Votre enfant complète des constructions : il choisit la pièce qui fait le toit de la maison d’Oka, imagine une tour quand on ajoute un cube, puis choisit un triangle bien orienté pour un toit. À la maison, si vous voulez, construisez une petite maison avec des objets (une boîte, un livre ouvert pour le toit). C’est facultatif.",
+      "objectiveIds": [
+        "MAT.SHAPE.MS.02"
+      ],
+      "activities": [
+        {
+          "key": "ms1211-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.SHAPE.MS.02",
+          "introFr": "Oka construit une maison avec des formes plates. Les murs sont posés, mais il manque le toit. Regarde bien la place vide au-dessus des murs.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-HOUSE-NO-ROOF",
+            "version": 1
+          },
+          "promptFr": "Il faut un toit pointu qui remplit la place vide. Touche la pièce qui va en haut de la maison.",
+          "helpFr": "Le toit a une pointe en haut, comme la place vide. Cherche la pièce qui a la même forme.",
+          "positiveFr": "Oui : le triangle fait un toit pointu.",
+          "retryFr": "Pas encore. Un toit pointu a une pointe en haut.",
+          "params": {
+            "choices": [
+              {
+                "key": "rond",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-RED-BIG",
+                  "version": 1
+                }
+              },
+              {
+                "key": "triangle",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-RED",
+                  "version": 1
+                }
+              },
+              {
+                "key": "carre",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-RED-SMALL",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "triangle"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-MS-1211-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-MS-1211-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-MS-1211-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-MS-1211-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-MS-1211-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1211-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.SHAPE.MS.02",
+          "introFr": "Exemple : voici une tour de cubes. Les cubes sont posés bien droits, l’un sur l’autre.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-TOWER-5",
+            "version": 1
+          },
+          "promptFr": "La tour d’Oka a deux cubes. Il pose encore un cube en haut. Touche la tour qu’il obtient.",
+          "helpFr": "Pense à la tour de deux cubes, puis ajoute un seul cube.",
+          "positiveFr": "Oui : deux cubes et encore un, cela fait une tour de trois cubes.",
+          "retryFr": "Pas encore. Oka n’ajoute qu’un seul cube.",
+          "params": {
+            "choices": [
+              {
+                "key": "trois",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-TOWER-3",
+                  "version": 1
+                }
+              },
+              {
+                "key": "quatre",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-TOWER-4",
+                  "version": 1
+                }
+              },
+              {
+                "key": "deux",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-TOWER-2",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "trois"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-MS-1211-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-MS-1211-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-MS-1211-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-MS-1211-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-MS-1211-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1211-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.SHAPE.MS.02",
+          "introFr": "Voici une maison finie : les murs en bas, le toit en haut. Le toit est bien posé pour que la pluie glisse.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-HOUSE-SHAPES",
+            "version": 1
+          },
+          "promptFr": "Pour une nouvelle maison, il faut un triangle avec la pointe en haut. Touche la bonne pièce.",
+          "helpFr": "Cherche d’abord les triangles. Puis regarde où est la pointe.",
+          "positiveFr": "Oui : ce triangle a la pointe en haut. Il fait un bon toit.",
+          "retryFr": "Pas encore. Il faut les deux : un triangle, et la pointe en haut.",
+          "params": {
+            "choices": [
+              {
+                "key": "triangle-bas",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-GREEN-TURNED",
+                  "version": 1
+                }
+              },
+              {
+                "key": "carre-pointe",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-GREEN-TURNED",
+                  "version": 1
+                }
+              },
+              {
+                "key": "triangle-haut",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-BLUE-BIG",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "triangle-haut"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-MS-1211-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-MS-1211-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-MS-1211-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-MS-1211-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-MS-1211-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are DEC-ILLUS-01 candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-DEC-ART-HOUSE-NO-ROOF",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un carré jaune : il manque le toit de la maison.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Yellow square with a dashed empty outline of a triangle above it.",
+        "usedBy": [
+          "MS:ms1211-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-RED-BIG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un grand rond rouge.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Large flat red circle centred on a cream card.",
+        "usedBy": [
+          "MS:ms1211-1:choice:rond"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-RED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un triangle rouge.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Medium flat red equilateral triangle, point up.",
+        "usedBy": [
+          "MS:ms1211-1:choice:triangle"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-RED-SMALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un petit carré rouge.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Small flat red square, sides horizontal.",
+        "usedBy": [
+          "MS:ms1211-1:choice:carre"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-TOWER-5",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une tour de cinq cubes.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Five identical wooden cubes stacked.",
+        "usedBy": [
+          "MS:ms1211-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-TOWER-3",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une tour de trois cubes.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Three identical wooden cubes stacked.",
+        "usedBy": [
+          "MS:ms1211-2:choice:trois"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-TOWER-4",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une tour de quatre cubes.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Four identical wooden cubes stacked.",
+        "usedBy": [
+          "MS:ms1211-2:choice:quatre"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-TOWER-2",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une tour de deux cubes.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Two identical wooden cubes stacked, drawn flat.",
+        "usedBy": [
+          "MS:ms1211-2:choice:deux"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-HOUSE-SHAPES",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une maison faite d’un carré jaune et d’un triangle rouge.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Yellow square with a red triangle on top as a roof, flat shapes.",
+        "usedBy": [
+          "MS:ms1211-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-GREEN-TURNED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un triangle vert, la pointe en bas.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Medium flat green equilateral triangle, point down (rotated).",
+        "usedBy": [
+          "MS:ms1211-3:choice:triangle-bas"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-GREEN-TURNED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un carré vert posé sur une pointe.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Medium flat green square rotated 45 degrees (diamond orientation).",
+        "usedBy": [
+          "MS:ms1211-3:choice:carre-pointe"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-BLUE-BIG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un grand triangle bleu.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Large flat blue equilateral triangle, point up.",
+        "usedBy": [
+          "MS:ms1211-3:choice:triangle-haut"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1211-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1211-1:intro_audio"
+        ],
+        "transcriptFr": "Oka construit une maison avec des formes plates. Les murs sont posés, mais il manque le toit. Regarde bien la place vide au-dessus des murs."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1211-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1211-1:prompt_audio"
+        ],
+        "transcriptFr": "Il faut un toit pointu qui remplit la place vide. Touche la pièce qui va en haut de la maison."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1211-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1211-1:help_audio"
+        ],
+        "transcriptFr": "Le toit a une pointe en haut, comme la place vide. Cherche la pièce qui a la même forme."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1211-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1211-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : le triangle fait un toit pointu."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1211-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1211-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Un toit pointu a une pointe en haut."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1211-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1211-2:intro_audio"
+        ],
+        "transcriptFr": "Exemple : voici une tour de cubes. Les cubes sont posés bien droits, l’un sur l’autre."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1211-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1211-2:prompt_audio"
+        ],
+        "transcriptFr": "La tour d’Oka a deux cubes. Il pose encore un cube en haut. Touche la tour qu’il obtient."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1211-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1211-2:help_audio"
+        ],
+        "transcriptFr": "Pense à la tour de deux cubes, puis ajoute un seul cube."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1211-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1211-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : deux cubes et encore un, cela fait une tour de trois cubes."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1211-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1211-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Oka n’ajoute qu’un seul cube."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1211-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1211-3:intro_audio"
+        ],
+        "transcriptFr": "Voici une maison finie : les murs en bas, le toit en haut. Le toit est bien posé pour que la pluie glisse."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1211-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1211-3:prompt_audio"
+        ],
+        "transcriptFr": "Pour une nouvelle maison, il faut un triangle avec la pointe en haut. Touche la bonne pièce."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1211-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1211-3:help_audio"
+        ],
+        "transcriptFr": "Cherche d’abord les triangles. Puis regarde où est la pointe."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1211-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1211-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : ce triangle a la pointe en haut. Il fait un bon toit."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1211-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1211-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Il faut les deux : un triangle, et la pointe en haut."
+      }
+    ]
+  }
+}

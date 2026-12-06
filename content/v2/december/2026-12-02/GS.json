@@ -1,0 +1,939 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-1202",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-12-02",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Jusqu’à dix",
+      "parentSummaryFr": "Votre enfant compare des groupes de cailloux et de fourmis, jusqu’à neuf (le plus, le moins), et trouve un groupe qui en a autant que le modèle. Il compte au lieu de regarder la place occupée. À la maison, vous pouvez faire deux petits tas de cailloux ou de graines et demander lequel en a le plus. C’est facultatif.",
+      "objectiveIds": [
+        "MAT.CARD.GS.01"
+      ],
+      "activities": [
+        {
+          "key": "gs1202-1",
+          "kind": "compare_quantities",
+          "objectiveId": "MAT.CARD.GS.01",
+          "introFr": "Un exemple avec des cailloux : deux écartés, quatre serrés. Je compte : quatre, c’est plus que deux, même s’ils prennent moins de place. Pour savoir, je compte.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-GS-DEMO-PEBBLE-2-4",
+            "version": 1
+          },
+          "promptFr": "Touche le groupe où il y a le plus de cailloux.",
+          "helpFr": "Compte les cailloux de chaque groupe, un par un. Ne regarde pas seulement la place qu’ils prennent.",
+          "positiveFr": "Oui : neuf cailloux. Neuf, c’est plus que huit et plus que six.",
+          "retryFr": "Pas encore. Les nombres sont proches : compte chaque groupe jusqu’au bout.",
+          "params": {
+            "target": "most",
+            "groups": [
+              {
+                "key": "groupe-1",
+                "labelFr": "premier groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-8-SPREAD",
+                  "version": 1
+                },
+                "quantity": 8,
+                "distribution": "spread"
+              },
+              {
+                "key": "groupe-2",
+                "labelFr": "deuxième groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-9-COMPACT",
+                  "version": 1
+                },
+                "quantity": 9,
+                "distribution": "compact"
+              },
+              {
+                "key": "groupe-3",
+                "labelFr": "troisième groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-6-SPREAD",
+                  "version": 1
+                },
+                "quantity": 6,
+                "distribution": "spread"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-GS-1202-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-GS-1202-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-GS-1202-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-GS-1202-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-GS-1202-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1202-2",
+          "kind": "compare_quantities",
+          "objectiveId": "MAT.CARD.GS.01",
+          "introFr": "Un autre exemple, avec des coquillages : cinq serrés d’un côté, trois écartés de l’autre. Les trois prennent plus de place, mais cinq, c’est plus que trois. Maintenant, on cherche le moins.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-DEMO-GS-5-3",
+            "version": 2
+          },
+          "promptFr": "Touche le groupe où il y a le moins de fourmis.",
+          "helpFr": "Le moins, c’est le plus petit nombre. Compte les trois groupes avant de choisir.",
+          "positiveFr": "Oui : cinq fourmis. C’est moins que six et moins que sept.",
+          "retryFr": "Pas encore. Cette fois, on cherche le moins. Recompte doucement chaque groupe.",
+          "params": {
+            "target": "fewest",
+            "groups": [
+              {
+                "key": "groupe-1",
+                "labelFr": "premier groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-ANT-6-SPREAD",
+                  "version": 1
+                },
+                "quantity": 6,
+                "distribution": "spread"
+              },
+              {
+                "key": "groupe-2",
+                "labelFr": "deuxième groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-ANT-7-SPREAD",
+                  "version": 1
+                },
+                "quantity": 7,
+                "distribution": "spread"
+              },
+              {
+                "key": "groupe-3",
+                "labelFr": "troisième groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-ANT-5-SPREAD",
+                  "version": 1
+                },
+                "quantity": 5,
+                "distribution": "spread"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-GS-1202-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-GS-1202-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-GS-1202-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-GS-1202-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-GS-1202-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1202-3",
+          "kind": "match_equal_sets",
+          "objectiveId": "MAT.CARD.GS.01",
+          "introFr": "Un exemple : un poisson d’un côté, un poisson de l’autre. Ils ne sont pas à la même place, mais il y en a autant. Autant, c’est le même nombre.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-MS-DEMO-FISH-ONE-ONE",
+            "version": 1
+          },
+          "promptFr": "Touche le groupe qui a autant de fourmis que le modèle a de cailloux.",
+          "helpFr": "Compte d’abord les cailloux du modèle. Puis compte les fourmis de chaque groupe, en pointant chacune une seule fois.",
+          "positiveFr": "Oui : huit cailloux et huit fourmis. Il y en a autant.",
+          "retryFr": "Pas encore. Recompte les cailloux du modèle, puis essaie un autre groupe.",
+          "params": {
+            "model": {
+              "key": "modele",
+              "labelFr": "le modèle",
+              "illustration": {
+                "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-8-COMPACT",
+                "version": 1
+              },
+              "quantity": 8,
+              "distribution": "compact"
+            },
+            "groups": [
+              {
+                "key": "premier",
+                "labelFr": "premier groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-ANT-9-SPREAD",
+                  "version": 1
+                },
+                "quantity": 9,
+                "distribution": "spread"
+              },
+              {
+                "key": "deuxieme",
+                "labelFr": "deuxième groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-ANT-7-SPREAD",
+                  "version": 1
+                },
+                "quantity": 7,
+                "distribution": "spread"
+              },
+              {
+                "key": "troisieme",
+                "labelFr": "troisième groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-ANT-8-SPREAD",
+                  "version": 1
+                },
+                "quantity": 8,
+                "distribution": "spread"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-GS-1202-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-GS-1202-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-GS-1202-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-GS-1202-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-GS-1202-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are DEC-ILLUS-01 candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-DEMO-PEBBLE-2-4",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "À gauche, deux cailloux bien écartés. À droite, quatre cailloux serrés.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1202-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-8-SPREAD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un caillou.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1202-1:group:groupe-1"
+        ],
+        "group": {
+          "quantity": 8,
+          "layout": "SPREAD",
+          "shellStyle": "MED2-P04-ART-B2-GS-PEBBLE",
+          "cells": [
+            [
+              6,
+              6
+            ],
+            [
+              20,
+              6
+            ],
+            [
+              34,
+              6
+            ],
+            [
+              13,
+              20
+            ],
+            [
+              27,
+              20
+            ],
+            [
+              6,
+              34
+            ],
+            [
+              20,
+              34
+            ],
+            [
+              34,
+              34
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-9-COMPACT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un caillou.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1202-1:group:groupe-2"
+        ],
+        "group": {
+          "quantity": 9,
+          "layout": "COMPACT",
+          "shellStyle": "MED2-P04-ART-B2-GS-PEBBLE",
+          "cells": [
+            [
+              12,
+              12
+            ],
+            [
+              20,
+              12
+            ],
+            [
+              28,
+              12
+            ],
+            [
+              8,
+              20
+            ],
+            [
+              16,
+              20
+            ],
+            [
+              24,
+              20
+            ],
+            [
+              32,
+              20
+            ],
+            [
+              16,
+              28
+            ],
+            [
+              24,
+              28
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-6-SPREAD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un caillou.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1202-1:group:groupe-3"
+        ],
+        "group": {
+          "quantity": 6,
+          "layout": "SPREAD",
+          "shellStyle": "MED2-P04-ART-B2-GS-PEBBLE",
+          "cells": [
+            [
+              6,
+              6
+            ],
+            [
+              20,
+              6
+            ],
+            [
+              27,
+              20
+            ],
+            [
+              6,
+              34
+            ],
+            [
+              20,
+              34
+            ],
+            [
+              34,
+              34
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-DEMO-GS-5-3",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "À gauche, cinq coquillages rapprochés. À droite, trois coquillages bien écartés.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1202-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-ANT-6-SPREAD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une fourmi.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1202-2:group:groupe-1"
+        ],
+        "group": {
+          "quantity": 6,
+          "layout": "SPREAD",
+          "shellStyle": "MED2-P04-ART-B3-GS-ANT-SPRITE",
+          "cells": [
+            [
+              6,
+              6
+            ],
+            [
+              20,
+              6
+            ],
+            [
+              27,
+              20
+            ],
+            [
+              6,
+              34
+            ],
+            [
+              20,
+              34
+            ],
+            [
+              34,
+              34
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-ANT-7-SPREAD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une fourmi.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1202-2:group:groupe-2",
+          "GS:gs1202-3:group:deuxieme"
+        ],
+        "group": {
+          "quantity": 7,
+          "layout": "SPREAD",
+          "shellStyle": "MED2-P04-ART-B3-GS-ANT-SPRITE",
+          "cells": [
+            [
+              6,
+              6
+            ],
+            [
+              34,
+              6
+            ],
+            [
+              13,
+              20
+            ],
+            [
+              27,
+              20
+            ],
+            [
+              6,
+              34
+            ],
+            [
+              20,
+              34
+            ],
+            [
+              34,
+              34
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-ANT-5-SPREAD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une fourmi.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1202-2:group:groupe-3"
+        ],
+        "group": {
+          "quantity": 5,
+          "layout": "SPREAD",
+          "shellStyle": "MED2-P04-ART-B3-GS-ANT-SPRITE",
+          "cells": [
+            [
+              6,
+              6
+            ],
+            [
+              34,
+              6
+            ],
+            [
+              13,
+              20
+            ],
+            [
+              20,
+              34
+            ],
+            [
+              34,
+              34
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-DEMO-FISH-ONE-ONE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "D’un côté un poisson, de l’autre côté un poisson, placés différemment.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1202-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-8-COMPACT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un caillou.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1202-3:model"
+        ],
+        "group": {
+          "quantity": 8,
+          "layout": "COMPACT",
+          "shellStyle": "MED2-P04-ART-B2-GS-PEBBLE",
+          "cells": [
+            [
+              12,
+              12
+            ],
+            [
+              20,
+              12
+            ],
+            [
+              28,
+              12
+            ],
+            [
+              16,
+              20
+            ],
+            [
+              24,
+              20
+            ],
+            [
+              12,
+              28
+            ],
+            [
+              20,
+              28
+            ],
+            [
+              28,
+              28
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-ANT-9-SPREAD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une fourmi.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1202-3:group:premier"
+        ],
+        "group": {
+          "quantity": 9,
+          "layout": "SPREAD",
+          "shellStyle": "MED2-P04-ART-B3-GS-ANT-SPRITE",
+          "cells": [
+            [
+              6,
+              6
+            ],
+            [
+              20,
+              6
+            ],
+            [
+              34,
+              6
+            ],
+            [
+              13,
+              15
+            ],
+            [
+              27,
+              15
+            ],
+            [
+              6,
+              25
+            ],
+            [
+              34,
+              25
+            ],
+            [
+              13,
+              34
+            ],
+            [
+              27,
+              34
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-ANT-8-SPREAD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une fourmi.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1202-3:group:troisieme"
+        ],
+        "group": {
+          "quantity": 8,
+          "layout": "SPREAD",
+          "shellStyle": "MED2-P04-ART-B3-GS-ANT-SPRITE",
+          "cells": [
+            [
+              6,
+              6
+            ],
+            [
+              20,
+              6
+            ],
+            [
+              34,
+              6
+            ],
+            [
+              13,
+              20
+            ],
+            [
+              27,
+              20
+            ],
+            [
+              6,
+              34
+            ],
+            [
+              20,
+              34
+            ],
+            [
+              34,
+              34
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-PEBBLE",
+        "version": 1,
+        "kind": "illustration",
+        "role": "style-master",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un caillou.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes. Single sprite repeated by the player at the group cells; never shown alone here.",
+        "usedBy": []
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-ANT-SPRITE",
+        "version": 1,
+        "kind": "illustration",
+        "role": "style-master",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une fourmi.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes. Single sprite repeated by the player at the group cells; never shown alone here.",
+        "usedBy": []
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1202-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1202-1:intro_audio"
+        ],
+        "transcriptFr": "Un exemple avec des cailloux : deux écartés, quatre serrés. Je compte : quatre, c’est plus que deux, même s’ils prennent moins de place. Pour savoir, je compte."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1202-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1202-1:prompt_audio"
+        ],
+        "transcriptFr": "Touche le groupe où il y a le plus de cailloux."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1202-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1202-1:help_audio"
+        ],
+        "transcriptFr": "Compte les cailloux de chaque groupe, un par un. Ne regarde pas seulement la place qu’ils prennent."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1202-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1202-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : neuf cailloux. Neuf, c’est plus que huit et plus que six."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1202-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1202-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Les nombres sont proches : compte chaque groupe jusqu’au bout."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1202-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1202-2:intro_audio"
+        ],
+        "transcriptFr": "Un autre exemple, avec des coquillages : cinq serrés d’un côté, trois écartés de l’autre. Les trois prennent plus de place, mais cinq, c’est plus que trois. Maintenant, on cherche le moins."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1202-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1202-2:prompt_audio"
+        ],
+        "transcriptFr": "Touche le groupe où il y a le moins de fourmis."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1202-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1202-2:help_audio"
+        ],
+        "transcriptFr": "Le moins, c’est le plus petit nombre. Compte les trois groupes avant de choisir."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1202-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1202-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : cinq fourmis. C’est moins que six et moins que sept."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1202-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1202-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cette fois, on cherche le moins. Recompte doucement chaque groupe."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1202-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1202-3:intro_audio"
+        ],
+        "transcriptFr": "Un exemple : un poisson d’un côté, un poisson de l’autre. Ils ne sont pas à la même place, mais il y en a autant. Autant, c’est le même nombre."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1202-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1202-3:prompt_audio"
+        ],
+        "transcriptFr": "Touche le groupe qui a autant de fourmis que le modèle a de cailloux."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1202-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1202-3:help_audio"
+        ],
+        "transcriptFr": "Compte d’abord les cailloux du modèle. Puis compte les fourmis de chaque groupe, en pointant chacune une seule fois."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1202-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1202-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : huit cailloux et huit fourmis. Il y en a autant."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1202-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1202-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Recompte les cailloux du modèle, puis essaie un autre groupe."
+      }
+    ],
+    "groupCanvas": {
+      "grid": 40,
+      "rule": "Every <SPRITE>-Q-LAYOUT id is an alias of its single sprite (same bytes, same digest), never a drawing of a collection. The player repeats the single sprite at the fixed cells for the lesson quantity and distribution."
+    }
+  }
+}

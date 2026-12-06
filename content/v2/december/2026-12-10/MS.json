@@ -1,0 +1,665 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-1208",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-12-10",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Les formes qui tournent",
+      "parentSummaryFr": "Votre enfant range des formes plates (ronds, carrés, triangles) quelle que soit leur couleur, leur taille ou leur position, puis reconnaît un cube parmi d’autres objets. À la maison, si vous voulez, cherchez ensemble des objets ronds ou carrés et tournez-les. C’est facultatif.",
+      "objectiveIds": [
+        "MAT.SHAPE.MS.01"
+      ],
+      "activities": [
+        {
+          "key": "ms1210-1",
+          "kind": "sort_by_group",
+          "objectiveId": "MAT.SHAPE.MS.01",
+          "introFr": "Exemple : ce triangle a trois côtés et trois pointes. Si on le tourne, il a toujours trois côtés : c’est encore un triangle.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-RED",
+            "version": 1
+          },
+          "promptFr": "Range chaque forme avec les triangles ou avec les carrés.",
+          "helpFr": "Compte les côtés. Trois côtés, c’est un triangle. Quatre côtés pareils, c’est un carré.",
+          "positiveFr": "Oui : même tournés, les triangles restent des triangles et les carrés restent des carrés.",
+          "retryFr": "Pas encore. Une forme tournée garde le même nombre de côtés.",
+          "params": {
+            "groups": [
+              {
+                "key": "triangles",
+                "labelFr": "les triangles",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-RED",
+                  "version": 1
+                }
+              },
+              {
+                "key": "carres",
+                "labelFr": "les carrés",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-BLUE",
+                  "version": 1
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "verte",
+                "labelFr": "la forme verte",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-GREEN-TURNED",
+                  "version": 1
+                },
+                "groupKey": "carres"
+              },
+              {
+                "key": "jaune",
+                "labelFr": "la petite forme jaune",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-YELLOW-SMALL",
+                  "version": 1
+                },
+                "groupKey": "triangles"
+              },
+              {
+                "key": "rouge",
+                "labelFr": "la petite forme rouge",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-RED-SMALL",
+                  "version": 1
+                },
+                "groupKey": "carres"
+              },
+              {
+                "key": "bleue",
+                "labelFr": "la grande forme bleue",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-BLUE-BIG",
+                  "version": 1
+                },
+                "groupKey": "triangles"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-MS-1210-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-MS-1210-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-MS-1210-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-MS-1210-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-MS-1210-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1210-2",
+          "kind": "sort_by_group",
+          "objectiveId": "MAT.SHAPE.MS.01",
+          "introFr": "Exemple : un rond n’a ni côté droit ni pointe. On peut le tourner dans tous les sens : il reste toujours rond.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-YELLOW",
+            "version": 1
+          },
+          "promptFr": "Range chaque forme avec les ronds, les carrés ou les triangles.",
+          "helpFr": "Ne regarde pas la couleur ni la taille. Regarde les côtés et les pointes.",
+          "positiveFr": "Bravo : la couleur, la taille et le sens ne changent pas la forme.",
+          "retryFr": "Pas encore. Compte les côtés de la forme, même si elle est tournée.",
+          "params": {
+            "groups": [
+              {
+                "key": "ronds",
+                "labelFr": "les ronds",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-YELLOW",
+                  "version": 1
+                }
+              },
+              {
+                "key": "carres",
+                "labelFr": "les carrés",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-BLUE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "triangles",
+                "labelFr": "les triangles",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-RED",
+                  "version": 1
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "verte",
+                "labelFr": "la forme verte",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-GREEN-TURNED",
+                  "version": 1
+                },
+                "groupKey": "triangles"
+              },
+              {
+                "key": "rouge",
+                "labelFr": "la grande forme rouge",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-RED-BIG",
+                  "version": 1
+                },
+                "groupKey": "ronds"
+              },
+              {
+                "key": "bleue",
+                "labelFr": "la petite forme bleue",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-BLUE-SMALL",
+                  "version": 1
+                },
+                "groupKey": "ronds"
+              },
+              {
+                "key": "jaune",
+                "labelFr": "la grande forme jaune",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-YELLOW-BIG",
+                  "version": 1
+                },
+                "groupKey": "carres"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-MS-1210-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-MS-1210-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-MS-1210-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-MS-1210-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-MS-1210-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1210-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.SHAPE.MS.01",
+          "introFr": "Exemple : cette balle est une boule. Elle roule dans tous les sens. Les objets aussi ont des formes. Regarde-les bien.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-BALL",
+            "version": 1
+          },
+          "promptFr": "Touche le cube. Toutes ses faces sont des carrés.",
+          "helpFr": "Cherche l’objet qui a des coins et des faces plates.",
+          "positiveFr": "Oui, c’est le cube : ses faces sont des carrés.",
+          "retryFr": "Pas encore. Le cube ne roule pas : il a des faces carrées et des coins.",
+          "params": {
+            "choices": [
+              {
+                "key": "cylindre",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SOLID-CYLINDER",
+                  "version": 1
+                }
+              },
+              {
+                "key": "cone",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SOLID-CONE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "cube",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SOLID-CUBE",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "cube"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-MS-1210-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-MS-1210-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-MS-1210-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-MS-1210-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-MS-1210-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are DEC-ILLUS-01 candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-RED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un triangle rouge.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Medium flat red equilateral triangle, point up.",
+        "usedBy": [
+          "MS:ms1210-1:intro_illustration",
+          "MS:ms1210-1:group:triangles",
+          "MS:ms1210-2:group:triangles"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-BLUE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un carré bleu.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Medium flat blue square, sides horizontal.",
+        "usedBy": [
+          "MS:ms1210-1:group:carres",
+          "MS:ms1210-2:group:carres"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-GREEN-TURNED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un carré vert posé sur une pointe.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Medium flat green square rotated 45 degrees (diamond orientation).",
+        "usedBy": [
+          "MS:ms1210-1:item:verte"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-YELLOW-SMALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un petit triangle jaune.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Small flat yellow equilateral triangle, point up.",
+        "usedBy": [
+          "MS:ms1210-1:item:jaune"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-RED-SMALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un petit carré rouge.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Small flat red square, sides horizontal.",
+        "usedBy": [
+          "MS:ms1210-1:item:rouge"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-BLUE-BIG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un grand triangle bleu.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Large flat blue equilateral triangle, point up.",
+        "usedBy": [
+          "MS:ms1210-1:item:bleue"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-YELLOW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un rond jaune.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Medium flat yellow circle centred on a cream card.",
+        "usedBy": [
+          "MS:ms1210-2:intro_illustration",
+          "MS:ms1210-2:group:ronds"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-GREEN-TURNED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un triangle vert, la pointe en bas.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Medium flat green equilateral triangle, point down (rotated).",
+        "usedBy": [
+          "MS:ms1210-2:item:verte"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-RED-BIG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un grand rond rouge.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Large flat red circle centred on a cream card.",
+        "usedBy": [
+          "MS:ms1210-2:item:rouge"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-BLUE-SMALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un petit rond bleu.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Small flat blue circle centred on a cream card.",
+        "usedBy": [
+          "MS:ms1210-2:item:bleue"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-YELLOW-BIG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un grand carré jaune.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Large flat yellow square, sides horizontal.",
+        "usedBy": [
+          "MS:ms1210-2:item:jaune"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-BALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une balle.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1210-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SOLID-CYLINDER",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un cylindre en bois.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): One plain wooden cylinder standing upright, simple perspective.",
+        "usedBy": [
+          "MS:ms1210-3:choice:cylindre"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SOLID-CONE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un cône en bois.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): One plain wooden cone standing on its base, simple perspective.",
+        "usedBy": [
+          "MS:ms1210-3:choice:cone"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SOLID-CUBE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un cube en bois.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): One plain wooden cube in simple perspective so it reads as a solid.",
+        "usedBy": [
+          "MS:ms1210-3:choice:cube"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1210-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1210-1:intro_audio"
+        ],
+        "transcriptFr": "Exemple : ce triangle a trois côtés et trois pointes. Si on le tourne, il a toujours trois côtés : c’est encore un triangle."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1210-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1210-1:prompt_audio"
+        ],
+        "transcriptFr": "Range chaque forme avec les triangles ou avec les carrés."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1210-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1210-1:help_audio"
+        ],
+        "transcriptFr": "Compte les côtés. Trois côtés, c’est un triangle. Quatre côtés pareils, c’est un carré."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1210-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1210-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : même tournés, les triangles restent des triangles et les carrés restent des carrés."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1210-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1210-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Une forme tournée garde le même nombre de côtés."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1210-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1210-2:intro_audio"
+        ],
+        "transcriptFr": "Exemple : un rond n’a ni côté droit ni pointe. On peut le tourner dans tous les sens : il reste toujours rond."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1210-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1210-2:prompt_audio"
+        ],
+        "transcriptFr": "Range chaque forme avec les ronds, les carrés ou les triangles."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1210-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1210-2:help_audio"
+        ],
+        "transcriptFr": "Ne regarde pas la couleur ni la taille. Regarde les côtés et les pointes."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1210-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1210-2:positive_audio"
+        ],
+        "transcriptFr": "Bravo : la couleur, la taille et le sens ne changent pas la forme."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1210-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1210-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Compte les côtés de la forme, même si elle est tournée."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1210-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1210-3:intro_audio"
+        ],
+        "transcriptFr": "Exemple : cette balle est une boule. Elle roule dans tous les sens. Les objets aussi ont des formes. Regarde-les bien."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1210-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1210-3:prompt_audio"
+        ],
+        "transcriptFr": "Touche le cube. Toutes ses faces sont des carrés."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1210-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1210-3:help_audio"
+        ],
+        "transcriptFr": "Cherche l’objet qui a des coins et des faces plates."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1210-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1210-3:positive_audio"
+        ],
+        "transcriptFr": "Oui, c’est le cube : ses faces sont des carrés."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1210-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1210-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Le cube ne roule pas : il a des faces carrées et des coins."
+      }
+    ]
+  }
+}

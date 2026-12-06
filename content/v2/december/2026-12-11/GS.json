@@ -1,0 +1,532 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-1209",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-12-11",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Avancer et reculer sur la bande",
+      "parentSummaryFr": "Votre enfant dit de combien de cases Oka a avancé ou reculé sur la bande, et trouve le nombre qui manque dans une suite. Les réponses sont des chiffres. À la maison, vous pouvez sauter de dalle en dalle et compter vos sauts ensemble. C’est facultatif.",
+      "objectiveIds": [
+        "MAT.ORD.GS.02"
+      ],
+      "activities": [
+        {
+          "key": "gs1211-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.ORD.GS.02",
+          "introFr": "Voici la bande de sept cases : la feuille, la fleur, le coquillage, la balle, la tasse, le livre, le panier. Regarde : Oka était sur la feuille. Il a avancé d’une case : le voici sur la fleur.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-GS-WEEK-OKA-2",
+            "version": 1
+          },
+          "promptFr": "Oka était sur la feuille. Il a avancé jusqu’à la balle. Touche le nombre de cases.",
+          "helpFr": "Les cases sont : la feuille, la fleur, le coquillage, la balle. Ne compte pas la feuille : compte chaque pas.",
+          "positiveFr": "Oui : la fleur, le coquillage, la balle. Oka a avancé de trois cases.",
+          "retryFr": "Pas encore. On ne compte pas la case de départ. Compte seulement les pas d’Oka.",
+          "params": {
+            "choices": [
+              {
+                "key": "quatre",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-NUMERAL-4",
+                  "version": 1
+                }
+              },
+              {
+                "key": "trois",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-NUMERAL-3",
+                  "version": 1
+                }
+              },
+              {
+                "key": "deux",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-NUMERAL-2",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "trois"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-GS-1211-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-GS-1211-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-GS-1211-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-GS-1211-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-GS-1211-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1211-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.ORD.GS.02",
+          "introFr": "Reculer, c’est revenir vers la feuille. Un exemple : Oka était sur le panier. Il est revenu sur le livre : il a reculé d’une case.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-GS-WEEK-DEMO-SAT-SUN",
+            "version": 1
+          },
+          "promptFr": "Oka était sur le livre. Il a reculé jusqu’à la balle. Touche le nombre de cases.",
+          "helpFr": "Après la balle viennent la tasse, puis le livre. Pars du livre et compte les pas en reculant.",
+          "positiveFr": "Oui : du livre à la tasse, un, puis la balle, deux. Oka a reculé de deux cases.",
+          "retryFr": "Pas encore. Pars du livre et compte chaque case jusqu’à la balle, sans compter le livre.",
+          "params": {
+            "choices": [
+              {
+                "key": "deux",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-NUMERAL-2",
+                  "version": 1
+                }
+              },
+              {
+                "key": "trois",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-NUMERAL-3",
+                  "version": 1
+                }
+              },
+              {
+                "key": "un",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-NUMERAL-1",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "deux"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-GS-1211-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-GS-1211-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-GS-1211-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-GS-1211-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-GS-1211-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1211-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.ORD.GS.02",
+          "introFr": "Sur une bande de nombres, les nombres se suivent toujours dans le même ordre, un dans chaque case, comme les jours de la semaine.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Sur la bande, Oka lit : quatre, cinq, une case vide, puis sept. Touche le nombre qui manque.",
+          "helpFr": "Récite : quatre, cinq… et après ? Le nombre qui manque vient juste avant sept.",
+          "positiveFr": "Oui : quatre, cinq, six, sept. Il manquait le six.",
+          "retryFr": "Pas encore. Compte depuis quatre et écoute le nombre qui vient après cinq.",
+          "params": {
+            "choices": [
+              {
+                "key": "huit",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-NUMERAL-8",
+                  "version": 1
+                }
+              },
+              {
+                "key": "cinq",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-NUMERAL-5",
+                  "version": 1
+                }
+              },
+              {
+                "key": "six",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-NUMERAL-6",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "six"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-GS-1211-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-GS-1211-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-GS-1211-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-GS-1211-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-GS-1211-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are DEC-ILLUS-01 candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-WEEK-OKA-2",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La bande de sept cases : Oka est sur la deuxième, la case de la fleur.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1211-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-NUMERAL-4",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Le chiffre 4.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_typographic): Typographic card: numeral 4, navy ink on cream.",
+        "usedBy": [
+          "GS:gs1211-1:choice:quatre"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-NUMERAL-3",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Le chiffre 3.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_typographic): Typographic card: numeral 3, navy ink on cream.",
+        "usedBy": [
+          "GS:gs1211-1:choice:trois",
+          "GS:gs1211-2:choice:trois"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-NUMERAL-2",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Le chiffre 2.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_typographic): Typographic card: numeral 2, navy ink on cream.",
+        "usedBy": [
+          "GS:gs1211-1:choice:deux",
+          "GS:gs1211-2:choice:deux"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-WEEK-DEMO-SAT-SUN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Deux bandes de sept cases : Oka est sur la sixième, puis sur la septième.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1211-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-NUMERAL-1",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Le chiffre 1.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_typographic): Typographic card: numeral 1, navy ink on cream.",
+        "usedBy": [
+          "GS:gs1211-2:choice:un"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1211-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-NUMERAL-8",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Le chiffre 8.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_typographic): Typographic card: numeral 8, navy ink on cream.",
+        "usedBy": [
+          "GS:gs1211-3:choice:huit"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-NUMERAL-5",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Le chiffre 5.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_typographic): Typographic card: numeral 5, navy ink on cream.",
+        "usedBy": [
+          "GS:gs1211-3:choice:cinq"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-NUMERAL-6",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Le chiffre 6.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_typographic): Typographic card: numeral 6, navy ink on cream.",
+        "usedBy": [
+          "GS:gs1211-3:choice:six"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1211-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1211-1:intro_audio"
+        ],
+        "transcriptFr": "Voici la bande de sept cases : la feuille, la fleur, le coquillage, la balle, la tasse, le livre, le panier. Regarde : Oka était sur la feuille. Il a avancé d’une case : le voici sur la fleur."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1211-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1211-1:prompt_audio"
+        ],
+        "transcriptFr": "Oka était sur la feuille. Il a avancé jusqu’à la balle. Touche le nombre de cases."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1211-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1211-1:help_audio"
+        ],
+        "transcriptFr": "Les cases sont : la feuille, la fleur, le coquillage, la balle. Ne compte pas la feuille : compte chaque pas."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1211-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1211-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : la fleur, le coquillage, la balle. Oka a avancé de trois cases."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1211-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1211-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. On ne compte pas la case de départ. Compte seulement les pas d’Oka."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1211-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1211-2:intro_audio"
+        ],
+        "transcriptFr": "Reculer, c’est revenir vers la feuille. Un exemple : Oka était sur le panier. Il est revenu sur le livre : il a reculé d’une case."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1211-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1211-2:prompt_audio"
+        ],
+        "transcriptFr": "Oka était sur le livre. Il a reculé jusqu’à la balle. Touche le nombre de cases."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1211-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1211-2:help_audio"
+        ],
+        "transcriptFr": "Après la balle viennent la tasse, puis le livre. Pars du livre et compte les pas en reculant."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1211-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1211-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : du livre à la tasse, un, puis la balle, deux. Oka a reculé de deux cases."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1211-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1211-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Pars du livre et compte chaque case jusqu’à la balle, sans compter le livre."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1211-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1211-3:intro_audio"
+        ],
+        "transcriptFr": "Sur une bande de nombres, les nombres se suivent toujours dans le même ordre, un dans chaque case, comme les jours de la semaine."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1211-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1211-3:prompt_audio"
+        ],
+        "transcriptFr": "Sur la bande, Oka lit : quatre, cinq, une case vide, puis sept. Touche le nombre qui manque."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1211-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1211-3:help_audio"
+        ],
+        "transcriptFr": "Récite : quatre, cinq… et après ? Le nombre qui manque vient juste avant sept."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1211-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1211-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : quatre, cinq, six, sept. Il manquait le six."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1211-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1211-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Compte depuis quatre et écoute le nombre qui vient après cinq."
+      }
+    ]
+  }
+}

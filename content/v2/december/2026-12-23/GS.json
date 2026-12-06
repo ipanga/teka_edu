@@ -1,0 +1,544 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-1217",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-12-23",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Les mots de l’histoire",
+      "parentSummaryFr": "Votre enfant écoute des expressions imagées dans l’histoire de Malia (« avoir l’estomac dans les talons », « il pleut des cordes », « tomber de sommeil ») et trouve leur sens grâce à la phrase autour. À la maison, vous pouvez en utiliser une et lui demander ce qu’elle veut dire. C’est facultatif.",
+      "objectiveIds": [
+        "LAN.VOC.GS.02"
+      ],
+      "activities": [
+        {
+          "key": "gs1223-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.GS.02",
+          "introFr": "Nino, l’ami de Malia, vient goûter les mangues. Il n’a rien mangé depuis ce matin. Il dit : « J’ai l’estomac dans les talons ! » Son estomac n’est pas vraiment dans ses pieds…",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-STORY-SHARE",
+            "version": 1
+          },
+          "promptFr": "Que veut dire Nino ? Touche l’image qui montre comment il se sent.",
+          "helpFr": "Écoute encore : il n’a rien mangé depuis ce matin. De quoi a-t-il envie ?",
+          "positiveFr": "Oui : « avoir l’estomac dans les talons », c’est avoir très faim.",
+          "retryFr": "Pas encore. Nino n’a rien mangé depuis ce matin. Que ressent-il dans son ventre ?",
+          "params": {
+            "choices": [
+              {
+                "key": "sommeil",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-BOY-YAWN",
+                  "version": 1
+                }
+              },
+              {
+                "key": "froid",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-BOY-COLD",
+                  "version": 1
+                }
+              },
+              {
+                "key": "faim",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-BOY-HUNGRY",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "faim"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-GS-1223-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-GS-1223-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-GS-1223-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-GS-1223-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-GS-1223-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1223-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.GS.02",
+          "introFr": "Sur le chemin du retour, le ciel devient tout gris. Arrivée sous le toit, Malia regarde dehors et s’écrie : « Oh ! Il pleut des cordes ! » Personne ne veut sortir.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B4-MS-PLACE-SKY",
+            "version": 1
+          },
+          "promptFr": "Que veut dire « il pleut des cordes » ? Touche la bonne image.",
+          "helpFr": "Il ne tombe pas de vraies cordes. Écoute : le ciel est gris, et personne ne veut sortir. Pourquoi ?",
+          "positiveFr": "Oui : « il pleut des cordes », c’est qu’il pleut très fort.",
+          "retryFr": "Pas encore. Ce ne sont pas de vraies cordes. Pourquoi personne ne veut-il sortir ?",
+          "params": {
+            "choices": [
+              {
+                "key": "fil",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-GS-STRING",
+                  "version": 1
+                }
+              },
+              {
+                "key": "pluie",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-RAIN",
+                  "version": 1
+                }
+              },
+              {
+                "key": "sable-sec",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-SAND-PATH",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "pluie"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-GS-1223-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-GS-1223-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-GS-1223-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-GS-1223-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-GS-1223-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1223-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.GS.02",
+          "introFr": "Le soir, la famille a chanté et dansé longtemps. Il est très tard. Maman dit : « Nino tombe de sommeil. » Pourtant, Nino n’est pas tombé par terre !",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-STORY-DANCE",
+            "version": 1
+          },
+          "promptFr": "Que veut dire « tomber de sommeil » ? Touche l’image.",
+          "helpFr": "Il est très tard, et Nino a dansé longtemps. De quoi a-t-il besoin maintenant ?",
+          "positiveFr": "Oui : « tomber de sommeil », c’est avoir très sommeil. Nino bâille.",
+          "retryFr": "Pas encore. Il est très tard : Nino a besoin de dormir. Cherche le garçon fatigué.",
+          "params": {
+            "choices": [
+              {
+                "key": "sommeil",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-BOY-YAWN",
+                  "version": 1
+                }
+              },
+              {
+                "key": "courir",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-MS-BOY-RUN-TREE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "lire",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-GS-BOY-READ-MAT",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "sommeil"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-GS-1223-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-GS-1223-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-GS-1223-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-GS-1223-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-GS-1223-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are DEC-ILLUS-01 candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-DEC-ART-STORY-SHARE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Malia partage les mangues avec sa famille.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): Story scene 3. Same Malia gives mango pieces to her family at a table: mother, grandfather and a baby brother. Oka sits with them.",
+        "usedBy": [
+          "GS:gs1223-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-BOY-YAWN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un garçon bâille près d’un oreiller.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1223-1:choice:sommeil",
+          "GS:gs1223-3:choice:sommeil"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-BOY-COLD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un garçon serre ses bras contre lui sous le vent.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1223-1:choice:froid"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-BOY-HUNGRY",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un garçon se tient le ventre devant une assiette vide.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1223-1:choice:faim"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-MS-PLACE-SKY",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Le ciel avec des nuages.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1223-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-GS-STRING",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un fil à enfiler.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1223-2:choice:fil"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-RAIN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La pluie tombe sur la cour.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1223-2:choice:pluie"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-SAND-PATH",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un chemin de sable sec.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1223-2:choice:sable-sec"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-STORY-DANCE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La famille chante et danse dans la cour.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): Story scene 4. Same family sings and dances in the courtyard in the evening; festive but secular (no religious symbols, no text).",
+        "usedBy": [
+          "GS:gs1223-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-MS-BOY-RUN-TREE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un garçon court sous un arbre.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1223-3:choice:courir"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-GS-BOY-READ-MAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un garçon regarde un livre sur une natte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1223-3:choice:lire"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1223-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1223-1:intro_audio"
+        ],
+        "transcriptFr": "Nino, l’ami de Malia, vient goûter les mangues. Il n’a rien mangé depuis ce matin. Il dit : « J’ai l’estomac dans les talons ! » Son estomac n’est pas vraiment dans ses pieds…"
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1223-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1223-1:prompt_audio"
+        ],
+        "transcriptFr": "Que veut dire Nino ? Touche l’image qui montre comment il se sent."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1223-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1223-1:help_audio"
+        ],
+        "transcriptFr": "Écoute encore : il n’a rien mangé depuis ce matin. De quoi a-t-il envie ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1223-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1223-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : « avoir l’estomac dans les talons », c’est avoir très faim."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1223-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1223-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Nino n’a rien mangé depuis ce matin. Que ressent-il dans son ventre ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1223-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1223-2:intro_audio"
+        ],
+        "transcriptFr": "Sur le chemin du retour, le ciel devient tout gris. Arrivée sous le toit, Malia regarde dehors et s’écrie : « Oh ! Il pleut des cordes ! » Personne ne veut sortir."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1223-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1223-2:prompt_audio"
+        ],
+        "transcriptFr": "Que veut dire « il pleut des cordes » ? Touche la bonne image."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1223-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1223-2:help_audio"
+        ],
+        "transcriptFr": "Il ne tombe pas de vraies cordes. Écoute : le ciel est gris, et personne ne veut sortir. Pourquoi ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1223-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1223-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : « il pleut des cordes », c’est qu’il pleut très fort."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1223-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1223-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Ce ne sont pas de vraies cordes. Pourquoi personne ne veut-il sortir ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1223-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1223-3:intro_audio"
+        ],
+        "transcriptFr": "Le soir, la famille a chanté et dansé longtemps. Il est très tard. Maman dit : « Nino tombe de sommeil. » Pourtant, Nino n’est pas tombé par terre !"
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1223-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1223-3:prompt_audio"
+        ],
+        "transcriptFr": "Que veut dire « tomber de sommeil » ? Touche l’image."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1223-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1223-3:help_audio"
+        ],
+        "transcriptFr": "Il est très tard, et Nino a dansé longtemps. De quoi a-t-il besoin maintenant ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1223-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1223-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : « tomber de sommeil », c’est avoir très sommeil. Nino bâille."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1223-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1223-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Il est très tard : Nino a besoin de dormir. Cherche le garçon fatigué."
+      }
+    ]
+  }
+}

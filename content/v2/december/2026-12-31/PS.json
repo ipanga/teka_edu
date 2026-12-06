@@ -1,0 +1,557 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-1222",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2026-12-31",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Au revoir décembre",
+      "parentSummaryFr": "Pour finir le mois, votre enfant retrouve des mots de décembre, le tam-tam et le panier, puis écoute une courte histoire de Malia et dit ce qu’elle fait. Ce soir, si vous voulez, rappelez-vous ensemble un bon moment du mois. C’est facultatif.",
+      "objectiveIds": [
+        "LAN.VOC.PS.01",
+        "LAN.STORY.PS.01"
+      ],
+      "activities": [
+        {
+          "key": "ps1231-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.PS.01",
+          "introFr": "Décembre est presque fini. Oka se souvient des mots du mois. Écoute bien le mot.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Touche le tam-tam.",
+          "helpFr": "On tape sur le tam-tam avec les mains. Il fait « boum, boum ».",
+          "positiveFr": "Oui, c’est le tam-tam.",
+          "retryFr": "Pas encore. Écoute : le tam-tam.",
+          "params": {
+            "choices": [
+              {
+                "key": "cloche",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-BELL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "tam-tam",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-DRUM",
+                  "version": 1
+                }
+              },
+              {
+                "key": "seau",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-BUCKET",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "tam-tam"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-PS-1231-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-PS-1231-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-PS-1231-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-PS-1231-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-PS-1231-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1231-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.PS.01",
+          "introFr": "Tu te souviens du marché ? On y achète des fruits. Écoute encore.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-PS-ORANGE",
+            "version": 1
+          },
+          "promptFr": "Touche le panier.",
+          "helpFr": "Le panier est tressé. On y met les fruits du marché.",
+          "positiveFr": "Oui, c’est le panier.",
+          "retryFr": "Pas encore. Écoute : le panier.",
+          "params": {
+            "choices": [
+              {
+                "key": "panier",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-BASKET",
+                  "version": 2
+                }
+              },
+              {
+                "key": "parapluie",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-UMBRELLA",
+                  "version": 1
+                }
+              },
+              {
+                "key": "marmite",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-POT",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "panier"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-PS-1231-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-PS-1231-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-PS-1231-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-PS-1231-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-PS-1231-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1231-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.STORY.PS.01",
+          "introFr": "Écoute l’histoire de Malia. Au marché, Malia achète des mangues avec sa maman. À la maison, elle lave les mangues. Puis elle les partage avec sa famille.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-STORY-SHARE",
+            "version": 1
+          },
+          "promptFr": "À la maison, que fait Malia ?",
+          "helpFr": "Dans l’histoire, il y a le marché, puis la maison. Écoute ce qu’elle fait à la maison.",
+          "positiveFr": "Oui, à la maison, Malia lave les mangues.",
+          "retryFr": "Pas encore. Écoute : à la maison, Malia lave les mangues.",
+          "params": {
+            "choices": [
+              {
+                "key": "marche",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-STORY-MARKET",
+                  "version": 1
+                }
+              },
+              {
+                "key": "danse",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-STORY-DANCE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "lave",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-STORY-WASH",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "lave"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-PS-1231-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-PS-1231-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-PS-1231-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-PS-1231-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-PS-1231-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are DEC-ILLUS-01 candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1231-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-BELL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une cloche.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): One small hand bell, alone.",
+        "usedBy": [
+          "PS:ps1231-1:choice:cloche"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-DRUM",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un tam-tam.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): One traditional hand drum (tam-tam) with a skin top, alone.",
+        "usedBy": [
+          "PS:ps1231-1:choice:tam-tam"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-BUCKET",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un seau.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1231-1:choice:seau"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-ORANGE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une orange.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1231-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-BASKET",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un panier tressé, vide.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1231-2:choice:panier"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-UMBRELLA",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un parapluie ouvert.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1231-2:choice:parapluie"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-POT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une marmite.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1231-2:choice:marmite"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-STORY-SHARE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Malia partage les mangues avec sa famille.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): Story scene 3. Same Malia gives mango pieces to her family at a table: mother, grandfather and a baby brother. Oka sits with them.",
+        "usedBy": [
+          "PS:ps1231-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-STORY-MARKET",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Malia et sa maman achètent des mangues au marché.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): December story scene 1. A girl (Malia, about 5, braids, yellow dress) and her mother buy mangoes at a market stall. Keep Malia's design identical in every story scene.",
+        "usedBy": [
+          "PS:ps1231-3:choice:marche"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-STORY-DANCE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La famille chante et danse dans la cour.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): Story scene 4. Same family sings and dances in the courtyard in the evening; festive but secular (no religious symbols, no text).",
+        "usedBy": [
+          "PS:ps1231-3:choice:danse"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-STORY-WASH",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Malia lave les mangues dans une bassine.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): Story scene 2. Same Malia washes mangoes in a basin of water in the courtyard.",
+        "usedBy": [
+          "PS:ps1231-3:choice:lave"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1231-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1231-1:intro_audio"
+        ],
+        "transcriptFr": "Décembre est presque fini. Oka se souvient des mots du mois. Écoute bien le mot."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1231-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1231-1:prompt_audio"
+        ],
+        "transcriptFr": "Touche le tam-tam."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1231-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1231-1:help_audio"
+        ],
+        "transcriptFr": "On tape sur le tam-tam avec les mains. Il fait « boum, boum »."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1231-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1231-1:positive_audio"
+        ],
+        "transcriptFr": "Oui, c’est le tam-tam."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1231-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1231-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute : le tam-tam."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1231-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1231-2:intro_audio"
+        ],
+        "transcriptFr": "Tu te souviens du marché ? On y achète des fruits. Écoute encore."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1231-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1231-2:prompt_audio"
+        ],
+        "transcriptFr": "Touche le panier."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1231-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1231-2:help_audio"
+        ],
+        "transcriptFr": "Le panier est tressé. On y met les fruits du marché."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1231-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1231-2:positive_audio"
+        ],
+        "transcriptFr": "Oui, c’est le panier."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1231-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1231-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute : le panier."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1231-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1231-3:intro_audio"
+        ],
+        "transcriptFr": "Écoute l’histoire de Malia. Au marché, Malia achète des mangues avec sa maman. À la maison, elle lave les mangues. Puis elle les partage avec sa famille."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1231-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1231-3:prompt_audio"
+        ],
+        "transcriptFr": "À la maison, que fait Malia ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1231-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1231-3:help_audio"
+        ],
+        "transcriptFr": "Dans l’histoire, il y a le marché, puis la maison. Écoute ce qu’elle fait à la maison."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1231-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1231-3:positive_audio"
+        ],
+        "transcriptFr": "Oui, à la maison, Malia lave les mangues."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1231-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1231-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute : à la maison, Malia lave les mangues."
+      }
+    ]
+  }
+}

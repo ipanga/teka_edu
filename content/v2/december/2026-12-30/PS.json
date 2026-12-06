@@ -1,0 +1,622 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-1221",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2026-12-30",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Ranger pour la fête",
+      "parentSummaryFr": "Votre enfant révise : il choisit où est la balle, sur le tabouret ou à côté du panier, puis range des formes avec la même forme. En rangeant la maison, si vous voulez, dites ensemble où vous posez les choses : dans, sur, à côté. C’est facultatif.",
+      "objectiveIds": [
+        "TEM.SPACE.PS.01",
+        "MAT.SHAPE.PS.01"
+      ],
+      "activities": [
+        {
+          "key": "ps1230-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "TEM.SPACE.PS.01",
+          "introFr": "C’est bientôt la fête. Oka range la cour avec ses amis. Écoute où est la balle.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-GARDEN",
+            "version": 2
+          },
+          "promptFr": "Touche la balle sur le tabouret.",
+          "helpFr": "Sur, c’est posé dessus. Regarde bien le tabouret.",
+          "positiveFr": "Oui, la balle est sur le tabouret.",
+          "retryFr": "Pas encore. Écoute : sur le tabouret, posée dessus.",
+          "params": {
+            "choices": [
+              {
+                "key": "sous",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-BALL-UNDER-STOOL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "a-cote",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-BALL-NEXT-TO-BASKET",
+                  "version": 1
+                }
+              },
+              {
+                "key": "sur",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-BALL-ON-STOOL",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "sur"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-PS-1230-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-PS-1230-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-PS-1230-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-PS-1230-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-PS-1230-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1230-2",
+          "kind": "sort_by_group",
+          "objectiveId": "MAT.SHAPE.PS.01",
+          "introFr": "Oka range aussi les formes de la fête. Grandes ou petites, rouges ou bleues : il regarde seulement la forme.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-HOUSE-SHAPES",
+            "version": 1
+          },
+          "promptFr": "Mets chaque forme avec la même forme.",
+          "helpFr": "Regarde un modèle, puis cherche la forme pareille.",
+          "positiveFr": "Oui, chaque forme est rangée avec sa forme.",
+          "retryFr": "Pas encore. Regarde la forme, pas la couleur.",
+          "params": {
+            "groups": [
+              {
+                "key": "ronds",
+                "labelFr": "les ronds",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-BLUE-SMALL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "carres",
+                "labelFr": "les carrés",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-YELLOW-BIG",
+                  "version": 1
+                }
+              },
+              {
+                "key": "triangles",
+                "labelFr": "les triangles",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-RED",
+                  "version": 1
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "carre-bleu",
+                "labelFr": "le carré bleu",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-BLUE",
+                  "version": 1
+                },
+                "groupKey": "carres"
+              },
+              {
+                "key": "rond-rouge",
+                "labelFr": "le grand rond rouge",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-RED-BIG",
+                  "version": 1
+                },
+                "groupKey": "ronds"
+              },
+              {
+                "key": "triangle-jaune",
+                "labelFr": "le petit triangle jaune",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-YELLOW-SMALL",
+                  "version": 1
+                },
+                "groupKey": "triangles"
+              },
+              {
+                "key": "carre-rouge",
+                "labelFr": "le petit carré rouge",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-RED-SMALL",
+                  "version": 1
+                },
+                "groupKey": "carres"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-PS-1230-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-PS-1230-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-PS-1230-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-PS-1230-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-PS-1230-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1230-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "TEM.SPACE.PS.01",
+          "introFr": "Voici le panier d’Oka. Il est vide. Oka finit de ranger. Écoute bien.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-BASKET",
+            "version": 2
+          },
+          "promptFr": "Touche la balle à côté du panier.",
+          "helpFr": "À côté, c’est tout près, mais pas dedans.",
+          "positiveFr": "Oui, la balle est à côté du panier.",
+          "retryFr": "Pas encore. Écoute : à côté du panier, tout près.",
+          "params": {
+            "choices": [
+              {
+                "key": "a-cote",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-BALL-NEXT-TO-BASKET",
+                  "version": 1
+                }
+              },
+              {
+                "key": "dans",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-BALL-IN-BASKET",
+                  "version": 1
+                }
+              },
+              {
+                "key": "sur",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-BALL-ON-STOOL",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "a-cote"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-PS-1230-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-PS-1230-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-PS-1230-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-PS-1230-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-PS-1230-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are DEC-ILLUS-01 candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-PILOT-GARDEN",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka, le petit okapi, accueille les enfants sur un chemin du jardin.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1230-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-BALL-UNDER-STOOL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une balle rouge sous le tabouret.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): Same red ball and the same wooden stool as MED2-P04-ART-BALL-ON-STOOL; the ball is on the floor under the stool. Nothing else.",
+        "usedBy": [
+          "PS:ps1230-1:choice:sous"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-BALL-NEXT-TO-BASKET",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une balle rouge à côté du panier.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): Same red ball and same woven basket; the ball lies on the ground beside the basket, not touching it. Nothing else.",
+        "usedBy": [
+          "PS:ps1230-1:choice:a-cote",
+          "PS:ps1230-3:choice:a-cote"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-BALL-ON-STOOL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une balle posée sur un tabouret.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1230-1:choice:sur",
+          "PS:ps1230-3:choice:sur"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-HOUSE-SHAPES",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une maison faite d’un carré jaune et d’un triangle rouge.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Yellow square with a red triangle on top as a roof, flat shapes.",
+        "usedBy": [
+          "PS:ps1230-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-BLUE-SMALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un petit rond bleu.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Small flat blue circle centred on a cream card.",
+        "usedBy": [
+          "PS:ps1230-2:group:ronds"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-YELLOW-BIG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un grand carré jaune.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Large flat yellow square, sides horizontal.",
+        "usedBy": [
+          "PS:ps1230-2:group:carres"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-RED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un triangle rouge.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Medium flat red equilateral triangle, point up.",
+        "usedBy": [
+          "PS:ps1230-2:group:triangles"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-BLUE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un carré bleu.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Medium flat blue square, sides horizontal.",
+        "usedBy": [
+          "PS:ps1230-2:item:carre-bleu"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-RED-BIG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un grand rond rouge.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Large flat red circle centred on a cream card.",
+        "usedBy": [
+          "PS:ps1230-2:item:rond-rouge"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-YELLOW-SMALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un petit triangle jaune.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Small flat yellow equilateral triangle, point up.",
+        "usedBy": [
+          "PS:ps1230-2:item:triangle-jaune"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-RED-SMALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un petit carré rouge.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Small flat red square, sides horizontal.",
+        "usedBy": [
+          "PS:ps1230-2:item:carre-rouge"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-BASKET",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un panier tressé, vide.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1230-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-BALL-IN-BASKET",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une balle rouge dans le panier.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): The same red ball and the same empty woven basket as the library pictures; the ball sits inside the basket, clearly visible over the rim. Nothing else.",
+        "usedBy": [
+          "PS:ps1230-3:choice:dans"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1230-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1230-1:intro_audio"
+        ],
+        "transcriptFr": "C’est bientôt la fête. Oka range la cour avec ses amis. Écoute où est la balle."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1230-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1230-1:prompt_audio"
+        ],
+        "transcriptFr": "Touche la balle sur le tabouret."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1230-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1230-1:help_audio"
+        ],
+        "transcriptFr": "Sur, c’est posé dessus. Regarde bien le tabouret."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1230-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1230-1:positive_audio"
+        ],
+        "transcriptFr": "Oui, la balle est sur le tabouret."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1230-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1230-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute : sur le tabouret, posée dessus."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1230-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1230-2:intro_audio"
+        ],
+        "transcriptFr": "Oka range aussi les formes de la fête. Grandes ou petites, rouges ou bleues : il regarde seulement la forme."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1230-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1230-2:prompt_audio"
+        ],
+        "transcriptFr": "Mets chaque forme avec la même forme."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1230-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1230-2:help_audio"
+        ],
+        "transcriptFr": "Regarde un modèle, puis cherche la forme pareille."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1230-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1230-2:positive_audio"
+        ],
+        "transcriptFr": "Oui, chaque forme est rangée avec sa forme."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1230-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1230-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Regarde la forme, pas la couleur."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1230-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1230-3:intro_audio"
+        ],
+        "transcriptFr": "Voici le panier d’Oka. Il est vide. Oka finit de ranger. Écoute bien."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1230-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1230-3:prompt_audio"
+        ],
+        "transcriptFr": "Touche la balle à côté du panier."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1230-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1230-3:help_audio"
+        ],
+        "transcriptFr": "À côté, c’est tout près, mais pas dedans."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1230-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1230-3:positive_audio"
+        ],
+        "transcriptFr": "Oui, la balle est à côté du panier."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1230-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1230-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute : à côté du panier, tout près."
+      }
+    ]
+  }
+}

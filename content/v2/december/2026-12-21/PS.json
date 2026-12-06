@@ -1,0 +1,536 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-1215",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2026-12-21",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Oka décore avec des couleurs",
+      "parentSummaryFr": "C’est la semaine de la fête. Votre enfant choisit des décorations par leur couleur, une balle bleue, un rond rouge. Ensuite, avec vous, il fait des ronds et des traits avec un doigt ou un crayon. Ce moment se fait avec vous ; l’application ne l’observe pas. C’est facultatif.",
+      "objectiveIds": [
+        "ART.VIS.PS.01",
+        "LAN.VOC.PS.02"
+      ],
+      "activities": [
+        {
+          "key": "ps1221-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.PS.02",
+          "introFr": "Bientôt la fête ! Oka veut décorer le jardin avec des couleurs. Écoute bien.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-GARDEN",
+            "version": 2
+          },
+          "promptFr": "Touche la balle bleue pour Oka.",
+          "helpFr": "Cherche une balle. Puis regarde sa couleur : bleue comme le ciel.",
+          "positiveFr": "Oui, c’est la balle bleue. Elle est belle pour la fête.",
+          "retryFr": "Pas encore. Écoute : la balle bleue. Une balle, et bleue.",
+          "params": {
+            "choices": [
+              {
+                "key": "balle-rouge",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-PS-BALL-RED",
+                  "version": 1
+                }
+              },
+              {
+                "key": "carre-bleu",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-BLUE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "balle-bleue",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-PS-BALL-BLUE",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "balle-bleue"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-PS-1221-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-PS-1221-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-PS-1221-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-PS-1221-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-PS-1221-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1221-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.PS.02",
+          "introFr": "Maintenant, Oka colle des formes sur la maison. Regarde : un carré jaune, un triangle rouge.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-HOUSE-SHAPES",
+            "version": 1
+          },
+          "promptFr": "Touche le rond rouge pour Oka.",
+          "helpFr": "Cherche une forme toute ronde. Puis regarde sa couleur.",
+          "positiveFr": "Oui, c’est le rond rouge.",
+          "retryFr": "Pas encore. Écoute : le rond rouge. Rond, et rouge.",
+          "params": {
+            "choices": [
+              {
+                "key": "triangle-rouge",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-RED",
+                  "version": 1
+                }
+              },
+              {
+                "key": "rond-rouge",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-RED-BIG",
+                  "version": 1
+                }
+              },
+              {
+                "key": "rond-bleu",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-BLUE-SMALL",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "rond-rouge"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-PS-1221-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-PS-1221-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-PS-1221-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-PS-1221-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-PS-1221-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1221-3",
+          "kind": "guided_practice",
+          "objectiveId": "ART.VIS.PS.01",
+          "introFr": "À toi de décorer ! Sur le chapeau, il y a des ronds. Sur la chemise, il y a des traits. Avec un grand, tu vas en faire aussi.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B4-GS-PAPER-SHEET",
+            "version": 1
+          },
+          "promptFr": "Fais des ronds, puis des traits, avec le grand. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Tourne ton doigt pour faire un rond. Glisse ton doigt pour faire un trait.",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "ronds",
+                "labelFr": "des ronds",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-PS-HAT-ROUND",
+                  "version": 1
+                }
+              },
+              {
+                "key": "traits",
+                "labelFr": "des traits",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-SHIRT",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Avec le doigt sur la table, ou un crayon sur un vieux papier, faites ensemble des petits ronds, puis des traits. Nommez les couleurs si vous en avez. Tout est beau, sans noter. Sans papier, dessinez dans l’air."
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-PS-1221-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-PS-1221-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-PS-1221-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-PS-1221-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-PS-1221-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are DEC-ILLUS-01 candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-PILOT-GARDEN",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka, le petit okapi, accueille les enfants sur un chemin du jardin.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1221-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-PS-BALL-RED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une balle rouge.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1221-1:choice:balle-rouge"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-BLUE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un carré bleu.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Medium flat blue square, sides horizontal.",
+        "usedBy": [
+          "PS:ps1221-1:choice:carre-bleu"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-PS-BALL-BLUE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une balle bleue.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1221-1:choice:balle-bleue"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-HOUSE-SHAPES",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une maison faite d’un carré jaune et d’un triangle rouge.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Yellow square with a red triangle on top as a roof, flat shapes.",
+        "usedBy": [
+          "PS:ps1221-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-RED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un triangle rouge.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Medium flat red equilateral triangle, point up.",
+        "usedBy": [
+          "PS:ps1221-2:choice:triangle-rouge"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-RED-BIG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un grand rond rouge.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Large flat red circle centred on a cream card.",
+        "usedBy": [
+          "PS:ps1221-2:choice:rond-rouge"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-BLUE-SMALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un petit rond bleu.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Small flat blue circle centred on a cream card.",
+        "usedBy": [
+          "PS:ps1221-2:choice:rond-bleu"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-GS-PAPER-SHEET",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une feuille de papier.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1221-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-PS-HAT-ROUND",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un chapeau avec des ronds.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1221-3:item:ronds"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-SHIRT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une chemise à rayures.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1221-3:item:traits"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1221-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1221-1:intro_audio"
+        ],
+        "transcriptFr": "Bientôt la fête ! Oka veut décorer le jardin avec des couleurs. Écoute bien."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1221-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1221-1:prompt_audio"
+        ],
+        "transcriptFr": "Touche la balle bleue pour Oka."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1221-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1221-1:help_audio"
+        ],
+        "transcriptFr": "Cherche une balle. Puis regarde sa couleur : bleue comme le ciel."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1221-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1221-1:positive_audio"
+        ],
+        "transcriptFr": "Oui, c’est la balle bleue. Elle est belle pour la fête."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1221-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1221-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute : la balle bleue. Une balle, et bleue."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1221-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1221-2:intro_audio"
+        ],
+        "transcriptFr": "Maintenant, Oka colle des formes sur la maison. Regarde : un carré jaune, un triangle rouge."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1221-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1221-2:prompt_audio"
+        ],
+        "transcriptFr": "Touche le rond rouge pour Oka."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1221-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1221-2:help_audio"
+        ],
+        "transcriptFr": "Cherche une forme toute ronde. Puis regarde sa couleur."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1221-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1221-2:positive_audio"
+        ],
+        "transcriptFr": "Oui, c’est le rond rouge."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1221-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1221-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute : le rond rouge. Rond, et rouge."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1221-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1221-3:intro_audio"
+        ],
+        "transcriptFr": "À toi de décorer ! Sur le chapeau, il y a des ronds. Sur la chemise, il y a des traits. Avec un grand, tu vas en faire aussi."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1221-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1221-3:prompt_audio"
+        ],
+        "transcriptFr": "Fais des ronds, puis des traits, avec le grand. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1221-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1221-3:help_audio"
+        ],
+        "transcriptFr": "Tourne ton doigt pour faire un rond. Glisse ton doigt pour faire un trait."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1221-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1221-3:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1221-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1221-3:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      }
+    ]
+  }
+}

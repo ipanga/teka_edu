@@ -1,0 +1,536 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-1219",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-12-28",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Mes émotions et les règles",
+      "parentSummaryFr": "Avec vous, votre enfant parle des émotions d’Oka, joue une scène où l’on demande avant de prendre et où l’on peut dire « stop », puis s’entraîne à attendre son tour. Les personnages sont inventés ; l’application n’observe pas ces moments et rien n’est noté. Votre enfant peut toujours venir vous parler. C’est facultatif.",
+      "objectiveIds": [
+        "EVAR.REL.MS.01",
+        "C1.VIVRE.MS.01"
+      ],
+      "activities": [
+        {
+          "key": "ms1228-1",
+          "kind": "guided_practice",
+          "objectiveId": "EVAR.REL.MS.01",
+          "introFr": "Oka a des émotions, comme toi. Parfois il est content, parfois il est triste, parfois il a un peu peur. Toutes les émotions ont le droit d’exister.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Avec un adulte, regarde les visages d’Oka et parle de ce qu’il ressent. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Regarde ses yeux et sa bouche. Comment se sent-il ?",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "content",
+                "labelFr": "content",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-OKA-HAPPY",
+                  "version": 1
+                }
+              },
+              {
+                "key": "triste",
+                "labelFr": "triste",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-OKA-SAD",
+                  "version": 1
+                }
+              },
+              {
+                "key": "peur",
+                "labelFr": "un peu peur",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-OKA-SCARED",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Nommez chaque émotion d’Oka. Demandez : et toi, quand te sens-tu comme ça ? L’enfant peut parler, montrer ou se taire : tout est accepté. Dites qu’on peut toujours en parler à un adulte de confiance. Sans noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-MS-1228-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-MS-1228-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-MS-1228-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-MS-1228-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-MS-1228-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1228-2",
+          "kind": "guided_practice",
+          "objectiveId": "EVAR.REL.MS.01",
+          "introFr": "Avec ses amis, Oka demande avant de prendre. Et si quelque chose le gêne, il peut dire « stop » et en parler à un adulte.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-GARDEN",
+            "version": 2
+          },
+          "promptFr": "Avec un adulte, joue la scène : demander, dire stop, aller voir un adulte. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Tu peux dire : est-ce que je peux ? Et si tu n’es pas d’accord : stop.",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "demander",
+                "labelFr": "je demande",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-ASK-PENCIL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "stop",
+                "labelFr": "stop",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-OKA-STOP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "adulte",
+                "labelFr": "je le dis à un adulte",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-PS-ASK-ADULT",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Jouez avec des personnages inventés. Oka demande : « Je peux prendre ton crayon ? ». L’ami dit oui ou non, et Oka l’accepte. Montrez la main levée pour « stop ». Dites : si quelque chose te gêne, tu le dis à un adulte de confiance. Sans noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-MS-1228-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-MS-1228-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-MS-1228-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-MS-1228-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-MS-1228-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1228-3",
+          "kind": "guided_practice",
+          "objectiveId": "C1.VIVRE.MS.01",
+          "introFr": "Nino et Sara n’ont qu’un seul ballon. Pour bien jouer ensemble, la règle est simple : chacun son tour.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-TAKE-TURNS",
+            "version": 1
+          },
+          "promptFr": "Avec un adulte, joue à chacun son tour. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Quand c’est le tour de l’autre, tu attends. Puis il te dit : à toi.",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "attendre",
+                "labelFr": "j’attends",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-WAIT-FOR-BALL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "passer",
+                "labelFr": "à toi",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-PASS-BALL",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Faites rouler un objet doux entre vous. Dites « à toi », puis « à moi ». Si l’attente est difficile, comptez ensemble jusqu’à trois. Échangez les rôles. Félicitez l’effort, sans noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-MS-1228-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-MS-1228-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-MS-1228-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-MS-1228-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-MS-1228-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are DEC-ILLUS-01 candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1228-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-OKA-HAPPY",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka est content : il sourit.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): Oka the young okapi mascot, same design as the library Oka pictures, smiling broadly, relaxed pose, plain background.",
+        "usedBy": [
+          "MS:ms1228-1:item:content"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-OKA-SAD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka est triste.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): Oka the okapi mascot, sad face, head slightly lowered, ears down; gentle and not distressing.",
+        "usedBy": [
+          "MS:ms1228-1:item:triste"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-OKA-SCARED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka a un peu peur.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): Oka the okapi mascot looking a little frightened (wide eyes, stepping back) at a dark thundery sky in the corner; gentle, not distressing.",
+        "usedBy": [
+          "MS:ms1228-1:item:peur"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-GARDEN",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka, le petit okapi, accueille les enfants sur un chemin du jardin.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1228-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-ASK-PENCIL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un enfant tend la main et demande un crayon.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1228-2:item:demander"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-OKA-STOP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka s’arrête, la patte levée.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1228-2:item:stop"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-PS-ASK-ADULT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un enfant demande de l’aide à un adulte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1228-2:item:adulte"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-TAKE-TURNS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka attend pendant que son ami joue avec le ballon.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1228-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-WAIT-FOR-BALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un enfant attend pendant qu’un autre joue avec le ballon.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1228-3:item:attendre"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-PASS-BALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un enfant donne le ballon à l’autre.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1228-3:item:passer"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1228-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1228-1:intro_audio"
+        ],
+        "transcriptFr": "Oka a des émotions, comme toi. Parfois il est content, parfois il est triste, parfois il a un peu peur. Toutes les émotions ont le droit d’exister."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1228-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1228-1:prompt_audio"
+        ],
+        "transcriptFr": "Avec un adulte, regarde les visages d’Oka et parle de ce qu’il ressent. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1228-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1228-1:help_audio"
+        ],
+        "transcriptFr": "Regarde ses yeux et sa bouche. Comment se sent-il ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1228-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1228-1:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1228-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1228-1:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1228-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1228-2:intro_audio"
+        ],
+        "transcriptFr": "Avec ses amis, Oka demande avant de prendre. Et si quelque chose le gêne, il peut dire « stop » et en parler à un adulte."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1228-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1228-2:prompt_audio"
+        ],
+        "transcriptFr": "Avec un adulte, joue la scène : demander, dire stop, aller voir un adulte. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1228-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1228-2:help_audio"
+        ],
+        "transcriptFr": "Tu peux dire : est-ce que je peux ? Et si tu n’es pas d’accord : stop."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1228-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1228-2:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1228-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1228-2:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1228-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1228-3:intro_audio"
+        ],
+        "transcriptFr": "Nino et Sara n’ont qu’un seul ballon. Pour bien jouer ensemble, la règle est simple : chacun son tour."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1228-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1228-3:prompt_audio"
+        ],
+        "transcriptFr": "Avec un adulte, joue à chacun son tour. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1228-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1228-3:help_audio"
+        ],
+        "transcriptFr": "Quand c’est le tour de l’autre, tu attends. Puis il te dit : à toi."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1228-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1228-3:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1228-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1228-3:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      }
+    ]
+  }
+}

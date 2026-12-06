@@ -1,0 +1,642 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-1202",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-12-02",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Autant de fruits",
+      "parentSummaryFr": "Votre enfant regarde un modèle, puis pose autant de fruits (cinq mangues, puis six pommes). Il cherche aussi le groupe qui a autant de bananes que le modèle, même quand elles sont placées autrement. À la maison, si vous voulez, posez quelques cailloux et dites « fais-en autant ». C’est facultatif.",
+      "objectiveIds": [
+        "MAT.CARD.MS.01"
+      ],
+      "activities": [
+        {
+          "key": "ms1202-1",
+          "kind": "build_collection",
+          "objectiveId": "MAT.CARD.MS.01",
+          "introFr": "Exemple : le modèle a une tasse, et Oka pose une tasse sur la table. Il y en a autant. Aujourd’hui, Malia prépare des fruits pour le marché.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-MS-DEMO-CUP-ONE",
+            "version": 2
+          },
+          "promptFr": "Mets dans le panier autant de mangues que sur le modèle.",
+          "helpFr": "Montre chaque mangue du modèle et dis un nombre. Pose une mangue à la fois.",
+          "positiveFr": "Oui : cinq mangues dans le panier, autant que sur le modèle.",
+          "retryFr": "Pas encore. Compte le modèle, puis le panier. Faut-il ajouter ou retirer ?",
+          "params": {
+            "token": {
+              "labelFr": "mangue",
+              "illustration": {
+                "mediaId": "MED2-P04-ART-B3-MS-MANGO",
+                "version": 1
+              }
+            },
+            "supply": 7,
+            "targets": [
+              {
+                "key": "panier",
+                "labelFr": "le panier",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-BASKET",
+                  "version": 2
+                },
+                "count": 5
+              }
+            ],
+            "showNumbers": false,
+            "model": {
+              "quantity": 5
+            }
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-MS-1202-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-MS-1202-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-MS-1202-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-MS-1202-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-MS-1202-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1202-2",
+          "kind": "match_equal_sets",
+          "objectiveId": "MAT.CARD.MS.01",
+          "introFr": "Exemple : un poisson d’un côté, un poisson de l’autre. Ils ne sont pas placés pareil, mais il y en a autant. Autant veut dire le même nombre.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-MS-DEMO-FISH-ONE-ONE",
+            "version": 1
+          },
+          "promptFr": "Touche le groupe qui a autant de bananes que le modèle.",
+          "helpFr": "Compte les bananes du modèle. Puis compte chaque groupe, une banane à la fois.",
+          "positiveFr": "Oui : trois bananes, comme sur le modèle, même si elles sont écartées.",
+          "retryFr": "Pas encore. Serrées ou écartées, les bananes se comptent pareil.",
+          "params": {
+            "model": {
+              "key": "modele",
+              "labelFr": "le modèle",
+              "illustration": {
+                "mediaId": "MED2-P04-ART-B3-MS-BANANA-3-COMPACT",
+                "version": 1
+              },
+              "quantity": 3,
+              "distribution": "compact"
+            },
+            "groups": [
+              {
+                "key": "premier",
+                "labelFr": "premier groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-MS-BANANA-4-COMPACT",
+                  "version": 1
+                },
+                "quantity": 4,
+                "distribution": "compact"
+              },
+              {
+                "key": "deuxieme",
+                "labelFr": "deuxième groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-BANANA-3-SPREAD",
+                  "version": 1
+                },
+                "quantity": 3,
+                "distribution": "spread"
+              },
+              {
+                "key": "troisieme",
+                "labelFr": "troisième groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-MS-BANANA-2-SPREAD",
+                  "version": 1
+                },
+                "quantity": 2,
+                "distribution": "spread"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-MS-1202-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-MS-1202-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-MS-1202-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-MS-1202-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-MS-1202-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1202-3",
+          "kind": "build_collection",
+          "objectiveId": "MAT.CARD.MS.01",
+          "introFr": "Rappelle-toi : autant, c’est le même nombre. Maintenant, Malia pose des pommes sur la table pour la famille. Regarde bien le nouveau modèle.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-MS-DEMO-CUP-ONE",
+            "version": 2
+          },
+          "promptFr": "Pose sur la table autant de pommes que sur le modèle.",
+          "helpFr": "Après chaque pomme posée, regarde le modèle. En faut-il encore ?",
+          "positiveFr": "Bravo : six pommes, comme sur le modèle.",
+          "retryFr": "Pas encore. Compte doucement le modèle, puis la table.",
+          "params": {
+            "token": {
+              "labelFr": "pomme",
+              "illustration": {
+                "mediaId": "MED2-PILOT-ART-APPLE",
+                "version": 2
+              }
+            },
+            "supply": 8,
+            "targets": [
+              {
+                "key": "table",
+                "labelFr": "la table",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-MS-TABLE",
+                  "version": 1
+                },
+                "count": 6
+              }
+            ],
+            "showNumbers": false,
+            "model": {
+              "quantity": 6
+            }
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-MS-1202-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-MS-1202-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-MS-1202-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-MS-1202-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-MS-1202-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are DEC-ILLUS-01 candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-B3-MS-DEMO-CUP-ONE",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une tasse comme modèle, et une table avec une tasse.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1202-1:intro_illustration",
+          "MS:ms1202-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-MS-MANGO",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une mangue jaune et orange.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1202-1:token"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-BASKET",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un panier tressé, vide.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1202-1:target:panier"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-DEMO-FISH-ONE-ONE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "D’un côté un poisson, de l’autre côté un poisson, placés différemment.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1202-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-MS-BANANA-3-COMPACT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une banane jaune.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1202-2:model"
+        ],
+        "group": {
+          "quantity": 3,
+          "layout": "COMPACT",
+          "shellStyle": "MED2-P04-ART-B3-MS-BANANA",
+          "cells": [
+            [
+              16,
+              16
+            ],
+            [
+              24,
+              16
+            ],
+            [
+              20,
+              24
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-MS-BANANA-4-COMPACT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une banane jaune.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1202-2:group:premier"
+        ],
+        "group": {
+          "quantity": 4,
+          "layout": "COMPACT",
+          "shellStyle": "MED2-P04-ART-B3-MS-BANANA",
+          "cells": [
+            [
+              20,
+              12
+            ],
+            [
+              16,
+              20
+            ],
+            [
+              24,
+              20
+            ],
+            [
+              20,
+              28
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-BANANA-3-SPREAD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une banane.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1202-2:group:deuxieme"
+        ],
+        "group": {
+          "quantity": 3,
+          "layout": "SPREAD",
+          "shellStyle": "MED2-P04-ART-B3-PS-BANANA-SPRITE",
+          "cells": [
+            [
+              6,
+              6
+            ],
+            [
+              27,
+              20
+            ],
+            [
+              6,
+              34
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-MS-BANANA-2-SPREAD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une banane jaune.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1202-2:group:troisieme"
+        ],
+        "group": {
+          "quantity": 2,
+          "layout": "SPREAD",
+          "shellStyle": "MED2-P04-ART-B3-MS-BANANA",
+          "cells": [
+            [
+              6,
+              6
+            ],
+            [
+              34,
+              34
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-APPLE",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une pomme rouge.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1202-3:token"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-MS-TABLE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une table vide.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1202-3:target:table"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-MS-BANANA",
+        "version": 1,
+        "kind": "illustration",
+        "role": "style-master",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une banane jaune.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes. Single sprite repeated by the player at the group cells; never shown alone here.",
+        "usedBy": []
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-BANANA-SPRITE",
+        "version": 1,
+        "kind": "illustration",
+        "role": "style-master",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une banane.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes. Single sprite repeated by the player at the group cells; never shown alone here.",
+        "usedBy": []
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1202-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1202-1:intro_audio"
+        ],
+        "transcriptFr": "Exemple : le modèle a une tasse, et Oka pose une tasse sur la table. Il y en a autant. Aujourd’hui, Malia prépare des fruits pour le marché."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1202-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1202-1:prompt_audio"
+        ],
+        "transcriptFr": "Mets dans le panier autant de mangues que sur le modèle."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1202-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1202-1:help_audio"
+        ],
+        "transcriptFr": "Montre chaque mangue du modèle et dis un nombre. Pose une mangue à la fois."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1202-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1202-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : cinq mangues dans le panier, autant que sur le modèle."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1202-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1202-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Compte le modèle, puis le panier. Faut-il ajouter ou retirer ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1202-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1202-2:intro_audio"
+        ],
+        "transcriptFr": "Exemple : un poisson d’un côté, un poisson de l’autre. Ils ne sont pas placés pareil, mais il y en a autant. Autant veut dire le même nombre."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1202-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1202-2:prompt_audio"
+        ],
+        "transcriptFr": "Touche le groupe qui a autant de bananes que le modèle."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1202-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1202-2:help_audio"
+        ],
+        "transcriptFr": "Compte les bananes du modèle. Puis compte chaque groupe, une banane à la fois."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1202-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1202-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : trois bananes, comme sur le modèle, même si elles sont écartées."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1202-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1202-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Serrées ou écartées, les bananes se comptent pareil."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1202-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1202-3:intro_audio"
+        ],
+        "transcriptFr": "Rappelle-toi : autant, c’est le même nombre. Maintenant, Malia pose des pommes sur la table pour la famille. Regarde bien le nouveau modèle."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1202-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1202-3:prompt_audio"
+        ],
+        "transcriptFr": "Pose sur la table autant de pommes que sur le modèle."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1202-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1202-3:help_audio"
+        ],
+        "transcriptFr": "Après chaque pomme posée, regarde le modèle. En faut-il encore ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1202-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1202-3:positive_audio"
+        ],
+        "transcriptFr": "Bravo : six pommes, comme sur le modèle."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1202-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1202-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Compte doucement le modèle, puis la table."
+      }
+    ],
+    "groupCanvas": {
+      "grid": 40,
+      "rule": "Every <SPRITE>-Q-LAYOUT id is an alias of its single sprite (same bytes, same digest), never a drawing of a collection. The player repeats the single sprite at the fixed cells for the lesson quantity and distribution."
+    }
+  }
+}

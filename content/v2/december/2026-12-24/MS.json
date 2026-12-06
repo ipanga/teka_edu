@@ -1,0 +1,545 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-1218",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-12-24",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Des traits et des couleurs",
+      "parentSummaryFr": "Avec vous, votre enfant compare des décorations (des traits, des ronds, des étoiles) et des couleurs, puis imagine une décoration pour la fête. Ces moments se font à deux, avec le doigt, ou un crayon si vous en avez : l’application ne les observe pas et rien n’est noté. C’est facultatif.",
+      "objectiveIds": [
+        "ART.VIS.MS.01",
+        "ART.VIS.MS.02"
+      ],
+      "activities": [
+        {
+          "key": "ms1224-1",
+          "kind": "guided_practice",
+          "objectiveId": "ART.VIS.MS.01",
+          "introFr": "Sur une feuille, on peut tracer des traits, des ronds, des points. Chaque trace donne une impression différente. Regarde les décorations de ces objets.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B4-GS-PAPER-SHEET",
+            "version": 1
+          },
+          "promptFr": "Avec un adulte, compare les traits, les ronds et les étoiles. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Qu’est-ce qui te plaît le plus : les traits, les ronds ou les étoiles ?",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "traits",
+                "labelFr": "des traits",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-SHIRT",
+                  "version": 1
+                }
+              },
+              {
+                "key": "ronds",
+                "labelFr": "des ronds",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-SANDALS",
+                  "version": 1
+                }
+              },
+              {
+                "key": "etoiles",
+                "labelFr": "des étoiles",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-PS-HAT-STAR",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Montrez chaque décoration et nommez-la : des traits, des ronds, des étoiles. Tracez-les avec le doigt sur la table, ou avec un crayon sur une feuille si vous en avez. Demandez : laquelle est calme ? laquelle est joyeuse ? Toute réponse est bonne. Sans noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-MS-1224-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-MS-1224-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-MS-1224-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-MS-1224-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-MS-1224-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1224-2",
+          "kind": "guided_practice",
+          "objectiveId": "ART.VIS.MS.01",
+          "introFr": "Les couleurs aussi changent une image. Un rond jaune fait penser au soleil. Avec un adulte, compare d’autres couleurs.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-YELLOW",
+            "version": 1
+          },
+          "promptFr": "Avec un adulte, choisis la couleur qui te fait penser à la fête. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Regarde chaque couleur. À quoi te fait-elle penser ?",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "rouge",
+                "labelFr": "rouge",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-RED",
+                  "version": 1
+                }
+              },
+              {
+                "key": "bleu",
+                "labelFr": "bleu",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-BLUE-BIG",
+                  "version": 1
+                }
+              },
+              {
+                "key": "vert",
+                "labelFr": "vert",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-GREEN-TURNED",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Montrez les trois triangles. Demandez : quelle couleur fait penser à l’eau ? aux feuilles ? à la fête ? Cherchez ensemble un objet de cette couleur dans la maison. Toute réponse est bonne. Sans noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-MS-1224-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-MS-1224-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-MS-1224-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-MS-1224-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-MS-1224-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1224-3",
+          "kind": "guided_practice",
+          "objectiveId": "ART.VIS.MS.02",
+          "introFr": "Pour la fête, Malia décore la cour avec des fanions. Toi aussi, imagine une décoration : quelles formes, quelles couleurs ?",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B5-GS-PENNANT",
+            "version": 1
+          },
+          "promptFr": "Avec un adulte, invente une décoration pour la fête. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Choisis une forme, puis une couleur. Où vas-tu mettre ta décoration ?",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "forme",
+                "labelFr": "je choisis une forme",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-RED-BIG",
+                  "version": 1
+                }
+              },
+              {
+                "key": "bande",
+                "labelFr": "je fais une bande",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-HAT",
+                  "version": 1
+                }
+              },
+              {
+                "key": "dessin",
+                "labelFr": "je dessine",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-GS-PAPER-SHEET",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Aidez l’enfant à imaginer une décoration pour la fête : une forme, une couleur, une place. Il peut la dessiner, la tracer avec le doigt ou la disposer avec des objets de la maison. Demandez : qu’as-tu voulu faire ? Sans noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-MS-1224-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-MS-1224-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-MS-1224-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-MS-1224-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-MS-1224-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are DEC-ILLUS-01 candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-B4-GS-PAPER-SHEET",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une feuille de papier.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1224-1:intro_illustration",
+          "MS:ms1224-3:item:dessin"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-SHIRT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une chemise à rayures.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1224-1:item:traits"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-SANDALS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Des sandales décorées de ronds.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1224-1:item:ronds"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-PS-HAT-STAR",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un chapeau avec des étoiles.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1224-1:item:etoiles"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-YELLOW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un rond jaune.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Medium flat yellow circle centred on a cream card.",
+        "usedBy": [
+          "MS:ms1224-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-RED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un triangle rouge.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Medium flat red equilateral triangle, point up.",
+        "usedBy": [
+          "MS:ms1224-2:item:rouge"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-BLUE-BIG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un grand triangle bleu.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Large flat blue equilateral triangle, point up.",
+        "usedBy": [
+          "MS:ms1224-2:item:bleu"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-GREEN-TURNED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un triangle vert, la pointe en bas.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Medium flat green equilateral triangle, point down (rotated).",
+        "usedBy": [
+          "MS:ms1224-2:item:vert"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-GS-PENNANT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un fanion.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1224-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-RED-BIG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un grand rond rouge.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Large flat red circle centred on a cream card.",
+        "usedBy": [
+          "MS:ms1224-3:item:forme"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-HAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un chapeau avec une bande de triangles.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1224-3:item:bande"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1224-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1224-1:intro_audio"
+        ],
+        "transcriptFr": "Sur une feuille, on peut tracer des traits, des ronds, des points. Chaque trace donne une impression différente. Regarde les décorations de ces objets."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1224-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1224-1:prompt_audio"
+        ],
+        "transcriptFr": "Avec un adulte, compare les traits, les ronds et les étoiles. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1224-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1224-1:help_audio"
+        ],
+        "transcriptFr": "Qu’est-ce qui te plaît le plus : les traits, les ronds ou les étoiles ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1224-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1224-1:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1224-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1224-1:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1224-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1224-2:intro_audio"
+        ],
+        "transcriptFr": "Les couleurs aussi changent une image. Un rond jaune fait penser au soleil. Avec un adulte, compare d’autres couleurs."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1224-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1224-2:prompt_audio"
+        ],
+        "transcriptFr": "Avec un adulte, choisis la couleur qui te fait penser à la fête. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1224-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1224-2:help_audio"
+        ],
+        "transcriptFr": "Regarde chaque couleur. À quoi te fait-elle penser ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1224-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1224-2:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1224-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1224-2:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1224-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1224-3:intro_audio"
+        ],
+        "transcriptFr": "Pour la fête, Malia décore la cour avec des fanions. Toi aussi, imagine une décoration : quelles formes, quelles couleurs ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1224-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1224-3:prompt_audio"
+        ],
+        "transcriptFr": "Avec un adulte, invente une décoration pour la fête. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1224-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1224-3:help_audio"
+        ],
+        "transcriptFr": "Choisis une forme, puis une couleur. Où vas-tu mettre ta décoration ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1224-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1224-3:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1224-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1224-3:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      }
+    ]
+  }
+}

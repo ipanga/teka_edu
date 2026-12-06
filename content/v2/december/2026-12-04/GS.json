@@ -1,0 +1,526 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-1204",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-12-04",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Les lettres A et O",
+      "parentSummaryFr": "Votre enfant reconnaît les lettres A et O, en capitale d’imprimerie et en minuscule. L’écran montre seulement des lettres d’imprimerie. À la maison, vous pouvez chercher ensemble des A et des O sur un emballage ou un calendrier. C’est facultatif.",
+      "objectiveIds": [
+        "LAN.LET.GS.01"
+      ],
+      "activities": [
+        {
+          "key": "gs1204-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.LET.GS.01",
+          "introFr": "Une lettre peut s’écrire de deux façons. Regarde : voici la lettre M en capitale. En minuscule, elle s’écrit plus petite, avec des bosses. Aujourd’hui, on cherche les lettres A et O.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-LETTER-M-CAP",
+            "version": 1
+          },
+          "promptFr": "Touche la lettre A.",
+          "helpFr": "La lettre A en capitale ressemble à une petite tente, avec un trait au milieu.",
+          "positiveFr": "Oui, c’est la lettre A, en capitale d’imprimerie.",
+          "retryFr": "Pas encore. Cherche la lettre pointue comme une tente, avec un trait au milieu.",
+          "params": {
+            "choices": [
+              {
+                "key": "o-capitale",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-LETTER-O-CAP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "a-capitale",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-LETTER-A-CAP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "l-capitale",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-LETTER-L-CAP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "r-capitale",
+                "labelFr": "quatrième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-LETTER-R-CAP",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "a-capitale"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-GS-1204-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-GS-1204-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-GS-1204-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-GS-1204-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-GS-1204-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1204-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.LET.GS.01",
+          "introFr": "Le O en capitale est un grand rond. En minuscule, il reste un rond, mais plus petit. Écoute bien : on veut la bonne lettre, et la bonne façon de l’écrire.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-LETTER-O-CAP",
+            "version": 1
+          },
+          "promptFr": "Touche la lettre o en minuscule.",
+          "helpFr": "Il y a deux o : un grand, en capitale, et un petit, en minuscule. Lequel est le petit ?",
+          "positiveFr": "Oui, c’est le o minuscule : un petit rond.",
+          "retryFr": "Pas encore. Cherche un rond, et choisis le plus petit, la minuscule.",
+          "params": {
+            "choices": [
+              {
+                "key": "a-minuscule",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-LETTER-A-LOW",
+                  "version": 1
+                }
+              },
+              {
+                "key": "o-capitale",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-LETTER-O-CAP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "m-minuscule",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-LETTER-M-LOW",
+                  "version": 1
+                }
+              },
+              {
+                "key": "o-minuscule",
+                "labelFr": "quatrième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-LETTER-O-LOW",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "o-minuscule"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-GS-1204-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-GS-1204-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-GS-1204-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-GS-1204-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-GS-1204-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1204-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.LET.GS.01",
+          "introFr": "Dernière lettre du jour. Le a minuscule ne ressemble pas à sa capitale : il est rond, avec un petit trait sur le côté. Regarde bien la forme.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-LETTER-A-CAP",
+            "version": 1
+          },
+          "promptFr": "Touche la lettre a en minuscule.",
+          "helpFr": "Le a minuscule est un rond avec un petit trait à droite. Le o minuscule est un rond tout seul.",
+          "positiveFr": "Oui, c’est le a minuscule : un rond avec un petit trait.",
+          "retryFr": "Pas encore. Cherche un petit rond qui a un trait sur le côté.",
+          "params": {
+            "choices": [
+              {
+                "key": "a-minuscule",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-LETTER-A-LOW",
+                  "version": 1
+                }
+              },
+              {
+                "key": "a-capitale",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-LETTER-A-CAP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "o-minuscule",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-LETTER-O-LOW",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "a-minuscule"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-GS-1204-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-GS-1204-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-GS-1204-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-GS-1204-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-GS-1204-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are DEC-ILLUS-01 candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-DEC-ART-LETTER-M-CAP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre M en capitale d’imprimerie.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_typographic): Typographic card: capital M, navy ink on cream, clear sans-serif school font.",
+        "usedBy": [
+          "GS:gs1204-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-LETTER-O-CAP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre O en capitale d’imprimerie.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_typographic): Typographic card: capital O, navy ink on cream, clear sans-serif school font.",
+        "usedBy": [
+          "GS:gs1204-1:choice:o-capitale",
+          "GS:gs1204-2:intro_illustration",
+          "GS:gs1204-2:choice:o-capitale"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-LETTER-A-CAP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre A en capitale d’imprimerie.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_typographic): Typographic card: capital A, navy ink on cream, clear sans-serif school font.",
+        "usedBy": [
+          "GS:gs1204-1:choice:a-capitale",
+          "GS:gs1204-3:intro_illustration",
+          "GS:gs1204-3:choice:a-capitale"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-LETTER-L-CAP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre L en capitale d’imprimerie.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_typographic): Typographic card: capital L, navy ink on cream, clear sans-serif school font.",
+        "usedBy": [
+          "GS:gs1204-1:choice:l-capitale"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-LETTER-R-CAP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre R en capitale d’imprimerie.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_typographic): Typographic card: capital R, navy ink on cream, clear sans-serif school font.",
+        "usedBy": [
+          "GS:gs1204-1:choice:r-capitale"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-LETTER-A-LOW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre a en minuscule d’imprimerie.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_typographic): Typographic card: lower-case a, navy ink on cream, clear school print font.",
+        "usedBy": [
+          "GS:gs1204-2:choice:a-minuscule",
+          "GS:gs1204-3:choice:a-minuscule"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-LETTER-M-LOW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre m en minuscule d’imprimerie.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_typographic): Typographic card: lower-case m, navy ink on cream, clear school print font.",
+        "usedBy": [
+          "GS:gs1204-2:choice:m-minuscule"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-LETTER-O-LOW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La lettre o en minuscule d’imprimerie.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_typographic): Typographic card: lower-case o, navy ink on cream, clear school print font.",
+        "usedBy": [
+          "GS:gs1204-2:choice:o-minuscule",
+          "GS:gs1204-3:choice:o-minuscule"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1204-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1204-1:intro_audio"
+        ],
+        "transcriptFr": "Une lettre peut s’écrire de deux façons. Regarde : voici la lettre M en capitale. En minuscule, elle s’écrit plus petite, avec des bosses. Aujourd’hui, on cherche les lettres A et O."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1204-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1204-1:prompt_audio"
+        ],
+        "transcriptFr": "Touche la lettre A."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1204-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1204-1:help_audio"
+        ],
+        "transcriptFr": "La lettre A en capitale ressemble à une petite tente, avec un trait au milieu."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1204-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1204-1:positive_audio"
+        ],
+        "transcriptFr": "Oui, c’est la lettre A, en capitale d’imprimerie."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1204-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1204-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cherche la lettre pointue comme une tente, avec un trait au milieu."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1204-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1204-2:intro_audio"
+        ],
+        "transcriptFr": "Le O en capitale est un grand rond. En minuscule, il reste un rond, mais plus petit. Écoute bien : on veut la bonne lettre, et la bonne façon de l’écrire."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1204-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1204-2:prompt_audio"
+        ],
+        "transcriptFr": "Touche la lettre o en minuscule."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1204-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1204-2:help_audio"
+        ],
+        "transcriptFr": "Il y a deux o : un grand, en capitale, et un petit, en minuscule. Lequel est le petit ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1204-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1204-2:positive_audio"
+        ],
+        "transcriptFr": "Oui, c’est le o minuscule : un petit rond."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1204-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1204-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cherche un rond, et choisis le plus petit, la minuscule."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1204-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1204-3:intro_audio"
+        ],
+        "transcriptFr": "Dernière lettre du jour. Le a minuscule ne ressemble pas à sa capitale : il est rond, avec un petit trait sur le côté. Regarde bien la forme."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1204-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1204-3:prompt_audio"
+        ],
+        "transcriptFr": "Touche la lettre a en minuscule."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1204-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1204-3:help_audio"
+        ],
+        "transcriptFr": "Le a minuscule est un rond avec un petit trait à droite. Le o minuscule est un rond tout seul."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1204-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1204-3:positive_audio"
+        ],
+        "transcriptFr": "Oui, c’est le a minuscule : un rond avec un petit trait."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1204-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1204-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cherche un petit rond qui a un trait sur le côté."
+      }
+    ]
+  }
+}

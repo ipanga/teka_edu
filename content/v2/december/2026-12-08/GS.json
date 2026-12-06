@@ -1,0 +1,534 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-1206",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-12-08",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Le nombre d’après, le nombre d’avant",
+      "parentSummaryFr": "Votre enfant trouve ce que devient une quantité quand on ajoute ou enlève un objet, et partage huit graines en deux bols. À la maison, vous pouvez faire une petite tour d’objets, en ajouter un et demander : « Combien maintenant ? » C’est facultatif.",
+      "objectiveIds": [
+        "MAT.CARD.GS.02"
+      ],
+      "activities": [
+        {
+          "key": "gs1208-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.CARD.GS.02",
+          "introFr": "Voici une tour de trois cubes. Quand on ajoute un cube, on obtient le nombre juste après. Regarde bien chaque tour avant de choisir.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-TOWER-3",
+            "version": 1
+          },
+          "promptFr": "On ajoute un cube sur la tour de trois. Touche la tour qu’on obtient.",
+          "helpFr": "Compte les cubes de chaque tour. Trois, et un de plus, c’est le nombre qui vient juste après trois.",
+          "positiveFr": "Oui : trois cubes et un de plus, cela fait quatre cubes.",
+          "retryFr": "Pas encore. Dis « trois », puis le nombre suivant, et cherche la tour qui a autant de cubes.",
+          "params": {
+            "choices": [
+              {
+                "key": "deux",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-TOWER-2",
+                  "version": 1
+                }
+              },
+              {
+                "key": "cinq",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-TOWER-5",
+                  "version": 1
+                }
+              },
+              {
+                "key": "quatre",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-TOWER-4",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "quatre"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-GS-1208-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-GS-1208-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-GS-1208-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-GS-1208-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-GS-1208-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1208-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.CARD.GS.02",
+          "introFr": "Au marché, Oka accroche des fanions au-dessus de l’étal. Quand on enlève un objet, on trouve le nombre juste avant.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Il y a neuf fanions. Le vent en emporte un. Touche le nombre de fanions qui restent.",
+          "helpFr": "Neuf, moins un : c’est le nombre qui vient juste avant neuf. Compte jusqu’à neuf et écoute le nombre d’avant.",
+          "positiveFr": "Oui : neuf fanions, le vent en emporte un, il en reste huit.",
+          "retryFr": "Pas encore. Un fanion est parti : il en reste un de moins que neuf.",
+          "params": {
+            "choices": [
+              {
+                "key": "dix",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-NUMERAL-10",
+                  "version": 1
+                }
+              },
+              {
+                "key": "huit",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-NUMERAL-8",
+                  "version": 1
+                }
+              },
+              {
+                "key": "neuf",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-NUMERAL-9",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "huit"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-GS-1208-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-GS-1208-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-GS-1208-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-GS-1208-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-GS-1208-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1208-3",
+          "kind": "build_collection",
+          "objectiveId": "MAT.CARD.GS.02",
+          "introFr": "Un exemple : je veux six graines en tout. J’en mets quatre dans un bol. Pour arriver à six, je continue à compter dans l’autre bol : cinq, six. Il en faut deux.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-BOWL",
+            "version": 1
+          },
+          "promptFr": "Oka veut huit graines en tout. Mets cinq graines dans le premier bol, puis le reste dans le deuxième.",
+          "helpFr": "Compte cinq dans le premier bol. Puis continue à compter dans le deuxième bol : six, sept, huit.",
+          "positiveFr": "Oui : cinq graines et trois graines, cela fait huit graines en tout.",
+          "retryFr": "Pas encore. Recompte le premier bol, puis continue jusqu’à huit dans le deuxième.",
+          "params": {
+            "token": {
+              "labelFr": "une graine",
+              "illustration": {
+                "mediaId": "MED2-P04-ART-B2-GS-SEED",
+                "version": 1
+              }
+            },
+            "supply": 10,
+            "targets": [
+              {
+                "key": "bol-un",
+                "labelFr": "le premier bol",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-BOWL",
+                  "version": 1
+                },
+                "count": 5
+              },
+              {
+                "key": "bol-deux",
+                "labelFr": "le deuxième bol",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-BOWL",
+                  "version": 1
+                },
+                "count": 3
+              }
+            ],
+            "showNumbers": false
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-GS-1208-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-GS-1208-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-GS-1208-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-GS-1208-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-GS-1208-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are DEC-ILLUS-01 candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-DEC-ART-TOWER-3",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une tour de trois cubes.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Three identical wooden cubes stacked.",
+        "usedBy": [
+          "GS:gs1208-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-TOWER-2",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une tour de deux cubes.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Two identical wooden cubes stacked, drawn flat.",
+        "usedBy": [
+          "GS:gs1208-1:choice:deux"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-TOWER-5",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une tour de cinq cubes.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Five identical wooden cubes stacked.",
+        "usedBy": [
+          "GS:gs1208-1:choice:cinq"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-TOWER-4",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une tour de quatre cubes.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Four identical wooden cubes stacked.",
+        "usedBy": [
+          "GS:gs1208-1:choice:quatre"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1208-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-NUMERAL-10",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Le nombre 10.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_typographic): Typographic card: numeral 10, navy ink on cream.",
+        "usedBy": [
+          "GS:gs1208-2:choice:dix"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-NUMERAL-8",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Le chiffre 8.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_typographic): Typographic card: numeral 8, navy ink on cream.",
+        "usedBy": [
+          "GS:gs1208-2:choice:huit"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-NUMERAL-9",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Le chiffre 9.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_typographic): Typographic card: numeral 9, navy ink on cream.",
+        "usedBy": [
+          "GS:gs1208-2:choice:neuf"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-BOWL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un bol.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1208-3:intro_illustration",
+          "GS:gs1208-3:target:bol-un",
+          "GS:gs1208-3:target:bol-deux"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-SEED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une graine.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1208-3:token"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1208-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1208-1:intro_audio"
+        ],
+        "transcriptFr": "Voici une tour de trois cubes. Quand on ajoute un cube, on obtient le nombre juste après. Regarde bien chaque tour avant de choisir."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1208-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1208-1:prompt_audio"
+        ],
+        "transcriptFr": "On ajoute un cube sur la tour de trois. Touche la tour qu’on obtient."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1208-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1208-1:help_audio"
+        ],
+        "transcriptFr": "Compte les cubes de chaque tour. Trois, et un de plus, c’est le nombre qui vient juste après trois."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1208-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1208-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : trois cubes et un de plus, cela fait quatre cubes."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1208-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1208-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Dis « trois », puis le nombre suivant, et cherche la tour qui a autant de cubes."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1208-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1208-2:intro_audio"
+        ],
+        "transcriptFr": "Au marché, Oka accroche des fanions au-dessus de l’étal. Quand on enlève un objet, on trouve le nombre juste avant."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1208-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1208-2:prompt_audio"
+        ],
+        "transcriptFr": "Il y a neuf fanions. Le vent en emporte un. Touche le nombre de fanions qui restent."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1208-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1208-2:help_audio"
+        ],
+        "transcriptFr": "Neuf, moins un : c’est le nombre qui vient juste avant neuf. Compte jusqu’à neuf et écoute le nombre d’avant."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1208-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1208-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : neuf fanions, le vent en emporte un, il en reste huit."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1208-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1208-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Un fanion est parti : il en reste un de moins que neuf."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1208-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1208-3:intro_audio"
+        ],
+        "transcriptFr": "Un exemple : je veux six graines en tout. J’en mets quatre dans un bol. Pour arriver à six, je continue à compter dans l’autre bol : cinq, six. Il en faut deux."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1208-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1208-3:prompt_audio"
+        ],
+        "transcriptFr": "Oka veut huit graines en tout. Mets cinq graines dans le premier bol, puis le reste dans le deuxième."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1208-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1208-3:help_audio"
+        ],
+        "transcriptFr": "Compte cinq dans le premier bol. Puis continue à compter dans le deuxième bol : six, sept, huit."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1208-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1208-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : cinq graines et trois graines, cela fait huit graines en tout."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1208-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1208-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Recompte le premier bol, puis continue jusqu’à huit dans le deuxième."
+      }
+    ]
+  }
+}

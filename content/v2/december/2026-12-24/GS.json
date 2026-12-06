@@ -1,0 +1,514 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-1218",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-12-24",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Composer une belle image",
+      "parentSummaryFr": "Moment à vivre avec un adulte. Votre enfant compare des formes et des couleurs, puis compose une décoration pour la fête avec des objets de la maison (bouchons, feuilles, cuillères, bouts de tissu) et explique ce qu’il a voulu montrer. L’écran guide seulement : il ne juge pas la composition et n’observe pas l’enfant. C’est facultatif.",
+      "objectiveIds": [
+        "ART.VIS.GS.01"
+      ],
+      "activities": [
+        {
+          "key": "gs1224-1",
+          "kind": "guided_practice",
+          "objectiveId": "ART.VIS.GS.01",
+          "introFr": "Avec des formes, on peut composer une image. Regarde : un carré et un triangle font une maison. Chaque choix change l’image : la taille, la couleur, la place.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-HOUSE-SHAPES",
+            "version": 1
+          },
+          "promptFr": "Avec un adulte, compare ces deux ronds. Lequel se voit le plus ? Lequel est plus calme ? Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Regarde la taille et la couleur. Dis ce que tu ressens en regardant chaque rond.",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "grand-rouge",
+                "labelFr": "un grand rond rouge",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-RED-BIG",
+                  "version": 1
+                }
+              },
+              {
+                "key": "petit-bleu",
+                "labelFr": "un petit rond bleu",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-BLUE-SMALL",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Montrez les deux ronds. Demandez : « Lequel se voit de loin ? Lequel est plus doux ? Pour une fête, lequel choisirais-tu, et pourquoi ? » Toutes les réponses conviennent si l’enfant dit pourquoi. Sans noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-GS-1224-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-GS-1224-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-GS-1224-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-GS-1224-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-GS-1224-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1224-2",
+          "kind": "guided_practice",
+          "objectiveId": "ART.VIS.GS.01",
+          "introFr": "Pour la fête, on peut décorer. Avant de commencer, on choisit une idée : une image joyeuse, calme, un soleil, une guirlande…",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-YELLOW",
+            "version": 1
+          },
+          "promptFr": "Avec un adulte, choisis une idée, puis compose une décoration avec des objets de la maison. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Choisis d’abord ce que tu veux montrer. Puis place les objets : au milieu, autour, en ligne ?",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "triangle",
+                "labelFr": "un triangle",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-RED",
+                  "version": 1
+                }
+              },
+              {
+                "key": "carre",
+                "labelFr": "un carré",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-BLUE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "feuille",
+                "labelFr": "une feuille",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-LEAF",
+                  "version": 2
+                }
+              }
+            ],
+            "adultPromptFr": "Sur une table ou au sol, l’enfant dispose des objets sûrs : bouchons, feuilles, cuillères, bouts de tissu. Demandez d’abord son idée. Laissez-le décider de la place et des couleurs. Pas de ciseaux ni de petits objets à avaler. Sans noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-GS-1224-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-GS-1224-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-GS-1224-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-GS-1224-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-GS-1224-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1224-3",
+          "kind": "guided_practice",
+          "objectiveId": "ART.VIS.GS.01",
+          "introFr": "Les artistes regardent leur travail et en parlent. Oka est content de montrer sa décoration à ses amis.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-OKA-HAPPY",
+            "version": 1
+          },
+          "promptFr": "Montre ta décoration à l’adulte, donne-lui un nom et dis pourquoi tu as fait ces choix. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Tu peux dire : « J’ai mis… au milieu parce que… » ou « J’ai choisi cette couleur pour… ».",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "regarder",
+                "labelFr": "regarder ensemble",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-CHILD-LOOKS",
+                  "version": 1
+                }
+              },
+              {
+                "key": "presenter",
+                "labelFr": "présenter son œuvre",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-WAVE",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Regardez la décoration ensemble. Posez une question ouverte : « Qu’as-tu mis au milieu ? Pourquoi cette couleur ? » Si l’enfant veut, changez une seule chose et comparez les deux versions. Toutes les idées sont bienvenues, sans noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-GS-1224-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-GS-1224-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-GS-1224-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-GS-1224-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-GS-1224-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are DEC-ILLUS-01 candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-DEC-ART-HOUSE-SHAPES",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une maison faite d’un carré jaune et d’un triangle rouge.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Yellow square with a red triangle on top as a roof, flat shapes.",
+        "usedBy": [
+          "GS:gs1224-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-RED-BIG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un grand rond rouge.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Large flat red circle centred on a cream card.",
+        "usedBy": [
+          "GS:gs1224-1:item:grand-rouge"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-BLUE-SMALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un petit rond bleu.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Small flat blue circle centred on a cream card.",
+        "usedBy": [
+          "GS:gs1224-1:item:petit-bleu"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-YELLOW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un rond jaune.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Medium flat yellow circle centred on a cream card.",
+        "usedBy": [
+          "GS:gs1224-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-RED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un triangle rouge.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Medium flat red equilateral triangle, point up.",
+        "usedBy": [
+          "GS:gs1224-2:item:triangle"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-BLUE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un carré bleu.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Medium flat blue square, sides horizontal.",
+        "usedBy": [
+          "GS:gs1224-2:item:carre"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-LEAF",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une feuille verte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1224-2:item:feuille"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-OKA-HAPPY",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka est content : il sourit.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): Oka the young okapi mascot, same design as the library Oka pictures, smiling broadly, relaxed pose, plain background.",
+        "usedBy": [
+          "GS:gs1224-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-CHILD-LOOKS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un enfant regarde un oiseau avec ses yeux.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): A preschool child (same character family as the library children) looks attentively at a small bird on a branch; eyes clearly the focus.",
+        "usedBy": [
+          "GS:gs1224-3:item:regarder"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un enfant fait un signe de la main.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1224-3:item:presenter"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1224-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1224-1:intro_audio"
+        ],
+        "transcriptFr": "Avec des formes, on peut composer une image. Regarde : un carré et un triangle font une maison. Chaque choix change l’image : la taille, la couleur, la place."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1224-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1224-1:prompt_audio"
+        ],
+        "transcriptFr": "Avec un adulte, compare ces deux ronds. Lequel se voit le plus ? Lequel est plus calme ? Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1224-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1224-1:help_audio"
+        ],
+        "transcriptFr": "Regarde la taille et la couleur. Dis ce que tu ressens en regardant chaque rond."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1224-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1224-1:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1224-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1224-1:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1224-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1224-2:intro_audio"
+        ],
+        "transcriptFr": "Pour la fête, on peut décorer. Avant de commencer, on choisit une idée : une image joyeuse, calme, un soleil, une guirlande…"
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1224-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1224-2:prompt_audio"
+        ],
+        "transcriptFr": "Avec un adulte, choisis une idée, puis compose une décoration avec des objets de la maison. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1224-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1224-2:help_audio"
+        ],
+        "transcriptFr": "Choisis d’abord ce que tu veux montrer. Puis place les objets : au milieu, autour, en ligne ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1224-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1224-2:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1224-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1224-2:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1224-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1224-3:intro_audio"
+        ],
+        "transcriptFr": "Les artistes regardent leur travail et en parlent. Oka est content de montrer sa décoration à ses amis."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1224-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1224-3:prompt_audio"
+        ],
+        "transcriptFr": "Montre ta décoration à l’adulte, donne-lui un nom et dis pourquoi tu as fait ces choix. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1224-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1224-3:help_audio"
+        ],
+        "transcriptFr": "Tu peux dire : « J’ai mis… au milieu parce que… » ou « J’ai choisi cette couleur pour… »."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1224-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1224-3:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1224-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1224-3:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      }
+    ]
+  }
+}

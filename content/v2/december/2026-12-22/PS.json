@@ -1,0 +1,488 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-1216",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2026-12-22",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Que fait Malia ?",
+      "parentSummaryFr": "Votre enfant écoute une phrase sur Malia, une petite fille, et choisit la scène qui va avec. Ensuite, avec vous, il montre ou dit ce que fait Malia sur une image. Ce moment se fait avec vous ; l’application ne l’observe pas. Vous pouvez demander « Que fait… ? » en regardant un livre. C’est facultatif.",
+      "objectiveIds": [
+        "LAN.DISC.PS.01",
+        "LAN.SYN.PS.01"
+      ],
+      "activities": [
+        {
+          "key": "ps1222-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.SYN.PS.01",
+          "introFr": "Voici Malia. C’est une petite fille. Elle est au marché avec sa maman. Écoute ce que fait Malia ensuite.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-STORY-MARKET",
+            "version": 1
+          },
+          "promptFr": "Malia lave les mangues. Touche l’image.",
+          "helpFr": "Laver, c’est avec de l’eau. Cherche l’eau.",
+          "positiveFr": "Oui, Malia lave les mangues dans la bassine.",
+          "retryFr": "Pas encore. Écoute : Malia lave les mangues, dans l’eau.",
+          "params": {
+            "choices": [
+              {
+                "key": "danse",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-STORY-DANCE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "partage",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-STORY-SHARE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "lave",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-STORY-WASH",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "lave"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-PS-1222-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-PS-1222-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-PS-1222-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-PS-1222-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-PS-1222-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1222-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.SYN.PS.01",
+          "introFr": "Les mangues sont propres. Malia a une idée pour sa famille. Écoute bien.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-MS-MANGO",
+            "version": 1
+          },
+          "promptFr": "Malia donne des mangues à sa famille. Touche l’image.",
+          "helpFr": "Cherche Malia avec sa famille, autour de la table.",
+          "positiveFr": "Oui, Malia donne des mangues à sa famille.",
+          "retryFr": "Pas encore. Écoute : Malia donne des mangues à sa famille, à table.",
+          "params": {
+            "choices": [
+              {
+                "key": "partage",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-STORY-SHARE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "danse",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-STORY-DANCE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "lave",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-STORY-WASH",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "partage"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-PS-1222-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-PS-1222-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-PS-1222-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-PS-1222-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-PS-1222-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1222-3",
+          "kind": "guided_practice",
+          "objectiveId": "LAN.DISC.PS.01",
+          "introFr": "Le soir, c’est la fête dans la cour. Malia fait beaucoup de choses. Un grand va jouer avec toi.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Écoute le grand et montre la bonne image. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Regarde ce que font les bras et les jambes de Malia.",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "danse",
+                "labelFr": "Malia danse",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-STORY-DANCE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "court",
+                "labelFr": "Malia court sous la pluie",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-STORY-RAIN-SHELTER",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Dites : « Malia danse. » L’enfant montre l’image. Puis montrez l’autre image et demandez : « Que fait Malia ? ». Si besoin, dites-le avec lui : « Malia court. » Un geste ou un mot suffit. Sans corriger ni noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-PS-1222-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-PS-1222-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-PS-1222-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-PS-1222-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-PS-1222-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are DEC-ILLUS-01 candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-DEC-ART-STORY-MARKET",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Malia et sa maman achètent des mangues au marché.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): December story scene 1. A girl (Malia, about 5, braids, yellow dress) and her mother buy mangoes at a market stall. Keep Malia's design identical in every story scene.",
+        "usedBy": [
+          "PS:ps1222-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-STORY-DANCE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "La famille chante et danse dans la cour.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): Story scene 4. Same family sings and dances in the courtyard in the evening; festive but secular (no religious symbols, no text).",
+        "usedBy": [
+          "PS:ps1222-1:choice:danse",
+          "PS:ps1222-2:choice:danse",
+          "PS:ps1222-3:item:danse"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-STORY-SHARE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Malia partage les mangues avec sa famille.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): Story scene 3. Same Malia gives mango pieces to her family at a table: mother, grandfather and a baby brother. Oka sits with them.",
+        "usedBy": [
+          "PS:ps1222-1:choice:partage",
+          "PS:ps1222-2:choice:partage"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-STORY-WASH",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Malia lave les mangues dans une bassine.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): Story scene 2. Same Malia washes mangoes in a basin of water in the courtyard.",
+        "usedBy": [
+          "PS:ps1222-1:choice:lave",
+          "PS:ps1222-2:choice:lave"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-MS-MANGO",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une mangue jaune et orange.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1222-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1222-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-STORY-RAIN-SHELTER",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Il pleut : Malia court s’abriter sous le toit.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): Story scene. Same Malia runs under the roof of the house as rain starts; her basket of mangoes in her arms.",
+        "usedBy": [
+          "PS:ps1222-3:item:court"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1222-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1222-1:intro_audio"
+        ],
+        "transcriptFr": "Voici Malia. C’est une petite fille. Elle est au marché avec sa maman. Écoute ce que fait Malia ensuite."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1222-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1222-1:prompt_audio"
+        ],
+        "transcriptFr": "Malia lave les mangues. Touche l’image."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1222-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1222-1:help_audio"
+        ],
+        "transcriptFr": "Laver, c’est avec de l’eau. Cherche l’eau."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1222-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1222-1:positive_audio"
+        ],
+        "transcriptFr": "Oui, Malia lave les mangues dans la bassine."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1222-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1222-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute : Malia lave les mangues, dans l’eau."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1222-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1222-2:intro_audio"
+        ],
+        "transcriptFr": "Les mangues sont propres. Malia a une idée pour sa famille. Écoute bien."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1222-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1222-2:prompt_audio"
+        ],
+        "transcriptFr": "Malia donne des mangues à sa famille. Touche l’image."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1222-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1222-2:help_audio"
+        ],
+        "transcriptFr": "Cherche Malia avec sa famille, autour de la table."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1222-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1222-2:positive_audio"
+        ],
+        "transcriptFr": "Oui, Malia donne des mangues à sa famille."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1222-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1222-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute : Malia donne des mangues à sa famille, à table."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1222-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1222-3:intro_audio"
+        ],
+        "transcriptFr": "Le soir, c’est la fête dans la cour. Malia fait beaucoup de choses. Un grand va jouer avec toi."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1222-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1222-3:prompt_audio"
+        ],
+        "transcriptFr": "Écoute le grand et montre la bonne image. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1222-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1222-3:help_audio"
+        ],
+        "transcriptFr": "Regarde ce que font les bras et les jambes de Malia."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1222-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1222-3:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1222-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1222-3:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      }
+    ]
+  }
+}

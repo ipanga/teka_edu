@@ -1,0 +1,551 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-1202",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2026-12-02",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Une feuille pour chaque tortue",
+      "parentSummaryFr": "Votre enfant donne une seule feuille à chaque tortue du jardin, puis cherche le groupe où il y a le plus de bananes. À table, si vous voulez, proposez-lui de mettre une cuillère dans chaque bol, une seule à chaque fois. C’est facultatif.",
+      "objectiveIds": [
+        "MAT.CARD.PS.01"
+      ],
+      "activities": [
+        {
+          "key": "ps1202-1",
+          "kind": "build_collection",
+          "objectiveId": "MAT.CARD.PS.01",
+          "introFr": "Regarde comment je fais. Voici un tabouret. Je lui donne une balle, une seule. Le tabouret a sa balle.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-BALL-ON-STOOL",
+            "version": 1
+          },
+          "promptFr": "Donne une feuille à chaque tortue.",
+          "helpFr": "Regarde une tortue, puis l’autre. Chacune veut une seule feuille.",
+          "positiveFr": "Oui, chaque tortue a sa feuille.",
+          "retryFr": "Pas encore. Regarde chaque tortue. Une feuille pour chacune.",
+          "params": {
+            "token": {
+              "labelFr": "une feuille",
+              "illustration": {
+                "mediaId": "MED2-PILOT-ART-LEAF",
+                "version": 2
+              }
+            },
+            "supply": 3,
+            "targets": [
+              {
+                "key": "tortue-un",
+                "labelFr": "la première tortue",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-TURTLE",
+                  "version": 2
+                },
+                "count": 1
+              },
+              {
+                "key": "tortue-deux",
+                "labelFr": "la deuxième tortue",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-TURTLE",
+                  "version": 2
+                },
+                "count": 1
+              }
+            ],
+            "showNumbers": false
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-PS-1202-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-PS-1202-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-PS-1202-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-PS-1202-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-PS-1202-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1202-2",
+          "kind": "build_collection",
+          "objectiveId": "MAT.CARD.PS.01",
+          "introFr": "Après la pluie, d’autres tortues sortent de la mare. Elles ont faim, elles aussi.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B4-MS-PLACE-POND",
+            "version": 1
+          },
+          "promptFr": "Une feuille pour chaque tortue.",
+          "helpFr": "Montre les tortues une par une. A-t-elle sa feuille ? Une seule.",
+          "positiveFr": "Bravo, chaque tortue a une feuille.",
+          "retryFr": "Pas encore. Une tortue, une feuille. Regarde encore.",
+          "params": {
+            "token": {
+              "labelFr": "une feuille",
+              "illustration": {
+                "mediaId": "MED2-PILOT-ART-LEAF",
+                "version": 2
+              }
+            },
+            "supply": 4,
+            "targets": [
+              {
+                "key": "tortue-un",
+                "labelFr": "la première tortue",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-TURTLE",
+                  "version": 2
+                },
+                "count": 1
+              },
+              {
+                "key": "tortue-deux",
+                "labelFr": "la deuxième tortue",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-TURTLE",
+                  "version": 2
+                },
+                "count": 1
+              },
+              {
+                "key": "tortue-trois",
+                "labelFr": "la troisième tortue",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-TURTLE",
+                  "version": 2
+                },
+                "count": 1
+              }
+            ],
+            "showNumbers": false
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-PS-1202-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-PS-1202-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-PS-1202-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-PS-1202-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-PS-1202-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1202-3",
+          "kind": "compare_quantities",
+          "objectiveId": "MAT.CARD.PS.01",
+          "introFr": "Oka cueille des bananes au jardin. Regarde comment je fais avec des tasses : une du haut avec une du bas. En haut, il en reste : en haut, il y en a plus.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-PS-DEMO-CUPS-PAIR",
+            "version": 1
+          },
+          "promptFr": "Où y a-t-il le plus de bananes ?",
+          "helpFr": "Une banane ici avec une banane là. Où reste-t-il des bananes ?",
+          "positiveFr": "Oui, ici il y a plus de bananes, même serrées.",
+          "retryFr": "Pas encore. Regarde chaque banane des deux côtés, tranquillement.",
+          "params": {
+            "target": "most",
+            "groups": [
+              {
+                "key": "groupe-1",
+                "labelFr": "le premier groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-BANANA-3-COMPACT",
+                  "version": 1
+                },
+                "quantity": 3,
+                "distribution": "compact"
+              },
+              {
+                "key": "groupe-2",
+                "labelFr": "le deuxième groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-BANANA-1-SPREAD",
+                  "version": 1
+                },
+                "quantity": 1,
+                "distribution": "spread"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-PS-1202-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-PS-1202-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-PS-1202-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-PS-1202-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-PS-1202-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are DEC-ILLUS-01 candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-BALL-ON-STOOL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une balle posée sur un tabouret.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1202-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-LEAF",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une feuille verte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1202-1:token",
+          "PS:ps1202-2:token"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-TURTLE",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une tortue.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1202-1:target:tortue-un",
+          "PS:ps1202-1:target:tortue-deux",
+          "PS:ps1202-2:target:tortue-un",
+          "PS:ps1202-2:target:tortue-deux",
+          "PS:ps1202-2:target:tortue-trois"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-MS-PLACE-POND",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une mare d’eau.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1202-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-DEMO-CUPS-PAIR",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "En haut trois tasses, en bas une tasse.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1202-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-BANANA-3-COMPACT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une banane.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1202-3:group:groupe-1"
+        ],
+        "group": {
+          "quantity": 3,
+          "layout": "COMPACT",
+          "shellStyle": "MED2-P04-ART-B3-PS-BANANA-SPRITE",
+          "cells": [
+            [
+              16,
+              16
+            ],
+            [
+              24,
+              16
+            ],
+            [
+              20,
+              24
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-BANANA-1-SPREAD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une banane.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1202-3:group:groupe-2"
+        ],
+        "group": {
+          "quantity": 1,
+          "layout": "SPREAD",
+          "shellStyle": "MED2-P04-ART-B3-PS-BANANA-SPRITE",
+          "cells": [
+            [
+              20,
+              20
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-BANANA-SPRITE",
+        "version": 1,
+        "kind": "illustration",
+        "role": "style-master",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une banane.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes. Single sprite repeated by the player at the group cells; never shown alone here.",
+        "usedBy": []
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1202-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1202-1:intro_audio"
+        ],
+        "transcriptFr": "Regarde comment je fais. Voici un tabouret. Je lui donne une balle, une seule. Le tabouret a sa balle."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1202-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1202-1:prompt_audio"
+        ],
+        "transcriptFr": "Donne une feuille à chaque tortue."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1202-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1202-1:help_audio"
+        ],
+        "transcriptFr": "Regarde une tortue, puis l’autre. Chacune veut une seule feuille."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1202-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1202-1:positive_audio"
+        ],
+        "transcriptFr": "Oui, chaque tortue a sa feuille."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1202-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1202-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Regarde chaque tortue. Une feuille pour chacune."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1202-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1202-2:intro_audio"
+        ],
+        "transcriptFr": "Après la pluie, d’autres tortues sortent de la mare. Elles ont faim, elles aussi."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1202-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1202-2:prompt_audio"
+        ],
+        "transcriptFr": "Une feuille pour chaque tortue."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1202-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1202-2:help_audio"
+        ],
+        "transcriptFr": "Montre les tortues une par une. A-t-elle sa feuille ? Une seule."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1202-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1202-2:positive_audio"
+        ],
+        "transcriptFr": "Bravo, chaque tortue a une feuille."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1202-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1202-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Une tortue, une feuille. Regarde encore."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1202-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1202-3:intro_audio"
+        ],
+        "transcriptFr": "Oka cueille des bananes au jardin. Regarde comment je fais avec des tasses : une du haut avec une du bas. En haut, il en reste : en haut, il y en a plus."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1202-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1202-3:prompt_audio"
+        ],
+        "transcriptFr": "Où y a-t-il le plus de bananes ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1202-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1202-3:help_audio"
+        ],
+        "transcriptFr": "Une banane ici avec une banane là. Où reste-t-il des bananes ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1202-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1202-3:positive_audio"
+        ],
+        "transcriptFr": "Oui, ici il y a plus de bananes, même serrées."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1202-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1202-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Regarde chaque banane des deux côtés, tranquillement."
+      }
+    ],
+    "groupCanvas": {
+      "grid": 40,
+      "rule": "Every <SPRITE>-Q-LAYOUT id is an alias of its single sprite (same bytes, same digest), never a drawing of a collection. The player repeats the single sprite at the fixed cells for the lesson quantity and distribution."
+    }
+  }
+}

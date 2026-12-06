@@ -1,0 +1,509 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-1210",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-12-14",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Écoute bien les sons",
+      "parentSummaryFr": "À l’écran, votre enfant écoute des sons imités par la voix (« boum », « ding », « tchic ») : il distingue un son grave d’un son aigu et complète une suite de sons. Aucun vrai son d’instrument n’est joué. Ensuite, avec vous, il invente une suite avec les mains et les pieds ; ce moment n’est pas observé par l’application. C’est facultatif.",
+      "objectiveIds": [
+        "ART.SND.GS.01",
+        "ART.SND.GS.02"
+      ],
+      "activities": [
+        {
+          "key": "gs1214-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "ART.SND.GS.01",
+          "introFr": "Cette semaine, on écoute les sons. Écoute la voix : « boum » est un son grave, il sonne bas, comme une grosse voix. « Ding » est un son aigu, il sonne haut, comme une petite voix.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-CHILD-LISTENS",
+            "version": 1
+          },
+          "promptFr": "Quel instrument fait un son grave, « boum, boum » ?",
+          "helpFr": "Un son grave est bas et profond. Pense à l’instrument qu’on frappe avec les mains, sur une peau tendue.",
+          "positiveFr": "Oui : le tam-tam fait « boum, boum », un son grave.",
+          "retryFr": "Pas encore. Écoute : « boum, boum ». Quel instrument est gros et se frappe avec la main ?",
+          "params": {
+            "choices": [
+              {
+                "key": "cloche",
+                "labelFr": "la cloche",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-BELL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "tam-tam",
+                "labelFr": "le tam-tam",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-DRUM",
+                  "version": 1
+                }
+              },
+              {
+                "key": "sifflet",
+                "labelFr": "le sifflet",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-WHISTLE",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "tam-tam"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-GS-1214-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-GS-1214-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-GS-1214-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-GS-1214-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-GS-1214-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1214-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "ART.SND.GS.01",
+          "introFr": "Une suite de sons revient toujours pareil. Un exemple : « tchic, tuuut, tchic, tuuut ». Après « tchic », il y a toujours « tuuut ». Écoute bien la suite d’Oka.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
+            "version": 1
+          },
+          "promptFr": "Écoute : « boum, ding, boum, ding, boum… » Quel instrument joue ensuite ?",
+          "helpFr": "Dis la suite à voix haute : « boum, ding, boum, ding, boum… » Quel son vient après « boum » ?",
+          "positiveFr": "Oui : après « boum » vient « ding ». C’est la cloche qui joue.",
+          "retryFr": "Pas encore. Dans cette suite, après chaque « boum » vient un « ding ».",
+          "params": {
+            "choices": [
+              {
+                "key": "tam-tam",
+                "labelFr": "le tam-tam",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-DRUM",
+                  "version": 1
+                }
+              },
+              {
+                "key": "maracas",
+                "labelFr": "les maracas",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-MARACAS",
+                  "version": 1
+                }
+              },
+              {
+                "key": "cloche",
+                "labelFr": "la cloche",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-BELL",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "cloche"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-GS-1214-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-GS-1214-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-GS-1214-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-GS-1214-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-GS-1214-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1214-3",
+          "kind": "guided_practice",
+          "objectiveId": "ART.SND.GS.02",
+          "introFr": "À toi de composer ! On peut faire des sons avec son corps : taper des mains, taper des pieds, et faire une pause, sans bruit.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-PS-OKA-STOP",
+            "version": 1
+          },
+          "promptFr": "Avec un adulte, invente une suite de sons, puis rejouez-la ensemble. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Choisis deux sons, par exemple taper des mains et taper des pieds. Mets-les dans un ordre, puis recommence le même ordre.",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "mains",
+                "labelFr": "taper des mains",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "pieds",
+                "labelFr": "marcher sur place",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-OKA-MARCH",
+                  "version": 1
+                }
+              },
+              {
+                "key": "pause",
+                "labelFr": "faire une pause",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-OKA-STOP",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Proposez une suite courte : deux frappes de mains, un pas, une pause. Jouez-la, puis laissez l’enfant inventer la sienne et vous la faire rejouer. Parlez-en : fort ou doux, vite ou lent ? Toutes les idées conviennent, sans noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-GS-1214-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-GS-1214-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-GS-1214-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-GS-1214-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-GS-1214-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are DEC-ILLUS-01 candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-DEC-ART-CHILD-LISTENS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un enfant écoute, la main derrière l’oreille.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): A preschool child cups a hand behind one ear to listen; a small bird sings nearby (no musical notes, no text).",
+        "usedBy": [
+          "GS:gs1214-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-BELL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une cloche.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): One small hand bell, alone.",
+        "usedBy": [
+          "GS:gs1214-1:choice:cloche",
+          "GS:gs1214-2:choice:cloche"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-DRUM",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un tam-tam.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): One traditional hand drum (tam-tam) with a skin top, alone.",
+        "usedBy": [
+          "GS:gs1214-1:choice:tam-tam",
+          "GS:gs1214-2:choice:tam-tam"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-WHISTLE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un sifflet.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): One plastic whistle, alone.",
+        "usedBy": [
+          "GS:gs1214-1:choice:sifflet"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka tape dans ses mains.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1214-2:intro_illustration",
+          "GS:gs1214-3:item:mains"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-MARACAS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Des maracas.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): A pair of maracas, alone.",
+        "usedBy": [
+          "GS:gs1214-2:choice:maracas"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-OKA-STOP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka s’arrête, la patte levée.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1214-3:intro_illustration",
+          "GS:gs1214-3:item:pause"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-OKA-MARCH",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka marche.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1214-3:item:pieds"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1214-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1214-1:intro_audio"
+        ],
+        "transcriptFr": "Cette semaine, on écoute les sons. Écoute la voix : « boum » est un son grave, il sonne bas, comme une grosse voix. « Ding » est un son aigu, il sonne haut, comme une petite voix."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1214-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1214-1:prompt_audio"
+        ],
+        "transcriptFr": "Quel instrument fait un son grave, « boum, boum » ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1214-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1214-1:help_audio"
+        ],
+        "transcriptFr": "Un son grave est bas et profond. Pense à l’instrument qu’on frappe avec les mains, sur une peau tendue."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1214-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1214-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : le tam-tam fait « boum, boum », un son grave."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1214-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1214-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute : « boum, boum ». Quel instrument est gros et se frappe avec la main ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1214-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1214-2:intro_audio"
+        ],
+        "transcriptFr": "Une suite de sons revient toujours pareil. Un exemple : « tchic, tuuut, tchic, tuuut ». Après « tchic », il y a toujours « tuuut ». Écoute bien la suite d’Oka."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1214-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1214-2:prompt_audio"
+        ],
+        "transcriptFr": "Écoute : « boum, ding, boum, ding, boum… » Quel instrument joue ensuite ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1214-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1214-2:help_audio"
+        ],
+        "transcriptFr": "Dis la suite à voix haute : « boum, ding, boum, ding, boum… » Quel son vient après « boum » ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1214-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1214-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : après « boum » vient « ding ». C’est la cloche qui joue."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1214-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1214-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Dans cette suite, après chaque « boum » vient un « ding »."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1214-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1214-3:intro_audio"
+        ],
+        "transcriptFr": "À toi de composer ! On peut faire des sons avec son corps : taper des mains, taper des pieds, et faire une pause, sans bruit."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1214-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1214-3:prompt_audio"
+        ],
+        "transcriptFr": "Avec un adulte, invente une suite de sons, puis rejouez-la ensemble. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1214-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1214-3:help_audio"
+        ],
+        "transcriptFr": "Choisis deux sons, par exemple taper des mains et taper des pieds. Mets-les dans un ordre, puis recommence le même ordre."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1214-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1214-3:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1214-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1214-3:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      }
+    ]
+  }
+}

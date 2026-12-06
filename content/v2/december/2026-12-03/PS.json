@@ -1,0 +1,556 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-1203",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2026-12-03",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Écoute bien la fin du mot",
+      "parentSummaryFr": "Votre enfant entend des mots qui commencent pareil, comme chat et chaise, et retrouve l’image du mot entier entendu. À la maison, si vous voulez, dites deux mots proches, « balle » et « balai », et cherchez ensemble ce qui change à la fin. C’est facultatif.",
+      "objectiveIds": [
+        "LAN.PHON.PS.01"
+      ],
+      "activities": [
+        {
+          "key": "ps1203-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.PHON.PS.01",
+          "introFr": "Certains mots commencent pareil. Écoute : « pomme », « poule ». Le début est pareil, la fin change. Écoute bien tout le mot.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Touche le chapeau.",
+          "helpFr": "Écoute encore le mot jusqu’à la fin. Puis dis tout bas le nom de chaque image.",
+          "positiveFr": "Oui, c’est le chapeau.",
+          "retryFr": "Pas encore. Écoute bien la fin : chapeau.",
+          "params": {
+            "choices": [
+              {
+                "key": "chat",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-CAT",
+                  "version": 2
+                }
+              },
+              {
+                "key": "chaise",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-CHAIR",
+                  "version": 1
+                }
+              },
+              {
+                "key": "chapeau",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-PS-HAT-ROUND",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "chapeau"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-PS-1203-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-PS-1203-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-PS-1203-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-PS-1203-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-PS-1203-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1203-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.PHON.PS.01",
+          "introFr": "Encore des mots qui se ressemblent. Écoute : « chat », « chapeau ». Ils commencent pareil. Écoute bien la fin.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-GARDEN",
+            "version": 2
+          },
+          "promptFr": "Touche le balai.",
+          "helpFr": "Écoute le mot en entier. Dis tout bas le nom de chaque image.",
+          "positiveFr": "Oui, c’est le balai. Oka balaie la cour.",
+          "retryFr": "Pas encore. Écoute bien la fin : balai.",
+          "params": {
+            "choices": [
+              {
+                "key": "balai",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-BROOM",
+                  "version": 1
+                }
+              },
+              {
+                "key": "banane",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-BANANA",
+                  "version": 2
+                }
+              },
+              {
+                "key": "balle",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-BALL",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "balai"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-PS-1203-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-PS-1203-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-PS-1203-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-PS-1203-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-PS-1203-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1203-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.PHON.PS.01",
+          "introFr": "Dernier jeu d’écoute. Écoute : « balle », « balai ». Le début est pareil. La fin change.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-GS-GARDEN-BED",
+            "version": 1
+          },
+          "promptFr": "Touche le poussin.",
+          "helpFr": "Écoute encore le mot, jusqu’au bout. Puis regarde chaque image.",
+          "positiveFr": "Oui, c’est le poussin, le bébé de la poule.",
+          "retryFr": "Pas encore. Écoute bien la fin : poussin.",
+          "params": {
+            "choices": [
+              {
+                "key": "poule",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-HEN",
+                  "version": 2
+                }
+              },
+              {
+                "key": "poussin",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-CHICK",
+                  "version": 1
+                }
+              },
+              {
+                "key": "pomme",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-APPLE",
+                  "version": 2
+                }
+              }
+            ],
+            "correctKey": "poussin"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-PS-1203-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-PS-1203-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-PS-1203-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-PS-1203-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-PS-1203-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are DEC-ILLUS-01 candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1203-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-CAT",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un chat assis.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1203-1:choice:chat"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-CHAIR",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une chaise.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1203-1:choice:chaise"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-PS-HAT-ROUND",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un chapeau avec des ronds.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1203-1:choice:chapeau"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-GARDEN",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka, le petit okapi, accueille les enfants sur un chemin du jardin.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1203-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-BROOM",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un balai.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1203-2:choice:balai"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-BANANA",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une banane jaune.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1203-2:choice:banane"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-BALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une balle.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1203-2:choice:balle"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-GARDEN-BED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un coin de jardin.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1203-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-HEN",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une poule.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1203-3:choice:poule"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-CHICK",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un poussin.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1203-3:choice:poussin"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-APPLE",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une pomme rouge.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1203-3:choice:pomme"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1203-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1203-1:intro_audio"
+        ],
+        "transcriptFr": "Certains mots commencent pareil. Écoute : « pomme », « poule ». Le début est pareil, la fin change. Écoute bien tout le mot."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1203-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1203-1:prompt_audio"
+        ],
+        "transcriptFr": "Touche le chapeau."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1203-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1203-1:help_audio"
+        ],
+        "transcriptFr": "Écoute encore le mot jusqu’à la fin. Puis dis tout bas le nom de chaque image."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1203-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1203-1:positive_audio"
+        ],
+        "transcriptFr": "Oui, c’est le chapeau."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1203-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1203-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute bien la fin : chapeau."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1203-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1203-2:intro_audio"
+        ],
+        "transcriptFr": "Encore des mots qui se ressemblent. Écoute : « chat », « chapeau ». Ils commencent pareil. Écoute bien la fin."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1203-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1203-2:prompt_audio"
+        ],
+        "transcriptFr": "Touche le balai."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1203-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1203-2:help_audio"
+        ],
+        "transcriptFr": "Écoute le mot en entier. Dis tout bas le nom de chaque image."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1203-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1203-2:positive_audio"
+        ],
+        "transcriptFr": "Oui, c’est le balai. Oka balaie la cour."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1203-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1203-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute bien la fin : balai."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1203-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1203-3:intro_audio"
+        ],
+        "transcriptFr": "Dernier jeu d’écoute. Écoute : « balle », « balai ». Le début est pareil. La fin change."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1203-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1203-3:prompt_audio"
+        ],
+        "transcriptFr": "Touche le poussin."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1203-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1203-3:help_audio"
+        ],
+        "transcriptFr": "Écoute encore le mot, jusqu’au bout. Puis regarde chaque image."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1203-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1203-3:positive_audio"
+        ],
+        "transcriptFr": "Oui, c’est le poussin, le bébé de la poule."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1203-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1203-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute bien la fin : poussin."
+      }
+    ]
+  }
+}

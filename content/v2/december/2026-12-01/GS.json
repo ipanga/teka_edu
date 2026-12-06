@@ -1,0 +1,496 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-1201",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-12-01",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Les mots précis de la pluie",
+      "parentSummaryFr": "Votre enfant écoute un verbe précis (remplir, verser, rapporter) et choisit la scène où la fille fait ce geste avec son seau. À la maison, si vous voulez, nommez vos gestes avec l’eau : « Je remplis la bassine », « Je verse l’eau ». C’est facultatif.",
+      "objectiveIds": [
+        "LAN.VOC.GS.01"
+      ],
+      "activities": [
+        {
+          "key": "gs1201-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.GS.01",
+          "introFr": "C’est la saison des pluies. Regarde : l’enfant tient son parapluie ouvert. « Tenir », « ouvrir » : chaque verbe dit un geste précis. Aujourd’hui, une fille va chercher de l’eau pour le jardin.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-GS-RAIN-UMBRELLA",
+            "version": 1
+          },
+          "promptFr": "Touche l’image où la fille remplit le seau.",
+          "helpFr": "Remplir, c’est mettre de l’eau dans le seau jusqu’à ce qu’il soit plein. D’où vient l’eau ?",
+          "positiveFr": "Oui : la fille remplit le seau au robinet. L’eau entre dans le seau.",
+          "retryFr": "Pas encore. Écoute « remplit » et cherche l’eau qui entre dans le seau.",
+          "params": {
+            "choices": [
+              {
+                "key": "verser",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-BUCKET-POUR",
+                  "version": 1
+                }
+              },
+              {
+                "key": "prendre",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-BUCKET-TAKE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "remplir",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-BUCKET-FILL",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "remplir"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-GS-1201-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-GS-1201-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-GS-1201-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-GS-1201-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-GS-1201-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1201-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.GS.01",
+          "introFr": "Il ne pleut plus, et le jardin a encore soif. Regarde : de l’eau coule. Écoute bien le verbe de la phrase avant de choisir.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-PS-WATER",
+            "version": 1
+          },
+          "promptFr": "Touche l’image où la fille verse l’eau.",
+          "helpFr": "Verser, c’est pencher le seau pour faire sortir l’eau. Regarde de quel côté va l’eau.",
+          "positiveFr": "Oui : la fille verse l’eau du seau dans la bassine. L’eau sort du seau.",
+          "retryFr": "Pas encore. Écoute « verse » et cherche l’eau qui sort du seau.",
+          "params": {
+            "choices": [
+              {
+                "key": "remplir",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-BUCKET-FILL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "verser",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-BUCKET-POUR",
+                  "version": 1
+                }
+              },
+              {
+                "key": "prendre",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-BUCKET-TAKE",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "verser"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-GS-1201-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-GS-1201-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-GS-1201-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-GS-1201-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-GS-1201-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1201-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.GS.01",
+          "introFr": "La pluie tombe sur la cour. Les mots de l’eau sont nombreux : prendre un seau, aller au robinet, revenir. Écoute le dernier verbe.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-GS-RAIN",
+            "version": 1
+          },
+          "promptFr": "Touche l’image où la fille rapporte le seau.",
+          "helpFr": "Rapporter, c’est revenir avec quelque chose. Le seau est-il vide ou plein quand elle revient ?",
+          "positiveFr": "Oui : la fille rapporte le seau plein vers la maison.",
+          "retryFr": "Pas encore. Écoute « rapporte » : elle revient avec le seau plein.",
+          "params": {
+            "choices": [
+              {
+                "key": "rapporter",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-BUCKET-CARRY",
+                  "version": 1
+                }
+              },
+              {
+                "key": "prendre",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-BUCKET-TAKE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "verser",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-BUCKET-POUR",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "rapporter"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-GS-1201-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-GS-1201-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-GS-1201-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-GS-1201-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-GS-1201-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are DEC-ILLUS-01 candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-RAIN-UMBRELLA",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un enfant tient un parapluie ouvert sous la pluie.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1201-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-BUCKET-POUR",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La fille verse l’eau du seau dans la bassine, devant la maison.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1201-1:choice:verser",
+          "GS:gs1201-2:choice:verser",
+          "GS:gs1201-3:choice:verser"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-BUCKET-TAKE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une fille prend un seau vide près de la porte de la maison.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1201-1:choice:prendre",
+          "GS:gs1201-2:choice:prendre",
+          "GS:gs1201-3:choice:prendre"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-BUCKET-FILL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La fille remplit le seau au robinet.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1201-1:choice:remplir",
+          "GS:gs1201-2:choice:remplir"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-WATER",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "De l’eau coule.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1201-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-RAIN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La pluie tombe sur la cour.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1201-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-BUCKET-CARRY",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La fille rapporte le seau plein sur le chemin.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1201-3:choice:rapporter"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1201-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1201-1:intro_audio"
+        ],
+        "transcriptFr": "C’est la saison des pluies. Regarde : l’enfant tient son parapluie ouvert. « Tenir », « ouvrir » : chaque verbe dit un geste précis. Aujourd’hui, une fille va chercher de l’eau pour le jardin."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1201-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1201-1:prompt_audio"
+        ],
+        "transcriptFr": "Touche l’image où la fille remplit le seau."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1201-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1201-1:help_audio"
+        ],
+        "transcriptFr": "Remplir, c’est mettre de l’eau dans le seau jusqu’à ce qu’il soit plein. D’où vient l’eau ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1201-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1201-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : la fille remplit le seau au robinet. L’eau entre dans le seau."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1201-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1201-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute « remplit » et cherche l’eau qui entre dans le seau."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1201-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1201-2:intro_audio"
+        ],
+        "transcriptFr": "Il ne pleut plus, et le jardin a encore soif. Regarde : de l’eau coule. Écoute bien le verbe de la phrase avant de choisir."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1201-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1201-2:prompt_audio"
+        ],
+        "transcriptFr": "Touche l’image où la fille verse l’eau."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1201-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1201-2:help_audio"
+        ],
+        "transcriptFr": "Verser, c’est pencher le seau pour faire sortir l’eau. Regarde de quel côté va l’eau."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1201-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1201-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : la fille verse l’eau du seau dans la bassine. L’eau sort du seau."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1201-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1201-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute « verse » et cherche l’eau qui sort du seau."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1201-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1201-3:intro_audio"
+        ],
+        "transcriptFr": "La pluie tombe sur la cour. Les mots de l’eau sont nombreux : prendre un seau, aller au robinet, revenir. Écoute le dernier verbe."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1201-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1201-3:prompt_audio"
+        ],
+        "transcriptFr": "Touche l’image où la fille rapporte le seau."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1201-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1201-3:help_audio"
+        ],
+        "transcriptFr": "Rapporter, c’est revenir avec quelque chose. Le seau est-il vide ou plein quand elle revient ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1201-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1201-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : la fille rapporte le seau plein vers la maison."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1201-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1201-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute « rapporte » : elle revient avec le seau plein."
+      }
+    ]
+  }
+}

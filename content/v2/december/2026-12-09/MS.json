@@ -1,0 +1,472 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-1207",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-12-09",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Oka avance sur la bande",
+      "parentSummaryFr": "Votre enfant suit Oka sur une bande de sept cases : Oka part d’une case, avance d’une ou de deux cases, et l’enfant trouve où il arrive. À la maison, si vous voulez, jouez à avancer d’un ou de deux pas sur les carreaux du sol. C’est facultatif.",
+      "objectiveIds": [
+        "MAT.ORD.MS.02"
+      ],
+      "activities": [
+        {
+          "key": "ms1209-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.ORD.MS.02",
+          "introFr": "Exemple : Oka est sur la sixième case. Il avance d’une case : il arrive sur la septième, la case juste après.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-GS-WEEK-DEMO-SAT-SUN",
+            "version": 1
+          },
+          "promptFr": "Oka est sur la case de la fleur. Il avance d’une case. Touche la bande où il arrive.",
+          "helpFr": "Pose ton doigt sur la fleur. Fais un seul pas, vers la fin de la bande.",
+          "positiveFr": "Oui : de la fleur, Oka avance d’une case et arrive sur le coquillage.",
+          "retryFr": "Pas encore. Pars de la fleur, puis fais un seul pas.",
+          "params": {
+            "choices": [
+              {
+                "key": "case-4",
+                "labelFr": "Oka sur la balle",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-WEEK-OKA-4",
+                  "version": 1
+                }
+              },
+              {
+                "key": "case-3",
+                "labelFr": "Oka sur le coquillage",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-WEEK-OKA-3",
+                  "version": 1
+                }
+              },
+              {
+                "key": "case-2",
+                "labelFr": "Oka sur la fleur",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-WEEK-OKA-2",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "case-3"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-MS-1209-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-MS-1209-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-MS-1209-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-MS-1209-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-MS-1209-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1209-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.ORD.MS.02",
+          "introFr": "Rappelle-toi : avancer d’une case, c’est aller sur la case juste après. Avancer de deux cases, c’est faire deux pas.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-GS-WEEK-DEMO-SAT-SUN",
+            "version": 1
+          },
+          "promptFr": "Oka est sur la case du coquillage. Il avance de deux cases. Touche la bande où il arrive.",
+          "helpFr": "Pose ton doigt sur le coquillage. Compte un, deux, en avançant d’une case à chaque fois.",
+          "positiveFr": "Bravo : du coquillage, un, deux. Oka arrive sur la tasse.",
+          "retryFr": "Pas encore. Pars du coquillage et fais deux pas.",
+          "params": {
+            "choices": [
+              {
+                "key": "case-5",
+                "labelFr": "Oka sur la tasse",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-WEEK-OKA-5",
+                  "version": 1
+                }
+              },
+              {
+                "key": "case-4",
+                "labelFr": "Oka sur la balle",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-WEEK-OKA-4",
+                  "version": 1
+                }
+              },
+              {
+                "key": "case-3",
+                "labelFr": "Oka sur le coquillage",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-WEEK-OKA-3",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "case-5"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-MS-1209-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-MS-1209-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-MS-1209-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-MS-1209-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-MS-1209-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1209-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.ORD.MS.02",
+          "introFr": "Encore l’exemple : Oka avance case après case, vers la fin de la bande. Cette fois, il part de la fleur.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-GS-WEEK-DEMO-SAT-SUN",
+            "version": 1
+          },
+          "promptFr": "Oka est sur la case de la fleur. Il avance de deux cases. Touche la bande où il arrive.",
+          "helpFr": "Compte les pas, pas la case de départ : un pas, deux pas.",
+          "positiveFr": "Oui : de la fleur, un, deux. Oka arrive sur la balle.",
+          "retryFr": "Pas encore. Ne compte pas la fleur : avance d’abord, puis compte.",
+          "params": {
+            "choices": [
+              {
+                "key": "case-3",
+                "labelFr": "Oka sur le coquillage",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-WEEK-OKA-3",
+                  "version": 1
+                }
+              },
+              {
+                "key": "case-2",
+                "labelFr": "Oka sur la fleur",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-WEEK-OKA-2",
+                  "version": 1
+                }
+              },
+              {
+                "key": "case-4",
+                "labelFr": "Oka sur la balle",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-WEEK-OKA-4",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "case-4"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-MS-1209-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-MS-1209-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-MS-1209-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-MS-1209-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-MS-1209-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are DEC-ILLUS-01 candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-WEEK-DEMO-SAT-SUN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Deux bandes de sept cases : Oka est sur la sixième, puis sur la septième.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1209-1:intro_illustration",
+          "MS:ms1209-2:intro_illustration",
+          "MS:ms1209-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-WEEK-OKA-4",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "La bande de sept cases : Oka est sur la quatrième, la case de la balle.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1209-1:choice:case-4",
+          "MS:ms1209-2:choice:case-4",
+          "MS:ms1209-3:choice:case-4"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-WEEK-OKA-3",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "La bande de sept cases : Oka est sur la troisième, la case du coquillage.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1209-1:choice:case-3",
+          "MS:ms1209-2:choice:case-3",
+          "MS:ms1209-3:choice:case-3"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-WEEK-OKA-2",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "La bande de sept cases : Oka est sur la deuxième, la case de la fleur.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1209-1:choice:case-2",
+          "MS:ms1209-3:choice:case-2"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-WEEK-OKA-5",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "La bande de sept cases : Oka est sur la cinquième, la case de la tasse.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1209-2:choice:case-5"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1209-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1209-1:intro_audio"
+        ],
+        "transcriptFr": "Exemple : Oka est sur la sixième case. Il avance d’une case : il arrive sur la septième, la case juste après."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1209-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1209-1:prompt_audio"
+        ],
+        "transcriptFr": "Oka est sur la case de la fleur. Il avance d’une case. Touche la bande où il arrive."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1209-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1209-1:help_audio"
+        ],
+        "transcriptFr": "Pose ton doigt sur la fleur. Fais un seul pas, vers la fin de la bande."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1209-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1209-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : de la fleur, Oka avance d’une case et arrive sur le coquillage."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1209-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1209-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Pars de la fleur, puis fais un seul pas."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1209-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1209-2:intro_audio"
+        ],
+        "transcriptFr": "Rappelle-toi : avancer d’une case, c’est aller sur la case juste après. Avancer de deux cases, c’est faire deux pas."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1209-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1209-2:prompt_audio"
+        ],
+        "transcriptFr": "Oka est sur la case du coquillage. Il avance de deux cases. Touche la bande où il arrive."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1209-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1209-2:help_audio"
+        ],
+        "transcriptFr": "Pose ton doigt sur le coquillage. Compte un, deux, en avançant d’une case à chaque fois."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1209-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1209-2:positive_audio"
+        ],
+        "transcriptFr": "Bravo : du coquillage, un, deux. Oka arrive sur la tasse."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1209-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1209-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Pars du coquillage et fais deux pas."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1209-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1209-3:intro_audio"
+        ],
+        "transcriptFr": "Encore l’exemple : Oka avance case après case, vers la fin de la bande. Cette fois, il part de la fleur."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1209-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1209-3:prompt_audio"
+        ],
+        "transcriptFr": "Oka est sur la case de la fleur. Il avance de deux cases. Touche la bande où il arrive."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1209-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1209-3:help_audio"
+        ],
+        "transcriptFr": "Compte les pas, pas la case de départ : un pas, deux pas."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1209-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1209-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : de la fleur, un, deux. Oka arrive sur la balle."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1209-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1209-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Ne compte pas la fleur : avance d’abord, puis compte."
+      }
+    ]
+  }
+}

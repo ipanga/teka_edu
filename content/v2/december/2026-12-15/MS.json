@@ -1,0 +1,494 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-1211",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-12-15",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Mbote, jambo, bonjour",
+      "parentSummaryFr": "Avec vous, votre enfant écoute et compare « bonjour » et « merci » dans les langues de la famille, puis allonge une phrase en disant quand et où. C’est vous qui dites les mots des autres langues ; l’application n’observe pas ces moments et rien n’est noté. Toutes les langues de la famille sont bienvenues. C’est facultatif.",
+      "objectiveIds": [
+        "LAN.LANG.MS.01",
+        "LAN.SYN.MS.02"
+      ],
+      "activities": [
+        {
+          "key": "ms1215-1",
+          "kind": "guided_practice",
+          "objectiveId": "LAN.LANG.MS.01",
+          "introFr": "Oka dit bonjour à tous ses amis. Dans chaque langue, on se dit bonjour, mais avec des mots différents. Avec un adulte, écoute les bonjours de ta famille.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Avec un adulte, écoute « bonjour » dans d’autres langues, puis compare. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Écoute bien : est-ce que les mots se ressemblent, ou pas du tout ?",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "saluer",
+                "labelFr": "on se salue",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-WAVE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "amis",
+                "labelFr": "les amis d’Oka",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-GARDEN",
+                  "version": 2
+                }
+              }
+            ],
+            "adultPromptFr": "Dites bonjour dans les langues de la famille, par exemple « mbote » en lingala ou « jambo » en swahili, puis « bonjour » en français. Demandez : est-ce que ça sonne pareil ? L’enfant répète s’il le veut. Toutes les langues sont bienvenues. Sans noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-MS-1215-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-MS-1215-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-MS-1215-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-MS-1215-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-MS-1215-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1215-2",
+          "kind": "guided_practice",
+          "objectiveId": "LAN.SYN.MS.02",
+          "introFr": "Écoute le modèle : Oka dit bonjour. Quand ? Le matin. Où ? Dans la maison. Oka dit bonjour le matin, dans la maison.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-MS-OKA-HOUSE",
+            "version": 1
+          },
+          "promptFr": "Avec un adulte, allonge la phrase : dis quand et où tu dis bonjour. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Tu peux commencer par : je dis bonjour… Puis ajoute quand, ou où.",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "quand",
+                "labelFr": "quand ? le matin",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-SKY-MORNING",
+                  "version": 1
+                }
+              },
+              {
+                "key": "ou",
+                "labelFr": "où ? dans le jardin",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-MS-OKA-GARDEN",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Dites « Je dis bonjour ». Demandez « Quand ? » et proposez « le matin ». Demandez « Où ? » et proposez « dans le jardin ». Redites la phrase entière. L’enfant ajoute un morceau s’il le veut. Accueillez ses mots, sans noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-MS-1215-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-MS-1215-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-MS-1215-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-MS-1215-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-MS-1215-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1215-3",
+          "kind": "guided_practice",
+          "objectiveId": "LAN.LANG.MS.01",
+          "introFr": "Oka donne une tasse à son ami, et son ami dit merci. Dans chaque langue, merci se dit autrement. Écoute bien avec un adulte.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-PS-OKA-GIVE-CUP",
+            "version": 1
+          },
+          "promptFr": "Avec un adulte, écoute « merci » dans d’autres langues, puis dis-le à ton tour. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Écoute le début des mots. Est-ce qu’ils sont longs ou courts ?",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "recevoir",
+                "labelFr": "on reçoit",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-PS-ADULT-GIVES-CUP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "merci",
+                "labelFr": "on dit merci",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-SHARE-PENCIL",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Dites merci dans les langues de la famille, par exemple « matondo » en lingala ou « asante » en swahili, puis « merci ». Faites semblant de donner un objet : l’enfant dit merci dans la langue qu’il veut. Sans noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-MS-1215-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-MS-1215-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-MS-1215-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-MS-1215-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-MS-1215-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are DEC-ILLUS-01 candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1215-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un enfant fait un signe de la main.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1215-1:item:saluer"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-GARDEN",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka, le petit okapi, accueille les enfants sur un chemin du jardin.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1215-1:item:amis"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-MS-OKA-HOUSE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka est dans la maison.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1215-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-SKY-MORNING",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Le ciel du matin, avec un coq qui chante.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1215-2:item:quand"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-MS-OKA-GARDEN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka est dans le jardin.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1215-2:item:ou"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-OKA-GIVE-CUP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka donne une tasse à son ami.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1215-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-PS-ADULT-GIVES-CUP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un adulte donne la tasse à l’enfant.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1215-3:item:recevoir"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-SHARE-PENCIL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka donne un crayon à son ami.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1215-3:item:merci"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1215-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1215-1:intro_audio"
+        ],
+        "transcriptFr": "Oka dit bonjour à tous ses amis. Dans chaque langue, on se dit bonjour, mais avec des mots différents. Avec un adulte, écoute les bonjours de ta famille."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1215-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1215-1:prompt_audio"
+        ],
+        "transcriptFr": "Avec un adulte, écoute « bonjour » dans d’autres langues, puis compare. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1215-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1215-1:help_audio"
+        ],
+        "transcriptFr": "Écoute bien : est-ce que les mots se ressemblent, ou pas du tout ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1215-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1215-1:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1215-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1215-1:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1215-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1215-2:intro_audio"
+        ],
+        "transcriptFr": "Écoute le modèle : Oka dit bonjour. Quand ? Le matin. Où ? Dans la maison. Oka dit bonjour le matin, dans la maison."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1215-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1215-2:prompt_audio"
+        ],
+        "transcriptFr": "Avec un adulte, allonge la phrase : dis quand et où tu dis bonjour. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1215-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1215-2:help_audio"
+        ],
+        "transcriptFr": "Tu peux commencer par : je dis bonjour… Puis ajoute quand, ou où."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1215-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1215-2:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1215-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1215-2:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1215-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1215-3:intro_audio"
+        ],
+        "transcriptFr": "Oka donne une tasse à son ami, et son ami dit merci. Dans chaque langue, merci se dit autrement. Écoute bien avec un adulte."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1215-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1215-3:prompt_audio"
+        ],
+        "transcriptFr": "Avec un adulte, écoute « merci » dans d’autres langues, puis dis-le à ton tour. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1215-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1215-3:help_audio"
+        ],
+        "transcriptFr": "Écoute le début des mots. Est-ce qu’ils sont longs ou courts ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1215-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1215-3:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1215-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1215-3:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      }
+    ]
+  }
+}

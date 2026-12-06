@@ -1,0 +1,556 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-1203",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-12-03",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Le son [s] au début du mot",
+      "parentSummaryFr": "Votre enfant écoute le début des mots et trouve celui qui commence par le son « s », comme dans « sac » ; il apprend aussi à ne pas le confondre avec « ch ». Il s’agit de sons entendus, pas de lettres. À la maison, vous pouvez jouer à « J’entends « sss » au début de… » avec des objets de la maison. C’est facultatif.",
+      "objectiveIds": [
+        "LAN.PHON.GS.01"
+      ],
+      "activities": [
+        {
+          "key": "gs1203-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.PHON.GS.01",
+          "introFr": "Écoute le mot « sac ». Au tout début, on entend le son « sss », comme un serpent qui siffle : « sss… ac ». Dis chaque nom tout doucement, et écoute son premier son.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B4-MS-SCHOOL-BAG",
+            "version": 1
+          },
+          "promptFr": "Quel nom commence par le son « sss », comme « sac » ?",
+          "helpFr": "Dis le nom de chaque image : la pelle, le seau, le marteau. Lequel commence comme « sac » ?",
+          "positiveFr": "Oui : « seau » commence par « sss », comme « sac ».",
+          "retryFr": "Pas encore. Dis le nom doucement et écoute seulement le tout premier son.",
+          "params": {
+            "choices": [
+              {
+                "key": "pelle",
+                "labelFr": "la pelle",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-SHOVEL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "seau",
+                "labelFr": "le seau",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-BUCKET",
+                  "version": 1
+                }
+              },
+              {
+                "key": "marteau",
+                "labelFr": "le marteau",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-HAMMER",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "seau"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-GS-1203-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-GS-1203-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-GS-1203-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-GS-1203-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-GS-1203-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1203-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.PHON.GS.01",
+          "introFr": "Oka range ses outils sur le chemin de sable. Écoute : « sable » commence aussi par « sss ». Maintenant, cherche parmi les outils.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-GS-SAND-PATH",
+            "version": 1
+          },
+          "promptFr": "Touche l’outil dont le nom commence par le son « sss ».",
+          "helpFr": "Dis le nom de chaque outil : le râteau, la pince, la scie. Lequel siffle au début ?",
+          "positiveFr": "Oui : « scie » commence par « sss ».",
+          "retryFr": "Pas encore. Écoute le début de chaque nom : « rrr », « p », ou « sss » ?",
+          "params": {
+            "choices": [
+              {
+                "key": "rateau",
+                "labelFr": "le râteau",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-GS-RAKE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "pince",
+                "labelFr": "la pince",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-GS-PLIERS",
+                  "version": 1
+                }
+              },
+              {
+                "key": "scie",
+                "labelFr": "la scie",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-SAW",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "scie"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-GS-1203-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-GS-1203-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-GS-1203-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-GS-1203-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-GS-1203-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1203-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.PHON.GS.01",
+          "introFr": "Attention, certains sons se ressemblent. « sss » siffle comme un serpent. « ch » fait « chut », comme quand on demande le silence. Écoute bien la différence.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Parmi ces habits, quel nom commence par le son « sss » ?",
+          "helpFr": "Dis chaque nom : les sandales, la chemise, le pantalon. Est-ce que le début siffle « sss » ou fait « chut » ?",
+          "positiveFr": "Oui : « sandales » commence par « sss ». « Chemise » commence par « ch ».",
+          "retryFr": "Pas encore. Le son « sss » siffle, le son « ch » fait « chut ». Écoute encore le début.",
+          "params": {
+            "choices": [
+              {
+                "key": "sandales",
+                "labelFr": "les sandales",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-SANDALS",
+                  "version": 1
+                }
+              },
+              {
+                "key": "chemise",
+                "labelFr": "la chemise",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-SHIRT",
+                  "version": 1
+                }
+              },
+              {
+                "key": "pantalon",
+                "labelFr": "le pantalon",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-TROUSERS",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "sandales"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-GS-1203-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-GS-1203-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-GS-1203-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-GS-1203-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-GS-1203-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are DEC-ILLUS-01 candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-B4-MS-SCHOOL-BAG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un sac.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1203-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-SHOVEL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une pelle.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1203-1:choice:pelle"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-BUCKET",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un seau.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1203-1:choice:seau"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-HAMMER",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un marteau.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1203-1:choice:marteau"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-SAND-PATH",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un chemin de sable sec.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1203-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-GS-RAKE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un râteau.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1203-2:choice:rateau"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-GS-PLIERS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une pince.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1203-2:choice:pince"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-SAW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une scie.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1203-2:choice:scie"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1203-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-SANDALS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Des sandales décorées de ronds.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1203-3:choice:sandales"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-SHIRT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Une chemise à rayures.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1203-3:choice:chemise"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-TROUSERS",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un pantalon.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1203-3:choice:pantalon"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1203-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1203-1:intro_audio"
+        ],
+        "transcriptFr": "Écoute le mot « sac ». Au tout début, on entend le son « sss », comme un serpent qui siffle : « sss… ac ». Dis chaque nom tout doucement, et écoute son premier son."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1203-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1203-1:prompt_audio"
+        ],
+        "transcriptFr": "Quel nom commence par le son « sss », comme « sac » ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1203-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1203-1:help_audio"
+        ],
+        "transcriptFr": "Dis le nom de chaque image : la pelle, le seau, le marteau. Lequel commence comme « sac » ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1203-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1203-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : « seau » commence par « sss », comme « sac »."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1203-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1203-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Dis le nom doucement et écoute seulement le tout premier son."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1203-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1203-2:intro_audio"
+        ],
+        "transcriptFr": "Oka range ses outils sur le chemin de sable. Écoute : « sable » commence aussi par « sss ». Maintenant, cherche parmi les outils."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1203-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1203-2:prompt_audio"
+        ],
+        "transcriptFr": "Touche l’outil dont le nom commence par le son « sss »."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1203-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1203-2:help_audio"
+        ],
+        "transcriptFr": "Dis le nom de chaque outil : le râteau, la pince, la scie. Lequel siffle au début ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1203-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1203-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : « scie » commence par « sss »."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1203-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1203-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute le début de chaque nom : « rrr », « p », ou « sss » ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1203-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1203-3:intro_audio"
+        ],
+        "transcriptFr": "Attention, certains sons se ressemblent. « sss » siffle comme un serpent. « ch » fait « chut », comme quand on demande le silence. Écoute bien la différence."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1203-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1203-3:prompt_audio"
+        ],
+        "transcriptFr": "Parmi ces habits, quel nom commence par le son « sss » ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1203-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1203-3:help_audio"
+        ],
+        "transcriptFr": "Dis chaque nom : les sandales, la chemise, le pantalon. Est-ce que le début siffle « sss » ou fait « chut » ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1203-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1203-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : « sandales » commence par « sss ». « Chemise » commence par « ch »."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1203-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1203-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Le son « sss » siffle, le son « ch » fait « chut ». Écoute encore le début."
+      }
+    ]
+  }
+}

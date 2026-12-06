@@ -1,0 +1,500 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-1212",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2026-12-16",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Bonjour dans nos langues",
+      "parentSummaryFr": "Votre enfant écoute une phrase, comme « Oka dit bonjour de la patte », et choisit la bonne scène. Ensuite, avec vous, il entend « bonjour » dans une autre langue de la maison et peut le redire. Ce moment se fait avec vous ; l’application ne l’observe pas. C’est facultatif.",
+      "objectiveIds": [
+        "LAN.LANG.PS.01",
+        "LAN.SYN.PS.01"
+      ],
+      "activities": [
+        {
+          "key": "ps1216-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.SYN.PS.01",
+          "introFr": "Oka est dans le jardin. Ses amis arrivent. Écoute bien ce que fait l’enfant.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-MS-OKA-GARDEN",
+            "version": 1
+          },
+          "promptFr": "L’enfant fait un signe de la main. Touche l’image.",
+          "helpFr": "Regarde la main de chaque enfant. Laquelle bouge pour saluer ?",
+          "positiveFr": "Oui, l’enfant fait un signe de la main. Il dit bonjour.",
+          "retryFr": "Pas encore. Écoute : l’enfant fait un signe de la main.",
+          "params": {
+            "choices": [
+              {
+                "key": "court",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-RUN",
+                  "version": 1
+                }
+              },
+              {
+                "key": "signe",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-WAVE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "assis",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-SIT",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "signe"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-PS-1216-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-PS-1216-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-PS-1216-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-PS-1216-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-PS-1216-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1216-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.SYN.PS.01",
+          "introFr": "Maintenant, Oka est à la maison. Écoute ce que fait Oka.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-MS-OKA-HOUSE",
+            "version": 1
+          },
+          "promptFr": "Oka dit bonjour de la patte. Touche l’image.",
+          "helpFr": "Regarde les pattes d’Oka. Pour dire bonjour, on lève la patte et on la bouge.",
+          "positiveFr": "Oui, Oka dit bonjour de la patte.",
+          "retryFr": "Pas encore. Écoute : Oka dit bonjour. Il salue de la patte.",
+          "params": {
+            "choices": [
+              {
+                "key": "tape",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "marche",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-OKA-MARCH",
+                  "version": 1
+                }
+              },
+              {
+                "key": "bonjour",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "bonjour"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-PS-1216-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-PS-1216-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-PS-1216-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-PS-1216-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-PS-1216-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1216-3",
+          "kind": "guided_practice",
+          "objectiveId": "LAN.LANG.PS.01",
+          "introFr": "Dans ta maison, on parle peut-être d’autres langues. Un grand va te dire bonjour dans une autre langue.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-WAVE",
+            "version": 1
+          },
+          "promptFr": "Écoute le grand, puis dis bonjour avec lui. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Tu peux aussi faire un signe de la main.",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "bonjour",
+                "labelFr": "dire bonjour",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-WAVE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "oka",
+                "labelFr": "Oka dit bonjour aussi",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Dites bonjour en français, puis dans une langue de la maison, par exemple « mbote » en lingala ou « jambo » en swahili. L’enfant redit s’il veut, avec un signe de la main. Toutes les langues sont belles. Sans noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-PS-1216-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-PS-1216-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-PS-1216-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-PS-1216-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-PS-1216-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are DEC-ILLUS-01 candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-B3-MS-OKA-GARDEN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka est dans le jardin.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1216-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-RUN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un enfant court.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1216-1:choice:court"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un enfant fait un signe de la main.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1216-1:choice:signe",
+          "PS:ps1216-3:intro_illustration",
+          "PS:ps1216-3:item:bonjour"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-SIT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un enfant est assis sur un tabouret.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1216-1:choice:assis"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-MS-OKA-HOUSE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka est dans la maison.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1216-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka tape dans ses mains.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1216-2:choice:tape"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-OKA-MARCH",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka marche.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1216-2:choice:marche"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1216-2:choice:bonjour",
+          "PS:ps1216-3:item:oka"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1216-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1216-1:intro_audio"
+        ],
+        "transcriptFr": "Oka est dans le jardin. Ses amis arrivent. Écoute bien ce que fait l’enfant."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1216-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1216-1:prompt_audio"
+        ],
+        "transcriptFr": "L’enfant fait un signe de la main. Touche l’image."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1216-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1216-1:help_audio"
+        ],
+        "transcriptFr": "Regarde la main de chaque enfant. Laquelle bouge pour saluer ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1216-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1216-1:positive_audio"
+        ],
+        "transcriptFr": "Oui, l’enfant fait un signe de la main. Il dit bonjour."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1216-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1216-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute : l’enfant fait un signe de la main."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1216-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1216-2:intro_audio"
+        ],
+        "transcriptFr": "Maintenant, Oka est à la maison. Écoute ce que fait Oka."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1216-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1216-2:prompt_audio"
+        ],
+        "transcriptFr": "Oka dit bonjour de la patte. Touche l’image."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1216-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1216-2:help_audio"
+        ],
+        "transcriptFr": "Regarde les pattes d’Oka. Pour dire bonjour, on lève la patte et on la bouge."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1216-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1216-2:positive_audio"
+        ],
+        "transcriptFr": "Oui, Oka dit bonjour de la patte."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1216-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1216-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute : Oka dit bonjour. Il salue de la patte."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1216-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1216-3:intro_audio"
+        ],
+        "transcriptFr": "Dans ta maison, on parle peut-être d’autres langues. Un grand va te dire bonjour dans une autre langue."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1216-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1216-3:prompt_audio"
+        ],
+        "transcriptFr": "Écoute le grand, puis dis bonjour avec lui. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1216-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1216-3:help_audio"
+        ],
+        "transcriptFr": "Tu peux aussi faire un signe de la main."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1216-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1216-3:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1216-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1216-3:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      }
+    ]
+  }
+}

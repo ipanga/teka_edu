@@ -1,0 +1,520 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-PS-1213",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "PS",
+    "plannedDate": "2026-12-17",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Rouge, bleu, rouge, bleu",
+      "parentSummaryFr": "Votre enfant écoute ou regarde une file qui se répète, rouge, bleu, rouge, bleu…, et trouve ce qui vient après. À la maison, si vous voulez, alignez deux sortes d’objets : une cuillère, une tasse, une cuillère, une tasse, et demandez ce qui vient après. C’est facultatif.",
+      "objectiveIds": [
+        "MAT.PAT.PS.01"
+      ],
+      "activities": [
+        {
+          "key": "ps1217-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.PAT.PS.01",
+          "introFr": "Écoute Oka : tape, stop, tape, stop, tape, stop. Ça recommence toujours pareil. Maintenant, écoute des couleurs.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Rouge, bleu, rouge… et après ?",
+          "helpFr": "Dis avec moi : rouge, bleu, rouge… Quelle couleur vient après le rouge ?",
+          "positiveFr": "Oui, après le rouge, il y a le bleu.",
+          "retryFr": "Pas encore. Écoute : rouge, bleu, rouge… bleu !",
+          "params": {
+            "choices": [
+              {
+                "key": "rouge",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-PS-BALL-RED",
+                  "version": 1
+                }
+              },
+              {
+                "key": "jaune",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-PS-BALL-YELLOW",
+                  "version": 1
+                }
+              },
+              {
+                "key": "bleue",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-PS-BALL-BLUE",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "bleue"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-PS-1217-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-PS-1217-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-PS-1217-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-PS-1217-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-PS-1217-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1217-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.PAT.PS.01",
+          "introFr": "Regarde la file de balles. Dis avec moi : rouge, bleu, rouge, bleu… À la fin, il y a une place vide.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-PATTERN-BALLS-RED-BLUE",
+            "version": 1
+          },
+          "promptFr": "Rouge, bleu, rouge, bleu… et après ?",
+          "helpFr": "Dis encore : rouge, bleu, rouge, bleu. Quelle couleur revient ?",
+          "positiveFr": "Oui, après le bleu, il y a le rouge.",
+          "retryFr": "Pas encore. Écoute : rouge, bleu, rouge, bleu… rouge !",
+          "params": {
+            "choices": [
+              {
+                "key": "rouge",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-PS-BALL-RED",
+                  "version": 1
+                }
+              },
+              {
+                "key": "bleue",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-PS-BALL-BLUE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "jaune",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-PS-BALL-YELLOW",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "rouge"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-PS-1217-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-PS-1217-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-PS-1217-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-PS-1217-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-PS-1217-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ps1217-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.PAT.PS.01",
+          "introFr": "Maintenant, une file de chapeaux : étoiles, ronds, étoiles, ronds… À la fin, il y a une place vide.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-PATTERN-HATS-AB",
+            "version": 1
+          },
+          "promptFr": "Étoiles, ronds, étoiles, ronds… et après ?",
+          "helpFr": "Dis encore : étoiles, ronds, étoiles, ronds. Qu’est-ce qui revient ?",
+          "positiveFr": "Oui, après les ronds, il y a les étoiles.",
+          "retryFr": "Pas encore. Écoute : étoiles, ronds, étoiles, ronds… étoiles !",
+          "params": {
+            "choices": [
+              {
+                "key": "ronds",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-PS-HAT-ROUND",
+                  "version": 1
+                }
+              },
+              {
+                "key": "etoiles",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-PS-HAT-STAR",
+                  "version": 1
+                }
+              },
+              {
+                "key": "triangles",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-HAT",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "etoiles"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-PS-1217-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-PS-1217-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-PS-1217-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-PS-1217-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-PS-1217-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are DEC-ILLUS-01 candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1217-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-PS-BALL-RED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une balle rouge.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1217-1:choice:rouge",
+          "PS:ps1217-2:choice:rouge"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-PS-BALL-YELLOW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une balle jaune.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1217-1:choice:jaune",
+          "PS:ps1217-2:choice:jaune"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-PS-BALL-BLUE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une balle bleue.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1217-1:choice:bleue",
+          "PS:ps1217-2:choice:bleue"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-PATTERN-BALLS-RED-BLUE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une file de balles : rouge, bleue, rouge, bleue, puis une place vide.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_composite): Composite of existing MED2-P04-ART-B4-PS-BALL-RED and -BALL-BLUE in a row R B R B, then a dashed empty slot.",
+        "usedBy": [
+          "PS:ps1217-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-PATTERN-HATS-AB",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Une file de chapeaux : étoiles, ronds, étoiles, ronds, puis une place vide.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_composite): Composite of existing MED2-P04-ART-B4-PS-HAT-STAR and -HAT-ROUND, A B A B, then a dashed empty slot.",
+        "usedBy": [
+          "PS:ps1217-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-PS-HAT-ROUND",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un chapeau avec des ronds.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1217-3:choice:ronds"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-PS-HAT-STAR",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un chapeau avec des étoiles.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1217-3:choice:etoiles"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-HAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "PS"
+        ],
+        "altFr": "Un chapeau avec une bande de triangles.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "PS:ps1217-3:choice:triangles"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1217-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1217-1:intro_audio"
+        ],
+        "transcriptFr": "Écoute Oka : tape, stop, tape, stop, tape, stop. Ça recommence toujours pareil. Maintenant, écoute des couleurs."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1217-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1217-1:prompt_audio"
+        ],
+        "transcriptFr": "Rouge, bleu, rouge… et après ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1217-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1217-1:help_audio"
+        ],
+        "transcriptFr": "Dis avec moi : rouge, bleu, rouge… Quelle couleur vient après le rouge ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1217-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1217-1:positive_audio"
+        ],
+        "transcriptFr": "Oui, après le rouge, il y a le bleu."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1217-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1217-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute : rouge, bleu, rouge… bleu !"
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1217-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1217-2:intro_audio"
+        ],
+        "transcriptFr": "Regarde la file de balles. Dis avec moi : rouge, bleu, rouge, bleu… À la fin, il y a une place vide."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1217-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1217-2:prompt_audio"
+        ],
+        "transcriptFr": "Rouge, bleu, rouge, bleu… et après ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1217-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1217-2:help_audio"
+        ],
+        "transcriptFr": "Dis encore : rouge, bleu, rouge, bleu. Quelle couleur revient ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1217-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1217-2:positive_audio"
+        ],
+        "transcriptFr": "Oui, après le bleu, il y a le rouge."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1217-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1217-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute : rouge, bleu, rouge, bleu… rouge !"
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1217-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1217-3:intro_audio"
+        ],
+        "transcriptFr": "Maintenant, une file de chapeaux : étoiles, ronds, étoiles, ronds… À la fin, il y a une place vide."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1217-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1217-3:prompt_audio"
+        ],
+        "transcriptFr": "Étoiles, ronds, étoiles, ronds… et après ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1217-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1217-3:help_audio"
+        ],
+        "transcriptFr": "Dis encore : étoiles, ronds, étoiles, ronds. Qu’est-ce qui revient ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1217-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1217-3:positive_audio"
+        ],
+        "transcriptFr": "Oui, après les ronds, il y a les étoiles."
+      },
+      {
+        "mediaId": "MED2-DEC-V-PS-1217-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "PS"
+        ],
+        "usedBy": [
+          "PS:ps1217-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute : étoiles, ronds, étoiles, ronds… étoiles !"
+      }
+    ]
+  }
+}

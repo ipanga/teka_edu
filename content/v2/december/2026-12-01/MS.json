@@ -1,0 +1,556 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-1201",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-12-01",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Les mots de la saison des pluies",
+      "parentSummaryFr": "Votre enfant écoute de petites devinettes sur la saison des pluies et touche l’image qui va avec : un objet, un endroit, puis une action. À la maison, si vous voulez, faites-lui une devinette à votre tour, par exemple « on l’ouvre quand il pleut ». C’est facultatif.",
+      "objectiveIds": [
+        "LAN.VOC.MS.01"
+      ],
+      "activities": [
+        {
+          "key": "ms1201-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.MS.01",
+          "introFr": "C’est la saison des pluies au jardin d’Oka. Les nuages sont gris et la pluie tombe sur la cour. Oka te pose des devinettes. Écoute bien, puis touche la bonne image.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-GS-RAIN",
+            "version": 1
+          },
+          "promptFr": "On l’ouvre au-dessus de la tête quand il pleut. Il nous garde au sec. Touche-le.",
+          "helpFr": "Pense à ce qu’on tient dans la main quand on sort sous la pluie.",
+          "positiveFr": "Oui, c’est le parapluie. On l’ouvre quand il pleut.",
+          "retryFr": "Pas encore. Écoute encore : on l’ouvre au-dessus de la tête.",
+          "params": {
+            "choices": [
+              {
+                "key": "arrosoir",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-WATERING-CAN",
+                  "version": 1
+                }
+              },
+              {
+                "key": "seau",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-BUCKET",
+                  "version": 1
+                }
+              },
+              {
+                "key": "parapluie",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-UMBRELLA",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "parapluie"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-MS-1201-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-MS-1201-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-MS-1201-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-MS-1201-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-MS-1201-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1201-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.MS.01",
+          "introFr": "Après une grosse pluie, Oka sort dans le jardin. Il regarde partout autour de lui. Écoute la nouvelle devinette.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-MS-OKA-GARDEN",
+            "version": 1
+          },
+          "promptFr": "Après la pluie, l’eau reste par terre. Les tortues aiment y nager. Touche cet endroit.",
+          "helpFr": "Cherche l’endroit où il y a beaucoup d’eau.",
+          "positiveFr": "Oui, c’est la mare. Il y a beaucoup d’eau après la pluie.",
+          "retryFr": "Pas encore. Cherche l’eau où les tortues peuvent nager.",
+          "params": {
+            "choices": [
+              {
+                "key": "mare",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-MS-PLACE-POND",
+                  "version": 1
+                }
+              },
+              {
+                "key": "ciel",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-MS-PLACE-SKY",
+                  "version": 1
+                }
+              },
+              {
+                "key": "chemin",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-SAND-PATH",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "mare"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-MS-1201-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-MS-1201-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-MS-1201-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-MS-1201-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-MS-1201-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1201-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.MS.01",
+          "introFr": "Dans la cour, une fille aide sa famille. Elle prend un seau vide pour aller chercher de l’eau. Regarde bien ce qu’elle fait ensuite.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-GS-BUCKET-TAKE",
+            "version": 1
+          },
+          "promptFr": "La fille met de l’eau dans son seau, au robinet. Touche cette image.",
+          "helpFr": "Cherche le robinet. Regarde où va l’eau.",
+          "positiveFr": "Oui, elle remplit son seau au robinet.",
+          "retryFr": "Pas encore. Regarde où l’eau entre dans le seau.",
+          "params": {
+            "choices": [
+              {
+                "key": "porter",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-BUCKET-CARRY",
+                  "version": 1
+                }
+              },
+              {
+                "key": "remplir",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-BUCKET-FILL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "verser",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-BUCKET-POUR",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "remplir"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-MS-1201-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-MS-1201-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-MS-1201-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-MS-1201-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-MS-1201-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are DEC-ILLUS-01 candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-RAIN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "La pluie tombe sur la cour.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1201-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-WATERING-CAN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un arrosoir.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1201-1:choice:arrosoir"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-BUCKET",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un seau.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1201-1:choice:seau"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-UMBRELLA",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un parapluie ouvert.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1201-1:choice:parapluie"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-MS-OKA-GARDEN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka est dans le jardin.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1201-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-MS-PLACE-POND",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une mare d’eau.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1201-2:choice:mare"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-MS-PLACE-SKY",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Le ciel avec des nuages.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1201-2:choice:ciel"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-SAND-PATH",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un chemin de sable sec.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1201-2:choice:chemin"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-BUCKET-TAKE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une fille prend un seau vide près de la porte de la maison.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1201-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-BUCKET-CARRY",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "La fille rapporte le seau plein sur le chemin.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1201-3:choice:porter"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-BUCKET-FILL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "La fille remplit le seau au robinet.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1201-3:choice:remplir"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-BUCKET-POUR",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "La fille verse l’eau du seau dans la bassine, devant la maison.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1201-3:choice:verser"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1201-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1201-1:intro_audio"
+        ],
+        "transcriptFr": "C’est la saison des pluies au jardin d’Oka. Les nuages sont gris et la pluie tombe sur la cour. Oka te pose des devinettes. Écoute bien, puis touche la bonne image."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1201-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1201-1:prompt_audio"
+        ],
+        "transcriptFr": "On l’ouvre au-dessus de la tête quand il pleut. Il nous garde au sec. Touche-le."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1201-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1201-1:help_audio"
+        ],
+        "transcriptFr": "Pense à ce qu’on tient dans la main quand on sort sous la pluie."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1201-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1201-1:positive_audio"
+        ],
+        "transcriptFr": "Oui, c’est le parapluie. On l’ouvre quand il pleut."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1201-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1201-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute encore : on l’ouvre au-dessus de la tête."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1201-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1201-2:intro_audio"
+        ],
+        "transcriptFr": "Après une grosse pluie, Oka sort dans le jardin. Il regarde partout autour de lui. Écoute la nouvelle devinette."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1201-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1201-2:prompt_audio"
+        ],
+        "transcriptFr": "Après la pluie, l’eau reste par terre. Les tortues aiment y nager. Touche cet endroit."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1201-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1201-2:help_audio"
+        ],
+        "transcriptFr": "Cherche l’endroit où il y a beaucoup d’eau."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1201-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1201-2:positive_audio"
+        ],
+        "transcriptFr": "Oui, c’est la mare. Il y a beaucoup d’eau après la pluie."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1201-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1201-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cherche l’eau où les tortues peuvent nager."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1201-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1201-3:intro_audio"
+        ],
+        "transcriptFr": "Dans la cour, une fille aide sa famille. Elle prend un seau vide pour aller chercher de l’eau. Regarde bien ce qu’elle fait ensuite."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1201-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1201-3:prompt_audio"
+        ],
+        "transcriptFr": "La fille met de l’eau dans son seau, au robinet. Touche cette image."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1201-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1201-3:help_audio"
+        ],
+        "transcriptFr": "Cherche le robinet. Regarde où va l’eau."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1201-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1201-3:positive_audio"
+        ],
+        "transcriptFr": "Oui, elle remplit son seau au robinet."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1201-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1201-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Regarde où l’eau entre dans le seau."
+      }
+    ]
+  }
+}

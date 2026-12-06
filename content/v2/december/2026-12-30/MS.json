@@ -1,0 +1,646 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-1221",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-12-30",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Revoir : formes et motifs",
+      "parentSummaryFr": "Révision : votre enfant range des formes plates quelle que soit leur position, puis complète une file qui se répète et une file de tours qui grandissent. À la maison, si vous voulez, faites une file d’objets qui se répète et laissez-le trouver la suite. C’est facultatif.",
+      "objectiveIds": [
+        "MAT.SHAPE.MS.01",
+        "MAT.PAT.MS.01"
+      ],
+      "activities": [
+        {
+          "key": "ms1230-1",
+          "kind": "sort_by_group",
+          "objectiveId": "MAT.SHAPE.MS.01",
+          "introFr": "Rappelle-toi la maison d’Oka : un carré pour les murs, un triangle pour le toit. Une forme garde son nom, même si on la tourne.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-HOUSE-SHAPES",
+            "version": 1
+          },
+          "promptFr": "Range chaque forme avec les ronds, les carrés ou les triangles.",
+          "helpFr": "Compte les côtés et les pointes. La couleur et la taille ne comptent pas.",
+          "positiveFr": "Oui : chaque forme est avec sa famille, même tournée.",
+          "retryFr": "Pas encore. Une forme tournée garde ses côtés et ses pointes.",
+          "params": {
+            "groups": [
+              {
+                "key": "ronds",
+                "labelFr": "les ronds",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-RED-BIG",
+                  "version": 1
+                }
+              },
+              {
+                "key": "carres",
+                "labelFr": "les carrés",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-BLUE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "triangles",
+                "labelFr": "les triangles",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-BLUE-BIG",
+                  "version": 1
+                }
+              }
+            ],
+            "items": [
+              {
+                "key": "verte",
+                "labelFr": "la forme verte",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-GREEN-TURNED",
+                  "version": 1
+                },
+                "groupKey": "carres"
+              },
+              {
+                "key": "jaune",
+                "labelFr": "la petite forme jaune",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-YELLOW-SMALL",
+                  "version": 1
+                },
+                "groupKey": "triangles"
+              },
+              {
+                "key": "bleue",
+                "labelFr": "la petite forme bleue",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-BLUE-SMALL",
+                  "version": 1
+                },
+                "groupKey": "ronds"
+              },
+              {
+                "key": "rouge",
+                "labelFr": "la petite forme rouge",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-RED-SMALL",
+                  "version": 1
+                },
+                "groupKey": "carres"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-MS-1230-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-MS-1230-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-MS-1230-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-MS-1230-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-MS-1230-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1230-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.PAT.MS.01",
+          "introFr": "Pour la fête, Oka aligne des chapeaux. Regarde : le motif revient toujours pareil. À la fin, une place est vide.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-PATTERN-HATS-AB",
+            "version": 1
+          },
+          "promptFr": "Étoiles, ronds, étoiles, ronds… Quel chapeau va dans la place vide ?",
+          "helpFr": "Dis le motif à voix haute, puis continue.",
+          "positiveFr": "Oui : après les ronds reviennent les étoiles.",
+          "retryFr": "Pas encore. Écoute : étoiles, ronds, étoiles, ronds… et ensuite ?",
+          "params": {
+            "choices": [
+              {
+                "key": "ronds",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-PS-HAT-ROUND",
+                  "version": 1
+                }
+              },
+              {
+                "key": "etoiles",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-PS-HAT-STAR",
+                  "version": 1
+                }
+              },
+              {
+                "key": "triangles",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-HAT",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "etoiles"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-MS-1230-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-MS-1230-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-MS-1230-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-MS-1230-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-MS-1230-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1230-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.PAT.MS.01",
+          "introFr": "Regarde ces tours de cubes. À chaque fois, la tour grandit. À la fin, une place est vide.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-PATTERN-TOWERS-GROWING",
+            "version": 1
+          },
+          "promptFr": "Un cube, deux cubes, trois cubes… Quelle tour va dans la place vide ?",
+          "helpFr": "Chaque tour a un cube de plus que celle d’avant.",
+          "positiveFr": "Bravo : après trois cubes vient la tour de quatre cubes.",
+          "retryFr": "Pas encore. Ajoute un seul cube à la tour de trois.",
+          "params": {
+            "choices": [
+              {
+                "key": "deux",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-TOWER-2",
+                  "version": 1
+                }
+              },
+              {
+                "key": "cinq",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-TOWER-5",
+                  "version": 1
+                }
+              },
+              {
+                "key": "quatre",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-TOWER-4",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "quatre"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-MS-1230-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-MS-1230-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-MS-1230-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-MS-1230-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-MS-1230-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are DEC-ILLUS-01 candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-DEC-ART-HOUSE-SHAPES",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une maison faite d’un carré jaune et d’un triangle rouge.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Yellow square with a red triangle on top as a roof, flat shapes.",
+        "usedBy": [
+          "MS:ms1230-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-RED-BIG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un grand rond rouge.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Large flat red circle centred on a cream card.",
+        "usedBy": [
+          "MS:ms1230-1:group:ronds"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-BLUE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un carré bleu.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Medium flat blue square, sides horizontal.",
+        "usedBy": [
+          "MS:ms1230-1:group:carres"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-BLUE-BIG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un grand triangle bleu.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Large flat blue equilateral triangle, point up.",
+        "usedBy": [
+          "MS:ms1230-1:group:triangles"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-GREEN-TURNED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un carré vert posé sur une pointe.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Medium flat green square rotated 45 degrees (diamond orientation).",
+        "usedBy": [
+          "MS:ms1230-1:item:verte"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-YELLOW-SMALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un petit triangle jaune.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Small flat yellow equilateral triangle, point up.",
+        "usedBy": [
+          "MS:ms1230-1:item:jaune"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-CIRCLE-BLUE-SMALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un petit rond bleu.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Small flat blue circle centred on a cream card.",
+        "usedBy": [
+          "MS:ms1230-1:item:bleue"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-SHAPE-SQUARE-RED-SMALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un petit carré rouge.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Small flat red square, sides horizontal.",
+        "usedBy": [
+          "MS:ms1230-1:item:rouge"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-PATTERN-HATS-AB",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une file de chapeaux : étoiles, ronds, étoiles, ronds, puis une place vide.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_composite): Composite of existing MED2-P04-ART-B4-PS-HAT-STAR and -HAT-ROUND, A B A B, then a dashed empty slot.",
+        "usedBy": [
+          "MS:ms1230-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-PS-HAT-ROUND",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un chapeau avec des ronds.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1230-2:choice:ronds"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-PS-HAT-STAR",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un chapeau avec des étoiles.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1230-2:choice:etoiles"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-HAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un chapeau avec une bande de triangles.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1230-2:choice:triangles"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-PATTERN-TOWERS-GROWING",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Des tours de cubes : un cube, deux cubes, trois cubes, puis une place vide.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Row of towers of 1, 2, 3 cubes, then a dashed empty slot.",
+        "usedBy": [
+          "MS:ms1230-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-TOWER-2",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une tour de deux cubes.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Two identical wooden cubes stacked, drawn flat.",
+        "usedBy": [
+          "MS:ms1230-3:choice:deux"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-TOWER-5",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une tour de cinq cubes.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Five identical wooden cubes stacked.",
+        "usedBy": [
+          "MS:ms1230-3:choice:cinq"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-TOWER-4",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une tour de quatre cubes.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Four identical wooden cubes stacked.",
+        "usedBy": [
+          "MS:ms1230-3:choice:quatre"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1230-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1230-1:intro_audio"
+        ],
+        "transcriptFr": "Rappelle-toi la maison d’Oka : un carré pour les murs, un triangle pour le toit. Une forme garde son nom, même si on la tourne."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1230-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1230-1:prompt_audio"
+        ],
+        "transcriptFr": "Range chaque forme avec les ronds, les carrés ou les triangles."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1230-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1230-1:help_audio"
+        ],
+        "transcriptFr": "Compte les côtés et les pointes. La couleur et la taille ne comptent pas."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1230-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1230-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : chaque forme est avec sa famille, même tournée."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1230-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1230-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Une forme tournée garde ses côtés et ses pointes."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1230-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1230-2:intro_audio"
+        ],
+        "transcriptFr": "Pour la fête, Oka aligne des chapeaux. Regarde : le motif revient toujours pareil. À la fin, une place est vide."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1230-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1230-2:prompt_audio"
+        ],
+        "transcriptFr": "Étoiles, ronds, étoiles, ronds… Quel chapeau va dans la place vide ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1230-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1230-2:help_audio"
+        ],
+        "transcriptFr": "Dis le motif à voix haute, puis continue."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1230-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1230-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : après les ronds reviennent les étoiles."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1230-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1230-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute : étoiles, ronds, étoiles, ronds… et ensuite ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1230-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1230-3:intro_audio"
+        ],
+        "transcriptFr": "Regarde ces tours de cubes. À chaque fois, la tour grandit. À la fin, une place est vide."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1230-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1230-3:prompt_audio"
+        ],
+        "transcriptFr": "Un cube, deux cubes, trois cubes… Quelle tour va dans la place vide ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1230-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1230-3:help_audio"
+        ],
+        "transcriptFr": "Chaque tour a un cube de plus que celle d’avant."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1230-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1230-3:positive_audio"
+        ],
+        "transcriptFr": "Bravo : après trois cubes vient la tour de quatre cubes."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1230-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1230-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Ajoute un seul cube à la tour de trois."
+      }
+    ]
+  }
+}

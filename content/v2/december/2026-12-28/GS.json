@@ -1,0 +1,534 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-1219",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-12-28",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Les jours de la semaine",
+      "parentSummaryFr": "Révision. Votre enfant retrouve sur la bande de la semaine le jour d’avant et le jour d’après-demain, puis remet la journée d’Oka dans l’ordre, du matin à la nuit. À la maison, vous pouvez dire chaque matin : « Hier, c’était…, aujourd’hui, c’est…, demain, ce sera… » C’est facultatif.",
+      "objectiveIds": [
+        "TEM.TIME.GS.01"
+      ],
+      "activities": [
+        {
+          "key": "gs1228-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "TEM.TIME.GS.01",
+          "introFr": "Voici la bande de la semaine : lundi la feuille, mardi la fleur, mercredi le coquillage, jeudi la balle, vendredi la tasse, samedi le livre, dimanche le panier. Un exemple : après samedi vient dimanche, Oka avance du livre au panier.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-GS-WEEK-DEMO-SAT-SUN",
+            "version": 1
+          },
+          "promptFr": "Quel jour vient juste avant jeudi ? Touche la bande où Oka est sur ce jour.",
+          "helpFr": "Jeudi, c’est la balle. Le jour d’avant est dans la case voisine, du côté de la feuille.",
+          "positiveFr": "Oui : juste avant jeudi, c’est mercredi. Oka est sur le coquillage.",
+          "retryFr": "Pas encore. Récite : lundi, mardi, mercredi, jeudi. Quel jour as-tu dit juste avant jeudi ?",
+          "params": {
+            "choices": [
+              {
+                "key": "vendredi",
+                "labelFr": "Oka sur la tasse",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-WEEK-OKA-5",
+                  "version": 1
+                }
+              },
+              {
+                "key": "mercredi",
+                "labelFr": "Oka sur le coquillage",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-WEEK-OKA-3",
+                  "version": 1
+                }
+              },
+              {
+                "key": "jeudi",
+                "labelFr": "Oka sur la balle",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-WEEK-OKA-4",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "mercredi"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-GS-1228-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-GS-1228-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-GS-1228-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-GS-1228-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-GS-1228-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1228-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "TEM.TIME.GS.01",
+          "introFr": "Demain, c’est le jour d’après. Après-demain, c’est encore un jour plus loin : deux jours après aujourd’hui.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-GS-WEEK-DEMO-SAT-SUN",
+            "version": 1
+          },
+          "promptFr": "Aujourd’hui, c’est mardi. Quel jour serons-nous après-demain ? Touche la bonne bande.",
+          "helpFr": "Pars de mardi, la fleur. Demain, c’est une case plus loin. Après-demain, encore une case.",
+          "positiveFr": "Oui : aujourd’hui mardi, demain mercredi, après-demain jeudi. Oka est sur la balle.",
+          "retryFr": "Pas encore. Après-demain, c’est deux jours plus tard. Avance de deux cases depuis la fleur.",
+          "params": {
+            "choices": [
+              {
+                "key": "jeudi",
+                "labelFr": "Oka sur la balle",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-WEEK-OKA-4",
+                  "version": 1
+                }
+              },
+              {
+                "key": "mercredi",
+                "labelFr": "Oka sur le coquillage",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-WEEK-OKA-3",
+                  "version": 1
+                }
+              },
+              {
+                "key": "vendredi",
+                "labelFr": "Oka sur la tasse",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-WEEK-OKA-5",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "jeudi"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-GS-1228-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-GS-1228-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-GS-1228-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-GS-1228-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-GS-1228-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1228-3",
+          "kind": "order_sequence",
+          "objectiveId": "TEM.TIME.GS.01",
+          "introFr": "Une journée aussi a un ordre. Le matin, le coq chante et le ciel s’éclaire. Ensuite viennent le milieu du jour, le soir et la nuit.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-SKY-MORNING",
+            "version": 1
+          },
+          "promptFr": "Range la journée d’Oka, du matin jusqu’à la nuit.",
+          "helpFr": "Regarde le soleil et la lune sur chaque image : il se lève, il est haut, il se couche, puis la lune brille.",
+          "positiveFr": "Oui : Oka se réveille, mange à midi, rentre le soir, puis dort la nuit.",
+          "retryFr": "Pas encore. Cherche d’abord l’image où le soleil se lève.",
+          "params": {
+            "items": [
+              {
+                "key": "reveil",
+                "labelFr": "Oka se réveille",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-WAKE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "midi",
+                "labelFr": "Oka mange à midi",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-SNACK",
+                  "version": 1
+                }
+              },
+              {
+                "key": "soir",
+                "labelFr": "Oka rentre le soir",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-HOME-DUSK",
+                  "version": 1
+                }
+              },
+              {
+                "key": "nuit",
+                "labelFr": "Oka dort la nuit",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-SLEEP",
+                  "version": 1
+                }
+              }
+            ],
+            "startOrder": [
+              "midi",
+              "nuit",
+              "reveil",
+              "soir"
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-GS-1228-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-GS-1228-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-GS-1228-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-GS-1228-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-GS-1228-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are DEC-ILLUS-01 candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-WEEK-DEMO-SAT-SUN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Deux bandes de sept cases : Oka est sur la sixième, puis sur la septième.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1228-1:intro_illustration",
+          "GS:gs1228-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-WEEK-OKA-5",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La bande de sept cases : Oka est sur la cinquième, la case de la tasse.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1228-1:choice:vendredi",
+          "GS:gs1228-2:choice:vendredi"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-WEEK-OKA-3",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La bande de sept cases : Oka est sur la troisième, la case du coquillage.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1228-1:choice:mercredi",
+          "GS:gs1228-2:choice:mercredi"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-WEEK-OKA-4",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La bande de sept cases : Oka est sur la quatrième, la case de la balle.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1228-1:choice:jeudi",
+          "GS:gs1228-2:choice:jeudi"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-SKY-MORNING",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Le ciel du matin, avec un coq qui chante.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1228-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-WAKE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka se réveille. Le soleil se lève.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1228-3:item:reveil"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-SNACK",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka mange à table. Le soleil est haut.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1228-3:item:midi"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-HOME-DUSK",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka rentre à la maison. Le soleil se couche.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1228-3:item:soir"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-SLEEP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Oka dort. La lune brille.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1228-3:item:nuit"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1228-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1228-1:intro_audio"
+        ],
+        "transcriptFr": "Voici la bande de la semaine : lundi la feuille, mardi la fleur, mercredi le coquillage, jeudi la balle, vendredi la tasse, samedi le livre, dimanche le panier. Un exemple : après samedi vient dimanche, Oka avance du livre au panier."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1228-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1228-1:prompt_audio"
+        ],
+        "transcriptFr": "Quel jour vient juste avant jeudi ? Touche la bande où Oka est sur ce jour."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1228-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1228-1:help_audio"
+        ],
+        "transcriptFr": "Jeudi, c’est la balle. Le jour d’avant est dans la case voisine, du côté de la feuille."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1228-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1228-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : juste avant jeudi, c’est mercredi. Oka est sur le coquillage."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1228-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1228-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Récite : lundi, mardi, mercredi, jeudi. Quel jour as-tu dit juste avant jeudi ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1228-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1228-2:intro_audio"
+        ],
+        "transcriptFr": "Demain, c’est le jour d’après. Après-demain, c’est encore un jour plus loin : deux jours après aujourd’hui."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1228-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1228-2:prompt_audio"
+        ],
+        "transcriptFr": "Aujourd’hui, c’est mardi. Quel jour serons-nous après-demain ? Touche la bonne bande."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1228-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1228-2:help_audio"
+        ],
+        "transcriptFr": "Pars de mardi, la fleur. Demain, c’est une case plus loin. Après-demain, encore une case."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1228-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1228-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : aujourd’hui mardi, demain mercredi, après-demain jeudi. Oka est sur la balle."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1228-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1228-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Après-demain, c’est deux jours plus tard. Avance de deux cases depuis la fleur."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1228-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1228-3:intro_audio"
+        ],
+        "transcriptFr": "Une journée aussi a un ordre. Le matin, le coq chante et le ciel s’éclaire. Ensuite viennent le milieu du jour, le soir et la nuit."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1228-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1228-3:prompt_audio"
+        ],
+        "transcriptFr": "Range la journée d’Oka, du matin jusqu’à la nuit."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1228-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1228-3:help_audio"
+        ],
+        "transcriptFr": "Regarde le soleil et la lune sur chaque image : il se lève, il est haut, il se couche, puis la lune brille."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1228-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1228-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : Oka se réveille, mange à midi, rentre le soir, puis dort la nuit."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1228-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1228-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cherche d’abord l’image où le soleil se lève."
+      }
+    ]
+  }
+}

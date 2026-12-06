@@ -1,0 +1,578 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-1204",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-12-04",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Grand, petit, et bien dit",
+      "parentSummaryFr": "Sur l’écran, votre enfant écoute deux mots, comme « petite boîte » ou « balle rouge », et touche l’objet qui a les deux. Ensuite, avec vous, il écoute et redit des mots presque pareils (natte, patte ; bouchon, bouton). Ce moment à deux n’est pas observé par l’application et rien n’est noté. C’est facultatif.",
+      "objectiveIds": [
+        "LAN.VOC.MS.02",
+        "LAN.ARTIC.MS.01"
+      ],
+      "activities": [
+        {
+          "key": "ms1204-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.MS.02",
+          "introFr": "Après la pluie, Oka range la cour. Exemple : cette natte est grande et ronde. Écoute bien les deux mots, puis cherche.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-MS-MAT-ROUND-BIG",
+            "version": 1
+          },
+          "promptFr": "Touche la petite boîte.",
+          "helpFr": "Cherche d’abord les boîtes. Puis compare leur taille avec le tabouret.",
+          "positiveFr": "Oui, c’est la petite boîte.",
+          "retryFr": "Pas encore. Il faut les deux : une boîte, et petite.",
+          "params": {
+            "choices": [
+              {
+                "key": "boite-grande",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-BOX-BIG",
+                  "version": 1
+                }
+              },
+              {
+                "key": "boite-petite",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-BOX-SMALL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "ballon-petit",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-MS-BALL-SMALL",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "boite-petite"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-MS-1204-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-MS-1204-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-MS-1204-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-MS-1204-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-MS-1204-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1204-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.MS.02",
+          "introFr": "Exemple : ce panier est jaune. Maintenant, écoute le nom de l’objet et sa couleur.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-PS-BASKET-YELLOW",
+            "version": 1
+          },
+          "promptFr": "Touche la balle rouge.",
+          "helpFr": "Cherche d’abord les balles. Puis regarde leur couleur.",
+          "positiveFr": "Oui, c’est la balle rouge.",
+          "retryFr": "Pas encore. Écoute les deux mots : balle, et rouge.",
+          "params": {
+            "choices": [
+              {
+                "key": "panier-rouge",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-BASKET-RED",
+                  "version": 1
+                }
+              },
+              {
+                "key": "balle-bleue",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-PS-BALL-BLUE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "balle-rouge",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-PS-BALL-RED",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "balle-rouge"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-MS-1204-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-MS-1204-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-MS-1204-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-MS-1204-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-MS-1204-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1204-3",
+          "kind": "guided_practice",
+          "objectiveId": "LAN.ARTIC.MS.01",
+          "introFr": "Certains mots se ressemblent beaucoup. Écoute : natte, patte. Ils ne commencent pas pareil. Avec un adulte, écoute et compare d’autres mots presque pareils.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Avec un adulte, écoute deux mots presque pareils, puis redis-les. Touche « J’ai fini » quand c’est fait.",
+          "helpFr": "Regarde la bouche de l’adulte. Écoute bien le premier son du mot.",
+          "positiveFr": "Ce moment est fini. Merci d’avoir joué ensemble.",
+          "retryFr": "Vous pouvez recommencer ensemble, tranquillement.",
+          "params": {
+            "steps": [
+              {
+                "key": "natte",
+                "labelFr": "natte",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-MAT",
+                  "version": 1
+                }
+              },
+              {
+                "key": "patte",
+                "labelFr": "patte",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-PS-OKA-STOP",
+                  "version": 1
+                }
+              },
+              {
+                "key": "bouchon",
+                "labelFr": "bouchon",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-MS-BOUCHON",
+                  "version": 1
+                }
+              },
+              {
+                "key": "bouton",
+                "labelFr": "bouton",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-GS-SHIRT-BUTTON",
+                  "version": 1
+                }
+              }
+            ],
+            "adultPromptFr": "Dites lentement « natte » puis « patte » en montrant les images. Demandez : est-ce pareil ? Faites de même avec « bouchon » et « bouton ». L’enfant répète s’il le veut ; redites le mot sans le corriger. Sans noter."
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-MS-1204-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-MS-1204-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-MS-1204-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-MS-1204-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-MS-1204-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are DEC-ILLUS-01 candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-MAT-ROUND-BIG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une grande natte ronde près d’un tabouret.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1204-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-BOX-BIG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une grande boîte carrée près d’un tabouret.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1204-1:choice:boite-grande"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-BOX-SMALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une petite boîte carrée près d’un tabouret.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1204-1:choice:boite-petite"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-MS-BALL-SMALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un petit ballon rond près d’un tabouret.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1204-1:choice:ballon-petit"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-BASKET-YELLOW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un panier jaune.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1204-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-BASKET-RED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un panier rouge.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1204-2:choice:panier-rouge"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-PS-BALL-BLUE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une balle bleue.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1204-2:choice:balle-bleue"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-PS-BALL-RED",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une balle rouge.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1204-2:choice:balle-rouge"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1204-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-MAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une natte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1204-3:item:natte"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-OKA-STOP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka s’arrête, la patte levée.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1204-3:item:patte"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-MS-BOUCHON",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un bouchon de bouteille rouge.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1204-3:item:bouchon"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-GS-SHIRT-BUTTON",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un bouton de chemise.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1204-3:item:bouton"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1204-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1204-1:intro_audio"
+        ],
+        "transcriptFr": "Après la pluie, Oka range la cour. Exemple : cette natte est grande et ronde. Écoute bien les deux mots, puis cherche."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1204-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1204-1:prompt_audio"
+        ],
+        "transcriptFr": "Touche la petite boîte."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1204-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1204-1:help_audio"
+        ],
+        "transcriptFr": "Cherche d’abord les boîtes. Puis compare leur taille avec le tabouret."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1204-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1204-1:positive_audio"
+        ],
+        "transcriptFr": "Oui, c’est la petite boîte."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1204-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1204-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Il faut les deux : une boîte, et petite."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1204-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1204-2:intro_audio"
+        ],
+        "transcriptFr": "Exemple : ce panier est jaune. Maintenant, écoute le nom de l’objet et sa couleur."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1204-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1204-2:prompt_audio"
+        ],
+        "transcriptFr": "Touche la balle rouge."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1204-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1204-2:help_audio"
+        ],
+        "transcriptFr": "Cherche d’abord les balles. Puis regarde leur couleur."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1204-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1204-2:positive_audio"
+        ],
+        "transcriptFr": "Oui, c’est la balle rouge."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1204-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1204-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écoute les deux mots : balle, et rouge."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1204-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1204-3:intro_audio"
+        ],
+        "transcriptFr": "Certains mots se ressemblent beaucoup. Écoute : natte, patte. Ils ne commencent pas pareil. Avec un adulte, écoute et compare d’autres mots presque pareils."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1204-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1204-3:prompt_audio"
+        ],
+        "transcriptFr": "Avec un adulte, écoute deux mots presque pareils, puis redis-les. Touche « J’ai fini » quand c’est fait."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1204-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1204-3:help_audio"
+        ],
+        "transcriptFr": "Regarde la bouche de l’adulte. Écoute bien le premier son du mot."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1204-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1204-3:positive_audio"
+        ],
+        "transcriptFr": "Ce moment est fini. Merci d’avoir joué ensemble."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1204-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1204-3:retry_audio"
+        ],
+        "transcriptFr": "Vous pouvez recommencer ensemble, tranquillement."
+      }
+    ]
+  }
+}

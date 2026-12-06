@@ -1,0 +1,460 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-1214",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-12-18",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Le plan du jardin",
+      "parentSummaryFr": "Votre enfant lit un plan du jardin vu d’en haut (maison, arbre, mare, portail) et choisit le chemin rouge qui correspond à un trajet entendu. À la maison, vous pouvez dessiner ensemble le plan d’une pièce ou de la cour, puis y tracer un chemin avec le doigt. C’est facultatif.",
+      "objectiveIds": [
+        "TEM.SPACE.GS.01"
+      ],
+      "activities": [
+        {
+          "key": "gs1218-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "TEM.SPACE.GS.01",
+          "introFr": "Voici le plan du jardin d’Oka, vu d’en haut, comme le voit un oiseau. En bas à gauche, la maison. En haut à gauche, le grand arbre. En haut à droite, la mare. En bas à droite, le portail. Sur chaque plan, un chemin rouge montre un trajet.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-MAP-GARDEN",
+            "version": 1
+          },
+          "promptFr": "Oka sort de la maison, passe près de l’arbre et arrive à la mare. Touche le plan de son chemin.",
+          "helpFr": "Pose ton doigt sur la maison. Suis chaque chemin rouge : passe-t-il par l’arbre ? Arrive-t-il à la mare ?",
+          "positiveFr": "Oui : le chemin rouge part de la maison, passe près de l’arbre et finit à la mare.",
+          "retryFr": "Pas encore. Cherche le chemin qui part de la maison et qui finit à la mare.",
+          "params": {
+            "choices": [
+              {
+                "key": "maison-portail",
+                "labelFr": "le premier plan",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-MAP-ROUTE-HOUSE-GATE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "arbre-portail",
+                "labelFr": "le deuxième plan",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-MAP-ROUTE-TREE-GATE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "maison-mare",
+                "labelFr": "le troisième plan",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-MAP-ROUTE-HOUSE-POND",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "maison-mare"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-GS-1218-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-GS-1218-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-GS-1218-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-GS-1218-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-GS-1218-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1218-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "TEM.SPACE.GS.01",
+          "introFr": "Rappelle-toi le plan : la maison et le portail en bas, l’arbre et la mare en haut. Cette fois, c’est Malia qui se promène.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-MAP-GARDEN",
+            "version": 1
+          },
+          "promptFr": "Malia part du grand arbre, passe près de la mare et arrive au portail. Touche le plan de son chemin.",
+          "helpFr": "L’arbre est en haut à gauche. Cherche le chemin rouge qui commence là, puis regarde où il finit.",
+          "positiveFr": "Oui : de l’arbre, le chemin passe près de la mare et descend jusqu’au portail.",
+          "retryFr": "Pas encore. Le chemin de Malia commence à l’arbre, pas à la maison.",
+          "params": {
+            "choices": [
+              {
+                "key": "arbre-portail",
+                "labelFr": "le premier plan",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-MAP-ROUTE-TREE-GATE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "maison-mare",
+                "labelFr": "le deuxième plan",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-MAP-ROUTE-HOUSE-POND",
+                  "version": 1
+                }
+              },
+              {
+                "key": "maison-portail",
+                "labelFr": "le troisième plan",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-MAP-ROUTE-HOUSE-GATE",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "arbre-portail"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-GS-1218-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-GS-1218-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-GS-1218-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-GS-1218-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-GS-1218-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1218-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "TEM.SPACE.GS.01",
+          "introFr": "Sur un plan, on peut suivre un chemin dans les deux sens, à l’aller comme au retour. Regarde bien où commence et où finit chaque chemin rouge.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-MAP-GARDEN",
+            "version": 1
+          },
+          "promptFr": "Nino est au portail. Il veut rentrer à la maison. Touche le plan du chemin qu’il peut prendre.",
+          "helpFr": "Pose ton doigt sur le portail, en bas à droite. Quel chemin rouge va du portail jusqu’à la maison ?",
+          "positiveFr": "Oui : ce chemin relie le portail à la maison. Nino le suit dans l’autre sens, du portail vers la maison.",
+          "retryFr": "Pas encore. Cherche un chemin qui touche à la fois le portail et la maison.",
+          "params": {
+            "choices": [
+              {
+                "key": "maison-mare",
+                "labelFr": "le premier plan",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-MAP-ROUTE-HOUSE-POND",
+                  "version": 1
+                }
+              },
+              {
+                "key": "maison-portail",
+                "labelFr": "le deuxième plan",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-MAP-ROUTE-HOUSE-GATE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "arbre-portail",
+                "labelFr": "le troisième plan",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-MAP-ROUTE-TREE-GATE",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "maison-portail"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-GS-1218-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-GS-1218-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-GS-1218-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-GS-1218-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-GS-1218-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are DEC-ILLUS-01 candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-DEC-ART-MAP-GARDEN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Le plan du jardin vu d’en haut : la maison, l’arbre, la mare et le portail.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): Simple top-down plan of Oka's garden: house bottom left, big tree top left, pond top right, gate bottom right, light paths between them. No text, no arrows.",
+        "usedBy": [
+          "GS:gs1218-1:intro_illustration",
+          "GS:gs1218-2:intro_illustration",
+          "GS:gs1218-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-MAP-ROUTE-HOUSE-GATE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Sur le plan, un chemin rouge va de la maison au portail.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): Same plan; one red dotted route from the house straight to the gate.",
+        "usedBy": [
+          "GS:gs1218-1:choice:maison-portail",
+          "GS:gs1218-2:choice:maison-portail",
+          "GS:gs1218-3:choice:maison-portail"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-MAP-ROUTE-TREE-GATE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Sur le plan, un chemin rouge va de l’arbre au portail.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): Same plan; one red dotted route from the tree to the gate, passing by the pond.",
+        "usedBy": [
+          "GS:gs1218-1:choice:arbre-portail",
+          "GS:gs1218-2:choice:arbre-portail",
+          "GS:gs1218-3:choice:arbre-portail"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-MAP-ROUTE-HOUSE-POND",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Sur le plan, un chemin rouge va de la maison à la mare.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): Same plan as MAP-GARDEN; one red dotted route from the house to the pond, passing by the tree.",
+        "usedBy": [
+          "GS:gs1218-1:choice:maison-mare",
+          "GS:gs1218-2:choice:maison-mare",
+          "GS:gs1218-3:choice:maison-mare"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1218-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1218-1:intro_audio"
+        ],
+        "transcriptFr": "Voici le plan du jardin d’Oka, vu d’en haut, comme le voit un oiseau. En bas à gauche, la maison. En haut à gauche, le grand arbre. En haut à droite, la mare. En bas à droite, le portail. Sur chaque plan, un chemin rouge montre un trajet."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1218-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1218-1:prompt_audio"
+        ],
+        "transcriptFr": "Oka sort de la maison, passe près de l’arbre et arrive à la mare. Touche le plan de son chemin."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1218-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1218-1:help_audio"
+        ],
+        "transcriptFr": "Pose ton doigt sur la maison. Suis chaque chemin rouge : passe-t-il par l’arbre ? Arrive-t-il à la mare ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1218-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1218-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : le chemin rouge part de la maison, passe près de l’arbre et finit à la mare."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1218-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1218-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cherche le chemin qui part de la maison et qui finit à la mare."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1218-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1218-2:intro_audio"
+        ],
+        "transcriptFr": "Rappelle-toi le plan : la maison et le portail en bas, l’arbre et la mare en haut. Cette fois, c’est Malia qui se promène."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1218-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1218-2:prompt_audio"
+        ],
+        "transcriptFr": "Malia part du grand arbre, passe près de la mare et arrive au portail. Touche le plan de son chemin."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1218-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1218-2:help_audio"
+        ],
+        "transcriptFr": "L’arbre est en haut à gauche. Cherche le chemin rouge qui commence là, puis regarde où il finit."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1218-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1218-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : de l’arbre, le chemin passe près de la mare et descend jusqu’au portail."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1218-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1218-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Le chemin de Malia commence à l’arbre, pas à la maison."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1218-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1218-3:intro_audio"
+        ],
+        "transcriptFr": "Sur un plan, on peut suivre un chemin dans les deux sens, à l’aller comme au retour. Regarde bien où commence et où finit chaque chemin rouge."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1218-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1218-3:prompt_audio"
+        ],
+        "transcriptFr": "Nino est au portail. Il veut rentrer à la maison. Touche le plan du chemin qu’il peut prendre."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1218-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1218-3:help_audio"
+        ],
+        "transcriptFr": "Pose ton doigt sur le portail, en bas à droite. Quel chemin rouge va du portail jusqu’à la maison ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1218-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1218-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : ce chemin relie le portail à la maison. Nino le suit dans l’autre sens, du portail vers la maison."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1218-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1218-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cherche un chemin qui touche à la fois le portail et la maison."
+      }
+    ]
+  }
+}

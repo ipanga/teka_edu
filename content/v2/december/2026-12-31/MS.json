@@ -1,0 +1,557 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-1222",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-12-31",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Au revoir décembre",
+      "parentSummaryFr": "Pour finir décembre, votre enfant révise des mots du mois (un fruit jaune, un instrument de musique) et se souvient de la fin de l’histoire de Malia. À la maison, si vous voulez, parlez ensemble de ce que vous avez aimé ce mois-ci. C’est facultatif.",
+      "objectiveIds": [
+        "LAN.VOC.MS.02",
+        "LAN.STORY.MS.01"
+      ],
+      "activities": [
+        {
+          "key": "ms1231-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.MS.02",
+          "introFr": "C’est la fin de décembre. Oka révise avec toi les mots du mois. Écoute bien les deux indices.",
+          "introIllustration": {
+            "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+            "version": 1
+          },
+          "promptFr": "Touche le fruit jaune.",
+          "helpFr": "Cherche d’abord les fruits. Puis regarde leur couleur.",
+          "positiveFr": "Oui, la banane est un fruit jaune.",
+          "retryFr": "Pas encore. Il faut les deux : un fruit, et jaune.",
+          "params": {
+            "choices": [
+              {
+                "key": "balle-jaune",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B4-PS-BALL-YELLOW",
+                  "version": 1
+                }
+              },
+              {
+                "key": "pomme",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-APPLE",
+                  "version": 2
+                }
+              },
+              {
+                "key": "banane",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-BANANA",
+                  "version": 2
+                }
+              }
+            ],
+            "correctKey": "banane"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-MS-1231-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-MS-1231-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-MS-1231-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-MS-1231-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-MS-1231-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1231-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.VOC.MS.02",
+          "introFr": "Ce mois-ci, Oka a écouté des sons et a tapé des rythmes. Écoute la nouvelle devinette.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
+            "version": 1
+          },
+          "promptFr": "Touche l’instrument de musique.",
+          "helpFr": "Un instrument sert à faire de la musique. Lequel est fait pour ça ?",
+          "positiveFr": "Oui, le tam-tam est un instrument de musique.",
+          "retryFr": "Pas encore. Cherche l’objet qui sert à faire de la musique.",
+          "params": {
+            "choices": [
+              {
+                "key": "arrosoir",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-WATERING-CAN",
+                  "version": 1
+                }
+              },
+              {
+                "key": "tam-tam",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-DRUM",
+                  "version": 1
+                }
+              },
+              {
+                "key": "cuillere",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-SPOON",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "tam-tam"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-MS-1231-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-MS-1231-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-MS-1231-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-MS-1231-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-MS-1231-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1231-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.STORY.MS.01",
+          "introFr": "Rappelle-toi l’histoire de Malia. Au début, elle va au marché avec sa maman. Ensuite, il se passe beaucoup de choses.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-MS-OKA-HOUSE",
+            "version": 1
+          },
+          "promptFr": "Que se passe-t-il à la toute fin de l’histoire, le soir ? Touche l’image.",
+          "helpFr": "Pense à la fin de la journée de fête, quand la nuit arrive.",
+          "positiveFr": "Oui : le soir, la famille chante et danse dans la cour.",
+          "retryFr": "Pas encore. Cherche la fête du soir, avec toute la famille.",
+          "params": {
+            "choices": [
+              {
+                "key": "danser",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-STORY-DANCE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "laver",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-STORY-WASH",
+                  "version": 1
+                }
+              },
+              {
+                "key": "marche",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-STORY-MARKET",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "danser"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-MS-1231-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-MS-1231-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-MS-1231-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-MS-1231-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-MS-1231-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are DEC-ILLUS-01 candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-PILOT-ART-OKA-WAVE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka, le petit okapi, salue de la patte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1231-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B4-PS-BALL-YELLOW",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une balle jaune.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1231-1:choice:balle-jaune"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-APPLE",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une pomme rouge.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1231-1:choice:pomme"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-BANANA",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une banane jaune.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1231-1:choice:banane"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-PS-OKA-CLAP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka tape dans ses mains.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1231-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-WATERING-CAN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un arrosoir.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1231-2:choice:arrosoir"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-DRUM",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un tam-tam.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): One traditional hand drum (tam-tam) with a skin top, alone.",
+        "usedBy": [
+          "MS:ms1231-2:choice:tam-tam"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-SPOON",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une cuillère.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1231-2:choice:cuillere"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-MS-OKA-HOUSE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka est dans la maison.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1231-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-STORY-DANCE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "La famille chante et danse dans la cour.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): Story scene 4. Same family sings and dances in the courtyard in the evening; festive but secular (no religious symbols, no text).",
+        "usedBy": [
+          "MS:ms1231-3:choice:danser"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-STORY-WASH",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Malia lave les mangues dans une bassine.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): Story scene 2. Same Malia washes mangoes in a basin of water in the courtyard.",
+        "usedBy": [
+          "MS:ms1231-3:choice:laver"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-STORY-MARKET",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Malia et sa maman achètent des mangues au marché.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): December story scene 1. A girl (Malia, about 5, braids, yellow dress) and her mother buy mangoes at a market stall. Keep Malia's design identical in every story scene.",
+        "usedBy": [
+          "MS:ms1231-3:choice:marche"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1231-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1231-1:intro_audio"
+        ],
+        "transcriptFr": "C’est la fin de décembre. Oka révise avec toi les mots du mois. Écoute bien les deux indices."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1231-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1231-1:prompt_audio"
+        ],
+        "transcriptFr": "Touche le fruit jaune."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1231-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1231-1:help_audio"
+        ],
+        "transcriptFr": "Cherche d’abord les fruits. Puis regarde leur couleur."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1231-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1231-1:positive_audio"
+        ],
+        "transcriptFr": "Oui, la banane est un fruit jaune."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1231-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1231-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Il faut les deux : un fruit, et jaune."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1231-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1231-2:intro_audio"
+        ],
+        "transcriptFr": "Ce mois-ci, Oka a écouté des sons et a tapé des rythmes. Écoute la nouvelle devinette."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1231-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1231-2:prompt_audio"
+        ],
+        "transcriptFr": "Touche l’instrument de musique."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1231-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1231-2:help_audio"
+        ],
+        "transcriptFr": "Un instrument sert à faire de la musique. Lequel est fait pour ça ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1231-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1231-2:positive_audio"
+        ],
+        "transcriptFr": "Oui, le tam-tam est un instrument de musique."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1231-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1231-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cherche l’objet qui sert à faire de la musique."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1231-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1231-3:intro_audio"
+        ],
+        "transcriptFr": "Rappelle-toi l’histoire de Malia. Au début, elle va au marché avec sa maman. Ensuite, il se passe beaucoup de choses."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1231-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1231-3:prompt_audio"
+        ],
+        "transcriptFr": "Que se passe-t-il à la toute fin de l’histoire, le soir ? Touche l’image."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1231-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1231-3:help_audio"
+        ],
+        "transcriptFr": "Pense à la fin de la journée de fête, quand la nuit arrive."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1231-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1231-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : le soir, la famille chante et danse dans la cour."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1231-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1231-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Cherche la fête du soir, avec toute la famille."
+      }
+    ]
+  }
+}

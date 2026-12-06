@@ -41,6 +41,31 @@ def art_index():
     return alt
 
 
+def group_index():
+    """Quantity-picture layouts (`group`), their style-master sprites and the shared groupCanvas, copied verbatim
+    from the accepted September and pilot request definitions. Nothing is invented here."""
+    groups, masters, canvas = {}, {}, None
+    docs = []
+    for p in sorted((ROOT / "content/v2/september").glob("*/*.json")):
+        docs.append(json.loads(p.read_text(encoding="utf-8")).get("media", {}))
+    for p in sorted((ROOT / "content/v2/pilot").glob("*.json")):
+        d = json.loads(p.read_text(encoding="utf-8"))
+        if d.get("schema") == "teka-v2-pilot-media-requests/1":
+            docs.append(d)
+    for doc in docs:
+        canvas = canvas or doc.get("groupCanvas")
+        for r in doc.get("requests", []):
+            key = (r["mediaId"], r["version"])
+            if "group" in r:
+                groups.setdefault(key, r["group"])
+                groups.setdefault(r["mediaId"], r["group"])  # same id, later picture version: same cells
+            if r.get("role") == "style-master":
+                masters.setdefault(r["mediaId"], r)
+    if canvas is not None:
+        canvas = {"grid": canvas["grid"], "rule": "Every <SPRITE>-Q-LAYOUT id is an alias of its single sprite (same bytes, same digest), never a drawing of a collection. The player repeats the single sprite at the fixed cells for the lesson quantity and distribution."}
+    return groups, masters, canvas
+
+
 def illustration_uses(a):
     p, k = a["params"], a["kind"]
     uses = [("intro_illustration", a["introIllustration"])]
@@ -64,7 +89,7 @@ def illustration_uses(a):
     return uses
 
 
-def fill(path, alt):
+def fill(path, alt, gx):
     doc = json.loads(Path(path).read_text(encoding="utf-8"))
     fx = doc["fixture"]
     grade, date, lesson = fx["grade"], fx["plannedDate"], fx["lesson"]
@@ -97,13 +122,37 @@ def fill(path, alt):
             use(a[field], "audio", "%s:%s" % (a["key"], tag), {"transcriptFr": a[text]})
     # Keep a stable shape: illustrations first, then audio, each in first-use order.
     requests = [reqs[k] for k in order if reqs[k]["kind"] == "illustration"] + [reqs[k] for k in order if reqs[k]["kind"] == "audio"]
+    groups, masters, canvas = gx
+    shells = []
+    for r in requests:
+        g = groups.get((r["mediaId"], r["version"])) or groups.get(r["mediaId"])
+        if g is not None and r["kind"] == "illustration":
+            r["group"] = g
+            if g["shellStyle"] not in shells:
+                shells.append(g["shellStyle"])
     for r in requests:
         if r["kind"] == "illustration":
-            r_ordered = {k: r[k] for k in ("mediaId", "version", "kind", "grades", "altFr", "contentDetail", "usedBy")}
+            r_ordered = {k: r[k] for k in ("mediaId", "version", "kind", "grades", "altFr", "contentDetail", "usedBy", "group") if k in r}
         else:
             r_ordered = {k: r[k] for k in ("mediaId", "version", "kind", "grades", "usedBy", "transcriptFr")}
         r.clear()
         r.update(r_ordered)
+    for sid in shells:
+        m = masters.get(sid)
+        if m is None:
+            raise SystemExit("%s: no accepted style-master definition for %s" % (path, sid))
+        if any(r["mediaId"] == sid for r in requests):
+            raise SystemExit("%s: %s is both a style master and a direct picture" % (path, sid))
+        lib = [k for k in alt if k[0] == sid]
+        if len(lib) != 1:
+            raise SystemExit("%s: style master %s has no single library version" % (path, sid))
+        key = lib[0]
+        if alt[key][0] != m["altFr"]:
+            raise SystemExit("%s: style master %s differs from the library" % (path, sid))
+        requests.insert(len([r for r in requests if r["kind"] == "illustration"]),
+                        {"mediaId": key[0], "version": key[1], "kind": "illustration", "role": "style-master", "grades": [grade],
+                         "altFr": m["altFr"], "contentDetail": "LIBRARY: reused, unchanged bytes. Single sprite repeated by the player at the group cells; never shown alone here.",
+                         "usedBy": []})
     out = {
         "schema": "teka-v2-month-candidate/1",
         "status": "authoring_only",
@@ -113,7 +162,7 @@ def fill(path, alt):
                     "mediaPinning": "unpinned", "lesson": lesson},
         "media": {"schema": "teka-v2-pilot-media-requests/1", "provisional": True,
                   "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are DEC-ILLUS-01 candidates.",
-                  "illustrationStyle": STYLE, "requests": requests},
+                  "illustrationStyle": STYLE, "requests": requests, **({"groupCanvas": canvas} if shells else {})},
     }
     Path(path).write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
@@ -122,8 +171,9 @@ def main(argv):
     if not argv:
         raise SystemExit(__doc__)
     alt = art_index()
+    gx = group_index()
     for p in argv:
-        fill(p, alt)
+        fill(p, alt, gx)
     print("filled %d file(s)" % len(argv))
 
 

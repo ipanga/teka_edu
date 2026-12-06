@@ -1,0 +1,544 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-1212",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-12-16",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Ajoute, enlève au marché",
+      "parentSummaryFr": "Votre enfant écoute une petite histoire de marché et choisit le résultat : on ajoute une mangue, on en enlève une, ou on cherche combien de fleurs il manque. À la maison, si vous voulez, jouez à la marchande avec quelques cailloux : « j’en ajoute un, combien maintenant ? ». C’est facultatif.",
+      "objectiveIds": [
+        "MAT.PROB.MS.01"
+      ],
+      "activities": [
+        {
+          "key": "ms1216-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.PROB.MS.01",
+          "introFr": "C’est jour de marché. Exemple : Oka a une balle. Son ami lui en donne une autre. Maintenant, Oka a deux balles.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-OKA-CARRY-BALL",
+            "version": 1
+          },
+          "promptFr": "Malia a deux mangues. Maman lui en donne une autre. Touche l’image avec toutes ses mangues.",
+          "helpFr": "Pense aux deux mangues, puis ajoutes-en une. Compte les mangues de chaque image.",
+          "positiveFr": "Oui : deux mangues et encore une, cela fait trois mangues.",
+          "retryFr": "Pas encore. Deux mangues, et une de plus : compte bien.",
+          "params": {
+            "choices": [
+              {
+                "key": "deux",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-MANGO-2",
+                  "version": 1
+                }
+              },
+              {
+                "key": "trois",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-MANGO-3",
+                  "version": 1
+                }
+              },
+              {
+                "key": "quatre",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-MANGO-4",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "trois"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-MS-1216-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-MS-1216-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-MS-1216-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-MS-1216-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-MS-1216-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1216-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.PROB.MS.01",
+          "introFr": "Exemple : il y a trois tasses sur la table. Oka en prend une. Il en reste deux.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-PS-OKA-TAKE-CUP",
+            "version": 1
+          },
+          "promptFr": "Sur l’étal, il y a quatre mangues. Une dame en achète une. Touche l’image des mangues qui restent.",
+          "helpFr": "Quatre mangues, et une s’en va. Il en reste moins qu’avant.",
+          "positiveFr": "Bravo : quatre mangues, une de moins. Il en reste trois.",
+          "retryFr": "Pas encore. Une mangue est partie : il en reste une de moins.",
+          "params": {
+            "choices": [
+              {
+                "key": "quatre",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-MANGO-4",
+                  "version": 1
+                }
+              },
+              {
+                "key": "deux",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-MANGO-2-LINE",
+                  "version": 1
+                }
+              },
+              {
+                "key": "trois",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-MANGO-3-LINE",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "trois"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-MS-1216-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-MS-1216-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-MS-1216-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-MS-1216-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-MS-1216-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1216-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.PROB.MS.01",
+          "introFr": "Exemple : en haut, trois tasses. En bas, une seule tasse. Pour en avoir autant en bas, il en manque deux.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-PS-DEMO-CUPS-PAIR",
+            "version": 1
+          },
+          "promptFr": "Malia veut un bouquet de quatre fleurs. Elle en a déjà deux. Touche l’image des fleurs qui manquent.",
+          "helpFr": "Pars de deux et compte jusqu’à quatre. Combien de fleurs ajoutes-tu ?",
+          "positiveFr": "Oui : deux fleurs et encore deux, cela fait quatre fleurs.",
+          "retryFr": "Pas encore. Pars de deux, et compte jusqu’à quatre sur tes doigts.",
+          "params": {
+            "choices": [
+              {
+                "key": "deux",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-PS-FLOWERS-2-DIAGONAL",
+                  "version": 1
+                }
+              },
+              {
+                "key": "une",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-PS-FLOWERS-1",
+                  "version": 1
+                }
+              },
+              {
+                "key": "trois",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B5-PS-FLOWERS-3-TRIANGLE",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "deux"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-MS-1216-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-MS-1216-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-MS-1216-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-MS-1216-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-MS-1216-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are DEC-ILLUS-01 candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-OKA-CARRY-BALL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka porte une balle dans ses bras.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1216-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-MANGO-2",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Des mangues.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1216-1:choice:deux"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-MANGO-3",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Des mangues.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1216-1:choice:trois"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-MANGO-4",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Des mangues.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1216-1:choice:quatre",
+          "MS:ms1216-2:choice:quatre"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-OKA-TAKE-CUP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka prend une tasse sur la table.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1216-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-MANGO-2-LINE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Des mangues.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1216-2:choice:deux"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-MANGO-3-LINE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Des mangues.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1216-2:choice:trois"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-DEMO-CUPS-PAIR",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "En haut trois tasses, en bas une tasse.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1216-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-PS-FLOWERS-2-DIAGONAL",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Des fleurs.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1216-3:choice:deux"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-PS-FLOWERS-1",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Des fleurs.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1216-3:choice:une"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B5-PS-FLOWERS-3-TRIANGLE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Des fleurs.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1216-3:choice:trois"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1216-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1216-1:intro_audio"
+        ],
+        "transcriptFr": "C’est jour de marché. Exemple : Oka a une balle. Son ami lui en donne une autre. Maintenant, Oka a deux balles."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1216-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1216-1:prompt_audio"
+        ],
+        "transcriptFr": "Malia a deux mangues. Maman lui en donne une autre. Touche l’image avec toutes ses mangues."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1216-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1216-1:help_audio"
+        ],
+        "transcriptFr": "Pense aux deux mangues, puis ajoutes-en une. Compte les mangues de chaque image."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1216-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1216-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : deux mangues et encore une, cela fait trois mangues."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1216-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1216-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Deux mangues, et une de plus : compte bien."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1216-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1216-2:intro_audio"
+        ],
+        "transcriptFr": "Exemple : il y a trois tasses sur la table. Oka en prend une. Il en reste deux."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1216-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1216-2:prompt_audio"
+        ],
+        "transcriptFr": "Sur l’étal, il y a quatre mangues. Une dame en achète une. Touche l’image des mangues qui restent."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1216-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1216-2:help_audio"
+        ],
+        "transcriptFr": "Quatre mangues, et une s’en va. Il en reste moins qu’avant."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1216-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1216-2:positive_audio"
+        ],
+        "transcriptFr": "Bravo : quatre mangues, une de moins. Il en reste trois."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1216-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1216-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Une mangue est partie : il en reste une de moins."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1216-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1216-3:intro_audio"
+        ],
+        "transcriptFr": "Exemple : en haut, trois tasses. En bas, une seule tasse. Pour en avoir autant en bas, il en manque deux."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1216-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1216-3:prompt_audio"
+        ],
+        "transcriptFr": "Malia veut un bouquet de quatre fleurs. Elle en a déjà deux. Touche l’image des fleurs qui manquent."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1216-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1216-3:help_audio"
+        ],
+        "transcriptFr": "Pars de deux et compte jusqu’à quatre. Combien de fleurs ajoutes-tu ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1216-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1216-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : deux fleurs et encore deux, cela fait quatre fleurs."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1216-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1216-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Pars de deux, et compte jusqu’à quatre sur tes doigts."
+      }
+    ]
+  }
+}

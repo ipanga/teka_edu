@@ -1,0 +1,497 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-GS-1215",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "GS",
+    "plannedDate": "2026-12-21",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Pourquoi Malia court-elle ?",
+      "parentSummaryFr": "Votre enfant écoute l’histoire de Malia, qui rapporte des mangues du marché avant la fête. Il trouve pourquoi elle court, ce qu’elle fait juste avant de partager les mangues, et pourquoi Grand-père appelle la famille. Les images ne donnent pas la réponse : il faut écouter. À la maison, demandez-lui de vous raconter l’histoire. C’est facultatif.",
+      "objectiveIds": [
+        "LAN.STORY.GS.01",
+        "LAN.STORY.GS.02"
+      ],
+      "activities": [
+        {
+          "key": "gs1221-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.STORY.GS.01",
+          "introFr": "Écoute l’histoire de Malia. Ce matin, Malia et sa maman achètent des mangues au marché. Sur le chemin du retour, Malia entend le tonnerre. De gros nuages gris couvrent le ciel. Malia serre son panier et se met à courir vers la maison.",
+          "introIllustration": {
+            "mediaId": "MED2-DEC-ART-STORY-MARKET",
+            "version": 1
+          },
+          "promptFr": "Pourquoi Malia court-elle ? Touche l’image qui montre la raison.",
+          "helpFr": "Écoute encore les indices : le tonnerre, les gros nuages gris. Qu’est-ce qui va bientôt tomber du ciel ?",
+          "positiveFr": "Oui : la pluie arrive. Malia court pour ne pas être mouillée, avec ses mangues.",
+          "retryFr": "Pas encore. C’est le matin, et aucun animal ne la suit. Pense au tonnerre et aux nuages gris.",
+          "params": {
+            "choices": [
+              {
+                "key": "pluie",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-RAIN",
+                  "version": 1
+                }
+              },
+              {
+                "key": "nuit",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-SKY-EVENING",
+                  "version": 1
+                }
+              },
+              {
+                "key": "chien",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-PS-DOG",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "pluie"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-GS-1221-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-GS-1221-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-GS-1221-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-GS-1221-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-GS-1221-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1221-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.STORY.GS.02",
+          "introFr": "La suite de l’histoire. Malia arrive à la maison juste avant la grosse pluie. Elle pose son panier. Les mangues sont un peu sales : elle les lave dans une bassine. Ensuite, elle les partage avec sa famille.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-GS-RAIN",
+            "version": 1
+          },
+          "promptFr": "Que fait Malia juste avant de partager les mangues ?",
+          "helpFr": "Raconte l’histoire dans l’ordre, avec un doigt pour chaque moment. Quel moment vient juste avant le partage ?",
+          "positiveFr": "Oui : elle lave les mangues, et juste après, elle les partage.",
+          "retryFr": "Pas encore. Ce moment-là arrive plus tôt. Cherche celui qui touche le partage, juste avant lui.",
+          "params": {
+            "choices": [
+              {
+                "key": "abri",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-STORY-RAIN-SHELTER",
+                  "version": 1
+                }
+              },
+              {
+                "key": "laver",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-STORY-WASH",
+                  "version": 1
+                }
+              },
+              {
+                "key": "marche",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-STORY-MARKET",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "laver"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-GS-1221-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-GS-1221-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-GS-1221-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-GS-1221-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-GS-1221-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "gs1221-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "LAN.STORY.GS.01",
+          "introFr": "Le soir, il ne pleut plus. Les étoiles brillent. Grand-père sort son tam-tam. Il appelle : « Venez tous dans la cour ! » Malia et sa maman arrivent en souriant.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-SKY-EVENING",
+            "version": 1
+          },
+          "promptFr": "Pourquoi Grand-père appelle-t-il toute la famille dans la cour ?",
+          "helpFr": "Écoute encore : Grand-père sort son tam-tam. Que fait-on avec un tam-tam, le soir, tous ensemble ?",
+          "positiveFr": "Oui : avec le tam-tam, la famille va chanter et danser dans la cour.",
+          "retryFr": "Pas encore. Il fait nuit : on ne va pas au marché. Pense au tam-tam de Grand-père.",
+          "params": {
+            "choices": [
+              {
+                "key": "laver",
+                "labelFr": "première image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-STORY-WASH",
+                  "version": 1
+                }
+              },
+              {
+                "key": "marche",
+                "labelFr": "deuxième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-STORY-MARKET",
+                  "version": 1
+                }
+              },
+              {
+                "key": "danser",
+                "labelFr": "troisième image",
+                "illustration": {
+                  "mediaId": "MED2-DEC-ART-STORY-DANCE",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "danser"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-GS-1221-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-GS-1221-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-GS-1221-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-GS-1221-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-GS-1221-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are DEC-ILLUS-01 candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-DEC-ART-STORY-MARKET",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Malia et sa maman achètent des mangues au marché.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): December story scene 1. A girl (Malia, about 5, braids, yellow dress) and her mother buy mangoes at a market stall. Keep Malia's design identical in every story scene.",
+        "usedBy": [
+          "GS:gs1221-1:intro_illustration",
+          "GS:gs1221-2:choice:marche",
+          "GS:gs1221-3:choice:marche"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-RAIN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La pluie tombe sur la cour.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1221-1:choice:pluie",
+          "GS:gs1221-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-SKY-EVENING",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Le ciel du soir, avec la lune et des étoiles.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1221-1:choice:nuit",
+          "GS:gs1221-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-DOG",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Un chien.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "GS:gs1221-1:choice:chien"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-STORY-RAIN-SHELTER",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Il pleut : Malia court s’abriter sous le toit.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): Story scene. Same Malia runs under the roof of the house as rain starts; her basket of mangoes in her arms.",
+        "usedBy": [
+          "GS:gs1221-2:choice:abri"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-STORY-WASH",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "Malia lave les mangues dans une bassine.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): Story scene 2. Same Malia washes mangoes in a basin of water in the courtyard.",
+        "usedBy": [
+          "GS:gs1221-2:choice:laver",
+          "GS:gs1221-3:choice:laver"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-ART-STORY-DANCE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "GS"
+        ],
+        "altFr": "La famille chante et danse dans la cour.",
+        "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): Story scene 4. Same family sings and dances in the courtyard in the evening; festive but secular (no religious symbols, no text).",
+        "usedBy": [
+          "GS:gs1221-3:choice:danser"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1221-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1221-1:intro_audio"
+        ],
+        "transcriptFr": "Écoute l’histoire de Malia. Ce matin, Malia et sa maman achètent des mangues au marché. Sur le chemin du retour, Malia entend le tonnerre. De gros nuages gris couvrent le ciel. Malia serre son panier et se met à courir vers la maison."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1221-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1221-1:prompt_audio"
+        ],
+        "transcriptFr": "Pourquoi Malia court-elle ? Touche l’image qui montre la raison."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1221-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1221-1:help_audio"
+        ],
+        "transcriptFr": "Écoute encore les indices : le tonnerre, les gros nuages gris. Qu’est-ce qui va bientôt tomber du ciel ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1221-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1221-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : la pluie arrive. Malia court pour ne pas être mouillée, avec ses mangues."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1221-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1221-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. C’est le matin, et aucun animal ne la suit. Pense au tonnerre et aux nuages gris."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1221-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1221-2:intro_audio"
+        ],
+        "transcriptFr": "La suite de l’histoire. Malia arrive à la maison juste avant la grosse pluie. Elle pose son panier. Les mangues sont un peu sales : elle les lave dans une bassine. Ensuite, elle les partage avec sa famille."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1221-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1221-2:prompt_audio"
+        ],
+        "transcriptFr": "Que fait Malia juste avant de partager les mangues ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1221-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1221-2:help_audio"
+        ],
+        "transcriptFr": "Raconte l’histoire dans l’ordre, avec un doigt pour chaque moment. Quel moment vient juste avant le partage ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1221-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1221-2:positive_audio"
+        ],
+        "transcriptFr": "Oui : elle lave les mangues, et juste après, elle les partage."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1221-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1221-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Ce moment-là arrive plus tôt. Cherche celui qui touche le partage, juste avant lui."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1221-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1221-3:intro_audio"
+        ],
+        "transcriptFr": "Le soir, il ne pleut plus. Les étoiles brillent. Grand-père sort son tam-tam. Il appelle : « Venez tous dans la cour ! » Malia et sa maman arrivent en souriant."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1221-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1221-3:prompt_audio"
+        ],
+        "transcriptFr": "Pourquoi Grand-père appelle-t-il toute la famille dans la cour ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1221-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1221-3:help_audio"
+        ],
+        "transcriptFr": "Écoute encore : Grand-père sort son tam-tam. Que fait-on avec un tam-tam, le soir, tous ensemble ?"
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1221-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1221-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : avec le tam-tam, la famille va chanter et danser dans la cour."
+      },
+      {
+        "mediaId": "MED2-DEC-V-GS-1221-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "GS"
+        ],
+        "usedBy": [
+          "GS:gs1221-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Il fait nuit : on ne va pas au marché. Pense au tam-tam de Grand-père."
+      }
+    ]
+  }
+}

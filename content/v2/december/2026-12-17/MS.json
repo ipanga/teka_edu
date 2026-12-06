@@ -1,0 +1,704 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-1213",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-12-17",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Cinq, c’est trois et deux",
+      "parentSummaryFr": "Votre enfant partage cinq mangues entre deux places (trois et deux), pose une banane de plus pour trouver le nombre suivant, puis cherche le groupe qui a autant de cailloux que le modèle (six). À la maison, si vous voulez, partagez cinq petits objets entre vos deux mains : « trois ici, combien là ? ». C’est facultatif.",
+      "objectiveIds": [
+        "MAT.CARD.MS.02"
+      ],
+      "activities": [
+        {
+          "key": "ms1217-1",
+          "kind": "build_collection",
+          "objectiveId": "MAT.CARD.MS.02",
+          "introFr": "Exemple : deux cailloux d’un côté, quatre cailloux de l’autre. Ensemble, cela fait six cailloux. Un nombre peut se partager en deux groupes.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B2-GS-DEMO-PEBBLE-2-4",
+            "version": 1
+          },
+          "promptFr": "Malia a cinq mangues. Mets-en trois dans le panier, et toutes les autres sur la table.",
+          "helpFr": "Pose d’abord trois mangues dans le panier. Puis pose celles qui restent sur la table.",
+          "positiveFr": "Oui : trois dans le panier, deux sur la table. Cinq, c’est trois et deux.",
+          "retryFr": "Pas encore. Trois mangues vont dans le panier, et toutes les autres sur la table.",
+          "params": {
+            "token": {
+              "labelFr": "mangue",
+              "illustration": {
+                "mediaId": "MED2-P04-ART-B3-MS-MANGO",
+                "version": 1
+              }
+            },
+            "supply": 5,
+            "targets": [
+              {
+                "key": "panier",
+                "labelFr": "le panier",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-BASKET",
+                  "version": 2
+                },
+                "count": 3
+              },
+              {
+                "key": "table",
+                "labelFr": "la table",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-MS-TABLE",
+                  "version": 1
+                },
+                "count": 2
+              }
+            ],
+            "showNumbers": false
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-MS-1217-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-MS-1217-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-MS-1217-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-MS-1217-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-MS-1217-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1217-2",
+          "kind": "build_collection",
+          "objectiveId": "MAT.CARD.MS.02",
+          "introFr": "Exemple : l’ami d’Oka a deux tasses. Oka lui en donne une de plus. Maintenant, il en a trois. Trois, c’est le nombre qui vient après deux.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-PS-OKA-GIVE-CUP",
+            "version": 1
+          },
+          "promptFr": "Pose quatre bananes sur la natte. Dans le panier, pose une banane de plus que sur la natte.",
+          "helpFr": "Fais d’abord la natte. Pour le panier, fais pareil, puis ajoute encore une banane.",
+          "positiveFr": "Bravo : quatre sur la natte, cinq dans le panier. Cinq vient après quatre.",
+          "retryFr": "Pas encore. Le panier a juste une banane de plus que la natte.",
+          "params": {
+            "token": {
+              "labelFr": "banane",
+              "illustration": {
+                "mediaId": "MED2-PILOT-ART-BANANA",
+                "version": 2
+              }
+            },
+            "supply": 11,
+            "targets": [
+              {
+                "key": "natte",
+                "labelFr": "la natte",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-MAT",
+                  "version": 1
+                },
+                "count": 4
+              },
+              {
+                "key": "panier",
+                "labelFr": "le panier",
+                "illustration": {
+                  "mediaId": "MED2-PILOT-ART-BASKET",
+                  "version": 2
+                },
+                "count": 5
+              }
+            ],
+            "showNumbers": false
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-MS-1217-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-MS-1217-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-MS-1217-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-MS-1217-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-MS-1217-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1217-3",
+          "kind": "match_equal_sets",
+          "objectiveId": "MAT.CARD.MS.02",
+          "introFr": "Exemple : trois tasses en haut et une tasse en bas. Ensemble, cela fait quatre tasses.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-PS-DEMO-CUPS-PAIR",
+            "version": 1
+          },
+          "promptFr": "Touche le groupe qui a autant de cailloux que le modèle.",
+          "helpFr": "Compte les cailloux serrés du modèle. Puis compte chaque groupe.",
+          "positiveFr": "Oui : six cailloux, autant que le modèle. Six, c’est cinq et encore un.",
+          "retryFr": "Pas encore. Écartés ou serrés, compte chaque caillou une seule fois.",
+          "params": {
+            "model": {
+              "key": "modele",
+              "labelFr": "le modèle",
+              "illustration": {
+                "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-6-COMPACT",
+                "version": 1
+              },
+              "quantity": 6,
+              "distribution": "compact"
+            },
+            "groups": [
+              {
+                "key": "premier",
+                "labelFr": "premier groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-5-SPREAD",
+                  "version": 1
+                },
+                "quantity": 5,
+                "distribution": "spread"
+              },
+              {
+                "key": "deuxieme",
+                "labelFr": "deuxième groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-4-SPREAD",
+                  "version": 1
+                },
+                "quantity": 4,
+                "distribution": "spread"
+              },
+              {
+                "key": "troisieme",
+                "labelFr": "troisième groupe",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-6-SPREAD",
+                  "version": 1
+                },
+                "quantity": 6,
+                "distribution": "spread"
+              }
+            ]
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-MS-1217-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-MS-1217-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-MS-1217-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-MS-1217-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-MS-1217-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are DEC-ILLUS-01 candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-DEMO-PEBBLE-2-4",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "À gauche, deux cailloux bien écartés. À droite, quatre cailloux serrés.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1217-1:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-MS-MANGO",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une mangue jaune et orange.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1217-1:token"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-BASKET",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un panier tressé, vide.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1217-1:target:panier",
+          "MS:ms1217-2:target:panier"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-MS-TABLE",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une table vide.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1217-1:target:table"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-OKA-GIVE-CUP",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Oka donne une tasse à son ami.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1217-2:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-PILOT-ART-BANANA",
+        "version": 2,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une banane jaune.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1217-2:token"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-MAT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Une natte.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1217-2:target:natte"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-PS-DEMO-CUPS-PAIR",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "En haut trois tasses, en bas une tasse.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1217-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-6-COMPACT",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un caillou.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1217-3:model"
+        ],
+        "group": {
+          "quantity": 6,
+          "layout": "COMPACT",
+          "shellStyle": "MED2-P04-ART-B2-GS-PEBBLE",
+          "cells": [
+            [
+              16,
+              12
+            ],
+            [
+              24,
+              12
+            ],
+            [
+              12,
+              20
+            ],
+            [
+              20,
+              20
+            ],
+            [
+              28,
+              20
+            ],
+            [
+              20,
+              28
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-5-SPREAD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un caillou.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1217-3:group:premier"
+        ],
+        "group": {
+          "quantity": 5,
+          "layout": "SPREAD",
+          "shellStyle": "MED2-P04-ART-B2-GS-PEBBLE",
+          "cells": [
+            [
+              6,
+              6
+            ],
+            [
+              34,
+              6
+            ],
+            [
+              13,
+              20
+            ],
+            [
+              20,
+              34
+            ],
+            [
+              34,
+              34
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-4-SPREAD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un caillou.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1217-3:group:deuxieme"
+        ],
+        "group": {
+          "quantity": 4,
+          "layout": "SPREAD",
+          "shellStyle": "MED2-P04-ART-B2-GS-PEBBLE",
+          "cells": [
+            [
+              6,
+              6
+            ],
+            [
+              34,
+              6
+            ],
+            [
+              13,
+              20
+            ],
+            [
+              34,
+              34
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-PEBBLE-6-SPREAD",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un caillou.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1217-3:group:troisieme"
+        ],
+        "group": {
+          "quantity": 6,
+          "layout": "SPREAD",
+          "shellStyle": "MED2-P04-ART-B2-GS-PEBBLE",
+          "cells": [
+            [
+              6,
+              6
+            ],
+            [
+              20,
+              6
+            ],
+            [
+              27,
+              20
+            ],
+            [
+              6,
+              34
+            ],
+            [
+              20,
+              34
+            ],
+            [
+              34,
+              34
+            ]
+          ]
+        }
+      },
+      {
+        "mediaId": "MED2-P04-ART-B2-GS-PEBBLE",
+        "version": 1,
+        "kind": "illustration",
+        "role": "style-master",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Un caillou.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes. Single sprite repeated by the player at the group cells; never shown alone here.",
+        "usedBy": []
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1217-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1217-1:intro_audio"
+        ],
+        "transcriptFr": "Exemple : deux cailloux d’un côté, quatre cailloux de l’autre. Ensemble, cela fait six cailloux. Un nombre peut se partager en deux groupes."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1217-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1217-1:prompt_audio"
+        ],
+        "transcriptFr": "Malia a cinq mangues. Mets-en trois dans le panier, et toutes les autres sur la table."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1217-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1217-1:help_audio"
+        ],
+        "transcriptFr": "Pose d’abord trois mangues dans le panier. Puis pose celles qui restent sur la table."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1217-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1217-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : trois dans le panier, deux sur la table. Cinq, c’est trois et deux."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1217-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1217-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Trois mangues vont dans le panier, et toutes les autres sur la table."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1217-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1217-2:intro_audio"
+        ],
+        "transcriptFr": "Exemple : l’ami d’Oka a deux tasses. Oka lui en donne une de plus. Maintenant, il en a trois. Trois, c’est le nombre qui vient après deux."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1217-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1217-2:prompt_audio"
+        ],
+        "transcriptFr": "Pose quatre bananes sur la natte. Dans le panier, pose une banane de plus que sur la natte."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1217-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1217-2:help_audio"
+        ],
+        "transcriptFr": "Fais d’abord la natte. Pour le panier, fais pareil, puis ajoute encore une banane."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1217-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1217-2:positive_audio"
+        ],
+        "transcriptFr": "Bravo : quatre sur la natte, cinq dans le panier. Cinq vient après quatre."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1217-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1217-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Le panier a juste une banane de plus que la natte."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1217-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1217-3:intro_audio"
+        ],
+        "transcriptFr": "Exemple : trois tasses en haut et une tasse en bas. Ensemble, cela fait quatre tasses."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1217-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1217-3:prompt_audio"
+        ],
+        "transcriptFr": "Touche le groupe qui a autant de cailloux que le modèle."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1217-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1217-3:help_audio"
+        ],
+        "transcriptFr": "Compte les cailloux serrés du modèle. Puis compte chaque groupe."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1217-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1217-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : six cailloux, autant que le modèle. Six, c’est cinq et encore un."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1217-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1217-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Écartés ou serrés, compte chaque caillou une seule fois."
+      }
+    ],
+    "groupCanvas": {
+      "grid": 40,
+      "rule": "Every <SPRITE>-Q-LAYOUT id is an alias of its single sprite (same bytes, same digest), never a drawing of a collection. The player repeats the single sprite at the fixed cells for the lesson quantity and distribution."
+    }
+  }
+}

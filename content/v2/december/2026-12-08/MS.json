@@ -1,0 +1,472 @@
+{
+  "schema": "teka-v2-month-candidate/1",
+  "status": "authoring_only",
+  "lessonId": "LSN2-MS-1206",
+  "version": 1,
+  "fixture": {
+    "fixture": "teka-v2-pilot-fixture/1",
+    "provisional": true,
+    "grade": "MS",
+    "plannedDate": "2026-12-08",
+    "mediaPinning": "unpinned",
+    "lesson": {
+      "schema": "teka-v2-pilot/1",
+      "titleFr": "Sur quelle case est Oka ?",
+      "parentSummaryFr": "Votre enfant compte les cases d’une bande depuis le début et trouve la bande où Oka est sur la troisième, la quatrième ou la cinquième case. À la maison, si vous voulez, alignez quelques objets et demandez « lequel est le deuxième ? ». C’est facultatif.",
+      "objectiveIds": [
+        "MAT.ORD.MS.01"
+      ],
+      "activities": [
+        {
+          "key": "ms1208-1",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.ORD.MS.01",
+          "introFr": "Sur la bande, il y a sept cases. On compte toujours depuis le début, la case de la feuille. Exemple : un, deux, trois, quatre, cinq, six. Ici, Oka est sur la sixième case.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-GS-WEEK-DEMO-SAT-SUN",
+            "version": 1
+          },
+          "promptFr": "Touche la bande où Oka est sur la troisième case.",
+          "helpFr": "Pose ton doigt sur la première case, la feuille. Avance en comptant les cases.",
+          "positiveFr": "Oui : un, deux, trois. Oka est sur la troisième case.",
+          "retryFr": "Pas encore. Compte les cases depuis la feuille, sans en sauter.",
+          "params": {
+            "choices": [
+              {
+                "key": "case-4",
+                "labelFr": "Oka sur la balle",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-WEEK-OKA-4",
+                  "version": 1
+                }
+              },
+              {
+                "key": "case-3",
+                "labelFr": "Oka sur le coquillage",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-WEEK-OKA-3",
+                  "version": 1
+                }
+              },
+              {
+                "key": "case-2",
+                "labelFr": "Oka sur la fleur",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-WEEK-OKA-2",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "case-3"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-MS-1208-1-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-MS-1208-1-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-MS-1208-1-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-MS-1208-1-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-MS-1208-1-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1208-2",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.ORD.MS.01",
+          "introFr": "Rappelle-toi : on part de la feuille, la première case. Chaque case compte une seule fois.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-GS-WEEK-DEMO-SAT-SUN",
+            "version": 1
+          },
+          "promptFr": "Touche la bande où Oka est sur la quatrième case.",
+          "helpFr": "Compte les cases avec ton doigt, depuis la feuille. Regarde où est Oka.",
+          "positiveFr": "Bravo : un, deux, trois, quatre. Oka est sur la quatrième case.",
+          "retryFr": "Pas encore. Recompte depuis la feuille, une case à la fois.",
+          "params": {
+            "choices": [
+              {
+                "key": "case-3",
+                "labelFr": "Oka sur le coquillage",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-WEEK-OKA-3",
+                  "version": 1
+                }
+              },
+              {
+                "key": "case-5",
+                "labelFr": "Oka sur la tasse",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-WEEK-OKA-5",
+                  "version": 1
+                }
+              },
+              {
+                "key": "case-4",
+                "labelFr": "Oka sur la balle",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-WEEK-OKA-4",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "case-4"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-MS-1208-2-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-MS-1208-2-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-MS-1208-2-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-MS-1208-2-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-MS-1208-2-RETRY",
+            "version": 1
+          }
+        },
+        {
+          "key": "ms1208-3",
+          "kind": "listen_and_choose",
+          "objectiveId": "MAT.ORD.MS.01",
+          "introFr": "Encore l’exemple : on compte les cases depuis la feuille. Oka peut être sur n’importe quelle case de la bande.",
+          "introIllustration": {
+            "mediaId": "MED2-P04-ART-B3-GS-WEEK-DEMO-SAT-SUN",
+            "version": 1
+          },
+          "promptFr": "Touche la bande où Oka est sur la cinquième case.",
+          "helpFr": "Compte une case à la fois, depuis la feuille, en touchant chaque case.",
+          "positiveFr": "Oui : Oka est sur la cinquième case, la case de la tasse.",
+          "retryFr": "Pas encore. Compte bien depuis la feuille, sans sauter de case.",
+          "params": {
+            "choices": [
+              {
+                "key": "case-5",
+                "labelFr": "Oka sur la tasse",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-WEEK-OKA-5",
+                  "version": 1
+                }
+              },
+              {
+                "key": "case-4",
+                "labelFr": "Oka sur la balle",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-WEEK-OKA-4",
+                  "version": 1
+                }
+              },
+              {
+                "key": "case-2",
+                "labelFr": "Oka sur la fleur",
+                "illustration": {
+                  "mediaId": "MED2-P04-ART-B3-GS-WEEK-OKA-2",
+                  "version": 1
+                }
+              }
+            ],
+            "correctKey": "case-5"
+          },
+          "introAudio": {
+            "mediaId": "MED2-DEC-V-MS-1208-3-INTRO",
+            "version": 1
+          },
+          "promptAudio": {
+            "mediaId": "MED2-DEC-V-MS-1208-3-PROMPT",
+            "version": 1
+          },
+          "helpAudio": {
+            "mediaId": "MED2-DEC-V-MS-1208-3-HELP",
+            "version": 1
+          },
+          "positiveAudio": {
+            "mediaId": "MED2-DEC-V-MS-1208-3-POS",
+            "version": 1
+          },
+          "retryAudio": {
+            "mediaId": "MED2-DEC-V-MS-1208-3-RETRY",
+            "version": 1
+          }
+        }
+      ]
+    }
+  },
+  "media": {
+    "schema": "teka-v2-pilot-media-requests/1",
+    "provisional": true,
+    "note": "Requests only: no bytes, digests or approval. French audio is a local Piper candidate until listening and rights reviews; new pictures are DEC-ILLUS-01 candidates.",
+    "illustrationStyle": "One flat, warm, child-friendly style matching the Le jardin d'Oka library. Plain light background. One subject per picture unless the brief says otherwise. No text, letters, numerals, arrows, ticks or highlights except typographic letter and numeral cards.",
+    "requests": [
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-WEEK-DEMO-SAT-SUN",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "Deux bandes de sept cases : Oka est sur la sixième, puis sur la septième.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1208-1:intro_illustration",
+          "MS:ms1208-2:intro_illustration",
+          "MS:ms1208-3:intro_illustration"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-WEEK-OKA-4",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "La bande de sept cases : Oka est sur la quatrième, la case de la balle.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1208-1:choice:case-4",
+          "MS:ms1208-2:choice:case-4",
+          "MS:ms1208-3:choice:case-4"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-WEEK-OKA-3",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "La bande de sept cases : Oka est sur la troisième, la case du coquillage.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1208-1:choice:case-3",
+          "MS:ms1208-2:choice:case-3"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-WEEK-OKA-2",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "La bande de sept cases : Oka est sur la deuxième, la case de la fleur.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1208-1:choice:case-2",
+          "MS:ms1208-3:choice:case-2"
+        ]
+      },
+      {
+        "mediaId": "MED2-P04-ART-B3-GS-WEEK-OKA-5",
+        "version": 1,
+        "kind": "illustration",
+        "grades": [
+          "MS"
+        ],
+        "altFr": "La bande de sept cases : Oka est sur la cinquième, la case de la tasse.",
+        "contentDetail": "LIBRARY: reused, unchanged bytes.",
+        "usedBy": [
+          "MS:ms1208-2:choice:case-5",
+          "MS:ms1208-3:choice:case-5"
+        ]
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1208-1-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1208-1:intro_audio"
+        ],
+        "transcriptFr": "Sur la bande, il y a sept cases. On compte toujours depuis le début, la case de la feuille. Exemple : un, deux, trois, quatre, cinq, six. Ici, Oka est sur la sixième case."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1208-1-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1208-1:prompt_audio"
+        ],
+        "transcriptFr": "Touche la bande où Oka est sur la troisième case."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1208-1-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1208-1:help_audio"
+        ],
+        "transcriptFr": "Pose ton doigt sur la première case, la feuille. Avance en comptant les cases."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1208-1-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1208-1:positive_audio"
+        ],
+        "transcriptFr": "Oui : un, deux, trois. Oka est sur la troisième case."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1208-1-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1208-1:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Compte les cases depuis la feuille, sans en sauter."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1208-2-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1208-2:intro_audio"
+        ],
+        "transcriptFr": "Rappelle-toi : on part de la feuille, la première case. Chaque case compte une seule fois."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1208-2-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1208-2:prompt_audio"
+        ],
+        "transcriptFr": "Touche la bande où Oka est sur la quatrième case."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1208-2-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1208-2:help_audio"
+        ],
+        "transcriptFr": "Compte les cases avec ton doigt, depuis la feuille. Regarde où est Oka."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1208-2-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1208-2:positive_audio"
+        ],
+        "transcriptFr": "Bravo : un, deux, trois, quatre. Oka est sur la quatrième case."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1208-2-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1208-2:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Recompte depuis la feuille, une case à la fois."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1208-3-INTRO",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1208-3:intro_audio"
+        ],
+        "transcriptFr": "Encore l’exemple : on compte les cases depuis la feuille. Oka peut être sur n’importe quelle case de la bande."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1208-3-PROMPT",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1208-3:prompt_audio"
+        ],
+        "transcriptFr": "Touche la bande où Oka est sur la cinquième case."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1208-3-HELP",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1208-3:help_audio"
+        ],
+        "transcriptFr": "Compte une case à la fois, depuis la feuille, en touchant chaque case."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1208-3-POS",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1208-3:positive_audio"
+        ],
+        "transcriptFr": "Oui : Oka est sur la cinquième case, la case de la tasse."
+      },
+      {
+        "mediaId": "MED2-DEC-V-MS-1208-3-RETRY",
+        "version": 1,
+        "kind": "audio",
+        "grades": [
+          "MS"
+        ],
+        "usedBy": [
+          "MS:ms1208-3:retry_audio"
+        ],
+        "transcriptFr": "Pas encore. Compte bien depuis la feuille, sans sauter de case."
+      }
+    ]
+  }
+}
