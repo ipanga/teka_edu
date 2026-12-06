@@ -3,9 +3,11 @@
 -- a reviewed forward migration. This file exists so the rollback rehearsal of docs/v2-phase06/MIGRATION-0027.md is
 -- reproducible, and as the reviewed starting point should the owner ever authorize a database rollback explicitly.
 -- Rehearsed on disposable local clones only. Run as teka_migrator in ONE transaction:
---   psql -X -v ON_ERROR_STOP=1 -1 -f docs/v2-phase06/rollback-0027.sql
+--   psql -X -v ON_ERROR_STOP=1 -f docs/v2-phase06/rollback-0027.sql
+-- The file opens and commits its own transaction (fresh-context review MINOR-2): a failure anywhere changes nothing.
 -- Effect: exact 0026 catalog (objects, constraint, table comment, journal length 27). It REFUSES (and changes nothing)
 -- when a fixture edition outside September exists: the 0026 CHECK it restores would not hold for it.
+BEGIN;
 DO $$
 BEGIN
   IF EXISTS (SELECT 1 FROM pg_catalog.pg_roles WHERE rolname = current_user AND (rolsuper OR rolbypassrls)) THEN
@@ -28,3 +30,4 @@ DROP FUNCTION teka_v2.calendar_day_refusal(jsonb, date);
 ALTER TABLE teka_v2_pilot.lesson_edition ADD CONSTRAINT lesson_edition_pilot_window CHECK (content_origin = 'canonical' or extract(month from assignment_date) = 9);
 COMMENT ON TABLE teka_v2_pilot.lesson_edition IS 'Immutable fixture lesson editorial versions; one route (calendar profile version, grade, September date, slot) per lesson_key.';
 DELETE FROM drizzle.__drizzle_migrations WHERE created_at = 1797100000000;
+COMMIT;
