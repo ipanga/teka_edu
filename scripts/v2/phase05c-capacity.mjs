@@ -108,6 +108,7 @@ function selftest() {
   for (const n of ["teka-pg-test", "pg_local.1"]) if (!passes(guardDbContainer, n)) wrong.push(`container-accept:${n}`);
   for (const n of ["tootiye-prod-web", "mariadb-ovh", CONTAINER, "Bad Name", ""]) if (passes(guardDbContainer, n)) wrong.push(`container-refuse:${n}`);
   wrong.push(...failureSelftest());
+  wrong.push(...attributionSelftest());
   const r = rng(7);
   const [a, b] = [r(), r()];
   if (!(a >= 0 && a < 1 && a !== b) || rng(7)() !== a) wrong.push("rng");
@@ -357,6 +358,7 @@ function describeFailure({ url, method, resourceType, errorText, status, stoppin
   if (method === "POST") category = "writeFailed";
   else if (rscAbort && stopping && (status === 200 || status === undefined)) category = "rscCancelledAtContextStop";
   else if (rscAbort && status === 200) category = "rscCancelledAfter200";
+  else if (code === "ERR_ABORTED" && type === "media" && method === "GET" && u.origin === ORIGIN && stopping) category = "mediaCancelledAtContextStop";
   return { category, code, type, class: classOf(u, method), status: status ?? "none" };
 }
 
@@ -373,8 +375,66 @@ function failureSelftest() {
     [{ url: `${ORIGIN}/api/v2/pilot/children/x`, method: "POST", stopping: true }, "writeFailed"],
     [{ url: `${ORIGIN}/api/v2/pilot/children/x?_rsc=a` }, "failure"],
     [{ url: "http://example.test/app/pilote?_rsc=a" }, "failure"],
+    [{ url: `${ORIGIN}/api/v2/pilot/media/a.wav`, resourceType: "media", stopping: true, status: undefined }, "mediaCancelledAtContextStop"],
+    [{ url: `${ORIGIN}/api/v2/pilot/media/a.wav`, resourceType: "media", stopping: false, status: undefined }, "failure"],
+    [{ url: "http://example.test/a.wav", resourceType: "media", stopping: true }, "failure"],
   ];
   return cases.flatMap(([change, expected], i) => (describeFailure({ ...base, ...change }).category === expected ? [] : [`failure#${i}`]));
+}
+
+/**
+ * B4 (Phase 05-C closure): attribution of media aborts. A page-side hook reports every media source change, source
+ * removal and load() with the URL being left (`from`), plus `playing` and element `error` events. A media ERR_ABORTED
+ * is attributed ONLY when the same page left exactly that URL within [-ATTRIBUTE_BEFORE_MS, +ATTRIBUTE_AFTER_MS] of the
+ * failure (the player's single-channel replacement/stop: src/audio.ts) or its main frame navigated in that window.
+ * Anything else stays a real failure; an element `error` while it still has a source is a real failure too.
+ */
+const ATTRIBUTE_BEFORE_MS = 5_000;
+const ATTRIBUTE_AFTER_MS = 2_000;
+const MEDIA_HOOK = `(() => {
+  const P = HTMLMediaElement.prototype;
+  const send = (m) => { try { window.__p05cMedia && window.__p05cMedia({ at: Date.now(), ...m }); } catch {} };
+  const hooked = new WeakSet();
+  const hook = (el) => {
+    if (hooked.has(el)) return;
+    hooked.add(el);
+    el.addEventListener("error", () => { if (el.getAttribute("src")) send({ ev: "error", from: el.currentSrc || el.src, code: (el.error && el.error.code) || 0 }); });
+    el.addEventListener("playing", () => send({ ev: "playing", from: el.currentSrc }));
+  };
+  const d = Object.getOwnPropertyDescriptor(P, "src");
+  Object.defineProperty(P, "src", { configurable: true, enumerable: d.enumerable, get() { return d.get.call(this); },
+    set(v) { hook(this); send({ ev: "src", from: this.currentSrc || this.getAttribute("src") || "" }); d.set.call(this, v); } });
+  const removeAttribute = Element.prototype.removeAttribute;
+  P.removeAttribute = function (n) { if (String(n).toLowerCase() === "src") { hook(this); send({ ev: "removeSrc", from: this.currentSrc || this.getAttribute("src") || "" }); } return removeAttribute.call(this, n); };
+  const load = P.load;
+  P.load = function () { hook(this); send({ ev: "load", from: this.currentSrc || "" }); return load.call(this); };
+})();`;
+
+/** failure {url, at} + that page's log [{at, ev, from}] -> {category, lagMs} (pure; selftested). */
+function attributeMedia(failure, log) {
+  const near = (e) => e.at >= failure.at - ATTRIBUTE_BEFORE_MS && e.at <= failure.at + ATTRIBUTE_AFTER_MS;
+  const left = log.filter((e) => near(e) && ["src", "removeSrc", "load"].includes(e.ev) && e.from === failure.url);
+  if (left.length) return { category: "mediaSupersededByPlayer", lagMs: Math.min(...left.map((e) => Math.abs(failure.at - e.at))) };
+  const nav = log.filter((e) => near(e) && e.ev === "nav");
+  if (nav.length) return { category: "mediaAbortedByNavigation", lagMs: Math.min(...nav.map((e) => Math.abs(failure.at - e.at))) };
+  return { category: "failure", lagMs: null };
+}
+
+function attributionSelftest() {
+  const url = `${ORIGIN}/api/v2/pilot/media/a.wav`;
+  const f = { url, at: 100_000 };
+  const cases = [
+    [[{ at: 99_990, ev: "src", from: url }], "mediaSupersededByPlayer"],
+    [[{ at: 100_500, ev: "removeSrc", from: url }], "mediaSupersededByPlayer"],
+    [[{ at: 99_000, ev: "load", from: url }], "mediaSupersededByPlayer"],
+    [[{ at: 99_990, ev: "src", from: `${ORIGIN}/api/v2/pilot/media/b.wav` }], "failure"],
+    [[{ at: 90_000, ev: "src", from: url }], "failure"],
+    [[{ at: 103_000, ev: "removeSrc", from: url }], "failure"],
+    [[{ at: 99_999, ev: "playing", from: url }, { at: 99_999, ev: "error", from: url }], "failure"],
+    [[{ at: 100_100, ev: "nav", from: "" }], "mediaAbortedByNavigation"],
+    [[], "failure"],
+  ];
+  return cases.flatMap(([log, expected], i) => (attributeMedia(f, log).category === expected ? [] : [`attribution#${i}`]));
 }
 
 function groupFailures(labels) {
@@ -387,7 +447,10 @@ function groupFailures(labels) {
   return { groups: sorted.slice(0, 40), omitted: sorted.slice(40).reduce((n, g) => n + g.count, 0) };
 }
 
-function observe(page, statuses, phase, writes) {
+function observe(page, statuses, phase, writes, log) {
+  page.on("framenavigated", (frame) => {
+    if (frame === page.mainFrame()) log.push({ at: Date.now(), ev: "nav", from: "" });
+  });
   const into = () => (phase.stopping ? phase.stopRecords : phase.records);
   page.on("requestfinished", async (r) => {
     const records = into();
@@ -403,7 +466,8 @@ function observe(page, statuses, phase, writes) {
   });
   page.on("requestfailed", (r) => {
     const failure = describeFailure({ url: r.url(), method: r.method(), resourceType: r.resourceType(), errorText: r.failure()?.errorText, status: statuses.get(r), stopping: phase.stopping });
-    into().push({ cls: failure.class, method: r.method(), status: 0, ms: null, bytes: 0, failure });
+    const at = Date.now();
+    into().push({ cls: failure.class, method: r.method(), status: 0, ms: null, bytes: 0, failure, media: failure.type === "media" && failure.code === "ERR_ABORTED" && failure.category === "failure" ? { url: r.url(), at, log } : null });
   });
 }
 
@@ -514,15 +578,23 @@ async function runSize(browser, fx, size, minutes, seed, db, dbContainer) {
     const context = await browser.newContext({ baseURL: ORIGIN, viewport: { width: 390, height: 844 }, locale: "fr-FR", timezoneId: "Africa/Kinshasa", serviceWorkers: "block" });
     contexts.push(context);
     await context.addCookies([{ name: SESSION_COOKIE, value: h.cookie, url: ORIGIN, httpOnly: true, sameSite: "Lax" }]);
+    const log = [];
+    await context.exposeBinding("__p05cMedia", (_source, m) => {
+      if (m && typeof m === "object" && typeof m.ev === "string") log.push({ at: Number(m.at), ev: m.ev, from: String(m.from ?? ""), code: m.code });
+    });
+    await context.addInitScript(MEDIA_HOOK);
     const page = await context.newPage();
     page.on("response", (r) => statuses.set(r.request(), r.status()));
-    kids.push({ page, base: `/app/pilote/${child.id}`, lesson: fx.lessons[child.grade], rand: rng(seed * 1000 + n) });
+    kids.push({ page, log, base: `/app/pilote/${child.id}`, lesson: fx.lessons[child.grade], rand: rng(seed * 1000 + n) });
   }
   try {
     // Warm-up, not measured: one read of home, one of the library.
     await visit(kids[0].page, kids[0].base, "button.play-btn");
     await visit(kids[0].page, `${kids[0].base}/bibliotheque`, ".act-card");
-    for (const k of kids) observe(k.page, statuses, phase, writeOutcomes);
+    for (const k of kids) {
+      k.log.length = 0; // the warm-up is not measured
+      observe(k.page, statuses, phase, writeOutcomes, k.log);
+    }
     const before = await cgroup();
     const dbBefore = await dbCounters(db);
     const sizeBefore = await dbSize(db);
@@ -589,7 +661,18 @@ async function runSize(browser, fx, size, minutes, seed, db, dbContainer) {
     await Promise.all(contexts.map((c) => c.close().catch(() => {})));
 
     const all = [...records, ...stopRecords];
+    const lags = [];
+    for (const r of all) {
+      if (!r.media) continue;
+      const { category, lagMs } = attributeMedia(r.media, r.media.log);
+      r.failure = { ...r.failure, category };
+      if (lagMs !== null) lags.push(lagMs);
+      r.media = null;
+    }
     const failures = all.flatMap((r) => (r.failure ? [r.failure] : []));
+    const mediaEvents = kids.flatMap((k) => k.log);
+    const mediaEv = (ev) => mediaEvents.filter((e) => e.ev === ev).length;
+    const mediaElementErrors = mediaEv("error");
     const count = (category) => failures.filter((f) => f.category === category).length;
     const httpErrors = all.filter((r) => r.status >= 400);
     const dynamic = records.filter((r) => ["page", "rsc", "api", "write", "media", "libraryMedia"].includes(r.cls)).length;
@@ -597,7 +680,7 @@ async function runSize(browser, fx, size, minutes, seed, db, dbContainer) {
     const ms = (cls) => spread(records.filter((r) => r.cls === cls && r.ms !== null).map((r) => r.ms));
     const half = Math.floor(series.length / 2);
     const med = (rows, key) => percentile(rows.map((r) => r[key]).filter((v) => v !== null), 50);
-    const realFailures = count("failure") + count("writeFailed") + httpErrors.length;
+    const realFailures = count("failure") + count("writeFailed") + httpErrors.length + mediaElementErrors;
     const peakMiB = round(after.peak / 1048576);
     const requestMs = Object.fromEntries(["page", "api", "write", "media", "libraryMedia", "rsc"].map((c) => [c, ms(c)]));
     return {
@@ -611,8 +694,9 @@ async function runSize(browser, fx, size, minutes, seed, db, dbContainer) {
       requests: records.length,
       requestsPerSecond: round(records.length / wall),
       dynamicRequests: dynamic,
-      cancellations: { rscCancelledAfter200: count("rscCancelledAfter200"), rscCancelledAtContextStop: count("rscCancelledAtContextStop") },
-      realFailures: { other: count("failure"), writeFailed: count("writeFailed"), httpErrors: httpErrors.length, httpErrorsByStatus: Object.fromEntries([...new Set(httpErrors.map((r) => r.status))].map((s) => [s, httpErrors.filter((r) => r.status === s).length])), total: realFailures },
+      cancellations: { rscCancelledAfter200: count("rscCancelledAfter200"), rscCancelledAtContextStop: count("rscCancelledAtContextStop"), mediaSupersededByPlayer: count("mediaSupersededByPlayer"), mediaAbortedByNavigation: count("mediaAbortedByNavigation"), mediaCancelledAtContextStop: count("mediaCancelledAtContextStop") },
+      media: { playing: mediaEv("playing"), sourceChanges: mediaEv("src"), sourceRemovals: mediaEv("removeSrc"), loads: mediaEv("load"), navigations: mediaEv("nav"), elementErrors: mediaElementErrors, elementErrorCodes: Object.fromEntries([...new Set(mediaEvents.filter((e) => e.ev === "error").map((e) => e.code))].map((c) => [c, mediaEvents.filter((e) => e.ev === "error" && e.code === c).length])), attributionLagMs: spread(lags), window: { beforeMs: ATTRIBUTE_BEFORE_MS, afterMs: ATTRIBUTE_AFTER_MS } },
+      realFailures: { other: count("failure"), writeFailed: count("writeFailed"), mediaElementErrors, httpErrors: httpErrors.length, httpErrorsByStatus: Object.fromEntries([...new Set(httpErrors.map((r) => r.status))].map((s) => [s, httpErrors.filter((r) => r.status === s).length])), total: realFailures },
       requestFailures: groupFailures(failures),
       nonGetRequestsOutsideProgressWrites: all.filter((r) => r.method !== "GET" && r.cls !== "write").length,
       externalRequests: all.filter((r) => r.cls === "external").length,

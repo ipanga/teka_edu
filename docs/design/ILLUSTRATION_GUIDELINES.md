@@ -1,5 +1,7 @@
 # Illustration guidelines and asset provenance
 
+> **V1 Phase 2 history (print-first gouache, 2026-10).** V2 art direction is « Le jardin d'Oka » with Oka; V2 illustration production follows `TEKA_EDU_V2_MEDIA_ASSET_STRATEGY.md` § Illustration production and `docs/media/illustration-batches.json`. Provenance records below remain valid.
+
 > Codex is the **only** generator of educational illustrations (owner decision). Claude Code only copies originals, makes resize-only WebP derivatives and records provenance. Claude drew no illustration. The interface icons in `shared/icons.js` are simple SVG UI primitives, not educational illustrations.
 
 ## Art direction

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T13:36:31+00:00",
+  "generatedAt": "2026-12-06T13:41:38+00:00",
   "entries": [
     {
       "item": "ref/attested-v1.json",
@@ -99,6 +99,10 @@
     },
     {
       "item": "operator-exact/run.txt",
+      "status": "archived"
+    },
+    {
+      "item": "closing/dbops-real-docker.txt",
       "status": "archived"
     },
     {
@@ -223,6 +227,16 @@
       "item": "job:closing-candidate-web",
       "status": "completed",
       "detail": "exit 0"
+    },
+    {
+      "item": "job:b4-capacity-attempt1",
+      "status": "failed",
+      "detail": "exit 2"
+    },
+    {
+      "item": "job:b4-capacity-20min",
+      "status": "failed",
+      "detail": "exit 2"
     }
   ]
 }

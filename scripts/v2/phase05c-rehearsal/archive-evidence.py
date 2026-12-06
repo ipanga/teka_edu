@@ -69,6 +69,7 @@ for src, dest in {
     "operator-guard-final.log": "operator-guards.txt",
     "review-browser-final.log": "browser-gallery.txt",
     "exact-operator.log": "operator-exact/run.txt",
+    "real-docker-dbops.txt": "closing/dbops-real-docker.txt",
 }.items():
     copy(root / src, dest)
 
@@ -158,6 +159,8 @@ for receipt, item in (
     ("capacity-detached-exit.txt", "job:capacity-sustained"),
     ("closing-validation-exit.txt", "job:closing-consolidated"),
     ("closing-candidate-web-exit.txt", "job:closing-candidate-web"),
+    ("b4-capacity-exit-attempt1.txt", "job:b4-capacity-attempt1"),
+    ("b4-capacity-exit.txt", "job:b4-capacity-20min"),
 ):
     p = root / receipt
     if p.is_file():
