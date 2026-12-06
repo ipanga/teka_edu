@@ -1,0 +1,223 @@
+{
+  "day": "2026-12-02",
+  "batch": "1",
+  "result": "failed",
+  "checks": 656,
+  "grades": {
+    "PS": {
+      "result": "failed",
+      "media": {
+        "illustrations": 7,
+        "wide": 0,
+        "square": 6,
+        "other": 1,
+        "audio": 15,
+        "maxAudioSeconds": 10.35,
+        "sizes": {
+          "288x288": 2,
+          "512x512": 2,
+          "470x318": 1,
+          "256x256": 2
+        }
+      },
+      "title": "Une feuille pour chaque tortue",
+      "lessonId": "pilot.december.LSN2-PS-1202",
+      "kinds": [
+        "build_collection",
+        "build_collection",
+        "compare_quantities"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 2,
+      "picturesChecked": 9,
+      "playerMedia": {
+        "requests": 12,
+        "audio": 5,
+        "bad": 0
+      },
+      "layoutDefects": 2
+    },
+    "MS": {
+      "result": "failed",
+      "media": {
+        "illustrations": 10,
+        "wide": 0,
+        "square": 7,
+        "other": 3,
+        "audio": 15,
+        "maxAudioSeconds": 9.1,
+        "sizes": {
+          "256x256": 5,
+          "512x350": 1,
+          "288x288": 2,
+          "512x260": 1,
+          "438x400": 1
+        }
+      },
+      "title": "Autant de fruits",
+      "lessonId": "pilot.december.LSN2-MS-1202",
+      "kinds": [
+        "build_collection",
+        "match_equal_sets",
+        "build_collection"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 3,
+      "picturesChecked": 11,
+      "playerMedia": {
+        "requests": 14,
+        "audio": 5,
+        "bad": 0
+      },
+      "layoutDefects": 2
+    },
+    "GS": {
+      "result": "failed",
+      "media": {
+        "illustrations": 12,
+        "wide": 0,
+        "square": 9,
+        "other": 3,
+        "audio": 15,
+        "maxAudioSeconds": 11.01,
+        "sizes": {
+          "512x350": 2,
+          "620x286": 1,
+          "512x512": 9
+        }
+      },
+      "title": "Jusqu’à dix",
+      "lessonId": "pilot.december.LSN2-GS-1202",
+      "kinds": [
+        "compare_quantities",
+        "compare_quantities",
+        "match_equal_sets"
+      ],
+      "mixedKinds": true,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 9,
+      "picturesChecked": 13,
+      "playerMedia": {
+        "requests": 11,
+        "audio": 4,
+        "bad": 0
+      },
+      "layoutDefects": 2
+    }
+  },
+  "kindsPlayed": [
+    "build_collection",
+    "compare_quantities",
+    "match_equal_sets"
+  ],
+  "axe": [],
+  "defects": [
+    {
+      "kind": "hover_unstable_at_bottom_edge",
+      "grade": "PS",
+      "step": "practice:ps1202-1",
+      "size": 1440,
+      "stage": "build_collection",
+      "motion": "reduce",
+      "target": "button.option:not([aria-disabled=true])",
+      "flips": 60,
+      "frames": 61
+    },
+    {
+      "kind": "hover_unstable_at_bottom_edge",
+      "grade": "PS",
+      "step": "practice:ps1202-3",
+      "size": 1440,
+      "stage": "compare_quantities",
+      "motion": "reduce",
+      "target": "button.option:not([aria-disabled=true])",
+      "flips": 60,
+      "frames": 61
+    },
+    {
+      "kind": "hover_unstable_at_bottom_edge",
+      "grade": "MS",
+      "step": "practice:ms1202-1",
+      "size": 1440,
+      "stage": "build_collection",
+      "motion": "reduce",
+      "target": "button.option:not([aria-disabled=true])",
+      "flips": 59,
+      "frames": 60
+    },
+    {
+      "kind": "hover_unstable_at_bottom_edge",
+      "grade": "MS",
+      "step": "practice:ms1202-2",
+      "size": 1440,
+      "stage": "match_equal_sets",
+      "motion": "reduce",
+      "target": "button.option:not([aria-disabled=true])",
+      "flips": 60,
+      "frames": 61
+    },
+    {
+      "kind": "hover_unstable_at_bottom_edge",
+      "grade": "GS",
+      "step": "practice:gs1202-1",
+      "size": 1440,
+      "stage": "compare_quantities",
+      "motion": "reduce",
+      "target": "button.option:not([aria-disabled=true])",
+      "flips": 60,
+      "frames": 61
+    },
+    {
+      "kind": "hover_unstable_at_bottom_edge",
+      "grade": "GS",
+      "step": "practice:gs1202-3",
+      "size": 1440,
+      "stage": "match_equal_sets",
+      "motion": "reduce",
+      "target": "button.option:not([aria-disabled=true])",
+      "flips": 60,
+      "frames": 61
+    }
+  ],
+  "screenshots": 30,
+  "failures": [
+    {
+      "grade": "PS",
+      "step": "practice:ps1202-1",
+      "reason": "layout hover_unstable_at_bottom_edge at 1440"
+    },
+    {
+      "grade": "PS",
+      "step": "practice:ps1202-3",
+      "reason": "layout hover_unstable_at_bottom_edge at 1440"
+    },
+    {
+      "grade": "MS",
+      "step": "practice:ms1202-1",
+      "reason": "layout hover_unstable_at_bottom_edge at 1440"
+    },
+    {
+      "grade": "MS",
+      "step": "practice:ms1202-2",
+      "reason": "layout hover_unstable_at_bottom_edge at 1440"
+    },
+    {
+      "grade": "GS",
+      "step": "practice:gs1202-1",
+      "reason": "layout hover_unstable_at_bottom_edge at 1440"
+    },
+    {
+      "grade": "GS",
+      "step": "practice:gs1202-3",
+      "reason": "layout hover_unstable_at_bottom_edge at 1440"
+    }
+  ],
+  "browserVersion": "156.0.8078.4",
+  "layoutChecks": 48,
+  "hoverChecks": 12
+}

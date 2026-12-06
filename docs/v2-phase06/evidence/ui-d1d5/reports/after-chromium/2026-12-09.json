@@ -1,0 +1,123 @@
+{
+  "day": "2026-12-09",
+  "batch": "2",
+  "result": "passed",
+  "checks": 641,
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 9,
+        "wide": 0,
+        "square": 7,
+        "other": 2,
+        "audio": 15,
+        "maxAudioSeconds": 5.97,
+        "sizes": {
+          "512x512": 7,
+          "438x400": 1,
+          "431x406": 1
+        }
+      },
+      "title": "Oka prend, Oka donne",
+      "lessonId": "pilot.december.LSN2-PS-1207",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 2,
+      "groupsChecked": 0,
+      "picturesChecked": 11,
+      "playerMedia": {
+        "requests": 15,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 5,
+        "wide": 0,
+        "square": 0,
+        "other": 5,
+        "audio": 15,
+        "maxAudioSeconds": 7.79,
+        "sizes": {
+          "504x142": 4,
+          "504x288": 1
+        }
+      },
+      "title": "Oka avance sur la bande",
+      "lessonId": "pilot.december.LSN2-MS-1207",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "playerMedia": {
+        "requests": 13,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 18,
+        "wide": 0,
+        "square": 12,
+        "other": 6,
+        "audio": 15,
+        "maxAudioSeconds": 9.77,
+        "sizes": {
+          "360x360": 5,
+          "512x512": 7,
+          "512x362": 3,
+          "512x360": 3
+        }
+      },
+      "title": "Le chiffre et la quantité",
+      "lessonId": "pilot.december.LSN2-GS-1207",
+      "kinds": [
+        "sort_by_group",
+        "sort_by_group",
+        "sort_by_group"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [
+        2,
+        2,
+        3
+      ],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 22,
+      "playerMedia": {
+        "requests": 25,
+        "audio": 5,
+        "bad": 0
+      }
+    }
+  },
+  "kindsPlayed": [
+    "guided_practice",
+    "listen_and_choose",
+    "sort_by_group"
+  ],
+  "axe": [],
+  "defects": [],
+  "screenshots": 26,
+  "failures": [],
+  "browserVersion": "156.0.8078.4",
+  "layoutChecks": 42,
+  "hoverChecks": 10
+}

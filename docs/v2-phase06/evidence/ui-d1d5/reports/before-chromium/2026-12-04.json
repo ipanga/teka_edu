@@ -1,0 +1,460 @@
+{
+  "day": "2026-12-04",
+  "batch": "1",
+  "result": "failed",
+  "checks": 634,
+  "grades": {
+    "PS": {
+      "result": "failed",
+      "media": {
+        "illustrations": 10,
+        "wide": 0,
+        "square": 8,
+        "other": 2,
+        "audio": 15,
+        "maxAudioSeconds": 8.39,
+        "sizes": {
+          "512x512": 5,
+          "288x288": 2,
+          "430x406": 1,
+          "480x480": 1,
+          "437x399": 1
+        }
+      },
+      "title": "Je dis les mots de la pluie",
+      "lessonId": "pilot.december.LSN2-PS-1204",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 2,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "playerMedia": {
+        "requests": 16,
+        "audio": 5,
+        "bad": 0
+      },
+      "layoutDefects": 15
+    },
+    "MS": {
+      "result": "failed",
+      "media": {
+        "illustrations": 13,
+        "wide": 0,
+        "square": 9,
+        "other": 4,
+        "audio": 15,
+        "maxAudioSeconds": 9.59,
+        "sizes": {
+          "504x404": 4,
+          "512x512": 4,
+          "418x418": 4,
+          "480x480": 1
+        }
+      },
+      "title": "Grand, petit, et bien dit",
+      "lessonId": "pilot.december.LSN2-MS-1204",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "guided_practice"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 2,
+      "groupsChecked": 0,
+      "picturesChecked": 13,
+      "playerMedia": {
+        "requests": 19,
+        "audio": 5,
+        "bad": 0
+      },
+      "layoutDefects": 7
+    },
+    "GS": {
+      "result": "failed",
+      "media": {
+        "illustrations": 8,
+        "wide": 0,
+        "square": 8,
+        "other": 0,
+        "audio": 15,
+        "maxAudioSeconds": 11.35,
+        "sizes": {
+          "512x512": 8
+        }
+      },
+      "title": "Les lettres A et O",
+      "lessonId": "pilot.december.LSN2-GS-1204",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 14,
+      "playerMedia": {
+        "requests": 11,
+        "audio": 2,
+        "bad": 0
+      },
+      "layoutDefects": 2
+    }
+  },
+  "kindsPlayed": [
+    "guided_practice",
+    "listen_and_choose"
+  ],
+  "axe": [],
+  "defects": [
+    {
+      "kind": "hover_unstable_at_bottom_edge",
+      "grade": "PS",
+      "step": "practice:ps1204-1",
+      "size": 1440,
+      "stage": "listen_and_choose",
+      "motion": "no-preference",
+      "target": "button.option:not([aria-disabled=true])",
+      "flips": 2,
+      "frames": 61
+    },
+    {
+      "kind": "hover_unstable_at_bottom_edge",
+      "grade": "PS",
+      "step": "practice:ps1204-1",
+      "size": 1440,
+      "stage": "listen_and_choose",
+      "motion": "reduce",
+      "target": "button.option:not([aria-disabled=true])",
+      "flips": 60,
+      "frames": 61
+    },
+    {
+      "kind": "pictures_outside_viewport",
+      "grade": "PS",
+      "step": "practice:ps1204-3",
+      "size": 390,
+      "stage": "guided_practice",
+      "pictures": 1
+    },
+    {
+      "kind": "card_label_outside_card",
+      "grade": "PS",
+      "step": "practice:ps1204-3",
+      "size": 390,
+      "stage": "guided_practice",
+      "card": "le parapluie"
+    },
+    {
+      "kind": "card_picture_outside_card",
+      "grade": "PS",
+      "step": "practice:ps1204-3",
+      "size": 390,
+      "stage": "guided_practice",
+      "card": "le parapluie"
+    },
+    {
+      "kind": "card_label_outside_card",
+      "grade": "PS",
+      "step": "practice:ps1204-3",
+      "size": 390,
+      "stage": "guided_practice",
+      "card": "le seau"
+    },
+    {
+      "kind": "card_picture_outside_card",
+      "grade": "PS",
+      "step": "practice:ps1204-3",
+      "size": 390,
+      "stage": "guided_practice",
+      "card": "le seau"
+    },
+    {
+      "kind": "card_label_outside_card",
+      "grade": "PS",
+      "step": "practice:ps1204-3",
+      "size": 390,
+      "stage": "guided_practice",
+      "card": "l’arrosoir"
+    },
+    {
+      "kind": "card_picture_outside_card",
+      "grade": "PS",
+      "step": "practice:ps1204-3",
+      "size": 390,
+      "stage": "guided_practice",
+      "card": "l’arrosoir"
+    },
+    {
+      "kind": "card_label_outside_card",
+      "grade": "PS",
+      "step": "practice:ps1204-3",
+      "size": 1440,
+      "stage": "guided_practice",
+      "card": "le parapluie"
+    },
+    {
+      "kind": "card_picture_outside_card",
+      "grade": "PS",
+      "step": "practice:ps1204-3",
+      "size": 1440,
+      "stage": "guided_practice",
+      "card": "le parapluie"
+    },
+    {
+      "kind": "card_picture_outside_card",
+      "grade": "PS",
+      "step": "practice:ps1204-3",
+      "size": 1440,
+      "stage": "guided_practice",
+      "card": "le seau"
+    },
+    {
+      "kind": "card_label_outside_card",
+      "grade": "PS",
+      "step": "practice:ps1204-3",
+      "size": 1440,
+      "stage": "guided_practice",
+      "card": "l’arrosoir"
+    },
+    {
+      "kind": "card_picture_outside_card",
+      "grade": "PS",
+      "step": "practice:ps1204-3",
+      "size": 1440,
+      "stage": "guided_practice",
+      "card": "l’arrosoir"
+    },
+    {
+      "kind": "hover_unstable_at_bottom_edge",
+      "grade": "PS",
+      "step": "practice:ps1204-3",
+      "size": 1440,
+      "stage": "guided_practice",
+      "motion": "reduce",
+      "target": "li.discover-card",
+      "flips": 60,
+      "frames": 61
+    },
+    {
+      "kind": "hover_unstable_at_bottom_edge",
+      "grade": "MS",
+      "step": "practice:ms1204-1",
+      "size": 1440,
+      "stage": "listen_and_choose",
+      "motion": "no-preference",
+      "target": "button.option:not([aria-disabled=true])",
+      "flips": 1,
+      "frames": 61
+    },
+    {
+      "kind": "hover_unstable_at_bottom_edge",
+      "grade": "MS",
+      "step": "practice:ms1204-1",
+      "size": 1440,
+      "stage": "listen_and_choose",
+      "motion": "reduce",
+      "target": "button.option:not([aria-disabled=true])",
+      "flips": 60,
+      "frames": 61
+    },
+    {
+      "kind": "card_picture_outside_card",
+      "grade": "MS",
+      "step": "practice:ms1204-3",
+      "size": 390,
+      "stage": "guided_practice",
+      "card": "natte"
+    },
+    {
+      "kind": "card_picture_outside_card",
+      "grade": "MS",
+      "step": "practice:ms1204-3",
+      "size": 390,
+      "stage": "guided_practice",
+      "card": "patte"
+    },
+    {
+      "kind": "card_label_outside_card",
+      "grade": "MS",
+      "step": "practice:ms1204-3",
+      "size": 390,
+      "stage": "guided_practice",
+      "card": "bouchon"
+    },
+    {
+      "kind": "card_picture_outside_card",
+      "grade": "MS",
+      "step": "practice:ms1204-3",
+      "size": 390,
+      "stage": "guided_practice",
+      "card": "bouchon"
+    },
+    {
+      "kind": "hover_unstable_at_bottom_edge",
+      "grade": "MS",
+      "step": "practice:ms1204-3",
+      "size": 1440,
+      "stage": "guided_practice",
+      "motion": "reduce",
+      "target": "li.discover-card",
+      "flips": 60,
+      "frames": 61
+    },
+    {
+      "kind": "hover_unstable_at_bottom_edge",
+      "grade": "GS",
+      "step": "practice:gs1204-1",
+      "size": 1440,
+      "stage": "listen_and_choose",
+      "motion": "no-preference",
+      "target": "button.option:not([aria-disabled=true])",
+      "flips": 2,
+      "frames": 61
+    },
+    {
+      "kind": "hover_unstable_at_bottom_edge",
+      "grade": "GS",
+      "step": "practice:gs1204-1",
+      "size": 1440,
+      "stage": "listen_and_choose",
+      "motion": "reduce",
+      "target": "button.option:not([aria-disabled=true])",
+      "flips": 60,
+      "frames": 61
+    }
+  ],
+  "screenshots": 28,
+  "failures": [
+    {
+      "grade": "PS",
+      "step": "practice:ps1204-1",
+      "reason": "layout hover_unstable_at_bottom_edge at 1440"
+    },
+    {
+      "grade": "PS",
+      "step": "practice:ps1204-1",
+      "reason": "layout hover_unstable_at_bottom_edge at 1440"
+    },
+    {
+      "grade": "PS",
+      "step": "practice:ps1204-3",
+      "reason": "layout pictures_outside_viewport at 390"
+    },
+    {
+      "grade": "PS",
+      "step": "practice:ps1204-3",
+      "reason": "layout card_label_outside_card at 390"
+    },
+    {
+      "grade": "PS",
+      "step": "practice:ps1204-3",
+      "reason": "layout card_picture_outside_card at 390"
+    },
+    {
+      "grade": "PS",
+      "step": "practice:ps1204-3",
+      "reason": "layout card_label_outside_card at 390"
+    },
+    {
+      "grade": "PS",
+      "step": "practice:ps1204-3",
+      "reason": "layout card_picture_outside_card at 390"
+    },
+    {
+      "grade": "PS",
+      "step": "practice:ps1204-3",
+      "reason": "layout card_label_outside_card at 390"
+    },
+    {
+      "grade": "PS",
+      "step": "practice:ps1204-3",
+      "reason": "layout card_picture_outside_card at 390"
+    },
+    {
+      "grade": "PS",
+      "step": "practice:ps1204-3",
+      "reason": "layout card_label_outside_card at 1440"
+    },
+    {
+      "grade": "PS",
+      "step": "practice:ps1204-3",
+      "reason": "layout card_picture_outside_card at 1440"
+    },
+    {
+      "grade": "PS",
+      "step": "practice:ps1204-3",
+      "reason": "layout card_picture_outside_card at 1440"
+    },
+    {
+      "grade": "PS",
+      "step": "practice:ps1204-3",
+      "reason": "layout card_label_outside_card at 1440"
+    },
+    {
+      "grade": "PS",
+      "step": "practice:ps1204-3",
+      "reason": "layout card_picture_outside_card at 1440"
+    },
+    {
+      "grade": "PS",
+      "step": "practice:ps1204-3",
+      "reason": "layout hover_unstable_at_bottom_edge at 1440"
+    },
+    {
+      "grade": "MS",
+      "step": "practice:ms1204-1",
+      "reason": "layout hover_unstable_at_bottom_edge at 1440"
+    },
+    {
+      "grade": "MS",
+      "step": "practice:ms1204-1",
+      "reason": "layout hover_unstable_at_bottom_edge at 1440"
+    },
+    {
+      "grade": "MS",
+      "step": "practice:ms1204-3",
+      "reason": "layout card_picture_outside_card at 390"
+    },
+    {
+      "grade": "MS",
+      "step": "practice:ms1204-3",
+      "reason": "layout card_picture_outside_card at 390"
+    },
+    {
+      "grade": "MS",
+      "step": "practice:ms1204-3",
+      "reason": "layout card_label_outside_card at 390"
+    },
+    {
+      "grade": "MS",
+      "step": "practice:ms1204-3",
+      "reason": "layout card_picture_outside_card at 390"
+    },
+    {
+      "grade": "MS",
+      "step": "practice:ms1204-3",
+      "reason": "layout hover_unstable_at_bottom_edge at 1440"
+    },
+    {
+      "grade": "GS",
+      "step": "practice:gs1204-1",
+      "reason": "layout hover_unstable_at_bottom_edge at 1440"
+    },
+    {
+      "grade": "GS",
+      "step": "practice:gs1204-1",
+      "reason": "layout hover_unstable_at_bottom_edge at 1440"
+    }
+  ],
+  "browserVersion": "156.0.8078.4",
+  "layoutChecks": 42,
+  "hoverChecks": 10
+}

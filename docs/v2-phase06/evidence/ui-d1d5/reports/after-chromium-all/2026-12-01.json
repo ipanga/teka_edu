@@ -1,0 +1,114 @@
+{
+  "day": "2026-12-01",
+  "batch": "1",
+  "result": "passed",
+  "checks": 622,
+  "grades": {
+    "PS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 8,
+        "wide": 0,
+        "square": 7,
+        "other": 1,
+        "audio": 15,
+        "maxAudioSeconds": 8.22,
+        "sizes": {
+          "512x512": 5,
+          "437x399": 1,
+          "288x288": 2
+        }
+      },
+      "title": "Les mots de la pluie",
+      "lessonId": "pilot.december.LSN2-PS-1201",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "playerMedia": {
+        "requests": 13,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "MS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 12,
+        "wide": 0,
+        "square": 11,
+        "other": 1,
+        "audio": 15,
+        "maxAudioSeconds": 10.1,
+        "sizes": {
+          "512x512": 11,
+          "437x399": 1
+        }
+      },
+      "title": "Les mots de la saison des pluies",
+      "lessonId": "pilot.december.LSN2-MS-1201",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "playerMedia": {
+        "requests": 17,
+        "audio": 5,
+        "bad": 0
+      }
+    },
+    "GS": {
+      "result": "passed",
+      "media": {
+        "illustrations": 7,
+        "wide": 0,
+        "square": 7,
+        "other": 0,
+        "audio": 15,
+        "maxAudioSeconds": 11.61,
+        "sizes": {
+          "512x512": 7
+        }
+      },
+      "title": "Les mots précis de la pluie",
+      "lessonId": "pilot.december.LSN2-GS-1201",
+      "kinds": [
+        "listen_and_choose",
+        "listen_and_choose",
+        "listen_and_choose"
+      ],
+      "mixedKinds": false,
+      "sortGroups": [],
+      "retries": 3,
+      "groupsChecked": 0,
+      "picturesChecked": 12,
+      "playerMedia": {
+        "requests": 16,
+        "audio": 5,
+        "bad": 0
+      }
+    }
+  },
+  "kindsPlayed": [
+    "listen_and_choose"
+  ],
+  "axe": [],
+  "defects": [],
+  "screenshots": 24,
+  "failures": [],
+  "browserVersion": "156.0.8078.4",
+  "layoutChecks": 42,
+  "hoverChecks": 6
+}
