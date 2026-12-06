@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' blob:; media-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Teka V2 — relecture (septembre + décembre 2026)</title>
+<style>
+body{font:15px/1.45 system-ui,sans-serif;margin:0;background:#fcf6ef;color:#1f2a44}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid #e3d6c6;padding:8px 16px;z-index:2}
+h1{font-size:19px;margin:0 0 4px} h2{font-size:17px;margin:18px 0 8px} h3{font-size:15px;margin:12px 0 4px}
+button,select,input{font:inherit} nav button,.dec button,.pager button{margin:2px;padding:5px 10px;border:1px solid #b9a58e;border-radius:6px;background:#fff;cursor:pointer}
+nav button[aria-pressed=true],.dec button[aria-pressed=true]{background:#1f2a44;color:#fff}
+main{padding:10px 16px;max-width:1280px} .note{background:#fff7e0;border:1px solid #e8cf86;padding:8px 10px;border-radius:6px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin:8px 0} .filters label{display:flex;flex-direction:column;font-size:12px;color:#6b5b4a}
+.bar{height:10px;background:#eadfd2;border-radius:5px;overflow:hidden;width:320px;display:inline-block;vertical-align:middle}.bar i{display:block;height:100%;background:#2e8b57}
+.grid{display:flex;flex-wrap:wrap;gap:10px} .card{background:#fff;border:1px solid #e3d6c6;border-radius:8px;padding:8px;width:300px}
+.card img{width:100%;border-radius:6px;background:#fff} .k{color:#6b5b4a;font-size:12px} .badge{display:inline-block;font-size:11px;padding:1px 6px;border-radius:9px;background:#efe6da;margin:1px}
+.b-hot{background:#ffe0d6} .st{font-weight:600} .accepted{color:#2e8b57}.regenerate{color:#b8860b}.rejected{color:#b22222}.pending{color:#6b5b4a}
+audio{width:100%;height:32px} textarea{width:100%;min-height:30px;box-sizing:border-box}
+table{border-collapse:collapse;font-size:13px} td,th{border:1px solid #e3d6c6;padding:3px 7px;text-align:right} th{background:#f6eee4}
+.lesson{background:#fff;border:1px solid #e3d6c6;border-radius:8px;padding:10px 12px;margin:10px 0}.act{border-top:1px dashed #e3d6c6;padding-top:8px;margin-top:8px}
+.row{display:flex;flex-wrap:wrap;gap:8px} figure{margin:0;width:140px;font-size:12px} figure img{width:140px;border:1px solid #ddd;border-radius:6px} figure.ok img{outline:4px solid #2e8b57}
+details.gates{font-size:12px;margin-top:4px} details.gates select,details.gates input{font-size:12px;max-width:120px}
+</style></head><body>
+<header><h1>Teka V2 — relecture septembre + décembre 2026</h1>
+<nav id="nav" aria-label="Sections"></nav>
+<div class="k" id="summary"></div></header>
+<main>
+<p class="note">Page de <b>relecture</b> (la bonne réponse peut être affichée). Elle n’est jamais montrée à un enfant : les tests
+enfants supervisés se font dans le lecteur réel (« aperçu enfant », voir l’onglet Aide). Chaque fichier n’apparaît <b>qu’une fois</b>,
+par empreinte SHA-256, avec toutes ses utilisations (septembre et décembre) : un média identique déjà jugé garde sa décision.
+Rien ici n’autorise une diffusion : droits, relecture éducative qualifiée, écoute, tests enfants et tests sur appareils restent des
+étapes séparées.</p>
+<div id="view"></div></main>
+<script src="hub-data.js"></script>
+<script>
+"use strict";
+const H=window.TEKA_HUB;
+const STORE="teka-media-validator/1", GATES="teka-media-gates/1", LESSONS="teka-v2-december-review/1";
+const STATUS={pending:"Non relu",accepted:"Accepté",regenerate:"À refaire",rejected:"Refusé"};
+const GATE={educator:"Relecture éducative",listening:"Écoute (francophone qualifié)",PS:"Test enfant PS",MS:"Test enfant MS",GS:"Test enfant GS"};
+const GSTATE={todo:"À faire",ok:"Validé",revise:"À corriger",refuse:"Refusé"};
+const CAT={illustration:"Image",instruction:"Consigne parlée",phoneme:"Phonème",onomatopoeia:"Onomatopée",syllables:"Syllabes",letter:"Nom de lettre"};
+const HOT=new Set(["phoneme","onomatopoeia","syllables","letter"]);
+const SHA=/^[0-9a-f]{64}$/, PAGE=40;
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const load=k=>{try{return JSON.parse(localStorage.getItem(k)||"{}")}catch{return {}}};
+let saved=load(STORE), gates=load(GATES), lessonDec=load(LESSONS);
+const persist=()=>{localStorage.setItem(STORE,JSON.stringify(saved));localStorage.setItem(GATES,JSON.stringify(gates));localStorage.setItem(LESSONS,JSON.stringify(lessonDec));};
+const bySha=new Map(H.assets.map(a=>[a.sha,a]));
+const newer=(a,b)=>!b||Date.parse(a||0)>Date.parse(b||0);
+const V2S={accept:"accepted",redo:"regenerate",reject:"rejected"};
+
+/* Merge earlier decisions without ever overwriting a newer one. Returns counts. */
+function mergeExport(d){let n={assets:0,gates:0,lessons:0,kept:0};
+ const putAsset=(sha,r)=>{if(!SHA.test(sha)||!STATUS[r.status])return;const cur=saved[sha];
+  if(cur&&!newer(r.updatedAt,cur.updatedAt)){n.kept++;return;} if(cur&&cur.status!=="pending"&&r.status==="pending"){n.kept++;return;}
+  saved[sha]={status:r.status,note:String(r.note||"").slice(0,4000),tags:Array.isArray(r.tags)?r.tags:[],updatedAt:r.updatedAt||new Date(0).toISOString()};n.assets++;};
+ const putGate=(sha,name,g)=>{if(!SHA.test(sha)||!GATE[name]||!g||!GSTATE[g.state]||g.state==="todo")return;
+  if(gates[sha]?.[name]&&gates[sha][name].state!=="todo"){n.kept++;return;} (gates[sha] ||= {})[name]={state:g.state,by:String(g.by||""),on:String(g.on||""),note:String(g.note||"")};n.gates++;};
+ if(d.schema==="teka-media-validation/1"){for(const r of d.records||[])putAsset(r.sha256,r);for(const e of d.gates||[])for(const [k,g] of Object.entries(e.gates||{}))putGate(e.sha256,k,g);}
+ if(d.schema==="teka-v2-december-review-decisions/1"){for(const [k,r] of Object.entries(d.decisions||{})){
+   if(k.startsWith("lesson:")){const cur=lessonDec[k];if(cur&&!newer(r.at,cur.at)){n.kept++;continue;}lessonDec[k]={...r};n.lessons++;}
+   else{const [kind,sha]=k.split(":");if(V2S[r.v])putAsset(sha,{status:V2S[r.v],note:r.note||"",tags:[],updatedAt:r.at});}}}
+ if(d.schema==="teka-v2-review-hub-export/1"){for(const [sha,r] of Object.entries(d.assetDecisions||{}))putAsset(sha,r);
+   for(const [sha,gs] of Object.entries(d.gates||{}))for(const [k,g] of Object.entries(gs))putGate(sha,k,g);
+   for(const [k,r] of Object.entries(d.lessonDecisions||{})){const cur=lessonDec[k];if(cur&&!newer(r.at,cur.at)){n.kept++;continue;}lessonDec[k]={...r};n.lessons++;}}
+ return n;}
+/* December page asset decisions ("art:"/"audio:" keys) join the shared store; embedded exports apply where nothing newer exists. */
+const live={schema:"teka-v2-december-review-decisions/1",decisions:Object.fromEntries(Object.entries(lessonDec).filter(([k])=>!k.startsWith("lesson:")))};
+mergeExport(live); for(const imp of H.imports)mergeExport(imp.data); persist();
+
+const status=a=>a.locked?"accepted":(saved[a.sha]?.status||"pending");
+const lessonKey=L=>"lesson:"+L.id+":"+L.sha;
+const F={month:"",grade:"",cat:"",prio:"1",st:"",isnew:"",q:"",page:0};
+function filtered(){return H.assets.filter(a=>{
+ if(F.prio==="0"?a.prio!==0:(a.prio===0||(F.prio&&String(a.prio)!==F.prio)))return false;
+ if(F.month&&!a.months.includes(F.month))return false; if(F.grade&&!a.grades.includes(F.grade))return false;
+ if(F.cat&&!a.cats.includes(F.cat))return false; if(F.isnew&&a.newIn!==F.isnew)return false;
+ const s=status(a); if(F.st==="prior"?!a.locked:(F.st&&(F.st==="refused"?!(s==="rejected"||s==="regenerate"):s!==F.st)))return false;
+ if(F.q){const q=F.q.toLowerCase();if(!(a.ids.join(" ")+" "+a.texts.join(" ")+" "+a.sha).toLowerCase().includes(q))return false;}
+ return true;});}
+function progress(list){const done=list.filter(a=>status(a)!=="pending").length;const pct=list.length?Math.round(100*done/list.length):0;
+ return `<span class="bar"><i style="width:${pct}%"></i></span> ${done} / ${list.length} jugés (${pct} %)`;}
+function summary(){const act=H.assets.filter(a=>a.prio!==0);const c=H.counts;
+ document.getElementById("summary").innerHTML=`${c.active} fichiers actifs (${c.illustrations} images, ${c.audio} audios ; ${c.both} communs aux deux mois ; ${c.newDecember} nouvelles images de décembre) · ${c.unused} hors file (non utilisés) · ${H.lessons.length} leçons de décembre · progression globale ${progress(act)}`;}
+function queueTable(){const rows=[["1","Priorité 1 : début du pilote + sons sensibles"],["2","Priorité 2 : reste de décembre"],["0","Hors file : non utilisés"]];
+ let h=`<table><tr><th style="text-align:left">File</th><th>Total</th><th>Non relus</th><th>Acceptés</th><th>dont antérieurs</th><th>À refaire / refusés</th></tr>`;
+ for(const [p,lab] of rows){const l=H.assets.filter(a=>String(a.prio)===p);const s=l.map(status);
+  h+=`<tr><td style="text-align:left">${lab}</td><td>${l.length}</td><td>${s.filter(x=>x==="pending").length}</td><td>${s.filter(x=>x==="accepted").length}</td><td>${l.filter(a=>a.locked).length}</td><td>${s.filter(x=>x==="rejected"||x==="regenerate").length}</td></tr>`;}
+ return h+"</table>";}
+function sel(name,opts){return `<label>${opts[0]}<select data-f="${name}">${opts[1].map(([v,t])=>`<option value="${v}"${F[name]===v?" selected":""}>${t}</option>`).join("")}</select></label>`;}
+function gateEditor(a){const names=a.kind==="audio"?["educator","listening","PS","MS","GS"]:["educator","PS","MS","GS"];
+ const g=gates[a.sha]||{};const open=names.filter(n=>(g[n]?.state||"todo")!=="ok").length;
+ return `<details class="gates"><summary>Étapes humaines : ${names.length-open}/${names.length} validées · droits : ouverts</summary>${names.map(n=>{const x=g[n]||{state:"todo",by:"",on:"",note:""};
+  return `<div data-gate="${n}">${GATE[n]} <select>${Object.entries(GSTATE).map(([k,v])=>`<option value="${k}"${x.state===k?" selected":""}>${v}</option>`).join("")}</select>
+  <input placeholder="par" value="${esc(x.by)}"> <input type="date" value="${esc(x.on)}"></div>`;}).join("")}</details>`;}
+function card(a){const s=status(a),u=a.uses;const media=a.src?(a.kind==="audio"?`<audio controls preload="none" src="${a.src}"></audio>`:`<img loading="lazy" src="${a.src}" alt="${esc(a.texts[0]||"")}">`):`<div class="k">octets non fournis</div>`;
+ const uses=u.slice(0,4).map(x=>`${x[0]==="09"?"sept.":"déc."} ${esc(x[1]||"")} ${esc(x[2]||"")} ${esc(x[3])}`).join("<br>")+(u.length>4?`<br>… et ${u.length-4} autres utilisations`:"");
+ return `<div class="card" data-sha="${a.sha}">${media}<div>${a.cats.map(c=>`<span class="badge${HOT.has(c)?" b-hot":""}">${CAT[c]||c}${HOT.has(c)?" (auto)":""}</span>`).join("")}${a.newIn?`<span class="badge">nouveau ${a.newIn==="12"?"décembre":"septembre"}</span>`:""}</div>
+ <div>${esc(a.texts.slice(0,2).join(" / "))}</div><div class="k">${esc(a.ids.slice(0,3).join(", "))}${a.ids.length>3?" …":""} · ${a.sha.slice(0,12)}…</div><div class="k">${uses}</div>
+ <div class="dec">${a.locked?`<span class="st accepted">Accepté antérieurement (verrouillé)</span>`:Object.entries(STATUS).map(([k,v])=>`<button data-v="${k}" aria-pressed="${s===k}">${k==="pending"?"Remettre à relire":v}</button>`).join("")}
+ <span class="st ${s}">${a.locked?"":STATUS[s]}</span><textarea placeholder="Note précise (mot, problème)">${esc(saved[a.sha]?.note||"")}</textarea></div>${gateEditor(a)}</div>`;}
+function queues(){const list=filtered();const pages=Math.max(1,Math.ceil(list.length/PAGE));F.page=Math.min(F.page,pages-1);
+ let h=queueTable()+`<div class="filters">${sel("prio",["File",[["1","Priorité 1"],["2","Priorité 2"],["","1 + 2"],["0","Hors file (non utilisés)"]]])}
+ ${sel("month",["Mois",[["","Tous"],["09","Septembre"],["12","Décembre"]]])}${sel("grade",["Niveau",[["","Tous"],["PS","PS"],["MS","MS"],["GS","GS"]]])}
+ ${sel("cat",["Catégorie",[["","Toutes"],...Object.entries(CAT)]])}${sel("st",["Statut",[["","Tous"],["pending","Non relus"],["refused","Refusés / à refaire"],["accepted","Acceptés"],["prior","Acceptés antérieurement"]]])}
+ ${sel("isnew",["Nouveauté",[["","Tous"],["12","Nouveaux décembre"],["09","Nouveaux septembre"]]])}<label>Recherche<input data-f="q" value="${esc(F.q)}" placeholder="mot, id, empreinte"></label></div>
+ <p>${progress(list)}</p><div class="pager">${pages>1?`<button data-p="-1">←</button> page ${F.page+1} / ${pages} <button data-p="1">→</button>`:""}</div><div class="grid">`;
+ for(const a of list.slice(F.page*PAGE,(F.page+1)*PAGE))h+=card(a);return h+"</div>";}
+const DA=H.decAssets;
+const srcOf=ref=>{const x=DA[ref];if(!x)return null;const a=bySha.get(x.sha256);return a&&a.src;};
+function pic(ref,ok){const x=DA[ref];const s=srcOf(ref);return `<figure class="${ok?"ok":""}">${s?`<img loading="lazy" src="${s}" alt="${esc(x.altFr)}">`:"?"}<figcaption>${esc(x?.altFr||ref)}</figcaption></figure>`;}
+function snd(ref,label,text){const s=srcOf(ref);return `<div><span class="k">${label}</span> ${esc(text)} ${s?`<audio controls preload="none" src="${s}" style="width:240px"></audio>`:""}</div>`;}
+const LF={grade:"PS",st:""};
+function lessons(){const L=H.lessons.filter(l=>l.grade===LF.grade);const done=L.filter(l=>lessonDec[lessonKey(l)]?.v).length;
+ let h=`<div class="filters">${["PS","MS","GS"].map(g=>`<button data-lg="${g}" aria-pressed="${LF.grade===g}">Leçons ${g}</button>`).join("")}
+ <label>Statut<select data-lf="st"><option value="">Toutes</option><option value="todo"${LF.st==="todo"?" selected":""}>Non relues</option><option value="done"${LF.st==="done"?" selected":""}>Relues</option></select></label></div>
+ <p>${done} / ${L.length} leçons ${LF.grade} jugées · la bonne réponse est encadrée en vert (vue adulte uniquement).</p>`;
+ for(const l of L){const d=lessonDec[lessonKey(l)];if(LF.st==="todo"&&d?.v)continue;if(LF.st==="done"&&!d?.v)continue;
+  h+=`<div class="lesson"><h3>${l.date} — ${esc(l.title)} <span class="k">${l.id} · ${esc(l.objectives.join(", "))}</span></h3>`;
+  for(const a of l.activities){h+=`<div class="act"><div class="k">${a.key} · ${a.kind}</div><div class="row">${pic(a.intro)}</div>`+snd(a.audio.INTRO,"Démonstration :",a.introFr)+snd(a.audio.PROMPT,"Consigne :",a.promptFr)+snd(a.audio.HELP,"Aide :",a.helpFr)+snd(a.audio.POS,"Bravo :",a.positiveFr)+snd(a.audio.RETRY,"Encore :",a.retryFr);
+   if(a.adult)h+=`<div><span class="k">Adulte :</span> ${esc(a.adult)}</div>`;h+=`<div class="row">${a.pictures.map(p=>pic(p.ref,p.ok)).join("")}</div>`;if(a.answer)h+=`<div><span class="k">Réponse attendue :</span> ${esc(a.answer)}</div>`;h+=`</div>`;}
+  const v=d?.v;h+=`<div class="dec" data-lesson="${lessonKey(l)}" data-label="Leçon ${l.id}">${[["accept","Accepter"],["redo","À refaire"],["reject","Refuser"]].map(([k,t])=>`<button data-lv="${k}" aria-pressed="${v===k}">${t}</button>`).join("")}
+  <span class="st">${v?({accept:"Acceptée",redo:"À refaire",reject:"Refusée"})[v]+(d.at?" · "+esc(d.at.slice(0,10)):""):"non relue"}</span><textarea placeholder="Note précise">${esc(d?.note||"")}</textarea></div></div>`;}
+ return h;}
+function september(){let h=`<p>Les ${H.septEditions.length} éditions corrigées de septembre (relues dans la page consolidée <code>/phase05c/consolidated-review.html</code> ; leurs fichiers sont dans les files ci-dessus).</p><table><tr><th>Date</th><th>Niveau</th><th style="text-align:left">Titre</th><th>Fichiers</th><th>Jugés</th></tr>`;
+ for(const e of H.septEditions){const pins=e.pins.map(s=>bySha.get(s)).filter(Boolean);h+=`<tr><td>${esc(e.date)}</td><td>${esc(e.grade)}</td><td style="text-align:left">${esc(e.title||e.lessonId)}</td><td>${pins.length}</td><td>${pins.filter(a=>status(a)!=="pending").length}</td></tr>`;}
+ return h+"</table>";}
+function io(){return `<h2>Exporter</h2><p><label>Relecteur (nom, rôle) <input id="who" size="40"></label> <button id="export">Exporter toutes mes décisions (JSON)</button></p>
+ <h2>Importer un export précédent</h2><p>Formats acceptés : page consolidée (teka-media-validation/1), page de décembre, cette page. Une décision plus récente déjà présente n’est jamais remplacée.</p><input type="file" id="imp" accept="application/json"> <span id="impres"></span>
+ <h2>Exports déjà intégrés à cette page</h2><ul>${H.imports.map(i=>`<li>${esc(i.file)} (${esc(i.data.schema)}, exporté ${esc(i.data.exportedAt||"")})</li>`).join("")||"<li>aucun</li>"}</ul>`;}
+function help(){return `<h2>Comment relire</h2><ol><li><b>Files</b> : commencez par la priorité 1 (fichiers des éditions de septembre et des leçons à partir du ${H.pilotStart}, plus les sons « sensibles » : phonèmes, onomatopées, syllabes, détectés automatiquement à partir du texte, à confirmer).</li>
+ <li>Un fichier jugé une fois l’est pour tous les mois qui l’utilisent. Les acceptations antérieures sont verrouillées.</li>
+ <li><b>Leçons décembre</b> : vue adulte avec la bonne réponse. Les décisions par leçon sont liées au contenu exact (empreinte) : si la leçon change, elle redevient « non relue ».</li>
+ <li><b>Aperçu enfant</b> : jamais cette page. Le test enfant supervisé se fait dans le vrai lecteur, sans réponse affichée : voir <code>docs/v2-phase06/REVIEW-HUB.md</code> § Aperçu enfant.</li>
+ <li>Exportez régulièrement (onglet Import / export) : les décisions sont gardées dans ce navigateur.</li></ol>`;}
+const tabs=[["Q","Files de relecture",queues],["L","Leçons décembre",lessons],["S","Éditions septembre",september],["IO","Import / export",io],["A","Aide",help]];
+let cur="Q";function show(k){cur=k;for(const b of document.querySelectorAll("nav button"))b.setAttribute("aria-pressed",b.dataset.k===k);document.getElementById("view").innerHTML=tabs.find(t=>t[0]===k)[2]();summary();}
+document.getElementById("nav").innerHTML=tabs.map(t=>`<button data-k="${t[0]}">${t[1]}</button>`).join("");
+document.getElementById("nav").onclick=e=>{if(e.target.dataset.k)show(e.target.dataset.k);};
+const V=document.getElementById("view");
+V.addEventListener("change",e=>{const t=e.target;
+ if(t.dataset.f){F[t.dataset.f]=t.value;F.page=0;show("Q");return;} if(t.dataset.lf){LF[t.dataset.lf]=t.value;show("L");return;}
+ if(t.id==="imp"&&t.files[0]){t.files[0].text().then(x=>{let d;try{d=JSON.parse(x)}catch{document.getElementById("impres").textContent="Fichier illisible.";return;}
+  const n=mergeExport(d);persist();document.getElementById("impres").textContent=`${n.assets} décisions, ${n.gates} étapes, ${n.lessons} leçons importées ; ${n.kept} plus récentes conservées.`;summary();});return;}
+ const c=t.closest(".card"),g=t.closest("[data-gate]");
+ if(c&&g){const sha=c.dataset.sha,n=g.dataset.gate,[s,by,on]=g.querySelectorAll("select,input");(gates[sha] ||= {})[n]={state:s.value,by:by.value,on:on.value,note:""};persist();return;}
+ if(t.tagName==="TEXTAREA"){const L=t.closest("[data-lesson]");if(L){const k=L.dataset.lesson;lessonDec[k]={...(lessonDec[k]||{}),note:t.value,label:L.dataset.label};persist();return;}
+  if(c){const sha=c.dataset.sha;saved[sha]={status:saved[sha]?.status||"pending",note:t.value.slice(0,4000),tags:saved[sha]?.tags||[],updatedAt:new Date().toISOString()};persist();}}});
+V.addEventListener("input",e=>{if(e.target.dataset.f==="q"){F.q=e.target.value;}});
+V.addEventListener("click",e=>{const t=e.target;
+ if(t.dataset.p){F.page+=Number(t.dataset.p);F.page=Math.max(0,F.page);show("Q");return;}
+ if(t.dataset.lg){LF.grade=t.dataset.lg;show("L");return;}
+ if(t.dataset.v){const sha=t.closest(".card").dataset.sha;const a=bySha.get(sha);if(a.locked)return;
+  saved[sha]={status:t.dataset.v,note:saved[sha]?.note||"",tags:saved[sha]?.tags||[],updatedAt:new Date().toISOString()};persist();
+  const box=t.closest(".dec");for(const b of box.querySelectorAll("button"))b.setAttribute("aria-pressed",b===t);const s=box.querySelector(".st");s.className="st "+t.dataset.v;s.textContent=STATUS[t.dataset.v];summary();return;}
+ if(t.dataset.lv){const box=t.closest("[data-lesson]");const k=box.dataset.lesson;lessonDec[k]={...(lessonDec[k]||{}),v:t.dataset.lv,label:box.dataset.label,at:new Date().toISOString()};persist();show("L");return;}
+ if(t.id==="export"){const who=document.getElementById("who").value||"(à compléter : nom, rôle)";
+  const assetDecisions={};for(const [sha,r] of Object.entries(saved)){const a=bySha.get(sha);if(a&&r.status!=="pending")assetDecisions[sha]={...r,ids:a.ids,kind:a.kind};}
+  const blob=new Blob([JSON.stringify({schema:"teka-v2-review-hub-export/1",build:H.build,exportedAt:new Date().toISOString(),reviewer:who,releaseApproval:"none",rightsApproval:"none",educationalApproval:"none",
+   assetDecisions,gates:Object.fromEntries(Object.entries(gates).filter(([s])=>bySha.has(s))),lessonDecisions:Object.fromEntries(Object.entries(lessonDec).filter(([k])=>k.startsWith("lesson:")))},null,1)],{type:"application/json"});
+  const l=document.createElement("a");l.href=URL.createObjectURL(blob);l.download="teka-relecture-"+new Date().toISOString().slice(0,10)+".json";l.click();}});
+V.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset.f==="q"){F.page=0;show("Q");}});
+show("Q");
+</script></body></html>

@@ -22,7 +22,7 @@ Branch `claude/v2-december-2026` (from Phase 05-C checkpoint `99ceeb7`), worktre
 | 1 | Calendar + inventory: 22 dates (1–4, 7–11, 14–18, 21–24, 28–31; 25 Dec excluded; vacation weekdays included), 66 slots | `COVERAGE.tsv`, validator `calendar` check |
 | 2 | Curriculum mapping: every non-X December objective assigned (PS 22, MS 25, GS 25); P via guided practice, O via scored kinds | `COVERAGE.tsv`, `content/v2/foundations/cycle1-objectives.json` |
 | 3 | Interactive package: 66 lessons, existing 7 mechanics only, audio-guided, no printing | `content/v2/december/` |
-| 4 | Illustrations: reuse first (283 illustrations in the media root, mostly library); 84 new candidates `DEC-ILLUS-01` — 28 AI (OpenAI image generation via Codex, owner's ChatGPT subscription, originals and hashes kept) and 56 local cards (Pillow; shapes, towers, patterns, letters, numerals, exact-count collections). 2 rendered cards unused | `content/v2/december/illustration-requests.json`, `media/generated-art.json`, `media/local-art.json`, tools `make-local-art.py`, `import-generated-art.py` |
+| 4 | Illustrations: reuse first (283 illustrations in the media root, mostly library); 84 new candidates `DEC-ILLUS-01` — 28 AI (OpenAI image generation via Codex, owner's ChatGPT subscription, originals and hashes kept) and 56 local cards (Pillow; shapes, towers, patterns, letters, numerals, exact-count collections). 3 rendered cards unused (NUMERAL-7, SHAPE-RECTANGLE-GREEN, PATTERN-TOWERS-GROWING); exact reconciliation in `docs/v2-phase06/DECEMBER-MEDIA-INVENTORY.md` | `content/v2/december/illustration-requests.json`, `media/generated-art.json`, `media/local-art.json`, tools `make-local-art.py`, `import-generated-art.py` |
 | 5 | Audio: 980 refs, 900 distinct clips, local Piper (same pinned voice/settings as September), all **candidate** | `media/audio-inventory.tsv`, `tools/synth-december.py` |
 | 6 | Review interface (French): `http://127.0.0.1:4391/december/index.html` — lessons with the answer outlined, new pictures, clips; decisions per SHA-256, JSON export | `tools/build-december-review.py`, `REVUE-HUMAINE.md` |
 | 7 | Validation + browser evidence | `evidence/` (Chromium all days, WebKit sample, axe, publish receipts) |
@@ -41,8 +41,9 @@ Rebuild order: `make-local-art.py` → `import-generated-art.py` → `synth-dece
 1. **Fixture window.** The local fixture accepted only September. Two small source changes (with unit tests) let the
    test/CI fixture accept December (`src/server/v2/pilot/fixture-day.ts`, `editorial.ts`); production and V2-off paths
    unchanged. The database check `lesson_edition_pilot_window` (migration 0026) still allows September only: it was
-   widened **on disposable local clones only**. A reviewed migration 0027 is required before any real database can
-   hold December editions — a production migration, therefore part of Phase 06 stage 3, not authorized here.
+   widened **on disposable local clones only**. Correction (2026-12-06): that CHECK limits only *fixture* editions;
+   canonical editions are bounded by the academic year but not checked against the DRC calendar at all. Migration 0027
+   (developed locally in Phase 06, not applied to production) makes eligibility calendar-driven for all editions.
 2. **Player layout defects in the restored Phase 01 interface** (not lesson defects; details `evidence/LOCAL-RUN.txt`):
    D1 a tall sort board can overflow above the scroll area (card unreachable by mouse after « Réessayer » at
    1440×900); D2 hover lift jitter; D3 guided-practice cards clipped at 390 px; D4 WebKit 6 px overflow at 390 px.

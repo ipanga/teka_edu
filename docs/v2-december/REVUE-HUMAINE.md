@@ -8,7 +8,7 @@ Aucune de ces étapes ne peut être faite par un agent : l’application et les 
 - **Page de relecture (hors ligne, sur l’ordinateur de travail)** :
   `http://127.0.0.1:4391/phase05c/consolidated-review.html` (septembre et médias 05-B).
 - **Page de décembre** (même serveur) : `http://127.0.0.1:4391/december/index.html` — onglets Leçons PS/MS/GS (la bonne
-  réponse est encadrée en vert), Nouvelles images (78), Écoute PS/MS/GS (899 enregistrements distincts). Décisions
+  réponse est encadrée en vert), Nouvelles images (81), Écoute PS/MS/GS (900 enregistrements distincts). Décisions
   gardées dans le navigateur par empreinte, puis bouton « Exporter ». Reconstruction :
   `docs/v2-december/tools/build-december-review.py`.
 - Les décisions sont enregistrées **par empreinte SHA-256** du fichier exact. Une décision déjà prise sur un fichier
@@ -58,3 +58,9 @@ donnée personnelle, pas de photo du visage. Utilisez des comptes fictifs de tes
 
 Aucune publication, aucune activation en production. Les droits (voix, images, Oka) sont traités à part
 (`docs/v2-december/RIGHTS-ASSESSMENT.md`) par la propriétaire.
+
+## Nouvelle page unifiée (2026-12-06)
+
+Page recommandée : <http://127.0.0.1:4391/relecture/index.html> — septembre et décembre ensemble, chaque fichier une
+seule fois, files par priorité, mois, niveau, catégorie et statut, progression, import/export. Les décisions déjà prises
+dans cette page de décembre et dans la page consolidée sont reprises. Mode d’emploi : `docs/v2-phase06/REVIEW-HUB.md`.

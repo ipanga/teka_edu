@@ -1,0 +1,50 @@
+{
+ "schema": "teka-v2-december-media-inventory/1",
+ "computedFrom": "content/v2/december + media root manifest + provenance files + archive",
+ "illustrations": {
+  "newRequests": 84,
+  "newGeneratedByCodex": 28,
+  "newDrawnLocally": 56,
+  "codexOriginalsVerifiedAndArchived": 28,
+  "newReferencedByLessons": 81,
+  "newUnused": [
+   "MED2-DEC-ART-NUMERAL-7",
+   "MED2-DEC-ART-PATTERN-TOWERS-GROWING",
+   "MED2-DEC-ART-SHAPE-RECTANGLE-GREEN"
+  ],
+  "referencedIds": 283,
+  "distinctHashes": 256,
+  "reusedLibraryHashes": 175,
+  "reusedLibraryHashesAlreadyInSeptemberReview": 175,
+  "hashesSharedByMoreThanOneId": 7,
+  "supersededSinceR1": {
+   "redrawn": [
+    "MED2-DEC-ART-LETTER-A-LOW"
+   ],
+   "droppedFromLessons": [
+    "MED2-DEC-ART-PATTERN-TOWERS-GROWING"
+   ],
+   "addedByReview": [
+    "MED2-DEC-ART-BALL-ON-STOOL",
+    "MED2-DEC-ART-COLLECTION-SHELL-6",
+    "MED2-DEC-ART-SHAPE-CIRCLE-BLUE",
+    "MED2-DEC-ART-SHAPE-TRIANGLE-BLUE"
+   ]
+  }
+ },
+ "audio": {
+  "referencedIds": 980,
+  "distinctClips": 900,
+  "idsSharingIdenticalBytes": 99,
+  "synthesizedTotal": 958,
+  "supersededByReviewFixes": 58
+ },
+ "reviewable": {
+  "newIllustrations": 81,
+  "audioClips": 900,
+  "lessons": 66,
+  "reusedIllustrationsReviewedInSeptemberQueue": 175
+ },
+ "status": "candidates only: not human-reviewed, rights open, nothing published",
+ "durableArchive": "/Users/Apple/Documents/AppDev/Flutter/teka_edu-evidence/v2-december-2026"
+}

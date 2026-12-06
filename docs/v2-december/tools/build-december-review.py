@@ -98,13 +98,28 @@ def main():
     media, out = Path(a.media), Path(a.out)
     out.mkdir(parents=False, exist_ok=False)
     (out / "media").mkdir()
+    data, files = collect(media)
+    for sha in files:
+        src = next(media.glob(sha + ".*"))
+        dst = out / "media" / src.name
+        try:
+            os.link(src, dst)
+        except OSError:
+            shutil.copyfile(src, dst)
+    (out / "review-data.js").write_text("const D=" + json.dumps(data, ensure_ascii=False) + ";\n", encoding="utf-8")
+    (out / "index.html").write_text(PAGE, encoding="utf-8")
+    print("lessons %d, new pictures %d, clips %d, files %d" % (len(data["lessons"]), len(data["newArt"]), len(data["audio"]), len(files)))
+
+
+def collect(media: Path, month: str = "december"):
+    """Lessons, assets, new art and clips of one month package; also used by docs/v2-phase06/tools/build-review-hub.py."""
     man = json.loads((media / "manifest.json").read_text(encoding="utf-8"))
     by_ref = {"%s@%s" % (x["mediaId"], x["version"]): x for x in man["assets"]}
-    reqs = json.loads((ROOT / "content/v2/december/illustration-requests.json").read_text(encoding="utf-8"))
+    reqs = json.loads((ROOT / ("content/v2/%s/illustration-requests.json" % month)).read_text(encoding="utf-8"))
     new_ids = {"%s@%s" % (r["mediaId"], r["version"]): r for r in reqs["requests"]}
     assets, lessons, used_by, audio = {}, [], {}, {}
     import hashlib
-    for f in sorted((ROOT / "content/v2/december").glob("*/*.json")):
+    for f in sorted((ROOT / ("content/v2/" + month)).glob("*/*.json")):
         raw = f.read_bytes()
         c = json.loads(raw)
         L, g = c["fixture"]["lesson"], c["fixture"]["grade"]
@@ -158,17 +173,8 @@ def main():
             new_art.append({"mediaId": r["mediaId"], "sha256": assets[ref]["sha256"], "altFr": r["altFr"], "brief": r["brief"],
                             "production": r["production"], "usedBy": sorted(used_by.get(ref, []))})
     files = {v["sha256"] for v in assets.values()}
-    for sha in files:
-        src = next(media.glob(sha + ".*"))
-        dst = out / "media" / src.name
-        try:
-            os.link(src, dst)
-        except OSError:
-            shutil.copyfile(src, dst)
-    data = {"build": "december-2026 drafts", "assets": assets, "lessons": lessons, "newArt": new_art, "audio": list(audio.values())}
-    (out / "review-data.js").write_text("const D=" + json.dumps(data, ensure_ascii=False) + ";\n", encoding="utf-8")
-    (out / "index.html").write_text(PAGE, encoding="utf-8")
-    print("lessons %d, new pictures %d, clips %d, files %d" % (len(lessons), len(new_art), len(audio), len(files)))
+    data = {"build": "%s-2026 drafts" % month, "assets": assets, "lessons": lessons, "newArt": new_art, "audio": list(audio.values())}
+    return data, files
 
 
 if __name__ == "__main__":
