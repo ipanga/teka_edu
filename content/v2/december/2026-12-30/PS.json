@@ -216,7 +216,7 @@
                 "key": "sur",
                 "labelFr": "troisième image",
                 "illustration": {
-                  "mediaId": "MED2-P04-ART-BALL-ON-STOOL",
+                  "mediaId": "MED2-DEC-ART-BALL-ON-STOOL",
                   "version": 1
                 }
               }
@@ -303,7 +303,8 @@
         "altFr": "Une balle rouge posée sur le tabouret.",
         "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): Same red ball and same small wooden stool as BALL-UNDER-STOOL; the ball rests on the seat. No person. Replaces the library MED2-P04-ART-BALL-ON-STOOL in December, whose child made the answer stand out (fresh-context review 2026-12-06).",
         "usedBy": [
-          "PS:ps1230-1:choice:sur"
+          "PS:ps1230-1:choice:sur",
+          "PS:ps1230-3:choice:sur"
         ]
       },
       {
@@ -434,19 +435,6 @@
         "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): The same red ball and the same empty woven basket as the library pictures; the ball sits inside the basket, clearly visible over the rim. Nothing else.",
         "usedBy": [
           "PS:ps1230-3:choice:dans"
-        ]
-      },
-      {
-        "mediaId": "MED2-P04-ART-BALL-ON-STOOL",
-        "version": 1,
-        "kind": "illustration",
-        "grades": [
-          "PS"
-        ],
-        "altFr": "Une balle posée sur un tabouret.",
-        "contentDetail": "LIBRARY: reused, unchanged bytes.",
-        "usedBy": [
-          "PS:ps1230-3:choice:sur"
         ]
       },
       {

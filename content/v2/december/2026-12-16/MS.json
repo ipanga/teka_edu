@@ -153,9 +153,9 @@
             "version": 1
           },
           "promptFr": "Malia veut un bouquet de quatre fleurs. Elle en a déjà une. Touche l’image des fleurs qui manquent.",
-          "helpFr": "Pars de un et compte jusqu’à quatre. Combien de fleurs ajoutes-tu ?",
+          "helpFr": "Malia a déjà une fleur. Continue à compter : deux, trois, quatre. Combien de fleurs ajoutes-tu ?",
           "positiveFr": "Oui : une fleur et encore trois, cela fait quatre fleurs.",
-          "retryFr": "Pas encore. Pars de un, et compte jusqu’à quatre sur tes doigts.",
+          "retryFr": "Pas encore. Une fleur est déjà là. Compte celles que tu ajoutes : deux, trois, quatre.",
           "params": {
             "choices": [
               {
@@ -513,7 +513,7 @@
         "usedBy": [
           "MS:ms1216-3:help_audio"
         ],
-        "transcriptFr": "Pars de un et compte jusqu’à quatre. Combien de fleurs ajoutes-tu ?"
+        "transcriptFr": "Malia a déjà une fleur. Continue à compter : deux, trois, quatre. Combien de fleurs ajoutes-tu ?"
       },
       {
         "mediaId": "MED2-DEC-V-MS-1216-3-POS",
@@ -537,7 +537,7 @@
         "usedBy": [
           "MS:ms1216-3:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Pars de un, et compte jusqu’à quatre sur tes doigts."
+        "transcriptFr": "Pas encore. Une fleur est déjà là. Compte celles que tu ajoutes : deux, trois, quatre."
       }
     ]
   }

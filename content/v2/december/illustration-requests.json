@@ -766,6 +766,15 @@
       "aspect": "square",
       "production": "ai_generation",
       "status": "generated_candidate"
+    },
+    {
+      "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-GREEN",
+      "version": 1,
+      "altFr": "Un triangle vert, la pointe en haut.",
+      "brief": "Medium green triangle, point up, same colour and size as SHAPE-TRIANGLE-GREEN-TURNED, so ms1211-3 choices differ only by shape and orientation. Added after the second fresh-context review (2026-12-06).",
+      "aspect": "square",
+      "production": "local_geometric",
+      "status": "generated_candidate"
     }
   ]
 }

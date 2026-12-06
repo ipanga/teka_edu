@@ -197,6 +197,7 @@ def build(media, font):
         "SHAPE-TRIANGLE-RED": ("TRIANGLE", "RED", None, False), "SHAPE-TRIANGLE-GREEN-TURNED": ("TRIANGLE", "GREEN", None, True),
         "SHAPE-SQUARE-GREEN-TURNED": ("SQUARE", "GREEN", None, True), "SHAPE-RECTANGLE-GREEN": ("RECTANGLE", "GREEN", None, False),
         "SHAPE-CIRCLE-BLUE": ("CIRCLE", "BLUE", None, False), "SHAPE-TRIANGLE-BLUE": ("TRIANGLE", "BLUE", None, False),
+        "SHAPE-TRIANGLE-GREEN": ("TRIANGLE", "GREEN", None, False),
     }
     for mid, (k, c, sz, turned) in specs.items():
         im = canvas()
@@ -256,10 +257,10 @@ def build(media, font):
     for n in range(1, 11):
         out["NUMERAL-%d" % n] = (text_card(font, str(n)), [])
     out["NUMBER-STRIP-GAP-6"] = (number_strip(font, 6), [])
-    out["COLLECTION-MANGO-6"] = collection(media, "MED2-PILOT-ART-MANGO", 6, 3)
+    out["COLLECTION-MANGO-6"] = collection(media, "MED2-PILOT-ART-MANGO", 6, 3, thresh=14)
     out["COLLECTION-SHELL-6"] = collection(media, "MED2-PILOT-ART-SHELL", 6, 3, thresh=14)
     out["COLLECTION-SEED-8"] = collection(media, "MED2-P04-ART-B2-GS-SEED", 8, 4)
-    out["COLLECTION-FLOWER-9"] = collection(media, "MED2-PILOT-ART-FLOWER", 9, 3)
+    out["COLLECTION-FLOWER-9"] = collection(media, "MED2-PILOT-ART-FLOWER", 9, 3, thresh=14)
     out["COLLECTION-BEAD-10"] = collection(media, "MED2-P04-ART-B4-GS-BEAD", 10, 5)
     return out
 

@@ -12,7 +12,7 @@
     "lesson": {
       "schema": "teka-v2-pilot/1",
       "titleFr": "Il manque le toit",
-      "parentSummaryFr": "Votre enfant complète des constructions : il choisit la pièce qui fait le toit de la maison d’Oka, imagine une tour quand on ajoute un cube, puis choisit un triangle bien orienté pour un toit. À la maison, si vous voulez, construisez une petite maison avec des objets (une boîte, un livre ouvert pour le toit). C’est facultatif.",
+      "parentSummaryFr": "Votre enfant complète des constructions : il choisit la pièce qui fait le toit de la maison d’Oka, puis choisit un triangle bien orienté pour un toit. À la maison, si vous voulez, construisez une petite maison avec des objets (une boîte, un livre ouvert pour le toit). C’est facultatif.",
       "objectiveIds": [
         "MAT.SHAPE.MS.02"
       ],
@@ -178,7 +178,7 @@
                 "key": "triangle-haut",
                 "labelFr": "troisième image",
                 "illustration": {
-                  "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-BLUE-BIG",
+                  "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-GREEN",
                   "version": 1
                 }
               }
@@ -335,14 +335,14 @@
         ]
       },
       {
-        "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-BLUE-BIG",
+        "mediaId": "MED2-DEC-ART-SHAPE-TRIANGLE-GREEN",
         "version": 1,
         "kind": "illustration",
         "grades": [
           "MS"
         ],
-        "altFr": "Un grand triangle bleu.",
-        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Large flat blue equilateral triangle, point up.",
+        "altFr": "Un triangle vert, la pointe en haut.",
+        "contentDetail": "NEW (DEC-ILLUS-01, local_geometric): Medium green triangle, point up, same colour and size as SHAPE-TRIANGLE-GREEN-TURNED, so ms1211-3 choices differ only by shape and orientation. Added after the second fresh-context review (2026-12-06).",
         "usedBy": [
           "MS:ms1211-3:choice:triangle-haut"
         ]

@@ -26,10 +26,10 @@
             "mediaId": "MED2-DEC-ART-CHILD-TASTES",
             "version": 1
           },
-          "promptFr": "Qui regarde avec ses yeux ?",
-          "helpFr": "Les yeux voient. Cherche l’enfant qui regarde quelque chose.",
+          "promptFr": "Qui regarde l’oiseau avec ses yeux ?",
+          "helpFr": "Les yeux voient. Cherche l’oiseau, puis l’enfant qui le regarde.",
           "positiveFr": "Oui, cet enfant regarde l’oiseau avec ses yeux.",
-          "retryFr": "Pas encore. Cherche l’enfant qui ouvre bien les yeux pour regarder.",
+          "retryFr": "Pas encore. Cherche l’enfant qui regarde l’oiseau.",
           "params": {
             "choices": [
               {
@@ -112,10 +112,10 @@
                 }
               },
               {
-                "key": "regarde",
+                "key": "sent",
                 "labelFr": "troisième image",
                 "illustration": {
-                  "mediaId": "MED2-DEC-ART-CHILD-LOOKS",
+                  "mediaId": "MED2-DEC-ART-CHILD-SMELLS",
                   "version": 1
                 }
               }
@@ -255,6 +255,7 @@
         "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): A preschool child bends to smell a pink flower; nose near the flower.",
         "usedBy": [
           "PS:ps1218-1:choice:sent",
+          "PS:ps1218-2:choice:sent",
           "PS:ps1218-3:choice:sent"
         ]
       },
@@ -269,7 +270,6 @@
         "contentDetail": "NEW (DEC-ILLUS-01, ai_generation): A preschool child (same character family as the library children) looks attentively at a small bird on a branch; eyes clearly the focus.",
         "usedBy": [
           "PS:ps1218-1:choice:regarde",
-          "PS:ps1218-2:choice:regarde",
           "PS:ps1218-3:choice:regarde"
         ]
       },
@@ -321,7 +321,7 @@
         "usedBy": [
           "PS:ps1218-1:prompt_audio"
         ],
-        "transcriptFr": "Qui regarde avec ses yeux ?"
+        "transcriptFr": "Qui regarde l’oiseau avec ses yeux ?"
       },
       {
         "mediaId": "MED2-DEC-V-PS-1218-1-HELP",
@@ -333,7 +333,7 @@
         "usedBy": [
           "PS:ps1218-1:help_audio"
         ],
-        "transcriptFr": "Les yeux voient. Cherche l’enfant qui regarde quelque chose."
+        "transcriptFr": "Les yeux voient. Cherche l’oiseau, puis l’enfant qui le regarde."
       },
       {
         "mediaId": "MED2-DEC-V-PS-1218-1-POS",
@@ -357,7 +357,7 @@
         "usedBy": [
           "PS:ps1218-1:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Cherche l’enfant qui ouvre bien les yeux pour regarder."
+        "transcriptFr": "Pas encore. Cherche l’enfant qui regarde l’oiseau."
       },
       {
         "mediaId": "MED2-DEC-V-PS-1218-2-INTRO",

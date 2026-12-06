@@ -148,15 +148,15 @@
           "key": "gs1221-3",
           "kind": "listen_and_choose",
           "objectiveId": "LAN.STORY.GS.01",
-          "introFr": "Le soir, il ne pleut plus. Les étoiles brillent. Grand-père sort son tam-tam. Il appelle : « Venez tous dans la cour ! » Malia et sa maman arrivent en souriant.",
+          "introFr": "Le soir, il ne pleut plus. Les étoiles brillent. Grand-père frappe dans ses mains. Il appelle : « Venez tous dans la cour ! » Malia et sa maman arrivent en souriant.",
           "introIllustration": {
             "mediaId": "MED2-P04-ART-SKY-EVENING",
             "version": 1
           },
           "promptFr": "Pourquoi Grand-père appelle-t-il toute la famille dans la cour ?",
-          "helpFr": "Écoute encore : Grand-père sort son tam-tam. Que fait-on avec un tam-tam, le soir, tous ensemble ?",
+          "helpFr": "Écoute encore : Grand-père frappe dans ses mains et appelle tout le monde. Que fait-on, le soir, tous ensemble dans la cour ?",
           "positiveFr": "Oui : Grand-père appelle la famille pour chanter et danser dans la cour.",
-          "retryFr": "Pas encore. Il fait nuit : on ne va pas au marché. Pense au tam-tam de Grand-père.",
+          "retryFr": "Pas encore. Il fait nuit : on ne va pas au marché. Grand-père frappe dans ses mains : pourquoi ?",
           "params": {
             "choices": [
               {
@@ -442,7 +442,7 @@
         "usedBy": [
           "GS:gs1221-3:intro_audio"
         ],
-        "transcriptFr": "Le soir, il ne pleut plus. Les étoiles brillent. Grand-père sort son tam-tam. Il appelle : « Venez tous dans la cour ! » Malia et sa maman arrivent en souriant."
+        "transcriptFr": "Le soir, il ne pleut plus. Les étoiles brillent. Grand-père frappe dans ses mains. Il appelle : « Venez tous dans la cour ! » Malia et sa maman arrivent en souriant."
       },
       {
         "mediaId": "MED2-DEC-V-GS-1221-3-PROMPT",
@@ -466,7 +466,7 @@
         "usedBy": [
           "GS:gs1221-3:help_audio"
         ],
-        "transcriptFr": "Écoute encore : Grand-père sort son tam-tam. Que fait-on avec un tam-tam, le soir, tous ensemble ?"
+        "transcriptFr": "Écoute encore : Grand-père frappe dans ses mains et appelle tout le monde. Que fait-on, le soir, tous ensemble dans la cour ?"
       },
       {
         "mediaId": "MED2-DEC-V-GS-1221-3-POS",
@@ -490,7 +490,7 @@
         "usedBy": [
           "GS:gs1221-3:retry_audio"
         ],
-        "transcriptFr": "Pas encore. Il fait nuit : on ne va pas au marché. Pense au tam-tam de Grand-père."
+        "transcriptFr": "Pas encore. Il fait nuit : on ne va pas au marché. Grand-père frappe dans ses mains : pourquoi ?"
       }
     ]
   }

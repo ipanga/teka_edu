@@ -105,7 +105,7 @@
                 }
               }
             ],
-            "adultPromptFr": "Demandez : « Si tu as peur, ou si quelqu’un te gêne, à qui peux-tu le dire ? » Nommez ensemble deux ou trois adultes de confiance. Dites-lui qu’il a toujours le droit d’en parler, même si on lui a dit de garder un secret. Sans noter."
+            "adultPromptFr": "Demandez : « Si tu as peur, ou si quelqu’un te gêne, à qui peux-tu le dire ? » Nommez deux ou trois adultes de confiance. Il a toujours le droit d’en parler, même si on lui a dit de garder un secret. S’il vous confie un souci : écoutez, croyez-le, n’insistez pas, demandez conseil. Sans noter."
           },
           "introAudio": {
             "mediaId": "MED2-DEC-V-GS-1229-2-INTRO",

@@ -160,7 +160,7 @@
           "key": "ps1229-3",
           "kind": "compare_quantities",
           "objectiveId": "MAT.CARD.PS.01",
-          "introFr": "Au goûter, il y a aussi des pommes. Regarde comment je fais avec des tasses : une du haut avec la tasse du bas. En bas, il n’y en a plus : en bas, il y en a moins.",
+          "introFr": "Au goûter, il y a aussi des pommes. Regarde comment je fais avec des tasses : une tasse du haut avec la tasse du bas. En haut, d’autres tasses restent seules : en bas, il y a moins de tasses.",
           "introIllustration": {
             "mediaId": "MED2-P04-ART-B3-PS-DEMO-CUPS-PAIR",
             "version": 1
@@ -492,7 +492,7 @@
         "usedBy": [
           "PS:ps1229-3:intro_audio"
         ],
-        "transcriptFr": "Au goûter, il y a aussi des pommes. Regarde comment je fais avec des tasses : une du haut avec la tasse du bas. En bas, il n’y en a plus : en bas, il y en a moins."
+        "transcriptFr": "Au goûter, il y a aussi des pommes. Regarde comment je fais avec des tasses : une tasse du haut avec la tasse du bas. En haut, d’autres tasses restent seules : en bas, il y a moins de tasses."
       },
       {
         "mediaId": "MED2-DEC-V-PS-1229-3-PROMPT",
