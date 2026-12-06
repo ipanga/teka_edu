@@ -163,10 +163,12 @@ describe("the reviewed journal", () => {
       [25, "0025_v2_pilot", journal.entries[25]?.when],
       // V2 Phase 05-B: the forward 0026 (canonical release track, closed by default).
       [26, "0026_v2_release", journal.entries[26]?.when],
+      // V2 Phase 06: the forward 0027 (calendar-driven learning days replace the September window).
+      [27, "0027_v2_calendar_learning_days", journal.entries[27]?.when],
     ]);
     expect(journal.entries[24]!.tag).toMatch(/^0024_[a-z0-9_]*v2[a-z0-9_]*$/);
     // Every general upgrade / atomicity block below uses ALL, so it now applies the reviewed 0024 and 0025 too.
-    expect(ALL).toBe(27);
+    expect(ALL).toBe(28);
     for (let i = 1; i < ALL; i++) expect(journal.entries[i]!.when).toBeGreaterThan(journal.entries[i - 1]!.when);
   });
 });

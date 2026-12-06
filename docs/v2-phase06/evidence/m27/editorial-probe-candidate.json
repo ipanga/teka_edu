@@ -1,0 +1,111 @@
+{
+ "invalidDates": [
+  {
+   "date": "2026-12-25",
+   "label": "Christmas (statutory)",
+   "status": 422,
+   "code": "validation_failed",
+   "errors": [
+    "assignmentDate:not_a_learning_day:statutory_holiday"
+   ]
+  },
+  {
+   "date": "2026-12-26",
+   "label": "Saturday",
+   "status": 422,
+   "code": "validation_failed",
+   "errors": [
+    "assignmentDate:not_a_learning_day:weekend"
+   ]
+  },
+  {
+   "date": "2027-01-01",
+   "label": "New Year (statutory)",
+   "status": 422,
+   "code": "validation_failed",
+   "errors": [
+    "assignmentDate:outside_pilot_window",
+    "assignmentDate:not_a_learning_day:statutory_holiday"
+   ]
+  },
+  {
+   "date": "2027-01-04",
+   "label": "Martyrs (statutory Monday)",
+   "status": 422,
+   "code": "validation_failed",
+   "errors": [
+    "assignmentDate:outside_pilot_window",
+    "assignmentDate:not_a_learning_day:statutory_holiday"
+   ]
+  },
+  {
+   "date": "2027-07-05",
+   "label": "after the calendar range / year end",
+   "status": 422,
+   "code": "validation_failed",
+   "errors": [
+    "assignmentDate:outside_pilot_window",
+    "assignmentDate:date_outside_year",
+    "assignmentDate:outside_calendar"
+   ]
+  },
+  {
+   "date": "2026-08-31",
+   "label": "before the year",
+   "status": 422,
+   "code": "validation_failed",
+   "errors": [
+    "assignmentDate:outside_pilot_window",
+    "assignmentDate:date_outside_year",
+    "assignmentDate:before_calendar_effective_date",
+    "assignmentDate:outside_calendar"
+   ]
+  },
+  {
+   "date": "2027-03-15",
+   "label": "ordinary Monday in March (no month list: draft accepted)",
+   "status": 422,
+   "code": "validation_failed",
+   "errors": [
+    "assignmentDate:outside_pilot_window"
+   ]
+  }
+ ],
+ "unauthorized": [
+  {
+   "who": "anonymous",
+   "status": 401,
+   "code": "unauthenticated"
+  },
+  {
+   "who": "family adult (no staff role)",
+   "status": 403,
+   "code": "forbidden"
+  },
+  {
+   "who": "editorial owner, wrong reviewed digest",
+   "status": 409,
+   "code": "version_conflict"
+  },
+  {
+   "who": "editorial owner, cross-site",
+   "status": 403,
+   "code": "origin_mismatch"
+  },
+  {
+   "who": "editorial owner, production scope",
+   "status": 422,
+   "code": "validation_failed"
+  }
+ ],
+ "freshDraft": {
+  "status": 201,
+  "created": true
+ },
+ "freshDraftStatusAfterRefusals": "draft",
+ "controlOwnerPublication": {
+  "status": 201,
+  "code": null
+ },
+ "freshDraftStatusAfterControl": "published"
+}

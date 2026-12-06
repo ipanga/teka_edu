@@ -1,0 +1,8 @@
+BEGIN
+CREATE TABLE
+DO
+ n |                                what                                |                                          result                                           
+---+--------------------------------------------------------------------+-------------------------------------------------------------------------------------------
+ 1 | canonical-origin edition on a learning day in the fixture database | REFUSED 23514 teka_v2_release_origin : content origin does not match the database purpose
+
+ROLLBACK

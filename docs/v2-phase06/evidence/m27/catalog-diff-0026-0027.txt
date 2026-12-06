@@ -1,0 +1,19 @@
+662d661
+< C|teka_v2_pilot.lesson_edition|lesson_edition_pilot_window|2465f450a54d786e940167c0e2342779
+840a840,841
+> F|teka_v2.assignment_learning_day()|7af9f227b2d0306baf41f2924557005c|{teka_migrator=X/teka_migrator}|teka_migrator|f
+> F|teka_v2.calendar_day_refusal(jsonb,date)|ccefea83a72a667085fc663d31bfed29|{teka_migrator=X/teka_migrator}|teka_migrator|f
+860a862
+> F|teka_v2_pilot.edition_learning_day()|a6c59eed73ecd8db20fd12daf258808f|{teka_migrator=X/teka_migrator}|teka_migrator|t
+1502a1505
+> T|teka_v2.daily_assignment|daily_assignment_learning_day|2b9e037f12a7cbecaf8ba90ced954072
+1659a1663
+> T|teka_v2_pilot.lesson_edition|lesson_edition_learning_day|240bbbd6c108f99c9a215c9ffaab04ec
+1791c1795
+< D|5b6d8d5af0ae2833a7e1199920b9024a
+---
+> D|817bf0dc075e899a95e5b523953a5ee3
+1793c1797
+< J|27
+---
+> J|28

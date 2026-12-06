@@ -1,0 +1,3 @@
+psql:/Users/Apple/.codex/worktrees/teka-v2-mig/teka_edu/src/server/db/migrations/0027_v2_calendar_learning_days.sql:48: ERROR:  migration 0027 applies on top of 0026 exactly once
+CONTEXT:  PL/pgSQL function inline_code_block line 11 at RAISE
+exit=3

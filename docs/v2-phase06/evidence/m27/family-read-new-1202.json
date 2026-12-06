@@ -1,0 +1,83 @@
+{
+ "signIn": 200,
+ "children": [
+  {
+   "grade": "PS",
+   "status": 200,
+   "enabled": true,
+   "day": "2026-12-02",
+   "plans": [
+    {
+     "date": "2026-12-02",
+     "gradeCode": "PS",
+     "run": null
+    }
+   ],
+   "sessions": [
+    {
+     "date": "2026-12-02",
+     "status": 200,
+     "activities": 3,
+     "history": 0
+    }
+   ],
+   "library": {
+    "status": 200,
+    "septemberDates": 22,
+    "decemberDates": 2
+   }
+  },
+  {
+   "grade": "MS",
+   "status": 200,
+   "enabled": true,
+   "day": "2026-12-02",
+   "plans": [
+    {
+     "date": "2026-12-02",
+     "gradeCode": "MS",
+     "run": null
+    }
+   ],
+   "sessions": [
+    {
+     "date": "2026-12-02",
+     "status": 200,
+     "activities": 3,
+     "history": 0
+    }
+   ],
+   "library": {
+    "status": 200,
+    "septemberDates": 22,
+    "decemberDates": 2
+   }
+  },
+  {
+   "grade": "GS",
+   "status": 200,
+   "enabled": true,
+   "day": "2026-12-02",
+   "plans": [
+    {
+     "date": "2026-12-02",
+     "gradeCode": "GS",
+     "run": null
+    }
+   ],
+   "sessions": [
+    {
+     "date": "2026-12-02",
+     "status": 200,
+     "activities": 3,
+     "history": 0
+    }
+   ],
+   "library": {
+    "status": 200,
+    "septemberDates": 22,
+    "decemberDates": 2
+   }
+  }
+ ]
+}

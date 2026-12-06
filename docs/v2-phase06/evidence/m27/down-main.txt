@@ -1,0 +1,8 @@
+DO
+DROP TRIGGER
+DROP TRIGGER
+DROP FUNCTION
+DROP FUNCTION
+DROP FUNCTION
+psql:/Users/Apple/.codex/worktrees/teka-v2-mig/teka_edu/docs/v2-phase06/rollback-0027.sql:28: ERROR:  check constraint "lesson_edition_pilot_window" of relation "lesson_edition" is violated by some row
+exit=3

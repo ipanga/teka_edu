@@ -1,0 +1,116 @@
+BEGIN
+CREATE TABLE
+CREATE FUNCTION
+ try_edition 
+-------------
+ 
+
+ try_edition 
+-------------
+ 
+
+ try_edition 
+-------------
+ 
+
+ try_edition 
+-------------
+ 
+
+ try_edition 
+-------------
+ 
+
+ try_edition 
+-------------
+ 
+
+ try_edition 
+-------------
+ 
+
+ try_edition 
+-------------
+ 
+
+ try_edition 
+-------------
+ 
+
+ try_edition 
+-------------
+ 
+
+ create_draft_release 
+----------------------
+ created
+
+INSERT 0 1
+CREATE FUNCTION
+ try_assignment 
+----------------
+ 
+
+ try_assignment 
+----------------
+ 
+
+ try_assignment 
+----------------
+ 
+
+ try_assignment 
+----------------
+ 
+
+ v2_published 
+--------------
+ t
+
+ try_edition 
+-------------
+ 
+
+ try_edition 
+-------------
+ 
+
+ try_edition 
+-------------
+ 
+
+CREATE FUNCTION
+ try_update 
+------------
+ 
+
+ n  |                             what                             |                                                                      result                                                                       
+----+--------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------
+  1 | v1 2026-12-25 (Christmas, statutory)                         | REFUSED 23514 lesson_edition_learning_day : assignment date 2026-12-25 is not a learning day of its calendar version (statutory_holiday)
+  2 | v1 2026-12-26 (Saturday)                                     | REFUSED 23514 lesson_edition_learning_day : assignment date 2026-12-26 is not a learning day of its calendar version (weekend)
+  3 | v1 2026-09-05 (Saturday, September)                          | REFUSED 23514 lesson_edition_learning_day : assignment date 2026-09-05 is not a learning day of its calendar version (weekend)
+  4 | v1 2027-01-01 (New Year, statutory)                          | REFUSED 23514 lesson_edition_learning_day : assignment date 2027-01-01 is not a learning day of its calendar version (statutory_holiday)
+  5 | v1 2027-01-04 (Martyrs, statutory Monday)                    | REFUSED 23514 lesson_edition_learning_day : assignment date 2027-01-04 is not a learning day of its calendar version (statutory_holiday)
+  6 | v1 2027-07-05 (after year end 2027-07-02)                    | REFUSED 23514 lesson_edition_learning_day : assignment date 2027-07-05 is not a learning day of its calendar version (outside_calendar)
+  7 | v1 2026-08-31 (before year start)                            | REFUSED 23514 teka_v2_pilot_foundation_unpublished : an edition references published Phase 02 rows only (calendar on or after its effective date)
+  8 | v1 2026-12-24 (vacation weekday, recommend policy)           | ACCEPTED
+  9 | v1 2027-03-15 (ordinary Monday, March)                       | ACCEPTED
+ 10 | v1 2026-12-08 (ordinary Tuesday)                             | ACCEPTED
+ 11 | daily_assignment v2 2026-12-08 (v2 holiday)                  | REFUSED 23514 daily_assignment_learning_day : assignment date 2026-12-08 is not a learning day of its calendar version (statutory_holiday)
+ 12 | daily_assignment v2 2026-12-24 (vacation, v2 exclude policy) | REFUSED 23514 daily_assignment_learning_day : assignment date 2026-12-24 is not a learning day of its calendar version (vacation)
+ 13 | daily_assignment v2 2027-01-16 (Saturday)                    | REFUSED 23514 daily_assignment_learning_day : assignment date 2027-01-16 is not a learning day of its calendar version (weekend)
+ 14 | daily_assignment v2 2026-12-09 (ordinary Wednesday)          | ACCEPTED
+ 15 | v2 2026-12-08 (holiday of calendar v2 only)                  | REFUSED 23514 lesson_edition_learning_day : assignment date 2026-12-08 is not a learning day of its calendar version (statutory_holiday)
+ 16 | v2 2026-12-23 (vacation weekday, v2 exclude policy)          | REFUSED 23514 lesson_edition_learning_day : assignment date 2026-12-23 is not a learning day of its calendar version (vacation)
+ 17 | v2 2026-12-09 (ordinary Wednesday)                           | ACCEPTED
+ 18 | UPDATE an edition to 2026-12-25                              | REFUSED 23514 teka_v2_pilot_immutable_row : teka_v2_pilot.lesson_edition rows are immutable versions (UPDATE)
+
+ROLLBACK
+ rehearsal_rows_left 
+---------------------
+                   0
+
+ calendar_versions 
+-------------------
+                 1
+
